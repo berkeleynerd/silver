@@ -15,7 +15,9 @@ completeness. [Independent endpoint review](review.md)
 | Refreshed complete ToolAssurance dependency closure | `20261128T081915-9a0b15147bba` | Passed; 96,309 freshly audited declarations |
 | Previously memory-limited exact Step specification equality | `20261128T083124-8be7c4f0a451` | Passed at 16 GiB; 16,539 freshly audited declarations |
 | Corrected OriginalSourceAssurance and its complete imported closure | `20261128T090550-cd10573f9e59` | Passed; 178,374 freshly audited declarations |
-| OriginalSourceAssurance, PredicateCorrespondence and PredicateExamples | `20261128T083438-00e1c7f71da0` | Running; earlier wrapper failed, isolated correction passed; remaining targets pending |
+| OriginalSourceAssurance, PredicateCorrespondence and PredicateExamples | `20261128T083438-00e1c7f71da0` | Running on frozen inputs; old wrapper and Boolean-header literals failed; reviewed repairs checked separately; remaining targets pending |
+| Complete Boolean-binding source predicate after literal repair | `20261128T113103-83d74f656ff6` | Passed; all 15 fields checked and 1,543 declarations freshly audited |
+| Repaired complete predicate-flow source candidate | `20261128T114651-08bb3fff596d` | Passed; 24,071 declarations freshly audited |
 
 The first two runs used eight automatically allocated workers and eight threads
 per process on Linux x86-64. ToolAssurance used an 8192 MiB per-process threshold;
@@ -94,3 +96,46 @@ roots, and `scripts/check_evidence.py`, a native report auditor not invoked by
 Lean building, source-certificate generation or the Lean axiom audit. The managed
 runner subsequently performed normal Lake rehashing and a fresh imported audit.
 [Transfer manifest](endpoint-cache-transfer.json.gz)
+
+## Boolean lookup header correction
+
+The frozen combined run subsequently reached `PredicateFlowSourceCandidate` and
+reported four false Boolean lookup header equalities. The native Ada groups
+`Qualifier_First, Qualifier_After` in one parameter declaration; two expected
+header strings had spelled them separately. The unchanged native/model lookup
+guards, complete domains, preconditions, postconditions and recursive variant
+already match. The [independent critical review](boolean-lookup-review.md)
+records the exact comparison and three reviewed file hashes.
+
+The two strings are corrected, and the complete existing 15-field Boolean-binding
+source predicate is now checked in `BooleanBindingsSourceCandidate`. The larger
+Flow candidate consumes that same complete result. No native code, source pin,
+model or assurance domain changes, and no field or obligation is removed.
+
+Focused run `20261128T113103-83d74f656ff6` passed in 862.045 seconds with six
+automatically available workers and six threads per process at 16384 MiB. All
+1,770 source inputs and both tools matched at completion, before the caller
+check. The original source batch retains its two-worker reservation and its
+unmodified failed inputs. The host's total reservation remains eight CPUs.
+
+Before checking Flow, 145 unchanged completed prerequisite module families
+(2,320 artifact files) were copied with exact source, tool and before/after
+artifact comparisons, independent destination inodes and no trace rewriting.
+The repaired headers, Flow candidate and new locally checked Boolean candidate
+are outside those transferred roots. Normal Lake rehashing and a fresh imported
+audit then passed for the complete Flow caller. The retained
+[cache manifest](flow-cache-transfer.json.gz) distinguishes reuse from new proof.
+
+Caller run `20261128T114651-08bb3fff596d` passed with six automatically available
+workers/threads and a 16384 MiB threshold. All 1,770 captured source inputs and
+both tools matched again at completion. The repaired header definitions also
+feed `PredicateSourceRequirements`, imported by the body source candidate; the
+pending combined check must revalidate that dependency chain and retain only
+applicable cached results. The original frozen run and its earlier two module
+failures remain separate from these isolated successes.
+
+The source-integration and critical-review roles continue at Astra Max; their
+previously confirmed runtime settings and the monitoring role are recorded above.
+The review found no blocker in the literal repair or complete-predicate
+factoring. Agent elapsed time, token use and cost remain unavailable. These
+focused successes do not complete the combined run or the parent feature.
