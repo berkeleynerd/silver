@@ -1274,3 +1274,30 @@ six/two CPU split has ended; subsequent runs use the available managed allocatio
 within the eight-CPU ceiling, with memory-aware reductions recorded when needed.
 Final regression/sample coverage, Rosetta delivery and closing review remain
 outstanding. No feature completion or merge is claimed.
+
+### Complete native proof result and remaining auditor repair, 2026-11-28
+
+The driver and arithmetic repairs passed five complete focused native units:
+584 checks across 56 entities, with independent critical review. The corresponding
+three Lean model modules and three actual-source bridges passed fresh audits of
+5,298 and 18,570 declarations; all 44 certificate candidates passed parity.
+These [native](evidence/bounded-library-packages-416-20261128/native-driver-repair/README.md)
+and [correspondence](evidence/bounded-library-packages-416-20261128/native-grouping-correspondence/README.md)
+changes are integrated through `f56d7ef03f`.
+
+Complete GNATprove run `20261128T174527-fc6100058a6b` exited zero at 23:03 UTC:
+**all 21,878 checks across 81 units proved**, including every earlier unresolved
+span and driver obligation. Its [terminal reconciliation](evidence/bounded-library-packages-416-20261128/native-driver-repair/20261128T174527-fc6100058a6b/package-bindings-diagnosis.md)
+accounts for the complete report set and unchanged inputs. The evidence auditor
+then rejected two arithmetic-reassociation advisories in
+`silver_package_bindings.adb`; the outer command exited one and produced no
+complete assurance manifest. This remains a failed full checkpoint despite the
+successful obligation discharge.
+
+The exact repair adds two parenthesis pairs to preserve existing arithmetic
+association. Its focused native and corresponding Lean checks precede the next
+complete audit, which can reuse applicable retained caches. No auditor rule or
+proof domain is weakened. The prior eight-worker run released its allocation;
+native and Lean streams coordinate successive checks within the same host limit.
+Final package/whole-project Lean validation, regressions, Rosetta delivery and
+independent closing review remain outstanding. PR #424 remains draft.
