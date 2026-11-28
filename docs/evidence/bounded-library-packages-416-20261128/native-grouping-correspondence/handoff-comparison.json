@@ -1,0 +1,82 @@
+{
+  "compared_at": "2026-11-28T17:42:11.130129+00:00",
+  "primary_commit": "421c73cdae383f2a3c3e9b56e9fe32d6aaf45066",
+  "local_native_base_commit": "299e14b2f5fed3f4b5d01948d23eb4f23d174788",
+  "compared_paths": 1819,
+  "equal_paths": 1802,
+  "differences": {
+    "proof/Silver/ApplicationUnitsBodyCertificate.lean": {
+      "local_sha256": "2d694ee67312eed2a89f58e1e5f63d19a2ec7f8d9cdc1015a805380929b2bf3c",
+      "primary_sha256": "c090052284a2f07882d94b103e414b125b383323cf4afcb4e0ca74378d1c9787"
+    },
+    "proof/Silver/ApplicationUnitsExpressions.lean": {
+      "local_sha256": "5e1b1dabd7ed19ffc21c086bc2f8e8c737483ce23c281bf92ed1b51ee1e43632",
+      "primary_sha256": "5489ffa8506af68761bc630403b8893f3e0762491641306cd0b4a6db3faa7fcb"
+    },
+    "proof/Silver/ApplicationUnitsSourceChecks.lean": {
+      "local_sha256": "3110338cb573585facb98eabad0df64d3cd828f8aeeac60a1b60af6989e8de91",
+      "primary_sha256": "c0152f4e195e69b0bf2ebe032800bf65ff95d61efe8dad209a3440839fde1d9b"
+    },
+    "proof/Silver/ApplicationUnitsSourceShape.lean": {
+      "local_sha256": "d53c3972f4a912a894487a21e8f613c16eb0ef624a0178d8c3ddd75a710f825c",
+      "primary_sha256": "4a6887adc6fa9c90b5f84848e3adfa89a612b2f062e605cffdc86cbd46e37eef"
+    },
+    "proof/Silver/ApplicationUnitsSpecCertificate.lean": {
+      "local_sha256": "9432000f2b8c1c200c405adc7a4a60ad132dbe5918116619baa6a9f76b8aad96",
+      "primary_sha256": "181f17645d403908594cd9ce327c64845941432a82ae745e5ea7fd638240ad8b"
+    },
+    "proof/Silver/FunctionBindingsNativeExpressions.lean": {
+      "local_sha256": "2be5fa2090cc6079716d5d7779837aa806e3d066a10d37c925bb003a45409d34",
+      "primary_sha256": "82859e1015076eaef191ddc30cead93a76f6aa32b58668af0fd2080050a44271"
+    },
+    "proof/Silver/FunctionBindingsSourceChecks.lean": {
+      "local_sha256": "6af980ead7562cb30af855e7e4d62b525e51b1c215f835e9f2a2d4883132e847",
+      "primary_sha256": "210d276eba6424cda9936729efb699c21f64248e2b716dbab44d34638e0b014c"
+    },
+    "proof/Silver/FunctionBindingsSpecCertificate.lean": {
+      "local_sha256": "82690d7afbb4e062dfd58cff83f51dbf3b331f8cab459e9dc5b95495406652ce",
+      "primary_sha256": "7043f51f3ed0225be63389715e7fd842282decd914685e09e5d3df657d5e7ed6"
+    },
+    "proof/Silver/ProcedureBindingsNativeExpressions.lean": {
+      "local_sha256": "13bc030076c39932f415bbf1ef047b24dfff1048d1dbe815173f68f45de1dda2",
+      "primary_sha256": "c2f675f40c092fc523f406e69e205a42950264ebe1a5471b084532ac959ab7d9"
+    },
+    "proof/Silver/ProcedureBindingsSourceChecks.lean": {
+      "local_sha256": "4893e3afcc3c2f6a33d184a2d743d4f6b4b5d45d0fa113d6576af3aee4d3bcef",
+      "primary_sha256": "c755894caf67958abd30668054e437641cb887854b3445093a15eaf7bffd971e"
+    },
+    "proof/Silver/ProcedureBindingsSpecCertificate.lean": {
+      "local_sha256": "99a9441bc154c5bc5af4917a5f0b65209e1d7fe1a4956669b6c80d5771c9ca30",
+      "primary_sha256": "3f46481745af7891f358b4e053d579522d8f90588210c8ee7b27dedf5ecc032c"
+    },
+    "src/silver.adb": {
+      "local_sha256": "413f1f4a5d44df2cfefc1a93e5a657c31d30cb128aea43a41343be7f2ca9fc2f",
+      "primary_sha256": "ecc4f057eea31ad757900860e0f64661d29caf485d8ec0d90d3e302f11e85a26"
+    },
+    "src/silver_application_report_metadata.ads": {
+      "local_sha256": "84e39ca8848a355f2d153d550aaca07ebac589eb2dbc0d7cc8a4d9c255141f4e",
+      "primary_sha256": "e3cfc9c6b5e6bbdf784a761371851ddeed0be21afbbc4f0db50fc7d157084360"
+    },
+    "src/silver_application_units.adb": {
+      "local_sha256": "36643a0dbda4a1530ad30c97bdbf9c8597a208fc89c402f2389cfcae606b10cb",
+      "primary_sha256": "c573adef9b7d9ac4ecdb9fd79dc1891b1dffcdfb0b74d60c42aade660a08436a"
+    },
+    "src/silver_application_units.ads": {
+      "local_sha256": "b43c74d6eb6a6671e70fc3e6a50a0b90d89aff78ce3bb3c960d0661b5242f038",
+      "primary_sha256": "e813f157282547fcba36924de3fe7e2db8d1b7734e274a46930135a423cfb576"
+    },
+    "src/silver_function_bindings.ads": {
+      "local_sha256": "190a07da5153ebd429128f8b6fb975042542f54d0d6ec8a27e46e3c216001c33",
+      "primary_sha256": "f6180ca4cf93dff4c491fd8ee6b93fef2e73a6f600b19324f2430f81582397aa"
+    },
+    "src/silver_procedure_bindings.ads": {
+      "local_sha256": "66904227e5789474c631caa421306975d5e394ae0378d6181fa6c8a50ce5ddfd",
+      "primary_sha256": "feef2d7b37c61f74ae78d714e1e9958a413c6e60e01d5a2c3a175572f9e599e6"
+    }
+  },
+  "only_expected_differences": true,
+  "native_commits_required": [
+    "fe98c02480e9da43e04e50fc8416561e1bf9261e",
+    "ce9614e5de077415cbe16f9d4c8efe830d45bb8e"
+  ]
+}

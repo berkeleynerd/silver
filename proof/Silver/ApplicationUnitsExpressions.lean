@@ -196,8 +196,8 @@ def packBody : Command .bundle :=
   let bodyAfter : Expr .number := .variable "body_after"
   let used : Expr .number := .variable "used"
   .bind "specification_after" "unit_position" true (.add (.length spec) (.number 1)) <|
-    .bind "body_after" "unit_position" true (.add (.add (.length spec) (.length body)) (.number 1)) <|
-    .bind "used" "source_length" true (.add (.add (.length spec) (.length body)) (.length main)) <|
+    .bind "body_after" "unit_position" true (.add (.group (.add (.length spec) (.length body))) (.number 1)) <|
+    .bind "used" "source_length" true (.add (.group (.add (.length spec) (.length body))) (.length main)) <|
     .bind "result" "bundle" false
       (.bundle .zeroPool used (.span (.number 1) specAfter) (.span specAfter bodyAfter)
         (.span bodyAfter (.add used (.number 1)))) <|

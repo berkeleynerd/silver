@@ -1,0 +1,74 @@
+[
+  {
+    "target": "Silver.ApplicationUnitsEquations",
+    "closure_modules": 7,
+    "includes_meta_imports": true,
+    "changed_dependencies": [
+      "Silver.ApplicationUnitsExpressions"
+    ],
+    "source_certificates": []
+  },
+  {
+    "target": "Silver.FunctionBindingsNativeEquations",
+    "closure_modules": 24,
+    "includes_meta_imports": true,
+    "changed_dependencies": [
+      "Silver.FunctionBindingsNativeExpressions"
+    ],
+    "source_certificates": []
+  },
+  {
+    "target": "Silver.ProcedureBindingsNativeEquations",
+    "closure_modules": 25,
+    "includes_meta_imports": true,
+    "changed_dependencies": [
+      "Silver.ProcedureBindingsNativeExpressions"
+    ],
+    "source_certificates": []
+  },
+  {
+    "target": "Silver.ApplicationUnitsSourceBridge",
+    "closure_modules": 113,
+    "includes_meta_imports": true,
+    "changed_dependencies": [
+      "Silver.ApplicationUnitsBodyCertificate",
+      "Silver.ApplicationUnitsExpressions",
+      "Silver.ApplicationUnitsSourceChecks",
+      "Silver.ApplicationUnitsSourceShape",
+      "Silver.ApplicationUnitsSpecCertificate"
+    ],
+    "source_certificates": [
+      "Silver.ApplicationUnitsBodyCertificate",
+      "Silver.ApplicationUnitsSpecCertificate",
+      "Silver.ProfileSpecCertificate"
+    ]
+  },
+  {
+    "target": "Silver.FunctionBindingsSourceBridge",
+    "closure_modules": 33,
+    "includes_meta_imports": true,
+    "changed_dependencies": [
+      "Silver.FunctionBindingsNativeExpressions",
+      "Silver.FunctionBindingsSourceChecks",
+      "Silver.FunctionBindingsSpecCertificate"
+    ],
+    "source_certificates": [
+      "Silver.FunctionBindingsBodyCertificate",
+      "Silver.FunctionBindingsSpecCertificate"
+    ]
+  },
+  {
+    "target": "Silver.ProcedureBindingsSourceBridge",
+    "closure_modules": 35,
+    "includes_meta_imports": true,
+    "changed_dependencies": [
+      "Silver.ProcedureBindingsNativeExpressions",
+      "Silver.ProcedureBindingsSourceChecks",
+      "Silver.ProcedureBindingsSpecCertificate"
+    ],
+    "source_certificates": [
+      "Silver.ProcedureBindingsBodyCertificate",
+      "Silver.ProcedureBindingsSpecCertificate"
+    ]
+  }
+]
