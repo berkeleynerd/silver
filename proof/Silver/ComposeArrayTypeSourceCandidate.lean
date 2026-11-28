@@ -2,6 +2,7 @@ module
 
 public import Silver.ComposeArrayTypeNative
 public import Silver.SourceDeclarations
+public import Silver.NativeTypeSpanSourceParts
 public import Silver.ReviewedOutputShape
 meta import Silver.CertificateWitness
 import all Init.Data.Repr
@@ -19,7 +20,7 @@ abbrev ArrayTypeHelperTranslationFor (tokens : List String) : Prop :=
   Expressions.arrayTypeAtBody.scoped [("text", .source), ("state", .state), ("position", .number)] = true ∧
   Expressions.arrayTypeDeclarationBody.scoped [("text", .source), ("state", .state), ("arguments", .truth)] = true ∧
   functionHeader "array_type_at" ";" tokens = some (expectedTokens
-    "(Text : String; State : Parser_State; Position : Literal_Position) return Array_Bindings.Type_Count with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_State (Text, State) and then Position <= Text'Last + 1, Post => Array_Type_At'Result <= State.Array_Names.Names.Types.Count") ∧
+    "(Text : String; State : Parser_State; Position : Literal_Position) return Array_Bindings.Type_Count with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_State (Text, State) and then Position <= Text'Last + 1, Post => (Runtime => Array_Type_At'Result <= State.Array_Names.Names.Types.Count, Static => (if Array_Type_At'Result /= 0 then Position > 0))") ∧
   functionHeader "array_type_at" "is" tokens = some (expectedTokens
     "(Text : String; State : Parser_State; Position : Literal_Position) return Array_Bindings.Type_Count") ∧
   expressionDeclaration "array_type_at" tokens =
@@ -36,10 +37,12 @@ set_option maxHeartbeats 10000000
 
 private theorem checked_type_headers :
     functionHeader "array_type_at" ";" Output.SourceShape.outputImplementation = some (expectedTokens
-      "(Text : String; State : Parser_State; Position : Literal_Position) return Array_Bindings.Type_Count with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_State (Text, State) and then Position <= Text'Last + 1, Post => Array_Type_At'Result <= State.Array_Names.Names.Types.Count") ∧
+      "(Text : String; State : Parser_State; Position : Literal_Position) return Array_Bindings.Type_Count with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_State (Text, State) and then Position <= Text'Last + 1, Post => (Runtime => Array_Type_At'Result <= State.Array_Names.Names.Types.Count, Static => (if Array_Type_At'Result /= 0 then Position > 0))") ∧
     functionHeader "array_type_at" "is" Output.SourceShape.outputImplementation = some (expectedTokens
       "(Text : String; State : Parser_State; Position : Literal_Position) return Array_Bindings.Type_Count") := by
-  constructor <;> decide +kernel
+  constructor
+  · exact NativeTypeSpanSourceParts.array_type_header
+  · decide +kernel
 
 private theorem checked_type_body :
     expressionDeclaration "array_type_at" Output.SourceShape.outputImplementation =

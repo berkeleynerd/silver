@@ -1,6 +1,7 @@
 module
 
 public import Silver.SourceDeclarations
+public import Silver.NativeTypeSpanSourceParts
 public import Silver.ComposeArrayDeclarationSource
 public import Silver.ComposeContracts
 public import Silver.ComposeExpressionHeaderSourcePart
@@ -59,7 +60,7 @@ abbrev RefinementFor (bodyTokens : List String) : Prop :=
   functionHeader "lookup_subtype" "is" bodyTokens =
     some (["(", "text", ":", "string", ";", "subtypes", ":", "subtype_environment", ";", "first", ",", "after", ":", "literal_position", ";", "qualifier_first", ",", "qualifier_after", ":", "literal_position", ":=", "0", ")", "return", "subtype_count"]) ∧
   functionHeader "scalar_type_at" ";" bodyTokens =
-    some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "position", ":", "literal_position", ")", "return", "scalar_constraint_result", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "state", ")", "and", "then", "position", "<=", "text", "'", "last", "+", "1", ",", "post", "=>", "scalar_type_at", "'", "result", ".", "after", "=", "0", "or", "else", "(", "scalar_type_at", "'", "result", ".", "after", "in", "position", "+", "1", "..", "text", "'", "last", "+", "1", "and", "then", "not", "scalars", ".", "is_empty", "(", "scalar_type_at", "'", "result", ".", "bounds", ")", ")"]) ∧
+    some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "position", ":", "literal_position", ")", "return", "scalar_constraint_result", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "state", ")", "and", "then", "position", "<=", "text", "'", "last", "+", "1", ",", "post", "=>", "(", "runtime", "=>", "scalar_type_at", "'", "result", ".", "after", "=", "0", "or", "else", "(", "scalar_type_at", "'", "result", ".", "after", "in", "position", "+", "1", "..", "text", "'", "last", "+", "1", "and", "then", "not", "scalars", ".", "is_empty", "(", "scalar_type_at", "'", "result", ".", "bounds", ")", ")", ",", "static", "=>", "(", "if", "scalar_type_at", "'", "result", ".", "after", "/=", "0", "then", "position", ">", "0", "and", "then", "skip_at", "(", "text", ",", "position", ")", "<", "scalar_type_at", "'", "result", ".", "after", ")", ")"]) ∧
   functionHeader "scalar_type_at" "is" bodyTokens =
     some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "position", ":", "literal_position", ")", "return", "scalar_constraint_result"]) ∧
   functionHeader "subtype_declaration_at" ";" bodyTokens =
@@ -173,7 +174,7 @@ private theorem refinement_subtype_fact_04 :
 
 private theorem refinement_subtype_fact_05 :
   functionHeader "scalar_type_at" ";" Output.SourceShape.outputImplementation =
-    some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "position", ":", "literal_position", ")", "return", "scalar_constraint_result", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "state", ")", "and", "then", "position", "<=", "text", "'", "last", "+", "1", ",", "post", "=>", "scalar_type_at", "'", "result", ".", "after", "=", "0", "or", "else", "(", "scalar_type_at", "'", "result", ".", "after", "in", "position", "+", "1", "..", "text", "'", "last", "+", "1", "and", "then", "not", "scalars", ".", "is_empty", "(", "scalar_type_at", "'", "result", ".", "bounds", ")", ")"]) := by decide +kernel
+    some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "position", ":", "literal_position", ")", "return", "scalar_constraint_result", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "state", ")", "and", "then", "position", "<=", "text", "'", "last", "+", "1", ",", "post", "=>", "(", "runtime", "=>", "scalar_type_at", "'", "result", ".", "after", "=", "0", "or", "else", "(", "scalar_type_at", "'", "result", ".", "after", "in", "position", "+", "1", "..", "text", "'", "last", "+", "1", "and", "then", "not", "scalars", ".", "is_empty", "(", "scalar_type_at", "'", "result", ".", "bounds", ")", ")", ",", "static", "=>", "(", "if", "scalar_type_at", "'", "result", ".", "after", "/=", "0", "then", "position", ">", "0", "and", "then", "skip_at", "(", "text", ",", "position", ")", "<", "scalar_type_at", "'", "result", ".", "after", ")", ")"]) := NativeTypeSpanSourceParts.scalar_type_header
 
 private theorem refinement_subtype_fact_06 :
   functionHeader "scalar_type_at" "is" Output.SourceShape.outputImplementation =

@@ -1,0 +1,62 @@
+{
+  "rechecked_at": "2026-11-28T15:28:53.419734+00:00",
+  "run_id": "20261128T150734-3b3d12f03424",
+  "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416",
+  "outcome": "success",
+  "duration_seconds": 1259.004829062,
+  "started_at": "2026-11-28T15:07:37.488907+00:00",
+  "finished_at": "2026-11-28T15:28:36.493944+00:00",
+  "scope": [
+    "Silver.FunctionSourceParts.DeclarationHeaderFormalTypeAtSpec",
+    "Silver.FunctionSourceParts.DeclarationHeaderFunctionTypeAtSpec",
+    "Silver.NativeTypeSpanContracts",
+    "Silver.NativeTypeSpanSourceParts",
+    "Silver.OutputSourceBridge",
+    "Silver.ScalarExpressionSourceChecks"
+  ],
+  "allocation": {
+    "memory_mb": {
+      "actual": 16384,
+      "automatic": null,
+      "requested": 16384
+    },
+    "threads": {
+      "actual": 2,
+      "automatic": 2,
+      "requested": 2
+    },
+    "workers": {
+      "actual": 2,
+      "automatic": 2,
+      "requested": 2
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "captured_sources": 1773,
+  "captured_tools": 2,
+  "changed_before_next_run": {
+    "sources": [],
+    "tools": []
+  },
+  "retained": {
+    "events.jsonl": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T150734-3b3d12f03424/events.jsonl",
+      "sha256": "5d9b1afe33e7789fae7520e2cbd3951ad2bf956858597eb7e13d3b4fc7ffe69b"
+    },
+    "lean-focused.log": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T150734-3b3d12f03424/lean-focused.log",
+      "sha256": "5098bc7469c678ab9e4545c02ef369a63c22cfcf72891f4fd141ad2fe77f0064"
+    },
+    "lean-focused-evidence.json": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T150734-3b3d12f03424/lean-focused-evidence.json",
+      "sha256": "e4a63941e1ba3128fa31612b9cdc2d66a666ac7a08ff027ac549e80d76681f78"
+    }
+  },
+  "failure_keys": [],
+  "fresh_audit": [
+    "Silver axiom audit passed: 107900 declarations; foundations: [propext, Classical.choice, Quot.sound]"
+  ]
+}

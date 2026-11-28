@@ -1,0 +1,98 @@
+{
+  "rechecked_at": "2026-11-28T15:29:59.268594+00:00",
+  "run_id": "20261128T152911-fa1ec3ef935b",
+  "outcome": "success",
+  "started_at": "2026-11-28T15:29:14.180739+00:00",
+  "finished_at": "2026-11-28T15:29:23.356899+00:00",
+  "duration_seconds": 9.176172219,
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v",
+    "-p",
+    "test_lean_source.py",
+    "-k",
+    "test_checked_in_certificates_equal_regeneration"
+  ],
+  "scope": [
+    "-p",
+    "test_lean_source.py",
+    "-k",
+    "test_checked_in_certificates_equal_regeneration"
+  ],
+  "allocation": {
+    "workers": {
+      "actual": 2,
+      "automatic": 2,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "captured_inputs": 1989,
+  "changed_before_handoff": [],
+  "retained": {
+    "events.jsonl": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T152911-fa1ec3ef935b/events.jsonl",
+      "sha256": "1d29f0d129aeff3f3364ff2ec2755dc537666a8524a846ce83333d0a09d9a9fe"
+    },
+    "native.log": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T152911-fa1ec3ef935b/native.log",
+      "sha256": "4cfbbae3931e64483141e1979039856747c94964fff40e2c0ae7f344d43245c3"
+    }
+  },
+  "candidate_inventory_count": 44,
+  "candidates_sha256": {
+    "Silver/ApplicationUnitsBodyCertificate.lean": "c090052284a2f07882d94b103e414b125b383323cf4afcb4e0ca74378d1c9787",
+    "Silver/ApplicationUnitsSpecCertificate.lean": "181f17645d403908594cd9ce327c64845941432a82ae745e5ea7fd638240ad8b",
+    "Silver/ArgumentsBodyCertificate.lean": "b6944f7268d026d8967ea5c5935d6f42c4108b5d1da82c0ae92178a5568694f0",
+    "Silver/ArgumentsSpecCertificate.lean": "0c87cd652678b79c4901c0897c072da25104fba8d928e17691f16f512a359ee2",
+    "Silver/ArrayBindingsBodyCertificate.lean": "7c95e1e9f5968aee27451516cc34ae358b3fea048fb081fa294f057cf3c0d2ea",
+    "Silver/ArrayBindingsSpecCertificate.lean": "48c4f535abe90a173d178b68c8a0f3e31b6747752a791e4e181affaf09100d6b",
+    "Silver/FunctionBindingsBodyCertificate.lean": "aa09dbdf5e10be38d7dfb49dae57cdb7ff462f766a7f644ce164928bde1fceaf",
+    "Silver/FunctionBindingsSpecCertificate.lean": "7043f51f3ed0225be63389715e7fd842282decd914685e09e5d3df657d5e7ed6",
+    "Silver/IOBodyCertificate.lean": "c21f28aace3a9aa2321d2d46c25ca28230acf356e4ed4943816a520bbec7c38d",
+    "Silver/IOSpecCertificate.lean": "f38c3ded285be1beace588781df4617d1b26f8a1d47695f88e1d58aa7bc872d0",
+    "Silver/ImageModelBodyCertificate.lean": "4fef6b90059eef5aab3b64d43fb57286e7fe646bd1bd90c7eeb746a65eab3857",
+    "Silver/ImageModelSpecCertificate.lean": "75469e769eb6359c154acb1918774d90df03e7bda9382e0629a22ff483fac33c",
+    "Silver/ImageModelTemplatesBodyCertificate.lean": "de2957bcff485fe5af4644be1626afbffb4c7fdf53e5c1a2a53a54bccf062569",
+    "Silver/ImageModelTemplatesSpecCertificate.lean": "a609e4a62f61d73d168b413019c07740c3209e4cedc94c3c22a0462a2e6f76d2",
+    "Silver/IntegerLiteralBodyCertificate.lean": "69077af2f7ee0955e346d697ee0e746e2bce7f1a8a1b5e632c6b3348e455c670",
+    "Silver/IntegerLiteralSpecCertificate.lean": "c7dcc62e59a677a0916b8e7ed42cb02866ebc5255a1841a8309a9e9951f409ce",
+    "Silver/NamesBodyCertificate.lean": "771d08804e6e2ce8f559fdeafebd106d2699cfa2533003e00ccad81611e0038b",
+    "Silver/NamesSpecCertificate.lean": "ca14bd1435423678bdb4c6c72f4a001a49e73e065916c14004d76714deb23a4a",
+    "Silver/OutputBodyCertificate.lean": "2a1117bcb60e54b7efe0b42a5c4574ea0f3e5d5e11a76da0d31c939b7b0efc4d",
+    "Silver/OutputBodyLines0.lean": "66f4553d7c42f59bd493a7c28c38dd46b258c498ecd8478b9e5b55f6406c0d34",
+    "Silver/OutputBodyLines1.lean": "aebaa032128ae4719f2d923ab6f7c0c31683da357967c3f0dca806b82e51c79b",
+    "Silver/OutputBodyLines2.lean": "753a96b46fa54e5cd2dc00898df41bf1762cd8192eb123f87645fb20e2a09aae",
+    "Silver/OutputBodyLines3.lean": "14fdcb354206cb4bb25c1cd34b67ccc0238ba80e4d3d6293b2177fd3bfba5b9d",
+    "Silver/OutputBodyLines4.lean": "7de3f829f70b0d881a7910801102621d3b54c117fca30c06002fffdd0c9ec2af",
+    "Silver/OutputBodyLines5.lean": "542b24f0af921f1edd5501d0253e26f3adf23f4fe448a7512393c672d3500110",
+    "Silver/OutputBodyLines6.lean": "adceb1e801d36ce28aed0adeef29e7ea7c734c603a11efa57584a2257873843f",
+    "Silver/OutputBodyLines7.lean": "f05775c5f8fbb65ce73b3da64a26635e3f75f4453c335cb05be558102889259d",
+    "Silver/OutputLexicalBodyCertificate.lean": "bb14308c6d56884e6fce05faf9f0beed1bf4c51fbff55ad1996a1a25db01679e",
+    "Silver/OutputLexicalSpecCertificate.lean": "c3141c3e825592e0f55a6d03ce12fd4d5e170de8e96da31bf3930be3bcb9e176",
+    "Silver/OutputLibcCertificate.lean": "e320d25d3f2cf5e060343c8c5dc03412421448b5478a3d31e9ef7e70333a109d",
+    "Silver/OutputSpecCertificate.lean": "691e162b9430002731055355454aa74ed114e8c5f530ba85081611f477f5c1d2",
+    "Silver/PackageBindingsBodyCertificate.lean": "db169fc1dbf584a0364def4fc2c0ed2413bce65f10828faec552271a5785359d",
+    "Silver/PackageBindingsSpecCertificate.lean": "70c4b9c01c4a8849aa64e500e5b4a931588905d2bc99089e5ab2fbabf3e1187e",
+    "Silver/PathFactsSpecCertificate.lean": "5ff2ea8988ae143e62b00320e11079fa4d3bc0d464d375444d70b3e4d2554110",
+    "Silver/ProcedureBindingsBodyCertificate.lean": "b301b91b75d01d773e97b1e3fe324f9cbf49424a3896cf9267e3095f31d78be8",
+    "Silver/ProcedureBindingsSpecCertificate.lean": "3f46481745af7891f358b4e053d579522d8f90588210c8ee7b27dedf5ecc032c",
+    "Silver/ProfileBodyCertificate.lean": "8e4ae79554e8907c9c20daa5752eddd2502264e749581eb66f69080b3570d2d6",
+    "Silver/ProfileSpecCertificate.lean": "a988864b85ab38e60f1d3df4bd4f4fe237dc34a4f057accef1584d747800c539",
+    "Silver/RuntimeSpecCertificate.lean": "33295a16097e32282949b43126f1e2e5f70ea9bcc76d273de887d098b6d91a8a",
+    "Silver/ScalarExpressionBodyCertificate.lean": "1165717fd786ed0d0ba01ad28d33efe8480aff215decf408ca2540950be0dbb0",
+    "Silver/ScalarExpressionSpecCertificate.lean": "b0c8aece7a127349f72a1deb95031c35106383b8df5ace8d02e84c309c2e2de3",
+    "Silver/ScalarLiteralBodyCertificate.lean": "c632d80b88865e9fc3f51d4d1df9d3bdfce2d7f36b5dac6af920d5c2cf12d4ff",
+    "Silver/ScalarLiteralSpecCertificate.lean": "b6f704b98396870918c4dfb8453cbc9898cdb03ee455991246b8aa434939064f",
+    "Silver/ScalarsSpecCertificate.lean": "deb01c5ef8df11ea48b87b36b2bfc3502fd163d4c051c60a3f5ebae4d9d22085"
+  },
+  "generator_sha256": "7808394c0c09768b41ff050d76e4fb05b45c76dccc1a14cd535dfd0379dd176f"
+}

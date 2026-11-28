@@ -1,5 +1,6 @@
 module
 
+public import Silver.NativeTypeSpanContracts
 public import Silver.ScalarReferenceNative
 public import Silver.ScalarArrayAttributeNative
 public import Silver.SourceDeclarations
@@ -21,7 +22,7 @@ def header : List String := tokens
   "(Text : String; Position : Literal_Position) return Name_Reference"
 
 def contract : List String := header ++ tokens
-  "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Position <= Text'Last + 1, Post => Valid_Name_State (Text, Read_Reference'Result.First, Read_Reference'Result.After) and then Valid_Name_State (Text, Read_Reference'Result.Qualifier_First, Read_Reference'Result.Qualifier_After) and then (Read_Reference'Result.After = 0 or else (Read_Reference'Result.First > 0 and then Read_Reference'Result.First < Read_Reference'Result.After and then Read_Reference'Result.After in Position + 1 .. Text'Last + 1))"
+  "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Position <= Text'Last + 1, Post => (Runtime => Valid_Name_State (Text, Read_Reference'Result.First, Read_Reference'Result.After) and then Valid_Name_State (Text, Read_Reference'Result.Qualifier_First, Read_Reference'Result.Qualifier_After) and then (Read_Reference'Result.After = 0 or else (Read_Reference'Result.First > 0 and then Read_Reference'Result.First < Read_Reference'Result.After and then Read_Reference'Result.After in Position + 1 .. Text'Last + 1)), Static => (if Read_Reference'Result.After /= 0 then Position > 0 and then Trivia_End (Text, Position) < Read_Reference'Result.After))"
 
 structure Checked (spec body : List String) : Prop where
   recordShape : recordDeclaration "name_reference" spec = some (tokens
