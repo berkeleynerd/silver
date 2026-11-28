@@ -80,14 +80,10 @@ procedure Silver with SPARK_Mode => On is
            Lower_Name'Result (I) = Silver_Profile.Lowercase
              (Name (Name'First + (I - 1))))
    is
-      Result : String (1 .. Name'Length);
+      Result : constant String (1 .. Name'Length) :=
+        (for I in 1 .. Name'Length =>
+           Silver_Profile.Lowercase (Name (Name'First + (I - 1))));
    begin
-      for I in Result'Range loop
-         Result (I) := Silver_Profile.Lowercase (Name (Name'First + (I - 1)));
-         pragma Loop_Invariant
-           (for all J in 1 .. I => Result (J) = Silver_Profile.Lowercase
-             (Name (Name'First + (J - 1))));
-      end loop;
       return Result;
    end Lower_Name;
 
@@ -273,20 +269,24 @@ procedure Silver with SPARK_Mode => On is
              and then Valid_Path (Specification_Snapshot) and then Valid_Path (Body_Snapshot),
              Post => (Static => Package_Sources_Matched = Success)
          is
+            Package_Observed : Units.Source_Buffer;
+            Package_Last : Natural;
             Spec_Matched : Boolean with Ghost => Static;
          begin
             Package_Sources_Matched := False;
             Same_Source (Specification_Snapshot,
               Units.Unit_Source (Sources, Units.Package_Specification),
-              Observed, Observed_Last, Success);
+              Package_Observed, Package_Last, Success);
             Spec_Matched := Success and then Read_Ended and then Read_Closed
+              and then Package_Observed (1 .. Package_Last) = Read_Bytes (1 .. Read_Count)
               and then Read_Bytes (1 .. Read_Count) =
                 Units.Unit_Source (Sources, Units.Package_Specification);
             if not Success then return; end if;
             Same_Source (Body_Snapshot, Units.Unit_Source (Sources, Units.Package_Body),
-              Observed, Observed_Last, Success);
+              Package_Observed, Package_Last, Success);
             Package_Sources_Matched := Spec_Matched and then Success
               and then Read_Ended and then Read_Closed
+              and then Package_Observed (1 .. Package_Last) = Read_Bytes (1 .. Read_Count)
               and then Read_Bytes (1 .. Read_Count) = Units.Unit_Source (Sources, Units.Package_Body);
          end Same_Package_Sources;
 
@@ -319,25 +319,27 @@ procedure Silver with SPARK_Mode => On is
                  (Raw_Package_Report, Package_Kind, Source, Package_Functions,
                   Package_Procedures, Package_Context)))
          is
+            Package_Last : Natural;
+            Package_Too_Long, Package_Read : Boolean;
          begin
             Package_Evidence_Complete := False;
             Package_Report_Read_Complete := False;
             Package_Projected_Accepted := False;
             Silver_Report_Reader.Read_Report
-              (Package_Report_Name, Report, Report_Last, Report_Too_Long, Report_Read);
-            if Report_Read and then not Report_Too_Long then
+              (Package_Report_Name, Report, Package_Last, Package_Too_Long, Package_Read);
+            if Package_Read and then not Package_Too_Long then
                Silver_Report_Projection_Audit.Application
                  (Silver_Report_Reader.Raw_Bytes, Silver_Report_Reader.Projected_Bytes,
-                  Silver_Report_Reader.Report_State, Report, Report_Last, Package_Kind,
+                  Silver_Report_Reader.Report_State, Report, Package_Last, Package_Kind,
                   Source, Package_Functions, Package_Procedures, Package_Context);
                Raw_Package_Report := Silver_Report_Reader.Raw_Bytes;
                Package_Report_Read_Complete :=
                  Silver_Report_Reader.Report_Ended and then Silver_Report_Reader.Report_Closed;
                Package_Evidence_Complete := Silver_Library_Reports.Complete_Application_Proof
-                 (Report (1 .. Report_Last), Package_Kind, Source,
+                 (Report (1 .. Package_Last), Package_Kind, Source,
                   Package_Functions, Package_Procedures, Package_Context);
                Package_Projected_Accepted := Silver_Library_Reports.Application_Report_Policy
-                 (Report (1 .. Report_Last), Package_Kind, Source,
+                 (Report (1 .. Package_Last), Package_Kind, Source,
                   Package_Functions, Package_Procedures, Package_Context);
             end if;
          end Read_Package_Proof;
@@ -454,7 +456,9 @@ procedure Silver with SPARK_Mode => On is
                and then Proof_Returned_Success and then Proof_Command_Matched
                and then Proof_Source_Matched and then Proof_Package_Matched
                and then (if Package_Mode then
-                 Package_Report_Read_Complete and then Package_Projected_Accepted
+                 Valid_Path (Specification_Snapshot) and then Valid_Path (Body_Snapshot)
+                 and then Valid_Path (Package_Report_Name)
+                 and then Package_Report_Read_Complete and then Package_Projected_Accepted
                  and then Silver_Library_Reports.Unbounded_Application_Report_Policy
                    (Raw_Package_Report, Package_Kind, Source, Package_Functions,
                     Package_Procedures, Package_Context))
@@ -702,7 +706,8 @@ begin
       begin
          if Imported'Length > 0 then
             declare
-               Prefix : constant String := Sibling_Prefix (Name);
+               Path : constant String (1 .. Name'Length) := Name;
+               Prefix : constant String := Sibling_Prefix (Path);
                Stem : constant String := Lower_Name (Imported);
                Spec_Name : constant String := Prefix & Stem & ".ads";
                Body_Name : constant String := Prefix & Stem & ".adb";
