@@ -1,0 +1,20 @@
+[
+  {
+    "source": "proof/Silver/FunctionDeclarationAdmission.lean",
+    "base_sha256": "0e24b4c8619536ad9688ed46a4f2510e279b1db97fa1303c013624929260e8d2",
+    "candidate": "tmp/hidden-word-candidate/FunctionDeclarationAdmission.lean",
+    "candidate_sha256": "41e86246192542beec0039e237b7d3265dd4158c08663823ab055a05c45dee32"
+  },
+  {
+    "source": "proof/Silver/FunctionVisibilityNative.lean",
+    "base_sha256": "5fad325790ca5f34e7bb277323abebc3a7bc4717767a03a76a89f980f6297665",
+    "candidate": "tmp/hidden-word-candidate/FunctionVisibilityNative.lean",
+    "candidate_sha256": "d09e21f30ce68e0b9bcfff8125b9c3791f4ad5c62c47776d20a419235c990093"
+  },
+  {
+    "source": "proof/Silver/FunctionVisibilityEquations.lean",
+    "base_sha256": "730402052cd734e8ba18fb2699aea3b045daf84d88e3ebf7141584be7e951f38",
+    "candidate": "tmp/hidden-word-candidate/FunctionVisibilityEquations.lean",
+    "candidate_sha256": "6a0fd08e05a330c9e7bd25bf1cf4a85b7fd13726dd36f440628026511e2f7118"
+  }
+]

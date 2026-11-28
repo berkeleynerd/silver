@@ -1,0 +1,85 @@
+--- a/proof/Silver/FunctionDeclarationAdmission.lean
++++ b/proof/Silver/FunctionDeclarationAdmission.lean
+@@ -17,11 +17,14 @@
+   functionHides text state.functions word ||
+     state.procedures.items.any (fun item => nameIs text item.first item.after bytes) ||
+     state.names.any (fun item => nameIs text item.first item.after bytes) ||
+-    state.scalarNames.any (fun item => nameIs text item.first item.after bytes) ||
+-    state.booleanNames.any (fun item => nameIs text item.first item.after bytes) ||
++    state.scalarNames.any (fun item => decide (item.qualifierFirst = 0) &&
++      nameIs text item.first item.after bytes) ||
++    state.booleanNames.any (fun item => decide (item.qualifierFirst = 0) &&
++      nameIs text item.first item.after bytes) ||
+     state.arrayNames.names.any (fun item => nameIs text item.first item.after bytes) ||
+     state.arrayNames.types.any (fun item => nameIs text item.first item.after bytes) ||
+-    state.subtypeNames.items.any (fun item => nameIs text item.first item.after bytes)
++    state.subtypeNames.items.any (fun item => decide (item.qualifierFirst = 0) &&
++      nameIs text item.first item.after bytes)
+ 
+ def hiddenOuter (text : Source) (state : ParserState) : HiddenMarks :=
+   ⟨state.hiding.integerHidden || hiddenWord text state "integer",
+--- a/proof/Silver/FunctionVisibilityNative.lean
++++ b/proof/Silver/FunctionVisibilityNative.lean
+@@ -33,11 +33,14 @@
+ def Table.spans (table : Table) (state : ParserState) : List (Nat × Nat) :=
+   match table with
+   | .strings => state.names.map fun item => (item.first, item.after)
+-  | .scalars => state.scalarNames.map fun item => (item.first, item.after)
+-  | .booleans => state.booleanNames.map fun item => (item.first, item.after)
++  | .scalars => (state.scalarNames.filter fun item => decide (item.qualifierFirst = 0)).map
++      fun item => (item.first, item.after)
++  | .booleans => (state.booleanNames.filter fun item => decide (item.qualifierFirst = 0)).map
++      fun item => (item.first, item.after)
+   | .arrays => state.arrayNames.names.map fun item => (item.first, item.after)
+   | .arrayTypes => state.arrayNames.types.map fun item => (item.first, item.after)
+-  | .subtypes => state.subtypeNames.items.map fun item => (item.first, item.after)
++  | .subtypes => (state.subtypeNames.items.filter fun item => decide (item.qualifierFirst = 0)).map
++      fun item => (item.first, item.after)
+ 
+ structure Calls where
+   nameIs : Source → Nat → Nat → Source → Bool
+@@ -115,7 +118,11 @@
+         ["state", ".", "procedures", ".", "parameters", "(", "index", ")", ".", "after"], ["first"], ["after"]]
+   | .tableNames table =>
+       let base := ["state", "."] ++ table.path
+-      ["for", "some", "i", "in", "1", ".."] ++ base ++ [".", "count", "=>"] ++
++      let guard := match table with
++        | .scalars | .booleans | .subtypes =>
++            base ++ [".", "items", "(", "i", ")", ".", "qualifier_first", "=", "0", "and", "then"]
++        | _ => []
++      ["for", "some", "i", "in", "1", ".."] ++ base ++ [".", "count", "=>"] ++ guard ++
+         call "name_is" [["text"], base ++ [".", "items", "(", "i", ")", ".", "first"],
+           base ++ [".", "items", "(", "i", ")", ".", "after"], ["word"]]
+   | .functionHides => call "function_hides" [["text"], ["state", ".", "functions"], ["word"]]
+@@ -196,7 +203,7 @@
+ 
+ theorem hiddenWord_model (text : Source) (state : ParserState) (word : String) :
+     hiddenWordBody.eval modelCalls {text, state, word} = hiddenWord text state word := by
+-  simp only [hiddenWordBody, Expr.eval, Table.spans, List.any_map, Function.comp_def, modelCalls, hiddenWord]
++  simp only [hiddenWordBody, Expr.eval, Table.spans, List.any_map, List.any_filter, Function.comp_def, modelCalls, hiddenWord]
+ 
+ theorem hiddenOuter_model (text : Source) (state : ParserState) :
+     evalMarks modelCalls {text, state} hiddenOuterField = hiddenOuter text state := rfl
+--- a/proof/Silver/FunctionVisibilityEquations.lean
++++ b/proof/Silver/FunctionVisibilityEquations.lean
+@@ -110,10 +110,12 @@
+   | scalars =>
+       dsimp only [Table.spans] at member
+       obtain ⟨item, itemMember, rfl⟩ := List.mem_map.mp member
++      have itemMember := (List.mem_filter.mp itemMember).1
+       exact ⟨(scalars.2 item itemMember).1, (scalars.2 item itemMember).2.1, (scalars.2 item itemMember).2.2.1⟩
+   | booleans =>
+       dsimp only [Table.spans] at member
+       obtain ⟨item, itemMember, rfl⟩ := List.mem_map.mp member
++      have itemMember := (List.mem_filter.mp itemMember).1
+       have name := booleans.2 item itemMember
+       exact ⟨name.1, name.2.1, name.2.2.1⟩
+   | arrays =>
+@@ -127,6 +129,7 @@
+   | subtypes =>
+       dsimp only [Table.spans] at member
+       obtain ⟨item, itemMember, rfl⟩ := List.mem_map.mp member
++      have itemMember := (List.mem_filter.mp itemMember).1
+       exact ⟨(subtypes.2 item itemMember).1, (subtypes.2 item itemMember).2.1, (subtypes.2 item itemMember).2.2.1⟩
+ 
+ theorem hiddenWord_meaning (implementation : Implementation) (primitives : Primitives implementation.calls)

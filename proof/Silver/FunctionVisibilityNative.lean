@@ -33,11 +33,14 @@ def Table.path : Table → List String
 def Table.spans (table : Table) (state : ParserState) : List (Nat × Nat) :=
   match table with
   | .strings => state.names.map fun item => (item.first, item.after)
-  | .scalars => state.scalarNames.map fun item => (item.first, item.after)
-  | .booleans => state.booleanNames.map fun item => (item.first, item.after)
+  | .scalars => (state.scalarNames.filter fun item => decide (item.qualifierFirst = 0)).map
+      fun item => (item.first, item.after)
+  | .booleans => (state.booleanNames.filter fun item => decide (item.qualifierFirst = 0)).map
+      fun item => (item.first, item.after)
   | .arrays => state.arrayNames.names.map fun item => (item.first, item.after)
   | .arrayTypes => state.arrayNames.types.map fun item => (item.first, item.after)
-  | .subtypes => state.subtypeNames.items.map fun item => (item.first, item.after)
+  | .subtypes => (state.subtypeNames.items.filter fun item => decide (item.qualifierFirst = 0)).map
+      fun item => (item.first, item.after)
 
 structure Calls where
   nameIs : Source → Nat → Nat → Source → Bool
@@ -115,7 +118,11 @@ def Expr.render : Expr → List String
         ["state", ".", "procedures", ".", "parameters", "(", "index", ")", ".", "after"], ["first"], ["after"]]
   | .tableNames table =>
       let base := ["state", "."] ++ table.path
-      ["for", "some", "i", "in", "1", ".."] ++ base ++ [".", "count", "=>"] ++
+      let guard := match table with
+        | .scalars | .booleans | .subtypes =>
+            base ++ [".", "items", "(", "i", ")", ".", "qualifier_first", "=", "0", "and", "then"]
+        | _ => []
+      ["for", "some", "i", "in", "1", ".."] ++ base ++ [".", "count", "=>"] ++ guard ++
         call "name_is" [["text"], base ++ [".", "items", "(", "i", ")", ".", "first"],
           base ++ [".", "items", "(", "i", ")", ".", "after"], ["word"]]
   | .functionHides => call "function_hides" [["text"], ["state", ".", "functions"], ["word"]]
@@ -196,7 +203,7 @@ theorem formalHides_model (text : Source) (state : ParserState) (first after : N
 
 theorem hiddenWord_model (text : Source) (state : ParserState) (word : String) :
     hiddenWordBody.eval modelCalls {text, state, word} = hiddenWord text state word := by
-  simp only [hiddenWordBody, Expr.eval, Table.spans, List.any_map, Function.comp_def, modelCalls, hiddenWord]
+  simp only [hiddenWordBody, Expr.eval, Table.spans, List.any_map, List.any_filter, Function.comp_def, modelCalls, hiddenWord]
 
 theorem hiddenOuter_model (text : Source) (state : ParserState) :
     evalMarks modelCalls {text, state} hiddenOuterField = hiddenOuter text state := rfl

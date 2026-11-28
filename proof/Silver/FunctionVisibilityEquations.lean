@@ -110,10 +110,12 @@ private theorem table_spans (text : Source) (state : ParserState) (valid : Valid
   | scalars =>
       dsimp only [Table.spans] at member
       obtain ⟨item, itemMember, rfl⟩ := List.mem_map.mp member
+      have itemMember := (List.mem_filter.mp itemMember).1
       exact ⟨(scalars.2 item itemMember).1, (scalars.2 item itemMember).2.1, (scalars.2 item itemMember).2.2.1⟩
   | booleans =>
       dsimp only [Table.spans] at member
       obtain ⟨item, itemMember, rfl⟩ := List.mem_map.mp member
+      have itemMember := (List.mem_filter.mp itemMember).1
       have name := booleans.2 item itemMember
       exact ⟨name.1, name.2.1, name.2.2.1⟩
   | arrays =>
@@ -127,6 +129,7 @@ private theorem table_spans (text : Source) (state : ParserState) (valid : Valid
   | subtypes =>
       dsimp only [Table.spans] at member
       obtain ⟨item, itemMember, rfl⟩ := List.mem_map.mp member
+      have itemMember := (List.mem_filter.mp itemMember).1
       exact ⟨(subtypes.2 item itemMember).1, (subtypes.2 item itemMember).2.1, (subtypes.2 item itemMember).2.2.1⟩
 
 theorem hiddenWord_meaning (implementation : Implementation) (primitives : Primitives implementation.calls)

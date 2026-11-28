@@ -1,0 +1,41 @@
+{
+  "utc": "2026-11-28T07:37:51.794141+00:00",
+  "selected_sources": [
+    {
+      "path": "proof/Silver/FunctionDeclarationAdmission.lean",
+      "sha256": "41e86246192542beec0039e237b7d3265dd4158c08663823ab055a05c45dee32",
+      "workspace_sha256": "41e86246192542beec0039e237b7d3265dd4158c08663823ab055a05c45dee32",
+      "olean_sha256": "820882743cf4bcca14ad51c249ce594e63faa213a0a0c2d36995534a5c57af78"
+    },
+    {
+      "path": "proof/Silver/FunctionVisibilityNative.lean",
+      "sha256": "d09e21f30ce68e0b9bcfff8125b9c3791f4ad5c62c47776d20a419235c990093",
+      "workspace_sha256": "d09e21f30ce68e0b9bcfff8125b9c3791f4ad5c62c47776d20a419235c990093",
+      "olean_sha256": "f4f985091a763af09521ed06f9015e47c40b5f68453161c9ae60b43d536795cd"
+    },
+    {
+      "path": "proof/Silver/FunctionVisibilityEquations.lean",
+      "sha256": "6a0fd08e05a330c9e7bd25bf1cf4a85b7fd13726dd36f440628026511e2f7118",
+      "workspace_sha256": "6a0fd08e05a330c9e7bd25bf1cf4a85b7fd13726dd36f440628026511e2f7118",
+      "olean_sha256": "d888c39abbd78b9fe2c770ea8b35184e2bc7c0584cceb75ca2976b6faa0dbaf7"
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "20261128T072126-dff59669ac02",
+      "captured_inputs": 1767,
+      "changed_after_capture": {
+        "sources": [],
+        "tools": []
+      }
+    },
+    {
+      "run_id": "20261128T073439-ba3e0612dafa",
+      "captured_inputs": 1767,
+      "changed_after_capture": {
+        "sources": [],
+        "tools": []
+      }
+    }
+  ]
+}

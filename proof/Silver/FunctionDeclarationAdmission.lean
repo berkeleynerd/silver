@@ -17,11 +17,14 @@ def hiddenWord (text : Source) (state : ParserState) (word : String) : Bool :=
   functionHides text state.functions word ||
     state.procedures.items.any (fun item => nameIs text item.first item.after bytes) ||
     state.names.any (fun item => nameIs text item.first item.after bytes) ||
-    state.scalarNames.any (fun item => nameIs text item.first item.after bytes) ||
-    state.booleanNames.any (fun item => nameIs text item.first item.after bytes) ||
+    state.scalarNames.any (fun item => decide (item.qualifierFirst = 0) &&
+      nameIs text item.first item.after bytes) ||
+    state.booleanNames.any (fun item => decide (item.qualifierFirst = 0) &&
+      nameIs text item.first item.after bytes) ||
     state.arrayNames.names.any (fun item => nameIs text item.first item.after bytes) ||
     state.arrayNames.types.any (fun item => nameIs text item.first item.after bytes) ||
-    state.subtypeNames.items.any (fun item => nameIs text item.first item.after bytes)
+    state.subtypeNames.items.any (fun item => decide (item.qualifierFirst = 0) &&
+      nameIs text item.first item.after bytes)
 
 def hiddenOuter (text : Source) (state : ParserState) : HiddenMarks :=
   ⟨state.hiding.integerHidden || hiddenWord text state "integer",
