@@ -1,0 +1,1011 @@
+{
+  "run": "20261127T195636-5b2a2f886237",
+  "outcome": "failure",
+  "started_utc": "2026-11-27T19:56:38.760620+00:00",
+  "finished_utc": "2026-11-28T06:06:41.769293+00:00",
+  "duration_seconds": 36602.363576609,
+  "post_terminal_rechecked_utc": "2026-11-28T06:09:38.158619+00:00",
+  "captured_input_count": 2641,
+  "input_recheck_mismatches": [],
+  "tool_checks": {
+    "alr": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alr/bin/alr",
+      "sha256": "2e2b8de009b793ad2aed10096e162649bbcc5b0711e3c21785ebe8a1261c5d64",
+      "matches": true
+    },
+    "alt-ergo": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/alt-ergo",
+      "sha256": "b21825912f28802662caee0005e4ea761a5087ce8c21f4dae510ae21bcc34189",
+      "matches": true
+    },
+    "cvc5": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/cvc5",
+      "sha256": "eb2f46a6bc5fb8a3c81b3387fecb0e68ef5ed1a0c0c5908557254ceb8091b232",
+      "matches": true
+    },
+    "gcc": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/toolchains/gnat_native_16.1.0_9f74f58a/bin/gcc",
+      "sha256": "238f4adafcb1425c84da6519068fdfcf33e57e406fc793e2958a9238789900de",
+      "matches": true
+    },
+    "gnat2why": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/gnat2why",
+      "sha256": "343682de485bb151e1817615acebab5b185504efdf2b082f1647cd41a14241f1",
+      "matches": true
+    },
+    "gnatls": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/toolchains/gnat_native_16.1.0_9f74f58a/bin/gnatls",
+      "sha256": "cdd3e2c74ca7d1f1e395d25523c3e233b206a880e4064e822f8015044d1715e2",
+      "matches": true
+    },
+    "gnatprove": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/bin/gnatprove",
+      "sha256": "544e6da2eedc24ce87d9200d44f61e8e789726466e81e68bf8935489d7f5323e",
+      "matches": true
+    },
+    "gnatwhy3": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/gnatwhy3",
+      "sha256": "7c8c302f65a98e66159f6514045f4c2634aab5c556eea0a7d6fd1f39dc35a368",
+      "matches": true
+    },
+    "gprbuild": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/toolchains/gprbuild_26.0.1_e3f27f25/bin/gprbuild",
+      "sha256": "aff9fde5ca766d5497da9dec185cb8b96878206a0d02512aa5685e1e56d0a4d3",
+      "matches": true
+    },
+    "python": {
+      "path": "/usr/bin/python3.14",
+      "sha256": "81d98c05d0d5ac32bc02a56e9354e7826556f94fbb2df9d399083ef38dbd1068",
+      "matches": true
+    },
+    "why3server": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/why3server",
+      "sha256": "143e182d167d3e290c974770d0b84b5f59cf70bf331de5208a36bd650b386a80",
+      "matches": true
+    },
+    "z3": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/z3",
+      "sha256": "44c00197fc576e02775a493dad255a20bb41fa5b4c47378a5f9d090cbc1a25c5",
+      "matches": true
+    }
+  },
+  "progress": "PROGRESS_PROOF",
+  "stop_reason": "STOP_REASON_NONE",
+  "skip_flow_proof": [],
+  "skip_proof": [],
+  "pragma_assume": [],
+  "assumption_dependency_records": 510,
+  "selected_coverage": {
+    "all": 298
+  },
+  "checks": {
+    "flow": {
+      "info": 697
+    },
+    "proof": {
+      "info": 5186,
+      "medium": 8
+    }
+  },
+  "diagnostic_classification": [
+    {
+      "severity": "info",
+      "rule": "error",
+      "count": 12
+    },
+    {
+      "severity": "warning",
+      "rule": "array-initialization",
+      "count": 7
+    },
+    {
+      "severity": "warning",
+      "rule": "contracts-recursive",
+      "count": 54
+    },
+    {
+      "severity": "warning",
+      "rule": "numeric-variant",
+      "count": 37
+    },
+    {
+      "severity": "warning",
+      "rule": "operator-reassociation",
+      "count": 29
+    }
+  ],
+  "unresolved": [
+    {
+      "category": "proof",
+      "entity_name": "Silver_Output_Profile.Array_Declaration_Model",
+      "check_col": 73,
+      "check_file": "silver_output_profile.adb",
+      "check_line": 2262,
+      "check_tree": [
+        {
+          "proof_attempts": {},
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "Z3": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "altergo": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            }
+          },
+          "transformations": {
+            "introduce_premises": [
+              {
+                "proof_attempts": {
+                  "CVC5_CE": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 10
+                  }
+                },
+                "transformations": {}
+              }
+            ]
+          }
+        }
+      ],
+      "col": 73,
+      "entity": 39,
+      "file": "silver_output_profile.adb",
+      "how_proved": "prover",
+      "line": 2262,
+      "message": {
+        "text": "range check might fail, cannot prove lower bound for Type_First"
+      },
+      "msg_id": 2001,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "medium",
+      "unproved_status": {
+        "memory": false,
+        "status": "limit",
+        "steps": false,
+        "time": true
+      }
+    },
+    {
+      "category": "proof",
+      "entity_name": "Silver_Output_Profile.Array_Declaration_Model",
+      "check_col": 73,
+      "check_file": "silver_output_profile.adb",
+      "check_line": 2263,
+      "check_tree": [
+        {
+          "proof_attempts": {},
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "Z3": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "altergo": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            }
+          },
+          "transformations": {
+            "introduce_premises": [
+              {
+                "proof_attempts": {
+                  "CVC5_CE": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 10
+                  }
+                },
+                "transformations": {}
+              }
+            ]
+          }
+        }
+      ],
+      "col": 73,
+      "entity": 39,
+      "file": "silver_output_profile.adb",
+      "how_proved": "prover",
+      "line": 2263,
+      "message": {
+        "text": "range check might fail, cannot prove lower bound for Type_First"
+      },
+      "msg_id": 2004,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "medium",
+      "unproved_status": {
+        "memory": false,
+        "status": "limit",
+        "steps": false,
+        "time": true
+      }
+    },
+    {
+      "category": "proof",
+      "entity_name": "Silver_Output_Profile.Array_Declaration_Model",
+      "check_col": 75,
+      "check_file": "silver_output_profile.adb",
+      "check_line": 2264,
+      "check_tree": [
+        {
+          "proof_attempts": {},
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "Z3": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "altergo": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            }
+          },
+          "transformations": {
+            "introduce_premises": [
+              {
+                "proof_attempts": {
+                  "CVC5_CE": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 10
+                  }
+                },
+                "transformations": {}
+              }
+            ]
+          }
+        }
+      ],
+      "col": 75,
+      "entity": 39,
+      "file": "silver_output_profile.adb",
+      "how_proved": "prover",
+      "line": 2264,
+      "message": {
+        "text": "range check might fail, cannot prove lower bound for Type_First"
+      },
+      "msg_id": 2007,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "medium",
+      "unproved_status": {
+        "memory": false,
+        "status": "limit",
+        "steps": false,
+        "time": true
+      }
+    },
+    {
+      "category": "proof",
+      "entity_name": "Silver_Output_Profile.Array_Declaration_At",
+      "check_col": 73,
+      "check_file": "silver_output_profile.adb",
+      "check_line": 2606,
+      "check_tree": [
+        {
+          "proof_attempts": {},
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "Z3": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "altergo": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            }
+          },
+          "transformations": {
+            "introduce_premises": [
+              {
+                "proof_attempts": {
+                  "CVC5_CE": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 10
+                  }
+                },
+                "transformations": {}
+              }
+            ]
+          }
+        }
+      ],
+      "col": 73,
+      "entity": 112,
+      "file": "silver_output_profile.adb",
+      "how_proved": "prover",
+      "line": 2606,
+      "message": {
+        "text": "range check might fail, cannot prove lower bound for Type_First"
+      },
+      "msg_id": 2061,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "medium",
+      "unproved_status": {
+        "memory": false,
+        "status": "limit",
+        "steps": false,
+        "time": true
+      }
+    },
+    {
+      "category": "proof",
+      "entity_name": "Silver_Output_Profile.Array_Declaration_At",
+      "check_col": 73,
+      "check_file": "silver_output_profile.adb",
+      "check_line": 2607,
+      "check_tree": [
+        {
+          "proof_attempts": {},
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "Z3": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "altergo": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            }
+          },
+          "transformations": {
+            "introduce_premises": [
+              {
+                "proof_attempts": {
+                  "CVC5_CE": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 10
+                  }
+                },
+                "transformations": {}
+              }
+            ]
+          }
+        }
+      ],
+      "col": 73,
+      "entity": 112,
+      "file": "silver_output_profile.adb",
+      "how_proved": "prover",
+      "line": 2607,
+      "message": {
+        "text": "range check might fail, cannot prove lower bound for Type_First"
+      },
+      "msg_id": 2064,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "medium",
+      "unproved_status": {
+        "memory": false,
+        "status": "limit",
+        "steps": false,
+        "time": true
+      }
+    },
+    {
+      "category": "proof",
+      "entity_name": "Silver_Output_Profile.Array_Declaration_At",
+      "check_col": 75,
+      "check_file": "silver_output_profile.adb",
+      "check_line": 2608,
+      "check_tree": [
+        {
+          "proof_attempts": {},
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "Z3": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "altergo": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            }
+          },
+          "transformations": {
+            "introduce_premises": [
+              {
+                "proof_attempts": {
+                  "CVC5_CE": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 10
+                  }
+                },
+                "transformations": {}
+              }
+            ]
+          }
+        }
+      ],
+      "col": 75,
+      "entity": 112,
+      "file": "silver_output_profile.adb",
+      "how_proved": "prover",
+      "line": 2608,
+      "message": {
+        "text": "range check might fail, cannot prove lower bound for Type_First"
+      },
+      "msg_id": 2067,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "medium",
+      "unproved_status": {
+        "memory": false,
+        "status": "limit",
+        "steps": false,
+        "time": true
+      }
+    },
+    {
+      "category": "proof",
+      "entity_name": "Silver_Output_Profile.Parameter_Step",
+      "check_col": 17,
+      "check_file": "silver_output_profile.adb",
+      "check_line": 6895,
+      "check_tree": [
+        {
+          "proof_attempts": {},
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "Z3": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "altergo": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            }
+          },
+          "transformations": {
+            "introduce_premises": [
+              {
+                "proof_attempts": {
+                  "CVC5_CE": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 10
+                  }
+                },
+                "transformations": {}
+              }
+            ]
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 634,
+              "time": 0.063927
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0.011638
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 333,
+              "time": 0.07265
+            }
+          },
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 586,
+              "time": 0.049846
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0.024758
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 219,
+              "time": 0.067639
+            }
+          },
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 586,
+              "time": 0.052523
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0.00744
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 219,
+              "time": 0.067295
+            }
+          },
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 586,
+              "time": 0.053032
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0.016848
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 219,
+              "time": 0.063991
+            }
+          },
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 586,
+              "time": 0.043568
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0.007411
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 219,
+              "time": 0.072193
+            }
+          },
+          "transformations": {}
+        }
+      ],
+      "col": 17,
+      "entity": 131,
+      "file": "silver_output_profile.adb",
+      "how_proved": "prover",
+      "line": 6895,
+      "message": {
+        "text": "precondition might fail, cannot prove Right_First < Right_After"
+      },
+      "msg_id": 4651,
+      "rule": "VC_PRECONDITION",
+      "severity": "medium",
+      "unproved_status": {
+        "memory": false,
+        "status": "limit",
+        "steps": false,
+        "time": true
+      }
+    },
+    {
+      "category": "proof",
+      "entity_name": "Silver_Output_Profile.Procedure_Parameter_Step",
+      "check_col": 17,
+      "check_file": "silver_output_profile.adb",
+      "check_line": 7182,
+      "check_tree": [
+        {
+          "proof_attempts": {},
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "Z3": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            },
+            "altergo": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 30
+            }
+          },
+          "transformations": {
+            "introduce_premises": [
+              {
+                "proof_attempts": {
+                  "CVC5_CE": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 10
+                  }
+                },
+                "transformations": {}
+              }
+            ]
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 646,
+              "time": 0.054086
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0.027149
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 367,
+              "time": 0.072595
+            }
+          },
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 602,
+              "time": 0.057586
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0.012934
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 285,
+              "time": 0.059411
+            }
+          },
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 602,
+              "time": 0.054731
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0.012526
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 285,
+              "time": 0.080707
+            }
+          },
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 602,
+              "time": 0.064943
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0.017686
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 285,
+              "time": 0.082579
+            }
+          },
+          "transformations": {}
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 602,
+              "time": 0.04816
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0.011216
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 285,
+              "time": 0.067482
+            }
+          },
+          "transformations": {}
+        }
+      ],
+      "col": 17,
+      "entity": 196,
+      "file": "silver_output_profile.adb",
+      "how_proved": "prover",
+      "line": 7182,
+      "message": {
+        "text": "precondition might fail, cannot prove Right_First < Right_After"
+      },
+      "msg_id": 4791,
+      "rule": "VC_PRECONDITION",
+      "severity": "medium",
+      "unproved_status": {
+        "memory": false,
+        "status": "limit",
+        "steps": false,
+        "time": true
+      }
+    }
+  ],
+  "inventory_required_helpers": 58,
+  "inventory_independent_all_helpers": 58,
+  "inventory_all_reported_checks_proved_helpers": 56,
+  "additional_unresolved_helpers": [
+    {
+      "name": "Silver_Output_Profile.Parameter_Step",
+      "entity": "131",
+      "coverage": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_output_profile.adb",
+          "line": 6874
+        }
+      ],
+      "checks": {
+        "flow": {
+          "info": 2
+        },
+        "proof": {
+          "info": 18,
+          "medium": 1
+        }
+      }
+    },
+    {
+      "name": "Silver_Output_Profile.Procedure_Parameter_Step",
+      "entity": "196",
+      "coverage": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_output_profile.adb",
+          "line": 7152
+        }
+      ],
+      "checks": {
+        "flow": {
+          "info": 2
+        },
+        "proof": {
+          "info": 19,
+          "medium": 1
+        }
+      }
+    }
+  ],
+  "retained_artifacts": [
+    {
+      "file": "events.jsonl.gz",
+      "compressed_sha256": "cd0e9ed78187ad7c8a1d80ba20668a441e8121eab1c9fb6bc53442a5cb4f4b08",
+      "uncompressed_sha256": "0f0ea6b5bd4a2a35cc51b345909a55c04e6359c99b69d9fd5d757556da6138c6",
+      "uncompressed_bytes": 459361
+    },
+    {
+      "file": "gnatprove.out.gz",
+      "compressed_sha256": "8f1e1a45dfb8fd837d3b81a87b1768e41e3b61e6a151bbb3f4c5e20364ec5d24",
+      "uncompressed_sha256": "58cae287f021fe33d72885b76f55c02f99c626d8ad3367310d9c45d74bd8864f",
+      "uncompressed_bytes": 55439
+    },
+    {
+      "file": "gnatprove.sarif.gz",
+      "compressed_sha256": "164637d3d0990f4f96e793a921773df2cdab2916f43cd881fafc932a1bf5b68e",
+      "uncompressed_sha256": "3ea7ada2dc5f5db13381f039928dacbd896f8a340ee534de4c9fa8ceaba7b138",
+      "uncompressed_bytes": 1928870
+    },
+    {
+      "file": "native.log.gz",
+      "compressed_sha256": "5fca06c83f108941b913c8e488d59ebe6af87e7729bf87fc743213a09257ebfe",
+      "uncompressed_sha256": "82939c0928c0969505d9335330aa7513f867a5fef5f19325eb5b86e0448bc205",
+      "uncompressed_bytes": 426522
+    },
+    {
+      "file": "silver_names.adb.gz",
+      "compressed_sha256": "93e4654c8999e6b97c66ddda9b67b64915c2206d441227d583686b7fa446b0f4",
+      "uncompressed_sha256": "7660b0a119b1ac53afa9478880e93a4b05e4f7ed3c601316e0cd61637539cdb6",
+      "uncompressed_bytes": 12112
+    },
+    {
+      "file": "silver_names.ads.gz",
+      "compressed_sha256": "58b7eb52538e7aef11f91beb362807439ef7fe10d5ffd1001c39050e5ee3a43a",
+      "uncompressed_sha256": "20eb7b268611e056c3fba698ec6d946956ebdcf1bd9b57ae680cc9b85afbdd74",
+      "uncompressed_bytes": 3344
+    },
+    {
+      "file": "silver_output_profile.adb.gz",
+      "compressed_sha256": "e917293eac703188cc58082580db63558ba791bfa7955f8c031bc427742ff7e0",
+      "uncompressed_sha256": "f91894e7a0f7088abd621313e731b71424fd031783faa5d8b9a2f3a180f699da",
+      "uncompressed_bytes": 581410
+    },
+    {
+      "file": "silver_output_profile.ads.gz",
+      "compressed_sha256": "770ed08816826e96c6da8342d71bc4f55b8dd60311e45ebdf60c2f161ad3f8a6",
+      "uncompressed_sha256": "196aa3b3a9f4401cf542397e34c1c0a93d9375b462d3e4fb4460fafa8029f2f1",
+      "uncompressed_bytes": 7664
+    },
+    {
+      "file": "silver_output_profile.spark.gz",
+      "compressed_sha256": "851be01b9ffeb45da6456ad892ed6f7155ade3ecb49a1333d4259b4bb5481d20",
+      "uncompressed_sha256": "f415e1936a4059d554e4f320adb45c8f4e40ff3aa232e394804ee780c76da97f",
+      "uncompressed_bytes": 20078716
+    },
+    {
+      "file": "silver_output_profile__array_declaration_at-why3session.xml.gz",
+      "compressed_sha256": "301aa31fb1d93f845ebb6c2b47e2938766f69df70395f478d0c86b6491992d94",
+      "uncompressed_sha256": "4cf71164f0ace3bc247c4daa2ff496a67855f5cb58a65c352c0d318205589929",
+      "uncompressed_bytes": 136074
+    },
+    {
+      "file": "silver_output_profile__array_declaration_at-why3shapes.gz",
+      "compressed_sha256": "ca6001eb6392419b125f0bfbba9941d638d12dd9ba5b495915eede32b99c81fe",
+      "uncompressed_sha256": "997ae68c4e963933344b600ea00a3f728999cf6357fa69bc502c382443e41e45",
+      "uncompressed_bytes": 623718
+    },
+    {
+      "file": "silver_output_profile__array_declaration_at.gnat-json.gz",
+      "compressed_sha256": "c8bf15cc6e68e680c25344c5f723e5fae7ff5d6edacfa3b7adacf70bce4c1752",
+      "uncompressed_sha256": "7a3e1b23a0f008e5a5d5ab2cc69cc5f3b47373f98b17b966afe257487713d801",
+      "uncompressed_bytes": 20283828
+    },
+    {
+      "file": "silver_output_profile__array_declaration_model-why3session.xml.gz",
+      "compressed_sha256": "6a837510938c40e9356e69c2253a113f0e7b6dbc3374cb81332e02f1351bfca1",
+      "uncompressed_sha256": "bd348eb8b72ab9dc27cb76ffab9e3abc1f9a05a8a1deb69c44ec1d23b7399a49",
+      "uncompressed_bytes": 125402
+    },
+    {
+      "file": "silver_output_profile__array_declaration_model-why3shapes.gz",
+      "compressed_sha256": "441d7e070da47ccec259ff1583e152e234d90e52651705d9b7c2cc1be9d4b239",
+      "uncompressed_sha256": "66b608234906e7e3eaeeecac29edeb1710949c4a96dc974f5a04c8a82ec440b1",
+      "uncompressed_bytes": 577228
+    },
+    {
+      "file": "silver_output_profile__array_declaration_model.gnat-json.gz",
+      "compressed_sha256": "34330495b44ef647f0619cc415901b47fd54e94ccd3493a69939ff18583107b2",
+      "uncompressed_sha256": "d383b3aa9430f7c8a75c2991c62e0b0edd8d9b91c278ead1679b88a01c6f732f",
+      "uncompressed_bytes": 18839965
+    },
+    {
+      "file": "silver_output_profile__parameter_step-why3session.xml.gz",
+      "compressed_sha256": "da189a6ad86aa0d5e44520ecf1a6af181d7bf2d4d33ca4806edd5bf4a8b379d9",
+      "uncompressed_sha256": "8d4bc3e59be738d3de3521d0880da765c55a061521c3d16025c5fb737de3d654",
+      "uncompressed_bytes": 29843
+    },
+    {
+      "file": "silver_output_profile__parameter_step-why3shapes.gz",
+      "compressed_sha256": "f8be0319310c9149e12b9c3d1006f8a12e19e40da85aad1fbb0ddf9080899c17",
+      "uncompressed_sha256": "ea65c7f3eb1dff36c76e8233a140e92d3fd134db324cbfadaeae934bcec85aab",
+      "uncompressed_bytes": 124709
+    },
+    {
+      "file": "silver_output_profile__parameter_step.gnat-json.gz",
+      "compressed_sha256": "f0ec230c1bda1aab1c3b36a6aef271ac866e361a6de61783ee4432266684756c",
+      "uncompressed_sha256": "4e2deb37be8510f9a7a937a3f28cd3791c2cfd06549283cf3789779400834c3d",
+      "uncompressed_bytes": 7477508
+    },
+    {
+      "file": "silver_output_profile__procedure_parameter_step-why3session.xml.gz",
+      "compressed_sha256": "174176f57c09b141b15279c6d84c1856b5c2b2089698f0d4a52c06f8c4dc65f0",
+      "uncompressed_sha256": "eb312df3e81594877e39a3c01ed2e38eacccd91fc799dc624992df6df856a75f",
+      "uncompressed_bytes": 30859
+    },
+    {
+      "file": "silver_output_profile__procedure_parameter_step-why3shapes.gz",
+      "compressed_sha256": "83e7b4e340fc588b4be1f9bae0d61cba218dc2dd5788e8b09500e11d79a5554c",
+      "uncompressed_sha256": "6354a533c16c00dcf71697fef0c26fbcdd61680af7b85931df94085167c0a6c6",
+      "uncompressed_bytes": 130104
+    },
+    {
+      "file": "silver_output_profile__procedure_parameter_step.gnat-json.gz",
+      "compressed_sha256": "2764b5d7f5837b528fd4ea719a7d971e1b770e986067bc3da010b89d8e311d59",
+      "uncompressed_sha256": "fb1b45e3effcccdc2406aae701ab4c2376032a0570dd872fc31f548e462aef17",
+      "uncompressed_bytes": 7500481
+    },
+    {
+      "file": "silver_package_bindings.adb.gz",
+      "compressed_sha256": "52a132c84bec31693a866ac4e2e12787fcb7aaf5e1888859b338152bb1880c9f",
+      "uncompressed_sha256": "21f668c90945d60b13939b06a71ca5eb4c634478cf3aa8140a0cf53a282dd9dc",
+      "uncompressed_bytes": 8647
+    },
+    {
+      "file": "silver_package_bindings.ads.gz",
+      "compressed_sha256": "69e8e6f22409b5e92d237463eb8464c2f8c76dc275794ded5a3ec825b924c443",
+      "uncompressed_sha256": "dbcb91fe15d79508705cd56f93917d37ce5c9898a0205cfea5c158d2512e9d26",
+      "uncompressed_bytes": 10051
+    }
+  ],
+  "assessment": "Failed containing-unit complete-contract gate; all reported successful checks and helper coverage are retained, but this is neither a successful unit gate nor a complete compiler audit. No skipped-flow/proof or Assume pragmas; assumption dependencies are normal checked contract/effect references, retained in the full report."
+}

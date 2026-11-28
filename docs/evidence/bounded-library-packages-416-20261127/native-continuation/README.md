@@ -25,6 +25,7 @@ postconditions remain; no obligation or executable branch is removed.
 | Complete Package_Bindings unit, strengthened `Valid_Metadata` | `20261127T193818-29ae74a7539e` | 151/151 (28 flow, 123 proof), all 15 selected entities `all`; 42.949 seconds. |
 | `Package_Main_At`, body declaration 9492, verified metadata projections | `20261127T193939-4dba03f7ee42` | 52/52 (5 flow, 47 proof), selected entity `all`; 810.944 seconds. |
 | `Analyze_Application`, body declaration 9590, preserved unit spans | `20261127T195352-f016f03f782d` | 30/30 (5 flow, 25 proof), selected entity `all`; 124.790 seconds. |
+| Complete Output_Profile unit and existing-helper reconciliation | `20261127T195636-5b2a2f886237` | Failed: 697/697 flow and 5,186/5,194 proof checks passed; 298 selected entities `all`; 36,602.364 seconds. |
 
 The source for this checkpoint is Output_Profile SHA-256
 `f91894e7a0f7088abd621313e731b71424fd031783faa5d8b9a2f3a180f699da`.
@@ -34,8 +35,10 @@ bytes were compared to each recorded managed input hash before retention.
 The separate [namespace packet](../namespace-regressions/README.md) retains the
 #426/#427 implementation fixes, actual frontend controls and direct caller checks.
 
-The containing-unit existing-helper gate and four public wrappers remain pending at this
-checkpoint. Complete native, Lean, original-source correspondence and final
+The containing-unit existing-helper gate finished unsuccessfully on November 28;
+the terminal reconciliation below supersedes the earlier pending inventory. The
+four public wrappers have complete selected coverage and every reported check
+passed. Complete native, Lean, original-source correspondence and final
 regression/sample checkpoints remain required; these focused results do not
 establish feature completion.
 
@@ -158,3 +161,65 @@ assessment, not a successful proof or permission to enter the complete native
 checkpoint. Coordinate a canonical focused selection that covers the remaining
 contracts/callers and applicable changed callees, then perform the mandatory
 complete final native audit.
+
+## Terminal containing-unit reconciliation — November 28
+
+Run `20261127T195636-5b2a2f886237` ended at **06:06:41 UTC** with exit 1,
+after **36,602.364 seconds** (10 hours 10 minutes). It used two workers on CPUs
+2–3 and the canonical 30-second policy captured at launch. The report reached
+`PROGRESS_PROOF` / `STOP_REASON_NONE`. Every selected entity has `all` coverage;
+all 697 flow checks and 5,186 of 5,194 proof checks passed. No flow/proof checks
+were skipped and no `pragma Assume` was present. The ordinary contract/effect
+assumption dependencies and all 139 advisory/inlining diagnostic rows remain in
+the complete report; the failed run is not promoted to successful audit evidence.
+
+The [58-helper reconciliation](20261127T195636-5b2a2f886237/helper-coverage.json)
+finds independent `all` coverage for every inventoried name. All reported checks
+passed for 56 names, including `Analyze_Model` (2), `Analyze` (8),
+`Is_Application_Member` (2), and `Accepts_Application` (3). The two inventoried
+array-declaration helpers retain three failures each. Two additional parameter
+helpers outside that historical inventory each retain a failure, so the complete
+report has **eight unresolved checks across four helpers**:
+
+| Helper | Source locations in `silver_output_profile.adb` | Final diagnostic |
+| --- | --- | --- |
+| `Array_Declaration_Model` | 2262:73, 2263:73, 2264:75 | Range checks: cannot prove lower bound for `Type_First`. |
+| `Array_Declaration_At` | 2606:73, 2607:73, 2608:75 | Range checks: cannot prove lower bound for `Type_First`. |
+| `Parameter_Step` | 6895:17 | `Equal_Name` precondition: cannot prove `Right_First < Right_After`. |
+| `Procedure_Parameter_Step` | 7182:17 | `Equal_Name` precondition: cannot prove `Right_First < Right_After`. |
+
+At each unresolved root CVC5, Z3 and Alt-Ergo report `Timeout` with normalized
+time 30; the counterexample attempt reports `Timeout` 10. No counterexample was
+produced. The array diagnostics are implicit range checks at the standard-type
+hiding guards, rather than failed `Name_Is` preconditions. The parameter calls
+compare the span `Skip_At (Text, Start) .. Value.After`. These final mappings
+confirm the earlier provisional Why3-root diagnosis. The isolated
+[60-second Model probe](../../bounded-library-packages-416-20261128/native-60-second-helper-probes/README.md)
+also failed the same three array checks and does not justify repeating unchanged
+Model/At probes.
+
+The existing, unchanged contracts of `Scalar_Type_At` (24 checks),
+`Array_Type_At` (15), `Function_Type_At` (18) and `Formal_Type_At` (11) all passed
+in this unit run. A proposed repair is to export the success-position and
+consumed-name-span facts already implied by the type readers, preserving their
+bodies and full declared domains. The exported facts, their full-domain callee
+proofs and all affected caller checks are still pending; no such source or
+contract change is included in this evidence. The next focused work must be
+coordinated with the lead before another expensive check. A complete native
+compiler audit remains a separate required checkpoint.
+
+All **2,641 captured inputs** and **12 recorded tool binaries** matched an
+independent rehash after termination, before any prepared policy-script
+integration. The [terminal audit](20261127T195636-5b2a2f886237/terminal-audit.json)
+retains exact recheck time, tool identities, coverage, every unresolved report
+row and hashes for 23 compressed artifacts. Those artifacts include complete
+events/logs, selected SPARK and text/SARIF reports, matching source snapshots,
+and Why3 input/session/shapes for all four failing helpers. Every compressed
+artifact was decompressed and hash-checked after retention.
+
+This terminal collection used the existing native evidence worktree. Selected
+policy is Sol High for routine retention and Astra Max for uncertain diagnosis;
+the live model/effort, agent elapsed time and token/cost measurements are not
+independently exposed. The measured native duration above is not whole-team
+cost. No source mutation, new proof run or GitHub publication occurred during
+this terminal collection.
