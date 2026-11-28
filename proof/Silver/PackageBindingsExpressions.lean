@@ -566,7 +566,7 @@ def validMetadataBody : Expr .truth :=
           (conjunction (.gt (.field .routineFormalFirst routine) (.number 0))
             [.le (.field .routineFormalFirst routine) (.field .parameterCount info),
              .le (.field .routineFormalCount routine)
-               (.add (.sub (.field .parameterCount info) (.field .routineFormalFirst routine)) (.number 1))]),
+               (.add (.group (.sub (.field .parameterCount info) (.field .routineFormalFirst routine))) (.number 1))]),
         apply2 (.function .within) (.field .routineMayRead routine) (.field .stateCount info),
         apply2 (.function .within) (.field .routineMayWrite routine) (.field .stateCount info),
         .group <| .guarded (.routineKindEq (.field .routineKind routine) .functionRoutine)
@@ -580,7 +580,7 @@ def validMetadataBody : Expr .truth :=
              .le (.field .routineBodyAfter routine) (.field .unitAfter body),
              .group <| .guarded (.gt (.field .routineFormalCount routine) (.number 0))
                (.group <| .all "j" (.field .routineFormalFirst routine)
-                 (.sub (.add (.field .routineFormalFirst routine) (.field .routineFormalCount routine)) (.number 1))
+                 (.sub (.group (.add (.field .routineFormalFirst routine) (.field .routineFormalCount routine))) (.number 1))
                  (.andThen (inside (.field .formalBodyName formal) body)
                    (same (.field .formalSpecName formal) (.field .formalBodyName formal))))])]]
 

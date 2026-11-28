@@ -1,0 +1,30 @@
+[
+  {
+    "target": "Silver.PackageBindingsEquations",
+    "closure_modules": 50,
+    "includes_meta_imports": true,
+    "changed_dependencies": [
+      "Silver.PackageBindingsExpressions"
+    ],
+    "source_certificates": []
+  },
+  {
+    "target": "Silver.PackageBindingsSourceBridge",
+    "closure_modules": 131,
+    "includes_meta_imports": true,
+    "changed_dependencies": [
+      "Silver.PackageBindingsBodyCertificate",
+      "Silver.PackageBindingsExpressions",
+      "Silver.PackageBindingsSourceShape"
+    ],
+    "source_certificates": [
+      "Silver.ApplicationUnitsBodyCertificate",
+      "Silver.ApplicationUnitsSpecCertificate",
+      "Silver.FunctionBindingsSpecCertificate",
+      "Silver.PackageBindingsBodyCertificate",
+      "Silver.PackageBindingsSpecCertificate",
+      "Silver.ProcedureBindingsSpecCertificate",
+      "Silver.ProfileSpecCertificate"
+    ]
+  }
+]

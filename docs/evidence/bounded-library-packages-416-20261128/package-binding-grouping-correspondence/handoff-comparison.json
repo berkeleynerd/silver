@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-11-28T23:29:08.776841+00:00",
+  "primary_commit": "b7c57d2c55d24a0de799366f2434aab5e3c50601",
+  "local_native_base_commit": "fa493a5e0fbdb16eeda12c01789fa9a86cbf6136",
+  "native_prerequisite_commit": "22ba4b539f346bcbd8817265286d3620b2b74c57",
+  "compared_paths": 1819,
+  "equal_paths": 1815,
+  "differences": {
+    "proof/Silver/PackageBindingsBodyCertificate.lean": {
+      "local_sha256": "83560549a9a11e52be3f9d0fa83359c36997d018ae184502ea8d4b070c94da54",
+      "primary_sha256": "db169fc1dbf584a0364def4fc2c0ed2413bce65f10828faec552271a5785359d"
+    },
+    "proof/Silver/PackageBindingsExpressions.lean": {
+      "local_sha256": "016f77cd7936f871f28818871c4c5dda2d31eebe6ef5646cd0e026a4c9a176b7",
+      "primary_sha256": "045b42a3c5dff5bb6c5794d093ac31acc1c2b143bd1305a7fe5b27a1dced1fd1"
+    },
+    "proof/Silver/PackageBindingsSourceShape.lean": {
+      "local_sha256": "8f9c5220a6ac765d1389ffa1dce88f070092f13130c3c8a58028c92bb2cdff9c",
+      "primary_sha256": "d0fcadc771f468f4f4457325c8922e42243a8e3bb0742abf5bb38fd150c75634"
+    },
+    "src/silver_package_bindings.adb": {
+      "local_sha256": "3d8b88c03e6f935ee3502bb62cce32f917dd78b9e393f7ffb61c25c972b82b2f",
+      "primary_sha256": "21f668c90945d60b13939b06a71ca5eb4c634478cf3aa8140a0cf53a282dd9dc"
+    }
+  },
+  "only_expected_differences": true
+}
