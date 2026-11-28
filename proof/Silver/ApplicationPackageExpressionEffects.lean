@@ -68,6 +68,7 @@ theorem scalarIdentifier_read_cell {text bytes : Source} {context : ParseContext
     (positionPositive : position ≠ 0) (before : position < limit)
     (skipped : skipAt text position = first) (firstPositive : first ≠ 0)
     (identifier : Named.IdentifierAt text first bytes finish) (finishBound : finish ≤ limit)
+    (boundary : NameBoundary text finish limit)
     (found : ScalarExpression.lookup text context.scalarNames first finish = slot)
     (slotPositive : slot ≠ 0)
     (firstSpan : (ScalarExpression.binding context.scalarNames slot).first =
@@ -91,7 +92,7 @@ theorem scalarIdentifier_read_cell {text bytes : Source} {context : ParseContext
   apply (stateReads_cell modelCalls text context info position limit identity
     identityPositive active capacity).mpr
   refine ⟨by omega, visible, ?_⟩
-  exact actualNameFree_identifier_alias before skipped firstPositive identifier finishBound spelling
+  exact actualNameFree_identifier_alias before skipped firstPositive identifier finishBound boundary spelling
 
 /-- Every scalar dependency in a complete inherited expression contributes the
 original package cell. The inherited grammar carries all signs, operators,

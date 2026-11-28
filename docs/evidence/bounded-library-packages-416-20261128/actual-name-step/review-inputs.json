@@ -1,0 +1,130 @@
+{
+  "base": "74f73768f5105cd571123abad0e859d3857b87e9",
+  "diff_sha256": "874cf4493e91461cd967a7a56bbf38173f7ffc709fc2094f6bc4f1c1145e1a92",
+  "selected_model": "GPT-6 Astra / Max",
+  "runtime_model": "gpt-6.2-astra",
+  "runtime_effort": "max",
+  "runtime_source": "matching thread_spawn agent path and turn_context in the local session record",
+  "files": {
+    "proof/Silver/ApplicationPackageCallsArgumentAliases.lean": {
+      "base_sha256": "24a545af19f14605669bedaf418befdfa6b27cad82b7d5ce185dde5d3a80f14d",
+      "candidate_sha256": "1409668ac64d9b5a3981451a215d3a327c0f86768dfe49f22b3d44c2bb2b2910"
+    },
+    "proof/Silver/ApplicationPackageExpressionEffects.lean": {
+      "base_sha256": "eb210cb75542ed19f1b9ed4f7fe7e802936eb5a75576ce6c2b585ee68654c0fd",
+      "candidate_sha256": "2fb9f66d977c57f8a7aa9f7c0526b434c32b1e4f7add1878558475ce080bb8a3"
+    },
+    "proof/Silver/ApplicationPackageSourceEffects.lean": {
+      "base_sha256": "7c16d9263d798245b396a2b606ee0cada353518cf1a6c32a694979799f5d1ade",
+      "candidate_sha256": "728a4bbaa758799f56a0fdf4d5d8143bb1618fff6b5c9b9aaa73ca5d456f9d1c"
+    },
+    "proof/Silver/ProcedureNameActualReadings.lean": {
+      "base_sha256": "7aafefecd4edda042babffb1f372a6bdcfb7f157029f3cd304269f6e0c1b8875",
+      "candidate_sha256": "c17b0702f60e13245f33460229e7475168c0402a4e728b772fb6d3d4f48677e7"
+    },
+    "proof/Silver/ProcedureNameActualsApart.lean": {
+      "base_sha256": "ebb0bda5e8ed39556a0bb8198b1f852351af5f863374e98ea1c5e628845ab8a4",
+      "candidate_sha256": "4132a40e3e95c2280b6ecd3b46a37effd0be97a41e885f908fec253b47762c4a"
+    },
+    "proof/Silver/ProcedureNameArrayReadings.lean": {
+      "base_sha256": "4a5c8422d48a2628227c14f8aafe820f8015fce3fe1185f65a16fa40f83bedec",
+      "candidate_sha256": "eb417ebf0667adb8fa70c7c5a4ac8db254e5cbd034adaf5869f37905e126447b"
+    },
+    "proof/Silver/ProcedureNameBooleanReadings.lean": {
+      "base_sha256": "f5fa5ede7a0913fc2e7b40399a7395a4f74f384e0fda10cdc9ce9503aa160e89",
+      "candidate_sha256": "cf932b506c3904d34e7d91550204543ce82e74f84e1eea72eb8ec365ffb0e530"
+    },
+    "proof/Silver/ProcedureNameCharacterReadings.lean": {
+      "base_sha256": "599d33cc356ed0b470836983dd39547ed1242310b8e6e34b99ac7f26ccc6c94d",
+      "candidate_sha256": "7b792e4549e5ce7617e42b0b49d2e87991b10f26e6dc6ac6712bd9545b6973a3"
+    },
+    "proof/Silver/ProcedureNameConditionReadings.lean": {
+      "base_sha256": "1813ee79fe2349257cbe062e7bf9f6f228956bc0897495860d7d4d6ad3acf4f5",
+      "candidate_sha256": "e968b670e1e6640bbedf8df7c4a7c2eaa1f046360596f7b139f6448e90962b62"
+    },
+    "proof/Silver/ProcedureNameConditionTokens.lean": {
+      "base_sha256": "bc941febc64292cd0abd214c52046b3f6595551a0f17e2a585e9ab4beb8f259a",
+      "candidate_sha256": "91cf54e9626e61c5e9dfce1362d16536c61227bdf81a8ea3f92659273a0c9c46"
+    },
+    "proof/Silver/ProcedureNameIdentifierWords.lean": {
+      "base_sha256": "cda375cecf7625454016209a4d5d19227655378b28f1a2b5c6c1280297621f4d",
+      "candidate_sha256": "58593a84dc561de1eaabb7c6be028e7fdd0aeecf59b59fc27bb9505ac537ba7d"
+    },
+    "proof/Silver/ProcedureNameImageReadings.lean": {
+      "base_sha256": "945846bbb7bb4f8510d3415dd3336fc307b7d7d285cbfc54a17cdceb00bb9d69",
+      "candidate_sha256": "d3998c6be77cbb24e8d4db2aa3bcdb3b2a1085ae1119a54b26a0a235016bb58b"
+    },
+    "proof/Silver/ProcedureNameLengthReadings.lean": {
+      "base_sha256": "38384f0b5d5ff3224ced968c96568c98ad8c17f33d2856ef428d9ab0c367bedf",
+      "candidate_sha256": "85f3d58d334bf5048a07da3cbb6c7fe5f54221e9d02f762878beab44dd0f0360"
+    },
+    "proof/Silver/ProcedureNameNative.lean": {
+      "base_sha256": "cd964105c508c786ad32550f841736eea9221559ec4be7beb4464df8a3866d91",
+      "candidate_sha256": "13e78ab90d834bcd39cb8f32b7d830a6ff6f12e376887190bd963b67599958a6"
+    },
+    "proof/Silver/ProcedureNamePunctuation.lean": {
+      "base_sha256": "3ea46e11887717fd01cc09add10c65380b613c747d5ac27bf40326b482c717a8",
+      "candidate_sha256": "d1ae471163dbe7f5c3554e67f62eca77000eb4a30449652ff496ab5f0ec4321d"
+    },
+    "proof/Silver/ProcedureNameQualified.lean": {
+      "base_sha256": "4b4f6f7fff34d5f456afbc53ed2ab1b8d29d9ae07d6051700d2a8d9465911ae6",
+      "candidate_sha256": "266e62938a98d59d46302eef79bfada8539b827d47f583dbf94907b41b43b24b"
+    },
+    "proof/Silver/ProcedureNameReadings.lean": {
+      "base_sha256": "1476f99c37a4e837da30873e74e1663360d7e5dc1029a21b9dd22671f9f22bc8",
+      "candidate_sha256": "d8f34705e3193c6921c4c83d567dc9bd9a8b3d140ba943408c26a6b4e455c3af"
+    },
+    "proof/Silver/ProcedureNameRelationReadings.lean": {
+      "base_sha256": "01f33de0f2531cf17c47dec4d192dbc0ab97a64745aa48d17c01e90a973b0747",
+      "candidate_sha256": "b0efa8d4ad1dc9e72590733e40d40b7596d4dfe84b492ab0b9276b8d95de2b2f"
+    },
+    "proof/Silver/ProcedureNameScalarReadings.lean": {
+      "base_sha256": "f9864744153a36bd34fda8936992377dce41069c03add279c003a9689c1aeda5",
+      "candidate_sha256": "1289bda9d09d969e6f799a521f81cb2407d6cd4b75f3d5d91117bbbcdb30d435"
+    },
+    "proof/Silver/ProcedureNameScanner.lean": {
+      "base_sha256": "6e6a0f838d30ed2f784f58f710298788d03d08f0ad70976ed939685a5ebbecd1",
+      "candidate_sha256": "5696059b2d2c9ce5b066dea14cde8d0370457b6f4b3699c53ef83fe68b6c46c9"
+    },
+    "proof/Silver/ProcedureNameSelectors.lean": {
+      "base_sha256": "ba9cab75df8193ab79c8d29676f2bcc3308d46e9ee6f0332f0811b357b2f41ba",
+      "candidate_sha256": "40b4e7a4fd178f5373dc0db991048491f622bb7fe552cbacc22ce3042c6f5893"
+    },
+    "proof/Silver/ProcedureNameStringReadings.lean": {
+      "base_sha256": "6be2083d2b1bc47b0d65a1b2766b8772162fe65b08096866c0d723aae33bd1cb",
+      "candidate_sha256": "fa98c4d7c4d5bd6341c369d0d3eaee07a3aff9383a8594cbba04e09c027720ad"
+    },
+    "proof/Silver/ProcedureNameTargets.lean": {
+      "base_sha256": "7c86172bd21874e52c2a944705cd56d95ec381be1f86a58fda63b149417acf25",
+      "candidate_sha256": "6d58c965a69707e837e8a5316a80a411f619c4eb15cbb8da9d7d434882d6203f"
+    },
+    "proof/Silver/ProcedureNameTerminals.lean": {
+      "base_sha256": "86e67ab005027364d5e92d63891bf7da235c3652388c64c0ed61e070cf1136fb",
+      "candidate_sha256": "7e70c76695558555087132067ddb6726a0afdb56a193b94e52a22f02c8c02ed2"
+    },
+    "proof/Silver/ProcedureNameTraceTraversal.lean": {
+      "base_sha256": "cd06379e6b7c4094f0bc920220a983c7f5853c6c92b3caf9fe08a0d75221c07a",
+      "candidate_sha256": "6aa31de6d17195efbf6d4df5d552560a315c0c82b0a6df8a5c6e16da1f7418f1"
+    },
+    "proof/Silver/ProcedureNameValidityReading.lean": {
+      "base_sha256": "cadbee582988d10e706bc206eb8f8251a55ba5fa4cfe1ae3e12efa8a3d3bdd98",
+      "candidate_sha256": "2356c2a6fb5594f13be84fe86e9518ffde536ee715d0f68514c31d1e66e79480"
+    }
+  },
+  "unchanged": {
+    "src/silver_output_profile.adb": "f91894e7a0f7088abd621313e731b71424fd031783faa5d8b9a2f3a180f699da",
+    "proof/Silver/ReviewedOutputShape.lean": "3622045386986afc6d3c0498484f521e4778c9da1cf7d4de699c0a2e209bcc30",
+    "proof/Silver/ProcedureNameSourceParts/Step.lean": "429cebe02b8426e3315b1158c80ccef3be2770c086120519f547caf8f08fd43b",
+    "proof/Silver/OutputSourceBridge.lean": "e7fc284a505a85d250f49276321aca07e546adb52684fc39c98aa982a92dad6e",
+    "oracle.md": "ef1e182ab8eedd8d259f5a7cff49a597e8b7ccfe207bdf11d7456003e0b6603a"
+  },
+  "previous_review_target": {
+    "diff_sha256": "e5ba4574881a4361438fe9aea460fdc8f4d4c9208f061ed462debb9273fc0b24",
+    "scanner_sha256": "5696059b2d2c9ce5b066dea14cde8d0370457b6f4b3699c53ef83fe68b6c46c9",
+    "native_sha256": "a10f167e32ae2ef2faa545220f5a15c3e3698319fcad4af8a821061784de65cc",
+    "step_model": "20261128T074603-c856f9aa2897",
+    "package_callers": "20261128T075113-ffd42ada1f5e",
+    "source": "20261128T080432-1642ccf24d0e",
+    "superseded": "Replace String.splitOn rendering by structurally represented qualified local-type identifiers."
+  }
+}

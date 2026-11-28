@@ -13,37 +13,48 @@ open Compose ScalarProcedures Bindings
 
 variable {contextFirst : Nat}
 
-theorem ActualNameFreeTrace.stringValue {text : Source} {names : Compose.BindingEnvironment}
+theorem ActualNameFreeCursor.stringValue {text : Source} {names : Compose.BindingEnvironment}
     {scalarNames : ScalarExpression.Environment} {arrays : ArrayBindings.Table}
     {initials : ArrayBindings.Initials} {elaborating integerHidden : Bool}
     {position target limit targetFirst targetAfter : Nat} {value : Operand} {result : ValueResult}
-    (trace : ActualNameFreeTrace text limit targetFirst targetAfter position)
+    (trace : ActualNameFreeCursor text limit targetFirst targetAfter position)
     (source : ValueAt (contextFirst := contextFirst) text names position value result scalarNames integerHidden arrays initials elaborating)
     (positionBound : position ≤ text.length + 1) (finishBound : result.after ≤ limit)
     (targetFound : ScalarExpression.lookup text scalarNames targetFirst targetAfter = target)
     (targetBound : target ≤ ArrayBindings.scalarLimit) :
-    stringMentions target value = false ∧ ActualNameFreeTrace text limit targetFirst targetAfter result.after := by
+    stringMentions target value = false ∧ ActualNameFreeCursor text limit targetFirst targetAfter result.after := by
   cases source with
   | literal positive _ quote literal =>
       have start := skipAt_advances text position positionBound positive
       have bounds := Output.literalAt_bounds literal
-      exact ⟨rfl, trace.quoted (by dsimp only at finishBound; omega) rfl positive quote literal finishBound⟩
+      have startTrace := trace (.ofByte (by omega))
+      exact ⟨rfl, (startTrace.quoted (by dsimp only at finishBound; omega) rfl positive quote literal finishBound).cursor⟩
   | reference positive identifier _ _ _ _ _ _ =>
       have start := skipAt_advances text position positionBound positive
       have bounds := Named.identifier_bounds identifier
-      exact ⟨rfl, (trace.identifier (by dsimp only [stringReferenceValue] at finishBound; omega) rfl positive identifier finishBound).2⟩
+      have startTrace := trace (.ofIdentifier identifier)
+      exact ⟨rfl, fun boundary => (startTrace.identifier (by dsimp only [stringReferenceValue] at finishBound; omega)
+        rfl positive identifier finishBound boundary).2⟩
   | slice _ _ indexed =>
-      obtain ⟨lowerFree, upperFree, afterSlice⟩ := trace.indexedSlice indexed positionBound finishBound targetFound targetBound
-      exact ⟨by simp only [stringMentions, lowerFree, upperFree, Bool.false_or], afterSlice⟩
-  | image _ _ _ image => exact trace.imageSyntax image positionBound finishBound targetFound targetBound
+      have fields := lookupName_found indexed.targetPositive
+      have named : nameAfter text (skipAt text position) ≠ 0 := by have advance := fields.2.1; omega
+      obtain ⟨lowerFree, upperFree, afterSlice⟩ := (trace (.ofName named)).indexedSlice indexed positionBound finishBound targetFound targetBound
+      exact ⟨by simp only [stringMentions, lowerFree, upperFree, Bool.false_or], afterSlice.cursor⟩
+  | image _ _ _ image =>
+      have typePositive : fixedAfter text position "integer" true ≠ 0 := by
+        simpa only [imageParts, fixedAfter_skipped positionBound] using image.typePresent
+      have startTrace := trace (.ofFixed positionBound typePositive (by decide))
+      obtain ⟨free, following⟩ := startTrace.imageSyntax image positionBound finishBound targetFound targetBound
+      exact ⟨free, following.cursor⟩
 
 /-- The String scanner's emitted atom list and punctuation transitions follow
-one lexical trace; completed scanner states retain their exact source cursor. -/
-theorem ActualNameFreeTrace.stringEmission {text : Source} {names : Compose.BindingEnvironment}
+one lexical scan. A partial production retains its scan trace at the actual
+limit or a syntactically separated cursor. -/
+theorem ActualNameFreeCursor.stringEmission {text : Source} {names : Compose.BindingEnvironment}
     {scalarNames : ScalarExpression.Environment} {arrays : ArrayBindings.Table}
     {initials : ArrayBindings.Initials} {elaborating integerHidden : Bool}
     {scan : ExpressionState} {emitted : Expression} {target limit targetFirst targetAfter : Nat}
-    (trace : ActualNameFreeTrace text limit targetFirst targetAfter scan.position)
+    (trace : ActualNameFreeCursor text limit targetFirst targetAfter scan.position)
     (source : EmissionAt (contextFirst := contextFirst) text names scan emitted scalarNames integerHidden arrays initials elaborating)
     (positive : scan.position ≠ 0) (unfinished : scan.complete = false)
     (accepted : (expressionStep (contextFirst := contextFirst) text names scan scalarNames integerHidden arrays initials elaborating).position ≠ 0)
@@ -52,7 +63,7 @@ theorem ActualNameFreeTrace.stringEmission {text : Source} {names : Compose.Bind
     (targetFound : ScalarExpression.lookup text scalarNames targetFirst targetAfter = target)
     (targetBound : target ≤ ArrayBindings.scalarLimit) :
     emitted.any (stringMentions target) = false ∧
-      ActualNameFreeTrace text limit targetFirst targetAfter
+      ActualNameFreeCursor text limit targetFirst targetAfter
         (expressionStep (contextFirst := contextFirst) text names scan scalarNames integerHidden arrays initials elaborating).position := by
   generalize stepEq : expressionStep (contextFirst := contextFirst) text names scan scalarNames integerHidden arrays initials elaborating = next at accepted finishBound ⊢
   by_cases need : scan.needOperand = true
@@ -62,7 +73,7 @@ theorem ActualNameFreeTrace.stringEmission {text : Source} {names : Compose.Bind
       simp only [expressionStep, positive, unfinished, Bool.false_eq_true, need, ↓reduceIte] at stepEq
       rw [ite_eq_left opened] at stepEq
       cases stepEq
-      exact ⟨rfl, trace.fixedSymbol (byte := '(') positionBound (by unfold OrdinarySymbol; decide) opened finishBound⟩
+      exact ⟨rfl, (trace.fixedSymbol (byte := '(') positionBound (by unfold OrdinarySymbol; decide) opened finishBound).cursor⟩
     · have noOpen : fixedAfter text scan.position "(" false = 0 := by omega
       have parsed := source
       simp only [EmissionAt, need, noOpen, and_self, ↓reduceIte] at parsed
@@ -79,11 +90,11 @@ theorem ActualNameFreeTrace.stringEmission {text : Source} {names : Compose.Bind
     split at stepEq
     · rename_i joined
       cases stepEq
-      exact ⟨rfl, trace.fixedSymbol (byte := '&') positionBound (by unfold OrdinarySymbol; decide) joined finishBound⟩
+      exact ⟨rfl, (trace.fixedSymbol (byte := '&') positionBound (by unfold OrdinarySymbol; decide) joined finishBound).cursor⟩
     · split at stepEq
       · rename_i closed
         cases stepEq
-        exact ⟨rfl, trace.fixedSymbol (byte := ')') positionBound (by unfold OrdinarySymbol; decide) closed.1 finishBound⟩
+        exact ⟨rfl, (trace.fixedSymbol (byte := ')') positionBound (by unfold OrdinarySymbol; decide) closed.1 finishBound).cursor⟩
       · split at stepEq
         · cases stepEq; exact ⟨rfl, trace⟩
         · cases stepEq; exact False.elim (accepted rfl)
@@ -104,17 +115,17 @@ private theorem stringTail_monotone {text names scalarNames integerHidden arrays
   rw [expressionTail_complete source] at forward
   exact forward.resolve_left (stringTail_positive source)
 
-theorem ActualNameFreeTrace.stringTail {text : Source} {names : Compose.BindingEnvironment}
+theorem ActualNameFreeCursor.stringTail {text : Source} {names : Compose.BindingEnvironment}
     {scalarNames : ScalarExpression.Environment} {arrays : ArrayBindings.Table}
     {initials : ArrayBindings.Initials} {elaborating integerHidden : Bool}
     {scan : ExpressionState} {expression : Expression} {result : ExpressionResult}
     {target limit targetFirst targetAfter : Nat}
-    (trace : ActualNameFreeTrace text limit targetFirst targetAfter scan.position)
+    (trace : ActualNameFreeCursor text limit targetFirst targetAfter scan.position)
     (source : ExpressionTailAt (contextFirst := contextFirst) text names scan expression result scalarNames integerHidden arrays initials elaborating)
     (positionBound : scan.position ≤ text.length + 1) (finishBound : result.after ≤ limit)
     (targetFound : ScalarExpression.lookup text scalarNames targetFirst targetAfter = target)
     (targetBound : target ≤ ArrayBindings.scalarLimit) :
-    expression.any (stringMentions target) = false ∧ ActualNameFreeTrace text limit targetFirst targetAfter result.after := by
+    expression.any (stringMentions target) = false ∧ ActualNameFreeCursor text limit targetFirst targetAfter result.after := by
   induction source with
   | done => exact ⟨rfl, trace⟩
   | last positive unfinished accepted _ emitted =>
@@ -127,16 +138,16 @@ theorem ActualNameFreeTrace.stringTail {text : Source} {names : Compose.BindingE
       obtain ⟨restFree, afterRest⟩ := ih following nextValid finishBound
       exact ⟨by simp only [List.any_append, firstFree, restFree, Bool.false_or], afterRest⟩
 
-theorem ActualNameFreeTrace.stringSyntax {text : Source} {names : Compose.BindingEnvironment}
+theorem ActualNameFreeCursor.stringSyntax {text : Source} {names : Compose.BindingEnvironment}
     {scalarNames : ScalarExpression.Environment} {arrays : ArrayBindings.Table}
     {initials : ArrayBindings.Initials} {elaborating integerHidden : Bool}
     {position target limit targetFirst targetAfter : Nat} {expression : Expression} {result : ExpressionResult}
-    (trace : ActualNameFreeTrace text limit targetFirst targetAfter position)
+    (trace : ActualNameFreeCursor text limit targetFirst targetAfter position)
     (source : ExpressionAt (contextFirst := contextFirst) text names position expression result scalarNames integerHidden arrays initials elaborating)
     (positionBound : position ≤ text.length + 1) (finishBound : result.after ≤ limit)
     (targetFound : ScalarExpression.lookup text scalarNames targetFirst targetAfter = target)
     (targetBound : target ≤ ArrayBindings.scalarLimit) :
-    expression.any (stringMentions target) = false ∧ ActualNameFreeTrace text limit targetFirst targetAfter result.after :=
+    expression.any (stringMentions target) = false ∧ ActualNameFreeCursor text limit targetFirst targetAfter result.after :=
   trace.stringTail source positionBound finishBound targetFound targetBound
 
 end Silver.Predicate

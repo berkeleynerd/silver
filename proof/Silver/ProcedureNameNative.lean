@@ -37,6 +37,7 @@ inductive Command
   | branch : Expr .truth → Command → Command → Command
   | assign (name : String) : Expr ty → Command → Command
   | constant (name typeName : String) : Expr ty → Command → Command
+  | scopedGuard (name packageName typeName : String) : Expr ty → Expr .truth → ResultExpr → Command → Command
   | variable (ty : Ty) (name typeName : String) : Command → Command
   | beginBody : Command → Command
 
@@ -46,6 +47,9 @@ def Command.eval (calls : Expressions.Calls) (locals : Locals) : Command → Nam
   | .branch test yes no => if test.eval calls locals then yes.eval calls locals else no.eval calls locals
   | .assign name value rest | .constant name _ value rest =>
       rest.eval calls (locals.set _ name (value.eval calls locals))
+  | .scopedGuard name _ _ value test answer rest =>
+      let inner := locals.set _ name (value.eval calls locals)
+      if test.eval calls inner then answer.eval calls inner else rest.eval calls locals
   | .variable _ _ _ rest | .beginBody rest => rest.eval calls locals
 
 def Command.render : Command → List String
@@ -57,6 +61,9 @@ def Command.render : Command → List String
   | .assign name value rest => [name, ":="] ++ value.render ++ [";"] ++ rest.render
   | .constant name typeName value rest => [name, ":", "constant", typeName, ":="] ++
       value.render ++ [";"] ++ rest.render
+  | .scopedGuard name packageName typeName value test answer rest =>
+      ["declare", name, ":", "constant", packageName, ".", typeName, ":="] ++ value.render ++ [";", "begin", "if"] ++ test.render ++
+        ["then", "return"] ++ answer.render ++ [";", "end", "if", ";", "end", ";"] ++ rest.render
   | .variable _ name typeName rest => [name, ":", typeName, ";"] ++ rest.render
   | .beginBody rest => ["begin"] ++ rest.render
 
@@ -73,6 +80,12 @@ def Command.checked (declared readable : Scope) : Command → Bool
   | @constant ty name typeName value rest => localType ty typeName &&
       !(declared.any fun item => item.1 == name) && value.wellFormed && value.expression &&
       value.scoped readable && rest.checked ((name, ty) :: declared) ((name, ty) :: readable)
+  | @scopedGuard ty name packageName typeName value test answer rest =>
+      let inner := (name, ty) :: readable
+      localType ty (packageName ++ "." ++ typeName) && !(declared.any fun item => item.1 == name) &&
+        value.wellFormed && value.expression && value.scoped readable &&
+        test.wellFormed && test.expression && test.scoped inner && answer.checked inner &&
+        rest.checked declared readable
   | .variable ty name typeName rest => localType ty typeName &&
       !(declared.any fun item => item.1 == name) && rest.checked ((name, ty) :: declared) readable
   | .beginBody rest => rest.checked declared readable
@@ -86,6 +99,8 @@ def stepBody : Command :=
   let wordAfter : Expr .number := .variable "word_after"
   let characterAfter : Expr .number := .variable "character_after"
   let quotedAfter : Expr .number := .field .valueAfter (.variable "quoted")
+  let reference : Expr .nameReference := .variable "reference"
+  let referenceAfter : Expr .number := .field .referenceAfter reference
   let invalid : ResultExpr := .pair (.number 0) (.truth false)
   let next (position : Expr .number) : ResultExpr := .pair position (.truth true)
   let take (position : Expr .number) (token : ShellToken) :=
@@ -117,6 +132,10 @@ def stepBody : Command :=
       (.ne (.byteAt text (.sub first (.number 1))) (.character 46)))
     (take (take first (.symbol ".")) (.word "input_is_valid")) (.number 0))) <|
   .guard (.andThen (.gt wordAfter first) (.le wordAfter after)) (next wordAfter) <|
+  .scopedGuard "reference" "scalar_expressions" "name_reference"
+    (.app (.app (.function .readReference) text) first)
+    (.andThen (.ne (.field .referenceQualifierFirst reference) (.number 0)) (.le referenceAfter after))
+    (next referenceAfter) <|
   .assign "word_after" (.app (.app (.function .nameAfter) text) first) <|
   .guard (.andThen (.gt wordAfter first) (.le wordAfter after))
     (.pair wordAfter (.not (.lexEqual text first wordAfter
@@ -158,6 +177,7 @@ theorem stepBody_interpreted {domain : StateDomain} (calls : Expressions.Calls)
   have numberEq := equations.scalarLiteral text textValid (skipAt text position) firstBound
   have characterEq := interpreted_characterLiteral calls equations text textValid (skipAt text position) firstBound
   have quotedEq := interpreted_literal calls equations text textValid (skipAt text position) firstBound
+  have referenceEq := equations.readReference text textValid (skipAt text position) firstBound
   have wordEq := interpreted_name calls equations text textValid (skipAt text position) firstBound
   have dotValid : ValidToken (.symbol ".") := by unfold ValidToken; decide +kernel
   have selectorValid : ValidToken (.word "input_is_valid") := by unfold ValidToken; decide +kernel
@@ -171,7 +191,7 @@ theorem stepBody_interpreted {domain : StateDomain} (calls : Expressions.Calls)
     Field.get, stepLocals, Context.locals, Locals.set, lexical, modelPrimitives]
   simp only [ShellToken.word, ShellToken.symbol]
   simp only [reduceCtorEq, String.reduceEq, ↓reduceIte, ↓reduceDIte, firstEq, numberEq,
-    characterEq, quotedEq, wordEq, dotEq, selectorEq, decide_eq_true_eq, Bool.or_eq_true, Bool.and_eq_true, and_assoc]
+    characterEq, quotedEq, wordEq, referenceEq, dotEq, selectorEq, decide_eq_true_eq, Bool.or_eq_true, Bool.and_eq_true, and_assoc]
   unfold actualNameStep
   dsimp only
   by_cases stopped : after ≤ skipAt text position
@@ -213,6 +233,14 @@ theorem interpreted_step {domain : StateDomain} (calls : Expressions.Calls)
 theorem uninitialized_read_rejected :
     (Command.variable .number "word_after" "literal_position"
       (.beginBody (.result (.pair (.variable "word_after") (.truth true))))).checked parameters parameters = false := by
+  decide +kernel
+
+theorem scoped_reference_outside_block_rejected :
+    (Command.scopedGuard "reference" "scalar_expressions" "name_reference"
+      (.app (.app (.function .readReference) (.variable "text")) (.variable "position"))
+      (.truth false) (.pair (.number 0) (.truth false))
+      (.result (.pair (.field .referenceAfter (.variable "reference")) (.truth true)))).checked
+      parameters parameters = false := by
   decide +kernel
 
 end Silver.Predicate.ProcedureNameNative

@@ -7,7 +7,9 @@ public import Silver.ComposeAtomAdmission
 /-! The exact lexical traversal used to exclude a writable actual's spelling
 from every other actual. Numeric and quoted literals and attribute designators
 are skipped as syntax; the validity selector is skipped after a nonrange dot.
-Ordinary identifiers retain the case-insensitive test. -/
+A complete qualified reference skips both identifiers. Bare identifiers retain
+the case-insensitive test, including a qualifier prefix when the member lies
+outside the scanned span. -/
 namespace Silver.Predicate
 open Compose
 
@@ -37,10 +39,32 @@ def actualNameStep (text : Source) (position after targetFirst targetAfter : Nat
         then fixedAfter text (fixedAfter text first "." false) "input_is_valid" true else 0
       if selectorAfter > first ∧ selectorAfter ≤ after then ⟨selectorAfter, true⟩
       else
-        let wordAfter := nameAfter text first
-        if wordAfter > first ∧ wordAfter ≤ after then
-          ⟨wordAfter, !Named.equalName text first wordAfter targetFirst targetAfter⟩
-        else ⟨first + 1, true⟩
+        let reference := QualifiedNames.read text first
+        if reference.qualifierFirst ≠ 0 ∧ reference.after ≤ after then ⟨reference.after, true⟩
+        else
+          let wordAfter := nameAfter text first
+          if wordAfter > first ∧ wordAfter ≤ after then
+            ⟨wordAfter, !Named.equalName text first wordAfter targetFirst targetAfter⟩
+          else ⟨first + 1, true⟩
+
+private theorem qualifiedRead_nonzero {text : Source} {position : Nat}
+    (qualified : (QualifiedNames.read text position).qualifierFirst ≠ 0) :
+    (QualifiedNames.read text position).after ≠ 0 := by
+  unfold QualifiedNames.read at qualified ⊢
+  dsimp only at qualified ⊢
+  split at qualified
+  · exact False.elim (qualified rfl)
+  · rename_i named
+    simp only [named, ↓reduceIte]
+    split at qualified
+    · rename_i dot
+      simp only [dot, ↓reduceIte]
+      split at qualified
+      · exact False.elim (qualified rfl)
+      · rename_i member
+        simp only [member, ↓reduceIte]
+        omega
+    · exact False.elim (qualified rfl)
 
 theorem actualNameStep_progress (text : Source) (position after targetFirst targetAfter : Nat)
     (positionBound : position ≤ text.length + 1) :
@@ -89,9 +113,14 @@ theorem actualNameStep_progress (text : Source) (position after targetFirst targ
               · rename_i selector
                 exact .inr ⟨by dsimp only; omega, selector.2⟩
               · split
-                · rename_i identifier
-                  exact .inr ⟨by dsimp only; omega, identifier.2⟩
-                · exact .inr ⟨by dsimp only; omega, by dsimp only; omega⟩
+                · rename_i qualified
+                  have progress := (QualifiedNames.read_success text _ firstBound
+                    (qualifiedRead_nonzero qualified.1)).2.2.1
+                  exact .inr ⟨by dsimp only; omega, qualified.2⟩
+                · split
+                  · rename_i identifier
+                    exact .inr ⟨by dsimp only; omega, identifier.2⟩
+                  · exact .inr ⟨by dsimp only; omega, by dsimp only; omega⟩
 
 private theorem scalarLiteral_noDigit (text : Source) (position : Nat)
     (digit : 10 ≤ ScalarLiteral.digitValue (Cursor.byteAt text position)) :
@@ -138,13 +167,15 @@ theorem actualNameStep_number {text : Source}
   simp [actualNameStep, skipped, read, positionPositive, Nat.not_le.mpr positionBefore,
     show ¬ first ≥ after by omega, noCharacter, notDouble, show finish ≠ 0 by omega, finishBound]
 
-theorem actualNameStep_identifier {text bytes : Source}
+theorem actualNameStep_identifier_read {text bytes : Source}
     {position first finish after targetFirst targetAfter : Nat}
     (skipped : skipAt text position = first) (positionPositive : position ≠ 0)
     (firstPositive : first ≠ 0) (positionBefore : position < after)
     (identifier : Named.IdentifierAt text first bytes finish) (finishBound : finish ≤ after) :
     actualNameStep text position after targetFirst targetAfter =
-      ⟨finish, !Named.equalName text first finish targetFirst targetAfter⟩ := by
+      let reference := QualifiedNames.read text first
+      if reference.qualifierFirst ≠ 0 ∧ reference.after ≤ after then ⟨reference.after, true⟩
+      else ⟨finish, !Named.equalName text first finish targetFirst targetAfter⟩ := by
   have advance := (Named.identifier_bounds identifier).2.2.1
   have nameAfter : Compose.nameAfter text first = finish := by
     simp only [Compose.nameAfter, firstPositive, ↓reduceIte, Named.identifierEnd_complete identifier]
@@ -167,6 +198,83 @@ theorem actualNameStep_identifier {text bytes : Source}
     ↓reduceIte, skipped, show ¬ first ≥ after by omega, noCharacter, noNumber,
     ne_eq, not_true_eq_false, false_and, notDouble, notApostrophe, notDot, Nat.not_lt_zero, nameAfter,
     show finish > first from advance, finishBound, and_self]
+
+/-- A prefix reading of an identifier can use the ordinary spelling comparison
+when the scan ends there or the next source token cannot qualify that name. -/
+def NameBoundary (text : Source) (position limit : Nat) : Prop :=
+  position = limit ∨ ¬ QualifiedNames.singleDot text (skipAt text position)
+
+theorem NameBoundary.ofByte {text : Source} {position limit : Nat}
+    (other : Cursor.byteAt text (skipAt text position) ≠ 46) : NameBoundary text position limit :=
+  .inr fun dot => other dot.2.2.1
+
+private theorem qualifiedRead_extends {text bytes : Source} {position finish : Nat}
+    {reference : QualifiedNames.Reference} (reading : QualifiedNames.At text position reference)
+    (qualified : reference.qualifierFirst ≠ 0)
+    (identifier : Named.IdentifierAt text (skipAt text position) bytes finish) :
+    QualifiedNames.singleDot text (skipAt text finish) ∧ finish < reference.after := by
+  cases reading with
+  | bare => exact False.elim (qualified rfl)
+  | @qualified _ _ packageAfter _ _ package dot _ member =>
+      have same := (Named.identifier_unique identifier package).2
+      subst packageAfter
+      have prefixBounds := Named.identifier_bounds identifier
+      have start := QualifiedNames.skip_bounds text finish prefixBounds.2.2.2
+      have memberStart := QualifiedNames.skip_bounds text (QualifiedNames.skip text finish + 1)
+        (by have := dot.2.1; omega)
+      have memberEnd := (Named.identifier_bounds member).2.2.1
+      exact ⟨dot, by dsimp only; omega⟩
+
+theorem actualNameStep_identifier {text bytes : Source}
+    {position first finish after targetFirst targetAfter : Nat}
+    (skipped : skipAt text position = first) (positionPositive : position ≠ 0)
+    (firstPositive : first ≠ 0) (positionBefore : position < after)
+    (identifier : Named.IdentifierAt text first bytes finish) (finishBound : finish ≤ after)
+    (boundary : NameBoundary text finish after) :
+    actualNameStep text position after targetFirst targetAfter =
+      ⟨finish, !Named.equalName text first finish targetFirst targetAfter⟩ := by
+  rw [actualNameStep_identifier_read skipped positionPositive firstPositive positionBefore identifier finishBound]
+  dsimp only
+  apply ite_eq_right
+  rintro ⟨qualified, bounded⟩
+  subst first
+  change (QualifiedNames.read text (QualifiedNames.skip text position)).qualifierFirst ≠ 0 at qualified
+  change (QualifiedNames.read text (QualifiedNames.skip text position)).after ≤ after at bounded
+  rw [QualifiedNames.read_skipped] at qualified bounded
+  have extension := qualifiedRead_extends
+    (QualifiedNames.read_sound text position (qualifiedRead_nonzero qualified)) qualified identifier
+  exact boundary.elim (fun stop => by omega) (fun bare => bare extension.1)
+
+theorem actualNameStep_qualified {text : Source} {position limit targetFirst targetAfter : Nat}
+    {reference : QualifiedNames.Reference} (source : QualifiedNames.At text position reference)
+    (qualified : reference.qualifierFirst ≠ 0) (positionBound : position ≤ text.length + 1)
+    (finishBound : reference.after ≤ limit) :
+    actualNameStep text position limit targetFirst targetAfter = ⟨reference.after, true⟩ := by
+  have read := (QualifiedNames.read_skipped text position).trans (QualifiedNames.read_complete source)
+  have prefixBounds := QualifiedNames.skip_bounds text position positionBound
+  cases source with
+  | bare => exact False.elim (qualified rfl)
+  | @qualified _ _ packageAfter memberAfter positive package dot _ member =>
+      have idBounds := Named.identifier_bounds package
+      have dotStart := QualifiedNames.skip_bounds text packageAfter idBounds.2.2.2
+      have memberStart := QualifiedNames.skip_bounds text (QualifiedNames.skip text packageAfter + 1)
+        (by have := dot.2.1; omega)
+      have memberEnd := (Named.identifier_bounds member).2.2.1
+      change memberAfter ≤ limit at finishBound
+      have active : position ≠ 0 := by
+        intro zero
+        simp [QualifiedNames.skip, zero] at positive
+      rw [actualNameStep_identifier_read (first := QualifiedNames.skip text position) rfl active
+        (Nat.ne_of_gt positive) (by omega) package (by omega)]
+      rw [read]
+      exact ite_eq_left ⟨Nat.ne_of_gt positive, finishBound⟩
+
+theorem read_unqualified_of_no_name {text : Source} {position first : Nat}
+    (skipped : skipAt text position = first) (absent : nameAfter text first = 0) :
+    (QualifiedNames.read text first).qualifierFirst = 0 := by
+  subst first
+  change (QualifiedNames.read text (QualifiedNames.skip text position)).qualifierFirst = 0
+  rw [QualifiedNames.read_skipped, QualifiedNames.read_absent text position absent]
 
 def actualNameFree (text : Source) (position after targetFirst targetAfter : Nat) : Bool :=
   if position = 0 ∨ position > after then false
@@ -214,19 +322,29 @@ theorem actualNameFree_sound {text : Source} {position after targetFirst targetA
 termination_by text.length + 1 - position
 decreasing_by assumption
 
+/-- A partial grammar production can end after the package word of a selected
+name. At the scan limit or a syntactic boundary its endpoint carries the
+original executable trace. -/
+def ActualNameFreeCursor (text : Source) (limit targetFirst targetAfter position : Nat) : Prop :=
+  NameBoundary text position limit → ActualNameFreeTrace text limit targetFirst targetAfter position
+
+theorem ActualNameFreeTrace.cursor {text : Source} {limit targetFirst targetAfter position : Nat}
+    (trace : ActualNameFreeTrace text limit targetFirst targetAfter position) :
+    ActualNameFreeCursor text limit targetFirst targetAfter position := fun _ => trace
+
 theorem ActualNameFreeTrace.identifier {text bytes : Source}
     {position first finish after targetFirst targetAfter : Nat}
     (trace : ActualNameFreeTrace text after targetFirst targetAfter position)
     (before : position < after) (skipped : skipAt text position = first)
     (firstPositive : first ≠ 0) (identifier : Named.IdentifierAt text first bytes finish)
-    (finishBound : finish ≤ after) :
+    (finishBound : finish ≤ after) (boundary : NameBoundary text finish after) :
     Named.equalName text first finish targetFirst targetAfter = false ∧
       ActualNameFreeTrace text after targetFirst targetAfter finish := by
   cases trace with
   | done => omega
   | step positive _ nonzero free rest =>
       have step := actualNameStep_identifier (targetFirst := targetFirst) (targetAfter := targetAfter)
-        skipped positive firstPositive before identifier finishBound
+        skipped positive firstPositive before identifier finishBound boundary
       rw [step] at free rest
       exact ⟨by simpa only [Bool.not_eq_true'] using free, rest⟩
 
@@ -252,12 +370,12 @@ theorem actualNameFree_identifier_alias {text bytes : Source}
     {position first finish after targetFirst targetAfter : Nat}
     (before : position < after) (skipped : skipAt text position = first)
     (positive : first ≠ 0) (identifier : Named.IdentifierAt text first bytes finish)
-    (finishBound : finish ≤ after)
+    (finishBound : finish ≤ after) (boundary : NameBoundary text finish after)
     (same : Named.equalName text first finish targetFirst targetAfter = true) :
     actualNameFree text position after targetFirst targetAfter = false := by
   apply Bool.eq_false_iff.mpr
   intro accepted
-  have excluded := ((actualNameFree_sound accepted).identifier before skipped positive identifier finishBound).1
+  have excluded := ((actualNameFree_sound accepted).identifier before skipped positive identifier finishBound boundary).1
   rw [same] at excluded
   contradiction
 

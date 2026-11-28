@@ -66,7 +66,7 @@ theorem ProcedureUpdatesTailAt.other_avoids
   have payload := source.actuals.payloads other otherMember
   have location := source.actuals.locations positionBound other otherMember
   exact ((actualNameFree_sound excluded).procedureActual payload location.2.2.2
-    (Nat.le_refl _) spelling (spelling.inNamespace scalarBound booleanBound)).1
+    (Nat.le_refl _) spelling (spelling.inNamespace scalarBound booleanBound) (.inl rfl)).1
 
 theorem ProcedureUpdatesTailAt.actualsApart
     {text context incoming catalog first last callFirst callAfter scan entries result}

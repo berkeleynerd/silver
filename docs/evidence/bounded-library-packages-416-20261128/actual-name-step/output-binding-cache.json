@@ -1,0 +1,212 @@
+{
+  "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/declaration-context-416",
+  "destination": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416",
+  "origin_run": "20261128T073439-ba3e0612dafa",
+  "copied": [
+    "Silver.OutputBodyCertificate",
+    "Silver.OutputBodyLines7",
+    "Silver.OutputBodyLines6",
+    "Silver.OutputBodyLines5",
+    "Silver.OutputBodyLines4",
+    "Silver.OutputBodyLines3",
+    "Silver.OutputBodyLines2",
+    "Silver.OutputBodyLines1",
+    "Silver.OutputBodyLines0",
+    "Silver.OutputProfileBodySource",
+    "Silver.CertificateJoinWitness",
+    "Silver.OutputSpecCertificate",
+    "Silver.OutputProfileSpecSource",
+    "Silver.SourceBridge",
+    "Silver.ReviewedSourceShape",
+    "Silver.SupportedTools",
+    "Silver.Precedence",
+    "Silver.ProfileBodyCertificate",
+    "Silver.ProfileBodySource"
+  ],
+  "already_matching_main_olean_at_final_transfer_pass": [
+    "Silver.OutputSourceBridge",
+    "Silver.ReviewedOutputShape",
+    "Silver.OutputRuntime",
+    "Silver.OutputLiteral",
+    "Silver.Admission",
+    "Silver.Lexical",
+    "Silver.OutputExpressions",
+    "Silver.RecursiveBridge",
+    "Silver.Uniqueness",
+    "Silver.Cursor",
+    "Silver.Expressions",
+    "Silver.OutputEquations",
+    "Silver.OutputAdmission",
+    "Silver.OutputLibcCertificate",
+    "Silver.OutputLibcSpecSource",
+    "Silver.CertificateWitness",
+    "Silver.SourceLexer",
+    "Silver.IOBodyCertificate",
+    "Silver.IoBodySource",
+    "Silver.IOSpecCertificate",
+    "Silver.IoSpecSource",
+    "Silver.OutputLexicalBodyCertificate",
+    "Silver.OutputLexicalBodySource",
+    "Silver.OutputLexicalSpecCertificate",
+    "Silver.OutputLexicalSpecSource",
+    "Silver.Semantics",
+    "Silver.SourceDeclarations",
+    "Silver.ProfileSpecCertificate",
+    "Silver.ProfileSpecSource"
+  ],
+  "transfer_recheck": "A first pass stopped at the generated OutputBodyCertificate after equating the checked-in historical candidate with the generated workspace file. The final pass checks generated certificates against identical regenerated workspace bytes, captured Ada and generator inputs. Some already-matching families had been copied before that first pass stopped.",
+  "proof_sources": {
+    "Silver.OutputSourceBridge": "e7fc284a505a85d250f49276321aca07e546adb52684fc39c98aa982a92dad6e",
+    "Silver.ReviewedOutputShape": "3622045386986afc6d3c0498484f521e4778c9da1cf7d4de699c0a2e209bcc30",
+    "Silver.OutputRuntime": "8de398702eaafc91bfac211826d603884f33cf17ca8e978a1b20e7bede58a77b",
+    "Silver.OutputLiteral": "63719bdceb215f79a6fa02aec7bf41623d28aa844352f157ac40e1a4b679145d",
+    "Silver.Admission": "7c756102bc689b108aa0d5b2c41a68868d07f21230282891d776ef0994f2faf2",
+    "Silver.Lexical": "bd6025d6dc26fd8d984de90bc4a00b63e30d76c27e3db086358aeaa5712ad372",
+    "Silver.OutputExpressions": "c14f6ada874c9d8a992877e133f45d1c4772a257a67b6b707cd5a1fc0928e2b8",
+    "Silver.RecursiveBridge": "74229e5a10f180157d22a41f92ccbc6602270c4de3c5b8dbcfbd2fa4a4138b98",
+    "Silver.Uniqueness": "0ce809f557997c576c57ae0b4dbd82e0f182dc5f0de67ce0ec2fc454400d4ba5",
+    "Silver.Cursor": "c5316bac7eb2a733fcda3787d23ee16e8e3b963ef31f6b7e26d285eb7e517ac3",
+    "Silver.Expressions": "b621d8de046a9e7abaf77e581b9c300c8b57e826c3b832f9347db1e3ebea0f0e",
+    "Silver.OutputEquations": "1be49d4c24e9da863e07c01ed3c434bf5e45e6e53d4dfe56b74ee93cfe3c6915",
+    "Silver.OutputAdmission": "b678cf9396870c7cb13ec37bdc354e889b2956c44c391849c68b6b7c522569db",
+    "Silver.OutputLibcCertificate": "e320d25d3f2cf5e060343c8c5dc03412421448b5478a3d31e9ef7e70333a109d",
+    "Silver.OutputLibcSpecSource": "e74a7f2b67380f4e8be71a029e2aabb6a998a8b40dc4c2ca1d216e3853d4ba85",
+    "Silver.CertificateWitness": "7f64ba1832d59532bdfcf56d06cfb3d9589fdb71c2e39e0bc88326b2d8757f2d",
+    "Silver.SourceLexer": "6c2824f4ed5b303b3a3f3ec94d8cdb650ffbd86103eef842a32a3c6f3755a8eb",
+    "Silver.IOBodyCertificate": "c21f28aace3a9aa2321d2d46c25ca28230acf356e4ed4943816a520bbec7c38d",
+    "Silver.IoBodySource": "0be4490e38cab6ca01744e6714bfc66e7bda48e40b1a0559eeb59ff14e945ec5",
+    "Silver.IOSpecCertificate": "f38c3ded285be1beace588781df4617d1b26f8a1d47695f88e1d58aa7bc872d0",
+    "Silver.IoSpecSource": "ceab790928b8fe2ce3c8fb4d6974335b8ced5b3709d972d6189b0b27e8ed6f65",
+    "Silver.OutputLexicalBodyCertificate": "bb14308c6d56884e6fce05faf9f0beed1bf4c51fbff55ad1996a1a25db01679e",
+    "Silver.OutputLexicalBodySource": "ca21596a9f68b21240ff0b4056b60163d518384714ab226f42e27f8448c5f249",
+    "Silver.OutputLexicalSpecCertificate": "c3141c3e825592e0f55a6d03ce12fd4d5e170de8e96da31bf3930be3bcb9e176",
+    "Silver.OutputLexicalSpecSource": "e6e310be34d3a6fc4bd173f75dd6f83fbf3919ae6859a46d459c8780df4b81c2",
+    "Silver.OutputBodyCertificate": "3db9fe34b7cd19069c83809b03425eb950f89c9ed567e2c8ae5d785364142351",
+    "Silver.OutputBodyLines7": "c0861387b1a5e9de2f6bbc1809fdbeacd7c9e9f1fdacdc8e4673d46ffa2d3c1b",
+    "Silver.OutputBodyLines6": "66f9b104e64d434e1f7f2ffcb4b81a476b95cbca3dccb14eee557d9250b42ea9",
+    "Silver.OutputBodyLines5": "6b6dddc4f3cb9ebea3123303855b280c1e21eff6b46e4115e2615d7a681344df",
+    "Silver.OutputBodyLines4": "32a709005610a5c4823a92e0c1d3434d0e5852236fee086553787b0ce10bff0d",
+    "Silver.OutputBodyLines3": "e4fa86639a3b1df28273bae5659f76b86096aa23ef1bb076f421e630acc21b0d",
+    "Silver.OutputBodyLines2": "b0618b16832a6a13263d9c741f659b485fb481d31163c8299965dffec87909de",
+    "Silver.OutputBodyLines1": "aebaa032128ae4719f2d923ab6f7c0c31683da357967c3f0dca806b82e51c79b",
+    "Silver.OutputBodyLines0": "ffdd4b7df274d93abe86a1804945bb8eada5550ea821490dd801e0ef616bf06c",
+    "Silver.OutputProfileBodySource": "35ef9119ab63f6e20483c936107241bc997f9f3378181beb45f7ed7bab72938f",
+    "Silver.CertificateJoinWitness": "9d2c96d2a52eb75370e2e663cb14d5a4051a049e45ca9115bb20f4c2677ef51d",
+    "Silver.OutputSpecCertificate": "691e162b9430002731055355454aa74ed114e8c5f530ba85081611f477f5c1d2",
+    "Silver.OutputProfileSpecSource": "ba94c55928192eb6bd4794589610901175e2a86b027eb98e2750add18ad4205b",
+    "Silver.SourceBridge": "fb6e453eef55060ce55fe317c4904910cba24948974b654ed52e0a875cd08663",
+    "Silver.ReviewedSourceShape": "4b96e9d594d84a4a4320eecc6d72ae7afdf2c67e306210cc1a8ac1466721577f",
+    "Silver.SupportedTools": "df6e83a3c749450cb89a654de40ab48fb116ce08ac0719e704e2d7bffb104308",
+    "Silver.Semantics": "e48c78320442bad705f45007677bb3adddabdf38e37bf61d9a2527319fe5d89c",
+    "Silver.Precedence": "2c5492cd560887d79682fd025b2eb26b3544f90df41d7aafedc4bf13b64da12a",
+    "Silver.SourceDeclarations": "8fa7137ece364ade168a57abb4532e4f108eb9794f287c8d7bc69e9e12cb4dee",
+    "Silver.ProfileBodyCertificate": "8e4ae79554e8907c9c20daa5752eddd2502264e749581eb66f69080b3570d2d6",
+    "Silver.ProfileBodySource": "fca8b72acaa4fa8fc9f9563b2c4f2c1e98bcad3e4ce837c7d6f4962f7c46a1fb",
+    "Silver.ProfileSpecCertificate": "a988864b85ab38e60f1d3df4bd4f4fe237dc34a4f057accef1584d747800c539",
+    "Silver.ProfileSpecSource": "096f5c5c7f98434a5d07538a45e160e5d9416866f67f48c9225584b8d409a0fc"
+  },
+  "generated_certificates": {
+    "Silver.OutputLibcCertificate": {
+      "regenerated_workspace_sha256": "e320d25d3f2cf5e060343c8c5dc03412421448b5478a3d31e9ef7e70333a109d",
+      "authoritative_ada": "src/silver_output_libc.ads",
+      "ada_sha256": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229"
+    },
+    "Silver.IOBodyCertificate": {
+      "regenerated_workspace_sha256": "c21f28aace3a9aa2321d2d46c25ca28230acf356e4ed4943816a520bbec7c38d",
+      "authoritative_ada": "src/silver_io.adb",
+      "ada_sha256": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358"
+    },
+    "Silver.IOSpecCertificate": {
+      "regenerated_workspace_sha256": "f38c3ded285be1beace588781df4617d1b26f8a1d47695f88e1d58aa7bc872d0",
+      "authoritative_ada": "src/silver_io.ads",
+      "ada_sha256": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c"
+    },
+    "Silver.OutputLexicalBodyCertificate": {
+      "regenerated_workspace_sha256": "bb14308c6d56884e6fce05faf9f0beed1bf4c51fbff55ad1996a1a25db01679e",
+      "authoritative_ada": "src/silver_output_lexical.adb",
+      "ada_sha256": "f2bb3e0d79050e8a89104ac5387f33274a3f0f977c43485ce1571515b68448fc"
+    },
+    "Silver.OutputLexicalSpecCertificate": {
+      "regenerated_workspace_sha256": "c3141c3e825592e0f55a6d03ce12fd4d5e170de8e96da31bf3930be3bcb9e176",
+      "authoritative_ada": "src/silver_output_lexical.ads",
+      "ada_sha256": "30ff28d51c62e822a96afc66ae8d325299ad228fc0392b885f4dc82f25783768"
+    },
+    "Silver.OutputBodyCertificate": {
+      "regenerated_workspace_sha256": "3db9fe34b7cd19069c83809b03425eb950f89c9ed567e2c8ae5d785364142351",
+      "authoritative_ada": "src/silver_output_profile.adb",
+      "ada_sha256": "f91894e7a0f7088abd621313e731b71424fd031783faa5d8b9a2f3a180f699da"
+    },
+    "Silver.OutputBodyLines7": {
+      "regenerated_workspace_sha256": "c0861387b1a5e9de2f6bbc1809fdbeacd7c9e9f1fdacdc8e4673d46ffa2d3c1b",
+      "authoritative_ada": "src/silver_output_profile.adb",
+      "ada_sha256": "f91894e7a0f7088abd621313e731b71424fd031783faa5d8b9a2f3a180f699da"
+    },
+    "Silver.OutputBodyLines6": {
+      "regenerated_workspace_sha256": "66f9b104e64d434e1f7f2ffcb4b81a476b95cbca3dccb14eee557d9250b42ea9",
+      "authoritative_ada": "src/silver_output_profile.adb",
+      "ada_sha256": "f91894e7a0f7088abd621313e731b71424fd031783faa5d8b9a2f3a180f699da"
+    },
+    "Silver.OutputBodyLines5": {
+      "regenerated_workspace_sha256": "6b6dddc4f3cb9ebea3123303855b280c1e21eff6b46e4115e2615d7a681344df",
+      "authoritative_ada": "src/silver_output_profile.adb",
+      "ada_sha256": "f91894e7a0f7088abd621313e731b71424fd031783faa5d8b9a2f3a180f699da"
+    },
+    "Silver.OutputBodyLines4": {
+      "regenerated_workspace_sha256": "32a709005610a5c4823a92e0c1d3434d0e5852236fee086553787b0ce10bff0d",
+      "authoritative_ada": "src/silver_output_profile.adb",
+      "ada_sha256": "f91894e7a0f7088abd621313e731b71424fd031783faa5d8b9a2f3a180f699da"
+    },
+    "Silver.OutputBodyLines3": {
+      "regenerated_workspace_sha256": "e4fa86639a3b1df28273bae5659f76b86096aa23ef1bb076f421e630acc21b0d",
+      "authoritative_ada": "src/silver_output_profile.adb",
+      "ada_sha256": "f91894e7a0f7088abd621313e731b71424fd031783faa5d8b9a2f3a180f699da"
+    },
+    "Silver.OutputBodyLines2": {
+      "regenerated_workspace_sha256": "b0618b16832a6a13263d9c741f659b485fb481d31163c8299965dffec87909de",
+      "authoritative_ada": "src/silver_output_profile.adb",
+      "ada_sha256": "f91894e7a0f7088abd621313e731b71424fd031783faa5d8b9a2f3a180f699da"
+    },
+    "Silver.OutputBodyLines1": {
+      "regenerated_workspace_sha256": "aebaa032128ae4719f2d923ab6f7c0c31683da357967c3f0dca806b82e51c79b",
+      "authoritative_ada": "src/silver_output_profile.adb",
+      "ada_sha256": "f91894e7a0f7088abd621313e731b71424fd031783faa5d8b9a2f3a180f699da"
+    },
+    "Silver.OutputBodyLines0": {
+      "regenerated_workspace_sha256": "ffdd4b7df274d93abe86a1804945bb8eada5550ea821490dd801e0ef616bf06c",
+      "authoritative_ada": "src/silver_output_profile.adb",
+      "ada_sha256": "f91894e7a0f7088abd621313e731b71424fd031783faa5d8b9a2f3a180f699da"
+    },
+    "Silver.OutputSpecCertificate": {
+      "regenerated_workspace_sha256": "691e162b9430002731055355454aa74ed114e8c5f530ba85081611f477f5c1d2",
+      "authoritative_ada": "src/silver_output_profile.ads",
+      "ada_sha256": "196aa3b3a9f4401cf542397e34c1c0a93d9375b462d3e4fb4460fafa8029f2f1"
+    },
+    "Silver.ProfileBodyCertificate": {
+      "regenerated_workspace_sha256": "8e4ae79554e8907c9c20daa5752eddd2502264e749581eb66f69080b3570d2d6",
+      "authoritative_ada": "src/silver_profile.adb",
+      "ada_sha256": "0a4173d5e37f7561e21c89e1e15f931728c721b4fb6f8fb3b667c5334798cff4"
+    },
+    "Silver.ProfileSpecCertificate": {
+      "regenerated_workspace_sha256": "a988864b85ab38e60f1d3df4bd4f4fe237dc34a4f057accef1584d747800c539",
+      "authoritative_ada": "src/silver_profile.ads",
+      "ada_sha256": "15f2b737ff4e29e191583b4ae57ad9f5661fa1322fa6cd113080f201539b79c6"
+    }
+  },
+  "artifact_count": 768,
+  "copied_or_updated_files": 311,
+  "non_lean_and_configuration_inputs_verified": 154,
+  "artifact_sha256_manifest": "a948b7347f9a4b939b2b361d760e384adae57d926ce9d9cdf80424619bdbcf34",
+  "all_native_files": 141,
+  "native_sha256_manifest": "0e203833d5e9133156b32047dc05f53850fb31951a4908dfe42a95942b59220c",
+  "tools": {
+    ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d"
+  },
+  "worktree_lakefile": "d7a9865b494722c505f6f628e4dc14e8d6884ebdcd65ba2e399e86bcadfba102",
+  "toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+  "source_and_managed_workspace_hashes_match": true,
+  "copied_artifact_hashes_and_independent_inodes_match": true,
+  "managed_tool_marker_exists": true,
+  "traces_rewritten": false,
+  "checked_at": "2026-11-28T08:04:18.544838+00:00"
+}

@@ -8,66 +8,43 @@ public import Silver.ProcedureNameIdentity
 namespace Silver.Predicate
 open Compose
 
-/-- A successful lexical exclusion traverses a complete qualified reference.
-The existing Input_Is_Valid selector fast path ends at that same identifier;
-it cannot skip a later token in the expression. -/
+theorem NameBoundary.ofReference {text : Source} {position limit : Nat} {reference : QualifiedNames.Reference}
+    (source : QualifiedNames.At text position reference) : NameBoundary text position limit := by
+  cases source with
+  | bare _ identifier _ | qualified _ identifier _ _ _ => exact .ofIdentifier identifier
+
+/-- The native scanner consumes a complete qualified reference in one step.
+A bare production supplies its own no-dot evidence for ordinary spelling. -/
 theorem ActualNameFreeTrace.reference {text : Source}
     {position limit targetFirst targetAfter : Nat} {reference : QualifiedNames.Reference}
     (trace : ActualNameFreeTrace text limit targetFirst targetAfter position)
     (source : QualifiedNames.At text position reference)
     (positionBound : position ≤ text.length + 1) (finishBound : reference.after ≤ limit) :
     ActualNameFreeTrace text limit targetFirst targetAfter reference.after := by
-  have start := QualifiedNames.skip_bounds text position positionBound
-  cases source with
-  | bare positive identifier _ =>
-      dsimp only at finishBound ⊢
-      simp only [show QualifiedNames.skip = skipAt from rfl] at *
-      have bounds := Named.identifier_bounds identifier
-      exact (trace.identifier (by change position ≤ skipAt text position ∧ _ at start; omega)
-        rfl (Nat.ne_of_gt positive) identifier finishBound).2
-  | @qualified packageBytes memberBytes packageAfter memberAfter positive packageName dotted memberPositive memberName =>
-      dsimp only at finishBound ⊢
-      dsimp only [QualifiedNames.singleDot] at dotted
-      simp only [show QualifiedNames.skip = skipAt from rfl] at *
-      have packageBounds := Named.identifier_bounds packageName
-      have dotBounds := QualifiedNames.skip_bounds text packageAfter packageBounds.2.2.2
-      change packageAfter ≤ skipAt text packageAfter ∧ _ at dotBounds
-      have memberBounds := Named.identifier_bounds memberName
-      have memberStart := QualifiedNames.skip_bounds text
-        (skipAt text packageAfter + 1) (by omega)
-      change skipAt text packageAfter + 1 ≤ skipAt text (skipAt text packageAfter + 1) ∧ _ at memberStart
-      have afterPackage := (trace.identifier
-        (by change position ≤ skipAt text position ∧ _ at start; omega) rfl
-        (Nat.ne_of_gt positive) packageName (by omega)).2
-      cases afterPackage with
-      | done => omega
-      | step packagePositive packageBefore _ _ rest =>
-          rw [actualNameStep_dot rfl packagePositive packageBefore (by omega) dotted.2.2.1] at rest
-          dsimp only at rest
-          have finishFromDot (next : ActualNameFreeTrace text limit targetFirst targetAfter
-              (skipAt text packageAfter + 1)) : ActualNameFreeTrace text limit targetFirst targetAfter memberAfter :=
-            (next.identifier (by omega) rfl (Nat.ne_of_gt memberPositive) memberName finishBound).2
-          by_cases enabled : skipAt text packageAfter > 1 ∧ Cursor.byteAt text (skipAt text packageAfter - 1) ≠ 46
-          · rw [ite_eq_left enabled] at rest
-            by_cases consumed :
-                fixedAfter text (fixedAfter text (skipAt text packageAfter) "." false) "input_is_valid" true > skipAt text packageAfter ∧
-                fixedAfter text (fixedAfter text (skipAt text packageAfter) "." false) "input_is_valid" true ≤ limit
-            · rw [ite_eq_left consumed] at rest
-              have dotFixed : fixedAfter text (skipAt text packageAfter) "." false =
-                  skipAt text packageAfter + 1 :=
-                fixedDot_after (by omega) dotted.2.1 (skipAt_idempotent _ _) dotted.2.2.1
-              rw [dotFixed] at consumed rest
-              obtain ⟨bytes, selected⟩ := fixedIdentifier_source
-                (show skipAt text packageAfter + 1 ≤ text.length + 1 by omega)
-                (word := "input_is_valid") (by decide) (by omega :
-                  fixedAfter text (skipAt text packageAfter + 1) "input_is_valid" true ≠ 0)
-              have same := (Named.identifier_unique selected memberName).2
-              simpa only [same] using rest
-            · rw [ite_eq_right consumed] at rest
-              exact finishFromDot rest
-          · rw [ite_eq_right enabled] at rest
-            simp only [Nat.not_lt_zero, false_and, ite_false] at rest
-            exact finishFromDot rest
+  by_cases qualified : reference.qualifierFirst ≠ 0
+  · have step := actualNameStep_qualified (targetFirst := targetFirst) (targetAfter := targetAfter)
+      source qualified positionBound finishBound
+    have read := QualifiedNames.read_complete source
+    have positive : (QualifiedNames.read text position).after ≠ 0 := by
+      rw [read]
+      cases source with
+      | bare _ identifier _ | qualified _ _ _ _ identifier =>
+          have := (Named.identifier_bounds identifier).2.2.1
+          dsimp only
+          omega
+    have advance := (QualifiedNames.read_success text position positionBound positive).2.2.1
+    rw [read] at advance
+    cases trace with
+    | done => omega
+    | step _ _ _ _ rest => simpa only [step] using rest
+  · cases source with
+    | bare positive identifier bare =>
+        have start := QualifiedNames.skip_bounds text position positionBound
+        have advance := (Named.identifier_bounds identifier).2.2.1
+        dsimp only at finishBound
+        exact (trace.identifier (first := QualifiedNames.skip text position) (by omega) rfl
+          (Nat.ne_of_gt positive) identifier finishBound (.inr bare)).2
+    | qualified positive => exact False.elim (qualified (Nat.ne_of_gt positive))
 
 theorem scalarLookupFrom_qualifier {text : Source} {names : ScalarExpression.Environment}
     {first after count index qualifierFirst qualifierAfter : Nat}

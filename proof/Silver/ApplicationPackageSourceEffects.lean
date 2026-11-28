@@ -162,7 +162,8 @@ theorem named_read {text : Source} {context : ParseContext} {info : PackageBindi
     (valid : 0 < text.length ∧ text.length ≤ maxSourceLength)
     (declarations : StateDeclarations text info.states)
     (capacity : info.states.length ≤ PackageBindings.maxStates)
-    (positionBound : position ≤ text.length + 1) (endBound : after ≤ limit) :
+    (positionBound : position ≤ text.length + 1) (endBound : after ≤ limit)
+    (boundary : NameBoundary text after limit) :
     ∀ cell ∈ globalCells (layout bound info context) [target],
       cell ∈ info.effectCells (stateReads modelCalls text context info position limit) := by
   have advance := source.advance positionBound
@@ -188,7 +189,7 @@ theorem named_read {text : Source} {context : ParseContext} {info : PackageBindi
     rw [lookup] at spelling
     simp only [PackageBindings.sameName, Bool.and_eq_true] at spelling
     have occurrence := actualNameFree_identifier_alias (Nat.lt_of_lt_of_le advance endBound)
-      skipped firstPositive identifier endBound (equalName_symm spelling.2)
+      skipped firstPositive identifier endBound boundary (equalName_symm spelling.2)
     have nonzero : position ≠ 0 := by
       intro zero
       subst position
@@ -666,7 +667,7 @@ theorem target_read_included {text : Source} {context : ParseContext}
     exact present
   have named := procedureTargetActual_name nativePresent
   rw [target, ← ends] at named
-  have lexical := named_read (bound := bound) named valid declarations capacity firstBound (Nat.le_refl _)
+  have lexical := named_read (bound := bound) named valid declarations capacity firstBound (Nat.le_refl _) (.inl rfl)
   have recorded := read_actuals_row_reads read slot positive mode present
   have readCells (object : ScalarFunctions.Target) :
       actualReads (ScalarProcedures.targetRead object) = [ScalarProcedures.targetCell object] := by

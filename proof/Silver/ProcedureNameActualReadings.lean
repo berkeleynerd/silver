@@ -38,7 +38,7 @@ theorem ActualNameFreeTrace.valueActual {text : Source} {context : ParseContext}
     (source : ActualAt text context position facts formal actual after)
     (positionBound : position ≤ text.length + 1) (finishBound : after ≤ limit)
     (spelling : CellSpelling text context targetFirst targetAfter target) (targetBound : target.InScalarNamespace) :
-    valueMentions target actual = false ∧ ActualNameFreeTrace text limit targetFirst targetAfter after := by
+    valueMentions target actual = false ∧ ActualNameFreeCursor text limit targetFirst targetAfter after := by
   cases source.payload with
   | integer scalar kind reading nonempty included =>
       have bounds := reading.cursorBounds
@@ -49,7 +49,7 @@ theorem ActualNameFreeTrace.valueActual {text : Source} {context : ParseContext}
       rw [← finish] at finishBound ⊢
       obtain ⟨free, following⟩ := trace.scalar reading finishBound
         (spelling.scalarLookup facts) (scalarIndex_bounded targetBound)
-      refine ⟨?_, following⟩
+      refine ⟨?_, following.cursor⟩
       cases target with
       | integer => exact free
       | boolean => rfl
@@ -105,16 +105,17 @@ theorem ActualNameFreeTrace.procedureActual {text : Source} {context : ParseCont
     (trace : ActualNameFreeTrace text limit targetFirst targetAfter position)
     (source : ProcedureActualAt text context position facts formal actual after)
     (positionBound : position ≤ text.length + 1) (finishBound : after ≤ limit)
-    (spelling : CellSpelling text context targetFirst targetAfter target) (targetBound : target.InScalarNamespace) :
+    (spelling : CellSpelling text context targetFirst targetAfter target) (targetBound : target.InScalarNamespace)
+    (boundary : NameBoundary text after limit) :
     Actual.avoids target actual = true ∧ ActualNameFreeTrace text limit targetFirst targetAfter after := by
   cases source with
   | input _ reading =>
       obtain ⟨free, following⟩ := trace.valueActual reading positionBound finishBound spelling targetBound
-      exact ⟨by simp only [Actual.avoids, free, Bool.not_false], following⟩
+      exact ⟨by simp only [Actual.avoids, free, Bool.not_false], following boundary⟩
   | target _ positive =>
       have name := procedureTargetActual_name positive
       have advance := name.advance positionBound
-      obtain ⟨apart, following⟩ := name.apart spelling trace (by omega) finishBound
+      obtain ⟨apart, following⟩ := name.apart spelling trace (by omega) finishBound boundary
       exact ⟨by simp only [Actual.avoids, bne_iff_ne]; exact apart, following⟩
 
 theorem ProcedureActualsTailAt.advance {text context facts catalog position first last ordinal named seen entries after}

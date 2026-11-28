@@ -82,7 +82,7 @@ private theorem target_avoids_other {text : Source} {context : Predicate.Native.
     rw [Bool.and_eq_true]
     exact ⟨decide_eq_true different, congrArg Bool.not present⟩
   exact ((actualNameFree_sound noName).procedureActual (other.procedure_source otherEnd) otherStart (Nat.le_refl _)
-    spelling (spelling.inNamespace scalarBound booleanBound)).1
+    spelling (spelling.inNamespace scalarBound booleanBound) (.inl rfl)).1
 
 private theorem FormalArgumentsAt.member_slot {text context input info frame slots arguments}
     (source : FormalArgumentsAt text context input info frame slots arguments) {argument} (member : argument ∈ arguments) :

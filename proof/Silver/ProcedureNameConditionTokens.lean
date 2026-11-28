@@ -9,9 +9,9 @@ public import Silver.PredicateConditionSound
 namespace Silver.Predicate
 open Compose
 
-theorem ActualNameFreeTrace.comparison {text : Source}
+theorem ActualNameFreeCursor.comparison {text : Source}
     {position limit targetFirst targetAfter : Nat}
-    (trace : ActualNameFreeTrace text limit targetFirst targetAfter position)
+    (trace : ActualNameFreeCursor text limit targetFirst targetAfter position)
     (positionBound : position ≤ text.length + 1)
     (accepted : (Predicate.comparisonAt text position).after ≠ 0)
     (finishBound : (Predicate.comparisonAt text position).after ≤ limit) :
@@ -20,21 +20,21 @@ theorem ActualNameFreeTrace.comparison {text : Source}
   split
   · rename_i found
     rw [ite_eq_left found] at finishBound
-    exact trace.fixedPair (left := '/') (right := '=') positionBound
+    exact (trace (.ofFixed positionBound found (by decide))).fixedPair (left := '/') (right := '=') positionBound
       (by unfold OrdinarySymbol; decide) (by unfold OrdinarySymbol; decide) (by decide) (by decide) found finishBound
   · rename_i absent
     simp only [absent, ↓reduceIte] at accepted finishBound
     split
     · rename_i found
       rw [ite_eq_left found] at finishBound
-      exact trace.fixedPair (left := '<') (right := '=') positionBound
+      exact (trace (.ofFixed positionBound found (by decide))).fixedPair (left := '<') (right := '=') positionBound
         (by unfold OrdinarySymbol; decide) (by unfold OrdinarySymbol; decide) (by decide) (by decide) found finishBound
     · rename_i absent
       simp only [absent, ↓reduceIte] at accepted finishBound
       split
       · rename_i found
         rw [ite_eq_left found] at finishBound
-        exact trace.fixedPair (left := '>') (right := '=') positionBound
+        exact (trace (.ofFixed positionBound found (by decide))).fixedPair (left := '>') (right := '=') positionBound
           (by unfold OrdinarySymbol; decide) (by unfold OrdinarySymbol; decide) (by decide) (by decide) found finishBound
       · rename_i absent
         simp only [absent, ↓reduceIte] at accepted finishBound
@@ -58,13 +58,13 @@ theorem ActualNameFreeTrace.comparison {text : Source}
               simp only [absent, ↓reduceIte] at accepted
               contradiction
 
-theorem ActualNameFreeTrace.logicalChain {text : Source}
+theorem ActualNameFreeCursor.logicalChain {text : Source}
     {position limit targetFirst targetAfter : Nat} {operator : ChainKind}
-    (trace : ActualNameFreeTrace text limit targetFirst targetAfter position)
+    (trace : ActualNameFreeCursor text limit targetFirst targetAfter position)
     (positionBound : position ≤ text.length + 1)
     (accepted : chainAfter text position operator ≠ 0)
     (finishBound : chainAfter text position operator ≤ limit) :
-    ActualNameFreeTrace text limit targetFirst targetAfter (chainAfter text position operator) := by
+    ActualNameFreeCursor text limit targetFirst targetAfter (chainAfter text position operator) := by
   cases operator with
   | shortAnd =>
       have firstPositive := Compose.Expressions.model_fixed_input_nonzero text _ "then" true accepted

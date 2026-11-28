@@ -81,7 +81,7 @@ theorem ActualNameFreeTrace.imageSyntax {text : Source}
     rw [typeSame]
     omega)
   rw [typeSame] at afterType
-  have afterAttribute := afterType.attribute (by
+  have afterAttribute := (afterType (.ofFixed typeBound tickPositive (by decide))).attribute (by
     omega) rfl (by omega) tickByte attributeSource' longName (by omega)
   have afterOpen := afterAttribute.fixedSymbol (byte := '(') attributeEndBound
     (by unfold OrdinarySymbol; decide) opening (show fixedAfter text parts.attributeAfter "(" false ≤ limit by omega)

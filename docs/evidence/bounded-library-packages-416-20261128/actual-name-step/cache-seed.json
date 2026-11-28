@@ -1,0 +1,14 @@
+{
+  "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/declaration-context-416/.silver/linux-x86_64/proof/.lake/build",
+  "destination": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.silver/linux-x86_64/proof/.lake/build",
+  "source_run_ids": [
+    "20261128T072126-dff59669ac02",
+    "20261128T073439-ba3e0612dafa"
+  ],
+  "source_run_scopes": "ProcedureDeclarationModelSource; VisibilityHiddenWord and OutputSourceBridge. The build also contains older objects outside these scopes.",
+  "transfer": "cp -a --reflink=auto; verified every filename, SHA-256 and independent inode before running the managed rehash",
+  "files": 13064,
+  "bytes": 2023335585,
+  "ordered_path_sha256_manifest": "004d1edd59fafcbe644a19c4271cf6799287dae4fff67e6a8112cf8242d6d07f",
+  "managed_reuse": "None from this initial transfer. The new workspace lacked .silver-cache-tools.json. prepare_tool_cache cleared the candidate .lake directory before the first canonical run. Later runs reused their locally validated objects."
+}

@@ -1,0 +1,289 @@
+[
+  {
+    "run": "20261128T074001-d99e07801957",
+    "scope": [
+      "Silver.ProcedureNameFreeNative"
+    ],
+    "fingerprint": "61ee17dbfa13b362138fc418a1ca3419de317d92a9319f599159864b7937e0db",
+    "allocation": {
+      "memory_mb": {
+        "actual": 8192,
+        "automatic": null,
+        "requested": 8192
+      },
+      "threads": {
+        "actual": 4,
+        "automatic": 4,
+        "requested": null
+      },
+      "workers": {
+        "actual": 4,
+        "automatic": 4,
+        "requested": null
+      }
+    },
+    "affinity": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "events_sha256": "94dff35ca0115b3e9af0aa0e6fc686c47bec8bf5dacf792e726acf5fc59735f9",
+    "log_sha256": "4b67c947eb24b478e79d6532826267171e99d4ac7b60af9f58dd62944c86b4b2",
+    "errors": [
+      "error: Silver/ProcedureNameScanner.lean:221:11: unexpected token 'prefix'; expected '(', ':=', '|' or term",
+      "error: Silver/ProcedureNameScanner.lean:221:11: Missing cases:",
+      "error: Silver/ProcedureNameScanner.lean:221:17: unexpected token ':='; expected ':'",
+      "error: Silver/ProcedureNameScanner.lean:222:65: unexpected token '.'; expected ':'",
+      "error: Silver/ProcedureNameScanner.lean:254:7: unexpected token 'prefix'; expected '(', ':=', '|' or term",
+      "error: Silver/ProcedureNameScanner.lean:254:7: Missing cases:",
+      "error: Silver/ProcedureNameScanner.lean:252:92: unsolved goals"
+    ]
+  },
+  {
+    "run": "20261128T074307-08cc029856a9",
+    "scope": [
+      "Silver.ProcedureNameFreeNative"
+    ],
+    "fingerprint": "56a25a820883e9613730e99516d2c61affb71ed1710159b2e03471835bf5e84d",
+    "allocation": {
+      "memory_mb": {
+        "actual": 8192,
+        "automatic": null,
+        "requested": 8192
+      },
+      "threads": {
+        "actual": 4,
+        "automatic": 4,
+        "requested": null
+      },
+      "workers": {
+        "actual": 4,
+        "automatic": 4,
+        "requested": null
+      }
+    },
+    "affinity": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "events_sha256": "aeb8e00f2020bff51664e14b7e89f225b4e9eececeb2b880d49c0dbf355c9795",
+    "log_sha256": "2e6bb48bfc0473340c0120a243153615da211a78615485711d43a5cda6ede5bc",
+    "errors": [
+      "error: Silver/ProcedureNameScanner.lean:257:74: unsolved goals",
+      "error: Silver/ProcedureNameScanner.lean:269:23: This simp argument is unused:",
+      "error: Silver/ProcedureNameScanner.lean:269:59: This simp argument is unused:",
+      "error: Silver/ProcedureNameScanner.lean:269:69: This simp argument is unused:"
+    ]
+  },
+  {
+    "run": "20261128T074428-e9be1c3e8cf2",
+    "scope": [
+      "Silver.ProcedureNameFreeNative"
+    ],
+    "fingerprint": "1794514f0caf01ae3a2483608fa03925f6dfc206e7cc3b9b0891e4ae29facf34",
+    "allocation": {
+      "memory_mb": {
+        "actual": 8192,
+        "automatic": null,
+        "requested": 8192
+      },
+      "threads": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      },
+      "workers": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      }
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "events_sha256": "583dba02e88f07aae0f4b27537e17768f929bf7a63d2a4cba45a8994b5326655",
+    "log_sha256": "d4de313f037dd7542a875c00c2c85e1981868bbd42c9519976e52babe1a56430",
+    "errors": [
+      "error: Silver/ProcedureNameNative.lean:50:35: Invalid pattern: Not enough arguments to `result`; expected 1 explicit argument",
+      "error: Silver/ProcedureNameNative.lean:64:42: Invalid pattern: Not enough arguments to `result`; expected 1 explicit argument",
+      "error: Silver/ProcedureNameNative.lean:84:45: Invalid pattern: Not enough arguments to `result`; expected 1 explicit argument",
+      "error: Silver/ProcedureNameNative.lean:151:2: Tactic `decide` failed for proposition",
+      "error: Silver/ProcedureNameNative.lean:157:8: declaration uses `sorry`",
+      "error: Silver/ProcedureNameNative.lean:169:8: declaration uses `sorry`",
+      "error: Silver/ProcedureNameNative.lean:237:2: Tactic `decide` failed for proposition"
+    ]
+  },
+  {
+    "run": "20261128T074725-c0d05c559d69",
+    "scope": [
+      "Silver.ProcedureNameActualsApart"
+    ],
+    "fingerprint": "0d8f436007a10affb4d43c30f29777dfffe9435516d33fdb86cd480021d90ada",
+    "allocation": {
+      "memory_mb": {
+        "actual": 8192,
+        "automatic": null,
+        "requested": 8192
+      },
+      "threads": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      },
+      "workers": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      }
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "events_sha256": "fe3033379c1c5ba3ca84cc31667c6e7760c6626059c511673a60e39ed4d9a09e",
+    "log_sha256": "3d98d30504e8fc2f70d720a75b3daeaa07dba8ea4104e4d930eb3d7363a08c7f",
+    "errors": [
+      "error: Silver/ProcedureNameSelectors.lean:282:69: Application type mismatch: The argument"
+    ]
+  },
+  {
+    "run": "20261128T074833-943e61485afb",
+    "scope": [
+      "Silver.ProcedureNameActualsApart"
+    ],
+    "fingerprint": "eb1da21d884f4fa6d9725efaae9115aa18dd5d53d9cf762d51de9bd83b791220",
+    "allocation": {
+      "memory_mb": {
+        "actual": 8192,
+        "automatic": null,
+        "requested": 8192
+      },
+      "threads": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      },
+      "workers": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      }
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "events_sha256": "2b3501de73f7abda072f0e0e3e0ec5e2d946f925d4c7327502d053b7bbaeaaae",
+    "log_sha256": "a5d784e6995c74d0407edb9fcb809ef0488dbdbd4f9a1f6c5e3381ad8019daad",
+    "errors": [
+      "error: Silver/ProcedureNameValidityReading.lean:34:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "error: Silver/ProcedureNameScalarReadings.lean:87:2: Alternative `unary` has not been provided",
+      "error: Silver/ProcedureNameScalarReadings.lean:87:2: Alternative `grouped` has not been provided",
+      "error: Silver/ProcedureNameScalarReadings.lean:87:2: Alternative `binary` has not been provided",
+      "error: Silver/ProcedureNameScalarReadings.lean:85:40: unsolved goals",
+      "error: Silver/ProcedureNameScalarReadings.lean:89:18: unexpected token '..'; expected command"
+    ]
+  },
+  {
+    "run": "20261128T074917-b02575d14523",
+    "scope": [
+      "Silver.ProcedureNameActualsApart"
+    ],
+    "fingerprint": "e8929205a4c1e7f52044866f3cfc33ed75434a8ce0a1a1d1264bd6ae242746dd",
+    "allocation": {
+      "memory_mb": {
+        "actual": 8192,
+        "automatic": null,
+        "requested": 8192
+      },
+      "threads": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      },
+      "workers": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      }
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "events_sha256": "33197dc816f4b3ec2d4e661ff9f94740d4d09b466ba86501bcddcd64065653b2",
+    "log_sha256": "9d24540f711f7074931ed7a285b6189406542ad9b1983adf09ad4e8f2ed7e169",
+    "errors": [
+      "error: Silver/ProcedureNameCharacterReadings.lean:107:47: don't know how to synthesize placeholder for argument `position`"
+    ]
+  },
+  {
+    "run": "20261128T080432-1642ccf24d0e",
+    "scope": [
+      "Silver.OutputSourceBridge",
+      "Silver.ProcedureNameSourceParts.Step"
+    ],
+    "fingerprint": "c41f4458d5d42c71b219bb2d230e5635e472e91f28d2587e1960a70d556573f3",
+    "allocation": {
+      "memory_mb": {
+        "actual": 8192,
+        "automatic": null,
+        "requested": 8192
+      },
+      "threads": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      },
+      "workers": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      }
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "events_sha256": "89ffd307dcdeff01e7204bee069cda296a21042ee86840149a055403ade95421",
+    "log_sha256": "c35831a06a8b01201eb6fc048d8eb4640976a4d1c08837ea4cc1be26dd01e187",
+    "errors": [
+      "The ordinaryFunction equality did not reduce to isTrue or isFalse. Kernel reduction stopped at List.intersperse \".\" (\"scalar_expressions.name_reference\".splitOn \".\")."
+    ],
+    "next_check": "Represent the two qualified type identifiers as explicit AST fields. Check scoped evaluation and type checking, then evaluate the unmodified authoritative-source proposition."
+  }
+]
