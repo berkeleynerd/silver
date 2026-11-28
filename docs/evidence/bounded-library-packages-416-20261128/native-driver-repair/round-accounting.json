@@ -95,5 +95,56 @@
       }
     },
     "billed_cost": null
+  },
+  "package_bindings_repair": {
+    "reviewed_source": "0a67fbcbb6..22ba4b539f",
+    "purpose": "Preserve full-domain native behavior while removing the two package metadata reassociation warnings.",
+    "implementation_and_terminal_verification": {
+      "runtime_model": "gpt-6.2-astra",
+      "runtime_effort": "max",
+      "turn_start_utc": "2026-11-28T23:16:39.402Z",
+      "checkpoint_utc": "2026-11-28T23:27:58.587718+00:00",
+      "elapsed_to_checkpoint_seconds": 679.186,
+      "native_focused_command_seconds": [
+        38.424,
+        27.87
+      ],
+      "result": "Whole Valid_Metadata and the complete containing unit passed on the exact four added bytes. Both SPARK/SARIF warning locations are absent.",
+      "latest_cumulative_usage": {
+        "utc": "2026-11-28T23:27:37.499Z",
+        "cumulative": {
+          "input_tokens": 88654059,
+          "cached_input_tokens": 88183552,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 250744,
+          "reasoning_output_tokens": 103901,
+          "total_tokens": 88904803
+        }
+      },
+      "billed_cost": null
+    },
+    "independent_critical_review": {
+      "runtime_model": "gpt-6-astra",
+      "runtime_effort": "max",
+      "initial_source_window_utc": [
+        "2026-11-28T23:18:15Z",
+        "2026-11-28T23:18:39Z"
+      ],
+      "initial_source_elapsed_seconds": 24,
+      "combined_review_window_utc": [
+        "2026-11-28T23:20:57Z",
+        "2026-11-28T23:26:23Z"
+      ],
+      "combined_elapsed_seconds": 326,
+      "result": "Accepted native semantics, the two SPARK/SARIF focus packets, and the exact Lean model groups, 1,775-token source shape and generated certificate. The reviewer matched all 162 source lines and the final newline. Separate complete native and Lean validation remains required.",
+      "native_body_sha256": "3d8b88c03e6f935ee3502bb62cce32f917dd78b9e393f7ffb61c25c972b82b2f",
+      "reviewed_lean_sha256": {
+        "PackageBindingsExpressions.lean": "016f77cd7936f871f28818871c4c5dda2d31eebe6ef5646cd0e026a4c9a176b7",
+        "PackageBindingsSourceShape.lean": "8f9c5220a6ac765d1389ffa1dce88f070092f13130c3c8a58028c92bb2cdff9c",
+        "PackageBindingsBodyCertificate.lean": "83560549a9a11e52be3f9d0fa83359c36997d018ae184502ea8d4b070c94da54"
+      },
+      "token_usage": null,
+      "billed_cost": null
+    }
   }
 }
