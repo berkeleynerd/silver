@@ -41,8 +41,8 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
      (Item.Kind = Packages.Procedure_Routine
       and then Item.Count > 0 and then Item.Formal_First > 0
       and then Item.Formal_First <= Info.Parameter_Count
-      and then Item.Count <= Info.Parameter_Count - Item.Formal_First + 1
-      and then (for some I in Item.Formal_First .. Item.Formal_First + Item.Count - 1 =>
+      and then Item.Count <= (Info.Parameter_Count - Item.Formal_First) + 1
+      and then (for some I in Item.Formal_First .. (Item.Formal_First + Item.Count) - 1 =>
         Info.Parameters (I).Mode in Procedures.Output | Procedures.Input_Output))
      with Global => null;
 

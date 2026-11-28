@@ -17,9 +17,9 @@ is
       Specification_After : constant Unit_Position :=
         Specification_Source'Length + 1;
       Body_After : constant Unit_Position :=
-        Specification_Source'Length + Body_Source'Length + 1;
+        (Specification_Source'Length + Body_Source'Length) + 1;
       Used : constant Source_Length :=
-        Specification_Source'Length + Body_Source'Length + Main_Source'Length;
+        (Specification_Source'Length + Body_Source'Length) + Main_Source'Length;
       Result : Bundle :=
         (Pool => (others => Character'Val (0)),
          Used => Used,

@@ -92,14 +92,14 @@ is
           Pre => Fits (Specification_Source, Body_Source, Main_Source),
           Post => Valid (Pack'Result)
             and then Pack'Result.Used =
-              Specification_Source'Length + Body_Source'Length + Main_Source'Length
+              (Specification_Source'Length + Body_Source'Length) + Main_Source'Length
             and then Pack'Result.Units (Package_Specification) =
               (First => 1, After => Specification_Source'Length + 1)
             and then Pack'Result.Units (Package_Body) =
               (First => Specification_Source'Length + 1,
-               After => Specification_Source'Length + Body_Source'Length + 1)
+               After => (Specification_Source'Length + Body_Source'Length) + 1)
             and then Pack'Result.Units (Main_Body) =
-              (First => Specification_Source'Length + Body_Source'Length + 1,
+              (First => (Specification_Source'Length + Body_Source'Length) + 1,
                After => Pack'Result.Used + 1)
             and then Unit_Source (Pack'Result, Package_Specification) =
               Specification_Source

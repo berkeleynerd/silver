@@ -62,7 +62,7 @@ package Silver_Function_Bindings with SPARK_Mode => On is
          and then Functions.Items (I).Formal_First > 0
          and then Functions.Items (I).Formal_First <= Functions.Parameter_Count
          and then Functions.Items (I).Count <=
-           Functions.Parameter_Count - Functions.Items (I).Formal_First + 1
+           (Functions.Parameter_Count - Functions.Items (I).Formal_First) + 1
          and then not Silver_Scalars.Is_Empty (Functions.Items (I).Result_Bounds)));
 
    function Lookup_Model

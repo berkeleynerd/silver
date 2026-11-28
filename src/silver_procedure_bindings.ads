@@ -64,7 +64,7 @@ package Silver_Procedure_Bindings with SPARK_Mode => On is
          and then Procedures.Items (I).Formal_First > 0
          and then Procedures.Items (I).Formal_First <= Procedures.Parameter_Count
          and then Procedures.Items (I).Count <=
-           Procedures.Parameter_Count - Procedures.Items (I).Formal_First + 1));
+           (Procedures.Parameter_Count - Procedures.Items (I).Formal_First) + 1));
 
    function Lookup_Model
      (Text : String; Procedures : Metadata; First, After : Literal_Position;
