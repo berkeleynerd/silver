@@ -1247,3 +1247,30 @@ authoritative. The full suite already executes the three package examples, so
 it will supply their final sample evidence without a duplicate sample-only run.
 Native audit inputs and the active Lean source focus remain frozen throughout
 these separately prepared integration changes.
+
+### Interrupted full audit and successful span source checkpoint, 2026-11-28 17:20 UTC
+
+Both managed proof drivers disappeared around 14:58–15:00 UTC without terminal
+events. No reboot or kernel OOM diagnostic was observed; the cause is unknown.
+The [native interruption packet](evidence/bounded-library-packages-416-20261128/native-span-repair/20261128T140741-60c556e533e0/diagnosis.md)
+preserves 30 of 81 unit reports and unchanged inputs. It contains six unresolved
+driver checks, seven unused-output warnings and thirteen advisory occurrences
+outside the current compiler policy. These are new remaining diagnostics; the
+eight original span failures retain their nine successful focused helper checks.
+The interrupted run is not a complete native audit.
+
+The source job resumed incrementally on unchanged inputs and passed its
+[107,900-declaration focused audit](evidence/bounded-library-packages-416-20261128/native-span-correspondence/README.md).
+All 44 regenerated candidates then passed parity. Their reviewed proof inputs,
+generated certificates and evidence are integrated as `d23c1cb7c3`. That focus
+does not include the later #429 conjunction or the complete project endpoint;
+their final source and whole-project validation remain required.
+
+The native stream is repairing driver initialization, path bounds and temporary
+output lifetimes, and checking explicit arithmetic grouping to remove the
+reassociation advisories. The semantic stream will review the corresponding
+bound-source changes before another expensive complete checkpoint. The earlier
+six/two CPU split has ended; subsequent runs use the available managed allocation
+within the eight-CPU ceiling, with memory-aware reductions recorded when needed.
+Final regression/sample coverage, Rosetta delivery and closing review remain
+outstanding. No feature completion or merge is claimed.
