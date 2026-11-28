@@ -1248,7 +1248,7 @@ it will supply their final sample evidence without a duplicate sample-only run.
 Native audit inputs and the active Lean source focus remain frozen throughout
 these separately prepared integration changes.
 
-### Interrupted full audit and successful span source checkpoint, 2026-11-28 17:20 UTC
+### Interrupted full audit and successful span source checkpoint, 2026-11-28
 
 Both managed proof drivers disappeared around 14:58–15:00 UTC without terminal
 events. No reboot or kernel OOM diagnostic was observed; the cause is unknown.
