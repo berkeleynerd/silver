@@ -1,0 +1,88 @@
+{
+  "rechecked_at": "2026-11-28T13:55:30.011305+00:00",
+  "run_id": "20261128T083438-00e1c7f71da0",
+  "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof",
+  "outcome": "failure",
+  "duration_seconds": 19228.022391863,
+  "started_at": "2026-11-28T08:34:41.069144+00:00",
+  "finished_at": "2026-11-28T13:55:09.394282+00:00",
+  "scope": [
+    "Silver.ApplicationPackageOriginalSourceAssurance",
+    "Silver.PredicateCorrespondence",
+    "Silver.PredicateExamples"
+  ],
+  "allocation": {
+    "memory_mb": {
+      "actual": 16384,
+      "automatic": null,
+      "requested": 16384
+    },
+    "threads": {
+      "actual": 2,
+      "automatic": 2,
+      "requested": null
+    },
+    "workers": {
+      "actual": 2,
+      "automatic": 8,
+      "requested": 2
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "captured_sources": 1769,
+  "captured_tools": 2,
+  "changed_before_next_run": {
+    "sources": [],
+    "tools": []
+  },
+  "retained": {
+    "events.jsonl": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T083438-00e1c7f71da0/events.jsonl",
+      "sha256": "4e6870faa4091f346b548c5a85509cc37b9ec3340e4e044110000ae4d74ea369"
+    },
+    "lean-focused.log": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T083438-00e1c7f71da0/reports/0/lean-focused.log",
+      "sha256": "3ba70707fcb03c500238857533d27d8cd87e4348bfef24d25dd4910515fed631"
+    }
+  },
+  "failure_keys": [
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:34:44:Function expected at",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:38:35:Function expected at",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:44:52:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:44:71:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:45:24:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:45:45:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:45:4:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:45:67:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:45:81:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:46:24:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:46:39:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:46:4:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:49:23:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:49:3:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:50:4:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:51:18:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:51:37:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:51:4:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:51:58:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:60:9:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:62:18:overloaded, errors ",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:66:32:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:66:47:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:67:67:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:67:85:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:68:33:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:68:51:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:68:6:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:68:71:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:69:39:(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:69:6:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+    "lean:build:Silver/ApplicationPackageOriginalSourceAssurance.lean:86:70:unexpected identifier; expected ','",
+    "lean:build:Silver/PredicateBodySourceCandidate.lean:151:2:Tactic `decide` proved that the proposition",
+    "lean:build:Silver/PredicateFlowSourceCandidate.lean:30:18:Tactic `decide` proved that the proposition"
+  ],
+  "fresh_audit": []
+}

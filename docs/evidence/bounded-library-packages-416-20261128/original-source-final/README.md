@@ -15,7 +15,7 @@ completeness. [Independent endpoint review](review.md)
 | Refreshed complete ToolAssurance dependency closure | `20261128T081915-9a0b15147bba` | Passed; 96,309 freshly audited declarations |
 | Previously memory-limited exact Step specification equality | `20261128T083124-8be7c4f0a451` | Passed at 16 GiB; 16,539 freshly audited declarations |
 | Corrected OriginalSourceAssurance and its complete imported closure | `20261128T090550-cd10573f9e59` | Passed; 178,374 freshly audited declarations |
-| OriginalSourceAssurance, PredicateCorrespondence and PredicateExamples | `20261128T083438-00e1c7f71da0` | Running on frozen inputs; old wrapper, Boolean-header literals and loop equality failed; reviewed repairs checked separately; remaining targets pending |
+| OriginalSourceAssurance, PredicateCorrespondence and PredicateExamples | `20261128T083438-00e1c7f71da0` | Failed on frozen inputs; only the old wrapper, Boolean-header literals and loop equality failed; `PredicateExamples` built; no fresh aggregate audit |
 | Complete Boolean-binding source predicate after literal repair | `20261128T113103-83d74f656ff6` | Passed; all 15 fields checked and 1,543 declarations freshly audited |
 | Repaired complete predicate-flow source candidate | `20261128T114651-08bb3fff596d` | Passed; 24,071 declarations freshly audited |
 | Loop interpreter, candidate rendering, native import domains and package header flow | `20261128T130350-89963ce25d56` | Passed; 32,183 declarations freshly audited |
@@ -37,12 +37,12 @@ native sources, pins and full public domains. Their focused successes and the
 single final-input header trial justify the current source retry; they do not
 retroactively change the failed run's result.
 
-The current combined run reserves two workers with automatic two threads per
+The completed combined run reserved two workers with automatic two threads per
 process and a 16384 MiB threshold. Its explicit resource reason limits concurrent
 dense reductions on the 64 GiB host. Before launch there were no other managed
 jobs and approximately 60.5 GiB available. The combined configured thresholds
 are 32 GiB; they are not a hard operating-system memory cap. Actual memory
-headroom is monitored. The earlier serialization decision applied before the
+headroom was monitored. The earlier serialization decision applied before the
 single-header discriminator and while the original four-worker batch was active.
 
 ## Integration and ownership
@@ -69,7 +69,7 @@ is claimed here.
 
 | Work | Confirmed or selected settings | Result | Measured scope |
 | --- | --- | --- | --- |
-| Endpoint integration and proof strategy | Runtime `gpt-6-astra`, Max | Reviewed repairs integrated; semantic refresh, header discriminator and corrected source endpoint passed; remaining combined source checks pending | Managed completed runs took 708.211 s and 93.448 s; agent usage/cost unavailable |
+| Endpoint integration and proof strategy | Runtime `gpt-6-astra`, Max | Reviewed repairs integrated; semantic refresh, header discriminator and corrected source endpoint passed; frozen combined attempt failed on the three known modules | Managed completed runs took 708.211 s and 93.448 s; agent usage/cost unavailable |
 | Scanner repair | Runtime `gpt-6.2-astra`, Max | Separate 26-file repair and four final focused checks cleared independent review | Its own evidence packet retains run timings |
 | Independent critical review | Runtime `gpt-6-astra`, Max | No blocking findings in the scanner repair or final endpoint wrappers | Read-only; agent time/tokens/cost unavailable |
 | Current run monitoring | Selected `gpt-6.1-sol`, High; runtime not independently confirmed | Progress and host headroom observations | No proof jobs or source edits |
@@ -81,8 +81,8 @@ establish neither complete #416 delivery nor any successor authorization.
 
 The corrected endpoint was checked in an isolated branch based on scanner repair
 `11258fb9e6`. Its full-domain source claim passed at the scope in the table; the
-complete combined standalone/source check remains pending. The original running
-worktree retains its earlier wrapper input until that attempt terminates.
+complete combined standalone/source check remains pending. The original
+worktree retained its earlier wrapper input through terminal evidence retention.
 
 The managed focused check used six automatically granted workers and six threads
 per process, with an 8192 MiB threshold, while the original source run retained
@@ -190,4 +190,29 @@ pending for the resulting unified inputs. Earlier endpoint/source successes and
 this focused repair retain their own recorded input scopes. Native contract or
 source-pin changes require refreshing the affected certificate and source checks;
 none of these focused results establishes whole-feature delivery. The original
-combined run remains frozen until its terminal result is retained.
+combined run was frozen through terminal evidence retention, as recorded below.
+
+## Frozen combined run terminal outcome
+
+Run `20261128T083438-00e1c7f71da0` ended with failure at 13:55:09 UTC on
+November 28 after 19,228.022 seconds. The terminal log lists only the three
+known failed modules: `ApplicationPackageOriginalSourceAssurance` (32
+diagnostics), `PredicateFlowSourceCandidate` (four) and
+`PredicateBodySourceCandidate` (one). Their repairs were reviewed and checked
+separately above. All remaining scheduled work completed, including
+`PredicateExamples`; this failed combined run performed no fresh aggregate
+axiom audit and establishes no complete source assurance.
+
+Before any source or proof-workspace mutation, all 1,769 captured source inputs
+and both tools were rehashed without a mismatch. The
+[terminal packet](20261128T083438-00e1c7f71da0/input-recheck.json) retains the
+original events, failure keys and complete log. It preserves the original
+two-worker/two-thread, 16384 MiB per-process allocation on CPUs 0–1. No failed
+result was replaced by the later isolated successes. Only this owned evidence
+packet was copied from the original worktree; its unrelated working changes
+and completed proof artifacts remain preserved.
+
+The freed two-worker share is available for the reviewed native span-contract
+source checks after the native helper/caller gates and final input freeze.
+The parent owns the unified source, whole-project and native assurance
+checkpoint; none is claimed by this terminal retention.
