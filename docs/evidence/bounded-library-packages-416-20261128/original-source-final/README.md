@@ -15,9 +15,12 @@ completeness. [Independent endpoint review](review.md)
 | Refreshed complete ToolAssurance dependency closure | `20261128T081915-9a0b15147bba` | Passed; 96,309 freshly audited declarations |
 | Previously memory-limited exact Step specification equality | `20261128T083124-8be7c4f0a451` | Passed at 16 GiB; 16,539 freshly audited declarations |
 | Corrected OriginalSourceAssurance and its complete imported closure | `20261128T090550-cd10573f9e59` | Passed; 178,374 freshly audited declarations |
-| OriginalSourceAssurance, PredicateCorrespondence and PredicateExamples | `20261128T083438-00e1c7f71da0` | Running on frozen inputs; old wrapper and Boolean-header literals failed; reviewed repairs checked separately; remaining targets pending |
+| OriginalSourceAssurance, PredicateCorrespondence and PredicateExamples | `20261128T083438-00e1c7f71da0` | Running on frozen inputs; old wrapper, Boolean-header literals and loop equality failed; reviewed repairs checked separately; remaining targets pending |
 | Complete Boolean-binding source predicate after literal repair | `20261128T113103-83d74f656ff6` | Passed; all 15 fields checked and 1,543 declarations freshly audited |
 | Repaired complete predicate-flow source candidate | `20261128T114651-08bb3fff596d` | Passed; 24,071 declarations freshly audited |
+| Loop interpreter, candidate rendering, native import domains and package header flow | `20261128T130350-89963ce25d56` | Passed; 32,183 declarations freshly audited |
+| Full loop body libraries and affected package callers | `20261128T131150-0180e1f57246` | Passed; 72,899 declarations freshly audited |
+| Exact complete loop source equality and authoritative Output source bridge | `20261128T131930-7742270c2fe4` | Passed; 123,111 declarations freshly audited |
 
 The first two runs used eight automatically allocated workers and eight threads
 per process on Linux x86-64. ToolAssurance used an 8192 MiB per-process threshold;
@@ -139,3 +142,52 @@ previously confirmed runtime settings and the monitoring role are recorded above
 The review found no blocker in the literal repair or complete-predicate
 factoring. Agent elapsed time, token use and cost remain unavailable. These
 focused successes do not complete the combined run or the parent feature.
+
+## Loop package-name correction
+
+The frozen combined run reached a false `Loop_Body` equality. Independent review
+identified a semantic omission: Ada rejects a binder matching the active package
+name, while both typed evaluators and the abstract scanner omitted that guard.
+The binding aggregate renderer also omitted two qualifier zeros already present
+in the model's default fields. Native source and the whole-source pins agree.
+
+The repair adds the package comparison to both evaluators, the renderer and
+`loopNameAllowed`. Its native call domain follows from the existing valid context
+and preceding binder guard. The package-header callers derive the binder and
+capacity facts they need from their own guards; they no longer assert the full
+standalone name-allowance predicate for arbitrary imported package readers.
+Fresh-binding validity retains the complete inferred-bounds argument.
+`DefinitionEquations.loop`, `Equations.loop` and `loop_unique` retain their full
+domains, including rejection paths. No obligation inventory changes.
+
+The [independent static review](loop-package-name-review.md) found no blocker in
+the eleven-file semantic repair and matched all 1,300 candidate tokens against
+both Ada and the reviewed full source. The first core run above passed in
+455.377 seconds, with six automatically available workers/threads at 8192 MiB.
+All 1,770 captured inputs and both tools matched before the next changes. The
+original source batch retained its separate two-worker reservation and frozen
+inputs throughout.
+
+The caller/domain batch passed in 302.111 seconds at the same automatic six-worker
+allocation and 8192 MiB threshold. The complete loop source equality is now a
+separately checkable proof leaf used by the complete body-source candidate.
+The first focused source attempt `20261128T131754-7dcbf55244f2` failed before
+reduction because the new leaf omitted the import defining `ordinaryFunction`.
+Its exact failed inputs and log are retained. The import repair preserves the
+proposition and proof and cleared independent review.
+
+The corrected exact-source check passed in 78.246 seconds with six automatically
+available workers/threads and a 16384 MiB threshold. Only the new loop leaf
+required a dense reduction; all 48 modules in the Output bridge's proof closure
+were unchanged. Both successful later runs rechecked all 1,771 captured source
+inputs and both tools before any next mutation. No independent kernel replay
+was requested. The semantic repair, complete caller checks and exact loop
+correspondence are complete at this recorded source state.
+
+The lead resumed the concurrent native contract repairs on November 28. The
+complete body-source candidate and final combined source validation remain
+pending for the resulting unified inputs. Earlier endpoint/source successes and
+this focused repair retain their own recorded input scopes. Native contract or
+source-pin changes require refreshing the affected certificate and source checks;
+none of these focused results establishes whole-feature delivery. The original
+combined run remains frozen until its terminal result is retained.

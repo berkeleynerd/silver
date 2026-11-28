@@ -135,7 +135,8 @@ theorem NativeDomain.loopInput {calls : Statement.Calls} {source : Statement.Inp
     NativeDomain (atContext source (Statement.innerContext source iteration)
       (Statement.innerInput source iteration (Statement.widened (Statement.loopHeaderReaders calls) source iteration))) := by
   have original := Statement.forHeader_original legal.arrays parsed
-  have allowed := Statement.forHeader_name_allowed parsed original
+  have binder := Statement.forHeader_binder_constraints parsed
+  rw [original.first, original.last] at binder
   have count := legal.scan.flow.compatible.count
   have positive : (loopHeader source.text source.context source.input.scan).entry.position ≠ 0 := by
     rw [← original.position]
@@ -152,7 +153,8 @@ theorem NativeDomain.loopInput {calls : Statement.Calls} {source : Statement.Inp
       rw [same]
       rfl
     · exact ⟨valid.1, valid.2.1,
-        loopInner_valid_environment legal.arrays legal.scalarNames allowed positive,
+        loopInner_valid_environment_of_binder legal.arrays legal.scalarNames
+          binder.1 binder.2.1 binder.2.2 positive,
         (by
           change ScalarMetadata.ContextReady _ native.declarationCount native.elaborating
           rw [show native.declarationCount = source.context.declarationCount from
@@ -160,7 +162,7 @@ theorem NativeDomain.loopInput {calls : Statement.Calls} {source : Statement.Inp
             show native.elaborating = source.context.elaborating from congrArg ParseContext.elaborating same]
           exact nativeLoopInner_baseReady legal.base
             (loopHeader source.text source.context source.input.scan)
-            (loopNameAllowed_space legal.base.size allowed)),
+            (Statement.forHeader_space parsed legal.base.size)),
         valid.arrays, valid.booleans, valid.mask, valid.bounds, valid.unit⟩
   refine ⟨legal.text, innerContext, ?_, legal.functions, legal.procedures, legal.typed⟩
   change ScanDomain source.text (Statement.innerContext source iteration)

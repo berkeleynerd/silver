@@ -58,7 +58,7 @@ theorem array_source_checked {calls : Calls} {source : Input} {iteration : Itera
   let array := (ArrayBindings.binding source.context.arrayNames
     (loopArrayTarget source.text source.context source.input.scan)).viewDescriptor
   have original := forHeader_original arrays read.header
-  have space := loopNameAllowed_space base.size (forHeader_name_allowed read.header original)
+  have space := forHeader_space read.header base.size
   have allowed := (arrayHeader_original iterable read.header).1
   have ready := loopArrayReady bodyMode arrays space allowed
   change arrayLoopReady source.context.analysis (source.context.flow source.input.scan.facts)

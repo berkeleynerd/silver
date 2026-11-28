@@ -108,7 +108,7 @@ theorem PackageScope.loop_hidden {bound source readers iteration result}
   have original := Statement.forHeader_original legal.arrays reading.header
   have base := legal.base
   rw [scope.body] at base
-  have space := loopNameAllowed_space base.size (Statement.forHeader_name_allowed reading.header original)
+  have space := Statement.forHeader_space reading.header base.size
   intro slot identity selected _
   exact inner_global_range bound original fresh scope.fields scope.body base.toBaseReady
     legal.scan.flow.compatible.count space selected

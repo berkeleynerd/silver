@@ -78,7 +78,7 @@ theorem counted_source_checked {calls : Calls} {source : Input} {iteration : Ite
           (loopHeader source.text source.context source.input.scan).reverse lower upper body] =
         some (source.context.flow result.scan.facts) := by
   have original := forHeader_original arrays read.header
-  have space := loopNameAllowed_space base.size (forHeader_name_allowed read.header original)
+  have space := forHeader_space read.header base.size
   obtain ⟨lower, upper, boundsRead, low, high, bounds, _⟩ :=
     countedHeader_original_bounds counted arrays read.header (by have := read.advances; omega) compatible
   have bodyChecked := checked

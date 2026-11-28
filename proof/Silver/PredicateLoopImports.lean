@@ -34,6 +34,16 @@ def WordDomain (text : Source) (first after : Nat) (word : String) : Prop :=
 def EqualNameDomain (text : Source) (first after otherFirst otherAfter : Nat) : Prop :=
   NameDomain text first after ∧ Expressions.ValidName text otherFirst otherAfter
 
+/-- The active-package comparison is a legal native Equal_Name call after
+the preceding binder-span guard. No package-noncollision premise is needed. -/
+theorem packageName_domain {text : Source} {context : Native.Context} {first after : Nat}
+    (textValid : Expressions.ValidText text) (contextValid : Native.ValidContext text context)
+    (present : context.packageFirst ≠ 0) (binder : Expressions.ValidName text first after) :
+    EqualNameDomain text context.packageFirst context.packageAfter first after := by
+  rcases contextValid.unit.2.2 with absent | selected
+  · exact False.elim (present absent.1)
+  · exact ⟨⟨textValid, selected⟩, binder⟩
+
 def ArrayTargetDomain (text : Source) (context : Native.Context) (position : Nat) : Prop :=
   Expressions.ValidText text ∧ Native.ValidContext text context ∧ Expressions.ValidCursor text position
 

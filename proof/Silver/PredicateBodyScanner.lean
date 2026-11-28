@@ -259,6 +259,8 @@ def loopNameAllowed (text : Source) (context : ParseContext) (header : LoopHeade
       Named.nameIs text header.first header.after ("string".toList.map Char.toNat)) &&
     (!context.hasArguments ||
       !Named.nameIs text header.first header.after ("silver_arguments".toList.map Char.toNat)) &&
+    (decide (context.packageFirst = 0) ||
+      !Named.equalName text context.packageFirst context.packageAfter header.first header.after) &&
     decide (context.scalarNames.length ≠ ScalarExpression.maxBindings)
 
 def loopInner (context : ParseContext) (header : LoopHeader) : ParseContext :=

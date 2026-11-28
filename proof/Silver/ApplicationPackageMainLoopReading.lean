@@ -28,7 +28,7 @@ theorem main_loop_decoded {readers environment cutoff source iteration result}
   have base := legal.base
   rw [scope.body] at base
   have header := Statement.forHeader_original legal.arrays reading.header
-  have space := loopNameAllowed_space base.size (Statement.forHeader_name_allowed reading.header header)
+  have space := Statement.forHeader_space reading.header base.size
   let childSource : Statement.LoopChildReading := fun context input stop code result =>
     TailCodeAt (sourceReaders readers) (mainNames environment) (atContext source context input) stop true false result code
   cases iterable : loopIsArray source.text source.input.scan with

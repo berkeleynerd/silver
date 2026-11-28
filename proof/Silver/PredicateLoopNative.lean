@@ -86,6 +86,8 @@ def Test.eval (frame : Frame) : Test → Bool
         !Named.nameIs frame.text frame.first frame.after ("string".toList.map Char.toNat)) ||
       (decide (frame.context.dynamicFirst ≠ 0) &&
         Named.nameIs frame.text frame.first frame.after ("silver_arguments".toList.map Char.toNat)) ||
+      (decide (frame.context.packageFirst ≠ 0) &&
+        Named.equalName frame.text frame.context.packageFirst frame.context.packageAfter frame.first frame.after) ||
       decide (frame.context.scalarNames.length = ScalarExpression.maxBindings)
   | .array => decide (fixedAfter frame.text frame.after "of" true ≠ 0)
   | .pure => frame.context.pure
@@ -106,6 +108,8 @@ def Test.evalWith (imports : Imports) (frame : Frame) : Test → Bool
         !imports.nameIs frame.text frame.first frame.after "string") ||
       (decide (frame.context.dynamicFirst ≠ 0) &&
         imports.nameIs frame.text frame.first frame.after "silver_arguments") ||
+      (decide (frame.context.packageFirst ≠ 0) &&
+        imports.equalName frame.text frame.context.packageFirst frame.context.packageAfter frame.first frame.after) ||
       decide (frame.context.scalarNames.length = ScalarExpression.maxBindings)
   | .array => decide (imports.token frame.text frame.after (.word "of") ≠ 0)
   | .pure => frame.context.pure
@@ -130,7 +134,10 @@ def Test.render : Test → List String
       call "forbidden_name" [["text"], ["first"], ["after"]] ++ ["and", "then", "not"] ++
       call "name_is" [["text"], ["first"], ["after"], ["\"string\""]] ++ [")", "or", "else", "(",
       "context", ".", "dynamic_first", "/=", "0", "and", "then"] ++
-      call "name_is" [["text"], ["first"], ["after"], ["\"silver_arguments\""]] ++ [")", "or", "else",
+      call "name_is" [["text"], ["first"], ["after"], ["\"silver_arguments\""]] ++ [")", "or", "else", "(",
+      "context", ".", "package_first", "/=", "0", "and", "then"] ++
+      call "equal_name" [["text"], ["context", ".", "package_first"], ["context", ".", "package_after"],
+        ["first"], ["after"]] ++ [")", "or", "else",
       "context", ".", "scalar_names", ".", "count", "=", "scalar_expressions", ".", "max_bindings"]
   | .array => call "take_token" [["text"], ["after"], ["of_keyword"]] ++ ["/=", "0"]
   | .pure => ["context", ".", "pure"]
@@ -336,7 +343,7 @@ def Update.render : Update → List String
       call "valid_flow" [["context"], ["result", ".", "facts"]] ++ [")", ";"]
   | .inner => ["inner", ".", "scalar_names", ".", "count", ":=", "context", ".", "scalar_names", ".", "count", "+", "1", ";",
       "inner", ".", "scalar_names", ".", "items", "(", "inner", ".", "scalar_names", ".", "count", ")", ":=",
-      "(", "first", ",", "after", ",", "index_bounds", ",", "false", ",", "index_bounds", ",", "false", ")", ";"]
+      "(", "first", ",", "after", ",", "index_bounds", ",", "false", ",", "index_bounds", ",", "false", ",", "0", ",", "0", ")", ";"]
   | .copyToInner field => ["inner_scan", ".", field.name, ":=", "result", ".", field.name, ";"]
   | .copyFromInner field => ["result", ".", field.name, ":=", "inner_scan", ".", field.name, ";"]
   | .innerPath => ["inner_scan", ".", "facts", ".", "path", ":=", "(", "if", "scalars", "."] ++

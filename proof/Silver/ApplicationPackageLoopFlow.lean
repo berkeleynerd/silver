@@ -60,26 +60,27 @@ theorem OriginalHeader.innerFlow {calls : Calls} {source : Input} {iteration : I
   rw [original.innerContext_eq, loopInner_flow, original.innerFacts count,
     loopHeader_model bodyMode ready count space, original.bounds]
 
-theorem forHeader_name_allowed {calls : Calls} {source : Input} {iteration : Iteration}
+/-- These binder and capacity facts hold for every imported package-header
+reader. The package-name test uses that reader's own selected package, so it
+cannot establish the standalone context's complete name-allowance predicate. -/
+theorem forHeader_binder_constraints {calls : Calls} {source : Input} {iteration : Iteration}
     (parsed : forHeader (loopHeaderReaders calls) source
-      (tokenAfter source.text source.input.scan.position (.word "for")) = some iteration)
-    (original : OriginalHeader source iteration) :
-    loopNameAllowed source.text source.context (loopHeader source.text source.context source.input.scan) = true := by
+      (tokenAfter source.text source.input.scan.position (.word "for")) = some iteration) :
+    iteration.first ≠ 0 ∧ iteration.first < iteration.last ∧
+      source.context.scalarNames.length ≠ ScalarExpression.maxBindings := by
   have guard := forHeader_name_guard parsed
   simp only [rejectedBinder, loopHeaderReaders, Bool.or_eq_false_iff, decide_eq_false_iff_not] at guard
-  obtain ⟨⟨⟨⟨⟨first, last⟩, reserved⟩, argument⟩, _⟩, space⟩ := guard
-  have keyword : (!Named.forbiddenName source.text iteration.first iteration.last ||
-      Named.nameIs source.text iteration.first iteration.last ("string".toList.map Char.toNat)) = true := by
-    cases forbidden : Named.forbiddenName source.text iteration.first iteration.last <;>
-      cases string : Named.nameIs source.text iteration.first iteration.last ("string".toList.map Char.toNat) <;>
-      simp_all
-  have argumentName : (!source.context.hasArguments ||
-      !Named.nameIs source.text iteration.first iteration.last ("silver_arguments".toList.map Char.toNat)) = true := by
-    cases arguments : source.context.hasArguments <;>
-      cases named : Named.nameIs source.text iteration.first iteration.last ("silver_arguments".toList.map Char.toNat) <;>
-      simp_all
-  simp only [loopNameAllowed, ← original.first, ← original.last, Bool.and_eq_true, decide_eq_true_eq]
-  exact ⟨⟨⟨⟨first, Nat.lt_of_not_ge last⟩, keyword⟩, argumentName⟩, space⟩
+  obtain ⟨⟨⟨⟨⟨first, last⟩, _⟩, _⟩, _⟩, space⟩ := guard
+  exact ⟨first, Nat.lt_of_not_ge last, space⟩
+
+theorem forHeader_space {calls : Calls} {source : Input} {iteration : Iteration}
+    (parsed : forHeader (loopHeaderReaders calls) source
+      (tokenAfter source.text source.input.scan.position (.word "for")) = some iteration)
+    (size : source.context.scalarNames.length ≤ ArrayBindings.scalarLimit) :
+    source.context.scalarNames.length + 1 ≤ ArrayBindings.scalarLimit := by
+  have different := (forHeader_binder_constraints parsed).2.2
+  change source.context.scalarNames.length ≠ ArrayBindings.scalarLimit at different
+  omega
 
 theorem original_array_nonempty {source : Input} {iteration : Iteration}
     (original : OriginalHeader source iteration)

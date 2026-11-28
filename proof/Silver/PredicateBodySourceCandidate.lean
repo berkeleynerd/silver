@@ -1,6 +1,7 @@
 module
 
 public import Silver.PredicateContextSourcePart
+public import Silver.PredicateLoopSourcePart
 public import Silver.PredicateSourceRequirements
 public import Silver.PredicateBodyExpectedTokens
 meta import Silver.CertificateWitness
@@ -146,9 +147,8 @@ private theorem candidate_statement_body_body : Source.expressionBody "statement
   rw [BodyNative.rendered_statement_body]
   decide +kernel
 
-private theorem candidate_loop_body_body : ordinaryFunction "loop_body" SourceShape.bodyTokens = some LoopNative.render := by
-  rw [LoopNative.rendered_candidate]
-  decide +kernel
+private theorem candidate_loop_body_body : ordinaryFunction "loop_body" SourceShape.bodyTokens = some LoopNative.render :=
+  LoopSourceParts.loop_body
 
 private theorem candidate_conditional_body_body : ordinaryFunction "conditional_body" SourceShape.bodyTokens = some (BodyNative.conditionalFunction.render "conditional_body") := by
   rw [BodyNative.rendered_conditional_body]
