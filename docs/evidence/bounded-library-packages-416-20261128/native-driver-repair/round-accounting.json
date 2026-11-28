@@ -1,0 +1,62 @@
+{
+  "review_target": "5f36ac112b..ce9614e5de",
+  "implementation_and_diagnosis": {
+    "selected": "GPT-6 Astra Max",
+    "runtime_model": "gpt-6.2-astra",
+    "runtime_effort": "max",
+    "round_started_utc": "2026-11-28T17:17:26.915Z",
+    "checkpoint_utc": "2026-11-28T17:37:40.276984+00:00",
+    "elapsed_seconds": 1213.362,
+    "purpose": "Repair driver and arithmetic findings without changing accepted inputs, evidence guarantees or auditor policy.",
+    "result": "Five final complete units and all 584 checks passed. One intermediate scratch design had four dead outputs and was repaired.",
+    "native_five_final_unit_command_seconds": 651.548,
+    "native_three_probe_command_seconds": 80.989,
+    "thread_usage_before_turn": {
+      "utc": "2026-11-28T15:13:55.558Z",
+      "cumulative": {
+        "input_tokens": 34826299,
+        "cached_input_tokens": 34603392,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 121829,
+        "reasoning_output_tokens": 53980,
+        "total_tokens": 34948128
+      }
+    },
+    "thread_usage_at_checkpoint": {
+      "utc": "2026-11-28T17:37:00.885Z",
+      "cumulative": {
+        "input_tokens": 44403364,
+        "cached_input_tokens": 44146816,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 154124,
+        "reasoning_output_tokens": 66987,
+        "total_tokens": 44557488
+      }
+    },
+    "billed_cost": null
+  },
+  "independent_source_review": {
+    "selected": "GPT-6 Astra Max",
+    "runtime_model": "gpt-6-astra",
+    "runtime_effort": "max",
+    "start_utc": "2026-11-28T17:23:33Z",
+    "finish_utc": "2026-11-28T17:26:34Z",
+    "elapsed_seconds": 181,
+    "purpose": "Independent review of the source contracts, full input domains, observable behavior and the first three native packets.",
+    "result": "No material source finding. Accepted pending complete driver and predicate unit evidence and separate source correspondence. Rechecked 15 raw artifacts.",
+    "reported_tokens": null,
+    "billed_cost": null
+  },
+  "independent_terminal_native_review": {
+    "selected": "GPT-6 Astra Max",
+    "runtime_model": "gpt-6-astra",
+    "runtime_effort": "max",
+    "start_utc": "2026-11-28T17:37:10Z",
+    "finish_utc": "2026-11-28T17:38:42Z",
+    "elapsed_seconds": 92,
+    "purpose": "Resolve focused-native acceptance against the original obligations and warnings on final source ce9614e5de.",
+    "result": "Accepted all five final whole units, 56 owned entities, 584 checks, 25 retained artifacts and all diagnostic dispositions. Complete native audit and separate semantic/source correspondence remain outstanding.",
+    "reported_tokens": null,
+    "billed_cost": null
+  }
+}

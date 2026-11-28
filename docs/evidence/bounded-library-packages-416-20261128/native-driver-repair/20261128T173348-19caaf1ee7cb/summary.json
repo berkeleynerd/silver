@@ -1,0 +1,211 @@
+{
+  "run": "20261128T173348-19caaf1ee7cb",
+  "host": "linux-x86_64",
+  "selector": [
+    "compiler",
+    "silver_application_units"
+  ],
+  "outcome": "success",
+  "source_commit": "ce9614e5de077415cbe16f9d4c8efe830d45bb8e",
+  "source_sha256": {
+    "silver.adb": "413f1f4a5d44df2cfefc1a93e5a657c31d30cb128aea43a41343be7f2ca9fc2f",
+    "silver_application_report_metadata.ads": "84e39ca8848a355f2d153d550aaca07ebac589eb2dbc0d7cc8a4d9c255141f4e",
+    "silver_application_units.ads": "b43c74d6eb6a6671e70fc3e6a50a0b90d89aff78ce3bb3c960d0661b5242f038",
+    "silver_application_units.adb": "36643a0dbda4a1530ad30c97bdbf9c8597a208fc89c402f2389cfcae606b10cb",
+    "silver_function_bindings.ads": "190a07da5153ebd429128f8b6fb975042542f54d0d6ec8a27e46e3c216001c33",
+    "silver_procedure_bindings.ads": "66904227e5789474c631caa421306975d5e394ae0378d6181fa6c8a50ce5ddfd"
+  },
+  "input_manifest_sha256": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067",
+  "input_recheck": {
+    "count": 2671,
+    "mismatches": []
+  },
+  "tool_recheck": {
+    "count": 12,
+    "mismatches": []
+  },
+  "allocation": {
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "options": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "duration_seconds": 13.173,
+  "start_utc": "2026-11-28T17:33:51.358472+00:00",
+  "finish_utc": "2026-11-28T17:34:04.527175+00:00",
+  "checked_at_utc": "2026-11-28T17:34:05.165756+00:00",
+  "focused_report": {
+    "entity_count": 7,
+    "flow_checks": 12,
+    "proof_checks": 69
+  },
+  "entity_coverage_and_counts": {
+    "Silver_Application_Units.Unit_Span": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_units.ads",
+          "line": 60
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 1
+      }
+    },
+    "Silver_Application_Units.Unit_Source": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_units.ads",
+          "line": 69
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 3
+      }
+    },
+    "Silver_Application_Units.Prefix": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_units.ads",
+          "line": 79
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 3
+      }
+    },
+    "Silver_Application_Units.Fits": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_units.ads",
+          "line": 32
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 7
+      }
+    },
+    "Silver_Application_Units.Pack": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_units.ads",
+          "line": 89
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 55
+      }
+    },
+    "Silver_Application_Units.Valid": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_units.ads",
+          "line": 45
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {}
+    },
+    "Silver_Application_Units": {
+      "location": [
+        {
+          "column": 9,
+          "file": "silver_application_units.ads",
+          "line": 3
+        }
+      ],
+      "coverage": "all",
+      "flow": {},
+      "proof": {}
+    }
+  },
+  "progress": "PROGRESS_PROOF",
+  "stop_reason": "STOP_REASON_NONE",
+  "skip_flow_proof": [],
+  "skip_proof": [],
+  "pragma_assume": [],
+  "severity_by_category": {
+    "flow": {
+      "info": 12
+    },
+    "proof": {
+      "info": 69
+    }
+  },
+  "unresolved": [],
+  "raw_warn_error_by_rule": {},
+  "array_and_reassociation_advisories": [],
+  "advisories_outside_frozen_origins": [],
+  "repaired_driver_call_and_label_checks": [],
+  "artifacts": {
+    "events.jsonl.gz": {
+      "uncompressed_bytes": 462102,
+      "uncompressed_sha256": "d3fb52cfab6bbd30721bf672924e59143c503ae27cc86b03506f121ae67683fa"
+    },
+    "native.log.gz": {
+      "uncompressed_bytes": 6250,
+      "uncompressed_sha256": "8b00fe591eadc141a604d6aa2977b37fa4989a29de94b2dccc66893ab1dc0d30"
+    },
+    "silver_application_units.spark.gz": {
+      "uncompressed_bytes": 152201,
+      "uncompressed_sha256": "498b672ce522246500e2f3db11db98a8d1a43a1ab554b8c0e5230bbea4e59385"
+    },
+    "gnatprove.out.gz": {
+      "uncompressed_bytes": 3233,
+      "uncompressed_sha256": "e2cb4a3d698b35d77e506fbfed177d9e101b96f80194202771239d4173c4169b"
+    },
+    "gnatprove.sarif.gz": {
+      "uncompressed_bytes": 56900,
+      "uncompressed_sha256": "4f40d2b18ee6baa4c41f2bd42ca991541d7e10fd1f6a1d5c9acca873525324db"
+    }
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "verified_utc": "2026-11-28T17:37:00.864768+00:00",
+  "host": "linux-x86_64",
+  "arithmetic_commit": "fe98c02480e9da43e04e50fc8416561e1bf9261e",
+  "driver_commit": "ce9614e5de077415cbe16f9d4c8efe830d45bb8e",
+  "focused_policy_options": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "eight_run_packets": [
+    {
+      "run": "20261128T171826-5bc96dbac316",
+      "outcome": "success",
+      "unit": "silver_application_units",
+      "selector": "--limit-subp=silver_application_units.ads:89",
+      "archived_artifacts_rehashed": 5,
+      "manifest": "450d43c4a0824dc491e9689d56ba210d5917419e963ea06cf2158534ea16b3df"
+    },
+    {
+      "run": "20261128T172003-3fdd22af54c8",
+      "outcome": "failure",
+      "unit": "silver",
+      "selector": "--limit-subp=silver.adb:267",
+      "archived_artifacts_rehashed": 5,
+      "manifest": "450d43c4a0824dc491e9689d56ba210d5917419e963ea06cf2158534ea16b3df"
+    },
+    {
+      "run": "20261128T172144-c973f1830eb6",
+      "outcome": "success",
+      "unit": "silver",
+      "selector": "--limit-subp=silver.adb:267",
+      "archived_artifacts_rehashed": 5,
+      "manifest": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067"
+    },
+    {
+      "run": "20261128T172247-cc326310942d",
+      "outcome": "success",
+      "unit": "silver",
+      "selector": [
+        "compiler",
+        "silver"
+      ],
+      "archived_artifacts_rehashed": 5,
+      "manifest": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067"
+    },
+    {
+      "run": "20261128T173252-afb5b4127984",
+      "outcome": "success",
+      "unit": "silver_application_report_metadata",
+      "selector": [
+        "compiler",
+        "silver_application_report_metadata"
+      ],
+      "archived_artifacts_rehashed": 5,
+      "manifest": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067"
+    },
+    {
+      "run": "20261128T173310-60d83182a208",
+      "outcome": "success",
+      "unit": "silver_function_bindings",
+      "selector": [
+        "compiler",
+        "silver_function_bindings"
+      ],
+      "archived_artifacts_rehashed": 5,
+      "manifest": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067"
+    },
+    {
+      "run": "20261128T173329-f4db982e7710",
+      "outcome": "success",
+      "unit": "silver_procedure_bindings",
+      "selector": [
+        "compiler",
+        "silver_procedure_bindings"
+      ],
+      "archived_artifacts_rehashed": 5,
+      "manifest": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067"
+    },
+    {
+      "run": "20261128T173348-19caaf1ee7cb",
+      "outcome": "success",
+      "unit": "silver_application_units",
+      "selector": [
+        "compiler",
+        "silver_application_units"
+      ],
+      "archived_artifacts_rehashed": 5,
+      "manifest": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067"
+    }
+  ],
+  "verified_artifacts": 40,
+  "initial_vs_final_manifests_differ_only_in": "src/silver.adb",
+  "final_whole_unit_input_manifest_sha256": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067",
+  "whole_unit_results": {
+    "silver": {
+      "run": "20261128T172247-cc326310942d",
+      "entities": 15,
+      "flow": 44,
+      "proof": 220,
+      "seconds": 593.953,
+      "manifest": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067"
+    },
+    "silver_application_report_metadata": {
+      "run": "20261128T173252-afb5b4127984",
+      "entities": 22,
+      "flow": 42,
+      "proof": 67,
+      "seconds": 14.245,
+      "manifest": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067"
+    },
+    "silver_function_bindings": {
+      "run": "20261128T173310-60d83182a208",
+      "entities": 6,
+      "flow": 8,
+      "proof": 57,
+      "seconds": 15.006,
+      "manifest": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067"
+    },
+    "silver_procedure_bindings": {
+      "run": "20261128T173329-f4db982e7710",
+      "entities": 6,
+      "flow": 8,
+      "proof": 57,
+      "seconds": 15.171,
+      "manifest": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067"
+    },
+    "silver_application_units": {
+      "run": "20261128T173348-19caaf1ee7cb",
+      "entities": 7,
+      "flow": 12,
+      "proof": 69,
+      "seconds": 13.173,
+      "manifest": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067"
+    }
+  },
+  "whole_unit_totals": {
+    "entities": 56,
+    "flow": 114,
+    "proof": 470
+  },
+  "sum_final_unit_managed_seconds": 651.548,
+  "selected_mode_worker_count": 8,
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "final_inputs_rehashed": 2671,
+  "final_tools_rehashed": 12,
+  "independent_rehash_finds_no_skips_suppression_or_noninfo_flow_proof": true,
+  "final_warn_error_counts": [
+    {
+      "rule": "contracts-recursive",
+      "severity": "warning",
+      "count": 7
+    },
+    {
+      "rule": "error",
+      "severity": "info",
+      "count": 1
+    },
+    {
+      "rule": "error",
+      "severity": "warning",
+      "count": 3
+    },
+    {
+      "rule": "numeric-variant",
+      "severity": "warning",
+      "count": 6
+    }
+  ],
+  "four_repaired_proof_obligations": [
+    {
+      "old": [
+        705,
+        44
+      ],
+      "new": [
+        710,
+        44
+      ],
+      "rule": "VC_PRECONDITION",
+      "result": "precondition proved",
+      "provers": {
+        "Z3": {
+          "count": 4,
+          "max_steps": 1,
+          "max_time": 0.01621999964118
+        }
+      }
+    },
+    {
+      "old": [
+        483,
+        52
+      ],
+      "new": [
+        487,
+        52
+      ],
+      "rule": "VC_RANGE_CHECK",
+      "result": "range check proved",
+      "provers": {
+        "Z3": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 0.038672998547554
+        }
+      }
+    },
+    {
+      "old": [
+        484,
+        43
+      ],
+      "new": [
+        488,
+        43
+      ],
+      "rule": "VC_RANGE_CHECK",
+      "result": "range check proved",
+      "provers": {
+        "Z3": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 0.0448749996721745
+        }
+      }
+    },
+    {
+      "old": [
+        485,
+        44
+      ],
+      "new": [
+        489,
+        44
+      ],
+      "rule": "VC_RANGE_CHECK",
+      "result": "range check proved",
+      "provers": {
+        "Z3": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 0.0514400005340576
+        }
+      }
+    }
+  ],
+  "final_lower_name_entity": {
+    "location": [
+      {
+        "column": 13,
+        "file": "silver.adb",
+        "line": 74
+      }
+    ],
+    "coverage": "all",
+    "flow": {
+      "info": 2
+    },
+    "proof": {
+      "info": 15
+    }
+  },
+  "source_policy_checked": [
+    "src/silver.adb",
+    "src/silver_application_report_metadata.ads",
+    "src/silver_application_units.adb",
+    "src/silver_application_units.ads",
+    "src/silver_function_bindings.ads",
+    "src/silver_procedure_bindings.ads"
+  ],
+  "identical_driver_string_literals": 111,
+  "primary_observed_commit": "421c73cdae383f2a3c3e9b56e9fe32d6aaf45066",
+  "primary_matched_tracked_count": 148,
+  "primary_differing_tracked_inputs_at_observation": [
+    "src/silver.adb",
+    "src/silver_application_report_metadata.ads",
+    "src/silver_application_units.adb",
+    "src/silver_application_units.ads",
+    "src/silver_function_bindings.ads",
+    "src/silver_procedure_bindings.ads"
+  ],
+  "primary_matching_tool_binary_count": 12,
+  "native_allocation_released_before_semantic_handoff": {
+    "utc_minute": "2026-11-28T17:34Z",
+    "reserved_workers": 0,
+    "available_cpus": 8
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "run": "20261128T172247-cc326310942d",
+  "host": "linux-x86_64",
+  "selector": [
+    "compiler",
+    "silver"
+  ],
+  "outcome": "success",
+  "source_commit": "ce9614e5de077415cbe16f9d4c8efe830d45bb8e",
+  "source_sha256": {
+    "silver.adb": "413f1f4a5d44df2cfefc1a93e5a657c31d30cb128aea43a41343be7f2ca9fc2f",
+    "silver_application_report_metadata.ads": "84e39ca8848a355f2d153d550aaca07ebac589eb2dbc0d7cc8a4d9c255141f4e",
+    "silver_application_units.ads": "b43c74d6eb6a6671e70fc3e6a50a0b90d89aff78ce3bb3c960d0661b5242f038",
+    "silver_application_units.adb": "36643a0dbda4a1530ad30c97bdbf9c8597a208fc89c402f2389cfcae606b10cb",
+    "silver_function_bindings.ads": "190a07da5153ebd429128f8b6fb975042542f54d0d6ec8a27e46e3c216001c33",
+    "silver_procedure_bindings.ads": "66904227e5789474c631caa421306975d5e394ae0378d6181fa6c8a50ce5ddfd"
+  },
+  "input_manifest_sha256": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067",
+  "input_recheck": {
+    "count": 2671,
+    "mismatches": []
+  },
+  "tool_recheck": {
+    "count": 12,
+    "mismatches": []
+  },
+  "allocation": {
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "options": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "duration_seconds": 593.953,
+  "start_utc": "2026-11-28T17:22:50.278127+00:00",
+  "finish_utc": "2026-11-28T17:32:44.226243+00:00",
+  "checked_at_utc": "2026-11-28T17:32:51.990906+00:00",
+  "focused_report": {
+    "entity_count": 15,
+    "flow_checks": 44,
+    "proof_checks": 220
+  },
+  "entity_coverage_and_counts": {
+    "Silver.Execute": {
+      "location": [
+        {
+          "column": 14,
+          "file": "silver.adb",
+          "line": 40
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 1
+      },
+      "proof": {
+        "info": 4
+      }
+    },
+    "Silver.Compile.B_2.Same_Package_Sources": {
+      "location": [
+        {
+          "column": 20,
+          "file": "silver.adb",
+          "line": 267
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 3
+      },
+      "proof": {
+        "info": 13
+      }
+    },
+    "Silver.Compile.B_2.Read_Package_Proof": {
+      "location": [
+        {
+          "column": 20,
+          "file": "silver.adb",
+          "line": 314
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 3
+      },
+      "proof": {
+        "info": 5
+      }
+    },
+    "Silver.Compile.B_2.Read_Proof": {
+      "location": [
+        {
+          "column": 20,
+          "file": "silver.adb",
+          "line": 349
+        }
+      ],
+      "coverage": "all",
+      "flow": {},
+      "proof": {
+        "info": 8
+      }
+    },
+    "Silver.Compile.B_2.Prove": {
+      "location": [
+        {
+          "column": 20,
+          "file": "silver.adb",
+          "line": 389
+        }
+      ],
+      "coverage": "all",
+      "flow": {},
+      "proof": {
+        "info": 2
+      }
+    },
+    "Silver.Compile.B_2.Build": {
+      "location": [
+        {
+          "column": 20,
+          "file": "silver.adb",
+          "line": 405
+        }
+      ],
+      "coverage": "all",
+      "flow": {},
+      "proof": {
+        "info": 4
+      }
+    },
+    "Silver.Failure": {
+      "location": [
+        {
+          "column": 14,
+          "file": "silver.adb",
+          "line": 29
+        }
+      ],
+      "coverage": "all",
+      "flow": {},
+      "proof": {}
+    },
+    "Silver.Compile.B_2.Publish": {
+      "location": [
+        {
+          "column": 20,
+          "file": "silver.adb",
+          "line": 442
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 1
+      },
+      "proof": {
+        "info": 13
+      }
+    },
+    "Silver.Compile": {
+      "location": [
+        {
+          "column": 14,
+          "file": "silver.adb",
+          "line": 110
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 16
+      },
+      "proof": {
+        "info": 98
+      }
+    },
+    "Silver.Same_Source": {
+      "location": [
+        {
+          "column": 14,
+          "file": "silver.adb",
+          "line": 55
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 4
+      },
+      "proof": {
+        "info": 7
+      }
+    },
+    "Silver.Sibling_Prefix": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver.adb",
+          "line": 90
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 12
+      }
+    },
+    "Silver.Lower_Name": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver.adb",
+          "line": 74
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 15
+      }
+    },
+    "Silver": {
+      "location": [
+        {
+          "column": 11,
+          "file": "silver.adb",
+          "line": 21
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 10
+      },
+      "proof": {
+        "info": 30
+      }
+    },
+    "Silver.Compile.B_2.Write_Package_Sources": {
+      "location": [
+        {
+          "column": 20,
+          "file": "silver.adb",
+          "line": 293
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 1
+      },
+      "proof": {
+        "info": 9
+      }
+    },
+    "Silver.Valid_Command": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver.adb",
+          "line": 36
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 1
+      },
+      "proof": {}
+    }
+  },
+  "progress": "PROGRESS_PROOF",
+  "stop_reason": "STOP_REASON_NONE",
+  "skip_flow_proof": [],
+  "skip_proof": [],
+  "pragma_assume": [],
+  "severity_by_category": {
+    "flow": {
+      "info": 44
+    },
+    "proof": {
+      "info": 220
+    }
+  },
+  "unresolved": [],
+  "raw_warn_error_by_rule": {
+    "contracts-recursive": 3,
+    "error": 4,
+    "numeric-variant": 2
+  },
+  "array_and_reassociation_advisories": [],
+  "advisories_outside_frozen_origins": [],
+  "repaired_driver_call_and_label_checks": [
+    {
+      "entity": 7,
+      "line": 710,
+      "col": 44,
+      "rule": "VC_PRECONDITION",
+      "severity": "info",
+      "how_proved": "prover",
+      "message": {
+        "text": "precondition proved"
+      },
+      "stats": {
+        "Z3": {
+          "count": 4,
+          "max_steps": 1,
+          "max_time": 0.01621999964118
+        }
+      }
+    },
+    {
+      "entity": 2,
+      "line": 487,
+      "col": 52,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "info",
+      "how_proved": "prover",
+      "message": {
+        "text": "range check proved"
+      },
+      "stats": {
+        "Z3": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 0.038672998547554
+        }
+      }
+    },
+    {
+      "entity": 2,
+      "line": 488,
+      "col": 43,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "info",
+      "how_proved": "prover",
+      "message": {
+        "text": "range check proved"
+      },
+      "stats": {
+        "Z3": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 0.0448749996721745
+        }
+      }
+    },
+    {
+      "entity": 2,
+      "line": 489,
+      "col": 44,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "info",
+      "how_proved": "prover",
+      "message": {
+        "text": "range check proved"
+      },
+      "stats": {
+        "Z3": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 0.0514400005340576
+        }
+      }
+    }
+  ],
+  "artifacts": {
+    "events.jsonl.gz": {
+      "uncompressed_bytes": 462015,
+      "uncompressed_sha256": "1edc5f53b00056f54395f3386ddd9679a5f6064dabf039d21b0adbcf9b123235"
+    },
+    "native.log.gz": {
+      "uncompressed_bytes": 16906,
+      "uncompressed_sha256": "4bf8f1853269d32480092e7617f7cd788baba25272689c8f00c6ad64eb575914"
+    },
+    "silver.spark.gz": {
+      "uncompressed_bytes": 673485,
+      "uncompressed_sha256": "37e9bdff9b8bd731a5291a221314b20118b15a08d57acdd59ac876dc53c08988"
+    },
+    "gnatprove.out.gz": {
+      "uncompressed_bytes": 4863,
+      "uncompressed_sha256": "e16014e924f199ab38806145cd2d3a7f0be8bacb14bc9a452a1756e68a1a14d7"
+    },
+    "gnatprove.sarif.gz": {
+      "uncompressed_bytes": 107335,
+      "uncompressed_sha256": "87ad98db4e2c7df62b5fde30055cf87fd94c3e6591de88effb00502ab6b54c1b"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "source_before": "5f36ac112b0761954a45bb14b3a7379c6a59b981",
+  "source_after": "fe98c02480e9da43e04e50fc8416561e1bf9261e",
+  "files": [
+    {
+      "file": "src/silver_application_report_metadata.ads",
+      "sha256_before": "e3cfc9c6b5e6bbdf784a761371851ddeed0be21afbbc4f0db50fc7d157084360",
+      "sha256_after": "84e39ca8848a355f2d153d550aaca07ebac589eb2dbc0d7cc8a4d9c255141f4e",
+      "old_bytes_reconstructed": true,
+      "sites": [
+        {
+          "line": 44,
+          "old": "      and then Item.Count <= Info.Parameter_Count - Item.Formal_First + 1",
+          "new": "      and then Item.Count <= (Info.Parameter_Count - Item.Formal_First) + 1",
+          "grouped_expression": "Info.Parameter_Count - Item.Formal_First"
+        },
+        {
+          "line": 45,
+          "old": "      and then (for some I in Item.Formal_First .. Item.Formal_First + Item.Count - 1 =>",
+          "new": "      and then (for some I in Item.Formal_First .. (Item.Formal_First + Item.Count) - 1 =>",
+          "grouped_expression": "Item.Formal_First + Item.Count"
+        }
+      ]
+    },
+    {
+      "file": "src/silver_application_units.adb",
+      "sha256_before": "c573adef9b7d9ac4ecdb9fd79dc1891b1dffcdfb0b74d60c42aade660a08436a",
+      "sha256_after": "36643a0dbda4a1530ad30c97bdbf9c8597a208fc89c402f2389cfcae606b10cb",
+      "old_bytes_reconstructed": true,
+      "sites": [
+        {
+          "line": 20,
+          "old": "        Specification_Source'Length + Body_Source'Length + 1;",
+          "new": "        (Specification_Source'Length + Body_Source'Length) + 1;",
+          "grouped_expression": "Specification_Source'Length + Body_Source'Length"
+        },
+        {
+          "line": 22,
+          "old": "        Specification_Source'Length + Body_Source'Length + Main_Source'Length;",
+          "new": "        (Specification_Source'Length + Body_Source'Length) + Main_Source'Length;",
+          "grouped_expression": "Specification_Source'Length + Body_Source'Length"
+        }
+      ]
+    },
+    {
+      "file": "src/silver_application_units.ads",
+      "sha256_before": "e813f157282547fcba36924de3fe7e2db8d1b7734e274a46930135a423cfb576",
+      "sha256_after": "b43c74d6eb6a6671e70fc3e6a50a0b90d89aff78ce3bb3c960d0661b5242f038",
+      "old_bytes_reconstructed": true,
+      "sites": [
+        {
+          "line": 95,
+          "old": "              Specification_Source'Length + Body_Source'Length + Main_Source'Length",
+          "new": "              (Specification_Source'Length + Body_Source'Length) + Main_Source'Length",
+          "grouped_expression": "Specification_Source'Length + Body_Source'Length"
+        },
+        {
+          "line": 100,
+          "old": "               After => Specification_Source'Length + Body_Source'Length + 1)",
+          "new": "               After => (Specification_Source'Length + Body_Source'Length) + 1)",
+          "grouped_expression": "Specification_Source'Length + Body_Source'Length"
+        },
+        {
+          "line": 102,
+          "old": "              (First => Specification_Source'Length + Body_Source'Length + 1,",
+          "new": "              (First => (Specification_Source'Length + Body_Source'Length) + 1,",
+          "grouped_expression": "Specification_Source'Length + Body_Source'Length"
+        }
+      ]
+    },
+    {
+      "file": "src/silver_function_bindings.ads",
+      "sha256_before": "f6180ca4cf93dff4c491fd8ee6b93fef2e73a6f600b19324f2430f81582397aa",
+      "sha256_after": "190a07da5153ebd429128f8b6fb975042542f54d0d6ec8a27e46e3c216001c33",
+      "old_bytes_reconstructed": true,
+      "sites": [
+        {
+          "line": 65,
+          "old": "           Functions.Parameter_Count - Functions.Items (I).Formal_First + 1",
+          "new": "           (Functions.Parameter_Count - Functions.Items (I).Formal_First) + 1",
+          "grouped_expression": "Functions.Parameter_Count - Functions.Items (I).Formal_First"
+        }
+      ]
+    },
+    {
+      "file": "src/silver_procedure_bindings.ads",
+      "sha256_before": "feef2d7b37c61f74ae78d714e1e9958a413c6e60e01d5a2c3a175572f9e599e6",
+      "sha256_after": "66904227e5789474c631caa421306975d5e394ae0378d6181fa6c8a50ce5ddfd",
+      "old_bytes_reconstructed": true,
+      "sites": [
+        {
+          "line": 67,
+          "old": "           Procedures.Parameter_Count - Procedures.Items (I).Formal_First + 1));",
+          "new": "           (Procedures.Parameter_Count - Procedures.Items (I).Formal_First) + 1));",
+          "grouped_expression": "Procedures.Parameter_Count - Procedures.Items (I).Formal_First"
+        }
+      ]
+    }
+  ]
+}

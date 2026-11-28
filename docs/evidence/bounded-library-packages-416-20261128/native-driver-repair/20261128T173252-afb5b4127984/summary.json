@@ -1,0 +1,436 @@
+{
+  "run": "20261128T173252-afb5b4127984",
+  "host": "linux-x86_64",
+  "selector": [
+    "compiler",
+    "silver_application_report_metadata"
+  ],
+  "outcome": "success",
+  "source_commit": "ce9614e5de077415cbe16f9d4c8efe830d45bb8e",
+  "source_sha256": {
+    "silver.adb": "413f1f4a5d44df2cfefc1a93e5a657c31d30cb128aea43a41343be7f2ca9fc2f",
+    "silver_application_report_metadata.ads": "84e39ca8848a355f2d153d550aaca07ebac589eb2dbc0d7cc8a4d9c255141f4e",
+    "silver_application_units.ads": "b43c74d6eb6a6671e70fc3e6a50a0b90d89aff78ce3bb3c960d0661b5242f038",
+    "silver_application_units.adb": "36643a0dbda4a1530ad30c97bdbf9c8597a208fc89c402f2389cfcae606b10cb",
+    "silver_function_bindings.ads": "190a07da5153ebd429128f8b6fb975042542f54d0d6ec8a27e46e3c216001c33",
+    "silver_procedure_bindings.ads": "66904227e5789474c631caa421306975d5e394ae0378d6181fa6c8a50ce5ddfd"
+  },
+  "input_manifest_sha256": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067",
+  "input_recheck": {
+    "count": 2671,
+    "mismatches": []
+  },
+  "tool_recheck": {
+    "count": 12,
+    "mismatches": []
+  },
+  "allocation": {
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "options": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "duration_seconds": 14.245,
+  "start_utc": "2026-11-28T17:32:55.452886+00:00",
+  "finish_utc": "2026-11-28T17:33:09.693698+00:00",
+  "checked_at_utc": "2026-11-28T17:33:10.394193+00:00",
+  "focused_report": {
+    "entity_count": 22,
+    "flow_checks": 42,
+    "proof_checks": 67
+  },
+  "entity_coverage_and_counts": {
+    "Silver_Application_Report_Metadata.Fold": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 125
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 1
+      }
+    },
+    "Silver_Application_Report_Metadata.Folded": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 128
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 6
+      }
+    },
+    "Silver_Application_Report_Metadata.Function_Parameters": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 152
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {}
+    },
+    "Silver_Application_Report_Metadata.View": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 49
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {}
+    },
+    "Silver_Application_Report_Metadata.Owned_Functions": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 188
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 9
+      }
+    },
+    "Silver_Application_Report_Metadata.Package_File": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 135
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 2
+      }
+    },
+    "Silver_Application_Report_Metadata.For_Main": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 63
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {}
+    },
+    "Silver_Application_Report_Metadata.Declaration_File": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 141
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {}
+    },
+    "Silver_Application_Report_Metadata.Procedure_Model": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 182
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 10
+      }
+    },
+    "Silver_Application_Report_Metadata.Procedure_Parameters": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 159
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {}
+    },
+    "Silver_Application_Report_Metadata.Has_Explicit_Output": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 39
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 1
+      }
+    },
+    "Silver_Application_Report_Metadata.Owns_Package": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 101
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {}
+    },
+    "Silver_Application_Report_Metadata.Function_Model": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 177
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 10
+      }
+    },
+    "Silver_Application_Report_Metadata.For_Package": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 65
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {}
+    },
+    "Silver_Application_Report_Metadata": {
+      "location": [
+        {
+          "column": 9,
+          "file": "silver_application_report_metadata.ads",
+          "line": 8
+        }
+      ],
+      "coverage": "all",
+      "flow": {},
+      "proof": {}
+    },
+    "Silver_Application_Report_Metadata.Implementation_File": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 144
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {}
+    },
+    "Silver_Application_Report_Metadata.Procedure_View": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 172
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {}
+    },
+    "Silver_Application_Report_Metadata.Owner_Name": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 119
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 1
+      }
+    },
+    "Silver_Application_Report_Metadata.Function_View": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 167
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {}
+    },
+    "Silver_Application_Report_Metadata.Valid": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 70
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 9
+      }
+    },
+    "Silver_Application_Report_Metadata.Owned_Procedures": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 192
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 9
+      }
+    },
+    "Silver_Application_Report_Metadata.Owned_Views_Match": {
+      "location": [
+        {
+          "column": 13,
+          "file": "silver_application_report_metadata.ads",
+          "line": 104
+        }
+      ],
+      "coverage": "all",
+      "flow": {
+        "info": 2
+      },
+      "proof": {
+        "info": 9
+      }
+    }
+  },
+  "progress": "PROGRESS_PROOF",
+  "stop_reason": "STOP_REASON_NONE",
+  "skip_flow_proof": [],
+  "skip_proof": [],
+  "pragma_assume": [],
+  "severity_by_category": {
+    "flow": {
+      "info": 42
+    },
+    "proof": {
+      "info": 67
+    }
+  },
+  "unresolved": [],
+  "raw_warn_error_by_rule": {
+    "contracts-recursive": 2,
+    "numeric-variant": 2
+  },
+  "array_and_reassociation_advisories": [],
+  "advisories_outside_frozen_origins": [],
+  "repaired_driver_call_and_label_checks": [],
+  "artifacts": {
+    "events.jsonl.gz": {
+      "uncompressed_bytes": 462153,
+      "uncompressed_sha256": "22f213777a38dc9b7034149525b4a10de20cd708555950602c32daf6a57af7a6"
+    },
+    "native.log.gz": {
+      "uncompressed_bytes": 10643,
+      "uncompressed_sha256": "e65c39fa92316b799df961c484e756676ddd39e6571eeaa9a6b219238e71c8e9"
+    },
+    "silver_application_report_metadata.spark.gz": {
+      "uncompressed_bytes": 168736,
+      "uncompressed_sha256": "0c3deb3e38defc87849eb1f4d7efa7e3ad6fa3236d5b8f9742f953cc258d773c"
+    },
+    "gnatprove.out.gz": {
+      "uncompressed_bytes": 6361,
+      "uncompressed_sha256": "3e0689a9b1592de6f4f9f2cc7404c92f9210d4544176eb728cab8c334ded4d3a"
+    },
+    "gnatprove.sarif.gz": {
+      "uncompressed_bytes": 71438,
+      "uncompressed_sha256": "e1e844488c0d89f2c42efbc061435e5b8a2f81e103ff35ec2b45e281d66cb531"
+    }
+  }
+}
