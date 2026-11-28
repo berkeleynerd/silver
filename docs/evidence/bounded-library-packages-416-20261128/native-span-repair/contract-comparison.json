@@ -1,0 +1,39 @@
+{
+  "input_commit": "2b85e2654ada9ced4551d072ca9a5be7ddc227a2",
+  "files": {
+    "src/silver_scalar_expressions.ads": {
+      "old_sha256": "6d8a5af1aa49df6c8e7e7cc3b0e663e2b76c4ed0d7d0983098dab7f3611c5b7d",
+      "new_sha256": "2a314d3fdab6f37fb1558357a1dfa84ed3871b84341c65480cda1710cf6aa824",
+      "outside_changed_postconditions_byte_identical": true,
+      "postconditions": {
+        "Read_Reference": {
+          "original_post_is_exact_runtime_partition": true,
+          "added_static_partition": "(if Read_Reference'Result.After /= 0 then Position > 0\n           and then Trivia_End (Text, Position) < Read_Reference'Result.After)"
+        }
+      }
+    },
+    "src/silver_output_profile.adb": {
+      "old_sha256": "f91894e7a0f7088abd621313e731b71424fd031783faa5d8b9a2f3a180f699da",
+      "new_sha256": "f5f43f29b4b6e0e5848c23f3adb0d8c581a2f7e98815929eee7bfee6728fc03b",
+      "outside_changed_postconditions_byte_identical": true,
+      "postconditions": {
+        "Scalar_Type_At": {
+          "original_post_is_exact_runtime_partition": true,
+          "added_static_partition": "(if Scalar_Type_At'Result.After /= 0 then Position > 0\n           and then Skip_At (Text, Position) < Scalar_Type_At'Result.After)"
+        },
+        "Array_Type_At": {
+          "original_post_is_exact_runtime_partition": true,
+          "added_static_partition": "(if Array_Type_At'Result /= 0 then Position > 0)"
+        },
+        "Function_Type_At": {
+          "original_post_is_exact_runtime_partition": true,
+          "added_static_partition": "(if Function_Type_At'Result.After /= 0 then\n           Skip_At (Text, Position) < Function_Type_At'Result.After)"
+        },
+        "Formal_Type_At": {
+          "original_post_is_exact_runtime_partition": true,
+          "added_static_partition": "(if Formal_Type_At'Result.After /= 0 then\n           Skip_At (Text, Position) < Formal_Type_At'Result.After)"
+        }
+      }
+    }
+  }
+}

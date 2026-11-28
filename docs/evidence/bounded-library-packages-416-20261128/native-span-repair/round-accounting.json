@@ -1,0 +1,34 @@
+{
+  "native_implementation_and_focus": {
+    "selected": "GPT-6 Astra Max",
+    "observed": {
+      "model": "gpt-6.2-astra",
+      "effort": "max"
+    },
+    "thread_started_at": "2026-11-28T13:20:36.788Z",
+    "checkpoint_at": "2026-11-28T14:03:41.852685+00:00",
+    "native_focused_command_seconds": 2049.915,
+    "thread_token_counter": {
+      "as_of": "2026-11-28T14:03:31.840Z",
+      "cumulative_usage": {
+        "input_tokens": 13255500,
+        "cached_input_tokens": 13133824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 58769,
+        "reasoning_output_tokens": 27098,
+        "total_tokens": 13314269
+      }
+    },
+    "billed_cost": null
+  },
+  "independent_initial_native_review": {
+    "selected": "GPT-6 Astra Max",
+    "observed": {
+      "model": "gpt-6-astra",
+      "effort": "max"
+    },
+    "duration_seconds": 277,
+    "reported_tokens": null,
+    "reported_cost": null
+  }
+}

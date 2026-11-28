@@ -1,0 +1,99 @@
+{
+  "run": "20261128T132836-5235291d8ba9",
+  "entity": "Silver_Output_Profile.Formal_Type_At",
+  "selector": "--limit-subp=silver_output_profile.adb:6860",
+  "outcome": "success",
+  "input_manifest_sha256": "1e5aed646f3cb1725fead3d9eb1ae03f7901863cfa1ba11d60fab7138f8c4573",
+  "input_recheck": {
+    "count": 2671,
+    "mismatches": []
+  },
+  "tool_recheck": {
+    "count": 12,
+    "mismatches": []
+  },
+  "source_sha256": {
+    "src/silver_output_profile.adb": "f5f43f29b4b6e0e5848c23f3adb0d8c581a2f7e98815929eee7bfee6728fc03b",
+    "src/silver_scalar_expressions.ads": "2a314d3fdab6f37fb1558357a1dfa84ed3871b84341c65480cda1710cf6aa824"
+  },
+  "checked_at_utc": "2026-11-28T13:29:44.798080+00:00",
+  "start_utc": "2026-11-28T13:28:39.306486+00:00",
+  "finish_utc": "2026-11-28T13:29:27.556781+00:00",
+  "duration_seconds": 48.255,
+  "allocation": {
+    "workers": {
+      "actual": 6,
+      "automatic": 6,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "options": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "focused_report": {
+    "entity_count": 1,
+    "flow_checks": 2,
+    "proof_checks": 10,
+    "subprograms": [
+      "Silver_Output_Profile.Formal_Type_At"
+    ]
+  },
+  "coverage": {
+    " 1": "all"
+  },
+  "progress": "PROGRESS_PROOF",
+  "stop_reason": "STOP_REASON_NONE",
+  "skip_flow_proof": [],
+  "skip_proof": [],
+  "pragma_assume": [],
+  "termination_rules": [
+    "SUBPROGRAM_TERMINATION"
+  ],
+  "severity_by_category": {
+    "flow": {
+      "info": 2
+    },
+    "proof": {
+      "info": 10
+    }
+  },
+  "unresolved": [],
+  "original_roots_on_these_inputs": [],
+  "artifacts": {
+    "events.jsonl.gz": {
+      "uncompressed_bytes": 462235,
+      "uncompressed_sha256": "9c36d44b99d573512e242d4d559d6b9b82e44230be160fb6fe1f4d2bd99f862c"
+    },
+    "native.log.gz": {
+      "uncompressed_bytes": 6580,
+      "uncompressed_sha256": "2cb7a2ae6bcef318a1470ce724989cb4e3db156fd4152fb768322829adcd7029"
+    },
+    "silver_output_profile.spark.gz": {
+      "uncompressed_bytes": 88422,
+      "uncompressed_sha256": "0ff9fbf076e20286b876044d6b5206def5d771f7c1172a372c9127399d212fb9"
+    },
+    "gnatprove.out.gz": {
+      "uncompressed_bytes": 8496,
+      "uncompressed_sha256": "3764f022f2f3d2faa097580d8c31311d27bc1cdb0f304f40c5f21ed7082557e8"
+    },
+    "gnatprove.sarif.gz": {
+      "uncompressed_bytes": 248453,
+      "uncompressed_sha256": "923fc2dcf5a3e7ff2feb372a8c0a47cb5b6966f2485997fcf00390bc8ca2b483"
+    }
+  }
+}
