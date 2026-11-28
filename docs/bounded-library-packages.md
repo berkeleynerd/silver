@@ -1191,3 +1191,36 @@ most eight. The lead independently inspected live Lean/Lake thread affinity at
 13:19 UTC and found no thread outside its assigned set. Native repair is selected
 GPT-6.2 Astra / Max, confirmed by its matching runtime metadata; the existing
 proof-design/review settings are recorded in their evidence packets.
+
+### Native span repair and complete audit launch, 2026-11-28 14:10 UTC
+
+All eight residual native obligations now pass. The
+[span-contract repair](evidence/bounded-library-packages-416-20261128/native-span-repair/README.md),
+integrated as `5695f6443e`, exports successful-reader position and consumption
+facts from five helpers while preserving their original input domains,
+executable bodies and runtime postconditions. Nine complete helper/caller
+checks passed **259 checks: 18 flow and 241 proof**. Independent Astra Max
+review accepted the source changes and every terminal packet. The earlier
+containing-unit and doubled-timeout failures remain failed evidence.
+
+Complete native run `20261128T140741-60c556e533e0` began at 14:07 UTC with six
+workers on CPUs 2–7. It regenerates complete obligations and reports, using the
+documented, independently reviewed seed of 2,239 unchanged successful Z3
+responses from the quiescent canonical focused cache. No cache hit rate or
+runtime improvement is claimed. The matching Lean span implications passed
+their 20,202-declaration model check; exact final header/pin checks are running
+on CPUs 0–1 before the final combined source and whole-project audit.
+
+The second old-input source batch ended failed at 13:55 UTC after 19,228 seconds.
+Its three failed modules have separately checked repairs; successful dependency
+work is retained, without treating that batch as an aggregate pass. The primary
+root includes the original package source-assurance endpoint. Complete native
+and whole-project Lean validation, final regression/sample coverage, Rosetta
+promotion and independent closing review remain outstanding. PR #424 stays draft.
+
+At 14:10 UTC the lead inspected every observed thread under both managed roots:
+native threads were confined to 2–7 and Lean threads to 0–1, with no exceptions.
+Host CPU detection reports eight, and managed reservations total eight. Native
+design and critical review used runtime-confirmed Astra Max settings as recorded
+in the packet; lead runtime model/effort was not independently confirmed in this
+round. A separate read-only delivery inventory uses selected GPT-6.1 Sol / High.
