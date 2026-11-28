@@ -30,5 +30,18 @@
     "duration_seconds": 277,
     "reported_tokens": null,
     "reported_cost": null
+  },
+  "independent_terminal_packet_and_solver_cache_review": {
+    "selected": "GPT-6 Astra Max",
+    "observed": {
+      "model": "gpt-6-astra",
+      "effort": "max"
+    },
+    "started_at": "2026-11-28T14:01:27Z",
+    "completed_at": "2026-11-28T14:06:10Z",
+    "duration_seconds": 283,
+    "reported_tokens": null,
+    "reported_cost": null,
+    "disposition": "Accepted all nine native packets and the narrow unchanged Z3-only seed."
   }
 }
