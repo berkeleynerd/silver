@@ -43,5 +43,41 @@
     "reported_tokens": null,
     "reported_cost": null,
     "disposition": "Accepted all nine native packets and the narrow unchanged Z3-only seed."
+  },
+  "interrupted_native_checkpoint": {
+    "review_target": "20261128T140741-60c556e533e0 at source 7febe95acc and integrated source e51fd8ae2d",
+    "purpose": "Complete native compiler audit and final evidence validation",
+    "outcome": "Interrupted during the native tool phase. Six unresolved checks, seven compiler flow warnings and thirteen out-of-scope advisories identified in 30 of 81 expected unit reports. Archive and inputs rechecked.",
+    "complete_native_or_audit_duration_seconds": null,
+    "routine_monitor_evidence": "20261128T140741-60c556e533e0/monitor-round.json",
+    "diagnosis_selected_model_effort": "GPT-6 Astra Max",
+    "diagnosis_live_turn_model": "gpt-6.2-astra",
+    "diagnosis_live_turn_effort": "max",
+    "diagnosis_since_resumed_turn_utc": "2026-11-28T15:02:24.357Z",
+    "diagnosis_recorded_utc": "2026-11-28T15:12:40.606232+00:00",
+    "elapsed_since_resumed_turn_seconds": 616.249,
+    "thread_counter_before_resumed_turn": {
+      "utc": "2026-11-28T15:02:24.355Z",
+      "usage": {
+        "input_tokens": 31438905,
+        "cached_input_tokens": 31293952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 98774,
+        "reasoning_output_tokens": 49595,
+        "total_tokens": 31537679
+      }
+    },
+    "thread_counter_at_diagnosis_checkpoint": {
+      "utc": "2026-11-28T15:12:17.087Z",
+      "usage": {
+        "input_tokens": 33954086,
+        "cached_input_tokens": 33734272,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 118464,
+        "reasoning_output_tokens": 53163,
+        "total_tokens": 34072550
+      }
+    },
+    "billed_cost": null
   }
 }

@@ -1,0 +1,259 @@
+{
+  "run_id": "20261128T140741-60c556e533e0",
+  "verified_utc": "2026-11-28T15:10:43.508870+00:00",
+  "operating_system": "linux-x86_64",
+  "archived_event_count": 6,
+  "last_event": {
+    "event": "phase-start",
+    "monotonic_ns": 93802862674213,
+    "phase": "native-tool",
+    "run_id": "20261128T140741-60c556e533e0",
+    "utc": "2026-11-28T14:07:49.890944+00:00"
+  },
+  "managed_classification_at_release": "interrupted",
+  "recorded_native_exit": null,
+  "recorded_audit_exit": null,
+  "initial_state": {
+    "sessions_present": false,
+    "cache_entries_present": true
+  },
+  "native_workers": 6,
+  "affinity_at_launch": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "archived_members_verified": 428,
+  "monitor_index_files_verified": 13,
+  "archive_sha256": "ed12847129bd0da66d8cd40b7965537d22c83772177eacbb28e5f18289833b8e",
+  "archived_report_directory_files_matching_live": 268,
+  "post_snapshot_live_file_differences": [
+    {
+      "member": "reports/why3MKBFLu",
+      "archived": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "live_bytes": 70,
+      "live_sha256": "b77e4fd7d89e94acac645ca1557c41aea5575aba4f4702d16bf7651f8481e441"
+    }
+  ],
+  "private_inputs_rehashed": 2671,
+  "private_tool_binaries_rehashed": 12,
+  "captured_tracked_inputs_matches_both_git_trees": 154,
+  "private_source_commit": "7febe95accc53ada7eb8729f05824bb6e84ede78",
+  "primary_comparison_commit": "e51fd8ae2d7f57d179841b9218c1992efbd5d034",
+  "primary_live_commit_at_verification_start": "e51fd8ae2d7f57d179841b9218c1992efbd5d034",
+  "primary_live_commit_at_verification_finish": "e51fd8ae2d7f57d179841b9218c1992efbd5d034",
+  "primary_live_tracked_mismatches_as_of_verification": [],
+  "primary_binaries_rehashed": 12,
+  "expected_compiler_units_in_captured_sources": 81,
+  "units_without_a_retained_report": [
+    "silver_application_report_metadata.spark",
+    "silver_array_bindings.spark",
+    "silver_catalogue.spark",
+    "silver_image_adapter.spark",
+    "silver_image_libc.spark",
+    "silver_image_model_templates.spark",
+    "silver_image_runtime.spark",
+    "silver_integer_literals.spark",
+    "silver_io.spark",
+    "silver_length_intervals.spark",
+    "silver_libraries.spark",
+    "silver_library_reports.spark",
+    "silver_names.spark",
+    "silver_numbers.spark",
+    "silver_output_lexical.spark",
+    "silver_output_profile.spark",
+    "silver_package_bindings.spark",
+    "silver_path_facts.spark",
+    "silver_platform.spark",
+    "silver_procedure_bindings.spark",
+    "silver_profile.spark",
+    "silver_report_observation_assembly.spark",
+    "silver_report_observation_items.spark",
+    "silver_report_observation_windows.spark",
+    "silver_report_projection_audit.spark",
+    "silver_report_projection_bridge.spark",
+    "silver_report_projection_continuations.spark",
+    "silver_report_projection_emissions.spark",
+    "silver_report_projection_entry.spark",
+    "silver_report_projection_item_mapping.spark",
+    "silver_report_projection_keys.spark",
+    "silver_report_projection_lists.spark",
+    "silver_report_projection_mapping.spark",
+    "silver_report_projection_member_bounds.spark",
+    "silver_report_projection_member_mapping.spark",
+    "silver_report_projection_member_steps.spark",
+    "silver_report_projection_model.spark",
+    "silver_report_projection_nonobjects.spark",
+    "silver_report_projection_records.spark",
+    "silver_report_projection_roots.spark",
+    "silver_report_projection_separators.spark",
+    "silver_report_projection_structure.spark",
+    "silver_report_projection_syntax.spark",
+    "silver_report_projection_tokens.spark",
+    "silver_report_projection_types.spark",
+    "silver_report_projection_values.spark",
+    "silver_report_projection_windows.spark",
+    "silver_report_reader.spark",
+    "silver_reports.spark",
+    "silver_scalar_expressions.spark",
+    "silver_scalar_literals.spark"
+  ],
+  "readable_unit_count": 30,
+  "entities": {
+    "all": 218,
+    "spec": 48
+  },
+  "flow": {
+    "info": 286,
+    "medium": 2,
+    "warning": 7
+  },
+  "proof": {
+    "info": 3441,
+    "medium": 1,
+    "low": 3
+  },
+  "all_unit_progress_and_skip_data_rechecked": true,
+  "last_passive_sample": "2026-11-28T14:58:59.538945+00:00",
+  "raw_unresolved_row_matches": 6,
+  "raw_compiler_flow_warning_matches": 7,
+  "all_warn_error_raw_row_matches": 1972,
+  "warn_error_counts": [
+    {
+      "rule": "array-initialization",
+      "severity": "warning",
+      "records": 1
+    },
+    {
+      "rule": "contracts-recursive",
+      "severity": "warning",
+      "records": 23
+    },
+    {
+      "rule": "error",
+      "severity": "info",
+      "records": 45
+    },
+    {
+      "rule": "error",
+      "severity": "warning",
+      "records": 1858
+    },
+    {
+      "rule": "numeric-variant",
+      "severity": "warning",
+      "records": 32
+    },
+    {
+      "rule": "operator-reassociation",
+      "severity": "warning",
+      "records": 13
+    }
+  ],
+  "verified_big_integer_validity_note_shapes": 1858,
+  "checked_vendor_sequence_sources": [
+    "silver_report_projection_model",
+    "silver_image_files"
+  ],
+  "advisories_outside_existing_per_report_origins": [
+    {
+      "report": "silver.spark",
+      "file": "silver_application_report_metadata.ads",
+      "line": 44,
+      "col": 51,
+      "rule": "operator-reassociation"
+    },
+    {
+      "report": "silver.spark",
+      "file": "silver_application_report_metadata.ads",
+      "line": 45,
+      "col": 70,
+      "rule": "operator-reassociation"
+    },
+    {
+      "report": "silver.spark",
+      "file": "silver_application_units.ads",
+      "line": 95,
+      "col": 43,
+      "rule": "operator-reassociation"
+    },
+    {
+      "report": "silver.spark",
+      "file": "silver_application_units.ads",
+      "line": 100,
+      "col": 53,
+      "rule": "operator-reassociation"
+    },
+    {
+      "report": "silver.spark",
+      "file": "silver_application_units.ads",
+      "line": 102,
+      "col": 53,
+      "rule": "operator-reassociation"
+    },
+    {
+      "report": "silver.spark",
+      "file": "silver_function_bindings.ads",
+      "line": 65,
+      "col": 38,
+      "rule": "operator-reassociation"
+    },
+    {
+      "report": "silver.spark",
+      "file": "silver_procedure_bindings.ads",
+      "line": 67,
+      "col": 39,
+      "rule": "operator-reassociation"
+    },
+    {
+      "report": "silver.spark",
+      "file": "silver.adb",
+      "line": 86,
+      "col": 10,
+      "rule": "array-initialization"
+    },
+    {
+      "report": "silver_application_units.spark",
+      "file": "silver_application_units.ads",
+      "line": 95,
+      "col": 43,
+      "rule": "operator-reassociation"
+    },
+    {
+      "report": "silver_application_units.spark",
+      "file": "silver_application_units.ads",
+      "line": 100,
+      "col": 53,
+      "rule": "operator-reassociation"
+    },
+    {
+      "report": "silver_application_units.spark",
+      "file": "silver_application_units.ads",
+      "line": 102,
+      "col": 53,
+      "rule": "operator-reassociation"
+    },
+    {
+      "report": "silver_application_units.spark",
+      "file": "silver_application_units.adb",
+      "line": 20,
+      "col": 37,
+      "rule": "operator-reassociation"
+    },
+    {
+      "report": "silver_application_units.spark",
+      "file": "silver_application_units.adb",
+      "line": 22,
+      "col": 37,
+      "rule": "operator-reassociation"
+    }
+  ],
+  "release_observation_utc": "2026-11-28T15:04:44.712010+00:00",
+  "reserved_workers_at_release_observation": 0
+}

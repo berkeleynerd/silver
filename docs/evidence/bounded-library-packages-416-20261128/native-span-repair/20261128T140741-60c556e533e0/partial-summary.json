@@ -1,0 +1,93 @@
+{
+  "run": "20261128T140741-60c556e533e0",
+  "host": "linux-x86_64",
+  "observation_utc": "2026-11-28T15:01:55.979057+00:00",
+  "classification": "incomplete process-disappearance observation; no recorded terminal outcome",
+  "managed_returncode": null,
+  "native_tool_returncode": null,
+  "audit_completion_recorded": false,
+  "finished_event_present": false,
+  "input_rechecks": 2671,
+  "tool_rechecks": 12,
+  "changed_inputs": [],
+  "changed_tools": [],
+  "source_sha256": {
+    "src/silver_output_profile.adb": "f5f43f29b4b6e0e5848c23f3adb0d8c581a2f7e98815929eee7bfee6728fc03b",
+    "src/silver_scalar_expressions.ads": "2a314d3fdab6f37fb1558357a1dfa84ed3871b84341c65480cda1710cf6aa824",
+    "src/silver.adb": "ecc4f057eea31ad757900860e0f64661d29caf485d8ec0d90d3e302f11e85a26"
+  },
+  "initial_state": {
+    "sessions_present": false,
+    "cache_entries_present": true
+  },
+  "mode": "full",
+  "actual_command": [
+    "gnatprove",
+    "-P",
+    "../../../silver.gpr",
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60",
+    "-j",
+    "6",
+    "--memcached-server=file:/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/proof-cache/gnatprove/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+    "-f",
+    "-XSILVER_HOST=linux-x86_64"
+  ],
+  "allocation": {
+    "workers": {
+      "actual": 6,
+      "automatic": 6,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "resource_reason": "CPUs 0-1 reserved for the concurrent authoritative source-certificate proof",
+  "retained_spark_files": 30,
+  "entities": {
+    "all": 218,
+    "spec": 48
+  },
+  "flow": {
+    "info": 286,
+    "medium": 2,
+    "warning": 7
+  },
+  "proof": {
+    "info": 3441,
+    "medium": 1,
+    "low": 3
+  },
+  "unresolved_count": 6,
+  "warning_rows": 7,
+  "archive_members": 428,
+  "archive_sha256": "ed12847129bd0da66d8cd40b7965537d22c83772177eacbb28e5f18289833b8e",
+  "omitted_generated_gnat_json_count": 394,
+  "omitted_generated_gnat_json_note": "Still preserved in original live report directory; not required terminal reports, no complete auditor evidence generated.",
+  "warn_error_count": 1972,
+  "advisory_scope_note": "Seven INEFFECTIVE warning flow rows belong to compiler Silver.Compile; the application-only advisory allowance in check_evidence.py does not classify these as allowed compiler diagnostics. Exact raw rows retained; final auditor never ran. Other warn_error rows are preserved separately without a fresh completed auditor claim.",
+  "terminal_managed_classification": "interrupted",
+  "terminal_managed_active": false,
+  "terminal_native_registry_reserved_workers": 0,
+  "released_share_cpus": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "release_observation_utc": "2026-11-28T15:04:44.712010+00:00"
+}

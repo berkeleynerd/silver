@@ -1,0 +1,27 @@
+{
+  "monitor_thread": "01a222a8-90f1-7b03-bd33-32279ddb8a8a",
+  "runtime_model": "gpt-6.1-sol",
+  "runtime_effort": "high",
+  "runtime_evidence": "Own matching rollout turn_context",
+  "start_utc": "2026-11-28T14:56:42+00:00",
+  "collection_checkpoint_utc": "2026-11-28T15:03:37.665158+00:00",
+  "selected_model_effort": "GPT-6.1 Sol High",
+  "purpose": "Read-only end-to-end native monitoring and retained evidence collection",
+  "finding": "Managed and native processes disappeared without terminal events; partial state preserved; six unproved rows and seven compiler flow warnings require separate disposition.",
+  "native_execution_seconds": null,
+  "native_execution_note": "No native-tool end event or process exit status available",
+  "monitor_elapsed_seconds": 527.344,
+  "token_cost": "Unavailable; do not infer from elapsed time",
+  "automatic_workers": 6,
+  "affinity": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "actions_not_taken": "No source/tool/cache/runner/ledger mutations, process cancellation, restart, follow-on validation, commit or GitHub write.",
+  "finish_utc": "2026-11-28T15:05:29.343749+00:00",
+  "achieved_result": "Partial original state retained/rehash verified; managed interrupted classification and six-worker share release verified; notifications delivered. No complete native audit claim."
+}

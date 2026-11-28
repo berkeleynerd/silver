@@ -1,0 +1,17 @@
+# Read-only monitor observation
+
+Run `20261128T140741-60c556e533e0`, Linux x86-64, six automatic native workers on CPUs 2–7. Monitoring was runtime-confirmed GPT-6.1 Sol High in thread `01a222a8-90f1-7b03-bd33-32279ddb8a8a`.
+
+At 14:58:59 UTC the last passive observer sample showed 30 readable reports, 295 flow and 3,445 proof rows. At 15:00:23 UTC the managed runner PID 551874 and GNATprove PID 551906 were absent. Their raw ledger has no native-tool phase-end, auditor phase or finished event. Neither the child nor parent could retrieve the former outer exec session 72661. Exit status, native duration and cause of disappearance are unavailable. This is an incomplete checkpoint, not complete compiler assurance or a certified native-tool failure outcome.
+
+Immediate notifications went to the root, native parent and semantic sibling. Parent resumption was triggered. `retain-full.py` failed before writing output because its required finished event was absent. Recovery retained raw ledger/logs, all direct report files except generated `.gnat-json` and empty `.TMP` files, traces, launch comparison, and the 154 captured tracked proof-input files. The 394 generated `.gnat-json` files remain untouched in the original report directory. Archive members and extracted hashes were rechecked. All 2,671 captured input hashes and all 12 tool binaries still match launch. Initial state was no native sessions and a solver cache; the reviewed 2,239-entry solver-only seed remains distinct from fresh proof reports.
+
+Six unresolved raw rows are retained with entity declarations and complete solver attempts: two initialization diagnostics in `Silver.Lower_Name` at silver.adb:88:36 and 91:14, a precondition at silver.adb:705:44, and range checks in `Silver.Compile.B_3.Publish` at 483:52, 484:43 and 485:44. Seven compiler flow warnings in `Silver.Compile` are retained separately; the application-only advisory allowance does not classify them as allowed compiler diagnostics. All 1,972 warn_error rows are preserved for the parent; no completed independent-auditor claim is made.
+
+Fresh primary comparison at commit `e51fd8ae2d7f57d179841b9218c1992efbd5d034` matches all 154 tracked proof inputs and 12 tool binaries. Two generated files match after replacement of their literal checkout prefix. Remaining differences are isolated Alire/index settings. Exact launch and final comparisons accompany this note.
+
+At 15:03:47 UTC orphan `spark_memcached` PID 619346 and Z3 child 619348 remained on CPUs 2–7; managed status still reported active/reserved six. Allocation release was not certified. Parent owns further lease/process classification and diagnosis. No processes were altered, no proof rerun or follow-on validation was started, and no source, tool, cache, runner or ledger was changed. No commit or GitHub write was made.
+
+Model token/cost measurements and complete native execution time are unavailable. Monitor wall time is separate from proof execution; see `monitor-round.json`. Parent owns final disposition, conclusion, review and commit.
+
+At 15:04:44 UTC all four managed/native/orphan PIDs were absent. The following managed readout classified the run as `interrupted`, inactive, with returncode null and native registry reservations zero of eight. The six-worker CPU 2–7 share was released; root, native parent and semantic sibling were immediately notified. No terminal event, native-tool exit or auditor completion was recovered. Exact managed readout and final process sample accompany this note.
