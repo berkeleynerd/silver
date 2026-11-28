@@ -1,0 +1,7 @@
+{
+  "wrapper_statement_identical_to_source_part": true,
+  "other_candidate_text_unchanged_after_reversing_two_prefix_corrections_and_import": true,
+  "corrected_prefixes": 2,
+  "added_tokens_per_prefix": 15,
+  "aggregate_obligations_removed": 0
+}

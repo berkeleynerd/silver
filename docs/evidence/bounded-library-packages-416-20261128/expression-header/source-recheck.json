@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-28T07:09:19.012530+00:00",
+  "run_id": "20261128T070733-0772947128ff",
+  "captured_inputs": 1767,
+  "changed_after_capture": {
+    "sources": [],
+    "tools": []
+  },
+  "selected_sources": [
+    {
+      "path": "proof/Silver/ComposeContractSourceCandidate.lean",
+      "sha256": "352bc3dbe045f497cda1dd954508d1e5bd7fedb9563c30a820061021169bd359",
+      "workspace_sha256": "352bc3dbe045f497cda1dd954508d1e5bd7fedb9563c30a820061021169bd359",
+      "checked_in_final_import_scope": false,
+      "olean_sha256": null
+    },
+    {
+      "path": "proof/Silver/ComposeExpressionHeaderSourcePart.lean",
+      "sha256": "dc54ab2af8bc3315e9a651706e194d8490a0a19b9ba6105a9b6082f3da381894",
+      "workspace_sha256": "dc54ab2af8bc3315e9a651706e194d8490a0a19b9ba6105a9b6082f3da381894",
+      "checked_in_final_import_scope": true,
+      "olean_sha256": "c1049d2482cce117c33b612fb9ee1c93e8dcea15988b665fcf6ec0895782b58b"
+    }
+  ],
+  "complete_candidate_wrapper_not_built": "proof/Silver/ComposeContractSourceCandidate.lean"
+}
