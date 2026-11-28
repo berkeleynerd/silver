@@ -98,7 +98,7 @@ package Silver_Scalar_Expressions with SPARK_Mode => On is
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Position <= Text'Last + 1,
-       Post => Valid_Name_State
+       Post => (Runtime => Valid_Name_State
            (Text, Read_Reference'Result.First, Read_Reference'Result.After)
          and then Valid_Name_State
            (Text, Read_Reference'Result.Qualifier_First,
@@ -106,7 +106,9 @@ package Silver_Scalar_Expressions with SPARK_Mode => On is
          and then (Read_Reference'Result.After = 0
          or else (Read_Reference'Result.First > 0
            and then Read_Reference'Result.First < Read_Reference'Result.After
-           and then Read_Reference'Result.After in Position + 1 .. Text'Last + 1));
+           and then Read_Reference'Result.After in Position + 1 .. Text'Last + 1)),
+         Static => (if Read_Reference'Result.After /= 0 then Position > 0
+           and then Trivia_End (Text, Position) < Read_Reference'Result.After));
    type Array_Read_Mode is (All_Elements, Mutable_Elements, No_Elements);
    --  Shape queries remain available when indexed component reads are excluded.
    --  Range_Query selects the discrete-range spelling, never an Integer atom.

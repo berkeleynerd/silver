@@ -1514,9 +1514,11 @@ is
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Valid_State (Text, State) and then Position <= Text'Last + 1,
-       Post => Scalar_Type_At'Result.After = 0
+       Post => (Runtime => Scalar_Type_At'Result.After = 0
          or else (Scalar_Type_At'Result.After in Position + 1 .. Text'Last + 1
-           and then not Scalars.Is_Empty (Scalar_Type_At'Result.Bounds));
+           and then not Scalars.Is_Empty (Scalar_Type_At'Result.Bounds)),
+         Static => (if Scalar_Type_At'Result.After /= 0 then Position > 0
+           and then Skip_At (Text, Position) < Scalar_Type_At'Result.After));
    function Scalar_Type_At
      (Text : String; State : Parser_State; Position : Literal_Position)
       return Scalar_Constraint_Result is
@@ -1552,7 +1554,8 @@ is
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Valid_State (Text, State) and then Position <= Text'Last + 1,
-       Post => Array_Type_At'Result <= State.Array_Names.Names.Types.Count;
+       Post => (Runtime => Array_Type_At'Result <= State.Array_Names.Names.Types.Count,
+         Static => (if Array_Type_At'Result /= 0 then Position > 0));
    function Array_Type_At
      (Text : String; State : Parser_State; Position : Literal_Position)
       return Array_Bindings.Type_Count is
@@ -6830,9 +6833,11 @@ is
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Position <= Text'Last + 1 and then Valid_State (Text, State),
-       Post => Function_Type_At'Result.After = 0
+       Post => (Runtime => Function_Type_At'Result.After = 0
          or else (Function_Type_At'Result.After in Position + 1 .. Text'Last + 1
-           and then not Scalars.Is_Empty (Function_Type_At'Result.Bounds));
+           and then not Scalars.Is_Empty (Function_Type_At'Result.Bounds)),
+         Static => (if Function_Type_At'Result.After /= 0 then
+           Skip_At (Text, Position) < Function_Type_At'Result.After));
    function Function_Type_At
      (Text : String; State : Parser_State; Position : Literal_Position) return Function_Type_Result is
      (declare Integer_Type : constant Scalar_Constraint_Result := Scalar_Type_At (Text, State, Position);
@@ -6857,10 +6862,12 @@ is
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Position <= Text'Last + 1 and then Valid_State (Text, State),
-       Post => Formal_Type_At'Result.After = 0
+       Post => (Runtime => Formal_Type_At'Result.After = 0
          or else (Formal_Type_At'Result.After in Position + 1 .. Text'Last + 1
            and then not Scalars.Is_Empty (Formal_Type_At'Result.Bounds)
-           and then Formal_Type_At'Result.Type_Id <= State.Array_Names.Names.Types.Count);
+           and then Formal_Type_At'Result.Type_Id <= State.Array_Names.Names.Types.Count),
+         Static => (if Formal_Type_At'Result.After /= 0 then
+           Skip_At (Text, Position) < Formal_Type_At'Result.After));
    function Formal_Type_At
      (Text : String; State : Parser_State; Position : Literal_Position) return Function_Type_Result is
      (declare Type_Id : constant Array_Bindings.Type_Count := Array_Type_At (Text, State, Position);
