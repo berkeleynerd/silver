@@ -1,5 +1,6 @@
 module
 
+public import Silver.ComposeScalarTypeSourcePart
 public import Silver.SourceDeclarations
 public import Silver.ComposeArrayDeclarationSource
 public import Silver.ComposeContracts
@@ -166,7 +167,8 @@ private theorem expression_subtype_lookup :
 
 private theorem expression_scalar_type :
   Source.expressionBody "scalar_type_at" Output.SourceShape.outputImplementation =
-    some Expressions.scalarTypeBody.render := by decide +kernel
+    some Expressions.scalarTypeBody.render := by
+  exact ContextSourceParts.scalar_type
 
 private theorem expression_subtype_declaration :
   Source.expressionBody "subtype_declaration_at" Output.SourceShape.outputImplementation =

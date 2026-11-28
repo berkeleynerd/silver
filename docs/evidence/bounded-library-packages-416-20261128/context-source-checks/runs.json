@@ -1,0 +1,49 @@
+[
+  {
+    "label": "primitives",
+    "run_id": "20261128T064856-50a3b8db2b51",
+    "targets": [
+      "Silver.ComposeDeclarationExpectedTokens",
+      "Silver.ComposeExpressions",
+      "Silver.PredicateAdapterSourceCandidate"
+    ],
+    "outcome": "success",
+    "duration_seconds": 170.384349183,
+    "workers": 4,
+    "threads": 4,
+    "memory_mb": 8192,
+    "cpu_affinity": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "audit": "Silver axiom audit passed: 26548 declarations; foundations: [propext, Classical.choice, Quot.sound]",
+    "inputs": 1763,
+    "kernel_recheck": null
+  },
+  {
+    "label": "source-parts",
+    "run_id": "20261128T065159-898a44a49ce5",
+    "targets": [
+      "Silver.ComposeParserStateSourcePart",
+      "Silver.ComposeScalarTypeSourcePart",
+      "Silver.OutputSourceBridge",
+      "Silver.PredicateContextSourcePart"
+    ],
+    "outcome": "success",
+    "duration_seconds": 76.932194996,
+    "workers": 4,
+    "threads": 4,
+    "memory_mb": 8192,
+    "cpu_affinity": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "audit": "Silver axiom audit passed: 108485 declarations; foundations: [propext, Classical.choice, Quot.sound]",
+    "inputs": 1766,
+    "kernel_recheck": null
+  }
+]

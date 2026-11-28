@@ -1,5 +1,6 @@
 module
 
+public import Silver.PredicateContextSourcePart
 public import Silver.PredicateSourceRequirements
 public import Silver.PredicateBodyExpectedTokens
 meta import Silver.CertificateWitness
@@ -175,8 +176,7 @@ private theorem candidate_read_body_body : ordinaryFunction "read_body" SourceSh
   decide +kernel
 
 private theorem candidate_context_of_body : Source.expressionBody "context_of" SourceShape.bodyTokens = some ((Adapter.contextExpr.render).drop 1).dropLast := by
-  rw [Adapter.context_of_candidate]
-  decide +kernel
+  exact ContextSourceParts.context_of
 
 private theorem candidate_expand_body_body : Source.expressionBody "expand_body" SourceShape.bodyTokens = some ((Adapter.expandExpr.render).drop 1).dropLast := by
   rw [Adapter.expand_body_candidate]

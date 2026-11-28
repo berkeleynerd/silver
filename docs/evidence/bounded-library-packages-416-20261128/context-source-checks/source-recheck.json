@@ -1,0 +1,91 @@
+{
+  "utc": "2026-11-28T06:56:36.143418+00:00",
+  "runs": [
+    {
+      "run_id": "20261128T064856-50a3b8db2b51",
+      "captured_inputs": 1763,
+      "changed_after_capture": [
+        "proof/Silver/ComposeDeclarationSourceCandidate.lean",
+        "proof/Silver/ComposeExpressionSourceCandidate.lean",
+        "proof/Silver/PredicateBodySourceCandidate.lean"
+      ],
+      "all_tools_match": true
+    },
+    {
+      "run_id": "20261128T065159-898a44a49ce5",
+      "captured_inputs": 1766,
+      "changed_after_capture": [],
+      "all_tools_match": true
+    }
+  ],
+  "selected_sources": [
+    {
+      "path": "proof/Silver/ComposeDeclarationExpectedTokens.lean",
+      "sha256": "47d7fd7eadbca535aeb2a8e0b3e5401afb4f5e8079bfc1fc486c7b8244b8430f",
+      "workspace_sha256": "47d7fd7eadbca535aeb2a8e0b3e5401afb4f5e8079bfc1fc486c7b8244b8430f",
+      "checked_in_final_import_scope": true,
+      "olean_sha256": "7693429e639db1c33eba0fe058ec047301ad3b67beeca339c7fd7e87168dcb47"
+    },
+    {
+      "path": "proof/Silver/ComposeDeclarationSourceCandidate.lean",
+      "sha256": "75614a12908db363231a3e9c4442f01fb671f209cf61faf21eaf054cd1d9515a",
+      "workspace_sha256": "75614a12908db363231a3e9c4442f01fb671f209cf61faf21eaf054cd1d9515a",
+      "checked_in_final_import_scope": false,
+      "olean_sha256": null
+    },
+    {
+      "path": "proof/Silver/ComposeExpressionSourceCandidate.lean",
+      "sha256": "28aa364cbb133a00f08c28862f5069343b8a8fcc9be3b91e63dde4e13e0408c5",
+      "workspace_sha256": "28aa364cbb133a00f08c28862f5069343b8a8fcc9be3b91e63dde4e13e0408c5",
+      "checked_in_final_import_scope": false,
+      "olean_sha256": null
+    },
+    {
+      "path": "proof/Silver/ComposeExpressions.lean",
+      "sha256": "9ee0634c718b0a2d199c45f1f21d8683c7feec5c9ce46b9f18e7b5e0bb9687dc",
+      "workspace_sha256": "9ee0634c718b0a2d199c45f1f21d8683c7feec5c9ce46b9f18e7b5e0bb9687dc",
+      "checked_in_final_import_scope": true,
+      "olean_sha256": "454faf83f6e19605293c4ea4633fe57fffd9dd8e0e163f56a2e56abf4abe39e9"
+    },
+    {
+      "path": "proof/Silver/ComposeParserStateSourcePart.lean",
+      "sha256": "643c44727d7a58532047152ae8bfb90544fda78284d963676a4e94d30fd530ab",
+      "workspace_sha256": "643c44727d7a58532047152ae8bfb90544fda78284d963676a4e94d30fd530ab",
+      "checked_in_final_import_scope": true,
+      "olean_sha256": "45ae2f59c1d6e7b83f92adfc93858c1a81688809aa665cc748d352c0619f5c17"
+    },
+    {
+      "path": "proof/Silver/ComposeScalarTypeSourcePart.lean",
+      "sha256": "55d82d30a7199d60f0306ea07b1245e338e03e7dfecb3c6ecca05622b5b820f5",
+      "workspace_sha256": "55d82d30a7199d60f0306ea07b1245e338e03e7dfecb3c6ecca05622b5b820f5",
+      "checked_in_final_import_scope": true,
+      "olean_sha256": "a63563c26ee5a1d70e14dcff5a78977d6f714c2b005cb1d2f930717d389da2cd"
+    },
+    {
+      "path": "proof/Silver/PredicateAdapterSourceCandidate.lean",
+      "sha256": "78770015a0b731abf5504e0da59668d796c3c10dc481cc3ebb3875cc465337cf",
+      "workspace_sha256": "78770015a0b731abf5504e0da59668d796c3c10dc481cc3ebb3875cc465337cf",
+      "checked_in_final_import_scope": true,
+      "olean_sha256": "e83822ed3e7fb56988fbc4a39f9773381b3de554cdd92a8552e99dcce05ef4f5"
+    },
+    {
+      "path": "proof/Silver/PredicateBodySourceCandidate.lean",
+      "sha256": "efb0ef8ee5836a12b94b5827190497f77119fcd65edfb1730bc67538d5331659",
+      "workspace_sha256": "efb0ef8ee5836a12b94b5827190497f77119fcd65edfb1730bc67538d5331659",
+      "checked_in_final_import_scope": false,
+      "olean_sha256": null
+    },
+    {
+      "path": "proof/Silver/PredicateContextSourcePart.lean",
+      "sha256": "12918fc2baeea734a32648e89ea2e350b2c7924283c1a42ba41fa1ee799654a5",
+      "workspace_sha256": "12918fc2baeea734a32648e89ea2e350b2c7924283c1a42ba41fa1ee799654a5",
+      "checked_in_final_import_scope": true,
+      "olean_sha256": "c563d0098bc33459b4b7303714824f5c51ab364c28aa001384604298bff3196c"
+    }
+  ],
+  "complete_candidate_wrappers_not_built": [
+    "proof/Silver/ComposeDeclarationSourceCandidate.lean",
+    "proof/Silver/ComposeExpressionSourceCandidate.lean",
+    "proof/Silver/PredicateBodySourceCandidate.lean"
+  ]
+}
