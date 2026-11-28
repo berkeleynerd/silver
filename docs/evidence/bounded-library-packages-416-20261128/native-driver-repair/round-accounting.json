@@ -58,5 +58,42 @@
     "result": "Accepted all five final whole units, 56 owned entities, 584 checks, 25 retained artifacts and all diagnostic dispositions. Complete native audit and separate semantic/source correspondence remain outstanding.",
     "reported_tokens": null,
     "billed_cost": null
+  },
+  "complete_native_terminal": {
+    "run": "20261128T174527-fc6100058a6b",
+    "source": "ce9614e5de077415cbe16f9d4c8efe830d45bb8e",
+    "runtime_model": "gpt-6.2-astra",
+    "runtime_effort": "max",
+    "terminal_collection_turn_start_utc": "2026-11-28T23:04:08.097Z",
+    "terminal_collection_checkpoint_utc": "2026-11-28T23:10:48.257897+00:00",
+    "terminal_collection_elapsed_seconds": 400.161,
+    "native_tool_seconds": 19076.843,
+    "managed_native_command_seconds": 19084.039,
+    "purpose": "Retain the terminal native run, diagnose its strict auditor outcome and verify the raw reports, prior artifacts and exact source applicability.",
+    "result": "GNATprove proved all 21,878 checks. The auditor rejected the package-binding reassociation origin. Two rows occupy the same locations in SPARK and SARIF. All 100 archive members and 83 original registry reports were checked. Primary differs in six tracked files.",
+    "routine_monitor": "20261128T174527-fc6100058a6b/monitor-round.json",
+    "thread_usage_before_collection": {
+      "utc": "2026-11-28T19:33:00.699Z",
+      "cumulative": {
+        "input_tokens": 79514269,
+        "cached_input_tokens": 79156608,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 206195,
+        "reasoning_output_tokens": 89278,
+        "total_tokens": 79720464
+      }
+    },
+    "latest_thread_usage_at_checkpoint": {
+      "utc": "2026-11-28T23:10:29.112Z",
+      "cumulative": {
+        "input_tokens": 82000641,
+        "cached_input_tokens": 81554048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 221306,
+        "reasoning_output_tokens": 94322,
+        "total_tokens": 82221947
+      }
+    },
+    "billed_cost": null
   }
 }

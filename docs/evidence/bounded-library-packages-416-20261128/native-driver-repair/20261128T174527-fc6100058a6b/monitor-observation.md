@@ -1,0 +1,13 @@
+# Native driver full-run observer record
+
+Read-only monitoring covered run `20261128T174527-fc6100058a6b` on Linux x86-64, frozen native source `ce9614e5de`, eight automatic workers with CPUs 0–7. Actual monitor runtime was GPT-6.1 Sol High, confirmed from its own matching rollout turn_context. Exact elapsed and available usage evidence are separate in `monitor-round.json` and `monitor-runtime.json`.
+
+GNATprove completed at **23:03:32 UTC with exit 0**, reporting **all 21,878 checks proved**. The 81 readable raw unit reports contain 2,060 info flow rows and 19,818 info proof rows, with no non-info flow/proof rows. These raw/native facts do not establish complete independent-auditor acceptance.
+
+The independent auditor began at 23:03:32 and rejected `silver_package_bindings: unexpected operator-reassociation advisory`. Its successful phase-end is absent. The managed outcome is failure, managed returncode null, and the true outer process exited **1 at 23:03:34 UTC**. The exact two origin findings were first observed and immediately reported at 18:40:17: `silver_package_bindings.adb:69:36` and `:85:49`, operator-reassociation warning rows outside frozen `OPERATOR_REASSOCIATION_SOURCES`. Complete raw shapes are retained in `monitor-findings-20261128T184017.json`; parent owns diagnosis and full terminal packet validation. No completed whole-auditor or complete assurance claim is made.
+
+At 23:04:31–34 UTC the managed runner and launcher were absent, a /proc scan found no remaining private native tools or solvers, and managed reservations were zero of eight. The entire CPUs 0–7 worker share was released. Root, native parent and semantic sibling were immediately notified of the terminal outcome and verified release; the parent was resumed with followup_task. No further validation was started.
+
+The new report namespace was `.silver/linux-x86_64/compiler/obj/packages-416-driver-full-20261128/gnatprove`, not the preserved interrupted default namespace. The original eight native repair roots and later driver diagnostics did not recur as non-info flow/proof rows in these raw reports. Parent owns exact obligation mapping, source/tool/input rehashes, provenance, coverage/auditor review and retained archive.
+
+Observer writes were limited to monitor-prefixed private and run-specific evidence files. No source, tool, solver cache or registry mutation, cancellation, restart, proof/build/test, GitHub write, commit or further agent was performed. All observed native thread affinities were 0–7. Sparse process samples record actual solver turnover; elapsed compiler/prover time caused no model escalation or rerun. The monitor ends after this terminal evidence delivery; no background observer was launched.

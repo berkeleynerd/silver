@@ -1,0 +1,1582 @@
+[
+  {
+    "report": "silver.spark",
+    "coverage": {
+      "all": 15
+    },
+    "flow": {
+      "info": 44
+    },
+    "proof": {
+      "info": 220
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_application_report_metadata.spark",
+    "coverage": {
+      "all": 22
+    },
+    "flow": {
+      "info": 42
+    },
+    "proof": {
+      "info": 67
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_application_units.spark",
+    "coverage": {
+      "all": 7
+    },
+    "flow": {
+      "info": 12
+    },
+    "proof": {
+      "info": 69
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_arguments.spark",
+    "coverage": {
+      "all": 5
+    },
+    "flow": {
+      "info": 7
+    },
+    "proof": {
+      "info": 11
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_array_bindings.spark",
+    "coverage": {
+      "all": 14
+    },
+    "flow": {
+      "info": 23
+    },
+    "proof": {
+      "info": 117
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_build.spark",
+    "coverage": {
+      "all": 1
+    },
+    "flow": {},
+    "proof": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_catalogue.spark",
+    "coverage": {
+      "all": 8
+    },
+    "flow": {
+      "info": 6
+    },
+    "proof": {
+      "info": 27
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_function_bindings.spark",
+    "coverage": {
+      "all": 6
+    },
+    "flow": {
+      "info": 8
+    },
+    "proof": {
+      "info": 57
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_image_adapter.spark",
+    "coverage": {
+      "all": 7
+    },
+    "flow": {
+      "info": 10
+    },
+    "proof": {
+      "info": 102
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_image_config.spark",
+    "coverage": {
+      "all": 1
+    },
+    "flow": {},
+    "proof": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_image_files.spark",
+    "coverage": {
+      "all": 27,
+      "spec": 32
+    },
+    "flow": {
+      "info": 65
+    },
+    "proof": {
+      "info": 129
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_image_install.spark",
+    "coverage": {
+      "all": 2
+    },
+    "flow": {
+      "info": 16
+    },
+    "proof": {
+      "info": 36
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_image_libc.spark",
+    "coverage": {
+      "all": 1,
+      "spec": 1
+    },
+    "flow": {},
+    "proof": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_image_model.spark",
+    "coverage": {
+      "all": 15
+    },
+    "flow": {
+      "info": 12
+    },
+    "proof": {
+      "info": 180
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_image_model_templates.spark",
+    "coverage": {
+      "all": 3
+    },
+    "flow": {
+      "info": 4
+    },
+    "proof": {
+      "info": 15
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_image_runtime.spark",
+    "coverage": {
+      "all": 1,
+      "spec": 1
+    },
+    "flow": {},
+    "proof": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_image_theory.spark",
+    "coverage": {
+      "all": 1
+    },
+    "flow": {},
+    "proof": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_integer_image.spark",
+    "coverage": {
+      "all": 4
+    },
+    "flow": {
+      "info": 3
+    },
+    "proof": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_integer_literals.spark",
+    "coverage": {
+      "all": 14
+    },
+    "flow": {
+      "info": 25
+    },
+    "proof": {
+      "info": 115
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_io.spark",
+    "coverage": {
+      "all": 3
+    },
+    "flow": {
+      "info": 12
+    },
+    "proof": {
+      "info": 36
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_length_intervals.spark",
+    "coverage": {
+      "all": 8
+    },
+    "flow": {
+      "info": 11
+    },
+    "proof": {
+      "info": 9
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_libc.spark",
+    "coverage": {
+      "all": 1,
+      "spec": 8
+    },
+    "flow": {},
+    "proof": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_libraries.spark",
+    "coverage": {
+      "all": 11
+    },
+    "flow": {
+      "info": 44
+    },
+    "proof": {
+      "info": 45
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_library_reports.spark",
+    "coverage": {
+      "all": 268
+    },
+    "flow": {
+      "info": 371
+    },
+    "proof": {
+      "info": 3628
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_library_sources.spark",
+    "coverage": {
+      "all": 1
+    },
+    "flow": {},
+    "proof": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_names.spark",
+    "coverage": {
+      "all": 12
+    },
+    "flow": {
+      "info": 27
+    },
+    "proof": {
+      "info": 111
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_numbers.spark",
+    "coverage": {
+      "all": 3
+    },
+    "flow": {
+      "info": 4
+    },
+    "proof": {
+      "info": 14
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_output_lexical.spark",
+    "coverage": {
+      "all": 23
+    },
+    "flow": {
+      "info": 43
+    },
+    "proof": {
+      "info": 279
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_output_libc.spark",
+    "coverage": {
+      "all": 1,
+      "spec": 3
+    },
+    "flow": {},
+    "proof": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_output_profile.spark",
+    "coverage": {
+      "all": 298
+    },
+    "flow": {
+      "info": 697
+    },
+    "proof": {
+      "info": 5197
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_package_bindings.spark",
+    "coverage": {
+      "all": 15
+    },
+    "flow": {
+      "info": 28
+    },
+    "proof": {
+      "info": 123
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_path_facts.spark",
+    "coverage": {
+      "all": 23
+    },
+    "flow": {
+      "info": 22
+    },
+    "proof": {
+      "info": 10
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_platform.spark",
+    "coverage": {
+      "all": 9
+    },
+    "flow": {
+      "info": 36
+    },
+    "proof": {
+      "info": 132
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_procedure_bindings.spark",
+    "coverage": {
+      "all": 6
+    },
+    "flow": {
+      "info": 8
+    },
+    "proof": {
+      "info": 57
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_process_runtime.spark",
+    "coverage": {
+      "spec": 2,
+      "all": 1
+    },
+    "flow": {},
+    "proof": {
+      "info": 1
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_profile.spark",
+    "coverage": {
+      "all": 19
+    },
+    "flow": {
+      "info": 34
+    },
+    "proof": {
+      "info": 151
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_observation_assembly.spark",
+    "coverage": {
+      "all": 4
+    },
+    "flow": {
+      "info": 3
+    },
+    "proof": {
+      "info": 263
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_observation_composition.spark",
+    "coverage": {
+      "all": 8
+    },
+    "flow": {
+      "info": 7
+    },
+    "proof": {
+      "info": 302
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_observation_items.spark",
+    "coverage": {
+      "all": 5
+    },
+    "flow": {
+      "info": 4
+    },
+    "proof": {
+      "info": 231
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_observation_traversal.spark",
+    "coverage": {
+      "all": 4
+    },
+    "flow": {
+      "info": 3
+    },
+    "proof": {
+      "info": 126
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_observation_windows.spark",
+    "coverage": {
+      "all": 15
+    },
+    "flow": {
+      "info": 14
+    },
+    "proof": {
+      "info": 792
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_observations.spark",
+    "coverage": {
+      "all": 13
+    },
+    "flow": {
+      "info": 19
+    },
+    "proof": {
+      "info": 292
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection.spark",
+    "coverage": {
+      "all": 13
+    },
+    "flow": {
+      "info": 7
+    },
+    "proof": {
+      "info": 66
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_audit.spark",
+    "coverage": {
+      "all": 3
+    },
+    "flow": {
+      "info": 2
+    },
+    "proof": {
+      "info": 16
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_bridge.spark",
+    "coverage": {
+      "all": 12
+    },
+    "flow": {
+      "info": 7
+    },
+    "proof": {
+      "info": 228
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_composition.spark",
+    "coverage": {
+      "all": 7
+    },
+    "flow": {
+      "info": 6
+    },
+    "proof": {
+      "info": 297
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_container_mapping.spark",
+    "coverage": {
+      "all": 3
+    },
+    "flow": {
+      "info": 2
+    },
+    "proof": {
+      "info": 130
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_continuations.spark",
+    "coverage": {
+      "all": 6
+    },
+    "flow": {
+      "info": 3
+    },
+    "proof": {
+      "info": 307
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_emissions.spark",
+    "coverage": {
+      "all": 6
+    },
+    "flow": {
+      "info": 5
+    },
+    "proof": {
+      "info": 21
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_entry.spark",
+    "coverage": {
+      "all": 3
+    },
+    "flow": {
+      "info": 2
+    },
+    "proof": {
+      "info": 30
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_item_mapping.spark",
+    "coverage": {
+      "all": 6
+    },
+    "flow": {
+      "info": 5
+    },
+    "proof": {
+      "info": 382
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_keys.spark",
+    "coverage": {
+      "all": 12
+    },
+    "flow": {
+      "info": 11
+    },
+    "proof": {
+      "info": 428
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_lists.spark",
+    "coverage": {
+      "all": 5
+    },
+    "flow": {
+      "info": 4
+    },
+    "proof": {
+      "info": 197
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_mapping.spark",
+    "coverage": {
+      "all": 12
+    },
+    "flow": {
+      "info": 11
+    },
+    "proof": {
+      "info": 207
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_member_bounds.spark",
+    "coverage": {
+      "all": 7
+    },
+    "flow": {
+      "info": 6
+    },
+    "proof": {
+      "info": 209
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_member_mapping.spark",
+    "coverage": {
+      "all": 5
+    },
+    "flow": {
+      "info": 4
+    },
+    "proof": {
+      "info": 226
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_member_steps.spark",
+    "coverage": {
+      "all": 12
+    },
+    "flow": {
+      "info": 11
+    },
+    "proof": {
+      "info": 60
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_members.spark",
+    "coverage": {
+      "all": 16
+    },
+    "flow": {
+      "info": 19
+    },
+    "proof": {
+      "info": 995
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_model.spark",
+    "coverage": {
+      "all": 62,
+      "spec": 30
+    },
+    "flow": {
+      "info": 68
+    },
+    "proof": {
+      "info": 240
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_nonobjects.spark",
+    "coverage": {
+      "all": 5
+    },
+    "flow": {
+      "info": 4
+    },
+    "proof": {
+      "info": 55
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_observations.spark",
+    "coverage": {
+      "all": 11
+    },
+    "flow": {
+      "info": 13
+    },
+    "proof": {
+      "info": 148
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_parents.spark",
+    "coverage": {
+      "all": 12
+    },
+    "flow": {
+      "info": 11
+    },
+    "proof": {
+      "info": 86
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_records.spark",
+    "coverage": {
+      "all": 8
+    },
+    "flow": {
+      "info": 7
+    },
+    "proof": {
+      "info": 306
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_representation.spark",
+    "coverage": {
+      "all": 2
+    },
+    "flow": {
+      "info": 1
+    },
+    "proof": {
+      "info": 11
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_roots.spark",
+    "coverage": {
+      "all": 6
+    },
+    "flow": {
+      "info": 5
+    },
+    "proof": {
+      "info": 85
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_separators.spark",
+    "coverage": {
+      "all": 6
+    },
+    "flow": {
+      "info": 5
+    },
+    "proof": {
+      "info": 154
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_spans.spark",
+    "coverage": {
+      "all": 7
+    },
+    "flow": {
+      "info": 6
+    },
+    "proof": {
+      "info": 158
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_structure.spark",
+    "coverage": {
+      "all": 12
+    },
+    "flow": {
+      "info": 10
+    },
+    "proof": {
+      "info": 42
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_syntax.spark",
+    "coverage": {
+      "all": 3
+    },
+    "flow": {
+      "info": 2
+    },
+    "proof": {
+      "info": 152
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_tokens.spark",
+    "coverage": {
+      "all": 12
+    },
+    "flow": {
+      "info": 7
+    },
+    "proof": {
+      "info": 361
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_types.spark",
+    "coverage": {
+      "all": 1
+    },
+    "flow": {},
+    "proof": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_value_mapping.spark",
+    "coverage": {
+      "all": 4
+    },
+    "flow": {
+      "info": 3
+    },
+    "proof": {
+      "info": 120
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_values.spark",
+    "coverage": {
+      "all": 15
+    },
+    "flow": {
+      "info": 9
+    },
+    "proof": {
+      "info": 415
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_projection_windows.spark",
+    "coverage": {
+      "all": 4
+    },
+    "flow": {
+      "info": 3
+    },
+    "proof": {
+      "info": 56
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_reader.spark",
+    "coverage": {
+      "all": 2
+    },
+    "flow": {
+      "info": 15
+    },
+    "proof": {
+      "info": 51
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_report_storage.spark",
+    "coverage": {
+      "all": 1
+    },
+    "flow": {},
+    "proof": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_reports.spark",
+    "coverage": {
+      "all": 18
+    },
+    "flow": {
+      "info": 27
+    },
+    "proof": {
+      "info": 229
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_runtime.spark",
+    "coverage": {
+      "all": 1,
+      "spec": 3
+    },
+    "flow": {},
+    "proof": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_scalar_expressions.spark",
+    "coverage": {
+      "all": 23
+    },
+    "flow": {
+      "info": 43
+    },
+    "proof": {
+      "info": 271
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_scalar_literals.spark",
+    "coverage": {
+      "all": 14
+    },
+    "flow": {
+      "info": 25
+    },
+    "proof": {
+      "info": 118
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  },
+  {
+    "report": "silver_scalars.spark",
+    "coverage": {
+      "all": 28
+    },
+    "flow": {
+      "info": 27
+    },
+    "proof": {
+      "info": 17
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skipped_or_assumed": {
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": []
+    },
+    "unresolved_raw_rows": []
+  }
+]
