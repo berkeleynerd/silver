@@ -342,6 +342,9 @@ inductive Field : Ty → Ty → Type
   | scalarNames : Field .state .scalars
   | assignedInFunctions : Field .state .truth
   | position : Field .state .number
+  | contextFirst : Field .state .number
+  | packageFirst : Field .state .number
+  | packageAfter : Field .state .number
   | functions : Field .state .metadata
   | procedures : Field .state .procedures
   | pure : Field .state .truth
@@ -391,6 +394,9 @@ def Field.name : Field a b → List String
   | .scalarNames => ["scalar_names"]
   | .assignedInFunctions => ["assigned_in_functions"]
   | .position => ["position"]
+  | .contextFirst => ["context_first"]
+  | .packageFirst => ["package_first"]
+  | .packageAfter => ["package_after"]
   | .functions => ["functions"]
   | .procedures => ["procedures"]
   | .pure => ["pure"]
@@ -440,6 +446,9 @@ def Field.get : Field a b → a.meaning → b.meaning
   | .scalarNames, value => value.scalarNames
   | .assignedInFunctions, value => value.assignedInFunctions
   | .position, value => value.position
+  | .contextFirst, value => value.contextFirst
+  | .packageFirst, value => value.packageFirst
+  | .packageAfter, value => value.packageAfter
   | .functions, value => value.functions
   | .procedures, value => value.procedures
   | .pure, value => value.pure
@@ -479,6 +488,9 @@ inductive StateField : Ty → Type
   | scalarNames : StateField .scalars
   | assignedInFunctions : StateField .truth
   | position : StateField .number
+  | contextFirst : StateField .number
+  | packageFirst : StateField .number
+  | packageAfter : StateField .number
   | functions : StateField .metadata
   | procedures : StateField .procedures
   | pure : StateField .truth
@@ -495,6 +507,9 @@ def StateField.name : StateField ty → String
   | .scalarNames => "scalar_names"
   | .assignedInFunctions => "assigned_in_functions"
   | .position => "position"
+  | .contextFirst => "context_first"
+  | .packageFirst => "package_first"
+  | .packageAfter => "package_after"
   | .functions => "functions"
   | .procedures => "procedures"
   | .pure => "pure"
@@ -511,6 +526,9 @@ def StateField.set : StateField ty → ParserState → ty.meaning → ParserStat
   | .scalarNames, state, value => {state with scalarNames := value}
   | .assignedInFunctions, state, value => {state with assignedInFunctions := value}
   | .position, state, value => {state with position := value}
+  | .contextFirst, state, value => {state with contextFirst := value}
+  | .packageFirst, state, value => {state with packageFirst := value}
+  | .packageAfter, state, value => {state with packageAfter := value}
   | .functions, state, value => {state with functions := value}
   | .procedures, state, value => {state with procedures := value}
   | .pure, state, value => {state with pure := value}

@@ -1,0 +1,73 @@
+[
+  {
+    "label": "initial",
+    "run_id": "20261128T062707-270cbde71ec8",
+    "outcome": "failure",
+    "duration_seconds": 369.804032554,
+    "targets": [
+      "Silver.FunctionDeclarationInitialDomain",
+      "Silver.FunctionHeaderSource",
+      "Silver.ProcedureDeclarationHeaderMeaning",
+      "Silver.ProcedureDeclarationOuterDomains"
+    ],
+    "cpu_affinity": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "workers": 4,
+    "inputs": 1763
+  },
+  {
+    "label": "models",
+    "run_id": "20261128T063341-ec9615bd15ef",
+    "outcome": "success",
+    "duration_seconds": 158.006948856,
+    "targets": [
+      "Silver.FunctionDeclarationInitialDomain",
+      "Silver.FunctionHeaderSource",
+      "Silver.ProcedureDeclarationHeaderMeaning",
+      "Silver.ProcedureDeclarationOuterDomains"
+    ],
+    "cpu_affinity": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "workers": 4,
+    "inputs": 1763,
+    "fresh_audit": "Silver axiom audit passed: 34448 declarations; foundations: [propext, Classical.choice, Quot.sound]",
+    "threads": 4,
+    "memory_mb": 8192,
+    "kernel_recheck": null
+  },
+  {
+    "label": "source-callers",
+    "run_id": "20261128T063716-814ba6d42afb",
+    "outcome": "success",
+    "duration_seconds": 403.447866555,
+    "targets": [
+      "Silver.FunctionDeclarationLibraries",
+      "Silver.FunctionDeclarationMeaning",
+      "Silver.FunctionSourceParts.DeclarationOrdinaryFunctionDeclarationAt",
+      "Silver.OutputSourceBridge",
+      "Silver.ProcedureDeclarationHighSourceParts.Outer",
+      "Silver.ProcedureDeclarationMeaning",
+      "Silver.ProcedureDeclarationOuterLibrary"
+    ],
+    "cpu_affinity": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "workers": 4,
+    "inputs": 1763,
+    "fresh_audit": "Silver axiom audit passed: 150063 declarations; foundations: [propext, Classical.choice, Quot.sound]",
+    "threads": 4,
+    "memory_mb": 8192,
+    "kernel_recheck": null
+  }
+]

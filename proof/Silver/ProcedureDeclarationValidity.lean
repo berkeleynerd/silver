@@ -77,6 +77,8 @@ theorem procedureDeclarationAt_valid (text : Source) (state : ParserState) (argu
       omega
     generalize initialEq : ({initialState with
       position := opening, pure := true, subtypeNames := state.subtypeNames, functions := state.functions,
+      contextFirst := state.contextFirst, packageFirst := state.packageFirst,
+      packageAfter := state.packageAfter,
       procedures := state.procedures,
       arrayNames := {types := state.arrayNames.types},
       «hiding» := hideName text (hiddenOuter text state) first after,

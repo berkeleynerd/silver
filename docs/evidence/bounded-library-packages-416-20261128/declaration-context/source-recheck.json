@@ -1,0 +1,97 @@
+{
+  "utc": "2026-11-28T06:45:07.836366+00:00",
+  "runs": [
+    {
+      "run_id": "20261128T063341-ec9615bd15ef",
+      "all_captured_sources": 1763,
+      "all_sources_match": true,
+      "all_tools_match": true
+    },
+    {
+      "run_id": "20261128T063716-814ba6d42afb",
+      "all_captured_sources": 1763,
+      "all_sources_match": true,
+      "all_tools_match": true
+    }
+  ],
+  "owned_sources": [
+    {
+      "path": "proof/Silver/FunctionDeclarationAdmission.lean",
+      "sha256": "0e24b4c8619536ad9688ed46a4f2510e279b1db97fa1303c013624929260e8d2",
+      "workspace_sha256": "0e24b4c8619536ad9688ed46a4f2510e279b1db97fa1303c013624929260e8d2",
+      "olean_sha256": "d49cd8eb1a2bef06bee667c1f744b4568656c13111ef567ee088568196d0e528"
+    },
+    {
+      "path": "proof/Silver/FunctionDeclarationInitialDomain.lean",
+      "sha256": "8216403f53067041d5cadd950801b630d0a0f486ecc0444be92e778fd52eb4d8",
+      "workspace_sha256": "8216403f53067041d5cadd950801b630d0a0f486ecc0444be92e778fd52eb4d8",
+      "olean_sha256": "ac86db8de66befd316595061ac2007e9f971f366d081003646cc596bc561b6e6"
+    },
+    {
+      "path": "proof/Silver/FunctionDeclarationNative.lean",
+      "sha256": "c20e54297d83ca5106ef7ded23e32c7013ae161d838805d5b9586efde034f4cd",
+      "workspace_sha256": "c20e54297d83ca5106ef7ded23e32c7013ae161d838805d5b9586efde034f4cd",
+      "olean_sha256": "e22978d274b5ff8f5fa547dc5ce27e50a81dcd7fb6dc10b4b12503436e272e7e"
+    },
+    {
+      "path": "proof/Silver/FunctionDeclarationOuterEquations.lean",
+      "sha256": "c53e63eb5ca9f2fbd33175e50494f073da8714a226948a202dcde0d8b49586ec",
+      "workspace_sha256": "c53e63eb5ca9f2fbd33175e50494f073da8714a226948a202dcde0d8b49586ec",
+      "olean_sha256": "da3604e48bfb0f17a5b51dd5f31a65774b351717b1ad4ecbd2f19a17b0fe3882"
+    },
+    {
+      "path": "proof/Silver/FunctionDeclarationValidity.lean",
+      "sha256": "100f60c737254cf07f2e1741b7966d00bb2f0c9177edb76b2c6d0fa00b6755d2",
+      "workspace_sha256": "100f60c737254cf07f2e1741b7966d00bb2f0c9177edb76b2c6d0fa00b6755d2",
+      "olean_sha256": "294cfd1df85b145dd0aa7639f2d452d57818c643bd5976e448434be1eb1115f4"
+    },
+    {
+      "path": "proof/Silver/FunctionHeaderSource.lean",
+      "sha256": "ac7b540b6d68932819c6cd5ba543b2ad1ce7c22b90ead26dba622f739198ac3f",
+      "workspace_sha256": "ac7b540b6d68932819c6cd5ba543b2ad1ce7c22b90ead26dba622f739198ac3f",
+      "olean_sha256": "7a5bbc7d59091c25759c07bac145715e643d8124552da61c2afb3b08d05705a9"
+    },
+    {
+      "path": "proof/Silver/ProcedureDeclarationAdmission.lean",
+      "sha256": "14043f8f6cfafdbf75190783fa01726e9177663f7cbda5a53086354d32598568",
+      "workspace_sha256": "14043f8f6cfafdbf75190783fa01726e9177663f7cbda5a53086354d32598568",
+      "olean_sha256": "d3c4ce616115b05a6f41ce30c044b4d2b59340b9b0f2fa7ce1331b53b852a43c"
+    },
+    {
+      "path": "proof/Silver/ProcedureDeclarationHeaderMeaning.lean",
+      "sha256": "0afdc43b0b5c8068caaba5d0d6747ef9bb641851d14c89c74c45b8afc52390ca",
+      "workspace_sha256": "0afdc43b0b5c8068caaba5d0d6747ef9bb641851d14c89c74c45b8afc52390ca",
+      "olean_sha256": "6f5a6120c88552c70df87aed81607edf5b125da725bad674375a7c8d6f9e97f6"
+    },
+    {
+      "path": "proof/Silver/ProcedureDeclarationOuterDomains.lean",
+      "sha256": "67f80f79a9c43c1a44e8eee6bcc2b978f27eb8d6b2493ced8c598b7162e9a32d",
+      "workspace_sha256": "67f80f79a9c43c1a44e8eee6bcc2b978f27eb8d6b2493ced8c598b7162e9a32d",
+      "olean_sha256": "2e137f9976bdfffe8fd8b4588d7d7a7a5128b11070ee1143ea94353d00ea34d5"
+    },
+    {
+      "path": "proof/Silver/ProcedureDeclarationOuterNative.lean",
+      "sha256": "b94569277da899132a4dbcdae2413201102c215f7e2aad7ad81b73dbfbd52b3e",
+      "workspace_sha256": "b94569277da899132a4dbcdae2413201102c215f7e2aad7ad81b73dbfbd52b3e",
+      "olean_sha256": "cfa6d6ca76ed4c1a41c92fb5026004c5c14da2a42c12cea4be1235424dab1746"
+    },
+    {
+      "path": "proof/Silver/ProcedureDeclarationReadings.lean",
+      "sha256": "5c6a16056d2e6ad784fe0ddffc67ed454e3ec52a28911733a50cb2fd0fbff641",
+      "workspace_sha256": "5c6a16056d2e6ad784fe0ddffc67ed454e3ec52a28911733a50cb2fd0fbff641",
+      "olean_sha256": "78b77005161c8189c4eea950e464a800b914a6bc03f41dcc883e5d2e4459518c"
+    },
+    {
+      "path": "proof/Silver/ProcedureDeclarationSyntax.lean",
+      "sha256": "7383420d9368795cbfdf742e13ca4e38fadcfa93fadd7fabfa1d6642b2c3cc43",
+      "workspace_sha256": "7383420d9368795cbfdf742e13ca4e38fadcfa93fadd7fabfa1d6642b2c3cc43",
+      "olean_sha256": "e2bd792bd0173d7cf9ccabf9e29b2593c0493852e33fb3ddc96b0e266d1cd357"
+    },
+    {
+      "path": "proof/Silver/ProcedureDeclarationValidity.lean",
+      "sha256": "7717cf123bd2b502ec75feaa5ecbb5efaa9ca73fe80d82cb821b2978d66f11fa",
+      "workspace_sha256": "7717cf123bd2b502ec75feaa5ecbb5efaa9ca73fe80d82cb821b2978d66f11fa",
+      "olean_sha256": "7baa8e145002c73a6e0a090e4e26b46a3539282523c51ae1aeaa422f3d7bbfdb"
+    }
+  ]
+}

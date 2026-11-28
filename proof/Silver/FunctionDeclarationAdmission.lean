@@ -195,6 +195,8 @@ def functionDeclarationAt (text : Source) (state : ParserState) (arguments : Boo
       state.functions.parameters.length = FunctionBindings.maxFormals then invalidState else
   let initial := {initialState with
     position := opening, pure := true,
+    contextFirst := state.contextFirst, packageFirst := state.packageFirst,
+    packageAfter := state.packageAfter,
     subtypeNames := state.subtypeNames, functions := state.functions, procedures := state.procedures,
     arrayNames := {types := state.arrayNames.types},
     «hiding» := hideName text (hiddenOuter text state) first after,

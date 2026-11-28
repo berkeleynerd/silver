@@ -285,6 +285,9 @@ def modelCalls : Calls
 
 inductive Field : Ty → Ty → Type
   | position : Field .state .number
+  | contextFirst : Field .state .number
+  | packageFirst : Field .state .number
+  | packageAfter : Field .state .number
   | functions : Field .state .metadata
   | procedures : Field .state .procedures
   | pure : Field .state .truth
@@ -325,6 +328,9 @@ inductive Field : Ty → Ty → Type
 
 def Field.name : Field a b → List String
   | .position => ["position"]
+  | .contextFirst => ["context_first"]
+  | .packageFirst => ["package_first"]
+  | .packageAfter => ["package_after"]
   | .functions => ["functions"]
   | .procedures => ["procedures"]
   | .pure => ["pure"]
@@ -363,6 +369,9 @@ def Field.name : Field a b → List String
 
 def Field.get : Field a b → a.meaning → b.meaning
   | .position, value => value.position
+  | .contextFirst, value => value.contextFirst
+  | .packageFirst, value => value.packageFirst
+  | .packageAfter, value => value.packageAfter
   | .functions, value => value.functions
   | .procedures, value => value.procedures
   | .pure, value => value.pure
@@ -403,6 +412,9 @@ def Field.get : Field a b → a.meaning → b.meaning
 
 inductive StateField : Ty → Type
   | position : StateField .number
+  | contextFirst : StateField .number
+  | packageFirst : StateField .number
+  | packageAfter : StateField .number
   | functions : StateField .metadata
   | procedures : StateField .procedures
   | pure : StateField .truth
@@ -416,6 +428,9 @@ inductive StateField : Ty → Type
 
 def StateField.name : StateField ty → String
   | .position => "position"
+  | .contextFirst => "context_first"
+  | .packageFirst => "package_first"
+  | .packageAfter => "package_after"
   | .functions => "functions"
   | .procedures => "procedures"
   | .pure => "pure"
@@ -429,6 +444,9 @@ def StateField.name : StateField ty → String
 
 def StateField.set : StateField ty → ParserState → ty.meaning → ParserState
   | .position, state, value => {state with position := value}
+  | .contextFirst, state, value => {state with contextFirst := value}
+  | .packageFirst, state, value => {state with packageFirst := value}
+  | .packageAfter, state, value => {state with packageAfter := value}
   | .functions, state, value => {state with functions := value}
   | .procedures, state, value => {state with procedures := value}
   | .pure, state, value => {state with pure := value}
@@ -956,7 +974,11 @@ def functionDeclarationBody : Command .state :=
         (.update .hiding
           (.update .procedures
             (.update .functions (.update .subtypes
-              (.update .arrayEnv (.update .pure (.update .position .initial opening) (.truth true))
+              (.update .arrayEnv
+                (.update .packageAfter
+                  (.update .packageFirst
+                    (.update .contextFirst (.update .pure (.update .position .initial opening) (.truth true))
+                      (.field .contextFirst state)) (.field .packageFirst state)) (.field .packageAfter state))
                 (.emptyArrayFrame (.field .arrayTypes (.field .arrays state)))) (.field .subtypes state))
               (.field .functions state))
             (.field .procedures state))

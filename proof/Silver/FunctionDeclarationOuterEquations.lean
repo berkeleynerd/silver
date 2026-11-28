@@ -32,6 +32,8 @@ def declarationRejected (calls : Calls) (text : Source) (state : ParserState) (a
 def declarationInitial (calls : Calls) (text : Source) (state : ParserState) (parts : DeclarationParts) : ParserState :=
   {initialState with
     position := parts.opening, pure := true,
+    contextFirst := state.contextFirst, packageFirst := state.packageFirst,
+    packageAfter := state.packageAfter,
     arrayNames := {types := state.arrayNames.types},
     subtypeNames := state.subtypeNames, functions := state.functions, procedures := state.procedures,
     «hiding» := calls .hideName text (calls .hiddenOuter text state) parts.first parts.after,
