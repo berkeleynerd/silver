@@ -1,13 +1,14 @@
 # Bounded library packages and application units
 
-Current status, 2026-11-27 21:43 UTC: PR #424 remains draft. Both namespace
-repairs pass their focused behavior checks. Specification, static Boolean,
-Charge_Unit, Object frame preservation and the Unit/Main import increments have
-focused proof evidence; their final original-bundle composition is unfinished.
-The authoritative source batch is reconciling an old whole-file pin with the
-expanded source. Native containing-unit coverage remains running with three
-interim array-helper timeouts awaiting final report classification. Complete
-native/Lean assurance, regression/Rosetta delivery and closing review remain open.
+Current status, 2026-11-28 23:52 UTC: PR #424 remains draft. The original-source
+endpoint and findings #426–#429 have integrated repairs and scoped review.
+The latest complete native run proved all 21,878 obligations but failed its
+strict audit on two arithmetic warnings. The exact grouping repair now passes
+complete helper/unit checks and its corresponding Lean model/source bridge.
+Final package-source validation is running from retained incremental work,
+followed by complete Lean provenance validation and a fresh native audit.
+Final compiler build, regressions, Rosetta promotion and closing review remain
+open; package support is not yet claimed complete.
 
 ## Selection — 2026-11-22
 
@@ -1301,3 +1302,41 @@ proof domain is weakened. The prior eight-worker run released its allocation;
 native and Lean streams coordinate successive checks within the same host limit.
 Final package/whole-project Lean validation, regressions, Rosetta delivery and
 independent closing review remain outstanding. PR #424 remains draft.
+
+### Grouping repair integrated and durable Lean recovery, 2026-11-28 23:52 UTC
+
+The two parenthesis pairs are integrated at `77b5f9cd6c`, with focused native
+evidence at `e0dc1732d7`. The complete `Valid_Metadata` helper passed 63 checks;
+its containing unit passed 151 checks across 15 entities, without either warning.
+The [matching source correspondence](evidence/bounded-library-packages-416-20261128/package-binding-grouping-correspondence/README.md)
+is integrated at `d2d79be720`: two evaluation-transparent tree groups, the
+whole-body pin and exact regenerated certificate. Model and source-bridge
+checks freshly audited 9,225 and 22,082 declarations, respectively, and all 44
+certificate candidates passed parity. Independent critical review accepted the
+native and proof changes together, with domains and auditor policy unchanged.
+
+Final package batch `20261128T233215-68b7e22ab5dd` disappeared without a
+terminal event or proof diagnostic. Its 1,773 captured source inputs and two
+tools still matched; completed objects were preserved. The cause is unknown.
+Recovery `20261128T234803-805bb23cfc5a` uses the same six targets and exact inputs
+under a durable tmux launcher with a separate outer-exit record. It is still
+running; neither attempt is claimed as a successful aggregate audit.
+
+The recovery has three workers and three threads per Lean process, a 16 GiB
+per-process limit, and actual affinity 0–2. This memory-based reduction leaves
+headroom on the host's roughly 64 GiB allocation. The managed worker grant also
+narrows CPU affinity; an initial 0–7 launch mask does not leave all eight CPUs
+available to a three-worker run. Native validation waits for complete Lean
+success and resource release. These are successive heavy checkpoints, within
+the unchanged shared eight-CPU ceiling, rather than a new permanent CPU/RAM rule.
+
+The source owner will retain the package result, run complete Lean
+source/module/axiom/provenance validation without clean or replay, and hand off
+the exact snapshot to the native owner. After strict complete native success,
+the prepared delivery thread will build and run the complete regression suite
+on matching primary inputs. Its isolated Rosetta preparation adds the two
+selected mappings only; promotion waits for final validation and review.
+Routine observation and Rosetta preparation use selected GPT-6.1 Sol / High;
+proof/source ownership and critical review retain their recorded Astra Max
+selection. Live lead settings and token/cost measurements were not independently
+exposed in this continuation. No merge or successor implementation is authorized.
