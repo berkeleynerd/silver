@@ -3,6 +3,7 @@ module
 public import Silver.ApplicationPackageDeclarationsObjectSourceCandidate
 public import Silver.ApplicationPackageDeclarationsSignatureSourceCandidate
 public import Silver.ApplicationPackageDeclarationsSpecificationSourceCandidate
+public import Silver.ApplicationPackageBooleanInitializerCandidate
 public import Silver.OutputBodyCertificate
 public import Silver.PackageBindingsSpecCertificate
 public import Silver.ScalarExpressionSpecCertificate
@@ -17,6 +18,21 @@ namespace Silver.ApplicationPackageDeclarations
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 10000000
+
+namespace BooleanInitializer
+
+theorem actual_checked : Checked Source.outputBodyTokens where
+  specification := by
+    refine Eq.trans ?_ candidate_checked.specification
+    decide +kernel
+  implementation := by
+    refine Eq.trans ?_ candidate_checked.implementation
+    decide +kernel
+  statements := by
+    refine Eq.trans ?_ candidate_checked.statements
+    decide +kernel
+
+end BooleanInitializer
 
 namespace ObjectSourceChecks
 

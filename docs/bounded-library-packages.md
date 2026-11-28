@@ -1224,3 +1224,26 @@ Host CPU detection reports eight, and managed reservations total eight. Native
 design and critical review used runtime-confirmed Astra Max settings as recorded
 in the packet; lead runtime model/effort was not independently confirmed in this
 round. A separate read-only delivery inventory uses selected GPT-6.1 Sol / High.
+
+### Final audit inventory and helper source closure, 2026-11-28 14:22 UTC
+
+The delivery inventory found six project modules outside the complete audit's
+import closure. Commit `5416683d0a` adds their root imports. Independent critical
+[review](reviews/review-packages-source-closure-5416683d0a.md) then identified
+one medium finding with two instances, tracked as
+[#429](https://github.com/berkeleynerd/silver/issues/429): the package-spelling
+source witness was absent from the final conjunction, and the executable Boolean
+initializer had candidate checks without their authoritative-token instances.
+The reviewed 21-line repair connects both exact helpers without changing native
+code, input domains or semantic statements. The other four modules have existing
+complete paths or are standalone convenience results. Focused source and final
+whole-project validation of these additions remain required.
+
+Generated certificate parity also needs synchronization with the final Ada
+sources before regressions. The existing parity assertion is retained. Static
+test inventory predicts 817 executions (808 distinct identities), including 95
+manifest samples; actual final discovery and successful evidence remain
+authoritative. The full suite already executes the three package examples, so
+it will supply their final sample evidence without a duplicate sample-only run.
+Native audit inputs and the active Lean source focus remain frozen throughout
+these separately prepared integration changes.

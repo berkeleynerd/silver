@@ -7,6 +7,7 @@ public import Silver.ApplicationPackageDeclarationsSourceChecks
 public import Silver.ApplicationPackageBodiesSourceChecks
 public import Silver.ApplicationPackageMainSourceChecks
 public import Silver.ApplicationPackageNamesSourceChecks
+public import Silver.ApplicationPackageSpellingSourceChecks
 public import Silver.ApplicationPackageSupportSourceChecks
 public import Silver.ApplicationPackageCallSourceChecks
 public import Silver.ApplicationPackageImportSourceChecks
@@ -48,6 +49,7 @@ structure CheckedSource : Prop where
   units : ApplicationUnits.SourceBridge.CheckedSource
   output : Output.SourceBridge.CheckedSource
   names : ApplicationPackageNames.SourceChecks.CheckedSource
+  spelling : ApplicationPackageSpelling.SourceChecks.CheckedSource
   support : ApplicationPackageSupport.SourceChecks.CheckedSource
   imports : ApplicationPackageImport.SourceChecks.CheckedSource
   statements : ApplicationPackageBodies.OriginalStatements.CheckedSource
@@ -55,6 +57,7 @@ structure CheckedSource : Prop where
   calls : ApplicationPackageCalls.Native.Call.SourceChecks.Checked Source.outputBodyTokens
   validity : ApplicationPackageCalls.ValidityNative.Checked Source.outputBodyTokens
   boolean : BooleanElaboration.Native.SourceChecks.Checked Source.outputBodyTokens
+  booleanInitializer : BooleanInitializer.Checked Source.outputBodyTokens
 
 theorem checked_source : CheckedSource where
   specification := Source.outputSpecTokens_correct
@@ -66,6 +69,7 @@ theorem checked_source : CheckedSource where
   units := ApplicationUnits.SourceBridge.checked_source
   output := Output.SourceBridge.checked_source
   names := ApplicationPackageNames.SourceChecks.checked_source
+  spelling := ApplicationPackageSpelling.SourceChecks.checked_source
   support := ApplicationPackageSupport.SourceChecks.checked_source
   imports := ApplicationPackageImport.SourceChecks.checked_source
   statements := ApplicationPackageBodies.OriginalStatements.checked_source
@@ -73,6 +77,7 @@ theorem checked_source : CheckedSource where
   calls := ApplicationPackageCalls.Native.Call.SourceChecks.actual_checked
   validity := ApplicationPackageCalls.ValidityNative.actual_checked
   boolean := BooleanElaboration.Native.SourceChecks.actual_checked
+  booleanInitializer := BooleanInitializer.actual_checked
 
 /-- Supply only native source equations/contracts and the literal import
 libraries. The original Charge procedure and every high-level reader obtain
