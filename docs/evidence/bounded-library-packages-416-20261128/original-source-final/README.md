@@ -1,0 +1,96 @@
+# Original Bundle tool and source assurance
+
+The two endpoint modules connect native acceptance of the original three-unit
+Bundle to its complete obligation inventory, initialization and runtime safety,
+finite automatic discharge, and the same-Bundle external-tool pipeline. Runtime
+claims cover every argument list and the specified output failure behavior.
+The documented native-interpretation and external-tool assumptions remain
+explicit. In particular, this does not prove GNATprove's physical generation
+completeness. [Independent endpoint review](review.md)
+
+## Current validation
+
+| Scope | Managed run | Result |
+| --- | --- | --- |
+| Refreshed complete ToolAssurance dependency closure | `20261128T081915-9a0b15147bba` | Passed; 96,309 freshly audited declarations |
+| Previously memory-limited exact Step specification equality | `20261128T083124-8be7c4f0a451` | Passed at 16 GiB; 16,539 freshly audited declarations |
+| Corrected OriginalSourceAssurance and its complete imported closure | `20261128T090550-cd10573f9e59` | Passed; 178,374 freshly audited declarations |
+| OriginalSourceAssurance, PredicateCorrespondence and PredicateExamples | `20261128T083438-00e1c7f71da0` | Running; earlier wrapper failed, isolated correction passed; remaining targets pending |
+
+The first two runs used eight automatically allocated workers and eight threads
+per process on Linux x86-64. ToolAssurance used an 8192 MiB per-process threshold;
+the isolated Step specification used 16384 MiB. All 1,769 captured source inputs
+and both tools matched after each completed run, before starting its successor.
+The run directories retain compressed logs, events, evidence and input rechecks.
+These are incremental focused builds and fresh imported-declaration audits;
+independent kernel replay was not requested.
+
+The earlier broad source batch `20261128T053127-9c8c703174a1` remains a failed
+attempt. Its 31 failed modules included 23 memory-limit failures. The reviewed
+context, source-literal, Hidden_Word and Actual_Name_Step repairs preserve the
+native sources, pins and full public domains. Their focused successes and the
+single final-input header trial justify the current source retry; they do not
+retroactively change the failed run's result.
+
+The current combined run reserves two workers with automatic two threads per
+process and a 16384 MiB threshold. Its explicit resource reason limits concurrent
+dense reductions on the 64 GiB host. Before launch there were no other managed
+jobs and approximately 60.5 GiB available. The combined configured thresholds
+are 32 GiB; they are not a hard operating-system memory cap. Actual memory
+headroom is monitored. The earlier serialization decision applied before the
+single-header discriminator and while the original four-worker batch was active.
+
+## Integration and ownership
+
+The original proof worktree used for the first two checks and the combined
+source attempt contains a synchronized, uncommitted baseline. Its old branch
+HEAD alone is not that tested snapshot. The corrected endpoint check uses a
+separate branch based on `11258fb9e6`, with the two new endpoint files. The
+managed manifests record all exact input bytes. Parent integration must include
+the preceding dependency work and the reviewed repair commits `f18f6015b4`, `3fbb034d1a`,
+`07761f2f72`, `74f73768f5` and `11258fb9e6`, with the retained first-failure record
+`d3569f108e`. The 26 scanner preimages matched the reviewed baseline before
+synchronization, and their final bytes matched `11258fb9e6`. No cache objects
+were copied during this synchronization.
+
+This subthread owns the two new `ApplicationPackageOriginalToolAssurance` and
+`ApplicationPackageOriginalSourceAssurance` files and this evidence packet.
+It preserves the other tracked and untracked work. Full-project coverage and
+aggregate imports, complete native assurance, feature integration and delivery
+remain separate parent responsibilities. No publication, merge or issue closure
+is claimed here.
+
+## Round record
+
+| Work | Confirmed or selected settings | Result | Measured scope |
+| --- | --- | --- | --- |
+| Endpoint integration and proof strategy | Runtime `gpt-6-astra`, Max | Reviewed repairs integrated; semantic refresh, header discriminator and corrected source endpoint passed; remaining combined source checks pending | Managed completed runs took 708.211 s and 93.448 s; agent usage/cost unavailable |
+| Scanner repair | Runtime `gpt-6.2-astra`, Max | Separate 26-file repair and four final focused checks cleared independent review | Its own evidence packet retains run timings |
+| Independent critical review | Runtime `gpt-6-astra`, Max | No blocking findings in the scanner repair or final endpoint wrappers | Read-only; agent time/tokens/cost unavailable |
+| Current run monitoring | Selected `gpt-6.1-sol`, High; runtime not independently confirmed | Progress and host headroom observations | No proof jobs or source edits |
+
+The live harness goal was absent. CLI memory was not updated. These records
+establish neither complete #416 delivery nor any successor authorization.
+
+## Endpoint correction and cache reuse
+
+The corrected endpoint was checked in an isolated branch based on scanner repair
+`11258fb9e6`. Its full-domain source claim passed at the scope in the table; the
+complete combined standalone/source check remains pending. The original running
+worktree retains its earlier wrapper input until that attempt terminates.
+
+The managed focused check used six automatically granted workers and six threads
+per process, with an 8192 MiB threshold, while the original source run retained
+its two-worker reservation. All 1,769 captured inputs and both tools matched
+again at completion. No independent kernel replay was requested.
+
+Before this check, the two already-completed imported roots were copied from
+the original workspace using normal cache artifacts. All 1,138 module sources,
+generated certificates, tools and 18,208 artifact-family files matched, with
+independent destination inodes and before/after donor hashes. No trace was
+rewritten. The donor continued building unrelated targets. The only differences
+in the captured source sets were the corrected endpoint, outside the transferred
+roots, and `scripts/check_evidence.py`, a native report auditor not invoked by
+Lean building, source-certificate generation or the Lean axiom audit. The managed
+runner subsequently performed normal Lake rehashing and a fresh imported audit.
+[Transfer manifest](endpoint-cache-transfer.json.gz)

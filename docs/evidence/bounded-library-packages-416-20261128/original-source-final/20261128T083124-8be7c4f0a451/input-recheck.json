@@ -1,0 +1,63 @@
+{
+  "rechecked_at": "2026-11-28T08:34:14.762886+00:00",
+  "run_id": "20261128T083124-8be7c4f0a451",
+  "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof",
+  "outcome": "success",
+  "duration_seconds": 93.448208786,
+  "started_at": "2026-11-28T08:31:27.815116+00:00",
+  "finished_at": "2026-11-28T08:33:01.263551+00:00",
+  "scope": [
+    "Silver.ProcedureNameSourceParts.StepSpec"
+  ],
+  "allocation": {
+    "memory_mb": {
+      "actual": 16384,
+      "automatic": null,
+      "requested": 16384
+    },
+    "threads": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    },
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "captured_sources": 1769,
+  "captured_tools": 2,
+  "changed_before_next_run": {
+    "sources": [],
+    "tools": []
+  },
+  "retained": {
+    "events.jsonl": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T083124-8be7c4f0a451/events.jsonl",
+      "sha256": "876b9f4bff1cfb0160d72d3bdee3d6df257228a1b966b667b462faf67f540a45"
+    },
+    "lean-focused.log": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T083124-8be7c4f0a451/lean-focused.log",
+      "sha256": "715f8be38068225c4fbe301a83366474835313dcc4e0b46d172ba81ff86c1ad3"
+    },
+    "lean-focused-evidence.json": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T083124-8be7c4f0a451/lean-focused-evidence.json",
+      "sha256": "6d55b5e46b9b8504fababb2ee8278443e1a5d9560854a408e12c4c65dc942c51"
+    }
+  },
+  "failure_keys": [],
+  "fresh_audit": [
+    "Silver axiom audit passed: 16539 declarations; foundations: [propext, Classical.choice, Quot.sound]"
+  ]
+}
