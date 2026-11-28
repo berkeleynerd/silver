@@ -2,7 +2,7 @@
 
 **Candidate: proofs likely to discharge automatically.** The constrained callable driver preserves the required dot-product function and equal vector lengths by nominal type identity. All products and partial sums fit for every declared input, independently of Main's aggregates. Expected stdout is Dot product: 3 followed by LF. Complete Linux native/Lean/actual-source assurance, final regression coverage and scoped independent reviews are recorded in the [delivery record](../../../rosetta/assessment-named-array-parameters-20261121.md#delivery) and its linked evidence. The precise named-integer-array-parameters construct is supported; broad arrays, writable arrays and unconstrained arrays remain unsupported.
 
-Position 53 in the [progression](../../progression.md#stage-1), in stage 1.
+Position 54 in the [progression](../../progression.md#stage-1), in stage 1.
 
 ## Approach
 

@@ -3,8 +3,11 @@
 This assessment selects **Include a file** (cached revision 412843) and
 **Queue/Definition** (412985) as newly enabled tasks for [#416](https://github.com/berkeleynerd/silver/issues/416).
 The [capability record](../docs/bounded-library-packages.md) defines the package
-fragment and tracks implementation and assurance. Delivery remains pending;
-these task assessments do not claim that the new language is already supported.
+fragment and tracks implementation and assurance. The November 28 reconciliation
+is a **prepared local delivery patch**, isolated from the integration branch. Its
+supported-list entry and generated Stage 1 positions are preparation for delivery;
+complete assurance, regressions and closing review remain pending. Do not publish
+or apply this support promotion before those gates are satisfied.
 
 ## Include a file
 
@@ -31,8 +34,8 @@ The compiler must retain the original three files through proof and compilation,
 audit the package as well as Main, and execute the result against the manifest.
 
 The existing 2026-10-15 assessment selected Claude Sonnet 5.5 at medium effort.
-Its original `assessed`, `revision`, `tier`, `model` and `effort` fields are to
-remain unchanged. The previous approach put output in a parameterless package
+Its original `assessed`, `revision`, `rubric`, `tier`, `model` and `effort` fields
+remain unchanged in the prepared metadata. The previous approach put output in a parameterless package
 procedure; the selected calculation keeps output in Main while satisfying the
 same file-inclusion requirement. The original record has no later `review`
 object to replace.
@@ -100,13 +103,72 @@ records the exact three-file snapshots and expected outputs for both Rosetta
 drivers and the counter. This exercises the implementation; it does not replace
 complete language assurance.
 
-Still required: final sample-test coverage, complete feature assurance and review; the precise construct in the
-catalogue and Rosetta supported list; updated current-language description and
-task review metadata; deterministic rendering and stage reconciliation. Replace
-this pending account with actual evidence at delivery.
+### Final evidence — pending
+
+The isolated preparation adds only `bounded-library-packages` to the supported
+list, updates the assessor's precise scope and admission/display entries, and
+reconciles only the two task records. Original October 15 assessment fields and
+the November 22 assessment/review attribution below are retained; the November 28
+review has separate metadata. The counter remains a composition example and
+broad `packages` remains unsupported.
+
+Before application/publication, the integration lead must supply current-input
+evidence for the complete native proof/audit, complete Lean/source/module/axiom
+audit, final compiler build, complete applicable regression/sample coverage and
+independent closing review. Evidence must bind the actual original specification,
+body and Main bytes through application proof and compilation, cover package as
+well as Main reports, and verify the manifest outputs. The retained November 22
+sample result alone does not establish any of those final checkpoints.
+
+Replace this pending section and the prepared/pending wording in the task
+summaries and current-language rubric with the actual evidence at delivery, then
+re-render. The lead separately reconciles language/catalogue/capability/roadmap
+status and stage issue [#425](https://github.com/berkeleynerd/silver/issues/425),
+including all existing stage fields. A prepared Stage 1 position does not authorize
+a merge, a successor or closing an issue whose criterion requires an authorized
+merge. No final assurance or sample rerun is claimed by this patch.
 
 The integration lead reread the cached task texts and Include a file's Ada
 example, compared the selected sources and independently derived their output.
 The repository's selected lead tier is GPT-6 Astra Extra High; live runtime
 model/effort and token/cost measurements are not independently exposed. This is
 an implementing-team task assessment, not an external review or a proof result.
+
+## November 28 task/source reconciliation
+
+This implementing-team review reread cached **Include a file** revision 412843
+and **Queue/Definition** revision 412985, their Ada examples, and the retained
+three-file samples. The task requirements remain as described above: source
+inclusion for the first, and FIFO push/pop/empty with a handled empty-pop error
+for the second. No required interface, range or output was removed.
+
+All nine source hashes for the two drivers and counter match the November 22
+[retained results](../docs/evidence/bounded-library-packages-416-20261122/initial-samples/results.json).
+Direct source counts are 20 lines across Include's three units and 85 across
+Queue's. Independent arithmetic gives Twice(4) = 8; a list interpretation gives
+the FIFO sequence and seven exact output lines above, including the full push
+and empty pop leaving state unchanged. This source/output review does not claim
+execution on the final compiler or universal assurance.
+
+The current delivery-preparation selected spawn setting is GPT-6.1 Sol / High,
+confirmed by the integration lead; actual runtime model and effort are not
+independently confirmed. No live model/effort setting or cost measurement is
+inferred from the repository role policy. This review is separate from the historical lead
+attribution above and is not an independent critical proof review.
+
+The isolated native Linux x86_64 preparation render passed in managed run
+`20261128T234651-2162e4da5a14`, using one requested/effective worker with CPU 7
+affinity. The rendered preparation has 93 Stage 1 mappings (previously 91):
+Include a file is rank 41 and Queue/Definition rank 93, both Stage 1. The complete
+progression remains 1,576 candidates in 44 stages, with two unlikely, 203 excluded
+and one design-pending assessment. Only the two selected task records changed;
+all other generated differences are consequences of progression ordering. These
+are prepared positions, not a final support-publication claim.
+
+The existing 12 `test_rosetta.py` tests passed in managed native Linux x86_64 run
+`20261128T234755-1415ea445aef` in 4.650 seconds, using one requested/effective
+worker and CPU 7 affinity in the isolated preparation worktree. This includes
+the current-manifest/current-coverage render comparison under hash seeds 1 and 2
+and cache-failure preservation checks. `git diff --check` also passed. These are
+Rosetta tooling checks; no compiler build, application execution, native proof,
+Lean proof or full regression suite was run by this preparation.

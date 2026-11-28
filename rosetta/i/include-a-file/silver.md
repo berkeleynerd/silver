@@ -1,19 +1,21 @@
 # Include a file
 
-**Candidate: proofs likely to discharge automatically.** The program only needs a with clause on a user package in another file and one call to a procedure that prints a literal, so every check is trivial. Silver needs user packages and procedures plus multi-file support, and nothing in the Oracle conflicts with this.
+**Candidate: proofs likely to discharge automatically.** The retained sample faithfully demonstrates calling source from other files and prints exactly a leading space, 8 and LF. This prepared delivery mapping uses bounded-library-packages rather than broad packages; the [task/source assessment](../../assessment-bounded-packages-20261122.md#delivery-checkpoint) distinguishes retained sample execution from final feature assurance, regressions and closing review, which remain pending.
 
-Position 1455 in the [progression](../../progression.md#stage-27), in stage 27, which adds packages.
+Position 41 in the [progression](../../progression.md#stage-1), in stage 1.
 
 ## Approach
 
-A small package in its own source file declares one parameterless procedure that calls Silver_IO.Put_Line with a fixed message, and Main withs that package and calls the procedure. There are no loops, arithmetic or data, so control flow is a single call, and the only new capability needed is multi-file compilation units with user-defined packages. About 20 lines.
+The original specification, body and Main form a three-file application: Included exports Digit (0..9) and Twice, whose body returns (Value + Value), while Main assigns Included.Twice (4) to Result and prints it with Integer Image. The function checks its complete declared input domain, giving a sum in 0..18, and output remains in Main. About 20 lines.
 
 ## Language surface recorded by this assessment
 
-Packages and procedures.
+Bounded scalar library packages and original application units and Integer image.
 
 ## External effects
 
-- **console output** (allowed): The included package's procedure prints a line to show that the other file's code was used.
+- **console output** (allowed): Main prints the value returned by the separately compiled Included package's Twice function.
 
-Assessed on 2026-10-15 against page revision 412843 of the [task](https://rosettacode.org/wiki/Include_a_file) by claude-sonnet-5-5 at medium effort; confidence high. The inclusion policy is in `rosetta/coverage.json`.
+Initially assessed on 2026-10-15 against page revision 412843 of the [task](https://rosettacode.org/wiki/Include_a_file) by claude-sonnet-5-5 at medium effort; current confidence high. The inclusion policy is in `rosetta/coverage.json`.
+
+Revised on 2026-11-28 by Codex through targeted source review; see the [review record](../../assessment-bounded-packages-20261122.md).
