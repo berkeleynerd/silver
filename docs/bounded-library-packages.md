@@ -1153,3 +1153,41 @@ reuse boundary. No new benchmark, scheduler or broad strategy change was launche
 Proof review/design uses the repository's Astra Max category; runtime model and
 effort are not independently exposed. Complete assurance, applicable regressions,
 Rosetta delivery and closing review still block feature completion and merge.
+
+### Native residuals and source repairs integrated, 2026-11-28 13:24 UTC
+
+The [containing-unit native check](evidence/bounded-library-packages-416-20261127/native-continuation/README.md)
+ended failed after 36,602 seconds: all 697 flow checks and 5,186 of 5,194 proof
+checks passed. All 58 inventoried helpers have independent coverage. The eight
+remaining checks concern nonzero type-name positions in the two array declaration
+helpers and nonempty comparison spans in the two parameter readers. The
+[60-second Model probe](evidence/bounded-library-packages-416-20261128/native-60-second-helper-probes/README.md)
+left the same three range checks unresolved after 2,247 seconds, so further
+unchanged retries are not selected. The prepared timeout/source-policy changes
+were integrated only after the original run ended and its captured inputs were
+verified; [all 79 auditor tests passed](evidence/bounded-library-packages-416-20261128/native-policy-integration/README.md).
+A separate native repair now exposes true successful-reader span facts while
+preserving the original domains and executable bodies. Its complete-helper and
+caller checks precede the next complete native checkpoint.
+
+Reviewed proof repairs now preserve inherited package context in callable
+declarations, qualifier guards in hiding and actual-name scans, and rejection of
+a loop binder that hides the active package. Header/token corrections and exact
+source-fact extractions retain their complete aggregate obligations. The
+[source endpoint packet](evidence/bounded-library-packages-416-20261128/original-source-final/README.md)
+and linked reviews retain their focused model, caller and source results, including
+the 178,374-declaration original Bundle endpoint check and the later 123,111-declaration
+loop source check. The whole-project root now imports the original package source
+endpoint; that aggregate import awaits final validation.
+
+The first broad source attempt remains a [retained failure](evidence/bounded-library-packages-416-20261128/original-source-first-failure/README.md).
+The second attempt is still productive on its frozen inputs and retains known
+failures whose repairs have passed separately. It is not a combined success.
+Preserve its completed work, then reconcile the native contract changes and
+reviewed proof repairs before the next expensive combined checkpoint. Active
+proof processes remain within guest CPUs 0–7: the original source job has 0–1;
+focused work uses the available 2–7 share, with managed reservations totaling at
+most eight. The lead independently inspected live Lean/Lake thread affinity at
+13:19 UTC and found no thread outside its assigned set. Native repair is selected
+GPT-6.2 Astra / Max, confirmed by its matching runtime metadata; the existing
+proof-design/review settings are recorded in their evidence packets.

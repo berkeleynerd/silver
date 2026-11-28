@@ -68,6 +68,35 @@ The assurance targets are the User's Guide definitions of
 The [trusted boundary](trusted-boundary.md) names the frontend, proof tools,
 runtime imports, ABI and environmental assumptions used throughout.
 
+## Bounded library packages: implementation checkpoint
+
+The [package capability](bounded-library-packages.md) is still in development;
+its complete native, combined source and delivery checkpoints are outstanding.
+`ApplicationPackageOriginalSourceAssurance` connects accepted native `Analyze`
+execution on the original specification/body/Main Bundle to source-derived
+declaration and routine inventories, checked effects, initialization and runtime
+safety. It constructs the authoritative-source interpretation internally from
+the native import meanings, preserving the same Bundle through parsing,
+generation, proof and build. The source witness carries syntax and reader
+relations; semantic checking and discharge are derived conclusions.
+
+`ApplicationPackageOriginalToolAssurance.checks_exact` relates its typed checks
+to the complete modeled obligations, including raw package and Main/local-callable
+range expressions, initializer arithmetic, String/Character/argument bounds,
+Boolean checks and routine/body obligations. The endpoint covers every runtime
+argument list and the specified external-effect failure outcomes. The
+[endpoint packet](evidence/bounded-library-packages-416-20261128/original-source-final/README.md)
+records the focused successes and remaining aggregate validation.
+
+These theorems retain the documented external-tool premises. In particular,
+faithful generation associates emitted checks with source schemas; it does not
+prove that physical GNATprove generation omitted no required obligation.
+Complete production of obligations, permitted static elimination, pinned-solver
+completion and compilation/runtime preservation remain explicit trusted-tool
+assumptions. The consistency model establishes that the interface is inhabited,
+not verification of those tools. The package source endpoint is imported by the
+whole-project root for the pending final audit.
+
 ## Small nonrecursive scalar functions
 
 The [function increment](scalar-functions.md) extends ordered Main declarations

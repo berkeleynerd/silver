@@ -1,6 +1,7 @@
 module
 
 public import Silver.ApplicationUnits
+public import Silver.ApplicationPackageOriginalSourceAssurance
 public import Silver.PackageDefinitions
 
 public import Silver.Source
