@@ -1,0 +1,78 @@
+{
+  "utc_started": "2026-11-28T17:44:34.851915+00:00",
+  "utc_finished": "2026-11-28T17:44:44.217147+00:00",
+  "normal_complete_cache": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/proof-cache/gnatprove/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+  "new_report_directory": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/obj/packages-416-driver-full-20261128/gnatprove",
+  "new_sessions_directory_absent": true,
+  "original_report_directory": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/obj/gnatprove",
+  "original_report_files": 2171,
+  "original_report_bytes": 1201849166,
+  "original_spark_count": 30,
+  "original_gnat_json_count": 394,
+  "original_why3_sessions": 313,
+  "original_report_inventory": {
+    "sha256": "bad428be780443cb6eb9e4e49d0337102f5bb799564ead97f95aeb94335e919f",
+    "uncompressed_sha256": "7a26170514f614741c3160050671837660d402701fc8178abefeea08aedadb5b"
+  },
+  "solver_cache_file_count": 30316,
+  "solver_cache_payload_bytes": 50794634,
+  "solver_cache_archive_path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/native-span-repair/full-driver-20261128/ordinary-cache-at-recovery.tar.gz",
+  "solver_cache_archive_sha256": "51a145a951a69ca38499a1cf4ea5ffb97f342892593efca58d762cb0538000dd",
+  "solver_cache_archive_bytes": 10279968,
+  "solver_cache_inventory": {
+    "sha256": "8c5a6ab2d0219b21b0f68a69244ee3b57503d987a25380a333556c42ad090628",
+    "uncompressed_sha256": "7802dc277ceb149eb0c612859e1de957f08b8060513c3551da1abeb543e4f439"
+  },
+  "original_2239_reviewed_seed_entries_still_byte_identical": true,
+  "solver_cache_rechecked_before_launch": true,
+  "source_sha256": {
+    "silver.adb": "413f1f4a5d44df2cfefc1a93e5a657c31d30cb128aea43a41343be7f2ca9fc2f",
+    "silver_application_report_metadata.ads": "84e39ca8848a355f2d153d550aaca07ebac589eb2dbc0d7cc8a4d9c255141f4e",
+    "silver_application_units.ads": "b43c74d6eb6a6671e70fc3e6a50a0b90d89aff78ce3bb3c960d0661b5242f038",
+    "silver_application_units.adb": "36643a0dbda4a1530ad30c97bdbf9c8597a208fc89c402f2389cfcae606b10cb",
+    "silver_function_bindings.ads": "190a07da5153ebd429128f8b6fb975042542f54d0d6ec8a27e46e3c216001c33",
+    "silver_procedure_bindings.ads": "66904227e5789474c631caa421306975d5e394ae0378d6181fa6c8a50ce5ddfd"
+  },
+  "private_native_source_commit": "ce9614e5de077415cbe16f9d4c8efe830d45bb8e",
+  "native_focused_packet_sha256": "d48ae8492363ad0de2ae30439b1fc617f63a8dc21107f144f86650f517e78d16",
+  "native_focused_totals": {
+    "entities": 56,
+    "flow": 114,
+    "proof": 470
+  },
+  "source_gates": [
+    {
+      "run_id": "20261128T173545-012765562c2a",
+      "scope": [
+        "-p",
+        "test_lean_source.py",
+        "-k",
+        "test_checked_in_certificates_equal_regeneration"
+      ],
+      "returncode": null,
+      "events_sha256": "3bf525e379d2d0ccc69bc349da8e3245a0869a9813d000fb972de30df94e75d4"
+    },
+    {
+      "run_id": "20261128T173622-d7f12d525ca7",
+      "scope": [
+        "Silver.ApplicationUnitsEquations",
+        "Silver.FunctionBindingsNativeEquations",
+        "Silver.ProcedureBindingsNativeEquations"
+      ],
+      "returncode": null,
+      "events_sha256": "407cc10ddc950bf2009070807b792c855a9c2d9f5ee2f2b71b3bb8a808241969"
+    },
+    {
+      "run_id": "20261128T173720-f390f9940df0",
+      "scope": [
+        "Silver.ApplicationUnitsSourceBridge",
+        "Silver.FunctionBindingsSourceBridge",
+        "Silver.ProcedureBindingsSourceBridge"
+      ],
+      "returncode": null,
+      "events_sha256": "2547a8839233ef3504b86e6612956bfd5e71677598a458ab85c0116311e30a46"
+    }
+  ],
+  "semantic_review_commit": "7b1f690b2d513eb0d7f15caa61e82f4211955758",
+  "semantic_native_source_diff": []
+}

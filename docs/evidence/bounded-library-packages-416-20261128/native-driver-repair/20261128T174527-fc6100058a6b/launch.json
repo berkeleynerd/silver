@@ -1,0 +1,25 @@
+{
+  "utc": "2026-11-28T17:45:27.011133+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "scripts/dev.py",
+    "prove",
+    "--full",
+    "--task",
+    "#416",
+    "--",
+    "--subdirs=packages-416-driver-full-20261128"
+  ],
+  "source_commit": "ce9614e5de077415cbe16f9d4c8efe830d45bb8e",
+  "source_and_evidence_head": "3509e49a40331a58f0fa4d79b65eeeb9af51a4c8",
+  "verified_native_inputs": 2671,
+  "verified_native_tool_binaries": 12,
+  "tracked_native_inputs_matching_passed_semantic_workspace": 154,
+  "semantic_source_commit": "7b1f690b2d513eb0d7f15caa61e82f4211955758",
+  "automatic_available_workers": 8,
+  "active_or_reserved_before_launch": 0,
+  "full_mode": true,
+  "fresh_complete_output_directory": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/obj/packages-416-driver-full-20261128/gnatprove",
+  "solver_cache_archive_sha256": "51a145a951a69ca38499a1cf4ea5ffb97f342892593efca58d762cb0538000dd",
+  "preflight_sha256": "d498f7a6de137616f51df407dc029b79096ac7deb2c6ac57ed828eaaf604373e"
+}
