@@ -76,9 +76,13 @@ and independently accepted complete regression/sample coverage on Linux x86_64.
 The [regression record](evidence/bounded-library-packages-416-20261129/final-regressions/README.md)
 preserves the failed original attempt and accepted composition of 800 retained
 passes with 17 fresh affected-file passes. Its test-only fixture repair changes
-no compiler, proof, generator, sample or admitted rule. Final independent
-candidate reconciliation remains pending before publication. Examples exercise
-the fragment and do not replace the universal/source argument below.
+no compiler, proof, generator, sample or admitted rule. Independent closing
+reconciliation accepted exact candidate `bfe6f52743` and the final 788 retained +
+17 fresh certificate-file + 12 fresh Rosetta-file composition, covering all 817
+literal IDs without an uncovered/failing/skipped result. Its
+[verbatim verdict](evidence/bounded-library-packages-416-20261129/final-rosetta/closing-review.original.md.gz)
+is distinct from the universal/source argument below. Examples exercise that
+argument and do not replace it.
 `ApplicationPackageOriginalSourceAssurance` connects accepted native `Analyze`
 execution on the original specification/body/Main Bundle to source-derived
 declaration and routine inventories, checked effects, initialization and runtime

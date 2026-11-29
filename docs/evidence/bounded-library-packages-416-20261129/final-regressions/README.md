@@ -68,4 +68,7 @@ files and the exact two-literal test delta, and accepted 800 retained plus 17
 fresh passes. Its actual matching turn context confirmed GPT-6.2 Astra / Extra
 High; its recorded telemetry is preserved in the original report. This is the
 repair/inventory acceptance, distinct from final docs/Rosetta candidate review.
-Final Rosetta tests and that concrete-candidate closing acceptance remain pending.
+[Final Rosetta tests and concrete-candidate closing acceptance](../final-rosetta/README.md)
+subsequently passed. The final reviewer independently accepted the 788 retained +
+17 certificate-file + 12 Rosetta-file composition; the original failed attempt
+and the earlier 800-plus-17 acceptance keep their recorded scope.

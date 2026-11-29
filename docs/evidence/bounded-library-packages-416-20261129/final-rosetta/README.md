@@ -1,5 +1,16 @@
 # Final Rosetta rendering and focused validation — 2026-11-29
 
+**Independent closing acceptance: accepted.** The exact reviewed candidate is
+`bfe6f52743c7a374784186991fe992b777fc3881`. The [verbatim final section](closing-review.original.md.gz),
+[complete review snapshot](closing-review-complete.original.md.gz) and
+[raw hashes/target/scope](closing-review-snapshot.json) preserve the actual
+verdict. It accepts the complete 788 retained + 17 certificate-file + 12
+Rosetta-file coverage, all 817 literal IDs (808 normalized), with none
+uncovered/failing/skipped, plus exact source/evidence applicability and the two
+faithful mappings. Publication/readiness uses the root's existing authority;
+feature merge and successor implementation remain held. Historical capture-time
+pending states below remain descriptions of those earlier checkpoints.
+
 Managed Linux x86_64 render `20261129T155437-19923a8b5bef` passed on the
 reconciled source records. Complete existing `test_rosetta.py` run
 `20261129T155515-ff34cc089f27` then passed all 12 tests in 4.650 seconds. Both

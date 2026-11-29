@@ -1,14 +1,15 @@
 # Bounded library packages and application units
 
-Final delivery candidate, 2026-11-29: complete Linux native and Lean/actual-source
+Complete on Linux, 2026-11-29: complete Linux native and Lean/actual-source
 assurance, the current compiler build and independently accepted complete
 regression/sample coverage have passed. All six findings #426–#431 have integrated
 repairs and their recorded scoped reviews. The original 817-test attempt remains
-failed with one test-fixture `ZeroDivisionError`; accepted final coverage is 800
-unchanged passes plus 17 fresh affected-file passes, with no uncovered, failing
-or skipped IDs. Final deterministic Rosetta rendering and all 12 focused tests passed;
-concrete-candidate closing review remains pending. PR #424 is still draft; no support publication, merge or successor is
-claimed by this isolated candidate.
+failed with one test-fixture `ZeroDivisionError`; accepted final coverage is 788
+unchanged passes, 17 fresh certificate-file passes and 12 fresh Rosetta-file
+passes, with no uncovered, failing or skipped IDs. Final deterministic Rosetta rendering and all 12 focused tests passed;
+independent closing reconciliation accepted exact candidate `bfe6f52743`.
+PR #424 is ready for owner review; feature merge and successor implementation
+remain unauthorized.
 
 ## Selection — 2026-11-22
 
@@ -106,8 +107,8 @@ hidden state, reset/getter operations and repeated calls with different state va
 precise Rosetta fragment and delivery bookkeeping. The isolated candidate renders
 `bounded-library-packages` in Stage 1, with Include a file at rank 41 and
 Queue/Definition at rank 93. Final deterministic rendering and all 12 focused Rosetta tests passed;
-concrete-candidate closing review and issue/stage-field reconciliation precede
-publication. Issues remain open until an authorized merge.
+independent closing reconciliation accepted their exact scope. Stage issue #425
+tracks Stage 1/In review; issues remain open until an authorized merge. Issues remain open until an authorized merge.
 
 The precise identifier is `bounded-library-packages`. The broad
 `packages` identifier also covers private types and remains unsupported.
@@ -123,7 +124,7 @@ metadata, the precise catalogue identifier, task assessments and current-languag
 rubric. Its two prepared Stage 1 gains increase that stage from 91 to 93 mappings;
 broad `packages` remains unsupported. Complete regression/sample coverage is
 independently accepted; final render and all 12 focused Rosetta tests passed.
-Concrete-candidate closing review remains pending. Samples exercise the universal argument and do
+Independent closing reconciliation accepted the exact candidate. Samples exercise the universal argument and do
 not replace it.
 
 ## Checks and integration
@@ -135,7 +136,8 @@ identity, missing/extra files, visibility, initialization, earlier-only calls,
 aliases, source/operator boundaries, end-of-file comments, exact original-unit
 snapshots, complete state/formal domains, unused routines and compositions with
 existing Main forms. Independent full-inventory review accepted the complete
-repaired regression coverage; concrete final-candidate reconciliation is separate.
+repaired regression coverage; separate independent closing reconciliation then
+accepted the concrete final candidate.
 
 Failed and interrupted attempts retain their original status. Matching successful
 evidence is reused under development.md; no additional cold rebuild, kernel
@@ -1498,11 +1500,17 @@ mappings, with 44 total stages. Broad packages remains unsupported. Final stage-
 reconciliation and readiness publication follow closing acceptance, not an
 inferred successor authorization.
 
-**Concrete final-candidate closing acceptance: pending.** It is separate from
-the accepted proof repairs and complete-inventory reuse verdict above. PR #424
-remains draft and unmerged until that final review and publication step. Issues
-remain open until authorized merge; no feature merge or successor implementation
-is authorized. Work elapsed from the November 22 selection through this
+**Independent final acceptance: accepted.** The [verbatim closing verdict](evidence/bounded-library-packages-416-20261129/final-rosetta/closing-review.original.md.gz)
+accepts exact candidate `bfe6f52743c7a374784186991fe992b777fc3881` for PR #424
+readiness. It verifies final coverage of 788 retained full-suite passes, 17 fresh
+certificate-file passes and 12 fresh Rosetta-file passes: all 817 literal IDs
+(808 normalized), none uncovered/failing/skipped. It also accepts the exact
+source/evidence applicability, generated scope, two mappings and preserved
+trusted boundary. This is closing reconciliation, separate from the proof
+repairs and derivation. The subsequent attribution commit only records that
+verdict and replaces pending markers under the reviewer's explicit allowance.
+PR #424 is ready for owner review and remains unmerged. Issues remain open until
+an authorized merge; no feature merge or successor implementation is authorized. Work elapsed from the November 22 selection through this
 November 29 Linux checkpoint; the calendar interval includes retained failed
 and interrupted attempts and the documented idle integration gap, not continuous
 prover execution.

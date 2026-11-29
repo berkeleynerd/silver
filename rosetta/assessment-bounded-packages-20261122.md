@@ -7,8 +7,9 @@ fragment and separates complete language assurance, application checks and
 scoped reviews. This isolated final delivery candidate has complete native/Lean
 assurance, a successful current build and independently accepted complete
 regression/sample coverage. Final deterministic rendering and all 12 Rosetta
-tests passed; concrete-candidate closing acceptance remains pending before
-publication.
+tests passed; independent closing reconciliation accepted exact candidate
+`bfe6f52743`. The [verbatim verdict](../docs/evidence/bounded-library-packages-416-20261129/final-rosetta/closing-review.original.md.gz)
+records its precise readiness/evidence scope.
 
 ## Include a file
 
@@ -76,7 +77,7 @@ The native implementation author checked that this design fits the selected
 scalar-package rules; that check is an implementing-team scope review, not
 independent proof evidence. This is the second selected mapping in the prepared
 bounded fragment; complete regression coverage is accepted and publication
-still awaits independent concrete-candidate closing reconciliation.
+has independent concrete-candidate closing acceptance.
 
 ## Package-state driver and other candidates
 
@@ -96,8 +97,8 @@ The following cached tasks were checked against their actual requirements:
 | Return multiple values; Primality by trial division | Already have faithful supported callable mappings. Repackaging them would illustrate packages but would not gain a new task. Preserve their current mappings and review provenance. |
 
 Broad `packages` includes private types and remains unsupported. The isolated
-candidate has exactly two Stage 1 gains; publication remains subject to
-concrete-candidate closing acceptance.
+delivery has exactly two Stage 1 gains, accepted by independent closing
+reconciliation.
 
 ## Delivery checkpoint
 
@@ -153,8 +154,10 @@ inputs and the current compiler binary stayed unchanged during the full attempt.
 passed: render `20261129T155437-19923a8b5bef` and all 12 existing tests in
 `20261129T155515-ff34cc089f27` (4.650 seconds), one worker on CPU 7. Include a
 file is rank 41 and Queue/Definition rank 93 in Stage 1 (91 to 93 mappings;
-44 stages overall). Concrete-candidate independent closing acceptance and
-publication/stage-field reconciliation are separate remaining steps. [#425](https://github.com/berkeleynerd/silver/issues/425)
+44 stages overall). Independent closing reconciliation accepted exact candidate
+`bfe6f52743`, including final complete coverage of 788 retained passes, 17 fresh
+certificate-file passes and 12 fresh Rosetta-file passes. Stage #425 records
+Stage 1/In review; the issue remains open until authorized merge. [#425](https://github.com/berkeleynerd/silver/issues/425)
 and the feature/finding issues stay open until an authorized merge; no successor
 or feature merge is authorized.
 

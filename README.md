@@ -270,8 +270,9 @@ selected Rosetta mappings; the private counter is a composition sample.
 Private types, package arrays, package I/O and broader packages remain excluded.
 Complete Linux native and Lean/actual-source assurance, the current build and
 independently accepted complete regression/sample coverage passed on Linux
-x86_64. This isolated final delivery candidate awaits closing reconciliation
-before publication.
+x86_64. Independent closing reconciliation accepted the exact delivery candidate;
+its [verdict and final coverage](docs/evidence/bounded-library-packages-416-20261129/final-rosetta/README.md)
+are retained with the feature evidence.
 
 The [Find square difference sample](samples/find_square_difference.adb) stores
 the first matching index and prints ` 501` followed by a newline.

@@ -4,8 +4,9 @@ The bounded-library-package fragment for [#416](https://github.com/berkeleynerd/
 is supported within the rules below. Its [capability record](docs/bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
 links complete Linux native and Lean/actual-source assurance, the current compiler
 build, independently accepted complete regression/sample coverage and scoped
-proof reviews. This isolated final delivery candidate awaits independent closing
-reconciliation before publication.
+proof reviews. Independent closing reconciliation accepted exact candidate
+`bfe6f52743`; its [verbatim verdict and final coverage account](docs/evidence/bounded-library-packages-416-20261129/final-rosetta/README.md)
+are retained separately from the proof derivation.
 
 The named constrained Integer-array additions for
 [#410](https://github.com/berkeleynerd/silver/issues/410) are supported within the

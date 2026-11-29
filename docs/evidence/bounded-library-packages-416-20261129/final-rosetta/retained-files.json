@@ -7,6 +7,10 @@
     "sha256": "8cb173e69e9d231a9f1810168dc48b6513a2d28fc476294533061eb028b90917",
     "bytes": 3112
   },
+  "closing-review.original.md.gz": {
+    "sha256": "164074c965288010e2b4a9d9f2b92284e585bace563442490f519fdabbb5fe7e",
+    "bytes": 2353
+  },
   "tests-events.jsonl.gz": {
     "sha256": "31628d8a89dcdc70acbe1e6e887eef5f52f168b013a11d3df74c6bab694dd7e2",
     "bytes": 95597
@@ -15,9 +19,17 @@
     "sha256": "030634546ca14a3ac6c4acd4a9e5808eb2c355690bf8a02dcc8f81925ad5ca24",
     "bytes": 5979
   },
+  "closing-review-snapshot.json": {
+    "sha256": "2824c3739ead1d0f012bdcc74a25ff9b69b935ef86bdabf53a9c473f0e28960e",
+    "bytes": 874
+  },
+  "closing-review-complete.original.md.gz": {
+    "sha256": "f17f6891690ab66b7678ca616bb1eb31c87f6769b6c3a1c070b82d73bf0c591b",
+    "bytes": 10959
+  },
   "README.md": {
-    "sha256": "9bd44f700ab36465078279e3bcbdb55bb78f4829c4bd3582b9a36565ef9537d2",
-    "bytes": 2957
+    "sha256": "68d1a18ec8e0851a18de770f7fb60e78290c41bd11e2ad601bf2442666e1efff",
+    "bytes": 3740
   },
   "tests-native.log.gz": {
     "sha256": "c031c44815bac6692a159d6c6c8106f0d92f30ee78407418388806687de8c405",

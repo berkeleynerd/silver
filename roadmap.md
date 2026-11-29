@@ -88,14 +88,14 @@ implementation increment; #421 starts
 with feasibility and remains incomplete until its later integration. The other
 four implementation issues remain Backlog. Feature merge is a separate decision.
 
-**Linux validation complete; final delivery review pending, 2026-11-29 (PR #424):**
+**Complete on Linux and independently accepted for owner review, 2026-11-29 (PR #424):**
 #416 has complete native/Lean actual-source assurance, a successful current
 compiler build and independently accepted complete regression/sample coverage.
 The original full attempt remains failed; the exact test-only fixture repair
 and 800 retained plus 17 fresh passes account for every required test. The
 isolated Rosetta candidate gains Include a file and Queue/Definition only;
-final render and all 12 focused checks passed; closing review and readiness
-publication remain.
+final render, all 12 focused checks and independent closing reconciliation
+passed. PR #424 is ready for owner review and remains unmerged.
 No successor or feature merge is authorized. The [capability record](docs/bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
 retains the actual evidence, scoped acceptance and historical failures.
 
