@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-29T15:40:26.347895+00:00",
+  "packet_sha256": "227c2165288302e4ca340b80630aed1d054c4ff842e0eb959d9529069cf353ab",
+  "members_verified": 37,
+  "archive_mismatches": [],
+  "original_managed_files_verified": [
+    "managed-build/events.jsonl",
+    "managed-build/native.log",
+    "managed-regressions/events.jsonl",
+    "managed-regressions/native.log"
+  ],
+  "note": "retention-stdout.log is the collector console snapshot captured before its final print; it is not a validation input or result"
+}

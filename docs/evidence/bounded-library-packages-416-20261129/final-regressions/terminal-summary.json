@@ -1,0 +1,64 @@
+{
+  "utc": "2026-11-29T15:39:32.066610+00:00",
+  "primary_start_commit": "dfb77479e8ee1e1f71aa4095874fac9d6c19a4a3",
+  "primary_terminal_commit": "d8b1a6140ddd0e90fc84b1d8fea9ab2dea285aff",
+  "platform": "Linux-7.0.14-x86_64-with-glibc2.41",
+  "stack_limit_bytes": [
+    16777216,
+    -1
+  ],
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "managed_runs": {
+    "build": "20261129T131445-1d2be3609aff",
+    "regressions": "20261129T131503-f46328209465"
+  },
+  "outer_exit": {
+    "started_at": "2026-11-29T13:14:38.773038+00:00",
+    "finished_at": "2026-11-29T15:38:03.605343+00:00",
+    "returncode": 1,
+    "source_inputs_unchanged": true
+  },
+  "actual_unittest_count": 817,
+  "actual_unittest_seconds": 8573.076,
+  "executed_header_count": 817,
+  "literal_distinct_ids": 817,
+  "normalized_distinct_ids": 808,
+  "missing_expected_ids": [],
+  "unexpected_ids": [],
+  "failure_headers": [
+    "test_generated_certificates_and_witnesses_remain_kernel_checked (test_lean_source.NativeCertificateTests.test_generated_certificates_and_witnesses_remain_kernel_checked)"
+  ],
+  "manifest_programs": 95,
+  "manifest_cases": 158,
+  "terminal_gate_applicability": true,
+  "compiler_before_tests": {
+    "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+    "sha256": "dcfe69c0218225de9f5c69040722aafd0a81d4a84164faf56827be5c2e48d122",
+    "size": 3368344
+  },
+  "compiler_after_tests": {
+    "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+    "sha256": "dcfe69c0218225de9f5c69040722aafd0a81d4a84164faf56827be5c2e48d122",
+    "size": 3368344
+  },
+  "sources_unchanged": true,
+  "own_tmux_session_active": false,
+  "reserved_workers_at_capture": 0,
+  "active_managed_runs_at_capture": [],
+  "selected_model": "gpt-6.1-sol",
+  "selected_effort": "high",
+  "runtime_model_effort": "not independently confirmed",
+  "harness_goal": null,
+  "cli_memory_updated": false,
+  "scope": "Current compiler build and complete existing regression/sample suite; exact retained native/Lean source/tool comparison. No separate complete assurance checkpoint or standalone sample rerun; the complete regression suite includes its required real native/Lean probes and application proof/build/execution cases.",
+  "binary_unchanged_during_tests": true
+}
