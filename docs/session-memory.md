@@ -1,5 +1,23 @@
 # Session memory
 
+## 2026-11-29 — Reopen #373 for build and proof performance tracking
+
+The owner asked whether to enrich and reopen #373 with optimization subtickets
+and then instructed **“Please proceed.”** Reopen #373 as the master build/proof
+turnaround tracker, preserve its completed November 21 delivery and closed
+children, enrich existing #381/#382 and add #432 (bounded application-proof
+parallelism) and #433 (large Lean source-candidate cost). The
+[performance plan](proof-iteration-efficiency.md#build-and-proof-performance-tracking--2026-11-29)
+records the order, measured evidence and bounded experiment criteria.
+
+This selects planning and evidence organization while #416 / PR #424 finishes.
+Keep competing experiments queued in Backlog; no running job, production worker
+policy or proof requirement changes in this update. The Ravenscar order remains
+in place. Milestone 24 remains closed; the reopened umbrella and new follow-ups
+are outside an active implementation milestone, while #381/#382 retain their
+historical milestone association. Existing merge holds and the stop-Worca
+instruction remain. CLI memory was not updated.
+
 ## 2026-11-28 — Investigate native verification cost
 
 The owner instructed **“We will need to investigate the slowness of native

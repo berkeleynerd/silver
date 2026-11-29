@@ -1,6 +1,54 @@
 # Proof iteration efficiency
 
+## Build and proof performance tracking — 2026-11-29
+
+The owner approved reopening [#373](https://github.com/berkeleynerd/silver/issues/373)
+as the ongoing build/proof turnaround tracker, enriching #381/#382 and adding
+two bounded follow-ups. The [dated decision](session-memory.md#2026-11-29--reopen-373-for-build-and-proof-performance-tracking)
+selects planning and evidence organization now. Finish #416 / PR #424 before
+competing experiments; all four workstreams remain Backlog. This selects no new
+implementation milestone and preserves the Ravenscar order.
+
+The November 21 reduced delivery remains complete through PR #406, merge
+`e554e1f088`. Milestone 24 and #377–#380, #383 and #384 stay closed. The reopened
+umbrella and new follow-ups have no active delivery milestone; #381/#382 retain
+their historical milestone-24 association. The dated sections below preserve
+that completed phase and its evidence.
+
+| Assessment order | Workstream | Smallest useful question |
+| --- | --- | --- |
+| 1 | [#432 — application-proof parallelism](https://github.com/berkeleynerd/silver/issues/432) | Compare the same maximal-expression full route at one, two and, if useful, four proof workers within the eight-CPU allocation. Keep application build jobs unchanged. |
+| 2 | [#433 — large Lean source candidates](https://github.com/berkeleynerd/silver/issues/433) | Reduce one demonstrated source-check computation or dependency cost, measuring affected consumers as well as the candidate. |
+| 3 | [#381 — native context and strategy](https://github.com/berkeleynerd/silver/issues/381) | Start with a whole-helper hotspot and verified contract/context reduction; compare proof strategies where the remaining question warrants it. |
+| Conditional | [#382 — Lean scheduling](https://github.com/berkeleynerd/silver/issues/382) | Improve a measured underutilized interval only when independent work is ready and simultaneous memory headroom exists. |
+
+The [native diagnosis](https://github.com/berkeleynerd/silver/blob/d8b1a6140ddd0e90fc84b1d8fea9ab2dea285aff/docs/evidence/bounded-library-packages-416-20261128/native-performance-diagnosis/README.md),
+[span-contract repair](https://github.com/berkeleynerd/silver/blob/d8b1a6140ddd0e90fc84b1d8fea9ab2dea285aff/docs/evidence/bounded-library-packages-416-20261128/native-span-repair/README.md)
+and [Lean package checkpoint](https://github.com/berkeleynerd/silver/blob/d8b1a6140ddd0e90fc84b1d8fea9ab2dea285aff/docs/evidence/bounded-library-packages-416-20261128/final-lean/README.md)
+provide measured starting points. Their pinned links refer to published PR #424
+inputs and do not assert its final delivery is complete. Child issues hold
+concrete baselines, hypotheses and completion criteria.
+
+Use small matched comparisons with source/tool/policy/cache/concurrent-work
+context recorded. Distinguish managed elapsed, tool phases and bounded CPU/memory
+observations; keep fresh work, reused objects and audits separate. Overlapping
+module or Why3 counters are not additive wall time; nominal solver timeouts do
+not bound whole-run elapsed. Retain failed alternatives and reasoned no-change
+outcomes. No cold benchmark matrix or new measurement framework is required.
+
+Preserve full declared domains, all required obligations, original-source
+identity, kernel-checked correspondence and complete applicable assurance. Honor
+the host's shared eight-CPU allocation and measured memory headroom through
+existing reservations and process-tree affinity. Preserve productive runs and
+caches; arrange the next handoff before a phase finishes and report coordination
+waits separately. These practices need separate issues only when a concrete
+defect appears. Scheduling belongs to #382; source-proof computation/dependency
+changes belong to #433. The admission-parser concern in #398 remains deferred.
+
 ## Current selected package — 2026-11-20
+
+This dated section records the phase completed on November 21; current tracking
+is described above.
 
 The owner approved the reduced [#373](https://github.com/berkeleynerd/silver/issues/373)
 package: **“Approved. Proceed to completion and the accompanying PR.”**
