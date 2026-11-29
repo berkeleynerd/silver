@@ -1,0 +1,26 @@
+{
+  "inputs_sha256": {
+    "checked_count": 1779,
+    "mismatches": [],
+    "total_bytes": 19905944
+  },
+  "tools_sha256": {
+    "checked_count": 2,
+    "mismatches": [],
+    "total_bytes": 22864
+  },
+  "workspace_inputs_sha256": {
+    "checked_count": 1671,
+    "mismatches": [],
+    "total_bytes": 55704148
+  },
+  "artifacts_sha256": {
+    "checked_count": 10006,
+    "mismatches": [],
+    "total_bytes": 1779181664
+  },
+  "completed_at": "2026-11-29T04:26:56.888810+00:00",
+  "elapsed_seconds": 2.297,
+  "compiled_artifact_inventory_matches": true,
+  "workspace_input_inventory_matches": true
+}

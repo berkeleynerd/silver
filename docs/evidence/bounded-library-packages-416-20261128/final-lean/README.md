@@ -71,10 +71,12 @@ acceptance of the repaired snapshot, and the subsequent complete check.
 
 The retained result includes genuine managed completion and the explicit outer
 exit record, followed by source/tool rehashing and fresh audit evidence.
-After this focused package success, the authorized complete
-`scripts/check_lean.py --provenance` check remains required, including every project
-module, source correspondence and the fresh axiom audit. Native complete validation
-follows successful complete Lean evidence and verified resource release.
+After this focused package success and the independently reviewed repairs,
+complete `scripts/check_lean.py --provenance` passed on
+`fa36cfc2921fb96696c8e3ce7672494c03781c93`, including every project module,
+source correspondence and the fresh axiom audit. The repair record retains its
+exact complete evidence and resource release; the native owner then received the
+authorized complete native validation handoff.
 
 Routine observation is delegated to `monitor_final_package`, selected
 **GPT-6.1 Sol / High**. Actual runtime model/effort and token/cost telemetry were

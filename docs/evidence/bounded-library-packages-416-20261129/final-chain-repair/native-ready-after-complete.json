@@ -1,0 +1,30 @@
+{
+  "utc": "2026-11-29T04:28:39.874975+00:00",
+  "complete_lean_run": "20261129T042410-aab88f744c07",
+  "semantic_implementation_commit": "fa36cfc2921fb96696c8e3ce7672494c03781c93",
+  "complete_terminal_packet": "docs/evidence/bounded-library-packages-416-20261129/final-chain-repair/20261129T042410-aab88f744c07",
+  "native_worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout",
+  "native_head": "082e1833bb61524dcad94af016c2223f7bd6f260",
+  "native_focused_runs": [
+    "20261128T231750-ce5f8cb7d4a7",
+    "20261128T231851-bce6a71dafda"
+  ],
+  "native_inputs_rechecked": 2671,
+  "native_tools_rechecked": 12,
+  "tracked_native_inputs_matching_semantic_working_files_and_commit": 154,
+  "changed_native_inputs": [],
+  "changed_native_tools": [],
+  "semantic_input_mismatches": [],
+  "committed_native_input_differences": [],
+  "package_bindings_sha256": "3d8b88c03e6f935ee3502bb62cce32f917dd78b9e393f7ffb61c25c972b82b2f",
+  "available_cpus": 8,
+  "reserved_workers": 0,
+  "active_runs": [],
+  "native_launch_authority": "Owner/root already authorized the complete warm native audit after genuine complete Lean/provenance and source/resource verification.",
+  "pending_native_driver": "tmp/native-span-repair/full-metadata-22ba4b539f/launch.py",
+  "native_driver_arguments": [
+    "20261129T042410-aab88f744c07",
+    "fa36cfc2921fb96696c8e3ce7672494c03781c93"
+  ],
+  "claim": "Complete Lean gate and exact native-source/resource prerequisites satisfied; final native assurance still pending."
+}

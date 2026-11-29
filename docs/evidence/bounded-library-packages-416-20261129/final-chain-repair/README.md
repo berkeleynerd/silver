@@ -42,6 +42,7 @@ behavior rather than assuming it remains false.
 | `20261129T035401-34789d7a45ef` | OriginalAssurance, OriginalToolAssurance and OriginalSourceAssurance | Passed; 1,149 modules, 178,760 declarations; outer exit 0. All eleven new/changed repair modules are present in the fresh audit. |
 | `20261129T040257-f0340f7c985a` | Complete project with provenance requested | Failed in build on the stale independent Boolean declaration token fixture. The Image template body certificate completed in 880 seconds; successful objects were preserved. Build took 920.918 seconds, outer exit 1; no fresh audit or completed provenance. |
 | `20261129T042115-d3692d57a58d` | Corrected Boolean declaration candidate, complete source check and native semantic library | Passed; 290 modules, 32,546 declarations; outer exit 0. All three independent-review validation targets passed on the exact reviewed fixture bytes. |
+| `20261129T042410-aab88f744c07` | Complete cached project, fresh whole-project audit and provenance | Passed on `fa36cfc2921fb96696c8e3ce7672494c03781c93`; 1,669 modules and 219,642 declarations, all twelve changed proof modules, only permitted foundations; outer exit 0. |
 
 Each repair terminal packet retains the actual managed events/log and any genuine
 successful audit, plus the durable tmux driver, launch record and explicit outer
@@ -91,11 +92,33 @@ The correction changes no native code, model, contract, behavior or obligation.
 The review's three focused checks subsequently passed; this is not a pin-only
 correspondence claim.
 
-Complete Lean/provenance and final complete native validation remain pending.
-The next complete run reuses the preserved source certificates and all focused
-successes; only the whole-project audit object remains absent in the cache
-existence inventory. Lake must still validate every dependency and the complete
-source/module/axiom/provenance checks remain mandatory.
+Complete Lean/provenance **passed** on the final implementation
+`fa36cfc2921fb96696c8e3ce7672494c03781c93`. The
+[terminal review](20261129T042410-aab88f744c07/terminal-review.json) records
+successful complete source/module coverage, the fresh axiom audit and full
+provenance. The build reused the retained source certificates and took
+13.887 seconds; the freshly executed audit took 7.480 seconds. Managed duration
+was 40.479 seconds. Actual allocation returned to automatic eight workers/eight
+threads on CPUs 0–7, with 16,384 MiB per process, after the cache inventory showed
+only the audit object missing. Lake still validated every dependency.
+
+The independent terminal recheck matched all 1,779 authoritative source inputs,
+both tools, all 1,671 workspace inputs and all 10,006 compiled artifacts, including
+complete inventories. This supplements the runner's artifact-stability check
+during the audit. All twelve changed modules are present in the fresh complete
+module list. This is an incremental Linux check, with no clean build or optional
+independent kernel replay. Both exact reviewed deltas and their focused
+validation are identified in the terminal review without inventing a review of
+a later-created commit identifier.
+
+The [resource release](20261129T042410-aab88f744c07/resource-release.json)
+confirmed zero active runs/reservations and no remaining runner, launcher or proof
+processes. The [native handoff preflight](native-ready-after-complete.json)
+then rehashed all 2,671 native inputs and twelve tools and matched all 154 tracked
+native inputs to the semantic working files and implementation commit. The native
+owner accepted the handoff and started its prepared durable warm-audit launcher.
+Final complete native assurance, primary integration and delivery remain separate
+pending work owned by that workstream and the lead.
 
 The [primary comparison](primary-before-integration.json) checked 1,824 tracked
 or new `src/`, `proof/` and `scripts/` paths against primary
