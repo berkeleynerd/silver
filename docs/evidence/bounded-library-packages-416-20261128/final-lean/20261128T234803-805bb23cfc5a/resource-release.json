@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-11-29T03:38:18.325385+00:00",
+  "run_id": "20261128T234803-805bb23cfc5a",
+  "state": "success",
+  "active": false,
+  "available_cpus": 8,
+  "reserved_workers": 0,
+  "active_runs": [],
+  "runner_alive": false,
+  "launcher_alive": false,
+  "memory": {
+    "MemTotal": "65931660 kB",
+    "MemAvailable": "63667932 kB"
+  }
+}

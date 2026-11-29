@@ -37,6 +37,7 @@ structure PackageSyntax {reader : BooleanElaboration.Native.Reader} {completion 
   specification : SpecificationInventories reader (sources.prefix .packageSpecification)
     specStart specRows (.ready specEnd)
   specScalars : specEnd.exports.scalarNames = parsed.specification.exports.scalarNames
+  specBooleans : specEnd.exports.booleanNames = parsed.specification.exports.booleanNames
   stateRows : List (StateObject × ObjectSyntax)
   stateOrder : stateRows.map Prod.fst = parsed.history.objects
   stateSource : ∀ entry ∈ stateRows, entry.2.SourceAt (sources.prefix .packageBody)
@@ -92,7 +93,8 @@ theorem package_syntax (library : ApplicationPackageCompletion.Library)
     (specification_seed_typed sources valid.1)
   rw [parsed.specified] at specTyped
   have domain := parsed.history.routines_domain library reader bodyValid framed specTyped.1
-  obtain ⟨first, last, rows, start, firstFrame, order, empty, specified, scalars, specChecks⟩ :=
+  obtain ⟨first, last, rows, start, firstFrame, order, empty, _emptyBooleans,
+    specified, scalars, booleans, specChecks⟩ :=
     original_specification_inventory reader _ specValid {units := sources.units}
       parsed.specified parsed.specificationAccepted
   have equations : Equations (sourceReaders readers) NativeDomain := by
@@ -112,7 +114,7 @@ theorem package_syntax (library : ApplicationPackageCompletion.Library)
     original_package_local_headers parsed valid domain.frame domain.metadata typed originals
       (fun globals info framed typed => library.completion_read_typed reader bodyValid globals framed info typed)
   let source : PackageSyntax parsed readers :=
-    ⟨first, last, rows, start, specified, scalars, stateRows, stateOrder, stateSource, entries, originals,
+    ⟨first, last, rows, start, specified, scalars, booleans, stateRows, stateOrder, stateSource, entries, originals,
       localHeaders, localHeadersSource⟩
   have prior : RoutineLibrary.empty.effects =
       ApplicationPackageCalls.completedEnvironment parsed.history.routinesStart.info := by

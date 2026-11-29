@@ -22,6 +22,17 @@ private theorem initial_scalars (calls : SpecificationCalls) (text : Source)
     · cases entered
       rfl
 
+private theorem initial_booleans (calls : SpecificationCalls) (text : Source)
+    (info : PackageBindings.Metadata) (state : SpecificationState)
+    (entered : specificationStart calls text info = .loop state) : state.exports.booleanNames = [] := by
+  dsimp only [specificationStart] at entered
+  split at entered
+  · contradiction
+  · split at entered
+    · contradiction
+    · cases entered
+      rfl
+
 private theorem finish_scalars (calls : SpecificationCalls) (text : Source)
     (state : SpecificationState)
     (accepted : (finishSpecification calls text state).exports.position ≠ 0) :
@@ -32,8 +43,18 @@ private theorem finish_scalars (calls : SpecificationCalls) (text : Source)
   · rename_i passed
     rw [ite_eq_right passed]
 
+private theorem finish_booleans (calls : SpecificationCalls) (text : Source)
+    (state : SpecificationState)
+    (accepted : (finishSpecification calls text state).exports.position ≠ 0) :
+    state.exports.booleanNames = (finishSpecification calls text state).exports.booleanNames := by
+  dsimp only [finishSpecification] at accepted ⊢
+  split at accepted
+  · exact False.elim (accepted rfl)
+  · rename_i passed
+    rw [ite_eq_right passed]
+
 /-- Recover the original specification's complete raw declaration inventory,
-its empty initial scalar frame and its returned scalar identities. Successful
+its empty initial scalar/Boolean frame and both returned binding tables. Successful
 checking and every initializer obligation are derived from the original pass. -/
 theorem original_specification_inventory (reader : BooleanElaboration.Native.Reader)
     (text : Source) (valid : ValidText text) (seed : PackageBindings.Metadata)
@@ -42,8 +63,10 @@ theorem original_specification_inventory (reader : BooleanElaboration.Native.Rea
     ∃ first last rows,
       specificationStart (modelSpecificationCalls reader) text seed = .loop first ∧
       ReaderFrame text first.exports ∧ FrameOrder first.exports ∧ first.exports.scalarNames = [] ∧
+      first.exports.booleanNames = [] ∧
       SpecificationInventories reader text first rows (.ready last) ∧
       last.exports.scalarNames = result.exports.scalarNames ∧
+      last.exports.booleanNames = result.exports.booleanNames ∧
       Predicate.discharged (specificationObligations text rows) = true := by
   have entered := start_rows (modelSpecificationCalls reader) text seed
   have exec := readSpecification_exec reader text seed
@@ -68,9 +91,12 @@ theorem original_specification_inventory (reader : BooleanElaboration.Native.Rea
       have finalAccepted : (finishSpecification (modelSpecificationCalls reader) text last).exports.position ≠ 0 :=
         finished ▸ accepted
       have same := finish_scalars (modelSpecificationCalls reader) text last finalAccepted
+      have sameBooleans := finish_booleans (modelSpecificationCalls reader) text last finalAccepted
       rw [← finished] at same
+      rw [← finished] at sameBooleans
       exact ⟨first, last, rows, rfl, framed, entered.order,
-        initial_scalars _ _ _ _ started, source, same, discharged⟩
+        initial_scalars _ _ _ _ started, initial_booleans _ _ _ _ started,
+        source, same, sameBooleans, discharged⟩
 
 /-- The original BodyHistory retains every raw state initializer. These
 checks are distinct from the normalized initial cells used during execution. -/

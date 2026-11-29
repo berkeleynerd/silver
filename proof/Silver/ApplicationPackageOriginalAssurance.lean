@@ -4,6 +4,7 @@ public import Silver.ApplicationPackageOriginalAssembly
 public import Silver.ApplicationPackageRoutineInitializerEffects
 public import Silver.ApplicationSummaryAssurance
 public import Silver.ApplicationPackageOriginalValues
+public import Silver.ApplicationPackageOriginalElaboration
 public import Silver.ApplicationPackageMainRuntimeInitialization
 public import Silver.ApplicationPackageReaderEffectsImports
 
@@ -277,6 +278,7 @@ structure SourceMeaning.InitialValues {library reader packageReaders mainLibrary
       ∀ state, ElaborationStore (sources.prefix .packageBody) row.before.globals row.before.info state →
         ∀ backing, readCell (initializeFrom backing source.parsed.body.info.stateSchema)
           ((stateDeclaration row.object).cell (index + 1)) = expression.evaluate state
+  ordered : source.OrderedInitialization
 
 theorem SourceMeaning.initial_values {library : ApplicationPackageCompletion.Library}
     {objects : ObjectLibraries} (booleans : BooleanElaboration.Native.SourceImports.Library objects)
@@ -295,7 +297,8 @@ theorem SourceMeaning.initial_values {library : ApplicationPackageCompletion.Lib
   exact ⟨source.package.specification.constant_loading booleans booleanSource specValid specFrame,
     fun index inside => ApplicationPackageInitializers.BodyHistory.loaded_values booleans booleanSource library
       source.parsed.history bodyValid native.bodyFrame specTyped.1 native.typed
-      (Bool.and_eq_true_iff.mp source.parsed.complete).1 index inside⟩
+      (Bool.and_eq_true_iff.mp source.parsed.complete).1 index inside,
+    source.ordered_initialization booleans booleanSource native⟩
 
 /-- The same native source interpretation supplies raw Boolean initializer
 meaning, so original declaration evaluation is a conclusion alongside all

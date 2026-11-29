@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-29T03:53:34.891590+00:00",
+  "target_modules_present": [
+    "Silver.ApplicationPackageOriginalElaboration"
+  ],
+  "module_count": 988,
+  "fresh_audit": "92,254 declarations; propext, Classical.choice, Quot.sound",
+  "outer_exit": 0,
+  "scope_claim": "Focused ordered initializer fold and complete derived fitting/whole-frame contracts; no complete assurance claim."
+}

@@ -1,0 +1,47 @@
+{
+  "observed_at": "2026-11-28T23:44:20.913820+00:00",
+  "run_id": "20261128T233215-68b7e22ab5dd",
+  "finished_events": [],
+  "event_count": 3,
+  "last_event": {
+    "command": [
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.tools/linux-x86_64/lean/bin/lake",
+      "--rehash",
+      "--reconfigure",
+      "-K",
+      "silverThreads=3",
+      "-K",
+      "silverMemoryMb=16384",
+      "build",
+      "+Silver.ApplicationPackageDeclarationsSourceChecks",
+      "+Silver.ApplicationPackageSpellingSourceChecks",
+      "+Silver.ApplicationPackageSourceActual",
+      "+Silver.ApplicationPackageOriginalSourceAssurance",
+      "+Silver.PredicateCorrespondence",
+      "+Silver.PredicateExamples",
+      "+Silver.AxiomAudit"
+    ],
+    "event": "phase_started",
+    "monotonic_ns": 127678698727802,
+    "phase": "build",
+    "run_id": "20261128T233215-68b7e22ab5dd",
+    "started_at": "2026-11-28T23:32:26.297371+00:00",
+    "utc": "2026-11-28T23:32:26.297543+00:00"
+  },
+  "runner_alive": false,
+  "outer_alive": false,
+  "captured_sources": 1773,
+  "captured_tools": 2,
+  "changed_inputs": {
+    "sources": [],
+    "tools": []
+  },
+  "process_matches": [
+    " 925827     544   6  0.0  1844       00:00 /bin/sh -lc python3 - <<'PY' from pathlib import Path import datetime,gzip,hashlib,json,subprocess root=Path.cwd(); run_id='20261128T233215-68b7e22ab5dd' r=root.parent.parent/'.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs'/run_id events=[json.loads(x) for x in (r/'events.jsonl').read_text().splitlines()] start=next(e for e in events if e['event']=='started') finished=[e for e in events if e['event']=='finished'] packet=root/'tmp/monitor-final-package'/('interruption-observation-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S')) packet.mkdir(parents=True) def digest(p):  with p.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest() changed={kind:[name for name,h in start['inputs'][kind].items() if not(root/name).is_file() or digest(root/name)!=h] for kind in ('sources','tools')} for origin,label in ((r/'events.jsonl','events.jsonl'),(root/'tmp/final-package-source.log','outer.log')):  (packet/(label+'.gz')).write_bytes(gzip.compress(origin.read_bytes(),mtime=0)) ps=subprocess.run(['ps','-eo','pid,ppid,psr,pcpu,rss,etime,args'],capture_output=True,text=True).stdout matches=[x for x in ps.splitlines() if 'actual-name-step-416/.tools' in x or ('check_lean.py' in x and 'python3 -' not in x)] obs={'observed_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'run_id':run_id,'finished_events':finished,'event_count':len(events),'last_event':events[-1],'runner_alive':Path('/proc/922002').exists(),'outer_alive':Path('/proc/922001').exists(),'captured_sources':len(start['inputs']['sources']),'captured_tools':len(start['inputs']['tools']),'changed_inputs':changed,'process_matches':matches,'memory':{line.split(':')[0]:line.split(':')[1].strip() for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith(('MemAvailable:','MemFree:'))},'status':'anomalous disappearance observed; no terminal outcome inferred'} (packet/'observation.json').write_text(json.dumps(obs,indent=2)+'\\n') print('packet',packet) print(json.dumps(obs,indent=2)) print('run_files',[p.name for p in r.iterdir()]) PY"
+  ],
+  "memory": {
+    "MemFree": "30809656 kB",
+    "MemAvailable": "63239556 kB"
+  },
+  "status": "anomalous disappearance observed; no terminal outcome inferred"
+}

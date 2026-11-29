@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-29T03:53:34.891090+00:00",
+  "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/ordered-gate-2",
+  "sha256": {
+    "launch.py": "9d8ffd2c8279d5beb21e53b66d9053e7d6028458425cd267288af2296b80e097",
+    "launch.json": "751f95a4a8ea5b584b47b0f824d861280aebe04b6a1fa0c63f3bd1135394117a",
+    "outer-exit.json": "fe77c80fdc8a776fc5700fe72ee8fda620d5d8651e66d1c9d79321de48d9c581",
+    "expected-inputs.json": "ba6074de16a326ca3fa868d095c56fc74f8ac9ca704f940fe4961ff94242e588",
+    "outer.log": "e6edc74f32bc91a9ab98ed2602cae7e41d169eb25ac71fa53e0f8ac6a82a7942"
+  }
+}

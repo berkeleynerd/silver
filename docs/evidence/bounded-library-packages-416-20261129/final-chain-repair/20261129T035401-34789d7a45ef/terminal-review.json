@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-29T03:54:59.243809+00:00",
+  "target_modules_present": [
+    "Silver.ApplicationPackageOriginalAssurance",
+    "Silver.ApplicationPackageOriginalToolAssurance",
+    "Silver.ApplicationPackageOriginalSourceAssurance"
+  ],
+  "all_eleven_repair_modules_present": [
+    "Silver.ApplicationPackageOriginalInitialization",
+    "Silver.ApplicationPackageOriginalAssembly",
+    "Silver.ApplicationPackageOriginalAssurance",
+    "Silver.ApplicationPackageOriginalToolAssurance",
+    "Silver.ApplicationPackageOriginalSourceAssurance",
+    "Silver.ApplicationPackageOriginalElaborationStore",
+    "Silver.ApplicationPackageOriginalElaboration",
+    "Silver.ApplicationStringBoundsExecution",
+    "Silver.ApplicationStringBoundsPaths",
+    "Silver.ApplicationStringBoundsSafety",
+    "Silver.ApplicationPackageMainStringBounds"
+  ],
+  "module_count": 1149,
+  "fresh_audit": "178,760 declarations; propext, Classical.choice, Quot.sound",
+  "outer_exit": 0,
+  "scope_claim": "Focused original-source endpoint consumers and all eleven changed/new repair modules; no complete assurance claim.",
+  "previous_helpers": [
+    {
+      "run_id": "20261129T034836-e186ba3a851e",
+      "reuse": "All five helper target sources unchanged; the later changed ordered-fold proof is not a dependency of those targets."
+    },
+    {
+      "run_id": "20261129T035203-7a39d16545e7",
+      "reuse": "Complete current source snapshot unchanged."
+    }
+  ]
+}

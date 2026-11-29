@@ -61,15 +61,18 @@ theorem Imports.accepted_assurance (imports : Imports) (locals : ApplicationNati
     ApplicationPackageSourceBridge.Actual.CheckedSource ∧
       ∃ program : OriginalTools.Program imports.context (locals .bundle "sources"),
         program.source.NativeFacts ∧ program.source.Checked ∧ program.source.Semantic ∧
-          program.source.InitialValues ∧ program.source.HeaderBounds ∧ program.source.RuntimeSound := by
+          program.source.InitialValues ∧ program.source.HeaderBounds ∧ program.source.RuntimeSound ∧
+          program.SourceInitialized ∧ program.source.BodyBounds program.source.checks := by
   obtain ⟨source, native, checked, semantic, values, bounds, runtime⟩ :=
     interpreted_bound_assurance imports.native imports.booleans
       ApplicationPackageSourceBridge.Actual.checked_source.boolean imports.recursive imports.packageOther
       imports.packageInterpreted imports.mainOther imports.mainReaders imports.mainInterpreted
       imports.other locals represented accepted
   obtain ⟨fallback, argument⟩ := source.original_argument native
+  let program : OriginalTools.Program imports.context (locals .bundle "sources") := ⟨source, fallback, argument⟩
   exact ⟨ApplicationPackageSourceBridge.Actual.checked_source,
-    ⟨source, fallback, argument⟩, native, checked, semantic, values, bounds, runtime⟩
+    program, native, checked, semantic, values, bounds, runtime,
+    program.source_initialized values, program.body_bounds native checked semantic⟩
 
 /-- Actual native acceptance derives the complete finite schema fragment,
 then faithful generation and fragment-only external completion yield a proof
@@ -86,6 +89,7 @@ theorem Imports.executable_pipeline (imports : Imports) {Artifact : Type}
       ∃ (program : OriginalTools.Program imports.context (locals .bundle "sources")) (artifact : Artifact) (steps : Nat),
         program.source.NativeFacts ∧ program.source.Checked ∧ program.source.Semantic ∧
         program.source.InitialValues ∧ program.source.HeaderBounds ∧ program.source.RuntimeSound ∧
+        program.SourceInitialized ∧ program.source.BodyBounds program.source.checks ∧
         program.source.checks.map Predicate.Check.toObligation = program.source.obligations ∧
         BoundedFragment program.source.checks ∧ Semantics.discharge program.source.obligations = true ∧
         (∃ dischargeSteps, dischargeSteps ≤ program.source.obligations.length + 1 ∧
@@ -96,12 +100,12 @@ theorem Imports.executable_pipeline (imports : Imports) {Artifact : Type}
           (∀ result, tools.execute artifact environment result → program.SpecifiedOutcome environment result) ∧
           (environment.Healthy → tools.execute artifact environment
             ⟨program.expectedStatus environment, program.intendedBytes environment⟩) := by
-  obtain ⟨actual, program, native, checked, semantic, values, bounds, runtime⟩ :=
+  obtain ⟨actual, program, native, checked, semantic, values, bounds, runtime, initialized, bodyBounds⟩ :=
     imports.accepted_assurance locals represented accepted
   obtain ⟨artifact, steps, pipeline⟩ := automatic_pipeline contract program native checked semantic
   have terminates := Semantics.discharge_terminates program.source.obligations
   rw [semantic.discharged] at terminates
-  exact ⟨actual, program, artifact, steps, native, checked, semantic, values, bounds, runtime,
+  exact ⟨actual, program, artifact, steps, native, checked, semantic, values, bounds, runtime, initialized, bodyBounds,
     program.source.checks_exact, program.source.checks_fragment native checked semantic,
     semantic.discharged, terminates, pipeline,
     pipeline_execution contract program native checked semantic pipeline⟩

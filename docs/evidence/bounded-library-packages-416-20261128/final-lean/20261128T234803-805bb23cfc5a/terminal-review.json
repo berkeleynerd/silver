@@ -1,0 +1,96 @@
+{
+  "reviewed_at": "2026-11-29T03:38:43.325341+00:00",
+  "implementation_commit": "0fc1527c41fe93d6b84b44b429abaeb9bbc71971",
+  "run_id": "20261128T234803-805bb23cfc5a",
+  "outcome": "success",
+  "scope": "focused; six selected targets and their imported declarations; complete project/provenance remains pending",
+  "targets": [
+    "Silver.ApplicationPackageDeclarationsSourceChecks",
+    "Silver.ApplicationPackageSpellingSourceChecks",
+    "Silver.ApplicationPackageSourceActual",
+    "Silver.ApplicationPackageOriginalSourceAssurance",
+    "Silver.PredicateCorrespondence",
+    "Silver.PredicateExamples"
+  ],
+  "fresh_audit_modules": 1466,
+  "fresh_audit_declarations": 196124,
+  "fresh_audit_foundations": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "evidence_modules_equal_fresh_audit_log": true,
+  "all_six_targets_in_fresh_audit": true,
+  "phases": [
+    {
+      "phase": "build",
+      "started_at": "2026-11-28T23:48:18.820764+00:00",
+      "finished_at": "2026-11-29T03:36:13.850951+00:00",
+      "elapsed_seconds": 13674.777,
+      "exit_code": 0
+    },
+    {
+      "phase": "audit",
+      "started_at": "2026-11-29T03:36:15.711403+00:00",
+      "finished_at": "2026-11-29T03:36:28.711671+00:00",
+      "elapsed_seconds": 13.0,
+      "exit_code": 0
+    }
+  ],
+  "managed_duration_seconds": 13701.620681309,
+  "check_lean_reported_elapsed_seconds": 13706.748,
+  "clean_build": false,
+  "kernel_recheck": null,
+  "captured_sources_rechecked": 1773,
+  "captured_tools_rechecked": 2,
+  "changed_inputs": {
+    "sources": [],
+    "tools": []
+  },
+  "actual_allocation": {
+    "memory_mb": {
+      "actual": 16384,
+      "automatic": null,
+      "requested": 16384
+    },
+    "threads": {
+      "actual": 3,
+      "automatic": 3,
+      "requested": null
+    },
+    "workers": {
+      "actual": 3,
+      "automatic": 7,
+      "requested": 3
+    }
+  },
+  "effective_cpu_affinity": [
+    0,
+    1,
+    2
+  ],
+  "outer_exit": {
+    "utc": "2026-11-29T03:36:31.036537+00:00",
+    "returncode": 0
+  },
+  "resource_release": {
+    "observed_at": "2026-11-29T03:38:18.325385+00:00",
+    "run_id": "20261128T234803-805bb23cfc5a",
+    "state": "success",
+    "active": false,
+    "available_cpus": 8,
+    "reserved_workers": 0,
+    "active_runs": [],
+    "runner_alive": false,
+    "launcher_alive": false,
+    "memory": {
+      "MemTotal": "65931660 kB",
+      "MemAvailable": "63667932 kB"
+    }
+  },
+  "selected_monitor_model": "GPT-6.1 Sol",
+  "selected_monitor_effort": "High",
+  "runtime_monitor_model_effort": "not exposed; unconfirmed",
+  "monitor_tokens_cost": "unavailable",
+  "next_step_constraint": "Wake semantic source owner; apply only guarded #430/#431 drafts and perform full focused contracts and independent review before complete --provenance. Semantic owner must followup_task #431 owner /root/416_application_bounds_repair. Root owns integration/publication/issues."
+}

@@ -1,6 +1,7 @@
 module
 
 public import Silver.ApplicationPackageOriginalAssurance
+public import Silver.ApplicationPackageMainStringBounds
 public import Silver.PredicateChecks
 
 @[expose] public section
@@ -128,6 +129,67 @@ noncomputable def Program.execution (program : Program context sources)
     (Packages.initialState source.parsed.body.info.stateSchema) input valid values source.main.code
     (source.main.inventory.runtimeIntegers entry final)
     (source.main.inventory.runtimeBooleans entry values input valid)
+
+/-- Execute original global RHSs in their declaration order before Main.
+The public value store seeds Main's original declarations; the simultaneous
+private writes supply the persistent frame used by its stateful statements. -/
+noncomputable def Program.originalExecution (program : Program context sources)
+    (constants : List (OriginalConstant (sources.prefix .packageSpecification)))
+    (states : List (OriginalStateInitializer (sources.prefix .packageBody)))
+    (arguments : Arguments.Runtime.Arguments) : Applications.Execution :=
+  let source := program.source
+  let publicValues := evaluateOriginalConstants Bindings.emptyValues [] true OrderedValues.empty constants
+  let globals := loadOrderedStates Bindings.emptyValues [] true 1 publicValues
+    ⟨Integer.emptyStore, Boolean.emptyStore⟩ states
+  let final := declarationsFrame (context.main.model context.mainOther) sources
+    source.parsed.specification.exports source.parsed.body.info
+  let hasArgument := (contextClauses (context.main.model context.mainOther) sources source.parsed.body.info).argumentsWith
+  let input := runtimeInput hasArgument program.fallback arguments
+  let valid := runtimeInputValid hasArgument arguments
+  let values := source.main.inventory.runtimeValues hasArgument input
+  let integers := ArrayBindings.integerStore final.arrayNames.names final.arrayNames.values
+    (Integer.executeDeclarations publicValues.integers source.main.inventory.integers).store
+  let booleans := executeBooleanDeclarations values input valid Integer.emptyStore source.main.inventory.booleans
+    publicValues.booleanStore
+  Applications.executeStatements
+    (source.main.inventory.environment (buildSummaryLibrary source.package.entries).environment)
+    globals input valid values source.main.code integers booleans
+
+def Program.SourceInitialized (program : Program context sources) : Prop :=
+  ∃ (constants : List (OriginalConstant (sources.prefix .packageSpecification)))
+    (states : List (OriginalStateInitializer (sources.prefix .packageBody))),
+    constants.map OriginalConstant.seed = specificationSeeds program.source.package.specRows ∧
+    constants.map OriginalConstant.row = specificationObjectRows program.source.package.specRows ∧
+    states.map OriginalStateInitializer.row = program.source.parsed.history.objects ∧
+    OriginalConstantsFit Bindings.emptyValues [] true OrderedValues.empty constants ∧
+    OriginalStatesFit Bindings.emptyValues [] true
+      (evaluateOriginalConstants Bindings.emptyValues [] true OrderedValues.empty constants) states ∧
+    ∀ arguments, program.originalExecution constants states arguments = program.execution arguments
+
+theorem Program.source_initialized (program : Program context sources)
+    (initial : program.source.InitialValues) : program.SourceInitialized := by
+  obtain ⟨constants, states, seeds, ordered, fitting, _publicMatch, entryMatch,
+    _constantLoad, stateOrder, stateFits, _stateMatch, _extended, loaded⟩ :=
+    initial.ordered.execution Bindings.emptyValues [] true
+  refine ⟨constants, states, seeds, ordered, stateOrder, fitting, stateFits, ?_⟩
+  intro arguments
+  have globals := loaded ⟨Integer.emptyStore, Boolean.emptyStore⟩
+  change loadOrderedStates Bindings.emptyValues [] true 1
+    (evaluateOriginalConstants Bindings.emptyValues [] true OrderedValues.empty constants)
+    ⟨Integer.emptyStore, Boolean.emptyStore⟩ states =
+      Packages.initialState program.source.parsed.body.info.stateSchema at globals
+  simp only [Program.originalExecution, Program.execution, globals, MainInventory.runtimeIntegers,
+    MainInventory.runtimeBooleans, entryMatch.1, entryMatch.booleanStore]
+
+theorem Program.body_bounds (program : Program context sources)
+    (native : program.source.NativeFacts) (checked : program.source.Checked)
+    (semantic : program.source.Semantic) : program.source.BodyBounds program.source.checks := by
+  apply program.source.body_bounds native checked semantic.environment
+    (Packages.initialState_fits semantic.schema)
+  intro check member
+  apply List.mem_append_right
+  apply List.mem_append_right
+  exact List.mem_map.mpr ⟨check, List.mem_append_left _ member, rfl⟩
 
 /-- Every retained original argument witness supplies the runtime initial
 stores directly. No uniqueness or equality of existential fallbacks is assumed. -/

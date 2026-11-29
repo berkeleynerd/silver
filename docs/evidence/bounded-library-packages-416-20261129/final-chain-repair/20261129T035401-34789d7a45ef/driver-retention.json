@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-29T03:54:59.243167+00:00",
+  "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/consumer-gate-1",
+  "sha256": {
+    "launch.py": "0209bfdb2ff71c0e53547901759ff8737ebd311e0984e2ba96a6dd29cd39e15c",
+    "launch.json": "23629e2c8863faa142d2b298b3142a650e9717a9becf8c16e261d94773a1820a",
+    "outer-exit.json": "b8c568cef08cda7987111af1402ea40ab4402e7a41fcdb21a9ddfacab4ccbe48",
+    "expected-inputs.json": "0d6bd4f7b04f5883f6d15234220b010b61734c0b7ee3813c454c51758029d082",
+    "outer.log": "c8a307d50cb09ea4508d7ef381cdf16816ce959a36a8afa649acde12d6b15ae3"
+  }
+}

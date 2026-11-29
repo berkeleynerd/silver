@@ -1,0 +1,148 @@
+{
+  "rechecked_at": "2026-11-28T23:47:21.732769+00:00",
+  "run_id": "20261128T233215-68b7e22ab5dd",
+  "outcome": "interrupted",
+  "classification_origin": "Managed status detects absent processes/lease; raw events have no finished event",
+  "outer_exit_code": null,
+  "outer_exit_note": "Original exec session 30242 unavailable at source-lead recovery; no exit code inferred",
+  "genuine_finish_event": false,
+  "fresh_audit": null,
+  "allocation": {
+    "memory_mb": {
+      "actual": 16384,
+      "automatic": null,
+      "requested": 16384
+    },
+    "threads": {
+      "actual": 3,
+      "automatic": 3,
+      "requested": null
+    },
+    "workers": {
+      "actual": 3,
+      "automatic": 8,
+      "requested": 3
+    }
+  },
+  "effective_cpu_affinity": [
+    0,
+    1,
+    2
+  ],
+  "captured_sources": 1773,
+  "captured_tools": 2,
+  "changed_before_next_run": {
+    "sources": [],
+    "tools": []
+  },
+  "retained": {
+    "events.jsonl": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T233215-68b7e22ab5dd/events.jsonl",
+      "sha256": "e48084fe7437d2f195f71a9fdc2704d9e8c8a8bef4b26aa1cdc9af5ed13a7f02"
+    },
+    "outer.log": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/final-package-source.log",
+      "sha256": "03ee3f3763017d9c4831001c7b4ed94c23b2687fb1ffb9c166a3fcc4db9710d7"
+    },
+    "lean-focused.log": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.silver/linux-x86_64/lean-focused.log",
+      "sha256": "dba03eef98c4334927e5ef27dfe9faaee46315cfa7e7f906a83da788f121f801"
+    }
+  },
+  "managed_state": {
+    "run_id": "20261128T233215-68b7e22ab5dd",
+    "task": "#416",
+    "kind": "lean",
+    "scope": [
+      "Silver.ApplicationPackageDeclarationsSourceChecks",
+      "Silver.ApplicationPackageOriginalSourceAssurance",
+      "Silver.ApplicationPackageSourceActual",
+      "Silver.ApplicationPackageSpellingSourceChecks",
+      "Silver.PredicateCorrespondence",
+      "Silver.PredicateExamples"
+    ],
+    "state": "interrupted",
+    "active": false,
+    "workers": 3,
+    "directory": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T233215-68b7e22ab5dd",
+    "fingerprint": "3f6ae36cc299fec5b89b9630e3d85a73f5290d608e7503f45d4fc4522ca32198",
+    "command": [
+      "/usr/bin/python3",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/scripts/check_lean.py",
+      "--task",
+      "#416",
+      "--memory-mb",
+      "16384",
+      "--workers",
+      "3",
+      "--resource-reason",
+      "Limit dense proof concurrency to three 16 GiB processes with about 60 GiB currently available; native validation is serialized and affinity retains all eight CPUs",
+      "--target",
+      "Silver.ApplicationPackageDeclarationsSourceChecks",
+      "--target",
+      "Silver.ApplicationPackageSpellingSourceChecks",
+      "--target",
+      "Silver.ApplicationPackageSourceActual",
+      "--target",
+      "Silver.ApplicationPackageOriginalSourceAssurance",
+      "--target",
+      "Silver.PredicateCorrespondence",
+      "--target",
+      "Silver.PredicateExamples"
+    ],
+    "reason": "",
+    "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416",
+    "resources": [
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.silver/linux-x86_64/proof",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.silver/linux-x86_64/lean-focused.log",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.silver/linux-x86_64/lean-focused-evidence.json"
+    ],
+    "started_at": "2026-11-28T23:32:18.969350+00:00",
+    "finished_at": null,
+    "duration_seconds": null,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "evidence": [
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.silver/linux-x86_64/lean-focused.log",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.silver/linux-x86_64/lean-focused-evidence.json"
+    ],
+    "retained_report_count": 0,
+    "allocation": {
+      "memory_mb": {
+        "actual": 16384,
+        "automatic": null,
+        "requested": 16384
+      },
+      "threads": {
+        "actual": 3,
+        "automatic": 3,
+        "requested": null
+      },
+      "workers": {
+        "actual": 3,
+        "automatic": 8,
+        "requested": 3
+      }
+    },
+    "resource_reductions": [
+      "workers"
+    ],
+    "resource_reason": "Limit dense proof concurrency to three 16 GiB processes with about 60 GiB currently available; native validation is serialized and affinity retains all eight CPUs",
+    "effective_reserved_workers": 3,
+    "cpu_affinity": [
+      0,
+      1,
+      2
+    ],
+    "effective_cpu_affinity": [
+      0,
+      1,
+      2
+    ],
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "effective_resource_reason": "Limit dense proof concurrency to three 16 GiB processes with about 60 GiB currently available; native validation is serialized and affinity retains all eight CPUs"
+  },
+  "reserved_workers_at_recovery": 0,
+  "complete_assurance": false
+}

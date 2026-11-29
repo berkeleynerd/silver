@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-28T23:48:03.554429+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "scripts/check_lean.py",
+    "--task",
+    "#416",
+    "--memory-mb",
+    "16384",
+    "--workers",
+    "3",
+    "--resource-reason",
+    "Limit dense proof concurrency to three 16 GiB processes with about 60 GiB available; managed worker grant uses CPUs 0-2; native validation is serialized",
+    "--target",
+    "Silver.ApplicationPackageDeclarationsSourceChecks",
+    "--target",
+    "Silver.ApplicationPackageSpellingSourceChecks",
+    "--target",
+    "Silver.ApplicationPackageSourceActual",
+    "--target",
+    "Silver.ApplicationPackageOriginalSourceAssurance",
+    "--target",
+    "Silver.PredicateCorrespondence",
+    "--target",
+    "Silver.PredicateExamples"
+  ],
+  "implementation_commit": "0fc1527c41fe93d6b84b44b429abaeb9bbc71971",
+  "previous_interrupted_run": "20261128T233215-68b7e22ab5dd",
+  "verified_sources": 1773,
+  "verified_tools": 2,
+  "launch_affinity_before_managed_grant": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "memory_before_launch": {
+    "MemTotal": "65931660 kB",
+    "MemAvailable": "62958700 kB",
+    "SwapTotal": "0 kB"
+  },
+  "reserved_workers_before_launch": 1
+}
