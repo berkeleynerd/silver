@@ -1,6 +1,7 @@
 module
 
 public import Silver.ApplicationPackageOriginalAssurance
+public import Silver.ApplicationPackageOriginalSelection
 public import Silver.ApplicationPackageMainStringBounds
 public import Silver.PredicateChecks
 
@@ -70,37 +71,6 @@ theorem SourceMeaning.checks_fragment {library reader packageReaders mainLibrary
       exact discharge
 
 namespace OriginalTools
-
-/-- Native library interpretations and reader identities are configuration,
-shared by parsing, generation and the original-source compilation boundary. -/
-structure Context where
-  completion : ApplicationPackageCompletion.Library
-  reader : BooleanElaboration.Native.Reader
-  packageReaders : Readers
-  main : BodyLibraries
-  mainOther : ApplicationPackageMain.Calls
-  mainReaders : Readers
-  other : ApplicationAdmission.Calls
-
-abbrev Context.Meaning (context : Context) (sources : ApplicationUnits.Bundle) :=
-  SourceMeaning context.completion context.reader context.packageReaders context.main
-    context.mainOther context.mainReaders context.other sources
-
-/-- Native admission is independent of external generation or proof success. -/
-def Context.Admitted (context : Context) (sources : ApplicationUnits.Bundle) : Prop :=
-  sources.Representable ∧
-    (analyzeApplication (packageCalls context.completion context.reader
-      (context.main.calls context.mainOther) context.other) sources).accepted = true
-
-/-- Only original source syntax and the original optional argument are stored.
-The Bundle index prevents generation/build from silently replacing its units. -/
-structure Program (context : Context) (sources : ApplicationUnits.Bundle) where
-  source : context.Meaning sources
-  fallback : Source
-  argument : MainArgumentAt (textOf sources)
-    (argumentFrame (context.main.model context.mainOther) sources
-      source.parsed.specification.exports source.parsed.body.info)
-    (contextClauses (context.main.model context.mainOther) sources source.parsed.body.info).argumentsWith fallback
 
 variable {context : Context} {sources : ApplicationUnits.Bundle}
 
@@ -191,29 +161,11 @@ theorem Program.body_bounds (program : Program context sources)
   apply List.mem_append_right
   exact List.mem_map.mpr ⟨check, List.mem_append_left _ member, rfl⟩
 
-/-- Every retained original argument witness supplies the runtime initial
-stores directly. No uniqueness or equality of existential fallbacks is assumed. -/
 theorem Program.effects_valid (program : Program context sources)
     (native : program.source.NativeFacts) (checked : program.source.Checked)
     (semantic : program.source.Semantic) (arguments : Arguments.Runtime.Arguments) :
-    Sequence.EffectsValid (program.execution arguments).effects := by
-  have executed := program.source.parsed.specified ▸
-    ApplicationPackageDeclarations.readSpecification_exec context.reader
-      (sources.prefix .packageSpecification) {units := sources.units}
-  have initial := RuntimeArraySeed.specification_seed executed
-  have seed := RuntimeArraySeed.argument_frame (context.main.bodyCalls context.mainOther) sources
-    program.source.parsed.specification.exports program.source.parsed.body.info initial
-  have states := program.source.main.inventory.runtime_stores
-    (program.argument.runtime_start arguments) program.source.main.declarations
-    (textOf_valid native.valid) checked.entry seed
-  have count := scalar_declarations_count_bound program.source.main.declarations.integers
-    checked.entry.native.base.2.2.2.2.2.1.1
-  have allowed := states.2.2.1
-  rw [← context.main.runtime_initial_flow context.mainOther sources
-    program.source.parsed.specification.exports program.source.parsed.body.info count] at allowed
-  exact (Applications.statements_execution_sound semantic.environment
-    (Packages.initialState_fits semantic.schema) checked.body.form checked.body.check
-    states.1 states.2.1 allowed states.2.2.2.1).effects
+    Sequence.EffectsValid (program.execution arguments).effects :=
+  (program.source.runtime_sound_at native checked semantic program.argument arguments).effects
 
 noncomputable def Program.execute (program : Program context sources)
     (environment : Sequence.Environment) : Output.Runtime.ProcessResult :=
@@ -245,121 +197,137 @@ theorem Program.healthy_execution (program : Program context sources)
 def BoundedFragment (checks : List Predicate.Check) : Prop :=
   ∀ check ∈ checks, check.InFragment
 
-structure Tools (context : Context) (Artifact : Type) where
-  parse : (sources : ApplicationUnits.Bundle) → Program context sources → Nat → Prop
-  generate : {sources : ApplicationUnits.Bundle} → Program context sources → List Predicate.Check → Nat → Prop
+theorem Program.Selected.observations {left right : Program context sources}
+    (first : left.Selected) (second : right.Selected) :
+    left.source.checks = right.source.checks ∧
+      ∀ environment, left.execute environment = right.execute environment := by
+  cases first.unique second
+  exact ⟨rfl, fun _ => rfl⟩
+
+structure Tools (Artifact : Type) where
+  parse : ApplicationUnits.Bundle → Nat → Prop
+  generate : ApplicationUnits.Bundle → List Predicate.Check → Nat → Prop
   prove : List Predicate.Check → Nat → Prop
   verifyFixedLibrary : Nat → Prop
-  build : (sources : ApplicationUnits.Bundle) → Program context sources → Artifact → Nat → Prop
+  build : ApplicationUnits.Bundle → Artifact → Nat → Prop
   execute : Artifact → Sequence.Environment → Output.Runtime.ProcessResult → Prop
 
-/-- Faithful generation and concrete-fragment completion are the same
-external assumptions as the ordinary source boundary. Build consumes the
-original Bundle; its program argument identifies the parsed semantics, never
-replacement Ada source. Library completion is separate from application proof.
-These are explicit hypotheses about trusted tools, not axioms or membership
-rules and not an assumption that every accepted program proves. -/
-structure ToolContract {Artifact : Type} (tools : Tools context Artifact) : Prop where
-  parseCompletes : ∀ sources (program : Program context sources), context.Admitted sources →
-    ∃ steps, tools.parse sources program steps
-  parseFaithful : ∀ sources (program : Program context sources) steps,
-    tools.parse sources program steps → context.Admitted sources
-  generationCompletes : ∀ {sources} (program : Program context sources) parseSteps,
-    tools.parse sources program parseSteps → ∃ checks steps, tools.generate program checks steps
-  generationFaithful : ∀ {sources} (program : Program context sources) checks steps,
-    tools.generate program checks steps →
-      ∀ check ∈ checks, ∃ schema ∈ program.source.checks, check.Refines schema
+/-- Generation and build consume the original Bundle. Their semantic
+contracts refer to the reading constructed from its native unit histories.
+Physical generation coverage, bounded solver completion and faithful
+compilation retain their documented external interpretations. -/
+structure ToolContract (context : Context) {Artifact : Type} (tools : Tools Artifact) : Prop where
+  parseCompletes : ∀ sources, context.Admitted sources → ∃ steps, tools.parse sources steps
+  parseFaithful : ∀ sources steps, tools.parse sources steps → context.Admitted sources
+  generationCompletes : ∀ sources parseSteps, tools.parse sources parseSteps →
+    ∃ checks steps, tools.generate sources checks steps
+  generationFaithful : ∀ sources (admitted : context.Admitted sources) checks steps,
+    tools.generate sources checks steps →
+      ∀ check ∈ checks, ∃ schema ∈ (context.read sources admitted).program.source.checks, check.Refines schema
   boundedProofCompletes : ∀ checks, BoundedFragment checks → ∃ steps, tools.prove checks steps
   fixedLibraryProofCompletes : ∃ steps, tools.verifyFixedLibrary steps
-  buildCompletes : ∀ sources (program : Program context sources) steps, tools.parse sources program steps →
-    ∃ artifact buildSteps, tools.build sources program artifact buildSteps
-  compilationPreserves : ∀ sources (program : Program context sources) artifact buildSteps,
-    tools.build sources program artifact buildSteps →
-      ∀ environment result, tools.execute artifact environment result → result = program.execute environment
-  compilationRealizes : ∀ sources (program : Program context sources) artifact buildSteps,
-    tools.build sources program artifact buildSteps →
-      ∀ environment, tools.execute artifact environment (program.execute environment)
+  buildCompletes : ∀ sources steps, tools.parse sources steps →
+    ∃ artifact buildSteps, tools.build sources artifact buildSteps
+  compilationPreserves : ∀ sources (admitted : context.Admitted sources) artifact buildSteps,
+    tools.build sources artifact buildSteps →
+      ∀ environment result, tools.execute artifact environment result →
+        result = (context.read sources admitted).program.execute environment
+  compilationRealizes : ∀ sources (admitted : context.Admitted sources) artifact buildSteps,
+    tools.build sources artifact buildSteps →
+      ∀ environment, tools.execute artifact environment ((context.read sources admitted).program.execute environment)
 
-/-- A mathematical instance witnesses consistency of the external interface.
-It is not an implementation or verification of the native tools. -/
-noncomputable def modelTools (context : Context) : Tools context (Sigma (Program context)) where
-  parse := fun sources _ steps => context.Admitted sources ∧ steps = 1
-  generate := fun program checks steps => checks = program.source.checks ∧ steps = 1
+/-- The mathematical builder returns the Bundle. Both its generated
+inventory and the artifact's process result are determined by the same
+source reading, independently of the caller's proof of admission. -/
+noncomputable def modelTools (context : Context) : Tools ApplicationUnits.Bundle where
+  parse := fun sources steps => context.Admitted sources ∧ steps = 1
+  generate := fun sources checks steps => ∃ admitted : context.Admitted sources,
+    checks = (context.read sources admitted).program.source.checks ∧ steps = 1
   prove := fun checks steps => BoundedFragment checks ∧ steps = checks.length + 1
   verifyFixedLibrary := fun steps => steps = 1
-  build := fun sources program artifact steps => artifact = ⟨sources, program⟩ ∧ steps = 1
-  execute := fun artifact environment result => result = artifact.2.execute environment
+  build := fun sources artifact steps => artifact = sources ∧ steps = 1
+  execute := fun artifact environment result => ∃ admitted : context.Admitted artifact,
+    result = (context.read artifact admitted).program.execute environment
 
-theorem model_tool_contract (context : Context) : ToolContract (modelTools context) where
-  parseCompletes := fun _ _ admitted => ⟨1, admitted, rfl⟩
-  parseFaithful := fun _ _ _ parsed => parsed.1
-  generationCompletes := fun program _ _ => ⟨program.source.checks, 1, rfl, rfl⟩
+theorem model_tool_contract (context : Context) : ToolContract context (modelTools context) where
+  parseCompletes := fun _ admitted => ⟨1, admitted, rfl⟩
+  parseFaithful := fun _ _ parsed => parsed.1
+  generationCompletes := fun sources _ parsed =>
+    ⟨(context.read sources parsed.1).program.source.checks, 1, parsed.1, rfl, rfl⟩
   generationFaithful := by
-    intro sources program checks steps generated check member
-    exact ⟨check, by simpa only [generated.1] using member, Predicate.Check.refines_refl _⟩
+    intro sources admitted checks steps generated check member
+    obtain ⟨_, rfl, _⟩ := generated
+    exact ⟨check, member, Predicate.Check.refines_refl _⟩
   boundedProofCompletes := fun checks fragment => ⟨checks.length + 1, fragment, rfl⟩
   fixedLibraryProofCompletes := ⟨1, rfl⟩
-  buildCompletes := fun sources program _ _ => ⟨⟨sources, program⟩, 1, rfl, rfl⟩
+  buildCompletes := fun sources _ _ => ⟨sources, 1, rfl, rfl⟩
   compilationPreserves := by
-    intro sources program artifact steps built environment result executed
-    simpa only [modelTools, built.1] using executed
+    intro sources admitted artifact steps built environment result executed
+    obtain ⟨rfl, _⟩ := built
+    obtain ⟨_, meaning⟩ := executed
+    exact meaning
   compilationRealizes := by
-    intro sources program artifact steps built environment
-    simp only [modelTools, built.1]
+    intro sources admitted artifact steps built environment
+    obtain ⟨rfl, _⟩ := built
+    exact ⟨admitted, rfl⟩
 
-inductive Pipeline {Artifact : Type} (tools : Tools context Artifact)
-    (sources : ApplicationUnits.Bundle) (program : Program context sources) : Artifact → Nat → Prop
+inductive Pipeline {Artifact : Type} (tools : Tools Artifact)
+    (sources : ApplicationUnits.Bundle) : Artifact → Nat → Prop
   | complete {checks : List Predicate.Check} {artifact : Artifact}
       {parseSteps generateSteps proofSteps librarySteps buildSteps : Nat} :
-      tools.parse sources program parseSteps → tools.generate program checks generateSteps →
+      tools.parse sources parseSteps → tools.generate sources checks generateSteps →
       tools.prove checks proofSteps → tools.verifyFixedLibrary librarySteps →
-      tools.build sources program artifact buildSteps →
-      Pipeline tools sources program artifact
+      tools.build sources artifact buildSteps →
+      Pipeline tools sources artifact
         (parseSteps + generateSteps + proofSteps + librarySteps + buildSteps)
 
-theorem generated_fragment {Artifact : Type} {tools : Tools context Artifact}
-    (contract : ToolContract tools) (program : Program context sources)
+theorem generated_fragment {Artifact : Type} {tools : Tools Artifact}
+    (contract : ToolContract context tools) (program : Program context sources) (selected : program.Selected)
     (native : program.source.NativeFacts) (checked : program.source.Checked)
     (semantic : program.source.Semantic) {checks : List Predicate.Check} {steps : Nat}
-    (generated : tools.generate program checks steps) : BoundedFragment checks := by
+    (generated : tools.generate sources checks steps) : BoundedFragment checks := by
+  obtain ⟨admitted, same⟩ := selected
   intro check member
-  obtain ⟨schema, present, refined⟩ := contract.generationFaithful program checks steps generated check member
+  obtain ⟨schema, present, refined⟩ :=
+    contract.generationFaithful sources admitted checks steps generated check member
+  rw [← same] at present
   exact Predicate.Check.fragment_of_refines refined
     (program.source.checks_fragment native checked semantic schema present)
 
-theorem automatic_pipeline {Artifact : Type} {tools : Tools context Artifact}
-    (contract : ToolContract tools) (program : Program context sources)
+theorem automatic_pipeline {Artifact : Type} {tools : Tools Artifact}
+    (contract : ToolContract context tools) (program : Program context sources) (selected : program.Selected)
     (native : program.source.NativeFacts) (checked : program.source.Checked)
     (semantic : program.source.Semantic) :
-    ∃ artifact steps, Pipeline tools sources program artifact steps := by
-  obtain ⟨parseSteps, parsed⟩ := contract.parseCompletes sources program (program.admitted native)
-  obtain ⟨checks, generateSteps, generated⟩ := contract.generationCompletes program parseSteps parsed
+    ∃ artifact steps, Pipeline tools sources artifact steps := by
+  obtain ⟨parseSteps, parsed⟩ := contract.parseCompletes sources (program.admitted native)
+  obtain ⟨checks, generateSteps, generated⟩ := contract.generationCompletes sources parseSteps parsed
   obtain ⟨proofSteps, proved⟩ := contract.boundedProofCompletes checks
-    (generated_fragment contract program native checked semantic generated)
+    (generated_fragment contract program selected native checked semantic generated)
   obtain ⟨librarySteps, library⟩ := contract.fixedLibraryProofCompletes
-  obtain ⟨artifact, buildSteps, built⟩ := contract.buildCompletes sources program parseSteps parsed
+  obtain ⟨artifact, buildSteps, built⟩ := contract.buildCompletes sources parseSteps parsed
   exact ⟨artifact, _, .complete parsed generated proved library built⟩
 
-/-- The same generated checks, proof and original-source build lead to the
-specified runtime trace, including external failure; healthy output preserves
-the intended bytes and status for every runtime argument list. -/
-theorem pipeline_execution {Artifact : Type} {tools : Tools context Artifact}
-    (contract : ToolContract tools) (program : Program context sources)
+theorem pipeline_execution {Artifact : Type} {tools : Tools Artifact}
+    (contract : ToolContract context tools) (program : Program context sources) (selected : program.Selected)
     (native : program.source.NativeFacts) (checked : program.source.Checked)
     (semantic : program.source.Semantic) {artifact : Artifact} {steps : Nat}
-    (pipeline : Pipeline tools sources program artifact steps) :
+    (pipeline : Pipeline tools sources artifact steps) :
     ∀ environment,
       tools.execute artifact environment (program.execute environment) ∧
       (∀ result, tools.execute artifact environment result → program.SpecifiedOutcome environment result) ∧
       (environment.Healthy → tools.execute artifact environment
         ⟨program.expectedStatus environment, program.intendedBytes environment⟩) := by
+  obtain ⟨admitted, same⟩ := selected
   cases pipeline with
   | complete parsed generated proved library built =>
     intro environment
-    have actual := contract.compilationRealizes _ _ _ _ built environment
+    have actual := contract.compilationRealizes sources admitted _ _ built environment
+    rw [← same] at actual
     refine ⟨actual, ?_, ?_⟩
     · intro result executed
-      rw [contract.compilationPreserves _ _ _ _ built environment result executed]
+      have outcome := contract.compilationPreserves sources admitted _ _ built environment result executed
+      rw [← same] at outcome
+      rw [outcome]
       exact program.execution_specified environment
     · intro healthy
       simpa only [program.healthy_execution native checked semantic environment healthy] using actual

@@ -325,42 +325,56 @@ theorem interpreted_accepted_values {specification implementation scalarSpec pac
 /-- Raw header source bounds and actual Ada bounds for every runtime argument
 list. The original optional argument initializes its exact first String cell;
 ordinary declarations then advance their source-order value and bound stores. -/
-def SourceMeaning.HeaderBounds {library reader packageReaders mainLibrary mainOther mainReaders other sources}
-    (source : SourceMeaning library reader packageReaders mainLibrary mainOther mainReaders other sources) : Prop :=
+def SourceMeaning.HeaderBoundsAt {library reader packageReaders mainLibrary mainOther mainReaders other sources}
+    (source : SourceMeaning library reader packageReaders mainLibrary mainOther mainReaders other sources)
+    (fallback : Source) : Prop :=
   let entry := argumentFrame (mainLibrary.model mainOther) sources
     source.parsed.specification.exports source.parsed.body.info
   let final := declarationsFrame (mainLibrary.model mainOther) sources
     source.parsed.specification.exports source.parsed.body.info
   let hasArgument := (contextClauses (mainLibrary.model mainOther) sources source.parsed.body.info).argumentsWith
-  ∃ fallback, MainArgumentAt (textOf sources) entry hasArgument fallback ∧
-    ∀ (arguments : Arguments.Runtime.Arguments) (bounds : BoundsStore),
-      let input := runtimeInput hasArgument fallback arguments
-      let inputValid := runtimeInputValid hasArgument arguments
-      let values := if hasArgument then argumentDeclaration.execute Bindings.emptyValues input else Bindings.emptyValues
-      let initialBounds := if hasArgument then argumentDeclaration.executeBounds bounds input else bounds
-      NamesBoundsValid final.names ∧ final.names.length ≤ maxBindings ∧
-        Bindings.Fits final.names.shape input (source.main.inventory.runtimeValues hasArgument input) ∧
-        initialBounds.Compatible entry.names input ∧
-        RawHeaderBoundsTrace (textOf sources) hasArgument (source.main.headerProgram fallback) input inputValid
-          entry values source.main.inventory.strings source.main.inventory.booleans source.main.inventory.booleanChecks final ∧
-        (executeDeclarationsBounds input source.main.inventory.strings initialBounds).Compatible final.names input ∧
-        ActualHeaderBoundsTrace (textOf sources) hasArgument input inputValid entry values initialBounds
-          source.main.inventory.strings source.main.inventory.booleans source.main.inventory.booleanChecks final
+  ∀ (arguments : Arguments.Runtime.Arguments) (bounds : BoundsStore),
+    let input := runtimeInput hasArgument fallback arguments
+    let inputValid := runtimeInputValid hasArgument arguments
+    let values := if hasArgument then argumentDeclaration.execute Bindings.emptyValues input else Bindings.emptyValues
+    let initialBounds := if hasArgument then argumentDeclaration.executeBounds bounds input else bounds
+    NamesBoundsValid final.names ∧ final.names.length ≤ maxBindings ∧
+      Bindings.Fits final.names.shape input (source.main.inventory.runtimeValues hasArgument input) ∧
+      initialBounds.Compatible entry.names input ∧
+      RawHeaderBoundsTrace (textOf sources) hasArgument (source.main.headerProgram fallback) input inputValid
+        entry values source.main.inventory.strings source.main.inventory.booleans source.main.inventory.booleanChecks final ∧
+      (executeDeclarationsBounds input source.main.inventory.strings initialBounds).Compatible final.names input ∧
+      ActualHeaderBoundsTrace (textOf sources) hasArgument input inputValid entry values initialBounds
+        source.main.inventory.strings source.main.inventory.booleans source.main.inventory.booleanChecks final
+
+def SourceMeaning.HeaderBounds {library reader packageReaders mainLibrary mainOther mainReaders other sources}
+    (source : SourceMeaning library reader packageReaders mainLibrary mainOther mainReaders other sources) : Prop :=
+  let entry := argumentFrame (mainLibrary.model mainOther) sources
+    source.parsed.specification.exports source.parsed.body.info
+  let hasArgument := (contextClauses (mainLibrary.model mainOther) sources source.parsed.body.info).argumentsWith
+  ∃ fallback, MainArgumentAt (textOf sources) entry hasArgument fallback ∧ source.HeaderBoundsAt fallback
+
+theorem SourceMeaning.header_bounds_at {library reader packageReaders mainLibrary mainOther mainReaders other sources}
+    (source : SourceMeaning library reader packageReaders mainLibrary mainOther mainReaders other sources)
+    (native : source.NativeFacts) (checked : source.Checked)
+    {fallback : Source} (argument : MainArgumentAt (textOf sources)
+      (argumentFrame (mainLibrary.model mainOther) sources source.parsed.specification.exports source.parsed.body.info)
+      (contextClauses (mainLibrary.model mainOther) sources source.parsed.body.info).argumentsWith fallback) :
+    source.HeaderBoundsAt fallback := by
+  intro arguments bounds
+  exact original_main_bounds (argument.runtime_start arguments) source.main.declarations rfl rfl rfl
+    (textOf_valid native.valid) checked.entry bounds
 
 theorem SourceMeaning.header_bounds {library reader packageReaders mainLibrary mainOther mainReaders other sources}
     (source : SourceMeaning library reader packageReaders mainLibrary mainOther mainReaders other sources)
     (native : source.NativeFacts) (checked : source.Checked) : source.HeaderBounds := by
   obtain ⟨fallback, argument⟩ := source.original_argument native
-  refine ⟨fallback, argument, ?_⟩
-  intro arguments bounds
-  exact original_main_bounds (argument.runtime_start arguments) source.main.declarations rfl rfl rfl
-    (textOf_valid native.valid) checked.entry bounds
+  exact ⟨fallback, argument, source.header_bounds_at native checked argument⟩
 
-/-- Runtime safety quantifies over every actual argument list. All initial
-stores and the fallback literal come from the original Main syntax; no fitting
-store, successful semantic check or safety certificate is a source premise. -/
-def SourceMeaning.RuntimeSound {library reader packageReaders mainLibrary mainOther mainReaders other sources}
-    (source : SourceMeaning library reader packageReaders mainLibrary mainOther mainReaders other sources) : Prop :=
+/-- Soundness of executing Main with the specified original argument. -/
+def SourceMeaning.RuntimeSoundAt {library reader packageReaders mainLibrary mainOther mainReaders other sources}
+    (source : SourceMeaning library reader packageReaders mainLibrary mainOther mainReaders other sources)
+    (fallback : Source) : Prop :=
   let entry := argumentFrame (mainLibrary.model mainOther) sources
     source.parsed.specification.exports source.parsed.body.info
   let final := declarationsFrame (mainLibrary.model mainOther) sources
@@ -369,34 +383,57 @@ def SourceMeaning.RuntimeSound {library reader packageReaders mainLibrary mainOt
   let original := mainLibrary.input mainOther sources source.parsed.specification.exports source.parsed.body.info
   let returned := mainLibrary.result mainOther sources source.parsed.specification.exports source.parsed.body.info
   let environment := source.main.inventory.environment (buildSummaryLibrary source.package.entries).environment
-  ∃ fallback, MainArgumentAt (textOf sources) entry hasArgument fallback ∧
-    ∀ arguments : Arguments.Runtime.Arguments,
-      let input := runtimeInput hasArgument fallback arguments
-      let inputValid := runtimeInputValid hasArgument arguments
-      let values := source.main.inventory.runtimeValues hasArgument input
-      let integers := source.main.inventory.runtimeIntegers entry final
-      let booleans := source.main.inventory.runtimeBooleans entry values input inputValid
-      Applications.ExecutionSound source.parsed.body.info.stateSchema original.context.names.shape
-        original.context.analysis (original.context.flow returned.scan.facts) input inputValid false
-        (Applications.executeStatements environment (Packages.initialState source.parsed.body.info.stateSchema)
-          input inputValid values source.main.code integers booleans)
-        (Applications.checkedStatements environment (Packages.initialState source.parsed.body.info.stateSchema)
-          input inputValid values source.main.code integers booleans)
+  ∀ arguments : Arguments.Runtime.Arguments,
+    let input := runtimeInput hasArgument fallback arguments
+    let inputValid := runtimeInputValid hasArgument arguments
+    let values := source.main.inventory.runtimeValues hasArgument input
+    let integers := source.main.inventory.runtimeIntegers entry final
+    let booleans := source.main.inventory.runtimeBooleans entry values input inputValid
+    Applications.ExecutionSound source.parsed.body.info.stateSchema original.context.names.shape
+      original.context.analysis (original.context.flow returned.scan.facts) input inputValid false
+      (Applications.executeStatements environment (Packages.initialState source.parsed.body.info.stateSchema)
+        input inputValid values source.main.code integers booleans)
+      (Applications.checkedStatements environment (Packages.initialState source.parsed.body.info.stateSchema)
+        input inputValid values source.main.code integers booleans)
+
+def SourceMeaning.RuntimeSound {library reader packageReaders mainLibrary mainOther mainReaders other sources}
+    (source : SourceMeaning library reader packageReaders mainLibrary mainOther mainReaders other sources) : Prop :=
+  let entry := argumentFrame (mainLibrary.model mainOther) sources
+    source.parsed.specification.exports source.parsed.body.info
+  let hasArgument := (contextClauses (mainLibrary.model mainOther) sources source.parsed.body.info).argumentsWith
+  ∃ fallback, MainArgumentAt (textOf sources) entry hasArgument fallback ∧ source.RuntimeSoundAt fallback
+
+theorem SourceMeaning.runtime_sound_at {library reader packageReaders mainLibrary mainOther mainReaders other sources}
+    (source : SourceMeaning library reader packageReaders mainLibrary mainOther mainReaders other sources)
+    (native : source.NativeFacts) (checked : source.Checked) (semantic : source.Semantic)
+    {fallback : Source} (argument : MainArgumentAt (textOf sources)
+      (argumentFrame (mainLibrary.model mainOther) sources source.parsed.specification.exports source.parsed.body.info)
+      (contextClauses (mainLibrary.model mainOther) sources source.parsed.body.info).argumentsWith fallback) :
+    source.RuntimeSoundAt fallback := by
+  intro arguments
+  have executed := source.parsed.specified ▸
+    readSpecification_exec reader (sources.prefix .packageSpecification) {units := sources.units}
+  have initial := RuntimeArraySeed.specification_seed executed
+  have seed := RuntimeArraySeed.argument_frame (mainLibrary.bodyCalls mainOther) sources
+    source.parsed.specification.exports source.parsed.body.info initial
+  have states := source.main.inventory.runtime_stores
+    (argument.runtime_start arguments) source.main.declarations
+    (textOf_valid native.valid) checked.entry seed
+  have count := scalar_declarations_count_bound source.main.declarations.integers
+    checked.entry.native.base.2.2.2.2.2.1.1
+  have allowed := states.2.2.1
+  rw [← mainLibrary.runtime_initial_flow mainOther sources
+    source.parsed.specification.exports source.parsed.body.info count] at allowed
+  exact Applications.statements_execution_sound semantic.environment
+    (Packages.initialState_fits semantic.schema) checked.body.form checked.body.check
+    states.1 states.2.1 allowed states.2.2.2.1
 
 theorem SourceMeaning.runtime_sound {library reader packageReaders mainLibrary mainOther mainReaders other sources}
     (source : SourceMeaning library reader packageReaders mainLibrary mainOther mainReaders other sources)
     (native : source.NativeFacts) (checked : source.Checked) (semantic : source.Semantic) :
     source.RuntimeSound := by
-  have modeled := (mainLibrary.main_meaning mainOther native.valid source.parsed.specification.exports
-    native.mainFrame source.parsed.body.info native.typed source.parsed.complete) ▸ native.mainAccepted
-  have present := ((packageMainAt_accepted_iff _ _ _ _).mp modeled).argumentPresent
-  obtain ⟨fallback, argument, states⟩ := mainLibrary.original_runtime mainOther native.valid source.parsed.specified
-    source.parsed.body.info source.main.declarations checked.entry present
-  refine ⟨fallback, argument, ?_⟩
-  intro arguments
-  obtain ⟨values, printable, allowed, declared⟩ := states arguments
-  exact Applications.statements_execution_sound semantic.environment (Packages.initialState_fits semantic.schema)
-    checked.body.form checked.body.check values printable allowed declared
+  obtain ⟨fallback, argument⟩ := source.original_argument native
+  exact ⟨fallback, argument, source.runtime_sound_at native checked semantic argument⟩
 
 /-- Full original-Bundle assurance for the interpreted native Analyze call.
 All package definitions (including unused ones), raw initializer values, Main

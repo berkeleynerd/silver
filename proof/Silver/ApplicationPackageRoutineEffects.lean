@@ -36,7 +36,7 @@ private theorem procedure_arguments_scalar {text context input info frame slots 
     values.all ScalarProcedures.scalarActual = true := by
   induction source with
   | nil => rfl
-  | value value rest ih =>
+  | value _ value rest ih =>
       rw [List.all_cons]
       exact Bool.and_eq_true_iff.mpr ⟨actual_source_scalar closed value, ih⟩
   | target mode target after rest ih =>

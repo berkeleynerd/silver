@@ -47,20 +47,15 @@ theorem procedure_arguments_reads {text : Source} {context : Predicate.Native.Co
       cases Option.some.inj binding
       intro cell member
       simp only [actualsReads, List.flatMap_nil, globalCells, List.filterMap_nil, List.not_mem_nil] at member
-  | @value slot slots value values head rest ih =>
+  | @value slot slots value values mode head rest ih =>
       have slotDomain := domain slot (List.mem_cons_self ..)
-      cases mode : (info.parameterAt slot).mode with
-      | input =>
-          simp only [List.map_cons, PackageBindings.Formal.semantic, mode,
-            ScalarProcedures.bindActuals, Option.map_eq_some_iff] at binding
-          obtain ⟨following, remaining, rfl⟩ := binding
-          exact reads_cons
-            (NativeReads.actual_read_included read head slotDomain.1 (by rw [mode]; decide)
-              slotDomain.2.1 declarations capacity scalarCapacity booleanCapacity)
-            (ih remaining (fun index member => domain index (List.mem_cons_of_mem _ member)))
-      | output | inputOutput =>
-          simp only [List.map_cons, PackageBindings.Formal.semantic, mode,
-            ScalarProcedures.bindActuals, reduceCtorEq] at binding
+      simp only [List.map_cons, PackageBindings.Formal.semantic, mode,
+        ScalarProcedures.bindActuals, Option.map_eq_some_iff] at binding
+      obtain ⟨following, remaining, rfl⟩ := binding
+      exact reads_cons
+        (NativeReads.actual_read_included read head slotDomain.1 (by rw [mode]; decide)
+          slotDomain.2.1 declarations capacity scalarCapacity booleanCapacity)
+        (ih remaining (fun index member => domain index (List.mem_cons_of_mem _ member)))
   | @target slot slots values writable target ends rest ih =>
       have slotDomain := domain slot (List.mem_cons_self ..)
       cases mode : (info.parameterAt slot).mode with
@@ -92,7 +87,7 @@ theorem procedure_target_source {text : Source} {context : Predicate.Native.Cont
         (ScalarProcedures.targetCell object) := by
   induction source with
   | nil => contradiction
-  | @value slot slots value values head rest ih =>
+  | @value slot slots value values _ head rest ih =>
       have later : ScalarProcedures.Actual.target object ∈ values := by
         simpa only [List.mem_cons, reduceCtorEq, false_or] using member
       obtain ⟨index, inRange, writable, named⟩ :=

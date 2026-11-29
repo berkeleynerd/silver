@@ -44,6 +44,7 @@ inductive ProcedureArgumentsAt (text : Source) (context : Predicate.Native.Conte
     List Nat → List ScalarProcedures.Actual → Prop
   | nil : ProcedureArgumentsAt text context input info frame [] []
   | value {slot slots value values} :
+      (info.parameterAt slot).mode = .input →
       ActualAt text context.model (frame.actual slot).first input.scan.facts
         (inputFormal (info.parameterAt slot)) value (frame.actual slot).after →
       ProcedureArgumentsAt text context input info frame slots values →
@@ -64,8 +65,23 @@ theorem procedure_arguments_source {text context input info frame slots values}
   | nil => exact .nil
   | cons argument _ rest =>
     cases argument with
-    | value _ source _ _ => exact .value source rest
+    | value mode source _ _ => exact .value mode source rest
     | target writable source finish _ => exact .target writable source finish rest
+
+/-- Each original formal mode selects exactly one reading of the slot. -/
+theorem ProcedureArgumentsAt.unique {text context input info frame slots left right}
+    (first : ProcedureArgumentsAt text context input info frame slots left)
+    (second : ProcedureArgumentsAt text context input info frame slots right) : left = right := by
+  induction first generalizing right with
+  | nil => cases second; rfl
+  | value mode reading _ ih =>
+    cases second with
+    | value _ other tail => rw [(actual_unique reading other).1, ih tail]
+    | target writable _ _ _ => exact False.elim (writable mode)
+  | target writable _ _ _ ih =>
+    cases second with
+    | value mode _ _ => exact False.elim (writable mode)
+    | target _ _ _ tail => rw [ih tail]
 
 def ProcedureCallAt (text : Source) (context : Predicate.Native.Context) (input : ApplicationScan)
     (info : PackageBindings.Metadata) (position : Nat) (call : ScalarProcedures.Call) : Prop :=

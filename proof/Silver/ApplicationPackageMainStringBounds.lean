@@ -24,7 +24,7 @@ private theorem procedure_arguments_origin {text context input info frame slots 
     ∀ actual ∈ values, ProcedureActualBoundsOrigin context.model.names actual := by
   induction source with
   | nil => simp
-  | value reading _ ih =>
+  | value _ reading _ ih =>
     intro actual member
     rcases List.mem_cons.mp member with rfl | later
     · exact actual_boundsOrigin reading

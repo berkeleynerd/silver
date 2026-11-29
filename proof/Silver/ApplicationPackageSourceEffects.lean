@@ -805,7 +805,7 @@ theorem SameSyntax.procedure_arguments {text context input info left right slots
     ApplicationPackageBodies.Basic.ProcedureArgumentsAt text context input info right slots values := by
   induction source with
   | nil => exact .nil
-  | value source _ ih => exact .value (same.actual source) ih
+  | value mode source _ ih => exact .value mode (same.actual source) ih
   | @target slot slots values mode target after _ ih =>
       have firstEq := congrArg Prod.fst (same.row slot)
       have afterEq := congrArg (fun value : Nat × Nat × ProcedureActualResult => value.2.1) (same.row slot)
