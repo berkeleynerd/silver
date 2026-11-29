@@ -54,20 +54,140 @@ def wrapperControl (callees : Callees) (sources : Bundle) : AnalysisResult :=
       !(callees.function _ .allowedSource (sources.pool.take sources.used)) then invalidAnalysis
   else chargeThen callees sources (fun _ => afterCharges callees sources) originalKinds maxConcatenations
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 2000000 in
+/- Each suffix ends at a source command boundary. The tree equation below
+   checks their exact grouping before any local frame is evaluated. -/
+private def resultCommands : Command := .list [
+  .choose resultRejected (.returned .invalidAnalysis) .nothing,
+  .returned result]
+
+private def afterUnitCommands : Command :=
+  .sequence (.choose bodyRejected (.returned .invalidAnalysis) .nothing)
+    (.sequence (.assign (.variable "result") (.app (.app (.app (.function .packageMain) sourceBundle) exports) info))
+      resultCommands)
+
+private def afterSpecificationCommands : Command :=
+  .sequence (.choose specificationRejected (.returned .invalidAnalysis) .nothing)
+    (.sequence (.packageBody (unitPrefix .packageBody) exports (.variable "info") (.variable "accepted"))
+      afterUnitCommands)
+
+private def afterChargeCommands : Command :=
+  .sequence (.assign (.field .infoUnits (.variable "info")) (.field .bundleUnits sourceBundle))
+    (.sequence (.packageSpecification (unitPrefix .packageSpecification) (.variable "info") (.variable "exports"))
+      afterSpecificationCommands)
+
+private def chargeCommands : Command := .list [
+  .chargeUnit (.app (.function .normalized)
+    (.app (.app (.function .unitSource) sourceBundle) (.variable "unit")))
+    (.variable "remaining") (.variable "accepted"),
+  .choose (.not (.variable "accepted")) (.returned .invalidAnalysis) .nothing]
+
+private theorem analyze_commands : analyzeBody.commands =
+    .sequence (.choose sourceRejected (.returned .invalidAnalysis) .nothing)
+      (.sequence (.forUnits "unit" chargeCommands) afterChargeCommands) := rfl
+
+private theorem result_control (callees : Callees) (locals : ApplicationNative.Locals)
+    (next : ApplicationNative.Locals → AnalysisResult) :
+    resultCommands.eval callees locals next =
+      checkedResult callees (locals .bundle "sources") (locals .analysis "result") := by
+  dsimp only [resultCommands, Command.list, List.foldr, Command.eval, resultRejected,
+    sourceBundle, sourceText, result, ApplicationNative.Expr.eval, ApplicationNative.Field.get, checkedResult] <;> rfl
+
+private theorem unit_control (callees : Callees) (locals : ApplicationNative.Locals)
+    (next : ApplicationNative.Locals → AnalysisResult) :
+    afterUnitCommands.eval callees locals next =
+      afterUnit callees (locals .bundle "sources") (locals .state "exports")
+        ⟨locals .metadata "info", locals .truth "accepted"⟩ := by
+  let value := callees.function _ .packageMain (locals .bundle "sources") (locals .state "exports")
+    (locals .metadata "info")
+  change (if bodyRejected.eval callees.function locals then invalidAnalysis
+    else resultCommands.eval callees (locals.set .analysis "result" value) next) = _
+  simp only [result_control, afterUnit, bodyRejected, sourceText, sourceBundle, exports, info,
+    ApplicationNative.Expr.eval, ApplicationNative.Field.get, ApplicationNative.Locals.set, value,
+    reduceCtorEq, String.reduceEq, ↓reduceIte, ↓reduceDIte] <;> rfl
+
+private theorem specification_control (callees : Callees) (locals : ApplicationNative.Locals)
+    (next : ApplicationNative.Locals → AnalysisResult) :
+    afterSpecificationCommands.eval callees locals next =
+      afterSpecification callees (locals .bundle "sources") ⟨locals .metadata "info", locals .state "exports"⟩ := by
+  let text := callees.function _ .prefix (locals .bundle "sources") .packageBody
+  let body := callees.packageBody text (locals .state "exports") (locals .metadata "info")
+  change (if specificationRejected.eval callees.function locals then invalidAnalysis else
+    afterUnitCommands.eval callees ((locals.set .metadata "info" body.info).set .truth "accepted" body.accepted) next) = _
+  simp only [unit_control, afterSpecification, specificationRejected, unitPrefix, sourceBundle, exports,
+    ApplicationNative.Expr.eval, ApplicationNative.Field.get, ApplicationNative.Locals.set, body, text,
+    reduceCtorEq, String.reduceEq, ↓reduceIte, ↓reduceDIte] <;> rfl
+
+private def startSpecification (callees : Callees) (sources : Bundle) (incoming : PackageBindings.Metadata) :
+    AnalysisResult :=
+  afterSpecification callees sources (callees.packageSpecification
+    (callees.function _ .prefix sources .packageSpecification) {incoming with units := sources.units})
+
+private theorem charges_done (callees : Callees) (locals : ApplicationNative.Locals)
+    (next : ApplicationNative.Locals → AnalysisResult) :
+    afterChargeCommands.eval callees locals next =
+      startSpecification callees (locals .bundle "sources") (locals .metadata "info") := by
+  let sources := locals .bundle "sources"
+  let seed := {locals .metadata "info" with units := sources.units}
+  let read := callees.packageSpecification (callees.function _ .prefix sources .packageSpecification) seed
+  let seeded := locals.set .metadata "info" seed
+  change afterSpecificationCommands.eval callees
+    ((seeded.set .metadata "info" read.info).set .state "exports" read.exports) next = _
+  simp only [specification_control, startSpecification, seeded, ApplicationNative.Locals.set, read, seed, sources,
+    reduceCtorEq, String.reduceEq, ↓reduceIte, ↓reduceDIte] <;> rfl
+
+private theorem charge_iteration (callees : Callees) (locals : ApplicationNative.Locals) (kind : UnitKind)
+    (next : ApplicationNative.Locals → AnalysisResult) :
+    (chargeCommands.eval callees (locals.set .unitKind "unit" kind) next) =
+      let text := callees.function _ .normalized (callees.function _ .unitSource (locals .bundle "sources") kind)
+      let charged := callees.chargeUnit text (locals .number "remaining")
+      if !charged.accepted then invalidAnalysis else
+        next (((locals.set .unitKind "unit" kind).set .number "remaining" charged.remaining).set
+          .truth "accepted" charged.accepted) := by
+  dsimp only [chargeCommands, Command.list, List.foldr, Command.eval, Location.set, Location.expression,
+    ApplicationNative.Expr.eval, sourceBundle] <;>
+    simp only [ApplicationNative.Locals.set, reduceCtorEq, String.reduceEq, ↓reduceIte, ↓reduceDIte] <;> rfl
+
+/- Charge writes the budget and acceptance flag. On loop exit the remaining
+   source commands read the Bundle and incoming metadata from the frame. -/
+private theorem charge_loop (callees : Callees) (finish : Bundle → PackageBindings.Metadata → AnalysisResult)
+    (kinds : List UnitKind) (locals : ApplicationNative.Locals) :
+    forKinds (fun frame k => chargeCommands.eval callees frame k) "unit" kinds locals
+      (fun frame => finish (frame .bundle "sources") (frame .metadata "info")) =
+      chargeThen callees (locals .bundle "sources")
+        (fun _ => finish (locals .bundle "sources") (locals .metadata "info")) kinds (locals .number "remaining") := by
+  induction kinds generalizing locals with
+  | nil => rfl
+  | cons kind rest ih =>
+    let text := callees.function _ .normalized (callees.function _ .unitSource (locals .bundle "sources") kind)
+    let charged := callees.chargeUnit text (locals .number "remaining")
+    let updated := ((locals.set .unitKind "unit" kind).set .number "remaining" charged.remaining).set
+      .truth "accepted" charged.accepted
+    change chargeCommands.eval callees (locals.set .unitKind "unit" kind)
+      (fun frame => forKinds (fun current k => chargeCommands.eval callees current k) "unit" rest frame
+        (fun ready => finish (ready .bundle "sources") (ready .metadata "info"))) = _
+    refine (charge_iteration callees locals kind _).trans ?_
+    exact congrArg (fun continued => if !charged.accepted then invalidAnalysis else continued) (ih updated)
+
 /-- Expand the certified command tree with all callee slots still arbitrary.
 The procedure arguments, output destinations and enumeration order are
 determined by the evaluator, for any values of the uninitialized locals. -/
 theorem analyzeBody_control (callees : Callees) (locals : ApplicationNative.Locals) :
     analyzeBody.eval callees locals = wrapperControl callees (locals .bundle "sources") := by
-  dsimp only [Body.eval, analyzeBody, Command.list, List.foldr, List.foldl,
-    Declaration.eval, Command.eval, forKinds, originalKinds, Location.set, Location.expression,
-    sourceRejected, specificationRejected, bodyRejected, resultRejected,
-    ApplicationNative.Expr.eval, ApplicationNative.Field.get, ApplicationNative.Field.set,
-    ApplicationNative.Locals.set, sourceBundle, sourceText, exports, info, result, unitPrefix,
-    wrapperControl, chargeThen, afterCharges, afterSpecification, afterUnit, checkedResult,
-    reduceCtorEq, ↓reduceIte, ↓reduceDIte] <;> rfl
+  let initial := (locals.set .metadata "info" {}).set .number "remaining" maxConcatenations
+  let fallthrough := fun _ : ApplicationNative.Locals => invalidAnalysis
+  change analyzeBody.commands.eval callees initial fallthrough = _
+  refine (congrArg (fun commands : Command => commands.eval callees initial fallthrough) analyze_commands).trans ?_
+  change (if sourceRejected.eval callees.function initial then invalidAnalysis else
+    forKinds (fun frame k => chargeCommands.eval callees frame k) "unit" originalKinds initial
+      (fun frame => afterChargeCommands.eval callees (frame.set .unitKind "unit" (initial .unitKind "unit")) fallthrough)) = _
+  have restored (frame : ApplicationNative.Locals) :
+      afterChargeCommands.eval callees (frame.set .unitKind "unit" (initial .unitKind "unit")) fallthrough =
+        startSpecification callees (frame .bundle "sources") (frame .metadata "info") :=
+    charges_done callees _ fallthrough
+  simp only [restored, charge_loop callees (startSpecification callees)] <;>
+    simp only [wrapperControl, sourceRejected, sourceText, sourceBundle, ApplicationNative.Expr.eval,
+      ApplicationNative.Field.get, initial, ApplicationNative.Locals.set, startSpecification, afterCharges,
+      reduceCtorEq, String.reduceEq, ↓reduceIte, ↓reduceDIte] <;> rfl
 
 end Native
 
