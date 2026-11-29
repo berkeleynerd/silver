@@ -1,13 +1,14 @@
 # Bounded library packages and application units
 
-Current status, 2026-11-29 13:15 UTC: PR #424 remains draft. All six findings
-#426–#431 have integrated repairs. The #430/#431 proof repairs and the later
-Boolean source-fixture correction passed focused checks and independent review.
-Complete Lean/source/module/axiom/provenance validation passed with 1,669 modules
-and 219,642 declarations. Complete native proof and the strict audit passed all
-21,878 checks across 81 units. The final compiler build passed; the complete
-regression suite is running. Rosetta promotion and closing evidence reconciliation
-remain pending; package support is not yet claimed complete.
+Final delivery candidate, 2026-11-29: complete Linux native and Lean/actual-source
+assurance, the current compiler build and independently accepted complete
+regression/sample coverage have passed. All six findings #426–#431 have integrated
+repairs and their recorded scoped reviews. The original 817-test attempt remains
+failed with one test-fixture `ZeroDivisionError`; accepted final coverage is 800
+unchanged passes plus 17 fresh affected-file passes, with no uncovered, failing
+or skipped IDs. Final deterministic Rosetta rendering and all 12 focused tests passed;
+concrete-candidate closing review remains pending. PR #424 is still draft; no support publication, merge or successor is
+claimed by this isolated candidate.
 
 ## Selection — 2026-11-22
 
@@ -16,15 +17,16 @@ after PR #412 merged, together with the upfront runtime/profile feasibility
 part of [#421](https://github.com/berkeleynerd/silver/issues/421). The
 [authorization](session-memory.md#2026-11-22--bounded-packages-and-ravenscar-feasibility-authorized)
 also requires relevant newly enabled Rosetta samples with each language feature.
-This record describes work in progress, not currently admitted syntax.
+This record describes the implemented bounded fragment and retains its historical
+development rounds. Final delivery acceptance is tracked separately below.
 The broader [Ravenscar plan](ravenscar-tasking-plan.md) supplies the ordering;
 protected objects, tasks, entries and clock operations are later increments.
 
 ## Selected first fragment
 
 One application library package has a specification and body, alongside Main.
-Their original files remain the inputs to proof and compilation. Select one
-static dependency from Main to that package, with no cycles, package renaming,
+Their original files remain the inputs to proof and compilation. Main has one
+static dependency on that package, with no cycles, package renaming,
 child/nested/generic packages or dependency search framework. All three original
 files together must fit the existing 4,096-byte source allowance. Source-wide
 arithmetic/concatenation operators share the existing 63-operator budget across
@@ -32,8 +34,8 @@ the units; each unit's comments and strings are lexed independently. Per-express
 limits remain unchanged. These bounds retain the existing bounded proof-cost and
 storage foundation; multiple files do not multiply that allowance.
 
-The intended package exports scalar subtype/constant declarations and scalar
-function/procedure signatures. At least one routine signature requires its body
+The package exports nonempty named Integer subtypes, initialized Integer/Boolean
+constants and scalar function/procedure signatures. At least one routine signature requires its body
 under Ada's rules; the author pragma `Elaborate_Body` is not admitted. Its body contains explicitly initialized private
 Integer/Boolean state and matching routine completions in declaration order.
 Bodies use the established scalar statement, guard and finite-loop forms, with
@@ -55,52 +57,59 @@ argument. Main itself and package routines may use public constants. This keeps
 the package state/call integration within the selected capability rather than
 expanding the old closed-initializer mechanism. Exact spelling, visibility,
 elaboration, call aliasing and effect rules must be reflected together in the
-language, catalogue, native recognizer and source-bound proofs before support is
-claimed.
+language, catalogue, native recognizer and source-bound proofs. The complete
+assurance records below establish that integration; final regression and delivery
+acceptance remain separate gates.
 
-## Source, state and assurance design
+## Source, state and assurance
 
-Store the exact specification, body and Main bytes in one bounded pool, with
-half-open contiguous unit spans. Parse each unit only through its own end, so
+The implementation stores the exact specification, body and Main bytes in one
+bounded pool with half-open contiguous unit spans. It parses each unit only
+through its own end, so
 an end-of-file comment cannot swallow the next unit. Earlier declaration names
-retain their original byte positions. Snapshot each original slice separately;
-never compile or prove a flattened or annotated replacement program.
+retain their original byte positions. Each original slice is snapshotted
+separately; proof and compilation use the original units.
 
-Use package-specific signature/effect metadata. Hidden captures must not consume
-the existing source-derived explicit-formal pool: a routine can access several
-state objects whose declarations occur only once. Derive transitive read/write
-sets in body completion order. Check explicit and implicit writable aliases,
-retain read-only state facts where justified, and invalidate written state facts
-at calls. Full declared global/formal domains govern body admission; initial
+Package-specific signature/effect metadata keeps hidden captures separate from
+the source-derived explicit-formal pool: a routine can access several state
+objects whose declarations occur only once. Transitive read/write sets are
+derived in body completion order. Explicit and implicit writable aliases are
+checked, read-only state facts are retained where justified, and written state
+facts are invalidated at calls. Full declared global/formal domains govern body admission; initial
 example values cannot justify later arithmetic.
 
-The proposed mathematical integration represents captured state as implicit
-scalar inputs/results in the existing callable model. This is an internal model
-transformation, not a source rewrite. Its equivalence to shared package-state
-execution must be proved over statements and earlier calls, then connected to
-the actual source recognizer. Existing scalar safety/discharge lemmas can be
-reused only after that correspondence is established. The application endpoint
-must cover the complete selected source-unit set, elaboration and every required
-unit/entity report. A Main-only audit cannot establish package assurance.
+The mathematical integration represents captured state as implicit scalar
+inputs/results in the existing callable model. This internal model transformation
+preserves the original source. Its shared-state execution equivalence is proved
+over statements and earlier calls and connected to the actual source recognizer.
+The original-source endpoint also derives ordered public/private initialization
+and Main's actual String bounds through stateful calls, branches and loops. It
+covers the complete selected source-unit set, elaboration and required
+unit/entity reports. The [assurance account](assurance.md#bounded-library-packages)
+separates these universal/source results from the documented external-tool
+premises; a Main-only audit would not establish package assurance.
 
 ## Drivers and Rosetta delivery
 
 The [task/source assessment](../rosetta/assessment-bounded-packages-20261122.md)
 selects **Include a file** and **Queue/Definition** as newly enabled tasks.
 Include a file requires source inclusion from another file; it does not require
-package I/O or a zero-argument interface. Use a package exporting a bounded
-scalar calculation, then call it and print the result from Main. Retain and check
-all three source files, the complete report set, and expected output.
+package I/O or a zero-argument interface. Its package exports a bounded scalar
+calculation, called and printed from Main. The manifest test checks all three
+original source files, the complete report set and exact output.
 The queue demonstrates FIFO push/pop/empty using two private scalar cells,
 with explicit full and empty outcomes. It stays within the scalar-package
 fragment without arrays or private types. A separate small counter exercises
 hidden state, reset/getter operations and repeated calls with different state values.
 
 [Stage issue #425](https://github.com/berkeleynerd/silver/issues/425) tracks the
-precise Rosetta fragment and delivery bookkeeping. It remains In progress, with
-the generated Stage pending the first render of this identifier.
+precise Rosetta fragment and delivery bookkeeping. The isolated candidate renders
+`bounded-library-packages` in Stage 1, with Include a file at rank 41 and
+Queue/Definition at rank 93. Final deterministic rendering and all 12 focused Rosetta tests passed;
+concrete-candidate closing review and issue/stage-field reconciliation precede
+publication. Issues remain open until an authorized merge.
 
-Use the precise candidate identifier `bounded-library-packages`. The broad
+The precise identifier is `bounded-library-packages`. The broad
 `packages` identifier also covers private types and remains unsupported.
 **Return multiple values** and **Primality by trial division** are possible
 package-interface rewrites of already supported tasks, not new task gains.
@@ -109,29 +118,35 @@ increment; their direct-execution, library reuse or class/instance requirements
 need separate faithful assessments. Preserve prior review provenance when changing
 existing task mappings.
 
-At delivery, add the actual runnable samples, update the affected assessments,
-current-language rubric, catalogue and supported identifier, render Rosetta,
-and reconcile stage fields. Record the actual new mapping count, not a speculative
-gain. Samples exercise the universal argument; they do not replace it.
+The candidate includes both runnable mappings and the counter, their manifest
+metadata, the precise catalogue identifier, task assessments and current-language
+rubric. Its two prepared Stage 1 gains increase that stage from 91 to 93 mappings;
+broad `packages` remains unsupported. Complete regression/sample coverage is
+independently accepted; final render and all 12 focused Rosetta tests passed.
+Concrete-candidate closing review remains pending. Samples exercise the universal argument and do
+not replace it.
 
 ## Checks and integration
 
-Before the shared complete checkpoint, establish canonical focused success for
-every new/changed native helper's full contract and affected callers/callees,
-and the relevant Lean source/semantic targets. Check negative unit-name/body
-matching, missing/extra files, cross-unit visibility, uninitialized state,
-recursion/forward calls, aliasing, source/operator boundaries, end-of-file comments
-and byte-identical original-unit snapshots. Include full-domain package state,
-unused routines and compositions with existing Main forms.
+Canonical focused checks covered new/changed native helpers' complete contracts,
+affected callers/callees and relevant Lean source/semantic targets before the
+complete native/Lean/source checkpoints. Regression coverage includes unit/body
+identity, missing/extra files, visibility, initialization, earlier-only calls,
+aliases, source/operator boundaries, end-of-file comments, exact original-unit
+snapshots, complete state/formal domains, unused routines and compositions with
+existing Main forms. Independent full-inventory review accepted the complete
+repaired regression coverage; concrete final-candidate reconciliation is separate.
 
-Use one stable complete native/Lean/source checkpoint and complete applicable
-regression/sample coverage, with independent critical proof and implementation
-review. Preserve failed attempts and reuse matching successes under development.md.
-No new scheduler, mandatory cold rebuild, kernel replay or binary-attestation
-framework is selected. The host has eight CPUs shared by all managed work;
-all worker counts and thread/child affinity must respect that allocation.
+Failed and interrupted attempts retain their original status. Matching successful
+evidence is reused under development.md; no additional cold rebuild, kernel
+replay or binary-attestation framework is selected. All managed work shares the
+host's eight-CPU ceiling, including Lean threads and tool descendants.
 
 ## Initial rounds
+
+The dated checkpoint accounts below preserve their original observations and
+pending states. The opening status and final delivery reconciliation give the
+current feature scope and validation state.
 
 | Round | Selected settings | Outcome and next check |
 | --- | --- | --- |
@@ -1418,3 +1433,82 @@ Routine delivery uses selected GPT-6.1 Sol / High. A separate evidence and
 applicability reviewer uses selected `gpt-6.2-astra` / Extra High; its closing
 verdict remains pending the suite and final records. No merge or successor
 implementation is authorized.
+
+## Final delivery reconciliation — 2026-11-29
+
+The implemented fragment is `bounded-library-packages`: one original package
+specification/body plus Main, initialized private scalar state, exported Integer
+subtypes and Integer/Boolean constants, and ordered scalar routines. Broad
+packages, private types, package arrays, package I/O and the later tasking
+increments remain unsupported. The dated rounds above retain their original
+observations, failures and pending states; this section gives the current
+feature checkpoint.
+
+Complete [native proof/audit](evidence/bounded-library-packages-416-20261128/native-driver-repair/20261129T043024-b45e098e3922/summary.json)
+passed run `20261129T043024-b45e098e3922`: 21,878 checks across 81 units and the
+strict audit of 83 reports, real outer exit zero. It was a successful warm run
+with disclosed standard-session/solver-cache reuse, not a relabeling of the
+preceding failed auditor result. Complete incremental
+[Lean/source/module/axiom/provenance validation](evidence/bounded-library-packages-416-20261129/final-chain-repair/README.md)
+passed `20261129T042410-aab88f744c07`: 1,669 modules and 219,642 declarations,
+permitted foundations only. A fresh whole-project audit and source/tool/artifact
+checks passed; no clean build or independent kernel replay is claimed. Exact
+integration matched all 154 tracked native inputs, 1,779 Lean source inputs and
+fourteen native/Lean tool hashes to primary.
+
+The [current compiler build and original complete regression attempt](evidence/bounded-library-packages-416-20261129/final-regressions/README.md)
+are retained separately. Build `20261129T131445-1d2be3609aff` passed in 11.029
+seconds. Full run `20261129T131503-f46328209465` completed all 817 literal IDs in
+8573.076 seconds: 816 passes, one error, no skips, real outer exit one. The error
+was a zero-valued test-only generator threshold, not a timeout or failed kernel
+proof. Both the 95-program/158-case manifest and maximum dynamic-expression
+methods passed. Original package/Main sources, complete application reports and
+byte-exact application outputs were checked by that manifest method; there was
+no duplicate full-suite or sample run.
+
+[Repair `cd71121f75`](evidence/bounded-library-packages-416-20261129/certificate-fixture-repair/README.md)
+changes only two forced test thresholds from zero to one and adds an explanatory
+comment. Both two-/four-token fixtures still select explicit kernel witnesses;
+all assertions, negative controls, fresh helpers, memory/thread options and
+watchdogs remain unchanged. The complete affected file passed all 17 methods in
+run `20261129T154245-222e07bdd870` (69.856 seconds, real outer zero). Independent
+[repair and complete-inventory reuse acceptance](evidence/bounded-library-packages-416-20261129/final-regressions/coverage-acceptance.original.md.gz)
+compared every literal outcome, the exact AST repair and all 1,994 frozen input
+files: **800 retained passes plus 17 fresh passes cover all 817 IDs**, or 808
+after the nine module-alias pairs, with none uncovered/failing/skipped. Native,
+Lean and compiler evidence remains applicable. The original full attempt keeps
+its failed status.
+
+Actual platform is Linux x86_64. The build/full-suite and repair commands used
+an observed 16 MiB stack, eight automatically allocated workers and affinity
+0–7. Application proofs retain their existing one-worker policy; the certificate
+probe retains its one-thread per-process setting. These are distinct from the
+managed compiler/test allocation. No successful complete proof was rerun merely
+for documentation or a Git-commit change.
+
+Rosetta gains exactly **Include a file** and **Queue/Definition**. The counter is
+a composition sample. The [assessment](../rosetta/assessment-bounded-packages-20261122.md)
+preserves original assessment/model/revision fields and separately dated
+implementing-team task/source review. Final deterministic render and the existing
+12 Rosetta tests passed in [the final Rosetta packet](evidence/bounded-library-packages-416-20261129/final-rosetta/README.md):
+render `20261129T155437-19923a8b5bef`, focused tests
+`20261129T155515-ff34cc089f27` (4.650 seconds), one worker on CPU 7. The two
+positions are ranks 41 and 93 in Stage 1, increasing that stage from 91 to 93
+mappings, with 44 total stages. Broad packages remains unsupported. Final stage-field
+reconciliation and readiness publication follow closing acceptance, not an
+inferred successor authorization.
+
+**Concrete final-candidate closing acceptance: pending.** It is separate from
+the accepted proof repairs and complete-inventory reuse verdict above. PR #424
+remains draft and unmerged until that final review and publication step. Issues
+remain open until authorized merge; no feature merge or successor implementation
+is authorized. Work elapsed from the November 22 selection through this
+November 29 Linux checkpoint; the calendar interval includes retained failed
+and interrupted attempts and the documented idle integration gap, not continuous
+prover execution.
+
+Routine delivery used selected GPT-6.1 Sol / High; this thread's actual runtime
+model/effort and token/cost telemetry are not independently confirmed. The
+independent coverage review records its own confirmed Astra/Extra High turn
+context and measured telemetry separately. Its scope must not be confused with
+universal proof derivation. CLI memory was not updated.

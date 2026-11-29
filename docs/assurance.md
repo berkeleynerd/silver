@@ -68,10 +68,17 @@ The assurance targets are the User's Guide definitions of
 The [trusted boundary](trusted-boundary.md) names the frontend, proof tools,
 runtime imports, ABI and environmental assumptions used throughout.
 
-## Bounded library packages: implementation checkpoint
+## Bounded library packages
 
-The [package capability](bounded-library-packages.md) has passed complete native
-and Lean/source assurance; final regression and delivery checks remain pending.
+The [package capability](bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
+has passed complete native and Lean/source assurance, the current compiler build
+and independently accepted complete regression/sample coverage on Linux x86_64.
+The [regression record](evidence/bounded-library-packages-416-20261129/final-regressions/README.md)
+preserves the failed original attempt and accepted composition of 800 retained
+passes with 17 fresh affected-file passes. Its test-only fixture repair changes
+no compiler, proof, generator, sample or admitted rule. Final independent
+candidate reconciliation remains pending before publication. Examples exercise
+the fragment and do not replace the universal/source argument below.
 `ApplicationPackageOriginalSourceAssurance` connects accepted native `Analyze`
 execution on the original specification/body/Main Bundle to source-derived
 declaration and routine inventories, checked effects, initialization and runtime

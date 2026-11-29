@@ -1,8 +1,10 @@
 # Current build and complete regression attempt — 2026-11-29
 
-**Final coverage acceptance remains pending.** The complete attempt below remains
-failed; successful repair checks and independent full-inventory applicability
-review must be recorded separately before feature readiness.
+**Complete regression/sample coverage was independently accepted on November 29
+at `cd71121f75`.** The original complete attempt below remains failed. Accepted
+coverage combines its 800 unaffected passes with 17 fresh affected-file passes;
+no required literal test ID is uncovered, failing or skipped. Final Rosetta
+inputs and concrete delivery-candidate review remain separate.
 
 Current compiler build `20261129T131445-1d2be3609aff` passed with actual outer exit
 zero in 11.029 seconds. Full suite `20261129T131503-f46328209465` then ran all
@@ -17,9 +19,13 @@ Its traceback reaches `tests/test_lean_source.py:483`, then
 `proof/generate_source_certificate.py:213`: `ZeroDivisionError` while computing a
 recursion budget using `_RFL_TOKEN_LIMIT`. The fixture patches that limit to zero
 to force its explicit-witness path. This is the observed exception, not a timeout.
-The designated repair thread owns the minimal evidenced test-only correction and
-complete failed/affected-file checks. No production/proof source repair or whole
-suite/sample rerun is claimed here.
+The [retained test-only repair](../certificate-fixture-repair/README.md) changes
+the two forced limits from zero to one, preserving the explicit witness paths
+for the actual two-/four-token fixtures and every positive/negative assertion,
+helper build, memory/thread option and watchdog. Complete affected-file run
+`20261129T154245-222e07bdd870` passed all 17 tests in 69.856 seconds with real
+outer exit zero. No production/proof source repair or whole-suite/sample rerun
+was required.
 
 Both expensive sample methods passed in this attempt. The manifest method
 covered 95 original programs and 158 primary/argument cases, including Include a
@@ -54,5 +60,12 @@ The durable tmux session and managed lease ended; terminal capture observed no
 active managed run and all eight workers released. Selected delivery settings
 were GPT-6.1 Sol / High; runtime model/effort and token/cost telemetry were not
 independently confirmed. The live harness goal was null; CLI memory was not
-updated. Independent repair/reuse acceptance, final Rosetta checks and concrete
-final-candidate closing acceptance remain pending.
+updated. The [verbatim independent acceptance](coverage-acceptance.original.md.gz)
+and [complete interim/preflight/reuse snapshot](coverage-review.original.md.gz)
+are preserved with [raw/compressed hashes](coverage-review-snapshot.json). That
+review independently compared every actual per-ID outcome, all 1,994 input
+files and the exact two-literal test delta, and accepted 800 retained plus 17
+fresh passes. Its actual matching turn context confirmed GPT-6.2 Astra / Extra
+High; its recorded telemetry is preserved in the original report. This is the
+repair/inventory acceptance, distinct from final docs/Rosetta candidate review.
+Final Rosetta tests and that concrete-candidate closing acceptance remain pending.

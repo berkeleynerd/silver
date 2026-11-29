@@ -1,9 +1,11 @@
 # Silver language specification
 
-The bounded-library-package section for [#416](https://github.com/berkeleynerd/silver/issues/416)
-is being implemented on this branch. Its [capability record](docs/bounded-library-packages.md)
-tracks the outstanding assurance and delivery checks; package support is not yet
-claimed complete.
+The bounded-library-package fragment for [#416](https://github.com/berkeleynerd/silver/issues/416)
+is supported within the rules below. Its [capability record](docs/bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
+links complete Linux native and Lean/actual-source assurance, the current compiler
+build, independently accepted complete regression/sample coverage and scoped
+proof reviews. This isolated final delivery candidate awaits independent closing
+reconciliation before publication.
 
 The named constrained Integer-array additions for
 [#410](https://github.com/berkeleynerd/silver/issues/410) are supported within the

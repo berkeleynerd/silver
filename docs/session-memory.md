@@ -1,5 +1,22 @@
 # Session memory
 
+## 2026-11-29 — Bounded-package delivery checkpoint
+
+Complete native and Lean/actual-source assurance, the current compiler build and
+complete regression/sample coverage passed for the integrated #416 fragment.
+Independent review accepted the minimal test-fixture repair and complete
+inventory reuse; the original failed full attempt retains its status. The
+[capability record](bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
+links the actual evidence and scoped review. Include a file and Queue/Definition
+are the two precise Rosetta mappings; the counter remains a composition sample
+and broad packages remains unsupported. Final rendering and the affected Rosetta
+tests passed; independent concrete-candidate closing review remains pending
+before publication/readiness.
+This is a delivery checkpoint, not a new authorization or policy. No feature
+merge or successor implementation is authorized. The separately authorized
+performance planning below remains queued without experiments. Worca remains
+stopped. CLI memory was not updated.
+
 ## 2026-11-29 — Reopen #373 for build and proof performance tracking
 
 The owner asked whether to enrich and reopen #373 with optimization subtickets

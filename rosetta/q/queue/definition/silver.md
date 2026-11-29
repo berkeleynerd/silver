@@ -1,6 +1,6 @@
 # Queue/Definition
 
-**Candidate: proofs likely to discharge automatically.** The two-cell implementation supplies FIFO push, pop and empty over the complete declared input/state domains, with explicit full-push refusal and handled empty-pop failure. Its driver checks the sequence [] to [11] to [11,22] to [11,22] to [22] to [22,33] to [33] to [] to []; this prepared mapping uses bounded-library-packages with scalar storage, and the [task/source assessment](../../../assessment-bounded-packages-20261122.md#delivery-checkpoint) records final feature assurance, regressions and closing review as pending.
+**Candidate: proofs likely to discharge automatically.** The two-cell implementation supplies FIFO push, pop and empty over the complete declared input/state domains, with explicit full-push refusal and handled empty-pop failure. The driver produces the seven expected lines for insertion order 11, 22, 33, initial/final emptiness, full refusal and empty pop; its [delivery assessment](../../../assessment-bounded-packages-20261122.md#delivery-checkpoint) separates complete language assurance, exact-original-unit manifest execution and scoped task/source review.
 
 Position 93 in the [progression](../../../progression.md#stage-1), in stage 1.
 

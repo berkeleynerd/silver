@@ -254,9 +254,24 @@ regression coverage and scoped independent reviews are retained in the
 [capability record](docs/named-array-parameters.md#delivery-assurance-and-validation).
 The [producer account](docs/named-array-parameters-report-capacity.md) retains
 the existing report envelope. Writable, returned, unconstrained and Boolean
-named arrays remain unsupported. The accompanying delivery is prepared for
-[PR #412](https://github.com/berkeleynerd/silver/pull/412); merge requires a
-separate owner instruction.
+named arrays remain unsupported. The capability was delivered through
+[PR #412](https://github.com/berkeleynerd/silver/pull/412), merged on 2026-11-22.
+
+The [bounded library-package fragment #416](docs/bounded-library-packages.md)
+adds one application package specification/body beside Main, with exported
+Integer subtypes, initialized Integer/Boolean constants and ordered scalar
+routines, including zero-formal accessors and updates to private initialized
+Integer/Boolean state. Every routine is checked over its full declared formal
+and state domains, including unused routines. The three original files share
+4,096 source bytes and 63 arithmetic/concatenation operators and remain unchanged
+through proof and compilation. [Include a file](samples/rosetta_include_a_file/main.adb)
+and [Queue/Definition](samples/rosetta_queue_definition/main.adb) are the two
+selected Rosetta mappings; the private counter is a composition sample.
+Private types, package arrays, package I/O and broader packages remain excluded.
+Complete Linux native and Lean/actual-source assurance, the current build and
+independently accepted complete regression/sample coverage passed on Linux
+x86_64. This isolated final delivery candidate awaits closing reconciliation
+before publication.
 
 The [Find square difference sample](samples/find_square_difference.adb) stores
 the first matching index and prints ` 501` followed by a newline.

@@ -1,0 +1,34 @@
+{
+  "render-events.jsonl.gz": {
+    "sha256": "dba1bb69a9546b3c0202299d6b60b2c712b3dbe067ee42a52aac464203d37c6f",
+    "bytes": 4147
+  },
+  "stage-reconciliation-plan.json": {
+    "sha256": "8cb173e69e9d231a9f1810168dc48b6513a2d28fc476294533061eb028b90917",
+    "bytes": 3112
+  },
+  "tests-events.jsonl.gz": {
+    "sha256": "31628d8a89dcdc70acbe1e6e887eef5f52f168b013a11d3df74c6bab694dd7e2",
+    "bytes": 95597
+  },
+  "managed-events-summary.json": {
+    "sha256": "030634546ca14a3ac6c4acd4a9e5808eb2c355690bf8a02dcc8f81925ad5ca24",
+    "bytes": 5979
+  },
+  "README.md": {
+    "sha256": "9bd44f700ab36465078279e3bcbdb55bb78f4829c4bd3582b9a36565ef9537d2",
+    "bytes": 2957
+  },
+  "tests-native.log.gz": {
+    "sha256": "c031c44815bac6692a159d6c6c8106f0d92f30ee78407418388806687de8c405",
+    "bytes": 596
+  },
+  "render-native.log.gz": {
+    "sha256": "00b1eee79321506e0794720d433d680415f701829ca608cca760897758760f7e",
+    "bytes": 92
+  },
+  "summary.json": {
+    "sha256": "a5a79424389f47be22bb223ac9a23145d48516075e93da97644420a4be753793",
+    "bytes": 2733
+  }
+}

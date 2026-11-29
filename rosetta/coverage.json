@@ -32435,13 +32435,13 @@
    "risks": [],
    "size": 20,
    "approach": "The original specification, body and Main form a three-file application: Included exports Digit (0..9) and Twice, whose body returns (Value + Value), while Main assigns Included.Twice (4) to Result and prints it with Integer Image. The function checks its complete declared input domain, giving a sum in 0..18, and output remains in Main.",
-   "summary": "The retained sample faithfully demonstrates calling source from other files and prints exactly a leading space, 8 and LF. This prepared delivery mapping uses bounded-library-packages rather than broad packages; the [task/source assessment](../../assessment-bounded-packages-20261122.md#delivery-checkpoint) distinguishes retained sample execution from final feature assurance, regressions and closing review, which remain pending.",
+   "summary": "The original specification/body/Main sample faithfully demonstrates calling source from other files and prints exactly a leading space, 8 and LF. Its precise bounded-library-packages mapping and [delivery assessment](../../assessment-bounded-packages-20261122.md#delivery-checkpoint) retain task/source fidelity, complete native/Lean assurance and accepted regression coverage; the fresh manifest checks preserve all original unit bytes through proof/build and verify the exact output.",
    "confidence": "high",
    "review": {
     "date": "2026-11-28",
     "record": "assessment-bounded-packages-20261122.md",
     "setting_evidence": "Selected spawn setting; actual runtime model and effort are not independently confirmed",
-    "method": "Implementing-team reread of cached task requirements and retained original sample sources, independent FIFO/output derivation and source-hash comparison; final feature assurance, regressions and closing review pending",
+    "method": "November 28 implementing-team cached task/source review and independent FIFO/output derivation; November 29 delivery reconciliation separately records complete native/Lean assurance, current build, fresh original-unit manifest execution and independently accepted complete regression coverage",
     "model": "gpt-6.1-sol",
     "effort": "high"
    }
@@ -54941,13 +54941,13 @@
    "risks": [],
    "size": 85,
    "approach": "The separate Queue specification exports Element (0..99), Push, Pop and Empty; its body holds two initialized scalar cells and Count (0..2), while Main drives the operations and prints their outcomes. Push appends at counts zero or one and reports False without changing a full queue; Pop initializes both outputs, returns and removes the oldest cell when present, shifts the second cell when needed, and reports False on an empty queue.",
-   "summary": "The two-cell implementation supplies FIFO push, pop and empty over the complete declared input/state domains, with explicit full-push refusal and handled empty-pop failure. Its driver checks the sequence [] to [11] to [11,22] to [11,22] to [22] to [22,33] to [33] to [] to []; this prepared mapping uses bounded-library-packages with scalar storage, and the [task/source assessment](../../../assessment-bounded-packages-20261122.md#delivery-checkpoint) records final feature assurance, regressions and closing review as pending.",
+   "summary": "The two-cell implementation supplies FIFO push, pop and empty over the complete declared input/state domains, with explicit full-push refusal and handled empty-pop failure. The driver produces the seven expected lines for insertion order 11, 22, 33, initial/final emptiness, full refusal and empty pop; its [delivery assessment](../../../assessment-bounded-packages-20261122.md#delivery-checkpoint) separates complete language assurance, exact-original-unit manifest execution and scoped task/source review.",
    "confidence": "high",
    "review": {
     "date": "2026-11-28",
     "record": "assessment-bounded-packages-20261122.md",
     "setting_evidence": "Selected spawn setting; actual runtime model and effort are not independently confirmed",
-    "method": "Implementing-team reread of cached task requirements and retained original sample sources, independent FIFO/output derivation and source-hash comparison; final feature assurance, regressions and closing review pending",
+    "method": "November 28 implementing-team cached task/source review and independent FIFO/output derivation; November 29 delivery reconciliation separately records complete native/Lean assurance, current build, fresh original-unit manifest execution and independently accepted complete regression coverage",
     "model": "gpt-6.1-sol",
     "effort": "high"
    }

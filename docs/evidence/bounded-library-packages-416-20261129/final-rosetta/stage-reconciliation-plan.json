@@ -1,0 +1,113 @@
+{
+  "scope": "Read-only preflight; apply only after final concrete-candidate acceptance/publication",
+  "items": [
+    {
+      "number": 9,
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhBB8hk",
+      "constructs": null,
+      "stage_before": 1,
+      "stage_expected": 1,
+      "status_before": "Done",
+      "status_expected": "Done"
+    },
+    {
+      "number": 10,
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhBB8oI",
+      "constructs": "integer-for-loops, immutable-integers, integer-image",
+      "stage_before": 1,
+      "stage_expected": 1,
+      "status_before": "Done",
+      "status_expected": "Done"
+    },
+    {
+      "number": 11,
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhBB8vk",
+      "constructs": "for-loops, integers, procedures, ranged-subtypes, scalar-image",
+      "stage_before": 2,
+      "stage_expected": 2,
+      "status_before": "Backlog",
+      "status_expected": "Backlog"
+    },
+    {
+      "number": 12,
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhBB82k",
+      "constructs": "arrays",
+      "stage_before": 3,
+      "stage_expected": 3,
+      "status_before": "Backlog",
+      "status_expected": "Backlog"
+    },
+    {
+      "number": 229,
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhDcFYg",
+      "constructs": "interval-integer-division",
+      "stage_before": 1,
+      "stage_expected": 1,
+      "status_before": "Done",
+      "status_expected": "Done"
+    },
+    {
+      "number": 234,
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhDcFkg",
+      "constructs": "scalar-guard-refinement",
+      "stage_before": 1,
+      "stage_expected": 1,
+      "status_before": "Done",
+      "status_expected": "Done"
+    },
+    {
+      "number": 341,
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhG65vw",
+      "constructs": "scalar-functions",
+      "stage_before": 1,
+      "stage_expected": 1,
+      "status_before": "Done",
+      "status_expected": "Done"
+    },
+    {
+      "number": 393,
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhKgH8c",
+      "constructs": "named-scalar-arguments",
+      "stage_before": 1,
+      "stage_expected": 1,
+      "status_before": "Done",
+      "status_expected": "Done"
+    },
+    {
+      "number": 395,
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhKgIDM",
+      "constructs": "string-building",
+      "stage_before": 4,
+      "stage_expected": 4,
+      "status_before": "Backlog",
+      "status_expected": "Backlog"
+    },
+    {
+      "number": 404,
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhKgIQk",
+      "constructs": "bounded-string-building",
+      "stage_before": 1,
+      "stage_expected": 1,
+      "status_before": "Done",
+      "status_expected": "Done"
+    },
+    {
+      "number": 415,
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhKxmjo",
+      "constructs": "named-integer-array-parameters",
+      "stage_before": 1,
+      "stage_expected": 1,
+      "status_before": "Done",
+      "status_expected": "Done"
+    },
+    {
+      "number": 425,
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhK5hWs",
+      "constructs": "bounded-library-packages",
+      "stage_before": null,
+      "stage_expected": 1,
+      "status_before": "In progress",
+      "status_expected": "In review"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "render": {
+    "run_id": "20261129T155437-19923a8b5bef",
+    "start": {
+      "allocation": {
+        "workers": {
+          "actual": 1,
+          "automatic": 1,
+          "requested": 1
+        }
+      },
+      "available_cpus": 8,
+      "command": [
+        "python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/416-rosetta-delivery/rosetta/refresh.py",
+        "--render"
+      ],
+      "cpu_affinity": [
+        7
+      ],
+      "cpu_limit_reason": "host's eight-CPU allocation",
+      "event": "started",
+      "evidence": [],
+      "expensive": false,
+      "fingerprint": "5c4aaa489422602ac975277b2ec855e357bbbce45844052406138778c76ec1c9",
+      "host": "linux-x86_64",
+      "inputs": {
+        "arguments": [
+          "python3",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/416-rosetta-delivery/rosetta/refresh.py",
+          "--render"
+        ],
+        "mode": "tool",
+        "scope": [
+          "mode:all",
+          "compiler"
+        ]
+      },
+      "kind": "tool-python3",
+      "machine": "silver",
+      "monotonic_ns": 186612272195223,
+      "pid": 1073317,
+      "reason": "",
+      "requested_workers": 1,
+      "resource_reason": "",
+      "resource_reductions": [],
+      "resources": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/toolchain",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/toolchain"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/416-rosetta-delivery/rosetta",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/416-rosetta-delivery/rosetta"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/416-rosetta-delivery/rosetta.md",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/416-rosetta-delivery/rosetta.md"
+        }
+      ],
+      "run_id": "20261129T155437-19923a8b5bef",
+      "schema": 1,
+      "scope": [
+        "mode:all",
+        "compiler"
+      ],
+      "task": "packages-416-final-rosetta-render",
+      "utc": "2026-11-29T15:54:40.778495+00:00",
+      "workers": 1,
+      "worktree": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410",
+        "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410"
+      }
+    },
+    "finish": {
+      "duration_seconds": 5.23993119,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T155437-19923a8b5bef/native.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T155437-19923a8b5bef/native.log"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 186617450973339,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261129T155437-19923a8b5bef",
+      "utc": "2026-11-29T15:54:45.957279+00:00"
+    },
+    "observed_outer_returncode": 0
+  },
+  "tests": {
+    "run_id": "20261129T155515-ff34cc089f27",
+    "start": {
+      "allocation": {
+        "workers": {
+          "actual": 1,
+          "automatic": 1,
+          "requested": 1
+        }
+      },
+      "available_cpus": 8,
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v",
+        "-p",
+        "test_rosetta.py"
+      ],
+      "cpu_affinity": [
+        7
+      ],
+      "cpu_limit_reason": "host's eight-CPU allocation",
+      "event": "started",
+      "evidence": [],
+      "expensive": false,
+      "fingerprint": "eb080693bf1bab6afe307bdbc51412aa470a964027282b8f9871f4ce1e41474b",
+      "host": "linux-x86_64",
+      "inputs": {
+        "arguments": [
+          "-p",
+          "test_rosetta.py"
+        ],
+        "mode": "test",
+        "scope": [
+          "-p",
+          "test_rosetta.py"
+        ]
+      },
+      "kind": "test",
+      "machine": "silver",
+      "monotonic_ns": 186650347868729,
+      "pid": 1073363,
+      "reason": "",
+      "requested_workers": 1,
+      "resource_reason": "",
+      "resource_reductions": [],
+      "resources": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/416-rosetta-delivery/.silver/linux-x86_64",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/416-rosetta-delivery/.silver/linux-x86_64"
+        }
+      ],
+      "run_id": "20261129T155515-ff34cc089f27",
+      "schema": 1,
+      "scope": [
+        "-p",
+        "test_rosetta.py"
+      ],
+      "task": "packages-416-final-rosetta-tests",
+      "utc": "2026-11-29T15:55:18.854168+00:00",
+      "workers": 1,
+      "worktree": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/416-rosetta-delivery",
+        "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/416-rosetta-delivery"
+      }
+    },
+    "finish": {
+      "duration_seconds": 8.936872319,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T155515-ff34cc089f27/native.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T155515-ff34cc089f27/native.log"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 186659284723228,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261129T155515-ff34cc089f27",
+      "utc": "2026-11-29T15:55:27.791025+00:00"
+    },
+    "observed_outer_returncode": 0
+  }
+}

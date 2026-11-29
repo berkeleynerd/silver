@@ -1,0 +1,74 @@
+{
+  "utc": "2026-11-29T15:57:26.203407+00:00",
+  "platform": "Linux-7.0.14-x86_64-with-glibc2.41",
+  "managed_runs": {
+    "render": "20261129T155437-19923a8b5bef",
+    "tests": "20261129T155515-ff34cc089f27"
+  },
+  "test_count": 12,
+  "test_seconds": 4.65,
+  "workers_requested_actual": 1,
+  "cpu_affinity": [
+    7
+  ],
+  "task_count": 1782,
+  "candidate_count": 1576,
+  "stage_count": 44,
+  "stage1_before": 91,
+  "stage1_after": 93,
+  "gained_mappings": {
+    "Include a file": {
+      "rank": 41,
+      "stage": 1
+    },
+    "Queue/Definition": {
+      "rank": 93,
+      "stage": 1
+    }
+  },
+  "changed_assessment_records": [
+    "Include a file",
+    "Queue/Definition"
+  ],
+  "added_supported": [
+    "bounded-library-packages"
+  ],
+  "broad_packages_supported": false,
+  "construct_stage_changes": {
+    "string-ordering": {
+      "before": 28,
+      "after": 27
+    },
+    "packages": {
+      "before": 27,
+      "after": 28
+    }
+  },
+  "original_assessment_provenance_unchanged": true,
+  "original_sample_hashes": {
+    "samples/rosetta_include_a_file/main.adb": "306a0b964246ba3922862674fc46211cf8ddbdaf11c1dc9b2b252aa669e464f0",
+    "samples/rosetta_include_a_file/included.ads": "e7dac62555d0c2e7fa6ab99abce5354e9b2a346c71e0a09f602667774a2eef7e",
+    "samples/rosetta_include_a_file/included.adb": "904a7320fad9a36b091a10269ab0ccf5075d6a385a63f108e206e446432c8fbb",
+    "samples/package_counter/main.adb": "5346ca5a4d4c4d16c9a6847e50595fa9b462a7b9acf1c375bfcc955caf06ebfb",
+    "samples/package_counter/counter.ads": "4a2246ac036f4f9707f8a52ae0b86b1fae6554a94ac507ae63773eec4f089381",
+    "samples/package_counter/counter.adb": "9dffbc431099d21fe07c90a44d6d0c61a37a6b1982e777ebd5d53ee5d0195311",
+    "samples/rosetta_queue_definition/main.adb": "9a8235272edf4681f04cd79e15e1666d392e9c15346ce8f2fdd4a821e4d3386b",
+    "samples/rosetta_queue_definition/queue.ads": "954fed359753ac94d20629029dcd8c18a02589834d3128fcf85ffba5553afe36",
+    "samples/rosetta_queue_definition/queue.adb": "5a4e0400c019deb321f6cd65e31670728532241db4d3200f0b9fc8d72028693e"
+  },
+  "aborted_shell_launch": {
+    "returncode": 2,
+    "managed_run_started": false,
+    "tests_executed": 0,
+    "reason": "Missing local log parent directory; created before the actual managed test launch"
+  },
+  "scope": "Existing render and 12 Rosetta tooling tests including current-input seed1/seed2 determinism; no compiler build, proof, full-suite or standalone sample rerun",
+  "proposed_final_coverage_composition": {
+    "retained_original_passes": 788,
+    "fresh_certificate_file": 17,
+    "fresh_rosetta_file": 12,
+    "literal_total": 817,
+    "normalized_total": 808
+  },
+  "closing_review_at_capture": "pending exact concrete candidate acceptance"
+}

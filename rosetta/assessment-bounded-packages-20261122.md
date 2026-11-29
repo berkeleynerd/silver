@@ -2,12 +2,13 @@
 
 This assessment selects **Include a file** (cached revision 412843) and
 **Queue/Definition** (412985) as newly enabled tasks for [#416](https://github.com/berkeleynerd/silver/issues/416).
-The [capability record](../docs/bounded-library-packages.md) defines the package
-fragment and tracks implementation and assurance. The November 28 reconciliation
-is a **prepared local delivery patch**, isolated from the integration branch. Its
-supported-list entry and generated Stage 1 positions are preparation for delivery;
-complete assurance, regressions and closing review remain pending. Do not publish
-or apply this support promotion before those gates are satisfied.
+The [capability record](../docs/bounded-library-packages.md) defines the precise
+fragment and separates complete language assurance, application checks and
+scoped reviews. This isolated final delivery candidate has complete native/Lean
+assurance, a successful current build and independently accepted complete
+regression/sample coverage. Final deterministic rendering and all 12 Rosetta
+tests passed; concrete-candidate closing acceptance remains pending before
+publication.
 
 ## Include a file
 
@@ -67,12 +68,15 @@ initial and final `Empty` queries. Its seven output lines are `initially empty`,
 `queue full`, ` 11`, ` 22`, ` 33`, `queue empty`, and `finally empty`, each with LF.
 This is a bounded FIFO implementation, rather than a fixed transcript: both
 operations accept the complete declared input/state domains. All three original units passed the focused compile, proof audit and execution
-control recorded below. Complete feature assurance remains pending.
+control recorded below. At that November 22 focused checkpoint, complete
+feature assurance remained pending; the [live final-evidence section](#delivery-evidence--2026-11-29)
+records the subsequent complete native/Lean passes and remaining delivery gates.
 
 The native implementation author checked that this design fits the selected
 scalar-package rules; that check is an implementing-team scope review, not
-independent proof evidence. This task adds a second newly runnable mapping when
-the delivery checks pass.
+independent proof evidence. This is the second selected mapping in the prepared
+bounded fragment; complete regression coverage is accepted and publication
+still awaits independent concrete-candidate closing reconciliation.
 
 ## Package-state driver and other candidates
 
@@ -91,8 +95,9 @@ The following cached tasks were checked against their actual requirements:
 | Singleton (413229) | Requires a class with one instance and operations on its non-static members. A private scalar package counter alone does not establish that interface. |
 | Return multiple values; Primality by trial division | Already have faithful supported callable mappings. Repackaging them would illustrate packages but would not gain a new task. Preserve their current mappings and review provenance. |
 
-Broad `packages` includes private types and remains unsupported. The expected
-gain is two newly runnable mappings, subject to successful delivery validation.
+Broad `packages` includes private types and remains unsupported. The isolated
+candidate has exactly two Stage 1 gains; publication remains subject to
+concrete-candidate closing acceptance.
 
 ## Delivery checkpoint
 
@@ -103,30 +108,55 @@ records the exact three-file snapshots and expected outputs for both Rosetta
 drivers and the counter. This exercises the implementation; it does not replace
 complete language assurance.
 
-### Final evidence — pending
+### Delivery evidence — 2026-11-29
 
-The isolated preparation adds only `bounded-library-packages` to the supported
-list, updates the assessor's precise scope and admission/display entries, and
-reconciles only the two task records. Original October 15 assessment fields and
-the November 22 assessment/review attribution below are retained; the November 28
-review has separate metadata. The counter remains a composition example and
-broad `packages` remains unsupported.
+Only `bounded-library-packages` is added to the supported list. The assessor's
+precise scope and admission/display entries and these two task records agree;
+broad `packages` remains unsupported. Original October 15 assessment fields and
+the November 22 assessment/review attribution below are retained. The November 28
+task/source review is separate from this delivery reconciliation and from
+independent proof and inventory reviews. The counter remains a composition
+example rather than a third task gain.
 
-Before application/publication, the integration lead must supply current-input
-evidence for the complete native proof/audit, complete Lean/source/module/axiom
-audit, final compiler build, complete applicable regression/sample coverage and
-independent closing review. Evidence must bind the actual original specification,
-body and Main bytes through application proof and compilation, cover package as
-well as Main reports, and verify the manifest outputs. The retained November 22
-sample result alone does not establish any of those final checkpoints.
+Complete Linux x86_64 native run `20261129T043024-b45e098e3922` passed all
+21,878 checks across 81 units and the strict audit of 83 reports, real outer zero.
+The [retained summary](../docs/evidence/bounded-library-packages-416-20261128/native-driver-repair/20261129T043024-b45e098e3922/summary.json)
+distinguishes its warm session/cache reuse from earlier failed attempts.
+Complete incremental Lean/provenance run `20261129T042410-aab88f744c07` passed a
+fresh whole-project module/axiom audit: 1,669 modules and 219,642 declarations,
+permitted foundations only. The [accepted repair/complete Lean packet](../docs/evidence/bounded-library-packages-416-20261129/final-chain-repair/README.md)
+retains source correspondence, exact inputs and independent proof reviews. No
+clean build or independent kernel replay is claimed.
 
-Replace this pending section and the prepared/pending wording in the task
-summaries and current-language rubric with the actual evidence at delivery, then
-re-render. The lead separately reconciles language/catalogue/capability/roadmap
-status and stage issue [#425](https://github.com/berkeleynerd/silver/issues/425),
-including all existing stage fields. A prepared Stage 1 position does not authorize
-a merge, a successor or closing an issue whose criterion requires an authorized
-merge. No final assurance or sample rerun is claimed by this patch.
+The [current build and original complete regression record](../docs/evidence/bounded-library-packages-416-20261129/final-regressions/README.md)
+retain build `20261129T131445-1d2be3609aff` (passed) and complete test attempt
+`20261129T131503-f46328209465` (817 tests, 816 passes and one test-fixture error,
+real outer one). The fixture forced a zero generator threshold; its existing
+budget calculation divided by that threshold. The minimal [test-only repair](../docs/evidence/bounded-library-packages-416-20261129/certificate-fixture-repair/README.md)
+uses one for both forced paths, preserving all kernel controls and watchdogs.
+Complete affected-file run `20261129T154245-222e07bdd870` passed all 17 methods.
+[Independent complete-inventory acceptance](../docs/evidence/bounded-library-packages-416-20261129/final-regressions/coverage-acceptance.original.md.gz)
+accounts for 800 unchanged retained passes plus 17 fresh passes: all 817 literal
+IDs (808 normalized), with none uncovered, failing or skipped. The original full
+attempt remains failed, and the complete native/Lean evidence remains applicable.
+
+The fresh manifest method passed all 95 programs and 158 primary/argument cases,
+including these two drivers and the counter. It checks original specification,
+body and Main bytes through application proof and build, complete package/Main
+reports and byte-exact outputs. The maximum dynamic-expression method also
+passed. These sample results exercise the universal/source argument rather than
+replace it. Primary integration independently matched all 1,779 Lean source
+inputs, 154 tracked native inputs and fourteen tool executables; frozen test
+inputs and the current compiler binary stayed unchanged during the full attempt.
+
+[Final Rosetta validation](../docs/evidence/bounded-library-packages-416-20261129/final-rosetta/README.md)
+passed: render `20261129T155437-19923a8b5bef` and all 12 existing tests in
+`20261129T155515-ff34cc089f27` (4.650 seconds), one worker on CPU 7. Include a
+file is rank 41 and Queue/Definition rank 93 in Stage 1 (91 to 93 mappings;
+44 stages overall). Concrete-candidate independent closing acceptance and
+publication/stage-field reconciliation are separate remaining steps. [#425](https://github.com/berkeleynerd/silver/issues/425)
+and the feature/finding issues stay open until an authorized merge; no successor
+or feature merge is authorized.
 
 The integration lead reread the cached task texts and Include a file's Ada
 example, compared the selected sources and independently derived their output.
@@ -150,7 +180,7 @@ the FIFO sequence and seven exact output lines above, including the full push
 and empty pop leaving state unchanged. This source/output review does not claim
 execution on the final compiler or universal assurance.
 
-The current delivery-preparation selected spawn setting is GPT-6.1 Sol / High,
+The November 28 delivery-preparation selected spawn setting was GPT-6.1 Sol / High,
 confirmed by the integration lead; actual runtime model and effort are not
 independently confirmed. No live model/effort setting or cost measurement is
 inferred from the repository role policy. This review is separate from the historical lead
