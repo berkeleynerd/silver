@@ -1,12 +1,16 @@
 # Bounded library packages and application units
 
-Current status, 2026-11-28 23:52 UTC: PR #424 remains draft. The original-source
+Current status, 2026-11-29 00:06 UTC: PR #424 remains draft. The original-source
 endpoint and findings #426–#429 have integrated repairs and scoped review.
+The assembled-chain review found two further medium correspondence gaps:
+ordered initializer execution (#430) and actual String bounds through stateful
+Main execution (#431). Both are being repaired within this delivery.
 The latest complete native run proved all 21,878 obligations but failed its
 strict audit on two arithmetic warnings. The exact grouping repair now passes
 complete helper/unit checks and its corresponding Lean model/source bridge.
-Final package-source validation is running from retained incremental work,
-followed by complete Lean provenance validation and a fresh native audit.
+The frozen package-source batch continues from retained incremental work.
+Complete Lean provenance validation and the fresh native audit follow the two
+new proof repairs, focused checks and independent review.
 Final compiler build, regressions, Rosetta promotion and closing review remain
 open; package support is not yet claimed complete.
 
@@ -1340,3 +1344,39 @@ Routine observation and Rosetta preparation use selected GPT-6.1 Sol / High;
 proof/source ownership and critical review retain their recorded Astra Max
 selection. Live lead settings and token/cost measurements were not independently
 exposed in this continuation. No merge or successor implementation is authorized.
+
+### Assembled-chain review and remaining composition repairs, 2026-11-29
+
+The independent [review of `43d569b217`](reviews/review-packages-final-chain-43d569b217.md)
+confirmed two medium findings, independently checked by the integration lead.
+It found no incorrect native result or unsafe admitted execution. The existing
+per-object and byte-value safety theorems remain valid; their missing composition
+arguments must be supplied before the feature's original-source assurance is
+complete.
+
+- [#430](https://github.com/berkeleynerd/silver/issues/430): evaluate each public
+  and private initializer in the store produced by its preceding declarations,
+  prove that store fits the next original frame, and connect the resulting values
+  to Main's imported constants and initial package state. The present pointwise
+  theorem assumes a fitting store separately for each row.
+- [#431](https://github.com/berkeleynerd/silver/issues/431): carry actual Ada
+  String endpoint and concatenation-grouping bounds through reached Main
+  statements, branches and iterations as calls update package state. The current
+  package theorem covers declaration bounds and byte-value fits; the standalone
+  body theorem uses a fixed callable environment and needs an application-aware
+  counterpart.
+
+Separate Astra Max proof owners are preparing the ordered-elaboration and
+String-bounds arguments. The source owner retains ownership of their shared
+endpoint integration; the reviewer remains independent for the repair review.
+No native, admission, declared-domain or external-tool-contract change is
+selected. The productive six-target batch remains frozen and monitored by the
+existing Sol High thread. Its terminal record and objects will be retained;
+the subsequent complete Lean launch waits for both reviewed repairs and focused
+full-domain success. The required complete native audit, build/regressions,
+Rosetta delivery and closing evidence review remain pending.
+
+The critical review selected `gpt-6.2-astra` / Max and inspected the frozen chain
+from 23:54 to 00:03 UTC. Actual live settings and token/cost readings were not
+independently exposed. The report names the inspected joins and retained scoped
+reviews; it does not claim execution of any pending validation.

@@ -80,6 +80,14 @@ the native import meanings, preserving the same Bundle through parsing,
 generation, proof and build. The source witness carries syntax and reader
 relations; semantic checking and discharge are derived conclusions.
 
+The [assembled-chain review](reviews/review-packages-final-chain-43d569b217.md)
+identified two remaining joins before this package assurance is complete:
+ordered original initializer execution must produce the stores used by later
+initializers and Main (#430), and the actual String endpoint/grouping property
+must follow Main's body as calls update package state (#431). The current
+conditional per-initializer values, declaration-bound traces and byte-value
+safety results do not alone establish those two conclusions.
+
 `ApplicationPackageOriginalToolAssurance.checks_exact` relates its typed checks
 to the complete modeled obligations, including raw package and Main/local-callable
 range expressions, initializer arithmetic, String/Character/argument bounds,
