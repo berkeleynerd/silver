@@ -2,10 +2,21 @@
 
 Reviewed commit `f6b7e22223154cb4b2c99a4d12f02b1862a630d8`, base
 `c13e1cd302a2e5b694a40e37d2ae217bb23e139f`, on Linux x86_64, 2026-11-29.
-The owner authorized all required repairs, **without any new proof runs**.
+The owner initially authorized all required repairs **without new proof runs**,
+then authorized the described validation sequence with **“Proceed”** after the
+source checkpoint and timing estimate. [Authorization](../../session-memory.md#2026-11-29--resume-package-review-proof-validation).
 The required source edits are prepared and have received scoped static review.
 They are not validated Lean or native assurance. PR #424 remains draft,
 unmerged and not ready to merge; findings #437–#441 remain open for validation.
+
+Validation starts from source checkpoint `e62ddae5fe`. Reuse the complete native
+workspace at `tmp/packages-416-proof-timeout` (prior branch
+`fix/native-spans-416`, commit `06f4df6a02`) and Lean workspace at
+`tmp/actual-name-step-416` (prior branch `fix/original-source-endpoint-416`, commit
+`1a2cd6f8c2`). Both have clean tracked files; their original branches and
+untracked/ignored artifacts are retained while fresh validation branches use the
+repaired source. Normal runner synchronization and dependency checks determine
+cache applicability. No cold rebuild or new cache framework is selected.
 
 ## Review and assessment
 
@@ -99,8 +110,8 @@ unlock no additional Rosetta mapping.
 Formal work is split into Astra Max source-semantics, joint-reader-model and
 native-wrapper streams with separate worktrees and file ownership. Root owns
 name admission/correspondence, package policy tests, records and integration.
-The limits cover direct tools, editor/LSP checks and tests: **no Lean, Lake,
-GNATprove or solver execution**. Certificate generation emits unvalidated source
+During source preparation the limit covered direct tools, editor/LSP checks and
+tests: **no Lean, Lake, GNATprove or solver execution**. Certificate generation emitted unvalidated source
 data only. Ordinary compiler builds and tests of existing audit code do not
 establish proof acceptance.
 
@@ -160,7 +171,7 @@ modules are reachable. Local record links and edited-source whitespace were
 checked; raw retained diagnostic output and the original assessment retain their
 whitespace. No Lean elaboration was involved in these checks.
 
-After the owner permits proof execution:
+Authorized validation sequence:
 
 1. Build/check the nine excluded names and preserved controls, and run focused
    complete native contracts affected by `Package_Name_Allowed` and its callers.

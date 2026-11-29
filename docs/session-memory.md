@@ -1,5 +1,17 @@
 # Session memory
 
+## 2026-11-29 — Resume package-review proof validation
+
+After the source-only repair checkpoint and the proof scope/timing estimate, the
+owner instructed **“Proceed.”** This authorizes focused complete native
+contracts, focused Lean repair checks, complete native and Lean/source assurance,
+and the applicable application/regression checks for #416 / PR #424. It supersedes
+the earlier no-new-proof-run boundary for this delivery. Repair failures within
+that scope, preserve successful caches and failed evidence, and keep all work
+within the host's shared eight-CPU allocation. No feature merge or successor
+implementation is authorized. The [response record](reviews/review-f6b7e22223/README.md)
+tracks validation outcomes. Worca remains stopped; CLI memory was not updated.
+
 ## 2026-11-29 — Repair the external package review without new proof runs
 
 After reviewing Claude Fable 5.2 Max's PR #424 report and the independent
