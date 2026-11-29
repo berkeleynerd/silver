@@ -68,8 +68,9 @@ theorem Imports.admitted_of_native (imports : Imports) (storage : ApplicationPac
       imports.mainOther imports.other) (locals .bundle "sources") at same
   exact ⟨represented, (congrArg ApplicationAdmission.AnalysisResult.accepted same).trans accepted⟩
 
-/-- The native wrapper fixes the original Bundle's source reading. Its actual
-argument witness supplies the header traces and full runtime soundness. -/
+/-- Native acceptance supplies an original program with its own argument's
+header traces and runtime soundness. Every independent source reading agrees
+on its complete ordered checks and process result. -/
 theorem Imports.accepted_assurance (imports : Imports) (storage : ApplicationPackageSourceBridge.WrapperStorage)
     (locals : ApplicationNative.Locals) (represented : (locals .bundle "sources").Representable)
     (accepted : (ApplicationAdmission.Native.analyzeBody.eval
@@ -79,7 +80,10 @@ theorem Imports.accepted_assurance (imports : Imports) (storage : ApplicationPac
         program.Selected ∧ program.source.NativeFacts ∧ program.source.Checked ∧ program.source.Semantic ∧
           program.source.InitialValues ∧ program.source.HeaderBoundsAt program.fallback ∧
           program.source.RuntimeSoundAt program.fallback ∧ program.SourceInitialized ∧
-          program.source.BodyBounds program.source.checks := by
+          program.source.BodyBounds program.source.checks ∧
+          ∀ original : OriginalTools.Program imports.context (locals .bundle "sources"),
+            program.source.checks = original.source.checks ∧
+              ∀ environment, program.execute environment = original.execute environment := by
   have admitted := imports.admitted_of_native storage locals represented accepted
   let reading := imports.context.read (locals .bundle "sources") admitted
   let program := reading.program
@@ -92,11 +96,11 @@ theorem Imports.accepted_assurance (imports : Imports) (storage : ApplicationPac
   exact ⟨ApplicationPackageSourceBridge.Actual.checked_source, program, ⟨admitted, rfl⟩, native, checked,
     semantic, values, program.source.header_bounds_at native checked program.argument,
     program.source.runtime_sound_at native checked semantic program.argument,
-    program.source_initialized values, program.body_bounds native checked semantic⟩
+    program.source_initialized values, program.body_bounds native checked semantic, program.observations⟩
 
-/-- Parsing, generation and build consume the original Bundle. The same
-source-selected program supplies its obligations and execution for every
-environment, including external failures. -/
+/-- Parsing, generation and build consume the original Bundle. For each
+independent reading, emitted checks refine its original schemas and the
+built artifact realizes exactly its process result, including failures. -/
 theorem Imports.executable_pipeline (imports : Imports) {Artifact : Type}
     (tools : Tools Artifact) (contract : ToolContract imports.context tools)
     (storage : ApplicationPackageSourceBridge.WrapperStorage) (locals : ApplicationNative.Locals)
@@ -114,19 +118,33 @@ theorem Imports.executable_pipeline (imports : Imports) {Artifact : Type}
         (∃ dischargeSteps, dischargeSteps ≤ program.source.obligations.length + 1 ∧
           Semantics.DischargeSteps program.source.obligations true dischargeSteps) ∧
         Pipeline tools (locals .bundle "sources") artifact steps ∧
-        ∀ environment,
-          tools.execute artifact environment (program.execute environment) ∧
-          (∀ result, tools.execute artifact environment result → program.SpecifiedOutcome environment result) ∧
-          (environment.Healthy → tools.execute artifact environment
-            ⟨program.expectedStatus environment, program.intendedBytes environment⟩) := by
-  obtain ⟨actual, program, selected, native, checked, semantic, values, bounds, runtime, initialized, bodyBounds⟩ :=
+        ∀ original : OriginalTools.Program imports.context (locals .bundle "sources"),
+          program.source.checks = original.source.checks ∧
+          (∀ checks generationSteps, tools.generate (locals .bundle "sources") checks generationSteps →
+            ∀ check ∈ checks, ∃ schema ∈ original.source.checks, check.Refines schema) ∧
+          ∀ environment,
+            program.execute environment = original.execute environment ∧
+            tools.execute artifact environment (original.execute environment) ∧
+            (∀ result, tools.execute artifact environment result →
+              result = original.execute environment ∧ original.SpecifiedOutcome environment result) ∧
+            (environment.Healthy → tools.execute artifact environment
+              ⟨original.expectedStatus environment, original.intendedBytes environment⟩) := by
+  obtain ⟨actual, program, selected, native, checked, semantic, values, bounds, runtime, initialized,
+    bodyBounds, agrees⟩ :=
     imports.accepted_assurance storage locals represented accepted
-  obtain ⟨artifact, steps, pipeline⟩ := automatic_pipeline contract program selected native checked semantic
+  obtain ⟨artifact, steps, pipeline⟩ := automatic_pipeline contract program native checked semantic
   have terminates := Semantics.discharge_terminates program.source.obligations
   rw [semantic.discharged] at terminates
-  exact ⟨actual, program, artifact, steps, selected, native, checked, semantic, values, bounds, runtime,
+  refine ⟨actual, program, artifact, steps, selected, native, checked, semantic, values, bounds, runtime,
     initialized, bodyBounds, program.source.checks_exact, program.source.checks_fragment native checked semantic,
-    semantic.discharged, terminates, pipeline,
-    pipeline_execution contract program selected native checked semantic pipeline⟩
+    semantic.discharged, terminates, pipeline, ?_⟩
+  intro original
+  obtain ⟨schemas, behavior⟩ := agrees original
+  refine ⟨schemas, fun _ _ generated => contract.generation_for original (program.admitted native) generated, ?_⟩
+  have facts : original.source.NativeFacts ∧ original.source.Checked ∧ original.source.Semantic := by
+    rw [← program.unique original]
+    exact ⟨native, checked, semantic⟩
+  intro environment
+  exact ⟨behavior environment, pipeline_execution contract original facts.1 facts.2.1 facts.2.2 pipeline environment⟩
 
 end Silver.ApplicationPackageOriginal.Actual

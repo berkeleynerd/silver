@@ -1,6 +1,6 @@
 module
 
-public import Silver.ApplicationPackageOriginalAssembly
+public import Silver.ApplicationPackageOriginalSyntaxUnique
 
 @[expose] public section
 
@@ -76,6 +76,16 @@ theorem argument_fallback_unique {text left right : Source} {entry : ParserState
     cases second with
     | present two => exact argument_literal_unique one two
 
+/-- Independent programs on the original Bundle have the same parsed histories,
+syntax and argument literal. This comparison takes only source witnesses. -/
+theorem Program.unique {context : Context} {sources : ApplicationUnits.Bundle}
+    (left right : Program context sources) : left = right := by
+  rcases left with ⟨source, fallback, argument⟩
+  rcases right with ⟨source', fallback', argument'⟩
+  cases SourceMeaning.unique source source'
+  cases argument_fallback_unique argument argument'
+  rfl
+
 /-- Follow the actual specification and body reads, their routine and header
 inventories, then Main in that exact package environment. Mathematical choice
 extracts finite data at each existing source-reader existence theorem. Every
@@ -117,15 +127,14 @@ noncomputable def Context.read (context : Context) (sources : ApplicationUnits.B
   have argumentRead := source.original_argument native
   exact ⟨⟨source, Classical.choose argumentRead, Classical.choose_spec argumentRead⟩, native, checked⟩
 
-/-- All physical phases refer to this original-source reading. -/
+/-- The program picked by admission, whose source data agree with every
+independent reading by `Program.unique`. -/
 def Program.Selected {context : Context} {sources : ApplicationUnits.Bundle}
     (program : Program context sources) : Prop :=
   ∃ admitted : context.Admitted sources, program = (context.read sources admitted).program
 
 theorem Program.Selected.unique {context : Context} {sources : ApplicationUnits.Bundle}
-    {left right : Program context sources} (first : left.Selected) (second : right.Selected) : left = right := by
-  obtain ⟨_, rfl⟩ := first
-  obtain ⟨_, rfl⟩ := second
-  rfl
+    {left right : Program context sources} (_first : left.Selected) (_second : right.Selected) : left = right :=
+  Program.unique left right
 
 end Silver.ApplicationPackageOriginal.OriginalTools

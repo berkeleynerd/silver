@@ -197,12 +197,19 @@ theorem Program.healthy_execution (program : Program context sources)
 def BoundedFragment (checks : List Predicate.Check) : Prop :=
   ∀ check ∈ checks, check.InFragment
 
-theorem Program.Selected.observations {left right : Program context sources}
-    (first : left.Selected) (second : right.Selected) :
+/-- Every original reading supplies the same ordered checks and the same
+process result on every output environment and runtime argument list. -/
+theorem Program.observations (left right : Program context sources) :
     left.source.checks = right.source.checks ∧
       ∀ environment, left.execute environment = right.execute environment := by
-  cases first.unique second
+  cases left.unique right
   exact ⟨rfl, fun _ => rfl⟩
+
+theorem Program.Selected.observations {left right : Program context sources}
+    (_first : left.Selected) (_second : right.Selected) :
+    left.source.checks = right.source.checks ∧
+      ∀ environment, left.execute environment = right.execute environment :=
+  left.observations right
 
 structure Tools (Artifact : Type) where
   parse : ApplicationUnits.Bundle → Nat → Prop
@@ -235,6 +242,30 @@ structure ToolContract (context : Context) {Artifact : Type} (tools : Tools Arti
   compilationRealizes : ∀ sources (admitted : context.Admitted sources) artifact buildSteps,
     tools.build sources artifact buildSteps →
       ∀ environment, tools.execute artifact environment ((context.read sources admitted).program.execute environment)
+
+/-- Transport the generator's existing contract to independently read
+source syntax, preserving ordered source schemas and emitted refinement. -/
+theorem ToolContract.generation_for {Artifact : Type} {tools : Tools Artifact}
+    (contract : ToolContract context tools) (program : Program context sources) (admitted : context.Admitted sources)
+    {checks : List Predicate.Check} {steps : Nat} (generated : tools.generate sources checks steps) :
+    ∀ check ∈ checks, ∃ schema ∈ program.source.checks, check.Refines schema := by
+  have ordered := ((context.read sources admitted).program.observations program).1
+  rw [← ordered]
+  exact contract.generationFaithful sources admitted checks steps generated
+
+/-- Every artifact built from this Bundle realizes, and can only return,
+the process result of any independent reading of the original source. -/
+theorem ToolContract.execution_for {Artifact : Type} {tools : Tools Artifact}
+    (contract : ToolContract context tools) (program : Program context sources) (admitted : context.Admitted sources)
+    {artifact : Artifact} {steps : Nat} (built : tools.build sources artifact steps) (environment : Sequence.Environment) :
+    tools.execute artifact environment (program.execute environment) ∧
+      ∀ result, tools.execute artifact environment result → result = program.execute environment := by
+  have same := ((context.read sources admitted).program.observations program).2 environment
+  constructor
+  · rw [← same]
+    exact contract.compilationRealizes sources admitted artifact steps built environment
+  · intro result executed
+    exact (contract.compilationPreserves sources admitted artifact steps built environment result executed).trans same
 
 /-- The mathematical builder returns the Bundle. Both its generated
 inventory and the artifact's process result are determined by the same
@@ -282,51 +313,48 @@ inductive Pipeline {Artifact : Type} (tools : Tools Artifact)
         (parseSteps + generateSteps + proofSteps + librarySteps + buildSteps)
 
 theorem generated_fragment {Artifact : Type} {tools : Tools Artifact}
-    (contract : ToolContract context tools) (program : Program context sources) (selected : program.Selected)
+    (contract : ToolContract context tools) (program : Program context sources)
     (native : program.source.NativeFacts) (checked : program.source.Checked)
     (semantic : program.source.Semantic) {checks : List Predicate.Check} {steps : Nat}
     (generated : tools.generate sources checks steps) : BoundedFragment checks := by
-  obtain ⟨admitted, same⟩ := selected
   intro check member
   obtain ⟨schema, present, refined⟩ :=
-    contract.generationFaithful sources admitted checks steps generated check member
-  rw [← same] at present
+    contract.generation_for program (program.admitted native) generated check member
   exact Predicate.Check.fragment_of_refines refined
     (program.source.checks_fragment native checked semantic schema present)
 
 theorem automatic_pipeline {Artifact : Type} {tools : Tools Artifact}
-    (contract : ToolContract context tools) (program : Program context sources) (selected : program.Selected)
+    (contract : ToolContract context tools) (program : Program context sources)
     (native : program.source.NativeFacts) (checked : program.source.Checked)
     (semantic : program.source.Semantic) :
     ∃ artifact steps, Pipeline tools sources artifact steps := by
   obtain ⟨parseSteps, parsed⟩ := contract.parseCompletes sources (program.admitted native)
   obtain ⟨checks, generateSteps, generated⟩ := contract.generationCompletes sources parseSteps parsed
   obtain ⟨proofSteps, proved⟩ := contract.boundedProofCompletes checks
-    (generated_fragment contract program selected native checked semantic generated)
+    (generated_fragment contract program native checked semantic generated)
   obtain ⟨librarySteps, library⟩ := contract.fixedLibraryProofCompletes
   obtain ⟨artifact, buildSteps, built⟩ := contract.buildCompletes sources parseSteps parsed
   exact ⟨artifact, _, .complete parsed generated proved library built⟩
 
 theorem pipeline_execution {Artifact : Type} {tools : Tools Artifact}
-    (contract : ToolContract context tools) (program : Program context sources) (selected : program.Selected)
+    (contract : ToolContract context tools) (program : Program context sources)
     (native : program.source.NativeFacts) (checked : program.source.Checked)
     (semantic : program.source.Semantic) {artifact : Artifact} {steps : Nat}
     (pipeline : Pipeline tools sources artifact steps) :
     ∀ environment,
       tools.execute artifact environment (program.execute environment) ∧
-      (∀ result, tools.execute artifact environment result → program.SpecifiedOutcome environment result) ∧
+      (∀ result, tools.execute artifact environment result →
+        result = program.execute environment ∧ program.SpecifiedOutcome environment result) ∧
       (environment.Healthy → tools.execute artifact environment
         ⟨program.expectedStatus environment, program.intendedBytes environment⟩) := by
-  obtain ⟨admitted, same⟩ := selected
   cases pipeline with
   | complete parsed generated proved library built =>
     intro environment
-    have actual := contract.compilationRealizes sources admitted _ _ built environment
-    rw [← same] at actual
+    obtain ⟨actual, preserves⟩ := contract.execution_for program (program.admitted native) built environment
     refine ⟨actual, ?_, ?_⟩
     · intro result executed
-      have outcome := contract.compilationPreserves sources admitted _ _ built environment result executed
-      rw [← same] at outcome
+      have outcome := preserves result executed
+      refine ⟨outcome, ?_⟩
       rw [outcome]
       exact program.execution_specified environment
     · intro healthy
