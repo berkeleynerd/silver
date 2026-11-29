@@ -15,7 +15,7 @@ set_option maxHeartbeats 10000000
 /- This literal token proposal avoids repeatedly evaluating the copied fragment's
 lexer. It carries no authoritative-source claim. The full certified lexer tokens
 must separately satisfy Checked at integration. Original fragment SHA256:
-433d544268f5838b8a06e944d96f2fecf4c54769328c48615121d57430d40e2b -/
+5be4a25e2187710cb00272c13a1f5833cd8d11aa18eb798028d3d77e49307379 -/
 def candidateTokens : List String := [
   "function", "package_word", "(", "text", ":", "string", ";", "position", ":", "literal_position", ";", "word",
   ":", "string", ")", "return", "literal_position", "with", "global", "=>", "null", ",", "pre", "=>",
@@ -49,7 +49,16 @@ def candidateTokens : List String := [
   ",", "\"interfaces\"", ")", "and", "then", "not", "name_is", "(", "text", ",", "name", ".",
   "first", ",", "name", ".", "after", ",", "\"system\"", ")", "and", "then", "not", "name_is",
   "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"gnat\"",
-  ")", "and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",",
+  ")",
+    "and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"calendar\"", ")",
+    "and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"text_io\"", ")",
+    "and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"directio\"", ")",
+    "and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"ioexcept\"", ")",
+    "and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"machcode\"", ")",
+    "and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"sequenio\"", ")",
+    "and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"unchconv\"", ")",
+    "and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"unchdeal\"", ")",
+    "and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"interfac\"", ")", "and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",",
   "name", ".", "after", ",", "\"silver_arguments\"", ")", "and", "then", "not", "name_is", "(", "text",
   ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"silver_output_libc\"", ")", "and",
   "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".",

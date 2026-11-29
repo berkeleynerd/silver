@@ -1,5 +1,25 @@
 # Session memory
 
+## 2026-11-29 — Repair the external package review without new proof runs
+
+After reviewing Claude Fable 5.2 Max's PR #424 report and the independent
+assessment, the owner instructed **“Let's make all required changes but stop
+short of running any new proof runs.”** Implement the confirmed runtime filename
+exclusions, source-only executable semantics and procedure-mode repair, own-witness
+safety exports, joint import model, native wrapper composition, report-policy
+negative tests and record corrections within the existing #416 delivery.
+The [review response](reviews/review-f6b7e22223/README.md) records findings,
+repair ownership, evidence and the deferred validation sequence.
+
+Do not launch Lean, Lake, GNATprove, solver experiments or tests that invoke
+them. Source-certificate generation without kernel execution, static inspection,
+ordinary compilation and tests that only exercise existing auditors are within
+scope. No new assurance result or merge readiness may be claimed from these
+edits. Preserve prior successful and failed evidence as history. Complete proof
+validation and merge remain outstanding; no successor feature is authorized.
+The shared eight-CPU ceiling and stop-Worca instruction remain. CLI memory was
+not updated.
+
 ## 2026-11-29 — Refine performance tickets before returning to #424
 
 The owner instructed **“Let's update the tickets with the refinements suggested

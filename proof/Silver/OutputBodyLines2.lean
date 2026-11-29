@@ -99,6 +99,12 @@ def outputBodyTokens_line_02b070e5821b9e34fa550218bf3a9406ca73ab598092027ac305ec
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_02b292baf91c6f7b2f7d1993f29f460ad8cd01c00a6f8090df0aa141fdd4caf8 : LineCertificate where
+  text := "      and then not Name_Is (Text, Name.First, Name.After, \"unchconv\")"
+  tokens := ["and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"unchconv\"", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_02b3ad0340a89d0445acd92c90a429b79c67aa2f6d951065ac3849ede3eaed33 : LineCertificate where
   text := "       Post => Valid_State (Text, Array_Declaration_Model'Result)"
   tokens := ["post", "=>", "valid_state", "(", "text", ",", "array_declaration_model", "'", "result", ")"]

@@ -108,6 +108,11 @@ class SilverIntegrationTests(unittest.TestCase):
                           "Wide_Character", "Wide_Wide_Character", "String", "Wide_String",
                           "Wide_Wide_String", "Duration", "Constraint_Error", "Program_Error",
                           "Storage_Error", "Tasking_Error", "Numeric_Error", "ASCII"])
+        self.assertEqual(packages["runtime_filename_exclusions"],
+                         ["Calendar", "Text_IO", "Directio", "Ioexcept", "Machcode",
+                          "Sequenio", "Unchconv", "Unchdeal", "Interfac"])
+        self.assertIn("Silver/pinned-toolchain restriction",
+                      packages["runtime_filename_exclusion_purpose"])
         self.assertEqual(packages["runtime_operation_hiding"],
                          "application package identity hides same-named use-visible Put_Line, Put, "
                          "First_Or_Default, Input_Is_Valid or Reject; qualified runtime calls remain available")

@@ -7929,6 +7929,9 @@ is
    --  Ada RM A.1 forbids library-unit homographs of Standard declarations.
    --  Include the pinned GNAT implementation-defined numeric types and the
    --  obsolescent ASCII package, as well as language-defined declarations.
+   --  Also exclude pinned runtime filename stems: GNAT treats eight as
+   --  predefined units, while interfac shadows Interfaces used by the runtime.
+   --  These filename restrictions are Silver/toolchain limits, not RM A.1.
    function Package_Name_Allowed
      (Text : String; Name : Packages.Name_Span) return Boolean is
      (Packages.Valid_Name (Text, Name)
@@ -7938,6 +7941,15 @@ is
       and then not Name_Is (Text, Name.First, Name.After, "interfaces")
       and then not Name_Is (Text, Name.First, Name.After, "system")
       and then not Name_Is (Text, Name.First, Name.After, "gnat")
+      and then not Name_Is (Text, Name.First, Name.After, "calendar")
+      and then not Name_Is (Text, Name.First, Name.After, "text_io")
+      and then not Name_Is (Text, Name.First, Name.After, "directio")
+      and then not Name_Is (Text, Name.First, Name.After, "ioexcept")
+      and then not Name_Is (Text, Name.First, Name.After, "machcode")
+      and then not Name_Is (Text, Name.First, Name.After, "sequenio")
+      and then not Name_Is (Text, Name.First, Name.After, "unchconv")
+      and then not Name_Is (Text, Name.First, Name.After, "unchdeal")
+      and then not Name_Is (Text, Name.First, Name.After, "interfac")
       and then not Name_Is (Text, Name.First, Name.After, "silver_arguments")
       and then not Name_Is (Text, Name.First, Name.After, "silver_output_libc")
       and then not Name_Is (Text, Name.First, Name.After, "silver_runtime")

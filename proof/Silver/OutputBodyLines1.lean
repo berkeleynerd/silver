@@ -1017,6 +1017,12 @@ def outputBodyTokens_line_3153f890af2fb268c0cbfa373cc74bf880ba9f764c260a3f752de5
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_3158cde95bf9f086d5100561c953aed373452b6f7a520c58781fed711027127a : LineCertificate where
+  text := "      and then not Name_Is (Text, Name.First, Name.After, \"interfac\")"
+  tokens := ["and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"interfac\"", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_316c3549019fc01d40c9d5bd6105af76ad5149d4b31127160134cc7759c6df50 : LineCertificate where
   text := "     (Frame : Parser_State; Index : Parameter_Cursor) return Parser_State"
   tokens := ["(", "frame", ":", "parser_state", ";", "index", ":", "parameter_cursor", ")", "return", "parser_state"]
@@ -1542,6 +1548,12 @@ def outputBodyTokens_line_51ad9f3a9a833570642166374a9fac390d35782c47db90d6d0ea48
 def outputBodyTokens_line_51adbdf99370bb067bb08e2aacddf145361f22a6f8bfe3d254cffa08db161ecc : LineCertificate where
   text := "      begin (if not New_Name_Allowed (Text, State, First, After, Arguments)"
   tokens := ["begin", "(", "if", "not", "new_name_allowed", "(", "text", ",", "state", ",", "first", ",", "after", ",", "arguments", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_51babdc81cc7626b1a7d916f014c71a9eef2da2d1d98114790fd51e534c3086c : LineCertificate where
+  text := "      and then not Name_Is (Text, Name.First, Name.After, \"text_io\")"
+  tokens := ["and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"text_io\"", ")"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

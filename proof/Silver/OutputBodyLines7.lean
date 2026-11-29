@@ -177,6 +177,12 @@ def outputBodyTokens_line_0f0525db9af6b5d9d46f3a05d5f9d1e9d0dca09f4ce3caf578f23a
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_0f081f14eda3b20399aba01cc244bfabd6412a9918a315d3a6ac7e8f7c72113e : LineCertificate where
+  text := "      and then not Name_Is (Text, Name.First, Name.After, \"directio\")"
+  tokens := ["and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"directio\"", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_0f0d3cc8d5c8aae1c52d9fb9cca375fcd924d0043795605911ff7187303cdc6e : LineCertificate where
   text := "      Word_After :="
   tokens := ["word_after", ":="]
@@ -2583,6 +2589,12 @@ def outputBodyTokens_line_8f167a52f45c6731e1e3a17ea111370cca79e07fd05875474a017b
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_8f268d882a216668835ab143540f2dba66d2279fd5e3705902cd5c67eb50d4fd : LineCertificate where
+  text := "      and then not Name_Is (Text, Name.First, Name.After, \"machcode\")"
+  tokens := ["and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"machcode\"", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_8f33e48311206c3dcda7bfaf6040dd5fd4837c6712d21aad006c971de307ad94 : LineCertificate where
   text := "     (declare Integer_Type : constant Scalar_Constraint_Result := Scalar_Type_At (Text, State, Position);"
   tokens := ["(", "declare", "integer_type", ":", "constant", "scalar_constraint_result", ":=", "scalar_type_at", "(", "text", ",", "state", ",", "position", ")", ";"]
@@ -3882,6 +3894,12 @@ def outputBodyTokens_line_cf81da9238a10c11cb28e7683fc189cb0d2f1787cb4649e0b85402
 def outputBodyTokens_line_cf8b139ac68b48fda6db5ed7b37123cba7f3067337417ebda1e5498db180e536 : LineCertificate where
   text := "   function Accepts (Source : String) return Boolean is"
   tokens := ["function", "accepts", "(", "source", ":", "string", ")", "return", "boolean", "is"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_cfb3b38470d11939dd646de41856b31284e1c1fdb0038be938f27548d7fa5507 : LineCertificate where
+  text := "   --  Also exclude pinned runtime filename stems: GNAT treats eight as"
+  tokens := []
   correct := by decide +kernel
   noNewline := by decide +kernel
 

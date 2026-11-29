@@ -3333,6 +3333,12 @@ def outputBodyTokens_line_b6f620e0569c7faeb4bc53a845a0c28c0ca8b1009a91a1c0d100a4
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_be06f20c0bdb6f3386f484d4c7f579f7a5dde68e97dd2d9511fdf383da630f3b : LineCertificate where
+  text := "      and then not Name_Is (Text, Name.First, Name.After, \"ioexcept\")"
+  tokens := ["and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"ioexcept\"", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_be0b8d806a2b19aceb1078abb0aae9bc2ae84ed1e0a072aa71bc8a265dcfe797 : LineCertificate where
   text := "   use type Array_Bindings.Binding;"
   tokens := ["use", "type", "array_bindings", ".", "binding", ";"]

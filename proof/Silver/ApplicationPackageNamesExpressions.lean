@@ -77,7 +77,9 @@ def exportId : E .number := .variable "export"
 def nameAllowedBody : E .truth := conjunction
   ([apply2 .validName text name,
     .not (apply3 .forbidden text (.field .nameFirst name) (.field .nameAfter name))] ++
-    ["main", "ada", "interfaces", "system", "gnat", "silver_arguments", "silver_output_libc",
+    ["main", "ada", "interfaces", "system", "gnat",
+      "calendar", "text_io", "directio", "ioexcept", "machcode", "sequenio",
+      "unchconv", "unchdeal", "interfac", "silver_arguments", "silver_output_libc",
       "silver_runtime",
       "boolean", "false", "true", "integer",
       "natural", "positive", "short_short_integer", "short_integer",

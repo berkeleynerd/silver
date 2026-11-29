@@ -1,0 +1,7 @@
+test_package_owned_coverage_and_optional_import_are_accepted (test_evidence.PackageReportEvidenceTests.test_package_owned_coverage_and_optional_import_are_accepted) ... ok
+test_package_report_policy_rejects_missing_and_misattributed_evidence (test_evidence.PackageReportEvidenceTests.test_package_report_policy_rejects_missing_and_misattributed_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.032s
+
+OK

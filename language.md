@@ -759,7 +759,19 @@ that package identity is also excluded. Ada RM A.1 disallows a library-unit
 homograph of a declaration in `Standard`; the list includes the pinned GNAT
 implementation-defined numeric types and the obsolescent `ASCII` package.
 `Standard` itself and character image labels such as `Nul` are not declarations
-within `Standard` and remain legal package identities. The driver reads
+within `Standard` and remain legal package identities.
+
+The additional names `Calendar`, `Text_IO`, `Directio`, `Ioexcept`, `Machcode`,
+`Sequenio`, `Unchconv`, `Unchdeal` and `Interfac` are excluded, ignoring ASCII
+case. Their lowercase filenames collide with the pinned runtime: the first
+eight trigger predefined-unit assumptions in place of required application
+analysis, and `interfac.ads` shadows the `Interfaces` specification needed by
+the runtime. This is a Silver/pinned-toolchain restriction, not an Ada ban on
+replacing the obsolescent library renamings (Ada RM J.1(10)). The distinct
+spellings `Direct_IO`, `IO_Exceptions`, `Machine_Code`, `Sequential_IO`,
+`Unchecked_Conversion` and `Unchecked_Deallocation` remain admitted.
+
+The driver reads
 `name.ads` and `name.adb`, with the package name in lowercase, from the Main
 source's directory. Each file contains exactly its selected compilation unit.
 Missing or unreadable selected files are input errors; unrelated neighboring

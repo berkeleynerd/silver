@@ -1241,7 +1241,7 @@ obligation-generation or report-provenance premise.
 Unrecognized metadata is skipped within bounds. Neither checker authenticates
 arbitrary JSON or replaces trusted GNATprove completeness and provenance.
 
-`Complete_Application_Proof` takes an `Application_Kind` derived from the same
+For standalone/Main reports, `Complete_Application_Proof` takes an `Application_Kind` derived from the same
 source grammar used for admission (static, argument, assigned or selected
 output), the source bytes, and the declared function/procedure metadata. Its
 independent ghost policy and executable traversal require completed analysis,
@@ -1302,7 +1302,24 @@ field. Columns and record order do not bind formals. Mutation tests exercise
 these restrictions; the SPARK executable/ghost refinement shares the message
 classifier and does not independently prove that its acceptance is narrow enough.
 
-The warning list separately classifies the pinned `imprecise-image` advisory
+Package applications additionally audit the package root and all declared
+routines under a separate source-derived scope, with no runtime callee,
+package postcondition claim or nonempty warning list. Their formal,
+termination and `out` initialization records must originate in `package.ads`;
+ordinary body advisories in `package.adb`; safety records may use either original
+package file. Main's optional package imports must name declared routines at
+the specification origin. Indexed report filenames do not change these origins.
+
+Hidden-state unused-write messages require the exact procedure spelling from
+the specification and a member of its source-derived transitive `May_Write` set.
+Main uses lowercase qualified `package.state`; within the package the target is
+the bare state name as declared in the body. Explicit-formal copy-back remains
+a separate bare-target case. No allowed advisory substitutes for required
+coverage, termination, initialization or safety evidence. Both auditors' package
+regressions mutate those policy fields against retained reports and independent
+source metadata; the native probe obtains metadata through the actual analyzer.
+
+The Main warning list separately classifies the pinned `imprecise-image` advisory
 (including only the producer's `Image`, `image` or `IMAGE` spelling) and the
 exact `array-initialization` message `initialization of an array in FOR loop is
 handled imprecisely [array-initialization]`. Both require their exact producer
@@ -1428,6 +1445,18 @@ and its exact scope are described in [the assurance argument](assurance.md);
 these contracts do not constitute verification of libc or GNAT itself.
 
 ## Source correspondence and semantic assumptions
+
+For bounded packages, `ApplicationPackageOriginalSourceAssurance` is the
+three-original-unit endpoint. The reviewed version was conditional on a joint
+`Actual.Imports` interpretation and used model slots for several Silver-owned
+wrapper callees. The [external-review repair](reviews/review-f6b7e22223/README.md)
+adds the shared reader consistency construction and explicit native callee
+composition, and binds source-only tool operations to original source readings.
+These are project-owned correspondence obligations, not new frontend trust
+premises. The owner has withheld proof execution at this checkpoint; edited
+theorem source does not establish that those repairs have passed Lean. The
+existing frontend, generator, solver and executable-preservation premises remain
+separate from the obligations to be checked.
 
 Handwritten modules fix the source bindings for the actual recognizer
 specifications/bodies, lexical and context/name helpers, bounded and scalar

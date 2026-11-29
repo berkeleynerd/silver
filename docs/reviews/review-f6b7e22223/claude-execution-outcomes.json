@@ -1,0 +1,58 @@
+{
+  "endpoint": {
+    "managed_outer_returncode": 0,
+    "successful_result": true,
+    "observed_models": [
+      "claude-fable-5-2"
+    ],
+    "elapsed_seconds": 943.7827917329851,
+    "tool_counts": {
+      "Glob": 10,
+      "Grep": 39,
+      "Read": 74
+    },
+    "report_sha256": "55e19a13c2d90c1886aa4e62b8e6dce46754140b565973b6677bcc08c5de09ca"
+  },
+  "semantics": {
+    "managed_outer_returncode": 0,
+    "successful_result": true,
+    "observed_models": [
+      "claude-fable-5-2"
+    ],
+    "elapsed_seconds": 1219.0582606340176,
+    "tool_counts": {
+      "Glob": 12,
+      "Grep": 46,
+      "Read": 87
+    },
+    "report_sha256": "0caa6ee4e22fd35befdfa82fa1a5954efbd7255f6a12a116536f55002ad187fd"
+  },
+  "evidence": {
+    "managed_outer_returncode": 0,
+    "successful_result": true,
+    "observed_models": [
+      "claude-fable-5-2"
+    ],
+    "elapsed_seconds": 1431.3411890150164,
+    "tool_counts": {
+      "Glob": 18,
+      "Grep": 59,
+      "Read": 88
+    },
+    "report_sha256": "ae3bad1b56b8bb1f048822ae1a792e30f93597816fc61f272b344213d5325803"
+  },
+  "correspondence": {
+    "managed_outer_returncode": 0,
+    "successful_result": true,
+    "observed_models": [
+      "claude-fable-5-2"
+    ],
+    "elapsed_seconds": 954.8028047510015,
+    "tool_counts": {
+      "Glob": 10,
+      "Grep": 44,
+      "Read": 87
+    },
+    "report_sha256": "f1823f14ea377adefe8236775fa742f7d4d5f8828c7cb4dcbf2b4475289e6912"
+  }
+}

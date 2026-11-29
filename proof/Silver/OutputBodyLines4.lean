@@ -2463,6 +2463,12 @@ def outputBodyTokens_line_84d5866ae73a15fb8f5242ad80d35f4c88d74eb1b8e1852dcb56ca
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_84e29a1478e1024b92c4605f0db4c439c109f49b1c8a7df80556562914926ca6 : LineCertificate where
+  text := "   --  These filename restrictions are Silver/toolchain limits, not RM A.1."
+  tokens := []
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_84e2d50b0d58aaf0229b327adae2dc9d8bdee889fbbbe97f240ccdc70c20f414 : LineCertificate where
   text := "             and then (Scalars.Is_Empty (Facts.Values (Scalar))"
   tokens := ["and", "then", "(", "scalars", ".", "is_empty", "(", "facts", ".", "values", "(", "scalar", ")", ")"]

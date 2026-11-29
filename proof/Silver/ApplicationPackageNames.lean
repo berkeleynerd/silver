@@ -39,6 +39,15 @@ def packageNameAllowed (text : Source) (name : PackageBindings.NameSpan) : Bool 
     !Named.nameIs text name.first name.after ("interfaces".toList.map Char.toNat) &&
     !Named.nameIs text name.first name.after ("system".toList.map Char.toNat) &&
     !Named.nameIs text name.first name.after ("gnat".toList.map Char.toNat) &&
+    !Named.nameIs text name.first name.after ("calendar".toList.map Char.toNat) &&
+    !Named.nameIs text name.first name.after ("text_io".toList.map Char.toNat) &&
+    !Named.nameIs text name.first name.after ("directio".toList.map Char.toNat) &&
+    !Named.nameIs text name.first name.after ("ioexcept".toList.map Char.toNat) &&
+    !Named.nameIs text name.first name.after ("machcode".toList.map Char.toNat) &&
+    !Named.nameIs text name.first name.after ("sequenio".toList.map Char.toNat) &&
+    !Named.nameIs text name.first name.after ("unchconv".toList.map Char.toNat) &&
+    !Named.nameIs text name.first name.after ("unchdeal".toList.map Char.toNat) &&
+    !Named.nameIs text name.first name.after ("interfac".toList.map Char.toNat) &&
     !Named.nameIs text name.first name.after ("silver_arguments".toList.map Char.toNat) &&
     !Named.nameIs text name.first name.after ("silver_output_libc".toList.map Char.toNat) &&
     !Named.nameIs text name.first name.after ("silver_runtime".toList.map Char.toNat) &&
@@ -111,9 +120,42 @@ theorem standardPackageNames_rejected :
       !packageNameAllowed (word.toList.map Char.toNat) ⟨1, word.toList.length + 1⟩) = true := by
   decide +kernel
 
+/-- Pinned GNAT runtime filename stems, distinct from the identifiers declared
+in those files and from Ada's Standard homograph restriction. -/
+def runtimeFilenameNames : List String :=
+  ["calendar", "text_io", "directio", "ioexcept", "machcode", "sequenio",
+   "unchconv", "unchdeal", "interfac"]
+
+theorem packageNameAllowed_no_runtime_filename (text : Source)
+    (name : PackageBindings.NameSpan) (word : String)
+    (runtime : word ∈ runtimeFilenameNames)
+    (allowed : packageNameAllowed text name = true) :
+    Named.nameIs text name.first name.after (word.toList.map Char.toNat) = false := by
+  simp only [runtimeFilenameNames, List.mem_cons, List.not_mem_nil, or_false] at runtime
+  rcases runtime with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  all_goals simp_all only [packageNameAllowed, Bool.and_eq_true, Bool.not_eq_true']
+
+theorem packageNameAllowed_runtime_filename (text : Source)
+    (name : PackageBindings.NameSpan) (word : String)
+    (runtime : word ∈ runtimeFilenameNames)
+    (collision : Named.nameIs text name.first name.after (word.toList.map Char.toNat) = true) :
+    packageNameAllowed text name = false := by
+  cases allowed : packageNameAllowed text name with
+  | false => rfl
+  | true =>
+      have excluded := packageNameAllowed_no_runtime_filename text name word runtime allowed
+      simp [collision] at excluded
+
+theorem runtimeFilenameNames_rejected :
+    runtimeFilenameNames.all (fun word =>
+      !packageNameAllowed (word.toList.map Char.toNat) ⟨1, word.toList.length + 1⟩) = true := by
+  decide +kernel
+
 theorem legalPackageNames_controls :
     ["Standard", "Nul", "Universal_Integer", "Root_Integer", "Put_Line", "Put",
-      "First_Or_Default", "Input_Is_Valid", "Reject"].all (fun word =>
+      "First_Or_Default", "Input_Is_Valid", "Reject", "Counter", "Direct_IO",
+      "IO_Exceptions", "Machine_Code", "Sequential_IO", "Unchecked_Conversion",
+      "Unchecked_Deallocation"].all (fun word =>
       packageNameAllowed (word.toList.map Char.toNat) ⟨1, word.toList.length + 1⟩) = true := by
   decide +kernel
 

@@ -3261,6 +3261,12 @@ def outputBodyTokens_line_ad7a182c77def0ae7c8e82a34a53a0651c6ab0b4f9a26f5e27ea36
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_ad7c4b97ed7784aa83b8deb8e4f13bf00533090eb975b7fbac45d20aba735439 : LineCertificate where
+  text := "      and then not Name_Is (Text, Name.First, Name.After, \"sequenio\")"
+  tokens := ["and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"sequenio\"", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_ad832d4bb05d6ac7c5a328ee0d3c8ce16c7a8d42f5fff6becb06d4388546da62 : LineCertificate where
   text := "              Static_Length => State.Static_Length + Atom.Static_Length,"
   tokens := ["static_length", "=>", "state", ".", "static_length", "+", "atom", ".", "static_length", ","]

@@ -88,14 +88,23 @@ implementation increment; #421 starts
 with feasibility and remains incomplete until its later integration. The other
 four implementation issues remain Backlog. Feature merge is a separate decision.
 
-**Complete on Linux and independently accepted for owner review, 2026-11-29 (PR #424):**
+**External-review repairs in progress, 2026-11-29 (PR #424):** the later
+[proof review and assessment](docs/reviews/review-f6b7e22223/README.md) found
+runtime filename admission failures and incomplete proof connections. The owner
+authorized the repairs but withheld new proof runs. Implement the name/mode
+repairs first, source-only semantics and own-witness safety, then joint reader
+imports and native-wrapper composition; complete package auditor tests and
+documentation alongside them. Focused and complete assurance must follow after
+proof execution is authorized. No merge or successor starts at this checkpoint.
+
+**Earlier Linux checkpoint, superseded for readiness by that review:**
 #416 has complete native/Lean actual-source assurance, a successful current
 compiler build and independently accepted complete regression/sample coverage.
 The original full attempt remains failed; the exact test-only fixture repair
 and 800 retained plus 17 fresh passes account for every required test. The
 isolated Rosetta candidate gains Include a file and Queue/Definition only;
 final render, all 12 focused checks and independent closing reconciliation
-passed. PR #424 is ready for owner review and remains unmerged.
+passed. PR #424 remains unmerged; those results describe the earlier input bytes.
 No successor or feature merge is authorized. The [capability record](docs/bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
 retains the actual evidence, scoped acceptance and historical failures.
 

@@ -1,0 +1,106 @@
+# PR #424 external proof review and repair
+
+Reviewed commit `f6b7e22223154cb4b2c99a4d12f02b1862a630d8`, base
+`c13e1cd302a2e5b694a40e37d2ae217bb23e139f`, on Linux x86_64, 2026-11-29.
+The owner authorized all required repairs, **without any new proof runs**.
+The edits below are under implementation/static review and are not validated
+Lean or native assurance. PR #424 remains unmerged and is not ready to merge.
+
+## Review and assessment
+
+Claude Fable 5.2, explicitly selected Max, ran four specialist reviews and one
+consolidation. All sessions completed; the report explicitly declares partial
+coverage. No reviewer experiment ran. Preserve the reviewer's conclusions
+separately from the implementing response:
+
+- [Consolidated original report](claude-report.md).
+- [Endpoint](claude-endpoint.md), [semantics](claude-semantics.md),
+  [correspondence](claude-correspondence.md), [evidence](claude-evidence.md).
+- [Recorded execution outcomes](claude-execution-outcomes.json).
+- Implementing assessments: [source semantics](assessment-determinacy.md),
+  [joint imports and wrapper](assessment-imports.md),
+  [native admission, tests and records](assessment-native-followups.md).
+
+| Finding | Assessment and repair | Tracking |
+| --- | --- | --- |
+| U1 | Confirmed blocker: nine filename stems are admitted but cannot complete the pinned pipeline. Exclude exactly those names, with an explicit toolchain purpose; preserve working spellings. | [#437](https://github.com/berkeleynerd/silver/issues/437) |
+| L1 | Existing `ToolContract` has a model, but that model's build takes the caller's semantic witness. Bind source-only tools to a derived original-source reading. Restore the missing input-mode discriminator in `ProcedureArgumentsAt.value` first. No divergent complete Bundle execution was demonstrated. | [#438](https://github.com/berkeleynerd/silver/issues/438) |
+| L2 | No joint `Imports` model was found and no contradiction was shown. Construct the complete shared reader/library instance before completion; do not defer the consistency gap. | [#439](https://github.com/berkeleynerd/silver/issues/439) |
+| L3 | Expose bounds and runtime soundness for the actual program fallback, reusing the existing derivations. | Folded into #438 |
+| L4 | Compose checked callee meanings into native wrapper evaluation, including failed paths and reached preconditions. Documentation alone does not complete this source-correspondence join. | [#440](https://github.com/berkeleynerd/silver/issues/440) |
+| L5 | Wire package-aware negative tests through native source-derived metadata and the Python auditor. | [#441](https://github.com/berkeleynerd/silver/issues/441) |
+
+Correct the associated record defects in the same delivery: package-specific
+report origins and ownership, the separate capture-equivalence lemma, the
+existing Lean implicit-state alias result, generated-path/input applicability,
+and the three PR-added reassociation-advisory sites. None warrants weakening
+an auditor or changing arithmetic merely to remove an allowed diagnostic.
+
+## Confirmed admission failures
+
+The pre-repair diagnostic **preceded the owner's no-new-proofs instruction**.
+Managed run `20261129T181613-208ff8c1698e` tested 17 names in 140.327 seconds,
+one worker on CPU 0, using the unchanged reviewed compiler. It was an experiment
+completion, not proof success for all cases.
+
+- `Calendar`, `Text_IO`, `Directio`, `Ioexcept`, `Machcode`, `Sequenio`,
+  `Unchconv`, `Unchdeal`: admission succeeded; compilation exited 3. Each
+  reported 68 proved checks, but Main carried three assumed-global and two
+  assumed-termination warnings. The audit correctly rejected them.
+- `Interfac`: admission succeeded; global-contract generation failed because
+  the runtime expected `Interfaces` in `interfac.ads` and found `Interfac`.
+- `Counter`, `Direct_IO`, `IO_Exceptions`, `Machine_Code`, `Sequential_IO`,
+  `Unchecked_Conversion`, `Unchecked_Deallocation`: admission, proof/build and
+  execution succeeded, with output ` 9` followed by newline.
+- `GNAT`: admission correctly rejected the existing negative control.
+
+The [retained diagnostic archive](../../evidence/bounded-library-packages-416-20261129/external-review-repair/name-diagnostic.tar.gz)
+contains original inputs, per-case outputs, compressed producer reports,
+compiler identity, launcher/probe and terminal records;
+[archive digest](../../evidence/bounded-library-packages-416-20261129/external-review-repair/name-diagnostic.sha256).
+The independent assessment matched 120 report artifacts and all original
+source snapshots for the 16 generated workspaces. No extra artifact-integrity
+framework or cold-proof requirement is introduced.
+
+## Implementation and validation boundary
+
+Formal work is split into Astra Max source-semantics, joint-reader-model and
+native-wrapper streams with separate worktrees and file ownership. Root owns
+name admission/correspondence, package policy tests, records and integration.
+The limits cover direct tools, editor/LSP checks and tests: **no Lean, Lake,
+GNATprove or solver execution**. Certificate generation emits unvalidated source
+data only. Ordinary compiler builds and tests of existing audit code do not
+establish proof acceptance.
+
+The new Python package-policy tests passed in managed run
+`20261129T190558-aea2bc68fdce`; earlier fixture-construction failures remain
+failed in the ledger. The native package-policy test passed in
+`20261129T190749-20df0c17e9a7` (4.092 seconds including ordinary probe build).
+Both used one worker and exercised accepted reports plus ten isolated policy
+rejections. They invoked no prover. SARIF and summary are regenerated for each
+Python mutation so rejection cannot be attributed to stale companion files.
+
+Ordinary compiler build `20261129T191210-502d9d2aa488` passed with eight workers.
+Five admission-test methods passed in `20261129T191309-94bc17e33c95`, covering
+case variants of the new stems, preserved spellings, Standard exclusions and
+existing toolchain exclusions. The current catalogue test passed in `20261129T191354-81bc6b379a14`;
+none of these checks ran an application proof. Static checks also compared the
+updated whole-source token literal and focused name fragment against the actual
+Ada text. Kernel verification of those candidate inputs remains deferred.
+
+After the owner permits proof execution:
+
+1. Build/check the nine excluded names and preserved controls, and run focused
+   complete native contracts affected by `Package_Name_Allowed` and its callers.
+2. Check focused Lean name/source, procedure-mode consumers, source selection,
+   own-fallback endpoints, recursive model/import consistency and wrapper joins.
+   Cover full native domains; no bound becomes an admission restriction.
+3. Independently review the changed joins, original-source reading selection,
+   model dictionaries, early returns, source slicing and remaining call domains.
+4. Complete Linux native and Lean/source/module/axiom/provenance checkpoints,
+   using applicable caches, plus affected regression coverage and reviewed reuse
+   for unchanged tests. Honor the shared eight-CPU allocation. Old successful
+   results retain their actual input scope; they do not validate these edits.
+
+No finding is closed by an unvalidated source commit, and no merge or successor
+feature is authorized at this boundary.

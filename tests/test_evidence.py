@@ -1899,5 +1899,57 @@ class VendorProofEvidenceTests(unittest.TestCase):
                     audit()
 
 
+class PackageReportEvidenceTests(unittest.TestCase):
+    def setUp(self) -> None:
+        ProofEvidenceTests.setUp(self)
+        self.sarif["runs"][0]["invocations"][0]["commandLine"] += " --no-inlining"
+        _, self.reports, self.inventory = library_reports.package_report_fixture()
+
+    def audit(self) -> dict[str, int]:
+        # Regenerate matching SARIF and summary for each isolated mutation.
+        # Rejection must come from package policy, not stale companion files.
+        diagnostics = []
+        summary = []
+        flow = proof = 0
+        for unit, report in self.reports.items():
+            (self.path / (unit + "~1.spark")).write_text(json.dumps(report))
+            owned = {key for key, item in report["entities"].items()
+                     if any(Path(location["file"]).stem == unit for location in item["sloc"])}
+            count = sum(report["spark"].get(key) == "all" for key in owned)
+            summary.append(f"in unit {unit}~1, {count} subprograms and packages out of {len(owned)} analyzed")
+            flow += sum(r["severity"] == "info" for r in report["flow"])
+            proof += len(report["proof"])
+            for section in ("flow", "proof", "warn_error"):
+                for record in report[section]:
+                    warning = record["severity"] == "warning"
+                    diagnostics.append({
+                        "ruleId": record["rule"], "kind": "open" if warning else "pass",
+                        "level": "warning" if warning else "none", "message": record["message"],
+                        "locations": [{"physicalLocation": {
+                            "artifactLocation": {"uri": record["file"]},
+                            "region": {"startLine": record["line"], "startColumn": record["col"]}}}]})
+        (self.path / "gnatprove.out").write_text(
+            f"Total {flow + proof} {flow} {proof} . .\n" + "\n".join(summary) + "\n")
+        self.sarif["runs"][0]["results"] = diagnostics
+        (self.path / "gnatprove.sarif").write_text(json.dumps(self.sarif))
+        return audit_reports(self.path, {"main", "audit_state"}, application_kind="assigned",
+                             application_package=self.inventory, indexed_main=True, indexed_packages=True)
+
+    def test_package_owned_coverage_and_optional_import_are_accepted(self) -> None:
+        result = self.audit()
+        self.assertEqual((result["units"], result["termination_checks"], result["initialization_checks"]),
+                         (2, 2, 1))
+        self.reports["main"] = library_reports.package_import_report()
+        self.assertEqual(self.audit()["units"], 2)
+
+    def test_package_report_policy_rejects_missing_and_misattributed_evidence(self) -> None:
+        for label, unit, report, reason in library_reports.package_report_rejections():
+            with self.subTest(mutation=label):
+                _, self.reports, self.inventory = library_reports.package_report_fixture()
+                self.reports[unit] = report
+                with self.assertRaisesRegex(EvidenceError, reason):
+                    self.audit()
+
+
 if __name__ == "__main__":
     unittest.main()

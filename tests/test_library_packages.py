@@ -165,6 +165,39 @@ class LibraryPackageTests(unittest.TestCase):
                               b'pragma SPARK_Mode(On);begin null;end Main;')
                     self.check(source, 2, specification=specification, body=body)
 
+    def test_runtime_filename_package_identities_are_excluded_before_compilation(self) -> None:
+        # These are GNAT filename stems, not the names of the Ada units in
+        # those files. The corresponding noncolliding spellings stay legal.
+        for name in (b'Calendar', b'Text_IO', b'Directio', b'Ioexcept', b'Machcode',
+                     b'Sequenio', b'Unchconv', b'Unchdeal', b'Interfac'):
+            for spelling in (name, name.swapcase()):
+                with self.subTest(name=spelling):
+                    self.specification = self.directory / (name.decode().lower() + '.ads')
+                    self.body = self.directory / (name.decode().lower() + '.adb')
+                    specification = (b'package ' + spelling + b' is pragma SPARK_Mode(On);'
+                                     b'procedure Noop;end ' + spelling + b';')
+                    body = (b'package body ' + spelling + b' is pragma SPARK_Mode(On);'
+                            b'procedure Noop is begin null;end Noop;end ' + spelling + b';')
+                    source = (b'with ' + spelling + b';procedure Main is '
+                              b'pragma SPARK_Mode(On);begin ' + spelling + b'.Noop;end Main;')
+                    self.check(source, 2, specification=specification, body=body)
+
+    def test_noncolliding_predefined_unit_spellings_remain_package_identities(self) -> None:
+        for name in (b'Direct_IO', b'IO_Exceptions', b'Machine_Code', b'Sequential_IO',
+                     b'Unchecked_Conversion', b'Unchecked_Deallocation', b'Counter'):
+            for spelling in (name, name.swapcase()):
+                with self.subTest(name=spelling):
+                    self.specification = self.directory / (name.decode().lower() + '.ads')
+                    self.body = self.directory / (name.decode().lower() + '.adb')
+                    specification = SPEC.replace(b'package P is', b'package ' + spelling + b' is')
+                    specification = specification.replace(b'end P;', b'end ' + spelling + b';')
+                    body = BODY.replace(b'package body P is', b'package body ' + spelling + b' is')
+                    body = body.replace(b'end P;', b'end ' + spelling + b';')
+                    source = main(b'R:Integer:=0;', b'P.Reset;P.Increment;R:=P.Read;')
+                    source = source.replace(b'with P,', b'with ' + spelling + b',')
+                    self.check(source.replace(b'P.', spelling + b'.'),
+                               specification=specification, body=body)
+
     def test_standard_itself_and_character_image_names_remain_package_identities(self) -> None:
         # Standard is not a declaration within itself. Nul names a character
         # image, not an identifier declaration (Ada RM 3.5.2).

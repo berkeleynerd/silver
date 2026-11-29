@@ -33,6 +33,15 @@ def allowedEquation (calls : Calls) (text : Source) (name : PackageBindings.Name
     !calls.nameIs text name.first name.after "interfaces" &&
     !calls.nameIs text name.first name.after "system" &&
     !calls.nameIs text name.first name.after "gnat" &&
+    !calls.nameIs text name.first name.after "calendar" &&
+    !calls.nameIs text name.first name.after "text_io" &&
+    !calls.nameIs text name.first name.after "directio" &&
+    !calls.nameIs text name.first name.after "ioexcept" &&
+    !calls.nameIs text name.first name.after "machcode" &&
+    !calls.nameIs text name.first name.after "sequenio" &&
+    !calls.nameIs text name.first name.after "unchconv" &&
+    !calls.nameIs text name.first name.after "unchdeal" &&
+    !calls.nameIs text name.first name.after "interfac" &&
     !calls.nameIs text name.first name.after "silver_arguments" &&
     !calls.nameIs text name.first name.after "silver_output_libc" &&
     !calls.nameIs text name.first name.after "silver_runtime" &&

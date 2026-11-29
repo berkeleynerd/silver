@@ -91,4 +91,15 @@ theorem checked_standard_rejection (calls : Calls) (primitives : PrimitiveMeanin
   ⟨actual_checked, (checked_allowed_meaning calls primitives text name).2.trans
     (packageNameAllowed_standard text name word standard homograph)⟩
 
+/-- The filename exclusion is a source-bound admission rule, independent of
+whether a later native proof or build happens to succeed. -/
+theorem checked_runtime_filename_rejection (calls : Calls) (primitives : PrimitiveMeaning calls)
+    (text : Source) (name : PackageBindings.NameSpan) (word : String)
+    (runtime : word ∈ runtimeFilenameNames)
+    (collision : Named.nameIs text name.first name.after (word.toList.map Char.toNat) = true) :
+    Checked Silver.Source.outputBodyTokens ∧
+      nameAllowedBody.eval calls.get ({text, name} : Inputs).locals = false :=
+  ⟨actual_checked, (checked_allowed_meaning calls primitives text name).2.trans
+    (packageNameAllowed_runtime_filename text name word runtime collision)⟩
+
 end Silver.ApplicationPackageNames.SourceChecks

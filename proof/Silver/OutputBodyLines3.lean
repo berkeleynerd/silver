@@ -831,6 +831,12 @@ def outputBodyTokens_line_2b74500c3bf831f2e0c9b668d7206badcf6351dbad9c4994fdccb4
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_2b78000c6ff4f983cca1585fd00ad909bfae41203ab1f99ab047342637d459d2 : LineCertificate where
+  text := "      and then not Name_Is (Text, Name.First, Name.After, \"calendar\")"
+  tokens := ["and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"calendar\"", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_2b8014e212751655e0fc3ad346288a7573cc20cf4fdfa8c69c56a6cc6020ac8a : LineCertificate where
   text := "      Colon_End : constant Literal_Position := Take_Token (Text, Last, Colon);"
   tokens := ["colon_end", ":", "constant", "literal_position", ":=", "take_token", "(", "text", ",", "last", ",", "colon", ")", ";"]
@@ -3351,6 +3357,12 @@ def outputBodyTokens_line_b3578e6c4cbe14e54bff1c65c48e1cae9ee99f640c78ce3fad158e
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_b36a671eade99cdc023f2a9f55edf83d6acdff52002ed1ed47dbd94e4ee96851 : LineCertificate where
+  text := "   --  predefined units, while interfac shadows Interfaces used by the runtime."
+  tokens := []
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_b3770707b1e1710ffc10bd260e9369da8f97d1fa6c51b2c4c61b81c77f1beca6 : LineCertificate where
   text := "      and then Allowed_Source (Normalized (Source))"
   tokens := ["and", "then", "allowed_source", "(", "normalized", "(", "source", ")", ")"]
@@ -3732,6 +3744,12 @@ def outputBodyTokens_line_c3d8994e573ad4281bb3583b54eb41a8359d3e41b1d1b664081d92
 def outputBodyTokens_line_c3fc2bdec59b2489fd404eb29c368f32f40b9db8b9626b9987a82b41ad4d5053 : LineCertificate where
   text := "       Post => Valid_State (Text, Output_At'Result);"
   tokens := ["post", "=>", "valid_state", "(", "text", ",", "output_at", "'", "result", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_c3fd0e5f23a20e8e243417c9050aae07261b60384d3f0d04aa6f454e16002f00 : LineCertificate where
+  text := "      and then not Name_Is (Text, Name.First, Name.After, \"unchdeal\")"
+  tokens := ["and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"unchdeal\"", ")"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

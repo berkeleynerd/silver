@@ -70,6 +70,17 @@ runtime imports, ABI and environmental assumptions used throughout.
 
 ## Bounded library packages
 
+**Current repair boundary, 2026-11-29:** the later
+[external review and assessment](reviews/review-f6b7e22223/README.md) supersede
+the closing readiness verdict below. Package-name admission and the source-only
+pipeline, joint import model and native-wrapper composition are being repaired.
+The owner has withheld new proof runs; new proof source is not a checked result.
+The prior endpoint is conditional on `Actual.Imports`, whose joint model was
+missing, and evaluated several wrapper calls through model slots. Its tool
+contract has a mathematical instance but allowed build to take a semantic
+witness. These are the specific limitations being closed, not additional
+approved trusted-tool assumptions.
+
 The [package capability](bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
 has passed complete native and Lean/source assurance, the current compiler build
 and independently accepted complete regression/sample coverage on Linux x86_64.
@@ -116,8 +127,9 @@ faithful generation associates emitted checks with source schemas; it does not
 prove that physical GNATprove generation omitted no required obligation.
 Complete production of obligations, permitted static elimination, pinned-solver
 completion and compilation/runtime preservation remain explicit trusted-tool
-assumptions. The consistency model establishes that the interface is inhabited,
-not verification of those tools. The package source endpoint is imported by the
+assumptions. The existing tool consistency model establishes that its
+witness-indexed tool interface is inhabited, not verification of those tools
+or joint inhabitation of the package reader imports. The package source endpoint is imported by the
 whole-project root and covered by the complete audit.
 
 ## Small nonrecursive scalar functions
@@ -1408,6 +1420,9 @@ entities may carry successful `SUBPROGRAM_TERMINATION` flow records and
 discharge requirements as Main. No function postcondition is assumed. The
 capability record retains the completed function delivery evidence.
 
+The following report rules describe the standalone/Main scope; package scopes
+and their different source origins are specified below.
+
 The [procedure increment](scalar-procedures.md) extends that exact
 source inventory to every local procedure and the exact spelling and mode of
 every subprogram formal, including unused declarations. Each procedure `out`
@@ -1477,7 +1492,27 @@ shares `Diagnostic_Message`, so it cannot establish that these classifications
 are sufficiently narrow. Mutation tests guard their owner, formal/mode,
 template and provenance restrictions in both auditors.
 
-The application warning list also permits the pinned `imprecise-image` advisory
+For a bounded package application, the same audit additionally selects a
+package scope from the original specification/body. That scope owns the package
+root and every source-declared routine, including unused ones; it admits no
+runtime callee, package postcondition claim or nonempty warning list.
+Initialization, termination and formal-advisory records bind the declaration
+file (`package.ads`); ordinary body advisories bind `package.adb`, and proved
+safety records may originate in either original package file. Main may import
+a subset of the declared package routines, only at the specification origin.
+Missing required unit/entity coverage or output/termination evidence is rejected.
+
+Hidden-state unused-write messages bind the exact source-derived transitive
+`May_Write` set of the named procedure. Main uses lowercase qualified
+`package.state`; package-body reports use the bare body declaration spelling.
+Both require the exact unqualified specification spelling of the procedure.
+Explicit writable-formal copy-back is the separate bare-target case described
+above. The native auditor derives inventories from the actual source analysis;
+the Python auditor receives independent source inventories. The package mutation
+tests exercise both paths. Indexed `~1.spark` filenames identify report artifacts
+and never replace the original `.ads`/`.adb` diagnostic origins.
+
+The Main warning list also permits the pinned `imprecise-image` advisory
 described in the [Image producer record](for-loops-integers-image.md). Its full
 message is accepted only with the producer's exact `Image`, `image` or `IMAGE`
 attribute spelling; all remaining bytes must match. The warning severity,

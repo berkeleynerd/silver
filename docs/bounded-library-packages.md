@@ -1,6 +1,14 @@
 # Bounded library packages and application units
 
-Complete on Linux, 2026-11-29: complete Linux native and Lean/actual-source
+**External-review repairs in progress, 2026-11-29.** The later
+[review and response](reviews/review-f6b7e22223/README.md) identified runtime
+filename admission failures and incomplete proof connections (#437–#441).
+The owner authorized all repairs while withholding new proof runs. Current
+edits require focused and complete assurance before merge; prior results below
+describe the earlier sources. Feature merge and successor implementation remain
+unauthorized.
+
+Earlier Linux checkpoint, 2026-11-29: complete Linux native and Lean/actual-source
 assurance, the current compiler build and independently accepted complete
 regression/sample coverage have passed. All six findings #426–#431 have integrated
 repairs and their recorded scoped reviews. The original 817-test attempt remains
@@ -8,8 +16,8 @@ failed with one test-fixture `ZeroDivisionError`; accepted final coverage is 788
 unchanged passes, 17 fresh certificate-file passes and 12 fresh Rosetta-file
 passes, with no uncovered, failing or skipped IDs. Final deterministic Rosetta rendering and all 12 focused tests passed;
 independent closing reconciliation accepted exact candidate `bfe6f52743`.
-PR #424 is ready for owner review; feature merge and successor implementation
-remain unauthorized.
+That closing review predates the external findings and does not clear the
+current repairs.
 
 ## Selection — 2026-11-22
 
@@ -79,10 +87,14 @@ checked, read-only state facts are retained where justified, and written state
 facts are invalidated at calls. Full declared global/formal domains govern body admission; initial
 example values cannot justify later arithmetic.
 
-The mathematical integration represents captured state as implicit scalar
-inputs/results in the existing callable model. This internal model transformation
-preserves the original source. Its shared-state execution equivalence is proved
-over statements and earlier calls and connected to the actual source recognizer.
+The semantic development includes captured-state equivalence with implicit
+scalar inputs/results in the callable model. `PackageDefinitions.invokeClosed_correct`
+is a separate supporting theorem; the original-source endpoint executes the
+shared store directly and does not consume that capture-transform theorem.
+Both models preserve the original source. `ApplicationPackageCallsEffects.AliasSafe`
+and `accepted_aliases` derive implicit-state and explicit-actual separation from
+the native guard. The higher by-copy checker uses explicit actual separation;
+it does not itself express every hidden-state exclusion.
 The original-source endpoint also derives ordered public/private initialization
 and Main's actual String bounds through stateful calls, branches and loops. It
 covers the complete selected source-unit set, elaboration and required
@@ -1456,7 +1468,11 @@ passed `20261129T042410-aab88f744c07`: 1,669 modules and 219,642 declarations,
 permitted foundations only. A fresh whole-project audit and source/tool/artifact
 checks passed; no clean build or independent kernel replay is claimed. Exact
 integration matched all 154 tracked native inputs, 1,779 Lean source inputs and
-fourteen native/Lean tool hashes to primary.
+fourteen native/Lean tool hashes to primary. The retained
+`primary-applicability-integrated.json` in the final-regression run packet also
+records two generated specs matching after checkout-prefix normalization and
+32 differing Alire settings/index inputs; the exact-byte counts above do not
+include those qualifications.
 
 The [current compiler build and original complete regression attempt](evidence/bounded-library-packages-416-20261129/final-regressions/README.md)
 are retained separately. Build `20261129T131445-1d2be3609aff` passed in 11.029

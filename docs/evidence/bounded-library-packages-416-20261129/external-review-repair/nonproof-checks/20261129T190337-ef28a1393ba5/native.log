@@ -1,0 +1,39 @@
+test_package_owned_coverage_and_optional_import_are_accepted (test_evidence.PackageReportEvidenceTests.test_package_owned_coverage_and_optional_import_are_accepted) ... ERROR
+test_package_report_policy_rejects_missing_and_misattributed_evidence (test_evidence.PackageReportEvidenceTests.test_package_report_policy_rejects_missing_and_misattributed_evidence) ... 
+  test_package_report_policy_rejects_missing_and_misattributed_evidence (test_evidence.PackageReportEvidenceTests.test_package_report_policy_rejects_missing_and_misattributed_evidence) (mutation='unwritten declared state') ... FAIL
+
+======================================================================
+ERROR: test_package_owned_coverage_and_optional_import_are_accepted (test_evidence.PackageReportEvidenceTests.test_package_owned_coverage_and_optional_import_are_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tests/test_evidence.py", line 1938, in test_package_owned_coverage_and_optional_import_are_accepted
+    result = self.audit()
+  File "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tests/test_evidence.py", line 1934, in audit
+    return audit_reports(self.path, {"main", "audit_state"}, application_kind="assigned",
+                         application_package=self.inventory, indexed_main=True, indexed_packages=True)
+  File "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/scripts/check_evidence.py", line 913, in audit_reports
+    require(not has_callables or "--no-inlining" in arguments,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "application: subprogram proofs require modular no-inlining analysis")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/scripts/check_evidence.py", line 186, in require
+    raise EvidenceError(message)
+scripts.check_evidence.EvidenceError: application: subprogram proofs require modular no-inlining analysis
+
+======================================================================
+FAIL: test_package_report_policy_rejects_missing_and_misattributed_evidence (test_evidence.PackageReportEvidenceTests.test_package_report_policy_rejects_missing_and_misattributed_evidence) (mutation='unwritten declared state')
+----------------------------------------------------------------------
+scripts.check_evidence.EvidenceError: assignment: unexpected flow diagnostic
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tests/test_evidence.py", line 1949, in test_package_report_policy_rejects_missing_and_misattributed_evidence
+    with self.assertRaisesRegex(EvidenceError, reason):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "unexpected.*advisory|unproved" does not match "assignment: unexpected flow diagnostic"
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.074s
+
+FAILED (failures=1, errors=1)
