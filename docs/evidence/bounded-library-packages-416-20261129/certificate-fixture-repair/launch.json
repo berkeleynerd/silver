@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-29T15:42:38.828085+00:00",
+  "pid": 1071681,
+  "platform": "Linux-7.0.14-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "stack_limit_bytes": [
+    16777216,
+    -1
+  ],
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "head": "d8b1a6140ddd0e90fc84b1d8fea9ab2dea285aff",
+  "test_file_sha256": "b799fcade7b9a92f35f5032edb2c10af2026dd1ce751dd91254c5a0eaa54e2b9",
+  "compiler_sha256": "dcfe69c0218225de9f5c69040722aafd0a81d4a84164faf56827be5c2e48d122",
+  "selected_model": "gpt-6.1-sol",
+  "selected_effort": "xhigh",
+  "runtime_model_effort": "Inherited live settings; independent runtime telemetry unavailable",
+  "harness_goal": null,
+  "cli_memory_updated": false
+}

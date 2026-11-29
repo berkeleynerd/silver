@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-11-29T15:42:38.828085+00:00",
+  "finished_at": "2026-11-29T15:44:02.420676+00:00",
+  "command": [
+    "taskset",
+    "-c",
+    "0-7",
+    "/usr/bin/python3",
+    "scripts/dev.py",
+    "test",
+    "--task",
+    "packages-416-certificate-fixture-repair",
+    "--",
+    "-p",
+    "test_lean_source.py"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 83.59260741001344
+}

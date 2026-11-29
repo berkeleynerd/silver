@@ -1,0 +1,10 @@
+{
+  "restoring_only_the_two_limit_literals_reproduces_original_ast": true,
+  "patched_lines": [
+    483,
+    529
+  ],
+  "original_limit": 0,
+  "repaired_limit": 1,
+  "assertions_controls_timeouts_and_compilation_options_unchanged": true
+}
