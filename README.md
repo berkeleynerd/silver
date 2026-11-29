@@ -274,7 +274,7 @@ x86_64. Independent closing reconciliation accepted the exact delivery candidate
 its [verdict and final coverage](docs/evidence/bounded-library-packages-416-20261129/final-rosetta/README.md)
 are retained with the feature evidence. The later
 [external-review repairs](docs/reviews/review-f6b7e22223/README.md) are prepared
-but await proof validation, which the owner has withheld. PR #424 remains draft.
+and are undergoing the owner-authorized proof validation. PR #424 remains draft.
 
 The [Find square difference sample](samples/find_square_difference.adb) stores
 the first matching index and prints ` 501` followed by a newline.

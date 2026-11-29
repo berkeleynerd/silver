@@ -91,12 +91,12 @@ four implementation issues remain Backlog. Feature merge is a separate decision.
 **External-review source repairs prepared, 2026-11-29 (PR #424):** the later
 [proof review and assessment](docs/reviews/review-f6b7e22223/README.md) found
 runtime filename admission failures and incomplete proof connections. The owner
-authorized the repairs but withheld new proof runs. Name/mode repairs,
+initially authorized source repairs alone and has now authorized validation. Name/mode repairs,
 source-only semantics with arbitrary-reading agreement, actual-fallback safety,
 joint reader imports and native-wrapper composition are integrated, alongside
 package auditor tests and documentation. Scoped static reviews and ordinary
 build/admission/auditor checks passed. Findings #437–#441 remain open for focused
-and complete assurance after proof execution is authorized. No merge or successor
+and complete assurance. No merge or successor
 starts at this checkpoint.
 
 **Earlier Linux checkpoint, superseded for readiness by that review:**

@@ -77,7 +77,8 @@ pipeline, joint import model and native-wrapper composition have prepared source
 repairs and scoped static reviews. The endpoints now state and consume agreement
 between arbitrary original readings, including ordered checks and execution in
 every environment; the audit root includes the closed joint import model.
-The owner has withheld new proof runs; this source is not a checked result.
+The owner has now authorized proof validation; these source changes remain
+unverified until the required runs succeed.
 The prior endpoint is conditional on `Actual.Imports`, whose joint model was
 missing, and evaluated several wrapper calls through model slots. Its tool
 contract has a mathematical instance but allowed build to take a semantic

@@ -1,9 +1,10 @@
 # Bounded library packages and application units
 
-**External-review source repairs prepared; validation deferred, 2026-11-29.** The later
+**External-review source repairs prepared; validation authorized, 2026-11-29.** The later
 [review and response](reviews/review-f6b7e22223/README.md) identified runtime
 filename admission failures and incomplete proof connections (#437–#441).
-The owner authorized all repairs while withholding new proof runs. The source
+The owner initially withheld new proof runs, then authorized the validation
+sequence after the source checkpoint and timing estimate. The source
 changes and scoped static reviews are integrated; ordinary build, admission,
 catalogue and report-auditor checks passed. Current edits still require focused
 and complete assurance before merge; prior results below
