@@ -1,0 +1,1560 @@
+[
+  {
+    "package": "Calendar",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/00-calendar/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11800425799447112,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "b1274ffc24d5d327e2eb3641babb5f1a5e0b29971961911bb69b4be452defeca",
+      "calendar.ads": "443ccb75d1d7c21ccc22351ca9f73d5d29cba5c29a9e3a9009113c30d7c25b20",
+      "calendar.adb": "5ca90a95355845ed6753acc8ba6bfbe87b9cee0f6c028eb5b91c5d8e32e95fb9"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "calendar",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/01-calendar/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.14488412099308334,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "6d5d5f72891f8dd1aac8720475068e0034e8b819a0dbd1cea29dc172cc1b8942",
+      "calendar.ads": "74ed4f52e6fff34be72685fd5d84ad15f321f6145db34d6a5cfc7a911703e67b",
+      "calendar.adb": "be7228ce0b65d2452dfb5a33bbfab52736167c16acd565eb0e687112974be6f8"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "CALENDAR",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/02-calendar/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11503992998041213,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "abb5a275bd2bfdd189d983f6392cc383c894a3a89a37a48cbc0ec4a543948ea9",
+      "calendar.ads": "8d378054e8cfef7a2dce4c3924c1d3ef4e862cc2e3c38510e2d348c12cd5578c",
+      "calendar.adb": "5971beb76940e7f23d375ff68ddd1ad725b19a2791efd7f93f2450a56cf97db0"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "cAlEnDaR",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/03-calendar/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11627035000128672,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "6ee72f6158bd3017b3afff1db08d68661c868f9fcab416cd608b00bfe022d020",
+      "calendar.ads": "bba2cf7690c625469a72c20dee6e3c67fb4a76f19b2518befd5d7c29f959d2c2",
+      "calendar.adb": "06ea49cfd7cc08efce1dd54e48205011fcc2802a25bd4a4e13d92a40d78bde9d"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "Text_IO",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/04-text_io/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.113582393998513,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "text_io.adb": "d1aa7c001f6484c4d2b5dd12992b3828b9fb026242856dbea3c64e05c996666a",
+      "text_io.ads": "c81e19f896d6beb9ec4511d61884b8f1cd6d27992a58ab31463b73aad60a6420",
+      "main.adb": "00206d755d166ffbdd2dc616df41c370b45e7933ee45a9518a54515d5f3332c7"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "text_io",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/05-text_io/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11396531900390983,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "text_io.adb": "539fff278145f45c5719d162a32e8b3e49579852236e81850de6c9e2602e61bb",
+      "text_io.ads": "5e19d29bb8d91f88ffec6f6691f2bec17e5b23bc834c7257687990449c9d9f2f",
+      "main.adb": "b872a5ab3f79d3463c8b65bab6b8be4546ca959e05f80ab535ce6711dd9f97ae"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "TEXT_IO",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/06-text_io/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.12625677502364852,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "text_io.adb": "852778417ec624cd575ad5aa92faa3a320ab8ab044518c569a14c9183ea2b898",
+      "text_io.ads": "141055809e78d818e2b3d8dac4278e2ae24815f74c7c819bb3a32ee6824a27c2",
+      "main.adb": "e620278525c32c4f42054857a8a2ca130deaff8a69de9df9240df63b63745cbf"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "tExT_Io",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/07-text_io/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.14108062800369225,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "text_io.adb": "81a8a89bca2155beaf03d8c28dca2101bf2aa0e14b4b9136b35dc4997c0596f0",
+      "text_io.ads": "7863e8c9e0ae04e4b27f96bee7eeb2671e52bd274ddf370176693f1ca44b8389",
+      "main.adb": "8dda8130cacea4589243ee8e3b766f1caffaa7dff6d1f6841cfb1e26adb0a38a"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "Directio",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/08-directio/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11768161700456403,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "directio.ads": "f1693d68b0c15ba0d33f45ce114262c17ca8bf88095cbadba067a0dbd5640cd0",
+      "main.adb": "642fb5c767be4f208182705c3e4541d98aad988fd783f983b8b7e2e4b53c0aa1",
+      "directio.adb": "f6763ec28f71632e3d7a743eb7b348aeb04900a5009fbb6e7a570e62d6aa046f"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "directio",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/09-directio/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11229973298031837,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "directio.ads": "f1a8b783130f703981c2879a984454be8929db186d3a644fed0098e43d43115f",
+      "main.adb": "1b3b000f9c474886ae6eb2951685a571f99160c3e5ca925d97423e1d44519890",
+      "directio.adb": "6ae92e3372f7bad53b8517bd0a31a90e658fe29ea5151d8769850995cb0949a3"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "DIRECTIO",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/10-directio/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11367335898103192,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "directio.ads": "e6fbd36549b63981b0a2e9e79d18433283caa678a0b7c22e80b29cbdb2202732",
+      "main.adb": "7c6dd14ad809870a0fc151eb0801fbe8144df097e52e197157b52f10f20cce80",
+      "directio.adb": "290db4dfbaaef56086e9861b3088b3b3ff7f062bdff297698f33698f20061781"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "dIrEcTiO",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/11-directio/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.14316117300768383,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "directio.ads": "1773f0232ba2d811b0318e1bb7acbc1a2036ee8859c20d4b218a735c6d5a390c",
+      "main.adb": "46e9498dbd6bdf2e74030c88d43e7218421083db0900941d06a8e2f1a1875b30",
+      "directio.adb": "733ce488ab1c6e6262698350ad6120cbae4d4d1617f1afa5930cf9b52032a530"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "Ioexcept",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/12-ioexcept/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.1103441129962448,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "16597fc59d17eff93fd1547dd9862030467f591f2f785fda1524b48726b4a2bc",
+      "ioexcept.ads": "660a5dc5fd84060b07e5340d929996d37cd7830bfc186f2576e2967db96abef7",
+      "ioexcept.adb": "2b60f90c9388ad9cf6d4d830264c0a208ac75c35752fdc655485af87b9bc4e34"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "ioexcept",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/13-ioexcept/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11710219399537891,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "e622a521ce65c5125061f75ced0335422e67e4befc314821f08b21e71a5905dd",
+      "ioexcept.ads": "ab12905ca9089e57d4262fc28d02ec64ee660992c6e923d9f1e4f157ccd3e638",
+      "ioexcept.adb": "0dc7c02a2c564f5690bb7689fd11777f64326246c0650e5a5ff0355a9fa1ca58"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "IOEXCEPT",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/14-ioexcept/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11330354498932138,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "504a15d48672a7062d64736e4de792fd06d70fc5dd6b985161baf8b9609d617f",
+      "ioexcept.ads": "eb2f3cf16734e15f0101150578da0405b6737ab9e2467eea9d118e5d599be714",
+      "ioexcept.adb": "0b515414ae038addbf3d7af2390efe13e6020ee523a997dd2af89e1934be3f8a"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "iOeXcEpT",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/15-ioexcept/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11699569199117832,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "f5cb86a3f8783945b7ccacb21873429801518e359cfcb70aa69e6d152275762e",
+      "ioexcept.ads": "494223ee1d6ceef4990ac3c3fccc1544502f99b9074fada1a9609f0ce2b332fe",
+      "ioexcept.adb": "076f4ed14b6eab934757417bdd124400143fd2f1562c14a96bc3f5a12a7d42e6"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "Machcode",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/16-machcode/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.1536956929776352,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "machcode.adb": "f606511eb922b11600074a934a97f49da46453f76698a4a51acd18ca2979229e",
+      "machcode.ads": "7e17ad4f1eba437741d293cf2c0a2f45fa7deb6672e9f0a54e7b4af0e4bb5ed4",
+      "main.adb": "fd636ab5a84ea4c71c21be9f686e3b5bd4cc1bb291b29518cdb3ecfe69f3bb05"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "machcode",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/17-machcode/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.1131771290092729,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "machcode.adb": "8f2c7567a8c00acd277d72b87561f52db389dda394c88fa7b03ac2257f1ca161",
+      "machcode.ads": "d7588961838cc36bd0c25114202432ba58cdcf9e76b30d42b4027377e33efef6",
+      "main.adb": "512596d531c42cef65ea82d360a25fbd3dc6f664211b2035b17f72af2ae826b0"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "MACHCODE",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/18-machcode/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11610730600659736,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "machcode.adb": "32862c058bb8d50a9ac8a35bef08f3201e3f2c9deac2ee1c11f41b641adc9d6a",
+      "machcode.ads": "eb3c2d8d4b470590bc182b7b2afefcd1764a4c73ea350b9a1c6d31814ba6ac78",
+      "main.adb": "4a06e39c249993274389b04132a25b49725a14e3b04bff6042e8b5db3363bd58"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "mAcHcOdE",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/19-machcode/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.1142811120080296,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "machcode.adb": "9db2e4d0980a6eb3804c3a65fe1b1b30cfc24e0e799e0d2a7adf3fea2ad48655",
+      "machcode.ads": "6da28721dea2d16c7d5fb5c643760b6a4d5c42547f9bbac17f73b99afa081ce7",
+      "main.adb": "433a1f606b8af50c124ace298d74a3edf0666fdec63caeb206f587cd9be15499"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "Sequenio",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/20-sequenio/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11353462099214084,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "sequenio.ads": "ef47149255c4c50f6cf427a2179e368a88ce7a1e52fb06a8be1efc2770df17e6",
+      "main.adb": "6d2c0dea49333820886bd864ac75eb2ad86e4b1cfa5dc7c25cfbb042c590fbbd",
+      "sequenio.adb": "5af3274147ed8a5d2aa7bd7f08fc30f52e11df5e71b40265a21cb30a97197ba4"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "sequenio",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/21-sequenio/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.16904796101152897,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "sequenio.ads": "d5ad74e537af2f5f644a2f599ca431ee70e2b69c8cd01f60fe128e6197d4904d",
+      "main.adb": "64bf530cecfd54090599222fbe2851f96d553abfd21bd8b5d52ffffe9345c88a",
+      "sequenio.adb": "f04617d3015ae3153d73b7b6dea3c244169e095a04352e7943dc3bfbc3a266c8"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "SEQUENIO",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/22-sequenio/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.1140514209982939,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "sequenio.ads": "139ae2789ebebbe28566489bbf63d324f69aca79f97cddfe79c1c31aec1fd7b5",
+      "main.adb": "4dfad3165db33d4d8e8240b4bab36d447f26e89c85c5ec154ea4d4cf399f9baa",
+      "sequenio.adb": "4d07d1a81b432fa36e9abcc6d20bd2b30929073d3299a9f841b17396ea671b82"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "sEqUeNiO",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/23-sequenio/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11541505000786856,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "sequenio.ads": "9a019ba7eb619f0ec8a831901c46839c832570f25b115c5cb9259efa506c8ccc",
+      "main.adb": "dc26eb9c151f69538dcad14d6b036e0418a8faf4310d97cfd397b60a1fd37fc8",
+      "sequenio.adb": "9901777b7febb6879d434101361c6d24e3b412e1aea6374770f39c773bf637d3"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "Unchconv",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/24-unchconv/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11347971600480378,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "579f6764362d7c82767d00535d42299b9461aec3d4cc4c8cc7ca3b5041b0a1c8",
+      "unchconv.adb": "7e43fd47d0a8f8984fe6380bb6e47815f522aa4516c00f9e34aafda35d58fc55",
+      "unchconv.ads": "103f518ec55266bdaa8106cba877ac0165914b4c3f28c95e1c9d37f3fafca12e"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "unchconv",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/25-unchconv/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11755067898775451,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "008a537cb1eb9a2378ac508ad28c8d23b36deb628c35dd9796ff1b048e552a66",
+      "unchconv.adb": "6bc2fdc153ccc8d132bcdfc941055de230af360c98a8a13a1d3faf8738bff85a",
+      "unchconv.ads": "4737a08a796248c801903f6d7fa5e8f9aafe131ae0645c2d4e520b31d4267883"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "UNCHCONV",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/26-unchconv/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.13918758102227002,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "c447310406fa573fe567b8a58a8d755bccb8f2b1a9b808bfd7ba111758d4a24c",
+      "unchconv.adb": "2b503a48ef233f3e4491db9d2f6124fa8dae32849eb3d9d67ebfcd5ad79e66cb",
+      "unchconv.ads": "eeb339454d7c9f1bec7581320a699abb5c66ffabccb4ab90f60b9d726a7f5c22"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "uNcHcOnV",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/27-unchconv/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11739703197963536,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "0f59f0f8b885e0e4253647e9967345e862235703254ff9ae7843551114590674",
+      "unchconv.adb": "10f0fad0783e3e70882b357d526c26d4ea64a489e3b0c0aaf0a082d8c959c2bf",
+      "unchconv.ads": "d713286622d55a53a270d3516d2a60f003d6c323cf5fad9db213dda4428f1225"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "Unchdeal",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/28-unchdeal/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11118111302494071,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "0dc8f0aa97a664508a740fdc49838a996058e13b5e1489d5124d90a37a35e96f",
+      "unchdeal.ads": "5627dfc29d4122a633a681f5509b6521cb7c1ad915052cadd1a56deccd9cce79",
+      "unchdeal.adb": "655b96388b81de159862e38064be43b65f8a4b461161033caac1ec0089aa616c"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "unchdeal",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/29-unchdeal/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.1124782929837238,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "53ddf47dc9dae3935634d84c266d414a51baeead0ef9fcc3540b78d88cdf6d56",
+      "unchdeal.ads": "cbaa01175d14740d7893eefd1dc041b7179ca9eedd677d45f31acc858fc51308",
+      "unchdeal.adb": "34cd7454d0e7cf24bef095e4088a6731a386d1a453c211538f9a675bc7c266fa"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "UNCHDEAL",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/30-unchdeal/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.14588982801069506,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "ef1f1ea4227c8aace6b628884ebed81e81999197f64c4205a74069205c075a32",
+      "unchdeal.ads": "395556b1a01197f05f76fa6325eb835b6a195bd6728e47580539c1b194ec5345",
+      "unchdeal.adb": "fbefaddd1b349d125b536f547c8c3f4ebd66106a472bad79256f01c39538085b"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "uNcHdEaL",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/31-unchdeal/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11504776700166985,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "72965940072f82759903dbde23c78d0a931bdab900e1efba2ba6ea3a1088745c",
+      "unchdeal.ads": "6126f53045818086215b58b9f0ca97599aaa9e00b93013e0c77b5aa5da14654f",
+      "unchdeal.adb": "11500ec663efb5910c117c44fb4fdb3783d4a1c61b191346ad2c60748957db8f"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "Interfac",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/32-interfac/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11479894400690682,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "interfac.adb": "d4628ed6d01767a3861e76ba7355c1279eeddc4887a2fec1e115dfa0e7e5b5a3",
+      "main.adb": "cc5c8ed3a7f53a3d362ad0f82506e430ba85f0717898311c894c82a1367b900d",
+      "interfac.ads": "a50b3ecb37d482cd88ae1285d5a739823b83a430f8a0b6863de7585641dd0edf"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "interfac",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/33-interfac/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.1116327389900107,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "interfac.adb": "87e55bfc4fffc7421c945e687fd5bc14f17af79afa4d70a71e25a71049e667af",
+      "main.adb": "627eec43bb479b573bb1836b5902cdb93d39e27c21dc9651c1eca0a376f86cf0",
+      "interfac.ads": "40cbf144e710568b6309c959bfdf6bfbf78f86a721eb93fab6f9b70368252486"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "INTERFAC",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/34-interfac/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.11565030898782425,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "interfac.adb": "7e1ddde8ac5289f1290e8865966e6eefb1cd57e6385281db02497398f75abdc1",
+      "main.adb": "8967ee816b07ebfd06786c6e2b52b725a5cea67c2de1c11384f6b968067738b7",
+      "interfac.ads": "74bc71fd5e6922da922b5c01bc9d4d375fee475b3c795185525b5d2561bfa2fb"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "iNtErFaC",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/35-interfac/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.15331104100914672,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "interfac.adb": "c0703626485ea48f6395aa319a3c2c52a3acc635e54d461ae9cee4ebc4ab54b8",
+      "main.adb": "e6d2822927feac58de671dac8743cc40cfe44869c1e786a7797986258b0807f7",
+      "interfac.ads": "3d89cddf8b7e620d545f3e86172389c1470478743112ecfcb551f5990f4b746d"
+    },
+    "workspaces": [],
+    "expected": "reject",
+    "passed": true
+  },
+  {
+    "package": "Counter",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/36-counter/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.11771256499923766,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/36-counter/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Counter.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n info: range check proved\n--> counter.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> counter.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/obj/gnatprove/gnatprove.out\nCompile\n   [Ada]          main.adb\n   [Ada]          counter.adb\n   [Ada]          silver_io.adb\n   [Ada]          silver_output_libc.ads\nBind\n   [gprbind]      main~1.bexch\n   [Ada]          main~1.ali\nLink\n   [link]         main.adb\nSource: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/main.adb\nProof: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/obj/gnatprove/main~1.spark\nPackage specification: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/counter.ads\nPackage body: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/counter.adb\nPackage proof: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/obj/gnatprove/counter~1.spark\nExecutable: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/bin/main\n",
+        "elapsed_seconds": 8.20637071901001,
+        "timeout": false
+      },
+      {
+        "phase": "execute",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/bin/main"
+        ],
+        "returncode": 0,
+        "output": " 9\n",
+        "elapsed_seconds": 0.001496443001087755,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "5346ca5a4d4c4d16c9a6847e50595fa9b462a7b9acf1c375bfcc955caf06ebfb",
+      "counter.ads": "4a2246ac036f4f9707f8a52ae0b86b1fae6554a94ac507ae63773eec4f089381",
+      "counter.adb": "9dffbc431099d21fe07c90a44d6d0c61a37a6b1982e777ebd5d53ee5d0195311"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/36-counter/program-Dln2zC/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "50d366014bc69f70cb4a3966ee0035c889adde3e15f1d8196a4202aebb2aa0b5"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/obj/gnatprove/counter~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/36-counter/program-Dln2zC/obj/gnatprove/counter~1.spark.gz",
+            "sha256": "0423edb91f810417e6ccdef857ce3f4622a828681a5cd3348b186e3f2c4edebc"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/36-counter/program-Dln2zC/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "4051983fe07c7f5b8e4d0785063650f08d2314e486483c6d31a9fe2b81bdfc58"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/36-counter/program-Dln2zC/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "0c24c94014630ee2ab50f407b169264811a6eafd3a2b46348261a6aa043d811c"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/36-counter/program-Dln2zC/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "cbfcbb8343e8aa1a89dc61adc7bd0e636f8a8117dadef94767f839765b9b10e6"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/36-counter/program-Dln2zC/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "3ff83d82b36a77417239c04177aebccb8f6dfd6e26a258255b2f53b4c2872064"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/36-counter/program-Dln2zC/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "a8a85e5c893f7dba2d039dd7f44eb117c8cda14afdcae4b8aa6e483d5ccf7fb8"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-Dln2zC/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/36-counter/program-Dln2zC/obj/gnatprove/main~1.spark.gz",
+            "sha256": "5ecdc102c16fe82293844bd2469f8507d7b31b185ad1c581ca89cfc6d3a1260c"
+          }
+        ]
+      }
+    ],
+    "expected": "success",
+    "passed": true
+  },
+  {
+    "package": "Direct_IO",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/37-direct_io/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.11563946300884709,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/37-direct_io/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Direct_IO.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n info: range check proved\n--> direct_io.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> direct_io.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/obj/gnatprove/gnatprove.out\nCompile\n   [Ada]          main.adb\n   [Ada]          direct_io.adb\n   [Ada]          silver_io.adb\n   [Ada]          silver_output_libc.ads\nBind\n   [gprbind]      main~1.bexch\n   [Ada]          main~1.ali\nLink\n   [link]         main.adb\nSource: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/main.adb\nProof: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/obj/gnatprove/main~1.spark\nPackage specification: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/direct_io.ads\nPackage body: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/direct_io.adb\nPackage proof: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/obj/gnatprove/direct_io~1.spark\nExecutable: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/bin/main\n",
+        "elapsed_seconds": 8.131204189005075,
+        "timeout": false
+      },
+      {
+        "phase": "execute",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/bin/main"
+        ],
+        "returncode": 0,
+        "output": " 9\n",
+        "elapsed_seconds": 0.001230556983500719,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "direct_io.adb": "431acae95689487886b3a6fd4ee4f054ea566fb6369b67e1845eb928443e4e7b",
+      "main.adb": "0aeaa18e0e71ead7602b3ed9ede85bd211892e9ad0a7adc638a2705b23f7c804",
+      "direct_io.ads": "c7582fe64c4038c9e4c6f2f874ffaebb2d66a7fe1be6b8924022beb61f0c4b4d"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/obj/gnatprove/direct_io~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/37-direct_io/program-4yFguO/obj/gnatprove/direct_io~1.spark.gz",
+            "sha256": "289cab33b168486b1c58f2a05d6abc227b19dc4779fb7c43b492b1774d422ad3"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/37-direct_io/program-4yFguO/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "c8724310c10d6bbd86a2ddb6ec175f4de1df6b047172a01a50ee2aae19824ce1"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/37-direct_io/program-4yFguO/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "25bcf6f7a2606c00ceb5bbe9a4ce13c07f15400502838e7f248ef4344aa5ccae"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/37-direct_io/program-4yFguO/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "d527ac8678b233909896c24122d565fde87dd5894fdee651660311b3ac668856"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/37-direct_io/program-4yFguO/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "7a3d203e7c53b996550204a6621b776e8b250cbe4dc514caa8a8b08c3287bf46"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/37-direct_io/program-4yFguO/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "c76c169f17d1f3553b3eda28b30d7fb45ab0468551188ee1d74d336622bc83ab"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/37-direct_io/program-4yFguO/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "9244f4d4c4c318afe312b36068220d41076ec53e1ebad51b2e2da9c83bca470d"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4yFguO/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/37-direct_io/program-4yFguO/obj/gnatprove/main~1.spark.gz",
+            "sha256": "2e2710640fbeab6ae93799908d815e55598018653c91a235c4e235fea409ed03"
+          }
+        ]
+      }
+    ],
+    "expected": "success",
+    "passed": true
+  },
+  {
+    "package": "IO_Exceptions",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/38-io_exceptions/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.12144372300826944,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/38-io_exceptions/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : IO_Exceptions.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n info: range check proved\n--> io_exceptions.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> io_exceptions.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/obj/gnatprove/gnatprove.out\nCompile\n   [Ada]          main.adb\n   [Ada]          io_exceptions.adb\n   [Ada]          silver_io.adb\n   [Ada]          silver_output_libc.ads\nBind\n   [gprbind]      main~1.bexch\n   [Ada]          main~1.ali\nLink\n   [link]         main.adb\nSource: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/main.adb\nProof: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/obj/gnatprove/main~1.spark\nPackage specification: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/io_exceptions.ads\nPackage body: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/io_exceptions.adb\nPackage proof: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/obj/gnatprove/io_exceptions~1.spark\nExecutable: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/bin/main\n",
+        "elapsed_seconds": 8.13194924002164,
+        "timeout": false
+      },
+      {
+        "phase": "execute",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/bin/main"
+        ],
+        "returncode": 0,
+        "output": " 9\n",
+        "elapsed_seconds": 0.004706007021013647,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "io_exceptions.adb": "ad56678fdebe909dca9831b32aa64406126a47d4eabfa29478e4c133f28f50ee",
+      "main.adb": "947fd41adf5da8930ca53e862e711e0bffba0ff0a9c7321042fbd1a09058ff67",
+      "io_exceptions.ads": "8ccd0e033d132b717aae28e266144d904dfcb5e29544821e184348b8f418872b"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/38-io_exceptions/program-2wq32r/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "56f5b8ac599a1b3876d6d90399b331ef724bd5bed9de0637d6ede48637f7e0d8"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/38-io_exceptions/program-2wq32r/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "861d9885811032822aca0d6948c681126b0512b217d371725f74aeb5773f860f"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/38-io_exceptions/program-2wq32r/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "551861863d60327cebbb1469fad7e006fff4ee408a34c961c1979ee83c3531e5"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/38-io_exceptions/program-2wq32r/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "c7c590cbb850ecfb84226a26181d20b19645ea835119a5c57e4d8c96641f3cd9"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/obj/gnatprove/io_exceptions~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/38-io_exceptions/program-2wq32r/obj/gnatprove/io_exceptions~1.spark.gz",
+            "sha256": "64ca4575fde40628d2e4165efbf07498d0437b2787f5919944e50ab21ee4c3e9"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/38-io_exceptions/program-2wq32r/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "19215b4f9e5493c7a74e6b61620f265f01be6865e80146a1783fb373bcfad058"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/38-io_exceptions/program-2wq32r/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "3a0e06e0c52b7651ec4b87542cacb30e3ff03957f22fb36aee46865fde71107a"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-2wq32r/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/38-io_exceptions/program-2wq32r/obj/gnatprove/main~1.spark.gz",
+            "sha256": "50a0a90fdea6b9e00cf6df4acb343294fc2d39c3aa177560746448a522723a2d"
+          }
+        ]
+      }
+    ],
+    "expected": "success",
+    "passed": true
+  },
+  {
+    "package": "Machine_Code",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/39-machine_code/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.13422477699350566,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/39-machine_code/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Machine_Code.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n info: range check proved\n--> machine_code.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> machine_code.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/obj/gnatprove/gnatprove.out\nCompile\n   [Ada]          main.adb\n   [Ada]          machine_code.adb\n   [Ada]          silver_io.adb\n   [Ada]          silver_output_libc.ads\nBind\n   [gprbind]      main~1.bexch\n   [Ada]          main~1.ali\nLink\n   [link]         main.adb\nSource: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/main.adb\nProof: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/obj/gnatprove/main~1.spark\nPackage specification: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/machine_code.ads\nPackage body: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/machine_code.adb\nPackage proof: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/obj/gnatprove/machine_code~1.spark\nExecutable: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/bin/main\n",
+        "elapsed_seconds": 8.1021512169973,
+        "timeout": false
+      },
+      {
+        "phase": "execute",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/bin/main"
+        ],
+        "returncode": 0,
+        "output": " 9\n",
+        "elapsed_seconds": 0.0012506019847933203,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "5ff630bfcd8cffb61e31e6741c418b95c642d683b7a686ef1e936ba404f8bf3d",
+      "machine_code.ads": "802c7ca8a22c6475d42aba07350543416515f78daecd888c468931edf4a7f4bf",
+      "machine_code.adb": "96780f80728a7823366238321cd86706e97ffdc07364df70fbb1058513341a4a"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/39-machine_code/program-gxjNcR/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "41e549ee9e72f6574ca7d0541764978db17a0b8318903ce9f2a66ccfda009c50"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/39-machine_code/program-gxjNcR/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "e605b5502ba7288da2e01c4e04e5f4374e340801c89c68172e5e5fffb5c6b0f2"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/obj/gnatprove/machine_code~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/39-machine_code/program-gxjNcR/obj/gnatprove/machine_code~1.spark.gz",
+            "sha256": "e0676fea419f7919f18ad32ad8a468f555cbb044bd9c551e30d70d7ad1b696c5"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/39-machine_code/program-gxjNcR/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "b65b68361f6b804e6cd2359a2737335ca866765bd78eea9391b3218147675a0a"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/39-machine_code/program-gxjNcR/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "d0dbe12d274484f5acfcbba5557eda96758ea77b76abe46c601299156c2dcec7"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/39-machine_code/program-gxjNcR/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "f6f843a8915bfb400abd3f8ec7199cd7e8233ee0c9a9f37ea0a7611befdfdb7a"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/39-machine_code/program-gxjNcR/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "aa0d3993309bd67291c2534074eb18ae83fb48a37d15e38530dd1cf0d49baf1b"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-gxjNcR/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/39-machine_code/program-gxjNcR/obj/gnatprove/main~1.spark.gz",
+            "sha256": "04191a17a9d16f264fb18a8071c3f662d227173ef820572654f9b91de4eb7622"
+          }
+        ]
+      }
+    ],
+    "expected": "success",
+    "passed": true
+  },
+  {
+    "package": "Sequential_IO",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/40-sequential_io/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.11888977399212308,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/40-sequential_io/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Sequential_IO.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n info: range check proved\n--> sequential_io.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> sequential_io.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/obj/gnatprove/gnatprove.out\nCompile\n   [Ada]          main.adb\n   [Ada]          sequential_io.adb\n   [Ada]          silver_io.adb\n   [Ada]          silver_output_libc.ads\nBind\n   [gprbind]      main~1.bexch\n   [Ada]          main~1.ali\nLink\n   [link]         main.adb\nSource: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/main.adb\nProof: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/obj/gnatprove/main~1.spark\nPackage specification: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/sequential_io.ads\nPackage body: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/sequential_io.adb\nPackage proof: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/obj/gnatprove/sequential_io~1.spark\nExecutable: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/bin/main\n",
+        "elapsed_seconds": 8.108719993993873,
+        "timeout": false
+      },
+      {
+        "phase": "execute",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/bin/main"
+        ],
+        "returncode": 0,
+        "output": " 9\n",
+        "elapsed_seconds": 0.0013344979961402714,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "sequential_io.adb": "a76d2341ce22b8fb92ad8f6a9e792fec3985325913253d106000fbd8c1ff28a6",
+      "main.adb": "68ac6ebfa46c972e69691c23909265fc1431a9c23b3f0d89ba259ced91b9de1d",
+      "sequential_io.ads": "66734052e72ff5ed2a3dae48a04961698cff8261890b194e9411d53fc030f55f"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/40-sequential_io/program-w4sdSH/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "95521d2f9ded40a04d966b0719848b25bb838fbe44900e273ed84ee163aac638"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/40-sequential_io/program-w4sdSH/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "52a81b9b54468203a230b47a5eb4cf5227d6e74a3eb94349744ecb5a92956125"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/obj/gnatprove/sequential_io~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/40-sequential_io/program-w4sdSH/obj/gnatprove/sequential_io~1.spark.gz",
+            "sha256": "05888f2afa6eb6773cc7e929e0706539d63530fddacdfe9484ae615254970874"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/40-sequential_io/program-w4sdSH/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "5eb321acf8942d96fdac17ca064253b6413c3154797cbb3192a917335b2368c5"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/40-sequential_io/program-w4sdSH/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "d86c6ec30516981b0cdc07212078eed69a07a483f8b8cb5cf4b138d62bdfbffb"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/40-sequential_io/program-w4sdSH/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "bb27ab74bcbe4426462b9b4a4d557af927b9912bffbfe2a9a26b9cfd26cae9a1"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/40-sequential_io/program-w4sdSH/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "49f559883416e5cef36f41a085df86b1cb44c99bb3a4b68ac87ad1a520446ede"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-w4sdSH/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/40-sequential_io/program-w4sdSH/obj/gnatprove/main~1.spark.gz",
+            "sha256": "646a79c2551f14f0bc6079153a9b3f850c633a7235a6cec5dc84a633f0ea5506"
+          }
+        ]
+      }
+    ],
+    "expected": "success",
+    "passed": true
+  },
+  {
+    "package": "Unchecked_Conversion",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/41-unchecked_conversion/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.16097922701737843,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/41-unchecked_conversion/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Unchecked_Conversion.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n info: range check proved\n--> unchecked_conversion.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> unchecked_conversion.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/obj/gnatprove/gnatprove.out\nCompile\n   [Ada]          main.adb\n   [Ada]          silver_io.adb\n   [Ada]          unchecked_conversion.adb\n   [Ada]          silver_output_libc.ads\nBind\n   [gprbind]      main~1.bexch\n   [Ada]          main~1.ali\nLink\n   [link]         main.adb\nSource: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/main.adb\nProof: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/obj/gnatprove/main~1.spark\nPackage specification: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/unchecked_conversion.ads\nPackage body: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/unchecked_conversion.adb\nPackage proof: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/obj/gnatprove/unchecked_conversion~1.spark\nExecutable: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/bin/main\n",
+        "elapsed_seconds": 8.119285959983245,
+        "timeout": false
+      },
+      {
+        "phase": "execute",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/bin/main"
+        ],
+        "returncode": 0,
+        "output": " 9\n",
+        "elapsed_seconds": 0.0037905130011495203,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "unchecked_conversion.adb": "0385ec04ff1ba5e750f60b3e0ec37d0450a098a6dc0b950cd33c1dc54c3c6d89",
+      "main.adb": "3b9cedbedef350cacc4f26079093733de6d05fc59268afbdfa127484e3d34326",
+      "unchecked_conversion.ads": "b723cafa6c8801d2e87643ba3a54fd5f3d7b97f63f44ec4e455b74cb68c190d5"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/41-unchecked_conversion/program-n4d0HI/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "8ebd15c476fcf3c0399c58a6c48c152d61c67bf4d8562801167fc40794507ba2"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/41-unchecked_conversion/program-n4d0HI/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "71f15820987b4ce594320b4ead311d4e504ec2b5084249670f8addf8e1e37137"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/41-unchecked_conversion/program-n4d0HI/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "8f67ce33b101a3c6140c0cfca781c0c30bcb51ad74befe710d8ecb7bab1bdc0a"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/41-unchecked_conversion/program-n4d0HI/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "fd80cff668a2b83bb8dd3c176f40397b5c4150ccb99b4a401e373e703be08904"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/obj/gnatprove/unchecked_conversion~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/41-unchecked_conversion/program-n4d0HI/obj/gnatprove/unchecked_conversion~1.spark.gz",
+            "sha256": "58020256efb18a111858dbf68e97eca421bfa79a620de337ba71baf910120bfa"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/41-unchecked_conversion/program-n4d0HI/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "e0dbfaf9cd1b2e21e7c6130b44e5e1e9ae7302ac4026a356c7a231523d0ded40"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/41-unchecked_conversion/program-n4d0HI/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "b371bee30f69ecdbf60eb812cc5da17fde267cc7ca8e78a5978651ea30aed9d2"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-n4d0HI/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/41-unchecked_conversion/program-n4d0HI/obj/gnatprove/main~1.spark.gz",
+            "sha256": "59dceb9af9d71d792d7eba821a3cdcd9e25fe9d7268df3f4d7d15a915ebee91b"
+          }
+        ]
+      }
+    ],
+    "expected": "success",
+    "passed": true
+  },
+  {
+    "package": "Unchecked_Deallocation",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/42-unchecked_deallocation/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.15513819199986756,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs/42-unchecked_deallocation/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Unchecked_Deallocation.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n info: range check proved\n--> unchecked_deallocation.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> unchecked_deallocation.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/obj/gnatprove/gnatprove.out\nCompile\n   [Ada]          main.adb\n   [Ada]          silver_io.adb\n   [Ada]          unchecked_deallocation.adb\n   [Ada]          silver_output_libc.ads\nBind\n   [gprbind]      main~1.bexch\n   [Ada]          main~1.ali\nLink\n   [link]         main.adb\nSource: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/main.adb\nProof: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/obj/gnatprove/main~1.spark\nPackage specification: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/unchecked_deallocation.ads\nPackage body: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/unchecked_deallocation.adb\nPackage proof: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/obj/gnatprove/unchecked_deallocation~1.spark\nExecutable: /home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/bin/main\n",
+        "elapsed_seconds": 8.194127476977883,
+        "timeout": false
+      },
+      {
+        "phase": "execute",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/bin/main"
+        ],
+        "returncode": 0,
+        "output": " 9\n",
+        "elapsed_seconds": 0.0012407439935486764,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "eb56c9de2b7aa52ac91a491d8bf539cd8f57c58098f9d237dbd57f8e1bb2f8e8",
+      "unchecked_deallocation.ads": "5dcef5edcce93cb92865bd306a96d7dd1a6eaf411e30f23e12f5b3e759dc02a9",
+      "unchecked_deallocation.adb": "25c2ba99e91db0ffc6585d35a6325518722c8393c6191a595f4f4ac3d5f8e8b0"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/42-unchecked_deallocation/program-4pEV3b/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "31d1da010bcbd5b2587d4ed2a51caff06cd65072e8e07c28b53d1b9882a87374"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/42-unchecked_deallocation/program-4pEV3b/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "a6b1962a6ac0fbdc41b6b81d47a75d47f30d8ddafc833490a4ad6cc8b4eec3c8"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/42-unchecked_deallocation/program-4pEV3b/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "a00644e7b344d6770eec3dc1af79c7f253f50d3e250c6ff360a91cf4005ea2d4"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/obj/gnatprove/unchecked_deallocation~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/42-unchecked_deallocation/program-4pEV3b/obj/gnatprove/unchecked_deallocation~1.spark.gz",
+            "sha256": "47f76783f7463c76456da9d41cb7e48bc0972733982978a13cc418e5a722ba66"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/42-unchecked_deallocation/program-4pEV3b/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "6dab038250d04456cf0b6f56dbc8c05d1081999183dd4492145cdc6166d6adbd"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/42-unchecked_deallocation/program-4pEV3b/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "0e0ae9f1b163be7ca45527e9e70e2ad96b7d6b977573b4f7dddf5001c4b0e420"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/42-unchecked_deallocation/program-4pEV3b/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "49af48a5ceec78a24a8731ac912b348b93e41ca05b5a78cc1bbd73c93c06e9a7"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/program-4pEV3b/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/results/42-unchecked_deallocation/program-4pEV3b/obj/gnatprove/main~1.spark.gz",
+            "sha256": "c9ee24eb0d0f489ba0eb7a9a7d65fb02edc1cc6fb729b9985df963489d1c5594"
+          }
+        ]
+      }
+    ],
+    "expected": "success",
+    "passed": true
+  }
+]

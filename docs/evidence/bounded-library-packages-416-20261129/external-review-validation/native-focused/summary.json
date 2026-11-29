@@ -1,0 +1,847 @@
+{
+  "completed_utc": "2026-11-29T20:08:01.826012+00:00",
+  "runs": [
+    {
+      "check": "name-allowed",
+      "run": "20261129T195455-1b116f6e02c2",
+      "task": "424-review-native-name-allowed",
+      "source_commit": "dbc1cfc3fc29f2f4cbe83f983d47cde8c2a75c6b",
+      "outcome": "success",
+      "managed_seconds": 101.338739504,
+      "outer": {
+        "check": "name-allowed",
+        "command": [
+          "python3",
+          "scripts/dev.py",
+          "prove",
+          "--task",
+          "424-review-native-name-allowed",
+          "--subprogram",
+          "silver_output_profile.adb:7935"
+        ],
+        "started": "2026-11-29T19:54:54.805211+00:00",
+        "finished": "2026-11-29T19:56:39.011686+00:00",
+        "outer_returncode": 0,
+        "outer_seconds": 104.20650035998551
+      },
+      "allocation": {
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "focused_policy": "final-policy",
+      "focused_options": [
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60"
+      ],
+      "focused_report": {
+        "entity_count": 1,
+        "flow_checks": 2,
+        "proof_checks": 138,
+        "subprograms": [
+          "Silver_Output_Profile.Package_Name_Allowed"
+        ]
+      },
+      "selected_reports": [
+        {
+          "file": "silver_output_profile.spark",
+          "selected": {
+            " 1": {
+              "name": "Silver_Output_Profile.Package_Name_Allowed",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "silver_output_profile.adb",
+                  "line": 7935
+                }
+              ]
+            }
+          },
+          "coverage": {
+            " 1": "all"
+          },
+          "flow_checks": 2,
+          "proof_checks": 138,
+          "progress": "PROGRESS_PROOF",
+          "stop_reason": "STOP_REASON_NONE",
+          "skipped_flow_proof": [],
+          "skipped_proof": [],
+          "pragma_assume": [],
+          "modular_assumption_records": 1,
+          "warn_error_rules": {
+            "('contracts-recursive', 'warning')": 54,
+            "('numeric-variant', 'warning')": 37
+          }
+        }
+      ],
+      "prepared_input_count": 2671,
+      "current_inputs_mismatches": [],
+      "tools_rechecked": 12,
+      "current_tool_mismatches": []
+    },
+    {
+      "check": "package-spec",
+      "run": "20261129T195639-9f43d34923c4",
+      "task": "424-review-native-package-spec",
+      "source_commit": "dbc1cfc3fc29f2f4cbe83f983d47cde8c2a75c6b",
+      "outcome": "success",
+      "managed_seconds": 218.278228846,
+      "outer": {
+        "check": "package-spec",
+        "command": [
+          "python3",
+          "scripts/dev.py",
+          "prove",
+          "--task",
+          "424-review-native-package-spec",
+          "--subprogram",
+          "silver_output_profile.adb:8600"
+        ],
+        "started": "2026-11-29T19:56:39.012209+00:00",
+        "finished": "2026-11-29T20:00:20.188711+00:00",
+        "outer_returncode": 0,
+        "outer_seconds": 221.17654047100223
+      },
+      "allocation": {
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "focused_policy": "final-policy",
+      "focused_options": [
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60"
+      ],
+      "focused_report": {
+        "entity_count": 1,
+        "flow_checks": 9,
+        "proof_checks": 36,
+        "subprograms": [
+          "Silver_Output_Profile.Package_Spec_At"
+        ]
+      },
+      "selected_reports": [
+        {
+          "file": "silver_output_profile.spark",
+          "selected": {
+            " 1": {
+              "name": "Silver_Output_Profile.Package_Spec_At",
+              "sloc": [
+                {
+                  "column": 14,
+                  "file": "silver_output_profile.adb",
+                  "line": 8600
+                }
+              ]
+            }
+          },
+          "coverage": {
+            " 1": "all"
+          },
+          "flow_checks": 9,
+          "proof_checks": 36,
+          "progress": "PROGRESS_PROOF",
+          "stop_reason": "STOP_REASON_NONE",
+          "skipped_flow_proof": [],
+          "skipped_proof": [],
+          "pragma_assume": [],
+          "modular_assumption_records": 2,
+          "warn_error_rules": {
+            "('contracts-recursive', 'warning')": 54,
+            "('numeric-variant', 'warning')": 37
+          }
+        }
+      ],
+      "prepared_input_count": 2671,
+      "current_inputs_mismatches": [],
+      "tools_rechecked": 12,
+      "current_tool_mismatches": []
+    },
+    {
+      "check": "analyze-application",
+      "run": "20261129T200020-dea1bea37ec7",
+      "task": "424-review-native-analyze-application",
+      "source_commit": "dbc1cfc3fc29f2f4cbe83f983d47cde8c2a75c6b",
+      "outcome": "success",
+      "managed_seconds": 100.049591519,
+      "outer": {
+        "check": "analyze-application",
+        "command": [
+          "python3",
+          "scripts/dev.py",
+          "prove",
+          "--task",
+          "424-review-native-analyze-application",
+          "--subprogram",
+          "silver_output_profile.adb:9609"
+        ],
+        "started": "2026-11-29T20:00:20.189633+00:00",
+        "finished": "2026-11-29T20:02:03.242105+00:00",
+        "outer_returncode": 0,
+        "outer_seconds": 103.05249692298821
+      },
+      "allocation": {
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "focused_policy": "final-policy",
+      "focused_options": [
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60"
+      ],
+      "focused_report": {
+        "entity_count": 1,
+        "flow_checks": 5,
+        "proof_checks": 25,
+        "subprograms": [
+          "Silver_Output_Profile.Analyze_Application"
+        ]
+      },
+      "selected_reports": [
+        {
+          "file": "silver_output_profile.spark",
+          "selected": {
+            " 1": {
+              "name": "Silver_Output_Profile.Analyze_Application",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "silver_output_profile.adb",
+                  "line": 9609
+                }
+              ]
+            }
+          },
+          "coverage": {
+            " 1": "all"
+          },
+          "flow_checks": 5,
+          "proof_checks": 25,
+          "progress": "PROGRESS_PROOF",
+          "stop_reason": "STOP_REASON_NONE",
+          "skipped_flow_proof": [],
+          "skipped_proof": [],
+          "pragma_assume": [],
+          "modular_assumption_records": 2,
+          "warn_error_rules": {
+            "('contracts-recursive', 'warning')": 54,
+            "('numeric-variant', 'warning')": 37,
+            "('error', 'info')": 1
+          }
+        }
+      ],
+      "prepared_input_count": 2671,
+      "current_inputs_mismatches": [],
+      "tools_rechecked": 12,
+      "current_tool_mismatches": []
+    },
+    {
+      "check": "analyze-model-spec",
+      "run": "20261129T200430-65b8c0b9a2df",
+      "task": "424-review-native-analyze-model-spec",
+      "source_commit": "dbc1cfc3fc29f2f4cbe83f983d47cde8c2a75c6b",
+      "outcome": "success",
+      "managed_seconds": 23.151514472,
+      "outer": {
+        "check": "analyze-model-spec",
+        "command": [
+          "python3",
+          "scripts/dev.py",
+          "prove",
+          "--task",
+          "424-review-native-analyze-model-spec",
+          "--subprogram",
+          "silver_output_profile.ads:120"
+        ],
+        "started": "2026-11-29T20:04:30.412175+00:00",
+        "finished": "2026-11-29T20:04:56.796168+00:00",
+        "outer_returncode": 0,
+        "outer_seconds": 26.384019035001984
+      },
+      "allocation": {
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "focused_policy": "final-policy",
+      "focused_options": [
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60"
+      ],
+      "focused_report": {
+        "entity_count": 1,
+        "flow_checks": 2,
+        "proof_checks": 0,
+        "subprograms": [
+          "Silver_Output_Profile.Analyze_Model"
+        ]
+      },
+      "selected_reports": [
+        {
+          "file": "silver_output_profile.spark",
+          "selected": {
+            " 1": {
+              "name": "Silver_Output_Profile.Analyze_Model",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "silver_output_profile.ads",
+                  "line": 120
+                }
+              ]
+            }
+          },
+          "coverage": {
+            " 1": "all"
+          },
+          "flow_checks": 2,
+          "proof_checks": 0,
+          "progress": "PROGRESS_PROOF",
+          "stop_reason": "STOP_REASON_NONE",
+          "skipped_flow_proof": [],
+          "skipped_proof": [],
+          "pragma_assume": [],
+          "modular_assumption_records": 0,
+          "warn_error_rules": {
+            "('contracts-recursive', 'warning')": 54,
+            "('numeric-variant', 'warning')": 37
+          }
+        }
+      ],
+      "prepared_input_count": 2671,
+      "current_inputs_mismatches": [],
+      "tools_rechecked": 12,
+      "current_tool_mismatches": []
+    },
+    {
+      "check": "analyze-spec",
+      "run": "20261129T200457-421ae2d307ef",
+      "task": "424-review-native-analyze-spec",
+      "source_commit": "dbc1cfc3fc29f2f4cbe83f983d47cde8c2a75c6b",
+      "outcome": "success",
+      "managed_seconds": 29.3688078,
+      "outer": {
+        "check": "analyze-spec",
+        "command": [
+          "python3",
+          "scripts/dev.py",
+          "prove",
+          "--task",
+          "424-review-native-analyze-spec",
+          "--subprogram",
+          "silver_output_profile.ads:123"
+        ],
+        "started": "2026-11-29T20:04:56.796679+00:00",
+        "finished": "2026-11-29T20:05:29.102049+00:00",
+        "outer_returncode": 0,
+        "outer_seconds": 32.30539575498551
+      },
+      "allocation": {
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "focused_policy": "final-policy",
+      "focused_options": [
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60"
+      ],
+      "focused_report": {
+        "entity_count": 1,
+        "flow_checks": 2,
+        "proof_checks": 6,
+        "subprograms": [
+          "Silver_Output_Profile.Analyze"
+        ]
+      },
+      "selected_reports": [
+        {
+          "file": "silver_output_profile.spark",
+          "selected": {
+            " 1": {
+              "name": "Silver_Output_Profile.Analyze",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "silver_output_profile.ads",
+                  "line": 123
+                }
+              ]
+            }
+          },
+          "coverage": {
+            " 1": "all"
+          },
+          "flow_checks": 2,
+          "proof_checks": 6,
+          "progress": "PROGRESS_PROOF",
+          "stop_reason": "STOP_REASON_NONE",
+          "skipped_flow_proof": [],
+          "skipped_proof": [],
+          "pragma_assume": [],
+          "modular_assumption_records": 2,
+          "warn_error_rules": {
+            "('contracts-recursive', 'warning')": 54,
+            "('numeric-variant', 'warning')": 37
+          }
+        }
+      ],
+      "prepared_input_count": 2671,
+      "current_inputs_mismatches": [],
+      "tools_rechecked": 12,
+      "current_tool_mismatches": []
+    },
+    {
+      "check": "is-application-member-spec",
+      "run": "20261129T200529-f85c59bbd190",
+      "task": "424-review-native-is-application-member-spec",
+      "source_commit": "dbc1cfc3fc29f2f4cbe83f983d47cde8c2a75c6b",
+      "outcome": "success",
+      "managed_seconds": 22.747150953,
+      "outer": {
+        "check": "is-application-member-spec",
+        "command": [
+          "python3",
+          "scripts/dev.py",
+          "prove",
+          "--task",
+          "424-review-native-is-application-member-spec",
+          "--subprogram",
+          "silver_output_profile.ads:137"
+        ],
+        "started": "2026-11-29T20:05:29.102914+00:00",
+        "finished": "2026-11-29T20:05:54.645516+00:00",
+        "outer_returncode": 0,
+        "outer_seconds": 25.54262885299977
+      },
+      "allocation": {
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "focused_policy": "final-policy",
+      "focused_options": [
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60"
+      ],
+      "focused_report": {
+        "entity_count": 1,
+        "flow_checks": 2,
+        "proof_checks": 0,
+        "subprograms": [
+          "Silver_Output_Profile.Is_Application_Member"
+        ]
+      },
+      "selected_reports": [
+        {
+          "file": "silver_output_profile.spark",
+          "selected": {
+            " 1": {
+              "name": "Silver_Output_Profile.Is_Application_Member",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "silver_output_profile.ads",
+                  "line": 137
+                }
+              ]
+            }
+          },
+          "coverage": {
+            " 1": "all"
+          },
+          "flow_checks": 2,
+          "proof_checks": 0,
+          "progress": "PROGRESS_PROOF",
+          "stop_reason": "STOP_REASON_NONE",
+          "skipped_flow_proof": [],
+          "skipped_proof": [],
+          "pragma_assume": [],
+          "modular_assumption_records": 0,
+          "warn_error_rules": {
+            "('contracts-recursive', 'warning')": 54,
+            "('numeric-variant', 'warning')": 37
+          }
+        }
+      ],
+      "prepared_input_count": 2671,
+      "current_inputs_mismatches": [],
+      "tools_rechecked": 12,
+      "current_tool_mismatches": []
+    },
+    {
+      "check": "accepts-application-spec",
+      "run": "20261129T200554-f22b386441d8",
+      "task": "424-review-native-accepts-application-spec",
+      "source_commit": "dbc1cfc3fc29f2f4cbe83f983d47cde8c2a75c6b",
+      "outcome": "success",
+      "managed_seconds": 23.500924171,
+      "outer": {
+        "check": "accepts-application-spec",
+        "command": [
+          "python3",
+          "scripts/dev.py",
+          "prove",
+          "--task",
+          "424-review-native-accepts-application-spec",
+          "--subprogram",
+          "silver_output_profile.ads:139"
+        ],
+        "started": "2026-11-29T20:05:54.646395+00:00",
+        "finished": "2026-11-29T20:06:20.992641+00:00",
+        "outer_returncode": 0,
+        "outer_seconds": 26.346273947972804
+      },
+      "allocation": {
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "focused_policy": "final-policy",
+      "focused_options": [
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60"
+      ],
+      "focused_report": {
+        "entity_count": 1,
+        "flow_checks": 2,
+        "proof_checks": 1,
+        "subprograms": [
+          "Silver_Output_Profile.Accepts_Application"
+        ]
+      },
+      "selected_reports": [
+        {
+          "file": "silver_output_profile.spark",
+          "selected": {
+            " 1": {
+              "name": "Silver_Output_Profile.Accepts_Application",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "silver_output_profile.ads",
+                  "line": 139
+                }
+              ]
+            }
+          },
+          "coverage": {
+            " 1": "all"
+          },
+          "flow_checks": 2,
+          "proof_checks": 1,
+          "progress": "PROGRESS_PROOF",
+          "stop_reason": "STOP_REASON_NONE",
+          "skipped_flow_proof": [],
+          "skipped_proof": [],
+          "pragma_assume": [],
+          "modular_assumption_records": 2,
+          "warn_error_rules": {
+            "('contracts-recursive', 'warning')": 54,
+            "('numeric-variant', 'warning')": 37
+          }
+        }
+      ],
+      "prepared_input_count": 2671,
+      "current_inputs_mismatches": [],
+      "tools_rechecked": 12,
+      "current_tool_mismatches": []
+    },
+    {
+      "check": "catalogue",
+      "run": "20261129T200621-6523ddf01d62",
+      "task": "424-review-native-catalogue",
+      "source_commit": "dbc1cfc3fc29f2f4cbe83f983d47cde8c2a75c6b",
+      "outcome": "success",
+      "managed_seconds": 52.878066428,
+      "outer": {
+        "check": "catalogue",
+        "command": [
+          "python3",
+          "scripts/dev.py",
+          "prove",
+          "--task",
+          "424-review-native-catalogue",
+          "--unit",
+          "silver_catalogue.adb"
+        ],
+        "started": "2026-11-29T20:06:20.993541+00:00",
+        "finished": "2026-11-29T20:07:16.667693+00:00",
+        "outer_returncode": 0,
+        "outer_seconds": 55.67417512301472
+      },
+      "allocation": {
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "focused_policy": "final-policy",
+      "focused_options": [
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60"
+      ],
+      "focused_report": {
+        "entity_count": 8,
+        "flow_checks": 6,
+        "proof_checks": 27
+      },
+      "selected_reports": [
+        {
+          "file": "silver_catalogue.spark",
+          "selected": {
+            " 1": {
+              "name": "Silver_Catalogue.Export_Compositions",
+              "sloc": [
+                {
+                  "column": 14,
+                  "file": "silver_catalogue.adb",
+                  "line": 1713
+                }
+              ]
+            },
+            " 2": {
+              "name": "Silver_Catalogue.Export_Constructs",
+              "sloc": [
+                {
+                  "column": 14,
+                  "file": "silver_catalogue.adb",
+                  "line": 38
+                }
+              ]
+            },
+            " 3": {
+              "name": "Silver_Catalogue.Export_Tokens",
+              "sloc": [
+                {
+                  "column": 14,
+                  "file": "silver_catalogue.adb",
+                  "line": 1930
+                }
+              ]
+            },
+            " 4": {
+              "name": "Silver_Catalogue.Form_Tokens",
+              "sloc": [
+                {
+                  "column": 14,
+                  "file": "silver_catalogue.adb",
+                  "line": 1901
+                }
+              ]
+            },
+            " 5": {
+              "name": "Silver_Catalogue.Bytes",
+              "sloc": [
+                {
+                  "column": 14,
+                  "file": "silver_catalogue.adb",
+                  "line": 13
+                }
+              ]
+            },
+            " 6": {
+              "name": "Silver_Catalogue.Export_Rules",
+              "sloc": [
+                {
+                  "column": 14,
+                  "file": "silver_catalogue.adb",
+                  "line": 1845
+                }
+              ]
+            },
+            " 7": {
+              "name": "Silver_Catalogue",
+              "sloc": [
+                {
+                  "column": 9,
+                  "file": "silver_catalogue.ads",
+                  "line": 1
+                }
+              ]
+            },
+            " 8": {
+              "name": "Silver_Catalogue.Export",
+              "sloc": [
+                {
+                  "column": 14,
+                  "file": "silver_catalogue.ads",
+                  "line": 2
+                }
+              ]
+            }
+          },
+          "coverage": {
+            " 1": "all",
+            " 2": "all",
+            " 3": "all",
+            " 4": "all",
+            " 5": "all",
+            " 6": "all",
+            " 7": "all",
+            " 8": "all"
+          },
+          "flow_checks": 6,
+          "proof_checks": 27,
+          "progress": "PROGRESS_PROOF",
+          "stop_reason": "STOP_REASON_NONE",
+          "skipped_flow_proof": [],
+          "skipped_proof": [],
+          "pragma_assume": [],
+          "modular_assumption_records": 14,
+          "warn_error_rules": {
+            "('error', 'info')": 6
+          }
+        }
+      ],
+      "prepared_input_count": 2671,
+      "current_inputs_mismatches": [],
+      "tools_rechecked": 12,
+      "current_tool_mismatches": []
+    }
+  ]
+}

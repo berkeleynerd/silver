@@ -1,0 +1,96 @@
+{
+  "check": "analyze-model-spec",
+  "run": "20261129T200430-65b8c0b9a2df",
+  "task": "424-review-native-analyze-model-spec",
+  "source_commit": "dbc1cfc3fc29f2f4cbe83f983d47cde8c2a75c6b",
+  "outcome": "success",
+  "managed_seconds": 23.151514472,
+  "outer": {
+    "check": "analyze-model-spec",
+    "command": [
+      "python3",
+      "scripts/dev.py",
+      "prove",
+      "--task",
+      "424-review-native-analyze-model-spec",
+      "--subprogram",
+      "silver_output_profile.ads:120"
+    ],
+    "started": "2026-11-29T20:04:30.412175+00:00",
+    "finished": "2026-11-29T20:04:56.796168+00:00",
+    "outer_returncode": 0,
+    "outer_seconds": 26.384019035001984
+  },
+  "allocation": {
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "focused_policy": "final-policy",
+  "focused_options": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "focused_report": {
+    "entity_count": 1,
+    "flow_checks": 2,
+    "proof_checks": 0,
+    "subprograms": [
+      "Silver_Output_Profile.Analyze_Model"
+    ]
+  },
+  "selected_reports": [
+    {
+      "file": "silver_output_profile.spark",
+      "selected": {
+        " 1": {
+          "name": "Silver_Output_Profile.Analyze_Model",
+          "sloc": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.ads",
+              "line": 120
+            }
+          ]
+        }
+      },
+      "coverage": {
+        " 1": "all"
+      },
+      "flow_checks": 2,
+      "proof_checks": 0,
+      "progress": "PROGRESS_PROOF",
+      "stop_reason": "STOP_REASON_NONE",
+      "skipped_flow_proof": [],
+      "skipped_proof": [],
+      "pragma_assume": [],
+      "modular_assumption_records": 0,
+      "warn_error_rules": {
+        "('contracts-recursive', 'warning')": 54,
+        "('numeric-variant', 'warning')": 37
+      }
+    }
+  ],
+  "prepared_input_count": 2671,
+  "current_inputs_mismatches": [],
+  "tools_rechecked": 12,
+  "current_tool_mismatches": []
+}

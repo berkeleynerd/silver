@@ -1,0 +1,58 @@
+{
+  "prepared_utc": "2026-11-29T20:12:34.117417+00:00",
+  "launched": false,
+  "working_directory": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout",
+  "canonical_command": [
+    "python3",
+    "scripts/dev.py",
+    "prove",
+    "--task",
+    "424-review-native-full",
+    "--full",
+    "--",
+    "--subdirs=packages-416-metadata-22ba4b539f"
+  ],
+  "launch_environment": {
+    "soft_stack_bytes": 16777216,
+    "allowed_cpu_mask": "0-7",
+    "automatic_workers": true,
+    "simultaneous_dense_Lean_runs": 0
+  },
+  "reports_and_sessions": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/obj/packages-416-metadata-22ba4b539f/gnatprove",
+  "existing_session_example": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/obj/packages-416-metadata-22ba4b539f/gnatprove/silver_output_profile__procedure_prefix_step/why3session.xml",
+  "ordinary_full_policy_cache": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/proof-cache/gnatprove/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+  "preceding_success_run": "20261129T043024-b45e098e3922",
+  "retained_prior_actual_command": [
+    "gnatprove",
+    "-P",
+    "../../../silver.gpr",
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60",
+    "-j",
+    "8",
+    "--memcached-server=file:/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/proof-cache/gnatprove/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+    "-f",
+    "--subdirs=packages-416-metadata-22ba4b539f",
+    "-XSILVER_HOST=linux-x86_64"
+  ],
+  "existing_small_artifact_hashes": {
+    "proof-inputs.json": "e3f3084b66b8af8e9e29da2201bf7be8726b4589df41b8c289c9e508477ec2ca",
+    "proof-provenance.json": "54dad58e27fa41a89c275124c4a6da1842f84c8aa78fd073567089191bb1395f",
+    "gnatprove.out": "a729850ad71bdd1e8ca97a02272157e98282ec1f39a29f8ab70d226883d0ba09",
+    "gnatprove.sarif": "9469685c5e28bfcbabd115e5147688c3be696687832eb6aa3bed6dcf9b6865ea"
+  },
+  "preservation": "Existing successful and failed packets/managed records remain immutable. The managed full runner copies current summaries/SARIF/provenance/input maps to its new previous-reports before regenerating them, while retaining matching sessions and ordinary solver cache. Use the existing namespace; no new subdirectory, --cold, cache deletion, or solver override.",
+  "prelaunch_checks": [
+    "Read managed summary and confirm focused coverage against final native inputs.",
+    "Run after focused model-only Lean gates settle and before source binding refresh, with dense Lean computation released.",
+    "Recheck available memory/disk and shared reservations; automatic workers must fit8 CPUs0-7.",
+    "Launch under durable tmux with original inputs stable and actual outer exit capture. Inspect initial_state for sessions_present=true/cache_entries_present=true before interpreting runtime.",
+    "Preserve all failures and successful evidence; stop further broad escalation if a new native obligation fails."
+  ]
+}
