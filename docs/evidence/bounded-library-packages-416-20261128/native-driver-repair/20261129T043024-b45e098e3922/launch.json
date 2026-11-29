@@ -1,0 +1,59 @@
+{
+  "utc": "2026-11-29T04:30:24.179088+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "scripts/dev.py",
+    "prove",
+    "--full",
+    "--task",
+    "#416",
+    "--",
+    "--subdirs=packages-416-metadata-22ba4b539f"
+  ],
+  "native_source_commit": "22ba4b539f346bcbd8817265286d3620b2b74c57",
+  "actual_head": "082e1833bb61524dcad94af016c2223f7bd6f260",
+  "previous_failed_full": "20261128T174527-fc6100058a6b",
+  "previous_archive_sha256": "64e1246ef441345d64b0bbd6bc4026389b09a9b72b881459740431d0e6e52b1d",
+  "previous_full_directory": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/obj/packages-416-driver-full-20261128/gnatprove",
+  "previous_full_directory_inventory": {
+    "files": 3749,
+    "raw_sha256": "9883391dd682d98d642dedf86e71e8323da3453f9be2d5124827185472bd7b00",
+    "gzip_sha256": "0b17106cc154e1eaba7f3e18b90898914cf14cb353d50de29438fc3098f5b48f",
+    "bytes_total": 3802129808
+  },
+  "changed_prepared_inputs_since_previous_full": [
+    "src/silver_package_bindings.adb"
+  ],
+  "focus_runs": [
+    "20261128T231750-ce5f8cb7d4a7",
+    "20261128T231851-bce6a71dafda"
+  ],
+  "verified_inputs": 2671,
+  "verified_tools": 12,
+  "semantic_complete_gate": "20261129T042410-aab88f744c07",
+  "semantic_worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416",
+  "semantic_commit": "fa36cfc2921fb96696c8e3ce7672494c03781c93",
+  "tracked_native_inputs_matching_semantic": 154,
+  "new_namespace": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/obj/packages-416-metadata-22ba4b539f/gnatprove",
+  "previous_proof_reports_in_new_namespace": 0,
+  "previous_proof_manifests_in_new_namespace": 0,
+  "prior_why3_session_count": 747,
+  "independently_copied_why3_sessions": 746,
+  "copied_state": {
+    "files": 1492,
+    "raw_sha256": "8848c1bf45d1ea49b513c4e9b8ffdfe994dc13786558529a5f71a2aa6ed9a7ad",
+    "gzip_sha256": "1a00bb122893d38e7189f49df1bae00aa300fc7f1e7db39eadebd3ef849d6c8b",
+    "bytes_total": 71941222
+  },
+  "unseeded_changed_subprogram_session": "silver_package_bindings__valid_metadata",
+  "normal_solver_cache": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/proof-cache/gnatprove/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+  "normal_solver_cache_inventory": {
+    "files": 156825,
+    "raw_sha256": "fbc8531e329a029d47258ea6c74a6b99bb97e591d6c7dc5037c8f52e269086a4",
+    "gzip_sha256": "7498c8290eec3cbc5da843dcec26c892dc8f3fe2cd8b3c27efe7bf3a4efafb98",
+    "bytes_total": 286895506
+  },
+  "available_cpus": 8,
+  "initial_reserved_workers": 0,
+  "scope": "Fresh full reports and provenance, with prior standard Why3 sessions and normal solver cache available."
+}
