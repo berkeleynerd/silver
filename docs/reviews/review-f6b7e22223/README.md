@@ -171,7 +171,29 @@ modules are reachable. Local record links and edited-source whitespace were
 checked; raw retained diagnostic output and the original assessment retain their
 whitespace. No Lean elaboration was involved in these checks.
 
-Authorized validation sequence:
+## Validation progress — 2026-11-29
+
+The [native focused packet](../../evidence/bounded-library-packages-416-20261129/external-review-validation/native-focused/README.md)
+records eight accepted complete-helper/unit checks: 30 flow and 233 proof
+obligations across 15 entities. The failed body selector remains failed; its
+public declaration selector supplies accepted coverage. A fresh compiler build
+and all 43 post-repair name controls passed. There was no native source repair
+in this validation round. Complete native run `20261129T202741-0db6075092bf`
+is active with eight workers and the actual retained successful session/cache
+namespace; its terminal outcome remains pending.
+
+The [focused Lean packet](../../evidence/bounded-library-packages-416-20261129/external-review-validation/lean-focused/README.md)
+retains three successful model audits and five failed attempts. The latest
+success covers 908 modules / 90,380 declarations after four-file elaboration
+corrections (`09ac843293`, originally `2148350483`). These are focused results,
+not the complete package/source endpoint. The former monolithic wrapper proof
+exhausted its heartbeat budget; `2fa90788be` replaces it with phase equations and
+loop induction while retaining the public statement. That candidate still awaits
+its isolated Lean check. The [independent delta review](validation-delta-static-review.md)
+found no lost domain, path or source correspondence in either correction.
+The native and Lean jobs use the shared eight-CPU allocation sequentially.
+
+Authorized remaining validation sequence:
 
 1. Build/check the nine excluded names and preserved controls, and run focused
    complete native contracts affected by `Package_Name_Allowed` and its callers.
