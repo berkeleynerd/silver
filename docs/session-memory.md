@@ -1,5 +1,23 @@
 # Session memory
 
+## 2026-11-29 — Refine performance tickets before returning to #424
+
+The owner instructed **“Let's update the tickets with the refinements suggested
+before proceeding to 424”**, selecting the concrete remit changes from the
+[Claude review and implementing response](reviews/review-performance-tickets-20261129.md).
+Keep the assessment order #432 → #433 → #381, with #382 conditional; add
+[#435](https://github.com/berkeleynerd/silver/issues/435)
+for early reuse of the existing native audit rules. Detailed criteria belong
+on the child issues, with the [performance record](proof-iteration-efficiency.md#build-and-proof-performance-tracking--2026-11-29)
+linking their scope and evidence boundaries.
+
+This authorizes planning updates only. All five implementation children stay
+Backlog behind #416 / PR #424. No experiment, implementation, new milestone or
+feature merge is selected. The completed reduced delivery and closed milestone
+24 retain their history; the Ravenscar order, existing holds and stop-Worca
+instruction remain. Prefer useful batching without making it mandatory. CLI
+memory was not updated.
+
 ## 2026-11-29 — Reopen #373 for build and proof performance tracking
 
 The owner asked whether to enrich and reopen #373 with optimization subtickets

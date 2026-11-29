@@ -6,8 +6,11 @@ The owner approved reopening [#373](https://github.com/berkeleynerd/silver/issue
 as the ongoing build/proof turnaround tracker, enriching #381/#382 and adding
 two bounded follow-ups. The [dated decision](session-memory.md#2026-11-29--reopen-373-for-build-and-proof-performance-tracking)
 selects planning and evidence organization now. Finish #416 / PR #424 before
-competing experiments; all four workstreams remain Backlog. This selects no new
-implementation milestone and preserves the Ravenscar order.
+competing implementation or experiments; all five implementation children remain
+Backlog. The owner subsequently selected the
+[review refinements](reviews/review-performance-tickets-20261129.md) for ticket
+updates before returning to #424. This selects no new implementation milestone
+and preserves the Ravenscar order.
 
 The November 21 reduced delivery remains complete through PR #406, merge
 `e554e1f088`. Milestone 24 and #377–#380, #383 and #384 stay closed. The reopened
@@ -17,24 +20,42 @@ that completed phase and its evidence.
 
 | Assessment order | Workstream | Smallest useful question |
 | --- | --- | --- |
-| 1 | [#432 — application-proof parallelism](https://github.com/berkeleynerd/silver/issues/432) | Compare the same maximal-expression full route at one, two and, if useful, four proof workers within the eight-CPU allocation. Keep application build jobs unchanged. |
-| 2 | [#433 — large Lean source candidates](https://github.com/berkeleynerd/silver/issues/433) | Reduce one demonstrated source-check computation or dependency cost, measuring affected consumers as well as the candidate. |
-| 3 | [#381 — native context and strategy](https://github.com/berkeleynerd/silver/issues/381) | Start with a whole-helper hotspot and verified contract/context reduction; compare proof strategies where the remaining question warrants it. |
-| Conditional | [#382 — Lean scheduling](https://github.com/berkeleynerd/silver/issues/382) | Improve a measured underutilized interval only when independent work is ready and simultaneous memory headroom exists. |
+| 1 | [#432 — application-proof parallelism](https://github.com/berkeleynerd/silver/issues/432) | First compare proof workers on one frozen generated project, adaptively 1 → 4 → 2 or 8 within the managed share; then integrate only a selected production policy. Keep build jobs unchanged. |
+| 2 | [#433 — Lean source-check cost](https://github.com/berkeleynerd/silver/issues/433) | Test the shared per-check scan/memory hypothesis on a small leaf before a large candidate; distinguish reduced work from factoring and dependency changes. |
+| 3 | [#381 — native context and strategy](https://github.com/berkeleynerd/silver/issues/381) | Start with verified callee contracts and proof-safe selective context hiding; retain strategy comparison for a solver-bound residual. |
+| Conditional | [#382 — Lean memory and scheduling](https://github.com/berkeleynerd/silver/issues/382) | Collect per-module and concurrent whole-workload memory passively during necessary runs; consult #433’s first result and require idle CPUs, ready work and simultaneous headroom before scheduling changes. |
+| Small separate follow-up | [#435 — early native audit feedback](https://github.com/berkeleynerd/silver/issues/435) | Reuse complete-audit source policy in preflight and its selected-unit advisory classification after focused checks; retain the final complete audit. |
 
 The [native diagnosis](https://github.com/berkeleynerd/silver/blob/d8b1a6140ddd0e90fc84b1d8fea9ab2dea285aff/docs/evidence/bounded-library-packages-416-20261128/native-performance-diagnosis/README.md),
 [span-contract repair](https://github.com/berkeleynerd/silver/blob/d8b1a6140ddd0e90fc84b1d8fea9ab2dea285aff/docs/evidence/bounded-library-packages-416-20261128/native-span-repair/README.md)
 and [Lean package checkpoint](https://github.com/berkeleynerd/silver/blob/d8b1a6140ddd0e90fc84b1d8fea9ab2dea285aff/docs/evidence/bounded-library-packages-416-20261128/final-lean/README.md)
 provide measured starting points. Their pinned links refer to published PR #424
 inputs and do not assert its final delivery is complete. Child issues hold
-concrete baselines, hypotheses and completion criteria.
+concrete baselines, hypotheses and completion criteria. The
+[review disposition](reviews/review-performance-tickets-20261129.md#implementing-response)
+qualifies the external causal and resource inferences. In particular, the long
+native checkpoint used a fresh namespace without sessions under a changed
+timeout policy, with existing solver-cache entries present; neither a general
+warm-run baseline nor an entirely cold cache is established. Native context and Lean per-check costs may
+share sensitivity to unit size, but that is a hypothesis, not established
+profiling or authorization for decomposition work.
 
 Use small matched comparisons with source/tool/policy/cache/concurrent-work
 context recorded. Distinguish managed elapsed, tool phases and bounded CPU/memory
 observations; keep fresh work, reused objects and audits separate. Overlapping
 module or Why3 counters are not additive wall time; nominal solver timeouts do
 not bound whole-run elapsed. Retain failed alternatives and reasoned no-change
-outcomes. No cold benchmark matrix or new measurement framework is required.
+outcomes. #432 needs a matching timed phase/cache baseline, strict acceptance
+and report-record comparison, followed by the full route and an ordinary
+package-mode sample at final integration. Generated-input bytes and transformation
+counters are diagnostics for #381, not universally load-independent metrics.
+No cold benchmark matrix or new measurement framework is required.
+
+Prefer batching adopted changes with a useful feature checkpoint when it avoids
+duplicate invalidation and fits the authorized scope; batching is not mandatory.
+Do not assume linear scaling, 99% worker saturation or a whole-workload memory
+bound of worker count times the prover’s per-process limit. The early-audit child
+reuses the existing classifier rather than adding a second policy definition.
 
 Preserve full declared domains, all required obligations, original-source
 identity, kernel-checked correspondence and complete applicable assurance. Honor

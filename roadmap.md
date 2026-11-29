@@ -138,15 +138,23 @@ Worca remains stopped. No other feature proposal is removed by this priority.
 The owner approved reopening [#373](https://github.com/berkeleynerd/silver/issues/373)
 as the ongoing performance umbrella. Its November 21 reduced delivery, closed
 children and milestone 24 remain complete. Current work organizes evidence and
-four bounded follow-ups; finish #416 / PR #424 before competing experiments.
-All four remain Backlog and no new implementation milestone is selected.
+five bounded follow-ups, incorporating the owner-selected
+[external review refinements](docs/reviews/review-performance-tickets-20261129.md).
+All five implementation children remain Backlog behind #416 / PR #424; updating
+their remit precedes returning to #424. No new implementation milestone or
+feature merge is authorized.
 
 The recommended assessment order is
 [#432 application-proof parallelism](https://github.com/berkeleynerd/silver/issues/432),
-then [#433 large Lean source candidates](https://github.com/berkeleynerd/silver/issues/433),
+then [#433 shared Lean source-check cost](https://github.com/berkeleynerd/silver/issues/433),
 then [#381 native helper/context and strategy](https://github.com/berkeleynerd/silver/issues/381).
-[#382 scheduling](https://github.com/berkeleynerd/silver/issues/382) remains
-conditional on measured idle capacity, useful ready work and memory headroom.
+[#382 memory/scheduling](https://github.com/berkeleynerd/silver/issues/382) remains
+conditional on simultaneous idle CPUs, useful ready work and memory headroom,
+with passive observations during necessary runs and #433’s first result informing
+the decision. [#435](https://github.com/berkeleynerd/silver/issues/435)
+is the separate small follow-up for earlier feedback from the existing native
+audit rules; it retains the final complete audit. Adoption may share a useful
+feature checkpoint, without making batching mandatory.
 The [performance record](docs/proof-iteration-efficiency.md#build-and-proof-performance-tracking--2026-11-29)
 links baselines, experiment boundaries and unchanged assurance requirements.
 This tracking order does not replace the Ravenscar feature queue above.
