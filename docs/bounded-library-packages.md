@@ -1,18 +1,13 @@
 # Bounded library packages and application units
 
-Current status, 2026-11-29 00:06 UTC: PR #424 remains draft. The original-source
-endpoint and findings #426–#429 have integrated repairs and scoped review.
-The assembled-chain review found two further medium correspondence gaps:
-ordered initializer execution (#430) and actual String bounds through stateful
-Main execution (#431). Both are being repaired within this delivery.
-The latest complete native run proved all 21,878 obligations but failed its
-strict audit on two arithmetic warnings. The exact grouping repair now passes
-complete helper/unit checks and its corresponding Lean model/source bridge.
-The frozen package-source batch continues from retained incremental work.
-Complete Lean provenance validation and the fresh native audit follow the two
-new proof repairs, focused checks and independent review.
-Final compiler build, regressions, Rosetta promotion and closing review remain
-open; package support is not yet claimed complete.
+Current status, 2026-11-29 13:15 UTC: PR #424 remains draft. All six findings
+#426–#431 have integrated repairs. The #430/#431 proof repairs and the later
+Boolean source-fixture correction passed focused checks and independent review.
+Complete Lean/source/module/axiom/provenance validation passed with 1,669 modules
+and 219,642 declarations. Complete native proof and the strict audit passed all
+21,878 checks across 81 units. The final compiler build passed; the complete
+regression suite is running. Rosetta promotion and closing evidence reconciliation
+remain pending; package support is not yet claimed complete.
 
 ## Selection — 2026-11-22
 
@@ -1380,3 +1375,46 @@ The critical review selected `gpt-6.2-astra` / Max and inspected the frozen chai
 from 23:54 to 00:03 UTC. Actual live settings and token/cost readings were not
 independently exposed. The report names the inspected joins and retained scoped
 reviews; it does not claim execution of any pending validation.
+
+
+### Complete assurance integrated; final regressions running, 2026-11-29
+
+Both original-source composition repairs passed full focused helper/endpoint
+checks and independent review on `3445695ae2`. The eight-token Boolean fixture
+correction then passed its independent source/semantic review and all three
+required focused targets. These changes are integrated as `30183ddf1a` and
+`9d096b45de`; the [repair packet](evidence/bounded-library-packages-416-20261129/final-chain-repair/README.md)
+retains the accepted review targets, earlier failures and their resolutions.
+
+Complete Lean/provenance run `20261129T042410-aab88f744c07` passed on
+`fa36cfc292`: **1,669 modules and 219,642 declarations**, with only the permitted
+foundations. It used validated incremental objects and a fresh whole-project
+audit, without a clean build or independent kernel replay. The native follow-up
+`20261129T043024-b45e098e3922` passed **21,878 checks across 81 units** and the
+strict complete audit of 83 reports, with outer exit zero. The two previously
+rejected package warnings are absent. Its [terminal packet](evidence/bounded-library-packages-416-20261128/native-driver-repair/20261129T043024-b45e098e3922/summary.json)
+discloses standard Why3-session and solver-cache reuse: 63.169 seconds for the
+native phase and 75.001 seconds managed time. The preceding failed checkpoint
+remains failed and retained; this is a separate successful warm audit.
+
+The final native gate finished at 04:31 UTC. Build/regressions waited for the
+lead's primary integration, completed at 13:14 UTC as `dfb77479e8`. The lead
+reviewed the accepted repairs and terminal evidence before integration. The
+delivery owner then independently matched all 1,779 captured Lean sources,
+154 tracked native inputs and fourteen native/Lean tools to primary. These
+comparisons transfer the retained evidence to the integrated bytes; no unchanged
+successful proof was rerun solely for the new Git commit.
+
+Compiler build `20261129T131445-1d2be3609aff` passed in 11.029 seconds. Full suite
+`20261129T131503-f46328209465` started automatically and remains running under
+a durable launcher. Discovery reports 817 executions across 59 test files;
+final executed identities and any duplicate source methods will be reconciled
+from the actual log. Its sample inventory is 95 programs / 158 cases. The suite
+uses the final compiler, an observed 16 MiB stack, eight managed workers and
+CPUs 0–7. Relevant inputs remain frozen. Rosetta promotion, final test outcomes
+and closing delivery review are still pending.
+
+Routine delivery uses selected GPT-6.1 Sol / High. A separate evidence and
+applicability reviewer uses selected `gpt-6.2-astra` / Extra High; its closing
+verdict remains pending the suite and final records. No merge or successor
+implementation is authorized.

@@ -70,8 +70,8 @@ runtime imports, ABI and environmental assumptions used throughout.
 
 ## Bounded library packages: implementation checkpoint
 
-The [package capability](bounded-library-packages.md) is still in development;
-its complete native, combined source and delivery checkpoints are outstanding.
+The [package capability](bounded-library-packages.md) has passed complete native
+and Lean/source assurance; final regression and delivery checks remain pending.
 `ApplicationPackageOriginalSourceAssurance` connects accepted native `Analyze`
 execution on the original specification/body/Main Bundle to source-derived
 declaration and routine inventories, checked effects, initialization and runtime
@@ -81,12 +81,15 @@ generation, proof and build. The source witness carries syntax and reader
 relations; semantic checking and discharge are derived conclusions.
 
 The [assembled-chain review](reviews/review-packages-final-chain-43d569b217.md)
-identified two remaining joins before this package assurance is complete:
-ordered original initializer execution must produce the stores used by later
-initializers and Main (#430), and the actual String endpoint/grouping property
-must follow Main's body as calls update package state (#431). The current
-conditional per-initializer values, declaration-bound traces and byte-value
-safety results do not alone establish those two conclusions.
+identified two missing joins, repaired and independently reviewed in the
+[final chain packet](evidence/bounded-library-packages-416-20261129/final-chain-repair/README.md).
+Ordered original initializer execution now produces each following initializer's
+store and the public/private values used by Main (#430). `SourceInitialized`
+equates the resulting complete execution with `Program.execution`. The
+`BodyBounds` result follows actual Ada String endpoints and every concatenation
+grouping through Main's reached statements and iterations as package calls
+update state (#431). Both properties are derived from native acceptance and
+exposed by the accepted-source and executable-pipeline endpoints.
 
 `ApplicationPackageOriginalToolAssurance.checks_exact` relates its typed checks
 to the complete modeled obligations, including raw package and Main/local-callable
@@ -94,7 +97,8 @@ range expressions, initializer arithmetic, String/Character/argument bounds,
 Boolean checks and routine/body obligations. The endpoint covers every runtime
 argument list and the specified external-effect failure outcomes. The
 [endpoint packet](evidence/bounded-library-packages-416-20261128/original-source-final/README.md)
-records the focused successes and remaining aggregate validation.
+records the earlier focused successes; the final chain packet records the
+subsequent complete source/module/axiom/provenance checkpoint.
 
 These theorems retain the documented external-tool premises. In particular,
 faithful generation associates emitted checks with source schemas; it does not
@@ -103,7 +107,7 @@ Complete production of obligations, permitted static elimination, pinned-solver
 completion and compilation/runtime preservation remain explicit trusted-tool
 assumptions. The consistency model establishes that the interface is inhabited,
 not verification of those tools. The package source endpoint is imported by the
-whole-project root for the pending final audit.
+whole-project root and covered by the complete audit.
 
 ## Small nonrecursive scalar functions
 
