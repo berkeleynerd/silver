@@ -133,11 +133,29 @@ priority supersedes waiting for the whole natural surface before tasking.
 Deferred #381/#382 and #398 remain outside this queue; PR #385 stays held and
 Worca remains stopped. No other feature proposal is removed by this priority.
 
-**Reduced package complete on Linux, 2026-11-21 (PR #406).** The owner instructed
+### Build and proof performance tracking — 2026-11-29
+
+The owner approved reopening [#373](https://github.com/berkeleynerd/silver/issues/373)
+as the ongoing performance umbrella. Its November 21 reduced delivery, closed
+children and milestone 24 remain complete. Current work organizes evidence and
+four bounded follow-ups; finish #416 / PR #424 before competing experiments.
+All four remain Backlog and no new implementation milestone is selected.
+
+The recommended assessment order is
+[#432 application-proof parallelism](https://github.com/berkeleynerd/silver/issues/432),
+then [#433 large Lean source candidates](https://github.com/berkeleynerd/silver/issues/433),
+then [#381 native helper/context and strategy](https://github.com/berkeleynerd/silver/issues/381).
+[#382 scheduling](https://github.com/berkeleynerd/silver/issues/382) remains
+conditional on measured idle capacity, useful ready work and memory headroom.
+The [performance record](docs/proof-iteration-efficiency.md#build-and-proof-performance-tracking--2026-11-29)
+links baselines, experiment boundaries and unchanged assurance requirements.
+This tracking order does not replace the Ravenscar feature queue above.
+
+**Reduced phase complete on Linux, 2026-11-21 (PR #406).** The owner instructed
 **“Approved. Proceed to completion and the accompanying PR”** for
 [proof iteration efficiency #373](https://github.com/berkeleynerd/silver/issues/373),
 [milestone 24](https://github.com/berkeleynerd/silver/milestone/24). The
-[current package](docs/proof-iteration-efficiency.md#current-selected-package--2026-11-20)
+[delivered package](docs/proof-iteration-efficiency.md#current-selected-package--2026-11-20)
 selects recovered allocation reporting with mandatory reduction reasons only for
 proof commands (#377), native helper/check-kind recurrence with the selector
 fallback repair (#378), canonical whole-helper focused checks at the unchanged
