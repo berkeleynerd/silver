@@ -146,5 +146,33 @@
       "token_usage": null,
       "billed_cost": null
     }
+  },
+  "final_complete_native": {
+    "run": "20261129T043024-b45e098e3922",
+    "source": "22ba4b539f346bcbd8817265286d3620b2b74c57",
+    "complete_lean_run": "20261129T042410-aab88f744c07",
+    "semantic_commit": "fa36cfc2921fb96696c8e3ce7672494c03781c93",
+    "purpose": "Run and verify complete warm compiler assurance after the full Lean checkpoint and arrange the authorized primary build and regression handoff.",
+    "runtime_model": "gpt-6.2-astra",
+    "runtime_effort": "max",
+    "native_tool_seconds": 63.169,
+    "managed_command_seconds": 75.001,
+    "native_parent_turn_start_utc": "2026-11-29T04:28:56.311Z",
+    "retention_checkpoint_utc": "2026-11-29T04:36:19.182911+00:00",
+    "parent_elapsed_to_checkpoint_seconds": 442.872,
+    "result": "Full GNATprove discharge and both strict auditor invocations passed. All 83 fresh reports match the complete manifest. The two old package warnings are absent; 37 prior permitted reassociation advisories are classified. The prior failed native namespace and cache entries were preserved. Primary matches the tracked native inputs and requires reconciliation of 12 Lean source paths.",
+    "routine_monitor": "20261129T043024-b45e098e3922/monitor-round.json",
+    "latest_cumulative_thread_usage": {
+      "utc": "2026-11-29T04:35:54.354Z",
+      "cumulative": {
+        "input_tokens": 101407665,
+        "cached_input_tokens": 100743296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 281906,
+        "reasoning_output_tokens": 117670,
+        "total_tokens": 101689571
+      }
+    },
+    "billed_cost": null
   }
 }

@@ -1,0 +1,1543 @@
+{
+  "silver": {
+    "flow": {
+      "info": 44
+    },
+    "proof": {
+      "info": 220
+    },
+    "coverage": {
+      "all": 15
+    },
+    "warn_error": {
+      "contracts-recursive": 3,
+      "error": 4,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_application_report_metadata": {
+    "flow": {
+      "info": 42
+    },
+    "proof": {
+      "info": 67
+    },
+    "coverage": {
+      "all": 22
+    },
+    "warn_error": {
+      "contracts-recursive": 2,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_application_units": {
+    "flow": {
+      "info": 12
+    },
+    "proof": {
+      "info": 69
+    },
+    "coverage": {
+      "all": 7
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_arguments": {
+    "flow": {
+      "info": 7
+    },
+    "proof": {
+      "info": 11
+    },
+    "coverage": {
+      "all": 5
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_array_bindings": {
+    "flow": {
+      "info": 23
+    },
+    "proof": {
+      "info": 117
+    },
+    "coverage": {
+      "all": 14
+    },
+    "warn_error": {
+      "contracts-recursive": 3,
+      "numeric-variant": 3
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_build": {
+    "flow": {},
+    "proof": {},
+    "coverage": {
+      "all": 1
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_catalogue": {
+    "flow": {
+      "info": 6
+    },
+    "proof": {
+      "info": 27
+    },
+    "coverage": {
+      "all": 8
+    },
+    "warn_error": {
+      "error": 6
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_function_bindings": {
+    "flow": {
+      "info": 8
+    },
+    "proof": {
+      "info": 57
+    },
+    "coverage": {
+      "all": 6
+    },
+    "warn_error": {
+      "contracts-recursive": 1,
+      "numeric-variant": 1
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_image_adapter": {
+    "flow": {
+      "info": 10
+    },
+    "proof": {
+      "info": 102
+    },
+    "coverage": {
+      "all": 7
+    },
+    "warn_error": {
+      "error": 3
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_image_config": {
+    "flow": {},
+    "proof": {},
+    "coverage": {
+      "all": 1
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_image_files": {
+    "flow": {
+      "info": 65
+    },
+    "proof": {
+      "info": 129
+    },
+    "coverage": {
+      "all": 27,
+      "spec": 32
+    },
+    "warn_error": {
+      "error": 49
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_image_install": {
+    "flow": {
+      "info": 16
+    },
+    "proof": {
+      "info": 36
+    },
+    "coverage": {
+      "all": 2
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_image_libc": {
+    "flow": {},
+    "proof": {},
+    "coverage": {
+      "all": 1,
+      "spec": 1
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_image_model": {
+    "flow": {
+      "info": 12
+    },
+    "proof": {
+      "info": 180
+    },
+    "coverage": {
+      "all": 15
+    },
+    "warn_error": {
+      "error": 44
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_image_model_templates": {
+    "flow": {
+      "info": 4
+    },
+    "proof": {
+      "info": 15
+    },
+    "coverage": {
+      "all": 3
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_image_runtime": {
+    "flow": {},
+    "proof": {},
+    "coverage": {
+      "all": 1,
+      "spec": 1
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_image_theory": {
+    "flow": {},
+    "proof": {},
+    "coverage": {
+      "all": 1
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_integer_image": {
+    "flow": {
+      "info": 3
+    },
+    "proof": {},
+    "coverage": {
+      "all": 4
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_integer_literals": {
+    "flow": {
+      "info": 25
+    },
+    "proof": {
+      "info": 115
+    },
+    "coverage": {
+      "all": 14
+    },
+    "warn_error": {
+      "contracts-recursive": 1,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_io": {
+    "flow": {
+      "info": 12
+    },
+    "proof": {
+      "info": 36
+    },
+    "coverage": {
+      "all": 3
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_length_intervals": {
+    "flow": {
+      "info": 11
+    },
+    "proof": {
+      "info": 9
+    },
+    "coverage": {
+      "all": 8
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_libc": {
+    "flow": {},
+    "proof": {},
+    "coverage": {
+      "all": 1,
+      "spec": 8
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_libraries": {
+    "flow": {
+      "info": 44
+    },
+    "proof": {
+      "info": 45
+    },
+    "coverage": {
+      "all": 11
+    },
+    "warn_error": {
+      "error": 3,
+      "contracts-recursive": 1,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_library_reports": {
+    "flow": {
+      "info": 371
+    },
+    "proof": {
+      "info": 3628
+    },
+    "coverage": {
+      "all": 268
+    },
+    "warn_error": {
+      "operator-reassociation": 10,
+      "contracts-recursive": 17,
+      "numeric-variant": 27,
+      "error": 689
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_library_sources": {
+    "flow": {},
+    "proof": {},
+    "coverage": {
+      "all": 1
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_names": {
+    "flow": {
+      "info": 27
+    },
+    "proof": {
+      "info": 111
+    },
+    "coverage": {
+      "all": 12
+    },
+    "warn_error": {
+      "contracts-recursive": 4,
+      "numeric-variant": 4
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_numbers": {
+    "flow": {
+      "info": 4
+    },
+    "proof": {
+      "info": 14
+    },
+    "coverage": {
+      "all": 3
+    },
+    "warn_error": {
+      "numeric-variant": 1,
+      "error": 1
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_output_lexical": {
+    "flow": {
+      "info": 43
+    },
+    "proof": {
+      "info": 279
+    },
+    "coverage": {
+      "all": 23
+    },
+    "warn_error": {
+      "contracts-recursive": 6,
+      "numeric-variant": 6
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_output_libc": {
+    "flow": {},
+    "proof": {},
+    "coverage": {
+      "all": 1,
+      "spec": 3
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_output_profile": {
+    "flow": {
+      "info": 697
+    },
+    "proof": {
+      "info": 5197
+    },
+    "coverage": {
+      "all": 298
+    },
+    "warn_error": {
+      "operator-reassociation": 27,
+      "array-initialization": 7,
+      "contracts-recursive": 54,
+      "numeric-variant": 37,
+      "error": 12
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_package_bindings": {
+    "flow": {
+      "info": 28
+    },
+    "proof": {
+      "info": 123
+    },
+    "coverage": {
+      "all": 15
+    },
+    "warn_error": {
+      "contracts-recursive": 3,
+      "numeric-variant": 3
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_path_facts": {
+    "flow": {
+      "info": 22
+    },
+    "proof": {
+      "info": 10
+    },
+    "coverage": {
+      "all": 23
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_platform": {
+    "flow": {
+      "info": 36
+    },
+    "proof": {
+      "info": 132
+    },
+    "coverage": {
+      "all": 9
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_procedure_bindings": {
+    "flow": {
+      "info": 8
+    },
+    "proof": {
+      "info": 57
+    },
+    "coverage": {
+      "all": 6
+    },
+    "warn_error": {
+      "contracts-recursive": 1,
+      "numeric-variant": 1
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_process_runtime": {
+    "flow": {},
+    "proof": {
+      "info": 1
+    },
+    "coverage": {
+      "spec": 2,
+      "all": 1
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_profile": {
+    "flow": {
+      "info": 34
+    },
+    "proof": {
+      "info": 151
+    },
+    "coverage": {
+      "all": 19
+    },
+    "warn_error": {
+      "contracts-recursive": 2,
+      "numeric-variant": 3
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_observation_assembly": {
+    "flow": {
+      "info": 3
+    },
+    "proof": {
+      "info": 263
+    },
+    "coverage": {
+      "all": 4
+    },
+    "warn_error": {
+      "error": 235,
+      "contracts-recursive": 2,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_observation_composition": {
+    "flow": {
+      "info": 7
+    },
+    "proof": {
+      "info": 302
+    },
+    "coverage": {
+      "all": 8
+    },
+    "warn_error": {
+      "error": 196,
+      "contracts-recursive": 1,
+      "numeric-variant": 1
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_observation_items": {
+    "flow": {
+      "info": 4
+    },
+    "proof": {
+      "info": 231
+    },
+    "coverage": {
+      "all": 5
+    },
+    "warn_error": {
+      "error": 211,
+      "contracts-recursive": 2,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_observation_traversal": {
+    "flow": {
+      "info": 3
+    },
+    "proof": {
+      "info": 126
+    },
+    "coverage": {
+      "all": 4
+    },
+    "warn_error": {
+      "error": 108,
+      "contracts-recursive": 2,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_observation_windows": {
+    "flow": {
+      "info": 14
+    },
+    "proof": {
+      "info": 792
+    },
+    "coverage": {
+      "all": 15
+    },
+    "warn_error": {
+      "error": 594,
+      "contracts-recursive": 2,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_observations": {
+    "flow": {
+      "info": 19
+    },
+    "proof": {
+      "info": 292
+    },
+    "coverage": {
+      "all": 13
+    },
+    "warn_error": {
+      "error": 206,
+      "contracts-recursive": 2,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection": {
+    "flow": {
+      "info": 7
+    },
+    "proof": {
+      "info": 66
+    },
+    "coverage": {
+      "all": 13
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_audit": {
+    "flow": {
+      "info": 2
+    },
+    "proof": {
+      "info": 16
+    },
+    "coverage": {
+      "all": 3
+    },
+    "warn_error": {
+      "error": 11,
+      "contracts-recursive": 3,
+      "numeric-variant": 7
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_bridge": {
+    "flow": {
+      "info": 7
+    },
+    "proof": {
+      "info": 228
+    },
+    "coverage": {
+      "all": 12
+    },
+    "warn_error": {
+      "error": 131,
+      "contracts-recursive": 2,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_composition": {
+    "flow": {
+      "info": 6
+    },
+    "proof": {
+      "info": 297
+    },
+    "coverage": {
+      "all": 7
+    },
+    "warn_error": {
+      "error": 180,
+      "contracts-recursive": 3,
+      "numeric-variant": 7
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_container_mapping": {
+    "flow": {
+      "info": 2
+    },
+    "proof": {
+      "info": 130
+    },
+    "coverage": {
+      "all": 3
+    },
+    "warn_error": {
+      "error": 81,
+      "contracts-recursive": 2,
+      "numeric-variant": 3
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_continuations": {
+    "flow": {
+      "info": 3
+    },
+    "proof": {
+      "info": 307
+    },
+    "coverage": {
+      "all": 6
+    },
+    "warn_error": {
+      "error": 217,
+      "contracts-recursive": 2,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_emissions": {
+    "flow": {
+      "info": 5
+    },
+    "proof": {
+      "info": 21
+    },
+    "coverage": {
+      "all": 6
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_entry": {
+    "flow": {
+      "info": 2
+    },
+    "proof": {
+      "info": 30
+    },
+    "coverage": {
+      "all": 3
+    },
+    "warn_error": {
+      "error": 15,
+      "contracts-recursive": 1,
+      "numeric-variant": 1
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_item_mapping": {
+    "flow": {
+      "info": 5
+    },
+    "proof": {
+      "info": 382
+    },
+    "coverage": {
+      "all": 6
+    },
+    "warn_error": {
+      "error": 289,
+      "contracts-recursive": 3,
+      "numeric-variant": 4
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_keys": {
+    "flow": {
+      "info": 11
+    },
+    "proof": {
+      "info": 428
+    },
+    "coverage": {
+      "all": 12
+    },
+    "warn_error": {
+      "error": 245,
+      "contracts-recursive": 2,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_lists": {
+    "flow": {
+      "info": 4
+    },
+    "proof": {
+      "info": 197
+    },
+    "coverage": {
+      "all": 5
+    },
+    "warn_error": {
+      "error": 127,
+      "contracts-recursive": 3,
+      "numeric-variant": 6
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_mapping": {
+    "flow": {
+      "info": 11
+    },
+    "proof": {
+      "info": 207
+    },
+    "coverage": {
+      "all": 12
+    },
+    "warn_error": {
+      "error": 134,
+      "contracts-recursive": 1,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_member_bounds": {
+    "flow": {
+      "info": 6
+    },
+    "proof": {
+      "info": 209
+    },
+    "coverage": {
+      "all": 7
+    },
+    "warn_error": {
+      "error": 143,
+      "contracts-recursive": 3,
+      "numeric-variant": 3
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_member_mapping": {
+    "flow": {
+      "info": 4
+    },
+    "proof": {
+      "info": 226
+    },
+    "coverage": {
+      "all": 5
+    },
+    "warn_error": {
+      "error": 154,
+      "contracts-recursive": 3,
+      "numeric-variant": 4
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_member_steps": {
+    "flow": {
+      "info": 11
+    },
+    "proof": {
+      "info": 60
+    },
+    "coverage": {
+      "all": 12
+    },
+    "warn_error": {
+      "error": 30,
+      "contracts-recursive": 2,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_members": {
+    "flow": {
+      "info": 19
+    },
+    "proof": {
+      "info": 995
+    },
+    "coverage": {
+      "all": 16
+    },
+    "warn_error": {
+      "error": 666,
+      "contracts-recursive": 3,
+      "numeric-variant": 3
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_model": {
+    "flow": {
+      "info": 68
+    },
+    "proof": {
+      "info": 240
+    },
+    "coverage": {
+      "all": 62,
+      "spec": 30
+    },
+    "warn_error": {
+      "error": 94,
+      "contracts-recursive": 1,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_nonobjects": {
+    "flow": {
+      "info": 4
+    },
+    "proof": {
+      "info": 55
+    },
+    "coverage": {
+      "all": 5
+    },
+    "warn_error": {
+      "error": 34,
+      "contracts-recursive": 2,
+      "numeric-variant": 3
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_observations": {
+    "flow": {
+      "info": 13
+    },
+    "proof": {
+      "info": 148
+    },
+    "coverage": {
+      "all": 11
+    },
+    "warn_error": {
+      "error": 111,
+      "contracts-recursive": 2,
+      "numeric-variant": 5
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_parents": {
+    "flow": {
+      "info": 11
+    },
+    "proof": {
+      "info": 86
+    },
+    "coverage": {
+      "all": 12
+    },
+    "warn_error": {
+      "error": 59,
+      "contracts-recursive": 1,
+      "numeric-variant": 1
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_records": {
+    "flow": {
+      "info": 7
+    },
+    "proof": {
+      "info": 306
+    },
+    "coverage": {
+      "all": 8
+    },
+    "warn_error": {
+      "error": 197,
+      "contracts-recursive": 3,
+      "numeric-variant": 5
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_representation": {
+    "flow": {
+      "info": 1
+    },
+    "proof": {
+      "info": 11
+    },
+    "coverage": {
+      "all": 2
+    },
+    "warn_error": {
+      "error": 4
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_roots": {
+    "flow": {
+      "info": 5
+    },
+    "proof": {
+      "info": 85
+    },
+    "coverage": {
+      "all": 6
+    },
+    "warn_error": {
+      "error": 63,
+      "contracts-recursive": 2,
+      "numeric-variant": 3
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_separators": {
+    "flow": {
+      "info": 5
+    },
+    "proof": {
+      "info": 154
+    },
+    "coverage": {
+      "all": 6
+    },
+    "warn_error": {
+      "error": 102,
+      "contracts-recursive": 2,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_spans": {
+    "flow": {
+      "info": 6
+    },
+    "proof": {
+      "info": 158
+    },
+    "coverage": {
+      "all": 7
+    },
+    "warn_error": {
+      "error": 116,
+      "contracts-recursive": 1,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_structure": {
+    "flow": {
+      "info": 10
+    },
+    "proof": {
+      "info": 42
+    },
+    "coverage": {
+      "all": 12
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_syntax": {
+    "flow": {
+      "info": 2
+    },
+    "proof": {
+      "info": 152
+    },
+    "coverage": {
+      "all": 3
+    },
+    "warn_error": {
+      "error": 96,
+      "contracts-recursive": 2,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_tokens": {
+    "flow": {
+      "info": 7
+    },
+    "proof": {
+      "info": 361
+    },
+    "coverage": {
+      "all": 12
+    },
+    "warn_error": {
+      "error": 248,
+      "contracts-recursive": 2,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_types": {
+    "flow": {},
+    "proof": {},
+    "coverage": {
+      "all": 1
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_value_mapping": {
+    "flow": {
+      "info": 3
+    },
+    "proof": {
+      "info": 120
+    },
+    "coverage": {
+      "all": 4
+    },
+    "warn_error": {
+      "error": 79,
+      "contracts-recursive": 2,
+      "numeric-variant": 3
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_values": {
+    "flow": {
+      "info": 9
+    },
+    "proof": {
+      "info": 415
+    },
+    "coverage": {
+      "all": 15
+    },
+    "warn_error": {
+      "error": 268,
+      "contracts-recursive": 2,
+      "numeric-variant": 3
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_projection_windows": {
+    "flow": {
+      "info": 3
+    },
+    "proof": {
+      "info": 56
+    },
+    "coverage": {
+      "all": 4
+    },
+    "warn_error": {
+      "error": 49,
+      "contracts-recursive": 1,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_reader": {
+    "flow": {
+      "info": 15
+    },
+    "proof": {
+      "info": 51
+    },
+    "coverage": {
+      "all": 2
+    },
+    "warn_error": {
+      "error": 3,
+      "contracts-recursive": 1,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_report_storage": {
+    "flow": {},
+    "proof": {},
+    "coverage": {
+      "all": 1
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_reports": {
+    "flow": {
+      "info": 27
+    },
+    "proof": {
+      "info": 229
+    },
+    "coverage": {
+      "all": 18
+    },
+    "warn_error": {
+      "contracts-recursive": 3,
+      "numeric-variant": 3
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_runtime": {
+    "flow": {},
+    "proof": {},
+    "coverage": {
+      "all": 1,
+      "spec": 3
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_scalar_expressions": {
+    "flow": {
+      "info": 43
+    },
+    "proof": {
+      "info": 271
+    },
+    "coverage": {
+      "all": 23
+    },
+    "warn_error": {
+      "contracts-recursive": 13,
+      "numeric-variant": 10
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_scalar_literals": {
+    "flow": {
+      "info": 25
+    },
+    "proof": {
+      "info": 118
+    },
+    "coverage": {
+      "all": 14
+    },
+    "warn_error": {
+      "contracts-recursive": 1,
+      "numeric-variant": 2
+    },
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  "silver_scalars": {
+    "flow": {
+      "info": 27
+    },
+    "proof": {
+      "info": 17
+    },
+    "coverage": {
+      "all": 28
+    },
+    "warn_error": {},
+    "progress": "PROGRESS_PROOF",
+    "stop_reason": "STOP_REASON_NONE",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  }
+}

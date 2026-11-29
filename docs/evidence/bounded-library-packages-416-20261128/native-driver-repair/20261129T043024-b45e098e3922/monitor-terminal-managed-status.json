@@ -1,0 +1,235 @@
+{
+  "registry": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb",
+  "host": "linux-x86_64",
+  "machine": "silver",
+  "runs": [
+    {
+      "run_id": "20261129T043024-b45e098e3922",
+      "task": "#416",
+      "kind": "prove",
+      "scope": [
+        "compiler"
+      ],
+      "state": "success",
+      "active": false,
+      "workers": 8,
+      "directory": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T043024-b45e098e3922",
+      "fingerprint": "f78b91b133fdd9abdc426ad4c9975a56d494323e95c7e1d5c16c2c4b5dbb327d",
+      "command": [
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alr/bin/alr",
+        "-s",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/settings",
+        "-C",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/toolchain",
+        "-n",
+        "--no-tty",
+        "exec",
+        "--",
+        "gnatprove",
+        "-P",
+        "../../../silver.gpr",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60",
+        "-j",
+        "8",
+        "--memcached-server=file:/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/proof-cache/gnatprove/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+        "-f",
+        "--subdirs=packages-416-metadata-22ba4b539f",
+        "-XSILVER_HOST=linux-x86_64"
+      ],
+      "reason": "",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout",
+      "resources": [
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/toolchain",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/obj/packages-416-metadata-22ba4b539f",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/packages-416-metadata-22ba4b539f",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/proof-containers/obj/packages-416-metadata-22ba4b539f",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/proof-cache/gnatprove"
+      ],
+      "started_at": "2026-11-29T04:30:27.056364+00:00",
+      "finished_at": "2026-11-29T04:31:41.969717+00:00",
+      "duration_seconds": 75.000735424,
+      "returncode": null,
+      "error": null,
+      "failure_keys": [],
+      "evidence": [
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/obj/packages-416-metadata-22ba4b539f/gnatprove",
+        "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T043024-b45e098e3922/native.log",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/obj/packages-416-metadata-22ba4b539f/gnatprove/proof-provenance.json",
+        "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T043024-b45e098e3922/proof-evidence"
+      ],
+      "retained_report_count": 0,
+      "allocation": {
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "resource_reductions": [],
+      "resource_reason": "",
+      "effective_reserved_workers": 8,
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "effective_cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "cpu_limit_reason": "host's eight-CPU allocation",
+      "effective_resource_reason": ""
+    }
+  ],
+  "notes": [
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 12078174457948,
+      "next_check": "Refresh runs status before allocating workers. Preserve the shared source inputs at 1501ff7f8a through its terminal result. Charge_Unit follows a passing Package_Main_At. Use the checked Boolean adapters for Object value imports. Review and integrate the body-entry commit after the shared source run, then check the completion reader and body declaration fold before whole-bundle assurance.",
+      "summary": "2026-11-27 15:25 UTC, Linux x86-64. Draft PR 424 at 3c0dde8f0d. Active managed runs: native Package_Main_At 20261127T151023-9629746d06d6, authoritative Lean source 20261127T151426-5b6f06cce28c, private Boolean initializer 20261127T151759-9c6cd485a1a6. Original body entry passed 20261127T152431-a0459e2a76bf in tmp/packages-416-proof, private commit eac8dc653f.",
+      "task": "#416",
+      "utc": "2026-11-27T15:25:43.784839+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410"
+    },
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 13990213681471,
+      "next_check": "Refresh managed status in tmp/named-array-parameters-410. Resume the cached support, call and import source checks from the input set at 1501ff7f8a on stable inputs. Use the retained native diagnosis for the three Main preconditions and the Package_Body_At call at line 9572. Review the private heads before integrating them.",
+      "summary": "At 15:55 UTC on 2026-11-27 the Linux runner held zero of eight workers and had no active runs. Draft PR 424 and tmp/named-array-parameters-410 match at 3c0dde8f0d. The shared source check was interrupted, the Boolean initializer passed, and Package_Main_At has three open preconditions. Charge_Unit and public Imported_Package passed. Analyze_Application has one open callee precondition. Private worktree heads and exact runs are recorded at https://github.com/berkeleynerd/silver/issues/416#issuecomment-7222679550.",
+      "task": "#416",
+      "utc": "2026-11-27T15:57:35.874885+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410"
+    },
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 14087979983400,
+      "next_check": "Check the existing private Main probe for the name span and Application_Tail inputs. Trace Info.Units preservation across Package_Signature_At and Package_Spec_At for the Analyze_Application failure at 9572:7. Check whole changed helpers and public wrappers. Coordinate imported-call and Boolean native leaf proofs and the shared authoritative source batch with the lead. Private integration candidates in order are 33df2e0219, e3a0bc8d88, 2d5ec7bf7b, 9be9a096e3 and df58c1e37d. The architecture window result is 2699cde2d9.",
+      "summary": "Native/call handoff on Linux x86-64. Private feat/bounded-packages-native-416 at df58c1e37d, published feature at 3c0dde8f0d. On Ada 95c0f3b3 Main passed 25/28 and Analyze_Application 29/30. Charge_Unit 34/34 and Imported_Package public selector 39/39 passed. Private e3a0bc8d88 and 2d5ec7bf7b passed the complete recursive static Boolean result and original-expression focused checks. 151426-5b6f06cce28c shared authoritative source is interrupted. The ledger showed zero reservations of eight at 15:56 UTC. Handoff and exact IDs are in tmp/packages-416-native/tmp/native-continuation-checkpoint-20261127-1220.md.",
+      "task": "#416",
+      "utc": "2026-11-27T15:59:13.641187+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-native"
+    },
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 106787279166737,
+      "next_check": "Integration lead carries nativefe98c02480 andce9614e5de plus native evidence3509e49a40 and source7b1f690b2d. Coordinate the next complete native checkpoint before dense package/whole-project Lean. After confirmed final inputs and resource release, compare primary closure and run the six authorized package source targets, then complete check_lean.py --provenance without replay. Preserve successful span/grouping objects and select memory-safe dense concurrency with full0-7 affinity and explicit reduction reason where needed.",
+      "summary": "Grouping correspondence commit7b1f690b2d is independently accepted and focused validation passed on exact nativefe98c02480+ce9614e5de. All44 generated candidates passed parity in173545-012765562c2a; three complete model equation modules passed173622-d7f12d525ca7 with5298 fresh declarations; three complete actual-source bridges passed173720-f390f9940df0 with18570. All1773 source inputs/two tools rechecked before retention; all1989 parity inputs matched. Eight automatic workers/threads onCPU0-7,16384MiB. Registry was inactive/reserved0 at17:40 and compute returned to native sibling. No complete assurance claimed.",
+      "task": "#416",
+      "utc": "2026-11-28T17:44:14.473887+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416"
+    },
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 113246408675184,
+      "next_check": "The active Sol High observer watches the existing run and wakes the native parent on new findings, interruption or terminal release. In tmp/packages-416-proof-timeout confirm the finished ledger event, native/audit phase results, outer-exit.json in tmp/native-span-repair/full-driver-20261128, and actual CPU release. Notify the integration lead and semantic sibling immediately. With terminal files stable, run python3 tmp/native-span-repair/full-driver-20261128/retain-terminal.py 20261128T174527-fc6100058a6b, then python3 tmp/native-span-repair/full-driver-20261128/compare-primary.py docs/evidence/bounded-library-packages-416-20261128/native-driver-repair/20261128T174527-fc6100058a6b/primary-at-terminal.json. Verify coverage, raw diagnostics, 2,671 input and 12 tool digests, preservation of the interrupted namespace, and the archive member hashes. If the run vanishes without a finished event, retain partial evidence and classify the interruption. Leave GitHub and next-checkpoint coordination with the lead.",
+      "summary": "Full Linux x86-64 native run 20261128T174527-fc6100058a6b on ce9614e5de still held all 8 workers (CPUs 0\u20137) at 19:30 UTC. The raw ledger ended at native-tool start with the launcher, managed process and GNATprove alive. The monitor read 80/81 reports, 1,363 informational flow rows and 14,621 informational proof rows. Only silver_output_profile was pending. The two reassociation warnings at silver_package_bindings.adb:69:36 and 85:49 violate the frozen auditor origin map. Evidence commit 4bdd0e0449 contains the raw report and diagnosis. Native exit, auditor result and outer exit are still pending.",
+      "task": "#416",
+      "utc": "2026-11-28T19:31:53.754444+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout"
+    },
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 126444631896560,
+      "next_check": "Integrate the native source fe98c02480 and ce9614e5de, reviewed focused evidence 3509e49a40 and semantic companion 7b1f690b2d. Native launch provenance 566a1cc4ab, interim diagnosis 4bdd0e0449 and terminal packet 0a67fbcbb6 are ready for the integration lead. The next native change is the two explicit left groupings in Valid_Metadata documented in the run-specific package-bindings-diagnosis.md. Check the full-domain subprogram silver_package_bindings.ads:164 and unit silver_package_bindings.adb, plus authoritative PackageBindingsEquations and PackageBindingsSourceBridge on the changed bytes. Preserve frozen policy and terminal evidence. A new full checkpoint belongs on the repaired inputs after these gates.",
+      "summary": "Terminal Linux x86-64 native run 20261128T174527-fc6100058a6b, source ce9614e5de, evidence 0a67fbcbb6. At 23:03:32 UTC GNATprove exited 0 with all 21,878 checks proved across 81 units (2,060 flow, 19,818 proof). The audit stopped at the known package-bindings reassociation origin. Both silver_package_bindings.adb:69:36 and 85:49 warnings are in SPARK and SARIF; managed failure and actual outer exit 1. All eight workers released. Verified all 100 archive members, 2,671 inputs, 12 tools, 1,370 owned entity coverage entries and 28,619 matched SPARK/SARIF diagnostics. All eight formerly unresolved span checks are proved. The earlier 2,171-file interrupted namespace remains byte-identical. Primary 421c73cdae still differs in the six driver/grouping source files.",
+      "task": "#416",
+      "utc": "2026-11-28T23:11:52.180283+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout"
+    },
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 127509987081113,
+      "next_check": "Finish matching source bridge, final package source and complete-project Lean/provenance in the semantic worktree. Semantic will wake the native parent with its successful complete run ID, final semantic commit and confirmed CPU release. The native parent then automatically launches the authorized complete warm audit using tmp/native-span-repair/full-metadata-22ba4b539f/launch.py. Use an isolated report namespace with copied standard Why3 state and normal solver cache. Retain all reports and manifest, real outer exit, native/audit ledger status and exact primary applicability at terminal. The earlier canonical audit failure remains an independent historical result.",
+      "summary": "Native repair 22ba4b539f adds the exact four parentheses in silver_package_bindings.adb. Evidence 082e1833bb records independently accepted full-domain helper 20261128T231750-ce5f8cb7d4a7 (2 flow + 61 proof) and unit 20261128T231851-bce6a71dafda (15 entities, 28 + 123), both canonical eight workers CPU0\u20137. All 2,671 inputs and 12 tools rechecked, with no package reassociation warnings. The focused source and three Lean model/shape/certificate candidate hashes received independent Astra Max review. Eight CPUs handed to the semantic workstream at the native unit release; prior failed full checkpoint 0a67fbcbb6 preserved.",
+      "task": "#416",
+      "utc": "2026-11-28T23:29:37.585891+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout"
+    },
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 128023296570432,
+      "next_check": "After genuine finish, monitor runs tmp/retain-final-lean-run.py 20261128T233215-68b7e22ab5dd, rehashes all captured sources/tools, reports to root, and uses followup_task to wake source lead even if idle. On package success source lead reads current managed state, compares final primary inputs, selects memory-aware staging/allocation, then runs complete check_lean.py --provenance without clean/replay. After complete source/module/axiom/provenance evidence retention, verify native identities and CPU/lease release and directly wake /root/416_native_span_repair for its authorized warm full audit. No new owner prompt is needed; preserve full domains and obligations.",
+      "summary": "Source implementation 0fc1527c41 is independently accepted with focused package-binding parity/model/bridge success. Six-target final package-source run 20261128T233215-68b7e22ab5dd is productive on exact frozen inputs, no diagnostics at 23:37 UTC. Effective allocation is 3 workers/3 threads, CPUs 0-2, 16384 MiB per process; launch mask 0-7 was narrowed by ManagedRun. The launch rationale claiming all eight CPUs remained available was incorrect; durable correction is final-lean/effective-package-allocation.json. Productive run preserved. Selected GPT-6.1 Sol / High child monitor_final_package exclusively owns observation and terminal retention; actual runtime settings unavailable. No harness goal; CLI memory unchanged. Root owns primary integration/publication/issues.",
+      "task": "#416",
+      "utc": "2026-11-28T23:38:10.895377+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416"
+    },
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 128856672889565,
+      "next_check": "Monitor requires genuine managed finish plus tmp/final-package-driver/outer-exit.json, runs tmp/retain-final-lean-run.py 20261128T234803-805bb23cfc5a, retains outer log/exit, then must followup_task source lead. On package success, source lead reads current state/headroom and performs authorized complete check_lean.py --provenance using durable tmux, no clean/replay, memory-aware allocation. Retain complete source/module/axiom/provenance, then verify final native identities and resource release. Root confirmed native owner absent from live agents at23:52: route final evidence to root and wake root if idle to restore native ownership; do not assume native followup succeeds. No owner prompt needed.",
+      "summary": "Durable source recovery 20261128T234803-805bb23cfc5a is active in tmux silver-416-source/final-package-recovery on frozen implementation 0fc1527c41. Same six targets, 3 workers/3 threads, CPUs 0-2, 16384 MiB per process. At 23:51 UTC 870/884 dynamic steps; NamesSourceChecks passed, no diagnostics, about 58.3 GiB available. Original233215 interruption is honestly retained with no finish/audit/outer exit and all1773 sources/two tools unchanged. Primary d2d79be720 matches all1818 src/proof/scripts paths. Selected Sol High monitor owns observation and terminal retention, actual runtime settings unavailable. No harness goal; CLI memory unchanged.",
+      "task": "#416",
+      "utc": "2026-11-28T23:52:04.271697+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416"
+    },
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 131230758140166,
+      "next_check": "Monitor retains genuine terminal+outer-exit and rehashes inputs/tools, then must wake source lead. Apply guarded seven-file drafts and four peer files after retention, run full focused helper/consumer gates sequentially in retained workspace, coordinate peer fixes, commit Refs#430,#431,#416. Directly wake independent final_chain_review with exact commits/evidence; review acceptance plus focused success for both issues authorizes complete --provenance without another owner prompt. Durable tmux, no clean/replay, current memory allocation. Retain complete audit/provenance, verify primary applicability/native sources/resource release, then directly wake native owner, root fallback. No final support/merge claim.",
+      "summary": "All seven owned #430 proof files and #431 endpoint integration are drafted only under tmp/ordered-elaboration-430; untested, no captured mutations. Existing five proof preimages match baseline.json. Four peer #431 hashes are frozen/verified and all four modules read statically; no static blocker, no independent acceptance claimed. Baseline package234803 remains productive under Sol High monitor; ComposeExpressionSourceCandidate passed1284s at00:23, two dense candidates active. No harness goal; CLI memory unchanged.",
+      "task": "#416",
+      "utc": "2026-11-29T00:31:38.407808+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416"
+    },
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 143623896204343,
+      "next_check": "Await independent critical delta disposition before complete Lean. Resolve findings within owned proof files and repeat only affected focused checks. Both repairs focused-pass plus acceptance already authorize complete scripts/check_lean.py --provenance without targets, clean or replay. Preserve cached objects; 196 handwritten .olean files currently absent, with about60.7GiB available, so reassess measured memory and use an explicit justified memory-aware worker grant. Durable tmux+outer-exit required. Retain terminal full inputs/modules/axioms/provenance, verify primary applicability/native identities and resource release, then directly wake /root/416_native_span_repair; root fallback. Root owns primary integration, GitHub and publication.",
+      "summary": "Combined proof-only #430/#431 repair 3445695ae27244b5e73257d2f20775b2b420d261 has full focused helper/fold/consumer success. Consumer 20261129T035401-34789d7a45ef audited all eleven repair modules, 1149 modules/178760 declarations, only propext/Classical.choice/Quot.sound; genuine outer exit0 and 1779 sources/two tools rechecked. Earlier failed gates and baseline success/interruption retained. Independent /root/416_final_chain_review directly awakened on exact commit, selected Astra Max, actual model/effort telemetry unavailable. No harness goal or CLI-memory update. Only tmp untracked.",
+      "task": "#416",
+      "utc": "2026-11-29T03:58:11.748368+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416"
+    },
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 144865427923576,
+      "next_check": "Wait for genuine managed finish AND outer exit; monitor rehashes all1779 sources/two tools and retains actual failed full packet before any source mutation or next run. Then apply only reviewed exact one-file fixture correction with preimage guard; focused complete targets ComposeBooleanDeclarationCandidate, ComposeHelperSourceCandidate and ComposeBooleanDeclarationLibraries establish candidate, authoritative-source and semantic correspondence. Retain focused results; only accepted correction plus full focused success permits next complete cached --provenance, preserving expensive successes. No pin-only claim, weakened obligations, clean/replay or native handoff before actual complete success.",
+      "summary": "Complete Lean/provenance040257-f0340f7c985a remains active on reviewed3445695ae2, with one diagnostic at ComposeBooleanDeclarationCandidate.lean18:55. Read-only extraction isolates exactly eight missing tokens: four Boolean row defaults 0,0,false,false already present in authoritative Boolean_Declaration_At and the current typed renderer/semantic defaults. Scratch-only corrected fixture and diagnosis are in tmp/ordered-elaboration-430/boolean-candidate-repair; no captured inputs changed. ImageModelTemplatesBodyCertificate remains CPU-active and is preserved. Routine Sol High monitor owns terminal retention; independent Astra Max reviewer is assessing the one-file prospective correction against source and semantics. #430/#431 acceptance unchanged.",
+      "task": "#416",
+      "utc": "2026-11-29T04:18:53.280086+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416"
+    },
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 145669904050736,
+      "next_check": "Native owner /root/416_native_span_repair accepted direct handoff and launched final native20261129T043024-b45e098e3922 with8automaticworkers/CPUs0-7, exact2671inputs/12tools and154trackednativeinputs matchingfa36. Native owner retains terminal audit/provenance and source/resource release. Root integrates commits3445695ae2,fa36cfc292,1a2cd6f8c2; combinedpatchpassesread-onlyapply--check againstprimaryceebf071b9. RootownsGitHub/issues/publication and remainingnative/build/regression/delivery; no finalsupport/merge claim. No competing proofjob from semantic workspace.",
+      "summary": "Semantic #430/#431 repairs and reviewed Boolean fixture correction complete: implementation3445695ae2+fa36cfc292, final evidence1a2cd6f8c2. Complete cached Lean/provenance20261129T042410-aab88f744c07 passed1669modules/219642declarations, only permitted foundations, genuine outer0. All1779sources/2tools/1671workspace inputs/10006artifacts independently rehashed unchanged; no clean/replay. Complete040257failure retained honestly, its productive source certificates preserved. Independent critical reviews and full focused contracts retained. Onlytmp/untracked; no harnessgoal or CLI-memory update.",
+      "task": "#416",
+      "utc": "2026-11-29T04:32:17.806655+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416"
+    },
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 145725726390642,
+      "next_check": "Native owner accepted the verified source/resource handoff and launched 20261129T043024-b45e098e3922 with eight automatic workers / CPUs 0\u20137. All 2,671 native inputs / twelve tools and 154 tracked inputs match fa36. Native owner retains its terminal result. Root integrates 3445695ae2, fa36cfc292 and 1a2cd6f8c2; combined patch passes read-only apply check against primary ceebf071b9. Root owns GitHub/issues, remaining build/regression and publication. No competing proof job from the semantic workspace; no final support/merge claim.",
+      "summary": "Semantic work complete: implementation commits 3445695ae2 and fa36cfc292, final evidence 1a2cd6f8c2. Complete Lean/provenance 20261129T042410-aab88f744c07 passed on fa36: 1,669 modules / 219,642 declarations, only permitted foundations, outer exit 0. Independently rehashed 1,779 sources, two tools, 1,671 workspace inputs and 10,006 artifacts. Exact independent reviews and focused checks retained. Earlier full failure remains failure; productive source objects preserved, no clean/replay. Only tmp/ untracked; no harness goal or CLI-memory update.",
+      "task": "#416",
+      "utc": "2026-11-29T04:33:13.629000+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416"
+    }
+  ],
+  "available_cpus": 8,
+  "reserved_workers": 0,
+  "diagnostics_required": [],
+  "total_runs": 40,
+  "omitted_completed_runs": 39
+}

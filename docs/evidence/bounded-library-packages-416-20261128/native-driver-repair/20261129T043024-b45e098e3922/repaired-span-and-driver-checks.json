@@ -1,0 +1,122 @@
+[
+  {
+    "file": "silver.adb",
+    "line": 710,
+    "col": 44,
+    "rule": "VC_PRECONDITION",
+    "severity": "info",
+    "message": {
+      "text": "precondition proved"
+    }
+  },
+  {
+    "file": "silver.adb",
+    "line": 487,
+    "col": 52,
+    "rule": "VC_RANGE_CHECK",
+    "severity": "info",
+    "message": {
+      "text": "range check proved"
+    }
+  },
+  {
+    "file": "silver.adb",
+    "line": 488,
+    "col": 43,
+    "rule": "VC_RANGE_CHECK",
+    "severity": "info",
+    "message": {
+      "text": "range check proved"
+    }
+  },
+  {
+    "file": "silver.adb",
+    "line": 489,
+    "col": 44,
+    "rule": "VC_RANGE_CHECK",
+    "severity": "info",
+    "message": {
+      "text": "range check proved"
+    }
+  },
+  {
+    "file": "silver_output_profile.adb",
+    "line": 6902,
+    "col": 17,
+    "rule": "VC_PRECONDITION",
+    "severity": "info",
+    "message": {
+      "text": "precondition proved"
+    }
+  },
+  {
+    "file": "silver_output_profile.adb",
+    "line": 7189,
+    "col": 17,
+    "rule": "VC_PRECONDITION",
+    "severity": "info",
+    "message": {
+      "text": "precondition proved"
+    }
+  },
+  {
+    "file": "silver_output_profile.adb",
+    "line": 2265,
+    "col": 73,
+    "rule": "VC_RANGE_CHECK",
+    "severity": "info",
+    "message": {
+      "text": "range check proved"
+    }
+  },
+  {
+    "file": "silver_output_profile.adb",
+    "line": 2266,
+    "col": 73,
+    "rule": "VC_RANGE_CHECK",
+    "severity": "info",
+    "message": {
+      "text": "range check proved"
+    }
+  },
+  {
+    "file": "silver_output_profile.adb",
+    "line": 2267,
+    "col": 75,
+    "rule": "VC_RANGE_CHECK",
+    "severity": "info",
+    "message": {
+      "text": "range check proved"
+    }
+  },
+  {
+    "file": "silver_output_profile.adb",
+    "line": 2609,
+    "col": 73,
+    "rule": "VC_RANGE_CHECK",
+    "severity": "info",
+    "message": {
+      "text": "range check proved"
+    }
+  },
+  {
+    "file": "silver_output_profile.adb",
+    "line": 2610,
+    "col": 73,
+    "rule": "VC_RANGE_CHECK",
+    "severity": "info",
+    "message": {
+      "text": "range check proved"
+    }
+  },
+  {
+    "file": "silver_output_profile.adb",
+    "line": 2611,
+    "col": 75,
+    "rule": "VC_RANGE_CHECK",
+    "severity": "info",
+    "message": {
+      "text": "range check proved"
+    }
+  }
+]
