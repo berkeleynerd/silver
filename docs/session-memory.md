@@ -20,6 +20,12 @@ validation and merge remain outstanding; no successor feature is authorized.
 The shared eight-CPU ceiling and stop-Worca instruction remain. CLI memory was
 not updated.
 
+The source repairs and scoped static reviews are now integrated in PR #424's
+branch. Ordinary compiler build, admission/catalogue checks and the native/Python
+report-auditor tests passed; no new proof run followed this restriction. The
+repair record retains implementation identities and the eleven rejection cases.
+Findings #437–#441 stay open awaiting validation, and PR #424 remains draft.
+
 ## 2026-11-29 — Refine performance tickets before returning to #424
 
 The owner instructed **“Let's update the tickets with the refinements suggested

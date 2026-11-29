@@ -1,10 +1,12 @@
 # Bounded library packages and application units
 
-**External-review repairs in progress, 2026-11-29.** The later
+**External-review source repairs prepared; validation deferred, 2026-11-29.** The later
 [review and response](reviews/review-f6b7e22223/README.md) identified runtime
 filename admission failures and incomplete proof connections (#437–#441).
-The owner authorized all repairs while withholding new proof runs. Current
-edits require focused and complete assurance before merge; prior results below
+The owner authorized all repairs while withholding new proof runs. The source
+changes and scoped static reviews are integrated; ordinary build, admission,
+catalogue and report-auditor checks passed. Current edits still require focused
+and complete assurance before merge; prior results below
 describe the earlier sources. Feature merge and successor implementation remain
 unauthorized.
 
@@ -18,6 +20,16 @@ passes, with no uncovered, failing or skipped IDs. Final deterministic Rosetta r
 independent closing reconciliation accepted exact candidate `bfe6f52743`.
 That closing review predates the external findings and does not clear the
 current repairs.
+
+The [repair record](reviews/review-f6b7e22223/README.md#prepared-source-changes)
+identifies the runtime-name restriction, original-reading agreement consumed by
+the source-only endpoints, closed joint import model, actual-fallback exports,
+mode guard and native wrapper composition. It distinguishes each unverified
+formal argument from the non-proof tests and retains the independent reviews.
+
+| Repair round | Selected settings | Result and remaining work |
+| --- | --- | --- |
+| November 29 external-review response | Proof design and independent static review: GPT-6 Astra / Max; live lead settings not independently exposed | Source repairs integrated. Ordinary compiler build, five admission methods, catalogue method and three package-auditor methods passed; the final auditor reruns cover eleven rejection cases. No new Lean, GNATprove or solver run was launched after the owner's restriction. Focused contracts and complete assurance remain pending. Whole-team elapsed time and token/cost measurements unavailable. |
 
 ## Selection — 2026-11-22
 

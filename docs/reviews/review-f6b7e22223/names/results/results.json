@@ -1,0 +1,1366 @@
+[
+  {
+    "package": "Counter",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/counter/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.11622647001058795,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/counter/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Counter.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n info: range check proved\n--> counter.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> counter.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/obj/gnatprove/gnatprove.out\nCompile\n   [Ada]          main.adb\n   [Ada]          counter.adb\n   [Ada]          silver_io.adb\n   [Ada]          silver_output_libc.ads\nBind\n   [gprbind]      main~1.bexch\n   [Ada]          main~1.ali\nLink\n   [link]         main.adb\nSource: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/main.adb\nProof: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/obj/gnatprove/main~1.spark\nPackage specification: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/counter.ads\nPackage body: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/counter.adb\nPackage proof: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/obj/gnatprove/counter~1.spark\nExecutable: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/bin/main\n",
+        "elapsed_seconds": 9.248570916010067,
+        "timeout": false
+      },
+      {
+        "phase": "execute",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/bin/main"
+        ],
+        "returncode": 0,
+        "output": " 9\n",
+        "elapsed_seconds": 0.0012124569911975414,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "5346ca5a4d4c4d16c9a6847e50595fa9b462a7b9acf1c375bfcc955caf06ebfb",
+      "counter.ads": "4a2246ac036f4f9707f8a52ae0b86b1fae6554a94ac507ae63773eec4f089381",
+      "counter.adb": "9dffbc431099d21fe07c90a44d6d0c61a37a6b1982e777ebd5d53ee5d0195311"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/counter/program-56e3Sd/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "50d366014bc69f70cb4a3966ee0035c889adde3e15f1d8196a4202aebb2aa0b5"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/obj/gnatprove/counter~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/counter/program-56e3Sd/obj/gnatprove/counter~1.spark.gz",
+            "sha256": "82608648c9f328bb3bc90a216d1cb66beabf8a5c1d93741f1f8278d6c6e474f7"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/counter/program-56e3Sd/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "a1258ab6ee721b11cf906c5d8ab0ff1747f4045d539ca51028678cbd7db5b627"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/counter/program-56e3Sd/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "8a96f39ae66a7bacc57f557f621806efdb220b09b5ac092f191dde9af70e32a9"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/counter/program-56e3Sd/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "8bbb2b83e7250481971fb980e7f0bf3a84e423339aa6071cd9d166adc0631f67"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/counter/program-56e3Sd/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "b7e36e3f6c34d00490c981ec7f544d13fbb6966469fb4d7266b030442e83ce2a"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/counter/program-56e3Sd/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "5c4399e481742b155c6ca36d9887cfd9d5d8d1f43094182d106706998750541c"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-56e3Sd/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/counter/program-56e3Sd/obj/gnatprove/main~1.spark.gz",
+            "sha256": "1ec52146836c36ab1b453f8489fa8526ae58b8716c056c992a3c4890f6741029"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "package": "Calendar",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/calendar/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.11790462300996296,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/calendar/main.adb"
+        ],
+        "returncode": 3,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Calendar.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\n warning: no Global contract available for \"Reset\" [assumed-global-null]\n--> main.adb:6:12\n    6 |       Calendar.Reset;\n      |       ~~~~~~~~^~~~~~\n      + assuming \"Reset\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Reset\" [assumed-always-terminates]\n--> main.adb:6:12\n    6 |       Calendar.Reset;\n      |       ~~~~~~~~^~~~~~\n      + assuming \"Reset\" always terminates\n\n warning: no Global contract available for \"Increment\" [assumed-global-null]\n--> main.adb:8:15\n    8 |          Calendar.Increment;\n      |          ~~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Increment\" [assumed-always-terminates]\n--> main.adb:8:15\n    8 |          Calendar.Increment;\n      |          ~~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" always terminates\n\n warning: no Global contract available for \"Read\" [assumed-global-null]\n--> main.adb:10:22\n   10 |       Result := Calendar.Read;\n      |                 ~~~~~~~~^~~~~\n      + assuming \"Read\" has no effect on global items\n info: range check proved\n--> calendar.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> calendar.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-kLY0sj/obj/gnatprove/gnatprove.out\nVerification failure for admitted Silver: missing or incomplete proof evidence.\n",
+        "elapsed_seconds": 8.140076234994922,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "b1274ffc24d5d327e2eb3641babb5f1a5e0b29971961911bb69b4be452defeca",
+      "calendar.ads": "443ccb75d1d7c21ccc22351ca9f73d5d29cba5c29a9e3a9009113c30d7c25b20",
+      "calendar.adb": "5ca90a95355845ed6753acc8ba6bfbe87b9cee0f6c028eb5b91c5d8e32e95fb9"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-kLY0sj",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-kLY0sj/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/calendar/program-kLY0sj/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "963c78c9e14f808da0bb32417254fe580a60018174879f5fbfcc67a50ec72477"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-kLY0sj/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/calendar/program-kLY0sj/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "003cf9cceb84064c657aba00bf0299ae949414055503761a71502ac240b07c43"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-kLY0sj/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/calendar/program-kLY0sj/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "4a81cd75c53358eb94eb8efd6471495a1718cbea8ef1575ab6bbd94c9777c844"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-kLY0sj/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/calendar/program-kLY0sj/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "d0bc56260cd991578042ce435a2fab94c3c6177bb94d3e9aafb1508bcb7fb910"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-kLY0sj/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/calendar/program-kLY0sj/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "fe758b1d7f91c29782f352f2e4ce8657b71884f7542ba7f9fa75d06f6a82b13d"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-kLY0sj/obj/gnatprove/calendar~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/calendar/program-kLY0sj/obj/gnatprove/calendar~1.spark.gz",
+            "sha256": "51c7791dd447cd330f982819084c2023a7f3a2d13914f3e2aec8fc2ae8d893e9"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-kLY0sj/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/calendar/program-kLY0sj/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "a947a6716d49d685b1ef8fdb5dc380071aa8d5c858809a8f3400f6c4f93f4218"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-kLY0sj/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/calendar/program-kLY0sj/obj/gnatprove/main~1.spark.gz",
+            "sha256": "59cb3b9f45dab4d7f753628a8df34ee39391d02bf7839d02c9d7cf4692d0b416"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "package": "Text_IO",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/text_io/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.21506880401284434,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/text_io/main.adb"
+        ],
+        "returncode": 3,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Text_IO.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n\n warning: no Global contract available for \"Reset\" [assumed-global-null]\n--> main.adb:6:11\n    6 |       Text_IO.Reset;\n      |       ~~~~~~~^~~~~~\n      + assuming \"Reset\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Reset\" [assumed-always-terminates]\n--> main.adb:6:11\n    6 |       Text_IO.Reset;\n      |       ~~~~~~~^~~~~~\n      + assuming \"Reset\" always terminates\n\n warning: no Global contract available for \"Increment\" [assumed-global-null]\n--> main.adb:8:14\n    8 |          Text_IO.Increment;\n      |          ~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Increment\" [assumed-always-terminates]\n--> main.adb:8:14\n    8 |          Text_IO.Increment;\n      |          ~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" always terminates\n\n warning: no Global contract available for \"Read\" [assumed-global-null]\n--> main.adb:10:21\n   10 |       Result := Text_IO.Read;\n      |                 ~~~~~~~^~~~~\n      + assuming \"Read\" has no effect on global items\n info: range check proved\n--> text_io.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> text_io.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-Emf6Ud/obj/gnatprove/gnatprove.out\nVerification failure for admitted Silver: missing or incomplete proof evidence.\n",
+        "elapsed_seconds": 8.190353589016013,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "text_io.adb": "d1aa7c001f6484c4d2b5dd12992b3828b9fb026242856dbea3c64e05c996666a",
+      "text_io.ads": "c81e19f896d6beb9ec4511d61884b8f1cd6d27992a58ab31463b73aad60a6420",
+      "main.adb": "00206d755d166ffbdd2dc616df41c370b45e7933ee45a9518a54515d5f3332c7"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-Emf6Ud",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-Emf6Ud/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/text_io/program-Emf6Ud/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "f4466d93f86c1a17158eda7d5f7d133c7caf84f06cd61c0150adc7cccd8b3dc5"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-Emf6Ud/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/text_io/program-Emf6Ud/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "76525f3ba09e3c787b5a6484a58c98a73eacfb3970aae4650c5e51536e9a2038"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-Emf6Ud/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/text_io/program-Emf6Ud/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "d02520701f54654a8569254d43af6a900a3264c317aa02249625119cd6c63dbb"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-Emf6Ud/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/text_io/program-Emf6Ud/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "5043360a36da60c936d37608987ddbcfe8221dd8e3cda166cb7d1c85ad3e0d3a"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-Emf6Ud/obj/gnatprove/text_io~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/text_io/program-Emf6Ud/obj/gnatprove/text_io~1.spark.gz",
+            "sha256": "02074a83fe0f991b53e3de8b0041d4bf43384c8609e52812585ba9024be07172"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-Emf6Ud/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/text_io/program-Emf6Ud/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "c86e2f7d0753bcfc984af8b7be8e87f1b5c08562b42544e8aa98ff2ab00e9827"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-Emf6Ud/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/text_io/program-Emf6Ud/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "8ad32697067cb9a52b7120743a55ee464e61acc91d72df3f98d39a722c41aa21"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-Emf6Ud/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/text_io/program-Emf6Ud/obj/gnatprove/main~1.spark.gz",
+            "sha256": "a3ab2d50badb5b476c2cb9b3ce7ae6b6e233a86e94dda786b434ef34b503391d"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "package": "Directio",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/directio/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.24035949900280684,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/directio/main.adb"
+        ],
+        "returncode": 3,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Directio.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\n warning: no Global contract available for \"Reset\" [assumed-global-null]\n--> main.adb:6:12\n    6 |       Directio.Reset;\n      |       ~~~~~~~~^~~~~~\n      + assuming \"Reset\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Reset\" [assumed-always-terminates]\n--> main.adb:6:12\n    6 |       Directio.Reset;\n      |       ~~~~~~~~^~~~~~\n      + assuming \"Reset\" always terminates\n\n warning: no Global contract available for \"Increment\" [assumed-global-null]\n--> main.adb:8:15\n    8 |          Directio.Increment;\n      |          ~~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Increment\" [assumed-always-terminates]\n--> main.adb:8:15\n    8 |          Directio.Increment;\n      |          ~~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" always terminates\n\n warning: no Global contract available for \"Read\" [assumed-global-null]\n--> main.adb:10:22\n   10 |       Result := Directio.Read;\n      |                 ~~~~~~~~^~~~~\n      + assuming \"Read\" has no effect on global items\n info: range check proved\n--> directio.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> directio.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-g6UuoI/obj/gnatprove/gnatprove.out\nVerification failure for admitted Silver: missing or incomplete proof evidence.\n",
+        "elapsed_seconds": 8.087574805977056,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "directio.ads": "f1693d68b0c15ba0d33f45ce114262c17ca8bf88095cbadba067a0dbd5640cd0",
+      "main.adb": "642fb5c767be4f208182705c3e4541d98aad988fd783f983b8b7e2e4b53c0aa1",
+      "directio.adb": "f6763ec28f71632e3d7a743eb7b348aeb04900a5009fbb6e7a570e62d6aa046f"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-g6UuoI",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-g6UuoI/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/directio/program-g6UuoI/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "f00378a8d9d79bfbc9130cbebe58f31a794b8bdb3b78479a91d6da5bb6e61b78"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-g6UuoI/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/directio/program-g6UuoI/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "d1533c041e156a1ac50cac9901bff281d48041f6ff3efc9ced2c30569c840ab7"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-g6UuoI/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/directio/program-g6UuoI/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "c16a470ad6dd743ea4e03cbfbfae735e7401e3e3bfe24183cc924cf07a84b54e"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-g6UuoI/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/directio/program-g6UuoI/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "3cd0b565d26cb4360094ccdb195af2453a75b8f2c950cf72ac04a48b6ef62df1"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-g6UuoI/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/directio/program-g6UuoI/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "b81e416658ebadb13499d596f3e26bddc00bd408a83062f568d6434f37172dd7"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-g6UuoI/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/directio/program-g6UuoI/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "e032773b735c2e98e4fac854208e0ea4e59bbfd145d88739a9401a4f6c657224"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-g6UuoI/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/directio/program-g6UuoI/obj/gnatprove/main~1.spark.gz",
+            "sha256": "3ce95907ea685413ab13a6a0ffe7e9532dc7da2f9cf942274bdbeb1d39683714"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-g6UuoI/obj/gnatprove/directio~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/directio/program-g6UuoI/obj/gnatprove/directio~1.spark.gz",
+            "sha256": "828fcc8e4b65ff11ca5888b8cf186f75c9786e89e45643b5134b4884ea568f13"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "package": "Ioexcept",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/ioexcept/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.20278951499494724,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/ioexcept/main.adb"
+        ],
+        "returncode": 3,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Ioexcept.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\n warning: no Global contract available for \"Reset\" [assumed-global-null]\n--> main.adb:6:12\n    6 |       Ioexcept.Reset;\n      |       ~~~~~~~~^~~~~~\n      + assuming \"Reset\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Reset\" [assumed-always-terminates]\n--> main.adb:6:12\n    6 |       Ioexcept.Reset;\n      |       ~~~~~~~~^~~~~~\n      + assuming \"Reset\" always terminates\n\n warning: no Global contract available for \"Increment\" [assumed-global-null]\n--> main.adb:8:15\n    8 |          Ioexcept.Increment;\n      |          ~~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Increment\" [assumed-always-terminates]\n--> main.adb:8:15\n    8 |          Ioexcept.Increment;\n      |          ~~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" always terminates\n\n warning: no Global contract available for \"Read\" [assumed-global-null]\n--> main.adb:10:22\n   10 |       Result := Ioexcept.Read;\n      |                 ~~~~~~~~^~~~~\n      + assuming \"Read\" has no effect on global items\n info: range check proved\n--> ioexcept.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> ioexcept.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-r2ieFr/obj/gnatprove/gnatprove.out\nVerification failure for admitted Silver: missing or incomplete proof evidence.\n",
+        "elapsed_seconds": 8.099749354994856,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "16597fc59d17eff93fd1547dd9862030467f591f2f785fda1524b48726b4a2bc",
+      "ioexcept.ads": "660a5dc5fd84060b07e5340d929996d37cd7830bfc186f2576e2967db96abef7",
+      "ioexcept.adb": "2b60f90c9388ad9cf6d4d830264c0a208ac75c35752fdc655485af87b9bc4e34"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-r2ieFr",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-r2ieFr/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/ioexcept/program-r2ieFr/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "29e9f4e723bc9e8ca98ff50bf5d21a5176864330464e70251ea6826fbb27deeb"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-r2ieFr/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/ioexcept/program-r2ieFr/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "02c2a1f1e24f20086491c6664fed1587c5e718141d9eea0ae5dd74a2aa0d1692"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-r2ieFr/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/ioexcept/program-r2ieFr/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "cabe192ea6fc79348d8db3ed3f5fc2dbf34d9c84deef542664461bd552f09045"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-r2ieFr/obj/gnatprove/ioexcept~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/ioexcept/program-r2ieFr/obj/gnatprove/ioexcept~1.spark.gz",
+            "sha256": "3d30519f0b42d7cd1569961e67b814b2166111de7389c6e4002418718559e697"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-r2ieFr/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/ioexcept/program-r2ieFr/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "e231acaa2d3f86e55013ee89ace78362abfe2884ca703a56f3744431ca07e305"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-r2ieFr/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/ioexcept/program-r2ieFr/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "6b61741ae9ac9035d3151fe8943bee5f730705d0d3919771feb265d89c9c1519"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-r2ieFr/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/ioexcept/program-r2ieFr/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "96f3d496b959cef9a10a934ff7cd8abb051864b327470a142a618e9c1967c503"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-r2ieFr/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/ioexcept/program-r2ieFr/obj/gnatprove/main~1.spark.gz",
+            "sha256": "bc564c6c68b7fe1f651c0693509a9890e646135eccfa8d165079c66fe4782c97"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "package": "Machcode",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/machcode/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.19404825702076778,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/machcode/main.adb"
+        ],
+        "returncode": 3,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Machcode.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\n warning: no Global contract available for \"Reset\" [assumed-global-null]\n--> main.adb:6:12\n    6 |       Machcode.Reset;\n      |       ~~~~~~~~^~~~~~\n      + assuming \"Reset\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Reset\" [assumed-always-terminates]\n--> main.adb:6:12\n    6 |       Machcode.Reset;\n      |       ~~~~~~~~^~~~~~\n      + assuming \"Reset\" always terminates\n\n warning: no Global contract available for \"Increment\" [assumed-global-null]\n--> main.adb:8:15\n    8 |          Machcode.Increment;\n      |          ~~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Increment\" [assumed-always-terminates]\n--> main.adb:8:15\n    8 |          Machcode.Increment;\n      |          ~~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" always terminates\n\n warning: no Global contract available for \"Read\" [assumed-global-null]\n--> main.adb:10:22\n   10 |       Result := Machcode.Read;\n      |                 ~~~~~~~~^~~~~\n      + assuming \"Read\" has no effect on global items\n info: range check proved\n--> machcode.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> machcode.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-NPQBba/obj/gnatprove/gnatprove.out\nVerification failure for admitted Silver: missing or incomplete proof evidence.\n",
+        "elapsed_seconds": 8.171649037016323,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "machcode.adb": "f606511eb922b11600074a934a97f49da46453f76698a4a51acd18ca2979229e",
+      "machcode.ads": "7e17ad4f1eba437741d293cf2c0a2f45fa7deb6672e9f0a54e7b4af0e4bb5ed4",
+      "main.adb": "fd636ab5a84ea4c71c21be9f686e3b5bd4cc1bb291b29518cdb3ecfe69f3bb05"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-NPQBba",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-NPQBba/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machcode/program-NPQBba/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "84c6637eb952e1d6740a5e931eead7dc203b46ffc867088dfeb0ec5ded29835a"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-NPQBba/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machcode/program-NPQBba/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "a8f90981edcb54e008d67a40236b3f3ace4394bf4a36e55fc6ff05524809ef7d"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-NPQBba/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machcode/program-NPQBba/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "5c36a1d6097525d3a637b13453a3c122d5d75c894c7c54357b10e02a79f377b2"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-NPQBba/obj/gnatprove/machcode~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machcode/program-NPQBba/obj/gnatprove/machcode~1.spark.gz",
+            "sha256": "9d47b0589f0e02b526420948515df1833199d0e2fde478fcacef0e51a0c6642d"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-NPQBba/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machcode/program-NPQBba/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "3693258fe0f21e58dfb2439a140518c287ccb3575ca46decb1864212e59d5bce"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-NPQBba/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machcode/program-NPQBba/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "beafd3dc503bd01cae5f791b22c9a7ef0bed84993d1a6d5f4bbab2817c35d4fb"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-NPQBba/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machcode/program-NPQBba/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "0bf1aa4fc09e79b6c58d92e94f35d3b4dd7c9476610f30bc52fd5306946fe0cf"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-NPQBba/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machcode/program-NPQBba/obj/gnatprove/main~1.spark.gz",
+            "sha256": "0ba36e89706366df8f338ebd09f470874fb44e3aa0e157476872957888f89a00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "package": "Sequenio",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/sequenio/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.15407976499409415,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/sequenio/main.adb"
+        ],
+        "returncode": 3,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Sequenio.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\n warning: no Global contract available for \"Reset\" [assumed-global-null]\n--> main.adb:6:12\n    6 |       Sequenio.Reset;\n      |       ~~~~~~~~^~~~~~\n      + assuming \"Reset\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Reset\" [assumed-always-terminates]\n--> main.adb:6:12\n    6 |       Sequenio.Reset;\n      |       ~~~~~~~~^~~~~~\n      + assuming \"Reset\" always terminates\n\n warning: no Global contract available for \"Increment\" [assumed-global-null]\n--> main.adb:8:15\n    8 |          Sequenio.Increment;\n      |          ~~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Increment\" [assumed-always-terminates]\n--> main.adb:8:15\n    8 |          Sequenio.Increment;\n      |          ~~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" always terminates\n\n warning: no Global contract available for \"Read\" [assumed-global-null]\n--> main.adb:10:22\n   10 |       Result := Sequenio.Read;\n      |                 ~~~~~~~~^~~~~\n      + assuming \"Read\" has no effect on global items\n info: range check proved\n--> sequenio.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> sequenio.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-tKjwnZ/obj/gnatprove/gnatprove.out\nVerification failure for admitted Silver: missing or incomplete proof evidence.\n",
+        "elapsed_seconds": 8.178985656006262,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "sequenio.ads": "ef47149255c4c50f6cf427a2179e368a88ce7a1e52fb06a8be1efc2770df17e6",
+      "main.adb": "6d2c0dea49333820886bd864ac75eb2ad86e4b1cfa5dc7c25cfbb042c590fbbd",
+      "sequenio.adb": "5af3274147ed8a5d2aa7bd7f08fc30f52e11df5e71b40265a21cb30a97197ba4"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-tKjwnZ",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-tKjwnZ/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequenio/program-tKjwnZ/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "5fe8e959d17015fe77457762579c9a1cb4f530503414ff0d6f6b30d812b4d149"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-tKjwnZ/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequenio/program-tKjwnZ/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "1b08fdc05e367fe73b4541eb011a01e82fb9875a2fde42a9f4f128890ec0df63"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-tKjwnZ/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequenio/program-tKjwnZ/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "a6eaa0e359439c0bf12ffb29276e7b70d05208f5a1eac9382aae17207e2b04be"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-tKjwnZ/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequenio/program-tKjwnZ/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "b0edc6de369099ef6465c4d70338e8f982afe2044e31cd24bb0cc0c9b9e9bb0e"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-tKjwnZ/obj/gnatprove/sequenio~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequenio/program-tKjwnZ/obj/gnatprove/sequenio~1.spark.gz",
+            "sha256": "bd5cc8a75bb9df0e8618e107abd918c7d0c036b5ac49a2128ea173daf47102fa"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-tKjwnZ/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequenio/program-tKjwnZ/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "fd3eb25528886ded28378b067dbbfe5aa3c12e0a24d6707826a8019d5df98a31"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-tKjwnZ/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequenio/program-tKjwnZ/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "f1fddc00c89ec62422cebd2d113df38715ee5a9fdb278316bbd2ca4698574538"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-tKjwnZ/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequenio/program-tKjwnZ/obj/gnatprove/main~1.spark.gz",
+            "sha256": "719b6ee51fa3db6110324675f699a01772e2e6f04f113dc435f983dbe7f54b9c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "package": "Unchconv",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/unchconv/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.14704067501588725,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/unchconv/main.adb"
+        ],
+        "returncode": 3,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Unchconv.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\n warning: no Global contract available for \"Reset\" [assumed-global-null]\n--> main.adb:6:12\n    6 |       Unchconv.Reset;\n      |       ~~~~~~~~^~~~~~\n      + assuming \"Reset\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Reset\" [assumed-always-terminates]\n--> main.adb:6:12\n    6 |       Unchconv.Reset;\n      |       ~~~~~~~~^~~~~~\n      + assuming \"Reset\" always terminates\n\n warning: no Global contract available for \"Increment\" [assumed-global-null]\n--> main.adb:8:15\n    8 |          Unchconv.Increment;\n      |          ~~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Increment\" [assumed-always-terminates]\n--> main.adb:8:15\n    8 |          Unchconv.Increment;\n      |          ~~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" always terminates\n\n warning: no Global contract available for \"Read\" [assumed-global-null]\n--> main.adb:10:22\n   10 |       Result := Unchconv.Read;\n      |                 ~~~~~~~~^~~~~\n      + assuming \"Read\" has no effect on global items\n info: range check proved\n--> unchconv.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> unchconv.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-OgzNPd/obj/gnatprove/gnatprove.out\nVerification failure for admitted Silver: missing or incomplete proof evidence.\n",
+        "elapsed_seconds": 8.031254997011274,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "579f6764362d7c82767d00535d42299b9461aec3d4cc4c8cc7ca3b5041b0a1c8",
+      "unchconv.adb": "7e43fd47d0a8f8984fe6380bb6e47815f522aa4516c00f9e34aafda35d58fc55",
+      "unchconv.ads": "103f518ec55266bdaa8106cba877ac0165914b4c3f28c95e1c9d37f3fafca12e"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-OgzNPd",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-OgzNPd/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchconv/program-OgzNPd/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "520427023dec2407a1a87074c775fbfc24947b567e6494c35784949f30b792e6"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-OgzNPd/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchconv/program-OgzNPd/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "7cfd362696b9848945a6abd0734184f1c73edc66d5d95bf27b0b789832afe4fe"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-OgzNPd/obj/gnatprove/unchconv~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchconv/program-OgzNPd/obj/gnatprove/unchconv~1.spark.gz",
+            "sha256": "bcd0e2d20fb8264c21e5e4f8c2220a792cec6b5eefde9887778fb2f91e137182"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-OgzNPd/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchconv/program-OgzNPd/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "e22d89facc3465be5904c25a1d852630e191c26281ea69743533d5569e33f603"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-OgzNPd/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchconv/program-OgzNPd/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "eb9166a670e404effe8ef43e7771e65bd2712ab4d3a9feadd87effe716244533"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-OgzNPd/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchconv/program-OgzNPd/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "0dfdb402781bee0c6c1805fdcdfb2946f2f1e54df3172c2c17c80baaa98aeb0e"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-OgzNPd/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchconv/program-OgzNPd/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "d4db261176dc8cc6b239387bbe237e243a6970322f77bfd3e3c644338881b788"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-OgzNPd/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchconv/program-OgzNPd/obj/gnatprove/main~1.spark.gz",
+            "sha256": "efa033e0a54ba4ef7c12740110555fcf24751f143a7ec51e632d9bb0385a6358"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "package": "Unchdeal",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/unchdeal/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.24941193402628414,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/unchdeal/main.adb"
+        ],
+        "returncode": 3,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Unchdeal.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\n warning: no Global contract available for \"Reset\" [assumed-global-null]\n--> main.adb:6:12\n    6 |       Unchdeal.Reset;\n      |       ~~~~~~~~^~~~~~\n      + assuming \"Reset\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Reset\" [assumed-always-terminates]\n--> main.adb:6:12\n    6 |       Unchdeal.Reset;\n      |       ~~~~~~~~^~~~~~\n      + assuming \"Reset\" always terminates\n\n warning: no Global contract available for \"Increment\" [assumed-global-null]\n--> main.adb:8:15\n    8 |          Unchdeal.Increment;\n      |          ~~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" has no effect on global items\n\n warning: no Always_Terminates aspect available for \"Increment\" [assumed-always-terminates]\n--> main.adb:8:15\n    8 |          Unchdeal.Increment;\n      |          ~~~~~~~~^~~~~~~~~~\n      + assuming \"Increment\" always terminates\n\n warning: no Global contract available for \"Read\" [assumed-global-null]\n--> main.adb:10:22\n   10 |       Result := Unchdeal.Read;\n      |                 ~~~~~~~~^~~~~\n      + assuming \"Read\" has no effect on global items\n info: range check proved\n--> unchdeal.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> unchdeal.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-5L4y7m/obj/gnatprove/gnatprove.out\nVerification failure for admitted Silver: missing or incomplete proof evidence.\n",
+        "elapsed_seconds": 8.2034889490169,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "0dc8f0aa97a664508a740fdc49838a996058e13b5e1489d5124d90a37a35e96f",
+      "unchdeal.ads": "5627dfc29d4122a633a681f5509b6521cb7c1ad915052cadd1a56deccd9cce79",
+      "unchdeal.adb": "655b96388b81de159862e38064be43b65f8a4b461161033caac1ec0089aa616c"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-5L4y7m",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-5L4y7m/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchdeal/program-5L4y7m/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "0f4b0024f0b40c5086cce527ec632d642495f162d91a5b73d40ff9be0e3e1f5e"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-5L4y7m/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchdeal/program-5L4y7m/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "9c766b8fb5c90b0b0d39e6851df463e7e3ae1fc6251369445614b65ef3c85daf"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-5L4y7m/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchdeal/program-5L4y7m/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "0b084cf7de91dd4a68f465aad4c60b1536268a16e25d24ed171debf99cee1205"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-5L4y7m/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchdeal/program-5L4y7m/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "0a625f1ebea46d0faebdba339354d2b9c5aba45b4ccebb8cca67f560db21f0cf"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-5L4y7m/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchdeal/program-5L4y7m/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "169a7ff10491823fe434d425a46ae7ead3b65ca361d6102565ef08aca56e93a5"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-5L4y7m/obj/gnatprove/unchdeal~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchdeal/program-5L4y7m/obj/gnatprove/unchdeal~1.spark.gz",
+            "sha256": "7722fa38ba3cc660e592b820cca4ff4664bae4c53111667488a27f9335f06afb"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-5L4y7m/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchdeal/program-5L4y7m/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "077576c2713f46ff2fae76dc41824123b6af4e532d0462853d2acb7390c624f6"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-5L4y7m/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchdeal/program-5L4y7m/obj/gnatprove/main~1.spark.gz",
+            "sha256": "d89c254ef6d5650d71293c2a9e822bd4a765d92b35ab5697fe824415f61a92b6"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "package": "Interfac",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/interfac/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.20467882498633116,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/interfac/main.adb"
+        ],
+        "returncode": 3,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\ngeneration of data representation information failed\ncontinuing analysis with partial data representation\nfor details, see log file gnatprove/data_representation_generation.log\nPhase 2 of 3: generation of Global contracts ...\n error: file \"interfac.ads\" does not contain expected unit\n--> silver_output_libc.ads:1:06\n    1 |    with Interfaces.C;\n      |         ^\n      + expected unit \"Interfaces (spec)\"\n      + found unit \"Interfac (spec)\"\n\n error: \"Interfaces\" is not a language defined unit\n--> silver_output_libc.ads:1:06\n    1 |    with Interfaces.C;\n      |         ^\n\n error: \"Interfaces\" is not a language defined unit\n--> silver_output_libc.ads:2:06\n    2 |    with Ada.Text_IO;\n      |         ^\n\n error: \"Silver_Output_Libc (spec)\" depends on \"Ada.Text_Io (spec)\"\n--> silver_output_libc.ads:2:06\n    2 |    with Ada.Text_IO;\n      |         ^\n\n error: \"Ada.Text_Io (spec)\" depends on \"System.File_Control_Block (spec)\"\n--> silver_output_libc.ads:2:06\n    2 |    with Ada.Text_IO;\n      |         ^\ngnatprove: error during generation of Global contracts\nERROR: Command [\"/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/image-tools/bin/gnatprove\", \"-P\", \"/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-Pi49MH/program.gpr\", \"-U\", \"--mode=all\", \"--report=all\", \"--warnings=continue\", \"--checks-as-errors=on\", \"--level=2\", \"--prover=cvc5,z3,altergo\", \"--steps=100000\", \"--timeout=0\", \"--memlimit=1000\", \"-j1\", \"--no-loop-unrolling\", \"--no-inlining\"] exited with code 1\nVerification failure for admitted Silver: toolchain or implementation defect.\n",
+        "elapsed_seconds": 0.8085768369783182,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "interfac.adb": "d4628ed6d01767a3861e76ba7355c1279eeddc4887a2fec1e115dfa0e7e5b5a3",
+      "main.adb": "cc5c8ed3a7f53a3d362ad0f82506e430ba85f0717898311c894c82a1367b900d",
+      "interfac.ads": "a50b3ecb37d482cd88ae1285d5a739823b83a430f8a0b6863de7585641dd0edf"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-Pi49MH",
+        "originals_equal": true,
+        "reports": []
+      }
+    ]
+  },
+  {
+    "package": "Direct_IO",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/direct_io/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.15259036200586706,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/direct_io/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Direct_IO.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n info: range check proved\n--> direct_io.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> direct_io.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/obj/gnatprove/gnatprove.out\nCompile\n   [Ada]          main.adb\n   [Ada]          direct_io.adb\n   [Ada]          silver_io.adb\n   [Ada]          silver_output_libc.ads\nBind\n   [gprbind]      main~1.bexch\n   [Ada]          main~1.ali\nLink\n   [link]         main.adb\nSource: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/main.adb\nProof: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/obj/gnatprove/main~1.spark\nPackage specification: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/direct_io.ads\nPackage body: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/direct_io.adb\nPackage proof: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/obj/gnatprove/direct_io~1.spark\nExecutable: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/bin/main\n",
+        "elapsed_seconds": 8.553422503988259,
+        "timeout": false
+      },
+      {
+        "phase": "execute",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/bin/main"
+        ],
+        "returncode": 0,
+        "output": " 9\n",
+        "elapsed_seconds": 0.0017448680009692907,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "direct_io.adb": "431acae95689487886b3a6fd4ee4f054ea566fb6369b67e1845eb928443e4e7b",
+      "main.adb": "0aeaa18e0e71ead7602b3ed9ede85bd211892e9ad0a7adc638a2705b23f7c804",
+      "direct_io.ads": "c7582fe64c4038c9e4c6f2f874ffaebb2d66a7fe1be6b8924022beb61f0c4b4d"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/obj/gnatprove/direct_io~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/direct_io/program-9as0hD/obj/gnatprove/direct_io~1.spark.gz",
+            "sha256": "c688abdffd3b80d21c6c000aa38edce33a162e6303f36c47e4e114b68655d364"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/direct_io/program-9as0hD/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "c8724310c10d6bbd86a2ddb6ec175f4de1df6b047172a01a50ee2aae19824ce1"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/direct_io/program-9as0hD/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "5427f3f33f0d3ef5a082ad16868ff98a4cf59024b91a881840dfec98d82df1f6"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/direct_io/program-9as0hD/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "b2a807c273cac842bff2d089c2880e557db35a476c4f17082993d3ee56e5398a"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/direct_io/program-9as0hD/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "f15e3e196e22e03012425f29355030aaca25b2d346a23cd97d3c3a908653bd15"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/direct_io/program-9as0hD/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "823f481e617b5805dc0ab656589c87240b6efce2fa252505ca10580956f5d262"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/direct_io/program-9as0hD/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "0a41da63355c407cad218741120470cf5dc612cbf50daa30e20f60f2aab6b294"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-9as0hD/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/direct_io/program-9as0hD/obj/gnatprove/main~1.spark.gz",
+            "sha256": "0e25ff757f6857172678e751a3909ba983b3157e34f63b49942241aaa574db69"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "package": "IO_Exceptions",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/io_exceptions/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.19732874201145023,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/io_exceptions/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : IO_Exceptions.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n info: range check proved\n--> io_exceptions.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> io_exceptions.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/obj/gnatprove/gnatprove.out\nCompile\n   [Ada]          main.adb\n   [Ada]          io_exceptions.adb\n   [Ada]          silver_io.adb\n   [Ada]          silver_output_libc.ads\nBind\n   [gprbind]      main~1.bexch\n   [Ada]          main~1.ali\nLink\n   [link]         main.adb\nSource: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/main.adb\nProof: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/obj/gnatprove/main~1.spark\nPackage specification: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/io_exceptions.ads\nPackage body: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/io_exceptions.adb\nPackage proof: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/obj/gnatprove/io_exceptions~1.spark\nExecutable: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/bin/main\n",
+        "elapsed_seconds": 8.561888491996797,
+        "timeout": false
+      },
+      {
+        "phase": "execute",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/bin/main"
+        ],
+        "returncode": 0,
+        "output": " 9\n",
+        "elapsed_seconds": 0.0018014340021181852,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "io_exceptions.adb": "ad56678fdebe909dca9831b32aa64406126a47d4eabfa29478e4c133f28f50ee",
+      "main.adb": "947fd41adf5da8930ca53e862e711e0bffba0ff0a9c7321042fbd1a09058ff67",
+      "io_exceptions.ads": "8ccd0e033d132b717aae28e266144d904dfcb5e29544821e184348b8f418872b"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/io_exceptions/program-A04uoC/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "56f5b8ac599a1b3876d6d90399b331ef724bd5bed9de0637d6ede48637f7e0d8"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/io_exceptions/program-A04uoC/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "f3ed3d67d645950dd0532fc4476284593fb52940ba1f24fdcc4d463026f11ecc"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/io_exceptions/program-A04uoC/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "d1a8d4fe2ef420d703d2a1798c0b75173a509a7192643939ab97efca40d94641"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/io_exceptions/program-A04uoC/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "c1bf630b010b4d01856aca9d1f652d39e559587d0c64f2bbb60f2a7ed872d32d"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/obj/gnatprove/io_exceptions~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/io_exceptions/program-A04uoC/obj/gnatprove/io_exceptions~1.spark.gz",
+            "sha256": "33325a15d8a9e5f7436711f2b252b5eb20477268ec96a3693a24448ca13eb7cb"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/io_exceptions/program-A04uoC/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "3c8f450fc7e9112d9333f1f42837cd05e00f9b7150949a099027da0ed6bdc1e2"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/io_exceptions/program-A04uoC/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "8454bf13d7819399a527d6780cdecfa690b82c06d4dc5c27ab25eda91015e2bf"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-A04uoC/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/io_exceptions/program-A04uoC/obj/gnatprove/main~1.spark.gz",
+            "sha256": "16de9803f7e3a63fa88eb953a9675c2ff2c35e5923a002e719baa52d775d5e11"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "package": "Machine_Code",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/machine_code/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.23432241601403803,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/machine_code/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Machine_Code.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n info: range check proved\n--> machine_code.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> machine_code.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/obj/gnatprove/gnatprove.out\nCompile\n   [Ada]          main.adb\n   [Ada]          machine_code.adb\n   [Ada]          silver_io.adb\n   [Ada]          silver_output_libc.ads\nBind\n   [gprbind]      main~1.bexch\n   [Ada]          main~1.ali\nLink\n   [link]         main.adb\nSource: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/main.adb\nProof: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/obj/gnatprove/main~1.spark\nPackage specification: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/machine_code.ads\nPackage body: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/machine_code.adb\nPackage proof: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/obj/gnatprove/machine_code~1.spark\nExecutable: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/bin/main\n",
+        "elapsed_seconds": 8.653910574998008,
+        "timeout": false
+      },
+      {
+        "phase": "execute",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/bin/main"
+        ],
+        "returncode": 0,
+        "output": " 9\n",
+        "elapsed_seconds": 0.0012261550000403076,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "5ff630bfcd8cffb61e31e6741c418b95c642d683b7a686ef1e936ba404f8bf3d",
+      "machine_code.ads": "802c7ca8a22c6475d42aba07350543416515f78daecd888c468931edf4a7f4bf",
+      "machine_code.adb": "96780f80728a7823366238321cd86706e97ffdc07364df70fbb1058513341a4a"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machine_code/program-wZmBxJ/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "41e549ee9e72f6574ca7d0541764978db17a0b8318903ce9f2a66ccfda009c50"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machine_code/program-wZmBxJ/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "fbbbe94409e7daa9b4a50b6a68d6e50d86f266b901c541b62b76dfb2bd2d6629"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/obj/gnatprove/machine_code~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machine_code/program-wZmBxJ/obj/gnatprove/machine_code~1.spark.gz",
+            "sha256": "9963d9f2981fe69490f05403930de4eec58a8a29a977cab673ef3478f9f885b8"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machine_code/program-wZmBxJ/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "3888cb5ec95024d36584c9ed8d9d947080fd1fba3a968cd944016a19170ab238"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machine_code/program-wZmBxJ/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "a5cd924a9175db26ff780d172830f76d1d3b35b1c95f758f0cccb1fe9d995b46"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machine_code/program-wZmBxJ/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "fd00b1a035e1aaa7f485a297ef98c1b85475952e3fd9d3957155567ab46b7a5f"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machine_code/program-wZmBxJ/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "9250f04fea6a3d454b8213a1cdb0319709e1d236775736ee65790f8e4f2699e5"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-wZmBxJ/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/machine_code/program-wZmBxJ/obj/gnatprove/main~1.spark.gz",
+            "sha256": "68d04308c1e0c678bd329e4d0f6ff61f45841150cfd99e249225c70ea223060d"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "package": "Sequential_IO",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/sequential_io/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.25254637401667424,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/sequential_io/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Sequential_IO.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n info: range check proved\n--> sequential_io.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> sequential_io.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/obj/gnatprove/gnatprove.out\nCompile\n   [Ada]          main.adb\n   [Ada]          sequential_io.adb\n   [Ada]          silver_io.adb\n   [Ada]          silver_output_libc.ads\nBind\n   [gprbind]      main~1.bexch\n   [Ada]          main~1.ali\nLink\n   [link]         main.adb\nSource: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/main.adb\nProof: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/obj/gnatprove/main~1.spark\nPackage specification: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/sequential_io.ads\nPackage body: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/sequential_io.adb\nPackage proof: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/obj/gnatprove/sequential_io~1.spark\nExecutable: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/bin/main\n",
+        "elapsed_seconds": 9.030271755997092,
+        "timeout": false
+      },
+      {
+        "phase": "execute",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/bin/main"
+        ],
+        "returncode": 0,
+        "output": " 9\n",
+        "elapsed_seconds": 0.0012058730062562972,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "sequential_io.adb": "a76d2341ce22b8fb92ad8f6a9e792fec3985325913253d106000fbd8c1ff28a6",
+      "main.adb": "68ac6ebfa46c972e69691c23909265fc1431a9c23b3f0d89ba259ced91b9de1d",
+      "sequential_io.ads": "66734052e72ff5ed2a3dae48a04961698cff8261890b194e9411d53fc030f55f"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequential_io/program-JmhIv1/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "95521d2f9ded40a04d966b0719848b25bb838fbe44900e273ed84ee163aac638"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequential_io/program-JmhIv1/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "7bb4b8f10445e0af31397431ae2da6229959f6762fea05b087b2c6cb4239273e"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/obj/gnatprove/sequential_io~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequential_io/program-JmhIv1/obj/gnatprove/sequential_io~1.spark.gz",
+            "sha256": "390b0174fd5709b8cc53591193e276eb67ec4b207aa6c7e74a823d8225e50e0d"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequential_io/program-JmhIv1/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "0233284dd98c82f3bdabcb0debf4f191d32ca6f6e1ef8540efda946aa4ed3052"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequential_io/program-JmhIv1/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "6416ac0a6ddc1d927c3af28376b090eb7ff47fab0741b3007807f3abfe0f9ffc"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequential_io/program-JmhIv1/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "e07658af9bedf2e038d12bc69c5fc8b130a5729736c2c8abd34d5c33befe3ca1"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequential_io/program-JmhIv1/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "b272d30a8ac746114511b2c447c5bb5cc83f892b2bf3353bed4683f90c350a1a"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-JmhIv1/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/sequential_io/program-JmhIv1/obj/gnatprove/main~1.spark.gz",
+            "sha256": "e8de876b9aa8262a605ef19c1abbff8378bcc8cfc321912e34a79c817f2284d7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "package": "Unchecked_Conversion",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/unchecked_conversion/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.23221633600769565,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/unchecked_conversion/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Unchecked_Conversion.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n info: range check proved\n--> unchecked_conversion.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> unchecked_conversion.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/obj/gnatprove/gnatprove.out\nCompile\n   [Ada]          main.adb\n   [Ada]          silver_io.adb\n   [Ada]          unchecked_conversion.adb\n   [Ada]          silver_output_libc.ads\nBind\n   [gprbind]      main~1.bexch\n   [Ada]          main~1.ali\nLink\n   [link]         main.adb\nSource: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/main.adb\nProof: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/obj/gnatprove/main~1.spark\nPackage specification: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/unchecked_conversion.ads\nPackage body: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/unchecked_conversion.adb\nPackage proof: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/obj/gnatprove/unchecked_conversion~1.spark\nExecutable: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/bin/main\n",
+        "elapsed_seconds": 8.676153381995391,
+        "timeout": false
+      },
+      {
+        "phase": "execute",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/bin/main"
+        ],
+        "returncode": 0,
+        "output": " 9\n",
+        "elapsed_seconds": 0.0016263040015473962,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "unchecked_conversion.adb": "0385ec04ff1ba5e750f60b3e0ec37d0450a098a6dc0b950cd33c1dc54c3c6d89",
+      "main.adb": "3b9cedbedef350cacc4f26079093733de6d05fc59268afbdfa127484e3d34326",
+      "unchecked_conversion.ads": "b723cafa6c8801d2e87643ba3a54fd5f3d7b97f63f44ec4e455b74cb68c190d5"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_conversion/program-0vCPlA/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "8ebd15c476fcf3c0399c58a6c48c152d61c67bf4d8562801167fc40794507ba2"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_conversion/program-0vCPlA/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "03952c92458796e074d25cade1047b2408125484a630dda9f7da918c0263f2f6"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_conversion/program-0vCPlA/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "44ef15e529fef9b63a9adda657f6d76209a68e8f7987e1c43ecc62c7a80dbb2a"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_conversion/program-0vCPlA/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "a32b38496ae11248e8e8a91cc0c5c741294d91a790c6486fde15beaddcb7a1ff"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/obj/gnatprove/unchecked_conversion~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_conversion/program-0vCPlA/obj/gnatprove/unchecked_conversion~1.spark.gz",
+            "sha256": "e592d20a641ec197a9c507df7c383eeaed32ec1945fb9d10932e9e481aac9278"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_conversion/program-0vCPlA/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "31cfa65f5c71f0db51e01bba396938aeae68282b41811a1a6df449340c19369a"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_conversion/program-0vCPlA/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "509748d41ab78b03986da3ebbe987fac8336c43edbdd8b9811dbbe8f9fe80c10"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-0vCPlA/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_conversion/program-0vCPlA/obj/gnatprove/main~1.spark.gz",
+            "sha256": "4dbbb68af75386be9fab9e886b1a6a3cdd0635a38656549add921b93d9883cac"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "package": "Unchecked_Deallocation",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/unchecked_deallocation/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\n",
+        "elapsed_seconds": 0.20086826701299287,
+        "timeout": false
+      },
+      {
+        "phase": "compile",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "compile",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/unchecked_deallocation/main.adb"
+        ],
+        "returncode": 0,
+        "output": "Accepted: silver.\nPhase 1 of 3: generation of data representation information ...\nPhase 2 of 3: generation of Global contracts ...\nPhase 3 of 3: flow analysis and proof ...\n info: implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate\n--> silver_arguments.adb:5:13\n\n info: range check proved\n--> silver_arguments.adb:6:11\n\n info: precondition proved\n--> silver_arguments.adb:14:43\n\n info: range check proved\n--> silver_arguments.adb:26:20\n\n info: range check proved\n--> silver_arguments.adb:26:49\n\n info: length check proved\n--> silver_arguments.adb:26:61\n\n info: precondition proved\n--> silver_arguments.adb:30:53\n\n info: range check proved\n--> silver_arguments.adb:33:23\n\n info: range check proved\n--> silver_arguments.adb:33:49\n\n info: length check proved\n--> silver_arguments.adb:33:61\n\n info: implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate\n--> silver_arguments.ads:9:13\n\n info: data dependencies proved\n--> silver_arguments.ads:9:48\n\n info: implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate\n--> silver_arguments.ads:13:13\n\n info: data dependencies proved\n--> silver_arguments.ads:14:11\n\n info: postcondition proved\n--> silver_arguments.ads:15:19\n\n info: range check proved\n--> silver_arguments.ads:16:45\n\n info: aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate\n--> silver_arguments.ads:21:14\n\n info: data dependencies proved\n--> silver_arguments.ads:22:11\n info: initialization of \"Status\" proved\n--> silver_io.adb:7:07\n\n info: range check proved\n--> silver_io.adb:13:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:19:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:19:43\n\n info: overflow check proved\n--> silver_io.adb:19:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:21:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:21:23\n\n info: index check proved\n--> silver_io.adb:22:30\n\n info: overflow check proved\n--> silver_io.adb:22:57\n\n info: index check proved\n--> silver_io.adb:22:57\n\n info: range check proved\n--> silver_io.adb:29:41\n\n info: index check proved\n--> silver_io.adb:30:25\n\n info: range check proved\n--> silver_io.adb:37:38\n\n info: index check proved\n--> silver_io.adb:38:22\n\n info: initialization of \"Status\" proved\n--> silver_io.adb:50:07\n\n info: range check proved\n--> silver_io.adb:56:14\n\n info: loop invariant initialization proved\n--> silver_io.adb:62:43\n\n info: loop invariant preservation proved\n--> silver_io.adb:62:43\n\n info: overflow check proved\n--> silver_io.adb:62:65\n\n info: loop invariant initialization proved\n--> silver_io.adb:64:23\n\n info: loop invariant preservation proved\n--> silver_io.adb:64:23\n\n info: index check proved\n--> silver_io.adb:65:30\n\n info: overflow check proved\n--> silver_io.adb:65:57\n\n info: index check proved\n--> silver_io.adb:65:57\n\n info: range check proved\n--> silver_io.adb:72:41\n\n info: index check proved\n--> silver_io.adb:73:25\n\n info: data dependencies proved\n--> silver_io.ads:19:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:20:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:20:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:20:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:20:72\n\n info: postcondition proved\n--> silver_io.ads:22:30\n\n info: range check proved\n--> silver_io.ads:23:45\n\n info: range check proved\n--> silver_io.ads:24:44\n\n info: overflow check proved\n--> silver_io.ads:24:52\n\n info: range check proved\n--> silver_io.ads:25:24\n\n info: range check proved\n--> silver_io.ads:25:48\n\n info: index check proved\n--> silver_io.ads:26:39\n\n info: data dependencies proved\n--> silver_io.ads:30:11\n\n info: initialization of \"Written_Bytes\" proved\n--> silver_io.ads:31:33\n\n info: initialization of \"Written_Count\" proved\n--> silver_io.ads:31:48\n\n info: initialization of \"Flushed\" proved\n--> silver_io.ads:31:63\n\n info: initialization of \"Succeeded\" proved\n--> silver_io.ads:31:72\n\n info: postcondition proved\n--> silver_io.ads:33:30\n\n info: range check proved\n--> silver_io.ads:34:45\n\n info: range check proved\n--> silver_io.ads:35:44\n\n info: range check proved\n--> silver_io.ads:36:24\n\n info: range check proved\n--> silver_io.ads:36:48\n warning: initialization of \"Result\" has no effect\n--> main.adb:4:04\n    4 |       Result : Unchecked_Deallocation.Count := 0;\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n info: range check proved\n--> unchecked_deallocation.adb:11:26\n\n info: implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate\n--> unchecked_deallocation.ads:6:13\nSuccess: all checks proved (68 checks).\nSummary logged in /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/obj/gnatprove/gnatprove.out\nCompile\n   [Ada]          main.adb\n   [Ada]          silver_io.adb\n   [Ada]          unchecked_deallocation.adb\n   [Ada]          silver_output_libc.ads\nBind\n   [gprbind]      main~1.bexch\n   [Ada]          main~1.ali\nLink\n   [link]         main.adb\nSource: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/main.adb\nProof: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/obj/gnatprove/main~1.spark\nPackage specification: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/unchecked_deallocation.ads\nPackage body: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/unchecked_deallocation.adb\nPackage proof: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/obj/gnatprove/unchecked_deallocation~1.spark\nExecutable: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/bin/main\n",
+        "elapsed_seconds": 8.72412924800301,
+        "timeout": false
+      },
+      {
+        "phase": "execute",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/bin/main"
+        ],
+        "returncode": 0,
+        "output": " 9\n",
+        "elapsed_seconds": 0.001298671995755285,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "eb56c9de2b7aa52ac91a491d8bf539cd8f57c58098f9d237dbd57f8e1bb2f8e8",
+      "unchecked_deallocation.ads": "5dcef5edcce93cb92865bd306a96d7dd1a6eaf411e30f23e12f5b3e759dc02a9",
+      "unchecked_deallocation.adb": "25c2ba99e91db0ffc6585d35a6325518722c8393c6191a595f4f4ac3d5f8e8b0"
+    },
+    "workspaces": [
+      {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN",
+        "originals_equal": true,
+        "reports": [
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/obj/gnatprove/gnatprove.out",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_deallocation/program-ji28RN/obj/gnatprove/gnatprove.out.gz",
+            "sha256": "31d1da010bcbd5b2587d4ed2a51caff06cd65072e8e07c28b53d1b9882a87374"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/obj/gnatprove/silver_output_libc.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_deallocation/program-ji28RN/obj/gnatprove/silver_output_libc.spark.gz",
+            "sha256": "0610ce7f0a9e65aa0cf481bed431beb39d95a0ac8466f6d32f8f16e6796d6632"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/obj/gnatprove/silver_io.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_deallocation/program-ji28RN/obj/gnatprove/silver_io.spark.gz",
+            "sha256": "ac962663e9403583337149a4d10c06b0a033a56ae4eaab84ca6e6765031d146d"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/obj/gnatprove/unchecked_deallocation~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_deallocation/program-ji28RN/obj/gnatprove/unchecked_deallocation~1.spark.gz",
+            "sha256": "56a9e1a260898a00057d30e3cade876d557655b586d70fbf539a166cb6dec0f9"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/obj/gnatprove/gnatprove.sarif",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_deallocation/program-ji28RN/obj/gnatprove/gnatprove.sarif.gz",
+            "sha256": "83bdd2db771efb38054b10d43b5974d177294cafc702bf01250707a36c16b0a6"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/obj/gnatprove/silver_runtime.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_deallocation/program-ji28RN/obj/gnatprove/silver_runtime.spark.gz",
+            "sha256": "6b731c95abfef0d1543b877da45c72d0f79a7ddb321d96fa007d7b77630ef51b"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/obj/gnatprove/silver_arguments.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_deallocation/program-ji28RN/obj/gnatprove/silver_arguments.spark.gz",
+            "sha256": "dee32effd90465427b1d2e36991b1746015b9c12390c4fd1def484bc0c795ed8"
+          },
+          {
+            "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-ji28RN/obj/gnatprove/main~1.spark",
+            "retained": "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results/unchecked_deallocation/program-ji28RN/obj/gnatprove/main~1.spark.gz",
+            "sha256": "e4fa0fdb7fb686716c42da7698b99c77d596a54f2670454c5204b8c01b42eba7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "package": "GNAT",
+    "phases": [
+      {
+        "phase": "check",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs/gnat/main.adb"
+        ],
+        "returncode": 2,
+        "output": "Rejected: application sources are outside the Silver catalogue.\n",
+        "elapsed_seconds": 0.2556842720077839,
+        "timeout": false
+      }
+    ],
+    "source_sha256": {
+      "main.adb": "b6f1301f3c9ae0898f50074cab33b2de9a3ca8bd652ce63663c6c4021370b1cb",
+      "gnat.ads": "a7331bdc5367e10b273c14a796f9892264cfa65fe0e0c55e8da7f4f6c59a3307",
+      "gnat.adb": "99c6a6baf6677a29c6ea349bca5a9372fec94cd0f648933e8a9bc6e092db088b"
+    },
+    "workspaces": []
+  }
+]

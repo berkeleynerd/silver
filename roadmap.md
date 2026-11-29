@@ -88,14 +88,16 @@ implementation increment; #421 starts
 with feasibility and remains incomplete until its later integration. The other
 four implementation issues remain Backlog. Feature merge is a separate decision.
 
-**External-review repairs in progress, 2026-11-29 (PR #424):** the later
+**External-review source repairs prepared, 2026-11-29 (PR #424):** the later
 [proof review and assessment](docs/reviews/review-f6b7e22223/README.md) found
 runtime filename admission failures and incomplete proof connections. The owner
-authorized the repairs but withheld new proof runs. Implement the name/mode
-repairs first, source-only semantics and own-witness safety, then joint reader
-imports and native-wrapper composition; complete package auditor tests and
-documentation alongside them. Focused and complete assurance must follow after
-proof execution is authorized. No merge or successor starts at this checkpoint.
+authorized the repairs but withheld new proof runs. Name/mode repairs,
+source-only semantics with arbitrary-reading agreement, actual-fallback safety,
+joint reader imports and native-wrapper composition are integrated, alongside
+package auditor tests and documentation. Scoped static reviews and ordinary
+build/admission/auditor checks passed. Findings #437–#441 remain open for focused
+and complete assurance after proof execution is authorized. No merge or successor
+starts at this checkpoint.
 
 **Earlier Linux checkpoint, superseded for readiness by that review:**
 #416 has complete native/Lean actual-source assurance, a successful current

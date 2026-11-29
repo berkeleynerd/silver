@@ -73,12 +73,15 @@ runtime imports, ABI and environmental assumptions used throughout.
 **Current repair boundary, 2026-11-29:** the later
 [external review and assessment](reviews/review-f6b7e22223/README.md) supersede
 the closing readiness verdict below. Package-name admission and the source-only
-pipeline, joint import model and native-wrapper composition are being repaired.
-The owner has withheld new proof runs; new proof source is not a checked result.
+pipeline, joint import model and native-wrapper composition have prepared source
+repairs and scoped static reviews. The endpoints now state and consume agreement
+between arbitrary original readings, including ordered checks and execution in
+every environment; the audit root includes the closed joint import model.
+The owner has withheld new proof runs; this source is not a checked result.
 The prior endpoint is conditional on `Actual.Imports`, whose joint model was
 missing, and evaluated several wrapper calls through model slots. Its tool
 contract has a mathematical instance but allowed build to take a semantic
-witness. These are the specific limitations being closed, not additional
+witness. These are the specific limitations addressed by the pending proofs, not additional
 approved trusted-tool assumptions.
 
 The [package capability](bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)

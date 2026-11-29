@@ -1,0 +1,30 @@
+{
+  "started_at": "2026-11-29T18:16:13.207989+00:00",
+  "finished_at": "2026-11-29T18:18:33.535364+00:00",
+  "elapsed_seconds": 140.3273837370216,
+  "returncode": 0,
+  "command": [
+    "python3",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/scripts/dev.py",
+    "tool",
+    "--task",
+    "424-review-U1-assessment",
+    "--jobs",
+    "1",
+    "--resource-reason",
+    "bounded serial diagnostic within host's eight-CPU allocation",
+    "--workspace",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/results",
+    "--workspace",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64",
+    "--input",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/inputs",
+    "--input",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/probe.py",
+    "--input",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+    "--",
+    "python3",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/pr424-review-assessment-20261129/names/probe.py"
+  ]
+}

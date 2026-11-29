@@ -3,8 +3,9 @@
 Reviewed commit `f6b7e22223154cb4b2c99a4d12f02b1862a630d8`, base
 `c13e1cd302a2e5b694a40e37d2ae217bb23e139f`, on Linux x86_64, 2026-11-29.
 The owner authorized all required repairs, **without any new proof runs**.
-The edits below are under implementation/static review and are not validated
-Lean or native assurance. PR #424 remains unmerged and is not ready to merge.
+The required source edits are prepared and have received scoped static review.
+They are not validated Lean or native assurance. PR #424 remains draft,
+unmerged and not ready to merge; findings #437–#441 remain open for validation.
 
 ## Review and assessment
 
@@ -62,6 +63,37 @@ The independent assessment matched 120 report artifacts and all original
 source snapshots for the 16 generated workspaces. No extra artifact-integrity
 framework or cold-proof requirement is introduced.
 
+## Prepared source changes
+
+The native name restriction, matching language/catalogue rules, source bindings,
+certificates and initial report-policy tests are in `4ea77a170d`. The restriction
+is case-insensitive and names exactly the nine demonstrated filename conflicts;
+it does not classify their spelling as illegal Ada. No auditor rule was relaxed.
+
+The proof source now contains the following repairs, **without elaboration or
+proof acceptance**:
+
+- L1: `Program.unique` derives equality between arbitrary original readings of
+  the same Bundle and reader configuration. `Program.observations` exports their
+  ordered-check and all-environment execution agreement. Source-only parse,
+  generation and build take the Bundle; both public assurance endpoints consume
+  the agreement, with one artifact serving every original reading. The aggregate
+  repair is `6321a15a32`, after the lower syntax and Main-header arguments.
+- L2: `Actual.modelImports` constructs the closed joint instance from one shared
+  recursive reader family, including failed calls, zero cursors, stop modes and
+  empty tails. The complete audit root imports the model. Library dictionaries
+  and recursive assembly are in `19fafa27d1` and `c1eb7a12ea`.
+- L3 and the mode repair: `ddcd60d420` restores the input-mode guard and exports
+  bounds/runtime safety for the program's actual fallback. It was only an
+  intermediate L1 repair; selecting an assured reading alone did not establish
+  agreement with every other reading, which the later commits supply.
+- L4: `9771dc5dc5` composes actual native callees into wrapper evaluation and
+  selectors, covering reached preconditions, changed storage and rejected paths.
+
+L5 and the accompanying documentation corrections are integrated alongside
+these changes. The existing package samples use unaffected names; these repairs
+unlock no additional Rosetta mapping.
+
 ## Implementation and validation boundary
 
 Formal work is split into Astra Max source-semantics, joint-reader-model and
@@ -80,6 +112,17 @@ Both used one worker and exercised accepted reports plus ten isolated policy
 rejections. They invoked no prover. SARIF and summary are regenerated for each
 Python mutation so rejection cannot be attributed to stale companion files.
 
+The [name and policy review](names-policy-static-review.md) found no implementation
+defect but identified one test gap: an unwritten-state mutation cannot distinguish
+per-procedure effects from a package-wide union. The added eleventh rejection
+changes the `audit_state.flag` advisory's callee from `Reset` to `Replace`, which
+writes only `Stored`. Both auditors reject it. The updated Python methods passed
+in `20261129T193250-231007e3461d` (0.022 seconds), and the native method passed in
+`20261129T193354-eb5ad0ac8ec1` (4.182 seconds including ordinary probe build).
+These one-worker runs invoked no prover. Original logs and captured input maps
+are retained under
+[`nonproof-checks/`](../../evidence/bounded-library-packages-416-20261129/external-review-repair/nonproof-checks/).
+
 Ordinary compiler build `20261129T191210-502d9d2aa488` passed with eight workers.
 Five admission-test methods passed in `20261129T191309-94bc17e33c95`, covering
 case variants of the new stems, preserved spellings, Standard exclusions and
@@ -87,6 +130,35 @@ existing toolchain exclusions. The current catalogue test passed in `20261129T19
 none of these checks ran an application proof. Static checks also compared the
 updated whole-source token literal and focused name fragment against the actual
 Ada text. Kernel verification of those candidate inputs remains deferred.
+
+The [independent static review](repair-static-review.md) inspected the native
+wrapper composition, procedure-mode repair and actual-fallback exports. It found
+no uncovered reached wrapper return or mode/fallback mismatch. It is not an
+elaboration or proof result. Its optional selector corollary suggestion does
+not weaken the existing representable-Bundle selector equalities.
+
+The [independent recursive-model review](imports-model-static-review.md) checked
+L2 separately from its author: rank decrease, local loop fuel, failed/zero-cursor
+returns, all stop/empty-tail modes, normalization and shared Main/Completion
+readers. It found no actionable source discrepancy; elaboration and complete
+proof validation remain deferred.
+
+The [independent original-reading review](original-reading-static-review.md)
+checked the arbitrary-reading comparison and its actual consumption by both
+public endpoints. It found no actionable discrepancy. Its reviewer authored the
+separate Main scalar-header helper and reviewed only that helper's interface;
+the [separate Main-header review](main-header-static-review.md) independently
+checked its internals and found no actionable defect. Selected proof
+authors/reviewers used GPT-6 Astra / Max; runtime-confirmed settings and
+whole-team elapsed/token/cost measurements are unavailable. These are static
+reviews, not proof results.
+
+Final static checks parsed the changed Python sources and catalogue JSON, found
+no added unfinished-proof/axiom/bypass markers, and traversed 1,683 local modules
+from the `Silver` import root without missing imports or cycles. All new repair
+modules are reachable. Local record links and edited-source whitespace were
+checked; raw retained diagnostic output and the original assessment retain their
+whitespace. No Lean elaboration was involved in these checks.
 
 After the owner permits proof execution:
 

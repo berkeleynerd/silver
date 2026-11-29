@@ -268,11 +268,13 @@ through proof and compilation. [Include a file](samples/rosetta_include_a_file/m
 and [Queue/Definition](samples/rosetta_queue_definition/main.adb) are the two
 selected Rosetta mappings; the private counter is a composition sample.
 Private types, package arrays, package I/O and broader packages remain excluded.
-Complete Linux native and Lean/actual-source assurance, the current build and
+For the earlier input checkpoint, complete Linux native and Lean/actual-source assurance, the build and
 independently accepted complete regression/sample coverage passed on Linux
 x86_64. Independent closing reconciliation accepted the exact delivery candidate;
 its [verdict and final coverage](docs/evidence/bounded-library-packages-416-20261129/final-rosetta/README.md)
-are retained with the feature evidence.
+are retained with the feature evidence. The later
+[external-review repairs](docs/reviews/review-f6b7e22223/README.md) are prepared
+but await proof validation, which the owner has withheld. PR #424 remains draft.
 
 The [Find square difference sample](samples/find_square_difference.adb) stores
 the first matching index and prints ` 501` followed by a newline.

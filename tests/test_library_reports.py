@@ -89,6 +89,12 @@ def package_report_rejections():
     next(r for r in value["flow"] if '"audit_state.stored"' in r["message"]["text"])["message"] = {
         "text": '"audit_state.never" is set by "Reset" but not used after the call'}
     yield "unwritten declared state", "main", value, "assignment: unexpected flow diagnostic"
+    value = copy.deepcopy(base["main"])
+    next(r for r in value["flow"] if '"audit_state.flag"' in r["message"]["text"])["message"] = {
+        "text": '"audit_state.flag" is set by "Replace" but not used after the call'}
+    # Reset writes Flag; Replace only writes Stored. Neither has explicit
+    # writable formals, so a package-wide union or copy-back rule cannot suffice.
+    yield "state written only by another callee", "main", value, "assignment: unexpected flow diagnostic"
 
 
 def accepted_report_cases():
