@@ -1,0 +1,154 @@
+{
+  "utc": "2026-11-29T04:19:55.682694+00:00",
+  "run_id": "20261129T040257-f0340f7c985a",
+  "reviewed_implementation_commit": "3445695ae27244b5e73257d2f20775b2b420d261",
+  "host": "linux-x86_64",
+  "outcome": "failure",
+  "outer_exit": {
+    "utc": "2026-11-29T04:18:29.374257+00:00",
+    "returncode": 1
+  },
+  "managed_finished_at": "2026-11-29T04:18:29.346408+00:00",
+  "managed_duration_seconds": 928.461383332,
+  "phases": [
+    {
+      "elapsed_seconds": 920.918,
+      "event": "phase_finished",
+      "exit_code": 1,
+      "finished_at": "2026-11-29T04:18:29.337497+00:00",
+      "monotonic_ns": 144841485949408,
+      "phase": "build",
+      "run_id": "20261129T040257-f0340f7c985a",
+      "started_at": "2026-11-29T04:03:08.419292+00:00",
+      "utc": "2026-11-29T04:18:29.338116+00:00"
+    }
+  ],
+  "scope": "complete",
+  "mode": "incremental",
+  "clean_build": false,
+  "kernel_replay": false,
+  "axiom_audit": "not reached",
+  "provenance": "not produced; complete build failed before fresh audit and provenance checkpoint",
+  "evidence_json_present": false,
+  "module_count": null,
+  "declaration_count": null,
+  "actual_foundations": null,
+  "captured_source_count": 1779,
+  "captured_tool_count": 2,
+  "all_captured_sources_and_tools_rehashed_unchanged": true,
+  "expected_inputs_match_managed_inputs": true,
+  "native_package_bindings_sha256": "3d8b88c03e6f935ee3502bb62cce32f917dd78b9e393f7ffb61c25c972b82b2f",
+  "allocation": {
+    "memory_mb": {
+      "actual": 16384,
+      "automatic": null,
+      "requested": 16384
+    },
+    "threads": {
+      "actual": 3,
+      "automatic": 3,
+      "requested": null
+    },
+    "workers": {
+      "actual": 3,
+      "automatic": 8,
+      "requested": 3
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2
+  ],
+  "resource_reason": "Complete build includes uncached source proofs; bound simultaneous 16384 MiB proof processes to 3 with 62222 MiB currently available and at least 12288 MiB headroom; managed grant also narrows CPU affinity; native validation is serialized",
+  "failure_keys": [
+    "lean:build:Silver/ComposeBooleanDeclarationCandidate.lean:18:55:Tactic `decide` proved that the proposition"
+  ],
+  "diagnostics": [
+    "error: Silver/ComposeBooleanDeclarationCandidate.lean:18:55: Tactic `decide` proved that the proposition",
+    "error: build failed"
+  ],
+  "diagnostic_context": "Tactic decide established rendered = candidate is false at Silver/ComposeBooleanDeclarationCandidate.lean:18:55.",
+  "successful_work_preserved": [
+    "ImageModelTemplatesBodyCertificate completed; cached compiled objects retained",
+    "No clean, replay, restart, second validation or captured source/tool mutation performed"
+  ],
+  "scope_claim": "Complete Lean/provenance checkpoint failed in build. No complete source/module/axiom/provenance assurance claim.",
+  "compiled_artifact_stability": "Not independently rehashed; build failure prevented the script from reaching its full provenance stability audit.",
+  "selected_model": "GPT-6.1 Sol",
+  "selected_effort": "High",
+  "runtime_model": "not independently exposed",
+  "runtime_effort": "not independently exposed",
+  "token_telemetry": "unavailable",
+  "cost_telemetry": "unavailable",
+  "monitor_started_at": "2026-11-29T04:04:03+00:00",
+  "monitor_elapsed_seconds": 952.683,
+  "harness_goal": null,
+  "cli_memory_updated": false,
+  "retained": {
+    "launch.py": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/complete-gate-1/launch.py",
+      "raw_sha256": "61dc63fe8bf9059ddc52b23425118c7e4c5c5a8dd0f30098e9447c4f7a02757a",
+      "retained_sha256": "61dc63fe8bf9059ddc52b23425118c7e4c5c5a8dd0f30098e9447c4f7a02757a",
+      "bytes": 3927
+    },
+    "launch.json": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/complete-gate-1/launch.json",
+      "raw_sha256": "a6b55802b3e3147bb1cb1d1081869d3eda0a4c5df8fe34994bc2953866701fda",
+      "retained_sha256": "a6b55802b3e3147bb1cb1d1081869d3eda0a4c5df8fe34994bc2953866701fda",
+      "bytes": 2508
+    },
+    "expected-inputs.json": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/complete-gate-1/expected-inputs.json",
+      "raw_sha256": "f20f4c9e154bec1976dda6f1e9a87983e36081ab35d46b162219a6db6a09f8ea",
+      "retained_sha256": "f20f4c9e154bec1976dda6f1e9a87983e36081ab35d46b162219a6db6a09f8ea",
+      "bytes": 218204
+    },
+    "accepted-review.json": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/complete-gate-1/accepted-review.json",
+      "raw_sha256": "e0d572938209f59c51c9bba2a12b8efcb44248347d9cdd3310565fff8b2fd525",
+      "retained_sha256": "e0d572938209f59c51c9bba2a12b8efcb44248347d9cdd3310565fff8b2fd525",
+      "bytes": 987
+    },
+    "outer-exit.json": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/complete-gate-1/outer-exit.json",
+      "raw_sha256": "dcb98c5bcae11075a332411fef1c4c9a8688d08dc4f8be8f4a0b168bd7cb3182",
+      "retained_sha256": "dcb98c5bcae11075a332411fef1c4c9a8688d08dc4f8be8f4a0b168bd7cb3182",
+      "bytes": 67
+    },
+    "outer.log": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/complete-gate-1/outer.log",
+      "raw_sha256": "e3d3b437f96b861811df16f35aba17cd0d012d48048cfe84ee6223279244b3ac",
+      "retained_file": "outer.log.gz",
+      "retained_sha256": "54d0f4b4a3218451002453d4405a3bbf6f6dabfeba4dc8bb5a3f04c805dc0de5",
+      "raw_bytes": 13860
+    },
+    "monitor.jsonl": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/complete-gate-1/monitor.jsonl",
+      "raw_sha256": "4379f2d8dd337982b9ece7ec53ad5d310de4e078ad1b82595bd2a95c619d1f04",
+      "retained_file": "monitor.jsonl.gz",
+      "retained_sha256": "dcf2ea0af13cf1801b0b3d667aa9af25dab64433852a5973cfaa6131a72037f7",
+      "raw_bytes": 76846
+    },
+    "independent-review.original.md.gz": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/docs/evidence/bounded-library-packages-416-20261129/final-chain-repair/independent-review.original.md.gz",
+      "raw_sha256": "2ddb3ce773962fed851378c53764ea140d8d6ed0f36406c8f3837f6f56318222",
+      "retained_sha256": "fbd4e564a4df5457759bcb2a74ed8e4be775164e5e94525ec05732be348e7286"
+    },
+    "events.jsonl": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T040257-f0340f7c985a/events.jsonl",
+      "raw_sha256": "5b4985cbd5aebf641248b31b46c988c19688e78725d0aac16ead9d0dd4f6fb53",
+      "retained_file": "events.jsonl.gz",
+      "retained_sha256": "f10404f76c1f0f8bc29c4a5318526cf031510ccac848e4706f205627a8fa1fd0",
+      "raw_bytes": 212749
+    },
+    "lean-proof.log": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T040257-f0340f7c985a/reports/0/lean-proof.log",
+      "raw_sha256": "61b24303362d2796a811226ea43b573465e5c482248dcecf2f03df6b73504cbe",
+      "retained_file": "lean-proof.log.gz",
+      "retained_sha256": "8f4151cf9aa420600bbf4c7313e3376e79ae1f42e4b9b813f16270841e0c06ca",
+      "raw_bytes": 13205
+    }
+  },
+  "next_step": "Parent diagnoses the candidate-equality failure after terminal retention; no native launch authorized by this failed checkpoint."
+}

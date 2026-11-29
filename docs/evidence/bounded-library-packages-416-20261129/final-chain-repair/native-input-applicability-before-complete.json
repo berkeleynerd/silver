@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-29T04:05:51.345618+00:00",
+  "semantic_implementation_commit": "3445695ae27244b5e73257d2f20775b2b420d261",
+  "native_worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout",
+  "native_head": "082e1833bb61524dcad94af016c2223f7bd6f260",
+  "native_successful_focused_runs": [
+    "20261128T231750-ce5f8cb7d4a7",
+    "20261128T231851-bce6a71dafda"
+  ],
+  "captured_native_inputs": 2671,
+  "captured_native_tools": 12,
+  "tracked_native_inputs_checked_against_semantic": 154,
+  "changed_native_inputs": [],
+  "changed_native_tools": [],
+  "semantic_mismatches_for_tracked_native_inputs": [],
+  "committed_tree_differences_for_tracked_native_inputs": [],
+  "package_bindings_sha256": "3d8b88c03e6f935ee3502bb62cce32f917dd78b9e393f7ffb61c25c972b82b2f",
+  "claim": "Read-only applicability preflight while complete Lean remains active; not a final native audit or a resource-release handoff."
+}

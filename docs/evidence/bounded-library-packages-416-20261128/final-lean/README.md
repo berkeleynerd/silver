@@ -66,8 +66,8 @@ Closing review subsequently identified [#430](https://github.com/berkeleynerd/si
 [#431](https://github.com/berkeleynerd/silver/issues/431) (stateful Main String
 bounds). Their proof-only repairs were applied after this baseline result was
 retained. The [repair record](../../bounded-library-packages-416-20261129/final-chain-repair/README.md)
-records focused full-contract and consumer success. The complete check remains
-held for independent critical review of that repaired snapshot.
+records focused full-contract and consumer success, independent critical
+acceptance of the repaired snapshot, and the subsequent complete check.
 
 The retained result includes genuine managed completion and the explicit outer
 exit record, followed by source/tool rehashing and fresh audit evidence.

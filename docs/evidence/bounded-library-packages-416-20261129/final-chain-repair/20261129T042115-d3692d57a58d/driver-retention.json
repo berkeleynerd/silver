@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-29T04:22:19.283988+00:00",
+  "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/boolean-gate-1",
+  "sha256": {
+    "launch.py": "8c2df99603e19e61ffd07f83c8b621335f35d573f74995e95a7554b0c6c476e7",
+    "launch.json": "682adab27a8ff44302d7e7ac392c5c412ddd130b00d7c6afb10918e7dec53e41",
+    "outer-exit.json": "0651011cab23d70eb056d65d013454f3046941fa69e48dd175f219839e5eb7fb",
+    "expected-inputs.json": "89f6559aa88c26465eb5be903a97abb38bfe08d301f13ff9f165df3721ec3b45",
+    "outer.log": "175d40001d0b4e726207c74063b47c5c820a8a9abb0a8703b7bbc77f8f1f102c"
+  }
+}

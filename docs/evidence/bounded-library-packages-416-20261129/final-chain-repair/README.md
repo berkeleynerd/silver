@@ -40,6 +40,8 @@ behavior rather than assuming it remains false.
 | `20261129T035021-5d522077bd72` | Ordered original elaboration fold and its dependencies | Failed solely at the `imported_value_tables` proof tail: equality proofs were supplied after simplification had reduced the goals to `True`. No successful audit. |
 | `20261129T035203-7a39d16545e7` | The same complete ordered-fold module | Passed; 988 modules, 92,254 declarations; outer exit 0. Prefix fitting, source row order, public store transport and arbitrary-backing persistent-store equality are included. |
 | `20261129T035401-34789d7a45ef` | OriginalAssurance, OriginalToolAssurance and OriginalSourceAssurance | Passed; 1,149 modules, 178,760 declarations; outer exit 0. All eleven new/changed repair modules are present in the fresh audit. |
+| `20261129T040257-f0340f7c985a` | Complete project with provenance requested | Failed in build on the stale independent Boolean declaration token fixture. The Image template body certificate completed in 880 seconds; successful objects were preserved. Build took 920.918 seconds, outer exit 1; no fresh audit or completed provenance. |
+| `20261129T042115-d3692d57a58d` | Corrected Boolean declaration candidate, complete source check and native semantic library | Passed; 290 modules, 32,546 declarations; outer exit 0. All three independent-review validation targets passed on the exact reviewed fixture bytes. |
 
 Each repair terminal packet retains the actual managed events/log and any genuine
 successful audit, plus the durable tmux driver, launch record and explicit outer
@@ -57,16 +59,51 @@ gates do not establish complete project assurance.
 ## Current validation boundary
 
 The complete helper contracts, ordered-fold module and all three affected source
-assurance consumers passed. Independent combined delta review, complete
-Lean/provenance and final complete native audit remain required. Both repairs'
-focused success and independent reviewer acceptance authorize the already-requested
-complete cached Lean/provenance checkpoint.
+assurance consumers passed. Independent critical delta review accepted exact
+implementation `3445695ae27244b5e73257d2f20775b2b420d261` for both #430 and #431,
+with no new findings. The [acceptance record](accepted-review.json) identifies
+the [verbatim retained review](independent-review.original.md.gz), its hash and
+its actual scope. The reviewer independently rehashed all captured sources and
+tools, inspected the source/runtime joins and used zero proof workers. Selected
+settings were GPT-6 Astra / Max; actual runtime settings and token/cost telemetry
+were not independently exposed. Static review and input verification took
+3 minutes 32 seconds.
+
+These focused successes and reviewer acceptance satisfied the prerequisites for
+the first complete cached Lean/provenance checkpoint. Its actual allocation was
+three workers/three threads on CPUs 0–2, with 16,384 MiB per process and at least
+12,288 MiB headroom from 62,222 MiB available at launch. The managed grant also
+narrowed CPU affinity; the explicit resource reason records this. A routine
+monitor selected GPT-6.1 Sol / High retained the terminal failure, all captured
+inputs and resource release before the subsequent correction. The failed full
+run has no successful complete audit/provenance claim.
+
+The failure was an independently extracted fixture missing the four Boolean
+binding defaults `0, 0, False, False`. The authoritative native body, typed
+renderer, evaluator, binding defaults and native import-meaning theorem already
+agreed. Independent Astra Max review compared the full native implementation
+and semantic append, accepted the exact eight-token correction, and required
+the three focused targets above. See the
+[diagnosis](boolean-candidate-repair/diagnosis-before-application.json),
+[guarded application and review](boolean-candidate-repair/guarded-application-and-review.json)
+and [verbatim review](boolean-candidate-repair/independent-review.original.md.gz).
+The correction changes no native code, model, contract, behavior or obligation.
+The review's three focused checks subsequently passed; this is not a pin-only
+correspondence claim.
+
+Complete Lean/provenance and final complete native validation remain pending.
+The next complete run reuses the preserved source certificates and all focused
+successes; only the whole-project audit object remains absent in the cache
+existence inventory. Lake must still validate every dependency and the complete
+source/module/axiom/provenance checks remain mandatory.
 
 The [primary comparison](primary-before-integration.json) checked 1,824 tracked
 or new `src/`, `proof/` and `scripts/` paths against primary
 `ceebf071b97f7a59f4663f6c5cdfb9e526502653` in `tmp/named-array-parameters-410`.
-Only these eleven owned proof repairs differ. This establishes patch scope;
-it does not claim validation of the not-yet-integrated primary revision.
+At that comparison, only the eleven owned proof repairs differed. The later
+fixture correction adds one existing proof-file difference. This establishes
+patch scope; it does not claim validation of the not-yet-integrated primary
+revision.
 
 Selected proof design/diagnosis policy is Astra Max; this thread's actual live
 model/effort and token/cost measurements are unavailable. Managed native tool
