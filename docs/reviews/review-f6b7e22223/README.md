@@ -193,10 +193,21 @@ its isolated Lean check. The [independent delta review](validation-delta-static-
 found no lost domain, path or source correspondence in either correction.
 The native and Lean jobs use the shared eight-CPU allocation sequentially.
 
+The [independent regression preflight](regression-reuse-preflight.md), reviewed
+at `078bcb3390`, supports 789 prior passes and two recent Python passes, with
+31 fresh results required on the final source. The expected inventory is 822
+literal IDs (813 after module-alias normalization). The 31 include seven short
+native-method reruns to capture the required 16 MiB stack setting; their earlier
+passes retain their actual successful status. The preflight checked the changed
+shared probe helper and compiler routes, retained outcomes and relevant inputs.
+Final source/discovery comparison, fresh results and independent reconciliation
+remain required before accepting complete regression coverage.
+
 Authorized remaining validation sequence:
 
-1. Build/check the nine excluded names and preserved controls, and run focused
-   complete native contracts affected by `Package_Name_Allowed` and its callers.
+1. Finish the active complete native audit and check its applicability to the
+   final native sources and tools. The focused native checks, fresh build and
+   name controls have already passed.
 2. Check focused Lean name/source, procedure-mode consumers, source selection,
    own-fallback endpoints, recursive model/import consistency and wrapper joins.
    Cover full native domains; no bound becomes an admission restriction.
