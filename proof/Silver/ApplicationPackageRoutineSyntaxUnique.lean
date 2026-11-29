@@ -21,10 +21,12 @@ theorem sourceGrammar_unique {text names arrays maskFirst maskAfter allowSign po
       change ArraysSyntaxAt text names (head :: tail) maskFirst maskAfter allowSign position left at one
       cases one <;> first | assumption | exact ‹Opens text _›.2.1
   have within : position ≤ text.length + 1 := by
-    by_contra beyond
+    apply Nat.le_of_not_gt
+    intro beyond
     have positive : position ≠ 0 := by omega
     have exhausted : Cursor.remaining text position = [] := List.drop_eq_nil_of_le (by omega)
     simp [skip, positive, Cursor.triviaPosition, exhausted, Cursor.endPosition, triviaEnd] at inside
+    omega
   exact Option.some.inj ((parseWithArrays_complete one (text.length + 2) within (by omega)).symm.trans
     (parseWithArrays_complete two (text.length + 2) within (by omega)))
 
@@ -98,7 +100,7 @@ private theorem OutputObjects.readRows {calls text info indices before rows afte
     readOutputRows calls text info indices before = some (rows, after) := by
   induction source with
   | nil => rfl
-  | skipped input _ ih => simp only [readOutputRows, input, ↓reduceIte, ih]
+  | skipped input _ ih => simp only [readOutputRows, ite_eq_left input, ih]
   | added output read _ ih => simp [readOutputRows, output, read, ih]
 
 theorem OutputObjects.unique {calls text info indices before rows after rows' after'}
@@ -112,7 +114,9 @@ theorem LocalValueAt.unique {bound info text frame out left right}
   cases one with
   | integer kind reading =>
     cases two with
-    | integer _ other => rw [congrArg ScalarExpression.Parsed.expression (ScalarExpression.sourceGrammar_unique reading other)]
+    | integer _ other =>
+      exact congrArg (scalarInitializer bound info _ out)
+        (congrArg ScalarExpression.Parsed.expression (ScalarExpression.sourceGrammar_unique reading other))
     | boolean other _ _ => simp [kind] at other
   | boolean kind reading _ =>
     cases two with

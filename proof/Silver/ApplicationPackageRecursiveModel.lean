@@ -30,7 +30,9 @@ def rank (request : Request) : Nat :=
   2 * (request.source.text.length + 2 - request.source.input.scan.position) + request.job.phase
 
 def statementBase (base : Readers) : Statement.Calls :=
-  {base.statement with takeToken := tokenAfter, validBody := ApplicationPackageCalls.bodyValidCheck,
+  {base.statement with
+    takeToken := tokenAfter
+    validBody := ApplicationPackageCalls.bodyValidCheck
     applicationBasic := applicationBasic (nativeBasicReaders base.basic)}
 
 def statementCalls (base : Readers) (read : Request → ApplicationScan) : Statement.Calls :=
@@ -206,7 +208,9 @@ theorem observe_solve (base : Readers) (request : Request) (legal : NativeDomain
   exact evaluated.trans (congrArg some result.symm)
 
 noncomputable def readers (base : Readers) : Readers :=
-  {base with basic := nativeBasicReaders base.basic, statement := statementCalls base (solve base),
+  {base with
+    basic := nativeBasicReaders base.basic
+    statement := statementCalls base (solve base)
     tail := tailCalls base (solve base)}
 
 theorem equations (base : Readers) : Equations (readers base) NativeDomain where

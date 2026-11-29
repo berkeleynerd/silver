@@ -39,6 +39,7 @@ theorem SubtypeSyntax.SourceAt.unique {text state left right}
   obtain ⟨lowRead', lowSource', highRead', highSource'⟩ := two
   cases lowRead.symm.trans lowRead'
   cases highRead.symm.trans highRead'
+  dsimp only at lowSource lowSource' highSource highSource'
   rw [arrayExpression_unique lowSource lowSource' (fixedAfter_result_bound text _ "range" true (by decide)),
     arrayExpression_unique highSource highSource' (fixedAfter_result_bound text _ ".." false (by decide))]
 
@@ -70,10 +71,10 @@ theorem ObjectSyntax.SourceAt.unique {text frame info localObject out left right
   have rangeEq : ranges = ranges' := by
     split at raw
     · rename_i integer
-      rw [if_pos integer] at raw'
+      rw [ite_eq_left integer] at raw'
       exact RangeSyntaxAt.unique raw raw'
     · rename_i other
-      rw [if_neg other] at raw'
+      rw [ite_eq_right other] at raw'
       exact raw.trans raw'.symm
   exact congr (congrArg ObjectSyntax.mk rangeEq) (ValueSyntax.SourceAt.unique rhs rhs')
 
@@ -105,9 +106,10 @@ private theorem SpecificationSyntax.export_kinds {reader text before after inven
     split at source
     · contradiction
     · rw [(continue_specification_next source).1]
-      have kept : (readSignature text before.exports before.info false).info.exports = before.info.exports :=
-        congrArg PackageBindings.Metadata.exports (readSignature_exec text before.exports before.info false).retains_fields
-      simpa only [SpecificationSyntax.exportKinds, List.append_nil] using
+      have kept := congrArg PackageBindings.Metadata.exports
+        (readSignature_exec text before.exports before.info false).retains_fields
+      simp only [SignatureStates.unchangedFields] at kept
+      simpa only [modelSpecificationCalls, SpecificationSyntax.exportKinds, List.append_nil] using
         congrArg (List.map PackageBindings.ExportDeclaration.kind) kept
   | subtype inventory =>
     have step := source.1

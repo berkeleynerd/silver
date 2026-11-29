@@ -14,12 +14,14 @@ abbrev TailReader := Input → BodyStop → Bool → ApplicationScan
 abbrev StatementReader := Input → ApplicationScan
 
 def useTail (base : Statement.Calls) (reader : TailReader) : Statement.Calls :=
-  {base with applicationTail := fun text context value info stop required catalog procedures =>
-    reader ⟨text, context, value, info, catalog, procedures⟩ stop required}
+  {base with
+    applicationTail := fun text context value info stop required catalog procedures =>
+      reader ⟨text, context, value, info, catalog, procedures⟩ stop required}
 
 def useStatement (base : TailCalls) (reader : StatementReader) : TailCalls :=
-  {base with applicationStatement := fun text context value info catalog procedures =>
-    reader ⟨text, context, value, info, catalog, procedures⟩}
+  {base with
+    applicationStatement := fun text context value info catalog procedures =>
+      reader ⟨text, context, value, info, catalog, procedures⟩}
 
 /-- Only reached child tails at a later position may be consulted by Statement. -/
 def LaterAgreement (s : Input) (left right : TailReader) : Prop :=
@@ -73,7 +75,9 @@ private theorem arm_finish_bounds (base : Statement.Calls) {s : Input} {left : T
       rw [found]
       exact obs.branchPresent
     have pos : entry.scan.position ≤ read.branch.scan.position ∧ read.branch.scan.position ≤ s.text.length + 1 := by
-      simpa only [found] using bounded (atContext s s.context entry) .arm true present
+      have bounds := bounded (atContext s s.context entry) .arm true present
+      rw [found] at bounds
+      simpa only [atContext] using bounds
     have advance : prior.value.scan.position < entry.scan.position := obs.thenAdvanced
     have branch : prior.value.scan.position < read.branch.scan.position := Nat.lt_of_lt_of_le advance pos.1
     unfold Statement.finishArm at finish
@@ -125,9 +129,9 @@ private theorem close_agrees (base : Statement.Calls) (tokens : base.takeToken =
       dsimp only [afterElse] at present ⊢
       rw [tokens] at present ⊢
       exact Expressions.model_fixed_advances _ _ "else" true within (by decide) present
-    simp only [present, ↓reduceIte]
+    simp only [ite_eq_left present]
     exact congrArg finish (same s.context v (show s.input.scan.position < afterElse by omega) .endOnly)
-  · simp only [present, ↓reduceIte]
+  · simp only [ite_eq_right present]
 
 private theorem for_agrees (base : Statement.Calls) {s : Input} {left right : TailReader}
     (same : LaterAgreement s left right) (start : Nat) :
@@ -170,14 +174,14 @@ theorem statement_agrees (base : Statement.Calls) (tokens : base.takeToken = tok
     (if s.input.scan.position = 0 then some (invalidApplication s.input) else if start ≠ 0 then
     (Statement.armsFuel (Statement.armStep (useTail base right) s) fuel first).map (finish right) else other right)
   by_cases missing : s.input.scan.position = 0
-  · simp only [missing, ↓reduceIte]
+  · simp only [ite_eq_left missing]
   by_cases hasIf : start ≠ 0
   · have advance : s.input.scan.position < start := by
       dsimp only [start] at hasIf ⊢
       rw [tokens] at hasIf ⊢
       exact Expressions.model_fixed_advances _ _ "if" true within (by decide) hasIf
     have arms := arms_agree base same bounded fuel first (Nat.le_of_lt advance)
-    simp only [missing, hasIf, ↓reduceIte, ← arms.1]
+    simp only [ite_eq_right missing, ite_eq_left hasIf, ← arms.1]
     cases found : Statement.armsFuel (Statement.armStep (useTail base left) s) fuel first with
     | none => rfl
     | some value =>
@@ -186,11 +190,11 @@ theorem statement_agrees (base : Statement.Calls) (tokens : base.takeToken = tok
       | some final =>
         obtain ⟨lower, bound⟩ := arms.2 final found
         exact congrArg some (close_agrees base tokens same final lower bound)
-  · simp only [missing, hasIf, ↓reduceIte, other]
+  · simp only [ite_eq_right missing, ite_eq_right hasIf, other]
     by_cases hasFor : forStart ≠ 0
-    · simp only [hasFor, ↓reduceIte]
+    · simp only [ite_eq_left hasFor]
       exact congrArg some (for_agrees base same forStart)
-    · simp only [hasFor, ↓reduceIte]
+    · simp only [ite_eq_right hasFor]
 
 /-- Tail only asks for statements at the input cursor or beyond it. -/
 theorem tail_agrees (base : TailCalls) (s : Input) (stop : BodyStop) (required : Bool)
