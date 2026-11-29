@@ -1,0 +1,143 @@
+{
+  "utc": "2026-11-29T15:45:49.761545+00:00",
+  "review_base_commit": "d8b1a6140ddd0e90fc84b1d8fea9ab2dea285aff",
+  "only_changed_validation_input": "tests/test_lean_source.py",
+  "test_file_sha256": "b799fcade7b9a92f35f5032edb2c10af2026dd1ce751dd91254c5a0eaa54e2b9",
+  "change": "Both test-only _RFL_TOKEN_LIMIT mocks change from 0 to 1; explanatory comment only otherwise",
+  "original_full_run_id": "20261129T131503-f46328209465",
+  "original_full_run_status": "failed: one ZeroDivisionError; all other 816 tests passed",
+  "original_full_packet_sha256": "227c2165288302e4ca340b80630aed1d054c4ff842e0eb959d9529069cf353ab",
+  "original_full_packet_members_verified": 37,
+  "focused_run_id": "20261129T154245-222e07bdd870",
+  "focused_status": "passed",
+  "focused_tests": 17,
+  "focused_unittest_seconds": 69.856,
+  "actual_outer_exit": {
+    "started_at": "2026-11-29T15:42:38.828085+00:00",
+    "finished_at": "2026-11-29T15:44:08.748088+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 89.92001334400265,
+    "source_inputs_unchanged": true,
+    "compiler_unchanged": true,
+    "complete_proof_source_tool_applicability": true,
+    "reserved_workers_at_terminal": 0
+  },
+  "managed_start": {
+    "allocation": {
+      "workers": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      }
+    },
+    "available_cpus": 8,
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v",
+      "-p",
+      "test_lean_source.py"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "event": "started",
+    "evidence": [],
+    "expensive": false,
+    "fingerprint": "23be4771592b65001951cf125af3b3b10486e3d7591fe7ea55a5487ebf538b1f",
+    "host": "linux-x86_64",
+    "inputs": {
+      "arguments": [
+        "-p",
+        "test_lean_source.py"
+      ],
+      "mode": "test",
+      "scope": [
+        "-p",
+        "test_lean_source.py"
+      ]
+    },
+    "kind": "test",
+    "machine": "silver",
+    "monotonic_ns": 185900187810047,
+    "pid": 1071696,
+    "reason": "",
+    "requested_workers": null,
+    "resource_reason": "",
+    "resource_reductions": [],
+    "resources": [
+      {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64",
+        "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64"
+      }
+    ],
+    "run_id": "20261129T154245-222e07bdd870",
+    "schema": 1,
+    "scope": [
+      "-p",
+      "test_lean_source.py"
+    ],
+    "task": "packages-416-certificate-fixture-repair",
+    "utc": "2026-11-29T15:42:48.694110+00:00",
+    "workers": 8,
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410"
+    }
+  },
+  "managed_test_phase": {
+    "event": "phase-end",
+    "monotonic_ns": 185973600361152,
+    "phase": "test",
+    "returncode": 0,
+    "run_id": "20261129T154245-222e07bdd870",
+    "utc": "2026-11-29T15:44:02.106659+00:00"
+  },
+  "managed_finish": {
+    "duration_seconds": 73.686253003,
+    "event": "finished",
+    "evidence": [
+      {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T154245-222e07bdd870/native.log",
+        "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T154245-222e07bdd870/native.log"
+      }
+    ],
+    "failure_identities": {},
+    "failure_keys": [],
+    "monotonic_ns": 185973874058119,
+    "outcome": "success",
+    "retained_reports": [],
+    "returncode": null,
+    "run_id": "20261129T154245-222e07bdd870",
+    "utc": "2026-11-29T15:44:02.380358+00:00"
+  },
+  "literal_inventory": 817,
+  "normalized_inventory": 808,
+  "fresh_pass_ids": 17,
+  "reused_pass_ids": 800,
+  "uncovered_or_failing_ids": [],
+  "manifest_programs_reused": 95,
+  "manifest_cases_reused": 158,
+  "source_proof_script_changes": [],
+  "complete_native_and_lean_source_tool_applicability_preserved": true,
+  "selected_model": "gpt-6.1-sol",
+  "selected_effort": "xhigh",
+  "runtime_model_effort": "Inherited live settings; independent runtime telemetry unavailable",
+  "elapsed_task_seconds_since_resumed": null,
+  "token_and_cost_evidence": "Unavailable",
+  "harness_goal": null,
+  "cli_memory_updated": false,
+  "independent_reuse_acceptance": "Owned by separate delivery reconciliation review; not asserted by this implementation packet"
+}

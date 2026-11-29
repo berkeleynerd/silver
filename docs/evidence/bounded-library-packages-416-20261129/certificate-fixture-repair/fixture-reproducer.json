@@ -1,0 +1,24 @@
+[
+  {
+    "source": "X;\n",
+    "compact_joins": false,
+    "token_count": 2,
+    "original_limit_error": "ZeroDivisionError: division by zero",
+    "repaired_limit": 1,
+    "large_list_branch_still_selected": true,
+    "values_proof": "by kernel_exact (Eq.refl fixtureTokens)",
+    "bounded_recursion_option": "set_option maxRecDepth 200000 in",
+    "generated_sha256": "18911601bcd328c53ffeb347d857c4296f47dac4dd48cc70a920ebd32ae9107e"
+  },
+  {
+    "source": "X;\nY;\n",
+    "compact_joins": true,
+    "token_count": 4,
+    "original_limit_error": "ZeroDivisionError: division by zero",
+    "repaired_limit": 1,
+    "large_list_branch_still_selected": true,
+    "values_proof": "by kernel_exact (Eq.refl fixtureTokens)",
+    "bounded_recursion_option": "set_option maxRecDepth 400000 in",
+    "generated_sha256": "cdca5f0ea07173d28afa9792fc7e5c1041009fc535c65c4111524f7c242a1874"
+  }
+]

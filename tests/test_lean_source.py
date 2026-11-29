@@ -479,7 +479,8 @@ class NativeCertificateTests(unittest.TestCase):
                     certificate(name, source, original.replace(before, after, 1), failure)
 
             # Exercise the large-list proof path on a small, checked fixture.
-            with mock.patch.object(GENERATOR, "_RFL_TOKEN_LIMIT", 0):
+            # The limit must stay positive: it also scales the recursion budget.
+            with mock.patch.object(GENERATOR, "_RFL_TOKEN_LIMIT", 1):
                 explicit_values = generated(source)
             certificate("explicit_values", source, explicit_values)
             before = 'def fixtureTokens : Tokens :=\n  ["x", ";"]'
@@ -525,7 +526,7 @@ class NativeCertificateTests(unittest.TestCase):
                 self.assertEqual(original.count(before), 1)
                 certificate("compact_" + name, source, original.replace(before, after, 1),
                             r"\(kernel\) declaration type mismatch")
-            with mock.patch.object(GENERATOR, "_RFL_TOKEN_LIMIT", 0):
+            with mock.patch.object(GENERATOR, "_RFL_TOKEN_LIMIT", 1):
                 compact_values = compact(source)
             certificate("compact_explicit_values", source, compact_values)
             before = 'def fixtureTokens : Tokens :=\n  ["x", ";", "y", ";"]'
