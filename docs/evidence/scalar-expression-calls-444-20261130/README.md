@@ -701,3 +701,61 @@ byte counts and hashes for every added artifact. The OpenAI proof threads
 selected GPT-6.2 Astra Max; their runtime model/effort telemetry and whole-team
 token/cost figures were not exposed. No complete native/Lean run, newly
 supported construct or merge readiness is claimed by this checkpoint.
+
+## Reader repair and initializer foundation — 2026-11-30 19:23–19:35 UTC
+
+The failed multi-input assertion above is repaired in `9fa3f5389e`. The model
+and executable reader now share the same packed seen-slot successor operation,
+`Mark_Input`. Computing two independently encoded array deltas had left the
+recursive model equality unproved. The original complete failure remains
+failed; the further experimental attempt `20261130T191811-664ec2619df9` also
+failed. The selected assertion passes in `20261130T192418-5f80a79f79cf`, followed
+by these complete canonical helper checks:
+
+| Complete entity in Silver_Output_Profile | Managed run | Flow / proof |
+| --- | --- | ---: |
+| Mark_Input | `20261130T192347-1cca633abe69` | 2 / 2 |
+| Input_Tail_Model | `20261130T192444-821998afe04c` | 2 / 15 |
+| Read_Many_Inputs | `20261130T192540-a063dfd11602` | 2 / 33 |
+| Resolve_Function | `20261130T192739-83dfd7edaf75` | 4 / 13 |
+| Input_Association | `20261130T192835-e7feab994058` | 2 / 7 |
+| Package_Association | `20261130T192912-63fbd8e19d03` | 2 / 6 |
+| Read_Boolean_Leaf | `20261130T192944-88013385dd3f` | 4 / 19 |
+| Boolean_Component | `20261130T193058-415981d00ee7` | 2 / 14 |
+
+Each captured native source inventory matches that commit. These runs use the
+canonical final solver options and five automatic workers on CPUs 0–4. They
+cover the named helpers, not the entire newly changed reader family or the
+complete feature.
+
+The subsequent initializer foundation `7b0a27f2e2` changes the physical array
+cell table to interval pairs while retaining singleton aggregate admission at
+that checkpoint. Its build `20261130T193241-9870d9435284` passes, and the complete
+array-bindings unit in `20261130T193316-b99634699a96` passes 25 flow and 122 proof
+checks over 15 entities. Its captured native sources match `7b0a27f2e2`.
+General call-bearing initializer routing and declaration-order semantics still
+require their own focused checks.
+
+Lean run `20261130T193037-2fcbc574544d` passes the nested-original reading and
+declaration-order summary execution targets, integrated as `b1644341f0`.
+All 266 audited module source hashes match that commit. The incremental build
+took 7.830 seconds and fresh audit 2.999 seconds, on three workers/threads,
+CPUs 5–7. These results derive nested-call occurrence tables and sufficient
+source-length fuel and evaluate against reached application globals; mixed
+operator/call grammar and complete endpoint connection remain outstanding.
+
+Lean run `20261130T193501-f9d2bb96281b` passes the initializer-cell hull and
+snapshot containment target, integrated as `a0659c1d5d`. All 24 audited module
+source hashes match that commit. It uses one worker/thread on CPU 5, after the
+source proof worker returned to CPUs 6–7. The two earlier local elaboration and
+linter failures are retained as failed, followed by a passing preliminary audit
+and this final pass with the one-cell update lemma. The ordered heterogeneous
+declaration evaluator and native/source bridge are still required.
+
+The [run index](resumed-1935-run-index.json) records exact scope, outcomes,
+allocations, elapsed definitions and input comparisons. Original events, logs
+and relevant native reports are retained under `runs/`, with uncompressed
+hashes and original paths in `artifact-manifest.json`. Retained files were
+decompressed and compared byte-for-byte during collection. Reused prior native
+reports that accompany a focused run do not enlarge its selected scope.
+No complete native/Lean checkpoint or final implementation review is claimed.
