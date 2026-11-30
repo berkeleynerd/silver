@@ -1,6 +1,6 @@
 module
 
-public import Silver.ScalarExpression
+public import Silver.ScalarExpressionAtoms
 
 @[expose] public section
 

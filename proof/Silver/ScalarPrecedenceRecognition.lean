@@ -53,7 +53,7 @@ theorem readPrimary_sound {text readAtom readGroup Atom Group}
         (group _ _ (symbol_bounds bounded opened).2 found) (symbolAt_iff.mpr ⟨rfl, closed⟩)
 
 theorem PrimaryAt.complete {text lower readAtom readGroup Atom Group}
-    (atom : ReaderComplete text lower readAtom Atom) (group : ReaderComplete text lower readGroup Group) :
+    (atom : ReaderComplete text lower readAtom Atom) (group : ReaderComplete text (lower + 1) readGroup Group) :
     ReaderComplete text lower (readPrimary text readAtom readGroup) (PrimaryAt text Atom Group) := by
   intro position value start bounded source
   cases source with
@@ -248,5 +248,26 @@ theorem ExpressionAt.complete {text lower reader Primary}
     have first := SignedTermAt.bounds bounds _ _ _ bounded head
     simp only [readExpression, SignedTermAt.complete complete bounds _ _ _ start bounded head, Option.bind_some]
     exact tail.complete (TermAt.complete complete bounds) (TermAt.bounds bounds) (by omega) first.2
+
+theorem readPrimary_bounds {text readAtom readGroup}
+    (atom : SourceBounds text (fun p v => readAtom p = some v))
+    (group : SourceBounds text (fun p v => readGroup p = some v)) :
+    SourceBounds text (fun p v => readPrimary text readAtom readGroup p = some v) := by
+  intro p v bounded found
+  apply PrimaryAt.bounds atom group p v bounded
+  exact readPrimary_sound (fun _ _ _ h => h) (fun _ _ _ h => h) p v bounded found
+
+theorem readExpression_bounds {text reader}
+    (primary : SourceBounds text (fun p v => reader p = some v)) (allowSign : Bool) :
+    SourceBounds text (fun p v => readExpression text reader p allowSign = some v) := by
+  intro p v bounded found
+  apply ExpressionAt.bounds primary allowSign p v bounded
+  exact readExpression_sound (fun _ _ _ h => h) allowSign p v bounded found
+
+theorem ExpressionAt.start {text Primary allowSign position value}
+    (source : ExpressionAt text Primary allowSign position value) :
+    skip text position ≠ 0 ∧ skip text position ≤ text.length := by
+  cases source with
+  | expression head _ => cases head <;> exact ⟨by assumption, by assumption⟩
 
 end Silver.ScalarExpression.Precedence

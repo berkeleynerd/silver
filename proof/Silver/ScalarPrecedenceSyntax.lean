@@ -1,6 +1,6 @@
 module
 
-public import Silver.ScalarExpressionGrammar
+public import Silver.ScalarExpressionTerminals
 public import Silver.ScalarPrecedence
 
 @[expose] public section
