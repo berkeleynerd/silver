@@ -1,5 +1,27 @@
 # Session memory
 
+## 2026-11-30 — Language planning coverage is the current unit of work
+
+After requesting the inventory review and its tracking issue, the owner
+instructed **“Let's pull this ticket forward out of backlog and track it as our
+current unit of work.”** This selects
+[#442](https://github.com/berkeleynerd/silver/issues/442): reconcile the inventory
+with Claude Fable 5.2 / Max / Ultracode's review, create or connect justified
+Backlog work, refresh affected umbrellas, and update the existing feature
+completion guidance so identified unfinished forms and interactions receive
+explicit dispositions. Final inventory dispositions and resulting feature
+tickets follow assessment of the external review; independent workflow drafting
+may proceed while it runs.
+
+The initial 54-item inventory is provisional. Preserve audit IDs and review
+evidence, group coherent work without hiding subscopes, and distinguish future
+work from deliberate limitations and rejected or broader research candidates.
+Use existing planning records and checklists. This planning task precedes the
+next feature selection; it authorizes no language implementation, Oracle change,
+proof run or reprioritization of the remaining Ravenscar/Jorvik sequence.
+The eight-CPU allocation and stop-Worca instruction remain. CLI memory was not
+updated.
+
 ## 2026-11-30 — Merge bounded library packages
 
 After the repaired PR passed complete native and Lean/source validation and
