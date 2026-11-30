@@ -187,6 +187,25 @@ theorem summary_cursor (names : Environment) (value : Parsed) :
     | none => exact Or.inl rfl
     | some _ => exact Or.inr ⟨rfl, fun zero => good (Or.inl zero)⟩
 
+theorem binary_result_after (left right : Result) (operator : Nat) :
+    (binaryResult left right operator).after = 0 ∨ (binaryResult left right operator).after = right.after := by
+  unfold binaryResult
+  dsimp only
+  generalize checked : (if operator = 43 then Integer.checkedAdd left.bounds right.bounds
+      else if operator = 45 then Integer.checkedSubtract left.bounds right.bounds
+      else if operator = 42 then Integer.checkedMultiply left.bounds right.bounds
+    else if operator = 47 then Integer.checkedDivide left.bounds right.bounds
+    else if operator = 109 then Integer.checkedModulo left.bounds right.bounds
+    else if operator = 114 then Integer.checkedRemainder left.bounds right.bounds
+      else ⟨false, Integer.Interval.empty⟩) = result
+  split <;> simp [invalid]
+
+theorem binary_invalid_left (right : Result) (operator : Nat) :
+    binaryResult invalid right operator = invalid := by simp [binaryResult, invalid]
+
+theorem binary_invalid_right (left : Result) (operator : Nat) :
+    binaryResult left invalid operator = invalid := by simp [binaryResult, invalid]
+
 theorem close_invalid (text : Source) : closeResult text invalid = invalid := rfl
 
 theorem close_group_summary (text : Source) (names : Environment) (parsed : Option Parsed) :

@@ -69,12 +69,6 @@ theorem summarize_zero {names : Environment} {parsed : Option Parsed}
         | none => rfl
         | some bounds => simp only [ite_eq_right good, found] at zero; omega
 
-theorem binary_invalid_left (right : Result) (operator : Nat) :
-    binaryResult invalid right operator = invalid := by simp [binaryResult, invalid]
-
-theorem binary_invalid_right (left : Result) (operator : Nat) :
-    binaryResult left invalid operator = invalid := by simp [binaryResult, invalid]
-
 theorem readFuel_correspondence {text : Source} {names : Environment}
     (valid : ValidEnvironment text names) (fuel position maskFirst maskAfter : Nat)
     (allowSign : Bool) (bound : position ≤ text.length + 1) :
