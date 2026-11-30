@@ -4398,6 +4398,20 @@ is
        (Facts with delta Values => (Facts.Values with delta Index =>
          Refine_Or_Keep (Facts.Values (Index), Operator, Threshold, Truth))))
      with Ghost => Static, Pre => Index <= Facts.Count;
+   procedure Refine_Slot_Into
+     (Flow : in out Scalar_Flow; Index : Scalar_Expressions.Binding_Index;
+      Operator : Scalars.Comparison; Threshold : Scalars.Value; Truth : Boolean)
+     with Global => null, Pre => Index <= Flow.Count,
+       Post => (Static => Flow = Refined_Flow (Flow'Old, Index, Operator, Threshold, Truth)
+         and then Same_Flow (Flow, Refined_Flow (Flow'Old, Index, Operator, Threshold, Truth)));
+   procedure Refine_Slot_Into
+     (Flow : in out Scalar_Flow; Index : Scalar_Expressions.Binding_Index;
+      Operator : Scalars.Comparison; Threshold : Scalars.Value; Truth : Boolean) is
+      Before : constant Scalar_Flow := Flow with Ghost => Static;
+   begin
+      Flow.Values (Index) := Refine_Or_Keep (Flow.Values (Index), Operator, Threshold, Truth);
+      Lemma_Flow_Equality (Flow, Refined_Flow (Before, Index, Operator, Threshold, Truth));
+   end Refine_Slot_Into;
    function Scalar_Condition
      (Text : String; Context : Body_Context; Position, Right_Position : Literal_Position;
       Facts : Scalar_Flow; Left, Right : Scalar_Expressions.Expression_Result;
@@ -5304,12 +5318,13 @@ is
                   Threshold := Left_Scalar.Bounds.Lower;
                end if;
                if Target /= 0 then
-                  Result.When_True.Values (Target) := Refine_Or_Keep (Facts.Values (Target), Selected, Threshold, True);
+                  Refine_Slot_Into (Result.When_True, Target, Selected, Threshold, True);
                   pragma Assert (Static =>
                     Result.When_True = Refined_Flow (Facts, Target, Selected, Threshold, True));
                   Lemma_Flow_Equality
                     (Result.When_True, Refined_Flow (Facts, Target, Selected, Threshold, True));
-                  Result.When_False.Values (Target) := Refine_Or_Keep (Facts.Values (Target), Selected, Threshold, False);
+                  Lemma_Flow_Equality (Result.When_False, Facts);
+                  Refine_Slot_Into (Result.When_False, Target, Selected, Threshold, False);
                   pragma Assert (Static =>
                     Result.When_False = Refined_Flow (Facts, Target, Selected, Threshold, False));
                else
