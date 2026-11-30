@@ -59,6 +59,6 @@ premise; it adds no trust assumption. Full capability assurance remains pending
 in the [capability record](../../../scalar-expression-calls.md), under the
 existing [assurance boundary](../../../assurance.md). No compiler, prover or
 fixture was run during retention. The producer review records selected GPT-6
-Astra Max; this retention worker inherited the lead settings, with runtime
+Astra Max; this retention worker selected GPT-6.1 Sol Extra High, with runtime
 model/effort and token/cost telemetry unavailable. Its file-verification time is
 recorded separately and is not whole-team elapsed time.

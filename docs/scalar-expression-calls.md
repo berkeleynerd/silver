@@ -220,8 +220,11 @@ fold related to separate per-execution snapshots. Keep singleton freezing
 premises intact. Allow guard refinement of immutable interval-valued Integer
 objects uniformly across the three scopes, independently of assignment
 writability. This preserves old singleton behavior and the existing convex
-interval limits. The initial expression-function producer controls pass, but
-deep discharge controls and the final producer/capacity derivation remain open.
+interval limits. The initial and deep expression-function producer controls pass; the
+[matched controls](evidence/scalar-expression-calls-444-20261130/deep-expression-functions/README.md)
+show that added function-definition axioms can substantially increase solver
+time even when the complete portfolio succeeds. The enriched-context source
+argument and final producer/capacity derivation remain open.
 
 ## Decisions before dependent implementation
 
