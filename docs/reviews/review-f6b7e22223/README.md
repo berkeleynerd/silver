@@ -203,8 +203,33 @@ continuation congruences in `933c5541ba` (originally `065bab040f`) then passed
 run `20261130T005146-8fc8ef140e69`: a fresh audit of 790 modules and 85,812
 declarations with the approved foundations. The [independent checked-proof review](wrapper-control-checked-review.md)
 confirmed unchanged public statements, full domains, guards and loop behavior.
-The failure remains failed. Downstream join checks are still being repaired;
-the complete authoritative-source and endpoint checkpoint is outstanding.
+The [separate control packet](../../evidence/bounded-library-packages-416-20261129/external-review-validation/lean-wrapper-control/README.md)
+retains both outcomes and their exact source delta. The failure remains failed.
+
+The downstream focused joins subsequently passed. Run
+`20261130T010245-ec148612ed5e` audited 995 modules / 92,352 declarations after
+the six proof-body corrections integrated as `977cc81768`. The
+[Signature and original-selection review](signature-selection-checked-review.md)
+confirmed the full execution and storage domains and use of the same original
+argument witness. Native callee run `20261130T010847-71a473be7ee8` then passed
+809 modules / 86,455 declarations, and the wrapper/tool/name aggregate
+`20261130T011059-38ac26b6aba2` passed 1,085 modules / 96,950 declarations.
+The [independent join review](native-wrapper-joins-checked-review.md) accepted
+the callee transport and reached-state guards integrated as `0623c18746` and
+`4d63eada8f`. All three runs exited zero and audited only the approved
+foundations. Their eleven preceding and successful attempts are retained in
+the focused packet, including matching objects reused from failed batches.
+These focused audits do not establish the complete authoritative-source endpoint.
+
+The [import visibility review](import-visibility-static-review.md) accepted
+exactly fifteen data-definition qualifier removals integrated as `17fe3c90a9`;
+all bodies and theorem statements are unchanged. Elaboration of these two
+source-dependent import modules remains pending. Seven changed source-certificate
+chunks are running in `20261130T011847-2b94b546b766`, with eight workers/threads,
+6,144 MiB per process and affinity restricted to CPUs 0–7. After their success
+and resource release, the authoritative-source union will use the retained
+16,384 MiB per-process allowance with concurrency selected from actual headroom.
+The complete Lean/source checkpoint remains outstanding.
 Native and dense Lean validation use the shared eight-CPU allocation sequentially.
 
 The [independent regression preflight](regression-reuse-preflight.md), reviewed
