@@ -37,6 +37,14 @@ private theorem binary_shape {names frame mode left right value operator}
     · intro disabled
       exact ⟨a.2 disabled, b.2 disabled⟩
 
+private theorem frameProperty (names : Environment) (frame : List (Nat × Integer.ArrayDescriptor)) (mode : ArrayReadMode) :
+    Precedence.ClosedProperty (FrameShape names frame mode) where
+  literal := literal_shape names frame mode
+  grouped _ good := good
+  absolute _ good := good
+  signed _ sign good := unary_shape good sign
+  binary left right joined := binary_shape left right joined
+
 private theorem parseFuel_frameShapeWithReads {fuel : Nat} {text : Source} {position maskFirst maskAfter : Nat}
     {names : Environment} {arrays : ArrayBindings.Table} {allowSign : Bool}
     {arrayReads : ArrayReadMode} {value : Parsed}
@@ -47,91 +55,26 @@ private theorem parseFuel_frameShapeWithReads {fuel : Nat} {text : Source} {posi
     ScalarFunctions.frameExpression frame value.expression = true ∧
       (arrayReads = .noElements → value.expression.ReadsOnly (fun index => 0 < index ∧ index ≤ names.length)) := by
   change FrameShape names frame arrayReads value.expression
-  induction fuel generalizing position allowSign arrayReads value with
-  | zero => cases found
-  | succ fuel ih =>
-      have first := skip_bounds text position bound
-      rw [parseFuel] at found
-      dsimp only at found
-      split at found
-      · cases found
-      · rename_i valid
-        split at found
-        · split at found
-          · have parsed := ScalarExpression.atom_sound first.2 found
-            exact ⟨by cases parsed <;> rfl, fun _ => atom_readsOnly parsed⟩
-          · split at found
-            · unfold attributeAtom at found
-              obtain ⟨query, parsed, same⟩ := Option.bind_eq_some_iff.mp found
-              cases same
-              exact literal_shape ..
-            · split at found
-              · cases found
-              · rename_i allowed
-                split at found
-                · cases found
-                · rename_i opened
-                  have namedBounds := ArrayAttributes.nameAfter_bounds
-                    (show nameAfter text (skip text position) ≠ 0 by omega)
-                  have opening := symbol_bounds namedBounds.2 opened
-                  obtain ⟨index, parsed, found⟩ := Option.bind_eq_some_iff.mp found
-                  have indexShape := ih opening.2 parsed
-                  split at found
-                  · cases found
-                  · cases found
-                    let item := ArrayBindings.binding arrays.items
-                      (ArrayBindings.lookup text arrays.items (skip text position) (nameAfter text (skip text position)))
-                    have positive : 0 < ArrayBindings.lookup text arrays.items
-                        (skip text position) (nameAfter text (skip text position)) := by omega
-                    have present : item ∈ arrays.items :=
-                      ArrayBindings.binding_mem positive (ArrayBindings.lookup_bound ..)
-                    have integerKind : item.isBoolean = false := by
-                      apply Bool.eq_false_iff.mpr
-                      intro boolean
-                      apply allowed
-                      simp only [item] at boolean
-                      simp only [boolean, true_or, or_true]
-                    have member := members item present integerKind
-                    have presentFrame : frame.any (fun input => input.2 == item.viewDescriptor) = true :=
-                      List.any_eq_true.mpr ⟨(item.typeId, item.viewDescriptor), member, by simp⟩
-                    constructor
-                    · change (_ && _ && _) = true
-                      rw [presentFrame, noArray_of_readsOnly (indexShape.2 rfl), indexShape.1]
-                      rfl
-                    · intro disabled
-                      exact False.elim (allowed (Or.inl disabled))
-        · have inner := skip_bounds text (skip text position + 1) (by omega)
-          split at found
-          · cases found
-          · rename_i innerValid
-            split at found
-            · have next := skip_bounds text (skip text (skip text position + 1) + 1) (by omega)
-              obtain ⟨original, originalFound, _, rfl⟩ := close_result found
-              change FrameShape names frame arrayReads original.expression
-              split at originalFound
-              · obtain ⟨_, rfl⟩ := literal_result originalFound
-                exact literal_shape ..
-              · simp only [Option.map_eq_some_iff] at originalFound
-                obtain ⟨child, childFound, rfl⟩ := originalFound
-                exact unary_shape (ih next.2 childFound) _
-            · change (Option.bind _ _) = some value at found
-              obtain ⟨left, leftFound, found⟩ := Option.bind_eq_some_iff.mp found
-              have leftShape := ih inner.2 leftFound
-              have leftBounds := parseFuel_bounds inner.2 leftFound
-              split at found
-              · cases found
-              · split at found
-                · cases found
-                  exact leftShape
-                · split at found
-                  · cases found
-                  · rename_i operator
-                    have operatorBounds := binaryAfter_bounds operator
-                    obtain ⟨right, rightFound, found⟩ := Option.bind_eq_some_iff.mp found
-                    have rightShape := ih operatorBounds.2 rightFound
-                    obtain ⟨original, originalFound, _, rfl⟩ := close_result found
-                    change FrameShape names frame arrayReads original.expression
-                    exact binary_shape leftShape rightShape originalFound
+  obtain ⟨depth, source⟩ := parseFuel_source bound found
+  refine Precedence.nestedDepth_preserves_modes (frameProperty names frame) ?_ depth arrayReads allowSign _ _ source
+  intro Child children mode p v leaf
+  cases leaf with
+  | ordinary _ _ reading => exact ⟨by cases reading <;> rfl, fun _ => atom_readsOnly reading⟩
+  | shape => exact literal_shape ..
+  | @indexed bytes after target opened closed index _ _ _ _ _ _ _ _ lookupTarget present kind enabled _ _ child _ _ =>
+    let item := ArrayBindings.binding arrays.items target
+    have itemMember : item ∈ arrays.items := ArrayBindings.binding_mem (by omega)
+      (by rw [← lookupTarget]; exact ArrayBindings.lookup_bound ..)
+    have member := members item itemMember kind
+    have presentFrame : frame.any (fun input => input.2 == item.viewDescriptor) = true :=
+      List.any_eq_true.mpr ⟨(item.typeId, item.viewDescriptor), member, by simp⟩
+    have indexShape := children .noElements _ _ child
+    constructor
+    · change (_ && _ && _) = true
+      rw [presentFrame, noArray_of_readsOnly (indexShape.2 rfl), indexShape.1]
+      rfl
+    · intro disabled
+      exact False.elim (enabled disabled)
 
 theorem parseFuel_frameShape {fuel : Nat} {text : Source} {position maskFirst maskAfter : Nat}
     {names : Environment} {arrays : ArrayBindings.Table} {allowSign : Bool}
@@ -177,20 +120,13 @@ theorem SourceAt.noArray_readsOnly {text names arrays maskFirst maskAfter mode a
     (source : SourceAt text names arrays maskFirst maskAfter mode allowSign position value)
     (absent : value.expression.hasArray = false) :
     value.expression.ReadsOnly (fun index => 0 < index ∧ index ≤ names.length) := by
-  induction source with
-  | ordinary _ _ _ atom => exact atom_readsOnly atom
-  | shape | signed => trivial
+  obtain ⟨depth, reading⟩ := source
+  refine Precedence.nestedDepth_preserves (noArrayReadsOnlyProperty _) ?_ depth mode allowSign _ _ reading absent
+  intro _ _ _ _ _ leaf noArray
+  cases leaf with
+  | ordinary _ _ atom => exact atom_readsOnly atom
+  | shape => trivial
   | indexed => contradiction
-  | unary _ _ _ _ _ ih =>
-      simp only [ScalarExpression.unary] at absent ⊢
-      split at absent <;> rename_i negative <;>
-        simpa only [negative, Bool.false_eq_true, ↓reduceIte, Integer.Expr.ReadsOnly] using ih absent
-  | grouped _ _ _ _ ih => exact ih absent
-  | binary _ _ _ _ _ _ _ combined _ ihl ihr =>
-      rw [binary_hasArray combined] at absent
-      have parts := Bool.or_eq_false_iff.mp absent
-      have reads := binary_readsOnly (ihl parts.1) (ihr parts.2) combined
-      exact reads
 
 theorem At.noArray_readsOnly {text names position expression result maskFirst maskAfter allowSign arrays initials elaborating mode}
     (parsed : At text names position expression result maskFirst maskAfter allowSign arrays initials elaborating mode)

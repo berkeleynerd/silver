@@ -46,18 +46,24 @@ theorem ExpressionAt.preserves {text Primary P} (closed : ClosedProperty P) (lea
     | minimum => exact closed.literal _
     | signed _ _ _ _ item => exact closed.signed _ _ (term _ _ item)
 
-theorem nestedDepth_preserves {Mode : Type} {text : Source} {Atom : AtomGrammar Mode} {P}
-    (closed : ClosedProperty P)
-    (leaf : ∀ Child, (∀ m, Satisfies (Child m) P) → ∀ m, Satisfies (Atom Child m) P)
-    (depth : Nat) : ∀ mode sign, Satisfies (nestedDepth text Atom depth mode sign) P := by
+theorem nestedDepth_preserves_modes {Mode : Type} {text : Source} {Atom : AtomGrammar Mode} {P : Mode → Integer.Expr → Prop}
+    (closed : ∀ mode, ClosedProperty (P mode))
+    (leaf : ∀ Child, (∀ m, Satisfies (Child m) (P m)) → ∀ m, Satisfies (Atom Child m) (P m))
+    (depth : Nat) : ∀ mode sign, Satisfies (nestedDepth text Atom depth mode sign) (P mode) := by
   induction depth with
   | zero => intro _ _ _ _ found; cases found
   | succ depth ih =>
     intro mode sign
-    apply ExpressionAt.preserves closed _ sign
+    apply ExpressionAt.preserves (closed mode) _ sign
     intro _ _ source
     cases source with
     | atom _ found => exact leaf _ (fun m => ih m true) mode _ _ found
-    | grouped _ found _ => exact closed.grouped _ (ih mode true _ _ found)
+    | grouped _ found _ => exact (closed mode).grouped _ (ih mode true _ _ found)
+
+theorem nestedDepth_preserves {Mode : Type} {text : Source} {Atom : AtomGrammar Mode} {P}
+    (closed : ClosedProperty P)
+    (leaf : ∀ Child, (∀ m, Satisfies (Child m) P) → ∀ m, Satisfies (Atom Child m) P)
+    (depth : Nat) : ∀ mode sign, Satisfies (nestedDepth text Atom depth mode sign) P :=
+  nestedDepth_preserves_modes (fun _ => closed) leaf depth
 
 end Silver.ScalarExpression.Precedence

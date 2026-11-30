@@ -87,4 +87,8 @@ def readNested {Mode : Type} (text : Source) (readAtom : AtomReader Mode) : Nat 
     let child m p := readNested text readAtom fuel m true p
     readExpression text (readPrimary text (readAtom fuel child mode) (child mode)) position allowSign
 
+@[simp] theorem readNested_zero {Mode : Type} (text : Source) (readAtom : AtomReader Mode)
+    (fuel : Nat) (mode : Mode) (allowSign : Bool) : readNested text readAtom fuel mode allowSign 0 = none := by
+  cases fuel <;> simp [readNested, readExpression, readSignedTerm, skip]
+
 end Silver.ScalarExpression.Precedence
