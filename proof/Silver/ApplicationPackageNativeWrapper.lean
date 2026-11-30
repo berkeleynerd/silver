@@ -12,7 +12,7 @@ variable {specification implementation scalarSpec packageSpec : List String}
 variable (source : InterpretedSource specification implementation scalarSpec packageSpec)
 set_option backward.dsimp.instances true
 
-private def wrapperFunctions (mainOther : ApplicationPackageMain.Calls) (storage : WrapperStorage)
+def wrapperFunctions (mainOther : ApplicationPackageMain.Calls) (storage : WrapperStorage)
     (analysis : Bundle → AnalysisResult) : ApplicationNative.Calls ApplicationAdmission.Native.Fn
   | _, .sourcesValid => source.units.valid
   | _, .allowedSource => fun text => Silver.Expressions.allowedBody.evalWith
@@ -46,7 +46,7 @@ private theorem result_guards (reader : BooleanElaboration.Native.Reader) (mainO
     Native.checkedResult (source.nativeCallees reader mainOther storage) sources result =
       Native.checkedResult (Native.modelCallees (source.model reader mainOther other)) sources result := by
   let result := ApplicationPackageMain.packageMainAt (source.main.model mainOther) sources exports info
-  let text := ApplicationPackageMain.textOf sources
+  let text := sources.pool.take sources.used
   let actual := source.nativeCallees reader mainOther storage
   let modeled := Native.modelCallees (source.model reader mainOther other)
   change Native.checkedResult actual sources result = Native.checkedResult modeled sources result
@@ -70,7 +70,7 @@ private theorem result_guards (reader : BooleanElaboration.Native.Reader) (mainO
     have proceduresEq : actual.function _ .proceduresValid text result.mainProcedures =
         modeled.function _ .proceduresValid text result.mainProcedures :=
       source.procedures_guard text (ApplicationPackageMain.textOf_valid valid) result.mainProcedures procedures
-    unfold Native.checkedResult
+    dsimp only [Native.checkedResult]
     rw [completeEq, functionsEq, proceduresEq]
   · have failed := Bool.eq_false_iff.mpr accepted
     simp only [Native.checkedResult, failed, Bool.not_false, Bool.true_or, ↓reduceIte]
@@ -84,13 +84,13 @@ private theorem after_unit (reader : BooleanElaboration.Native.Reader) (mainOthe
       Native.afterUnit (Native.modelCallees (source.model reader mainOther other)) sources exports body := by
   let actual := source.nativeCallees reader mainOther storage
   let modeled := Native.modelCallees (source.model reader mainOther other)
-  let text := ApplicationPackageMain.textOf sources
+  let text := sources.pool.take sources.used
   have completeEq : actual.function _ .completeMetadata text body.info = modeled.function _ .completeMetadata text body.info :=
     source.complete_guard text body.info
   have stateEq : actual.function _ .stateValid text exports = modeled.function _ .stateValid text exports :=
     source.nativeState_eq reader mainOther other storage (ApplicationPackageMain.textOf_valid valid) exports imports
   change Native.afterUnit actual sources exports body = Native.afterUnit modeled sources exports body
-  unfold Native.afterUnit
+  dsimp only [Native.afterUnit]
   rw [completeEq, stateEq]
   split
   · rfl
@@ -126,7 +126,7 @@ private theorem after_specification (reader : BooleanElaboration.Native.Reader) 
   have stateEq : actual.function _ .stateValid bodyText spec.exports = modeled.function _ .stateValid bodyText spec.exports :=
     source.nativeState_eq reader mainOther other storage bodyValid spec.exports imported
   change Native.afterSpecification actual sources spec = Native.afterSpecification modeled sources spec
-  unfold Native.afterSpecification
+  dsimp only [Native.afterSpecification]
   rw [prefixEq, stateEq]
   change (if decide (spec.exports.position = 0) || !(modeled.function _ .stateValid bodyText spec.exports) then _ else _) =
     (if decide (spec.exports.position = 0) || !(modeled.function _ .stateValid bodyText spec.exports) then _ else _)
