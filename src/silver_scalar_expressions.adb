@@ -570,8 +570,13 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
             Next : constant Expression_Result := Fold_Step
               (Text, Current, Level, Names, Mask_First, Mask_After,
                Arrays, Initials, Elaborating, Array_Reads);
+            --  A ghost call here exposes the recursive model's defining step
+            --  at the current cursor to GNATprove.
+            Tail : constant Expression_Result := Tail_Model
+              (Text, Current, Level, Names, Mask_First, Mask_After,
+               Arrays, Initials, Elaborating, Array_Reads) with Ghost => Static;
          begin
-            pragma Assert (Static => Expected =
+            pragma Assert (Static => Expected = Tail and then Tail =
               (if Next.After <= Current.After then Next
                else Tail_Model (Text, Next, Level, Names, Mask_First, Mask_After,
                                 Arrays, Initials, Elaborating, Array_Reads)));
@@ -672,10 +677,15 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
          pragma Loop_Invariant (Static => Expected = Group_Tail_Model
            (Text, Current, Remaining, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads));
          pragma Loop_Variant (Decreases => Remaining);
-         declare Next : constant Expression_Result := Group_Step
-           (Text, Current, Remaining > 0, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads);
+         declare
+            Next : constant Expression_Result := Group_Step
+              (Text, Current, Remaining > 0, Names, Mask_First, Mask_After,
+               Arrays, Initials, Elaborating, Array_Reads);
+            Tail : constant Expression_Result := Group_Tail_Model
+              (Text, Current, Remaining, Names, Mask_First, Mask_After,
+               Arrays, Initials, Elaborating, Array_Reads) with Ghost => Static;
          begin
-            pragma Assert (Static => Expected =
+            pragma Assert (Static => Expected = Tail and then Tail =
               (if Remaining = 0 or else Next.After = 0 then Next
                else Group_Tail_Model (Text, Next, Remaining - 1, Names, Mask_First, Mask_After,
                                       Arrays, Initials, Elaborating, Array_Reads)));
