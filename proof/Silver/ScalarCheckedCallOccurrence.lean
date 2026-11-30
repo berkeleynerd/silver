@@ -139,15 +139,15 @@ def Operations.Sound (ops : Operations α) (allowed : Predicate.Flow → State �
     readable actual → ops.check checker flow formal actual = true → ∀ state, allowed flow state →
       ∃ value, ops.evaluate evaluator state actual = some value ∧ formal.Contains value
 
-def Body.Sound (body : Body) : Prop :=
-  ∀ state values, ArgumentsFit body.signature.formals values →
+def Body.Sound (body : Body) (entryState : State → Prop) : Prop :=
+  ∀ state, entryState state → ∀ values, ArgumentsFit body.signature.formals values →
     ∃ value, body.execute state values = some value ∧ body.signature.result.Contains value
 
 theorem check_sound {ops : Operations α} {entries : List (Entry α)} {bodies : Bodies}
     {allowed : Predicate.Flow → State → Prop} {readable : α → Prop}
     (operands : ops.Sound allowed readable)
     (originals : ∀ e ∈ entries, ∀ a ∈ e.written, readable a.2.value)
-    (callees : ∀ id b, bodies id = some b → b.Sound) (fuel : Nat) :
+    (callees : ∀ id b, bodies id = some b → ∀ flow, b.Sound (allowed flow)) (fuel : Nat) :
     Agrees allowed (check ops entries bodies fuel) (evaluate ops entries bodies fuel) := by
   induction fuel with
   | zero =>
@@ -166,7 +166,8 @@ theorem check_sound {ops : Operations α} {entries : List (Entry α)} {bodies : 
         ops.evaluate (withinActual key arg.2 (evaluate ops entries bodies fuel)) state arg.2.value)
         (fun formal arg member acceptedArg => operands _ _ (ih.within key arg.2) flow formal arg.2.value
           (read arg (ordered.mem_iff.mpr member)) acceptedArg state fits) accepted
-      obtain ⟨result, executed, within⟩ := callees key.callee resolved.body earlier state values actualDomains
+      obtain ⟨result, executed, within⟩ :=
+        callees key.callee resolved.body earlier flow state fits values actualDomains
       have arguments := (checkArguments_iff _ _).mpr actualDomains
       have returned := (ScalarType.contains_iff _ _).mpr within
       exact ⟨result, by simp only [evaluate, found, Option.bind_some, actualValues, arguments,
