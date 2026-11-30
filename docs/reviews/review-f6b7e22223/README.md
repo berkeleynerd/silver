@@ -5,8 +5,9 @@ Reviewed commit `f6b7e22223154cb4b2c99a4d12f02b1862a630d8`, base
 The owner initially authorized all required repairs **without new proof runs**,
 then authorized the described validation sequence with **“Proceed”** after the
 source checkpoint and timing estimate. [Authorization](../../session-memory.md#2026-11-29--resume-package-review-proof-validation).
-The required source edits are prepared and have received scoped static review.
-They are not validated Lean or native assurance. PR #424 remains draft,
+The source edits have received scoped review. Complete native assurance and
+several focused Lean audits have passed; complete Lean/source assurance and final
+regression acceptance remain pending. PR #424 remains draft,
 unmerged and not ready to merge; findings #437–#441 remain open for validation.
 
 Validation starts from source checkpoint `e62ddae5fe`. Reuse the complete native
@@ -81,8 +82,9 @@ certificates and initial report-policy tests are in `4ea77a170d`. The restrictio
 is case-insensitive and names exactly the nine demonstrated filename conflicts;
 it does not classify their spelling as illegal Ada. No auditor rule was relaxed.
 
-The proof source now contains the following repairs, **without elaboration or
-proof acceptance**:
+At the source-only checkpoint, the proof source contained the following repairs
+**without elaboration or proof acceptance**. Subsequent validation is recorded
+below:
 
 - L1: `Program.unique` derives equality between arbitrary original readings of
   the same Bundle and reader configuration. `Program.observations` exports their
@@ -178,9 +180,13 @@ records eight accepted complete-helper/unit checks: 30 flow and 233 proof
 obligations across 15 entities. The failed body selector remains failed; its
 public declaration selector supplies accepted coverage. A fresh compiler build
 and all 43 post-repair name controls passed. There was no native source repair
-in this validation round. Complete native run `20261129T202741-0db6075092bf`
-is active with eight workers and the actual retained successful session/cache
-namespace; its terminal outcome remains pending.
+in this validation round. The [complete native checkpoint](../../evidence/bounded-library-packages-416-20261129/external-review-validation/native-full/README.md)
+then passed run `20261129T202741-0db6075092bf` at 00:48 UTC on November 30:
+21,905 checks across 81 units and 1,370 entities, successful strict complete
+coverage/provenance audit and actual outer exit zero. It took 4 h 20 min 36 s,
+with eight workers and disclosed reuse of the successful session/cache namespace.
+All 154 tracked native inputs and twelve tools matched primary at terminal;
+generated checkout-path differences are recorded in the packet.
 
 The [focused Lean packet](../../evidence/bounded-library-packages-416-20261129/external-review-validation/lean-focused/README.md)
 retains three successful model audits and five failed attempts. The latest
@@ -188,10 +194,18 @@ success covers 908 modules / 90,380 declarations after four-file elaboration
 corrections (`09ac843293`, originally `2148350483`). These are focused results,
 not the complete package/source endpoint. The former monolithic wrapper proof
 exhausted its heartbeat budget; `2fa90788be` replaces it with phase equations and
-loop induction while retaining the public statement. That candidate still awaits
-its isolated Lean check. The [independent delta review](validation-delta-static-review.md)
+loop induction while retaining the public statement. The [independent delta review](validation-delta-static-review.md)
 found no lost domain, path or source correspondence in either correction.
-The native and Lean jobs use the shared eight-CPU allocation sequentially.
+
+After native released the CPUs, isolated run `20261130T004958-58935b615192`
+failed on broad simplifier traversals at the default heartbeat limit. Direct
+continuation congruences in `933c5541ba` (originally `065bab040f`) then passed
+run `20261130T005146-8fc8ef140e69`: a fresh audit of 790 modules and 85,812
+declarations with the approved foundations. The [independent checked-proof review](wrapper-control-checked-review.md)
+confirmed unchanged public statements, full domains, guards and loop behavior.
+The failure remains failed. Downstream join checks are still being repaired;
+the complete authoritative-source and endpoint checkpoint is outstanding.
+Native and dense Lean validation use the shared eight-CPU allocation sequentially.
 
 The [independent regression preflight](regression-reuse-preflight.md), reviewed
 at `078bcb3390`, supports 789 prior passes and two recent Python passes, with
@@ -205,18 +219,18 @@ remain required before accepting complete regression coverage.
 
 Authorized remaining validation sequence:
 
-1. Finish the active complete native audit and check its applicability to the
-   final native sources and tools. The focused native checks, fresh build and
-   name controls have already passed.
-2. Check focused Lean name/source, procedure-mode consumers, source selection,
+1. Finish focused Lean name/source, procedure-mode consumers, source selection,
    own-fallback endpoints, recursive model/import consistency and wrapper joins.
    Cover full native domains; no bound becomes an admission restriction.
-3. Independently review the changed joins, original-source reading selection,
+2. Independently review the changed joins, original-source reading selection,
    model dictionaries, early returns, source slicing and remaining call domains.
-4. Complete Linux native and Lean/source/module/axiom/provenance checkpoints,
-   using applicable caches, plus affected regression coverage and reviewed reuse
-   for unchanged tests. Honor the shared eight-CPU allocation. Old successful
-   results retain their actual input scope; they do not validate these edits.
+3. Complete the Linux Lean/source/module/axiom/provenance checkpoint using
+   applicable caches. The native checkpoint above remains subject to final
+   source/tool applicability.
+4. Run the 31 selected fresh regressions, reconcile actual final discovery and
+   obtain independent acceptance of all retained and fresh rows. Honor the shared
+   eight-CPU allocation and retain failed attempts as failed. Complete native and
+   Lean assurance remain separate requirements.
 
 No finding is closed by an unvalidated source commit, and no merge or successor
 feature is authorized at this boundary.
