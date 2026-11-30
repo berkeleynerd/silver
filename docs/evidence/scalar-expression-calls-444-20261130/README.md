@@ -355,3 +355,50 @@ integrated as `37285eb04a`, `d122915f7d`, `fd2a6f22e9`. Their ordinary-reader
 premises, explicit masks/modes and source-length adequacy remain visible in the
 statements. This evidence does not equate those model results with completion
 of the final actual-source bridge.
+
+## Typed dispatch and full helper domains — 2026-11-30, through 16:31 UTC
+
+The stronger typed-head classifier and guarded String operand step are in
+`5fddc06a9f`. Its build `20261130T162123-968ed63ac660` passes in 7.59 seconds.
+The combined 79-test admission selection passes in
+`20261130T162248-7cfa84bf4bab`: 153.39 seconds managed, 148.530 seconds in
+unittest. This serial test selection used one managed CPU and the 16 MiB stack;
+its input inventory includes the installed compiler, sources, tests and the
+retained selector in `typed-dispatch/`. The changed native snapshot justifies
+the new regression checkpoint. Neither selection is a complete suite or a
+nested-call test: calls remain disabled at these snapshots.
+
+The [native helper record](native-focused-467.md) lists seven canonical complete
+helper successes on the earlier `1e3300b055` source, with exact counts, policy
+and empty skip/pragma-assume results. Later classifier and relation-model checks
+also have successful managed outcomes in the
+[later focused index](later-focused-run-index.json); their scope must be read
+from each captured selector, not promoted to a whole-unit audit. Original
+selected-unit `.spark`, SARIF, summaries and logs are retained. The index
+contains terminal runs only, and failed Lean attempts retain their failure
+status and original failure logs under each run's `reports/` directory.
+
+Further successful Lean checks cover arbitrary-count scalar-flow lookup
+(`20261130T161653-da7c7083dbbc`, 6,384 declarations), interpretation across
+active and inactive native storage slots (`20261130T162314-817e3753695f`, 8,734),
+and exact successful restricted-array-mode transport plus complete counted-bound
+results (`20261130T162959-6692f3c4874b`, 9,109). Those commits integrate as
+`5493872915`, `f8ee3e6a30`, `fca0478318`. The earlier failed attempts identify
+ordinary proof-construction, elaboration and strict-linter repairs; none is
+relabeled successful or omitted from the index. Actual-source binding to the
+pending flat reader remains open.
+
+There is an important scope distinction in the predictive-preservation proof.
+`Valid_Context` can permit synthetic overlapping tables: a String S and a
+Boolean array S make `(S) = "x"` choose different historical/predictive readers.
+Raw table disjointness is also false under legitimate loop-name hiding. Keep
+the new helpers' full declared domains and exact model equations. Preservation
+of admitted source must derive the visible binding winner through declarations,
+formal masks, loop push/pop and qualified package imports; it cannot assume
+global table disjointness or claim equality for every synthetic old context.
+This is unfinished proof work, not an observed admitted-program regression.
+
+The separately retained [deep expression-function packet](deep-expression-functions/README.md)
+records seven successful producer controls, the large matched search-time
+difference, and enriched-context/source requirements. It establishes no new
+language support or universal solver fallback.
