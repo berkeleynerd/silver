@@ -57,3 +57,29 @@ the success event and retained output supply their actual completion status.
 `artifact-manifest.json` identifies every compressed artifact's original path,
 size and uncompressed SHA-256. Verify by decompressing and hashing those bytes;
 no cache or binary attestation beyond the existing runner provenance is claimed.
+
+## First implementation checks — 2026-11-30
+
+Native parser candidate `94a5724dd6` builds in managed run
+`20261130T144424-30445580a65b` with six workers on guest CPUs 0–5. The source
+includes the typed interval `Absolute`, Ada precedence/sign levels, checked
+left-fold tails and keyword charging in both work-budget scans. The separate
+[independent association review](../../reviews/review-scalar-operators-association-20261130.md)
+approves the pinned premise with explicit validation limits.
+
+Test attempt `20261130T144603-b211fd858f50` executed no tests: the lead incorrectly
+passed a full Python command to `dev.py test`, which appends unittest discovery
+arguments. The corrected `-k` selection ran 17 test identities in
+`20261130T144720-57725eaeef19`. It passed native advisory controls and ordinary
+operator boundaries; five failure subcases came from two test fixtures: four
+still demanded the intentionally superseded Main advisory rejection, and one
+incorrectly assumed a body array-cell read retained its exact elaboration value.
+Commit `faeaada8ae` corrects those fixtures and adds a source-limit grouping test.
+
+Run `20261130T144824-da2a0cd7c0f3` passes both corrected test identities but the
+new near-4096-byte parenthesized initializer raises `STORAGE_ERROR` at the
+inherited 8192 KiB stack. This is a real candidate parser failure, unlike the
+fixture/invocation errors. It blocks the expensive integrated checkpoint and is
+being repaired without reducing admitted source capacity. These failed runs
+remain failed. The initial failed build's `reports/` files are snapshots of
+already-present reports, not outputs produced by that failed compilation.
