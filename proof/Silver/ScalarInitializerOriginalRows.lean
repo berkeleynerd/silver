@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarInitializerEntries
 public import Silver.ScalarCallMixedExecution
+public import Silver.ScalarCallMixedBooleanExecution
 
 @[expose] public section
 
@@ -15,7 +16,7 @@ def originalInteger (file : OriginalFile) (span : ApplicationUnits.Span) (s : Sc
     (domain : Interval) (reading : Mixed.CheckedInteger) : Declaration :=
   ⟨file.site span, s.withEntries reading.original.value.entries, .integer i m domain, reading.original.value.term⟩
 
-private theorem entry_inside_declaration {file : OriginalFile} {caller : Caller} {embed : α → ExpressionActual}
+theorem entry_inside_declaration {file : OriginalFile} {caller : Caller} {embed : α → ExpressionActual}
     {p : Nat} {parsed : Mixed.Parsed α} (original : Mixed.Facts file caller embed p parsed)
     {span : ApplicationUnits.Span} (within : file.Contains span) (starts : span.first < p) (ends : parsed.after ≤ span.after) :
     ∀ e ∈ parsed.value.entries, e.key.site.Nested (file.site span) := by
@@ -66,7 +67,52 @@ theorem original_integer_evaluation (file : OriginalFile) (span : ApplicationUni
   rw [Scope.evaluator_with_caller _ _ (s.caller ctx before)]
   rfl
 
-/-- Read the actual stored scalar at every successful singleton declaration,
+def originalBoolean (file : OriginalFile) (span : ApplicationUnits.Span) (s : Scope) (i : Nat) (m : Bool)
+    (reading : Mixed.CheckedBoolean) : Declaration :=
+  ⟨file.site span, s.withEntries reading.original.value.entries, .boolean i m, reading.original.value.term⟩
+
+theorem original_boolean_row {file : OriginalFile} {span : ApplicationUnits.Span} (s : Scope)
+    {ctx : EntryContext} {before : Facts} {g : Mixed.Grammar file.prefixBytes BooleanOperand}
+    {p i : Nat} (m : Bool) {reading : Mixed.CheckedBoolean}
+    (within : file.Contains span) (starts : span.first < p) (bounded : p ≤ file.prefixBytes.length + 1)
+    (ends : reading.original.after ≤ span.after) (source : g.Original (s.caller ctx before) ExpressionActual.boolean)
+    (locals : DefinitionsChecked [] s.definitions) (packages : SummaryRoutinesSafeFrom ctx.schema .empty s.packages)
+    (fresh : before.booleans.initialized i = false)
+    (accepted : Mixed.checkBoolean g (s.caller ctx before) (selectedBodies s.catalog s.definitions s.packages (initialState ctx.schema))
+      p (s.flow ctx before) = some reading) :
+    let d := originalBoolean file span s i m reading
+    g.At p reading.original ∧ Mixed.Facts file (s.caller ctx before) ExpressionActual.boolean p reading.original ∧
+      d.Form ctx before ∧ d.admit ctx before = some () := by
+  obtain ⟨parsed, parsedAt, rest⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨flows, analyzed, done⟩ := Option.bind_eq_some_iff.mp rest
+  cases done
+  have originalAt := (g.recognizes bounded).mp parsedAt
+  have original := source (Nat.le_trans within.1 (Nat.le_of_lt starts)) bounded originalAt
+  refine ⟨originalAt, original, ⟨⟨locals, packages, original.readable⟩, original.term, fresh, trivial,
+    entry_inside_declaration original within starts ends⟩, ?_⟩
+  exact Option.map_eq_some_iff.mpr ⟨flows, analyzed, rfl⟩
+
+theorem original_boolean_evaluation (file : OriginalFile) (span : ApplicationUnits.Span) (s : Scope)
+    (ctx : EntryContext) (before : Facts) (i : Nat) (m : Bool) (reading : Mixed.CheckedBoolean)
+    (args : Inputs) (stores : Stores) :
+    (originalBoolean file span s i m reading).read args stores =
+      reading.evaluate (s.caller ctx before) (selectedBodies s.catalog s.definitions s.packages args.globals)
+        (s.state args stores) := by
+  change reading.original.value.term.evaluate ((s.withEntries reading.original.value.entries).evaluator args.globals)
+    (s.state args stores) = _
+  rw [Scope.evaluator_with_caller _ _ (s.caller ctx before)]
+  rfl
+
+theorem boolean_snapshot (before : Facts) (stores : Stores) (caller : Caller) (i : Nat) (m : Bool)
+    (rhs : BooleanOperand) (value : Bool) :
+    let t := Target.boolean i m
+    let next := t.installFacts before caller rhs ()
+    let after := t.installStores stores value
+    next.booleans.initialized i = true ∧ next.booleans.mutable i = m ∧
+      next.captured = before.captured ∧ after.frame.booleans i = value := by
+  simp [Target.installFacts, Target.installStores]
+
+/-- Read the actual stored scalar at a successful declaration,
 whether its source is static or a call. A mutable object keeps the full
 constraint for the body; its captured interval is used until entry. -/
 theorem integer_snapshot (before : Facts) (stores : Stores) (caller : Caller) (i : Nat) (m : Bool)

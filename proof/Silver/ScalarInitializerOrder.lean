@@ -110,9 +110,53 @@ def checkDeclarations (ctx : EntryContext) : Facts → List Declaration → Opti
   | before, [] => some before
   | before, d :: rest => (d.admit ctx before).bind fun a => checkDeclarations ctx (d.next ctx before a) rest
 
+/-- Runtime range and length checks are explicit at the declaration boundary,
+after computing the RHS and before installing any new object or cell. -/
+def Target.conforms (input : Source) : (t : Target) → t.Concrete → Bool
+  | .integer _ _ domain, value => (ScalarType.integer domain).contains (.integer value)
+  | .integerArray item, values =>
+    decide (values.length = item.descriptor.length) && values.all (fun v => decide (item.componentBounds.Contains v))
+  | .booleanArray item, values => decide (values.length = item.length)
+  | .text _ cell, value => match cell.domain with
+    | .fixed bounds => decide (value.bounds = bounds ∧ value.bytes.length = bounds.length)
+    | .argument => decide (value.bytes.length = input.length)
+  | _, _ => true
+
+theorem Target.conforms_of_match (input : Source) (t : Target) (a : t.Abstract) (v : t.Concrete)
+    (concrete : t.Matches input a v) : t.conforms input v = true := by
+  cases t with
+  | integer i m d => exact (ScalarType.contains_iff ..).mpr (show d.Contains v from
+      ⟨Int.le_trans concrete.1.2.1 concrete.2.1, Int.le_trans concrete.2.2 concrete.1.2.2⟩)
+  | integerArray item =>
+    change List Interval at a
+    change List Int at v
+    obtain ⟨width, segment⟩ := concrete
+    apply Bool.and_eq_true_iff.mpr
+    refine ⟨decide_eq_true (segment.length.trans width), List.all_eq_true.mpr ?_⟩
+    intro value member
+    obtain ⟨i, inside, rfl⟩ := List.mem_iff_getElem.mp member
+    have atPair : i < a.length := segment.length ▸ inside
+    obtain ⟨cell, fit⟩ := segment.fits i atPair
+    have actual : a[i].Contains v[i] := by simpa [List.getD_eq_getElem?_getD, inside] using fit
+    exact decide_eq_true ⟨Int.le_trans cell.2.1 actual.1, Int.le_trans actual.2 cell.2.2⟩
+  | booleanArray _ => exact decide_eq_true concrete
+  | text i cell =>
+    change TextValue at v
+    obtain ⟨valid, matchesDomain⟩ := concrete
+    cases domain : cell.domain with
+    | fixed bounds =>
+      simp only [domain] at matchesDomain
+      exact (by simpa only [conforms, domain, decide_eq_true_eq] using
+        And.intro matchesDomain (valid.length.trans (congrArg StringObjectBounds.Bounds.length matchesDomain)))
+    | argument =>
+      simp only [domain] at matchesDomain
+      simpa only [conforms, domain, decide_eq_true_eq] using matchesDomain
+  | boolean | metadata => rfl
+
 def executeDeclarations (args : Inputs) : Stores → List Declaration → Option Stores
   | before, [] => some before
-  | before, d :: rest => (d.read args before).bind fun v => executeDeclarations args (d.target.installStores before v) rest
+  | before, d :: rest => (d.read args before).bind fun v =>
+    if d.target.conforms args.input v then executeDeclarations args (d.target.installStores before v) rest else none
 
 /-- Every RHS sees its own resolution layout and earlier callable prefix.
 Source correspondence must supply these occurrence and ordering facts. -/
@@ -156,7 +200,8 @@ theorem ordered_execution {ctx : EntryContext} {args : Inputs} (entry : args.Fit
     have next := d.target.install_fits fitting (d.scope.caller ctx before) d.rhs a v form.placed matched
     obtain ⟨out, done, finalFit, keep, trace⟩ := ih (tailForm a admitted) tail next
     have previous := d.target.extends before stores (d.scope.caller ctx before) d.rhs a v form.placed form.fresh matched
-    exact ⟨out, by simp only [executeDeclarations, show d.read args stores = some v from read, Option.bind_some, done],
+    exact ⟨out, by simp only [executeDeclarations, show d.read args stores = some v from read, Option.bind_some,
+      d.target.conforms_of_match _ _ _ matched, ↓reduceIte, done],
       finalFit, previous.trans keep, .step admitted read matched next trace⟩
 
 end Silver.ScalarFunctions.Initializers
