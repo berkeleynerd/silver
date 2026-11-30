@@ -99,13 +99,17 @@ structure FunctionHeaderReady (text : Source) (state : ParserState) (arguments :
   catalogPrefix : catalogSignatures (functionHeaderFrame text state arguments).functions
     (functionHeaderFrame text state arguments).arrayNames.types = catalogSignatures state.functions state.arrayNames.types
 
-theorem functionHeader_ready {text state arguments}
-    (valid : ValidState text state) (stages : FunctionHeaderStages text state arguments) :
+/-- The header and the parameter/result readers establish these facts before
+the declaration dispatches to either source body form. -/
+theorem functionHeader_ready_of_parts {text state arguments}
+    (valid : ValidState text state) (allowedHeader : ¬functionHeaderRejected text state arguments)
+    (parameters : (functionHeaderParameters text state arguments).position ≠ 0)
+    (result : (functionHeaderResult text state arguments).after ≠ 0) :
     FunctionHeaderReady text state arguments := by
   let initial := functionHeaderInitial text state
   let header := functionHeaderParameters text state arguments
   let frame := functionHeaderFrame text state arguments
-  have admitted := stages.allowed
+  have admitted := allowedHeader
   simp only [functionHeaderRejected, not_or, Bool.not_eq_true'] at admitted
   have allowed : newNameAllowed text state (functionNameFirst text state) (functionNameAfter text state) arguments = true :=
     Bool.eq_true_of_ne_false admitted.2.2.2.1
@@ -121,10 +125,10 @@ theorem functionHeader_ready {text state arguments}
   have headerValid : ValidState text header := parametersModel_state_valid initialValid
   have frameValid : ValidState text frame := model_state_position_valid text header headerValid _
     (fixedAfter_result_bound text _ "is" true (by decide))
-  have fields : ParameterFieldsPreserved initial header := parametersAt_fields stages.parameters
+  have fields : ParameterFieldsPreserved initial header := parametersAt_fields parameters
   have headerInfo : ParameterExtension text initial header :=
     (parametersAt_valid text initial arguments initialValid.functions initialValid.2.2.2.2.2.2.2.1 initialValid.arrayTypes).resolve_left
-      stages.parameters
+      parameters
   have closed : ClosedFunctionState frame := by
     change ClosedFunctionState {header with position := frame.position}
     rw [fields]
@@ -149,7 +153,7 @@ theorem functionHeader_ready {text state arguments}
   have span : FunctionBindings.NameSpan text (functionNameFirst text state) (functionNameAfter text state) :=
     ⟨nameSpan.1, nameSpan.2, function_nameAfter_bound text _⟩
   have resultBounds := (functionTypeAt_good text header (fixedAfter text header.position "return" true)
-    headerValid.2.2.2.2.2.2.2.1).resolve_left stages.result
+    headerValid.2.2.2.2.2.2.2.1).resolve_left result
   have signature : FunctionBindings.ValidSignature text frame.functions
       (functionSourceEntry frame (functionNameFirst text state) (functionNameAfter text state)
         (functionHeaderResult text state arguments)) :=
@@ -165,6 +169,11 @@ theorem functionHeader_ready {text state arguments}
     rw [catalog, headerInfo.arrayTypes]
     exact catalogSignatures_append_parameters state.functions more valid.functions
   exact ⟨frameValid, closed, emptyIntegers, emptyBooleans, headerInfo.arrayTypes, firstPositive, signature, catalogPrefix⟩
+
+theorem functionHeader_ready {text state arguments}
+    (valid : ValidState text state) (stages : FunctionHeaderStages text state arguments) :
+    FunctionHeaderReady text state arguments :=
+  functionHeader_ready_of_parts valid stages.allowed stages.parameters stages.result
 
 theorem functionDeclarationAt_source {text state arguments}
     (textValid : ValidText text) (valid : ValidState text state)
