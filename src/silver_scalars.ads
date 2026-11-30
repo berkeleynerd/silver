@@ -94,6 +94,14 @@ package Silver_Scalars with SPARK_Mode => On is
    function Negate (Operand : Interval) return Check_Result is
      (if Is_Empty (Operand) then Unreachable
       else Checked (-Wide (Operand.Upper), -Wide (Operand.Lower)));
+   function Absolute (Operand : Interval) return Check_Result is
+     (if Is_Empty (Operand) then Unreachable
+      else
+        (declare
+           Low : constant Wide := abs Wide (Operand.Lower);
+           High : constant Wide := abs Wide (Operand.Upper);
+         begin Checked ((if Contains (Operand, 0) then 0 else Wide'Min (Low, High)),
+                        Wide'Max (Low, High))));
    function Product_Minimum (Left, Right : Interval) return Wide is
      (Wide'Min (Wide'Min (Wide (Left.Lower) * Wide (Right.Lower),
                          Wide (Left.Lower) * Wide (Right.Upper)),

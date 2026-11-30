@@ -127,9 +127,9 @@ package Silver_Scalar_Expressions with SPARK_Mode => On is
            and then not Silver_Scalars.Is_Empty (Read_Array_Attribute'Result.Bounds)
            and then Read_Array_Attribute'Result.Operands = 1
            and then Read_Array_Attribute'Result.Static);
-   --  Unary signs on literals may be bare; every other unary or binary
-   --  operation is explicitly parenthesized. The mask
-   --  excludes a newly declared loop index from its own bounds, as Ada requires.
+   --  A leading sign applies to the first complete multiplying term. Both
+   --  binary precedence levels associate to the left. The mask excludes a
+   --  newly declared loop index from its own bounds.
    function Read_Expression
      (Text : String; Position : Literal_Position; Names : Environment;
       Mask_First : Literal_Position := 0; Mask_After : Literal_Position := 0;
@@ -147,5 +147,5 @@ package Silver_Scalar_Expressions with SPARK_Mode => On is
        Post => Read_Expression'Result.After = 0
          or else (Read_Expression'Result.After in Position + 1 .. Text'Last + 1
            and then Read_Expression'Result.Operands > 0),
-       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 3);
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 5);
 end Silver_Scalar_Expressions;

@@ -975,6 +975,7 @@ is
            Quoted.After /= 0 and then Work_Tail (Text, Quoted.After, Remaining)
          elsif After_Name /= 0 then
            (if Name_Is (Text, First, After_Name, "mod") or else Name_Is (Text, First, After_Name, "rem")
+              or else Name_Is (Text, First, After_Name, "abs")
             then Remaining /= 0 and then Work_Tail (Text, After_Name, Remaining - 1)
             else Work_Tail (Text, After_Name, Remaining))
          elsif Number.After /= 0 then Work_Tail (Text, Number.After, Remaining)
@@ -1019,6 +1020,7 @@ is
                  elsif After_Name /= 0 then
                    (if Name_Is (Text, First, After_Name, "mod")
                      or else Name_Is (Text, First, After_Name, "rem")
+                     or else Name_Is (Text, First, After_Name, "abs")
                     then Remaining /= 0 and then Work_Tail (Text, After_Name, Remaining - 1)
                     else Work_Tail (Text, After_Name, Remaining))
                  elsif Number.After /= 0 then Work_Tail (Text, Number.After, Remaining)
@@ -1037,7 +1039,9 @@ is
                pragma Assert
                  (Static => Current_Tail = Work_Tail (Text, Position, Remaining));
             elsif After_Name /= 0 then
-               if Name_Is (Text, First, After_Name, "mod") or else Name_Is (Text, First, After_Name, "rem") then
+               if Name_Is (Text, First, After_Name, "mod") or else Name_Is (Text, First, After_Name, "rem")
+                 or else Name_Is (Text, First, After_Name, "abs")
+               then
                   if Remaining = 0 then return False; end if;
                   pragma Assert
                     (Static => Current_Tail = Work_Tail (Text, After_Name, Remaining - 1));
@@ -9591,7 +9595,8 @@ is
             if Quoted.After = 0 then return; end if;
             Position := Quoted.After;
          elsif After_Name /= 0 then
-            Charge := Name_Is (Text, First, After_Name, "mod") or else Name_Is (Text, First, After_Name, "rem");
+            Charge := Name_Is (Text, First, After_Name, "mod") or else Name_Is (Text, First, After_Name, "rem")
+              or else Name_Is (Text, First, After_Name, "abs");
             Position := After_Name;
          elsif Number.After /= 0 then Position := Number.After;
          elsif Text (First) = '/' and then First < Text'Last and then Text (First + 1) = '=' then Position := First + 2;

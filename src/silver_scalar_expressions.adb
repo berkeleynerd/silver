@@ -174,15 +174,19 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
       begin (if Number.After = 0 or else not Checked.Safe then Invalid
              else (Number.After, Checked.Bounds, 1, True)));
 
-   function Unary_Result (Operand : Expression_Result; Negative : Boolean)
+   function Unary_Result (Operand : Expression_Result; Operator : Character)
       return Expression_Result
      with Post => Unary_Result'Result.After = 0
        or else (Unary_Result'Result.After = Operand.After
          and then Unary_Result'Result.Operands = Operand.Operands);
-   function Unary_Result (Operand : Expression_Result; Negative : Boolean)
+   function Unary_Result (Operand : Expression_Result; Operator : Character)
       return Expression_Result is
      (declare Checked : constant Scalars.Check_Result :=
-        (if Negative then Scalars.Negate (Operand.Bounds) else (True, Operand.Bounds));
+        (case Operator is
+           when '+' => (True, Operand.Bounds),
+           when '-' => Scalars.Negate (Operand.Bounds),
+           when 'a' => Scalars.Absolute (Operand.Bounds),
+           when others => Scalars.Invalid);
       begin (if Operand.After = 0 or else not Checked.Safe then Invalid
              else (Operand with delta Bounds => Checked.Bounds)));
 
@@ -260,7 +264,7 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
 
    function Read_Atom
      (Text : String; Position : Literal_Position; Names : Environment;
-      Mask_First, Mask_After : Literal_Position; Allow_Sign : Boolean;
+      Mask_First, Mask_After : Literal_Position;
       Arrays : Array_Bindings.Metadata;
       Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
       Array_Reads : Array_Read_Mode)
@@ -276,7 +280,7 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
        Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 0);
    function Read_Atom
      (Text : String; Position : Literal_Position; Names : Environment;
-      Mask_First, Mask_After : Literal_Position; Allow_Sign : Boolean;
+      Mask_First, Mask_After : Literal_Position;
       Arrays : Array_Bindings.Metadata;
       Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
       Array_Reads : Array_Read_Mode)
@@ -292,9 +296,6 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
                    Array_Bindings.Lookup (Text, Arrays, Reference.First, After) else 0);
       begin
         (if First = 0 or else First > Text'Last then Invalid
-         elsif Text (First) in '+' | '-' then
-           (if not Allow_Sign then Invalid else Literal_Result
-             (Silver_Scalar_Literals.Read_Integer (Text, Skip (Text, First + 1)), Text (First) = '-'))
          else
            (declare Number : constant Silver_Scalar_Literals.Literal_Result :=
               Silver_Scalar_Literals.Read_Integer (Text, First);
@@ -319,110 +320,259 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
                else Read_Array_Atom
                  (Text, After, Names, Mask_First, Mask_After, Target, Arrays, Initials, Elaborating)))));
 
-   function Read_Unary
+   function Read_Primary
      (Text : String; Position : Literal_Position; Names : Environment;
       Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
       Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
       Array_Reads : Array_Read_Mode) return Expression_Result
-     with Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position in 1 .. Text'Last and then Text (Position) in '+' | '-'
-         and then Valid_Environment (Text, Names)
-         and then Valid_Name_State (Text, Mask_First, Mask_After)
-         and then Array_Bindings.Valid_Metadata (Text, Arrays),
-       Post => Read_Unary'Result.After = 0
-         or else (Read_Unary'Result.After in Position + 1 .. Text'Last + 1
-           and then Read_Unary'Result.Operands > 0),
-       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 1);
-   function Read_Unary
-     (Text : String; Position : Literal_Position; Names : Environment;
-      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
-      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
-      Array_Reads : Array_Read_Mode) return Expression_Result is
-     (declare Next : constant Literal_Position := Skip (Text, Position + 1);
-              Number : constant Silver_Scalar_Literals.Literal_Result :=
-                Silver_Scalar_Literals.Read_Integer (Text, Next);
-      begin Close_Result (Text,
-        (if Number.After /= 0 then Literal_Result (Number, Text (Position) = '-')
-         else Unary_Result
-           (Read_Expression (Text, Next, Names, Mask_First, Mask_After, False, Arrays, Initials, Elaborating, Array_Reads), Text (Position) = '-'))));
-
-   function Binary_After (Text : String; Position : Literal_Position) return Literal_Position
-     with Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1,
-       Post => Binary_After'Result = 0
-         or else Binary_After'Result in Position + 1 .. Text'Last + 1;
-   function Binary_After (Text : String; Position : Literal_Position) return Literal_Position is
-     (declare After : constant Literal_Position := Name_After (Text, Position);
-      begin
-        (if Position = 0 or else Position > Text'Last then 0
-         elsif Text (Position) in '+' | '-' | '*' then Position + 1
-         elsif Text (Position) = '/' then
-           (if Position < Text'Last and then Text (Position + 1) = '=' then 0 else Position + 1)
-         elsif After /= 0 and then
-           (Name_Is (Text, Position, After, "mod") or else Name_Is (Text, Position, After, "rem"))
-         then After else 0));
-
-   function Read_Compound
-     (Text : String; Position : Literal_Position; Names : Environment;
-      Left : Expression_Result; Mask_First, Mask_After : Literal_Position;
-      Arrays : Array_Bindings.Metadata;
-      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
-      Array_Reads : Array_Read_Mode)
-      return Expression_Result
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Position <= Text'Last + 1 and then Valid_Environment (Text, Names)
          and then Valid_Name_State (Text, Mask_First, Mask_After)
-         and then Array_Bindings.Valid_Metadata (Text, Arrays)
-         and then (Left.After = 0 or else
-           (Left.After in Position + 1 .. Text'Last + 1 and then Left.Operands > 0)),
-       Post => Read_Compound'Result.After = 0
-         or else (Read_Compound'Result.After in Position + 1 .. Text'Last + 1
-           and then Read_Compound'Result.Operands > 0),
+         and then Array_Bindings.Valid_Metadata (Text, Arrays),
+       Post => Read_Primary'Result.After = 0
+         or else (Read_Primary'Result.After in Position + 1 .. Text'Last + 1
+           and then Read_Primary'Result.Operands > 0),
        Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 1);
-   function Read_Compound
+   function Read_Primary
      (Text : String; Position : Literal_Position; Names : Environment;
-      Left : Expression_Result; Mask_First, Mask_After : Literal_Position;
-      Arrays : Array_Bindings.Metadata;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
       Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
-      Array_Reads : Array_Read_Mode)
-      return Expression_Result is
-     (declare Next : constant Literal_Position := Skip (Text, Left.After);
-              After : constant Literal_Position := Binary_After (Text, Next);
+      Array_Reads : Array_Read_Mode) return Expression_Result is
+     (declare Open_After : constant Literal_Position := Symbol (Text, Position, '(');
       begin
-        (if Next = 0 or else Next > Text'Last then Invalid
-         elsif Text (Next) = ')' then (Left with delta After => Next + 1)
-         elsif After = 0 then Invalid
-         else Close_Result (Text, Binary_Result
-           (Left, Read_Expression (Text, After, Names, Mask_First, Mask_After, False, Arrays, Initials, Elaborating, Array_Reads), Lowercase (Text (Next))))));
+        (if Open_After = 0 then
+           Read_Atom (Text, Position, Names, Mask_First, Mask_After,
+                      Arrays, Initials, Elaborating, Array_Reads)
+         else
+           (declare Inner : constant Expression_Result := Read_Expression
+              (Text, Open_After, Names, Mask_First, Mask_After, True,
+               Arrays, Initials, Elaborating, Array_Reads);
+            begin (if Inner.After = 0 then Invalid else Close_Result (Text, Inner)))));
 
-   function Read_Group
+   function Read_Factor
      (Text : String; Position : Literal_Position; Names : Environment;
       Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
       Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
       Array_Reads : Array_Read_Mode) return Expression_Result
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position in 1 .. Text'Last and then Valid_Environment (Text, Names)
+         and then Position <= Text'Last + 1 and then Valid_Environment (Text, Names)
          and then Valid_Name_State (Text, Mask_First, Mask_After)
          and then Array_Bindings.Valid_Metadata (Text, Arrays),
-       Post => Read_Group'Result.After = 0
-         or else (Read_Group'Result.After in Position + 1 .. Text'Last + 1
-           and then Read_Group'Result.Operands > 0),
+       Post => Read_Factor'Result.After = 0
+         or else (Read_Factor'Result.After in Position + 1 .. Text'Last + 1
+           and then Read_Factor'Result.Operands > 0),
        Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 2);
-   function Read_Group
+   function Read_Factor
      (Text : String; Position : Literal_Position; Names : Environment;
       Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
       Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
       Array_Reads : Array_Read_Mode) return Expression_Result is
-     (declare First : constant Literal_Position := Skip (Text, Position + 1);
+     (declare First : constant Literal_Position := Skip (Text, Position);
+              After : constant Literal_Position := Name_After (Text, First);
       begin
-        (if First > Text'Last then Invalid
-         elsif Text (First) in '+' | '-' then Read_Unary (Text, First, Names, Mask_First, Mask_After, Arrays => Arrays, Initials => Initials, Elaborating => Elaborating, Array_Reads => Array_Reads)
-         else Read_Compound (Text, Position, Names,
-           Read_Expression (Text, First, Names, Mask_First, Mask_After, Arrays => Arrays, Initials => Initials, Elaborating => Elaborating, Array_Reads => Array_Reads), Mask_First, Mask_After, Arrays => Arrays, Initials => Initials, Elaborating => Elaborating, Array_Reads => Array_Reads)));
+        (if First /= 0 and then After > First and then Name_Is (Text, First, After, "abs") then
+           Unary_Result (Read_Primary (Text, After, Names, Mask_First, Mask_After,
+                                       Arrays, Initials, Elaborating, Array_Reads), 'a')
+         else Read_Primary (Text, Position, Names, Mask_First, Mask_After,
+                            Arrays, Initials, Elaborating, Array_Reads)));
+
+   type Precedence is (Adding, Multiplying);
+
+   function Binary_After
+     (Text : String; Position : Literal_Position; Level : Precedence) return Literal_Position
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Position <= Text'Last + 1,
+       Post => Binary_After'Result = 0
+         or else (Position > 0 and then Binary_After'Result in Position + 1 .. Text'Last + 1);
+   function Binary_After
+     (Text : String; Position : Literal_Position; Level : Precedence) return Literal_Position is
+     (if Position = 0 or else Position > Text'Last then 0
+      elsif Level = Adding then (if Text (Position) in '+' | '-' then Position + 1 else 0)
+      elsif Text (Position) = '*' then
+        (if Position < Text'Last and then Text (Position + 1) = '*' then 0 else Position + 1)
+      elsif Text (Position) = '/' then
+        (if Position < Text'Last and then Text (Position + 1) = '=' then 0 else Position + 1)
+      else
+        (declare After : constant Literal_Position := Name_After (Text, Position);
+         begin (if After /= 0 and then
+           (Name_Is (Text, Position, After, "mod") or else Name_Is (Text, Position, After, "rem"))
+         then After else 0)));
+
+   function Read_Term
+     (Text : String; Position : Literal_Position; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Position <= Text'Last + 1 and then Valid_Environment (Text, Names)
+         and then Valid_Name_State (Text, Mask_First, Mask_After)
+         and then Array_Bindings.Valid_Metadata (Text, Arrays),
+       Post => Read_Term'Result.After = 0
+         or else (Read_Term'Result.After in Position + 1 .. Text'Last + 1
+           and then Read_Term'Result.Operands > 0),
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 3);
+
+   --  Both levels use one left fold. A delimiter returns the accumulator at
+   --  its existing cursor. A consumed operator must yield a later valid RHS.
+   function Fold_Step
+     (Text : String; Value : Expression_Result; Level : Precedence; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Value.After <= Text'Last + 1 and then Valid_Environment (Text, Names)
+         and then Valid_Name_State (Text, Mask_First, Mask_After)
+         and then Array_Bindings.Valid_Metadata (Text, Arrays),
+       Post => Fold_Step'Result.After = 0 or else Fold_Step'Result = Value
+         or else (Fold_Step'Result.After in Value.After + 1 .. Text'Last + 1
+           and then Fold_Step'Result.Operands >= Value.Operands),
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Value.After, Decreases => 1);
+   function Fold_Step
+     (Text : String; Value : Expression_Result; Level : Precedence; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result is
+     (declare Operator : constant Literal_Position := Skip (Text, Value.After);
+              After : constant Literal_Position := Binary_After (Text, Operator, Level);
+      begin
+        (if Value.After = 0 then Invalid
+         elsif After = 0 then Value
+         else Binary_Result
+           (Value,
+            (if Level = Multiplying then Read_Factor
+               (Text, After, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads)
+             else Read_Term
+               (Text, After, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads)),
+            Lowercase (Text (Operator)))));
+
+   function Tail_Model
+     (Text : String; Value : Expression_Result; Level : Precedence; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result
+     with Ghost => Static, Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Value.After <= Text'Last + 1 and then Valid_Environment (Text, Names)
+         and then Valid_Name_State (Text, Mask_First, Mask_After)
+         and then Array_Bindings.Valid_Metadata (Text, Arrays),
+       Post => Tail_Model'Result.After = 0
+         or else (Tail_Model'Result.After in Value.After .. Text'Last + 1
+           and then Tail_Model'Result.Operands >= Value.Operands),
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Value.After, Decreases => 2);
+   function Tail_Model
+     (Text : String; Value : Expression_Result; Level : Precedence; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result is
+     (declare Next : constant Expression_Result := Fold_Step
+        (Text, Value, Level, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads);
+      begin
+        (if Next.After <= Value.After then Next
+         else Tail_Model (Text, Next, Level, Names, Mask_First, Mask_After,
+                          Arrays, Initials, Elaborating, Array_Reads)));
+
+   function Read_Tail
+     (Text : String; Value : Expression_Result; Level : Precedence; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Value.After <= Text'Last + 1 and then Valid_Environment (Text, Names)
+         and then Valid_Name_State (Text, Mask_First, Mask_After)
+         and then Array_Bindings.Valid_Metadata (Text, Arrays),
+       Post => (Runtime => Read_Tail'Result.After = 0
+           or else (Read_Tail'Result.After in Value.After .. Text'Last + 1
+             and then Read_Tail'Result.Operands >= Value.Operands),
+         Static => Read_Tail'Result = Tail_Model
+           (Text, Value, Level, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads)),
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Value.After, Decreases => 2);
+   function Read_Tail
+     (Text : String; Value : Expression_Result; Level : Precedence; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result is
+      Current : Expression_Result := Value;
+      Expected : constant Expression_Result := Tail_Model
+        (Text, Value, Level, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads)
+        with Ghost => Static;
+   begin
+      loop
+         pragma Loop_Invariant
+           (Current.After in Value.After .. Text'Last + 1 and then Current.Operands >= Value.Operands);
+         pragma Loop_Invariant (Static => Expected = Tail_Model
+           (Text, Current, Level, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads));
+         pragma Loop_Variant (Increases => Current.After);
+         declare
+            Next : constant Expression_Result := Fold_Step
+              (Text, Current, Level, Names, Mask_First, Mask_After,
+               Arrays, Initials, Elaborating, Array_Reads);
+         begin
+            pragma Assert (Static => Expected =
+              (if Next.After <= Current.After then Next
+               else Tail_Model (Text, Next, Level, Names, Mask_First, Mask_After,
+                                Arrays, Initials, Elaborating, Array_Reads)));
+            if Next.After <= Current.After then return Next; end if;
+            Current := Next;
+         end;
+      end loop;
+   end Read_Tail;
+
+   function Read_Term
+     (Text : String; Position : Literal_Position; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result is
+     (declare Head : constant Expression_Result := Read_Factor
+        (Text, Position, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads);
+      begin (if Head.After = 0 then Invalid
+             else Read_Tail (Text, Head, Multiplying, Names, Mask_First, Mask_After,
+                             Arrays, Initials, Elaborating, Array_Reads)));
+
+   function Read_Signed_Term
+     (Text : String; Position : Literal_Position; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Allow_Sign : Boolean; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Position <= Text'Last + 1 and then Valid_Environment (Text, Names)
+         and then Valid_Name_State (Text, Mask_First, Mask_After)
+         and then Array_Bindings.Valid_Metadata (Text, Arrays),
+       Post => Read_Signed_Term'Result.After = 0
+         or else (Read_Signed_Term'Result.After in Position + 1 .. Text'Last + 1
+           and then Read_Signed_Term'Result.Operands > 0),
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 4);
+   function Read_Signed_Term
+     (Text : String; Position : Literal_Position; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Allow_Sign : Boolean; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result is
+     (declare First : constant Literal_Position := Skip (Text, Position);
+      begin
+        (if First = 0 or else First > Text'Last then Invalid
+         elsif Text (First) not in '+' | '-' then Read_Term
+           (Text, First, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads)
+         elsif not Allow_Sign then Invalid
+         else
+           (declare Start : constant Literal_Position := Skip (Text, First + 1);
+                    Number : constant Silver_Scalar_Literals.Literal_Result :=
+                      Silver_Scalar_Literals.Read_Integer (Text, Start);
+            begin
+              --  Only the directly negated numeral denotes Integer'First. A
+              --  leading sign on a product or quotient applies to the whole term.
+              (if Text (First) = '-' and then Number.After /= 0
+                 and then Number.Value = Silver_Scalar_Literals.Max_Magnitude
+                 and then Binary_After (Text, Skip (Text, Number.After), Multiplying) = 0
+               then Literal_Result (Number, True)
+               else Unary_Result (Read_Term
+                 (Text, Start, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads),
+                 Text (First))))));
 
    function Read_Expression
      (Text : String; Position : Literal_Position; Names : Environment;
@@ -432,9 +582,10 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
       Initials : Silver_Array_Bindings.Element_Array := Silver_Array_Bindings.Empty_Values;
       Elaborating : Boolean := False;
       Array_Reads : Array_Read_Mode := All_Elements) return Expression_Result is
-     (declare First : constant Literal_Position := Skip (Text, Position);
-      begin
-        (if First = 0 or else First > Text'Last then Invalid
-         elsif Text (First) = Character'Val (40) then Read_Group (Text, First, Names, Mask_First, Mask_After, Arrays => Arrays, Initials => Initials, Elaborating => Elaborating, Array_Reads => Array_Reads)
-         else Read_Atom (Text, First, Names, Mask_First, Mask_After, Allow_Sign, Arrays, Initials, Elaborating, Array_Reads)));
+     (declare Head : constant Expression_Result := Read_Signed_Term
+        (Text, Position, Names, Mask_First, Mask_After, Allow_Sign,
+         Arrays, Initials, Elaborating, Array_Reads);
+      begin (if Head.After = 0 then Invalid
+             else Read_Tail (Text, Head, Adding, Names, Mask_First, Mask_After,
+                             Arrays, Initials, Elaborating, Array_Reads)));
 end Silver_Scalar_Expressions;
