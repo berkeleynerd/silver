@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarPrecedenceGroupRuns
 public import Silver.ScalarExpressionAdmission
+public import Silver.ScalarExpressionFullResult
 public import Silver.ScalarArrayGrammar
 public import Silver.ArrayBindingsNativeEquations
 
@@ -254,6 +255,7 @@ def collectOpenings (text : Source) (current : Precedence.OpeningRun) : Preceden
     Precedence.openings text current.position current.additional bounded else current
 
 structure Calls where
+  unionReads : ScalarReadEffects.ReadEffect → ScalarReadEffects.ReadEffect → ScalarReadEffects.ReadEffect := ScalarReadEffects.unionReads
   openingsModel : Source → Precedence.OpeningRun → Precedence.OpeningRun
   readOpenings : Source → Nat → Precedence.OpeningRun
   lookupModel : Source → Environment → Nat → Nat → Nat → optParam Nat 0 → optParam Nat 0 → Nat
@@ -284,6 +286,7 @@ structure Calls where
   lowercase : Nat → Nat
 
 def modelCalls : Calls where
+  unionReads := ScalarReadEffects.unionReads
   openingsModel := collectOpenings
   readOpenings := fun text position => collectOpenings text ⟨position, 0⟩
   lookupModel := @lookupFrom

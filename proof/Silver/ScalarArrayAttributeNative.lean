@@ -27,13 +27,18 @@ def validTypeName : Ty → List String → Bool
   | .interval, name => name == ["scalars", ".", "interval"]
   | .check, name => name == ["scalars", ".", "check_result"]
   | .literal, name => name == ["silver_scalar_literals", ".", "literal_result"]
-  | .result, name => name == ["expression_result"]
+  | .result, name | .fullResult, name => name == ["expression_result"]
+  | .readEffect, name => name == ["read_effect"]
   | .reference, name => name == ["name_reference"]
   | _, _ => false
 
 end Imperative
 
 def Expr.scoped (scope : Imperative.Scope) : Expr ty → Bool
+  | .fullResult after bounds operands static reads => after.scoped scope && bounds.scoped scope && operands.scoped scope && static.scoped scope && reads.scoped scope
+  | .fullDeltaAfter value after => value.scoped scope && after.scoped scope
+  | .fullDeltaBounds value bounds => value.scoped scope && bounds.scoped scope
+  | .fullInvalid | .noReads => true
   | .variable (ty := ty) name => scope.contains name ty
   | .app fn argument => fn.scoped scope && argument.scoped scope
   | .arrayArguments fn arrays initials elaborating mode => fn.scoped scope &&
