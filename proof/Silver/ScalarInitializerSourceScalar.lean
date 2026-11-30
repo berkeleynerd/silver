@@ -134,32 +134,22 @@ private theorem constraint_cursor {text names p bounds arrays result}
     have upper := high.cursorBounds
     exact Nat.le_of_lt (Nat.lt_trans start (Nat.lt_trans lower.2.1 (Nat.lt_trans mid upper.2.1)))
 
-/-- The entire type and optional static constraint precede the written
-assignment, including a qualified subtype mark and named or aggregate bounds. -/
-theorem IntegerHeader.value_extent {text : Source} {state : Compose.ParserState} {arguments}
+/-- Integer and Boolean object declarations share the original name, colon
+and optional constant keyword before the type mark. -/
+theorem declarationType_extent {text : Source} {state : Compose.ParserState}
     (bound : state.position ≤ text.length + 1)
-    (checked : (integerHeader text state).allowed text state arguments = true)
-    (assignment : (integerHeader text state).valueFirst ≠ 0) :
-    state.position < (integerHeader text state).valueFirst ∧ (integerHeader text state).valueFirst ≤ text.length + 1 := by
+    (name : Compose.declarationFirst text state < Compose.declarationAfter text state)
+    (typePositive : Compose.scalarDeclarationTypeFirst text state ≠ 0) :
+    state.position < Compose.scalarDeclarationTypeFirst text state ∧
+      Compose.scalarDeclarationTypeFirst text state ≤ text.length + 1 := by
   let base := if Compose.declarationConstantAfter text state ≠ 0 then Compose.declarationConstantAfter text state
     else Compose.declarationColonAfter text state
-  let typeFirst := Compose.scalarDeclarationTypeFirst text state
-  let mark := Compose.scalarTypeAt text state typeFirst
-  have fields := IntegerHeader.prefix checked
-  have markOk : mark.after ≠ 0 := fields.2.1
-  have ref := (Compose.scalarTypeAt_after text state typeFirst).resolve_left markOk
-  have refOk : (QualifiedNames.read text typeFirst).after ≠ 0 := fun zero => markOk (ref.trans zero)
-  have typePositive : typeFirst ≠ 0 := by
-    intro zero
-    rw [zero] at refOk
-    exact refOk rfl
   have basePositive : base ≠ 0 := by
     intro zero
     apply typePositive
     change Compose.skipAt text base = 0
     rw [zero]; rfl
-  have name := Compose.newNameAllowed_span _ _ _ _ _ fields.1
-  have start : state.position ≤ (integerHeader text state).name.first := (ScalarExpression.skip_bounds text _ bound).1
+  have start : state.position ≤ Compose.declarationFirst text state := (ScalarExpression.skip_bounds text _ bound).1
   have afterBound := Compose.Expressions.model_name_valid text (Compose.declarationFirst text state)
   have colonBound := Compose.fixedAfter_result_bound text (Compose.declarationAfter text state) ":" false (by decide)
   have space : Compose.declarationAfter text state < base ∧ base ≤ text.length + 1 := by
@@ -171,18 +161,38 @@ theorem IntegerHeader.value_extent {text : Source} {state : Compose.ParserState}
         Compose.fixedAfter_result_bound text _ "constant" true (by decide)⟩
     · rw [show base = Compose.declarationColonAfter text state from ite_eq_right present] at basePositive ⊢
       exact ⟨Compose.Expressions.model_fixed_advances text _ ":" false afterBound (by decide) basePositive, colonBound⟩
-  have skip : base ≤ typeFirst ∧ typeFirst ≤ text.length + 1 := ScalarExpression.skip_bounds text base space.2
+  have skip := ScalarExpression.skip_bounds text base space.2
+  exact ⟨Nat.lt_of_lt_of_le (Nat.lt_trans (Nat.lt_of_le_of_lt start name) space.1) skip.1, skip.2⟩
+
+/-- The entire type and optional static constraint precede the written
+assignment, including a qualified subtype mark and named or aggregate bounds. -/
+theorem IntegerHeader.value_extent {text : Source} {state : Compose.ParserState} {arguments}
+    (bound : state.position ≤ text.length + 1)
+    (checked : (integerHeader text state).allowed text state arguments = true)
+    (assignment : (integerHeader text state).valueFirst ≠ 0) :
+    state.position < (integerHeader text state).valueFirst ∧ (integerHeader text state).valueFirst ≤ text.length + 1 := by
+  let typeFirst := Compose.scalarDeclarationTypeFirst text state
+  let mark := Compose.scalarTypeAt text state typeFirst
+  have fields := IntegerHeader.prefix checked
+  have markOk : mark.after ≠ 0 := fields.2.1
+  have ref := (Compose.scalarTypeAt_after text state typeFirst).resolve_left markOk
+  have refOk : (QualifiedNames.read text typeFirst).after ≠ 0 := fun zero => markOk (ref.trans zero)
+  have typePositive : typeFirst ≠ 0 := by
+    intro zero
+    rw [zero] at refOk
+    exact refOk rfl
+  have name := Compose.newNameAllowed_span _ _ _ _ _ fields.1
+  have start := declarationType_extent bound name.2 typePositive
   have typeNext : typeFirst < mark.after := by
     rw [show mark.after = _ from ref]
-    exact (QualifiedNames.read_success text typeFirst skip.2 refOk).2.2.1
+    exact (QualifiedNames.read_success text typeFirst start.2 refOk).2.2.1
   have typeBound := Compose.scalarTypeAt_position_valid text state typeFirst
   have constraint := (IntegerHeader.constraint_source checked).constraint
   have last := constraint_cursor constraint typeBound
   have constraintBound := Compose.scalarConstraintAt_position_valid text mark.after state.scalarNames
     (baseBounds := mark.bounds) (arrays := state.arrayNames.table) typeBound
   have finish := Compose.Expressions.model_fixed_advances text _ ":=" false constraintBound (by decide) assignment
-  exact ⟨Nat.lt_trans (Nat.lt_of_le_of_lt start name.2)
-    (Nat.lt_trans space.1 (Nat.lt_of_le_of_lt skip.1 (Nat.lt_trans typeNext (Nat.lt_of_le_of_lt last finish)))),
+  exact ⟨Nat.lt_trans start.1 (Nat.lt_trans typeNext (Nat.lt_of_le_of_lt last finish)),
     Compose.scalarDeclarationValuePosition_valid text state⟩
 
 def IntegerHeader.binding (head : IntegerHeader) (caller : Caller) (read : Mixed.CheckedInteger) : ScalarExpression.Binding :=

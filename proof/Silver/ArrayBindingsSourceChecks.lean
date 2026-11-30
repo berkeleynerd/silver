@@ -131,9 +131,9 @@ theorem checked_preconditions : CheckedSource ∧
     (∀ text, Native.ValidText text → ∀ names, Native.MetadataType names →
       Native.validMetadataBody.eval Native.modelCalls ({text,names} : Native.Context).locals =
         decide (ValidTable text names)) ∧
-    (∀ text, Native.ValidText text → ∀ environment, Native.EnvironmentType environment →
+    (∀ text, Native.ValidText text → ∀ environment, Native.CellEnvironment.Typed environment →
       Native.validEnvironmentBody.eval Native.modelCalls ({text,environment} : Native.Context).locals =
-        decide (ValidNativeEnvironment text environment)) :=
+        decide (Native.CellEnvironment.Valid text environment)) :=
   ⟨checked_source,
     Native.validMetadata_meaning Native.modelCalls Native.model_primitives (fun _ _ => rfl) (fun _ _ _ _ => rfl),
     Native.validEnvironment_meaning Native.modelCalls (fun _ _ _ _ => rfl)⟩

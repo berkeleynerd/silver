@@ -36,8 +36,8 @@ slot. No ordering or allocation invariant is part of its type. -/
 def StorageType (cells : InitializerCells.Storage) : Prop :=
   ∀ slot, 0 < slot → slot ≤ maxElements → (cells slot).Bounded
 
-def singletonStorage (values : Initials) : InitializerCells.Storage :=
-  InitializerCells.ofList (values.map Integer.Interval.singleton)
+def CellEnvironment.Typed (environment : CellEnvironment) : Prop :=
+  MetadataType environment.table ∧ environment.used ≤ maxElements ∧ StorageType environment.values
 
 theorem singletonStorage_typed {values : Initials} (typed : ValidInitials values) : StorageType (singletonStorage values) := by
   intro slot _ _
@@ -81,8 +81,8 @@ structure Equations (calls : Calls) : Prop where
     calls.validTypes text types = validTypesBody.eval calls ({text,types} : Context).locals
   validMetadata : ∀ text, ValidText text → ∀ names, MetadataType names →
     calls.validMetadata text names = validMetadataBody.eval calls ({text,names} : Context).locals
-  validEnvironment : ∀ text, ValidText text → ∀ environment, EnvironmentType environment →
-    calls.validEnvironment text environment = validEnvironmentBody.eval calls ({text,environment} : Context).locals
+  validCellEnvironment : ∀ text, ValidText text → ∀ environment, CellEnvironment.Typed environment →
+    calls.validCellEnvironment text environment = validEnvironmentBody.eval calls ({text,environment} : Context).locals
   cellBounds : ∀ cell, cell.Bounded → calls.cellBounds cell = cellBoundsBody.eval calls ({cell} : Context).locals
   hullModel : ∀ values, StorageType values → ∀ first last,
     0 < first → first ≤ last → last ≤ maxElements →
@@ -297,7 +297,7 @@ def modelCalls : Calls where
   validNameState := validNameState
   validBinding := fun item => decide (ValidNativeBinding item)
   validMetadata := fun text names => decide (ValidTable text names)
-  validEnvironment := fun text environment => decide (ValidNativeEnvironment text environment)
+  validCellEnvironment := fun text environment => decide (CellEnvironment.Valid text environment)
   lookupTypeModel := lookupTypeFrom
   lookupType := ArrayBindings.lookupType
   validType := fun item => decide (ValidType item)
@@ -486,28 +486,37 @@ theorem interpreted_validMetadata (calls : Calls) (primitives : Primitives calls
 theorem validEnvironment_meaning (calls : Calls)
     (validMetadata : ∀ text, ValidText text → ∀ names, MetadataType names →
       calls.validMetadata text names = decide (ValidTable text names))
-    (text : Source) (valid : ValidText text) (environment : Env) (typed : EnvironmentType environment) :
+    (text : Source) (valid : ValidText text) (environment : CellEnvironment) (typed : environment.Typed) :
     validEnvironmentBody.eval calls ({text,environment} : Context).locals =
-      decide (ValidNativeEnvironment text environment) := by
+      decide (CellEnvironment.Valid text environment) := by
   change (calls.validMetadata text environment.table &&
-    (List.range environment.names.length).all (fun index =>
-      let item := binding environment.names (index + 1)
+    (List.range environment.table.items.length).all (fun index =>
+      let item := binding environment.table.items (index + 1)
       !decide (item.viewSlot = 0) || decide (item.offset + item.length ≤ environment.used))) =
-        decide (ValidNativeEnvironment text environment)
+        decide (CellEnvironment.Valid text environment)
   rw [validMetadata text valid environment.table typed.1]
   apply Bool.eq_iff_iff.mpr
   rw [decide_eq_true_eq]
   simp only [Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true', decide_eq_true_eq,
     decide_eq_false_iff_not, ← Decidable.imp_iff_not_or, List.all_eq_true, List.mem_range,
-    ValidNativeEnvironment, typed.2.1, typed.2.2, true_and, binding, Nat.add_sub_cancel]
-  exact and_congr_right fun _ => indexed_all_iff environment.names emptyBinding
+    CellEnvironment.Valid, binding, Nat.add_sub_cancel]
+  exact and_congr_right fun _ => indexed_all_iff environment.table.items emptyBinding
     (fun item => item.viewSlot = 0 → item.offset + item.length ≤ environment.used)
+
+theorem interpreted_validCellEnvironment (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
+    (text : Source) (valid : ValidText text) (environment : CellEnvironment) (typed : environment.Typed) :
+    calls.validCellEnvironment text environment = decide (CellEnvironment.Valid text environment) := by
+  rw [equations.validCellEnvironment text valid environment typed]
+  exact validEnvironment_meaning calls (interpreted_validMetadata calls primitives equations) text valid environment typed
 
 theorem interpreted_validEnvironment (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
     (text : Source) (valid : ValidText text) (environment : Env) (typed : EnvironmentType environment) :
     calls.validEnvironment text environment = decide (ValidNativeEnvironment text environment) := by
-  rw [equations.validEnvironment text valid environment typed]
-  exact validEnvironment_meaning calls (interpreted_validMetadata calls primitives equations) text valid environment typed
+  rw [Calls.validEnvironment, interpreted_validCellEnvironment calls primitives equations text valid _
+    ⟨typed.1, typed.2.1, singletonStorage_typed typed.2.2⟩]
+  apply decide_eq_decide.mpr
+  simp only [CellEnvironment.Valid, CellEnvironment.ofInitials, Env.table, ValidNativeEnvironment,
+    typed.2.1, typed.2.2, true_and]
 
 theorem model_equations : Equations modelCalls where
   lookupModel text _ names _ first after index _ _ _ := by
@@ -528,7 +537,7 @@ theorem model_equations : Equations modelCalls where
     (validTypes_meaning modelCalls model_primitives (fun _ _ => rfl) text valid types typed).symm
   validMetadata text valid names typed :=
     (validMetadata_meaning modelCalls model_primitives (fun _ _ => rfl) (fun _ _ _ _ => rfl) text valid names typed).symm
-  validEnvironment text valid environment typed :=
+  validCellEnvironment text valid environment typed :=
     (validEnvironment_meaning modelCalls (fun _ _ _ _ => rfl) text valid environment typed).symm
   cellBounds _ _ := rfl
   hullModel values _ first last _ order _ := by

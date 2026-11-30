@@ -10,13 +10,33 @@ Every recursive/helper call remains arbitrary until its domain-restricted
 source equation is used. -/
 namespace Silver.ArrayBindings.Native
 
+/-- Every physical element has the two endpoints stored by Element_Array.
+Valid_Environment examines the metadata and used count in this same record. -/
+structure CellEnvironment where
+  table : Table := {}
+  used : Nat := 0
+  values : InitializerCells.Storage := fun _ => .singleton 0
+
+def singletonStorage (values : Initials) : InitializerCells.Storage :=
+  InitializerCells.ofList (values.map Integer.Interval.singleton)
+
+def CellEnvironment.ofInitials (environment : Env) : CellEnvironment :=
+  ⟨environment.table, environment.used, singletonStorage environment.values⟩
+
+def CellEnvironment.Valid (text : Source) (environment : CellEnvironment) : Prop :=
+  ValidTable text environment.table ∧ ∀ item ∈ environment.table.items, item.viewSlot = 0 →
+    item.offset + item.length ≤ environment.used
+
+instance (text : Source) (environment : CellEnvironment) : Decidable (CellEnvironment.Valid text environment) :=
+  inferInstanceAs (Decidable (_ ∧ ∀ item ∈ environment.table.items, _ → _))
+
 inductive Ty | number | integer | truth | source | binding | metadata | initials | interval | environment | arrayType | types
   | arrow (domain codomain : Ty)
   deriving DecidableEq
 @[reducible] def Ty.meaning : Ty → Type
   | .number => Nat | .integer => Int | .truth => Bool | .source => Source
   | .binding => Binding | .metadata => Table | .initials => InitializerCells.Storage | .interval => Integer.Interval
-  | .environment => Env | .arrayType => ArrayType | .types => TypeEnvironment
+  | .environment => CellEnvironment | .arrayType => ArrayType | .types => TypeEnvironment
   | .arrow a b => a.meaning → b.meaning
 
 def Ty.default : (ty : Ty) → ty.meaning
@@ -40,11 +60,14 @@ structure Calls where
   validNameState : Source → Nat → Nat → Bool
   validBinding : Binding → Bool
   validMetadata : Source → Table → Bool
-  validEnvironment : Source → Env → Bool
+  validCellEnvironment : Source → CellEnvironment → Bool
   lookupTypeModel : Source → TypeEnvironment → Nat → Nat → Nat → Nat
   lookupType : Source → TypeEnvironment → Nat → Nat → Nat
   validType : ArrayType → Bool
   validTypes : Source → TypeEnvironment → Bool
+
+def Calls.validEnvironment (calls : Calls) (text : Source) (environment : Env) : Bool :=
+  calls.validCellEnvironment text (.ofInitials environment)
 
 inductive Function | lookupModel | cellBounds | hullModel | elementSlot | equalName | isEmpty | singleton | join
   | validNameState | validBinding | validMetadata | lookupTypeModel | validType | validTypes
@@ -372,7 +395,7 @@ structure Context where
   index : Nat := 0
   indexValue : Int := 0
   last : Nat := 0
-  environment : Env := {}
+  environment : CellEnvironment := {}
 
 def Context.locals (context : Context) : Locals
   | .source, "text" => context.text

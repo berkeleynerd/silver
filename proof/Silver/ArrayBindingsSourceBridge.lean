@@ -50,6 +50,8 @@ structure PredicatesCorrect (calls : Native.Calls) : Prop where
     calls.validTypes text types = decide (ValidTypes text types)
   validMetadata : ∀ text, Native.ValidText text → ∀ names, Native.MetadataType names →
     calls.validMetadata text names = decide (ValidTable text names)
+  validCellEnvironment : ∀ text, Native.ValidText text → ∀ environment, Native.CellEnvironment.Typed environment →
+    calls.validCellEnvironment text environment = decide (Native.CellEnvironment.Valid text environment)
   validEnvironment : ∀ text, Native.ValidText text → ∀ environment, Native.EnvironmentType environment →
     calls.validEnvironment text environment = decide (ValidNativeEnvironment text environment)
 
@@ -59,6 +61,7 @@ theorem interpreted_predicates (calls : Native.Calls) (source : InterpretedSourc
   validBinding := Native.interpreted_validBinding calls source.primitives source.definitions
   validTypes := Native.interpreted_validTypes calls source.primitives source.definitions
   validMetadata := Native.interpreted_validMetadata calls source.primitives source.definitions
+  validCellEnvironment := Native.interpreted_validCellEnvironment calls source.primitives source.definitions
   validEnvironment := Native.interpreted_validEnvironment calls source.primitives source.definitions
 
 /-- Every helper in the native package, including its recursive ghost models,
