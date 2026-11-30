@@ -108,6 +108,23 @@ class ScalarCallInitializerTests(unittest.TestCase):
                                      functions=('Id', 'Exact', 'Flip'))
         self.run_program(executable, b' 2 2 2 9\nsnapshot\n')
 
+    def test_native_guarded_snapshot_and_mixed_text_calls(self) -> None:
+        declarations = (
+            b'subtype Candidate is Integer range 1..5;'
+            b'subtype Index is Integer range 1..3;'
+            b'function Id(X:in Candidate)return Candidate is begin return X;end Id;'
+            b'function Position(X:in Index)return Index is begin return X;end Position;'
+            b'K:constant Integer:=Id(2);S:String:="abc";')
+        # The call gives K the interval 1..5, even with literal actual 2.
+        guarded = b"if K<=3 and then S(K)='b' then " + output(b'"guarded"') + b'end if;'
+        mixed = (b"if Integer'Image(Position(3))=\" 3\" and then S(Position(1))='a' then "
+                 + output(b'"mixed"') + b'end if;')
+        self.check(program(declarations, guarded.replace(b'and then', b'and')), 2)
+        self.check(program(declarations, b"if S(K)='b' then null;end if;"), 2)
+        executable, _ = self.compile(program(declarations, guarded + mixed), 'static',
+                                     functions=('Id', 'Position'))
+        self.run_program(executable, b'guarded\nmixed\n')
+
 
 class PackageInitializerCallTests(unittest.TestCase):
     setUp = packages.LibraryPackageTests.setUp
