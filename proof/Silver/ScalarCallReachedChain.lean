@@ -27,15 +27,17 @@ structure ConditionReading.Valid (file : OriginalFile) (ctx : ParseContext) (mod
     (checkAt (expressionActualOps (callerAt ctx)) reading.original.value.entries bodies)
     reading.original.value.term reading.result
 
-theorem ConditionReading.Valid.join {file : OriginalFile} {ctx : ParseContext} {model : ActiveFlow → Flow} {bodies}
-    {start next} {incoming : ActiveFlow} {left right : ConditionReading} (op : ChainKind)
-    (mapped : ∀ a b, model (a.join b) = (model a).join (model b))
-    (base : ScalarMetadata.ContextReady ctx.scalarNames ctx.declarationCount ctx.elaborating)
-    (compatible : ScalarMetadata.OverlayCompatible ctx.scalarNames ctx.declarationCount incoming)
-    (within : incoming.path.Bounded) (apart : left.original.after ≤ next)
-    (l : ConditionReading.Valid file ctx model bodies start incoming left)
-    (r : ConditionReading.Valid file ctx model bodies next (chainContext left.result op incoming) right) :
-    (left.join right op incoming).Valid file ctx model bodies start incoming := by
+/-- Transport each operand's successful check to the table that records the
+calls of both original operands. The right operand can have a different
+incoming flow after a short-circuit operator. -/
+theorem ConditionReading.Valid.pair_branches {file : OriginalFile} {ctx : ParseContext}
+    {model : ActiveFlow → Flow} {bodies start next first second} {left right : ConditionReading}
+    (l : left.Valid file ctx model bodies start first) (r : right.Valid file ctx model bodies next second)
+    (apart : left.original.after ≤ next) :
+    let checker := checkAt (expressionActualOps (callerAt ctx))
+      (left.original.value.entries ++ right.original.value.entries) bodies
+    ActiveBranches ctx model first checker left.original.value.term left.result ∧
+      ActiveBranches ctx model second checker right.original.value.term right.result := by
   let a : Initializers.Component BooleanOperand := ⟨start, left.original⟩
   let b : Initializers.Component BooleanOperand := ⟨next, right.original⟩
   let cs := [a, b]
@@ -61,13 +63,25 @@ theorem ConditionReading.Valid.join {file : OriginalFile} {ctx : ParseContext} {
       reading.original.value.term.analyze (callerAt ctx) (checkAt _ (Initializers.componentEntries cs) bodies) _ at equal
     rw [← same]
     simpa only [Initializers.componentEntries, cs, a, b, List.flatMap_cons, List.flatMap_nil, List.append_nil] using equal.symm
+  exact ⟨lift l List.mem_cons_self, lift r (List.mem_cons_of_mem _ List.mem_cons_self)⟩
+
+theorem ConditionReading.Valid.join {file : OriginalFile} {ctx : ParseContext} {model : ActiveFlow → Flow} {bodies}
+    {start next} {incoming : ActiveFlow} {left right : ConditionReading} (op : ChainKind)
+    (mapped : ∀ a b, model (a.join b) = (model a).join (model b))
+    (base : ScalarMetadata.ContextReady ctx.scalarNames ctx.declarationCount ctx.elaborating)
+    (compatible : ScalarMetadata.OverlayCompatible ctx.scalarNames ctx.declarationCount incoming)
+    (within : incoming.path.Bounded) (apart : left.original.after ≤ next)
+    (l : ConditionReading.Valid file ctx model bodies start incoming left)
+    (r : ConditionReading.Valid file ctx model bodies next (chainContext left.result op incoming) right) :
+    (left.join right op incoming).Valid file ctx model bodies start incoming := by
+  obtain ⟨leftBranches, rightBranches⟩ := l.pair_branches r apart
   refine ⟨Nat.lt_trans l.progress (Nat.lt_of_le_of_lt apart r.progress), r.bounded, ?_, ?_⟩
   · exact binary_facts l.source r.source (Nat.le_of_lt l.progress) apart (Nat.le_of_lt r.progress)
       (fun x y => by cases op <;> exact ⟨x, y⟩)
       (fun k seen => by cases op <;> exact List.mem_append.mp seen)
   · rw [ConditionReading.join_result]
     exact ActiveBranches.chain op mapped base compatible within
-      (lift l List.mem_cons_self) (lift r (List.mem_cons_of_mem _ List.mem_cons_self))
+      leftBranches rightBranches
 
 def chainPrefixAllowed (text : Source) (start after : Nat) (previous : Option ChainKind) (op : ChainKind) : Bool :=
   (previous.isNone || previous == some op) && (op != .eagerXor || xorFree text start after)
