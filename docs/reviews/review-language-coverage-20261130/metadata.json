@@ -1,0 +1,21 @@
+{
+  "review_commit": "53240e2e603a7b096eab471e6c49a6043cc3aee9",
+  "session_id": "d6d8abf8-4e36-45d5-9c08-377d353d61b7",
+  "workflow_id": "wf_ed490e64-54b",
+  "status": "incomplete; recovery running",
+  "original_run_id": "20261130T115525-6ec77a09cfcc",
+  "recovery_run_id": "20261130T125939-9337f644fb2c",
+  "recovery_task_id": "w6v6jgf6x",
+  "recovery_activation": {
+    "model": "claude-fable-5-2",
+    "effort": "max",
+    "ultracodeRequested": true,
+    "ultracodeAvailable": true,
+    "ultracode": true
+  },
+  "completed_scope_hashes": {
+    "callables": "ca0f465b733c0171c723a0eeedbb9c0ea75b5dcbcfb237fe154211bdc9865af8",
+    "values": "1e2d90af5875bb9b276be922a976b176728d13e407b9bbb3277a4f4cd3baf2a3"
+  },
+  "note": "Callables and values are completed first-attempt results reused by native Workflow replay. Other scope results and lead consolidation remain pending; this metadata is not a completion claim."
+}
