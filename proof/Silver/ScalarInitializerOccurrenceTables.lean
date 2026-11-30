@@ -132,6 +132,39 @@ theorem integer_calls_congr {a b : Checker} {ea eb : Evaluator} (t : IntegerOper
     have right := ir (same_right checks) (same_right runs)
     simp only [IntegerOperand.infer, IntegerOperand.evaluate, left.1, left.2, right.1, right.2, and_self]
 
+private theorem same_text_operand {t : TextTerm} {operand : IntegerOperand} {a b : σ → Key → Option γ}
+    (same : SameCalls t.calls a b) (member : operand ∈ t.integerOperands) : SameCalls operand.calls a b :=
+  fun key used => same key (List.mem_flatMap.mpr ⟨operand, member, used⟩)
+
+theorem text_calls_congr (names : TextNames) (caller : Caller) {a b : Checker} {ea eb : Evaluator}
+    (t : TextTerm) (checks : SameCalls t.calls a b) (runs : SameCalls t.calls ea eb)
+    (flow : Predicate.Flow) (store : TextStore) (state : State) :
+    t.inferLength names caller a flow = t.inferLength names caller b flow ∧
+      t.evaluateBytes store ea state = t.evaluateBytes store eb state := by
+  induction t with
+  | literal | reference | argument => exact ⟨rfl, rfl⟩
+  | image operand =>
+    have member : operand ∈ (TextTerm.image operand).integerOperands := List.mem_cons_self
+    have values := integer_calls_congr operand (same_text_operand checks member) (same_text_operand runs member) flow state
+    simp only [TextTerm.inferLength, TextTerm.evaluateBytes, TextTerm.evaluate, values.1, values.2, and_self]
+  | characterAt target operand =>
+    have member : operand ∈ (TextTerm.characterAt target operand).integerOperands := List.mem_cons_self
+    have values := integer_calls_congr operand (same_text_operand checks member) (same_text_operand runs member) flow state
+    simp only [TextTerm.inferLength, TextTerm.evaluateBytes, TextTerm.check, captureInteger, TextTerm.evaluate,
+      values.1, values.2, and_self]
+  | slice target lo hi =>
+    have lower : lo ∈ (TextTerm.slice target lo hi).integerOperands := List.mem_cons_self
+    have upper : hi ∈ (TextTerm.slice target lo hi).integerOperands := List.mem_cons_of_mem _ List.mem_cons_self
+    have l := integer_calls_congr lo (same_text_operand checks lower) (same_text_operand runs lower) flow state
+    have r := integer_calls_congr hi (same_text_operand checks upper) (same_text_operand runs upper) flow state
+    simp only [TextTerm.inferLength, TextTerm.evaluateBytes, TextTerm.check, captureInteger, TextTerm.evaluate,
+      l.1, l.2, r.1, r.2, and_self]
+  | concatenate l r il ir =>
+    simp only [TextTerm.calls, TextTerm.integerOperands, List.flatMap_append] at checks runs
+    have left := il (same_left checks) (same_left runs)
+    have right := ir (same_right checks) (same_right runs)
+    simp only [TextTerm.inferLength, TextTerm.evaluateBytes, left.1, left.2, right.1, right.2, and_self]
+
 theorem boolean_calls_congr (caller : Caller) {a b : Checker} {ea eb : Evaluator} (t : BooleanOperand)
     (checks : SameCalls t.calls a b) (runs : SameCalls t.calls ea eb) (flow : Predicate.Flow) (state : State) :
     t.analyze caller a flow = t.analyze caller b flow ∧ t.evaluate ea state = t.evaluate eb state := by
@@ -143,6 +176,13 @@ theorem boolean_calls_congr (caller : Caller) {a b : Checker} {ea eb : Evaluator
     have left := integer_calls_congr l (same_left checks) (same_left runs) flow state
     have right := integer_calls_congr r (same_right checks) (same_right runs) flow state
     simp only [BooleanOperand.analyze, BooleanOperand.evaluate, left.1, left.2, right.1, right.2, and_self]
+  | textCompare rel =>
+    have left := text_calls_congr rel.names caller rel.left (same_left checks) (same_left runs)
+      flow (rel.names.byteStore state.values) state
+    have right := text_calls_congr rel.names caller rel.right (same_right checks) (same_right runs)
+      flow (rel.names.byteStore state.values) state
+    simp only [BooleanOperand.analyze, BooleanOperand.evaluate, TextRelation.analyze, TextRelation.evaluate,
+      left.1, left.2, right.1, right.2, and_self]
   | indexed array idx =>
     have same := integer_calls_congr idx checks runs flow state
     simp only [BooleanOperand.analyze, BooleanOperand.evaluate, same.1, same.2, and_self]
