@@ -101,9 +101,8 @@ private theorem unit_control (callees : Callees) (locals : ApplicationNative.Loc
     (locals .metadata "info")
   change (if bodyRejected.eval callees.function locals then invalidAnalysis
     else resultCommands.eval callees (locals.set .analysis "result" value) next) = _
-  simp only [result_control, afterUnit, bodyRejected, sourceText, sourceBundle, exports, info,
-    ApplicationNative.Expr.eval, ApplicationNative.Field.get, ApplicationNative.Locals.set, value,
-    reduceCtorEq, String.reduceEq, ↓reduceIte, ↓reduceDIte] <;> rfl
+  exact congrArg (fun continued => if bodyRejected.eval callees.function locals then invalidAnalysis else continued)
+    (result_control callees (locals.set .analysis "result" value) next)
 
 private theorem specification_control (callees : Callees) (locals : ApplicationNative.Locals)
     (next : ApplicationNative.Locals → AnalysisResult) :
@@ -113,9 +112,8 @@ private theorem specification_control (callees : Callees) (locals : ApplicationN
   let body := callees.packageBody text (locals .state "exports") (locals .metadata "info")
   change (if specificationRejected.eval callees.function locals then invalidAnalysis else
     afterUnitCommands.eval callees ((locals.set .metadata "info" body.info).set .truth "accepted" body.accepted) next) = _
-  simp only [unit_control, afterSpecification, specificationRejected, unitPrefix, sourceBundle, exports,
-    ApplicationNative.Expr.eval, ApplicationNative.Field.get, ApplicationNative.Locals.set, body, text,
-    reduceCtorEq, String.reduceEq, ↓reduceIte, ↓reduceDIte] <;> rfl
+  exact congrArg (fun continued => if specificationRejected.eval callees.function locals then invalidAnalysis else continued)
+    (unit_control callees ((locals.set .metadata "info" body.info).set .truth "accepted" body.accepted) next)
 
 private def startSpecification (callees : Callees) (sources : Bundle) (incoming : PackageBindings.Metadata) :
     AnalysisResult :=
@@ -133,7 +131,7 @@ private theorem charges_done (callees : Callees) (locals : ApplicationNative.Loc
   change afterSpecificationCommands.eval callees
     ((seeded.set .metadata "info" read.info).set .state "exports" read.exports) next = _
   simp only [specification_control, startSpecification, seeded, ApplicationNative.Locals.set, read, seed, sources,
-    reduceCtorEq, String.reduceEq, ↓reduceIte, ↓reduceDIte] <;> rfl
+    reduceCtorEq, ↓reduceIte, ↓reduceDIte] <;> rfl
 
 private theorem charge_iteration (callees : Callees) (locals : ApplicationNative.Locals) (kind : UnitKind)
     (next : ApplicationNative.Locals → AnalysisResult) :
@@ -145,7 +143,7 @@ private theorem charge_iteration (callees : Callees) (locals : ApplicationNative
           .truth "accepted" charged.accepted) := by
   dsimp only [chargeCommands, Command.list, List.foldr, Command.eval, Location.set, Location.expression,
     ApplicationNative.Expr.eval, sourceBundle] <;>
-    simp only [ApplicationNative.Locals.set, reduceCtorEq, String.reduceEq, ↓reduceIte, ↓reduceDIte] <;> rfl
+    simp only [ApplicationNative.Locals.set, reduceCtorEq, ↓reduceIte, ↓reduceDIte] <;> rfl
 
 /- Charge writes the budget and acceptance flag. On loop exit the remaining
    source commands read the Bundle and incoming metadata from the frame. -/
@@ -184,10 +182,11 @@ theorem analyzeBody_control (callees : Callees) (locals : ApplicationNative.Loca
       afterChargeCommands.eval callees (frame.set .unitKind "unit" (initial .unitKind "unit")) fallthrough =
         startSpecification callees (frame .bundle "sources") (frame .metadata "info") :=
     charges_done callees _ fallthrough
-  simp only [restored, charge_loop callees (startSpecification callees)] <;>
-    simp only [wrapperControl, sourceRejected, sourceText, sourceBundle, ApplicationNative.Expr.eval,
-      ApplicationNative.Field.get, initial, ApplicationNative.Locals.set, startSpecification, afterCharges,
-      reduceCtorEq, String.reduceEq, ↓reduceIte, ↓reduceDIte] <;> rfl
+  have loopEq := congrArg
+    (forKinds (fun frame k => chargeCommands.eval callees frame k) "unit" originalKinds initial)
+    (funext restored)
+  exact congrArg (fun continued => if sourceRejected.eval callees.function initial then invalidAnalysis else continued)
+    (loopEq.trans (charge_loop callees (startSpecification callees) originalKinds initial))
 
 end Native
 
