@@ -1109,10 +1109,20 @@ native field set, warning/trivial metadata, positive integer location, unknown
 status, empty tree and empty suppression string, together with the exact
 matching SARIF open/warning record and producer-generated external marker.
 Diagnostic multiset equality preserves repeated imported-spec occurrences.
-These advisories are counted separately and contribute no discharged checks;
-applications, other origins, source suppressions, justifications and failed or
-missing obligations receive no allowance. No arithmetic syntax, proof option or
-trusted dependency changes.
+These compiler advisories are counted separately and contribute no discharged
+checks. Other compiler origins, source suppressions, justifications and failed
+or missing obligations receive no allowance.
+
+The [ordinary-operator extension](scalar-expression-calls.md) separately admits
+this exact advisory in application reports owned by Main (`main.adb`) or the
+selected package body (its lowercase `.adb` filename). It adds ordinary
+Integer syntax under the same pinned association premise; proof switches and
+trusted dependencies remain unchanged. The native classifier uses the existing
+record-field and projection policy. The Python evidence auditor additionally
+requires the exact producer field set and matching native/SARIF diagnostic
+multisets. This application allowance contributes no discharged check and
+permits no failed obligation, authored suppression or justification. Package
+Image and array-initialization advisories retain their existing exclusions.
 
 ## Source identity and program proof evidence
 

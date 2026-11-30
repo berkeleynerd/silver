@@ -274,7 +274,12 @@ class SilverIntegrationTests(unittest.TestCase):
         self.assertEqual(scalar_literal["exponent_range"], [0, 4096])
         scalar = constructs["integer_expression"]["conditions"]
         self.assertEqual(scalar["binary_operators"], ["+", "-", "*", "/", "mod", "rem"])
-        self.assertTrue(scalar["binary_operations_fully_parenthesized"])
+        self.assertFalse(scalar["binary_operations_fully_parenthesized"])
+        self.assertEqual(scalar["unary_operators"], ["+", "-", "abs"])
+        self.assertEqual(scalar["ungrouped_sign_operand"],
+                         "the whole first multiplying term, including a name, group or abs factor")
+        self.assertEqual(scalar["absolute_value_overflow"],
+                         "a nonempty interval containing minimum Integer is excluded")
         self.assertEqual(scalar["empty_operand_identities"],
                          "if either operand interval is empty, reject multiplication when either "
                          "interval contains zero and mod/rem when the divisor interval contains "

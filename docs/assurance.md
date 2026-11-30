@@ -1491,7 +1491,8 @@ template and provenance restrictions in both auditors.
 For a bounded package application, the same audit additionally selects a
 package scope from the original specification/body. That scope owns the package
 root and every source-declared routine, including unused ones; it admits no
-runtime callee, package postcondition claim or nonempty warning list.
+runtime callee or package postcondition claim. Its warning list permits only
+the exact source-owned operator-reassociation advisory described below.
 Initialization, termination and formal-advisory records bind the declaration
 file (`package.ads`); ordinary body advisories bind `package.adb`, and proved
 safety records may originate in either original package file. Main may import
@@ -1507,6 +1508,15 @@ above. The native auditor derives inventories from the actual source analysis;
 the Python auditor receives independent source inventories. The package mutation
 tests exercise both paths. Indexed `~1.spark` filenames identify report artifacts
 and never replace the original `.ads`/`.adb` diagnostic origins.
+
+The application warning policies also admit the exact pinned
+`operator-reassociation` message for the report's own `main.adb` or selected
+package-body file. This portability advisory reflects GNAT's textual arithmetic
+association; it contributes no discharged checks. The
+[trusted-boundary account](trusted-boundary.md#audit-of-the-boundary) distinguishes
+the native record-field/projection checks from the Python auditor's exact field
+set and matching native/SARIF multisets. Source suppression, justification and
+missing or failed checks remain forbidden. Runtime policies are unchanged.
 
 The Main warning list also permits the pinned `imprecise-image` advisory
 described in the [Image producer record](for-loops-integers-image.md). Its full

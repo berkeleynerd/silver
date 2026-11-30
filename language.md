@@ -357,13 +357,14 @@ It can hide a use-visible operation, and a loop index or element can hide its
 spelling in the loop body. These rules do not create subtype conversions.
 
 ```text
-scalar_expression ::= scalar_unsigned | sign scalar_integer_literal
-scalar_unsigned   ::= scalar_integer_literal | scalar_name | scalar_group
+scalar_expression ::= [ sign ] scalar_term { adding_operator scalar_term }
+scalar_term       ::= scalar_factor { multiplying_operator scalar_factor }
+scalar_factor     ::= scalar_primary | "abs" scalar_primary
+scalar_primary    ::= scalar_integer_literal | scalar_name
+                    | "(" scalar_expression ")"
                     | indexed_integer_component | integer_array_bound_query
-scalar_group      ::= "(" scalar_unsigned ")"
-                    | "(" sign scalar_unsigned ")"
-                    | "(" scalar_unsigned scalar_operator scalar_unsigned ")"
-scalar_operator   ::= "+" | "-" | "*" | "/" | "mod" | "rem"
+adding_operator   ::= "+" | "-"
+multiplying_operator ::= "*" | "/" | "mod" | "rem"
 sign              ::= "+" | "-"
 ```
 
@@ -372,21 +373,31 @@ Indexed Integer components follow the array rules below. Each scalar expression
 has one through sixty-four operands: literal/name leaves and, for each indexed
 read, one array-name operand plus every operand of its subscript. Each Integer-array
 bounds query is one operand and consumes no operator; its synthetic bound arithmetic
-does not consume the user operator budget. Binary operations
-are fully parenthesized; `1 + 2` is excluded and `(1 + 2)` is admitted. A sign
-outside a group can prefix only a numeral: `-1` is admitted, while negating a
-name requires `(-N)`. Signed operands of binary operations need their own
-groups: write `((-1) + 2)` or `(1 + (-2))`, not `(-1 + 2)` or `(1 + -2)`.
-Parentheses have no separate depth limit within the complete-source bound.
+does not consume the user operator budget. Ordinary Ada precedence applies:
+`abs` consumes one primary; multiplying operators bind more tightly than adding
+operators; operators at the same level associate to the left. Parentheses
+preserve the explicitly grouped tree. Every intermediate on that tree must
+pass the interval check. The pinned GNAT/SPARK producer follows this textual
+association, as recorded in [the trusted boundary](docs/trusted-boundary.md#audit-of-the-boundary).
+
+A leading sign applies to the entire first multiplying term: `-5 mod 3` is
+`-2`, while `(-5) mod 3` is `1`. It may precede a name, group or `abs` factor.
+A sign on the right of a binary operator needs a group: `1 + (-2)` is admitted,
+while `1 + -2` and `1 * -2` are excluded. `abs -2` and `abs abs 2` need grouping
+around their signed or repeated unary operand. Parentheses have no separate
+depth limit within the complete-source bound.
 
 Scalar numerals use the decimal/based spelling and exponent rules described
 below for length literals, with magnitude at most 2147483648. This larger
 magnitude permits the directly signed minimum `-2147483648`; every resulting
-scalar value must still fit Integer. Thus `2147483648`, `+2147483648` and
-`(-(2147483648))` are excluded. The exponent remains nonnegative and at most
-4096, even for zero. `abs` and exponentiation as expression operators remain
-excluded. The binary `mod` and `rem` keywords are whole tokens, without case
-distinctions; `Model` and `Rem2` are names, not operator prefixes. The `/=`
+scalar value must still fit Integer. The directly signed minimum is a complete
+first term; to multiply or divide it, group it as `(-2147483648) / 2`.
+`2147483648`, `+2147483648`, `(-(2147483648))` and `-2147483648 / 2` are
+excluded because their unsigned intermediate is outside Integer. The exponent
+remains nonnegative and at most 4096, even for zero. Exponentiation as an
+expression operator remains excluded. The `abs`, `mod` and `rem` keywords are
+whole tokens, without case distinctions; `Absent`, `Model` and `Rem2` are names,
+not operator prefixes. The `/=`
 comparison is distinct from division.
 
 Admission propagates closed Integer intervals. During declaration elaboration,
@@ -396,7 +407,10 @@ declared ranges; assignments and selected scalar guards update their current
 read intervals as specified below. Loop indexes use their captured intervals,
 subject to selected guard refinement. Addition and subtraction use
 their endpoint bounds, multiplication uses the minimum and maximum of the four
-endpoint products, and negation reverses and negates the endpoints. Every
+endpoint products, and negation reverses and negates the endpoints. Absolute
+value preserves a nonnegative interval, reverses and negates a nonpositive
+interval, or yields `[0,max(-lower,upper)]` when the interval crosses zero.
+It rejects a nonempty interval containing Integer's minimum value. Every
 intermediate result must fit Integer for the entire inferred interval. The
 analysis does not exploit correlations such as two occurrences of the same
 index.
@@ -424,8 +438,8 @@ For nonempty operand intervals `[a,b]` and `[c,d]`:
 
 Every intermediate must still fit Integer. Quotient rejects intervals that can
 jointly reach `-2147483648 / (-1)`; `mod` and `rem` permit that pair and return
-zero. Mathematical magnitudes in the rule do not admit an application `abs`
-operator or widen application Integer. These are deliberately conservative
+zero. Mathematical magnitudes in the rule do not widen application Integer;
+an application `abs` must independently pass its interval check. These are deliberately conservative
 interval rules: no general operand correlation is used, and a safe runtime
 value alone does not establish admission. Selected guards may narrow the incoming
 interval before the operation; the operator rules themselves are unchanged.
@@ -1012,7 +1026,7 @@ scalar_index_expression   ::= scalar_expression excluding indexed_integer_compon
 
 `scalar_index_expression` reuses `scalar_expression` and its recursive
 productions, omitting the `indexed_integer_component` alternative from
-`scalar_unsigned`.
+`scalar_primary`.
 
 Both index bounds must be Ada-static, fit Integer and form a nonempty range.
 Each anonymous object declaration creates its own Ada array type. Components use the
@@ -1412,10 +1426,10 @@ assignment of `"too long" & Integer'Image (I)` to a one-byte target is excluded.
 Names, types, mutability and static scalar legality remain checked everywhere.
 
 The source has at most **63 operators shared by String concatenation and scalar
-arithmetic**: every `&`, unary or binary `+`/`-`, `*`, `/`, `mod` and `rem` across declarations,
+arithmetic**: every `&`, unary or binary `+`/`-`, `*`, `/`, `abs`, `mod` and `rem` across declarations,
 range constraints, subscripts, slice endpoints, loop bounds, all statements and predicate
 operands in every arm counts. Operator characters in String/Character literals and comments and a numeric exponent's `+` do not count.
-Each whole `mod`/`rem` keyword counts once. Copies, parentheses, comparisons
+Each whole `abs`/`mod`/`rem` keyword counts once. Copies, parentheses, comparisons
 (including `/=`), Boolean logical operators and Image itself consume no operator
 budget. Boolean literal/name leaves do not create a separate Boolean operand
 limit; each embedded Integer, String or Character expression retains its own 64-leaf limit.

@@ -428,7 +428,7 @@
         "max_result_bytes": 4096,
         "static_references": "each static-length binding occurrence counted at its fixed length",
         "empty_operands_count": true,
-        "program_budget_counts": "all &, unary/binary + and -, *, /, mod and rem in declarations, indexes, slice endpoints, loop bounds, statements and predicates in every arm; numeric exponent signs and String/Character literal/comment bytes excluded",
+        "program_budget_counts": "all &, unary/binary + and -, *, /, abs, mod and rem in declarations, indexes, slice endpoints, loop bounds, statements and predicates in every arm; numeric exponent signs and String/Character literal/comment bytes excluded",
         "dynamic_references": "counted with multiplicity at the maximum reachable input length; invalid initializer length is zero",
         "positions": [
           "initializer",
@@ -1152,23 +1152,27 @@
           "mod",
           "rem"
         ],
-        "binary_operations_fully_parenthesized": true,
+        "binary_operations_fully_parenthesized": false,
+        "precedence": "Ada: abs primary, multiplying term, adding expression; same-level operators associate left under the pinned producer",
         "unary_operators": [
           "+",
-          "-"
+          "-",
+          "abs"
         ],
-        "ungrouped_sign_operand": "scalar numeral only",
-        "grouped_sign_operand": "one unsigned numeral/name or grouped expression; no ungrouped repeated signs",
-        "binary_operand_signs": "each signed operand must be grouped, as in ((-1) + 2) or (1 + (-2))",
+        "ungrouped_sign_operand": "the whole first multiplying term, including a name, group or abs factor",
+        "absolute_value_operand": "one primary; a signed or repeated unary operand must be grouped",
+        "binary_operand_signs": "a sign on a binary right operand requires parentheses, as in 1 + (-2)",
         "parenthesis_depth": "limited only by complete source size",
         "program_operator_budget": 63,
         "value_range": [
           -2147483648,
           2147483647
         ],
-        "interval_arithmetic": "endpoint addition/subtraction/negation, four-corner product and truncating quotient hulls, singleton-exact modulus/remainder and conservative signed magnitude bounds; every intermediate fits Integer",
+        "interval_arithmetic": "endpoint addition/subtraction/negation and checked absolute-value hull, four-corner product and truncating quotient hulls, singleton-exact modulus/remainder and conservative signed magnitude bounds; every intermediate fits Integer",
         "divisor_interval": "must exclude zero before empty-operand propagation",
         "empty_operand_identities": "if either operand interval is empty, reject multiplication when either interval contains zero and mod/rem when the divisor interval contains 1 or -1; divisor-zero rejection comes first; prevents pinned frontend static-fold failures",
+        "absolute_value_overflow": "a nonempty interval containing minimum Integer is excluded",
+        "signed_minimum": "the directly signed minimum literal is a complete first term; group it before a multiplying operator",
         "division_overflow": "minimum Integer divided by minus one is excluded; mod and rem permit that pair with exact result zero",
         "modulo_interval": "singleton-exact; otherwise [0, divisor upper - 1] for positive divisors or [divisor lower + 1, 0] for negative divisors",
         "remainder_interval": "singleton-exact; otherwise dividend-sign bounds clipped by max(abs(divisor endpoints)) - 1",
