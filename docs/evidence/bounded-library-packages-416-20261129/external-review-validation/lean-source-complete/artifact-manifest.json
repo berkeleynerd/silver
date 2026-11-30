@@ -1,0 +1,148 @@
+{
+  "source-retry.tar.gz": {
+    "byte_length": 267181,
+    "sha256": "8744271a44543a891ed4a023cb69067a1729d9f8e75459387474b3d5831c5053",
+    "members": {
+      "cache-before-retry.json": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-union-01/before-retry/cache-inventory.json",
+        "byte_length": 438821,
+        "sha256": "23e06780a6ebba6b0f279835bb113c705cd6a976f3700384e7c4941021064ccc"
+      },
+      "driver/exit.json": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-union-02/exit.json",
+        "byte_length": 99,
+        "sha256": "e7ab808eab9163306aa24e32d0319343e99c45edf5369dccde5f8b74a50918c9"
+      },
+      "driver/launch.json": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-union-02/launch.json",
+        "byte_length": 708,
+        "sha256": "f8e7f24b93ac3fb2c7072a6b6705812fe847e174ced3cbf5d801efcbdc046258"
+      },
+      "driver/outer.log": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-union-02/outer.log",
+        "byte_length": 80882,
+        "sha256": "6b87fed50e36de3172c01b3c195d377cae54f34ebab03a8947fed7d855a6fe47"
+      },
+      "driver/resources.jsonl": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-union-02.resources.jsonl",
+        "byte_length": 739,
+        "sha256": "cf1378bfca32348991d257ea22be574c7178f7ec8e53ecd2165e3cff4c27d0fb"
+      },
+      "driver/run.py": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/run.py",
+        "byte_length": 1632,
+        "sha256": "39023432612ea61bb408a82a00959c6e9e442b47213e46fd1abf6bd0853a8119"
+      },
+      "driver/sample-run.py": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/sample-run.py",
+        "byte_length": 2215,
+        "sha256": "3d6ef1838ad6c90a0e6fe64aed96190f6dec732978df724eada59713305dc69d"
+      },
+      "driver/source.diff": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-union-02/source.diff",
+        "byte_length": 2030,
+        "sha256": "8b5973b9453967315dbaf136f7ce107e4f6d1a69d9d10a3e78126296a01cdedd"
+      },
+      "managed/events.jsonl": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T051337-c616b8fc3f4e/events.jsonl",
+        "byte_length": 216450,
+        "sha256": "47aaf862749caedd0f0c3a12a58b631f673ece15382de34772215dcece93355f"
+      },
+      "managed/lean-focused-evidence.json": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T051337-c616b8fc3f4e/lean-focused-evidence.json",
+        "byte_length": 70100,
+        "sha256": "f20cd60be640904319ff683a8cdfdd9519c0d0a84589d39d71d6baf214b9afe8"
+      },
+      "managed/lean-focused.log": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T051337-c616b8fc3f4e/lean-focused.log",
+        "byte_length": 80444,
+        "sha256": "b95fbd9a0bae727c68b7785afefd896edc4a87a3e71fb36a59863d95244049b6"
+      },
+      "reviewed.patch": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/model-imports-private-proof-fields.patch",
+        "byte_length": 1771,
+        "sha256": "2908042c72edc0bf44f7881e09172120bb5a05141c172dc4b6af650fb88376e9"
+      }
+    }
+  },
+  "complete-provenance.tar.gz": {
+    "byte_length": 753943,
+    "sha256": "f4784b6a7d1f37ad2b5613e1770fb3a9b04de71683914c589d994d7f5c4eb63e",
+    "members": {
+      "driver/exit.json": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/complete-01/exit.json",
+        "byte_length": 99,
+        "sha256": "f4eb31bf851032c38a8093b401a86121f97d4de2498d4992d6c06470be9fbe3c"
+      },
+      "driver/launch.json": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/complete-01/launch.json",
+        "byte_length": 516,
+        "sha256": "a345540983453dec19523f6cb7e5c681a69b994da37e2fd43f0336449e975499"
+      },
+      "driver/outer.log": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/complete-01/outer.log",
+        "byte_length": 224711,
+        "sha256": "9e7f374feca9515a239ddcff0ba0cc668d274c3a374d5c0b5a608253e28340f6"
+      },
+      "driver/resources.jsonl": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/complete-01.resources.jsonl",
+        "byte_length": 1296,
+        "sha256": "42e386d775300d18d13801a77faeb9bc28511fce0b64366b9fbc0f98ba890c35"
+      },
+      "driver/run.py": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/run.py",
+        "byte_length": 1632,
+        "sha256": "39023432612ea61bb408a82a00959c6e9e442b47213e46fd1abf6bd0853a8119"
+      },
+      "driver/sample-run.py": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/sample-run.py",
+        "byte_length": 2215,
+        "sha256": "3d6ef1838ad6c90a0e6fe64aed96190f6dec732978df724eada59713305dc69d"
+      },
+      "driver/source.diff": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/complete-01/source.diff",
+        "byte_length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "inspection/complete-preflight.py": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/complete-preflight.py",
+        "byte_length": 4339,
+        "sha256": "814942587f84dba9cfbdb30fe1eb4c383f23dddb918733744da2fae61bbd8378"
+      },
+      "inspection/retain-joins.py": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/retain-joins.py",
+        "byte_length": 7813,
+        "sha256": "32068843645a2587aa235d4e6329cd7a03c833d798e2ab50fc9e12395ea1cb3d"
+      },
+      "inspection/verify-complete.py": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/verify-complete.py",
+        "byte_length": 9608,
+        "sha256": "5ed449c3e6cf4b116ab7c39a3353ffe0b23f7cafb41330372ac614b6bff0adf5"
+      },
+      "managed/events.jsonl": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T051903-4326b88c55a2/events.jsonl",
+        "byte_length": 216176,
+        "sha256": "a9a8a2e5d2ee28f7cf742b967fd734317d0ff02a7c3d450ddbfb60ff06958f83"
+      },
+      "managed/lean-evidence.json": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T051903-4326b88c55a2/lean-evidence.json",
+        "byte_length": 1982914,
+        "sha256": "3c9ea1848e4b6b5ff8c6bdbebb2b2c569d45171623156095b4dc4eee9181c308"
+      },
+      "managed/lean-proof.log": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T051903-4326b88c55a2/lean-proof.log",
+        "byte_length": 224287,
+        "sha256": "e811cc66bea2a6a1fdd9371c071fa2e62a7abed85e0f48bfb8c158f7d8de8f54"
+      },
+      "preflight.json": {
+        "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/complete-01.preflight.json",
+        "byte_length": 1334,
+        "sha256": "cc3813c02f65c530b3b071fd1efb50f8e02b190d98555e3f5876578f03b96e48"
+      }
+    }
+  },
+  "verification.json": {
+    "byte_length": 6814,
+    "sha256": "d4c8b07a7cd3e44e3fe51496e1aaf81bbb0018ffa849c5cdc41d2254f76f8441"
+  }
+}
