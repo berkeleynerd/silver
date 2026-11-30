@@ -34,6 +34,181 @@
     "sha256_uncompressed": "b2e570cd7351ca8617be75ff24ce2d992b624907deacfc136310ce80ba557e29",
     "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/call-free-dispatch-467/selected-tests.json"
   },
+  "rosetta-focused/results.json.gz": {
+    "bytes": 3267,
+    "sha256_uncompressed": "c8aa35aafa97f7e8daa35ae27d7f0655d1eb651d97f14da7b4ef1d6609706f31",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-rosetta-444/results.json"
+  },
+  "rosetta-focused/rosetta_function_definition-check.log.gz": {
+    "bytes": 18,
+    "sha256_uncompressed": "9142aa202a50339bf9567d8d22c343d4f138e5261752f23d06a9211e061b7a55",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-rosetta-444/rosetta_function_definition-check.log"
+  },
+  "rosetta-focused/rosetta_function_definition-compile.log.gz": {
+    "bytes": 8879,
+    "sha256_uncompressed": "8767a6e3e9d6c177e45dc4fda0c3a8ba9e62aed84af8d98ff2aec6c467b44809",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-rosetta-444/rosetta_function_definition-compile.log"
+  },
+  "rosetta-focused/rosetta_function_definition/main.adb.gz": {
+    "bytes": 580,
+    "sha256_uncompressed": "97234fc5bbf3420c034af39b37b97e17f317c1a3a40b2a0c13040d3bef3decef",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-VhdTPa/main.adb"
+  },
+  "rosetta-focused/rosetta_function_definition/obj/gnatprove/gnatprove.out.gz": {
+    "bytes": 4480,
+    "sha256_uncompressed": "e270a8768f098c860d1b5e143a70ade5658e67948956f900cac0738de43b996f",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-VhdTPa/obj/gnatprove/gnatprove.out"
+  },
+  "rosetta-focused/rosetta_function_definition/obj/gnatprove/gnatprove.sarif.gz": {
+    "bytes": 58221,
+    "sha256_uncompressed": "dd3b68509de024806c481e76a9f276e833ea5d1f7c478e74df3cc2d24c35f7e1",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-VhdTPa/obj/gnatprove/gnatprove.sarif"
+  },
+  "rosetta-focused/rosetta_function_definition/obj/gnatprove/main~1.spark.gz": {
+    "bytes": 11407,
+    "sha256_uncompressed": "b4c4df89c0a8cc2d3bc13989eadd77160ccd793df53e8252146a826a646f4f1d",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-VhdTPa/obj/gnatprove/main~1.spark"
+  },
+  "rosetta-focused/rosetta_function_definition/obj/gnatprove/silver_arguments.spark.gz": {
+    "bytes": 25452,
+    "sha256_uncompressed": "93f03c67cf7921dd88039df0bbb1c6102c0175c956b219b4a8cafd72b5ccf7f5",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-VhdTPa/obj/gnatprove/silver_arguments.spark"
+  },
+  "rosetta-focused/rosetta_function_definition/obj/gnatprove/silver_io.spark.gz": {
+    "bytes": 56624,
+    "sha256_uncompressed": "2c84cd5ddecf42ff59d0fb0ffa0fee6472bf6da1514f400794572472ad2cf1e3",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-VhdTPa/obj/gnatprove/silver_io.spark"
+  },
+  "rosetta-focused/rosetta_function_definition/obj/gnatprove/silver_output_libc.spark.gz": {
+    "bytes": 1715,
+    "sha256_uncompressed": "4e28ce902df1d275ceb3eeb5075ab9cd67af7b3a1f1b51bad2319e4be0e93a8c",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-VhdTPa/obj/gnatprove/silver_output_libc.spark"
+  },
+  "rosetta-focused/rosetta_function_definition/obj/gnatprove/silver_runtime.spark.gz": {
+    "bytes": 1692,
+    "sha256_uncompressed": "eec333c813ed88dc1a6f95a9bf40abe29db29e3cbbbda24df6a7b10434116600",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-VhdTPa/obj/gnatprove/silver_runtime.spark"
+  },
+  "rosetta-focused/rosetta_function_definition/program.gpr.gz": {
+    "bytes": 541,
+    "sha256_uncompressed": "3e99dd2e5c909ebfba6a7d8554d034bcc497b32f275e9a9aad3bd290221725ff",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-VhdTPa/program.gpr"
+  },
+  "rosetta-focused/rosetta_named_parameters-check.log.gz": {
+    "bytes": 18,
+    "sha256_uncompressed": "9142aa202a50339bf9567d8d22c343d4f138e5261752f23d06a9211e061b7a55",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-rosetta-444/rosetta_named_parameters-check.log"
+  },
+  "rosetta-focused/rosetta_named_parameters-compile.log.gz": {
+    "bytes": 10359,
+    "sha256_uncompressed": "e884bddfe9076fdf0fef1ad5d8eb763fe632782e3be9013e6524cb2832e348dc",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-rosetta-444/rosetta_named_parameters-compile.log"
+  },
+  "rosetta-focused/rosetta_named_parameters/main.adb.gz": {
+    "bytes": 931,
+    "sha256_uncompressed": "90c63043995b1e1afe02be27160da3999c1e5c20193c5cc65607d181325f53fe",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-PTtHeq/main.adb"
+  },
+  "rosetta-focused/rosetta_named_parameters/obj/gnatprove/gnatprove.out.gz": {
+    "bytes": 4607,
+    "sha256_uncompressed": "fb1e58b53d694f59a01d2b9c665c132892df596e3f60aa29213da7e2dcc7c987",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-PTtHeq/obj/gnatprove/gnatprove.out"
+  },
+  "rosetta-focused/rosetta_named_parameters/obj/gnatprove/gnatprove.sarif.gz": {
+    "bytes": 59816,
+    "sha256_uncompressed": "a0ad336246171e0a5600c96a696f269cfd021cfebbaf4b7f125f38beaca6dd41",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-PTtHeq/obj/gnatprove/gnatprove.sarif"
+  },
+  "rosetta-focused/rosetta_named_parameters/obj/gnatprove/main~1.spark.gz": {
+    "bytes": 20064,
+    "sha256_uncompressed": "03bad7e7224f482de06a1d6f8fb1323c1320b70d7769860b6cc29e8034fdb8db",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-PTtHeq/obj/gnatprove/main~1.spark"
+  },
+  "rosetta-focused/rosetta_named_parameters/obj/gnatprove/silver_arguments.spark.gz": {
+    "bytes": 25452,
+    "sha256_uncompressed": "c73c45f69d79d7ee814bae621bc79f50dead7bad49e58a4cb2a823b5f56f117b",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-PTtHeq/obj/gnatprove/silver_arguments.spark"
+  },
+  "rosetta-focused/rosetta_named_parameters/obj/gnatprove/silver_io.spark.gz": {
+    "bytes": 56624,
+    "sha256_uncompressed": "677379294a9a52714b905cbf32fc9bed1701e166ec1f5d950316552d9aab1be0",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-PTtHeq/obj/gnatprove/silver_io.spark"
+  },
+  "rosetta-focused/rosetta_named_parameters/obj/gnatprove/silver_output_libc.spark.gz": {
+    "bytes": 1715,
+    "sha256_uncompressed": "71ee8fa7e995f75b1245e504c0564751f2bf597623d92e116b6ef1a608dd20da",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-PTtHeq/obj/gnatprove/silver_output_libc.spark"
+  },
+  "rosetta-focused/rosetta_named_parameters/obj/gnatprove/silver_runtime.spark.gz": {
+    "bytes": 1692,
+    "sha256_uncompressed": "2082a97ab28db97fcd3b8034a63a915e14c95ca0be821e341415515b09998869",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-PTtHeq/obj/gnatprove/silver_runtime.spark"
+  },
+  "rosetta-focused/rosetta_named_parameters/program.gpr.gz": {
+    "bytes": 541,
+    "sha256_uncompressed": "3e99dd2e5c909ebfba6a7d8554d034bcc497b32f275e9a9aad3bd290221725ff",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-PTtHeq/program.gpr"
+  },
+  "rosetta-focused/rosetta_tau_function-check.log.gz": {
+    "bytes": 18,
+    "sha256_uncompressed": "9142aa202a50339bf9567d8d22c343d4f138e5261752f23d06a9211e061b7a55",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-rosetta-444/rosetta_tau_function-check.log"
+  },
+  "rosetta-focused/rosetta_tau_function-compile.log.gz": {
+    "bytes": 5445,
+    "sha256_uncompressed": "d3254a624172d8b6ba63e2862a88729ff632a215d94cb4c2edd55655527c3685",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-rosetta-444/rosetta_tau_function-compile.log"
+  },
+  "rosetta-focused/rosetta_tau_function/main.adb.gz": {
+    "bytes": 707,
+    "sha256_uncompressed": "6be3f84551b4b73b6e61d85ee9fe91aec3539b4745ca239ab34ac1d320cb285f",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-vG0GKP/main.adb"
+  },
+  "rosetta-focused/rosetta_tau_function/obj/gnatprove/gnatprove.out.gz": {
+    "bytes": 4474,
+    "sha256_uncompressed": "4b21e5a183bf454ab45d520b0b96c36db15ed05baba4893640dff9015141a2c7",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-vG0GKP/obj/gnatprove/gnatprove.out"
+  },
+  "rosetta-focused/rosetta_tau_function/obj/gnatprove/gnatprove.sarif.gz": {
+    "bytes": 53145,
+    "sha256_uncompressed": "91663b195dc51444fc973065e7dcb27de2a745078f1b5762a36ba92aad4acb83",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-vG0GKP/obj/gnatprove/gnatprove.sarif"
+  },
+  "rosetta-focused/rosetta_tau_function/obj/gnatprove/main~1.spark.gz": {
+    "bytes": 10790,
+    "sha256_uncompressed": "1ec7260bbda3493fa96743f13c283182f22a9999e1c3a4f0e7c14f330bd4cd1b",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-vG0GKP/obj/gnatprove/main~1.spark"
+  },
+  "rosetta-focused/rosetta_tau_function/obj/gnatprove/silver_arguments.spark.gz": {
+    "bytes": 25452,
+    "sha256_uncompressed": "0a3b37bfe41133188dc05834fd1c950c88bc98bc386a400007fc728917f18f6e",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-vG0GKP/obj/gnatprove/silver_arguments.spark"
+  },
+  "rosetta-focused/rosetta_tau_function/obj/gnatprove/silver_io.spark.gz": {
+    "bytes": 56624,
+    "sha256_uncompressed": "cd8a9b6774011892a20cdc8715a8a14b481dceaaf72c3929dce4fa4b1dc1d282",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-vG0GKP/obj/gnatprove/silver_io.spark"
+  },
+  "rosetta-focused/rosetta_tau_function/obj/gnatprove/silver_output_libc.spark.gz": {
+    "bytes": 1715,
+    "sha256_uncompressed": "de5b9a7682402cc07efaab62f4f60806486f8ec3c43a285e63357a906ee12da4",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-vG0GKP/obj/gnatprove/silver_output_libc.spark"
+  },
+  "rosetta-focused/rosetta_tau_function/obj/gnatprove/silver_runtime.spark.gz": {
+    "bytes": 1692,
+    "sha256_uncompressed": "e4e95a7fc718be352b2dbb166cb1243a23a06fe4de5e21d9cce4797ddc5d925c",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-vG0GKP/obj/gnatprove/silver_runtime.spark"
+  },
+  "rosetta-focused/rosetta_tau_function/program.gpr.gz": {
+    "bytes": 541,
+    "sha256_uncompressed": "3e99dd2e5c909ebfba6a7d8554d034bcc497b32f275e9a9aad3bd290221725ff",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-vG0GKP/program.gpr"
+  },
+  "rosetta-focused/validate.py.gz": {
+    "bytes": 2831,
+    "sha256_uncompressed": "32fec591ad1de39787033f175d6f53ca34f8207132b0a8f1a375e93214ef784e",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-rosetta-444/validate.py"
+  },
   "runs/20261130T143038-51c75f636c21/events.jsonl.gz": {
     "bytes": 15891,
     "sha256_uncompressed": "be1f2f2ed98e2de1b0a8c3f7c8913d62db3336b739f702eef9546232c5bd6b3c",
@@ -2638,6 +2813,16 @@
     "bytes": 1881,
     "sha256_uncompressed": "86de7c360acd8de1674345da63f539f45bfc23ebc7e30b6b49e6d1d342a4b0b3",
     "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T193501-f9d2bb96281b/lean-focused.log"
+  },
+  "runs/20261130T194105-08623043886e/events.jsonl.gz": {
+    "bytes": 32439,
+    "sha256_uncompressed": "b8cda952fe539c9e08c2fce2a1954406f910756a79d6f49273f89da2287a69fe",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T194105-08623043886e/events.jsonl"
+  },
+  "runs/20261130T194105-08623043886e/native.log.gz": {
+    "bytes": 1385,
+    "sha256_uncompressed": "640be0e67f086800c9324d4fdea7240b0d186cf407a05b98ac57ca3c282a0452",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T194105-08623043886e/native.log"
   },
   "typed-dispatch/run_admission_79.py.gz": {
     "bytes": 1334,

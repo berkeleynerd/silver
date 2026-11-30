@@ -2,9 +2,10 @@
 
 This is preparation for #444 / #465 and draft PR #466. The three candidate
 samples have been compared with the cached task texts and their expected
-outputs. Their application proof, build and execution, the combined capability
-assurance and the final task review remain pending. This record makes no new
-supported-task claim. At delivery, update the task metadata, supported construct,
+outputs. Their focused application proof, build, audit and execution passed in
+run `20261130T194105-08623043886e`; combined capability assurance and independent
+final review remain pending. This record makes no new supported-task claim.
+At delivery, update the task metadata, supported construct,
 assessor description and generated pages together with the actual evidence.
 
 The implementing lead performed this bounded task/source review under the
@@ -30,6 +31,29 @@ mapping. Function definition was already expressible with a block body and a
 temporary; this is a newly delivered sample, not a newly expressible algorithm.
 Higher-order Function composition and the optional Roots of a function sample
 are not part of this delivery.
+
+## Focused application validation
+
+Linux x86-64 run `20261130T194105-08623043886e` uses compiler source
+`c3983faa0e` and sample/manifest source `a0fe2a5ed8`, with a 16 MiB soft stack
+and five managed workers on CPUs 0–4. The compiler and build process threads
+were observed with the same affinity. All three original sample sources were
+admitted, proved and built unchanged; the separate Python auditor accepted
+every required report, and execution matched both streams and exit status.
+The managed run took 27.079 seconds; this is a warm-toolchain observation,
+not a clean build benchmark or a complete regression result.
+
+| Sample | Report units / entities | Flow / proof checks | Termination witnesses |
+| --- | ---: | ---: | ---: |
+| Tau function | 5 / 18 | 20 / 51 | 1 |
+| Named parameters | 5 / 19 | 21 / 52 | 2 |
+| Function definition | 5 / 18 | 20 / 47 | 1 |
+
+The [capability evidence packet](../docs/evidence/scalar-expression-calls-444-20261130/README.md)
+retains original source, reports, runner, exact outputs and hashes under
+`rosetta-focused/`, plus the managed events and log. Earlier sample evidence
+does not cover these changed bytes. Final language/source proofs and complete
+applicable regression coverage are still required for delivery.
 
 ## Earlier assessment and review provenance
 
