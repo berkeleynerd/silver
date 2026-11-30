@@ -74,23 +74,25 @@ theorem overlayCompatible_of_preserved {names : Environment} {declarations : Nat
     (count : after.count = names.length)
     (preserved : ∀ index, 0 < index → index ≤ names.length →
       (binding names index).mutable = false → index ≤ declarations →
+      (binding names index).bounds.upper ≤ (binding names index).bounds.lower →
       after.model.scalars index = before.model.scalars index) :
     OverlayCompatible names declarations after where
   count := count
-  immutable index positive bounded mutable declared := by
-    have same := preserved index positive bounded mutable declared
+  immutable index positive bounded mutable declared fixed := by
+    have same := preserved index positive bounded mutable declared fixed
     change ActiveFlow.ranges after.values index = ActiveFlow.ranges before.values index at same
     simp only [ActiveFlow.ranges, show index ≠ 0 by omega, ↓reduceIte] at same
     have fields := congrArg (fun value : Option Integer.Interval => value.getD Integer.Interval.empty) same
     simp only [List.getD_eq_getElem?_getD]
     exact fields.trans (by
       simpa only [List.getD_eq_getElem?_getD] using
-        initial.immutable index positive bounded mutable declared)
+        initial.immutable index positive bounded mutable declared fixed)
 
 theorem OverlayCompatible.fixed_cell {names : Environment} {declarations : Nat}
     {flow : ActiveFlow} (compatible : OverlayCompatible names declarations flow)
     (index : Nat) (positive : 0 < index) (bounded : index ≤ names.length)
-    (mutable : (binding names index).mutable = false) (declared : index ≤ declarations) :
+    (mutable : (binding names index).mutable = false) (declared : index ≤ declarations)
+    (fixed : (binding names index).bounds.upper ≤ (binding names index).bounds.lower) :
     flow.model.scalars index = some (binding names index).bounds := by
   have active : index ≤ flow.values.length := by
     have count := compatible.count
@@ -99,7 +101,7 @@ theorem OverlayCompatible.fixed_cell {names : Environment} {declarations : Nat}
   change ActiveFlow.ranges flow.values index = _
   rw [ActiveFlow.ranges_inside flow.values index positive active]
   apply congrArg some
-  have same := compatible.immutable index positive bounded mutable declared
+  have same := compatible.immutable index positive bounded mutable declared fixed
   simpa only [List.getD_eq_getElem?_getD,
     List.getElem?_eq_getElem (show index - 1 < flow.values.length by omega), Option.getD_some] using same
 

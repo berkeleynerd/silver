@@ -42,7 +42,7 @@ theorem analysis_append_index (names : ScalarExpression.Environment) (declaratio
   · funext index
     by_cases fresh : index = names.length + 1
     · subst index
-      simp [ScalarMetadata.refinable, Integer.put, ScalarExpression.binding_append_new,
+      simp [ScalarMetadata.refinable, ScalarMetadata.readsFlowBounds, Integer.put, ScalarExpression.binding_append_new,
         immutable, show declarations < names.length + 1 by omega]
     · by_cases old : 0 < index ∧ index ≤ names.length
       · have extended : 0 < index ∧ index ≤ (names ++ [item]).length := by
@@ -132,18 +132,18 @@ theorem loopHeader_compatible {text : Source} {context : ParseContext} {scan : B
   refine ⟨?_, ?_⟩
   · simpa only [loopInner, List.length_append, List.length_singleton, BodyScan.count] using
       loopHeader_count text context scan compatible.count
-  · intro index positive bounded mutable declared
+  · intro index positive bounded mutable declared narrow
     have old : index ≤ context.scalarNames.length := Nat.le_trans declared base.count
     have bindingEq : ScalarExpression.binding
         (loopInner context (loopHeader text context scan)).scalarNames index =
         ScalarExpression.binding context.scalarNames index :=
       ScalarExpression.binding_append_old _ _ _ positive old
-    rw [bindingEq] at mutable ⊢
+    rw [bindingEq] at mutable narrow ⊢
     have readonly : (ScalarMetadata.analysis context.scalarNames context.declarationCount).mutable index = false := by
       simp only [ScalarMetadata.analysis, ScalarExpression.mutability,
         show 0 < index ∧ index ≤ context.scalarNames.length from ⟨positive, old⟩,
         and_self, decide_true, Bool.true_and, mutable]
-    have cell := compatible.fixed_cell index positive old mutable declared
+    have cell := compatible.fixed_cell index positive old mutable declared narrow
     have entryCell : (loopHeader text context scan).entry.facts.model.scalars index =
         some (ScalarExpression.binding context.scalarNames index).bounds := by
       rw [loopHeader_scalar_model base.body compatible.count]
@@ -235,7 +235,7 @@ private theorem checked_statement_compatible {context : ParseContext} {before af
     (count : after.count = context.scalarNames.length) :
     ScalarMetadata.OverlayCompatible context.scalarNames context.declarationCount after := by
   apply ScalarMetadata.overlayCompatible_of_preserved compatible count
-  intro index positive bounded mutable declared
+  intro index positive bounded mutable declared narrow
   have readonly : context.analysis.mutable index = false := by
     simp only [ParseContext.analysis, ArrayViews.analysis, ArrayFlow.analysis, ArrayBindings.integerMutability, ArrayBindings.integerRefinability,
       ArrayBindings.mutability_scalar _ _ (Nat.le_trans bounded base.size),
@@ -246,11 +246,10 @@ private theorem checked_statement_compatible {context : ParseContext} {before af
     simp only [ParseContext.analysis, ArrayViews.analysis, ArrayFlow.analysis, ArrayBindings.integerRefinability,
       ArrayBindings.refinability_scalar _ _ (Nat.le_trans bounded base.size),
       ScalarMetadata.analysis, ScalarMetadata.refinable,
-      mutable, Bool.false_or, show ¬context.declarationCount < index by omega,
-      decide_false, Bool.and_false]
+      ScalarMetadata.readsFlowBounds_fixed.mpr ⟨mutable, declared, narrow⟩, Bool.and_false]
   have cell : (context.flow before).scalars index = some (ScalarExpression.binding context.scalarNames index).bounds := by
     rw [context.flow_scalar before (Nat.le_trans bounded base.size)]
-    exact compatible.fixed_cell index positive bounded mutable declared
+    exact compatible.fixed_cell index positive bounded mutable declared narrow
   rw [← context.flow_scalar before (Nat.le_trans bounded base.size),
     ← context.flow_scalar after (Nat.le_trans bounded base.size)]
   exact (statement_preserves_fixed checked readonly fixed cell

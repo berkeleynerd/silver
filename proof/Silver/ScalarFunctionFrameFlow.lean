@@ -18,7 +18,7 @@ theorem parameterBinding_refinable (names : ScalarExpression.Environment) (decla
     (count : declarations ≤ names.length) (first after : Nat) (bounds : Integer.Interval) :
     Predicate.ScalarMetadata.refinable (names ++ [parameterBinding first after bounds])
       declarations (names.length + 1) = true := by
-  simp only [Predicate.ScalarMetadata.refinable, List.length_append, List.length_singleton,
+  simp only [Predicate.ScalarMetadata.refinable, Predicate.ScalarMetadata.readsFlowBounds, List.length_append, List.length_singleton,
     ScalarExpression.binding_append_new, parameterBinding, Bool.false_or]
   simp [show declarations < names.length + 1 by omega]
 

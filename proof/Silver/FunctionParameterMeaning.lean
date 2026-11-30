@@ -38,7 +38,7 @@ private theorem parameter_analysis_append_index (names : ScalarExpression.Enviro
   · funext index
     by_cases fresh : index = names.length + 1
     · subst index
-      simp [ScalarMetadata.refinable, Integer.put, ScalarExpression.binding_append_new,
+      simp [ScalarMetadata.refinable, ScalarMetadata.readsFlowBounds, Integer.put, ScalarExpression.binding_append_new,
         immutable, show declarations < names.length + 1 by omega]
     · by_cases old : 0 < index ∧ index ≤ names.length
       · have extended : 0 < index ∧ index ≤ (names ++ [item]).length := by

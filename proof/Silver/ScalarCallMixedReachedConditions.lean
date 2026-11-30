@@ -72,9 +72,9 @@ theorem joined_compatible {ctx : ParseContext} {left right : ActiveFlow}
     ScalarMetadata.OverlayCompatible ctx.scalarNames ctx.declarationCount (left.join right) := by
   apply ScalarMetadata.overlayCompatible_of_preserved a
     ((ActiveFlow.join_count _ _ (a.count.trans b.count.symm)).trans a.count)
-  intro index positive bound immutable declared
-  have l := a.fixed_cell index positive bound immutable declared
-  have r := b.fixed_cell index positive bound immutable declared
+  intro index positive bound immutable declared fixed
+  have l := a.fixed_cell index positive bound immutable declared fixed
+  have r := b.fixed_cell index positive bound immutable declared fixed
   rw [ActiveFlow.join_model]
   exact (Integer.Ranges.join_fixed l r (base.declarationsNonempty index positive declared)).trans l.symm
 

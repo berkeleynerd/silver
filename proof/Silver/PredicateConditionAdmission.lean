@@ -195,7 +195,7 @@ def bareTarget (text : Source) (context : ParseContext) (position after : Nat) :
   let index := ScalarExpression.lookup text context.scalarNames reference.first last
     reference.qualifierFirst reference.qualifierAfter
   if index ≠ 0 ∧ last = after ∧
-      ((ScalarExpression.binding context.scalarNames index).mutable || decide (context.declarationCount < index))
+      ScalarMetadata.readsFlowBounds (ScalarExpression.binding context.scalarNames index) index context.declarationCount
   then index else 0
 
 def scalarCondition (text : Source) (context : ParseContext) (position rightPosition : Nat)

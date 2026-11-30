@@ -77,7 +77,18 @@ theorem functionFrame_flowReady {text : Source} {frame : ParserState} (declarati
       (ActiveFlow.initial (ScalarExpression.bodyEnvironment frame.scalarNames) path) := by
   have all := ready.bodyEnvironment.initial
     (ScalarExpression.bodyEnvironment_valid valid.2.2.2.2.2.1) path
-  exact ⟨ScalarMetadata.initial_compatible .., all.bounded, all.contained, all.mutableNonempty⟩
+  refine ⟨ScalarMetadata.initial_compatible .., all.bounded, all.contained, ?_⟩
+  intro index bounds needed found
+  rcases needed with mutable | ⟨_, wide⟩
+  · exact all.mutableNonempty index bounds mutable found
+  · rw [ActiveFlow.initial_model] at found
+    change ScalarExpression.ranges _ index = some bounds at found
+    unfold ScalarExpression.ranges at found
+    split at found
+    · cases found
+      simp only [Integer.Interval.isEmpty, decide_eq_false_iff_not]
+      omega
+    · contradiction
 
 theorem parameterFrame_contextReady {text : Source} {frame : ParserState}
     (valid : ValidState text frame) (ready : ScalarMetadata.HeaderReady frame.scalarNames)
