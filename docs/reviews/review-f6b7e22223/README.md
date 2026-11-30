@@ -224,12 +224,15 @@ These focused audits do not establish the complete authoritative-source endpoint
 The [import visibility review](import-visibility-static-review.md) accepted
 exactly fifteen data-definition qualifier removals integrated as `17fe3c90a9`;
 all bodies and theorem statements are unchanged. Elaboration of these two
-source-dependent import modules remains pending. Seven changed source-certificate
-chunks are running in `20261130T011847-2b94b546b766`, with eight workers/threads,
-6,144 MiB per process and affinity restricted to CPUs 0–7. After their success
-and resource release, the authoritative-source union will use the retained
-16,384 MiB per-process allowance with concurrency selected from actual headroom.
-The complete Lean/source checkpoint remains outstanding.
+source-dependent import modules remains pending. The
+[seven changed source-certificate chunks](../../evidence/bounded-library-packages-416-20261129/external-review-validation/lean-source-chunks/README.md)
+passed in `20261130T011847-2b94b546b766`: fresh builds and a 13-module /
+28,213-declaration audit, actual outer zero, 850.760 seconds, eight workers/threads,
+6,144 MiB per process and affinity restricted to CPUs 0–7. After their successful
+resource release, authoritative-source union `20261130T013359-d1462217fc20`
+started with three workers/threads on CPUs 0–2 and 16,384 MiB per process.
+Its explicit resource reason records 60.09 GiB available at launch. The complete
+Lean/source checkpoint remains outstanding.
 Native and dense Lean validation use the shared eight-CPU allocation sequentially.
 
 The [independent regression preflight](regression-reuse-preflight.md), reviewed
