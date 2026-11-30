@@ -1,0 +1,37 @@
+{
+  "report.md": {
+    "bytes": 25240,
+    "sha256": "48e8afb7b8b4923c2d0e62bc24e1d89f47b817766dcf5586a03255d675d00487",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-design-444-20261130/run/report.md"
+  },
+  "inputs/prompt.md": {
+    "bytes": 4335,
+    "sha256": "08f2edb5e1b108a116c3543f7bc73df9805ab09fec8e68868cd136ed523bb9ff",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-design-444-20261130/inputs/prompt.md"
+  },
+  "inputs/call-interface-design.md": {
+    "bytes": 32685,
+    "sha256": "a41018b6f2edd8d15c8c4e4837bdb456cd5ddd02cc1f3342e12dc426167fa50c",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-design-444-20261130/inputs/call-interface-design.md"
+  },
+  "inputs/lean-design.md": {
+    "bytes": 17079,
+    "sha256": "a7a243e5de7d43b776a574c7f6927171ce7779e8bb0e7053b3c28adf9c870850",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-design-444-20261130/inputs/lean-design.md"
+  },
+  "inputs/operator-implementation-review.md": {
+    "bytes": 5450,
+    "sha256": "40eadc3aada73c3357f26d16d5a532be31fb6c1d1db17998525865fd52992bc6",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-design-444-20261130/inputs/operator-implementation-review.md"
+  },
+  "inputs/association-review.md": {
+    "bytes": 9496,
+    "sha256": "6db24d22646be242908bcfc2aabd43503d4eec6f511d4ed36c1cd1ebb81d698d",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-design-444-20261130/inputs/association-review.md"
+  },
+  "inputs/native-design.md": {
+    "bytes": 20514,
+    "sha256": "4b14436240e5d0fa64b4b64a3065051ec7da2185219aa361b916fa57c447f94f",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-design-444-20261130/inputs/native-design.md"
+  }
+}

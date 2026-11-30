@@ -161,7 +161,7 @@ during the review handoff. The events retain the actual reduction reasons.
 Failed logs are retained from their run's `reports/` directory; earlier output
 snapshots in `previous-evidence/` and `previous-reports/` are not copied again.
 
-## Evidence scope at this checkpoint
+## Evidence scope at the first checkpoint
 
 The native and Lean designers selected GPT-6 Astra Max; the routine evidence
 subthread selected GPT-6.1 Sol High. These are selected launch settings; live
@@ -185,3 +185,131 @@ The complete source reader/certificate correspondence, affected caller and
 policy checks, complete native/Lean checkpoint, independent implementation
 review, later call/initializer/expression-function increments and final delivery
 remain outstanding. No new supported-language claim is made by these records.
+
+## Second bounded checkpoint — 2026-11-30, through 15:45 UTC
+
+This addition is based on primary implementation `419b78a985`; the first
+documentation packet was integrated as `95d22e347e`.
+It retains completed focused checks and producer discovery. Full source/effects/
+concrete-interpreter correspondence, #462–#465 implementation and complete
+assurance remain unfinished. The Fable 5.2 Max design review run
+`20261130T151703-7557a48130a8` completed at 15:44:43 UTC; its original report
+and bounded execution evidence are retained below. This is a design review,
+not a final implementation verdict or acceptance.
+
+The updated [native focused record](native-focused-461.md) contains nine green
+scopes at the unchanged native source snapshot `9cfb5a9553`. The four additional
+canonical single-helper results are verified in the retained managed finished
+events and original target `.spark` reports:
+
+| Run | Complete focused scope | Flow / proof | Managed elapsed |
+| --- | --- | ---: | ---: |
+| `20261130T151732-9bfc9e44f404` | `Silver_Library_Reports.Record_Policy` | 2 / 145 | 286.94 s |
+| `20261130T152222-4747113c9082` | `Silver_Library_Reports.Record_OK` | 2 / 155 | 322.44 s |
+| `20261130T152748-3555100eda44` | `Silver_Library_Reports.Raw_Record_Policy` | 2 / 1 | 24.68 s |
+| `20261130T152815-7b5011989ba6` | `Silver_Library_Reports.Mixed_Record_Congruence` | 1 / 104 | 750.14 s |
+
+Each used five automatic workers on CPUs 0–4. Each of these four inspected
+target reports has empty `skip_flow_proof`, `skip_proof` and `pragma_assume`
+lists; this statement concerns those records. The earlier parser run's
+33 owned entities and 63/433 checks are its whole-unit audit scope. The lead's
+reported manual examination of 21 parser helpers is a separate, narrower
+inspection; neither number changes the other scope.
+
+Five unchanged caller checks are explicitly scheduled against the final #462
+shared-reader contract shape before integration: `Read_Scalar_In_Flow`,
+`Read_Counted_Bound`, `Form_Result`, `Read_Form` and `Analyze_Application`.
+They have no fresh focused result in this packet. Full output-profile/report
+unit coverage and the integrated native checkpoint also remain pending.
+
+Three more pure grammar foundations pass focused builds and axiom audits:
+
+| Run | Target and implementation import | Audited declarations | Managed elapsed |
+| --- | --- | ---: | ---: |
+| `20261130T152152-b48162488ce2` | `ScalarExpressionRecognition`, proof `8478791520` imported as `12e7c14085` | 3,860 | 24.67 s |
+| `20261130T152706-8399a397a97a` | `ScalarArrayExpressionRecognition`, proof `1b71f9caf5` imported as `8aba08cb79` | 3,934 | 18.66 s |
+| `20261130T153129-0e443896e966` | `ScalarArrayGrammarFrames`, proof `b31a4327db` imported as `2d723ba0f7` | 6,877 | 20.94 s |
+
+All used CPUs 6–7, two Lake workers and two Lean threads per process, and the
+existing allowed axiom foundations. Every raw public reader now uses the common
+precedence grammar. These grammar results do not establish the corresponding
+effects, concrete interpreter or complete source certificate.
+
+The build `20261130T154136-2a165d2681fc` passes (7.55 s, five workers, CPUs 0–4),
+catalogue render `20261130T154224-e290c326d691` passes (9.42 s, one worker, CPU 0),
+and `20261130T154307-d63d8d45543a` passes ten tests (19.32 s managed, 15.198 s
+unittest elapsed; five workers, CPUs 0–4). These ran on then-uncommitted inputs
+subsequently committed in `419b78a985`. Their captured tracked
+`src/`, `scripts/`, `tests/` and `catalogue/` input hashes match that commit
+where those paths occur in each run's inventory (151, 11 and 216 paths
+respectively). These are incremental build/render and focused tests, not a
+complete checkpoint or a newly supported feature.
+
+The [updated depth record](native-depth-evidence.md) preserves the failed and
+successful 8 MiB measurements and adds their correct boundary: the documented
+setup uses **16 MiB on Linux x86_64 and ARM64**, as
+[the trusted boundary](../../trusted-boundary.md#L154) already states.
+The #461 scalar-grouping test uses a deliberately smaller stack for a specific
+input/binary comparison. It establishes neither an 8 MiB requirement for all
+routes nor a universal stack bound.
+
+### Original call-interface proposals
+
+`design/call-interface-design-submitted.md` preserves the exact proposal bytes
+submitted to the external review; `design/call-interface-design-original.md`
+preserves the later final scratch report (SHA-256 beginning `cdabec63`);
+`design/call-interface-design-v2.md` preserves its subsequent 16 MiB correction.
+The [call-interface manifest](design/call-interface-manifest.json) records the
+full hashes, sizes and source paths of all three. They are design proposals,
+with unresolved implementation/proof obligations, rather than accepted results.
+The submitted review packet has not been changed.
+
+### Expression-function producer discovery for #464
+
+These three managed experimental GNATprove probes use the proposed original
+sources in `expression-function-producer/`, serially with one worker on CPU 0.
+Their recipe matches the shipped application solver switches: all flow/proof,
+level 2, cvc5/z3/altergo, 100000 steps, no timeout, 1000 MiB, no loop unrolling
+and no inlining. They are not canonical Silver helper checks, Silver admission
+results or complete application assurance.
+
+| Run | Original producer result | Managed elapsed |
+| --- | --- | ---: |
+| `20261130T154427-0ef009045fd1` | Local expression functions succeed: six flow and five proof records; eleven SARIF checks and no native warning entries. | 6.63 s |
+| `20261130T154450-f8ccc9ece78d` | Package expression functions succeed: four Ops termination records; Main has one `operator-reassociation` native warning at `main.adb:6:40` and the matching SARIF open/warning/external advisory. | 8.63 s |
+| `20261130T154509-3554011f192a` | Expected producer failure for unused `Bad`: termination is proved, but result range at `main.adb:5:49:VC_RANGE_CHECK` is unproved, with diagnostic `X = -1`. Exit 1 remains a failed run. | 5.18 s |
+
+Original JSON, SARIF, text output, managed inputs/events and failed outcome are
+retained. This round selected Astra Max; the evidence work selected Sol High.
+Runtime model/effort telemetry and token/cost totals were unavailable. Native
+tool duration is not whole-team elapsed time. No proof/build/test command was
+run by this evidence subthread; artifact compression used one CPU.
+
+### Completed external design review
+
+`external-design-review/report.md` preserves the review verbatim, and
+`external-design-review/inputs/` preserves the exact prompt and five submitted
+design/review inputs, including the original interface proposal. Its local artifact
+manifest supplies their hashes and source paths. The submitted packet remains
+unchanged; the later original/final/v2 proposal variants above are separate.
+
+The review examined source snapshot `9cfb5a9553` under selected, applied and
+observed `claude-fable-5-2` with Max effort, affinity CPU 5, and read-only tools
+(55 Read, 9 Glob, 22 Grep). It returned success after 1,656.14 s, meaning the
+review process completed. The report identifies N1 exponential re-reading in
+the proposed dispatch, L1 total-versus-rejecting evaluator interfaces, and L3
+competing assignment readings, along with planned obligations and other
+findings. The lead owns their interpretation and disposition separately.
+
+`external-design-review/execution.json` retains the minimal execution metadata
+derived from the original launch, applied-settings and exit records, without
+copying complete settings responses. Vendor-reported review usage is 90 input,
+502,439 cache-creation input, 12,618,263 cache-read input and 151,925 output
+tokens (including 129,498 thinking tokens), with reported cost $16.6403966.
+These measurements belong to this external review only; OpenAI agent telemetry
+and whole-team totals remain unavailable. They are not a controlled model
+comparison or evidence of implementation correctness.
+
+At this second checkpoint all 154 compressed artifacts and the separately
+retained original design/review files were checked against their manifests;
+document whitespace checks passed. No complete-feature claim follows.

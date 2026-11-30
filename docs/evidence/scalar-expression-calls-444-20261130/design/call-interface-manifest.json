@@ -1,0 +1,17 @@
+{
+  "design/call-interface-design-original.md": {
+    "bytes": 32834,
+    "sha256": "cdabec63dae944285670f1fdf7a30a7ac296d394dd7763411fcec234fec6f246",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-surface-444-planning/call-interface-design.md"
+  },
+  "design/call-interface-design-v2.md": {
+    "bytes": 33412,
+    "sha256": "5214408712ac211654706e821a06f8dd86aae30f47fd620930ae3e4513228354",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-surface-444-planning/call-interface-design-v2.md"
+  },
+  "design/call-interface-design-submitted.md": {
+    "bytes": 32685,
+    "sha256": "a41018b6f2edd8d15c8c4e4837bdb456cd5ddd02cc1f3342e12dc426167fa50c",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-design-444-20261130/inputs/call-interface-design.md"
+  }
+}

@@ -757,5 +757,441 @@
       "f9ceb540acfb4fdf834f7ff240af410b3fb39b67da2ad0c635ccb0fc6843f053",
       "c330bf535c6074ccfa12771d6c344057b7e275d898e376cc0573ea6d1b467650"
     ]
+  },
+  {
+    "run_id": "20261130T151732-9bfc9e44f404",
+    "host": "linux-x86_64",
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_library_reports.adb:1861"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 5,
+        "automatic": 5,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 286.943148987,
+    "focused_report": {
+      "entity_count": 1,
+      "flow_checks": 2,
+      "proof_checks": 145,
+      "subprograms": [
+        "Silver_Library_Reports.Record_Policy"
+      ]
+    },
+    "failure_keys": [],
+    "input_fingerprints": [
+      "f32f4e630e45869d6092a817194ca7b6dbf4ab96050b00c4bfc61083fffa3c55",
+      "11a05c7b04c9f2b96321d521027aa1f915abad3bcaa798b593684473ab0da394"
+    ]
+  },
+  {
+    "run_id": "20261130T152222-4747113c9082",
+    "host": "linux-x86_64",
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_library_reports.adb:1981"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 5,
+        "automatic": 5,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 322.437904041,
+    "focused_report": {
+      "entity_count": 1,
+      "flow_checks": 2,
+      "proof_checks": 155,
+      "subprograms": [
+        "Silver_Library_Reports.Record_OK"
+      ]
+    },
+    "failure_keys": [],
+    "input_fingerprints": [
+      "bee8b7b5fbf15013c5c9e7aecea2e28dfdc2aa450bfc1be49047bf05e130bd2a",
+      "7282640f48248135a0c2c88a3b0ee0e2bef9a5c79d4e8e5144300576b41014b0"
+    ]
+  },
+  {
+    "run_id": "20261130T152748-3555100eda44",
+    "host": "linux-x86_64",
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_library_reports.adb:3128"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 5,
+        "automatic": 5,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 24.678461342,
+    "focused_report": {
+      "entity_count": 1,
+      "flow_checks": 2,
+      "proof_checks": 1,
+      "subprograms": [
+        "Silver_Library_Reports.Raw_Record_Policy"
+      ]
+    },
+    "failure_keys": [],
+    "input_fingerprints": [
+      "1a90975b687c74851c3d5a5e33258305a52c1e030a9c9d134811e81914657659",
+      "c2ae6708a4740413ffd75dd8336166f89ea9a7a31efb3054e700393980d20a9e"
+    ]
+  },
+  {
+    "run_id": "20261130T152815-7b5011989ba6",
+    "host": "linux-x86_64",
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_library_reports.adb:4725"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 5,
+        "automatic": 5,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 750.141464802,
+    "focused_report": {
+      "entity_count": 1,
+      "flow_checks": 1,
+      "proof_checks": 104,
+      "subprograms": [
+        "Silver_Library_Reports.Mixed_Record_Congruence"
+      ]
+    },
+    "failure_keys": [],
+    "input_fingerprints": [
+      "e399b7a7d4039cd2e50afe716b69d2606082aa6022f42b56129961e34be26405",
+      "44c2cc7252b2cd77b512adc5c7bd0607513060901f4451e38977ebe7fa04738e"
+    ]
+  },
+  {
+    "run_id": "20261130T152152-b48162488ce2",
+    "host": "linux-x86_64",
+    "scope": [
+      "Silver.ScalarExpressionRecognition"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 24.669453103,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "9545fb4b5943a4f40930f14d59b8b1e894579e52f7d891cdfd340518c8429b63"
+    ]
+  },
+  {
+    "run_id": "20261130T152706-8399a397a97a",
+    "host": "linux-x86_64",
+    "scope": [
+      "Silver.ScalarArrayExpressionRecognition"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 18.664395874,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "5c7495bb455e8d6ef8741f500be5eecc603a2513bcf451448734a7efd70d91c8"
+    ]
+  },
+  {
+    "run_id": "20261130T153129-0e443896e966",
+    "host": "linux-x86_64",
+    "scope": [
+      "Silver.ScalarArrayGrammarFrames"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 20.940416917,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "d361b7c2f4ca3cb588fa766a735868fe0d446c4ab8e804c4cd20cb5a9432227c"
+    ]
+  },
+  {
+    "run_id": "20261130T154136-2a165d2681fc",
+    "host": "linux-x86_64",
+    "scope": [
+      "compiler"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 5,
+        "automatic": 5,
+        "requested": 5
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 7.545385753,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "e9ff9f3bed6cb74710d8c11c1c7f2af709edd57c12f3a180f610e9bc8f60e214",
+      "9878d0539dacc450dc038e1e2bfceada44d2735df15c3a26f14aabbe95dfdcdc"
+    ]
+  },
+  {
+    "run_id": "20261130T154224-e290c326d691",
+    "host": "linux-x86_64",
+    "scope": [
+      "mode:all",
+      "compiler"
+    ],
+    "cpu_affinity": [
+      0
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 7,
+        "requested": 1
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 9.421419982,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "b6cfd1f3aef2075bc6ba7d32401ffafb39c6aa2a3ce6a68b9fa11156efd872bf",
+      "b005e643e98c37165f43c4cdfd7f5dd62a5a662be83e2a57164df3d3436dfbb5"
+    ]
+  },
+  {
+    "run_id": "20261130T154307-d63d8d45543a",
+    "host": "linux-x86_64",
+    "scope": [
+      "-k",
+      "test_catalogue_is_json",
+      "-k",
+      "test_named_integer_array_catalogue_contract",
+      "-k",
+      "OrdinaryIntegerExpressionTests"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 5,
+        "automatic": 7,
+        "requested": 5
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 19.320419873,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "83aa2b7257016e4d3271adebba10f8cf7a16392c8117212caf89ffbd99ab9034",
+      "d3b182175fe9fe16413504d1539c40f2648a458edfd4e44490a22fd0061118f7"
+    ]
+  },
+  {
+    "run_id": "20261130T154427-0ef009045fd1",
+    "host": "linux-x86_64",
+    "scope": [
+      "mode:all",
+      "project:/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/expression-functions-464-producer/local/input/program.gpr"
+    ],
+    "cpu_affinity": [
+      0
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 7,
+        "requested": 1
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 6.626301032,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "5d033bd62da0ef1485d17bdf4a3e3a08073dbe4537e982ee900ae94143549b24",
+      "17483e484e251a9cb8ffbd6a300c4edfd0083e1024edccc1b45feefbdbdbf22f"
+    ]
+  },
+  {
+    "run_id": "20261130T154450-f8ccc9ece78d",
+    "host": "linux-x86_64",
+    "scope": [
+      "mode:all",
+      "project:/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/expression-functions-464-producer/package/input/program.gpr"
+    ],
+    "cpu_affinity": [
+      0
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 8,
+        "requested": 1
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 8.632847215,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "08a612e9ef6f2be78a3e26eca0d590f72b5790262dfdfad41668ca1e358031e1",
+      "150cda56de5d0ce25ea89c185c447dceab1a199f3d3e814a67a20098435e956b"
+    ]
+  },
+  {
+    "run_id": "20261130T154509-3554011f192a",
+    "host": "linux-x86_64",
+    "scope": [
+      "mode:all",
+      "project:/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/expression-functions-464-producer/negative-unused/input/program.gpr"
+    ],
+    "cpu_affinity": [
+      0
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 6,
+        "requested": 1
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 5.178666783,
+    "failure_keys": [
+      "main.adb:5:49:VC_RANGE_CHECK"
+    ],
+    "input_fingerprints": [
+      "467fdc085636a17b5a5ec9bf0f41db3ccdb9fef16c3a08b42520c3150cb14c48",
+      "e063b493e36aef7c95fa4ebd32675a934b9edf67b7267752a0b85fa328e59851"
+    ]
+  },
+  {
+    "run_id": "20261130T151703-7557a48130a8",
+    "host": "linux-x86_64",
+    "scope": [
+      "scalar444-proof-design"
+    ],
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 3,
+        "requested": 1
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 1656.367735451,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "56ab193a41c21a29e3bed22b2a52e4e14abeea4a99d074bd3d7c4a9b89e8ea78"
+    ]
   }
 ]
