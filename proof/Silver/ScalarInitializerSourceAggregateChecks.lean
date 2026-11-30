@@ -16,7 +16,7 @@ def booleanComponentCheck (caller : Caller) (bodies : Bodies) (flow : Predicate.
     (c : Component BooleanOperand) : Option Unit :=
   (c.term.analyze caller (checkAt (expressionActualOps caller) c.parsed.value.entries bodies) flow).map fun _ => ()
 
-private theorem component_originals {file : OriginalFile} {g : Mixed.Grammar file.prefixBytes α} {caller embed}
+theorem AggregateValuesAt.originals {file : OriginalFile} {g : Mixed.Grammar file.prefixBytes α} {caller embed}
     {check : Component α → Option β} {n p out} (source : AggregateValuesAt g check n p out)
     (first : file.first ≤ p) (bound : p ≤ file.prefixBytes.length + 1) (original : g.Original caller embed) :
     ∀ c ∈ out.rows.map Prod.fst, Mixed.Facts file caller embed c.start c.parsed := by
@@ -46,7 +46,7 @@ theorem AggregateValuesAt.integer_checks {file : OriginalFile} {g : Mixed.Gramma
       flow domain) = some (out.rows.map Prod.snd) := by
   let cs := out.rows.map Prod.fst
   let joined := checkAt (expressionActualOps caller) (componentEntries cs) bodies
-  have sourceFacts := component_originals source first bound original
+  have sourceFacts := source.originals first bound original
   obtain ⟨_, _, members, ordered⟩ := source.extent bound
   have all (row : Component IntegerOperand × Interval) (listed : row ∈ out.rows) :
       captureInteger joined flow domain row.1.term = some row.2 := by
@@ -67,7 +67,7 @@ theorem AggregateValuesAt.boolean_checks {file : OriginalFile} {g : Mixed.Gramma
     (cs.map Component.term).all (fun t => (t.analyze caller
       (checkAt (expressionActualOps caller) (componentEntries cs) bodies) flow).isSome) = true := by
   let cs := out.rows.map Prod.fst
-  have sourceFacts := component_originals source first bound original
+  have sourceFacts := source.originals first bound original
   obtain ⟨_, _, members, ordered⟩ := source.extent bound
   apply List.all_eq_true.mpr
   intro term listed
