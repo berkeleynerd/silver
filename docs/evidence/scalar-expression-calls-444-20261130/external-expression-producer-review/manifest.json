@@ -1,0 +1,224 @@
+{
+  "inputs/cvc5-904d196756c24a0bbe2f49f1736461fe649895c0530323210bf68a9936e88636.smt2": {
+    "bytes": 17768,
+    "compressed": false,
+    "sha256_uncompressed": "904d196756c24a0bbe2f49f1736461fe649895c0530323210bf68a9936e88636",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/cvc5-904d196756c24a0bbe2f49f1736461fe649895c0530323210bf68a9936e88636.smt2"
+  },
+  "inputs/design.md": {
+    "bytes": 15809,
+    "compressed": false,
+    "sha256_uncompressed": "5edd5efaba6674700da8bbeb4fe5f105e2a772f7fc24c23bd190e9746a762ae4",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/design.md"
+  },
+  "inputs/matched-README.md": {
+    "bytes": 3929,
+    "compressed": false,
+    "sha256_uncompressed": "30b85990d0351f397776603a0eb22b476b4117b146dfd28b5ebefdadae3b768a",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/matched-README.md"
+  },
+  "inputs/matched-producer-review.md": {
+    "bytes": 9866,
+    "compressed": false,
+    "sha256_uncompressed": "0a096d6bd3c0a6b22cda97e4d8766d522305040186de27ca8a242f02c9f37269",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/matched-producer-review.md"
+  },
+  "inputs/prompt.md": {
+    "bytes": 3930,
+    "compressed": false,
+    "sha256_uncompressed": "693d900e7d0685db77f3243bef59e517d7184c2a78c70f4d7a55ed7c1970f283",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/prompt.md"
+  },
+  "inputs/vendor/command_line_invocation.rst.gz": {
+    "bytes": 358,
+    "compressed": true,
+    "sha256_uncompressed": "42118cf834d21942f3d2803cdb5840fd2d5047cfbdfe84116c621b7b551013a6",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/command_line_invocation.rst"
+  },
+  "inputs/vendor/configuration.adb.gz": {
+    "bytes": 118436,
+    "compressed": true,
+    "sha256_uncompressed": "8ebece58c5f04d0a1cd16db5945a0acb432419235fc1564cd683e162e12f1697",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/configuration.adb"
+  },
+  "inputs/vendor/configuration.ads.gz": {
+    "bytes": 17777,
+    "compressed": true,
+    "sha256_uncompressed": "393a63a635809761614c707ee8d08e4e14b43013e5f51ff69fb83af1be349422",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/configuration.ads"
+  },
+  "inputs/vendor/eliminate_gnatprove_guard_epsilon.ml.gz": {
+    "bytes": 4599,
+    "compressed": true,
+    "sha256_uncompressed": "a43f9319b1aae028141f67c453ebdc5bad11fc4f1124dd130ad0933011da9393",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/eliminate_gnatprove_guard_epsilon.ml"
+  },
+  "inputs/vendor/gnat2why_args.ads.gz": {
+    "bytes": 2227,
+    "compressed": true,
+    "sha256_uncompressed": "d2b4afd7641ffc4cc9fef211bcc766c9c1a8cd6d4c1e66c1b5b26e3d39b96f78",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/gnat2why_args.ads"
+  },
+  "inputs/vendor/gnat_checks.ml.gz": {
+    "bytes": 48146,
+    "compressed": true,
+    "sha256_uncompressed": "c1953284dba6e8514fdcd87b04cefffa9f61882950356c6e28db155dd13adfb1",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/gnat_checks.ml"
+  },
+  "inputs/vendor/gnat_config.ml.gz": {
+    "bytes": 25991,
+    "compressed": true,
+    "sha256_uncompressed": "c4c407c153702b3a006e0a94bd742f92d3006fa1fa858ff3c856d0afefe209d6",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/gnat_config.ml"
+  },
+  "inputs/vendor/gnat_expl.ml.gz": {
+    "bytes": 26556,
+    "compressed": true,
+    "sha256_uncompressed": "70c99f52a065eddc635bc2c99f8a6b1c023a603b7612d74a108e2ac75b119225",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/gnat_expl.ml"
+  },
+  "inputs/vendor/gnat_main.ml.gz": {
+    "bytes": 14829,
+    "compressed": true,
+    "sha256_uncompressed": "91d0841af7aa976b5778ae91bf4e44bcd7b871692ae4ceeb25c6430a3b2a0d80",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/gnat_main.ml"
+  },
+  "inputs/vendor/gnat_split_conj.ml.gz": {
+    "bytes": 11171,
+    "compressed": true,
+    "sha256_uncompressed": "dcbe7341850e8b50d53c9ede7fbc61bb331ebf57d70720363bf741856ef180ee",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/gnat_split_conj.ml"
+  },
+  "inputs/vendor/gnat_split_disj.ml.gz": {
+    "bytes": 2501,
+    "compressed": true,
+    "sha256_uncompressed": "1b364a11d7360cd4f98f3f6162e9930d6d6dc5e051177ef117ff55b20ec8f8b4",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/gnat_split_disj.ml"
+  },
+  "inputs/vendor/help.txt.gz": {
+    "bytes": 7946,
+    "compressed": true,
+    "sha256_uncompressed": "b319b6c0e36362385cbb3c294a6ec875d6ad293f35be405edc0cf44ec0209eac",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/help.txt"
+  },
+  "inputs/vendor/spark_definition-annotate.adb.gz": {
+    "bytes": 266228,
+    "compressed": true,
+    "sha256_uncompressed": "878c0f317566d2086f421224eb414b3585265ac384eeab330a0fd22757dd53ca",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/spark_definition-annotate.adb"
+  },
+  "inputs/vendor/spark_definition-annotate.ads.gz": {
+    "bytes": 31516,
+    "compressed": true,
+    "sha256_uncompressed": "7fd1782be07e2d030fa03c2c787e0d0e72b1302200c09e75cd2b7ba33fcbf04f",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/spark_definition-annotate.ads"
+  },
+  "inputs/vendor/spark_util-subprograms.adb.gz": {
+    "bytes": 74490,
+    "compressed": true,
+    "sha256_uncompressed": "71997913be88d419f583db2c8b51fdc8f38b0285f9c9234cade9033296ac17d6",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/spark_util-subprograms.adb"
+  },
+  "inputs/vendor/split_goal.ml.gz": {
+    "bytes": 23450,
+    "compressed": true,
+    "sha256_uncompressed": "142dfbfef8cff67bbc396bbc986a91b36d527a58ee96316601cc317a2ef7f28f",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/split_goal.ml"
+  },
+  "inputs/vendor/why-atree-modules.adb.gz": {
+    "bytes": 168813,
+    "compressed": true,
+    "sha256_uncompressed": "73ccd31d5e1ac2935f02492beef285411cbd0d3627aaf81e65f4e37a4f4f17b3",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/why-atree-modules.adb"
+  },
+  "inputs/vendor/why-gen-binders.adb.gz": {
+    "bytes": 56392,
+    "compressed": true,
+    "sha256_uncompressed": "187a67de331b0fb1fdc91c8a345b750541cd73d52bcf0b02645803b3b94af06a",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/why-gen-binders.adb"
+  },
+  "inputs/vendor/why-gen-decl.adb.gz": {
+    "bytes": 11532,
+    "compressed": true,
+    "sha256_uncompressed": "37d40ccf81548b76330a6ccdb8a6affc297016d28d9ace2a890c62d8981ac3f4",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/why-gen-decl.adb"
+  },
+  "inputs/vendor/why-gen-expr.adb.gz": {
+    "bytes": 208583,
+    "compressed": true,
+    "sha256_uncompressed": "9891d54331f76713685fce8f21501d549485a46c35593ac68ba572c9f0f5a432",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/why-gen-expr.adb"
+  },
+  "inputs/vendor/why-gen-progs.adb.gz": {
+    "bytes": 12033,
+    "compressed": true,
+    "sha256_uncompressed": "f891be5611f061675183dcf3a0a219247ba2937c23130aa3156d49b80792599d",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/why-gen-progs.adb"
+  },
+  "inputs/vendor/why-gen-scalars.adb.gz": {
+    "bytes": 60293,
+    "compressed": true,
+    "sha256_uncompressed": "8140ebf17a3f1f406c28a9759c768a830c0320da618c25cfe51b7b53325da07d",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/why-gen-scalars.adb"
+  },
+  "inputs/vendor/why-gen-terms.adb.gz": {
+    "bytes": 6177,
+    "compressed": true,
+    "sha256_uncompressed": "a19ab1eb8f4852ad55dabcefd38c7c460cb34ee5519863cad73d8d9434050051",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/why-gen-terms.adb"
+  },
+  "inputs/vendor/why-inter.adb.gz": {
+    "bytes": 56576,
+    "compressed": true,
+    "sha256_uncompressed": "68844f25581617906e556817a63bfdb8f1ae425f91fb532f844f64eda221fc84",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/inputs/vendor/why-inter.adb"
+  },
+  "launch.py": {
+    "bytes": 3954,
+    "compressed": false,
+    "sha256_uncompressed": "66d963539e082d1b6e72c20e31f4bbbec1ef7506c9645aa1ffce6393dca35e76",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/launch.py"
+  },
+  "managed.py": {
+    "bytes": 928,
+    "compressed": false,
+    "sha256_uncompressed": "4a2fe9309f1de35ae48fd46f27bbc813a8e4605842352666e9418813f3fa871b",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/managed.py"
+  },
+  "run/activation.json": {
+    "bytes": 807,
+    "compressed": false,
+    "sha256_uncompressed": "12620df85fc873dac70ff81fbca273eac6b49e9f5fa84a2db6296283b5644512",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/run/activation.json"
+  },
+  "run/exit.json": {
+    "bytes": 15140,
+    "compressed": false,
+    "sha256_uncompressed": "b3872a60f8313b56fe42fa8821289f21f77fd5ffa66edddb94b03ff22d62cba0",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/run/exit.json"
+  },
+  "run/launch.json": {
+    "bytes": 938,
+    "compressed": false,
+    "sha256_uncompressed": "753d4b2dcbb239814ee27f57c8f57b350f693787f5945a2d8c6f5db007001530",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/run/launch.json"
+  },
+  "run/report.md": {
+    "bytes": 10550,
+    "compressed": false,
+    "sha256_uncompressed": "b09c0f8ab474db17eb9284dd322c8fb241c757ff0196d5776a7b9088307edb7e",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/run/report.md"
+  },
+  "run/stderr.log.gz": {
+    "bytes": 0,
+    "compressed": true,
+    "sha256_uncompressed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/run/stderr.log"
+  },
+  "run/stream.jsonl.gz": {
+    "bytes": 1938676,
+    "compressed": true,
+    "sha256_uncompressed": "9f3e84c7b40d5a2b75b99a4e8435a3028e140b782df11f2425d3e1127ec95f38",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-producer-464-20261130/run/stream.jsonl"
+  }
+}

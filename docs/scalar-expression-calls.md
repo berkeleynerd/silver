@@ -158,8 +158,11 @@ Explicitly cover Integer and Boolean initializers and downstream aggregate,
 Image, slice and Character-index consumers. Existing fixed String rules still
 require exact inferred endpoints and length; a non-singleton result interval
 does not waive those checks. Static constraints/aggregate choices remain static.
-The detailed abstract precision and consumer acceptance rules must be settled
-and proved in #463 before implementation relies on them.
+The [initializer design and contract inventory](evidence/scalar-expression-calls-444-20261130/design/initializer-intervals-463.md)
+specifies per-cell intervals, raw partial-prefix contracts, scoped name masks,
+immutable flow refinement and the ordered concrete/abstract fit invariant.
+These rules still require implementation and proof in #463 before general
+initializer admission relies on them.
 
 Closed Main-local routine initializers may call earlier functions only using
 their currently permitted initializer operands: literals, earlier locals and
@@ -398,6 +401,8 @@ Current supported-language claims have not changed.
 | 17:35–17:58 | Native contract repair: Astra Max selected; runtime telemetry unavailable. | First slot-helper candidate fails E0007. Repaired `ded2917441` passes complete `Refine_Slot_Into` (1 flow / 7 proof) and `Read_Relation_Into` (2 / 157); the intervening three-record caller probe remains experimental. The latter complete run finishes at 17:58:25 UTC. Build and 81-test rerun at this repair remain pending. [Native evidence](evidence/scalar-expression-calls-444-20261130/native-focused-467.md#slot-refinement-repair-and-final-complete-helper-success--1758-utc). |
 | 17:12–17:35 external call-effects review | Fable 5.2 Max selected, applied and observed; CPU 5, read-only tools. | Completed static review of three uncompiled drafts against `67a4db6f18`; launcher elapsed 1,363.727 s, reported cost $14.5306746. [Raw report, inputs and execution records](evidence/scalar-expression-calls-444-20261130/README.md#completed-call-effects-design-review-and-lead-response) retained. The [lead response](reviews/review-scalar-call-effects-20261130.md) accepts required #462 integration obligations and retains the existing alias policy; archival does not validate an implementation. |
 | 18:40–19:10 after the service restart | Native and Lean/source threads: GPT-6.2 Astra Max selected; runtime telemetry unavailable. | `257ec7797f` passes the complete scalar effect-carrier unit (43 flow / 188 proof); `08fd42dd6a` builds and passes 81 selected admission tests with calls still disabled. Six strengthened reader helper contracts pass; `Read_Many_Inputs` leaves its final model-equality assertion unproved. Seven original-source Lean closures are checked against integrated commits through `175f62b7eb`; concrete payload/declaration connection remains open. [Original attempts and retained failures](evidence/scalar-expression-calls-444-20261130/README.md#resumed-focused-checks--2026-11-30-18401910-utc). |
+| 18:57–19:12 external producer review | Fable 5.2 Max selected, applied and observed; read-only on CPU 5. | [Original report and assessment](reviews/review-expression-function-producer-20261130.md) retained. Adopt the smaller expression-body source constructor with existing definition/obligation proofs; do not build the proposed additional Why3 theory model. The review's claimed need for a stronger completion premise remains under independent assessment; no scope or trust change has been selected. |
+| 19:05–19:19 initializer design | GPT-6.2 Astra Max selected; runtime telemetry unavailable. | [Contract and consumer inventory](evidence/scalar-expression-calls-444-20261130/design/initializer-intervals-463.md) handed to native and Lean owners. Preserve full raw helper domains while proving fit for reached interval cells and source-ordered snapshots. This is design work only, with implementation and validation pending. |
 
 The complete native/Lean checkpoint, later call/initializer/expression-function
 increments, final sample delivery and readiness review remain outstanding.
