@@ -605,7 +605,10 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                         "application: unexpected entity declaration")
             require(isinstance(report.get("flow"), list), "application: missing flow diagnostics")
             if package_report:
-                require(report.get("warn_error") == [], "application: unexpected package warning")
+                require(isinstance(report.get("warn_error"), list)
+                        and all(isinstance(item, dict) and item.get("rule") == "operator-reassociation"
+                                for item in report["warn_error"]),
+                        "application: unexpected package warning")
             bare_callees = set(procedures) if not package_report else set()
             global_output_messages = set()
             if package_inventory is not None:
@@ -659,14 +662,16 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                                       or (isinstance(record.get("message"), dict)
                                           and record["message"].get("text") == OPERATOR_REASSOCIATION_ADVISORY_TEXT))
                 if reassociation_note:
-                    require(application_kind is None and key == "warn_error"
+                    require(key == "warn_error"
                             and set(record) == {"rule", "severity", "how_proved", "file", "line", "col",
                                                 "message", "unproved_status", "check_tree", "suppressed"}
                             and record.get("rule") == "operator-reassociation"
                             and record.get("severity") == "warning"
                             and record.get("how_proved") == "trivial"
                             and isinstance(record.get("file"), str)
-                            and record.get("file") in OPERATOR_REASSOCIATION_SOURCES.get(unit, set())
+                            and ((application and record.get("file") == unit + ".adb")
+                                 or (application_kind is None
+                                     and record.get("file") in OPERATOR_REASSOCIATION_SOURCES.get(unit, set())))
                             and type(record.get("line")) is int and record["line"] > 0
                             and type(record.get("col")) is int and record["col"] > 0
                             and record.get("message") == {"text": OPERATOR_REASSOCIATION_ADVISORY_TEXT}
@@ -695,7 +700,8 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                             and record.get("suppressed") == "",
                             f"{unit}: unexpected array-initialization advisory")
                     stats["array_initialization_advisories"] += 1
-                image_note = application and not package_report and key == "warn_error" and not array_note
+                image_note = (application and not package_report and key == "warn_error"
+                              and not array_note and not reassociation_note)
                 if image_note:
                     require(record.get("severity") == "warning"
                             and record.get("how_proved") == "trivial"

@@ -1928,6 +1928,8 @@ class PackageReportEvidenceTests(unittest.TestCase):
                         "locations": [{"physicalLocation": {
                             "artifactLocation": {"uri": record["file"]},
                             "region": {"startLine": record["line"], "startColumn": record["col"]}}}]})
+                    if section == "warn_error" and record.get("suppressed") == "":
+                        diagnostics[-1]["suppressions"] = [{"kind": "external"}]
         (self.path / "gnatprove.out").write_text(
             f"Total {flow + proof} {flow} {proof} . .\n" + "\n".join(summary) + "\n")
         self.sarif["runs"][0]["results"] = diagnostics

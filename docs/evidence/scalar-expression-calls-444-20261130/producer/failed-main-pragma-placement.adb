@@ -1,0 +1,7 @@
+with Ops;
+pragma SPARK_Mode (On);
+procedure Main is
+   R : Integer := 0;
+begin
+   R := Ops.Value (2, 3, 4);
+end Main;
