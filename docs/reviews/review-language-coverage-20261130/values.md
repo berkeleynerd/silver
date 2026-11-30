@@ -88,7 +88,7 @@ As a triage list, yes. As a count, no.
   - 16 named by an open stage issue or its roadmap text;
   - 8 visible only as a generated stage (G28, G29, G33, G35, G37, G46, G47, G52);
   - 3 mentioned nowhere (G32, G34, G38).
-  
+
   The inventory reports 20 and 7 for the same rows.
 - **The near/far boundary is inconsistent.** G29, G33, G35 and G37 are whole generated stages (29, 9, 10, 27) counted inside the 54. Case statements, conditional expressions, declare blocks and membership tests (stages 13, 15, 31, 32) are equally adjacent and are left in the uncounted horizon.
 - **#11 supplies no driver for its eight rows.** Its one remaining sample (Law of cosines – triples) needs, by its own assessment, only nested loops, a subtype and Image. That appears expressible today; I did not verify it.

@@ -17,5 +17,8 @@
     "callables": "ca0f465b733c0171c723a0eeedbb9c0ea75b5dcbcfb237fe154211bdc9865af8",
     "values": "1e2d90af5875bb9b276be922a976b176728d13e407b9bbb3277a4f4cd3baf2a3"
   },
-  "note": "Callables and values are completed first-attempt results reused by native Workflow replay. Other scope results and lead consolidation remain pending; this metadata is not a completion claim."
+  "note": "Callables and values are completed first-attempt results reused by native Workflow replay. Other scope results and lead consolidation remain pending; this metadata is not a completion claim.",
+  "presentation_changes": {
+    "values.md": "Trailing whitespace normalized in readable copy; values.original.md.gz decompresses to the exact report hash in completed_scope_hashes."
+  }
 }

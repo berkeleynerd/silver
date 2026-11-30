@@ -7,7 +7,9 @@ record. The [planning response](../../language-planning-coverage.md) owns the
 implementing dispositions, independently of the reviewers' recommendations.
 
 The [callables](callables.md) and [values](values.md) reports completed in the
-first invocation and are retained exactly. The first lead output is a
+first invocation. Callables is retained exactly; the readable values copy only
+normalizes trailing whitespace, with the [exact original](values.original.md.gz)
+retained compressed. The first lead output is a
 [status note](attempt-1-status.md), not the final review. The
 [attempt assessment](attempt-1-assessment.md) explains why its zero exit codes
 are insufficient: two scopes were interrupted by the background-wait ceiling.
