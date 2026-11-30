@@ -5,19 +5,22 @@ Reviewed commit `f6b7e22223154cb4b2c99a4d12f02b1862a630d8`, base
 The owner initially authorized all required repairs **without new proof runs**,
 then authorized the described validation sequence with **“Proceed”** after the
 source checkpoint and timing estimate. [Authorization](../../session-memory.md#2026-11-29--resume-package-review-proof-validation).
-The source edits have received scoped review. Complete native assurance and
-several focused Lean audits have passed; complete Lean/source assurance and final
-regression acceptance remain pending. PR #424 remains draft,
-unmerged and not ready to merge; findings #437–#441 remain open for validation.
+**Validation complete, 2026-11-30:** complete native and Lean/source assurance,
+the current compiler build and independently reviewed complete regression
+coverage have passed for implementation `7b1bcce6df`. The
+[current capability checkpoint](../../bounded-library-packages.md#external-review-validation--2026-11-30)
+records the evidence and retained failures. PR #424 is ready for owner review and
+remains unmerged. Findings #437–#441 are repaired and validated in the PR; issues
+remain open until merge. No merge or successor implementation is authorized.
 
-Validation starts from source checkpoint `e62ddae5fe`. Reuse the complete native
+Validation started from source checkpoint `e62ddae5fe`, reusing the complete native
 workspace at `tmp/packages-416-proof-timeout` (prior branch
 `fix/native-spans-416`, commit `06f4df6a02`) and Lean workspace at
 `tmp/actual-name-step-416` (prior branch `fix/original-source-endpoint-416`, commit
-`1a2cd6f8c2`). Both have clean tracked files; their original branches and
-untracked/ignored artifacts are retained while fresh validation branches use the
-repaired source. Normal runner synchronization and dependency checks determine
-cache applicability. No cold rebuild or new cache framework is selected.
+`1a2cd6f8c2`). The original branches and untracked/ignored artifacts were retained
+while separate validation branches used the repaired source. Normal runner
+synchronization and dependency checks determined cache applicability. No cold
+rebuild or new cache framework was used.
 
 ## Review and assessment
 
@@ -223,42 +226,84 @@ These focused audits do not establish the complete authoritative-source endpoint
 
 The [import visibility review](import-visibility-static-review.md) accepted
 exactly fifteen data-definition qualifier removals integrated as `17fe3c90a9`;
-all bodies and theorem statements are unchanged. Elaboration of these two
-source-dependent import modules remains pending. The
+all bodies and theorem statements are unchanged. The
 [seven changed source-certificate chunks](../../evidence/bounded-library-packages-416-20261129/external-review-validation/lean-source-chunks/README.md)
 passed in `20261130T011847-2b94b546b766`: fresh builds and a 13-module /
 28,213-declaration audit, actual outer zero, 850.760 seconds, eight workers/threads,
-6,144 MiB per process and affinity restricted to CPUs 0–7. After their successful
-resource release, authoritative-source union `20261130T013359-d1462217fc20`
-started with three workers/threads on CPUs 0–2 and 16,384 MiB per process.
-Its explicit resource reason records 60.09 GiB available at launch. The complete
-Lean/source checkpoint remains outstanding.
-Native and dense Lean validation use the shared eight-CPU allocation sequentially.
+6,144 MiB per process and affinity restricted to CPUs 0–7.
 
-The [independent regression preflight](regression-reuse-preflight.md), reviewed
-at `078bcb3390`, supports 789 prior passes and two recent Python passes, with
-31 fresh results required on the final source. The expected inventory is 822
-literal IDs (813 after module-alias normalization). The 31 include seven short
-native-method reruns to capture the required 16 MiB stack setting; their earlier
-passes retain their actual successful status. The preflight checked the changed
-shared probe helper and compiler routes, retained outcomes and relevant inputs.
-Final source/discovery comparison, fresh results and independent reconciliation
-remain required before accepting complete regression coverage.
+## Final validation and disposition — 2026-11-30
 
-Authorized remaining validation sequence:
+The first authoritative-source union `20261130T013359-d1462217fc20` ended with
+outer exit **one** after 12,869.1265 managed seconds. Only
+`ApplicationPackageModelImportsLibraries` failed, on four private proof lookup/type
+errors. Its 242 successful sibling builds remain retained. This
+[failed run](../../evidence/bounded-library-packages-416-20261129/external-review-validation/lean-source-failed/README.md)
+is not a successful union audit. It used three workers/threads on CPUs 0–2,
+16,384 MiB per process and a recorded memory reason. Sampled summed RSS reached
+28.84 GiB; that is an observation, not a proven peak.
 
-1. Finish focused Lean name/source, procedure-mode consumers, source selection,
-   own-fallback endpoints, recursive model/import consistency and wrapper joins.
-   Cover full native domains; no bound becomes an admission restriction.
-2. Independently review the changed joins, original-source reading selection,
-   model dictionaries, early returns, source slicing and remaining call domains.
-3. Complete the Linux Lean/source/module/axiom/provenance checkpoint using
-   applicable caches. The native checkpoint above remains subject to final
-   source/tool applicability.
-4. Run the 31 selected fresh regressions, reconcile actual final discovery and
-   obtain independent acceptance of all retained and fresh rows. Honor the shared
-   eight-CPU allocation and retain failed attempts as failed. Complete native and
-   Lean assurance remain separate requirements.
+The [four-line correction and independent checked review](import-private-proof-fields-static-review.md)
+preserve every data value, theorem statement, domain, proof budget and source
+equation. Only the private proof expressions now elaborate in proof contexts.
+Author commit `67836dbd1a` is integrated as `7b1bcce6df`. The
+[successful source retry and complete Lean provenance](../../evidence/bounded-library-packages-416-20261129/external-review-validation/lean-source-complete/README.md)
+record:
 
-No finding is closed by an unvalidated source commit, and no merge or successor
-feature is authorized at this boundary.
+- Source union `20261130T051337-c616b8fc3f4e`, outer zero: the two import modules
+  rebuilt, 1,504 objects reused, fresh audit of 1,506 modules / 204,918 declarations.
+  Managed elapsed was 27.214 seconds.
+- Complete `Silver.Audit` run `20261130T051903-4326b88c55a2`, outer zero: six
+  modules rebuilt, fresh audit of all 1,686 project modules / 220,190 declarations,
+  using only `propext`, `Classical.choice` and `Quot.sound`. Managed elapsed was
+  39.053 seconds. It includes the closed import witness, actual-source endpoint
+  and authoritative source certificates.
+
+All 1,796 governed inputs and both tools matched the final implementation and
+captured provenance; 1,688 workspace inputs and 10,108 compiled files were
+rehashed. Both successful runs used eight workers/threads on CPUs 0–7,
+16,384 MiB per process and a 16 MiB stack. These were warm incremental builds
+with fresh audits, not clean rebuilds or independent kernel replays. Native and
+dense Lean used the shared eight-CPU allocation sequentially. All proof resources
+were released before the final regression batches.
+
+The [independent regression preflight](regression-reuse-preflight.md) selected
+31 fresh tests. [All five final batches](../../evidence/bounded-library-packages-416-20261129/external-review-validation/regressions/README.md)
+passed at frozen implementation `7b1bcce6df`, with actual outer exits zero:
+eight source-policy, sixteen platform, five package-name, one catalogue and one
+native-auditor method. The launcher recorded a 16 MiB stack, affinity 0–7,
+eight managed workers, unchanged 2,011-input maps and unchanged compiler hash.
+Actual discovery matched 822 distinct literal IDs / 813 normalized IDs.
+
+[Independent final reconciliation](regression-final-reconciliation.md) accepted
+**768 original full-run passes + 9 certificate-repair passes + 12 Rosetta passes
++ 2 Python package-policy passes + 31 fresh passes = 822 covered IDs**. The sets
+are disjoint, with no missing, failed or skipped selected result. It checked the
+actual retained and fresh outcomes, shared fixture defaults, relevant source/tool
+changes and native evidence applicability. All 154 tracked native inputs and
+twelve tools still match; the two generated checkout-path substitutions remain
+explicit qualifications. The original full run remains **failed** (816 passes
+and one fixture error among 817 executions). This is reviewed complete coverage,
+not a fresh full-suite pass. No full-suite fallback is required.
+
+| Finding | Validated disposition |
+| --- | --- |
+| U1 / #437 | Nine exact filename exclusions, matching language/catalogue/source bindings, eight complete native focused checks, 43 filename controls, fresh name/catalogue regressions and the complete native/source checkpoints. Working canonical spellings remain admitted. |
+| L1 and L3 / #438 | Checked agreement between arbitrary original readings is consumed by both source-only pipeline endpoints; procedure input-mode discrimination and the actual-fallback bounds/safety exports are covered by focused joins and the complete source/root audit. |
+| L2 / #439 | The shared recursive reader/library instance constructs `Actual.modelImports`; its consistency theorem and actual-source consumers are included in the successful source union and complete audit after the reviewed proof-reference repair. |
+| L4 / #440 | Checked native callee meanings compose through wrapper success/rejection paths and reached preconditions. Independent join review and focused/complete source audits passed. |
+| L5 / #441 | Shared negative fixtures exercise both native and Python package auditors, including the per-callee write-set control; all affected methods have applicable successful final results. No report acceptance rule was weakened. |
+
+The source-only tool model and joint reader witness do not verify GNAT/GNATprove
+or remove physical obligation-generation, permitted-elimination, pinned-solver
+or compilation/runtime premises. The [assurance account](../../assurance.md#bounded-library-packages)
+retains those boundaries. Earlier reviews and their partial-coverage limitations
+remain history; the final reconciliation is a scoped evidence/readiness
+confirmation, not a new comprehensive external proof review.
+
+Implementation is `7b1bcce6df`. Evidence commits are `b3032510d8` (failed source),
+`d8cb47ead7` (source retry/complete Lean) and `4573b2b369` (fresh regressions).
+Current documentation follows those immutable input records. Findings are ready
+for closure when PR #424 reaches main; they are not closed on this branch.
+PR #424 is ready for owner review, unmerged, with no successor implementation
+authorized. CLI memory was not updated.

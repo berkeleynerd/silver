@@ -1,15 +1,13 @@
 # Silver language specification
 
 The bounded-library-package fragment for [#416](https://github.com/berkeleynerd/silver/issues/416)
-is implemented within the rules below. The later
-[external-review response](docs/reviews/review-f6b7e22223/README.md) includes an
-explicit runtime-filename restriction and proof-source repairs awaiting
-validation; the owner has now authorized those runs. The
-[capability record](docs/bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
-retains the earlier complete Linux native/Lean and regression checkpoint for
-candidate `bfe6f52743`, with its [verbatim closing verdict](docs/evidence/bounded-library-packages-416-20261129/final-rosetta/README.md).
-Those historical results do not validate the current repairs or establish merge
-readiness.
+is implemented within the rules below. The
+[November 30 repaired checkpoint](docs/bounded-library-packages.md#external-review-validation--2026-11-30)
+records complete Linux native and Lean/actual-source assurance and independently
+accepted regression coverage after the
+[external-review response](docs/reviews/review-f6b7e22223/README.md), including the
+explicit runtime-filename restriction. PR #424 is ready for owner review and
+remains unmerged. Earlier checkpoints retain their original input scope.
 
 The named constrained Integer-array additions for
 [#410](https://github.com/berkeleynerd/silver/issues/410) are supported within the

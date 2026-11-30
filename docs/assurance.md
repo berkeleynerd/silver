@@ -70,34 +70,23 @@ runtime imports, ABI and environmental assumptions used throughout.
 
 ## Bounded library packages
 
-**Current repair boundary, 2026-11-29:** the later
-[external review and assessment](reviews/review-f6b7e22223/README.md) supersede
-the closing readiness verdict below. Package-name admission and the source-only
-pipeline, joint import model and native-wrapper composition have prepared source
-repairs and scoped static reviews. The endpoints now state and consume agreement
-between arbitrary original readings, including ordered checks and execution in
-every environment; the audit root includes the closed joint import model.
-The owner has now authorized proof validation; these source changes remain
-unverified until the required runs succeed.
-The prior endpoint is conditional on `Actual.Imports`, whose joint model was
-missing, and evaluated several wrapper calls through model slots. Its tool
-contract has a mathematical instance but allowed build to take a semantic
-witness. These are the specific limitations addressed by the pending proofs, not additional
-approved trusted-tool assumptions.
+**Repaired proof checkpoint, 2026-11-30:** the
+[external-review response](reviews/review-f6b7e22223/README.md) has passed complete
+Linux x86_64 native and Lean/source validation. Package-name admission, the
+source-only pipeline, the closed joint import model and native-wrapper
+composition are covered by the repaired checkpoint. Both public pipeline
+endpoints consume agreement between arbitrary original readings of the same
+Bundle, including ordered checks and execution in every environment. Safety
+exports cover the program's actual fallback. The wrapper composes checked
+native callees on successful and rejected paths, with their reached-state
+preconditions; the complete audit includes the concrete `Actual.modelImports`
+witness and `model_imports_nonempty` theorem.
 
-The [package capability](bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
-has passed complete native and Lean/source assurance, the current compiler build
-and independently accepted complete regression/sample coverage on Linux x86_64.
-The [regression record](evidence/bounded-library-packages-416-20261129/final-regressions/README.md)
-preserves the failed original attempt and accepted composition of 800 retained
-passes with 17 fresh affected-file passes. Its test-only fixture repair changes
-no compiler, proof, generator, sample or admitted rule. Independent closing
-reconciliation accepted exact candidate `bfe6f52743` and the final 788 retained +
-17 fresh certificate-file + 12 fresh Rosetta-file composition, covering all 817
-literal IDs without an uncovered/failing/skipped result. Its
-[verbatim verdict](evidence/bounded-library-packages-416-20261129/final-rosetta/closing-review.original.md.gz)
-is distinct from the universal/source argument below. Examples exercise that
-argument and do not replace it.
+The [current capability checkpoint](bounded-library-packages.md#external-review-validation--2026-11-30)
+separates complete proof evidence, regression applicability and readiness.
+The [earlier reconciliation](bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
+and its `bfe6f52743` closing verdict retain their original input scope. Examples
+exercise the universal/source argument below and do not replace it.
 `ApplicationPackageOriginalSourceAssurance` connects accepted native `Analyze`
 execution on the original specification/body/Main Bundle to source-derived
 declaration and routine inventories, checked effects, initialization and runtime
@@ -131,10 +120,13 @@ faithful generation associates emitted checks with source schemas; it does not
 prove that physical GNATprove generation omitted no required obligation.
 Complete production of obligations, permitted static elimination, pinned-solver
 completion and compilation/runtime preservation remain explicit trusted-tool
-assumptions. The existing tool consistency model establishes that its
-witness-indexed tool interface is inhabited, not verification of those tools
-or joint inhabitation of the package reader imports. The package source endpoint is imported by the
-whole-project root and covered by the complete audit.
+assumptions. The repaired consistency model supplies source-only parse,
+generation and build operations on the original Bundle, with one artifact whose
+execution agrees with every original reading. The separate closed import model
+establishes joint inhabitation of the package reader/library assumptions. Neither
+model verifies GNATprove or GNAT or removes the external-tool premises above.
+The package source endpoint and both models are imported by the whole-project
+root and covered by the [complete audit](evidence/bounded-library-packages-416-20261129/external-review-validation/lean-source-complete/README.md).
 
 ## Small nonrecursive scalar functions
 

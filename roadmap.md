@@ -88,27 +88,21 @@ implementation increment; #421 starts
 with feasibility and remains incomplete until its later integration. The other
 four implementation issues remain Backlog. Feature merge is a separate decision.
 
-**External-review source repairs prepared, 2026-11-29 (PR #424):** the later
-[proof review and assessment](docs/reviews/review-f6b7e22223/README.md) found
-runtime filename admission failures and incomplete proof connections. The owner
-initially authorized source repairs alone and has now authorized validation. Name/mode repairs,
-source-only semantics with arbitrary-reading agreement, actual-fallback safety,
-joint reader imports and native-wrapper composition are integrated, alongside
-package auditor tests and documentation. Scoped static reviews and ordinary
-build/admission/auditor checks passed. Findings #437–#441 remain open for focused
-and complete assurance. No merge or successor
-starts at this checkpoint.
+**External-review validation complete, 2026-11-30 (PR #424):** the
+[repaired checkpoint](docs/bounded-library-packages.md#external-review-validation--2026-11-30)
+records complete native and Lean/actual-source assurance, the compiler build and
+independently accepted complete regression coverage. The
+[response](docs/reviews/review-f6b7e22223/README.md) resolves runtime filename
+failures, source-only semantics with arbitrary-reading agreement, actual-fallback
+safety, joint reader imports, native-wrapper composition and package auditor
+coverage. Findings #437–#441 are repaired and validated in the PR and remain open
+until merge. PR #424 is ready for owner review and remains unmerged.
 
-**Earlier Linux checkpoint, superseded for readiness by that review:**
-#416 has complete native/Lean actual-source assurance, a successful current
-compiler build and independently accepted complete regression/sample coverage.
-The original full attempt remains failed; the exact test-only fixture repair
-and 800 retained plus 17 fresh passes account for every required test. The
-isolated Rosetta candidate gains Include a file and Queue/Definition only;
-final render, all 12 focused checks and independent closing reconciliation
-passed. PR #424 remains unmerged; those results describe the earlier input bytes.
-No successor or feature merge is authorized. The [capability record](docs/bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
-retains the actual evidence, scoped acceptance and historical failures.
+The [earlier November 29 checkpoint](docs/bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
+retains its historical inputs and closing verdict; failed attempts remain failed.
+The precise Rosetta gains remain Include a file and Queue/Definition, with the
+counter as a composition sample. Broad packages stays unsupported. No feature
+merge or successor implementation is authorized by this checkpoint.
 
 | Order | Planned increment | Issue |
 | --- | --- | --- |

@@ -1,36 +1,30 @@
 # Bounded library packages and application units
 
-**External-review source repairs prepared; validation authorized, 2026-11-29.** The later
-[review and response](reviews/review-f6b7e22223/README.md) identified runtime
-filename admission failures and incomplete proof connections (#437–#441).
-The owner initially withheld new proof runs, then authorized the validation
-sequence after the source checkpoint and timing estimate. The source
-changes and scoped static reviews are integrated; ordinary build, admission,
-catalogue and report-auditor checks passed. Current edits still require focused
-and complete assurance before merge; prior results below
-describe the earlier sources. Feature merge and successor implementation remain
-unauthorized.
+**External-review validation complete, 2026-11-30.** The repairs for
+[#437–#441](reviews/review-f6b7e22223/README.md) have passed complete Linux x86_64
+native and Lean/actual-source assurance, a current compiler build and independently
+accepted complete regression coverage. The [repaired checkpoint](#external-review-validation--2026-11-30)
+records the checked implementation, retained failures, cache reuse and review
+scope. PR #424 is ready for owner review and remains unmerged; feature merge and
+successor implementation are not authorized.
 
-Earlier Linux checkpoint, 2026-11-29: complete Linux native and Lean/actual-source
-assurance, the current compiler build and independently accepted complete
-regression/sample coverage have passed. All six findings #426–#431 have integrated
-repairs and their recorded scoped reviews. The original 817-test attempt remains
-failed with one test-fixture `ZeroDivisionError`; accepted final coverage is 788
-unchanged passes, 17 fresh certificate-file passes and 12 fresh Rosetta-file
-passes, with no uncovered, failing or skipped IDs. Final deterministic Rosetta rendering and all 12 focused tests passed;
-independent closing reconciliation accepted exact candidate `bfe6f52743`.
-That closing review predates the external findings and does not clear the
-current repairs.
+The earlier November 29 checkpoint and its `bfe6f52743` closing verdict remain
+[historical evidence](#final-delivery-reconciliation--2026-11-29). They preceded
+the external findings. The [repair record](reviews/review-f6b7e22223/README.md)
+identifies the filename restriction, agreement between arbitrary original
+readings, source-only tool endpoints, closed joint import model, actual-fallback
+safety, procedure-mode guard and checked native wrapper composition.
 
-The [repair record](reviews/review-f6b7e22223/README.md#prepared-source-changes)
-identifies the runtime-name restriction, original-reading agreement consumed by
-the source-only endpoints, closed joint import model, actual-fallback exports,
-mode guard and native wrapper composition. It distinguishes each unverified
-formal argument from the non-proof tests and retains the independent reviews.
-
-| Repair round | Selected settings | Result and remaining work |
+| Repair round | Selected settings | Outcome |
 | --- | --- | --- |
-| November 29 external-review response | Proof design and independent static review: GPT-6 Astra / Max; live lead settings not independently exposed | Source repairs integrated. Ordinary compiler build, five admission methods, catalogue method and three package-auditor methods passed; the final auditor reruns cover eleven rejection cases. No new Lean, GNATprove or solver run was launched after the owner's restriction. Focused contracts and complete assurance remain pending. Whole-team elapsed time and token/cost measurements unavailable. |
+| November 29 source-only response | Proof design and independent static review: GPT-6 Astra / Max | Source repairs and ordinary compiler/admission/catalogue/auditor checks completed under the then-current prohibition on new proof runs. This is the historical source checkpoint, not proof acceptance. |
+| November 29–30 focused contracts and complete native validation | Native monitoring/evidence: GPT-6.1 Sol / High; Lean diagnosis and independent proof review: Astra / Max | Eight focused native checks and 43 filename controls passed; complete native run `20261129T202741-0db6075092bf` passed 21,905 checks in 4 h 20 min 36 s. Focused Lean repairs and wrapper joins passed; failed attempts remain retained. |
+| November 30 source and complete Lean validation | Proof diagnosis and independent review: GPT-6.2 Astra / Max | Seven source chunks passed. The first source union failed after 3 h 34 min on four private proof references; a reviewed four-line repair preserved the successful sibling objects. Source retry and complete audit passed, covering 1,686 modules / 220,190 declarations. |
+| November 30 regression and readiness reconciliation | Independent applicability review: GPT-6.2 Astra / Max; evidence collection: GPT-6.1 Sol / High | All 31 selected fresh tests passed. Independent review accepted the full 822-ID retained/fresh partition and final source applicability. The original failed full run remains failed. |
+
+These are selected settings; live model/effort and whole-team token/cost
+measurements were unavailable. Measured tool durations are recorded separately
+from calendar delivery time. The rounds below retain their historical scope.
 
 ## Selection — 2026-11-22
 
@@ -1463,6 +1457,10 @@ implementation is authorized.
 
 ## Final delivery reconciliation — 2026-11-29
 
+**Historical checkpoint:** the [November 30 repaired checkpoint](#external-review-validation--2026-11-30)
+supersedes this section for current readiness. The outcomes and verdict below
+retain their original scope.
+
 The implemented fragment is `bounded-library-packages`: one original package
 specification/body plus Main, initialized private scalar state, exported Integer
 subtypes and Integer/Boolean constants, and ordered scalar routines. Broad
@@ -1549,3 +1547,89 @@ model/effort and token/cost telemetry are not independently confirmed. The
 independent coverage review records its own confirmed Astra/Extra High turn
 context and measured telemetry separately. Its scope must not be confused with
 universal proof derivation. CLI memory was not updated.
+
+
+## External-review validation — 2026-11-30
+
+**Accepted for PR readiness; unmerged.** The checked implementation is
+`7b1bcce6df`, including the final four-line private proof-reference correction.
+The [external-review response](reviews/review-f6b7e22223/README.md) records the
+original target `f6b7e22223`, the findings, each repair and the scoped independent
+reviews. This checkpoint supersedes the earlier `bfe6f52743` readiness account.
+Subsequent evidence and documentation commits do not change the governed inputs.
+
+The [complete native checkpoint](evidence/bounded-library-packages-416-20261129/external-review-validation/native-full/README.md)
+passed `20261129T202741-0db6075092bf`: **21,905 checks** (2,060 flow and 19,845
+proof), 81 units and 1,370 entities, with strict complete coverage/report/provenance
+audit and outer exit zero. It took 15,635.933 seconds (4 h 20 min 36 s), using
+eight workers and matching Why3 sessions/solver cache. This was a complete warm
+run, not a cold measurement. All 154 tracked native inputs and twelve tools match
+the final implementation; the retained comparison explicitly qualifies generated
+checkout-path differences. Eight complete-helper/unit checks and 43 filename
+controls passed before that run. The compiler was rebuilt from these native bytes.
+
+The seven changed source chunks passed in `20261130T011847-2b94b546b766`.
+The [first source union](evidence/bounded-library-packages-416-20261129/external-review-validation/lean-source-failed/README.md)
+`20261130T013359-d1462217fc20` remains **failed**, outer exit one after
+12,869.1265 managed seconds. Four exported proof fields could not resolve private
+proof references. Its 242 successful sibling builds were preserved; the
+[independently reviewed correction](reviews/review-f6b7e22223/import-private-proof-fields-static-review.md)
+changes only four proof expressions, preserving theorem statements, domains and
+source equations. The [source retry and complete Lean packet](evidence/bounded-library-packages-416-20261129/external-review-validation/lean-source-complete/README.md)
+records both successful follow-ups:
+
+- `20261130T051337-c616b8fc3f4e`: fresh source-union audit of 1,506 modules /
+  204,918 declarations; two import modules rebuilt, 1,504 objects reused;
+  27.214 managed seconds and outer exit zero.
+- `20261130T051903-4326b88c55a2`: complete audit of **1,686 modules / 220,190
+  declarations**, with only `propext`, `Classical.choice` and `Quot.sound`;
+  six modules rebuilt, 39.053 managed seconds and outer exit zero. All 1,796
+  governed inputs, both tools, 1,688 workspace inputs and 10,108 compiled files
+  were checked against provenance. The authoritative source endpoint, concrete
+  joint import witness, source certificates and complete root are included.
+
+These are warm incremental Linux checks with fresh audits, not clean rebuilds
+or independent kernel replays. The short final runs depend on the retained
+successful work from the earlier long attempt. Native and dense Lean ran
+sequentially within the host's eight-CPU allocation. The dense source attempt
+used three workers/threads on CPUs 0–2 with a recorded memory reason; successful
+retry and complete Lean used eight workers/threads on CPUs 0–7, 16,384 MiB per
+process and 16 MiB stack. All validation resources were released afterwards.
+
+[Fresh regressions](evidence/bounded-library-packages-416-20261129/external-review-validation/regressions/README.md)
+passed **31 distinct tests** across five managed batches on `7b1bcce6df`:
+eight source-policy methods, sixteen platform methods, five package-name methods,
+one catalogue method and one native package-auditor method. Every outer exit was
+zero; the launcher took 296.313 seconds. The unchanged 2,011-input map and compiler
+hash, actual discovery, 16 MiB stack and CPU affinity 0–7 are retained.
+[Independent final reconciliation](reviews/review-f6b7e22223/regression-final-reconciliation.md)
+accepts the complete partition:
+
+| Selected successful evidence | Literal test IDs |
+| --- | ---: |
+| Retained original full-run passes | 768 |
+| Retained certificate-repair passes | 9 |
+| Retained final Rosetta passes | 12 |
+| Recent Python package-policy passes | 2 |
+| Fresh final-source passes | 31 |
+| **Complete covered inventory** | **822** |
+
+The partition has no missing, duplicate, failed or skipped selected row; removing
+only the leading `tests.` alias yields 813 normalized IDs. This is reviewed
+complete coverage, **not a fresh full-suite pass**. Original full run
+`20261129T131503-f46328209465` remains failed (816 passes and one fixture error
+among 817 executions). Every failed or affected test has an applicable successful
+replacement. The independent review also confirms complete native and Lean
+input applicability to the final source and preserves the documented tool boundary.
+
+The two Rosetta gains remain **Include a file** and **Queue/Definition**. The
+counter is a composition sample; these review repairs add no mapping. The
+retained successful Rosetta run and its inputs remain applicable. Broad packages
+and the later Ravenscar increments remain outside this delivery.
+
+The checked source was integrated at `7b1bcce6df`; source-failure evidence is
+`b3032510d8`, successful source/complete Lean evidence is `d8cb47ead7`, and fresh
+regression evidence is `4573b2b369`. Findings #437–#441 are repaired and validated
+in the PR, with closure deferred until it reaches main. No merge or successor
+implementation is authorized. Linux x86_64 is the actual validation platform;
+no new macOS or CI result is claimed. CLI memory was not updated.
