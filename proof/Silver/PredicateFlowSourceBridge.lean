@@ -121,12 +121,27 @@ def ReadingExpr.eval (locals : Locals) : ReadingExpr → Binding
           ((locals.context.names.items locals.index).mutable = true ∨ locals.context.declarations < locals.index)
       then yes.eval locals else no.eval locals
 
-def ReadingExpr.render : ReadingExpr → List String
-  | .original => expectedTokens "Context.Scalar_Names.Items (Index)"
-  | .withBounds => expectedTokens "(Context.Scalar_Names.Items (Index) with delta Bounds => Facts.Values (Index))"
+/-- The flat helper takes these two fields as parameters. Its lookup and the
+materialized body-context overlay use the same condition and binding update. -/
+inductive ReadingInputs | context | flat
+
+def ReadingInputs.names : ReadingInputs → List String
+  | .context => expectedTokens "Context.Scalar_Names"
+  | .flat => ["names"]
+
+def ReadingInputs.declarations : ReadingInputs → List String
+  | .context => expectedTokens "Context.Declaration_Count"
+  | .flat => ["declaration_count"]
+
+def ReadingExpr.renderWith (inputs : ReadingInputs) : ReadingExpr → List String
+  | .original => inputs.names ++ expectedTokens ".Items (Index)"
+  | .withBounds => ["("] ++ inputs.names ++ expectedTokens ".Items (Index) with delta Bounds => Facts.Values (Index))"
   | .ifActiveRefinable yes no =>
-      expectedTokens "(if Index <= Facts.Count and then (Context.Scalar_Names.Items (Index).Mutable or else Index > Context.Declaration_Count) then" ++
-      yes.render ++ ["else"] ++ no.render ++ [")"]
+      expectedTokens "(if Index <= Facts.Count and then (" ++ inputs.names ++
+      expectedTokens ".Items (Index).Mutable or else Index >" ++ inputs.declarations ++ [")", "then"] ++
+      yes.renderWith inputs ++ ["else"] ++ no.renderWith inputs ++ [")"]
+
+def ReadingExpr.render := ReadingExpr.renderWith .context
 
 def initialCount : CountExpr := .context
 def initialPathExpr : PathExpr := .initial
