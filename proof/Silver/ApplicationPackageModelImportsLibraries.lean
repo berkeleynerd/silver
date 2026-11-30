@@ -22,7 +22,7 @@ private theorem lexical : Compose.Lexical.Meaning Compose.Expressions.modelCalls
 def shared : ApplicationPackageImports.Imports where
   composed := Compose.Expressions.modelCalls
   domain := Predicate.OuterReadiness.domain
-  inherited := helpers.toRawHelperEquations
+  inherited := by exact helpers.toRawHelperEquations
   lexical := Guarded.Expressions.modelCalls
   token := fixedAt
   lexicalSource := Compose.Lexical.model_interpreted
@@ -74,14 +74,14 @@ def declarations : ApplicationPackageMain.DeclarationLibraries where
     outputCalls := Output.Expressions.modelCalls
     output := Output.Expressions.modelPrimitives
     outputSource := Output.Expressions.model_interpreted.primitive }
-  helpers := helpers
+  helpers := by exact helpers
 
 def inherited : ApplicationPackageBodies.Inherited.Libraries where
   inherited := shared.composed
   domain := shared.domain
   source := shared.inherited
   calls := Predicate.BodyLibraries.modelCalls
-  definitions := Predicate.BodyLibraries.model_definitions shared.inherited lexical
+  definitions := Predicate.BodyLibraries.model_definitions shared.inherited (by exact lexical)
 
 def effects : ApplicationPackageEffects.Imports where
   packages := shared.packages
@@ -157,7 +157,7 @@ def recursive : ApplicationPackageBodies.RecursiveSource.Libraries where
         links := Predicate.ProcedureCallNative.model_imports_links shared.inherited
         definitions := Predicate.ProcedureCallNative.model_definitions }
       validity := validity } }
-  lexical := lexical
+  lexical := by exact lexical
   stop := ApplicationPackageBodies.StatementImports.StopLibrary.expression inherited
 
 end Silver.ApplicationPackageOriginal.Actual.ModelLibraries
