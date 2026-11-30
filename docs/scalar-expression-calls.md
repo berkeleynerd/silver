@@ -1,6 +1,6 @@
 # Scalar expression calls and ordinary operators
 
-**Authorized capability plan, 2026-11-30; implementation and validation pending.**
+**Authorized capability plan, 2026-11-30; implementation underway, validation incomplete.**
 The owner selected [#444](https://github.com/berkeleynerd/silver/issues/444)
 after the language-planning cleanup and instructed **“Proceed.”** The
 [dated authorization](session-memory.md#2026-11-30--scalar-expression-calls-and-ordinary-operators-selected)
@@ -341,3 +341,25 @@ Runtime setting telemetry, model billing and cost/token totals are unavailable
 to this documentation subthread; do not infer them from selected labels or saved
 defaults. This plan was prepared by static document/issue inspection only: no
 build, test, native proof or Lean proof was run for it.
+
+## Implementation rounds
+
+Draft [PR #466](https://github.com/berkeleynerd/silver/pull/466) carries this
+batch. The [first evidence packet](evidence/scalar-expression-calls-444-20261130/README.md)
+retains the design reports, producer inputs, original outputs and failed attempts.
+The [independent association review](reviews/review-scalar-operators-association-20261130.md)
+accepts the existing pinned premise and records the remaining evidence limits.
+Current supported-language claims have not changed.
+
+| UTC, 2026-11-30 | Work and selected settings | Result and next check |
+| --- | --- | --- |
+| Planning through 14:35 | Native contract and Lean/source design: Astra Max; inventory and plan: GPT-6.1 Sol Extra High. Lead selection was not recorded; runtime telemetry and token/cost totals were unavailable. | Authorization reached main in #460. Milestone 29 and #461–#465 created together; all named positions and the shared checkpoint are in the committed plan. |
+| 14:30–14:39 | Lead producer discovery and auditor implementation; native designer checked raw records; independent premise review: Astra Max. | Main and package discovery probes pass after two invocation/source-fixture repairs. Exact application advisory policy and seven new/affected Python auditor tests are committed. The retained discovery inputs are not themselves Silver-admitted examples. |
+| 14:36–14:48 | Native parser/contracts: Astra Max; typed `abs` semantics: Astra Max. | Native candidate `94a5724dd6` builds. The first focused Lean union passes at `8eac79c72c` in run `20261130T144320-1360e294a816`, auditing 7,735 declarations. This covers the typed interval/obligation foundation, not the complete source grammar. Seventeen admission/auditor tests expose two fixture errors, corrected without changing admission; their reruns pass. |
+| 14:48 onward | Native/source diagnosis and independent implementation review: Astra Max. | A new near-source-limit grouped initializer raises STORAGE_ERROR at the inherited 8 MiB stack. Repair grouping without reducing source capacity before expensive proofs. `0a7a74439d` separately fixes a same-cursor ghost termination rank and uses the established opening-character spelling required by source-certificate extraction. Actual-source helper checks and the stack repair remain in progress. |
+
+The complete native/Lean checkpoint, later call/initializer/expression-function
+increments, final sample delivery and readiness review remain outstanding.
+The measured run durations in the evidence packet distinguish successful
+checks, fixture/invocation repairs and the actual parser failure; elapsed
+compiler/prover time is not a model-quality comparison.
