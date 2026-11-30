@@ -26,8 +26,10 @@ private theorem store_formal (text : Source) (valid : ValidText text) (completin
     storeFormal source.signatureWithAppend text completing before state first last slot mode mark =
       storeFormal source.signatureBase text completing before state first last slot mode mark := by
   let frame := {state.header with position := mark.after}
+  have imported := framed.imported_types valid
   have domain : ApplicationPackageRoutineFrame.AppendFrame frame :=
-    ⟨framed.typed.scalarCount, framed.typed.booleanCount, framed.imported_types valid⟩
+    ⟨framed.typed.scalarCount, framed.typed.booleanCount,
+      ⟨imported.functions, imported.procedures, imported.arrays⟩⟩
   have appended : source.signatureWithAppend.append frame ⟨first,last⟩ mark mode =
       source.signatureBase.append frame ⟨first,last⟩ mark mode :=
     source.completion.routine.append_meaning frame domain ⟨first,last⟩ mark mode span.1 span.2.1
@@ -50,7 +52,11 @@ private theorem formal_name (text : Source) (valid : ValidText text) (completing
   let hidden := source.signatureBase.hideOuter text state.header state.info ⟨first,last⟩
   have reads : hidden = ApplicationPackageFrames.hideOuter text state.header state.info ⟨first,last⟩ :=
     source.completion.objects.names.hide_outer valid framed state.info ⟨first,last⟩ span
+  have duplicates : duplicateFormal source.signatureWithAppend text completing state.info
+      ⟨first,last⟩ state.formalStart state.formalCount =
+    duplicateFormal source.signatureBase text completing state.info ⟨first,last⟩ state.formalStart state.formalCount := rfl
   unfold readFormalName
+  rw [duplicates]
   split
   · rfl
   · change (if hidden.position = 0 then _ else _) = (if hidden.position = 0 then _ else _)
@@ -86,7 +92,10 @@ private theorem formal_step {text : Source} (valid : ValidText text) (completing
     have span := (ApplicationPackageNames.Native.validName_domain (checked.symm.trans named)).2
     split
     · rfl
-    · exact source.formal_name text valid completing state.header.position _ framed first last _ span
+    · let slot := if completing then state.formalStart + state.formalCount else state.info.parameters.length + 1
+      let formalStart := if !completing && decide (state.formalCount = 0) then slot else state.formalStart
+      exact source.formal_name text valid completing state.header.position {state with formalStart}
+        framed first last slot span
 
 private theorem formal_loop {text : Source} (valid : ValidText text) {completing : Bool}
     {state : SignatureState} {exit : SignatureExit} (run : SignatureLoop source.signatureBase text completing state exit)
@@ -95,9 +104,12 @@ private theorem formal_loop {text : Source} (valid : ValidText text) {completing
   induction run with
   | returned step => exact .returned ((source.formal_step valid completing _ framed).trans step)
   | ready step => exact .ready ((source.formal_step valid completing _ framed).trans step)
-  | next step _ ih =>
-    have after := signature_step_framed completing _ framed
-    rw [← source.completion.objects.names.signature_step valid completing _ framed, step] at after
+  | @next before _ _ step _ ih =>
+    have same : signatureStep source.signatureBase text completing before =
+        signatureStep modelSignatureCalls text completing before :=
+      source.completion.objects.names.signature_step valid completing before framed
+    have after := signature_step_framed completing before framed
+    rw [← same, step] at after
     exact .next ((source.formal_step valid completing _ framed).trans step) (ih after)
 
 /-- The complete two-output Signature execution with the native full-storage
@@ -113,22 +125,31 @@ theorem signature_with_append (assertions : SignatureNative.Calls) (procedures :
       (SignatureNative.inputLocals prior text outer info completing) (fun after => result = SignatureNative.projectResult after) ↔
       result = source.completion.signature.call text outer info completing := by
   let base := source.signatureBase
-  let functions := {assertions with base := base}
   let value := source.completion.signature.call text outer info completing
   have original : SignatureExec base text outer info completing value :=
-    (SignatureNative.exec_iff functions {procedures with appendFormal := appendFormal} backing prior text outer info completing value).mp
-      (source.signature_call assertions procedures backing prior valid outer framed info completing)
+    source.completion.signature.execution text valid outer framed info completing
   have full : SignatureExec source.signatureWithAppend text outer info completing value := by
     have unchanged : signatureStart source.signatureWithAppend text outer info completing =
         signatureStart base text outer info completing := rfl
-    have start : signatureStart base text outer info completing = signatureStart modelSignatureCalls text outer info completing :=
-      source.completion.objects.names.signature_start modelSignatureCalls valid outer framed info completing
+    have finish (state : SignatureState) :
+        finishSignature source.signatureWithAppend text outer completing state =
+          finishSignature base text outer completing state := rfl
+    let names := source.completion.objects.names
+    have start := names.signature_start
+      {modelSignatureCalls with stateValid := fun text frame =>
+        ApplicationPackageFrames.Native.frameCalls names.shared names.validity _ .validState text frame}
+      valid outer framed info completing
+    change signatureStart base text outer info completing =
+      signatureStart modelSignatureCalls text outer info completing at start
     have domain := signature_start_framed outer framed info completing
     unfold SignatureExec at original ⊢
     rw [unchanged]
     cases selected : signatureStart base text outer info completing with
     | returned failed => simpa only [selected] using original
-    | ready finalState => simpa only [selected] using original
+    | ready finalState =>
+      change value = finishSignature source.signatureWithAppend text outer completing finalState
+      rw [finish finalState]
+      simpa only [selected] using original
     | loop state =>
       rw [← start, selected] at domain
       rw [selected] at original

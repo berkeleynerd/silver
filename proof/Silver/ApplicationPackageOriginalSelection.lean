@@ -50,8 +50,8 @@ private theorem argument_literal_fields {text fallback : Source} {before after :
       LiteralReading text (argumentDefaultPosition text before) fallback (argumentParts text before).fallback := by
   cases read with
   | argument parts _ _ _ literal =>
-    cases parts
-    exact ⟨rfl, rfl, rfl, rfl, literal⟩
+    refine ⟨congrArg ArgumentParts.first parts, rfl, rfl, rfl, ?_⟩
+    rwa [parts]
 
 private theorem argument_literal_unique {text left right : Source} {first second entry : ParserState}
     (one : ArgumentAt text first left entry) (two : ArgumentAt text second right entry) :
