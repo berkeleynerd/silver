@@ -108,6 +108,11 @@ private theorem evaluate_caller (a b : Caller) (entries : List (Occurrence.Entry
     rw [ih]
     rfl
 
+theorem Scope.evaluator_with_caller (s : Scope) (frame : Frame) (caller : Caller) :
+    s.evaluator frame = evaluateAt (expressionActualOps caller) s.entries (selectedBodies s.catalog s.definitions s.packages frame) := by
+  funext state key
+  exact congrFun (congrFun (evaluate_caller _ _ _ _ (key.site.width + 1)) state) key
+
 structure Scope.Ready (s : Scope) (ctx : EntryContext) (caller : Caller) : Prop where
   definitions : DefinitionsChecked [] s.definitions
   packages : SummaryRoutinesSafeFrom ctx.schema .empty s.packages
@@ -116,13 +121,9 @@ structure Scope.Ready (s : Scope) (ctx : EntryContext) (caller : Caller) : Prop 
 theorem Scope.agrees {s : Scope} {ctx : EntryContext} {caller : Caller} {args : Inputs}
     (ready : s.Ready ctx caller) (entry : args.Fits ctx) :
     Agrees caller.Allows (s.checker ctx caller) (s.evaluator args.globals) := by
-  unfold checker evaluator
+  rw [Scope.evaluator_with_caller s _ caller]
+  unfold checker
   rw [checkAt_declarations _ _ (selectedBodies_declarations s.catalog s.definitions s.packages (initialState ctx.schema) args.globals)]
-  have eq : evaluateAt (expressionActualOps evaluationCaller) s.entries (selectedBodies s.catalog s.definitions s.packages args.globals) =
-      evaluateAt (expressionActualOps caller) s.entries (selectedBodies s.catalog s.definitions s.packages args.globals) := by
-    funext state key
-    exact congrFun (congrFun (evaluate_caller _ _ _ _ (key.site.width + 1)) state) key
-  rw [eq]
   exact checked_execution (expressionActualOps_sound caller) ready.actuals
     (fun _ _ selected _ => selectedBodies_sound ready.definitions ready.packages entry.globals selected _)
 
