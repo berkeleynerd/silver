@@ -1,5 +1,21 @@
 # Session memory
 
+## 2026-11-30 — Merge bounded library packages
+
+After the repaired PR passed complete native and Lean/source validation and
+independent regression/readiness reconciliation, the owner instructed
+**“Please merge.”** This authorizes merging
+[PR #424](https://github.com/berkeleynerd/silver/pull/424) and completing its linked
+issue and board records. The accepted candidate was `9002601fc8`, with governed
+implementation `7b1bcce6df`; the merge-authorization update changes documentation
+only. The [validated checkpoint](bounded-library-packages.md#external-review-validation--2026-11-30)
+remains applicable. This supersedes the earlier merge hold for this PR.
+
+The bounded package increment is complete on Linux. The remaining Ravenscar
+increments and milestone stay open; no successor implementation is selected.
+The eight-CPU allocation and stop-Worca instruction remain. CLI memory was not
+updated.
+
 ## 2026-11-30 — Package-review validation complete
 
 The owner-authorized #416 / PR #424 validation sequence is complete. The

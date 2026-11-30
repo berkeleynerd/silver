@@ -1,5 +1,11 @@
 # PR #424 external proof review and repair
 
+**Delivery authorized, 2026-11-30:** after accepting the validation/readiness
+checkpoint below, the owner [instructed the merge of PR #424](../../session-memory.md#2026-11-30--merge-bounded-library-packages).
+That authorization supersedes the pre-merge hold retained in this dated report.
+No proof, regression or source change accompanies the authorization, and no
+successor implementation is selected.
+
 Reviewed commit `f6b7e22223154cb4b2c99a4d12f02b1862a630d8`, base
 `c13e1cd302a2e5b694a40e37d2ae217bb23e139f`, on Linux x86_64, 2026-11-29.
 The owner initially authorized all required repairs **without new proof runs**,

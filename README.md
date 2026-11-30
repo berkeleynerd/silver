@@ -272,8 +272,9 @@ The [November 30 repaired checkpoint](docs/bounded-library-packages.md#external-
 records complete Linux x86_64 native and Lean/actual-source assurance, a current
 compiler build and independently accepted complete regression coverage after the
 [external-review repairs](docs/reviews/review-f6b7e22223/README.md). Earlier
-checkpoints and failed attempts retain their original scope. PR #424 is ready
-for owner review and remains unmerged.
+checkpoints and failed attempts retain their original scope. Delivery through
+[PR #424](https://github.com/berkeleynerd/silver/pull/424) was authorized on
+2026-11-30.
 
 The [Find square difference sample](samples/find_square_difference.adb) stores
 the first matching index and prints ` 501` followed by a newline.

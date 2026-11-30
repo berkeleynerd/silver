@@ -6,8 +6,9 @@ is implemented within the rules below. The
 records complete Linux native and Lean/actual-source assurance and independently
 accepted regression coverage after the
 [external-review response](docs/reviews/review-f6b7e22223/README.md), including the
-explicit runtime-filename restriction. PR #424 is ready for owner review and
-remains unmerged. Earlier checkpoints retain their original input scope.
+explicit runtime-filename restriction. The owner authorized delivery through
+[PR #424](https://github.com/berkeleynerd/silver/pull/424) on 2026-11-30. Earlier
+checkpoints retain their original input scope.
 
 The named constrained Integer-array additions for
 [#410](https://github.com/berkeleynerd/silver/issues/410) are supported within the

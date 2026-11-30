@@ -5,8 +5,10 @@
 native and Lean/actual-source assurance, a current compiler build and independently
 accepted complete regression coverage. The [repaired checkpoint](#external-review-validation--2026-11-30)
 records the checked implementation, retained failures, cache reuse and review
-scope. PR #424 is ready for owner review and remains unmerged; feature merge and
-successor implementation are not authorized.
+scope. The owner [authorized delivery through PR #424](session-memory.md#2026-11-30--merge-bounded-library-packages)
+on 2026-11-30. The remaining Ravenscar increments and milestone stay open;
+no successor implementation is authorized. The dated readiness records below
+preserve their pre-merge scope.
 
 The earlier November 29 checkpoint and its `bfe6f52743` closing verdict remain
 [historical evidence](#final-delivery-reconciliation--2026-11-29). They preceded
