@@ -35,7 +35,7 @@ theorem integer_write_noninterference {expression : Integer.Expr} {store : Integ
       simp only [Integer.Expr.Safe, Integer.Expr.evaluate, next.2, unchanged]
       exact ⟨⟨next.1, safe.2⟩, by trivial⟩
   | positive inner ih | parenthesized inner ih => exact ih safe absent
-  | negative inner ih =>
+  | negative inner ih | absolute inner ih =>
       have next := ih safe.1 absent
       simp only [Integer.Expr.Safe, Integer.Expr.evaluate, next.2]
       exact ⟨⟨next.1, safe.2⟩, by trivial⟩

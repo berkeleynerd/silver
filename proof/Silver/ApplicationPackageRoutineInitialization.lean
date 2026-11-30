@@ -487,7 +487,7 @@ private theorem scalarExpression_of_readsOnly {expression : Integer.Expr} {allow
   induction expression with
   | literal | snapshot | name => rfl
   | indexed => contradiction
-  | positive _ ih | negative _ ih | parenthesized _ ih => exact ih reads
+  | positive _ ih | negative _ ih | absolute _ ih | parenthesized _ ih => exact ih reads
   | add _ _ ihl ihr | subtract _ _ ihl ihr | multiply _ _ ihl ihr
     | divide _ _ ihl ihr | modulo _ _ ihl ihr | remainder _ _ ihl ihr =>
       exact Bool.and_eq_true_iff.mpr ⟨ihl reads.1, ihr reads.2⟩

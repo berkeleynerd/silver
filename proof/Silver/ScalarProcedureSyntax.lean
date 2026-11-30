@@ -48,7 +48,7 @@ def integerMentions (identity : Nat) : Integer.Expr → Bool
   | .literal _ | .snapshot _ => false
   | .name index => identity == index
   | .indexed array index => decide (array.ContainsCell identity) || integerMentions identity index
-  | .positive value | .negative value | .parenthesized value => integerMentions identity value
+  | .positive value | .negative value | .absolute value | .parenthesized value => integerMentions identity value
   | .add left right | .subtract left right | .multiply left right | .divide left right |
     .modulo left right | .remainder left right => integerMentions identity left || integerMentions identity right
 

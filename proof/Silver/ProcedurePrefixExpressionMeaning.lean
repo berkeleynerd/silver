@@ -26,7 +26,7 @@ private theorem integerMentions_readsOnly {expression : Integer.Expr} {count ide
       simp only [integerMentions, beq_eq_false_iff_ne]
       omega
   | indexed => exact False.elim source
-  | positive _ ih | negative _ ih | parenthesized _ ih => exact ih source
+  | positive _ ih | negative _ ih | absolute _ ih | parenthesized _ ih => exact ih source
   | add _ _ ihl ihr | subtract _ _ ihl ihr | multiply _ _ ihl ihr
   | divide _ _ ihl ihr | modulo _ _ ihl ihr | remainder _ _ ihl ihr =>
       exact Bool.or_eq_false_iff.mpr ⟨ihl source.1, ihr source.2⟩

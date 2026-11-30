@@ -226,7 +226,7 @@ theorem inferred_staticness {names : ScalarExpression.Environment} {arrays : Arr
           bounded, ScalarExpression.binding, List.getD_eq_getElem?_getD,
           List.getElem?_eq_none outside, ScalarExpression.emptyBinding]
   | positive value ih | parenthesized value ih => exact ih found
-  | negative value ih =>
+  | negative value ih | absolute value ih =>
       simp only [Integer.Expr.infer, Option.bind_eq_some_iff] at found
       obtain ⟨interval, inferred, _⟩ := found
       exact ih inferred

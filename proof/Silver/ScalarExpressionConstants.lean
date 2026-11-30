@@ -135,6 +135,19 @@ private theorem infer_singleton {ranges : Integer.Ranges} {expression : Integer.
       rw [reduced] at checked
       have same := checked_singleton checked
       simp [same, Integer.Interval.singleton]
+  | absolute value ih =>
+      simp only [Integer.Expr.infer, Option.bind_eq_some_iff] at found
+      obtain ⟨interval, inferred, checked⟩ := found
+      have equal := ih inferred
+      have singleton : interval = .singleton interval.lower := by
+        cases interval; simp_all [Integer.Interval.singleton]
+      have reduced : Integer.checkedAbsolute interval =
+          Integer.checked (.singleton (Integer.magnitude interval.lower)) := by
+        conv => lhs; rw [singleton]
+        exact Integer.checkedAbsolute_singleton _
+      rw [reduced] at checked
+      have same := checked_singleton checked
+      simp [same, Integer.Interval.singleton]
   | add left right il ir | subtract left right il ir | multiply left right il ir =>
       simp only [Integer.Expr.infer, Option.bind_eq_some_iff] at found
       obtain ⟨a, leftFound, b, rightFound, checked⟩ := found

@@ -19,6 +19,18 @@ def InRange (value : Int) : Prop := minValue ≤ value ∧ value ≤ maxValue
 instance (value : Int) : Decidable (InRange value) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
+/-- Mathematical absolute value, including the magnitude of Integer'First. -/
+def magnitude (value : Int) : Int := max value (-value)
+
+theorem magnitude_eq_natAbs (value : Int) : magnitude value = (value.natAbs : Int) := by
+  by_cases nonnegative : 0 ≤ value
+  · rw [Int.natAbs_of_nonneg nonnegative]
+    simp only [magnitude]
+    omega
+  · rw [Int.ofNat_natAbs_of_nonpos (by omega : value ≤ 0)]
+    simp only [magnitude]
+    omega
+
 structure Interval where
   lower : Int
   upper : Int
@@ -131,6 +143,9 @@ theorem intersect_bounded_left {left right : Interval} (a : left.Bounded) :
   · exact empty_bounded
 
 def negate (value : Interval) : Interval := ⟨-value.upper, -value.lower⟩
+def absolute (value : Interval) : Interval :=
+  ⟨if value.Contains 0 then 0 else min (magnitude value.lower) (magnitude value.upper),
+   max (magnitude value.lower) (magnitude value.upper)⟩
 def add (left right : Interval) : Interval :=
   ⟨left.lower + right.lower, left.upper + right.upper⟩
 def subtract (left right : Interval) : Interval :=
@@ -144,6 +159,24 @@ def multiply (left right : Interval) : Interval :=
 theorem negate_contains {interval : Interval} {value : Int}
     (within : interval.Contains value) : interval.negate.Contains (-value) := by
   simp only [Contains, negate] at *; omega
+
+theorem absolute_contains {interval : Interval} {value : Int}
+    (within : interval.Contains value) : interval.absolute.Contains (magnitude value) := by
+  unfold absolute
+  by_cases crosses : interval.Contains 0
+  · rw [ite_eq_left crosses]
+    simp only [Contains, magnitude] at *
+    omega
+  · rw [ite_eq_right crosses]
+    simp only [Contains, magnitude] at *
+    omega
+
+theorem absolute_singleton (value : Int) :
+    (singleton value).absolute = singleton (magnitude value) := by
+  by_cases zero : value = 0
+  · subst value; decide
+  · have outside : ¬ (value ≤ 0 ∧ 0 ≤ value) := by omega
+    simp [absolute, singleton, Contains, outside]
 
 theorem add_contains {left right : Interval} {a b : Int}
     (ha : left.Contains a) (hb : right.Contains b) : (left.add right).Contains (a + b) := by
@@ -190,6 +223,13 @@ def checked (interval : Interval) : CheckResult :=
 
 def checkedNegate (value : Interval) : CheckResult :=
   if value.isEmpty then ⟨true, Interval.empty⟩ else checked value.negate
+def checkedAbsolute (value : Interval) : CheckResult :=
+  if value.isEmpty then ⟨true, Interval.empty⟩ else checked value.absolute
+theorem checkedAbsolute_singleton (value : Int) :
+    checkedAbsolute (.singleton value) = checked (.singleton (magnitude value)) := by
+  have nonempty := Interval.contains_nonempty ((Interval.singleton_contains value value).mpr rfl)
+  simp only [checkedAbsolute, nonempty, Bool.false_eq_true, ↓reduceIte, Interval.absolute_singleton]
+
 def checkedAdd (left right : Interval) : CheckResult :=
   if left.isEmpty || right.isEmpty then ⟨true, Interval.empty⟩ else checked (left.add right)
 def checkedSubtract (left right : Interval) : CheckResult :=
@@ -235,6 +275,22 @@ theorem checkedNegate_sound {interval : Interval} {value : Int}
   simp only [checkedNegate, Interval.contains_nonempty within, Bool.false_eq_true, ↓reduceIte] at *
   exact checked_sound safe (Interval.negate_contains within)
 
+theorem checkedAbsolute_sound {interval : Interval} {value : Int}
+    (safe : (checkedAbsolute interval).safe = true) (within : interval.Contains value) :
+    (checkedAbsolute interval).bounds.Contains (magnitude value) ∧ InRange (magnitude value) := by
+  simp only [checkedAbsolute, Interval.contains_nonempty within, Bool.false_eq_true, ↓reduceIte] at *
+  exact checked_sound safe (Interval.absolute_contains within)
+
+/-- The absent positive counterpart of Integer'First must be checked even
+when it is only one of many possible operand values. -/
+theorem checkedAbsolute_rejects_first {interval : Interval}
+    (possible : interval.Contains minValue) : (checkedAbsolute interval).safe = false := by
+  cases accepted : (checkedAbsolute interval).safe with
+  | false => rfl
+  | true =>
+      have overflow := (checkedAbsolute_sound accepted possible).2
+      exact False.elim ((by decide : ¬InRange (magnitude minValue)) overflow)
+
 theorem checkedAdd_sound {left right : Interval} {a b : Int}
     (safe : (checkedAdd left right).safe = true)
     (ha : left.Contains a) (hb : right.Contains b) :
@@ -264,6 +320,11 @@ theorem checkedNegate_bounded (value : Interval) : (checkedNegate value).bounds.
   · exact Interval.empty_bounded
   · exact checked_bounded _
 
+theorem checkedAbsolute_bounded (value : Interval) : (checkedAbsolute value).bounds.Bounded := by
+  simp only [checkedAbsolute]; split
+  · exact Interval.empty_bounded
+  · exact checked_bounded _
+
 theorem checkedAdd_bounded (left right : Interval) : (checkedAdd left right).bounds.Bounded := by
   simp only [checkedAdd]; split
   · exact Interval.empty_bounded
@@ -281,6 +342,10 @@ theorem checkedMultiply_bounded (left right : Interval) : (checkedMultiply left 
 
 /-- All native endpoint calculations fit signed 64-bit intermediates. -/
 def WideInRange (value : Int) : Prop := -9223372036854775808 ≤ value ∧ value ≤ 9223372036854775807
+
+theorem magnitude_wide {value : Int} (fits : InRange value) : WideInRange (magnitude value) := by
+  simp only [InRange, minValue, maxValue, magnitude, WideInRange] at *
+  omega
 
 theorem endpoint_arithmetic_wide {a b : Int} (ha : InRange a) (hb : InRange b) :
     WideInRange (a + b) ∧ WideInRange (a - b) ∧ WideInRange (-a) ∧ WideInRange (a * b) := by

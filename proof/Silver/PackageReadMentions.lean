@@ -18,7 +18,7 @@ theorem integerReads_integer (expression : Integer.Expr) (identity : Nat)
   | name index => simpa [integerReads, ScalarProcedures.integerMentions] using read
   | indexed array index ih =>
       exact Bool.or_eq_true_iff.mpr (Or.inr (ih read))
-  | positive value ih | negative value ih | parenthesized value ih => exact ih read
+  | positive value ih | negative value ih | absolute value ih | parenthesized value ih => exact ih read
   | add left right ihl ihr | subtract left right ihl ihr | multiply left right ihl ihr
   | divide left right ihl ihr | modulo left right ihl ihr | remainder left right ihl ihr =>
       exact Bool.or_eq_true_iff.mpr ((List.mem_append.mp read).imp ihl ihr)

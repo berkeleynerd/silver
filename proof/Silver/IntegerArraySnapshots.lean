@@ -13,7 +13,7 @@ namespace Silver.Integer
 def Expr.hasArray : Expr → Bool
   | .literal _ | .snapshot _ | .name _ => false
   | .indexed _ _ => true
-  | .positive inner | .negative inner | .parenthesized inner => inner.hasArray
+  | .positive inner | .negative inner | .absolute inner | .parenthesized inner => inner.hasArray
   | .add left right | .subtract left right | .multiply left right
   | .divide left right | .modulo left right | .remainder left right =>
       left.hasArray || right.hasArray
@@ -38,7 +38,7 @@ theorem Expr.hasArray_nonstatic {expression : Expr} {names : Mutability}
   induction expression with
   | literal | snapshot | name => contradiction
   | indexed => rfl
-  | positive _ ih | negative _ ih | parenthesized _ ih => exact ih indexed
+  | positive _ ih | negative _ ih | absolute _ ih | parenthesized _ ih => exact ih indexed
   | add left right ihl ihr | subtract left right ihl ihr | multiply left right ihl ihr
   | divide left right ihl ihr | modulo left right ihl ihr | remainder left right ihl ihr =>
       simp only [hasArray, Bool.or_eq_true] at indexed
@@ -61,7 +61,7 @@ def Expr.ReadsOnly (allowed : Nat → Prop) : Expr → Prop
   | .literal _ | .snapshot _ => True
   | .name index => allowed index
   | .indexed _ _ => False
-  | .positive inner | .negative inner | .parenthesized inner => inner.ReadsOnly allowed
+  | .positive inner | .negative inner | .absolute inner | .parenthesized inner => inner.ReadsOnly allowed
   | .add left right | .subtract left right | .multiply left right
   | .divide left right | .modulo left right | .remainder left right =>
       left.ReadsOnly allowed ∧ right.ReadsOnly allowed
@@ -73,7 +73,7 @@ theorem Expr.infer_readsOnly {expression : Expr} {allowed : Nat → Prop} {left 
   | literal | snapshot => rfl
   | name index => simp only [infer, same index reads]
   | indexed => contradiction
-  | positive _ ih | negative _ ih | parenthesized _ ih => simp only [infer, ih reads]
+  | positive _ ih | negative _ ih | absolute _ ih | parenthesized _ ih => simp only [infer, ih reads]
   | add _ _ ihl ihr | subtract _ _ ihl ihr | multiply _ _ ihl ihr
   | divide _ _ ihl ihr | modulo _ _ ihl ihr | remainder _ _ ihl ihr =>
       simp only [infer, ihl reads.1, ihr reads.2]
@@ -85,7 +85,7 @@ theorem Expr.evaluate_readsOnly {expression : Expr} {allowed : Nat → Prop} {le
   | literal | snapshot => rfl
   | name index => exact same index reads
   | indexed => contradiction
-  | positive _ ih | negative _ ih | parenthesized _ ih => simp only [evaluate, ih reads]
+  | positive _ ih | negative _ ih | absolute _ ih | parenthesized _ ih => simp only [evaluate, ih reads]
   | add _ _ ihl ihr | subtract _ _ ihl ihr | multiply _ _ ihl ihr
   | divide _ _ ihl ihr | modulo _ _ ihl ihr | remainder _ _ ihl ihr =>
       simp only [evaluate, ihl reads.1, ihr reads.2]

@@ -86,7 +86,7 @@ theorem lookup_invalid (text : Source) (names : Environment) (first after : Nat)
 def leaves : Integer.Expr → Nat
   | .literal _ | .snapshot _ | .name _ => 1
   | .indexed _ index => 1 + leaves index
-  | .positive value | .negative value | .parenthesized value => leaves value
+  | .positive value | .negative value | .absolute value | .parenthesized value => leaves value
   | .add left right | .subtract left right | .multiply left right
   | .divide left right | .modulo left right | .remainder left right => leaves left + leaves right
 
@@ -95,7 +95,7 @@ def isStatic (names : Environment) : Integer.Expr → Bool
   | .snapshot _ => false
   | .name index => (binding names index).isStatic
   | .indexed _ _ => false
-  | .positive value | .negative value | .parenthesized value => isStatic names value
+  | .positive value | .negative value | .absolute value | .parenthesized value => isStatic names value
   | .add left right | .subtract left right | .multiply left right
   | .divide left right | .modulo left right | .remainder left right =>
       isStatic names left && isStatic names right
