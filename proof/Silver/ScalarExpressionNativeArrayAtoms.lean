@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarExpressionNativeArrayAlgebra
+public import Silver.ScalarExpressionNativeRecursion
 
 @[expose] public section
 

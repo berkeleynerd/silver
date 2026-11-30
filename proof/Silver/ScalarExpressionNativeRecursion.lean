@@ -8,9 +8,6 @@ namespace Silver.ScalarExpression.Native
 
 set_option linter.unusedSimpArgs false
 
-theorem close_invalid (text : Source) : closeResult text invalid = invalid := by
-  simp [closeResult, invalid, symbol, skip]
-
 theorem close_correspondence (text : Source) (names : Environment) (parsed : Option Parsed) :
     closeResult text (summarize names parsed) = summarize names (close text parsed) := by
   cases parsed with

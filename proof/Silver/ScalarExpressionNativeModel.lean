@@ -1,5 +1,6 @@
 module
 
+public import Silver.ScalarPrecedenceResults
 public import Silver.ScalarExpressionAdmission
 public import Silver.ScalarArrayGrammar
 public import Silver.ArrayBindingsNativeEquations
@@ -10,31 +11,6 @@ public import Silver.ArrayBindingsNativeEquations
 retain rejection and every intermediate interval check. Their relation to the
 independent AST reader, and to actual source bodies, are separate proofs. -/
 namespace Silver.ScalarExpression.Native
-
-def literalResult (number : ScalarLiteral.Result) (negative : Bool) : Result :=
-  let checked := Integer.checked (Integer.Interval.singleton (signedValue number.value negative))
-  if number.after = 0 ∨ checked.safe = false then invalid
-  else ⟨number.after, checked.bounds, 1, true⟩
-
-def unaryResult (operand : Result) (negative : Bool) : Result :=
-  let checked := if negative then Integer.checkedNegate operand.bounds else ⟨true, operand.bounds⟩
-  if operand.after = 0 ∨ checked.safe = false then invalid
-  else {operand with bounds := checked.bounds}
-
-def binaryResult (left right : Result) (operator : Nat) : Result :=
-  let checked := if operator = 43 then Integer.checkedAdd left.bounds right.bounds
-    else if operator = 45 then Integer.checkedSubtract left.bounds right.bounds
-    else if operator = 42 then Integer.checkedMultiply left.bounds right.bounds
-    else if operator = 47 then Integer.checkedDivide left.bounds right.bounds
-    else if operator = 109 then Integer.checkedModulo left.bounds right.bounds
-    else if operator = 114 then Integer.checkedRemainder left.bounds right.bounds
-    else ⟨false, Integer.Interval.empty⟩
-  if left.after = 0 ∨ right.after = 0 ∨ checked.safe = false ∨ left.operands > maxOperands - right.operands
-  then invalid else ⟨right.after, checked.bounds, left.operands + right.operands, left.isStatic && right.isStatic⟩
-
-def closeResult (text : Source) (value : Result) : Result :=
-  let after := symbol text value.after 41
-  if after = 0 then invalid else {value with after := after}
 
 def atomResult (text : Source) (position : Nat) (names : Environment)
     (maskFirst maskAfter : Nat) (allowSign : Bool) : Result :=
@@ -330,13 +306,6 @@ def modelCalls : Calls where
 
 theorem literal_correspondence (names : Environment) (number : ScalarLiteral.Result) (negative : Bool) :
     literalResult number negative = summarize names (literal number negative) := by
-  unfold literalResult literal
-  dsimp only
-  by_cases zero : number.after = 0
-  · simp [zero, summarize]
-  · simp only [zero, false_or, ↓reduceIte, summarize, leaves, maxOperands,
-      show ¬ 64 < 1 by decide, or_self, Integer.Expr.infer, Integer.accepted, isStatic]
-    cases checked : (Integer.checked (Integer.Interval.singleton (signedValue number.value negative))).safe <;>
-      simp
+  simpa only [scalar_summary] using literal_result_summary (ranges names) names number negative
 
 end Silver.ScalarExpression.Native
