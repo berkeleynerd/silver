@@ -1,5 +1,20 @@
 # Session memory
 
+## 2026-11-30 — Resume scalar-expression delivery after the service restart
+
+The owner instructed **“Please proceed.”** after the saved restart checkpoint.
+Resume the authorized #444 / PR #466 implementation, focused contracts,
+source-correspondence work and final delivery validation. The final native
+helper success remains retained; it does not need an identical rerun. Reconcile
+the saved proof/evidence commits and disposition the completed call-effects
+review before enabling the affected call paths.
+
+The restarted Linux host reports eight CPUs, with allowed guest CPUs 0–7 and
+no stale managed reservations. Use the existing managed runners and affinity
+within that shared allocation. The feature remains incomplete; merge still
+requires a separate owner instruction. Worca remains stopped. CLI memory was
+not updated.
+
 ## 2026-11-30 — Pause scalar-expression work for an sbx service restart
 
 The owner requested a safe pause for an sbx service restart and explicitly
