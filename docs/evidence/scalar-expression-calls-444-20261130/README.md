@@ -980,3 +980,67 @@ snapshot/text comparison test), four report consumers and complete
 output-profile containing-unit coverage. None of those pending results is
 claimed here. The complete native and Lean assurance checkpoints have not
 started; PR #466 remains draft.
+
+## Native helper recovery and source links — through 21:40 UTC
+
+The [focused index](resumed-2140-run-index.json) retains 54 terminal attempts
+since the preceding cutoff, including the earlier-starting failed relation run
+`20261130T202344-6b07075836e2`: 25 successes and 29 failures. It supersedes the
+narrower [21:23 index](resumed-2123-run-index.json) without changing earlier
+artifacts or outcomes. Compressed run files retain original inventories, logs
+and audit results; the manifest gives the original byte count and digest.
+
+The native termination-rank repair is `040a1881f3`. The complete
+`Read_Relation_Into` contract passed in `20261130T205155-9b3ee3c85576`
+(2 flow and 168 proof checks; 952.057 seconds). Compiler build
+`20261130T210756-9f20a8c50dad` passed. The first 17-test attempt,
+`20261130T210810-008ae447e585`, executed all methods successfully but failed its
+final input-stability audit because Lean files were integrated during the run.
+It remains failed. The frozen rerun `20261130T211127-e534a33e4eef` passed all
+17 methods and its input audit in 53.363 managed seconds. Four focused native
+report-consumer checks also passed. The output-profile containing-unit check
+`20261130T211729-e7b57117a8fc` remains active and is not counted as terminal
+evidence here; it is still narrower than complete project assurance.
+
+The new Lean source/model results include original text comparisons, reached
+Boolean chains and relations, first-match private-state read effects over raw
+metadata, original expression-function headers/local invocation, and initializer
+declaration rows. They remain focused results on their recorded inputs:
+
+| Scope | Successful run | Checked commit; delivery integration |
+| --- | --- | --- |
+| Original expression-function headers and formal layout | `20261130T211002-48625b7f4214` | `8729f2ca1f`; `ee44ad12b0` |
+| Persistent package addresses and stored local slots | `20261130T211040-d5a109262c06` | `26f9df3760`; `c03712d9c2` |
+| Original text comparisons | `20261130T211151-7f868fdf14f9` | `45179ed457`; `8ca62eceaf` |
+| Reached text reader | `20261130T211430-84a25e0801b5` | `f196144b01`; `400855703d` |
+| Text-comparison occurrence-table preservation | `20261130T211614-a18ef22e6118` | `3921977853`; `45d55613d0` |
+| Original local declaration and invocation | `20261130T212043-ee62d13fb9f3` | `319a0d337d`; `1794ca3a43` |
+| Argument fallback and original scalar declaration rows | `20261130T212218-f303ff2f9299` | `53f1b8f1bc`; `7065b19c02` |
+| Reached Boolean chain | `20261130T212345-7d490ee04235` | `6bd235a6f9`; `894d317a8f` |
+| Actual read-effect signatures, contracts and expression bodies | `20261130T212425-f1c752aac545` | `db53695a1e` |
+| Reached text relation and inherited length dispatch | `20261130T213058-c028fb24a64a` | `bd808137d9`; integration pending at cutoff |
+
+The initializer worker compared all 295 and 296 audited modules with the two
+checked commits. Six imported flow/Boolean modules differ in the combined
+delivery tree: `PredicateConditionAdmission`, `PredicateConditionValidity`,
+`PredicateFlowInvariant`, `PredicateFlowOverlay`, `PredicateFlowStorage` and
+`ScalarCallBooleanOperands`. The next delivery checkpoint must include these
+initializer targets; their worktree passes are not represented as final-tree
+checks. The read-effects source audit checked 59 modules and 13,003 declarations,
+with the existing allowed foundations, after rebuilding the actual scalar spec
+and body certificates. Its input digest is
+`c292ff5ff93907b79a5f9eec77578dcc025a571a354e297da972075a721fdfd4`.
+
+The shared host allocation remains eight guest CPUs. Native verification uses
+0–3, lead focused work uses 4, initializer/expression-function checks share 5,
+and the expression/Boolean stream uses 6–7. An actual process/thread affinity
+inspection confirmed active Lean and solver processes remained in their assigned
+sets. Selected proof-worker settings are GPT-6.2 Astra Max; live runtime model
+telemetry and whole-team cost remain unavailable.
+
+The remaining work is source-correspondence integration, including interval-cell
+native array helpers, the five-field scalar result and relocated output-profile
+readers, actual declaration/package dispatch, concrete read/alias effects and
+original-source endpoint closure. Complete native and Lean assurance, complete
+applicable regressions, final Rosetta metadata and independent implementation
+review remain required. PR #466 remains draft.
