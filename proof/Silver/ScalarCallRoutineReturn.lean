@@ -37,10 +37,19 @@ def bodyTokens : List String :=
   expectedTokens "Start : constant Literal_Position := Take_Token (Text, Scan.Position, Return_Keyword); begin" ++
     implementation.render ++ expectedTokens "end Function_Return;"
 
-def resultTokens : List String := expectedTokens "(Read_Function_Input (Text, Context, Position, Facts, Catalog, (0, 0, Result_Type.Kind, Result_Type.Bounds, 0), Ordinary_Input, Array_Bindings.Empty_Values))"
+def resultTokens : List String := expectedTokens
+  "Read_Function_Input (Text, Context, Position, Facts, Catalog, (0, 0, Result_Type.Kind, Result_Type.Bounds, 0), Ordinary_Input, Array_Bindings.Empty_Values)"
+
+def resultAspects : List String :=
+  expectedTokens "with Global => null," ++
+  expectedTokens "Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Position <= Text'Last + 1 and then Valid_Context (Text, Context) and then Valid_Flow (Context, Facts) and then Valid_Function_Catalog (Text, Catalog)," ++
+  expectedTokens "Post => (Runtime => (if Function_Result_At'Result.After = 0 then Function_Result_At'Result = Invalid_Input else Function_Result_At'Result.After in Position + 1 .. Text'Last + 1)," ++
+  expectedTokens "Static => Valid_Result_Reads (Catalog, No_Watched_Object, Function_Result_At'Result.After, Function_Result_At'Result.Reads))"
 
 structure Checked (tokens : List String) : Prop where
-  result : qualifiedExpressionBody "function_result_at" tokens = some resultTokens
+  resultSignature : functionHeader "function_result_at" "is" tokens = some
+    (expectedTokens "(Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow; Result_Type : Function_Type_Result; Catalog : Function_Catalog) return Input_Result")
+  result : expressionDeclaration "function_result_at" tokens = some (resultTokens, resultAspects)
   terminal : Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "function_return" tokens = some bodyTokens
   signature : functionHeader "function_return" "is" tokens = some
     (expectedTokens "(Text : String; Context : Body_Context; Scan : Body_Scan; Result_Type : Function_Type_Result; Catalog : Function_Catalog) return Input_Result")
