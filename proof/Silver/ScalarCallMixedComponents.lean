@@ -38,39 +38,39 @@ def arrayIndex (text : Source) (arrays : ArrayBindings.Table) (ref : QualifiedNa
   ArrayBindings.lookup text arrays.items ref.first ref.after
 
 def arrayAllowed (text : Source) (names : ScalarExpression.Environment) (arrays : ArrayBindings.Table)
-    (mask contextMask : NameSpan) (mode : ArrayReadMode) (ref : QualifiedNames.Reference) : Prop :=
+    (mask contextMask : NameSpan) (mode : ArrayReadMode) (ref : QualifiedNames.Reference) (boolean : Bool := false) : Prop :=
   let index := arrayIndex text arrays ref
   let item := ArrayBindings.binding arrays.items index
   ref.after ≠ 0 ∧ ref.qualifierFirst = 0 ∧ ScalarExpression.lookup text names ref.first ref.after = 0 ∧
     QualifiedNames.masked text ref mask.first mask.after = false ∧
     QualifiedNames.masked text ref contextMask.first contextMask.after = false ∧
-    index ≠ 0 ∧ item.isBoolean = false ∧ mode ≠ .noElements ∧ (mode = .mutableElements → item.mutable = true)
+    index ≠ 0 ∧ item.isBoolean = boolean ∧ mode ≠ .noElements ∧ (mode = .mutableElements → item.mutable = true)
 
 instance (text : Source) (names : ScalarExpression.Environment) (arrays : ArrayBindings.Table)
-    (mask contextMask : NameSpan) (mode : ArrayReadMode) (ref : QualifiedNames.Reference) :
-    Decidable (arrayAllowed text names arrays mask contextMask mode ref) := by unfold arrayAllowed; infer_instance
+    (mask contextMask : NameSpan) (mode : ArrayReadMode) (ref : QualifiedNames.Reference) (boolean : Bool) :
+    Decidable (arrayAllowed text names arrays mask contextMask mode ref boolean) := by unfold arrayAllowed; infer_instance
 
 structure ArrayHead where
   opened : Nat
-  array : Integer.ArrayDescriptor
+  item : ArrayBindings.Binding
 
 def ArrayHeadAt (text : Source) (names : ScalarExpression.Environment) (arrays : ArrayBindings.Table)
-    (mask contextMask : NameSpan) (mode : ArrayReadMode) (p : Nat) (head : ArrayHead) : Prop :=
-  ∃ ref, QualifiedNames.At text p ref ∧ arrayAllowed text names arrays mask contextMask mode ref ∧
+    (mask contextMask : NameSpan) (mode : ArrayReadMode) (p : Nat) (head : ArrayHead) (boolean : Bool := false) : Prop :=
+  ∃ ref, QualifiedNames.At text p ref ∧ arrayAllowed text names arrays mask contextMask mode ref boolean ∧
     SymbolAt text ref.after 40 head.opened ∧
-    head.array = (ArrayBindings.binding arrays.items (arrayIndex text arrays ref)).viewDescriptor
+    head.item = ArrayBindings.binding arrays.items (arrayIndex text arrays ref)
 
 def readArrayHead (text : Source) (names : ScalarExpression.Environment) (arrays : ArrayBindings.Table)
-    (mask contextMask : NameSpan) (mode : ArrayReadMode) (p : Nat) : Option ArrayHead :=
+    (mask contextMask : NameSpan) (mode : ArrayReadMode) (p : Nat) (boolean : Bool := false) : Option ArrayHead :=
   let ref := QualifiedNames.read text p
   let opened := symbol text ref.after 40
-  if arrayAllowed text names arrays mask contextMask mode ref ∧ opened ≠ 0
-    then some ⟨opened, (ArrayBindings.binding arrays.items (arrayIndex text arrays ref)).viewDescriptor⟩
+  if arrayAllowed text names arrays mask contextMask mode ref boolean ∧ opened ≠ 0
+    then some ⟨opened, ArrayBindings.binding arrays.items (arrayIndex text arrays ref)⟩
     else none
 
-theorem readArrayHead_iff {text names arrays mask contextMask mode p head} :
-    readArrayHead text names arrays mask contextMask mode p = some head ↔
-      ArrayHeadAt text names arrays mask contextMask mode p head := by
+theorem readArrayHead_iff {text names arrays mask contextMask mode p head boolean} :
+    readArrayHead text names arrays mask contextMask mode p boolean = some head ↔
+      ArrayHeadAt text names arrays mask contextMask mode p head boolean := by
   constructor
   · intro found
     unfold readArrayHead at found
@@ -88,8 +88,8 @@ theorem readArrayHead_iff {text names arrays mask contextMask mode p head} :
       subst array
       simp [readArrayHead, QualifiedNames.read_complete source, spelling, allowed, present]
 
-theorem ArrayHeadAt.extent {text names arrays mask contextMask mode p head} (bounded : p ≤ List.length text + 1)
-    (original : ArrayHeadAt text names arrays mask contextMask mode p head) :
+theorem ArrayHeadAt.extent {text names arrays mask contextMask mode p head boolean} (bounded : p ≤ List.length text + 1)
+    (original : ArrayHeadAt text names arrays mask contextMask mode p head boolean) :
     p < head.opened ∧ head.opened ≤ text.length + 1 := by
   obtain ⟨ref, source, selected, opening, _⟩ := original
   have name := QualifiedNames.read_success text p bounded (by rw [QualifiedNames.read_complete source]; exact selected.1)
@@ -97,26 +97,33 @@ theorem ArrayHeadAt.extent {text names arrays mask contextMask mode p head} (bou
   have mark := symbol_extent name.2.2.2 opening
   exact ⟨Nat.lt_trans name.2.2.1 mark.1, mark.2⟩
 
-inductive ElementAt {text : Source} (names : ScalarExpression.Environment) (arrays : ArrayBindings.Table)
-    (mask contextMask : NameSpan) (mode : ArrayReadMode) (leaf subscript : Grammar text IntegerOperand)
-    (p : Nat) : Parsed IntegerOperand → Prop
-  | leaf {v} : leaf.At p v → ElementAt names arrays mask contextMask mode leaf subscript p v
-  | indexed {head idx closed} : (¬ ∃ v, leaf.At p v) → ArrayHeadAt text names arrays mask contextMask mode p head →
-      subscript.At head.opened idx → SymbolAt text idx.after 41 closed →
-      ElementAt names arrays mask contextMask mode leaf subscript p (idx.unary (.indexed head.array) closed)
+structure Component (α : Type) where
+  boolean : Bool
+  apply : ArrayBindings.Binding → IntegerOperand → α
 
-def elements {text : Source} (names : ScalarExpression.Environment) (arrays : ArrayBindings.Table)
-    (mask contextMask : NameSpan) (mode : ArrayReadMode) (leaf subscript : Grammar text IntegerOperand) :
-    Grammar text IntegerOperand where
+def integerComponent : Component IntegerOperand := ⟨false, fun item => .indexed item.viewDescriptor⟩
+def booleanComponent : Component BooleanOperand := ⟨true, fun item => .indexed item.booleanDescriptor⟩
+
+inductive ElementAt {text : Source} (component : Component α) (names : ScalarExpression.Environment) (arrays : ArrayBindings.Table)
+    (mask contextMask : NameSpan) (mode : ArrayReadMode) (leaf : Grammar text α) (subscript : Grammar text IntegerOperand)
+    (p : Nat) : Parsed α → Prop
+  | leaf {v} : leaf.At p v → ElementAt component names arrays mask contextMask mode leaf subscript p v
+  | indexed {head idx closed} : (¬ ∃ v, leaf.At p v) → ArrayHeadAt text names arrays mask contextMask mode p head component.boolean →
+      subscript.At head.opened idx → SymbolAt text idx.after 41 closed →
+      ElementAt component names arrays mask contextMask mode leaf subscript p (idx.unary (component.apply head.item) closed)
+
+def elementsOf {text : Source} (component : Component α) (names : ScalarExpression.Environment) (arrays : ArrayBindings.Table)
+    (mask contextMask : NameSpan) (mode : ArrayReadMode) (leaf : Grammar text α) (subscript : Grammar text IntegerOperand) :
+    Grammar text α where
   read := fun p =>
     match leaf.read p with
     | some v => some v
     | none => do
-      let head ← readArrayHead text names arrays mask contextMask mode p
+      let head ← readArrayHead text names arrays mask contextMask mode p component.boolean
       let idx ← subscript.read head.opened
       let closed := symbol text idx.after 41
-      if closed = 0 then none else some (idx.unary (.indexed head.array) closed)
-  At := ElementAt names arrays mask contextMask mode leaf subscript
+      if closed = 0 then none else some (idx.unary (component.apply head.item) closed)
+  At := ElementAt component names arrays mask contextMask mode leaf subscript
   recognizes := by
     intro p v bounded
     constructor
@@ -151,9 +158,14 @@ def elements {text : Source} (names : ScalarExpression.Environment) (arrays : Ar
       have closed := symbol_extent idx.2 closeAt
       exact ⟨Nat.lt_trans head.1 (Nat.lt_trans idx.1 closed.1), closed.2⟩
 
-theorem elements_original {file : OriginalFile} {caller names arrays mask contextMask mode leaf subscript}
-    (base : leaf.Original caller ExpressionActual.integer) (child : subscript.Original caller ExpressionActual.integer) :
-    (elements (text := file.prefixBytes) names arrays mask contextMask mode leaf subscript).Original caller ExpressionActual.integer := by
+theorem elementsOf_original {file : OriginalFile} {caller names arrays mask contextMask mode}
+    {leaf : Grammar file.prefixBytes α} {subscript : Grammar file.prefixBytes IntegerOperand}
+    {component : Component α} {embed : α → ExpressionActual} (base : leaf.Original (file := file) caller embed)
+    (child : subscript.Original (file := file) caller ExpressionActual.integer)
+    (visible : ∀ {p head}, ArrayHeadAt file.prefixBytes names arrays mask contextMask mode p head component.boolean →
+      ∀ idx, (embed (component.apply head.item idx)).Readable caller)
+    (calls : ∀ item idx key, key ∈ (embed (component.apply item idx)).calls → key ∈ idx.calls) :
+    (elementsOf component names arrays mask contextMask mode leaf subscript).Original (file := file) caller embed := by
   intro p v started bounded source
   cases source with
   | leaf original => exact base started bounded original
@@ -161,16 +173,30 @@ theorem elements_original {file : OriginalFile} {caller names arrays mask contex
     have first := head.extent bounded
     have idx := subscript.bounds first.2 inside
     have last := symbol_extent idx.2 closeAt
-    exact unary_facts (child (by omega) first.2 inside) (Nat.le_of_lt first.1) (Nat.le_of_lt last.1) (fun _ => trivial) (fun _ h => h)
+    exact unary_facts (child (by omega) first.2 inside) (Nat.le_of_lt first.1) (Nat.le_of_lt last.1) (fun _ => visible head _) (calls _ _)
 
-theorem elements_include {text : Source} {names arrays mask contextMask mode lower leaf} {a b : Grammar text IntegerOperand}
+theorem elementsOf_include {text : Source} {component : Component α} {names arrays mask contextMask mode lower leaf} {a b : Grammar text IntegerOperand}
     (child : a.IncludesFrom b (lower + 1)) :
-    (elements names arrays mask contextMask mode leaf a).IncludesFrom (elements names arrays mask contextMask mode leaf b) lower := by
+    (elementsOf component names arrays mask contextMask mode leaf a).IncludesFrom (elementsOf component names arrays mask contextMask mode leaf b) lower := by
   intro p v start bounded source
   cases source with
   | leaf original => exact .leaf original
   | indexed absent head idx closed =>
     have first := head.extent bounded
     exact .indexed absent head (child (by omega) first.2 idx) closed
+
+abbrev elements {text : Source} := @elementsOf IntegerOperand text integerComponent
+
+theorem elements_original {file : OriginalFile} {caller names arrays mask contextMask mode leaf subscript}
+    (base : leaf.Original caller ExpressionActual.integer) (child : subscript.Original (file := file) caller ExpressionActual.integer) :
+    (elements (text := file.prefixBytes) names arrays mask contextMask mode leaf subscript).Original caller ExpressionActual.integer := by
+  intro p v first bounded original
+  exact elementsOf_original (component := integerComponent) base child (fun _ _ => trivial) (fun _ _ _ h => h) first bounded original
+
+theorem elements_include {text : Source} {names arrays mask contextMask mode lower leaf} {a b : Grammar text IntegerOperand}
+    (child : a.IncludesFrom b (lower + 1)) :
+    (elements names arrays mask contextMask mode leaf a).IncludesFrom (elements names arrays mask contextMask mode leaf b) lower := by
+  intro p v first bounded original
+  exact elementsOf_include child first bounded original
 
 end Silver.ScalarFunctions.Occurrence.Mixed
