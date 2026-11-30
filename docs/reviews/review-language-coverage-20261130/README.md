@@ -23,7 +23,8 @@ completeness. Recovery replayed the same native Workflow, reused the original
 completed callables/values results and retried only the interrupted scopes.
 The initial unsuccessful review attempt remains incomplete history.
 
-Recovery ended at 13:33:31 UTC with native and managed exits zero. The monitor
+Recovery ended at 13:33:31 UTC with native and outer exits zero and managed
+status successful. The monitor
 and root lead independently checked four nonempty scope results under the exact
 replay keys, a completed Workflow with all four labels done, no rerun of the
 completed scopes, preserved prior artifacts, and the final
@@ -35,8 +36,8 @@ Observed activation and current transcripts identify `claude-fable-5-2`, API
 `max` effort and active Ultracode. Specialists used Read/Glob/Grep; the lead
 also used native Workflow orchestration. The managed reservation was four workers
 with sampled affinity on guest CPUs 0–3 inside the eight-CPU host allocation.
-Native recovery elapsed was 2,023.807 seconds; managed elapsed was 2,031.582
-seconds. These are execution durations, not total human elapsed through recovery.
+Native recovery elapsed was 2,023.807 seconds; outer launcher elapsed was
+2,031.582 seconds. These are execution durations, not total human elapsed through recovery.
 The CLI reported cumulative resumed-session usage of 1,088 input tokens,
 3,172,225 cache-creation tokens, 152,321,945 cache-read tokens and 798,789 output
 tokens (including 605,743 thinking tokens), with $97.223655 list-price cost.

@@ -43,7 +43,6 @@
     "finished_at": "2026-11-30T13:33:31.000321+00:00",
     "elapsed_seconds": 2023.8072461870033
   },
-  "managed_recovery_elapsed_seconds": 2031.5824502459727,
   "native_first_attempt": {
     "started_at": "2026-11-30T11:55:33.057750+00:00",
     "finished_at": "2026-11-30T12:24:58.260041+00:00",
@@ -81,5 +80,6 @@
     ],
     "host_ceiling": 8,
     "scope": "Read-only external review; not proof workers."
-  }
+  },
+  "outer_recovery_elapsed_seconds": 2031.5824502459727
 }
