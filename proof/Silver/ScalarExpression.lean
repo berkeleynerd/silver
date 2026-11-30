@@ -8,13 +8,10 @@ namespace Silver.ScalarExpression
 
 /-- Only a group or array subscript enters a fresh expression recursively.
 Ordinary left-associative operator chains consume the source-cursor tail. -/
-def parseFuel : Nat → Source → Nat → Environment → Nat → Nat → Bool → Option Parsed
-  | 0, _, _, _, _, _, _ => none
-  | fuel + 1, text, position, names, maskFirst, maskAfter, allowSign =>
-    let primary := Precedence.readPrimary text
-      (fun p => atom text p names maskFirst maskAfter false)
-      (fun p => parseFuel fuel text p names maskFirst maskAfter true)
-    Precedence.readExpression text primary position allowSign
+def parseFuel (fuel : Nat) (text : Source) (position : Nat) (names : Environment)
+    (maskFirst maskAfter : Nat) (allowSign : Bool) : Option Parsed :=
+  Precedence.readNested (Mode := Unit) text (fun _ _ _ p => atom text p names maskFirst maskAfter false)
+    fuel () allowSign position
 
 /-- Array subscripts use the scalar-only grammar above. Ordinary scalar
 bindings take precedence, including a scoped index hiding an outer array. -/
@@ -39,32 +36,10 @@ def arrayAtom (fuel : Nat) (text : Source) (position : Nat) (names : Environment
         if closed ≤ position then none
         else some ⟨closed, .indexed (ArrayBindings.binding arrays target).descriptor index.expression⟩
 
-def parseArraysFuel : Nat → Source → Nat → Environment → ArrayBindings.Metadata → Nat → Nat → Bool → Option Parsed
-  | 0, _, _, _, _, _, _, _ => none
-  | fuel + 1, text, position, names, arrays, maskFirst, maskAfter, allowSign =>
-      let first := skip text position
-      if first = 0 ∨ first > text.length then none
-      else if Cursor.byteAt text first ≠ 40 then
-        arrayAtom fuel text first names arrays maskFirst maskAfter allowSign
-      else
-        let inner := skip text (first + 1)
-        if inner > text.length then none
-        else if Cursor.byteAt text inner = 43 ∨ Cursor.byteAt text inner = 45 then
-          let next := skip text (inner + 1)
-          let number := ScalarLiteral.read text next
-          close text (if number.after ≠ 0 then literal number (Cursor.byteAt text inner == 45)
-            else (parseArraysFuel fuel text next names arrays maskFirst maskAfter false).map
-              fun value => unary value (Cursor.byteAt text inner == 45))
-        else do
-          let left ← parseArraysFuel fuel text inner names arrays maskFirst maskAfter true
-          let next := skip text left.after
-          if next = 0 ∨ next > text.length then none
-          else if Cursor.byteAt text next = 41 then
-            some ⟨next + 1, .parenthesized left.expression⟩
-          else if binaryAfter text next = 0 then none
-          else
-            let right ← parseArraysFuel fuel text (binaryAfter text next) names arrays maskFirst maskAfter false
-            close text (binary left right (lowercase (Cursor.byteAt text next)))
+def parseArraysFuel (fuel : Nat) (text : Source) (position : Nat) (names : Environment)
+    (arrays : ArrayBindings.Metadata) (maskFirst maskAfter : Nat) (allowSign : Bool) : Option Parsed :=
+  Precedence.readNested (Mode := Unit) text
+    (fun depth _ _ p => arrayAtom depth text p names arrays maskFirst maskAfter false) fuel () allowSign position
 
 def summarizeArrays (names : Environment) (arrays : ArrayBindings.Metadata)
     (initials : ArrayBindings.Initials) (elaborating : Bool) (parsed : Option Parsed) : Result :=

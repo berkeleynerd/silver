@@ -77,4 +77,14 @@ def readExpression (text : Source) (readPrimary : Nat → Option Parsed) (positi
     (allowSign : Bool) : Option Parsed :=
   (readSignedTerm text readPrimary position allowSign).bind (readTail text .adding (readTerm text readPrimary))
 
+/-- A primary determines the mode for a nested subscript. Grouping retains
+the current mode; both recursively read a complete signed expression. -/
+abbrev AtomReader (Mode : Type) := Nat → (Mode → Nat → Option Parsed) → Mode → Nat → Option Parsed
+
+def readNested {Mode : Type} (text : Source) (readAtom : AtomReader Mode) : Nat → Mode → Bool → Nat → Option Parsed
+  | 0, _, _, _ => none
+  | fuel + 1, mode, allowSign, position =>
+    let child m p := readNested text readAtom fuel m true p
+    readExpression text (readPrimary text (readAtom fuel child mode) (child mode)) position allowSign
+
 end Silver.ScalarExpression.Precedence

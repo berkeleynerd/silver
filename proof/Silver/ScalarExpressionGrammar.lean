@@ -9,10 +9,8 @@ namespace Silver.ScalarExpression
 /-- A source derivation has a finite grouping depth. The declarative leaves
 refer only to independent integer-literal and name syntax. -/
 def syntaxDepth (text : Source) (names : Environment) (maskFirst maskAfter : Nat) :
-    Nat → Bool → Nat → Parsed → Prop
-  | 0 => fun _ _ _ => False
-  | depth + 1 => Precedence.ExpressionAt text (Precedence.PrimaryAt text
-      (AtomAt text names maskFirst maskAfter false) (syntaxDepth text names maskFirst maskAfter depth true))
+    Nat → Bool → Nat → Parsed → Prop := fun depth =>
+  Precedence.nestedDepth (Mode := Unit) text (fun _ _ => AtomAt text names maskFirst maskAfter false) depth ()
 
 def SyntaxAt (text : Source) (names : Environment) (maskFirst maskAfter : Nat)
     (allowSign : Bool) (position : Nat) (value : Parsed) : Prop :=

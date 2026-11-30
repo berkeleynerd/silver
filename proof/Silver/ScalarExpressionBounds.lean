@@ -1,7 +1,7 @@
 module
 
 public import Silver.ScalarExpression
-public import Silver.ScalarPrecedenceRecognition
+public import Silver.ScalarPrecedenceGroups
 
 @[expose] public section
 
@@ -11,13 +11,9 @@ theorem parseFuel_bounds {fuel : Nat} {text : Source} {position maskFirst maskAf
     {names : Environment} {allowSign : Bool} {value : Parsed}
     (bound : position ≤ text.length + 1)
     (found : parseFuel fuel text position names maskFirst maskAfter allowSign = some value) :
-    position < value.after ∧ value.after ≤ text.length + 1 := by
-  induction fuel generalizing position allowSign value with
-  | zero => cases found
-  | succ fuel ih =>
-    exact Precedence.readExpression_bounds
-      (Precedence.readPrimary_bounds (fun _ _ bounded parsed => atom_bounds bounded parsed)
-        (fun _ _ bounded parsed => ih bounded parsed)) allowSign _ _ bound found
+    position < value.after ∧ value.after ≤ text.length + 1 :=
+  Precedence.readNested_bounds (fun _ _ _ _ _ _ bounded parsed => atom_bounds bounded parsed)
+    fuel () allowSign position value bound found
 
 theorem read_bounds {text : Source} {position maskFirst maskAfter : Nat} {names : Environment}
     {allowSign : Bool} (bound : position ≤ text.length + 1)
