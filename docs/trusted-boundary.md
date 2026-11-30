@@ -323,6 +323,20 @@ source-derived entity inventory, safety records, termination witnesses and
 local dependency policy are described in the
 [assurance argument](assurance.md#small-nonrecursive-scalar-functions).
 
+`--no-inlining` does not hide the defining equations of visible Ada expression
+functions. The [in-progress #464 producer account](reviews/review-expression-function-completion-boundary-20261130.md)
+records the original-expression return route, visible defining axioms and call
+post equalities, and the standard/refined package visibility distinction.
+Silver admission still uses complete declared result domains. Its Lean model
+does not model every Why hypothesis or prove a solver-search bound. The existing
+pinned-generation and portfolio-completion assumptions apply to each actual
+source occurrence and required check under the shipped limits; the source and
+producer coverage needed to instantiate them remains part of #464/#465.
+Matched exploratory expression/ordinary-body commands took 547.376/15.830
+seconds; one CVC5 attempt exhausted its allowance after 501.561 seconds before
+Z3 succeeded. These observations establish a possible search-cost increase,
+not a universal timing bound or a complete-capability validation result.
+
 The [producer/capacity account](scalar-functions-report-capacity.md) originally
 bounded the Main/local-function report at 33,149,440 bytes within its then-selected
 33,554,432-byte allocation. The #391 formal-advisory allowance is now covered

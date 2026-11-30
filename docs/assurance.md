@@ -143,8 +143,10 @@ establish that every definition, including an unused one, returns within its
 declared result type for every fitting tuple of formal arguments. The body
 executes in its own initialized local/formal frame and has no effects. Calls
 resolve only to earlier definitions; their argument expressions use the same
-incoming caller state. Integer calls expose their declared result interval,
-while Boolean calls export no predicate facts. Finite counted loops and the
+incoming caller state. For admission and the Lean call model, Integer calls
+expose their declared result interval, while Boolean calls export no predicate
+facts. This describes the information Silver uses to admit callers, not the
+complete hypotheses in a native solver task. Finite counted loops and the
 ordered definition construction retain termination without recursion.
 
 `Definition.obligations` includes local initializer, body and terminal-return
@@ -180,6 +182,21 @@ all safety checks and the permitted local Effects/AoRTE dependencies. The
 report envelope within the existing allocation. Its
 [bounded review](reviews/review-scalar-function-capacity-20261107.md) does not
 replace complete compiler proof or the final Lean/source audit.
+
+The [in-progress expression-call batch](scalar-expression-calls.md) adds
+expression-function source forms under #464. The pinned producer can expose a
+visible expression body's defining equation and import earlier definitions
+transitively, even with `--no-inlining`. Those hypotheses are separate from
+Silver's declared-result abstraction and from required check records. An
+external Main calling a package-body completion uses its standard post and the
+producer's refinement mask; callers inside the package body may see the
+refinement. The [producer review and response](reviews/review-expression-function-producer-20261130.md)
+distinguish those source rules from the captured solver tasks and retain the
+observed search-cost increase. Original-source reading, full-domain body checks,
+complete producer/check coverage and the integrated endpoints remain required
+before this batch is supported. The existing explicit physical-tool completion
+premise below remains unchanged; matching normalized schemas do not permit
+substituting one physical task's success for another's.
 
 ## Small nonrecursive scalar procedures
 
