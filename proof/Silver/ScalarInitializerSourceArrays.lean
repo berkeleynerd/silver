@@ -95,8 +95,63 @@ def ArrayReading.captured (file : OriginalFile) (state : Compose.ParserState) (s
   | .integers out => out.rows.map Prod.snd
   | .booleans _ => ()
 
-theorem readArrayDeclaration_row {file arguments state before ctx s integers booleans read}
-    (found : readArrayDeclaration file arguments state before ctx s integers booleans = some read)
+def ArrayReading.Source (file : OriginalFile) (arguments : Bool) (state : Compose.ParserState) (before : Facts) (ctx : EntryContext)
+    (s : Scope) (integers : ArrayOperandGrammar file.prefixBytes IntegerOperand) (booleans : ArrayOperandGrammar file.prefixBytes BooleanOperand)
+    (read : ArrayReading) : Prop :=
+  let text := file.prefixBytes
+  let parts := Compose.arrayDeclarationParts text state
+  let caller := s.caller ctx before
+  let bodies := s.earlier (initialState ctx.schema)
+  let flow := initializerFlow state parts.first parts.after before.cells
+  match read with
+  | .integers out => Compose.ArrayDeclarationReady text state arguments parts ∧
+      AggregateValuesAt (arrayComponentGrammar state parts integers) (integerComponentCheck caller bodies flow parts.componentBounds)
+        parts.length (arrayComponentsFirst text state parts) out ∧ state.position < arrayFollowing text out.after
+  | .booleans out => Compose.BooleanArrayDeclarationReady text state arguments parts ∧
+      AggregateValuesAt (arrayComponentGrammar state parts booleans) (booleanComponentCheck caller bodies flow)
+        parts.length (arrayComponentsFirst text state parts) out ∧ state.position < arrayFollowing text out.after
+
+theorem readArrayDeclaration_iff {file arguments state before ctx s integers booleans read}
+    (position : (Compose.arrayDeclarationParts file.prefixBytes state).position ≤ file.prefixBytes.length + 1) :
+    readArrayDeclaration file arguments state before ctx s integers booleans = some read ↔
+      read.Source file arguments state before ctx s integers booleans := by
+  constructor
+  · intro found
+    dsimp only [readArrayDeclaration] at found
+    split at found
+    · obtain ⟨_, checked, rfl⟩ := Option.map_eq_some_iff.mp found
+      obtain ⟨ready, source, advances⟩ := (readArrayComponents_iff position).mp checked
+      exact ⟨of_decide_eq_true ready, source, advances⟩
+    · obtain ⟨_, checked, rfl⟩ := Option.map_eq_some_iff.mp found
+      obtain ⟨ready, source, advances⟩ := (readArrayComponents_iff position).mp checked
+      exact ⟨of_decide_eq_true ready, source, advances⟩
+  · cases read with
+    | integers out =>
+      rintro ⟨ready, source, advances⟩
+      unfold readArrayDeclaration
+      rw [ite_eq_right (by simp [ready.integer])]
+      exact Option.map_eq_some_iff.mpr ⟨_, (readArrayComponents_iff position).mpr ⟨decide_eq_true ready, source, advances⟩, rfl⟩
+    | booleans out =>
+      rintro ⟨ready, source, advances⟩
+      unfold readArrayDeclaration
+      rw [ite_eq_left ready.kind]
+      exact Option.map_eq_some_iff.mpr ⟨_, (readArrayComponents_iff position).mpr ⟨decide_eq_true ready, source, advances⟩, rfl⟩
+
+theorem ArrayReading.Source.cursor {file arguments state before ctx s integers booleans read}
+    (source : ArrayReading.Source file arguments state before ctx s integers booleans read)
+    (bound : state.position ≤ file.prefixBytes.length + 1) (types : ArrayBindings.ValidTypes file.prefixBytes state.arrayNames.types)
+    (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes state.subtypeNames) :
+    let parts := Compose.arrayDeclarationParts file.prefixBytes state
+    let p := arrayComponentsFirst file.prefixBytes state parts
+    state.position < p ∧ p ≤ file.prefixBytes.length + 1 := by
+  let parts := Compose.arrayDeclarationParts file.prefixBytes state
+  have position := (Compose.Expressions.model_arrayParts_valid _ _ bound subtypes types).position
+  cases read <;> obtain ⟨ready, reading, _⟩ := source <;>
+    exact arrayValuesStart_extent (parts := parts) rfl bound ready.1 ready.2.2.2.2.2.1 ready.2.2.2.2.2.2.1 ready.2.2.2.1 types subtypes
+      (Compose.arrayAggregate_sound position reading.positive)
+
+theorem ArrayReading.Source.row {file arguments state before ctx s integers booleans read}
+    (found : ArrayReading.Source file arguments state before ctx s integers booleans read)
     (first : file.first ≤ state.position) (bound : state.position ≤ file.prefixBytes.length + 1)
     (scalars : StoredScalarPrefix state before) (bits : StoredBooleanPrefix state before)
     (allocation : StoredArrayPrefix file.prefixBytes state before) (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes state.subtypeNames)
@@ -108,35 +163,42 @@ theorem readArrayDeclaration_row {file arguments state before ctx s integers boo
     (earlier : EarlierBodiesReady ctx.schema s.earlier) :
     (read.row file state s).Form ctx before ∧ (read.row file state s).admit ctx before = some (read.captured file state s) := by
   let parts := Compose.arrayDeclarationParts file.prefixBytes state
-  have position : parts.position ≤ file.prefixBytes.length + 1 :=
-    (Compose.Expressions.model_arrayParts_valid file.prefixBytes state bound subtypes allocation.environment.1.1).position
+  have start := found.cursor bound allocation.environment.1.1 subtypes
   have flow : initializerFlow state parts.first parts.after before.cells = s.flow ctx before := by
     rw [scalars.flow_eq, Scope.flow, layout, path]; rfl
-  dsimp only [readArrayDeclaration] at found
-  split at found
-  · obtain ⟨out, parsed, rfl⟩ := Option.map_eq_some_iff.mp found
-    obtain ⟨checked, reading, advanced⟩ := (readArrayComponents_iff position).mp parsed
-    have ready : Compose.BooleanArrayDeclarationReady file.prefixBytes state arguments parts := of_decide_eq_true checked
-    have source := Compose.arrayAggregate_sound position reading.positive
+  cases read with
+  | booleans out =>
+    obtain ⟨ready, reading, advanced⟩ := found
     have low := ready.2.2.2.2.2.1
     have high := ready.2.2.2.2.2.2.1
-    have start := arrayValuesStart_extent (parts := parts) rfl bound ready.1 low high ready.2.2.2.1 allocation.environment.1.1 subtypes source
     obtain ⟨_, _, lo, hi⟩ := arrayIndexSources parts rfl (Compose.arrayParts_boolean_anonymous ready.kind) low high
     have valid := Compose.boolean_array_declaration_binding_valid rfl ready lo hi
     change AggregateValuesAt _ (booleanComponentCheck _ _ (initializerFlow state parts.first parts.after before.cells)) _ _ out at reading
     rw [flow] at reading
     exact reading.boolean_row first start.1 start.2 advanced bo earlier scalars bits allocation ready.kind valid
-  · obtain ⟨out, parsed, rfl⟩ := Option.map_eq_some_iff.mp found
-    obtain ⟨checked, reading, advanced⟩ := (readArrayComponents_iff position).mp parsed
-    have ready : Compose.ArrayDeclarationReady file.prefixBytes state arguments parts := of_decide_eq_true checked
-    have source := Compose.arrayAggregate_sound position reading.positive
+  | integers out =>
+    obtain ⟨ready, reading, advanced⟩ := found
     have low := ready.2.2.2.2.2.1
     have high := ready.2.2.2.2.2.2.1
-    have start := arrayValuesStart_extent (parts := parts) rfl bound ready.1 low high ready.2.2.2.1 allocation.environment.1.1 subtypes source
     have header := Compose.arrayParts_integer_header rfl ready.integer low high ready.2.2.2.1
     have valid := Compose.array_declaration_binding_valid ready header allocation.environment.1.1 subtypes
     change AggregateValuesAt _ (integerComponentCheck _ _ (initializerFlow state parts.first parts.after before.cells) parts.componentBounds) _ _ out at reading
     rw [flow] at reading
     exact reading.integer_row first start.1 start.2 advanced io earlier scalars allocation ready.integer valid
+
+theorem readArrayDeclaration_row {file arguments state before ctx s integers booleans read}
+    (found : readArrayDeclaration file arguments state before ctx s integers booleans = some read)
+    (first : file.first ≤ state.position) (bound : state.position ≤ file.prefixBytes.length + 1)
+    (scalars : StoredScalarPrefix state before) (bits : StoredBooleanPrefix state before)
+    (allocation : StoredArrayPrefix file.prefixBytes state before) (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes state.subtypeNames)
+    (layout : s.layout = localLayout) (path : ctx.path = (Compose.booleanDeclarationFacts state).path)
+    (io : (arrayComponentGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) integers).Original
+      (s.caller ctx before) ExpressionActual.integer)
+    (bo : (arrayComponentGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) booleans).Original
+      (s.caller ctx before) ExpressionActual.boolean)
+    (earlier : EarlierBodiesReady ctx.schema s.earlier) :
+    (read.row file state s).Form ctx before ∧ (read.row file state s).admit ctx before = some (read.captured file state s) :=
+  ((readArrayDeclaration_iff (Compose.Expressions.model_arrayParts_valid _ _ bound subtypes allocation.environment.1.1).position).mp found).row
+    first bound scalars bits allocation subtypes layout path io bo earlier
 
 end Silver.ScalarFunctions.Initializers
