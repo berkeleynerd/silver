@@ -1,0 +1,31 @@
+{
+  "applied": {
+    "model": "claude-fable-5-2",
+    "effort": "max"
+  },
+  "response": {
+    "type": "control_response",
+    "response": {
+      "subtype": "success",
+      "request_id": "settings",
+      "response": {
+        "effective": {},
+        "sources": [],
+        "served_settings_state": "ineligible",
+        "applied": {
+          "model": "claude-fable-5-2",
+          "effort": "max",
+          "advisor": null,
+          "ultracode": false,
+          "ultracodeRequested": false,
+          "ultracodeAvailable": true,
+          "ultrathinkAvailable": false,
+          "outsideFileToolReadsBlocked": false,
+          "outsideFileToolWritesBlocked": false,
+          "outsideBlocksCountLaunchFoldersOnly": false,
+          "launchEnvLeftOwnFilesInPlace": true
+        }
+      }
+    }
+  }
+}

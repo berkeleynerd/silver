@@ -1214,3 +1214,35 @@ The selected proof-worker setting remains GPT-6.2 Astra Max; live lead settings
 and whole-team cost are unavailable. Process/thread inspection confirms host
 detection of eight CPUs and every inspected native, Lean and Claude thread
 within its assigned subset of guest CPUs 0–7, with no exceptions.
+
+## Read-locality review and watched-input repair — through 22:55 UTC
+
+The completed [read-only review and implementing response](../../reviews/review-scalar-read-locality-20261130.md)
+retain the exact frozen target, original report and confirmed Fable 5.2 / Max
+settings. The reviewer found no false helper theorem or circular premise, and
+identified three required joins. F2's unwatched-mask bridge is repaired at
+`c8b2d07cbc`; F1's ordinary-caller locality bridge and F3's immutable package
+seeds remain in progress with the package source-entry work. The review does
+not establish complete feature or actual-source assurance.
+
+Run `20261130T225405-3fc223bb332c` passes the watch collector/corollary and
+delivery-side array-declaration targets: 320 modules, 32,452 audited declarations,
+28.637 runner seconds, and input digest
+`5c09543452f1618f9807916293f90cf22692881938205d0ab87e0216978207d4`.
+It is a warm Linux build and fresh axiom audit on CPU 4. This reconciles the
+seven older dependency modules in the initializer worker's successful
+`20261130T224233-6e82a6a3f985` snapshot, whose implementation is integrated at
+`ba05cfb52e`. The source row derives component kind, original declaration bounds,
+singleton choice extent, physical freshness and exact abstract component
+values. Physical installation and the complete ordered-entry traversal remain
+separate pending joins.
+
+The [22:55 index](resumed-2255-run-index.json) retains 146 terminal attempts in
+the same cumulative resumed window: 57 successes, 88 failures and one
+interruption. It includes failed small proof repairs and experimental package
+probes with their actual scope, not as complete-checkpoint results. Review
+execution is retained separately in `external-read-locality-review/`. The
+native containing-unit run and full Output_Profile certificate remain active;
+their results are not included in the terminal totals. After the successful
+lead check, CPU 4 was assigned to the initializer worker, leaving source work
+on 6–7, package work on 5 and native verification on 0–3.
