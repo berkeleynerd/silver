@@ -1178,3 +1178,39 @@ reader work 7. Actual process/thread inspection found no process outside these
 assigned sets. Complete native/Lean assurance, final source/producer/endpoint
 joins, applicable regression coverage, final Rosetta metadata and independent
 implementation review remain necessary before delivery.
+
+## Signed/array reader integration and review checkpoint — 22:40 UTC
+
+The [22:40 terminal index](resumed-2240-run-index.json) extends the same resumed
+window to 132 terminal attempts: 55 successes, 76 failures and one interruption.
+It includes earlier indices; these are mostly small focused elaboration attempts,
+not complete feature checkpoints. Failed and experimental attempts retain their
+actual status and scope. The native containing-unit, full Output_Profile source,
+package-entry dependency build and Claude review were still running at cutoff.
+
+`20261130T222918-3ad2a5b7d1b3` passed the watched-object/private-mask coherence
+target (249 modules, 19.772 managed seconds). All 249 captured module files match
+the delivery branch at this checkpoint. The three relocated group bodies passed
+their focused source-fragment check in `20261130T222914-ca9a8624ef69` (98 modules,
+63.633 seconds), integrated at `5657d89fd3`. Its 97 delivered module files match;
+the remaining module is the temporary extracted-fragment target.
+
+`20261130T223543-38adfd571096` passed the signed-term and five-field array-atom
+models and their exact source-fragment targets (126 modules, 14,101 declarations,
+83.208 managed seconds), integrated at `908c34dc72`. All 124 delivered module
+files match the captured inputs; two temporary fragment targets are outside the
+delivery source inventory. The array model forwards the raw initializer cells,
+elaboration flag and no-elements subscript mode, preserves the subscript read
+effect, and derives the inherited reader projection for singleton cells. The
+signed reader preserves the directly negative Integer minimum exception at the
+end of a multiplying term. These fragment checks still await the authoritative
+whole-file witness and final reader endpoint joins.
+
+Claude Fable 5.2 Max began a read-only review of read effects, private-frame
+execution locality and the proposed package-source joins at frozen
+`e8f58dd39677c4aa338d2c8bab342bca1e7608f5`. The launcher confirmed the applied
+model/effort before submitting the prompt. No review verdict is claimed here.
+The selected proof-worker setting remains GPT-6.2 Astra Max; live lead settings
+and whole-team cost are unavailable. Process/thread inspection confirms host
+detection of eight CPUs and every inspected native, Lean and Claude thread
+within its assigned subset of guest CPUs 0–7, with no exceptions.
