@@ -86,9 +86,16 @@ class OrdinaryIntegerExpressionTests(unittest.TestCase):
         body = (b'R:=2+3*2;A(1+1):=R/2;'
                 b'if R+1>2*2 then null;end if;'
                 b'for I in 1+1..2*2 loop null;end loop;'
-                + output(b"Integer'Image(abs (-2)+A(1+1))"))
+                + output(b"Integer'Image(A(1+1))&Integer'Image(abs (-2)+R)"))
         for arguments in (False, True):
             self.check(program(declarations, body, arguments=arguments))
+
+    def test_admission_parentheses_near_source_limit(self) -> None:
+        base = program(b'X:Integer:=1;', b'null;')
+        depth = (4096 - len(base)) // 2
+        source = program(b'X:Integer:=' + b'(' * depth + b'1' + b')' * depth + b';', b'null;')
+        self.assertLessEqual(len(source), 4096)
+        self.check(source)
 
     def test_native_dynamic_association_and_signed_term_meaning(self) -> None:
         declarations = (b'A:Integer range 0..10:=10;B:Integer range 2..3:=3;'
