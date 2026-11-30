@@ -34,83 +34,24 @@ theorem arraysReadFuel_nonempty_correspondence {text : Source} {names : Environm
   induction fuel generalizing position allowSign with
   | zero => rfl
   | succ fuel ih =>
-      have firstBounds := skip_bounds text position bound
-      rw [arraysReadFuel_nonempty nonempty]
-      simp only [arraysReadStep, parseArraysFuel]
-      split
-      · rfl
-      · rename_i validFirst
-        by_cases group : Cursor.byteAt text (skip text position) = 40
-        · simp only [group, ne_eq, not_true_eq_false, ↓reduceIte, arraysGroupStep]
-          have innerBounds := skip_bounds text (skip text position + 1) (by omega)
-          split
-          · rfl
-          · rename_i validInner
-            split
-            · simp only [arraysUnaryStep, unaryStep]
-              have nextBounds := skip_bounds text (skip text (skip text position + 1) + 1) (by omega)
-              split
-              · rw [literal_arrays_correspondence arrays initials elaborating, close_arrays_correspondence arrays initials elaborating]
-              · rw [ih _ _ nextBounds.2, unary_arrays_correspondence arrays initials elaborating, close_arrays_correspondence arrays initials elaborating]
-            · simp only [arraysCompoundStep, compoundStep, ih _ _ innerBounds.2]
-              cases leftFound : parseArraysFuel fuel text (skip text (skip text position + 1)) names arrays
-                  maskFirst maskAfter true with
-              | none => simp [summarizeArrays, invalid, skip]
-              | some left =>
-                  have leftBounds := parseArraysFuel_bounds innerBounds.2 leftFound
-                  have nextBounds := skip_bounds text left.after leftBounds.2
-                  by_cases rejected : (summarizeArrays names arrays initials elaborating (some left)).after = 0
-                  · rw [summarizeArrays_zero arrays initials elaborating rejected]
-                    simp only [show skip text invalid.after = 0 from by simp [skip, invalid],
-                      ↓reduceIte, true_or]
-                    dsimp only [Bind.bind, Option.bind]
-                    split
-                    · rfl
-                    · split
-                      · rw [parenthesized_arrays_correspondence arrays initials elaborating names left _ (by omega) (by omega), rejected]
-                        rfl
-                      · split
-                        · rfl
-                        · rename_i supported
-                          have operatorBounds := binaryAfter_bounds supported
-                          cases rightFound : parseArraysFuel fuel text (binaryAfter text (skip text left.after)) names arrays
-                              maskFirst maskAfter false with
-                          | none => rfl
-                          | some right =>
-                              have rightBounds := parseArraysFuel_bounds (by omega) rightFound
-                              change invalid = summarizeArrays names arrays initials elaborating (close text (binary left right _))
-                              rw [← close_arrays_correspondence arrays initials elaborating, ← binary_arrays_correspondence arrays initials elaborating names left right _
-                                (by omega) (by omega), summarizeArrays_zero arrays initials elaborating rejected,
-                                binary_invalid_left, close_invalid]
-                  · obtain ⟨original, bounds, same, originalPositive, leavesBound, inferred, summarized⟩ :=
-                      summarizeArrays_success rejected
-                    have originalEq : original = left := by simpa using same.symm
-                    subst original
-                    have summarizedAfter : (summarizeArrays names arrays initials elaborating (some left)).after = left.after := by rw [summarized]
-                    rw [summarizedAfter]
-                    dsimp only [Bind.bind, Option.bind]
-                    split
-                    · rfl
-                    · split
-                      · rw [parenthesized_arrays_correspondence arrays initials elaborating names left _ (by omega) (by omega)]
-                        simp only [rejected, ↓reduceIte]
-                      · split
-                        · rfl
-                        · rename_i supported
-                          have operatorBounds := binaryAfter_bounds supported
-                          rw [ih _ _ operatorBounds.2]
-                          cases rightFound : parseArraysFuel fuel text (binaryAfter text (skip text left.after)) names arrays
-                              maskFirst maskAfter false with
-                          | none => simp [summarizeArrays, binary_invalid_right, close_invalid]
-                          | some right =>
-                              have rightBounds := parseArraysFuel_bounds (by omega) rightFound
-                              change closeResult text (binaryResult (summarizeArrays names arrays initials elaborating (some left))
-                                (summarizeArrays names arrays initials elaborating (some right)) _) = _
-                              rw [binary_arrays_correspondence arrays initials elaborating names left right _ (by omega) (by omega),
-                                close_arrays_correspondence arrays initials elaborating]
-        · simp only [group, ne_eq, not_false_eq_true, ↓reduceIte]
-          simp only [arraysReadFuel_nil]
-          exact arraysAtom_correspondence valid metadata initialsValid fuel _ maskFirst maskAfter allowSign elaborating firstBounds.2
+      rw [arraysReadFuel_nonempty nonempty, metadata_summary]
+      simp only [arraysReadStep, parseArraysFuel, Precedence.readNested]
+      let scalar : Reader := fun text p names first after sign => arraysReadFuel fuel text p names first after sign
+      have scalarEq : scalar = readFuel fuel := by
+        funext text p names first after sign
+        exact arraysReadFuel_nil ..
+      apply checkedNestedStep_summary names (ArrayBindings.integerRanges arrays initials elaborating (ranges names))
+        (atom := fun q => arraysAtomStep scalar text q names maskFirst maskAfter false arrays initials elaborating)
+        (child := fun q => arraysReadFuel fuel text q names maskFirst maskAfter true arrays initials elaborating)
+        (atomSyntax := fun q => arrayAtom fuel text q names arrays maskFirst maskAfter false)
+        (childSyntax := fun q => parseArraysFuel fuel text q names arrays maskFirst maskAfter true)
+        (fun _ _ b h => arrayAtom_bounds b h) (fun _ _ b h => parseArraysFuel_bounds b h) _ _ bound allowSign
+      · intro q within
+        rw [scalarEq]
+        simpa only [metadata_summary] using
+          arraysAtom_correspondence valid metadata initialsValid fuel q maskFirst maskAfter false elaborating within
+      · intro q within
+        simpa only [metadata_summary] using ih q true within
 
 theorem arraysReadFuel_correspondence {text : Source} {names : Environment}
     (valid : ValidEnvironment text names) {arrays : ArrayBindings.Metadata}
@@ -133,7 +74,7 @@ theorem parseWithArrays_zero (fuel : Nat) (text : Source) (names : Environment)
     parseWithArrays fuel text 0 names arrays maskFirst maskAfter allowSign = none := by
   cases arrays with
   | nil => exact parseFuel_zero ..
-  | cons => cases fuel <;> simp [parseWithArrays, parseArraysFuel, skip]
+  | cons => simp [parseWithArrays, parseArraysFuel]
 
 theorem arraysReadFuel_eq_read {text : Source} {names : Environment}
     (valid : ValidEnvironment text names) {arrays : ArrayBindings.Metadata}
@@ -196,12 +137,10 @@ theorem arraysReadStep_nil {text : Source} {names : Environment} (valid : ValidE
       readStep (fun text position names maskFirst maskAfter allowSign =>
         recurse text position names maskFirst maskAfter allowSign [] initials elaborating)
         text position names maskFirst maskAfter allowSign := by
-  simp only [arraysReadStep, readStep]
-  split
-  · rfl
-  · split
-    · simp only [arraysGroupStep, groupStep, arraysUnaryStep, arraysCompoundStep]
-    · exact arraysAtomStep_nil valid ..
+  unfold arraysReadStep readStep
+  congr 1
+  funext q
+  exact arraysAtomStep_nil valid ..
 
 theorem nameAfter_cursor_bound (text : Source) (position : Nat) : nameAfter text position ≤ text.length + 1 := by
   by_cases zero : position = 0
@@ -221,41 +160,18 @@ theorem arraysReadStep_congr {text : Source} {names : Environment}
       left text next names maskFirst maskAfter sign = right text next names maskFirst maskAfter sign) :
     arraysReadStep (@left) text position names maskFirst maskAfter allowSign arrays initials elaborating =
       arraysReadStep (@right) text position names maskFirst maskAfter allowSign arrays initials elaborating := by
-  have firstBounds := skip_bounds text position bound
-  simp only [arraysReadStep]
+  apply checkedNestedStep_congr _ (fun next within => same next true within) bound allowSign
+  intro q _
+  simp only [arraysAtomStep_dispatch]
   split
   · rfl
-  · rename_i validFirst
-    split
-    · simp only [arraysGroupStep]
-      have innerBounds := skip_bounds text (skip text position + 1) (by omega)
+  · split
+    · rfl
+    · simp only [arrayAtomStep]
       split
       · rfl
-      · rename_i validInner
-        split
-        · simp only [arraysUnaryStep, unaryStep]
-          have nextBounds := skip_bounds text (skip text (skip text position + 1) + 1) (by omega)
-          rw [same _ false nextBounds.2]
-        · rw [same _ true innerBounds.2]
-          simp only [arraysCompoundStep, compoundStep]
-          split
-          · rfl
-          · split
-            · rfl
-            · split
-              · rfl
-              · rename_i supported
-                rw [same _ false (binaryAfter_bounds supported).2]
-    · simp only [arraysAtomStep_dispatch]
-      split
-      · rfl
-      · split
-        · rfl
-        · simp only [arrayAtomStep]
-          split
-          · rfl
-          · rename_i opening
-            rw [scalarSame _ true (symbol_bounds (nameAfter_cursor_bound text _) (not_or.mp opening).1).2]
+      · rename_i opening
+        rw [scalarSame _ true (symbol_bounds (nameAfter_cursor_bound text _) (not_or.mp opening).1).2]
 
 theorem arrays_read_step {text : Source} {names : Environment}
     (valid : ValidEnvironment text names) {arrays : ArrayBindings.Metadata}

@@ -162,13 +162,10 @@ def arraysGroupStep (recurse : ArraysReader) (text : Source) (position : Nat) (n
 def arraysReadStep (recurse : ArraysReader) (text : Source) (position : Nat) (names : Environment)
     (maskFirst maskAfter : Nat) (allowSign : Bool) (arrays : ArrayBindings.Metadata)
     (initials : ArrayBindings.Initials) (elaborating : Bool) : Result :=
-  let first := skip text position
-  if first = 0 ∨ first > text.length then invalid
-  else if Cursor.byteAt text first = 40 then
-    arraysGroupStep (@recurse) text first names maskFirst maskAfter arrays initials elaborating
-  else arraysAtomStep (fun text position names maskFirst maskAfter allowSign =>
-    recurse text position names maskFirst maskAfter allowSign)
-    text first names maskFirst maskAfter allowSign arrays initials elaborating
+  checkedNestedStep text
+    (fun q => arraysAtomStep (fun text p names first after sign => recurse text p names first after sign)
+      text q names maskFirst maskAfter false arrays initials elaborating)
+    (fun q => recurse text q names maskFirst maskAfter true arrays initials elaborating) position allowSign
 
 def arraysReadFuel : Nat → ArraysReader
   | 0 => fun _ _ _ _ _ _ _ _ _ => invalid
