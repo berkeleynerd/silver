@@ -117,7 +117,9 @@ class SilverIntegrationTests(unittest.TestCase):
                          "application package identity hides same-named use-visible Put_Line, Put, "
                          "First_Or_Default, Input_Is_Valid or Reject; qualified runtime calls remain available")
         self.assertEqual(packages["function_calls"],
-                         "whole scalar assignment RHS only; no procedure calls from functions")
+                         "typed Integer/Boolean expressions throughout existing executable positions, "
+                         "local initializers and nested actuals; zero-formal calls omit parentheses; "
+                         "no procedure calls from functions")
         self.assertFalse(packages["closed_main_callable_package_values_or_calls"])
         self.assertTrue(packages["closed_main_callable_exported_subtype_marks"])
         self.assertFalse(packages["additional_application_dependencies"])
@@ -167,7 +169,7 @@ class SilverIntegrationTests(unittest.TestCase):
         sequence = constructs["statement_sequence"]["conditions"]
         self.assertEqual(sequence["minimum"], 1)
         self.assertEqual(sequence["items"], ["null_statement", "character_assignment", "string_element_assignment",
-                                         "string_assignment", "integer_assignment", "boolean_assignment", "scalar_function_call",
+                                         "string_assignment", "integer_assignment", "boolean_assignment",
                                          "scalar_procedure_call",
                                          "integer_array_assignment", "boolean_array_assignment", "expression_output",
                                          "string_choice", "argument_rejection", "for_loop", "integer_array_iteration"])
@@ -220,12 +222,14 @@ class SilverIntegrationTests(unittest.TestCase):
             self.assertEqual(conditions["initializer_capacity"], 4096)
             self.assertIs(conditions["later_guards_justify_initializers"], False)
             self.assertEqual(conditions["initializer_image_length"],
-                             "non-input minimum and maximum must agree; Image captures exact "
-                             "initial values of earlier Integer objects and Integer-array components")
+                             "non-input minimum and maximum must agree; Image captures the actual "
+                             "returned or earlier scalar value, using sound initializer intervals "
+                             "and retaining exact call-free singleton precision")
         for name in ("named_integer_constant", "named_integer_variable"):
             self.assertEqual(constructs[name]["conditions"]["initializer_visibility"],
-                             "earlier initialized Integer constants or mutable objects, including "
-                             "Integer-array components; no self, forward or cyclic reference")
+                             "earlier initialized Integer objects and per-cell array intervals, plus "
+                             "visible earlier typed functions under the caller-frame rules; "
+                             "no self, forward or cyclic reference")
         for name in ("named_integer_constant", "named_integer_variable",
                      "named_boolean_constant", "named_boolean_variable"):
             self.assertIn("function/procedure", constructs[name]["conditions"]["declaration_context"])
@@ -252,7 +256,8 @@ class SilverIntegrationTests(unittest.TestCase):
         self.assertEqual(boolean["chains"], ["and then", "or else", "and", "or", "xor"])
         self.assertTrue(boolean["mixed_operators_require_parentheses"])
         self.assertEqual(boolean["not_operand"],
-                         ["input_guard", "parenthesized_condition", "boolean_literal", "boolean_name", "boolean_array_read"])
+                         ["input_guard", "parenthesized_condition", "boolean_literal", "boolean_name",
+                          "boolean_array_read", "boolean_function_call"])
         self.assertTrue(boolean["boolean_literals"])
         self.assertTrue(boolean["eager_operators"])
         for identifier in ("boolean_expression", "boolean_predicate"):
@@ -294,17 +299,19 @@ class SilverIntegrationTests(unittest.TestCase):
         loop = constructs["for_loop"]["conditions"]
         self.assertEqual(loop["bound_visibility"],
                          "initialized Integer objects and mutable-array components, static Integer-array "
-                         "bounds queries, and differently named enclosing indexes and elements; direct "
-                         "constant-object or read-only-formal component reads excluded")
+                         "bounds queries, typed function results and differently named enclosing indexes "
+                         "and elements; constant-object or read-only-formal component reads excluded "
+                         "recursively through nested actuals")
         slices = constructs["string_slice"]["conditions"]
         self.assertEqual(slices["endpoint_separation"],
                          "b-c <= 2147483647, computed in wide arithmetic before every consumer; "
                          "avoids signed endpoint subtraction overflow in pinned native equality")
         self.assertEqual(slices["guarded_endpoints"],
-                         "both endpoints Ada-static inside if/elsif/else regions including conditions, "
-                         "or after any and/or/xor token since the preceding semicolon; tokens in "
-                         "comments and String/Character literals ignored; prevents conditional "
-                         "frontend slice failures")
+                         "both endpoints Ada-static inside if/elsif/else regions including conditions "
+                         "and argument-shell guards, or after any and/or/xor token since the preceding "
+                         "semicolon; tokens in comments and String/Character literals ignored; calls "
+                         "remain nonstatic even with singleton results; prevents conditional frontend "
+                         "slice failures")
         self.assertEqual(loop["directions"], ["forward", "reverse"])
         self.assertTrue(loop["index_immutable"])
         self.assertFalse(loop["iteration_enumeration_required"])
@@ -335,6 +342,35 @@ class SilverIntegrationTests(unittest.TestCase):
                          ["<context_clauses>", "procedure", "main", "is", "pragma", "spark_mode", "(", "on", ")", ";",
                           "<argument_declaration>", "<declarations>", "begin", "<statements>",
                           "end", "main", ";"])
+        self.assertEqual(constructs["scalar_function"]["ada_kind"],
+                         "subprogram_body_or_expression_function_declaration")
+        function = constructs["scalar_function"]["conditions"]
+        self.assertEqual(function["body_forms"],
+                         ["block_body_with_terminal_return", "expression_function_is_parenthesized_result"])
+        self.assertIn("actual Ada is (typed result)", function["expression_body"])
+        self.assertIn("mandatory termination, including unused definitions", function["expression_body"])
+        call = constructs["scalar_function_call"]["conditions"]
+        self.assertEqual(constructs["scalar_function_call"]["ada_kind"], "function_call")
+        self.assertFalse(call["ada_static"])
+        self.assertIn("complete declared result subtype interval", call["integer_result"])
+        self.assertIn("one function application is one enclosing scalar leaf", call["operand_accounting"])
+        self.assertIn("independent 64-operand cap", call["operand_accounting"])
+        self.assertIn("no separate call-depth cap", call["operand_accounting"])
+        self.assertIn("every nesting level", call["actual_state"])
+        self.assertIn("propagate restrictions through every nested actual", call["array_read_modes"])
+        self.assertIn("selector labels are not object reads", call["effects"])
+        self.assertIn("scalar_function_call with Integer result", scalar["operand_kinds"])
+        self.assertIn("scalar_function_call with Boolean result",
+                      constructs["boolean_expression"]["conditions"]["primaries"])
+        self.assertIn("per-cell admission intervals",
+                      constructs["integer_array_object"]["conditions"]["initializer_values"])
+        self.assertIn("immutable Integer interval objects refine uniformly",
+                      constructs["scalar_guard_refinement"]["conditions"]["immutable_declarations"])
+        self.assertIn("every out formal remains unreadable throughout the complete prefix",
+                      constructs["scalar_procedure"]["conditions"]["prefix_inputs"])
+        self.assertIn("calls permitted; fresh concrete snapshots per invocation",
+                      packages["local_initialization"])
+        self.assertIn("no calls or executable elaboration sequence", packages["initialization"])
         self.assertNotIn("guarded_argument_tokens", catalogue)
         grammar_words = {
             token for key, tokens in catalogue.items()
