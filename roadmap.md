@@ -39,6 +39,19 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
+**Current unit of work, 2026-11-30: language planning coverage
+[#442](https://github.com/berkeleynerd/silver/issues/442).** The owner
+[selected this cleanup](docs/session-memory.md#2026-11-30--language-planning-coverage-is-the-current-unit-of-work)
+after the bounded-package delivery. Reconcile the language-gap inventory with
+the pending Claude Fable 5.2 / Max / Ultracode review, give each retained item a
+scoped issue or explicit disposition, refresh affected umbrellas, and make that
+accounting part of feature completion and closing review. The initial count of
+54 is provisional; this is not a commitment to 54 implementations or tickets.
+The issue holds live progress and completion criteria. Workflow drafting can
+proceed while the review runs; final inventory decisions and feature ticketing
+follow its assessment. The remaining Ravenscar/Jorvik order below is preserved,
+and no next feature implementation is selected by this planning task.
+
 **Delivered language capability, 2026-11-21.** The owner selected
 [#410](https://github.com/berkeleynerd/silver/issues/410) on 2026-11-21, in
 [milestone 27](https://github.com/berkeleynerd/silver/milestone/27), as one coherent
@@ -80,13 +93,14 @@ Following its merge, the owner selected #416 and the upfront #421 runtime/profil
 feasibility check, with relevant Rosetta samples included at each feature delivery.
 The [dated implementation authorization](docs/session-memory.md#2026-11-22--bounded-packages-and-ravenscar-feasibility-authorized)
 starts this increment; later tasking implementation remains planned.
-The active delivery sequence is
+The selected language delivery sequence is
 [milestone 28, Ravenscar foundations](https://github.com/berkeleynerd/silver/milestone/28);
 its [bounded plan](docs/ravenscar-tasking-plan.md) records scope, dependencies,
-assurance questions and completion criteria. Packages are now the selected
-implementation increment; #421 starts
-with feasibility and remains incomplete until its later integration. The other
-four implementation issues remain Backlog. Feature merge is a separate decision.
+assurance questions and completion criteria. The package increment is complete
+as recorded below; #421 began with feasibility and remains incomplete until its
+later integration. The other four implementation issues remain Backlog. The
+current #442 planning cleanup does not authorize those implementations. Feature
+merge is a separate decision.
 
 **Complete on Linux, 2026-11-30 (PR #424):** the
 [repaired checkpoint](docs/bounded-library-packages.md#external-review-validation--2026-11-30)
