@@ -33,7 +33,7 @@ def select : Statement :=
       .choose (.eq (.field .valueAfter quoted) (.number 0)) .returned .nothing,
       .assign "position" (.field .valueAfter quoted)])
     (.choose (.ne afterName (.number 0)) (.list [
-      .assign "charge" (.orElse (nameIs "mod") (nameIs "rem")),
+      .assign "charge" (.orElse (.orElse (nameIs "mod") (nameIs "rem")) (nameIs "abs")),
       .assign "position" afterName])
     (.choose (.ne (.field .scalarLiteralAfter number) (.number 0)) (.assign "position" (.field .scalarLiteralAfter number))
     (.choose (.andThen (.andThen (.eq (.byteAt text first) (.character 47)) (.lt first (.sourceLast text)))

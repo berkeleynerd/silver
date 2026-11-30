@@ -1336,6 +1336,7 @@ def workTailBody : Expr .truth :=
   let number : Expr .scalarLiteral := .variable "number"
   let remaining : Expr .number := .variable "remaining"
   let recurse (p r : Expr .number) := Expr.app (.app (.app (.function .workTail) text) p) r
+  let nameIs (word : String) := Expr.app (.app (.app (.app (.function .nameIs) text) first) afterName) (.word word)
   .locals <| .local "first" "literal_position" (.app (.app (.function .skip) text) (.variable "position")) <|
     .local "quoted" "value_result" (.app (.app (.function .literal) text) first) <|
     .local "after_name" "literal_position" (.app (.app (.function .nameAfter) text) first) <|
@@ -1348,9 +1349,7 @@ def workTailBody : Expr .truth :=
       (.andThen (.ne (.field .valueAfter quoted) (.number 0))
         (recurse (.field .valueAfter quoted) remaining)) <|
     .elsif (.ne afterName (.number 0))
-      (.group <| .ite (.orElse
-        (.app (.app (.app (.app (.function .nameIs) text) first) afterName) (.word "mod"))
-        (.app (.app (.app (.app (.function .nameIs) text) first) afterName) (.word "rem")))
+      (.group <| .ite (.orElse (.orElse (nameIs "mod") (nameIs "rem")) (nameIs "abs"))
         (.andThen (.ne remaining (.number 0)) (recurse afterName (.sub remaining (.number 1))))
         (recurse afterName remaining)) <|
     .elsif (.ne (.field .scalarLiteralAfter number) (.number 0)) (recurse (.field .scalarLiteralAfter number) remaining) <|

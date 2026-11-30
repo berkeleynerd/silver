@@ -28,7 +28,7 @@ def chargeTail (text : Source) (position remaining : Nat) : ChargeResult :=
       chargeTail text quoted.after remaining
     else ⟨remaining, false⟩
   else if afterName ≠ 0 then
-    if Named.nameIs text first afterName ("mod".toList.map Char.toNat) || Named.nameIs text first afterName ("rem".toList.map Char.toNat) then
+    if workOperatorName text first afterName then
       if remaining = 0 then ⟨remaining, false⟩
       else if _advancing : text.length + 1 - afterName < text.length + 1 - position then
         chargeTail text afterName (remaining - 1)
@@ -78,7 +78,7 @@ theorem chargeTail_accepted (text : Source) (position remaining : Nat) :
                 chargeTail_accepted text ((literalAt text (skipAt text position)).after) (remaining)
             · simp only [ite_eq_right test0, ite_eq_right test1, ite_eq_right test2, ite_eq_left test4, ite_eq_right test5, dite_eq_right test6]
         · by_cases test7 : nameAfter text (skipAt text position) ≠ 0
-          · by_cases test8 : (Named.nameIs text (skipAt text position) (nameAfter text (skipAt text position)) ("mod".toList.map Char.toNat) || Named.nameIs text (skipAt text position) (nameAfter text (skipAt text position)) ("rem".toList.map Char.toNat)) = true
+          · by_cases test8 : workOperatorName text (skipAt text position) (nameAfter text (skipAt text position)) = true
             · by_cases test9 : remaining = 0
               · simp only [ite_eq_right test0, ite_eq_right test1, ite_eq_right test2, ite_eq_right test4, ite_eq_left test7, ite_eq_left test8, ite_eq_left test9]
               · by_cases test10 : text.length + 1 - (nameAfter text (skipAt text position)) < text.length + 1 - position

@@ -66,7 +66,7 @@ theorem model_workTail_equation (text : Source) (_valid : ValidText text)
           · have nameAdvance := model_name_advances text (skipAt text position) nameZero
             have nameDecrease : text.length + 1 - nameAfter text (skipAt text position) <
                   text.length + 1 - position := by omega
-            simp only [firstZero, finished, isQuote, nameZero, not_false_eq_true,
+            simp only [firstZero, finished, isQuote, nameZero, not_false_eq_true, workOperatorName,
               nameDecrease, ↓reduceIte, ↓reduceDIte]
             split
             · by_cases empty : remaining = 0 <;> simp [empty]

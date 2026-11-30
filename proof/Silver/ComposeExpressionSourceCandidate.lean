@@ -1,6 +1,7 @@
 module
 
 public import Silver.ComposeScalarTypeSourcePart
+public import Silver.ComposeWorkBudgetSource
 public import Silver.SourceDeclarations
 public import Silver.ComposeArrayDeclarationSource
 public import Silver.ComposeContracts
@@ -152,9 +153,6 @@ private theorem expression_fact_17 :
   Source.expressionBody "step" Output.SourceShape.outputImplementation =
     some Expressions.stepBody.render := by decide +kernel
 
-private theorem expression_fact_23 :
-  Source.expressionBody "work_tail" Output.SourceShape.outputImplementation = some Expressions.workTailBody.render := by decide +kernel
-
 private theorem expression_fact_24 :
   Source.expressionBody "fits" Output.SourceShape.outputImplementation = some Expressions.fitsBody.render := by decide +kernel
 
@@ -197,7 +195,7 @@ theorem candidate_expressions : ExpressionTranslationFor Output.SourceShape.outp
     expression_fact_15,
     expression_fact_16,
     expression_fact_17,
-    expression_fact_23,
+    workTail_source,
     expression_fact_24,
     expression_fact_25,
     expression_subtype_lookup,
