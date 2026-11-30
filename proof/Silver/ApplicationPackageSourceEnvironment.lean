@@ -23,7 +23,7 @@ private theorem parameter_fields {before after : Metadata}
   rw [declared] at current
   exact current.trans original.symm
 
-private theorem signature_stable {before after : Metadata}
+theorem signature_stable {before after : Metadata}
     (declared : after.parameters.map formalDeclaration = before.parameters.map formalDeclaration) (item : Routine) :
     item.signature after = item.signature before := by
   have domain (i : Nat) := congrArg Formal.domain (parameter_fields declared i)
@@ -75,7 +75,7 @@ theorem completing_environment (text : Source) (globals : ParserState) (before :
 def RoutineRead.effectEntry (row : RoutineRead) : RoutineEffects :=
   signatureEffects row.result.info (row.result.info.routineAt row.result.info.completed)
 
-private theorem appended_environment {before after : Metadata} (tables : CompletedTables before after)
+theorem appended_environment {before after : Metadata} (tables : CompletedTables before after)
     (states : after.states = before.states) (completed : after.completed = before.completed + 1)
     (pending : before.completed < before.routines.length) :
     completedEnvironment after = completedEnvironment before ++ [signatureEffects after (after.routineAt after.completed)] := by
