@@ -320,6 +320,67 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
                else Read_Array_Atom
                  (Text, After, Names, Mask_First, Mask_After, Target, Arrays, Initials, Elaborating)))));
 
+   --  Consecutive openings cost source bytes but no operators. Keep their
+   --  count in one frame, including when some enclosing groups have tails.
+   type Opening_Run is record
+      Position : Cursor;
+      Additional : Natural range 0 .. Max_Source_Length;
+   end record;
+
+   function Openings_Model (Text : String; Current : Opening_Run) return Opening_Run
+     with Ghost => Static, Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Current.Position <= Text'Last + 1 and then Current.Additional < Current.Position,
+       Post => Openings_Model'Result.Position in Current.Position .. Text'Last + 1
+         and then Openings_Model'Result.Additional in Current.Additional ..
+           Current.Additional + (Openings_Model'Result.Position - Current.Position),
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Current.Position);
+   function Openings_Model (Text : String; Current : Opening_Run) return Opening_Run is
+     (declare After : constant Literal_Position := Symbol (Text, Current.Position, Character'Val (40));
+      begin (if After = 0 then Current
+             else Openings_Model (Text, (After, Current.Additional + 1))));
+
+   function Read_Openings (Text : String; Position : Cursor) return Opening_Run
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Position <= Text'Last + 1,
+       Post => (Runtime => Read_Openings'Result.Position in Position .. Text'Last + 1
+           and then Read_Openings'Result.Additional <= Read_Openings'Result.Position - Position,
+         Static => Read_Openings'Result = Openings_Model (Text, (Position, 0)));
+   function Read_Openings (Text : String; Position : Cursor) return Opening_Run is
+      Current : Opening_Run := (Position, 0);
+      Expected : constant Opening_Run := Openings_Model (Text, Current) with Ghost => Static;
+   begin
+      loop
+         pragma Loop_Invariant (Current.Position in Position .. Text'Last + 1
+           and then Current.Additional <= Current.Position - Position);
+         pragma Loop_Invariant (Static => Expected = Openings_Model (Text, Current));
+         pragma Loop_Variant (Increases => Current.Position);
+         declare After : constant Literal_Position := Symbol (Text, Current.Position, Character'Val (40));
+         begin
+            pragma Assert (Static => Expected =
+              (if After = 0 then Current else Openings_Model (Text, (After, Current.Additional + 1))));
+            if After = 0 then return Current; end if;
+            Current := (After, Current.Additional + 1);
+         end;
+      end loop;
+   end Read_Openings;
+
+   function Read_Group
+     (Text : String; Position : Cursor; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Position <= Text'Last + 1 and then Valid_Environment (Text, Names)
+         and then Valid_Name_State (Text, Mask_First, Mask_After)
+         and then Array_Bindings.Valid_Metadata (Text, Arrays),
+       Post => Read_Group'Result.After = 0
+         or else (Read_Group'Result.After in Position + 1 .. Text'Last + 1
+           and then Read_Group'Result.Operands > 0),
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 6);
+
    function Read_Primary
      (Text : String; Position : Literal_Position; Names : Environment;
       Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
@@ -344,11 +405,8 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
         (if Open_After = 0 then
            Read_Atom (Text, Position, Names, Mask_First, Mask_After,
                       Arrays, Initials, Elaborating, Array_Reads)
-         else
-           (declare Inner : constant Expression_Result := Read_Expression
-              (Text, Open_After, Names, Mask_First, Mask_After, True,
-               Arrays, Initials, Elaborating, Array_Reads);
-            begin (if Inner.After = 0 then Invalid else Close_Result (Text, Inner)))));
+         else Read_Group (Text, Open_After, Names, Mask_First, Mask_After,
+                          Arrays, Initials, Elaborating, Array_Reads)));
 
    function Read_Factor
      (Text : String; Position : Literal_Position; Names : Environment;
@@ -522,6 +580,124 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
          end;
       end loop;
    end Read_Tail;
+
+   function Group_Step
+     (Text : String; Value : Expression_Result; Has_Outer : Boolean; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Value.After <= Text'Last + 1 and then Valid_Environment (Text, Names)
+         and then Valid_Name_State (Text, Mask_First, Mask_After)
+         and then Array_Bindings.Valid_Metadata (Text, Arrays),
+       Post => Group_Step'Result.After = 0
+         or else (Group_Step'Result.After in Value.After + 1 .. Text'Last + 1
+           and then Group_Step'Result.Operands >= Value.Operands),
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Value.After, Decreases => 0);
+   function Group_Step
+     (Text : String; Value : Expression_Result; Has_Outer : Boolean; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result is
+     (declare Closed : constant Expression_Result := Close_Result (Text, Value);
+      begin
+        (if Value.After = 0 or else Closed.After = 0 then Invalid
+         elsif not Has_Outer then Closed
+         else
+           --  The just-closed primary starts the enclosing group. Its term
+           --  and sum may continue before the next matching closing token.
+           (declare Term : constant Expression_Result := Read_Tail
+              (Text, Closed, Multiplying, Names, Mask_First, Mask_After,
+               Arrays, Initials, Elaborating, Array_Reads);
+            begin (if Term.After = 0 then Invalid
+                   else Read_Tail (Text, Term, Adding, Names, Mask_First, Mask_After,
+                                   Arrays, Initials, Elaborating, Array_Reads)))));
+
+   function Group_Tail_Model
+     (Text : String; Value : Expression_Result; Additional : Natural; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result
+     with Ghost => Static, Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Value.After <= Text'Last + 1 and then Valid_Environment (Text, Names)
+         and then Valid_Name_State (Text, Mask_First, Mask_After)
+         and then Array_Bindings.Valid_Metadata (Text, Arrays),
+       Post => Group_Tail_Model'Result.After = 0
+         or else (Group_Tail_Model'Result.After in Value.After + 1 .. Text'Last + 1
+           and then Group_Tail_Model'Result.Operands >= Value.Operands),
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Value.After, Decreases => 1);
+   function Group_Tail_Model
+     (Text : String; Value : Expression_Result; Additional : Natural; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result is
+     (declare Next : constant Expression_Result := Group_Step
+        (Text, Value, Additional > 0, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads);
+      begin (if Additional = 0 or else Next.After = 0 then Next
+             else Group_Tail_Model (Text, Next, Additional - 1, Names, Mask_First, Mask_After,
+                                    Arrays, Initials, Elaborating, Array_Reads)));
+
+   function Read_Closed_Groups
+     (Text : String; Value : Expression_Result; Additional : Natural; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Value.After <= Text'Last + 1 and then Valid_Environment (Text, Names)
+         and then Valid_Name_State (Text, Mask_First, Mask_After)
+         and then Array_Bindings.Valid_Metadata (Text, Arrays),
+       Post => (Runtime => Read_Closed_Groups'Result.After = 0
+           or else (Read_Closed_Groups'Result.After in Value.After + 1 .. Text'Last + 1
+             and then Read_Closed_Groups'Result.Operands >= Value.Operands),
+         Static => Read_Closed_Groups'Result = Group_Tail_Model
+           (Text, Value, Additional, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads)),
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Value.After, Decreases => 2);
+   function Read_Closed_Groups
+     (Text : String; Value : Expression_Result; Additional : Natural; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result is
+      Current : Expression_Result := Value;
+      Remaining : Natural := Additional;
+      Expected : constant Expression_Result := Group_Tail_Model
+        (Text, Value, Additional, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads)
+        with Ghost => Static;
+   begin
+      loop
+         pragma Loop_Invariant
+           (Current.After in Value.After .. Text'Last + 1 and then Current.Operands >= Value.Operands);
+         pragma Loop_Invariant (Static => Expected = Group_Tail_Model
+           (Text, Current, Remaining, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads));
+         pragma Loop_Variant (Decreases => Remaining);
+         declare Next : constant Expression_Result := Group_Step
+           (Text, Current, Remaining > 0, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads);
+         begin
+            pragma Assert (Static => Expected =
+              (if Remaining = 0 or else Next.After = 0 then Next
+               else Group_Tail_Model (Text, Next, Remaining - 1, Names, Mask_First, Mask_After,
+                                      Arrays, Initials, Elaborating, Array_Reads)));
+            if Remaining = 0 or else Next.After = 0 then return Next; end if;
+            Current := Next;
+            Remaining := Remaining - 1;
+         end;
+      end loop;
+   end Read_Closed_Groups;
+
+   function Read_Group
+     (Text : String; Position : Cursor; Names : Environment;
+      Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
+      Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
+      Array_Reads : Array_Read_Mode) return Expression_Result is
+     (declare Opens : constant Opening_Run := Read_Openings (Text, Position);
+              Inner : constant Expression_Result := Read_Expression
+                (Text, Opens.Position, Names, Mask_First, Mask_After, True,
+                 Arrays, Initials, Elaborating, Array_Reads);
+      begin (if Inner.After = 0 then Invalid
+             else Read_Closed_Groups (Text, Inner, Opens.Additional, Names, Mask_First, Mask_After,
+                                      Arrays, Initials, Elaborating, Array_Reads)));
 
    function Read_Term
      (Text : String; Position : Literal_Position; Names : Environment;
