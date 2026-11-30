@@ -1,0 +1,43 @@
+[
+  {
+    "role": "callables",
+    "agentId": "adc9acb0754d6f6ef",
+    "replay_key": "v2:7a6d41fef251f10714081460d1274006c640b64ff522ed5c8861438738ed56ce",
+    "raw_result_characters": 25724,
+    "raw_result_utf8_sha256": "c96d969c438cb949954f5764979cacb336ab5674259395d317b8e8dd4fe73a1c",
+    "path": "callables.md",
+    "file_sha256": "ca0f465b733c0171c723a0eeedbb9c0ea75b5dcbcfb237fe154211bdc9865af8",
+    "note": "Exact journal result plus one LF; final native and outer exits0, completed four-label Workflow and marked consolidation independently verified. Substantive dispositions remain for #442 reconciliation."
+  },
+  {
+    "role": "values",
+    "agentId": "aac61e3d318a00e31",
+    "replay_key": "v2:4527c4e1de325c785192b1147b7b2f51ceb89b5adebd7ecae11229fb3e46b5dc",
+    "raw_result_characters": 24351,
+    "raw_result_utf8_sha256": "b13bc2c01befb4f33edddeb3edbc9b77d152dbb50cba31b7d5dcc19bd90c56bd",
+    "path": "values.md",
+    "file_sha256": "1e2d90af5875bb9b276be922a976b176728d13e407b9bbb3277a4f4cd3baf2a3",
+    "note": "Exact journal result plus one LF; final native and outer exits0, completed four-label Workflow and marked consolidation independently verified. Substantive dispositions remain for #442 reconciliation.",
+    "exact_archived_path": "values.original.md.gz"
+  },
+  {
+    "role": "coverage",
+    "agentId": "a82b9ce3eb7f6956d",
+    "replay_key": "v2:48c10d92661cffd4350f6fef9283b379096314d18ff7e7873086d579107cd0e1",
+    "raw_result_characters": 33442,
+    "raw_result_utf8_sha256": "c53da0fc8fb51d3114c205de44d61d29e0fd13651ab310a5feb73f0e5ae5949a",
+    "path": "coverage.md",
+    "file_sha256": "f1f3fb1f8c52631e8e0f26045ccadb73728f1a72d0024be5ef3117f80f91ea82",
+    "note": "Exact journal result plus one LF; final native and outer exits0, completed four-label Workflow and marked consolidation independently verified. Substantive dispositions remain for #442 reconciliation."
+  },
+  {
+    "role": "completeness",
+    "agentId": "a788dfe588eb77d60",
+    "replay_key": "v2:0422586c3b99cea1ea028fa1e1d178d68aefd39394915cab537216a8d0b9f587",
+    "raw_result_characters": 24691,
+    "raw_result_utf8_sha256": "0ea1403910b1fe939cf54c0df9f1cc0f0f75be076091a03a6935e41fdce06864",
+    "path": "completeness.md",
+    "file_sha256": "936b564bd40e4ef71c8e579b44de3f295d369aca866aa7dfd69f91b48e38e48a",
+    "note": "Exact journal result plus one LF; final native and outer exits0, completed four-label Workflow and marked consolidation independently verified. Substantive dispositions remain for #442 reconciliation."
+  }
+]

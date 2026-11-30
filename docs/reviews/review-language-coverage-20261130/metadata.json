@@ -2,7 +2,7 @@
   "review_commit": "53240e2e603a7b096eab471e6c49a6043cc3aee9",
   "session_id": "d6d8abf8-4e36-45d5-9c08-377d353d61b7",
   "workflow_id": "wf_ed490e64-54b",
-  "status": "incomplete; recovery running",
+  "status": "complete; independently inspected by monitor and delivery/root leads",
   "original_run_id": "20261130T115525-6ec77a09cfcc",
   "recovery_run_id": "20261130T125939-9337f644fb2c",
   "recovery_task_id": "w6v6jgf6x",
@@ -15,10 +15,71 @@
   },
   "completed_scope_hashes": {
     "callables": "ca0f465b733c0171c723a0eeedbb9c0ea75b5dcbcfb237fe154211bdc9865af8",
-    "values": "1e2d90af5875bb9b276be922a976b176728d13e407b9bbb3277a4f4cd3baf2a3"
+    "values": "1e2d90af5875bb9b276be922a976b176728d13e407b9bbb3277a4f4cd3baf2a3",
+    "coverage": "f1f3fb1f8c52631e8e0f26045ccadb73728f1a72d0024be5ef3117f80f91ea82",
+    "completeness": "936b564bd40e4ef71c8e579b44de3f295d369aca866aa7dfd69f91b48e38e48a",
+    "report": "de18c9657bbdab7856433912eb9c6523d7ec43efa005bc0ead201a5be63cd8ed"
   },
-  "note": "Callables and values are completed first-attempt results reused by native Workflow replay. Other scope results and lead consolidation remain pending; this metadata is not a completion claim.",
+  "note": "Final report marker, exact scope replay keys/hashes, native Workflow completion and actual exits were independently inspected. Original callables/values reused; interrupted scopes retried. Static planning review only.",
   "presentation_changes": {
     "values.md": "Trailing whitespace normalized in readable copy; values.original.md.gz decompresses to the exact report hash in completed_scope_hashes."
+  },
+  "terminal_checks": {
+    "returncode": 0,
+    "final_marker_seen": true,
+    "workflow_status": "completed",
+    "all_four_labels_done": true,
+    "missing_scope_reports": [],
+    "completed_scope_reruns": [],
+    "preserved_files_changed": [],
+    "scope_reports_verified": true,
+    "observed_models": [
+      "claude-fable-5-2"
+    ]
+  },
+  "outer_returncode": 0,
+  "native_recovery": {
+    "started_at": "2026-11-30T12:59:47.193079+00:00",
+    "finished_at": "2026-11-30T13:33:31.000321+00:00",
+    "elapsed_seconds": 2023.8072461870033
+  },
+  "managed_recovery_elapsed_seconds": 2031.5824502459727,
+  "native_first_attempt": {
+    "started_at": "2026-11-30T11:55:33.057750+00:00",
+    "finished_at": "2026-11-30T12:24:58.260041+00:00",
+    "elapsed_seconds": 1765.15167250199,
+    "returncode": 0,
+    "assessment": "Incomplete despite exit 0; see attempt-1-assessment.md."
+  },
+  "reported_session_usage": {
+    "claude-fable-5-2": {
+      "inputTokens": 1088,
+      "outputTokens": 798789,
+      "thinkingTokens": 605743,
+      "cacheReadInputTokens": 152321945,
+      "cacheCreationInputTokens": 3172225,
+      "cacheCreationEphemeral5mInputTokens": 2659433,
+      "cacheCreationEphemeral1hInputTokens": 512792,
+      "webSearchRequests": 0,
+      "costUSD": 97.22365500000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-fable-5-2",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "reported_session_cost_usd": 97.22365500000002,
+  "usage_scope": "CLI cumulative resumed-session totals, including first-attempt work; list-price estimates, not independent billing or an incremental recovery-only cost.",
+  "managed_allocation": {
+    "workers": 4,
+    "sampled_guest_cpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "host_ceiling": 8,
+    "scope": "Read-only external review; not proof workers."
   }
 }
