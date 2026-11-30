@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarCallOperandErasure
+public import Silver.ScalarCallTextComparisons
 
 @[expose] public section
 
@@ -18,6 +19,7 @@ inductive BooleanOperand
   | existing (condition : Predicate.Condition)
   | call (key : Key)
   | scalarCompare (op : Integer.Comparison) (left right : IntegerOperand)
+  | textCompare (relation : TextRelation)
   | indexed (array : Boolean.ArrayDescriptor) (index : IntegerOperand)
   | grouped (inner : BooleanOperand)
   | negated (inner : BooleanOperand)
@@ -29,6 +31,7 @@ def BooleanOperand.calls : BooleanOperand → List Key
   | .existing _ => []
   | .call key => [key]
   | .scalarCompare _ left right => left.calls ++ right.calls
+  | .textCompare relation => relation.left.calls ++ relation.right.calls
   | .indexed _ index => index.calls
   | .grouped inner | .negated inner => inner.calls
   | .shortCircuit _ left right | .eager _ left right => left.calls ++ right.calls
@@ -36,6 +39,7 @@ def BooleanOperand.calls : BooleanOperand → List Key
 def BooleanOperand.Readable (caller : Caller) : BooleanOperand → Prop
   | .existing condition => condition.Readable caller.hasArguments caller.shape caller.booleans
   | .call _ | .scalarCompare _ _ _ => True
+  | .textCompare relation => relation.Readable caller
   | .indexed array _ => array.initialized caller.booleans = true
   | .grouped inner | .negated inner => inner.Readable caller
   | .shortCircuit _ left right | .eager _ left right => left.Readable caller ∧ right.Readable caller
@@ -65,6 +69,7 @@ def BooleanOperand.analyze (caller : Caller) (checker : Checker) (flow : Predica
   | .scalarCompare op left right =>
       if (left.infer checker flow).isSome && (right.infer checker flow).isSome then
         some (comparisonFlows caller flow op left right) else none
+  | .textCompare relation => relation.analyze caller checker flow
   | .indexed array index => (index.infer checker flow).bind fun bounds =>
       if array.initialized caller.booleans && Integer.arrayIndexCheck array.layout bounds then
         some (fun _ => flow) else none
@@ -82,6 +87,7 @@ def BooleanOperand.evaluate (evaluator : Evaluator) (state : State) : BooleanOpe
       match result with | .boolean value => some value | _ => none
   | .scalarCompare op left right => (left.evaluate evaluator state).bind fun a =>
       (right.evaluate evaluator state).map (op.evaluate a)
+  | .textCompare relation => relation.evaluate evaluator state
   | .indexed array index => (index.evaluate evaluator state).bind fun i =>
       if array.bounds.Contains i then some (array.project state.booleans i) else none
   | .grouped inner => inner.evaluate evaluator state
@@ -166,6 +172,7 @@ theorem BooleanOperand.sound {caller : Caller} {checker : Checker} {evaluator : 
       obtain ⟨b, second, _⟩ := right.sound nested allowed checkedR
       exact ⟨_, by simp [evaluate, first, second], comparisonFlows_sound allowed checkedL checkedR first second⟩
     · contradiction
+  | textCompare relation => exact relation.sound nested readable allowed analyzed
   | indexed array index =>
     simp only [analyze, Option.bind_eq_some_iff] at analyzed
     obtain ⟨bounds, inferred, selected⟩ := analyzed
