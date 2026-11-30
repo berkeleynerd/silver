@@ -5699,7 +5699,7 @@ is
          Static => Result = Condition_Model (Text, Context, Position, Facts, Initials => Initials,
               Catalog => Catalog, Policy => Policy)
            and then Valid_Result_Reads (Catalog, Policy.Watch, Result.After, Result.Reads)),
-       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 41);
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 42);
    procedure Read_Primary_Into
      (Text : String; Context : Body_Context; Position : Literal_Position;
       Facts : Scalar_Flow; Result : out Condition_Result;
@@ -5715,7 +5715,7 @@ is
          Static => Result = Primary_Model (Text, Context, Position, Facts, Initials => Initials,
               Catalog => Catalog, Policy => Policy)
            and then Valid_Result_Reads (Catalog, Policy.Watch, Result.After, Result.Reads)),
-       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 35);
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 36);
    procedure Read_Relation_Into
      (Text : String; Context : Body_Context; Position : Literal_Position;
       Facts : Scalar_Flow; Result : out Condition_Result;
@@ -5731,7 +5731,7 @@ is
          Static => Result = Relation_Model (Text, Context, Position, Facts, Initials => Initials,
               Catalog => Catalog, Policy => Policy)
            and then Valid_Result_Reads (Catalog, Policy.Watch, Result.After, Result.Reads)),
-       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 38);
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 39);
    procedure Read_Chain_Into
      (Text : String; Context : Body_Context; Result : in out Condition_Result; Incoming : Scalar_Flow;
       Initials : Array_Bindings.Element_Array := Array_Bindings.Empty_Values;
@@ -5864,7 +5864,7 @@ is
          Static => Result = Boolean_Factor_Model (Text, Context, Position, Facts, Initials,
               Catalog => Catalog, Policy => Policy)
            and then Valid_Result_Reads (Catalog, Policy.Watch, Result.After, Result.Reads)),
-       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 36);
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 37);
    procedure Read_Boolean_Relation_Into
      (Text : String; Context : Body_Context; Position : Literal_Position;
       Facts : Scalar_Flow; Result : out Condition_Result;
@@ -5880,7 +5880,7 @@ is
          Static => Result = Boolean_Relation_Model (Text, Context, Position, Facts, Initials,
               Catalog => Catalog, Policy => Policy)
            and then Valid_Result_Reads (Catalog, Policy.Watch, Result.After, Result.Reads)),
-       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 37);
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 38);
    procedure Read_Boolean_Factor_Into
      (Text : String; Context : Body_Context; Position : Literal_Position;
       Facts : Scalar_Flow; Result : out Condition_Result;
