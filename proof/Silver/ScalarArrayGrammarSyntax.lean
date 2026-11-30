@@ -109,7 +109,7 @@ private theorem tableAtom_sound {text : Source} {names : Environment} {arrays : 
                 (symbolAt_iff.mpr ⟨rfl, opening⟩) (children .noElements _ _ openBounds.2 indexRead)
                 (symbolAt_iff.mpr ⟨rfl, by omega⟩) (by omega)
 
-private theorem tableAtom_source_bounds {text : Source} {names : Environment} {arrays : ArrayBindings.Table}
+theorem tableAtom_source_bounds {text : Source} {names : Environment} {arrays : ArrayBindings.Table}
     {maskFirst maskAfter : Nat} {Child : ArrayReadMode → Nat → Parsed → Prop}
     (children : ∀ mode, Precedence.SourceBounds text (Child mode)) (mode : ArrayReadMode) :
     Precedence.SourceBounds text (TableAtomAt text names arrays maskFirst maskAfter Child mode) := by
