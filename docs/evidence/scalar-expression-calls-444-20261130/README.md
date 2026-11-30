@@ -640,3 +640,64 @@ expression-function integration, enriched-context automatic discharge, complete
 native/Lean assurance, behavioral coverage, Rosetta reconciliation and independent
 implementation/delivery review remain open. No newly admitted construct,
 feature-wide success or merge authorization is claimed.
+
+## Resumed focused checks — 2026-11-30, 18:40–19:10 UTC
+
+The [resumed index](resumed-focused-run-index.json) retains 27 terminal build,
+test and focused proof attempts after the service restart. Its original events,
+logs and relevant unit reports add 96 compressed artifacts to the existing
+manifest. The two unsuccessful source-formal elaborations, two failed native
+builds and the failed complete `Read_Many_Inputs` check remain failures. This
+packet does not include the still-running expression-function producer review.
+
+The repaired pre-restart source builds and passes the 81 selected admission
+regressions in `20261130T184024-d9046826157b` and
+`20261130T184109-9b1348db1a79`. The typed effect carrier at `257ec7797f` then
+passes the complete `Silver_Scalar_Expressions` unit in
+`20261130T184623-f2fc693c1281`: 23 entities, 43 flow and 188 proof records.
+The subsequent dormant typed reader at `08fd42dd6a` also builds and passes the
+81 selected regressions. Calls remain disabled at these checkpoints; these
+results do not exercise the new call-bearing admission paths.
+
+The strengthened reader snapshot, committed as `2322b9a409`, has
+`silver_output_profile.adb` SHA-256
+`377c5ff3d8f22836dabe70c3ff93cbb900640db0662d741b5e3b19e9b37bdc26`.
+Complete checks of `Binding_Read`, `Read_User_Call`, `Call_Value`,
+`Read_Function_Input`, `Read_Input_Step` and `Input_Tail_Model` pass. Their
+scopes, counts and exact native inventories are in the index. The next helper,
+`Read_Many_Inputs`, fails in `20261130T190421-47f2c316909d` after 319.036 seconds
+at its final `Tail = Input_Tail_Model` assertion, line 7221. Its report and
+diagnostics are retained; the failure requires diagnosis and repair before
+integrated assurance. Earlier helper successes do not cover this failed fold.
+
+Seven focused Lean audits pass on the original-source call work. Every audited
+module input was compared to its integrated delivery commit, not merely the
+new target file. The index records those matches and the exact module lists
+remain in the retained audit evidence:
+
+| Target in `Silver` | Delivery commit | Audited modules |
+| --- | --- | ---: |
+| `ScalarCallSourceFormals` | `56f96560ff` | 125 |
+| `ScalarCallSourceHeader` | `2a8fc0dd4a` | 126 |
+| `ScalarCallWrittenAssociation` | `f004cea0d5` | 127 |
+| `ScalarCallOriginalSpans`, `ScalarCallSourceInputs` | `c35d66a344` | 129 |
+| `ScalarCallOriginalReading` | `699ea66249` | 130 |
+| `ScalarCallBodyDeclarations`, `ScalarCallSourceTable` | `4421654392` | 234 |
+| `ScalarCallReachedExecution` | `175f62b7eb` | 239 |
+
+These are incremental Linux Lean 4.34.1 builds and fresh focused axiom audits,
+using two automatic workers/threads on CPUs 6–7. They establish original
+call/selector/punctuation spans, written-input permutation, nested occurrence
+table lookup and evaluation in the reached application/package private frame.
+Concrete typed-payload grammar and source/semantic declaration identity remain
+premises to be discharged in the full source connection. Neither this table nor
+the focused native checks establish complete #462 assurance.
+
+Native checks used five automatic workers on CPUs 0–4; the external reviewer
+reserved CPU 5. Actual live proof/compiler/reviewer thread affinities were
+checked within guest CPUs 0–7 after restart. Evidence collection used one
+managed worker in `20261130T191131-289a43c85a12`, and checked decompression,
+byte counts and hashes for every added artifact. The OpenAI proof threads
+selected GPT-6.2 Astra Max; their runtime model/effort telemetry and whole-team
+token/cost figures were not exposed. No complete native/Lean run, newly
+supported construct or merge readiness is claimed by this checkpoint.
