@@ -83,6 +83,7 @@ class PackageExpressionFunctionTests(unittest.TestCase):
     setUp = packages.LibraryPackageTests.setUp
     write = packages.LibraryPackageTests.write
     check = packages.LibraryPackageTests.check
+    compile = packages.LibraryPackageTests.compile
 
     def test_admission_package_specifications_remain_signatures(self) -> None:
         specification = (b'package P is pragma SPARK_Mode(On);subtype Small is Integer range 0..9;'
@@ -98,6 +99,32 @@ class PackageExpressionFunctionTests(unittest.TestCase):
                         body.replace(b'return Small is(X)', b'return Integer is(X)'),
                         body.replace(b'is(Stored)', b'is(Id(Stored))')):
             self.check(packages.main(), 2, specification=specification, body=changed)
+
+
+    def test_native_package_expression_reads_capture_the_state_at_each_call(self) -> None:
+        specification = (
+            b'package P is pragma SPARK_Mode(On);subtype Small is Integer range 0..9;'
+            b'subtype Total is Integer range 0..18;function Read return Small;'
+            b'function Twice(X:in Small)return Total;function Snapshot return Total;'
+            b'procedure Set_Value(Value:in Small);end P;')
+        body = (
+            b'package body P is pragma SPARK_Mode(On);Stored:Small:=3;'
+            b'function Read return Small is(Stored);'
+            b'function Twice(X:in Small)return Total is(X+X);'
+            b'function Snapshot return Total is(Twice(Read));'
+            b'procedure Set_Value(Value:in Small)is begin Stored:=Value;end Set_Value;end P;')
+        source = packages.main(
+            b'K:constant P.Total:=P.Snapshot;',
+            b"P.Set_Value(7);Silver_IO.Put_Line(Integer'Image(K)&Integer'Image(P.Snapshot));")
+        package = {
+            'name': 'P', 'functions': ('Read', 'Twice', 'Snapshot'),
+            'procedures': {'Set_Value': ()},
+            'formals': {'Read': (), 'Twice': (('X', 'in'),), 'Snapshot': (),
+                        'Set_Value': (('Value', 'in'),)},
+            'states': ('Stored',), 'writes': {'Set_Value': ('Stored',)}, 'assigned': True,
+        }
+        self.compile(source, specification=specification, body=body,
+                     expected=b' 6 14\n', package=package)
 
 
 if __name__ == '__main__':
