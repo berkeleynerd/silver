@@ -976,6 +976,36 @@ is
       and then Catalog.Library_Info.Completed <= Catalog.Library_Info.Routine_Count)
      with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
 
+   function Main_Catalog
+     (Frame : Parser_State; Library_Info : Packages.Metadata := Packages.Empty_Metadata) return Function_Catalog is
+     ((Formal_Count => 0, Role => Main_Unit, Locals => Frame.Functions, Library_Info => Library_Info,
+       Type_Names => Frame.Subtype_Names, Formals => (others => Packages.No_Name)))
+     with Global => null;
+
+   function Local_Catalog (Frame : Parser_State; Procedure_Body : Boolean) return Function_Catalog is
+     (declare
+        First : constant Functions.Formal_Count :=
+          (if Procedure_Body then Frame.First_Procedure_Parameter else Frame.First_Parameter);
+        Last : constant Functions.Formal_Count :=
+          (if Procedure_Body then Frame.Procedures.Parameter_Count else Frame.Functions.Parameter_Count);
+        Count : constant Functions.Formal_Count := (if First in 1 .. Last then Last - First + 1 else 0);
+      begin (Formal_Count => Count, Role => Closed_Local, Locals => Frame.Functions,
+        Library_Info => Packages.Empty_Metadata, Type_Names => Frame.Subtype_Names,
+        Formals => (for I in 1 .. Count =>
+          (if Procedure_Body then
+             (Frame.Procedures.Parameters (First + I - 1).First, Frame.Procedures.Parameters (First + I - 1).After)
+           else (Frame.Functions.Parameters (First + I - 1).First, Frame.Functions.Parameters (First + I - 1).After)))))
+     with Global => null;
+
+   function Package_Catalog
+     (Frame : Parser_State; Info : Packages.Metadata; Item : Packages.Routine) return Function_Catalog is
+     ((Formal_Count => Item.Count, Role => Package_Routine, Locals => Functions.Empty_Metadata,
+       Library_Info => Info, Type_Names => Frame.Subtype_Names,
+       Formals => (for I in 1 .. Item.Count => Info.Parameters (Item.Formal_First + I - 1).Body_Name)))
+     with Global => null,
+       Pre => Item.Count = 0 or else (Item.Formal_First in 1 .. Info.Parameter_Count
+         and then Item.Count <= Info.Parameter_Count - Item.Formal_First + 1);
+
    type Function_Origin is (No_Function, Local_Function, Library_Function);
    type Function_Head (Origin : Function_Origin := No_Function) is record
       After : Literal_Position;
@@ -4180,6 +4210,7 @@ is
       Target : Binding_Count;
       Capacity : Capacity_Value;
       Assigned, Output : Boolean;
+      Reads, Writes : Packages.State_Set := Packages.Empty_State_Set;
    end record;
    type Body_Stop is (End_Only, Else_Only, Arm_Boundary, Return_Only);
 
@@ -4221,7 +4252,8 @@ is
      (Count => Scan.State.Scalar_Names.Count,
       Facts => Initial_Flow (Context_Of (Scan)),
       Position => Scan.State.Position, Target => Scan.State.Target,
-      Capacity => Scan.State.Capacity, Assigned => Scan.Assigned, Output => Scan.Output)
+      Capacity => Scan.State.Capacity, Assigned => Scan.Assigned, Output => Scan.Output,
+      Reads => Packages.Empty_State_Set, Writes => Packages.Empty_State_Set)
      with Ghost => Static;
    function Body_Of (Scan : Scan_Result) return Body_Scan
      with Global => null,
@@ -4244,7 +4276,8 @@ is
    function Invalid_Body_Model (Scan : Body_Scan) return Body_Scan is
      (Count => Scan.Count,
       Facts => (Count => Scan.Count, Path => Paths.Empty_Context, Values => Scan.Facts.Values),
-      Position => 0, Target => 0, Capacity => 0, Assigned => False, Output => False)
+      Position => 0, Target => 0, Capacity => 0, Assigned => False, Output => False,
+      Reads => Packages.Empty_State_Set, Writes => Packages.Empty_State_Set)
      with Ghost => Static;
    function Invalid_Body (Scan : Body_Scan) return Body_Scan
      with Global => null,
@@ -4266,6 +4299,8 @@ is
          Result.Capacity := 0;
          Result.Assigned := False;
          Result.Output := False;
+         Result.Reads := Packages.Empty_State_Set;
+         Result.Writes := Packages.Empty_State_Set;
       end return;
    end Invalid_Body;
    function Expand_Body
@@ -4753,7 +4788,8 @@ is
      (Left.Count = Right.Count and then Same_Flow (Left.Facts, Right.Facts)
       and then Left.Position = Right.Position and then Left.Target = Right.Target
       and then Left.Capacity = Right.Capacity
-      and then Left.Assigned = Right.Assigned and then Left.Output = Right.Output)
+      and then Left.Assigned = Right.Assigned and then Left.Output = Right.Output
+      and then Left.Reads = Right.Reads and then Left.Writes = Right.Writes)
      with Ghost => Static, Global => null,
        Annotate => (GNATprove, Logical_Equal);
    function Same_Condition (Left, Right : Condition_Result) return Boolean is
@@ -4992,25 +5028,28 @@ is
       end;
    end Boolean_Component;
 
-   function Boolean_Array_After
-     (Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow)
-      return Literal_Position
+   function Boolean_Target_Component
+     (Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow;
+      Catalog : Function_Catalog) return Input_Result
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Valid_Flow (Context, Facts),
-       Post => Boolean_Array_After'Result = 0
-         or else Boolean_Array_After'Result in Position + 1 .. Text'Last + 1;
-   function Boolean_Array_After
-     (Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow)
-      return Literal_Position is
+         and then Valid_Flow (Context, Facts) and then Valid_Function_Catalog (Text, Catalog),
+       Post => (Runtime => (if Boolean_Target_Component'Result.After = 0 then
+           Boolean_Target_Component'Result = Invalid_Input
+         else Boolean_Target_Component'Result.After in Position + 1 .. Text'Last + 1),
+         Static => Valid_Result_Reads (Catalog, No_Watched_Object,
+           Boolean_Target_Component'Result.After, Boolean_Target_Component'Result.Reads));
+   function Boolean_Target_Component
+     (Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow;
+      Catalog : Function_Catalog) return Input_Result is
      (declare
         Name : constant Scalar_Expressions.Name_Reference := Scalar_Expressions.Read_Reference (Text, Position);
         Target : constant Array_Bindings.Binding_Count :=
           Array_Bindings.Lookup (Text, Context.Array_Names, Name.First, Name.After);
-      begin (if Name.After = 0 or else Name.Qualifier_First /= 0 or else Target = 0 then 0 else
-        Boolean_Component (Text, Context, Position, Name, Target, Facts, No_Functions, Ordinary_Input,
-          Array_Bindings.Empty_Values).After));
+      begin (if Name.After = 0 or else Name.Qualifier_First /= 0 or else Target = 0 then Invalid_Input else
+        Boolean_Component (Text, Context, Position, Name, Target, Facts, Catalog, Ordinary_Input,
+          Array_Bindings.Empty_Values)));
 
    function Boolean_Atom_After
      (Text : String; Context : Body_Context; Position : Literal_Position)
@@ -6561,45 +6600,55 @@ is
         then 0 else Lookup_Boolean (Text, Context.Boolean_Names, First, After)));
 
    function Boolean_Assignment_Model
-     (Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog) return Body_Scan
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
        Post => Valid_Body (Text, Context, Boolean_Assignment_Model'Result)
          and then (Boolean_Assignment_Model'Result.Position = 0
            or else Boolean_Assignment_Model'Result.Position > Scan.Position);
    function Boolean_Assignment_Model
-     (Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan is
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog) return Body_Scan is
      (declare First : constant Literal_Position := Skip_At (Text, Scan.Position);
               After : constant Literal_Position := Name_After (Text, First);
               Target : constant Boolean_Count := Boolean_Target (Text, Context, Scan.Position);
               Value : constant Condition_Result (Scan.Count) := Condition_Model
-                (Text, Context, Take_Token (Text, After, Assignment), Scan.Facts);
+                (Text, Context, Take_Token (Text, After, Assignment), Scan.Facts, Catalog => Catalog);
       begin (if Target = 0 or else not Context.Boolean_Names.Items (Target).Mutable
         or else Value.After <= Scan.Position then Invalid_Body_Model (Scan)
-        else (Scan with delta Position => Value.After, Assigned => True)));
+        else (Scan with delta Position => Value.After, Assigned => True,
+           Reads => Packages.Union (Scan.Reads, Value.Reads.State_Reads),
+           Writes => Packages.Union (Scan.Writes, Binding_Read (Catalog, No_Watched_Object,
+             (Context.Boolean_Names.Items (Target).First, Context.Boolean_Names.Items (Target).After),
+             Functions.Boolean_Kind, False).State_Reads))));
 
    function Boolean_Assignment_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog) return Body_Scan
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
        Post => (Runtime => Valid_Body (Text, Context, Boolean_Assignment_Body'Result)
          and then (Boolean_Assignment_Body'Result.Position = 0
            or else Boolean_Assignment_Body'Result.Position > Scan.Position),
-         Static => Boolean_Assignment_Body'Result = Boolean_Assignment_Model (Text, Context, Scan));
+         Static => Boolean_Assignment_Body'Result = Boolean_Assignment_Model (Text, Context, Scan, Catalog));
    function Boolean_Assignment_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan is
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog) return Body_Scan is
       First : constant Literal_Position := Skip_At (Text, Scan.Position);
       After : constant Literal_Position := Name_After (Text, First);
       Target : constant Boolean_Count := Boolean_Target (Text, Context, Scan.Position);
       Value : Condition_Result (Scan.Count);
    begin
-      Read_Condition_Into (Text, Context, Take_Token (Text, After, Assignment), Scan.Facts, Value);
+      Read_Condition_Into (Text, Context, Take_Token (Text, After, Assignment), Scan.Facts, Value, Catalog => Catalog);
       if Target = 0 or else not Context.Boolean_Names.Items (Target).Mutable
         or else Value.After <= Scan.Position
       then return Invalid_Body (Scan); end if;
-      return (Scan with delta Position => Value.After, Assigned => True);
+      return (Scan with delta Position => Value.After, Assigned => True,
+           Reads => Packages.Union (Scan.Reads, Value.Reads.State_Reads),
+           Writes => Packages.Union (Scan.Writes, Binding_Read (Catalog, No_Watched_Object,
+             (Context.Boolean_Names.Items (Target).First, Context.Boolean_Names.Items (Target).After),
+             Functions.Boolean_Kind, False).State_Reads));
    end Boolean_Assignment_Body;
 
    function Scalar_Target
@@ -6642,22 +6691,23 @@ is
          then (0, 0) else (After, Index)));
 
    function Scalar_Assignment_Model
-     (Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog) return Body_Scan
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
        Post => Valid_Body (Text, Context, Scalar_Assignment_Model'Result)
          and then (Scalar_Assignment_Model'Result.Position = 0
            or else Scalar_Assignment_Model'Result.Position > Scan.Position);
    function Scalar_Assignment_Model
-     (Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan is
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog) return Body_Scan is
      (declare First : constant Literal_Position := Skip_At (Text, Scan.Position);
       After : constant Literal_Position := Name_After (Text, First);
       Target : constant Scalar_Expressions.Binding_Count :=
         Scalar_Expressions.Lookup (Text, Context.Scalar_Names, First, After);
       Value : constant Scalar_Expressions.Expression_Result :=
         Read_Scalar_In_Flow
-          (Text, Context, Take_Token (Text, After, Assignment), Scan.Facts);
+          (Text, Context, Take_Token (Text, After, Assignment), Scan.Facts, Catalog => Catalog);
       begin
         (if Target = 0 or else not Context.Scalar_Names.Items (Target).Mutable
            or else Value.After <= Scan.Position
@@ -6666,25 +6716,30 @@ is
            or else Value.Bounds.Upper > Context.Scalar_Names.Items (Target).Declared_Bounds.Upper
          then Invalid_Body_Model (Scan)
          else (Scan with delta Position => Value.After, Assigned => True,
+           Reads => Packages.Union (Scan.Reads, Value.Reads.State_Reads),
+           Writes => Packages.Union (Scan.Writes, Binding_Read (Catalog, No_Watched_Object,
+             (Context.Scalar_Names.Items (Target).First, Context.Scalar_Names.Items (Target).After),
+             Functions.Integer_Kind, False).State_Reads),
            Facts => (Scan.Facts with delta Values => (Scan.Facts.Values with delta Target => Value.Bounds)))));
 
    function Scalar_Assignment_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog) return Body_Scan
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
        Post => (Runtime => Valid_Body (Text, Context, Scalar_Assignment_Body'Result)
          and then (Scalar_Assignment_Body'Result.Position = 0
            or else Scalar_Assignment_Body'Result.Position > Scan.Position),
-         Static => Scalar_Assignment_Body'Result = Scalar_Assignment_Model (Text, Context, Scan));
+         Static => Scalar_Assignment_Body'Result = Scalar_Assignment_Model (Text, Context, Scan, Catalog));
    function Scalar_Assignment_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan is
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog) return Body_Scan is
       First : constant Literal_Position := Skip_At (Text, Scan.Position);
       After : constant Literal_Position := Name_After (Text, First);
       Target : constant Scalar_Expressions.Binding_Count :=
         Scalar_Expressions.Lookup (Text, Context.Scalar_Names, First, After);
       Value : constant Scalar_Expressions.Expression_Result :=
-        Read_Scalar_In_Flow (Text, Context, Take_Token (Text, After, Assignment), Scan.Facts);
+        Read_Scalar_In_Flow (Text, Context, Take_Token (Text, After, Assignment), Scan.Facts, Catalog => Catalog);
    begin
       if Target = 0 or else not Context.Scalar_Names.Items (Target).Mutable
         or else Value.After <= Scan.Position or else Scalars.Is_Empty (Value.Bounds)
@@ -6695,6 +6750,10 @@ is
          Result := Scan;
          Result.Position := Value.After;
          Result.Assigned := True;
+         Result.Reads := Packages.Union (Scan.Reads, Value.Reads.State_Reads);
+         Result.Writes := Packages.Union (Scan.Writes, Binding_Read (Catalog, No_Watched_Object,
+             (Context.Scalar_Names.Items (Target).First, Context.Scalar_Names.Items (Target).After),
+             Functions.Integer_Kind, False).State_Reads);
          Result.Facts.Values (Target) := Value.Bounds;
       end return;
    end Scalar_Assignment_Body;
@@ -6715,79 +6774,86 @@ is
              then 0 else Array_Bindings.Lookup (Text, Context.Array_Names, First, After)));
 
    function Array_Assignment_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog) return Body_Scan
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
        Post => Valid_Body (Text, Context, Array_Assignment_Body'Result)
          and then (Array_Assignment_Body'Result.Position = 0
            or else Array_Assignment_Body'Result.Position > Scan.Position);
    function Array_Assignment_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan is
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog) return Body_Scan is
       First : constant Literal_Position := Skip_At (Text, Scan.Position);
       After : constant Literal_Position := Name_After (Text, First);
       Target : constant Array_Bindings.Binding_Count := Array_Target (Text, Context, Scan.Position);
-      Subscript : constant Scalar_Expressions.Expression_Result := Read_Integer_Expression
-        (Text, Take_Token (Text, After, Left_Parenthesis), Context.Scalar_Names,
-         Arrays => Context.Array_Names, Array_Reads => Scalar_Expressions.No_Elements,
-         Facts => Scan.Facts, Declaration_Count => Context.Declaration_Count);
-      Value : constant Scalar_Expressions.Expression_Result := Read_Scalar_In_Flow
-        (Text, Context, Take_Token (Text, Take_Token (Text, Subscript.After, Right_Parenthesis), Assignment), Scan.Facts);
+      Subscript, Value : Scalar_Expressions.Expression_Result;
    begin
       if Target = 0 or else not Context.Array_Names.Items (Target).Mutable
         or else Context.Array_Names.Items (Target).Boolean_Elements
+      then return Invalid_Body (Scan); end if;
+      Subscript := Read_Scalar_In_Flow (Text, Context,
+        Take_Token (Text, After, Left_Parenthesis), Scan.Facts,
+        Array_Reads => Scalar_Expressions.No_Elements, Catalog => Catalog);
+      if Subscript.After = 0 or else Subscript.Operands = Scalar_Expressions.Max_Operands
         or else not Array_Bindings.Contains (Context.Array_Names.Items (Target), Subscript.Bounds)
-        or else Subscript.Operands = Scalar_Expressions.Max_Operands
-        or else Value.After <= Scan.Position or else Scalars.Is_Empty (Value.Bounds)
+      then return Invalid_Body (Scan); end if;
+      Value := Read_Scalar_In_Flow (Text, Context,
+        Take_Token (Text, Take_Token (Text, Subscript.After, Right_Parenthesis), Assignment),
+        Scan.Facts, Catalog => Catalog);
+      if Value.After <= Scan.Position or else Scalars.Is_Empty (Value.Bounds)
         or else Value.Bounds.Lower < Context.Array_Names.Items (Target).Component_Bounds.Lower
         or else Value.Bounds.Upper > Context.Array_Names.Items (Target).Component_Bounds.Upper
       then return Invalid_Body (Scan); end if;
-      return (Scan with delta Position => Value.After, Assigned => True);
+      return (Scan with delta Position => Value.After, Assigned => True,
+        Reads => Packages.Union (Scan.Reads, Packages.Union (Subscript.Reads.State_Reads, Value.Reads.State_Reads)));
    end Array_Assignment_Body;
 
    function Boolean_Array_Assignment_Model
-     (Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog) return Body_Scan
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
        Post => Valid_Body (Text, Context, Boolean_Array_Assignment_Model'Result)
          and then (Boolean_Array_Assignment_Model'Result.Position = 0
            or else Boolean_Array_Assignment_Model'Result.Position > Scan.Position);
    function Boolean_Array_Assignment_Model
-     (Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan is
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog) return Body_Scan is
      (declare Target : constant Array_Bindings.Binding_Count := Array_Target (Text, Context, Scan.Position);
-              Target_After : constant Literal_Position :=
-                Boolean_Array_After (Text, Context, Scan.Position, Scan.Facts);
+              Component : constant Input_Result := Boolean_Target_Component (Text, Context, Scan.Position, Scan.Facts, Catalog);
               Value : constant Condition_Result (Scan.Count) := Condition_Model
-                (Text, Context, Take_Token (Text, Target_After, Assignment), Scan.Facts);
+                (Text, Context, Take_Token (Text, Component.After, Assignment), Scan.Facts, Catalog => Catalog);
       begin
         (if Target = 0 or else not Context.Array_Names.Items (Target).Boolean_Elements
-           or else not Context.Array_Names.Items (Target).Mutable or else Target_After = 0
+           or else not Context.Array_Names.Items (Target).Mutable or else Component.After = 0
            or else Value.After <= Scan.Position then Invalid_Body_Model (Scan)
-         else (Scan with delta Position => Value.After, Assigned => True)));
+         else (Scan with delta Position => Value.After, Assigned => True,
+           Reads => Packages.Union (Scan.Reads, Packages.Union (Component.Reads.State_Reads, Value.Reads.State_Reads)))));
 
    function Boolean_Array_Assignment_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog) return Body_Scan
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
        Post => (Runtime => Valid_Body (Text, Context, Boolean_Array_Assignment_Body'Result)
          and then (Boolean_Array_Assignment_Body'Result.Position = 0
            or else Boolean_Array_Assignment_Body'Result.Position > Scan.Position),
-         Static => Boolean_Array_Assignment_Body'Result = Boolean_Array_Assignment_Model (Text, Context, Scan));
+         Static => Boolean_Array_Assignment_Body'Result = Boolean_Array_Assignment_Model (Text, Context, Scan, Catalog));
    function Boolean_Array_Assignment_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan is
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog) return Body_Scan is
       Target : constant Array_Bindings.Binding_Count := Array_Target (Text, Context, Scan.Position);
-      Target_After : constant Literal_Position :=
-        Boolean_Array_After (Text, Context, Scan.Position, Scan.Facts);
+      Component : constant Input_Result := Boolean_Target_Component (Text, Context, Scan.Position, Scan.Facts, Catalog);
       Value : Condition_Result (Scan.Count);
    begin
       Read_Condition_Into
-        (Text, Context, Take_Token (Text, Target_After, Assignment), Scan.Facts, Value);
+        (Text, Context, Take_Token (Text, Component.After, Assignment), Scan.Facts, Value, Catalog => Catalog);
       if Target = 0 or else not Context.Array_Names.Items (Target).Boolean_Elements
-        or else not Context.Array_Names.Items (Target).Mutable or else Target_After = 0
+        or else not Context.Array_Names.Items (Target).Mutable or else Component.After = 0
         or else Value.After <= Scan.Position then return Invalid_Body (Scan); end if;
-      return (Scan with delta Position => Value.After, Assigned => True);
+      return (Scan with delta Position => Value.After, Assigned => True,
+           Reads => Packages.Union (Scan.Reads, Packages.Union (Component.Reads.State_Reads, Value.Reads.State_Reads)));
    end Boolean_Array_Assignment_Body;
 
    function Array_Actual_After
@@ -6808,68 +6874,6 @@ is
         or else Context.Array_Names.Items (Target).Type_Id /= Type_Id
        then 0 else After));
 
-   function Actual_Model
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Parameter : Functions.Formal) return Literal_Position
-     with Ghost => Static, Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Valid_Flow (Context, Facts),
-       Post => Actual_Model'Result = 0
-         or else Actual_Model'Result in Position + 1 .. Text'Last + 1;
-   function Actual_Model
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Parameter : Functions.Formal) return Literal_Position is
-     (if Parameter.Type_Id /= 0 then Array_Actual_After (Text, Context, Position, Parameter.Type_Id)
-      elsif Parameter.Kind = Functions.Boolean_Kind then
-        Condition_Model (Text, Context, Position, Facts).After
-      else (declare Value : constant Scalar_Expressions.Expression_Result :=
-        Read_Scalar_In_Flow (Text, Context, Position, Facts);
-       begin (if Value.After = 0 or else Scalars.Is_Empty (Value.Bounds)
-          or else not Included (Value.Bounds, Parameter.Bounds)
-         then 0 else Value.After)));
-   function Actual_After
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Parameter : Functions.Formal) return Literal_Position
-     with Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Valid_Flow (Context, Facts),
-       Post => (Runtime => Actual_After'Result = 0
-         or else Actual_After'Result in Position + 1 .. Text'Last + 1,
-         Static => Actual_After'Result = Actual_Model (Text, Context, Position, Facts, Parameter));
-   function Actual_After
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Parameter : Functions.Formal) return Literal_Position is
-   begin
-      if Parameter.Type_Id /= 0 then
-         return Array_Actual_After (Text, Context, Position, Parameter.Type_Id);
-      elsif Parameter.Kind = Functions.Boolean_Kind then
-         declare Value : Condition_Result (Facts.Count);
-         begin
-            Read_Condition_Into (Text, Context, Position, Facts, Value);
-            return Value.After;
-         end;
-      else
-         declare Value : constant Scalar_Expressions.Expression_Result :=
-           Read_Scalar_In_Flow (Text, Context, Position, Facts);
-         begin
-            return (if Value.After = 0 or else Scalars.Is_Empty (Value.Bounds)
-              or else not Included (Value.Bounds, Parameter.Bounds) then 0 else Value.After);
-         end;
-      end if;
-   end Actual_After;
-
-   --  Each formal consumes at least seven disjoint source bytes. This set
-   --  records selected formal slots, without copying actuals or their source.
-   type Formal_Set is array (Functions.Formal_Index) of Boolean;
-   No_Formals : constant Formal_Set := (others => False);
-   function Mark_Formal (Seen : Formal_Set; Formal : Functions.Formal_Index) return Formal_Set
-     with Global => null,
-       Post => (for all Index in Functions.Formal_Index =>
-         Mark_Formal'Result (Index) = (if Index = Formal then True else Seen (Index)));
-   function Mark_Formal (Seen : Formal_Set; Formal : Functions.Formal_Index) return Formal_Set is
-     (Seen with delta Formal => True);
    type Actual_Association is record
       Formal : Functions.Formal_Count;
       Payload_First : Literal_Position;
@@ -7006,6 +7010,36 @@ is
 
    --  Select a formal by its declaration spelling; the surrounding operand
    --  reader checks object visibility only in the resulting payload.
+   function Package_Association
+     (Text : String; Position : Literal_Position; Info : Packages.Metadata;
+      First, Last, Ordinal : Packages.Formal_Index; Named : Boolean) return Actual_Association
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Position <= Text'Last + 1 and then First <= Ordinal
+         and then Ordinal <= Last and then Last <= Info.Parameter_Count,
+       Post => Package_Association'Result.Payload_First <= Text'Last + 1
+         and then (Package_Association'Result.Formal = 0
+           or else (Package_Association'Result.Formal in First .. Last
+             and then Package_Association'Result.Payload_First >= Position));
+   function Package_Association
+     (Text : String; Position : Literal_Position; Info : Packages.Metadata;
+      First, Last, Ordinal : Packages.Formal_Index; Named : Boolean) return Actual_Association is
+      Start : constant Literal_Position := Skip_At (Text, Position);
+      After : constant Literal_Position := Name_After (Text, Start);
+      Payload : constant Literal_Position := Take_Token (Text, After, Arrow);
+   begin
+      if Position = 0 then return Invalid_Association;
+      elsif Payload = 0 then return (if Named then Invalid_Association else (Ordinal, Position, False));
+      end if;
+      --  Match the package association fold, which selects the last matching slot.
+      for Slot in reverse First .. Last loop
+         if Packages.Same_Name (Text, Info.Parameters (Slot).Spec_Name, (Start, After)) then
+            return (Slot, Payload, True);
+         end if;
+      end loop;
+      return Invalid_Association;
+   end Package_Association;
+
    function Input_Association
      (Text : String; Position : Literal_Position; Catalog : Function_Catalog; Head : Function_Head;
       First, Last, Ordinal : Functions.Formal_Index; Named : Boolean) return Actual_Association
@@ -7021,23 +7055,9 @@ is
    function Input_Association
      (Text : String; Position : Literal_Position; Catalog : Function_Catalog; Head : Function_Head;
       First, Last, Ordinal : Functions.Formal_Index; Named : Boolean) return Actual_Association is
-      Start : constant Literal_Position := Skip_At (Text, Position);
-      After : constant Literal_Position := Name_After (Text, Start);
-      Payload : constant Literal_Position := Take_Token (Text, After, Arrow);
-   begin
-      if Head.Origin = Local_Function then
-         return Function_Association (Text, Position, Catalog.Locals, First, Last, Ordinal, Named);
-      elsif Position = 0 then return Invalid_Association;
-      elsif Payload = 0 then return (if Named then Invalid_Association else (Ordinal, Position, False));
-      end if;
-      --  Match the package association fold, which selects the last matching slot.
-      for Slot in reverse First .. Last loop
-         if Packages.Same_Name (Text, Catalog.Library_Info.Parameters (Slot).Spec_Name, (Start, After)) then
-            return (Slot, Payload, True);
-         end if;
-      end loop;
-      return Invalid_Association;
-   end Input_Association;
+     (if Head.Origin = Local_Function then
+        Function_Association (Text, Position, Catalog.Locals, First, Last, Ordinal, Named)
+      else Package_Association (Text, Position, Catalog.Library_Info, First, Last, Ordinal, Named));
 
    function Read_Function_Input
      (Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow;
@@ -7210,17 +7230,27 @@ is
                pragma Assert (Static => Expected = Tail and then Tail = Invalid_Input);
                return Invalid_Input;
             end if;
-            Reads := Scalar_Expressions.Union_Reads (Reads, Step.Reads);
-            if Ordinal = Last then
-               pragma Assert (Static => Tail = (Step.After, Reads));
-               return (Step.After, Reads);
-            end if;
-            Seen (Step.Selected) := True;
-            Named := Step.Named;
-            Cursor := Step.After;
-            pragma Assert (Static => Tail = Input_Tail_Model
-              (Text, Context, Cursor, Facts, Catalog, Head, Policy, Initials,
-               First, Last, Ordinal + 1, Named, Seen, Reads));
+            declare
+               Combined : constant Scalar_Expressions.Read_Effect :=
+                 Scalar_Expressions.Union_Reads (Reads, Step.Reads);
+            begin
+               if Ordinal = Last then
+                  pragma Assert (Static => Tail = (Step.After, Combined));
+                  return (Step.After, Combined);
+               end if;
+               declare
+                  Updated : constant Function_Input_Set := (Seen with delta Step.Selected => True);
+                  Next : constant Input_Result := Input_Tail_Model
+                    (Text, Context, Step.After, Facts, Catalog, Head, Policy, Initials,
+                     First, Last, Ordinal + 1, Step.Named, Updated, Combined) with Ghost => Static;
+               begin
+                  pragma Assert (Static => Tail = Next);
+                  Seen := Updated;
+                  Reads := Combined;
+                  Named := Step.Named;
+                  Cursor := Step.After;
+               end;
+            end;
          end;
       end loop;
       return Invalid_Input;
@@ -7308,274 +7338,6 @@ is
          (Procedure_Formal_At (Text, Catalog, First, Last, Name_First, Name_End), Payload, True)
        elsif Named then Invalid_Association
        else (Ordinal, Position, False)));
-
-   function Function_Actuals_Tail_Model
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Functions.Metadata;
-      First, Last, Ordinal : Functions.Formal_Index; Named : Boolean; Seen : Formal_Set)
-      return Literal_Position
-     with Ghost => Static, Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Valid_Flow (Context, Facts) and then Functions.Valid_Metadata (Text, Catalog)
-         and then First <= Ordinal and then Ordinal <= Last and then Last <= Catalog.Parameter_Count,
-       Post => Function_Actuals_Tail_Model'Result = 0
-         or else Function_Actuals_Tail_Model'Result in Position + 1 .. Text'Last + 1,
-       Subprogram_Variant => (Decreases => Last - Ordinal);
-   function Function_Actuals_Tail_Model
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Functions.Metadata;
-      First, Last, Ordinal : Functions.Formal_Index; Named : Boolean; Seen : Formal_Set)
-      return Literal_Position is
-     (declare Association : constant Actual_Association :=
-        Function_Association (Text, Position, Catalog, First, Last, Ordinal, Named);
-      begin (if Association.Formal = 0 or else Seen (Association.Formal) then 0
-       else (declare After : constant Literal_Position := Actual_Model
-         (Text, Context, Association.Payload_First, Facts, Catalog.Parameters (Association.Formal));
-        begin (if After = 0 then 0
-         elsif Ordinal = Last then Take_Token (Text, After, Right_Parenthesis)
-         elsif Take_Token (Text, After, Comma) = 0 then 0
-         else Function_Actuals_Tail_Model
-           (Text, Context, Take_Token (Text, After, Comma), Facts, Catalog,
-            First, Last, Ordinal + 1, Association.Named,
-            Mark_Formal (Seen, Association.Formal))))));
-
-   function Actuals_Model
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Functions.Metadata;
-      First, Last : Functions.Formal_Index) return Literal_Position
-     with Ghost => Static, Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Valid_Flow (Context, Facts)
-         and then Functions.Valid_Metadata (Text, Catalog)
-         and then First <= Last and then Last <= Catalog.Parameter_Count,
-       Post => Actuals_Model'Result = 0
-         or else Actuals_Model'Result in Position + 1 .. Text'Last + 1;
-   function Actuals_Model
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Functions.Metadata;
-      First, Last : Functions.Formal_Index) return Literal_Position is
-     (Function_Actuals_Tail_Model
-        (Text, Context, Position, Facts, Catalog, First, Last, First, False, No_Formals));
-
-   procedure Lemma_Function_Actuals_Advance
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Functions.Metadata;
-      First, Last, Ordinal : Functions.Formal_Index; Named : Boolean; Seen : Formal_Set;
-      Association : Actual_Association; After : Literal_Position)
-     with Ghost => Static, Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Valid_Flow (Context, Facts) and then Functions.Valid_Metadata (Text, Catalog)
-         and then First <= Ordinal and then Ordinal < Last and then Last <= Catalog.Parameter_Count
-         and then Association = Function_Association (Text, Position, Catalog, First, Last, Ordinal, Named)
-         and then Association.Formal in First .. Last
-         and then Association.Payload_First <= Text'Last + 1 and then not Seen (Association.Formal)
-         and then After /= 0 and then After <= Text'Last + 1
-         and then After = Actual_Model
-           (Text, Context, Association.Payload_First, Facts, Catalog.Parameters (Association.Formal))
-         and then Take_Token (Text, After, Comma) /= 0,
-       Post => Function_Actuals_Tail_Model
-         (Text, Context, Position, Facts, Catalog, First, Last, Ordinal, Named, Seen) =
-           Function_Actuals_Tail_Model
-             (Text, Context, Take_Token (Text, After, Comma), Facts, Catalog,
-              First, Last, Ordinal + 1, Association.Named,
-              Mark_Formal (Seen, Association.Formal));
-   procedure Lemma_Function_Actuals_Advance
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Functions.Metadata;
-      First, Last, Ordinal : Functions.Formal_Index; Named : Boolean; Seen : Formal_Set;
-      Association : Actual_Association; After : Literal_Position) is
-   begin
-      null;
-   end Lemma_Function_Actuals_Advance;
-
-   function Actuals_After
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Functions.Metadata;
-      First, Last : Functions.Formal_Index) return Literal_Position
-     with Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Valid_Flow (Context, Facts)
-         and then Functions.Valid_Metadata (Text, Catalog)
-         and then First <= Last and then Last <= Catalog.Parameter_Count,
-       Post => (Runtime => Actuals_After'Result = 0
-         or else Actuals_After'Result in Position + 1 .. Text'Last + 1,
-         Static => Actuals_After'Result =
-           Actuals_Model (Text, Context, Position, Facts, Catalog, First, Last));
-   function Actuals_After
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Functions.Metadata;
-      First, Last : Functions.Formal_Index) return Literal_Position is
-      Index : Functions.Formal_Index := First;
-      Cursor : Literal_Position := Position;
-      Named : Boolean := False;
-      Seen : Formal_Set := No_Formals;
-      Expected : constant Literal_Position :=
-        Actuals_Model (Text, Context, Position, Facts, Catalog, First, Last) with Ghost => Static;
-   begin
-      loop
-         pragma Loop_Invariant (Index in First .. Last);
-         pragma Loop_Invariant (Cursor <= Text'Last + 1);
-         pragma Loop_Invariant (Cursor >= Position);
-         pragma Loop_Invariant (Static =>
-           Expected = Function_Actuals_Tail_Model
-               (Text, Context, Cursor, Facts, Catalog, First, Last, Index, Named, Seen));
-         pragma Loop_Variant (Increases => Index);
-         declare Association : constant Actual_Association :=
-           Function_Association (Text, Cursor, Catalog, First, Last, Index, Named);
-            After, Following : Literal_Position;
-         begin
-            if Association.Formal = 0 or else Seen (Association.Formal) then return 0; end if;
-            After := Actual_After
-              (Text, Context, Association.Payload_First, Facts, Catalog.Parameters (Association.Formal));
-            if After = 0 then return 0; end if;
-            if Index = Last then return Take_Token (Text, After, Right_Parenthesis); end if;
-            Following := Take_Token (Text, After, Comma);
-            if Following = 0 then return 0; end if;
-            Lemma_Function_Actuals_Advance
-              (Text, Context, Cursor, Facts, Catalog, First, Last,
-               Index, Named, Seen, Association, After);
-            Cursor := Following;
-            Seen := Mark_Formal (Seen, Association.Formal);
-            Named := Association.Named;
-         end;
-         Index := Index + 1;
-      end loop;
-   end Actuals_After;
-   type Call_Result is record
-      After : Literal_Position;
-      Kind : Functions.Scalar_Kind;
-      Bounds : Scalars.Interval;
-   end record;
-   Invalid_Call : constant Call_Result := (0, Functions.Integer_Kind, Scalars.Empty);
-   function Callee_At
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Catalog : Functions.Metadata) return Functions.Function_Count
-     with Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Functions.Valid_Metadata (Text, Catalog),
-       Post => Callee_At'Result <= Catalog.Count;
-   function Callee_At
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Catalog : Functions.Metadata) return Functions.Function_Count is
-     (declare First : constant Literal_Position := Skip_At (Text, Position);
-       After : constant Literal_Position := Name_After (Text, First);
-      begin (if First = 0 or else After <= First
-        or else Lookup_Name (Text, Context.Names, First, After) /= 0
-        or else Scalar_Expressions.Lookup (Text, Context.Scalar_Names, First, After) /= 0
-        or else Lookup_Boolean (Text, Context.Boolean_Names, First, After) /= 0
-        or else Array_Bindings.Lookup (Text, Context.Array_Names, First, After) /= 0
-           or else Array_Bindings.Lookup_Type (Text, Context.Array_Names.Types, First, After) /= 0
-       then 0 else Functions.Lookup (Text, Catalog, First, After)));
-   function Call_Model
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Functions.Metadata) return Call_Result
-     with Ghost => Static, Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Valid_Flow (Context, Facts) and then Functions.Valid_Metadata (Text, Catalog),
-       Post => Call_Model'Result.After = 0
-         or else Call_Model'Result.After in Position + 1 .. Text'Last + 1;
-   function Call_Model
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Functions.Metadata) return Call_Result is
-     (declare Callee : constant Functions.Function_Count := Callee_At (Text, Context, Position, Catalog);
-      begin (if Callee = 0 then Invalid_Call
-       else (declare Item : constant Functions.Signature := Catalog.Items (Callee);
-         Start : constant Literal_Position := Take_Token
-           (Text, Name_After (Text, Skip_At (Text, Position)), Left_Parenthesis);
-         After : constant Literal_Position :=
-           (if Start <= Position then 0 else Actuals_Model
-              (Text, Context, Start, Facts, Catalog, Item.Formal_First, Item.Formal_First + Item.Count - 1));
-        begin (if After <= Position then Invalid_Call
-         else (After, Item.Result_Kind, Item.Result_Bounds)))));
-   function Read_Call
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Functions.Metadata) return Call_Result
-     with Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Valid_Flow (Context, Facts) and then Functions.Valid_Metadata (Text, Catalog),
-       Post => (Runtime => Read_Call'Result.After = 0
-         or else Read_Call'Result.After in Position + 1 .. Text'Last + 1,
-         Static => Read_Call'Result = Call_Model (Text, Context, Position, Facts, Catalog));
-   function Read_Call
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Functions.Metadata) return Call_Result is
-      Callee : constant Functions.Function_Count := Callee_At (Text, Context, Position, Catalog);
-   begin
-      if Callee = 0 then return Invalid_Call; end if;
-      declare Item : constant Functions.Signature := Catalog.Items (Callee);
-         Start : constant Literal_Position := Take_Token
-           (Text, Name_After (Text, Skip_At (Text, Position)), Left_Parenthesis);
-         After : constant Literal_Position :=
-           (if Start <= Position then 0 else Actuals_After
-              (Text, Context, Start, Facts, Catalog, Item.Formal_First, Item.Formal_First + Item.Count - 1));
-      begin
-         return (if After <= Position then Invalid_Call
-                 else (After, Item.Result_Kind, Item.Result_Bounds));
-      end;
-   end Read_Call;
-   function Call_Assignment_Result
-     (Context : Body_Context; Scan : Body_Scan;
-      Scalar : Scalar_Expressions.Binding_Count; Flag : Boolean_Count;
-      Value : Call_Result) return Body_Scan
-     with Global => null,
-       Pre => Scalar <= Context.Scalar_Names.Count and then Scalar <= Scan.Count
-         and then Flag <= Context.Boolean_Names.Count;
-   function Call_Assignment_Result
-     (Context : Body_Context; Scan : Body_Scan;
-      Scalar : Scalar_Expressions.Binding_Count; Flag : Boolean_Count;
-      Value : Call_Result) return Body_Scan is
-     (if Value.After <= Scan.Position then Invalid_Body (Scan)
-      elsif Scalar /= 0 then
-        (if Value.Kind /= Functions.Integer_Kind
-          or else not Context.Scalar_Names.Items (Scalar).Mutable
-          or else Scalars.Is_Empty (Value.Bounds)
-          or else not Included (Value.Bounds, Context.Scalar_Names.Items (Scalar).Declared_Bounds)
-         then Invalid_Body (Scan)
-         else (Scan with delta Position => Value.After, Assigned => True,
-           Facts => (Scan.Facts with delta Values => (Scan.Facts.Values with delta Scalar => Value.Bounds))))
-      elsif Flag /= 0 and then Context.Boolean_Names.Items (Flag).Mutable
-        and then Value.Kind = Functions.Boolean_Kind
-      then (Scan with delta Position => Value.After, Assigned => True)
-      else Invalid_Body (Scan));
-   function Call_Assignment_Model
-     (Text : String; Context : Body_Context; Scan : Body_Scan;
-      Catalog : Functions.Metadata) return Body_Scan
-     with Ghost => Static, Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan)
-         and then Functions.Valid_Metadata (Text, Catalog);
-   function Call_Assignment_Model
-     (Text : String; Context : Body_Context; Scan : Body_Scan;
-      Catalog : Functions.Metadata) return Body_Scan is
-     (Call_Assignment_Result (Context, Scan, Scalar_Target (Text, Context, Scan.Position),
-       Boolean_Target (Text, Context, Scan.Position), Call_Model
-         (Text, Context, Take_Token (Text, Name_After (Text, Skip_At (Text, Scan.Position)), Assignment),
-          Scan.Facts, Catalog)));
-   function Call_Assignment_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan;
-      Catalog : Functions.Metadata) return Body_Scan
-     with Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan)
-         and then Functions.Valid_Metadata (Text, Catalog),
-       Post => (Runtime => Valid_Body (Text, Context, Call_Assignment_Body'Result)
-         and then (Call_Assignment_Body'Result.Position = 0
-           or else Call_Assignment_Body'Result.Position > Scan.Position),
-         Static => Call_Assignment_Body'Result = Call_Assignment_Model (Text, Context, Scan, Catalog));
-   function Call_Assignment_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan;
-      Catalog : Functions.Metadata) return Body_Scan is
-     (Call_Assignment_Result (Context, Scan, Scalar_Target (Text, Context, Scan.Position),
-       Boolean_Target (Text, Context, Scan.Position), Read_Call
-         (Text, Context, Take_Token (Text, Name_After (Text, Skip_At (Text, Scan.Position)), Assignment),
-          Scan.Facts, Catalog)));
 
    type Name_Scan_Step is record
       Next : Literal_Position;
@@ -7737,431 +7499,319 @@ is
          return (First, After, 0, Flag);
       end if;
    end Procedure_Target_Actual;
-   function Procedure_Actual_After
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Parameter : Procedures.Formal) return Literal_Position
+   function Visible_State
+     (Text : String; Context : Body_Context; Info : Packages.Metadata;
+      Index : Packages.State_Index) return Boolean
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Valid_Flow (Context, Facts),
-       Post => Procedure_Actual_After'Result = 0
-         or else Procedure_Actual_After'Result in Position + 1 .. Text'Last + 1;
-   function Procedure_Actual_After
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Parameter : Procedures.Formal) return Literal_Position is
-     (if Parameter.Mode = Procedures.Input then
-        Actual_After (Text, Context, Position, Facts,
-          (Parameter.First, Parameter.After, Parameter.Kind, Parameter.Bounds, Parameter.Type_Id))
-      else Procedure_Target_Actual (Text, Context, Position, Facts, Parameter).After);
-   function Procedure_Actuals_Tail_Model
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Procedures.Metadata;
-      First, Last, Ordinal : Procedures.Formal_Index; Named : Boolean; Seen : Formal_Set)
-      return Literal_Position
-     with Ghost => Static, Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Valid_Flow (Context, Facts) and then Procedures.Valid_Metadata (Text, Catalog)
-         and then First <= Ordinal and then Ordinal <= Last and then Last <= Catalog.Parameter_Count,
-       Post => Procedure_Actuals_Tail_Model'Result = 0
-         or else Procedure_Actuals_Tail_Model'Result in Position + 1 .. Text'Last + 1,
-       Subprogram_Variant => (Decreases => Last - Ordinal);
-   function Procedure_Actuals_Tail_Model
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Procedures.Metadata;
-      First, Last, Ordinal : Procedures.Formal_Index; Named : Boolean; Seen : Formal_Set)
-      return Literal_Position is
-     (declare Association : constant Actual_Association :=
-        Procedure_Association (Text, Position, Catalog, First, Last, Ordinal, Named);
-      begin (if Association.Formal = 0 or else Seen (Association.Formal) then 0
-       else (declare After : constant Literal_Position := Procedure_Actual_After
-         (Text, Context, Association.Payload_First, Facts, Catalog.Parameters (Association.Formal));
-        begin (if After = 0 then 0
-         elsif Ordinal = Last then Take_Token (Text, After, Right_Parenthesis)
-         elsif Take_Token (Text, After, Comma) = 0 then 0
-         else Procedure_Actuals_Tail_Model
-           (Text, Context, Take_Token (Text, After, Comma), Facts, Catalog,
-            First, Last, Ordinal + 1, Association.Named,
-            Mark_Formal (Seen, Association.Formal))))));
-
-   function Procedure_Actuals_Model
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Procedures.Metadata;
-      First, Last : Procedures.Formal_Index) return Literal_Position
-     with Ghost => Static, Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Valid_Flow (Context, Facts)
-         and then Procedures.Valid_Metadata (Text, Catalog)
-         and then First <= Last and then Last <= Catalog.Parameter_Count,
-       Post => Procedure_Actuals_Model'Result = 0
-         or else Procedure_Actuals_Model'Result in Position + 1 .. Text'Last + 1;
-   function Procedure_Actuals_Model
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Procedures.Metadata;
-      First, Last : Procedures.Formal_Index) return Literal_Position is
-     (Procedure_Actuals_Tail_Model
-        (Text, Context, Position, Facts, Catalog, First, Last, First, False, No_Formals));
-   function Procedure_Actuals_After
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Procedures.Metadata;
-      First, Last : Procedures.Formal_Index) return Literal_Position
-     with Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Valid_Flow (Context, Facts)
-         and then Procedures.Valid_Metadata (Text, Catalog)
-         and then First <= Last and then Last <= Catalog.Parameter_Count,
-       Post => (Runtime => Procedure_Actuals_After'Result = 0
-         or else Procedure_Actuals_After'Result in Position + 1 .. Text'Last + 1,
-         Static => Procedure_Actuals_After'Result =
-           Procedure_Actuals_Model (Text, Context, Position, Facts, Catalog, First, Last));
-   function Procedure_Actuals_After
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Facts : Scalar_Flow; Catalog : Procedures.Metadata;
-      First, Last : Procedures.Formal_Index) return Literal_Position is
-      Index : Procedures.Formal_Index := First;
-      Cursor : Literal_Position := Position;
-      Named : Boolean := False;
-      Seen : Formal_Set := No_Formals;
+         and then Valid_Context (Text, Context),
+       Post => (if Visible_State'Result then
+         Index <= Info.State_Count and then Packages.Valid_Name (Text, Info.States (Index).Name))
+   is
+      Name : constant Packages.Name_Span := Info.States (Index).Name;
+      Scalar : Scalar_Expressions.Binding_Count;
+      Flag : Boolean_Count;
    begin
-      loop
-         pragma Loop_Invariant (Index in First .. Last);
-         pragma Loop_Invariant (Cursor <= Text'Last + 1);
-         pragma Loop_Invariant (Cursor >= Position);
-         pragma Loop_Invariant (Static =>
-           Procedure_Actuals_Model (Text, Context, Position, Facts, Catalog, First, Last) =
-             Procedure_Actuals_Tail_Model
-               (Text, Context, Cursor, Facts, Catalog, First, Last, Index, Named, Seen));
-         pragma Loop_Variant (Increases => Index);
-         declare Association : constant Actual_Association :=
-           Procedure_Association (Text, Cursor, Catalog, First, Last, Index, Named);
-         begin
-            if Association.Formal = 0 or else Seen (Association.Formal) then return 0; end if;
-            Cursor := Procedure_Actual_After
-              (Text, Context, Association.Payload_First, Facts, Catalog.Parameters (Association.Formal));
-            if Cursor = 0 then return 0; end if;
-            Seen := Mark_Formal (Seen, Association.Formal);
-            Named := Association.Named;
-         end;
-         if Index = Last then return Take_Token (Text, Cursor, Right_Parenthesis); end if;
-         Cursor := Take_Token (Text, Cursor, Comma);
-         if Cursor = 0 then return 0; end if;
-         Index := Index + 1;
-      end loop;
-   end Procedure_Actuals_After;
+      if Index > Info.State_Count or else not Packages.Valid_Name (Text, Name) then return False; end if;
+      Scalar := Scalar_Expressions.Lookup (Text, Context.Scalar_Names, Name.First, Name.After);
+      if Info.States (Index).Kind = Functions.Integer_Kind then
+         return Scalar /= 0 and then Context.Scalar_Names.Items (Scalar).First = Name.First
+           and then Context.Scalar_Names.Items (Scalar).After = Name.After;
+      end if;
+      if Scalar /= 0 then return False; end if;
+      Flag := Lookup_Boolean (Text, Context.Boolean_Names, Name.First, Name.After);
+      return Flag /= 0 and then Context.Boolean_Names.Items (Flag).First = Name.First
+        and then Context.Boolean_Names.Items (Flag).After = Name.After;
+   end Visible_State;
 
-   --  Replay associations to inspect only actual payloads. A selector is a
-   --  callee-formal label even when its spelling is a writable caller name.
-   --  The unique-association pass owns Seen; this pass checks every payload.
-   function Procedure_Payloads_Free_Model
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Incoming : Scalar_Flow; Catalog : Procedures.Metadata;
-      First, Last, Ordinal : Procedures.Formal_Index; Named : Boolean;
-      Call_After, Target_First, Target_After : Literal_Position) return Boolean
-     with Ghost => Static, Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Valid_Flow (Context, Incoming) and then Procedures.Valid_Metadata (Text, Catalog)
-         and then First <= Ordinal and then Ordinal <= Last and then Last <= Catalog.Parameter_Count
-         and then Call_After <= Text'Last + 1
-         and then Target_First > 0 and then Valid_Name_State (Text, Target_First, Target_After),
-       Subprogram_Variant => (Decreases => Last - Ordinal);
-   function Procedure_Payloads_Free_Model
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Incoming : Scalar_Flow; Catalog : Procedures.Metadata;
-      First, Last, Ordinal : Procedures.Formal_Index; Named : Boolean;
-      Call_After, Target_First, Target_After : Literal_Position) return Boolean is
-     (declare Association : constant Actual_Association :=
-        Procedure_Association (Text, Position, Catalog, First, Last, Ordinal, Named);
-      begin (if Call_After = 0 or else Association.Formal = 0 then False
-       else (declare After : constant Literal_Position := Procedure_Actual_After
-         (Text, Context, Association.Payload_First, Incoming, Catalog.Parameters (Association.Formal));
-        begin (if After = 0 then False
-         elsif not ((Skip_At (Text, Association.Payload_First) = Target_First and then After = Target_After)
-           or else Actual_Name_Free_Model
-             (Text, Association.Payload_First, After, Target_First, Target_After)) then False
-         elsif Ordinal = Last then Take_Token (Text, After, Right_Parenthesis) = Call_After
-         elsif Take_Token (Text, After, Comma) = 0 then False
-         else Procedure_Payloads_Free_Model
-           (Text, Context, Take_Token (Text, After, Comma), Incoming, Catalog,
-            First, Last, Ordinal + 1, Association.Named, Call_After, Target_First, Target_After)))));
-   function Procedure_Payloads_Free
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Incoming : Scalar_Flow; Catalog : Procedures.Metadata; First, Last : Procedures.Formal_Index;
-      Call_After, Target_First, Target_After : Literal_Position) return Boolean
+   type Procedure_Origin is (No_Procedure, Local_Procedure, Library_Procedure);
+   type Procedure_Head (Origin : Procedure_Origin := No_Procedure) is record
+      After : Literal_Position;
+      case Origin is
+         when No_Procedure => null;
+         when Local_Procedure => Local_Id : Procedures.Procedure_Index;
+         when Library_Procedure => Library_Id : Packages.Routine_Index;
+      end case;
+   end record;
+   No_Procedure_Head : constant Procedure_Head := (No_Procedure, 0);
+
+   function Valid_Procedure_Head
+     (Catalog : Function_Catalog; Locals : Procedures.Metadata; Head : Procedure_Head) return Boolean is
+     (case Head.Origin is
+        when Local_Procedure => Catalog.Role in Main_Unit | Closed_Local and then Head.Local_Id <= Locals.Count,
+        when Library_Procedure => Catalog.Role in Main_Unit | Package_Routine
+          and then Head.Library_Id <= Catalog.Library_Info.Completed
+          and then Catalog.Library_Info.Routines (Head.Library_Id).Kind = Packages.Procedure_Routine,
+        when No_Procedure => False);
+
+   function Resolve_Procedure
+     (Text : String; Context : Body_Context; Catalog : Function_Catalog;
+      Locals : Procedures.Metadata; Position : Literal_Position) return Procedure_Head
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Valid_Flow (Context, Incoming) and then Procedures.Valid_Metadata (Text, Catalog)
-         and then First <= Last and then Last <= Catalog.Parameter_Count
-         and then Call_After <= Text'Last + 1
-         and then Target_First > 0 and then Valid_Name_State (Text, Target_First, Target_After),
-       Post => (Static => Procedure_Payloads_Free'Result = Procedure_Payloads_Free_Model
-         (Text, Context, Position, Incoming, Catalog, First, Last, First, False,
-          Call_After, Target_First, Target_After));
-   function Procedure_Payloads_Free
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Incoming : Scalar_Flow; Catalog : Procedures.Metadata; First, Last : Procedures.Formal_Index;
-      Call_After, Target_First, Target_After : Literal_Position) return Boolean is
-      Index : Procedures.Formal_Index := First;
-      Cursor : Literal_Position := Position;
-      Named : Boolean := False;
+         and then Valid_Function_Catalog (Text, Catalog) and then Procedures.Valid_Metadata (Text, Locals),
+       Post => (if Resolve_Procedure'Result.Origin = No_Procedure then Resolve_Procedure'Result.After = 0
+         else Resolve_Procedure'Result.After in Position + 1 .. Text'Last + 1
+           and then Valid_Procedure_Head (Catalog, Locals, Resolve_Procedure'Result));
+   function Resolve_Procedure
+     (Text : String; Context : Body_Context; Catalog : Function_Catalog;
+      Locals : Procedures.Metadata; Position : Literal_Position) return Procedure_Head is
+      Ref : constant Scalar_Expressions.Name_Reference := Scalar_Expressions.Read_Reference (Text, Position);
+      Name : constant Packages.Name_Span := (Ref.First, Ref.After);
+      Qualifier : constant Packages.Name_Span := (Ref.Qualifier_First, Ref.Qualifier_After);
+      Local : Procedures.Procedure_Count;
+      Library : Packages.Routine_Count_Type;
    begin
-      loop
-         pragma Loop_Invariant (Index in First .. Last);
-         pragma Loop_Invariant (Cursor <= Text'Last + 1);
-         pragma Loop_Invariant (Static =>
-           Procedure_Payloads_Free_Model
-             (Text, Context, Position, Incoming, Catalog, First, Last, First, False,
-              Call_After, Target_First, Target_After) =
-           Procedure_Payloads_Free_Model
-             (Text, Context, Cursor, Incoming, Catalog, First, Last, Index, Named,
-              Call_After, Target_First, Target_After));
-         pragma Loop_Variant (Increases => Index);
-         declare Association : constant Actual_Association :=
-           Procedure_Association (Text, Cursor, Catalog, First, Last, Index, Named);
-         begin
-            if Call_After = 0 or else Association.Formal = 0 then return False; end if;
-            declare After : constant Literal_Position := Procedure_Actual_After
-              (Text, Context, Association.Payload_First, Incoming, Catalog.Parameters (Association.Formal));
-            begin
-               if After = 0 then return False; end if;
-               if not ((Skip_At (Text, Association.Payload_First) = Target_First and then After = Target_After)
-                 or else Actual_Name_Free
-                   (Text, Association.Payload_First, After, Target_First, Target_After))
-               then return False; end if;
-               if Index = Last then return Take_Token (Text, After, Right_Parenthesis) = Call_After; end if;
-               Cursor := Take_Token (Text, After, Comma);
-               if Cursor = 0 then return False; end if;
-               Named := Association.Named;
-            end;
-         end;
-         Index := Index + 1;
-      end loop;
-   end Procedure_Payloads_Free;
+      if Ref.After = 0 or else Catalog.Role = No_User_Calls then return No_Procedure_Head; end if;
+      if Ref.Qualifier_First = 0 then
+         if Head_Hidden (Text, Context, Catalog, Name, Packages.No_Name) then return No_Procedure_Head; end if;
+         if Catalog.Role in Main_Unit | Closed_Local then
+            Local := Procedures.Lookup (Text, Locals, Name.First, Name.After);
+            return (if Local = 0 then No_Procedure_Head else (Local_Procedure, Ref.After, Local));
+         end if;
+      elsif Catalog.Role /= Main_Unit or else not Packages.Same_Name
+        (Text, Qualifier, (Catalog.Library_Info.Name_First, Catalog.Library_Info.Name_After))
+        or else Head_Hidden (Text, Context, Catalog, Qualifier, Packages.No_Name)
+      then return No_Procedure_Head;
+      end if;
+      Library := Packages.Lookup_Routine (Text, Catalog.Library_Info, Name);
+      if Library = 0 or else Catalog.Library_Info.Routines (Library).Kind /= Packages.Procedure_Routine
+      then return No_Procedure_Head; end if;
+      return (Library_Procedure, Ref.After, Library);
+   end Resolve_Procedure;
 
-   function Procedure_Update_Step
-     (Text : String; Context : Body_Context; Incoming : Scalar_Flow; Scan : Body_Scan;
-      Parameter : Procedures.Formal; Catalog : Procedures.Metadata; First, Last : Procedures.Formal_Index;
-      Call_First, Call_After : Literal_Position) return Body_Scan
+   function Procedure_Signature
+     (Catalog : Function_Catalog; Locals : Procedures.Metadata; Head : Procedure_Head) return Procedures.Signature is
+     (case Head.Origin is
+        when No_Procedure => Procedures.Empty_Signature,
+        when Local_Procedure => Locals.Items (Head.Local_Id),
+        when Library_Procedure =>
+          (declare Item : constant Packages.Routine := Catalog.Library_Info.Routines (Head.Library_Id);
+           begin (Item.Spec_Name.First, Item.Spec_Name.After, Item.Formal_First, Item.Count)))
+     with Global => null, Pre => Valid_Procedure_Head (Catalog, Locals, Head);
+
+   function Procedure_Formal_Limit
+     (Catalog : Function_Catalog; Locals : Procedures.Metadata; Head : Procedure_Head) return Procedures.Formal_Count is
+     (if Head.Origin = Local_Procedure then Locals.Parameter_Count else Catalog.Library_Info.Parameter_Count)
+     with Global => null, Pre => Valid_Procedure_Head (Catalog, Locals, Head);
+
+   function Procedure_Formal
+     (Catalog : Function_Catalog; Locals : Procedures.Metadata; Head : Procedure_Head;
+      Slot : Procedures.Formal_Index) return Procedures.Formal is
+     (if Head.Origin = Local_Procedure then Locals.Parameters (Slot) else
+       (declare Item : constant Packages.Formal := Catalog.Library_Info.Parameters (Slot);
+        begin (Item.Spec_Name.First, Item.Spec_Name.After, Item.Kind, Item.Bounds, 0, Item.Mode)))
+     with Global => null, Pre => Valid_Procedure_Head (Catalog, Locals, Head)
+       and then Slot <= Procedure_Formal_Limit (Catalog, Locals, Head);
+
+   function Input_Formal (Item : Procedures.Formal) return Functions.Formal is
+     ((Item.First, Item.After, Item.Kind, Item.Bounds, Item.Type_Id));
+
+   function Writable_Identity (Context : Body_Context; Actual : Procedure_Actual_Result) return Watched_Object is
+     (if Actual.After = 0 then No_Watched_Object
+      elsif Actual.Scalar /= 0 then
+        (True, (Context.Scalar_Names.Items (Actual.Scalar).First, Context.Scalar_Names.Items (Actual.Scalar).After),
+         Functions.Integer_Kind)
+      elsif Actual.Flag /= 0 then
+        (True, (Context.Boolean_Names.Items (Actual.Flag).First, Context.Boolean_Names.Items (Actual.Flag).After),
+         Functions.Boolean_Kind)
+      else No_Watched_Object)
+     with Global => null,
+       Pre => Actual.Scalar <= Context.Scalar_Names.Count and then Actual.Flag <= Context.Boolean_Names.Count;
+
+   type Checked_Actual is record
+      First, After : Literal_Position := 0;
+      Target : Procedure_Actual_Result := Invalid_Procedure_Actual;
+      Object : Watched_Object := No_Watched_Object;
+      State : Packages.State_Id := 0;
+      Reads : Packages.State_Set := Packages.Empty_State_Set;
+   end record;
+   type Checked_Actuals is array (Procedures.Formal_Index range <>) of Checked_Actual;
+
+   function Procedure_Payload
+     (Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow;
+      Catalog : Function_Catalog; Parameter : Procedures.Formal) return Checked_Actual
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan)
-         and then Valid_Flow (Context, Incoming) and then Procedures.Valid_Metadata (Text, Catalog)
-         and then First <= Last and then Last <= Catalog.Parameter_Count
-         and then Call_First <= Text'Last + 1 and then Call_After <= Text'Last + 1,
-       Post => Valid_Body (Text, Context, Procedure_Update_Step'Result)
-         and then (Procedure_Update_Step'Result.Position = 0
-           or else Procedure_Update_Step'Result.Position > Scan.Position);
-   function Procedure_Update_Step
-     (Text : String; Context : Body_Context; Incoming : Scalar_Flow; Scan : Body_Scan;
-      Parameter : Procedures.Formal; Catalog : Procedures.Metadata; First, Last : Procedures.Formal_Index;
-      Call_First, Call_After : Literal_Position) return Body_Scan is
+         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
+         and then Valid_Flow (Context, Facts) and then Valid_Function_Catalog (Text, Catalog),
+       Post => (Procedure_Payload'Result.After = 0 or else
+          (Procedure_Payload'Result.First = Position and then Procedure_Payload'Result.After in Position + 1 .. Text'Last + 1
+           and then Procedure_Payload'Result.Object.Present = (Parameter.Mode /= Procedures.Input)))
+         and then Procedure_Payload'Result.Target.Scalar <= Context.Scalar_Names.Count
+         and then Procedure_Payload'Result.Target.Flag <= Context.Boolean_Names.Count
+         and then Procedure_Payload'Result.State <= Catalog.Library_Info.State_Count
+         and then Packages.Within (Procedure_Payload'Result.Reads, Catalog.Library_Info.State_Count);
+   function Procedure_Payload
+     (Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow;
+      Catalog : Function_Catalog; Parameter : Procedures.Formal) return Checked_Actual is
+      Target : Procedure_Actual_Result;
+      Object : Watched_Object;
+      State : Packages.State_Id := 0;
+      Reads : Packages.State_Set := Packages.Empty_State_Set;
    begin
       if Parameter.Mode = Procedures.Input then
-         declare After : constant Literal_Position :=
-           Procedure_Actual_After (Text, Context, Scan.Position, Incoming, Parameter);
+         declare Value : constant Input_Result := Read_Function_Input
+           (Text, Context, Position, Facts, Catalog, Input_Formal (Parameter), Ordinary_Input, Array_Bindings.Empty_Values);
          begin
-            return (if After <= Scan.Position then Invalid_Body (Scan)
-                    else (Scan with delta Position => After));
-         end;
-      else
-         declare Target : constant Procedure_Actual_Result :=
-           Procedure_Target_Actual (Text, Context, Scan.Position, Incoming, Parameter);
-         begin
-            if Target.After = 0 or else Target.First < Call_First or else Target.After > Call_After
-              or else not Procedure_Payloads_Free
-                (Text, Context, Call_First, Incoming, Catalog, First, Last,
-                 Call_After, Target.First, Target.After)
-            then return Invalid_Body (Scan); end if;
-            if Target.Scalar = 0 then
-               return (Scan with delta Position => Target.After, Assigned => True);
-            else
-               return (Scan with delta Position => Target.After, Assigned => True,
-                 Facts => (Scan.Facts with delta Values =>
-                   (Scan.Facts.Values with delta Target.Scalar => Parameter.Bounds)));
-            end if;
+            return (if Value.After = 0 then (others => <>) else
+              (First => Position, After => Value.After, Reads => Value.Reads.State_Reads, others => <>));
          end;
       end if;
-   end Procedure_Update_Step;
+      Target := Procedure_Target_Actual (Text, Context, Position, Facts, Parameter);
+      Object := Writable_Identity (Context, Target);
+      if not Object.Present then return (others => <>); end if;
+      if Catalog.Role in Main_Unit | Package_Routine then
+         State := Scalar_Expressions.Private_State_Of (Catalog.Library_Info, Object);
+      end if;
+      if State /= 0 and then Parameter.Mode = Procedures.Input_Output then Reads (State) := True; end if;
+      return (Position, Target.After, Target, Object, State, Reads);
+   end Procedure_Payload;
 
-   function Procedure_Updates_Tail_Model
-     (Text : String; Context : Body_Context; Incoming : Scalar_Flow; Scan : Body_Scan;
-      Catalog : Procedures.Metadata; First, Last, Ordinal : Procedures.Formal_Index;
-      Named : Boolean; Seen : Formal_Set; Call_First, Call_After : Literal_Position) return Body_Scan
-     with Ghost => Static, Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan)
-         and then Valid_Flow (Context, Incoming) and then Procedures.Valid_Metadata (Text, Catalog)
-         and then First <= Ordinal and then Ordinal <= Last and then Last <= Catalog.Parameter_Count
-         and then Call_First <= Text'Last + 1 and then Call_After <= Text'Last + 1,
-       Post => Valid_Body (Text, Context, Procedure_Updates_Tail_Model'Result)
-         and then (Procedure_Updates_Tail_Model'Result.Position = 0
-           or else Procedure_Updates_Tail_Model'Result.Position > Scan.Position),
-       Subprogram_Variant => (Decreases => Last - Ordinal);
-   function Procedure_Updates_Tail_Model
-     (Text : String; Context : Body_Context; Incoming : Scalar_Flow; Scan : Body_Scan;
-      Catalog : Procedures.Metadata; First, Last, Ordinal : Procedures.Formal_Index;
-      Named : Boolean; Seen : Formal_Set; Call_First, Call_After : Literal_Position) return Body_Scan is
-     (declare Association : constant Actual_Association :=
-        Procedure_Association (Text, Scan.Position, Catalog, First, Last, Ordinal, Named);
-      begin (if Association.Formal = 0 or else Seen (Association.Formal) then Invalid_Body_Model (Scan)
-       else (declare Next : constant Body_Scan := Procedure_Update_Step
-         (Text, Context, Incoming, (Scan with delta Position => Association.Payload_First),
-          Catalog.Parameters (Association.Formal), Catalog, First, Last, Call_First, Call_After);
-        begin (if Next.Position = 0 then Invalid_Body_Model (Scan)
-         elsif Ordinal = Last then Body_Token (Text, Context, Next, Right_Parenthesis)
-         else (declare Following : constant Body_Scan := Body_Token (Text, Context, Next, Comma);
-           begin (if Following.Position = 0 then Invalid_Body_Model (Scan)
-            else Procedure_Updates_Tail_Model
-              (Text, Context, Incoming, Following, Catalog, First, Last, Ordinal + 1,
-               Association.Named, Mark_Formal (Seen, Association.Formal), Call_First, Call_After)))))));
-
-   function Procedure_Updates_Model
-     (Text : String; Context : Body_Context; Incoming : Scalar_Flow; Scan : Body_Scan;
-      Catalog : Procedures.Metadata; First, Last : Procedures.Formal_Index;
-      Call_First, Call_After : Literal_Position) return Body_Scan
-     with Ghost => Static, Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan)
-         and then Valid_Flow (Context, Incoming) and then Procedures.Valid_Metadata (Text, Catalog)
-         and then First <= Last and then Last <= Catalog.Parameter_Count
-         and then Call_First <= Text'Last + 1 and then Call_After <= Text'Last + 1,
-       Post => Valid_Body (Text, Context, Procedure_Updates_Model'Result)
-         and then (Procedure_Updates_Model'Result.Position = 0
-           or else Procedure_Updates_Model'Result.Position > Scan.Position);
-   function Procedure_Updates_Model
-     (Text : String; Context : Body_Context; Incoming : Scalar_Flow; Scan : Body_Scan;
-      Catalog : Procedures.Metadata; First, Last : Procedures.Formal_Index;
-      Call_First, Call_After : Literal_Position) return Body_Scan is
-     (Procedure_Updates_Tail_Model
-        (Text, Context, Incoming, Scan, Catalog, First, Last, First, False, No_Formals,
-         Call_First, Call_After));
-   function Procedure_Updates
-     (Text : String; Context : Body_Context; Scan : Body_Scan;
-      Catalog : Procedures.Metadata; First, Last : Procedures.Formal_Index;
-      Call_First, Call_After : Literal_Position) return Body_Scan
+   function Sibling_Disjoint
+     (Text : String; Context : Body_Context; Facts : Scalar_Flow; Catalog : Function_Catalog;
+      Writable, Sibling : Checked_Actual; Parameter : Procedures.Formal) return Boolean
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan)
-         and then Procedures.Valid_Metadata (Text, Catalog)
-         and then First <= Last and then Last <= Catalog.Parameter_Count
-         and then Call_First <= Text'Last + 1 and then Call_After <= Text'Last + 1,
-       Post => (Runtime => Valid_Body (Text, Context, Procedure_Updates'Result)
-         and then (Procedure_Updates'Result.Position = 0
-           or else Procedure_Updates'Result.Position > Scan.Position),
-         Static => Procedure_Updates'Result =
-           Procedure_Updates_Model (Text, Context, Scan.Facts, Scan, Catalog, First, Last, Call_First, Call_After));
-   function Procedure_Updates
-     (Text : String; Context : Body_Context; Scan : Body_Scan;
-      Catalog : Procedures.Metadata; First, Last : Procedures.Formal_Index;
-      Call_First, Call_After : Literal_Position) return Body_Scan is
-      Index : Procedures.Formal_Index := First;
-      Current : Body_Scan (Scan.Count) := Scan;
-      Before : Body_Scan (Scan.Count);
-      Named : Boolean := False;
-      Seen : Formal_Set := No_Formals;
+         and then Valid_Context (Text, Context) and then Valid_Flow (Context, Facts)
+         and then Valid_Function_Catalog (Text, Catalog) and then Writable.Object.Present
+         and then Sibling.First <= Text'Last + 1;
+   function Sibling_Disjoint
+     (Text : String; Context : Body_Context; Facts : Scalar_Flow; Catalog : Function_Catalog;
+      Writable, Sibling : Checked_Actual; Parameter : Procedures.Formal) return Boolean is
    begin
-      loop
-         pragma Loop_Invariant (Index in First .. Last);
-         pragma Loop_Invariant (Valid_Body (Text, Context, Current));
-         pragma Loop_Invariant (Current.Position >= Scan.Position);
-         pragma Loop_Invariant (Static =>
-           Procedure_Updates_Model (Text, Context, Scan.Facts, Scan, Catalog, First, Last, Call_First, Call_After) =
-             Procedure_Updates_Tail_Model
-               (Text, Context, Scan.Facts, Current, Catalog, First, Last, Index, Named, Seen,
-                Call_First, Call_After));
-         pragma Loop_Variant (Increases => Index);
-         Lemma_Body_Equality
-           (Procedure_Updates_Model
-              (Text, Context, Scan.Facts, Scan, Catalog, First, Last, Call_First, Call_After),
-            Procedure_Updates_Tail_Model
-              (Text, Context, Scan.Facts, Current, Catalog, First, Last, Index, Named, Seen,
-               Call_First, Call_After));
-         Before := Current;
-         declare Association : constant Actual_Association :=
-           Procedure_Association (Text, Current.Position, Catalog, First, Last, Index, Named);
-         begin
-            if Association.Formal = 0 or else Seen (Association.Formal) then return Invalid_Body (Before); end if;
-            Current.Position := Association.Payload_First;
-            Current := Procedure_Update_Step
-              (Text, Context, Scan.Facts, Current, Catalog.Parameters (Association.Formal),
-               Catalog, First, Last, Call_First, Call_After);
-            if Current.Position = 0 then return Invalid_Body (Before); end if;
-            Seen := Mark_Formal (Seen, Association.Formal);
-            Named := Association.Named;
-         end;
-         if Index = Last then return Body_Token (Text, Context, Current, Right_Parenthesis); end if;
-         Current := Body_Token (Text, Context, Current, Comma);
-         if Current.Position = 0 then return Invalid_Body (Before); end if;
-         Index := Index + 1;
-      end loop;
-   end Procedure_Updates;
-
-   function Procedure_Callee_At
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Catalog : Procedures.Metadata) return Procedures.Procedure_Count
-     with Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
-         and then Procedures.Valid_Metadata (Text, Catalog),
-       Post => Procedure_Callee_At'Result <= Catalog.Count;
-   function Procedure_Callee_At
-     (Text : String; Context : Body_Context; Position : Literal_Position;
-      Catalog : Procedures.Metadata) return Procedures.Procedure_Count is
-     (declare First : constant Literal_Position := Skip_At (Text, Position);
-       After : constant Literal_Position := Name_After (Text, First);
-      begin (if First = 0 or else After <= First
-        or else Lookup_Name (Text, Context.Names, First, After) /= 0
-        or else Scalar_Expressions.Lookup (Text, Context.Scalar_Names, First, After) /= 0
-        or else Lookup_Boolean (Text, Context.Boolean_Names, First, After) /= 0
-        or else Array_Bindings.Lookup (Text, Context.Array_Names, First, After) /= 0
-           or else Array_Bindings.Lookup_Type (Text, Context.Array_Names.Types, First, After) /= 0
-       then 0 else Procedures.Lookup (Text, Catalog, First, After)));
-   function Procedure_Call_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Procedures.Metadata) return Body_Scan
-     with Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan)
-         and then Procedures.Valid_Metadata (Text, Catalog),
-       Post => Valid_Body (Text, Context, Procedure_Call_Body'Result)
-         and then (Procedure_Call_Body'Result.Position = 0
-           or else Procedure_Call_Body'Result.Position > Scan.Position);
-   function Procedure_Call_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Procedures.Metadata) return Body_Scan is
-      Callee : constant Procedures.Procedure_Count := Procedure_Callee_At (Text, Context, Scan.Position, Catalog);
-   begin
-      if Callee = 0 then return Invalid_Body (Scan); end if;
+      if Sibling.Object.Present then return Writable.Object /= Sibling.Object;
+      elsif Writable.State /= 0 then return not Sibling.Reads (Writable.State);
+      end if;
       declare
-         Item : constant Procedures.Signature := Catalog.Items (Callee);
-         Start : constant Literal_Position := Take_Token
-           (Text, Name_After (Text, Skip_At (Text, Scan.Position)), Left_Parenthesis);
-         After : constant Literal_Position := Procedure_Actuals_After
-           (Text, Context, Start, Scan.Facts, Catalog, Item.Formal_First, Item.Formal_First + Item.Count - 1);
+         Value : constant Input_Result := Read_Function_Input
+           (Text, Context, Sibling.First, Facts, Catalog, Input_Formal (Parameter),
+            (Ordinary_Input with delta Watch => Writable.Object), Array_Bindings.Empty_Values);
       begin
-         if Start = 0 or else After <= Scan.Position then return Invalid_Body (Scan); end if;
-         return Procedure_Updates (Text, Context, (Scan with delta Position => Start), Catalog,
-           Item.Formal_First, Item.Formal_First + Item.Count - 1, Start, After);
+         return Sibling.After /= 0 and then Value.After = Sibling.After and then not Value.Reads.Watched_Object;
       end;
-   end Procedure_Call_Body;
+   end Sibling_Disjoint;
+
+   function Procedure_Call
+     (Text : String; Context : Body_Context; Input : Body_Scan; Catalog : Function_Catalog;
+      Locals : Procedures.Metadata; Head : Procedure_Head) return Body_Scan
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Input)
+         and then Valid_Function_Catalog (Text, Catalog) and then Procedures.Valid_Metadata (Text, Locals)
+         and then Valid_Procedure_Head (Catalog, Locals, Head) and then Head.After in Input.Position + 1 .. Text'Last + 1,
+       Post => Procedure_Call'Result.Count = Input.Count and then Valid_Body (Text, Context, Procedure_Call'Result)
+         and then (Procedure_Call'Result.Position = 0 or else Procedure_Call'Result.Position > Input.Position);
+   function Procedure_Call
+     (Text : String; Context : Body_Context; Input : Body_Scan; Catalog : Function_Catalog;
+      Locals : Procedures.Metadata; Head : Procedure_Head) return Body_Scan is
+      Item : constant Procedures.Signature := Procedure_Signature (Catalog, Locals, Head);
+      Limit : constant Procedures.Formal_Count := Procedure_Formal_Limit (Catalog, Locals, Head);
+      Hidden_Reads : constant Packages.State_Set := (if Head.Origin = Library_Procedure then
+        Catalog.Library_Info.Routines (Head.Library_Id).May_Read else Packages.Empty_State_Set);
+      Hidden_Writes : constant Packages.State_Set := (if Head.Origin = Library_Procedure then
+        Catalog.Library_Info.Routines (Head.Library_Id).May_Write else Packages.Empty_State_Set);
+      Writes : Packages.State_Set := Hidden_Writes;
+      Result : Body_Scan (Input.Count) := Input;
+      Cursor : Literal_Position := Head.After;
+      Named : Boolean := False;
+   begin
+      if not Packages.Within (Hidden_Reads, Catalog.Library_Info.State_Count)
+        or else not Packages.Within (Hidden_Writes, Catalog.Library_Info.State_Count)
+      then return Invalid_Body (Input); end if;
+      if Item.Count > 0 then
+         if Item.Formal_First = 0 or else Item.Formal_First > Limit or else Item.Count > Limit - Item.Formal_First + 1
+         then return Invalid_Body (Input); end if;
+         Cursor := Take_Token (Text, Cursor, Left_Parenthesis);
+         if Cursor = 0 then return Invalid_Body (Input); end if;
+         declare
+            First : constant Procedures.Formal_Index := Item.Formal_First;
+            Last : constant Procedures.Formal_Index := First + Item.Count - 1;
+            Actuals : Checked_Actuals (First .. Last) := (others => (others => <>));
+            Association : Actual_Association;
+            Selected : Procedures.Formal_Index;
+         begin
+            for Ordinal in First .. Last loop
+               pragma Loop_Invariant (Cursor in 1 .. Text'Last + 1);
+               pragma Loop_Invariant (for all A of Actuals => A.First <= Text'Last + 1
+                 and then A.Target.Scalar <= Context.Scalar_Names.Count);
+               Association := (if Head.Origin = Local_Procedure then
+                 Procedure_Association (Text, Cursor, Locals, First, Last, Ordinal, Named)
+                 else Package_Association (Text, Cursor, Catalog.Library_Info, First, Last, Ordinal, Named));
+               if Association.Formal = 0 or else Actuals (Association.Formal).After /= 0 then return Invalid_Body (Input); end if;
+               Named := Association.Named;
+               Selected := Association.Formal;
+               Actuals (Selected) := Procedure_Payload (Text, Context, Association.Payload_First, Input.Facts,
+                 Catalog, Procedure_Formal (Catalog, Locals, Head, Selected));
+               if Actuals (Selected).After = 0 then return Invalid_Body (Input); end if;
+               Result.Reads := Packages.Union (Result.Reads, Actuals (Selected).Reads);
+               if Actuals (Selected).State /= 0 then Writes (Actuals (Selected).State) := True; end if;
+               Cursor := Take_Token (Text, Actuals (Selected).After, (if Ordinal = Last then Right_Parenthesis else Comma));
+               if Cursor = 0 then return Invalid_Body (Input); end if;
+            end loop;
+            for I in Actuals'Range loop
+               if Actuals (I).After = 0 or else
+                 (for some S in 1 .. Catalog.Library_Info.State_Count => Hidden_Writes (S) and then Actuals (I).Reads (S))
+               then return Invalid_Body (Input); end if;
+               if Actuals (I).Object.Present then
+                  Result.Assigned := True;
+                  if Actuals (I).State /= 0 and then (Hidden_Reads (Actuals (I).State) or Hidden_Writes (Actuals (I).State))
+                  then return Invalid_Body (Input); end if;
+                  for J in Actuals'Range loop
+                     if I /= J and then not Sibling_Disjoint (Text, Context, Input.Facts, Catalog, Actuals (I),
+                       Actuals (J), Procedure_Formal (Catalog, Locals, Head, J))
+                     then return Invalid_Body (Input); end if;
+                  end loop;
+                  if Actuals (I).Target.Scalar /= 0 then
+                     Result.Facts.Values (Actuals (I).Target.Scalar) := Procedure_Formal (Catalog, Locals, Head, I).Bounds;
+                  end if;
+               end if;
+            end loop;
+         end;
+      elsif Take_Token (Text, Cursor, Left_Parenthesis) /= 0 then return Invalid_Body (Input);
+      end if;
+      Result.Reads := Packages.Union (Result.Reads, Hidden_Reads);
+      Result.Writes := Packages.Union (Result.Writes, Writes);
+      if Head.Origin = Library_Procedure then
+         for S in 1 .. Catalog.Library_Info.State_Count loop
+            if Writes (S) and then Catalog.Library_Info.States (S).Kind = Functions.Integer_Kind
+              and then Visible_State (Text, Context, Catalog.Library_Info, S)
+            then
+               declare Cell : constant Scalar_Expressions.Binding_Count := Scalar_Expressions.Lookup
+                 (Text, Context.Scalar_Names, Catalog.Library_Info.States (S).Name.First,
+                  Catalog.Library_Info.States (S).Name.After);
+               begin
+                  if Cell /= 0 then Result.Facts.Values (Cell) := Context.Scalar_Names.Items (Cell).Declared_Bounds; end if;
+               end;
+            end if;
+         end loop;
+      end if;
+      --  Package procedure statements retain their existing assignment class.
+      --  A local procedure with only input parameters has no copy-back.
+      Result.Assigned := Result.Assigned or else Head.Origin = Library_Procedure;
+      Result.Position := Cursor;
+      return (if Cursor > Input.Position and then Valid_Body (Text, Context, Result) then Result else Invalid_Body (Input));
+   end Procedure_Call;
+
 
    function Basic_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata; Allow_Procedure_Calls : Boolean := True) return Body_Scan
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Functions.Valid_Metadata (Text, Catalog)
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Procedures.Valid_Metadata (Text, Procedure_Catalog)
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
        Post => Valid_Body (Text, Context, Basic_Body'Result)
          and then (Basic_Body'Result.Position = 0
            or else Basic_Body'Result.Position > Scan.Position);
    function Basic_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan is
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata; Allow_Procedure_Calls : Boolean := True) return Body_Scan is
       Result : Body_Scan (Scan.Count) := Scan;
       Value : Expression_Result;
       Target : String_Target_Result;
       Character_Value : Value_Result;
+      Head : Procedure_Head;
    begin
       if Result.Position = 0 then return Invalid_Body (Scan); end if;
       if Take_Token (Text, Result.Position, Null_Keyword) /= 0 then
@@ -8170,10 +7820,11 @@ is
          Result.Position := Call_After (Text, Context.Names, Result.Position, Names.Output_Call, Context.Scalar_Names, Context.Array_Names, Context.Subtype_Hiding (Names.Output_Call), Context.Boolean_Names, Context.Context_First, Context.Package_First, Context.Package_After);
          Result := Body_Token (Text, Context, Result, Left_Parenthesis);
          Result.Position := Names.Association_After (Text, Result.Position, False);
-         Value := Read_String_In_Flow (Text, Context, Result.Position, Result.Facts);
+         Value := Read_String_In_Flow (Text, Context, Result.Position, Result.Facts, Catalog => Catalog);
          if Value.After = 0 or else Result.Facts.Path.Invalid_Reachable
            or else not Length_Intervals.Fits (Result.Facts.Path, Summary_Of (Value))
          then return Invalid_Body (Scan); end if;
+         Result.Reads := Packages.Union (Result.Reads, Value.Reads.State_Reads);
          Result.Position := Value.After;
          Result := Body_Token (Text, Context, Result, Right_Parenthesis);
          Result.Output := True;
@@ -8181,10 +7832,11 @@ is
          Result.Position := Call_After (Text, Context.Names, Result.Position, Names.Partial_Output_Call, Context.Scalar_Names, Context.Array_Names, Context.Subtype_Hiding (Names.Partial_Output_Call), Context.Boolean_Names, Context.Context_First, Context.Package_First, Context.Package_After);
          Result := Body_Token (Text, Context, Result, Left_Parenthesis);
          Result.Position := Names.Association_After (Text, Result.Position, False);
-         Value := Read_String_In_Flow (Text, Context, Result.Position, Result.Facts);
+         Value := Read_String_In_Flow (Text, Context, Result.Position, Result.Facts, Catalog => Catalog);
          if Value.After = 0 or else Result.Facts.Path.Invalid_Reachable
            or else not Length_Intervals.Fits (Result.Facts.Path, Summary_Of (Value))
          then return Invalid_Body (Scan); end if;
+         Result.Reads := Packages.Union (Result.Reads, Value.Reads.State_Reads);
          Result.Position := Value.After;
          Result := Body_Token (Text, Context, Result, Right_Parenthesis);
          Result.Output := True;
@@ -8194,28 +7846,25 @@ is
          Result.Position := Call_After (Text, Context.Names, Result.Position, Names.Reject_Call, Context.Scalar_Names, Context.Array_Names, Context.Subtype_Hiding (Names.Reject_Call), Context.Boolean_Names, Context.Context_First, Context.Package_First, Context.Package_After);
          Result.Facts.Path := Paths.Rejected (Result.Facts.Path);
       elsif Scalar_Target (Text, Context, Result.Position) /= 0 then
-         declare Called : constant Body_Scan := Call_Assignment_Body (Text, Context, Result, Catalog);
-         begin
-            Result := (if Called.Position /= 0 then Called
-                       else Scalar_Assignment_Body (Text, Context, Result));
-         end;
+         Result := Scalar_Assignment_Body (Text, Context, Result, Catalog);
       elsif not Context.Pure and then Array_Target (Text, Context, Result.Position) /= 0 then
          if Context.Array_Names.Items (Array_Target (Text, Context, Result.Position)).Boolean_Elements then
-            Result := Boolean_Array_Assignment_Body (Text, Context, Result);
+            Result := Boolean_Array_Assignment_Body (Text, Context, Result, Catalog);
          else
-            Result := Array_Assignment_Body (Text, Context, Result);
+            Result := Array_Assignment_Body (Text, Context, Result, Catalog);
          end if;
       elsif Boolean_Target (Text, Context, Result.Position) /= 0 then
-         declare Called : constant Body_Scan := Call_Assignment_Body (Text, Context, Result, Catalog);
-         begin
-            Result := (if Called.Position /= 0 then Called
-                       else Boolean_Assignment_Body (Text, Context, Result));
-         end;
-      elsif Procedure_Callee_At (Text, Context, Result.Position, Procedure_Catalog) /= 0 then
-         Result := Procedure_Call_Body (Text, Context, Result, Procedure_Catalog);
-      elsif Context.Pure then
-         return Invalid_Body (Scan);
+         Result := Boolean_Assignment_Body (Text, Context, Result, Catalog);
       else
+         if Allow_Procedure_Calls then
+            Head := Resolve_Procedure (Text, Context, Catalog, Procedure_Catalog, Result.Position);
+            if Head.Origin /= No_Procedure then
+               Result := Procedure_Call (Text, Context, Result, Catalog, Procedure_Catalog, Head);
+               Result := Body_Token (Text, Context, Result, Semicolon);
+               return (if Result.Position > Scan.Position then Result else Invalid_Body (Scan));
+            end if;
+         end if;
+         if Context.Pure then return Invalid_Body (Scan); end if;
          Target := Body_String_Target (Text, Context, Result.Position);
          Result.Position := Target.After;
          Result.Target := Target.Target;
@@ -8224,28 +7873,35 @@ is
             Result := Body_Token (Text, Context, Result, Assignment);
             Character_Value := Character_At
               (Text, Result.Position, Context.Names, Context.Scalar_Names, Context.Array_Names,
-               Facts => Result.Facts, Declaration_Count => Context.Declaration_Count);
+               Elaborating => Context.Elaborating, Facts => Result.Facts, Declaration_Count => Context.Declaration_Count,
+               Exec_Context => Context, Catalog => Catalog);
             if Character_Value.After = 0 then return Invalid_Body (Scan); end if;
+            Result.Reads := Packages.Union (Result.Reads, Character_Value.Reads.State_Reads);
             Result.Position := Character_Value.After;
          elsif Take_Token (Text, Result.Position, Left_Parenthesis) /= 0 then
             Character_Value := Indexed_At
               (Text, Scan.Position, Context.Names, Context.Scalar_Names, Context.Array_Names,
-               Array_Bindings.Empty_Values, False, True, 1, Result.Facts, Context.Declaration_Count);
+               Array_Bindings.Empty_Values, Context.Elaborating, True, Context.Context_First,
+               Result.Facts, Context.Declaration_Count, Context, Catalog);
+            Result.Reads := Packages.Union (Result.Reads, Character_Value.Reads.State_Reads);
             Result.Position := Character_Value.After;
             Result := Body_Token (Text, Context, Result, Assignment);
             Character_Value := Character_At
               (Text, Result.Position, Context.Names, Context.Scalar_Names, Context.Array_Names,
-               Facts => Result.Facts, Declaration_Count => Context.Declaration_Count);
+               Elaborating => Context.Elaborating, Facts => Result.Facts, Declaration_Count => Context.Declaration_Count,
+               Exec_Context => Context, Catalog => Catalog);
             if Character_Value.After = 0 then return Invalid_Body (Scan); end if;
+            Result.Reads := Packages.Union (Result.Reads, Character_Value.Reads.State_Reads);
             Result.Position := Character_Value.After;
          else
             Result := Body_Token (Text, Context, Result, Assignment);
-            Value := Read_String_In_Flow (Text, Context, Result.Position, Result.Facts);
+            Value := Read_String_In_Flow (Text, Context, Result.Position, Result.Facts, Catalog => Catalog);
             if Value.After = 0
               or else not Length_Intervals.Fits (Result.Facts.Path, Summary_Of (Value))
               or else not Length_Intervals.Same_Length
                 (Result.Facts.Path, Summary_Of (Value), Binding_Summary (Context.Names.Items (Result.Target)))
             then return Invalid_Body (Scan); end if;
+            Result.Reads := Packages.Union (Result.Reads, Value.Reads.State_Reads);
             Result.Position := Value.After;
          end if;
          Result.Assigned := True;
@@ -8271,10 +7927,10 @@ is
           or else Take_Token (Text, Position, End_Keyword) /= 0);
 
    function Statement_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata) return Body_Scan
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Functions.Valid_Metadata (Text, Catalog)
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Procedures.Valid_Metadata (Text, Procedure_Catalog)
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
        Post => Valid_Body (Text, Context, Statement_Body'Result)
@@ -8282,10 +7938,10 @@ is
            or else Statement_Body'Result.Position > Scan.Position),
        Subprogram_Variant => (Decreases => (Text'Last + 1) - Scan.Position, Decreases => 2);
    function Loop_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata) return Body_Scan
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Functions.Valid_Metadata (Text, Catalog)
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Procedures.Valid_Metadata (Text, Procedure_Catalog)
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
        Post => Valid_Body (Text, Context, Loop_Body'Result)
@@ -8293,10 +7949,10 @@ is
            or else Loop_Body'Result.Position > Scan.Position),
        Subprogram_Variant => (Decreases => (Text'Last + 1) - Scan.Position, Decreases => 1);
    function Conditional_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata) return Body_Scan
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Functions.Valid_Metadata (Text, Catalog)
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Procedures.Valid_Metadata (Text, Procedure_Catalog)
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
        Post => Valid_Body (Text, Context, Conditional_Body'Result)
@@ -8304,10 +7960,10 @@ is
            or else Conditional_Body'Result.Position > Scan.Position),
        Subprogram_Variant => (Decreases => (Text'Last + 1) - Scan.Position, Decreases => 1);
    function Alternative_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata) return Body_Scan
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Functions.Valid_Metadata (Text, Catalog)
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Procedures.Valid_Metadata (Text, Procedure_Catalog)
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
        Post => Valid_Body (Text, Context, Alternative_Body'Result)
@@ -8316,11 +7972,11 @@ is
        Subprogram_Variant => (Decreases => (Text'Last + 1) - Scan.Position, Decreases => 1);
 
    function Body_Tail_Model
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata)
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata)
       return Body_Scan
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Functions.Valid_Metadata (Text, Catalog)
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Procedures.Valid_Metadata (Text, Procedure_Catalog)
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
        Post => Valid_Body (Text, Context, Body_Tail_Model'Result)
@@ -8328,7 +7984,7 @@ is
            or else Body_Tail_Model'Result.Position >= Scan.Position),
        Subprogram_Variant => (Decreases => (Text'Last + 1) - Scan.Position, Decreases => 3);
    function Body_Tail_Model
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata)
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata)
       return Body_Scan is
      (if Scan.Position = 0 then Invalid_Body_Model (Scan)
       elsif At_Body_Stop (Text, Scan.Position, Stop) then Scan
@@ -8337,11 +7993,11 @@ is
          begin (if Result.Position <= Scan.Position then Invalid_Body_Model (Result)
            else Body_Tail_Model (Text, Context, Result, Stop, Catalog, Procedure_Catalog))));
    function Body_Tail
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata)
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata)
       return Body_Scan
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Functions.Valid_Metadata (Text, Catalog)
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Procedures.Valid_Metadata (Text, Procedure_Catalog)
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
        Post => (Runtime => Valid_Body (Text, Context, Body_Tail'Result)
@@ -8350,7 +8006,7 @@ is
        --  The executable wrapper also calls its rank-3 ghost model in contracts.
        Subprogram_Variant => (Decreases => (Text'Last + 1) - Scan.Position, Decreases => 4);
    function Body_Tail
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata)
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata)
       return Body_Scan is
       Result : Body_Scan (Scan.Count) := Scan;
       Before : Literal_Position;
@@ -8421,11 +8077,11 @@ is
    end Body_Tail;
 
    function Read_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata)
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata)
       return Body_Scan
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Functions.Valid_Metadata (Text, Catalog)
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Procedures.Valid_Metadata (Text, Procedure_Catalog)
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
        Post => (Runtime => Valid_Body (Text, Context, Read_Body'Result)
@@ -8436,7 +8092,7 @@ is
             else Body_Tail_Model (Text, Context, Statement_Body (Text, Context, Scan, Catalog, Procedure_Catalog), Stop, Catalog, Procedure_Catalog))),
        Subprogram_Variant => (Decreases => (Text'Last + 1) - Scan.Position, Decreases => 3);
    function Read_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata)
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata)
       return Body_Scan is
       Result : constant Body_Scan (Scan.Count) := Statement_Body (Text, Context, Scan, Catalog, Procedure_Catalog);
    begin
@@ -8445,7 +8101,7 @@ is
    end Read_Body;
 
    function Statement_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan is
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata) return Body_Scan is
      (if Scan.Position = 0 then Invalid_Body (Scan)
       elsif Take_Token (Text, Scan.Position, If_Keyword) /= 0
       then Conditional_Body (Text, Context, Scan, Catalog, Procedure_Catalog)
@@ -8453,7 +8109,7 @@ is
       then Loop_Body (Text, Context, Scan, Catalog, Procedure_Catalog) else Basic_Body (Text, Context, Scan, Catalog, Procedure_Catalog));
 
    function Loop_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan is
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata) return Body_Scan is
       Result : Body_Scan (Scan.Count) := Body_Token (Text, Context, Scan, For_Keyword);
       First : constant Literal_Position := Skip_At (Text, Result.Position);
       After : constant Literal_Position := Name_After (Text, First);
@@ -8508,9 +8164,10 @@ is
                Index_Bounds := Shape.Bounds;
                Definite := True;
             else
-               Low := Read_Counted_Bound (Text, Context, Result.Position, Scan.Facts, First, After);
+               Low := Read_Counted_Bound (Text, Context, Result.Position, Scan.Facts, First, After, Catalog => Catalog);
                Result.Position := Take_Token (Text, Low.After, Range_Delimiter);
-               High := Read_Counted_Bound (Text, Context, Result.Position, Scan.Facts, First, After);
+               High := Read_Counted_Bound (Text, Context, Result.Position, Scan.Facts, First, After, Catalog => Catalog);
+               Result.Reads := Packages.Union (Result.Reads, Packages.Union (Low.Reads.State_Reads, High.Reads.State_Reads));
                Result.Position := Take_Token (Text, High.After, Loop_Keyword);
                Index_Bounds :=
                  (if Scalars.Is_Empty (Low.Bounds) or else Scalars.Is_Empty (High.Bounds)
@@ -8538,6 +8195,8 @@ is
          Inner_Scan.Capacity := Result.Capacity;
          Inner_Scan.Assigned := Result.Assigned;
          Inner_Scan.Output := Result.Output;
+         Inner_Scan.Reads := Result.Reads;
+         Inner_Scan.Writes := Result.Writes;
          Inner_Scan.Facts.Path :=
            (if Scalars.Is_Empty (Index_Bounds) then Paths.Empty_Context else Result.Facts.Path);
          Inner_Scan.Facts.Values := (others => Scalars.Empty);
@@ -8572,6 +8231,8 @@ is
          Result.Capacity := Inner_Scan.Capacity;
          Result.Assigned := Inner_Scan.Assigned;
          Result.Output := Inner_Scan.Output;
+         Result.Reads := Inner_Scan.Reads;
+         Result.Writes := Inner_Scan.Writes;
          if Scalars.Is_Empty (Index_Bounds) then
             Result.Facts := Scan.Facts;
          elsif Definite then
@@ -8589,12 +8250,13 @@ is
    end Loop_Body;
 
    function Conditional_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan is
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata) return Body_Scan is
       Result : Body_Scan (Scan.Count) := Body_Token (Text, Context, Scan, If_Keyword);
       Condition : Condition_Result (Scan.Count);
       Yes : Scalar_Flow (Scan.Count);
    begin
-      Read_Condition_Into (Text, Context, Result.Position, Result.Facts, Condition);
+      Read_Condition_Into (Text, Context, Result.Position, Result.Facts, Condition, Catalog => Catalog);
+      Result.Reads := Packages.Union (Result.Reads, Condition.Reads.State_Reads);
       Result.Position := Condition.After;
       Result.Facts := Condition.When_True;
       Result := Body_Token (Text, Context, Result, Then_Keyword);
@@ -8617,7 +8279,7 @@ is
    end Conditional_Body;
 
    function Alternative_Body
-     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan is
+     (Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata) return Body_Scan is
       Result : Body_Scan (Scan.Count) := Scan;
       Condition : Condition_Result (Scan.Count);
       Yes : Scalar_Flow (Scan.Count);
@@ -8625,7 +8287,8 @@ is
       if Scan.Position = 0 then return Invalid_Body (Scan); end if;
       if Take_Token (Text, Scan.Position, Elsif_Keyword) /= 0 then
          Result := Body_Token (Text, Context, Result, Elsif_Keyword);
-         Read_Condition_Into (Text, Context, Result.Position, Result.Facts, Condition);
+         Read_Condition_Into (Text, Context, Result.Position, Result.Facts, Condition, Catalog => Catalog);
+         Result.Reads := Packages.Union (Result.Reads, Condition.Reads.State_Reads);
          Result.Position := Condition.After;
          Result.Facts := Condition.When_True;
          Result := Body_Token (Text, Context, Result, Then_Keyword);
@@ -9207,11 +8870,11 @@ is
    --  Every output is appended after its actual source assignment succeeds.
    function Procedure_Prefix_Step
      (Text : String; Read_Frame, Frame : Parser_State; Parameter : Procedures.Formal;
-      Declaration_Count : Scalar_Expressions.Binding_Count)
+      Declaration_Count : Scalar_Expressions.Binding_Count; Catalog : Function_Catalog)
       return Parser_State
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Valid_State (Text, Read_Frame) and then Valid_State (Text, Frame)
+         and then Valid_Function_Catalog (Text, Catalog) and then Valid_State (Text, Read_Frame) and then Valid_State (Text, Frame)
          and then Declaration_Count <= Read_Frame.Scalar_Names.Count
          and then Parameter.First > 0
          and then Valid_Name_State (Text, Parameter.First, Parameter.After)
@@ -9225,31 +8888,31 @@ is
              and then Procedure_Prefix_Step'Result.Scalar_Names.Count >= Frame.Scalar_Names.Count));
    function Procedure_Prefix_Step
      (Text : String; Read_Frame, Frame : Parser_State; Parameter : Procedures.Formal;
-      Declaration_Count : Scalar_Expressions.Binding_Count)
+      Declaration_Count : Scalar_Expressions.Binding_Count; Catalog : Function_Catalog)
       return Parser_State is
       First : constant Literal_Position := Skip_At (Text, Frame.Position);
       After : constant Literal_Position := Name_After (Text, First);
       Context : constant Body_Context :=
         (Context_Of ((Read_Frame, False, False)) with delta Declaration_Count => Declaration_Count);
-      Value_After : constant Literal_Position := Actual_After
-        (Text, Context, Take_Token (Text, After, Assignment), Initial_Flow (Context),
-         (Parameter.First, Parameter.After, Parameter.Kind, Parameter.Bounds, Parameter.Type_Id));
-      Following : constant Literal_Position := Take_Token (Text, Value_After, Semicolon);
+      Value : constant Input_Result := Read_Function_Input
+        (Text, Context, Take_Token (Text, After, Assignment), Initial_Flow (Context), Catalog,
+         Input_Formal (Parameter), Ordinary_Input, Array_Bindings.Empty_Values);
+      Following : constant Literal_Position := Take_Token (Text, Value.After, Semicolon);
    begin
       if First = 0 or else After <= First
         or else not Equal_Name (Text, First, After, Parameter.First, Parameter.After)
-        or else Value_After = 0 or else Following <= Frame.Position
+        or else Value.After = 0 or else Following <= Frame.Position
       then return Invalid_State; end if;
       return Append_Procedure_Parameter ((Frame with delta Position => Following), Parameter);
    end Procedure_Prefix_Step;
 
    function Procedure_Prefix_Model
      (Text : String; Read_Frame, Frame : Parser_State; Index : Procedure_Parameter_Cursor;
-      Declaration_Count : Scalar_Expressions.Binding_Count)
+      Declaration_Count : Scalar_Expressions.Binding_Count; Catalog : Function_Catalog)
       return Parser_State
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Valid_State (Text, Read_Frame) and then Valid_State (Text, Frame)
+         and then Valid_Function_Catalog (Text, Catalog) and then Valid_State (Text, Read_Frame) and then Valid_State (Text, Frame)
          and then Declaration_Count <= Read_Frame.Scalar_Names.Count
          and then Index <= Frame.Procedures.Parameter_Count + 1,
        Post => Valid_State (Text, Procedure_Prefix_Model'Result)
@@ -9261,21 +8924,21 @@ is
        Subprogram_Variant => (Decreases => Procedures.Max_Formals + 1 - Index);
    function Procedure_Prefix_Model
      (Text : String; Read_Frame, Frame : Parser_State; Index : Procedure_Parameter_Cursor;
-      Declaration_Count : Scalar_Expressions.Binding_Count)
+      Declaration_Count : Scalar_Expressions.Binding_Count; Catalog : Function_Catalog)
       return Parser_State is
      (if Frame.Position = 0 then Invalid_State
       elsif Index > Frame.Procedures.Parameter_Count then Frame
       elsif Frame.Procedures.Parameters (Index).Mode /= Procedures.Output then
-        Procedure_Prefix_Model (Text, Read_Frame, Frame, Index + 1, Declaration_Count)
+        Procedure_Prefix_Model (Text, Read_Frame, Frame, Index + 1, Declaration_Count, Catalog)
       else (declare Next : constant Parser_State := Procedure_Prefix_Step
-        (Text, Read_Frame, Frame, Frame.Procedures.Parameters (Index), Declaration_Count);
+        (Text, Read_Frame, Frame, Frame.Procedures.Parameters (Index), Declaration_Count, Catalog);
        begin (if Next.Position = 0 then Invalid_State
-              else Procedure_Prefix_Model (Text, Read_Frame, Next, Index + 1, Declaration_Count))));
+              else Procedure_Prefix_Model (Text, Read_Frame, Next, Index + 1, Declaration_Count, Catalog))));
    function Procedure_Prefix
-     (Text : String; Frame : Parser_State; Declaration_Count : Scalar_Expressions.Binding_Count) return Parser_State
+     (Text : String; Frame : Parser_State; Declaration_Count : Scalar_Expressions.Binding_Count; Catalog : Function_Catalog) return Parser_State
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Valid_State (Text, Frame) and then Frame.First_Procedure_Parameter > 0
+         and then Valid_Function_Catalog (Text, Catalog) and then Valid_State (Text, Frame) and then Frame.First_Procedure_Parameter > 0
          and then Declaration_Count <= Frame.Scalar_Names.Count,
        Post => (Runtime => Valid_State (Text, Procedure_Prefix'Result)
          and then (Procedure_Prefix'Result.Position = 0
@@ -9284,9 +8947,9 @@ is
              and then Procedure_Prefix'Result.Procedures = Frame.Procedures
              and then Procedure_Prefix'Result.Scalar_Names.Count >= Frame.Scalar_Names.Count)),
          Static => Procedure_Prefix'Result =
-           Procedure_Prefix_Model (Text, Frame, Frame, Frame.First_Procedure_Parameter, Declaration_Count));
+           Procedure_Prefix_Model (Text, Frame, Frame, Frame.First_Procedure_Parameter, Declaration_Count, Catalog));
    function Procedure_Prefix
-     (Text : String; Frame : Parser_State; Declaration_Count : Scalar_Expressions.Binding_Count) return Parser_State is
+     (Text : String; Frame : Parser_State; Declaration_Count : Scalar_Expressions.Binding_Count; Catalog : Function_Catalog) return Parser_State is
       Result : Parser_State := Frame;
       Index : Procedure_Parameter_Cursor := Frame.First_Procedure_Parameter;
    begin
@@ -9299,12 +8962,12 @@ is
          pragma Loop_Invariant (Result.Procedures = Frame.Procedures);
          pragma Loop_Invariant (Result.Scalar_Names.Count >= Frame.Scalar_Names.Count);
          pragma Loop_Invariant (Static =>
-           Procedure_Prefix_Model (Text, Frame, Frame, Frame.First_Procedure_Parameter, Declaration_Count) =
-             Procedure_Prefix_Model (Text, Frame, Result, Index, Declaration_Count));
+           Procedure_Prefix_Model (Text, Frame, Frame, Frame.First_Procedure_Parameter, Declaration_Count, Catalog) =
+             Procedure_Prefix_Model (Text, Frame, Result, Index, Declaration_Count, Catalog));
          pragma Loop_Variant (Increases => Index);
          if Frame.Procedures.Parameters (Index).Mode = Procedures.Output then
             Result := Procedure_Prefix_Step
-              (Text, Frame, Result, Frame.Procedures.Parameters (Index), Declaration_Count);
+              (Text, Frame, Result, Frame.Procedures.Parameters (Index), Declaration_Count, Catalog);
             if Result.Position = 0 then return Invalid_State; end if;
          end if;
          Index := Index + 1;
@@ -9312,23 +8975,23 @@ is
       return Result;
    end Procedure_Prefix;
 
-   function Function_Return_After
+   function Function_Return
      (Text : String; Context : Body_Context; Scan : Body_Scan;
-      Result_Type : Function_Type_Result) return Literal_Position
+      Result_Type : Function_Type_Result; Catalog : Function_Catalog) return Input_Result
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
-       Post => Function_Return_After'Result = 0
-         or else Function_Return_After'Result in Scan.Position + 1 .. Text'Last + 1;
-   function Function_Return_After
+         and then Valid_Function_Catalog (Text, Catalog) and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan),
+       Post => Function_Return'Result.After = 0
+         or else Function_Return'Result.After in Scan.Position + 1 .. Text'Last + 1;
+   function Function_Return
      (Text : String; Context : Body_Context; Scan : Body_Scan;
-      Result_Type : Function_Type_Result) return Literal_Position is
+      Result_Type : Function_Type_Result; Catalog : Function_Catalog) return Input_Result is
       Start : constant Literal_Position := Take_Token (Text, Scan.Position, Return_Keyword);
    begin
-      if Start = 0 then return 0; end if;
-      return Actual_After (Text, Context, Start, Scan.Facts,
-                           (0, 0, Result_Type.Kind, Result_Type.Bounds, 0));
-   end Function_Return_After;
+      if Start = 0 then return Invalid_Input; end if;
+      return Read_Function_Input (Text, Context, Start, Scan.Facts, Catalog,
+        (0, 0, Result_Type.Kind, Result_Type.Bounds, 0), Ordinary_Input, Array_Bindings.Empty_Values);
+   end Function_Return;
    procedure Lemma_Function_Metadata_Append
      (Text : String; Environment : Functions.Metadata; Item : Functions.Signature)
      with Ghost => Static, Global => null,
@@ -9399,9 +9062,10 @@ is
             Start : constant Parser_State := (Bound with delta Position => Take_Token (Text, Bound.Position, Begin_Keyword));
             Context : constant Body_Context := (Context_Of ((Start, False, False))
               with delta Declaration_Count => Locals.Scalar_Names.Count);
+            Catalog : constant Function_Catalog := Local_Catalog (Frame, Procedure_Body => False);
             Body_Result : constant Body_Scan := Body_Tail
-              (Text, Context, Body_Of ((Start, False, False)), Return_Only, Frame.Functions, Procedures.Empty_Metadata);
-            Return_End : constant Literal_Position := Function_Return_After (Text, Context, Body_Result, Result_Type);
+              (Text, Context, Body_Of ((Start, False, False)), Return_Only, Catalog, Procedures.Empty_Metadata);
+            Return_End : constant Literal_Position := Function_Return (Text, Context, Body_Result, Result_Type, Catalog).After;
             End_First : constant Literal_Position := Skip_At (Text,
               Take_Token (Text, Take_Token (Text, Return_End, Semicolon), End_Keyword));
             End_After : constant Literal_Position := Name_After (Text, End_First);
@@ -9495,8 +9159,9 @@ is
          declare
             Start : constant Parser_State :=
               (Bound with delta Position => Take_Token (Text, Bound.Position, Begin_Keyword));
+            Catalog : constant Function_Catalog := Local_Catalog (Frame, Procedure_Body => True);
             Ready : constant Parser_State :=
-              Procedure_Prefix (Text, Start, Locals.Scalar_Names.Count);
+              Procedure_Prefix (Text, Start, Locals.Scalar_Names.Count, Catalog);
          begin
             if Ready.Position = 0 then return Invalid_State; end if;
             declare
@@ -9506,9 +9171,9 @@ is
                Scan : constant Body_Scan := Body_Of ((Ready, Initialized, False));
                Body_Result : constant Body_Scan :=
                  (if Initialized then Body_Tail
-                    (Text, Context, Scan, End_Only, Frame.Functions, Frame.Procedures)
+                    (Text, Context, Scan, End_Only, Catalog, Frame.Procedures)
                   else Read_Body
-                    (Text, Context, Scan, End_Only, Frame.Functions, Frame.Procedures));
+                    (Text, Context, Scan, End_Only, Catalog, Frame.Procedures));
                End_First : constant Literal_Position := Skip_At (Text,
                  Take_Token (Text, Body_Result.Position, End_Keyword));
                End_After : constant Literal_Position := Name_After (Text, End_First);
@@ -9590,7 +9255,7 @@ is
      (Text : String; Scan : Scan_Result; Stop : Token_Kind) return Scan_Result is
       Context : constant Body_Context := Context_Of (Scan);
       Result : constant Body_Scan (Scan.State.Scalar_Names.Count) := Read_Body
-        (Text, Context, Body_Of (Scan), (if Stop = Else_Keyword then Else_Only else End_Only), Scan.State.Functions, Scan.State.Procedures);
+        (Text, Context, Body_Of (Scan), (if Stop = Else_Keyword then Else_Only else End_Only), Main_Catalog (Scan.State), Scan.State.Procedures);
    begin
       return (if Result.Position = 0 or else not Paths.Completed (Result.Facts.Path)
               then Invalid_Scan else Expand_Body (Context, Result, Scan.State));
@@ -10563,52 +10228,11 @@ is
    type Application_Scan (Count : Scalar_Expressions.Binding_Count) is record
       Scan : Body_Scan (Count);
       Allow_Procedure_Calls : Boolean := True;
-      Reads, Writes : Packages.State_Set := Packages.Empty_State_Set;
    end record;
    function Application_Of (Scan : Body_Scan) return Application_Scan is
      (Count => Scan.Count, Scan => Scan, others => <>);
    function Invalid_Application (Value : Application_Scan) return Application_Scan is
      (Value with delta Scan => Invalid_Body (Value.Scan));
-
-   function Visible_State
-     (Text : String; Context : Body_Context; Info : Packages.Metadata;
-      Index : Packages.State_Index) return Boolean
-     with Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Valid_Context (Text, Context),
-       Post => (if Visible_State'Result then
-         Index <= Info.State_Count and then Packages.Valid_Name (Text, Info.States (Index).Name))
-   is
-      Name : constant Packages.Name_Span := Info.States (Index).Name;
-      Scalar : Scalar_Expressions.Binding_Count;
-      Flag : Boolean_Count;
-   begin
-      if Index > Info.State_Count or else not Packages.Valid_Name (Text, Name) then return False; end if;
-      Scalar := Scalar_Expressions.Lookup (Text, Context.Scalar_Names, Name.First, Name.After);
-      if Info.States (Index).Kind = Functions.Integer_Kind then
-         return Scalar /= 0 and then Context.Scalar_Names.Items (Scalar).First = Name.First
-           and then Context.Scalar_Names.Items (Scalar).After = Name.After;
-      end if;
-      if Scalar /= 0 then return False; end if;
-      Flag := Lookup_Boolean (Text, Context.Boolean_Names, Name.First, Name.After);
-      return Flag /= 0 and then Context.Boolean_Names.Items (Flag).First = Name.First
-        and then Context.Boolean_Names.Items (Flag).After = Name.After;
-   end Visible_State;
-
-   function State_Target
-     (Text : String; Context : Body_Context; Info : Packages.Metadata;
-      Position : Literal_Position) return Packages.State_Id
-     with Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Valid_Context (Text, Context) and then Position <= Text'Last + 1,
-       Post => State_Target'Result <= Info.State_Count
-   is
-      First : constant Literal_Position := Skip_At (Text, Position);
-      Last : constant Literal_Position := Name_After (Text, First);
-      Found : constant Packages.State_Id := Packages.Lookup_State (Text, Info, (First, Last));
-   begin
-      return (if Found /= 0 and then Visible_State (Text, Context, Info, Found) then Found else 0);
-   end State_Target;
 
    function State_Reads
      (Text : String; Context : Body_Context; Info : Packages.Metadata;
@@ -10634,195 +10258,14 @@ is
       return Result;
    end State_Reads;
 
-   function Package_Callee
-     (Text : String; Context : Body_Context; Info : Packages.Metadata;
-      Position : Literal_Position; Kind : Packages.Routine_Kind)
-      return Packages.Routine_Count_Type
-     with Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Valid_Context (Text, Context) and then Position <= Text'Last + 1,
-       Post => Package_Callee'Result <= Info.Routine_Count
-   is
-      Reference : constant Scalar_Expressions.Name_Reference :=
-        Scalar_Expressions.Read_Reference (Text, Position);
-      Callee : Packages.Routine_Count_Type;
-   begin
-      if Info.Completed > Info.Routine_Count or else Reference.After = 0 then return 0; end if;
-      if Context.Pure then
-         if Reference.Qualifier_First /= 0
-           or else Scalar_Expressions.Lookup (Text, Context.Scalar_Names, Reference.First, Reference.After) /= 0
-           or else Lookup_Boolean (Text, Context.Boolean_Names, Reference.First, Reference.After) /= 0
-         then return 0; end if;
-      elsif not Packages.Same_Name (Text,
-        (Reference.Qualifier_First, Reference.Qualifier_After), (Info.Name_First, Info.Name_After))
-      then return 0;
-      end if;
-      Callee := Packages.Lookup_Routine (Text, Info, (Reference.First, Reference.After));
-      return (if Callee /= 0 and then Info.Routines (Callee).Kind = Kind then Callee else 0);
-   end Package_Callee;
-
-   type Package_Actual is record
-      First, After : Literal_Position := 0;
-      Target : Procedure_Actual_Result := Invalid_Procedure_Actual;
-      Reads : Packages.State_Set := Packages.Empty_State_Set;
-      Written_State : Packages.State_Id := 0;
-   end record;
-   type Package_Actual_Array is array (Packages.Formal_Index) of Package_Actual;
-   type Package_Seen_Array is array (Packages.Formal_Index) of Boolean;
-   type Application_Call (Count : Scalar_Expressions.Binding_Count) is record
-      Value : Call_Result := Invalid_Call;
-      Result : Application_Scan (Count);
-   end record;
-
-   function Package_Call_At
-     (Text : String; Context : Body_Context; Input : Application_Scan;
-      Info : Packages.Metadata; Position : Literal_Position;
-      Kind : Packages.Routine_Kind) return Application_Call
-     with Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Input.Scan)
-         and then Position <= Text'Last + 1,
-       Post => Package_Call_At'Result.Count = Input.Count
-         and then Package_Call_At'Result.Result.Allow_Procedure_Calls = Input.Allow_Procedure_Calls
-         and then Valid_Body (Text, Context, Package_Call_At'Result.Result.Scan)
-         and then (Package_Call_At'Result.Value.After = 0
-           or else Package_Call_At'Result.Value.After in Position + 1 .. Text'Last + 1)
-   is
-      Callee : constant Packages.Routine_Count_Type := Package_Callee (Text, Context, Info, Position, Kind);
-      Failure : constant Application_Call (Input.Count) :=
-        (Input.Count, Invalid_Call, Invalid_Application (Input));
-      Reference : constant Scalar_Expressions.Name_Reference :=
-        Scalar_Expressions.Read_Reference (Text, Position);
-      Result : Application_Call (Input.Count) := (Input.Count, Invalid_Call, Input);
-      Actuals : Package_Actual_Array := (others => (others => <>));
-      Call_Writes : Packages.State_Set;
-      Seen : Package_Seen_Array := (others => False);
-      Item : Packages.Routine;
-      Cursor_At, First, Last, Arrow_End, Following : Literal_Position;
-      Named : Boolean := False;
-      Slot : Packages.Formal_Count_Type;
-      Parameter : Packages.Formal;
-      Legacy_Parameter : Procedures.Formal;
-      Scalar : Scalar_Expressions.Binding_Count;
-   begin
-      if Callee = 0 then return Failure; end if;
-      Item := Info.Routines (Callee);
-      Call_Writes := Item.May_Write;
-      if Item.Count > 0 and then
-        (Item.Formal_First = 0 or else Item.Formal_First > Info.Parameter_Count
-         or else Item.Count > Info.Parameter_Count - Item.Formal_First + 1)
-      then return Failure; end if;
-      Cursor_At := Reference.After;
-      if Item.Count > 0 then
-         Cursor_At := Take_Token (Text, Cursor_At, Left_Parenthesis);
-         if Cursor_At = 0 then return Failure; end if;
-         for Ordinal in 1 .. Item.Count loop
-            pragma Loop_Invariant (Cursor_At in 1 .. Text'Last + 1);
-            pragma Loop_Invariant
-              (for all A in Actuals'Range =>
-                 Actuals (A).First <= Text'Last + 1
-                 and then Actuals (A).After <= Text'Last + 1
-                 and then Actuals (A).Target.Scalar <= Context.Scalar_Names.Count
-                 and then (Actuals (A).Target.After = 0
-                   or else (Actuals (A).Target.First > 0
-                     and then Valid_Name_State
-                       (Text, Actuals (A).Target.First, Actuals (A).Target.After))));
-            First := Skip_At (Text, Cursor_At);
-            Last := Name_After (Text, First);
-            Arrow_End := Take_Token (Text, Last, Arrow);
-            Slot := 0;
-            if Arrow_End /= 0 then
-               Named := True;
-               for I in Item.Formal_First .. Item.Formal_First + Item.Count - 1 loop
-                  if Packages.Same_Name (Text, (First, Last), Info.Parameters (I).Spec_Name) then Slot := I; end if;
-               end loop;
-               Cursor_At := Arrow_End;
-            elsif Named then
-               return Failure;
-            else
-               Slot := Item.Formal_First + Ordinal - 1;
-            end if;
-            if Slot = 0 or else Seen (Slot) then return Failure; end if;
-            Seen (Slot) := True;
-            Parameter := Info.Parameters (Slot);
-            Actuals (Slot).First := Cursor_At;
-            if Parameter.Mode = Procedures.Input then
-               Following := Actual_After (Text, Context, Cursor_At, Input.Scan.Facts,
-                 (Parameter.Spec_Name.First, Parameter.Spec_Name.After, Parameter.Kind, Parameter.Bounds, 0));
-            else
-               Legacy_Parameter := (Parameter.Spec_Name.First, Parameter.Spec_Name.After,
-                 Parameter.Kind, Parameter.Bounds, 0, Parameter.Mode);
-               Actuals (Slot).Target := Procedure_Target_Actual
-                 (Text, Context, Cursor_At, Input.Scan.Facts, Legacy_Parameter);
-               Following := Actuals (Slot).Target.After;
-               Actuals (Slot).Written_State := State_Target (Text, Context, Info, Cursor_At);
-            end if;
-            if Following <= Cursor_At then return Failure; end if;
-            Actuals (Slot).After := Following;
-            if Parameter.Mode /= Procedures.Output then
-               Actuals (Slot).Reads := State_Reads (Text, Context, Info, Cursor_At, Following);
-            end if;
-            Result.Result.Reads := Packages.Union (Result.Result.Reads, Actuals (Slot).Reads);
-            if Actuals (Slot).Written_State /= 0 then
-               Call_Writes (Actuals (Slot).Written_State) := True;
-            end if;
-            Cursor_At := Take_Token (Text, Following,
-              (if Ordinal = Item.Count then Right_Parenthesis else Comma));
-            if Cursor_At = 0 then return Failure; end if;
-         end loop;
-      end if;
-      --  Every explicit writable payload is disjoint from all other explicit
-      --  payloads and from the callee's implicit state reads and writes.
-      if Item.Count > 0 then
-         for I in Item.Formal_First .. Item.Formal_First + Item.Count - 1 loop
-            for S in 1 .. Info.State_Count loop
-               if Item.May_Write (S) and then Actuals (I).Reads (S) then return Failure; end if;
-            end loop;
-            if Info.Parameters (I).Mode /= Procedures.Input then
-               if Actuals (I).Target.After = 0 then return Failure; end if;
-               if Actuals (I).Written_State /= 0 and then
-                 (Item.May_Read (Actuals (I).Written_State)
-                  or else Item.May_Write (Actuals (I).Written_State))
-               then return Failure; end if;
-               for J in Item.Formal_First .. Item.Formal_First + Item.Count - 1 loop
-                  if I /= J and then not Actual_Name_Free (Text, Actuals (J).First,
-                    Actuals (J).After, Actuals (I).Target.First, Actuals (I).Target.After)
-                  then return Failure; end if;
-               end loop;
-               Scalar := Actuals (I).Target.Scalar;
-               if Scalar /= 0 then Result.Result.Scan.Facts.Values (Scalar) := Info.Parameters (I).Bounds; end if;
-               Result.Result.Scan.Assigned := True;
-            end if;
-         end loop;
-      end if;
-      Result.Result.Reads := Packages.Union (Result.Result.Reads, Item.May_Read);
-      Result.Result.Writes := Packages.Union (Result.Result.Writes, Call_Writes);
-      for S in 1 .. Info.State_Count loop
-         if Call_Writes (S) and then Visible_State (Text, Context, Info, S)
-           and then Info.States (S).Kind = Functions.Integer_Kind
-         then
-            Scalar := Scalar_Expressions.Lookup (Text, Context.Scalar_Names,
-              Info.States (S).Name.First, Info.States (S).Name.After);
-            if Scalar /= 0 then
-               Result.Result.Scan.Facts.Values (Scalar) := Context.Scalar_Names.Items (Scalar).Declared_Bounds;
-            end if;
-         end if;
-      end loop;
-      Result.Result.Scan.Position := Cursor_At;
-      if Kind = Packages.Procedure_Routine then Result.Result.Scan.Assigned := True; end if;
-      Result.Value := (Cursor_At, Item.Result_Kind, Item.Result_Bounds);
-      if Cursor_At <= Position or else not Valid_Body (Text, Context, Result.Result.Scan) then return Failure; end if;
-      return Result;
-   end Package_Call_At;
-
    function Application_Basic
      (Text : String; Context : Body_Context; Input : Application_Scan;
-      Info : Packages.Metadata; Catalog : Functions.Metadata;
+      Catalog : Function_Catalog;
       Procedure_Catalog : Procedures.Metadata) return Application_Scan
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Input.Scan)
-         and then Functions.Valid_Metadata (Text, Catalog)
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Procedures.Valid_Metadata (Text, Procedure_Catalog),
        Post => Application_Basic'Result.Count = Input.Count
          and then Application_Basic'Result.Allow_Procedure_Calls = Input.Allow_Procedure_Calls
@@ -10831,49 +10274,19 @@ is
            or else Application_Basic'Result.Scan.Position > Input.Scan.Position)
    is
       Result : Application_Scan (Input.Count) := Input;
-      First : constant Literal_Position := Skip_At (Text, Input.Scan.Position);
-      Last : constant Literal_Position := Name_After (Text, First);
-      Value_First : constant Literal_Position := Take_Token (Text, Last, Assignment);
-      Scalar : constant Scalar_Expressions.Binding_Count := Scalar_Target (Text, Context, Input.Scan.Position);
-      Flag : constant Boolean_Count := Boolean_Target (Text, Context, Input.Scan.Position);
-      State : constant Packages.State_Id := State_Target (Text, Context, Info, Input.Scan.Position);
-      Called : Application_Call (Input.Count);
    begin
-      if Input.Scan.Position = 0 then return Invalid_Application (Input); end if;
-      if Value_First /= 0 and then (Scalar /= 0 or else Flag /= 0) then
-         Called := Package_Call_At (Text, Context, Input, Info, Value_First, Packages.Function_Routine);
-         if Called.Value.After /= 0 then
-            Result := Called.Result;
-            Result.Scan := Call_Assignment_Result (Context,
-              (Result.Scan with delta Position => Input.Scan.Position), Scalar, Flag, Called.Value);
-            Result.Scan := Body_Token (Text, Context, Result.Scan, Semicolon);
-         else
-            Result.Scan := Basic_Body (Text, Context, Input.Scan, Catalog, Procedure_Catalog);
-            Result.Reads := Packages.Union (Result.Reads,
-              State_Reads (Text, Context, Info, Value_First, Result.Scan.Position));
-         end if;
-         if State /= 0 then Result.Writes (State) := True; end if;
-      elsif Input.Allow_Procedure_Calls and then
-        Package_Callee (Text, Context, Info, Input.Scan.Position, Packages.Procedure_Routine) /= 0 then
-         Called := Package_Call_At
-           (Text, Context, Input, Info, Input.Scan.Position, Packages.Procedure_Routine);
-         Result := Called.Result;
-         Result.Scan := Body_Token (Text, Context, Result.Scan, Semicolon);
-      else
-         Result.Scan := Basic_Body (Text, Context, Input.Scan, Catalog, Procedure_Catalog);
-      end if;
-      if Result.Scan.Position <= Input.Scan.Position then return Invalid_Application (Input); end if;
+      Result.Scan := Basic_Body (Text, Context, Input.Scan, Catalog, Procedure_Catalog, Input.Allow_Procedure_Calls);
       return Result;
    end Application_Basic;
 
    function Application_Statement
      (Text : String; Context : Body_Context; Input : Application_Scan;
-      Info : Packages.Metadata; Catalog : Functions.Metadata;
+      Catalog : Function_Catalog;
       Procedure_Catalog : Procedures.Metadata) return Application_Scan
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Input.Scan)
-         and then Functions.Valid_Metadata (Text, Catalog)
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Procedures.Valid_Metadata (Text, Procedure_Catalog),
        Post => Application_Statement'Result.Count = Input.Count
          and then Application_Statement'Result.Allow_Procedure_Calls = Input.Allow_Procedure_Calls
@@ -10884,13 +10297,13 @@ is
 
    function Application_Tail
      (Text : String; Context : Body_Context; Input : Application_Scan;
-      Info : Packages.Metadata; Stop : Body_Stop; Require_One : Boolean;
-      Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata)
+      Stop : Body_Stop; Require_One : Boolean;
+      Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata)
       return Application_Scan
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Input.Scan)
-         and then Functions.Valid_Metadata (Text, Catalog)
+         and then Valid_Function_Catalog (Text, Catalog)
          and then Procedures.Valid_Metadata (Text, Procedure_Catalog),
        Post => Application_Tail'Result.Count = Input.Count
          and then Application_Tail'Result.Allow_Procedure_Calls = Input.Allow_Procedure_Calls
@@ -10909,7 +10322,7 @@ is
          pragma Loop_Invariant (Result.Allow_Procedure_Calls = Input.Allow_Procedure_Calls);
          pragma Loop_Variant (Increases => Result.Scan.Position);
          Before := Result.Scan.Position;
-         Result := Application_Statement (Text, Context, Result, Info, Catalog, Procedure_Catalog);
+         Result := Application_Statement (Text, Context, Result, Catalog, Procedure_Catalog);
          if Result.Scan.Position <= Before then return Invalid_Application (Result); end if;
          Seen := True;
       end loop;
@@ -10921,7 +10334,7 @@ is
 
    function Application_Statement
      (Text : String; Context : Body_Context; Input : Application_Scan;
-      Info : Packages.Metadata; Catalog : Functions.Metadata;
+      Catalog : Function_Catalog;
       Procedure_Catalog : Procedures.Metadata) return Application_Scan
    is
       Result : Application_Scan (Input.Count) := Input;
@@ -10943,15 +10356,15 @@ is
             pragma Loop_Invariant (Result.Scan.Position > Input.Scan.Position);
             pragma Loop_Variant (Increases => Result.Scan.Position);
             Start := Result.Scan.Position;
-            Read_Condition_Into (Text, Context, Start, Result.Scan.Facts, Condition);
+            Read_Condition_Into (Text, Context, Start, Result.Scan.Facts, Condition, Catalog => Catalog);
             if Condition.After = 0 then return Invalid_Application (Input); end if;
-            Result.Reads := Packages.Union (Result.Reads,
-              State_Reads (Text, Context, Info, Start, Condition.After));
+            Result.Scan.Reads := Packages.Union (Result.Scan.Reads,
+              Condition.Reads.State_Reads);
             Result.Scan.Position := Take_Token (Text, Condition.After, Then_Keyword);
             Result.Scan.Facts := Condition.When_True;
             if Result.Scan.Position <= Start then return Invalid_Application (Input); end if;
             Result := Application_Tail
-              (Text, Context, Result, Info, Arm_Boundary, True, Catalog, Procedure_Catalog);
+              (Text, Context, Result, Arm_Boundary, True, Catalog, Procedure_Catalog);
             if Result.Scan.Position = 0 then return Invalid_Application (Input); end if;
             if Have_Yes then
                Lemma_Joined_Flow (Context, Yes, Result.Scan.Facts);
@@ -10968,7 +10381,7 @@ is
          if Take_Token (Text, Result.Scan.Position, Else_Keyword) /= 0 then
             Result.Scan.Position := Take_Token (Text, Result.Scan.Position, Else_Keyword);
             Result := Application_Tail
-              (Text, Context, Result, Info, End_Only, True, Catalog, Procedure_Catalog);
+              (Text, Context, Result, End_Only, True, Catalog, Procedure_Catalog);
          end if;
          if Result.Scan.Position = 0 then return Invalid_Application (Input); end if;
          Lemma_Joined_Flow (Context, Result.Scan.Facts, Yes);
@@ -10983,7 +10396,7 @@ is
          if First = 0 or else Last <= First
            or else (Forbidden_Name (Text, First, Last) and then not Name_Is (Text, First, Last, "string"))
            or else (Context.Dynamic_First /= 0 and then Name_Is (Text, First, Last, "silver_arguments"))
-           or else Packages.Same_Name (Text, (First, Last), (Info.Name_First, Info.Name_After))
+           or else Packages.Same_Name (Text, (First, Last), (Catalog.Library_Info.Name_First, Catalog.Library_Info.Name_After))
            or else Context.Scalar_Names.Count = Scalar_Expressions.Max_Bindings
          then return Invalid_Application (Input); end if;
          if Take_Token (Text, Last, Of_Keyword) /= 0 then
@@ -11018,9 +10431,11 @@ is
                   Bounds := Shape.Bounds;
                   Definite := True;
                else
-                  Low := Read_Counted_Bound (Text, Context, Start, Input.Scan.Facts, First, Last);
+                  Low := Read_Counted_Bound (Text, Context, Start, Input.Scan.Facts, First, Last, Catalog => Catalog);
                   High := Read_Counted_Bound (Text, Context,
-                    Take_Token (Text, Low.After, Range_Delimiter), Input.Scan.Facts, First, Last);
+                    Take_Token (Text, Low.After, Range_Delimiter), Input.Scan.Facts, First, Last, Catalog => Catalog);
+                  Result.Scan.Reads := Packages.Union
+                    (Result.Scan.Reads, Packages.Union (Low.Reads.State_Reads, High.Reads.State_Reads));
                   Result.Scan.Position := Take_Token (Text, High.After, Loop_Keyword);
                   Bounds := (if Scalars.Is_Empty (Low.Bounds) or else Scalars.Is_Empty (High.Bounds)
                     then Scalars.Empty else Scalars.Normalize ((Low.Bounds.Lower, High.Bounds.Upper)));
@@ -11028,9 +10443,6 @@ is
                     and then Low.Bounds.Upper <= High.Bounds.Lower;
                end if;
             end;
-            Result.Reads := Packages.Union (Result.Reads,
-              State_Reads (Text, (Context with delta Mask_First => First, Mask_After => Last),
-                Info, Start, Result.Scan.Position));
          end if;
          if Result.Scan.Position <= Input.Scan.Position then return Invalid_Application (Input); end if;
          Widen_Into (Context, Result.Scan.Facts);
@@ -11048,8 +10460,8 @@ is
             Inside.Scan.Assigned := Result.Scan.Assigned;
             Inside.Scan.Output := Result.Scan.Output;
             Inside.Allow_Procedure_Calls := Result.Allow_Procedure_Calls;
-            Inside.Reads := Result.Reads;
-            Inside.Writes := Result.Writes;
+            Inside.Scan.Reads := Result.Scan.Reads;
+            Inside.Scan.Writes := Result.Scan.Writes;
             Inside.Scan.Facts.Path := (if Scalars.Is_Empty (Bounds) then Paths.Empty_Context else Result.Scan.Facts.Path);
             Inside.Scan.Facts.Values := (others => Scalars.Empty);
             for I in Result.Scan.Facts.Values'Range loop
@@ -11075,7 +10487,7 @@ is
             pragma Assert (Static => Inside.Scan.Position <= Text'Last + 1);
             pragma Assert (Static => Inside.Scan.Target <= Inner.Names.Count);
             pragma Assert (Static => Valid_Body (Text, Inner, Inside.Scan));
-            Inside := Application_Tail (Text, Inner, Inside, Info, End_Only, True, Catalog, Procedure_Catalog);
+            Inside := Application_Tail (Text, Inner, Inside, End_Only, True, Catalog, Procedure_Catalog);
             if Inside.Scan.Position = 0 then return Invalid_Application (Input); end if;
             Result.Scan.Position := Inside.Scan.Position;
             Result.Scan.Target := Inside.Scan.Target;
@@ -11083,8 +10495,8 @@ is
             Result.Scan.Assigned := Inside.Scan.Assigned;
             Result.Scan.Output := Inside.Scan.Output;
             --  Syntactic effects survive even a statically empty loop.
-            Result.Reads := Inside.Reads;
-            Result.Writes := Inside.Writes;
+            Result.Scan.Reads := Inside.Scan.Reads;
+            Result.Scan.Writes := Inside.Scan.Writes;
             if Scalars.Is_Empty (Bounds) then Result.Scan.Facts := Input.Scan.Facts;
             elsif Definite then Result.Scan.Facts.Path := Inside.Scan.Facts.Path;
             else Result.Scan.Facts.Path := Paths.Join (Input.Scan.Facts.Path, Inside.Scan.Facts.Path);
@@ -11094,7 +10506,7 @@ is
          Result.Scan := Body_Token (Text, Context, Result.Scan, Loop_Keyword);
          Result.Scan := Body_Token (Text, Context, Result.Scan, Semicolon);
       else
-         return Application_Basic (Text, Context, Input, Info, Catalog, Procedure_Catalog);
+         return Application_Basic (Text, Context, Input, Catalog, Procedure_Catalog);
       end if;
       if Result.Scan.Position <= Input.Scan.Position or else not Valid_Body (Text, Context, Result.Scan) then
          return Invalid_Application (Input);
@@ -11182,101 +10594,111 @@ is
       then Globals := Invalid_State; return; end if;
       Frame := Routine_Frame (Text, Globals, Info, Index, Header.Position);
       if Frame.Position = 0 then Globals := Invalid_State; return; end if;
-      while Take_Token (Text, Frame.Position, Begin_Keyword) = 0 loop
-         pragma Loop_Invariant (Valid_State (Text, Frame) and then Frame.Position > 0);
-         pragma Loop_Variant (Increases => Frame.Position);
-         Before := Frame.Position;
-         First := Skip_At (Text, Frame.Position);
-         Last := Name_After (Text, First);
-         if Item.Count > 0 and then
-           (for some I in Item.Formal_First .. Item.Formal_First + Item.Count - 1 =>
-             Packages.Same_Name (Text, (First, Last), Info.Parameters (I).Body_Name))
-         then Globals := Invalid_State; return; end if;
-         Object := Package_Object_At (Text, Frame, Info, Local => True);
-         if Object.Frame.Position <= Before then Globals := Invalid_State; return; end if;
-         Reads := Packages.Union (Reads, State_Reads
-           (Text, Context_Of ((Object.Frame, False, False)), Info, Object.Init_First, Object.Init_After));
-         Frame := Object.Frame;
-      end loop;
-      Frame.Position := Take_Token (Text, Frame.Position, Begin_Keyword);
-      if Item.Count > 0 then
-         for I in Item.Formal_First .. Item.Formal_First + Item.Count - 1 loop
+      declare
+         Catalog : constant Function_Catalog := Package_Catalog (Frame, Info, Item);
+      begin
+         while Take_Token (Text, Frame.Position, Begin_Keyword) = 0 loop
             pragma Loop_Invariant (Valid_State (Text, Frame) and then Frame.Position > 0);
-            Formal := Info.Parameters (I);
-            if Formal.Mode = Procedures.Output then
-               if not Packages.Valid_Name (Text, Formal.Body_Name) then Globals := Invalid_State; return; end if;
-               First := Skip_At (Text, Frame.Position);
-               Last := Name_After (Text, First);
-               if not Packages.Same_Name (Text, (First, Last), Formal.Body_Name) then
+            pragma Loop_Variant (Increases => Frame.Position);
+            Before := Frame.Position;
+            First := Skip_At (Text, Frame.Position);
+            Last := Name_After (Text, First);
+            if Item.Count > 0 and then
+              (for some I in Item.Formal_First .. Item.Formal_First + Item.Count - 1 =>
+                Packages.Same_Name (Text, (First, Last), Info.Parameters (I).Body_Name))
+            then Globals := Invalid_State; return; end if;
+            Object := Package_Object_At (Text, Frame, Info, Local => True);
+            if Object.Frame.Position <= Before then Globals := Invalid_State; return; end if;
+            Reads := Packages.Union (Reads, State_Reads
+              (Text, Context_Of ((Object.Frame, False, False)), Info, Object.Init_First, Object.Init_After));
+            Frame := Object.Frame;
+         end loop;
+         Frame.Position := Take_Token (Text, Frame.Position, Begin_Keyword);
+         if Item.Count > 0 then
+            for I in Item.Formal_First .. Item.Formal_First + Item.Count - 1 loop
+               pragma Loop_Invariant (Valid_State (Text, Frame) and then Frame.Position > 0);
+               Formal := Info.Parameters (I);
+               if Formal.Mode = Procedures.Output then
+                  if not Packages.Valid_Name (Text, Formal.Body_Name) then Globals := Invalid_State; return; end if;
+                  First := Skip_At (Text, Frame.Position);
+                  Last := Name_After (Text, First);
+                  if not Packages.Same_Name (Text, (First, Last), Formal.Body_Name) then
+                     Globals := Invalid_State; return;
+                  end if;
+                  Value_First := Take_Token (Text, Last, Assignment);
+                  declare Context : constant Body_Context :=
+                    (Context_Of ((Frame, False, False)) with delta Declaration_Count => 0);
+                  begin
+                     declare Value : constant Input_Result := Read_Function_Input
+                       (Text, Context, Value_First, Initial_Flow (Context), Catalog,
+                        (Formal.Body_Name.First, Formal.Body_Name.After, Formal.Kind, Formal.Bounds, 0),
+                        Ordinary_Input, Array_Bindings.Empty_Values);
+                     begin
+                        Value_After := Value.After;
+                        Reads := Packages.Union (Reads, Value.Reads.State_Reads);
+                     end;
+                  end;
+                  Following := Take_Token (Text, Value_After, Semicolon);
+                  if Following <= Frame.Position then Globals := Invalid_State; return; end if;
+                  Frame.Position := Following;
+                  Initialized := True;
+               end if;
+            end loop;
+            --  All prefix RHSs use the same frame without any output formal.
+            --  Only the completed prefix introduces the writable outputs.
+            for I in Item.Formal_First .. Item.Formal_First + Item.Count - 1 loop
+               Formal := Info.Parameters (I);
+               if Formal.Mode = Procedures.Output then
+                  if not Packages.Valid_Name (Text, Formal.Body_Name) then Globals := Invalid_State; return; end if;
+                  Mark := (Formal.Body_Type_Name, Formal.Body_Type_Name.After,
+                    Formal.Kind, Formal.Bounds, Formal.Type_Identity);
+                  Append_Package_Formal (Frame, Formal.Body_Name, Mark, Formal.Mode);
+                  if Frame.Position = 0 then Globals := Invalid_State; return; end if;
+               end if;
+            end loop;
+         end if;
+         if not Valid_State (Text, Frame) then Globals := Invalid_State; return; end if;
+         declare
+            Context : constant Body_Context :=
+              (Context_Of ((Frame, Initialized, False)) with delta Declaration_Count => 0);
+            Input : Application_Scan := Application_Of (Body_Of ((Frame, Initialized, False)));
+            Input_Count : constant Scalar_Expressions.Binding_Count := Input.Count;
+            Result : Application_Scan (Input_Count);
+         begin
+            Input.Allow_Procedure_Calls := Item.Kind = Packages.Procedure_Routine;
+            Input.Scan.Reads := Reads;
+            Result := Application_Tail (Text, Context, Input,
+              (if Item.Kind = Packages.Function_Routine then Return_Only else End_Only),
+              Item.Kind = Packages.Procedure_Routine and then not Initialized,
+              Catalog, Procedures.Empty_Metadata);
+            if Result.Scan.Position = 0 then Globals := Invalid_State; return; end if;
+            if Item.Kind = Packages.Function_Routine then
+               declare Value : constant Input_Result := Function_Return (Text, Context, Result.Scan,
+                 (0, Item.Result_Kind, Item.Result_Bounds, 0), Catalog);
+               begin
+                  Value_After := Value.After;
+                  Result.Scan.Reads := Packages.Union (Result.Scan.Reads, Value.Reads.State_Reads);
+               end;
+               Result.Scan.Position := Take_Token (Text, Value_After, Semicolon);
+               if Result.Scan.Position = 0 or else Result.Scan.Writes /= Packages.Empty_State_Set then
                   Globals := Invalid_State; return;
                end if;
-               Value_First := Take_Token (Text, Last, Assignment);
-               declare Context : constant Body_Context :=
-                 (Context_Of ((Frame, False, False)) with delta Declaration_Count => 0);
-               begin
-                  Value_After := Actual_After (Text, Context, Value_First, Initial_Flow (Context),
-                    (Formal.Body_Name.First, Formal.Body_Name.After, Formal.Kind, Formal.Bounds, 0));
-                  Reads := Packages.Union (Reads, State_Reads (Text, Context, Info, Value_First, Value_After));
-               end;
-               Following := Take_Token (Text, Value_After, Semicolon);
-               if Following <= Frame.Position then Globals := Invalid_State; return; end if;
-               Frame.Position := Following;
-               Initialized := True;
             end if;
-         end loop;
-         --  All prefix RHSs use the same frame without any output formal.
-         --  Only the completed prefix introduces the writable outputs.
-         for I in Item.Formal_First .. Item.Formal_First + Item.Count - 1 loop
-            Formal := Info.Parameters (I);
-            if Formal.Mode = Procedures.Output then
-               if not Packages.Valid_Name (Text, Formal.Body_Name) then Globals := Invalid_State; return; end if;
-               Mark := (Formal.Body_Type_Name, Formal.Body_Type_Name.After,
-                 Formal.Kind, Formal.Bounds, Formal.Type_Identity);
-               Append_Package_Formal (Frame, Formal.Body_Name, Mark, Formal.Mode);
-               if Frame.Position = 0 then Globals := Invalid_State; return; end if;
-            end if;
-         end loop;
-      end if;
-      if not Valid_State (Text, Frame) then Globals := Invalid_State; return; end if;
-      declare
-         Context : constant Body_Context :=
-           (Context_Of ((Frame, Initialized, False)) with delta Declaration_Count => 0);
-         Input : Application_Scan := Application_Of (Body_Of ((Frame, Initialized, False)));
-         Input_Count : constant Scalar_Expressions.Binding_Count := Input.Count;
-         Result : Application_Scan (Input_Count);
-      begin
-         Input.Allow_Procedure_Calls := Item.Kind = Packages.Procedure_Routine;
-         Input.Reads := Reads;
-         Result := Application_Tail (Text, Context, Input, Info,
-           (if Item.Kind = Packages.Function_Routine then Return_Only else End_Only),
-           Item.Kind = Packages.Procedure_Routine and then not Initialized,
-           Functions.Empty_Metadata, Procedures.Empty_Metadata);
-         if Result.Scan.Position = 0 then Globals := Invalid_State; return; end if;
-         if Item.Kind = Packages.Function_Routine then
-            Value_First := Take_Token (Text, Result.Scan.Position, Return_Keyword);
-            Value_After := Function_Return_After (Text, Context, Result.Scan,
-              (0, Item.Result_Kind, Item.Result_Bounds, 0));
-            Result.Reads := Packages.Union (Result.Reads,
-              State_Reads (Text, Context, Info, Value_First, Value_After));
-            Result.Scan.Position := Take_Token (Text, Value_After, Semicolon);
-            if Result.Scan.Position = 0 or else Result.Writes /= Packages.Empty_State_Set then
+            First := Skip_At (Text, Take_Token (Text, Result.Scan.Position, End_Keyword));
+            Last := Name_After (Text, First);
+            Following := Take_Token (Text, Last, Semicolon);
+            if Following <= Original or else not Packages.Same_Name (Text, (First, Last), Item.Body_Name) then
                Globals := Invalid_State; return;
             end if;
-         end if;
-         First := Skip_At (Text, Take_Token (Text, Result.Scan.Position, End_Keyword));
-         Last := Name_After (Text, First);
-         Following := Take_Token (Text, Last, Semicolon);
-         if Following <= Original or else not Packages.Same_Name (Text, (First, Last), Item.Body_Name) then
-            Globals := Invalid_State; return;
-         end if;
-         Item.Body_After := Following;
-         Item.May_Read := Result.Reads;
-         Item.May_Write := Result.Writes;
-         Item.Assigned := Result.Scan.Assigned;
-         Info.Routines (Index) := Item;
-         Info.Completed := Index;
-         Info.Assigned := Info.Assigned or Item.Assigned;
-         Globals.Position := Following;
+            Item.Body_After := Following;
+            Item.May_Read := Result.Scan.Reads;
+            Item.May_Write := Result.Scan.Writes;
+            Item.Assigned := Result.Scan.Assigned;
+            Info.Routines (Index) := Item;
+            Info.Completed := Index;
+            Info.Assigned := Info.Assigned or Item.Assigned;
+            Globals.Position := Following;
+         end;
       end;
    end Package_Completion_At;
 
@@ -11423,7 +10845,7 @@ is
          pragma Assert (Static => Functions.Valid_Metadata (Text, Frame.Functions));
          pragma Assert (Static => Procedures.Valid_Metadata (Text, Frame.Procedures));
          Result : constant Application_Scan := Application_Tail
-           (Text, Context, Input, Info, End_Only, True, Frame.Functions, Frame.Procedures);
+           (Text, Context, Input, End_Only, True, Main_Catalog (Frame, Info), Frame.Procedures);
       begin
          Following := Take_Token (Text, Take_Token
            (Text, Take_Token (Text, Result.Scan.Position, End_Keyword), Main_Name), Semicolon);
