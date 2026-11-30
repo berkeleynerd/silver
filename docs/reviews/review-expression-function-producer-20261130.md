@@ -86,3 +86,12 @@ and the remaining evidence must be complete before any support claim; #465
 still requires complete native and Lean/source assurance, regressions and
 independent review. This disposition is a design judgment, not completed
 implementation assurance.
+
+**23:30 UTC evidence update.** The [admitted Main producer fixture](../evidence/scalar-expression-calls-444-20261130/package-main-producer/README.md)
+now retains a submitted and proved Main division task after a call to a
+package expression function. The saved CVC5 input contains the abstract
+function result, its declared interval and the reached guard, without a
+package body equality. This closes the missing concrete task observation;
+the original zero-task fixture and the wider completion-boundary limitations
+above remain accurately recorded. It is an experimental application producer
+result, not complete native or feature assurance.

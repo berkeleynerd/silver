@@ -41,6 +41,14 @@ so it does not demonstrate that task's concrete hypothesis contents. That
 observation remains missing until an appropriate original-source fixture is
 captured; the producer-source account is separately retained.
 
+**Later observation, 23:30 UTC:** the
+[admitted external Main fixture](../package-main-producer/README.md) now retains
+its actual CVC5 division task and successful report. The original package
+fixture's zero-task limitation remains accurate history. The new task shows
+the abstract function result/declared interval and reached guard, without a
+package body equality; it does not supply a universal physical completion
+argument.
+
 The endpoint must derive the schema list from admitted original source, bind
 each emitted required check to its exact parent schema, and retain complete
 report and termination coverage. After that derivation, the existing explicit
