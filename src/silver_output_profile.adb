@@ -802,6 +802,109 @@ is
            After_Punctuation, False));
    end Guarded_At;
 
+   --  Look only at delimiters belonging to the current operand. A Boolean
+   --  relation can be enclosed by several leading groups. Operators inside a
+   --  postfix argument or an index belong to that nested operand instead.
+   type Group_Mark is (Boolean_Operator, Index_Range);
+   type Group_Cursor is record
+      Position : Literal_Position;
+      Leading_Groups, Nested : Natural range 0 .. Max_Source_Length;
+      At_Start, Found : Boolean;
+   end record;
+   No_Group_Mark : constant Group_Cursor := (0, 0, 0, False, False);
+   Has_Group_Mark : constant Group_Cursor := (0, 0, 0, False, True);
+
+   function Valid_Group_Cursor (Text : String; State : Group_Cursor) return Boolean is
+     (State.Position <= Text'Last + 1 and then (State.Position = 0
+      or else State.Leading_Groups + State.Nested < State.Position))
+     with Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+
+   function Group_Mark_Step (Text : String; State : Group_Cursor; Mark : Group_Mark) return Group_Cursor
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Valid_Group_Cursor (Text, State),
+       Post => Valid_Group_Cursor (Text, Group_Mark_Step'Result)
+         and then (Group_Mark_Step'Result.Position = 0
+           or else Group_Mark_Step'Result.Position > State.Position);
+   function Group_Mark_Step (Text : String; State : Group_Cursor; Mark : Group_Mark) return Group_Cursor is
+      First : constant Literal_Position := Skip_At (Text, State.Position);
+      Next : Group_Cursor := State;
+      After : Literal_Position;
+   begin
+      if First = 0 or else First > Text'Last then return No_Group_Mark; end if;
+      Next.Position := First + 1;
+      Next.At_Start := False;
+      if Text (First) = Character'Val (34) then
+         Next.Position := Literal_At (Text, First).After;
+         if Next.Position = 0 then return No_Group_Mark; end if;
+      elsif Text (First) = Character'Val (39) then
+         After := Character_Literal_After (Text, First);
+         if After /= 0 then Next.Position := After; end if;
+      elsif Text (First) = Character'Val (40) then
+         if State.At_Start then
+            Next.Leading_Groups := State.Leading_Groups + 1;
+            Next.At_Start := True;
+         else Next.Nested := State.Nested + 1;
+         end if;
+      elsif Text (First) = ')' then
+         if State.Nested > 0 then Next.Nested := State.Nested - 1;
+         elsif State.Leading_Groups > 0 then Next.Leading_Groups := State.Leading_Groups - 1;
+         else return No_Group_Mark;
+         end if;
+      elsif Text (First) = '=' and then First < Text'Last and then Text (First + 1) = '>' then
+         Next.Position := First + 2;
+      elsif Mark = Boolean_Operator and then State.Nested = 0 and then Text (First) in '=' | '<' | '>' then
+         return Has_Group_Mark;
+      elsif Mark = Index_Range and then State.Nested = 0 and then First < Text'Last
+        and then Text (First) = '.' and then Text (First + 1) = '.' then
+         return Has_Group_Mark;
+      elsif Is_Letter (Text (First)) then
+         After := Name_After (Text, First);
+         if After /= 0 then
+            if Mark = Boolean_Operator and then State.Nested = 0
+              and then (Name_Is (Text, First, After, "and") or else Name_Is (Text, First, After, "or")
+                or else Name_Is (Text, First, After, "xor") or else Name_Is (Text, First, After, "not"))
+            then return Has_Group_Mark; end if;
+            Next.Position := After;
+         end if;
+      end if;
+      return Next;
+   end Group_Mark_Step;
+
+   function Group_Mark_Model (Text : String; State : Group_Cursor; Mark : Group_Mark) return Boolean
+     with Ghost => Static, Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Valid_Group_Cursor (Text, State),
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - State.Position);
+   function Group_Mark_Model (Text : String; State : Group_Cursor; Mark : Group_Mark) return Boolean is
+     (declare Next : constant Group_Cursor := Group_Mark_Step (Text, State, Mark);
+      begin (if Next.Position = 0 then Next.Found else Group_Mark_Model (Text, Next, Mark)));
+
+   function Group_Contains (Text : String; Start : Literal_Position; Mark : Group_Mark) return Boolean
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Start <= Text'Last + 1,
+       Post => (Static => Group_Contains'Result =
+         Group_Mark_Model (Text, (Start, 0, 0, Mark = Boolean_Operator, False), Mark));
+   function Group_Contains (Text : String; Start : Literal_Position; Mark : Group_Mark) return Boolean is
+      State : Group_Cursor := (Start, 0, 0, Mark = Boolean_Operator, False);
+      Expected : constant Boolean := Group_Mark_Model (Text, State, Mark) with Ghost => Static;
+   begin
+      loop
+         pragma Loop_Invariant (Valid_Group_Cursor (Text, State));
+         pragma Loop_Invariant (Static => Expected = Group_Mark_Model (Text, State, Mark));
+         pragma Loop_Variant (Increases => State.Position);
+         declare
+            Next : constant Group_Cursor := Group_Mark_Step (Text, State, Mark);
+            Tail : constant Boolean := Group_Mark_Model (Text, State, Mark) with Ghost => Static;
+         begin
+            pragma Assert (Static => Expected = Tail and then Tail =
+              (if Next.Position = 0 then Next.Found else Group_Mark_Model (Text, Next, Mark)));
+            if Next.Position = 0 then return Next.Found; end if;
+            State := Next;
+         end;
+      end loop;
+   end Group_Contains;
+
    --  A fixed String prefix is resolved before its suffix is interpreted.
    --  Endpoints use the full bounded Integer grammar, including admitted array
    --  reads; those reads retain their own non-nested subscript restriction.
@@ -836,19 +939,19 @@ is
       First : constant Literal_Position := Skip_At (Text, Position);
       After : constant Literal_Position := Name_After (Text, First);
       Target : constant Binding_Count := Lookup_Name (Text, Names, First, After);
-      Low : constant Scalar_Expressions.Expression_Result :=
-        Scalar_Expressions.Read_Expression
-          (Text, Take_Token (Text, After, Left_Parenthesis), Scalar_Names,
-           Arrays => Arrays, Initials => Initials, Elaborating => Elaborating);
-      High : Scalar_Expressions.Expression_Result;
+      Start : constant Literal_Position := Take_Token (Text, After, Left_Parenthesis);
+      Low, High : Scalar_Expressions.Expression_Result;
       Following : Literal_Position;
       Minimum, Maximum : Scalars.Wide;
    begin
       if Target = 0 or else Names.Items (Target).Is_Character
         or else Names.Items (Target).Dynamic
         or else Scalar_Expressions.Lookup (Text, Scalar_Names, First, After) /= 0
-        or else Low.After = 0 or else Scalars.Is_Empty (Low.Bounds)
+        or else Start <= Position or else Group_Contains (Text, Start, Index_Range) = Character_Element
       then return Invalid_Value; end if;
+      Low := Scalar_Expressions.Read_Expression
+        (Text, Start, Scalar_Names, Arrays => Arrays, Initials => Initials, Elaborating => Elaborating);
+      if Low.After = 0 or else Scalars.Is_Empty (Low.Bounds) then return Invalid_Value; end if;
       if Character_Element then
          Following := Take_Token (Text, Low.After, Right_Parenthesis);
          if Following <= Position or else Low.Operands = Max_Expression_Operands
@@ -861,8 +964,10 @@ is
            Operands => Low.Operands + 1,
            First_Index => Scalars.Singleton (1), Last_Index => Scalars.Singleton (1));
       end if;
+      Following := Take_Token (Text, Low.After, Range_Delimiter);
+      if Following = 0 then return Invalid_Value; end if;
       High := Scalar_Expressions.Read_Expression
-        (Text, Take_Token (Text, Low.After, Range_Delimiter), Scalar_Names,
+        (Text, Following, Scalar_Names,
          Arrays => Arrays, Initials => Initials, Elaborating => Elaborating);
       Following := Take_Token (Text, High.After, Right_Parenthesis);
       if Following <= Position or else Scalars.Is_Empty (High.Bounds)
@@ -1104,10 +1209,7 @@ is
               Attribute_First : constant Literal_Position :=
                 Skip_At (Text, Take_Token (Text, Type_After, Apostrophe));
               Attribute_After : constant Literal_Position := Name_After (Text, Attribute_First);
-              Value : constant Scalar_Expressions.Expression_Result :=
-                Scalar_Expressions.Read_Expression
-                  (Text, Take_Token (Text, Attribute_After, Left_Parenthesis), Scalar_Names, Arrays => Arrays, Initials => Initials, Elaborating => Elaborating);
-              Following : constant Literal_Position := Take_Token (Text, Value.After, Right_Parenthesis);
+              Start : constant Literal_Position := Take_Token (Text, Attribute_After, Left_Parenthesis);
       begin
         (if Integer_Hidden or else Type_After = 0
            or else Lookup_Name (Text, Names, First, Type_After) /= 0
@@ -1116,16 +1218,21 @@ is
            or else Array_Bindings.Lookup_Type (Text, Arrays.Types, First, Type_After) /= 0
            or else Attribute_First = 0 or else Attribute_After <= Attribute_First
            or else not Name_Is (Text, Attribute_First, Attribute_After, "image")
-           or else Following <= Position
+           or else Start <= Position
          then Invalid_Value
-         else (After => Following, Value_First => 0,
-           Minimum_Length => Image_Lengths.Minimum_Length (Value.Bounds),
-           Static_Length => Image_Lengths.Maximum_Length (Value.Bounds),
-           Dynamic_Seen => False, Nonliteral_Seen => True,
-           Empty_Value => Scalars.Is_Empty (Value.Bounds), Reference => 0, Operands => 1,
-           First_Index => Scalars.Singleton (1),
-           Last_Index => (Scalars.Value (Image_Lengths.Minimum_Length (Value.Bounds)),
-                          Scalars.Value (Image_Lengths.Maximum_Length (Value.Bounds))))));
+         else
+           (declare Value : constant Scalar_Expressions.Expression_Result := Scalar_Expressions.Read_Expression
+              (Text, Start, Scalar_Names, Arrays => Arrays, Initials => Initials, Elaborating => Elaborating);
+                    Following : constant Literal_Position := Take_Token (Text, Value.After, Right_Parenthesis);
+            begin (if Following <= Position then Invalid_Value
+              else (After => Following, Value_First => 0,
+                Minimum_Length => Image_Lengths.Minimum_Length (Value.Bounds),
+                Static_Length => Image_Lengths.Maximum_Length (Value.Bounds),
+                Dynamic_Seen => False, Nonliteral_Seen => True,
+                Empty_Value => Scalars.Is_Empty (Value.Bounds), Reference => 0, Operands => 1,
+                First_Index => Scalars.Singleton (1),
+                Last_Index => (Scalars.Value (Image_Lengths.Minimum_Length (Value.Bounds)),
+                               Scalars.Value (Image_Lengths.Maximum_Length (Value.Bounds))))))));
 
    function Value_At
      (Text : String; Position : Literal_Position; Names : Binding_Environment;
@@ -3439,8 +3546,9 @@ is
         Left : constant Value_Result := Character_At
           (Text, Position, Context.Names, Overlay, Context.Array_Names, Initials, Context.Elaborating);
         Operator : constant Comparison_Result := Scalar_Comparison_At (Text, Left.After);
-        Right : constant Value_Result := Character_At
-          (Text, Operator.After, Context.Names, Overlay, Context.Array_Names, Initials, Context.Elaborating);
+        Right : constant Value_Result :=
+          (if Operator.After = 0 then Invalid_Value else Character_At
+             (Text, Operator.After, Context.Names, Overlay, Context.Array_Names, Initials, Context.Elaborating));
       begin
         (if Left.After = 0 or else Operator.After = 0 or else Right.After <= Position
            or else not (Left.Nonliteral_Seen or else Right.Nonliteral_Seen)
@@ -3684,22 +3792,23 @@ is
               After : constant Literal_Position := Name_After (Text, First);
               Target : constant Array_Bindings.Binding_Count :=
                 Array_Bindings.Lookup (Text, Context.Array_Names, First, After);
-              Subscript : constant Scalar_Expressions.Expression_Result :=
-                Scalar_Expressions.Read_Expression
-                  (Text, Take_Token (Text, After, Left_Parenthesis), Reading_Names (Context, Facts),
-                   Context.Mask_First, Context.Mask_After, Arrays => Context.Array_Names,
-                   Array_Reads => Scalar_Expressions.No_Elements);
-              Close : constant Literal_Position := Take_Token (Text, Subscript.After, Right_Parenthesis);
+              Start : constant Literal_Position := Take_Token (Text, After, Left_Parenthesis);
       begin
         (if First = 0 or else After <= First
            or else Target = 0 or else not Context.Array_Names.Items (Target).Boolean_Elements
            or else Scalar_Expressions.Lookup (Text, Context.Scalar_Names, First, After) /= 0
            or else (Context.Mask_First /= 0 and then Equal_Name
              (Text, Context.Mask_First, Context.Mask_After, First, After))
-           or else Subscript.Operands = Scalar_Expressions.Max_Operands
-           or else not Array_Bindings.Contains (Context.Array_Names.Items (Target), Subscript.Bounds)
-           or else Close <= Position
-         then 0 else Close));
+           or else Start <= Position then 0
+         else
+           (declare Subscript : constant Scalar_Expressions.Expression_Result :=
+              Scalar_Expressions.Read_Expression
+                (Text, Start, Reading_Names (Context, Facts), Context.Mask_First, Context.Mask_After,
+                 Arrays => Context.Array_Names, Array_Reads => Scalar_Expressions.No_Elements);
+                    Close : constant Literal_Position := Take_Token (Text, Subscript.After, Right_Parenthesis);
+            begin (if Subscript.Operands = Scalar_Expressions.Max_Operands
+              or else not Array_Bindings.Contains (Context.Array_Names.Items (Target), Subscript.Bounds)
+              or else Close <= Position then 0 else Close))));
 
    function Boolean_Atom_After
      (Text : String; Context : Body_Context; Position : Literal_Position)
@@ -3779,13 +3888,14 @@ is
       return Condition_Result is
      (if Position = 0 then Invalid_Condition (Facts) else
         (declare After : constant Literal_Position := Take_Token (Text, Position, Left_Parenthesis);
+                 Array_After : constant Literal_Position :=
+                   (if After = 0 then Boolean_Array_After (Text, Context, Position, Facts) else 0);
          begin
            (if After /= 0 then
               (declare Result : constant Condition_Result (Facts.Count) := Condition_Model (Text, Context, After, Facts, Initials => Initials);
                Close : constant Literal_Position := Take_Token (Text, Result.After, Right_Parenthesis);
                begin (if Close = 0 then Invalid_Condition (Facts) else (Result with delta After => Close)))
-            elsif Boolean_Array_After (Text, Context, Position, Facts) /= 0 then
-              (Facts.Count, Boolean_Array_After (Text, Context, Position, Facts), Facts, Facts)
+            elsif Array_After /= 0 then (Facts.Count, Array_After, Facts, Facts)
             elsif Boolean_Atom_After (Text, Context, Position) /= 0 then
               (Facts.Count, Boolean_Atom_After (Text, Context, Position), Facts, Facts)
             elsif Context.Dynamic_First = 0 then Invalid_Condition (Facts)
@@ -3853,11 +3963,15 @@ is
       return Condition_Result is
      (if Position = 0 then Invalid_Condition (Facts) else
         (declare
-           After : constant Literal_Position := Take_Token (Text, Position, Not_Keyword);
+           Open_After : constant Literal_Position := Take_Token (Text, Position, Left_Parenthesis);
+           Boolean_Start : constant Boolean := Take_Token (Text, Position, Not_Keyword) /= 0
+             or else (Open_After /= 0 and then Group_Contains (Text, Open_After, Boolean_Operator));
            Left_Length : constant Length_Result := Length_At (Text, Context, Position, False);
-           Left_Scalar : constant Scalar_Expressions.Expression_Result := Read_Scalar_In_Flow (Text, Context, Position, Facts, Initials => Initials);
+           Left_Scalar : constant Scalar_Expressions.Expression_Result :=
+             (if Boolean_Start or else Left_Length.After /= 0 then Scalar_Expressions.Invalid
+              else Read_Scalar_In_Flow (Text, Context, Position, Facts, Initials => Initials));
          begin
-           (if After /= 0 then
+           (if Boolean_Start then
               Boolean_Relation_Model (Text, Context, Position, Facts, Initials)
             elsif Left_Length.After /= 0 then
               (declare
@@ -3874,7 +3988,8 @@ is
               (declare
                  Operator : constant Comparison_Result := Scalar_Comparison_At (Text, Left_Scalar.After);
                  Right_Scalar : constant Scalar_Expressions.Expression_Result :=
-                   Read_Scalar_In_Flow (Text, Context, Operator.After, Facts, Initials => Initials);
+                   (if Operator.After = 0 then Scalar_Expressions.Invalid else
+                      Read_Scalar_In_Flow (Text, Context, Operator.After, Facts, Initials => Initials));
                begin
                  (if Right_Scalar.After <= Position then Invalid_Condition (Facts)
                   else Scalar_Condition (Text, Context, Position, Operator.After, Facts, Left_Scalar, Right_Scalar, Operator.Operator)))
@@ -4152,6 +4267,8 @@ is
       Facts : Scalar_Flow; Result : out Condition_Result;
       Initials : Array_Bindings.Element_Array := Array_Bindings.Empty_Values) is
       After : constant Literal_Position := Take_Token (Text, Position, Left_Parenthesis);
+      Array_After : constant Literal_Position :=
+        (if Position /= 0 and then After = 0 then Boolean_Array_After (Text, Context, Position, Facts) else 0);
    begin
       if Position = 0 then
          Invalidate_Condition (Facts, Result);
@@ -4203,8 +4320,8 @@ is
          --  Parenthesized condition.
          pragma Assert (Static => Valid_Flow (Context, Result.When_True));
          pragma Assert (Static => Valid_Flow (Context, Result.When_False));
-      elsif Boolean_Array_After (Text, Context, Position, Facts) /= 0 then
-         Result.After := Boolean_Array_After (Text, Context, Position, Facts);
+      elsif Array_After /= 0 then
+         Result.After := Array_After;
          Result.When_True := Facts;
          Result.When_False := Facts;
          pragma Assert (Static => Result = Primary_Model (Text, Context, Position, Facts, Initials => Initials));
@@ -4388,9 +4505,13 @@ is
      (Text : String; Context : Body_Context; Position : Literal_Position;
       Facts : Scalar_Flow; Result : out Condition_Result;
       Initials : Array_Bindings.Element_Array := Array_Bindings.Empty_Values) is
-      After : constant Literal_Position := Take_Token (Text, Position, Not_Keyword);
+      Open_After : constant Literal_Position := Take_Token (Text, Position, Left_Parenthesis);
+      Boolean_Start : constant Boolean := Take_Token (Text, Position, Not_Keyword) /= 0
+        or else (Open_After /= 0 and then Group_Contains (Text, Open_After, Boolean_Operator));
       Left_Length : constant Length_Result := Length_At (Text, Context, Position, False);
-      Left_Scalar : constant Scalar_Expressions.Expression_Result := Read_Scalar_In_Flow (Text, Context, Position, Facts, Initials => Initials);
+      Left_Scalar : constant Scalar_Expressions.Expression_Result :=
+        (if Position = 0 or else Boolean_Start or else Left_Length.After /= 0 then Scalar_Expressions.Invalid
+         else Read_Scalar_In_Flow (Text, Context, Position, Facts, Initials => Initials));
       Expected : constant Condition_Result (Facts.Count) :=
         Relation_Model (Text, Context, Position, Facts, Initials => Initials) with Ghost => Static;
    begin
@@ -4402,7 +4523,7 @@ is
          pragma Assert (Static => Valid_Flow (Context, Result.When_True));
          pragma Assert (Static => Valid_Flow (Context, Result.When_False));
          pragma Assert (Static => Result = Expected);
-      elsif After /= 0 then
+      elsif Boolean_Start then
          Read_Boolean_Relation_Into (Text, Context, Position, Facts, Result, Initials);
          pragma Assert (Static => Result = Expected);
       elsif Left_Length.After /= 0 then
@@ -4442,7 +4563,8 @@ is
          declare
             Operator : constant Comparison_Result := Scalar_Comparison_At (Text, Left_Scalar.After);
             Right_Scalar : constant Scalar_Expressions.Expression_Result :=
-              Read_Scalar_In_Flow (Text, Context, Operator.After, Facts, Initials => Initials);
+              (if Operator.After = 0 then Scalar_Expressions.Invalid else
+                 Read_Scalar_In_Flow (Text, Context, Operator.After, Facts, Initials => Initials));
             Left_Target : constant Scalar_Expressions.Binding_Count := Bare_Target (Text, Context, Position, Left_Scalar.After);
             Right_Target : constant Scalar_Expressions.Binding_Count := Bare_Target (Text, Context, Operator.After, Right_Scalar.After);
             Target : Scalar_Expressions.Binding_Count := 0;
@@ -5620,8 +5742,9 @@ is
        else (declare Item : constant Functions.Signature := Catalog.Items (Callee);
          Start : constant Literal_Position := Take_Token
            (Text, Name_After (Text, Skip_At (Text, Position)), Left_Parenthesis);
-         After : constant Literal_Position := Actuals_Model
-           (Text, Context, Start, Facts, Catalog, Item.Formal_First, Item.Formal_First + Item.Count - 1);
+         After : constant Literal_Position :=
+           (if Start <= Position then 0 else Actuals_Model
+              (Text, Context, Start, Facts, Catalog, Item.Formal_First, Item.Formal_First + Item.Count - 1));
         begin (if After <= Position then Invalid_Call
          else (After, Item.Result_Kind, Item.Result_Bounds)))));
    function Read_Call
@@ -5643,8 +5766,9 @@ is
       declare Item : constant Functions.Signature := Catalog.Items (Callee);
          Start : constant Literal_Position := Take_Token
            (Text, Name_After (Text, Skip_At (Text, Position)), Left_Parenthesis);
-         After : constant Literal_Position := Actuals_After
-           (Text, Context, Start, Facts, Catalog, Item.Formal_First, Item.Formal_First + Item.Count - 1);
+         After : constant Literal_Position :=
+           (if Start <= Position then 0 else Actuals_After
+              (Text, Context, Start, Facts, Catalog, Item.Formal_First, Item.Formal_First + Item.Count - 1));
       begin
          return (if After <= Position then Invalid_Call
                  else (After, Item.Result_Kind, Item.Result_Bounds));
