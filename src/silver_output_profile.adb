@@ -1192,11 +1192,16 @@ is
 
    --  A bindings-only read uses the empty flow. A body read selects the
    --  same binding as Reading_Names at this identity without copying its table.
+   function Reads_Flow_Bounds
+     (Item : Scalar_Expressions.Binding; Index : Scalar_Expressions.Binding_Index;
+      Declaration_Count : Scalar_Expressions.Binding_Count) return Boolean is
+     (Item.Mutable or else Index > Declaration_Count or else Item.Bounds.Lower < Item.Bounds.Upper);
+
    function Scalar_Binding_At
      (Names : Scalar_Expressions.Environment; Facts : Scalar_Flow;
       Declaration_Count : Scalar_Expressions.Binding_Count; Index : Scalar_Expressions.Binding_Index)
       return Scalar_Expressions.Binding is
-     (if Index <= Facts.Count and then (Names.Items (Index).Mutable or else Index > Declaration_Count)
+     (if Index <= Facts.Count and then Reads_Flow_Bounds (Names.Items (Index), Index, Declaration_Count)
       then (Names.Items (Index) with delta Bounds => Facts.Values (Index)) else Names.Items (Index));
 
    --  A leading sign applies to the first complete multiplying term. Both
@@ -3114,7 +3119,7 @@ is
 
    --  Share this exact successor in the model and executable loop.  Distinct
    --  array delta aggregates supply only pointwise equality to the prover.
-   function Put_Array_Value (State : Parser_State; Value : Scalars.Value) return Parser_State is
+   function Put_Array_Value (State : Parser_State; Value : Scalars.Interval) return Parser_State is
      (State with delta Array_Names => (State.Array_Names with delta
        Used => State.Array_Names.Used + 1,
        Values => (State.Array_Names.Values with delta State.Array_Names.Used + 1 => Value)))
@@ -3403,7 +3408,11 @@ is
                  Values => Array_Values_Model'Result.Array_Names.Values))
            and then (for all Slot in 1 .. Result_State.Array_Names.Used =>
              Array_Values_Model'Result.Array_Names.Values (Slot) =
-               Result_State.Array_Names.Values (Slot))),
+               Result_State.Array_Names.Values (Slot))
+           and then (for all Slot in Result_State.Array_Names.Used + 1 .. Source_State.Array_Names.Used + Length =>
+               not Scalars.Is_Empty (Array_Values_Model'Result.Array_Names.Values (Slot))
+               and then Array_Values_Model'Result.Array_Names.Values (Slot).Lower >= Component_Bounds.Lower
+               and then Array_Values_Model'Result.Array_Names.Values (Slot).Upper <= Component_Bounds.Upper)),
        Subprogram_Variant => (Decreases => Length - Parsed);
    function Array_Values_Model
      (Text : String; Source_State, Result_State : Parser_State;
@@ -3426,7 +3435,7 @@ is
             then Invalid_State
             else
               (declare Next_State : constant Parser_State :=
-                 Put_Array_Value (Result_State, Value.Bounds.Lower);
+                 Put_Array_Value (Result_State, Value.Bounds);
                        Next_Position : constant Literal_Position :=
                          (if Parsed + 1 < Length then Take_Token (Text, Value.After, Comma)
                           else Value.After);
@@ -3455,7 +3464,9 @@ is
                  Values => Boolean_Array_Values_Model'Result.Array_Names.Values))
            and then (for all Slot in 1 .. Result_State.Array_Names.Used =>
              Boolean_Array_Values_Model'Result.Array_Names.Values (Slot) =
-               Result_State.Array_Names.Values (Slot))),
+               Result_State.Array_Names.Values (Slot))
+           and then (for all Slot in Result_State.Array_Names.Used + 1 .. Source_State.Array_Names.Used + Length =>
+               Boolean_Array_Values_Model'Result.Array_Names.Values (Slot) = (0, 0))),
        Subprogram_Variant => (Decreases => Length - Parsed);
    function Boolean_Array_Values_Model
      (Text : String; Source_State, Result_State : Parser_State;
@@ -3471,7 +3482,7 @@ is
            (if Value_After = 0 then Invalid_State
             else
               (declare Next_State : constant Parser_State :=
-                 Put_Array_Value (Result_State, 0);
+                 Put_Array_Value (Result_State, (0, 0));
                        Next_Position : constant Literal_Position :=
                          (if Parsed + 1 < Length then Take_Token (Text, Value_After, Comma)
                           else Value_After);
@@ -3608,7 +3619,11 @@ is
                  Values => Array_Values_At'Result.Array_Names.Values))
            and then (for all Slot in 1 .. Result_State.Array_Names.Used =>
              Array_Values_At'Result.Array_Names.Values (Slot) =
-               Result_State.Array_Names.Values (Slot))),
+               Result_State.Array_Names.Values (Slot))
+           and then (for all Slot in Result_State.Array_Names.Used + 1 .. Source_State.Array_Names.Used + Length =>
+               not Scalars.Is_Empty (Array_Values_At'Result.Array_Names.Values (Slot))
+               and then Array_Values_At'Result.Array_Names.Values (Slot).Lower >= Component_Bounds.Lower
+               and then Array_Values_At'Result.Array_Names.Values (Slot).Upper <= Component_Bounds.Upper)),
          Static => Array_Values_At'Result = Array_Values_Model
            (Text, Source_State, Result_State, Position, Length, Parsed, Component_Bounds)
          and then Same_Parser_State (Array_Values_At'Result, Array_Values_Model
@@ -3636,6 +3651,11 @@ is
          pragma Loop_Invariant
            (for all Slot in 1 .. Result_State.Array_Names.Used =>
              Result.Array_Names.Values (Slot) = Result_State.Array_Names.Values (Slot));
+         pragma Loop_Invariant
+           (for all Slot in Result_State.Array_Names.Used + 1 .. Result.Array_Names.Used =>
+               not Scalars.Is_Empty (Result.Array_Names.Values (Slot))
+               and then Result.Array_Names.Values (Slot).Lower >= Component_Bounds.Lower
+               and then Result.Array_Names.Values (Slot).Upper <= Component_Bounds.Upper);
          pragma Loop_Invariant (Static =>
            Array_Values_Model (Text, Source_State, Result_State, Position, Length, Parsed, Component_Bounds)
              = Array_Values_Model (Text, Source_State, Result, Current, Length, Parsed_Count, Component_Bounds));
@@ -3661,7 +3681,7 @@ is
             then return Invalid_State; end if;
             declare
                Next_State : constant Parser_State :=
-                 Put_Array_Value (Before, Value.Bounds.Lower) with Ghost => Static;
+                 Put_Array_Value (Before, Value.Bounds) with Ghost => Static;
                Next_Position : constant Literal_Position :=
                  (if Parsed_Count + 1 < Length then Take_Token (Text, Value.After, Comma)
                   else Value.After) with Ghost => Static;
@@ -3671,7 +3691,7 @@ is
                pragma Assert (Static => Tail =
                  Array_Values_Model (Text, Source_State, Next_State, Next_Position, Length, Next_Parsed, Component_Bounds));
                Parsed_Count := Parsed_Count + 1;
-               Result := Put_Array_Value (Result, Value.Bounds.Lower);
+               Result := Put_Array_Value (Result, Value.Bounds);
                Current := Value.After;
                if Parsed_Count < Length then
                   Current := Take_Token (Text, Current, Comma);
@@ -3717,7 +3737,9 @@ is
                  Values => Boolean_Array_Values_At'Result.Array_Names.Values))
            and then (for all Slot in 1 .. Result_State.Array_Names.Used =>
              Boolean_Array_Values_At'Result.Array_Names.Values (Slot) =
-               Result_State.Array_Names.Values (Slot))),
+               Result_State.Array_Names.Values (Slot))
+           and then (for all Slot in Result_State.Array_Names.Used + 1 .. Source_State.Array_Names.Used + Length =>
+               Boolean_Array_Values_At'Result.Array_Names.Values (Slot) = (0, 0))),
          Static => Boolean_Array_Values_At'Result = Boolean_Array_Values_Model
            (Text, Source_State, Result_State, Position, Length, Parsed, Mask_First, Mask_After)
          and then Same_Parser_State (Boolean_Array_Values_At'Result, Boolean_Array_Values_Model
@@ -3751,6 +3773,9 @@ is
          pragma Loop_Invariant
            (for all Slot in 1 .. Result_State.Array_Names.Used =>
              Result.Array_Names.Values (Slot) = Result_State.Array_Names.Values (Slot));
+         pragma Loop_Invariant
+           (for all Slot in Result_State.Array_Names.Used + 1 .. Result.Array_Names.Used =>
+               Result.Array_Names.Values (Slot) = (0, 0));
          pragma Loop_Invariant (Static =>
            Boolean_Array_Values_Model (Text, Source_State, Result_State, Position, Length, Parsed, Mask_First, Mask_After)
              = Boolean_Array_Values_Model (Text, Source_State, Result, Current, Length, Parsed_Count, Mask_First, Mask_After));
@@ -3776,7 +3801,7 @@ is
             end if;
             declare
                Next_State : constant Parser_State :=
-                 Put_Array_Value (Before, 0) with Ghost => Static;
+                 Put_Array_Value (Before, (0, 0)) with Ghost => Static;
                Next_Position : constant Literal_Position :=
                  (if Parsed_Count + 1 < Length then Take_Token (Text, Value_After, Comma)
                   else Value_After) with Ghost => Static;
@@ -3786,7 +3811,7 @@ is
                pragma Assert (Static => Tail =
                  Boolean_Array_Values_Model (Text, Source_State, Next_State, Next_Position, Length, Next_Parsed, Mask_First, Mask_After));
                Parsed_Count := Parsed_Count + 1;
-               Result := Put_Array_Value (Result, 0);
+               Result := Put_Array_Value (Result, (0, 0));
                Current := Value_After;
                if Parsed_Count < Length then
                   Current := Take_Token (Text, Current, Comma);
@@ -4336,6 +4361,9 @@ is
            and then Included (Facts.Values (Index), Context.Scalar_Names.Items (Index).Declared_Bounds)
          elsif Index > Context.Declaration_Count then
            Included (Facts.Values (Index), Context.Scalar_Names.Items (Index).Bounds)
+         elsif Context.Scalar_Names.Items (Index).Bounds.Lower < Context.Scalar_Names.Items (Index).Bounds.Upper then
+           not Scalars.Is_Empty (Facts.Values (Index))
+           and then Included (Facts.Values (Index), Context.Scalar_Names.Items (Index).Bounds)
          else Facts.Values (Index) = Context.Scalar_Names.Items (Index).Bounds)));
    function Valid_Body
      (Text : String; Context : Body_Context; Scan : Body_Scan) return Boolean
@@ -4423,6 +4451,9 @@ is
          elsif Index > Context.Declaration_Count then
             pragma Assert
               (Included (Result.Values (Index), Context.Scalar_Names.Items (Index).Bounds));
+         elsif Context.Scalar_Names.Items (Index).Bounds.Lower < Context.Scalar_Names.Items (Index).Bounds.Upper then
+            pragma Assert (not Scalars.Is_Empty (Result.Values (Index)));
+            pragma Assert (Included (Result.Values (Index), Context.Scalar_Names.Items (Index).Bounds));
          else
             pragma Assert
               (not Scalars.Is_Empty (Context.Scalar_Names.Items (Index).Bounds));
@@ -4437,6 +4468,9 @@ is
                   Context.Scalar_Names.Items (Done).Declared_Bounds)
               elsif Done > Context.Declaration_Count then
                 Included (Result.Values (Done), Context.Scalar_Names.Items (Done).Bounds)
+              elsif Context.Scalar_Names.Items (Done).Bounds.Lower < Context.Scalar_Names.Items (Done).Bounds.Upper then
+                not Scalars.Is_Empty (Result.Values (Done))
+                and then Included (Result.Values (Done), Context.Scalar_Names.Items (Done).Bounds)
               else Result.Values (Done) = Context.Scalar_Names.Items (Done).Bounds));
       end loop;
    end Lemma_Joined_Flow;
@@ -4472,7 +4506,7 @@ is
          and then (for all Index in Scalar_Expressions.Binding_Index =>
            Reading_Names'Result.Items (Index) =
              (if Index <= Facts.Count
-               and then (Context.Scalar_Names.Items (Index).Mutable or else Index > Context.Declaration_Count)
+               and then Reads_Flow_Bounds (Context.Scalar_Names.Items (Index), Index, Context.Declaration_Count)
               then (Context.Scalar_Names.Items (Index) with delta Bounds => Facts.Values (Index))
               else Context.Scalar_Names.Items (Index)))
          and then (for all Index in Scalar_Expressions.Binding_Index =>
@@ -4486,11 +4520,10 @@ is
          pragma Loop_Invariant (Result.Count = Context.Scalar_Names.Count);
          pragma Loop_Invariant
            (Static => (for all Cell in Scalar_Expressions.Binding_Index => Result.Items (Cell) =
-             (if Cell < Index and then (Context.Scalar_Names.Items (Cell).Mutable
-               or else Cell > Context.Declaration_Count)
+             (if Cell < Index and then Reads_Flow_Bounds (Context.Scalar_Names.Items (Cell), Cell, Context.Declaration_Count)
               then (Context.Scalar_Names.Items (Cell) with delta Bounds => Facts.Values (Cell))
               else Context.Scalar_Names.Items (Cell))));
-         if Result.Items (Index).Mutable or else Index > Context.Declaration_Count then
+         if Reads_Flow_Bounds (Context.Scalar_Names.Items (Index), Index, Context.Declaration_Count) then
             Result.Items (Index).Bounds := Facts.Values (Index);
          end if;
       end loop;
@@ -4916,8 +4949,8 @@ is
          and then After <= Text'Last + 1,
        Post => Bare_Target'Result <= Context.Scalar_Names.Count
          and then (Bare_Target'Result = 0
-           or else Context.Scalar_Names.Items (Bare_Target'Result).Mutable
-           or else Bare_Target'Result > Context.Declaration_Count);
+           or else Reads_Flow_Bounds (Context.Scalar_Names.Items (Bare_Target'Result),
+             Bare_Target'Result, Context.Declaration_Count));
    function Bare_Target
      (Text : String; Context : Body_Context; Position, After : Literal_Position)
       return Scalar_Expressions.Binding_Count is
@@ -4929,7 +4962,7 @@ is
           Reference.Qualifier_First, Reference.Qualifier_After);
       begin
         (if Index /= 0 and then Last = After
-          and then (Context.Scalar_Names.Items (Index).Mutable or else Index > Context.Declaration_Count)
+          and then Reads_Flow_Bounds (Context.Scalar_Names.Items (Index), Index, Context.Declaration_Count)
          then Index else 0));
    function Refined_Flow
      (Facts : Scalar_Flow; Index : Scalar_Expressions.Binding_Count;

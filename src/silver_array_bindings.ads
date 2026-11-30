@@ -22,7 +22,14 @@ package Silver_Array_Bindings with SPARK_Mode => On is
    subtype Binding_Index is Positive range 1 .. Max_Bindings;
    subtype Element_Count is Natural range 0 .. Max_Elements;
    subtype Element_Index is Positive range 1 .. Max_Elements;
-   type Element_Array is array (Element_Index) of Scalars.Value;
+   --  Each owned aggregate position records the bounds of its initialization
+   --  expression. Boolean positions occupy their source slot with (0, 0).
+   type Element_Array is array (Element_Index) of Scalars.Interval;
+   function Cell_Bounds (Cell : Scalars.Interval) return Scalars.Interval is
+     ((Scalars.Value'Min (Cell.Lower, Cell.Upper), Scalars.Value'Max (Cell.Lower, Cell.Upper)))
+     with Global => null,
+       Post => not Scalars.Is_Empty (Cell_Bounds'Result)
+         and then (if not Scalars.Is_Empty (Cell) then Cell_Bounds'Result = Cell);
    type Array_Type is record
       First, After : Literal_Position;
       Bounds, Component_Bounds : Scalars.Interval;
@@ -70,7 +77,7 @@ package Silver_Array_Bindings with SPARK_Mode => On is
       Types : Type_Environment;
    end record;
    Empty_Metadata : constant Metadata := (0, (others => Empty_Binding), Empty_Types);
-   Empty_Values : constant Element_Array := (others => 0);
+   Empty_Values : constant Element_Array := (others => (0, 0));
    type Environment is record
       Names : Metadata;
       Used : Element_Count;
@@ -168,7 +175,12 @@ package Silver_Array_Bindings with SPARK_Mode => On is
    function Hull_Model
      (Values : Element_Array; First, Last : Element_Index) return Scalars.Interval
      with Ghost => Static, Global => null, Pre => First <= Last,
-       Post => not Scalars.Is_Empty (Hull_Model'Result),
+       Post => not Scalars.Is_Empty (Hull_Model'Result)
+         and then (for all I in First .. Last =>
+           Hull_Model'Result.Lower <= Cell_Bounds (Values (I)).Lower
+           and then Cell_Bounds (Values (I)).Upper <= Hull_Model'Result.Upper)
+         and then (for some I in First .. Last => Hull_Model'Result.Lower = Cell_Bounds (Values (I)).Lower)
+         and then (for some I in First .. Last => Hull_Model'Result.Upper = Cell_Bounds (Values (I)).Upper),
        Subprogram_Variant => (Decreases => Last);
    function Read_Bounds
      (Names : Metadata; Values : Element_Array; Elaborating : Boolean;
