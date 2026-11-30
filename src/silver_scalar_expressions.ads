@@ -127,6 +127,29 @@ package Silver_Scalar_Expressions with SPARK_Mode => On is
            and then not Silver_Scalars.Is_Empty (Read_Array_Attribute'Result.Bounds)
            and then Read_Array_Attribute'Result.Operands = 1
            and then Read_Array_Attribute'Result.Static);
+   --  Consecutive openings cost source bytes but no operators. Keep their
+   --  count in one frame, including when some enclosing groups have tails.
+   type Opening_Run is record
+      Position : Cursor;
+      Additional : Natural range 0 .. Max_Source_Length;
+   end record;
+
+   function Openings_Model (Text : String; Current : Opening_Run) return Opening_Run
+     with Ghost => Static, Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Current.Position <= Text'Last + 1 and then Current.Additional < Current.Position,
+       Post => Openings_Model'Result.Position in Current.Position .. Text'Last + 1
+         and then Openings_Model'Result.Additional in Current.Additional ..
+           Current.Additional + (Openings_Model'Result.Position - Current.Position),
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Current.Position);
+   function Read_Openings (Text : String; Position : Cursor) return Opening_Run
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Position <= Text'Last + 1,
+       Post => (Runtime => Read_Openings'Result.Position in Position .. Text'Last + 1
+           and then Read_Openings'Result.Additional <= Read_Openings'Result.Position - Position,
+         Static => Read_Openings'Result = Openings_Model (Text, (Position, 0)));
+
    --  A leading sign applies to the first complete multiplying term. Both
    --  binary precedence levels associate to the left. The mask excludes a
    --  newly declared loop index from its own bounds.

@@ -1385,7 +1385,10 @@ is
       return Expression_State is
      (declare Open_After : constant Literal_Position :=
                 Take_Token (Text, State.Position, Left_Parenthesis);
-              Atom : constant Value_Result := Value_At (Text, State.Position, Names, Scalar_Names, Integer_Hidden, Arrays, Initials, Elaborating, Context_First);
+              Atom : constant Value_Result :=
+                (if State.Position = 0 or else State.Complete or else not State.Need_Operand or else Open_After /= 0
+                 then Invalid_Value else Value_At
+                   (Text, State.Position, Names, Scalar_Names, Integer_Hidden, Arrays, Initials, Elaborating, Context_First));
               Join_After : constant Literal_Position :=
                 Take_Token (Text, State.Position, Ampersand);
               Close_After : constant Literal_Position :=
@@ -3843,6 +3846,65 @@ is
            or else (Name_Is (Text, First, After, "false") and then not Context.False_Hidden)
          then After else 0));
 
+   type Relation_Operand is (Integer_Operand, Boolean_Operand, String_Operand, Character_Operand);
+
+   --  A Boolean operator inside the leading grouping chain determines the
+   --  group independently of its first operand. Otherwise the first primary
+   --  determines which typed reader owns its payload, including on failure.
+   function Relation_Operand_At
+     (Text : String; Context : Body_Context; Position : Literal_Position) return Relation_Operand
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context);
+   function Relation_Operand_At
+     (Text : String; Context : Body_Context; Position : Literal_Position) return Relation_Operand is
+      Open_After : constant Literal_Position := Take_Token (Text, Position, Left_Parenthesis);
+      First : Literal_Position := Skip_At (Text, Position);
+      Reference : Scalar_Expressions.Name_Reference;
+      Target : Binding_Count;
+      Array_Id : Array_Bindings.Binding_Count;
+      Start : Literal_Position;
+   begin
+      if Open_After /= 0 then
+         if Group_Contains (Text, Open_After, Boolean_Operator) then return Boolean_Operand; end if;
+         First := Skip_At (Text, Scalar_Expressions.Read_Openings (Text, Open_After).Position);
+      end if;
+      if First = 0 or else First > Text'Last then return Boolean_Operand;
+      elsif Text (First) in '0' .. '9' | '+' | '-' then return Integer_Operand;
+      elsif Text (First) = Character'Val (34) then return String_Operand;
+      elsif Text (First) = Character'Val (39) then return Character_Operand;
+      end if;
+      if Take_Token (Text, First, Not_Keyword) /= 0 then return Boolean_Operand; end if;
+      Reference := Scalar_Expressions.Read_Reference (Text, First);
+      if Reference.After = 0 then return Boolean_Operand; end if;
+      if Scalar_Expressions.Lookup (Text, Context.Scalar_Names, Reference.First, Reference.After,
+        Reference.Qualifier_First, Reference.Qualifier_After) /= 0
+      then return Integer_Operand;
+      elsif Reference.Qualifier_First /= 0 then return Boolean_Operand;
+      elsif Name_Is (Text, Reference.First, Reference.After, "abs") then return Integer_Operand;
+      end if;
+      Array_Id := Array_Bindings.Lookup (Text, Context.Array_Names, Reference.First, Reference.After);
+      if Array_Id /= 0 then
+         if Context.Array_Names.Items (Array_Id).Boolean_Elements then return Boolean_Operand;
+         else return Integer_Operand; end if;
+      elsif Array_Bindings.Lookup_Type (Text, Context.Array_Names.Types, Reference.First, Reference.After) /= 0 then
+         return Integer_Operand;
+      end if;
+      Target := Lookup_Name (Text, Context.Names, Reference.First, Reference.After);
+      if Target /= 0 then
+         if Context.Names.Items (Target).Is_Character then return Character_Operand; end if;
+         Start := Take_Token (Text, Reference.After, Left_Parenthesis);
+         if Start /= 0 and then not Group_Contains (Text, Start, Index_Range) then
+            return Character_Operand;
+         else return String_Operand; end if;
+      elsif Boolean_Atom_After (Text, Context, First) /= 0 then return Boolean_Operand;
+      elsif Name_Is (Text, Reference.First, Reference.After, Integer_Type_Word)
+        and then Take_Token (Text, Reference.After, Apostrophe) /= 0
+      then return String_Operand;
+      else return Boolean_Operand;
+      end if;
+   end Relation_Operand_At;
+
    function Condition_Model
      (Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow;
       Initials : Array_Bindings.Element_Array := Array_Bindings.Empty_Values)
@@ -3963,15 +4025,13 @@ is
       return Condition_Result is
      (if Position = 0 then Invalid_Condition (Facts) else
         (declare
-           Open_After : constant Literal_Position := Take_Token (Text, Position, Left_Parenthesis);
-           Boolean_Start : constant Boolean := Take_Token (Text, Position, Not_Keyword) /= 0
-             or else (Open_After /= 0 and then Group_Contains (Text, Open_After, Boolean_Operator));
+           Choice : constant Relation_Operand := Relation_Operand_At (Text, Context, Position);
            Left_Length : constant Length_Result := Length_At (Text, Context, Position, False);
            Left_Scalar : constant Scalar_Expressions.Expression_Result :=
-             (if Boolean_Start or else Left_Length.After /= 0 then Scalar_Expressions.Invalid
+             (if Choice /= Integer_Operand or else Left_Length.After /= 0 then Scalar_Expressions.Invalid
               else Read_Scalar_In_Flow (Text, Context, Position, Facts, Initials => Initials));
          begin
-           (if Boolean_Start then
+           (if Choice = Boolean_Operand and then Left_Length.After = 0 then
               Boolean_Relation_Model (Text, Context, Position, Facts, Initials)
             elsif Left_Length.After /= 0 then
               (declare
@@ -3993,8 +4053,8 @@ is
                begin
                  (if Right_Scalar.After <= Position then Invalid_Condition (Facts)
                   else Scalar_Condition (Text, Context, Position, Operator.After, Facts, Left_Scalar, Right_Scalar, Operator.Operator)))
-            elsif Context.Pure then
-              Boolean_Relation_Model (Text, Context, Position, Facts, Initials)
+            elsif Choice = Integer_Operand or else Context.Pure then Invalid_Condition (Facts)
+            elsif Choice = Character_Operand then Character_Condition (Text, Context, Position, Facts, Initials)
             else
               (declare Left : constant Expression_Result := Read_String_In_Flow (Text, Context, Position, Facts, Initials => Initials);
                begin
@@ -4016,11 +4076,7 @@ is
                                      (if Operator.Operator = Paths.Equal then Equal_Facts else Facts.Path)),
                                    When_False => (Facts with delta Path =>
                                      (if Operator.Operator = Paths.Equal then Facts.Path else Equal_Facts))))))))
-                  else
-                    (declare Character_Result : constant Condition_Result :=
-                       Character_Condition (Text, Context, Position, Facts, Initials);
-                     begin (if Character_Result.After /= 0 then Character_Result
-                       else Boolean_Relation_Model (Text, Context, Position, Facts, Initials))))))));
+                  else Invalid_Condition (Facts))))));
    --  The producer expands xor by duplicating both operands. Excluding an xor
    --  inside either operand prevents repeated multiplication of that expansion.
    --  Scan only this expression span; comments, quoted strings and identifier
@@ -4505,12 +4561,10 @@ is
      (Text : String; Context : Body_Context; Position : Literal_Position;
       Facts : Scalar_Flow; Result : out Condition_Result;
       Initials : Array_Bindings.Element_Array := Array_Bindings.Empty_Values) is
-      Open_After : constant Literal_Position := Take_Token (Text, Position, Left_Parenthesis);
-      Boolean_Start : constant Boolean := Take_Token (Text, Position, Not_Keyword) /= 0
-        or else (Open_After /= 0 and then Group_Contains (Text, Open_After, Boolean_Operator));
+      Choice : constant Relation_Operand := Relation_Operand_At (Text, Context, Position);
       Left_Length : constant Length_Result := Length_At (Text, Context, Position, False);
       Left_Scalar : constant Scalar_Expressions.Expression_Result :=
-        (if Position = 0 or else Boolean_Start or else Left_Length.After /= 0 then Scalar_Expressions.Invalid
+        (if Position = 0 or else Choice /= Integer_Operand or else Left_Length.After /= 0 then Scalar_Expressions.Invalid
          else Read_Scalar_In_Flow (Text, Context, Position, Facts, Initials => Initials));
       Expected : constant Condition_Result (Facts.Count) :=
         Relation_Model (Text, Context, Position, Facts, Initials => Initials) with Ghost => Static;
@@ -4523,7 +4577,7 @@ is
          pragma Assert (Static => Valid_Flow (Context, Result.When_True));
          pragma Assert (Static => Valid_Flow (Context, Result.When_False));
          pragma Assert (Static => Result = Expected);
-      elsif Boolean_Start then
+      elsif Choice = Boolean_Operand and then Left_Length.After = 0 then
          Read_Boolean_Relation_Into (Text, Context, Position, Facts, Result, Initials);
          pragma Assert (Static => Result = Expected);
       elsif Left_Length.After /= 0 then
@@ -4639,8 +4693,11 @@ is
          pragma Assert (Static => Valid_Flow (Context, Result.When_True));
          pragma Assert (Static => Valid_Flow (Context, Result.When_False));
          pragma Assert (Static => Result = Expected);
-      elsif Context.Pure then
-         Read_Boolean_Relation_Into (Text, Context, Position, Facts, Result, Initials);
+      elsif Choice = Integer_Operand or else Context.Pure then
+         Invalidate_Condition (Facts, Result);
+         pragma Assert (Static => Result = Expected);
+      elsif Choice = Character_Operand then
+         Result := Character_Condition (Text, Context, Position, Facts, Initials);
          pragma Assert (Static => Result = Expected);
       else
          declare Left : constant Expression_Result := Read_String_In_Flow (Text, Context, Position, Facts, Initials => Initials);
@@ -4686,18 +4743,8 @@ is
                   end if;
                end;
             else
-               declare Character_Result : constant Condition_Result :=
-                 Character_Condition (Text, Context, Position, Facts, Initials);
-               begin
-                  if Character_Result.After /= 0 then
-                     Result := Character_Result;
-                     pragma Assert (Static => Same_Condition (Result, Expected));
-                  else
-                     pragma Assert (Static => Same_Condition (Expected, Boolean_Relation_Model (Text, Context, Position, Facts, Initials)));
-                     Read_Boolean_Relation_Into (Text, Context, Position, Facts, Result, Initials);
-                     Lemma_Condition_Equality (Result, Boolean_Relation_Model (Text, Context, Position, Facts, Initials));
-                  end if;
-               end;
+               Invalidate_Condition (Facts, Result);
+               Lemma_Condition_Equality (Result, Invalid_Condition (Facts));
             end if;
             pragma Assert (Static => Same_Condition (Result, Expected));
          end;

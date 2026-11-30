@@ -320,33 +320,11 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
                else Read_Array_Atom
                  (Text, After, Names, Mask_First, Mask_After, Target, Arrays, Initials, Elaborating)))));
 
-   --  Consecutive openings cost source bytes but no operators. Keep their
-   --  count in one frame, including when some enclosing groups have tails.
-   type Opening_Run is record
-      Position : Cursor;
-      Additional : Natural range 0 .. Max_Source_Length;
-   end record;
-
-   function Openings_Model (Text : String; Current : Opening_Run) return Opening_Run
-     with Ghost => Static, Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Current.Position <= Text'Last + 1 and then Current.Additional < Current.Position,
-       Post => Openings_Model'Result.Position in Current.Position .. Text'Last + 1
-         and then Openings_Model'Result.Additional in Current.Additional ..
-           Current.Additional + (Openings_Model'Result.Position - Current.Position),
-       Subprogram_Variant => (Decreases => (Text'Last + 1) - Current.Position);
    function Openings_Model (Text : String; Current : Opening_Run) return Opening_Run is
      (declare After : constant Literal_Position := Symbol (Text, Current.Position, Character'Val (40));
       begin (if After = 0 then Current
              else Openings_Model (Text, (After, Current.Additional + 1))));
 
-   function Read_Openings (Text : String; Position : Cursor) return Opening_Run
-     with Global => null,
-       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1,
-       Post => (Runtime => Read_Openings'Result.Position in Position .. Text'Last + 1
-           and then Read_Openings'Result.Additional <= Read_Openings'Result.Position - Position,
-         Static => Read_Openings'Result = Openings_Model (Text, (Position, 0)));
    function Read_Openings (Text : String; Position : Cursor) return Opening_Run is
       Current : Opening_Run := (Position, 0);
       Expected : constant Opening_Run := Openings_Model (Text, Current) with Ghost => Static;
