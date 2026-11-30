@@ -59,12 +59,17 @@ def groupStep (recurse : Reader) (text : Source) (position : Nat) (names : Envir
   then unaryStep recurse text first names maskFirst maskAfter
   else compoundStep recurse text names (recurse text first names maskFirst maskAfter true) maskFirst maskAfter
 
+/-- One expression level folds ordinary operators eagerly. Parentheses enter
+the signed child reader, while each atom chooses its own subscript mode. -/
+def checkedNestedStep (text : Source) (atom child : Nat → Result) (p : Nat) (sign : Bool) : Result :=
+  checkedExpression text (fun q =>
+    let opened := symbol text q 40
+    if opened = 0 then atom q else closeResult text (child opened)) p sign
+
 def readStep (recurse : Reader) (text : Source) (position : Nat) (names : Environment)
     (maskFirst maskAfter : Nat) (allowSign : Bool) : Result :=
-  let first := skip text position
-  if first = 0 ∨ first > text.length then invalid
-  else if Cursor.byteAt text first = 40 then groupStep recurse text first names maskFirst maskAfter
-  else atomResult text first names maskFirst maskAfter allowSign
+  checkedNestedStep text (fun q => atomResult text q names maskFirst maskAfter false)
+    (fun q => recurse text q names maskFirst maskAfter true) position allowSign
 
 def readFuel : Nat → Reader
   | 0 => fun _ _ _ _ _ _ => invalid
