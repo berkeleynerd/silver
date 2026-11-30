@@ -204,6 +204,25 @@ and rationale under [planning](planning.md#delivery-batches).
 | Broader signatures, effects and routine frames | No new String/Character/array results, writable arrays, captures, nested declarations, I/O, early returns or general recursion; these are independent forms rather than prerequisites for this typed surface. | Deliberate bounded scope; #446 retains its frame remit |
 | Protected/time calls and operators | No such application construct is currently admitted; review composition when the subsequent Ravenscar increments select them. | #417/#420 and their shared assurance |
 
+## External design review decisions — 2026-11-30
+
+The owner-authorized Fable 5.2 Max review supports the core architecture but
+requires predictive dispatch before nested calls, checked flow-indexed call
+evaluation and one authoritative assignment reading. The
+[complete response](reviews/review-scalar-expression-design-20261130.md)
+dispositions every item; #467–#469 track the concrete design repairs within #462.
+Use the existing 16 MiB Linux stack setting, preserving the earlier 8 MiB
+measurements as individual regression observations. Prefer flat typed helpers,
+point lookup and one committed payload descent, with call-free agreement first.
+
+For #463, select per-cell array intervals and an ordered abstract initializer
+fold related to separate per-execution snapshots. Keep singleton freezing
+premises intact. Allow guard refinement of immutable interval-valued Integer
+objects uniformly across the three scopes, independently of assignment
+writability. This preserves old singleton behavior and the existing convex
+interval limits. The initial expression-function producer controls pass, but
+deep discharge controls and the final producer/capacity derivation remain open.
+
 ## Decisions before dependent implementation
 
 1. **Producer coverage and advisory implementation (#461).** The first round
