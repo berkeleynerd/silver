@@ -39,6 +39,23 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
+**Selected next, 2026-11-30: scalar expression calls and ordinary operators
+[#444](https://github.com/berkeleynerd/silver/issues/444).** The owner
+[authorized this batch](docs/session-memory.md#2026-11-30--scalar-expression-calls-and-ordinary-operators-selected)
+after the planning cleanup. It covers calls in executable scalar expression
+positions and nested actuals, ordinary operator spelling, unary signs and
+Integer `abs`, with Main/local initializer calls and expression-function bodies
+explicitly retained in the plan. Establish elaboration/value semantics and the
+pinned producer's operator behavior before choosing the implementation; current
+support remains as specified in language.md. The capability plan and meaningful
+increment issues precede implementation, followed by one shared complete
+validation and independent review checkpoint.
+
+This one batch precedes protected objects #417. The remaining Ravenscar sequence
+below then resumes, followed immediately by Jorvik reassessment #422. The other
+inventory proposals and deferred performance experiments remain Backlog; no
+feature merge is authorized by this selection.
+
 **Planning cleanup complete, 2026-11-30 (PR #459): language planning coverage
 [#442](https://github.com/berkeleynerd/silver/issues/442).** The owner
 [selected this cleanup](docs/session-memory.md#2026-11-30--language-planning-coverage-is-the-current-unit-of-work)
@@ -106,7 +123,7 @@ its [bounded plan](docs/ravenscar-tasking-plan.md) records scope, dependencies,
 assurance questions and completion criteria. The package increment is complete
 as recorded below; #421 began with feasibility and remains incomplete until its
 later integration. The other four implementation issues remain Backlog. The
-current #442 planning cleanup does not authorize those implementations. Feature
+selected #444 batch precedes #417 without authorizing later tasking implementation. Feature
 merge is a separate decision.
 
 **Complete on Linux, 2026-11-30 (PR #424):** the

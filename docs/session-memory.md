@@ -1,5 +1,30 @@
 # Session memory
 
+## 2026-11-30 — Scalar expression calls and ordinary operators selected
+
+After the planning cleanup merged, the owner asked which proposal to select
+first, accepted the recommendation of
+[#444](https://github.com/berkeleynerd/silver/issues/444), and instructed
+**“Proceed.”** This authorizes its capability planning, implementation, focused
+checks, complete native and Lean/actual-source assurance, relevant Rosetta
+samples and independent review, through a reviewable delivery PR.
+
+The batch covers scalar calls in executable expression positions and nested
+actuals, ordinary operator spelling, unary signs and Integer `abs`. Main/local
+initializer calls and expression-function bodies remain explicit parts of the
+plan; executable-expression support alone does not complete #444. Establish
+the elaboration/value rules and pinned producer behavior before selecting the
+implementation and any necessary report-policy extension. Preserve declared
+domains, argument-order independence, existing source/expression capacities and
+unrelated package elaboration restrictions. No Oracle amendment is authorized.
+
+Select this one batch before protected objects #417, then resume the remaining
+Ravenscar order and immediate Jorvik reassessment #422. Record meaningful
+increments together in the milestone and roadmap before implementation. The
+other inventory proposals and performance experiments remain Backlog. Feature
+merge remains a separate owner decision. The shared eight-CPU allocation and
+stop-Worca instruction remain. CLI memory was not updated.
+
 ## 2026-11-30 — Merge language planning coverage
 
 After the independent readiness review of `f4a0be98fe` found no consequential
