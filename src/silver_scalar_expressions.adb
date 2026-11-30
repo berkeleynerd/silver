@@ -339,7 +339,7 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
       Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
       Initials : Array_Bindings.Element_Array; Elaborating : Boolean;
       Array_Reads : Array_Read_Mode) return Expression_Result is
-     (declare Open_After : constant Literal_Position := Symbol (Text, Position, '(');
+     (declare Open_After : constant Literal_Position := Symbol (Text, Position, Character'Val (40));
       begin
         (if Open_After = 0 then
            Read_Atom (Text, Position, Names, Mask_First, Mask_After,
@@ -491,7 +491,7 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
              and then Read_Tail'Result.Operands >= Value.Operands),
          Static => Read_Tail'Result = Tail_Model
            (Text, Value, Level, Names, Mask_First, Mask_After, Arrays, Initials, Elaborating, Array_Reads)),
-       Subprogram_Variant => (Decreases => (Text'Last + 1) - Value.After, Decreases => 2);
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Value.After, Decreases => 3);
    function Read_Tail
      (Text : String; Value : Expression_Result; Level : Precedence; Names : Environment;
       Mask_First, Mask_After : Literal_Position; Arrays : Array_Bindings.Metadata;
