@@ -397,6 +397,16 @@ Current supported-language claims have not changed.
 
 The complete native/Lean checkpoint, later call/initializer/expression-function
 increments, final sample delivery and readiness review remain outstanding.
+
+The [expression-call capacity account](scalar-expression-calls-report-capacity.md)
+closes the producer-counting work from review item C1 for the intended grammar.
+Its 258,868,079-byte bound fits the existing report buffer, and three focused
+arithmetic/schema tests plus an independent Astra Max review pass. The source
+analyst and reviewer both selected Astra Max; live runtime telemetry remains
+unavailable. The initial broader test selector's two missing-binary errors are
+retained as failed. This 17:12–17:27 documentation/test round changes no native
+source or report-policy allowance. Final grammar applicability and E2's
+expression-function discharge argument remain outstanding.
 Affected caller checks and complete scalar-reader source correspondence
 also remain outstanding at the second evidence checkpoint; the four policy
 helper successes above do not replace whole-unit or integrated coverage.

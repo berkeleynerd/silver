@@ -1,5 +1,12 @@
 # Scalar procedures: producer and report capacity
 
+The [#444 successor account](scalar-expression-calls-report-capacity.md) extends
+this historical combined bound to nested typed function calls and ordinary
+operator chains. It preserves the writable-actual and hidden-output charges;
+the five-byte procedure statement remains a valid bound for procedure sites,
+but no longer bounds all function occurrences. Complete #444 delivery remains
+pending.
+
 Feature-local account for [#370](https://github.com/berkeleynerd/silver/issues/370),
 prepared 2026-11-09 and retained for the validated delivery. The
 [independent capacity review](reviews/review-scalar-procedures-capacity-a7044d6f45.md)

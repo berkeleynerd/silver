@@ -403,6 +403,26 @@ records seven successful producer controls, the large matched search-time
 difference, and enriched-context/source requirements. It establishes no new
 language support or universal solver fallback.
 
+## Expression-call retained-report capacity — 2026-11-30
+
+The [source account](capacity/source-account.md) and
+[initial design](capacity/expression-call-capacity-design.md) derive the
+successor counts under the pinned producer routes. The
+[capacity ledger](../../scalar-expression-calls-report-capacity.md) records
+258,868,079 bytes per package/Main report within the existing 268,435,456-byte
+allocation. This is separate from full source semantics, actual-source
+correspondence and E2's expression-function discharge argument.
+
+Managed run `20261130T171827-0363a6a5fed7` passes the three arithmetic/schema
+methods on CPU 6, with the exact test-file bytes now on the feature branch.
+The earlier `20261130T171801-04204e30e7a8` selector ran the complete class in an
+unbuilt documentation worktree: the same three passed and two native admission
+methods errored for a missing compiler executable. The earlier run stays failed;
+the successor is only a focused arithmetic check. Both original input records
+and logs are compressed under `runs/` and included in the artifact manifest.
+[Terminal outcomes](capacity/run-outcomes.json) retain the managed success's
+null return-code field and explicit success outcome.
+
 ## Flat call-free reader checkpoint — 2026-11-30, through 16:55 UTC
 
 This bounded #444 / #467 addition retains four previously uncovered completed
