@@ -11,7 +11,7 @@ namespace Silver.ScalarExpression.Native
 
 inductive Ty
   | number | integer | truth | source | environment | binding | interval | check | literal | result
-  | arrays | arrayBinding | initials | arrayTypes | arrayType | arrayReadMode | reference
+  | arrays | arrayBinding | initials | arrayTypes | arrayType | arrayReadMode | reference | openingRun
   | arrow (domain codomain : Ty)
   deriving DecidableEq
 
@@ -21,7 +21,7 @@ inductive Ty
   | .check => Integer.CheckResult | .literal => ScalarLiteral.Result | .result => Result
   | .arrayTypes => ArrayBindings.TypeEnvironment | .arrayType => ArrayBindings.ArrayType | .arrayReadMode => ArrayReadMode
   | .arrays => ArrayBindings.Table | .arrayBinding => ArrayBindings.Binding | .initials => ArrayBindings.Initials
-  | .reference => NameReference
+  | .reference => NameReference | .openingRun => Precedence.OpeningRun
   | .arrow a b => a.meaning → b.meaning
 
 def Ty.default : (ty : Ty) → ty.meaning
@@ -30,12 +30,12 @@ def Ty.default : (ty : Ty) → ty.meaning
   | .check => ⟨false, Integer.Interval.empty⟩ | .literal => ScalarLiteral.invalid | .result => invalid
   | .arrays => {} | .initials | .arrayTypes => [] | .arrayBinding => ArrayBindings.emptyBinding
   | .arrayType => ArrayBindings.emptyType | .arrayReadMode => .allElements
-  | .reference => {}
+  | .reference => {} | .openingRun => ⟨0, 0⟩
   | .arrow _ b => fun _ => b.default
 
 inductive Function
   | lookupModel | lookup | lookupDefault | readReference | skip | symbol | nameAfter | binaryAfter | nameIs | lowercase
-  | literalResult | unaryResult | binaryResult | closeResult
+  | literalResult | unaryResult | binaryResult | closeResult | openingsModel
   | readArrayAtom | readAtom | readUnary | readCompound | readGroup | readExpression | readExpressionDefault | readExpressionIndex
   | arrayLookup | arrayTypeLookup | arrayContains | arrayReadBounds | readArrayAttribute | scalarSingleton
   | integerLiteral | equalName | scalarChecked | scalarNegate | scalarAbsolute | scalarAdd | scalarSubtract | scalarMultiply | scalarDivide | scalarModulo | scalarRemainder | scalarNormalize
@@ -43,7 +43,7 @@ inductive Function
 
 def Function.name : Function → List String
   | .lookupModel => ["lookup_model"] | .lookup | .lookupDefault => ["lookup"] | .skip => ["skip"]
-  | .readReference => ["read_reference"]
+  | .readReference => ["read_reference"] | .openingsModel => ["openings_model"]
   | .symbol => ["symbol"] | .nameAfter => ["name_after"]
   | .binaryAfter => ["binary_after"] | .nameIs => ["name_is"] | .lowercase => ["lowercase"]
   | .literalResult => ["literal_result"] | .unaryResult => ["unary_result"]
@@ -72,6 +72,7 @@ def Function.type : Function → Ty
   | .lookup => .arrow .source (.arrow .environment (.arrow .number (.arrow .number (.arrow .number (.arrow .number .number)))))
   | .lookupDefault => .arrow .source (.arrow .environment (.arrow .number (.arrow .number .number)))
   | .readReference => .arrow .source (.arrow .number .reference)
+  | .openingsModel => .arrow .source (.arrow .openingRun .openingRun)
   | .skip | .nameAfter | .binaryAfter => .arrow .source (.arrow .number .number)
   | .nameIs => .arrow .source (.arrow .number (.arrow .number (.arrow .source .truth)))
   | .lowercase => .arrow .number .number
@@ -101,7 +102,7 @@ def Function.type : Function → Ty
 def Calls.get (calls : Calls) : (fn : Function) → fn.type.meaning
   | .lookupModel => @calls.lookupModel | .lookup => @calls.lookup | .skip => calls.skip
   | .lookupDefault => fun text names first after => calls.lookup text names first after
-  | .readReference => calls.readReference
+  | .readReference => calls.readReference | .openingsModel => calls.openingsModel
   | .symbol => calls.symbol | .nameAfter => calls.nameAfter
   | .binaryAfter => calls.binaryAfter | .nameIs => calls.nameIs | .lowercase => calls.lowercase
   | .literalResult => calls.literalResult | .unaryResult => calls.unaryResult
@@ -127,6 +128,7 @@ def Calls.get (calls : Calls) : (fn : Function) → fn.type.meaning
   | .scalarRemainder => calls.scalars.remainder
 
 inductive Field : Ty → Ty → Type
+  | openingPosition : Field .openingRun .number | openingAdditional : Field .openingRun .number
   | resultAfter : Field .result .number | literalAfter : Field .literal .number
   | bindingFirst : Field .binding .number | bindingAfter : Field .binding .number
   | bindingQualifierFirst : Field .binding .number | bindingQualifierAfter : Field .binding .number
@@ -143,6 +145,7 @@ inductive Field : Ty → Ty → Type
   | lower : Field .interval .integer | upper : Field .interval .integer
 
 def Field.name : Field a b → String
+  | .openingPosition => "position" | .openingAdditional => "additional"
   | .resultAfter | .literalAfter | .bindingAfter | .referenceAfter => "after"
   | .bindingFirst | .referenceFirst => "first"
   | .bindingQualifierFirst | .referenceQualifierFirst => "qualifier_first"
@@ -155,6 +158,7 @@ def Field.name : Field a b → String
   | .lower => "lower" | .upper => "upper"
 
 def Field.get : Field a b → a.meaning → b.meaning
+  | .openingPosition, run => run.position | .openingAdditional, run => run.additional
   | .resultAfter, value => value.after | .literalAfter, value => value.after
   | .bindingFirst, value => value.first | .bindingAfter, value => value.after
   | .bindingQualifierFirst, value => value.qualifierFirst | .bindingQualifierAfter, value => value.qualifierAfter
@@ -223,6 +227,7 @@ inductive Expr : Ty → Type
   | invalid : Expr .result
   | invalidCheck : Expr .check
   | reference : Expr .number → Expr .number → Expr .number → Expr .number → Expr .reference
+  | opening : Expr .number → Expr .number → Expr .openingRun
   | invalidReference : Expr .reference
 
 abbrev Locals := (ty : Ty) → String → ty.meaning
@@ -303,6 +308,7 @@ def Expr.render : Expr ty → List String
       [",", "when", "others", "=>"] ++ otherwise.render
   | .reference first after qualifierFirst qualifierAfter =>
       positional [first.render, after.render, qualifierFirst.render, qualifierAfter.render]
+  | .opening position additional => positional [position.render, additional.render]
   | .invalidReference => ["invalid_reference"]
   | .invalid => ["invalid"] | .invalidCheck => ["scalars", ".", "invalid"]
 
@@ -361,6 +367,7 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
       else if operator.eval calls locals = 114 then remainder.eval calls locals else otherwise.eval calls locals
   | .reference first after qualifierFirst qualifierAfter =>
       ⟨first.eval calls locals, after.eval calls locals, qualifierFirst.eval calls locals, qualifierAfter.eval calls locals⟩
+  | .opening position additional => ⟨position.eval calls locals, additional.eval calls locals⟩
   | .invalidReference => {}
   | .invalid => ScalarExpression.invalid | .invalidCheck => ⟨false, Integer.Interval.empty⟩
 
@@ -385,6 +392,7 @@ structure Context where
   negative : Bool := false
   operator : Nat := 0
   item : Nat := 0
+  opening : Precedence.OpeningRun := ⟨0, 0⟩
   number : ScalarLiteral.Result := ScalarLiteral.invalid
   operand : Result := invalid
   value : Result := invalid
@@ -392,6 +400,7 @@ structure Context where
   right : Result := invalid
 
 def Context.locals (context : Context) : Locals
+  | .openingRun, "current" => context.opening
   | .arrayReadMode, "array_reads" => context.arrayReads | .truth, "range_query" => context.rangeQuery
   | .arrays, "arrays" => context.arrays | .initials, "initials" => context.initials
   | .truth, "elaborating" => context.elaborating | .number, "target" => context.target
@@ -664,7 +673,7 @@ parentheses. This is checked independently for every body translated below. -/
 def Expr.primary : Expr ty → Bool
   | .readMode _ | .wide _ | .scalarValue _ | .intOne | .number _ | .word _ | .character _ | .characterVal _ | .truth _ | .variable _ | .function _ | .app _ _
   | .arrayArguments _ _ _ _ _ | .indexArguments _ _ _ | .field _ _ | .binding _ _ | .arrayBinding _ _ | .arrayType _ _ | .byteAt _ _ | .last _ | .maxOperands | .group _
-  | .reference _ _ _ _ | .invalidReference | .result _ _ _ _ | .check _ _ | .deltaAfter _ _ | .deltaBounds _ _ | .invalid | .invalidCheck => true
+  | .opening _ _ | .reference _ _ _ _ | .invalidReference | .result _ _ _ _ | .check _ _ | .deltaAfter _ _ | .deltaBounds _ _ | .invalid | .invalidCheck => true
   | _ => false
 
 def Expr.simple : Expr ty → Bool
@@ -722,6 +731,7 @@ def Expr.wellFormed : Expr ty → Bool
   | .local _ _ value rest => value.wellFormed && value.simple && rest.wellFormed && (rest.isLocal || rest.primary)
   | .locals body => body.wellFormed && body.isLocal
   | .byteAt text position => text.wellFormed && text.prefix && position.wellFormed && position.simple
+  | .opening position additional => position.wellFormed && position.simple && additional.wellFormed && additional.simple
   | .result after bounds operands static => after.wellFormed && after.simple && bounds.wellFormed && bounds.simple &&
       operands.wellFormed && operands.simple && static.wellFormed && static.condition
   | .reference first after qualifierFirst qualifierAfter =>

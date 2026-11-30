@@ -10,6 +10,8 @@ can describe a scalar scope, array metadata, or a table of named array views.
 Every operator inspects the bounds and operand count of its immediate children. -/
 namespace Silver.ScalarExpression.Native
 
+def ValidText (text : Source) : Prop := 0 < text.length ∧ text.length ≤ 4096
+
 def ResultType (value : Result) : Prop :=
   value.after ≤ 4097 ∧ value.bounds.Bounded ∧ value.operands ≤ maxOperands
 

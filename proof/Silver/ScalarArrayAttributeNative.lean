@@ -52,6 +52,7 @@ def Expr.scoped (scope : Imperative.Scope) : Expr ty → Bool
       after.scoped scope && bounds.scoped scope && operands.scoped scope && static.scoped scope
   | .reference first after qualifierFirst qualifierAfter =>
       first.scoped scope && after.scoped scope && qualifierFirst.scoped scope && qualifierAfter.scoped scope
+  | .opening position additional => position.scoped scope && additional.scoped scope
   | .check safe bounds => safe.scoped scope && bounds.scoped scope
   | .deltaAfter value after => value.scoped scope && after.scoped scope
   | .deltaBounds value bounds => value.scoped scope && bounds.scoped scope

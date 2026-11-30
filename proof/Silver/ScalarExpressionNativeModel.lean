@@ -1,6 +1,6 @@
 module
 
-public import Silver.ScalarPrecedenceResults
+public import Silver.ScalarPrecedenceGroupRuns
 public import Silver.ScalarExpressionAdmission
 public import Silver.ScalarArrayGrammar
 public import Silver.ArrayBindingsNativeEquations
@@ -249,7 +249,13 @@ def tableReadStep (recurse : TableReader) (text : Source) (position : Nat) (name
     tableGroupStep (@recurse) text first names maskFirst maskAfter arrays initials elaborating arrayReads
   else tableAtomStep (@recurse) text first names maskFirst maskAfter allowSign arrays initials elaborating arrayReads
 
+def collectOpenings (text : Source) (current : Precedence.OpeningRun) : Precedence.OpeningRun :=
+  if bounded : current.position ≤ text.length + 1 then
+    Precedence.openings text current.position current.additional bounded else current
+
 structure Calls where
+  openingsModel : Source → Precedence.OpeningRun → Precedence.OpeningRun
+  readOpenings : Source → Nat → Precedence.OpeningRun
   lookupModel : Source → Environment → Nat → Nat → Nat → optParam Nat 0 → optParam Nat 0 → Nat
   lookup : Source → Environment → Nat → Nat → optParam Nat 0 → optParam Nat 0 → Nat
   readReference : Source → Nat → NameReference
@@ -278,6 +284,8 @@ structure Calls where
   lowercase : Nat → Nat
 
 def modelCalls : Calls where
+  openingsModel := collectOpenings
+  readOpenings := fun text position => collectOpenings text ⟨position, 0⟩
   lookupModel := @lookupFrom
   lookup := @ScalarExpression.lookup
   readReference := ScalarExpression.readReference
