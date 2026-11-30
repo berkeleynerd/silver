@@ -1,0 +1,267 @@
+{
+  "tree": "53240e2e60",
+  "open_issue_snapshot_count": 121,
+  "concrete_delivery_residuals_without_dedicated_issue": {
+    "count": 2,
+    "umbrella_only": [
+      {
+        "id": "R1",
+        "issue": 33,
+        "topic": "local use/context visibility"
+      }
+    ],
+    "no_issue": [
+      {
+        "id": "R2",
+        "topic": "existing argument initializer placement/forms"
+      }
+    ]
+  },
+  "future_generated_stage_groups_without_dedicated_open_issue": [
+    {
+      "stage": 5,
+      "line": 189,
+      "adds": "Boolean objects",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 6,
+      "line": 217,
+      "adds": "integer division",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 7,
+      "line": 287,
+      "adds": "while loops",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 8,
+      "line": 407,
+      "adds": "functions",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 9,
+      "line": 547,
+      "adds": "characters",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 10,
+      "line": 604,
+      "adds": "string indexing",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 11,
+      "line": 716,
+      "adds": "records",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 12,
+      "line": 793,
+      "adds": "multidimensional arrays",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 13,
+      "line": 916,
+      "adds": "case statements",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 14,
+      "line": 1034,
+      "adds": "floating point",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 15,
+      "line": 1055,
+      "adds": "conditional expressions",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 16,
+      "line": 1141,
+      "adds": "floating-point images",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 17,
+      "line": 1239,
+      "adds": "unconstrained arrays",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 18,
+      "line": 1327,
+      "adds": "text parsing",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 19,
+      "line": 1372,
+      "adds": "enumerations",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 20,
+      "line": 1443,
+      "adds": "standard input",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 21,
+      "line": 1509,
+      "adds": "modular types",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 22,
+      "line": 1577,
+      "adds": "file input",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 23,
+      "line": 1616,
+      "adds": "exit status",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 24,
+      "line": 1658,
+      "adds": "big numbers",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 25,
+      "line": 1715,
+      "adds": "file output",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 26,
+      "line": 1752,
+      "adds": "further arguments",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 27,
+      "line": 1791,
+      "adds": "string ordering",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 28,
+      "line": 1826,
+      "adds": "packages",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 29,
+      "line": 1850,
+      "adds": "exponentiation",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 30,
+      "line": 1880,
+      "adds": "generics",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 31,
+      "line": 1901,
+      "adds": "block statements",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 32,
+      "line": 1924,
+      "adds": "membership tests",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 33,
+      "line": 1947,
+      "adds": "tagged types",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 34,
+      "line": 1965,
+      "adds": "recursive procedures",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 35,
+      "line": 1981,
+      "adds": "standard error",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 36,
+      "line": 1996,
+      "adds": "access types",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 37,
+      "line": 2011,
+      "adds": "fixed point",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 38,
+      "line": 2025,
+      "adds": "integer object size clause",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 39,
+      "line": 2035,
+      "adds": "static integer types",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 40,
+      "line": 2045,
+      "adds": "Integer object Size attribute reads",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 41,
+      "line": 2055,
+      "adds": "fixed string replacement",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 42,
+      "line": 2065,
+      "adds": "unicode identifiers",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 43,
+      "line": 2075,
+      "adds": "assignment target name",
+      "dedicated_open_issue": null
+    },
+    {
+      "stage": 44,
+      "line": 2085,
+      "adds": "variant records",
+      "dedicated_open_issue": null
+    }
+  ],
+  "dedicated_open_stage_mapping": {
+    "2": 11,
+    "3": 12,
+    "4": 395
+  }
+}
