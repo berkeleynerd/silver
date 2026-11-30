@@ -313,3 +313,45 @@ comparison or evidence of implementation correctness.
 At this second checkpoint all 154 compressed artifacts and the separately
 retained original design/review files were checked against their manifests;
 document whitespace checks passed. No complete-feature claim follows.
+
+## Call-free dispatch and checked grouping — 2026-11-30, 16:01–16:14 UTC
+
+The call-free native dispatch snapshot is `1e3300b055`. Managed build
+`20261130T160250-904c0a1dc69d` passed in 10.07 seconds. The source was frozen
+through the two regression selections below; all 141 captured native source
+files in each test input map hash-equal that commit. The installed compiler was
+not rebuilt between these runs. The canonical test run also captures its binary
+hash. These are focused regressions, not complete feature or suite validation.
+
+| Run | Scope and outcome | Managed / unittest elapsed |
+| --- | --- | --- |
+| `20261130T161059-07dd52ec79b1` | Failed invocation: a relative selector path was resolved inside the Alire toolchain context. No test executed. | 4.27 s / none |
+| `20261130T161119-e9ff89717237` | 74 existing admission tests passed across Boolean arrays/objects, predicates, String/Character, scalar guards, Integer arrays, String assignment and ordinary Integer operators. | 146.51 s / 141.723 s |
+| `20261130T161406-fbb5560649dd` | Five new predictive-dispatch tests passed: grouped typed relations; literal/comment delimiters; malformed and wrong-kind payloads; short-circuit flow; exact 4,096-byte Boolean/Integer grouping controls. | 16.25 s / 6.967 s |
+
+Both successful runs used a 16 MiB stack and five managed workers on CPUs 1–5,
+leaving the producer's CPU 0 and Lean's CPUs 6–7 available. The 74-test custom
+selector and exact selected identities are retained in `call-free-dispatch/`.
+It excludes native compile/execute methods and the Rosetta/compiled bounded-prefix
+methods; it does not claim full module coverage. The additional canonical tests
+are in `tests/test_predictive_dispatch.py`. No nested calls were enabled by this
+snapshot. A later source inspection identified a remaining malformed-group
+fallback that must be repaired with predictive head-kind dispatch before calls;
+passing these cases does not establish absence of repeated parsing for all inputs.
+
+The following incremental Lean checks passed with two workers/threads on CPUs
+6–7. These establish model/grammar/effect facts; binding to the final relocated
+native source and the complete combined assurance remain outstanding.
+
+| Run | Scope | Declarations | Managed elapsed |
+| --- | --- | ---: | ---: |
+| `20261130T160105-c5d0e63ccbce` | `ApplicationPackageExpressionEffects` | 27,684 | 19.04 s |
+| `20261130T160553-a40723338a7d` | `ScalarPrecedenceCheckedExpression`, `ScalarPrecedenceGroupRuns` | 6,484 | 24.95 s |
+| `20261130T160720-78f6a3ff3728` | Group restoration joined to ordinary checked grammar | 6,491 | 21.07 s |
+| `20261130T161048-9e7d76160b10` | `ScalarPrecedenceReaderGroups`, all three public modes | 6,715 | 24.09 s |
+
+The last three proof commits `828a97c01c`, `745964ce72`, `2470af36bb` are
+integrated as `37285eb04a`, `d122915f7d`, `fd2a6f22e9`. Their ordinary-reader
+premises, explicit masks/modes and source-length adequacy remain visible in the
+statements. This evidence does not equate those model results with completion
+of the final actual-source bridge.
