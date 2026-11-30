@@ -848,3 +848,80 @@ report audit and expected output ` 6 14\n`. Its test is committed as
 and a subsequent state write changes the later call's result. It complements
 the initializer snapshot tests, rather than replacing their complete run or
 the universal proof.
+
+## Native coverage preflight and focused reuse
+
+`native-coverage-preflight/` retains the diagnostic inventory, supplemental
+source-level dependency walk, applicability comparison and their scratch
+producers. The inventory compares authorization `91bc7c0074` with frozen native
+implementation `c3983faa0e`; its run census stops at 19:55 and therefore omits
+later successes above. It is a planning aid for complete-contract coverage,
+not proof evidence by itself. Source-level contracts, ghost bodies and constants
+add dependency edges missing from compiled `.ali` call records. The planned
+output-profile containing-unit check must account for all 329 current source
+subprogram names plus the package entity; its report remains outstanding.
+
+The lead accepts the six retained focused results named in
+`native-focused-applicability.json.gz` for this native snapshot: the complete
+scalar and array-binding units, and `Record_Policy`, `Record_OK`,
+`Raw_Record_Policy` and `Mixed_Record_Congruence`. The comparison verifies their
+original successful raw reports, canonical options/tool identities, unchanged
+non-Ada captured inputs and every differing native input. The scalar and array
+units have unchanged complete native dependency closures. The report helpers'
+closure changes only in the array-binding unit, which it imports exclusively
+through the unchanged function/procedure formal `Type_Id : Type_Count` fields.
+That subtype, `Max_Types`, and its `Max_Source_Length` bound are unchanged;
+the changed element table, hull and read functions are unreferenced by this
+closure. The source inspection and exact compared hashes are retained in the
+applicability record. This preserves applicable full-helper results without
+claiming that the earlier full input inventories equal today's entire project.
+
+Four affected report consumers—`List_From`, `Raw_List_From`,
+`Mixed_List_Items_Congruence` and `List_OK`—still require their current canonical
+checks. The three high-risk output-profile helpers, containing-unit coverage,
+complete native audit and final Lean/source checkpoint remain mandatory.
+No helper is accepted on a failing-line-only or inlined-caller result.
+
+## Reached-flow and interval-cell source joins — through 20:24 UTC
+
+The [next focused index](resumed-2024-run-index.json) retains 18 completed
+attempts after the preceding census: seven successes and eleven Lean
+construction/elaboration failures. Each failure keeps its original log and
+outcome. The five successful Lean scopes below used incremental builds and fresh
+axiom audits; every captured audited module hash matches the listed integration.
+
+| Focused source/model scope | Run | Audited modules / declarations | Integration |
+| --- | --- | ---: | --- |
+| Physical group-marker scan and typed operand classification | `20261130T200652-d3e2a4e0e264` | 286 / 30,433 | `f9b0245334` |
+| Boolean/aggregate declarations and component versus joint occurrence tables | `20261130T201107-c7b02f57aee6` | 288 / 30,822 | `160112d170` |
+| Inherited condition readings and Integer/Boolean component grammar | `20261130T201244-0c76c556494a` | 288 / 30,496 | `9537fa8fbd` |
+| Inherited relations in reached short-circuit flow | `20261130T202003-345667c025e0` | 289 / 30,548 | `bda6366a53` |
+| Stored interval-cell projection, physical hull agreement and singleton conservation | `20261130T202021-2f6626901af3` | 81 / 9,117 | `1187245ae8` |
+
+The canonical complete `Array_Values_At` contract passes
+`20261130T200726-8f77edb52e68`: 2 flow / 64 proof, 842.902 seconds. The
+ten loop-initialization and ten invariant-preservation checks, six assertions
+and full postcondition pass. `Read_Many_Inputs` then passes its full contract on
+the same interval-cell native snapshot in `20261130T202133-e301ab27dc6a`:
+2 flow / 33 proof, 127.710 seconds. Both use five workers on CPUs 0–4;
+the source and initializer focuses retain CPUs 6–7 and CPU 5 respectively.
+The third high-risk reader, `Read_Relation_Into`, remains running at this cutoff.
+
+The reached-relation theorem invokes the inherited reader using the flow from
+the actual left result and logical operator. Its currently proved premises still
+use the old scalar overlay invariant. Native `Reads_Flow_Bounds` and `Bare_Target`
+also refine immutable non-singleton snapshots; the old Lean refinability and
+immutable-overlay predicates do not yet represent that case. The source worker
+owns their generalization and affected proof callers. The interval-cell projection
+separately handles stored and symbolic array metadata, partial/inactive pools and
+arbitrary endpoint ordering within machine bounds; concrete ordered declaration
+and header traversal remains in progress.
+
+The legacy function `Definition.result : Actual` and initializer fields cannot
+directly contain the new mixed calls. The declaration workers are constructing
+source-ordered callable prefixes over the existing `Occurrence.Bodies` interface
+and proving its `SameDeclarations`/`Body.Sound` laws, so earlier new-style bodies
+can be selected without a second call interpreter or an assumed self-soundness
+premise. The source-derived construction, #469 assignment reading, expression-body
+producer/source bridge and complete endpoints remain required. These focused
+results are not final assurance or a feature-completion claim.
