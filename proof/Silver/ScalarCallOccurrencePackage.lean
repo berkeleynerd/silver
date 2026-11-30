@@ -107,6 +107,20 @@ theorem checkedPackage_preserves {earlier : RoutineLibrary} {definition : Routin
   intro cell
   exact (congrArg (fun f => readCell f cell) frameEq).trans (untouched cell (by simp))
 
+theorem program_bodies_sound (caller : Caller) {localDefinitions : List Definition}
+    {packages : List PhasedRoutineEntry} {schema : StateSchema} {library : RoutineLibrary}
+    (globals : State → Frame)
+    (localChecked : DefinitionsChecked [] localDefinitions) (valid : schema.Valid)
+    (forms : ∀ entry ∈ packages, entry.Form schema) (packageChecked : checkPhasedLibrary schema packages = some library)
+    (privateFits : ∀ state, caller.stateInvariant state → schema.Fits (globals state)) :
+    ∀ id body, bodiesOf localDefinitions (packageFrom globals .empty 1 packages) id = some body →
+      ∀ flow, body.Sound (caller.Allows flow) := by
+  have established := (checkPhasedLibrary_sound valid forms packageChecked).2.2.1
+  apply bodiesOf_sound localChecked caller.Allows
+  intro index body found flow
+  exact packageFrom_sound globals established 1 index found (caller.Allows flow)
+    (fun state allowed => privateFits state allowed.1)
+
 theorem checked_program_operands (caller : Caller) {localDefinitions : List Definition}
     {packages : List PhasedRoutineEntry} {schema : StateSchema} {library : RoutineLibrary}
     {entries : List (Entry Operand)} (globals : State → Frame)
@@ -115,11 +129,8 @@ theorem checked_program_operands (caller : Caller) {localDefinitions : List Defi
     (privateFits : ∀ state, caller.stateInvariant state → schema.Fits (globals state))
     (originals : ∀ entry ∈ entries, ∀ arg ∈ entry.written, Operand.Readable caller arg.2.value) :
     let bodies := bodiesOf localDefinitions (packageFrom globals .empty 1 packages)
-    Agrees caller.Allows (checkAt (operandOps caller) entries bodies) (evaluateAt (operandOps caller) entries bodies) := by
-  have established := (checkPhasedLibrary_sound valid forms packageChecked).2.2.1
-  apply checked_local_and_package_operands caller localChecked _ originals
-  intro index body found flow
-  exact packageFrom_sound globals established 1 index found (caller.Allows flow)
-    (fun state allowed => privateFits state allowed.1)
+    Agrees caller.Allows (checkAt (operandOps caller) entries bodies) (evaluateAt (operandOps caller) entries bodies) :=
+  checked_execution (operandOps_sound caller) originals
+    (program_bodies_sound caller globals localChecked valid forms packageChecked privateFits)
 
 end Silver.ScalarFunctions.Occurrence
