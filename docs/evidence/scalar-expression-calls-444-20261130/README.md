@@ -1,7 +1,8 @@
-# Scalar expression capability: planning and first producer evidence
+# Scalar expression capability: planning and focused implementation evidence
 
 This packet supports #444 / milestone 29 and the first increment #461. It
-contains bounded source/design analyses and experimental producer evidence.
+contains bounded source/design analyses, experimental producer evidence and
+canonical focused implementation checks.
 It is not a complete native or Lean assurance checkpoint and does not establish
 support for the planned language. The authorization is on main through PR #460;
 the capability plan is in `docs/scalar-expression-calls.md`.
@@ -83,3 +84,104 @@ fixture/invocation errors. It blocks the expensive integrated checkpoint and is
 being repaired without reducing admitted source capacity. These failed runs
 remain failed. The initial failed build's `reports/` files are snapshots of
 already-present reports, not outputs produced by that failed compilation.
+
+## Grouping repair and focused contracts — 2026-11-30
+
+The implementation snapshot for the native checks below is `9cfb5a9553`.
+It includes the stack-depth repair `4164fc9cb6` and two fresh current-cursor
+Static ghost calls; the latter change is proof-only. The source budget work
+`bddad70b85` was imported as `a7ca69210c`, the base of this evidence update.
+Exact run inputs and tool settings remain in the original events, rather than
+being inferred from the later documentation commit.
+The recorded digests of `silver_scalar_expressions.ads`, its body,
+`silver_scalars.ads` and `silver_output_profile.adb` match those Git bytes in
+each of the five native successes below.
+
+The [depth record](native-depth-evidence.md) distinguishes the prior executable,
+first candidate and repaired executable. The candidate failed at 2,004 nested
+parentheses in a 4,096-byte source with an 8 MiB soft stack. The repaired binary
+accepted that input and all ten other prescribed repair cases in
+`20261130T145816-10e7850904f0`; its sources and probe scripts are retained in
+`depth-input/`. The combined 27-test run `20261130T145911-aefaa2826d84` passes
+(48.07 s managed elapsed). These observations do not establish universal
+parser assurance.
+
+The canonical native checks use the final solver policy, complete helper
+contracts and the full declared domains. Each successful report records empty
+`skip_flow_proof`, `skip_proof` and `pragma_assume` lists. The
+[native focused record](native-focused-461.md) explains coverage and the proof
+repair; dependency contracts in GNATprove's ordinary `assumptions` metadata
+remain distinct from `pragma_assume`.
+
+| Run | Complete focused scope | Owned entities | Flow / proof | Managed elapsed |
+| --- | --- | ---: | ---: | ---: |
+| `20261130T151016-ebb3beb768e7` | Whole `Silver_Scalar_Expressions` | 33 | 63 / 433 | 115.79 s |
+| `20261130T151300-1573ebe766d9` | Whole `Silver_Scalars`, including `Absolute` | 29 | 28 / 17 | 10.00 s |
+| `20261130T151412-fc972e6349ec` | `Silver_Output_Profile.Work_Tail` | 1 | 2 / 43 | 32.75 s |
+| `20261130T151540-2c1e8cf3bfe3` | `Silver_Output_Profile.Within_Work_Budget` | 1 | 2 / 90 | 73.79 s |
+| `20261130T151657-4878a643b640` | `Silver_Output_Profile.Charge_Unit` | 1 | 8 / 29 | 32.23 s |
+
+The first whole-parser attempt `20261130T150211-2f78791897a8` remains failed
+(383.28 s): precisely two unproved assertions, `VC_ASSERT` at
+`silver_scalar_expressions.adb:574:38` and `:678:38`. The successful rerun
+follows the changed ghost-call source; it does not relabel the failed run.
+The two whole-unit successes used six automatic workers on CPUs 0–5. The three
+budget helpers used five automatic workers on CPUs 0–4, preserving capacity
+for concurrent Lean and the separately managed design review.
+
+## Focused Lean foundations and retained failures
+
+These are focused incremental builds and axiom audits, with the existing
+allowed foundations `[propext, Classical.choice, Quot.sound]`. They are not a
+clean complete kernel/provenance checkpoint. Native execution and Lean build
+durations are separate from whole-team elapsed time.
+
+| Run | Successful scope and implementation | Audited declarations | Managed elapsed |
+| --- | --- | ---: | ---: |
+| `20261130T144320-1360e294a816` | Typed interval/obligation foundation at `8eac79c72c`: `IntegerChecks`, `ScalarExpressionConstants`, `ScalarProcedureNoninterference` | 7,735 | 59.46 s |
+| `20261130T145354-c013895b1629` | Numeric source bridge `f810a35222`: `ScalarsNativeSourceBridge` | 3,289 | 135.96 s |
+| `20261130T145750-8e9402f0b09f` | `ApplicationAdmissionChargeEquations` | 16,681 | 92.12 s |
+| `20261130T151257-66d7a3ab0489` | Budget work `bddad70b85`: `ApplicationAdmissionChargeBinding`, `ApplicationAdmissionChargeSourceCandidate`, `ComposeHelperEquations`, `ComposeModelRecursion`, `ComposeWorkBudgetSource` | 25,143 | 19.53 s |
+| `20261130T151615-edeac8c47e91` | Grammar foundation `cab6d89143`: `ScalarPrecedenceRecognition` | 3,874 | 19.42 s |
+
+The retained unsuccessful Lean runs are:
+
+| Run | Failure retained with original outcome | Managed elapsed |
+| --- | --- | ---: |
+| `20261130T144835-5b453271e393` | Source-certificate spelling before the numeric bridge | 2.57 s |
+| `20261130T145236-3d485b6d1a43` | Local source-equation reduction before the numeric bridge | 22.37 s |
+| `20261130T145953-747281a8ec7b` | Missing local `let` unfold in `ApplicationAdmissionChargeImports`; subsequent budget repair adds it | 556.58 s |
+| `20261130T151026-dc3c12cd649d` | Mixed batch builds budget targets but fails the independent grammar syntax; the fresh budget-only success is recorded above | 123.80 s |
+| `20261130T151358-7b9b13f3cd07` | Grammar simplifier/proof issues | 14.51 s |
+| `20261130T151508-03bed6cb882e` | Remaining grammar proof issue and deprecated lemma warning | 11.37 s |
+
+Lean runs used CPUs 6–7 with two Lake workers and two Lean threads per process,
+except `20261130T151358-7b9b13f3cd07`, which used CPU 7 and one worker/thread
+during the review handoff. The events retain the actual reduction reasons.
+Failed logs are retained from their run's `reports/` directory; earlier output
+snapshots in `previous-evidence/` and `previous-reports/` are not copied again.
+
+## Evidence scope at this checkpoint
+
+The native and Lean designers selected GPT-6 Astra Max; the routine evidence
+subthread selected GPT-6.1 Sol High. These are selected launch settings; live
+model/effort telemetry and token/cost totals were unavailable. The lead's live
+model/effort was not independently exposed. The separately managed Fable 5.2
+Max read-only design review of `9cfb5a9553` was still running when this record
+was prepared; no result or review acceptance is claimed here.
+
+`implementation-run-index.json` provides compact outcomes, scopes, allocations,
+counts and input fingerprints. The exact events are retained once per run;
+there are no additional copies of their large input maps. New native artifacts
+retain the relevant unit's `.spark`, JSON/SARIF and text reports, rather than
+duplicating every unrelated unit or previous report. The existing manifest
+covers all compressed bytes. Compression used one process on CPU 0 and no
+proof/build/test command was run by this evidence subthread.
+All 102 compressed artifacts in the extended manifest were decompressed and
+checked against their recorded sizes and SHA-256 digests; document whitespace
+checks also passed.
+
+The complete source reader/certificate correspondence, affected caller and
+policy checks, complete native/Lean checkpoint, independent implementation
+review, later call/initializer/expression-function increments and final delivery
+remain outstanding. No new supported-language claim is made by these records.

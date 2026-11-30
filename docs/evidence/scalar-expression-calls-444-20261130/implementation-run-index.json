@@ -1,0 +1,761 @@
+[
+  {
+    "run_id": "20261130T144320-1360e294a816",
+    "host": "linux-x86_64",
+    "scope": [
+      "Silver.IntegerChecks",
+      "Silver.ScalarExpressionConstants",
+      "Silver.ScalarProcedureNoninterference"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 59.455183765,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "bf0712ffe6f31a7114683e03989583fa07d93993d51943faf2debd74ca86a493"
+    ]
+  },
+  {
+    "run_id": "20261130T144835-5b453271e393",
+    "host": "linux-x86_64",
+    "scope": [
+      "Silver.ScalarsNativeEquations"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 2.571295054,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "2bf1e699ff9d8a99a18f5bce996339f8cc81c82a7da448542bd42e080976c8c0"
+    ]
+  },
+  {
+    "run_id": "20261130T145236-3d485b6d1a43",
+    "host": "linux-x86_64",
+    "scope": [
+      "Silver.ScalarsNativeEquations"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 22.371175388,
+    "failure_keys": [
+      "lean:build:Silver/ScalarsNativeEquations.lean:115:15:unsolved goals",
+      "lean:build:Silver/ScalarsNativeEquations.lean:28:16:unsolved goals"
+    ],
+    "input_fingerprints": [
+      "43dfbd02ec07f56d87faefadff5e023a28257beaf601cd0750bac7eb8af86ab7"
+    ]
+  },
+  {
+    "run_id": "20261130T145354-c013895b1629",
+    "host": "linux-x86_64",
+    "scope": [
+      "Silver.ScalarsNativeSourceBridge"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 135.957412727,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "506fd58540edb92512a601e95f7529b29482defc6299e975ed0e691548fd179f"
+    ]
+  },
+  {
+    "run_id": "20261130T145446-2c428fd60465",
+    "host": "linux-x86_64",
+    "scope": [
+      "mode:all",
+      "compiler"
+    ],
+    "cpu_affinity": [
+      0
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 4.473963314,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "0724ca7b34ce2ba691406d45a1d962eaed5ac62c65d90e70596d65db689e14d2",
+      "45867d5d2d88e04b445d6976cc46786439e6b53f24a915ecbdfc8527faed2f92"
+    ]
+  },
+  {
+    "run_id": "20261130T145635-dcdac85ee680",
+    "host": "linux-x86_64",
+    "scope": [
+      "mode:all",
+      "compiler"
+    ],
+    "cpu_affinity": [
+      0
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 9.788820921,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "112e11798b43229d1065b47590cdbd75227428431a5aa03059dcbe9d94884207",
+      "597559acd3e099b8c9d4650f5508b9de4ce68fcc01afefdd3b14be1686bf0eca"
+    ]
+  },
+  {
+    "run_id": "20261130T145726-709cadec821a",
+    "host": "linux-x86_64",
+    "scope": [
+      "compiler"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 6,
+        "automatic": 6,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 5.100152763,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "57467225cc4ec92bde70347ddb166232d1501aa51d6a954ce84715336e498949",
+      "dabe50f6a616dfc41cec2e0e802d305906e55f3983d41c1ab90d282480992850"
+    ]
+  },
+  {
+    "run_id": "20261130T145750-8e9402f0b09f",
+    "host": "linux-x86_64",
+    "scope": [
+      "Silver.ApplicationAdmissionChargeEquations"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 92.124505994,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "fb2ee677affdfa45dfa4d31c1cbcd21f83f18679ff262ecb2cca773e8cf4d731"
+    ]
+  },
+  {
+    "run_id": "20261130T145816-10e7850904f0",
+    "host": "linux-x86_64",
+    "scope": [
+      "mode:all",
+      "compiler"
+    ],
+    "cpu_affinity": [
+      0
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 5.946282242,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "60c68d81b6f37a36a19e791a21403d755aebeaec4a09c18a8b81989e6902c31c",
+      "f076739e0c5542dbb6069f2a573cc7426dcbab6e163df33736d8a4e4ef6c1b78"
+    ]
+  },
+  {
+    "run_id": "20261130T145911-aefaa2826d84",
+    "host": "linux-x86_64",
+    "scope": [
+      "-k",
+      "NativeOperatorReportTests",
+      "-k",
+      "OperatorReassociationAdvisoryTests",
+      "-k",
+      "IntegerLoopsTests.test_scalar_literals_and_every_intermediate_operation",
+      "-k",
+      "IntegerDivisionTests.test_admission",
+      "-k",
+      "OrdinaryIntegerExpressionTests"
+    ],
+    "cpu_affinity": [
+      0
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 6,
+        "requested": 1
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 48.074751544,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "a231e101604b155ecc947080863312acb3a8d91c9520f1bacb15732318677d5f",
+      "429f3cd65a8cf62606d30126713165b80ac87168fecdfda2f5a0b6cf88f2ed5a"
+    ]
+  },
+  {
+    "run_id": "20261130T145953-747281a8ec7b",
+    "host": "linux-x86_64",
+    "scope": [
+      "Silver.ApplicationAdmissionChargeBinding",
+      "Silver.ApplicationAdmissionChargeSourceCandidate",
+      "Silver.ComposeHelperEquations"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 556.578408364,
+    "failure_keys": [
+      "lean:build:Silver/ApplicationAdmissionChargeImports.lean:42:16:Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    ],
+    "input_fingerprints": [
+      "3ba99ea7323b77a5a6a9f6f9c8f0ec176446f4cffde930b521bb7ce4cb162763"
+    ]
+  },
+  {
+    "run_id": "20261130T150211-2f78791897a8",
+    "host": "linux-x86_64",
+    "scope": [
+      "compiler",
+      "silver_scalar_expressions"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 6,
+        "automatic": 6,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 383.284611429,
+    "failure_keys": [
+      "silver_scalar_expressions.adb:574:38:VC_ASSERT",
+      "silver_scalar_expressions.adb:678:38:VC_ASSERT"
+    ],
+    "input_fingerprints": [
+      "2c79001a972c3fdb422451081e6bd3c43168cbab0e42107448d6b8466156547c",
+      "fbbe68801a6d49151023e84a47290c3ff6bfed4c7c8ac5f3a4967ea58a73d0fa"
+    ]
+  },
+  {
+    "run_id": "20261130T151016-ebb3beb768e7",
+    "host": "linux-x86_64",
+    "scope": [
+      "compiler",
+      "silver_scalar_expressions"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 6,
+        "automatic": 6,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 115.793601903,
+    "focused_report": {
+      "entity_count": 33,
+      "flow_checks": 63,
+      "proof_checks": 433
+    },
+    "failure_keys": [],
+    "input_fingerprints": [
+      "2c79001a972c3fdb422451081e6bd3c43168cbab0e42107448d6b8466156547c",
+      "ffdbf42b4dcd62110b851c5a7af949a94575df32e4d75e667e10f70b9aed4a36"
+    ]
+  },
+  {
+    "run_id": "20261130T151026-dc3c12cd649d",
+    "host": "linux-x86_64",
+    "scope": [
+      "Silver.ApplicationAdmissionChargeBinding",
+      "Silver.ApplicationAdmissionChargeSourceCandidate",
+      "Silver.ComposeHelperEquations",
+      "Silver.ComposeModelRecursion",
+      "Silver.ComposeWorkBudgetSource",
+      "Silver.ScalarPrecedenceRecognition"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 123.802548361,
+    "failure_keys": [
+      "lean:build:Silver/ScalarPrecedenceSyntax.lean:106:0:unused termination hints, function is not recursive",
+      "lean:build:Silver/ScalarPrecedenceSyntax.lean:36:2:unsolved goals",
+      "lean:build:Silver/ScalarPrecedenceSyntax.lean:37:5:unknown tactic",
+      "lean:build:Silver/ScalarPrecedenceSyntax.lean:53:2:Tactic `split` failed: Could not split an `if` or `match` expression in the goal",
+      "lean:build:Silver/ScalarPrecedenceSyntax.lean:89:2:`dsimp` made no progress"
+    ],
+    "input_fingerprints": [
+      "414076e19a4ef675d8a62d2747fce9c946103b422a97efc1af8a3d5e76f1691f"
+    ]
+  },
+  {
+    "run_id": "20261130T151257-66d7a3ab0489",
+    "host": "linux-x86_64",
+    "scope": [
+      "Silver.ApplicationAdmissionChargeBinding",
+      "Silver.ApplicationAdmissionChargeSourceCandidate",
+      "Silver.ComposeHelperEquations",
+      "Silver.ComposeModelRecursion",
+      "Silver.ComposeWorkBudgetSource"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 19.5341191,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "c1f7e0087cf0d2752ac6f03f60dfab5b8ebc59f912d110f947b69748c829994e"
+    ]
+  },
+  {
+    "run_id": "20261130T151300-1573ebe766d9",
+    "host": "linux-x86_64",
+    "scope": [
+      "compiler",
+      "silver_scalars"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 6,
+        "automatic": 6,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 10.00216596,
+    "focused_report": {
+      "entity_count": 29,
+      "flow_checks": 28,
+      "proof_checks": 17
+    },
+    "failure_keys": [],
+    "input_fingerprints": [
+      "a919e4b107073ad7d22993e91683e50649adfd446b29ad692eae612edf14c786",
+      "cea1ca843b1a8a0ccfb419fb20daa36a96a5d7a2f66f60726977cb1a3eba572d"
+    ]
+  },
+  {
+    "run_id": "20261130T151358-7b9b13f3cd07",
+    "host": "linux-x86_64",
+    "scope": [
+      "Silver.ScalarPrecedenceRecognition"
+    ],
+    "cpu_affinity": [
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 14.508825774,
+    "failure_keys": [
+      "lean:build:Silver/ScalarPrecedenceRecognition.lean:203:40:unsolved goals",
+      "lean:build:Silver/ScalarPrecedenceRecognition.lean:206:50:unsolved goals",
+      "lean:build:Silver/ScalarPrecedenceRecognition.lean:48:4:`dsimp` made no progress",
+      "lean:build:Silver/ScalarPrecedenceRecognition.lean:63:33:unsolved goals",
+      "lean:build:Silver/ScalarPrecedenceRecognition.lean:69:24:This simp argument is unused:",
+      "lean:build:Silver/ScalarPrecedenceRecognition.lean:69:33:This simp argument is unused:",
+      "lean:build:Silver/ScalarPrecedenceRecognition.lean:69:6:This simp argument is unused:"
+    ],
+    "input_fingerprints": [
+      "e16a71920d808dcd58d852c653bd17a4dbb03b07b23767547fae71cf951e9350"
+    ]
+  },
+  {
+    "run_id": "20261130T151412-fc972e6349ec",
+    "host": "linux-x86_64",
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:954"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 5,
+        "automatic": 5,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 32.75132781,
+    "focused_report": {
+      "entity_count": 1,
+      "flow_checks": 2,
+      "proof_checks": 43,
+      "subprograms": [
+        "Silver_Output_Profile.Work_Tail"
+      ]
+    },
+    "failure_keys": [],
+    "input_fingerprints": [
+      "4032ebd3788899277369df54f228905e92b9c430a5eef996f824287d7f7704e7",
+      "a44e0459eb4222c4ca3b6218d4f07938afbb6d8de5a217e826d5b3e12f57933b"
+    ]
+  },
+  {
+    "run_id": "20261130T151508-03bed6cb882e",
+    "host": "linux-x86_64",
+    "scope": [
+      "Silver.ScalarPrecedenceRecognition"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 11.373074113,
+    "failure_keys": [
+      "lean:build:Silver/ScalarPrecedenceRecognition.lean:213:19:omega could not prove the goal:",
+      "lean:build:Silver/ScalarPrecedenceRecognition.lean:213:8:`if_pos` has been deprecated: Use `ite_eq_left` instead"
+    ],
+    "input_fingerprints": [
+      "a7dcad1a03aa074a2af508b35ae73ba8cd992373d270592e17754a085408de13"
+    ]
+  },
+  {
+    "run_id": "20261130T151540-2c1e8cf3bfe3",
+    "host": "linux-x86_64",
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:988"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 5,
+        "automatic": 5,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 73.788068178,
+    "focused_report": {
+      "entity_count": 1,
+      "flow_checks": 2,
+      "proof_checks": 90,
+      "subprograms": [
+        "Silver_Output_Profile.Within_Work_Budget"
+      ]
+    },
+    "failure_keys": [],
+    "input_fingerprints": [
+      "a2de555c4c26509cb627497731c41a0982e986f6e7e1602a95e8e9b0f233d471",
+      "daef7a45cc3b773616319c913a08236e7878a86c7fd9fab76881a5adb95b4d53"
+    ]
+  },
+  {
+    "run_id": "20261130T151615-edeac8c47e91",
+    "host": "linux-x86_64",
+    "scope": [
+      "Silver.ScalarPrecedenceRecognition"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 19.421186662,
+    "failure_keys": [],
+    "input_fingerprints": [
+      "2af7dbea5e6e4af4ab8ed6a5ddf51ad0ae948d60b5ed68dde6739a68bd7dfee9"
+    ]
+  },
+  {
+    "run_id": "20261130T151657-4878a643b640",
+    "host": "linux-x86_64",
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:9570"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 5,
+        "automatic": 5,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 32.225880481,
+    "focused_report": {
+      "entity_count": 1,
+      "flow_checks": 8,
+      "proof_checks": 29,
+      "subprograms": [
+        "Silver_Output_Profile.Charge_Unit"
+      ]
+    },
+    "failure_keys": [],
+    "input_fingerprints": [
+      "f9ceb540acfb4fdf834f7ff240af410b3fb39b67da2ad0c635ccb0fc6843f053",
+      "c330bf535c6074ccfa12771d6c344057b7e275d898e376cc0573ea6d1b467650"
+    ]
+  }
+]
