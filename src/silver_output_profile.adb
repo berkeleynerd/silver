@@ -991,7 +991,7 @@ is
                then Scalar_Expressions.Invalid
                else (Close_After,
                  Array_Bindings.Read_Bounds (Arrays, Initials, Elaborating, Target, Subscript.Bounds),
-                 Subscript.Operands + 1, False)))));
+                 Subscript.Operands + 1, False, Subscript.Reads)))));
 
    function Read_Atom
      (Text : String; Position : Literal_Position; Names : Scalar_Expressions.Environment;
@@ -1044,7 +1044,7 @@ is
                --  A scoped scalar index hides an outer array of the same spelling.
                elsif Index /= 0 then
                  (After, Scalars.Normalize (Scalar_Binding_At (Names, Facts, Declaration_Count, Index).Bounds),
-                  1, Names.Items (Index).Static)
+                  1, Names.Items (Index).Static, Scalar_Expressions.No_Reads)
                elsif Reference.Qualifier_First /= 0 then Scalar_Expressions.Invalid
                elsif Take_Token (Text, After, Apostrophe) /= 0 then
                  Scalar_Expressions.Read_Array_Attribute (Text, Position, Names, Arrays, Mask_First, Mask_After)
@@ -2984,13 +2984,13 @@ is
                 (Text, (if Constant_After /= 0 then Constant_After else Colon_After), Array_Keyword);
               Low : constant Scalar_Expressions.Expression_Result :=
                 (if Named_Id /= 0 then (Named_After, Scalars.Singleton
-                   (State.Array_Names.Names.Types.Items (Named_Id).Bounds.Lower), 1, True)
+                   (State.Array_Names.Names.Types.Items (Named_Id).Bounds.Lower), 1, True, Scalar_Expressions.No_Reads)
                  else Read_Integer_Expression
                 (Text, Take_Token (Text, Array_After, Left_Parenthesis), State.Scalar_Names,
                  Arrays => State.Array_Names.Names, Initials => State.Array_Names.Values, Elaborating => True));
               High : constant Scalar_Expressions.Expression_Result :=
                 (if Named_Id /= 0 then (Named_After, Scalars.Singleton
-                   (State.Array_Names.Names.Types.Items (Named_Id).Bounds.Upper), 1, True)
+                   (State.Array_Names.Names.Types.Items (Named_Id).Bounds.Upper), 1, True, Scalar_Expressions.No_Reads)
                  else Read_Integer_Expression
                 (Text, Take_Token (Text, Low.After, Range_Delimiter), State.Scalar_Names,
                  Arrays => State.Array_Names.Names, Initials => State.Array_Names.Values, Elaborating => True));
@@ -3328,13 +3328,13 @@ is
                 (Text, (if Constant_After /= 0 then Constant_After else Colon_After), Array_Keyword);
               Low : constant Scalar_Expressions.Expression_Result :=
                 (if Named_Id /= 0 then (Named_After, Scalars.Singleton
-                   (State.Array_Names.Names.Types.Items (Named_Id).Bounds.Lower), 1, True)
+                   (State.Array_Names.Names.Types.Items (Named_Id).Bounds.Lower), 1, True, Scalar_Expressions.No_Reads)
                  else Read_Integer_Expression
                 (Text, Take_Token (Text, Array_After, Left_Parenthesis), State.Scalar_Names,
                  Arrays => State.Array_Names.Names, Initials => State.Array_Names.Values, Elaborating => True));
               High : constant Scalar_Expressions.Expression_Result :=
                 (if Named_Id /= 0 then (Named_After, Scalars.Singleton
-                   (State.Array_Names.Names.Types.Items (Named_Id).Bounds.Upper), 1, True)
+                   (State.Array_Names.Names.Types.Items (Named_Id).Bounds.Upper), 1, True, Scalar_Expressions.No_Reads)
                  else Read_Integer_Expression
                 (Text, Take_Token (Text, Low.After, Range_Delimiter), State.Scalar_Names,
                  Arrays => State.Array_Names.Names, Initials => State.Array_Names.Values, Elaborating => True));

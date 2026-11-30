@@ -115,6 +115,34 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
                then Invalid_Reference else (Member_First, Member_After, First, After)))
          else (First, After, 0, 0)));
 
+   function Private_State_Of
+     (Info : Packages.Metadata; Object : Watched_Object) return Packages.State_Id is
+   begin
+      if Object.Present then
+         for State in 1 .. Info.State_Count loop
+            if State_Matches (Info.States (State), Object) then return State; end if;
+            pragma Loop_Invariant (Static =>
+              (for all Earlier in 1 .. State => not State_Matches (Info.States (Earlier), Object)));
+         end loop;
+      end if;
+      return 0;
+   end Private_State_Of;
+
+   function Object_Read
+     (Info : Packages.Metadata; Watch : Watched_Object; Definition : Packages.Name_Span;
+      Kind : Functions.Scalar_Kind; Qualified : Boolean) return Read_Effect is
+      Object : constant Watched_Object := (True, Definition, Kind);
+      Result : Read_Effect := No_Reads;
+   begin
+      if Qualified then return Result; end if;
+      Result.Watched_Object := Watch = Object;
+      declare State : constant Packages.State_Id := Private_State_Of (Info, Object);
+      begin
+         if State /= 0 then Result.State_Reads (State) := True; end if;
+      end;
+      return Result;
+   end Object_Read;
+
    function Read_Array_Attribute
      (Text : String; Position : Literal_Position; Names : Environment;
       Arrays : Silver_Array_Bindings.Metadata;
@@ -156,7 +184,7 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
            ((Scalars.Wide (Bounds.Upper) - Scalars.Wide (Bounds.Lower)) + 1));
       else return Invalid;
       end if;
-      return (Attribute_After, Bounds, 1, True);
+      return (Attribute_After, Bounds, 1, True, No_Reads);
    end Read_Array_Attribute;
 
    function Literal_Result
@@ -166,7 +194,7 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
         ((if Negative then -Number.Value else Number.Value),
          (if Negative then -Number.Value else Number.Value));
       begin (if Number.After = 0 or else not Checked.Safe then Invalid
-             else (Number.After, Checked.Bounds, 1, True)));
+             else (Number.After, Checked.Bounds, 1, True, No_Reads)));
 
    function Unary_Result (Operand : Expression_Result; Operator : Character)
       return Expression_Result is
@@ -193,7 +221,7 @@ package body Silver_Scalar_Expressions with SPARK_Mode => On is
       begin (if Left.After = 0 or else Right.After = 0 or else not Checked.Safe
                or else Left.Operands > Max_Operands - Right.Operands
              then Invalid else (Right.After, Checked.Bounds, Left.Operands + Right.Operands,
-                                Left.Static and then Right.Static)));
+                                Left.Static and then Right.Static, Union_Reads (Left.Reads, Right.Reads))));
 
    function Close_Result (Text : String; Value : Expression_Result) return Expression_Result is
      (declare After : constant Literal_Position := Symbol (Text, Value.After, ')');
