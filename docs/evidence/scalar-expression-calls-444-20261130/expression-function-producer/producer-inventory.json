@@ -1,0 +1,1560 @@
+{
+  "scope": "Experimental application-producer discovery. The manually transcribed source inventory is independent of producer entity or diagnostic records.",
+  "projection": "Source-policy reconstruction from the actual GNATprove layout. Only the value spans of immediate flow/proof record check_tree members are replaced with {}. The native reader was not run in this comparison.",
+  "application_policy_auditor": {
+    "path": "scripts/check_evidence.py",
+    "sha256": "2cf394682667f7886a547431f6c036623e894ed0c2473669d5a109662b9d1620"
+  },
+  "runs": {
+    "local": {
+      "run_id": "20261130T154427-0ef009045fd1",
+      "outcome": "success",
+      "managed_returncode": null,
+      "duration_seconds": 6.626301032,
+      "available_cpus": 8,
+      "worker_allocation": {
+        "actual": 1,
+        "automatic": 7,
+        "requested": 1
+      },
+      "cpu_affinity": [
+        0
+      ],
+      "resource_reason": "Match the shipped one-worker application proof recipe for expression-function producer discovery",
+      "task": "#464",
+      "inputs": {
+        "main.adb": "a5e9202ea95477f73163b6c5ada9ffb8b533cc41fc17f95e20828c6c8f386033",
+        "program.gpr": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb"
+      },
+      "effective_gnatprove_argv": [
+        "gnatprove",
+        "-P",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/expression-functions-464-producer/local/input/program.gpr",
+        "--subdirs=explore/expression-functions",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=continue",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--steps=100000",
+        "--timeout=0",
+        "--memlimit=1000",
+        "--no-loop-unrolling",
+        "--no-inlining",
+        "-j1"
+      ],
+      "report_location": "local/work/obj/explore/expression-functions/gnatprove",
+      "files": {
+        "gnatprove.out": {
+          "raw_bytes": 2541,
+          "sha256": "bb5984139fc0d942e1269a0437736e83839a10eebd3fce0d10969b48dfb8f9cb",
+          "managed_copy": "exploratory-evidence/0/obj/explore/expression-functions/gnatprove/gnatprove.out"
+        },
+        "gnatprove.sarif": {
+          "raw_bytes": 35406,
+          "sha256": "ee979eaa931593230a688d9161fd21585ba0314b5a60eb16ad507a4727d4113a",
+          "managed_copy": "exploratory-evidence/0/obj/explore/expression-functions/gnatprove/gnatprove.sarif"
+        },
+        "main~1.spark": {
+          "raw_bytes": 19078,
+          "sha256": "25a57416eec0bd86718303c8afaeb9e25778690d375b7fd503c42487b273e533",
+          "managed_copy": "exploratory-evidence/0/obj/explore/expression-functions/gnatprove/main~1.spark",
+          "projected_bytes": 17536,
+          "projected_sha256": "c4836599afbee72f2b5e6d543a5426d723ca1b6b0e64477c4cc6a80351a5d643"
+        }
+      },
+      "units": {
+        "main~1.spark": {
+          "coverage": [
+            {
+              "entity": "Main.Divide",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "main.adb",
+                  "line": 10
+                }
+              ],
+              "coverage": "all"
+            },
+            {
+              "entity": "Main.Guarded",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "main.adb",
+                  "line": 11
+                }
+              ],
+              "coverage": "all"
+            },
+            {
+              "entity": "Main.Ordinary",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "main.adb",
+                  "line": 7
+                }
+              ],
+              "coverage": "all"
+            },
+            {
+              "entity": "Main.Unused",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "main.adb",
+                  "line": 13
+                }
+              ],
+              "coverage": "all"
+            },
+            {
+              "entity": "Main.Mix",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "main.adb",
+                  "line": 14
+                }
+              ],
+              "coverage": "all"
+            },
+            {
+              "entity": "Main.Expression",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "main.adb",
+                  "line": 9
+                }
+              ],
+              "coverage": "all"
+            },
+            {
+              "entity": "Main",
+              "sloc": [
+                {
+                  "column": 11,
+                  "file": "main.adb",
+                  "line": 1
+                }
+              ],
+              "coverage": "all"
+            }
+          ],
+          "claims": [
+            {
+              "claim": {
+                "entity": "Main.Mix",
+                "predicate": "CLAIM_AORTE"
+              },
+              "dependencies": []
+            },
+            {
+              "claim": {
+                "entity": "Main.Guarded",
+                "predicate": "CLAIM_AORTE"
+              },
+              "dependencies": [
+                {
+                  "entity": "Main.Divide",
+                  "predicate": "CLAIM_EFFECTS"
+                },
+                {
+                  "entity": "Main.Divide",
+                  "predicate": "CLAIM_AORTE"
+                }
+              ]
+            },
+            {
+              "claim": {
+                "entity": "Main.Unused",
+                "predicate": "CLAIM_AORTE"
+              },
+              "dependencies": []
+            },
+            {
+              "claim": {
+                "entity": "Main.Divide",
+                "predicate": "CLAIM_AORTE"
+              },
+              "dependencies": []
+            },
+            {
+              "claim": {
+                "entity": "Main",
+                "predicate": "CLAIM_EFFECTS"
+              },
+              "dependencies": [
+                {
+                  "entity": "Main.Expression",
+                  "predicate": "CLAIM_EFFECTS"
+                },
+                {
+                  "entity": "Main.Guarded",
+                  "predicate": "CLAIM_EFFECTS"
+                },
+                {
+                  "entity": "Main.Mix",
+                  "predicate": "CLAIM_EFFECTS"
+                },
+                {
+                  "entity": "Main.Ordinary",
+                  "predicate": "CLAIM_EFFECTS"
+                }
+              ]
+            },
+            {
+              "claim": {
+                "entity": "Main",
+                "predicate": "CLAIM_AORTE"
+              },
+              "dependencies": [
+                {
+                  "entity": "Main.Expression",
+                  "predicate": "CLAIM_EFFECTS"
+                },
+                {
+                  "entity": "Main.Guarded",
+                  "predicate": "CLAIM_EFFECTS"
+                },
+                {
+                  "entity": "Main.Mix",
+                  "predicate": "CLAIM_EFFECTS"
+                },
+                {
+                  "entity": "Main.Ordinary",
+                  "predicate": "CLAIM_EFFECTS"
+                },
+                {
+                  "entity": "Main.Expression",
+                  "predicate": "CLAIM_AORTE"
+                },
+                {
+                  "entity": "Main.Guarded",
+                  "predicate": "CLAIM_AORTE"
+                },
+                {
+                  "entity": "Main.Mix",
+                  "predicate": "CLAIM_AORTE"
+                },
+                {
+                  "entity": "Main.Ordinary",
+                  "predicate": "CLAIM_AORTE"
+                }
+              ]
+            },
+            {
+              "claim": {
+                "entity": "Main.Expression",
+                "predicate": "CLAIM_AORTE"
+              },
+              "dependencies": []
+            },
+            {
+              "claim": {
+                "entity": "Main.Ordinary",
+                "predicate": "CLAIM_AORTE"
+              },
+              "dependencies": []
+            }
+          ],
+          "records": {
+            "flow": [
+              {
+                "col": 13,
+                "file": "main.adb",
+                "how_proved": "flow",
+                "line": 10,
+                "message": {
+                  "text": "implicit aspect Always_Terminates on \"Divide\" has been proved, subprogram will terminate"
+                },
+                "rule": "SUBPROGRAM_TERMINATION",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Main.Divide"
+              },
+              {
+                "col": 13,
+                "file": "main.adb",
+                "how_proved": "flow",
+                "line": 11,
+                "message": {
+                  "text": "implicit aspect Always_Terminates on \"Guarded\" has been proved, subprogram will terminate"
+                },
+                "rule": "SUBPROGRAM_TERMINATION",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Main.Guarded"
+              },
+              {
+                "col": 13,
+                "file": "main.adb",
+                "how_proved": "flow",
+                "line": 7,
+                "message": {
+                  "text": "implicit aspect Always_Terminates on \"Ordinary\" has been proved, subprogram will terminate"
+                },
+                "rule": "SUBPROGRAM_TERMINATION",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Main.Ordinary"
+              },
+              {
+                "col": 13,
+                "file": "main.adb",
+                "how_proved": "flow",
+                "line": 13,
+                "message": {
+                  "text": "implicit aspect Always_Terminates on \"Unused\" has been proved, subprogram will terminate"
+                },
+                "rule": "SUBPROGRAM_TERMINATION",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Main.Unused"
+              },
+              {
+                "col": 13,
+                "file": "main.adb",
+                "how_proved": "flow",
+                "line": 14,
+                "message": {
+                  "text": "implicit aspect Always_Terminates on \"Mix\" has been proved, subprogram will terminate"
+                },
+                "rule": "SUBPROGRAM_TERMINATION",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Main.Mix"
+              },
+              {
+                "col": 13,
+                "file": "main.adb",
+                "how_proved": "flow",
+                "line": 9,
+                "message": {
+                  "text": "implicit aspect Always_Terminates on \"Expression\" has been proved, subprogram will terminate"
+                },
+                "rule": "SUBPROGRAM_TERMINATION",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Main.Expression"
+              }
+            ],
+            "proof": [
+              {
+                "col": 30,
+                "file": "main.adb",
+                "how_proved": "prover",
+                "line": 12,
+                "message": {
+                  "text": "range check proved"
+                },
+                "rule": "VC_RANGE_CHECK",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Main.Guarded"
+              },
+              {
+                "col": 63,
+                "file": "main.adb",
+                "how_proved": "prover",
+                "line": 13,
+                "message": {
+                  "text": "division check proved"
+                },
+                "rule": "VC_DIVISION_CHECK",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Main.Unused"
+              },
+              {
+                "col": 19,
+                "file": "main.adb",
+                "how_proved": "prover",
+                "line": 8,
+                "message": {
+                  "text": "division check proved"
+                },
+                "rule": "VC_DIVISION_CHECK",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Main.Ordinary"
+              },
+              {
+                "col": 67,
+                "file": "main.adb",
+                "how_proved": "prover",
+                "line": 9,
+                "message": {
+                  "text": "division check proved"
+                },
+                "rule": "VC_DIVISION_CHECK",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Main.Expression"
+              },
+              {
+                "col": 64,
+                "file": "main.adb",
+                "how_proved": "prover",
+                "line": 10,
+                "message": {
+                  "text": "division check proved"
+                },
+                "rule": "VC_DIVISION_CHECK",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Main.Divide"
+              }
+            ],
+            "warn_error": []
+          },
+          "guard_fields": {
+            "progress": "PROGRESS_PROOF",
+            "stop_reason": "STOP_REASON_NONE",
+            "pragma_assume": [],
+            "skip_proof": [],
+            "skip_flow_proof": []
+          }
+        }
+      },
+      "sarif": {
+        "driver": "FSF 16.1.0",
+        "invocation_exit": 0,
+        "execution_successful": true,
+        "results": [
+          {
+            "ruleId": "SUBPROGRAM_TERMINATION",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "implicit aspect Always_Terminates on \"Divide\" has been proved, subprogram will terminate"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "main.adb"
+                  },
+                  "region": {
+                    "startLine": 10,
+                    "startColumn": 13
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Main.Divide"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "SUBPROGRAM_TERMINATION",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "implicit aspect Always_Terminates on \"Guarded\" has been proved, subprogram will terminate"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "main.adb"
+                  },
+                  "region": {
+                    "startLine": 11,
+                    "startColumn": 13
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Main.Guarded"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "SUBPROGRAM_TERMINATION",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "implicit aspect Always_Terminates on \"Ordinary\" has been proved, subprogram will terminate"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "main.adb"
+                  },
+                  "region": {
+                    "startLine": 7,
+                    "startColumn": 13
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Main.Ordinary"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "SUBPROGRAM_TERMINATION",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "implicit aspect Always_Terminates on \"Unused\" has been proved, subprogram will terminate"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "main.adb"
+                  },
+                  "region": {
+                    "startLine": 13,
+                    "startColumn": 13
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Main.Unused"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "SUBPROGRAM_TERMINATION",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "implicit aspect Always_Terminates on \"Mix\" has been proved, subprogram will terminate"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "main.adb"
+                  },
+                  "region": {
+                    "startLine": 14,
+                    "startColumn": 13
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Main.Mix"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "SUBPROGRAM_TERMINATION",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "implicit aspect Always_Terminates on \"Expression\" has been proved, subprogram will terminate"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "main.adb"
+                  },
+                  "region": {
+                    "startLine": 9,
+                    "startColumn": 13
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Main.Expression"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "VC_RANGE_CHECK",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "range check proved"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "main.adb"
+                  },
+                  "region": {
+                    "startLine": 12,
+                    "startColumn": 30
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Main.Guarded"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "VC_DIVISION_CHECK",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "division check proved"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "main.adb"
+                  },
+                  "region": {
+                    "startLine": 13,
+                    "startColumn": 63
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Main.Unused"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "VC_DIVISION_CHECK",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "division check proved"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "main.adb"
+                  },
+                  "region": {
+                    "startLine": 8,
+                    "startColumn": 19
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Main.Ordinary"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "VC_DIVISION_CHECK",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "division check proved"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "main.adb"
+                  },
+                  "region": {
+                    "startLine": 9,
+                    "startColumn": 67
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Main.Expression"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "VC_DIVISION_CHECK",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "division check proved"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "main.adb"
+                  },
+                  "region": {
+                    "startLine": 10,
+                    "startColumn": 64
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Main.Divide"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "declared_inventory": {
+        "application_functions": [
+          "Ordinary",
+          "Expression",
+          "Divide",
+          "Guarded",
+          "Unused",
+          "Mix"
+        ],
+        "application_formals": {
+          "Ordinary": [
+            [
+              "X",
+              "in"
+            ]
+          ],
+          "Expression": [
+            [
+              "X",
+              "in"
+            ]
+          ],
+          "Divide": [
+            [
+              "X",
+              "in"
+            ]
+          ],
+          "Guarded": [
+            [
+              "X",
+              "in"
+            ]
+          ],
+          "Unused": [
+            [
+              "X",
+              "in"
+            ]
+          ],
+          "Mix": [
+            [
+              "A",
+              "in"
+            ],
+            [
+              "B",
+              "in"
+            ]
+          ]
+        },
+        "application_kind": "assigned"
+      },
+      "raw_policy": {
+        "outcome": "accepted",
+        "stats": {
+          "units": 1,
+          "entities": 7,
+          "flow_checks": 6,
+          "proof_checks": 5,
+          "limitation_notes": 0,
+          "imported_entities": 0,
+          "trusted_math_notes": 0,
+          "vendor_spec_entities": 0,
+          "array_initialization_advisories": 0,
+          "operator_reassociation_advisories": 0,
+          "assignment_advisories": 0,
+          "image_advisories": 0,
+          "termination_checks": 6,
+          "initialization_checks": 0
+        }
+      },
+      "projected_policy": {
+        "outcome": "accepted",
+        "stats": {
+          "units": 1,
+          "entities": 7,
+          "flow_checks": 6,
+          "proof_checks": 5,
+          "limitation_notes": 0,
+          "imported_entities": 0,
+          "trusted_math_notes": 0,
+          "vendor_spec_entities": 0,
+          "array_initialization_advisories": 0,
+          "operator_reassociation_advisories": 0,
+          "assignment_advisories": 0,
+          "image_advisories": 0,
+          "termination_checks": 6,
+          "initialization_checks": 0
+        }
+      }
+    },
+    "package": {
+      "run_id": "20261130T154450-f8ccc9ece78d",
+      "outcome": "success",
+      "managed_returncode": null,
+      "duration_seconds": 8.632847215,
+      "available_cpus": 8,
+      "worker_allocation": {
+        "actual": 1,
+        "automatic": 8,
+        "requested": 1
+      },
+      "cpu_affinity": [
+        0
+      ],
+      "resource_reason": "Match the shipped one-worker application proof recipe for expression-function producer discovery",
+      "task": "#464",
+      "inputs": {
+        "main.adb": "f80a406b9e95de866fb6efc3fb80c3a3d61cb74be28472f10953db17492804f7",
+        "ops.adb": "a073e5f18967a56974ffe8fd77518be96f0157759813827b307e38169b70a61e",
+        "ops.ads": "15a97d03a0b26301f4411a7f466af8452d66ec12e9b6a4ac97834bbe43f57dbb",
+        "program.gpr": "d16e84f5f11bc21e9870924e04c3d95de2ad28df682efbcae0032b4672462fb8"
+      },
+      "effective_gnatprove_argv": [
+        "gnatprove",
+        "-P",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/expression-functions-464-producer/package/input/program.gpr",
+        "--subdirs=explore/expression-functions",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=continue",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--steps=100000",
+        "--timeout=0",
+        "--memlimit=1000",
+        "--no-loop-unrolling",
+        "--no-inlining",
+        "-j1"
+      ],
+      "report_location": "package/work/obj/explore/expression-functions/gnatprove",
+      "files": {
+        "gnatprove.out": {
+          "raw_bytes": 2438,
+          "sha256": "35cc873503c9e88555ea571a4fe0ccb5840f2d241aef810f2fe22c2733c206e2",
+          "managed_copy": "exploratory-evidence/0/obj/explore/expression-functions/gnatprove/gnatprove.out"
+        },
+        "gnatprove.sarif": {
+          "raw_bytes": 33714,
+          "sha256": "09f84ae3b269a4e8446595b8f2d880ef2adf2132063273d643bbe84735ecda45",
+          "managed_copy": "exploratory-evidence/0/obj/explore/expression-functions/gnatprove/gnatprove.sarif"
+        },
+        "main~1.spark": {
+          "raw_bytes": 2165,
+          "sha256": "781a4e72387a9be0f0ebb3b73803ab77d2f9546e7e22a1e2660dc749031697bf",
+          "managed_copy": "exploratory-evidence/0/obj/explore/expression-functions/gnatprove/main~1.spark",
+          "projected_bytes": 2165,
+          "projected_sha256": "781a4e72387a9be0f0ebb3b73803ab77d2f9546e7e22a1e2660dc749031697bf"
+        },
+        "ops~1.spark": {
+          "raw_bytes": 3579,
+          "sha256": "2dcd013b74a8b2496a20215f8f4a838897b90b2f9ff52dccc79677f71867c544",
+          "managed_copy": "exploratory-evidence/0/obj/explore/expression-functions/gnatprove/ops~1.spark",
+          "projected_bytes": 3551,
+          "projected_sha256": "fd4649ac8ce7721ea7f3936f8deec3804961058dc36b7008f47d5780620d4b37"
+        }
+      },
+      "units": {
+        "main~1.spark": {
+          "coverage": [
+            {
+              "entity": "Main",
+              "sloc": [
+                {
+                  "column": 11,
+                  "file": "main.adb",
+                  "line": 2
+                }
+              ],
+              "coverage": "all"
+            }
+          ],
+          "claims": [
+            {
+              "claim": {
+                "entity": "Main",
+                "predicate": "CLAIM_EFFECTS"
+              },
+              "dependencies": [
+                {
+                  "entity": "Ops.Expression",
+                  "predicate": "CLAIM_EFFECTS"
+                },
+                {
+                  "entity": "Ops.Ordinary",
+                  "predicate": "CLAIM_EFFECTS"
+                },
+                {
+                  "entity": "Ops.Read",
+                  "predicate": "CLAIM_EFFECTS"
+                }
+              ]
+            }
+          ],
+          "records": {
+            "flow": [],
+            "proof": [],
+            "warn_error": [
+              {
+                "col": 40,
+                "file": "main.adb",
+                "how_proved": "trivial",
+                "line": 6,
+                "message": {
+                  "text": "possible reassociation due to missing parentheses [operator-reassociation]"
+                },
+                "rule": "operator-reassociation",
+                "severity": "warning",
+                "suppressed": "",
+                "unproved_status": {
+                  "status": "unknown"
+                }
+              }
+            ]
+          },
+          "guard_fields": {
+            "progress": "PROGRESS_PROOF",
+            "stop_reason": "STOP_REASON_NONE",
+            "pragma_assume": [],
+            "skip_proof": [],
+            "skip_flow_proof": []
+          }
+        },
+        "ops~1.spark": {
+          "coverage": [
+            {
+              "entity": "Ops.Ordinary",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "ops.ads",
+                  "line": 7
+                }
+              ],
+              "coverage": "all"
+            },
+            {
+              "entity": "Ops.Unused",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "ops.ads",
+                  "line": 8
+                }
+              ],
+              "coverage": "all"
+            },
+            {
+              "entity": "Ops.Read",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "ops.ads",
+                  "line": 5
+                }
+              ],
+              "coverage": "all"
+            },
+            {
+              "entity": "Ops.Expression",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "ops.ads",
+                  "line": 6
+                }
+              ],
+              "coverage": "all"
+            },
+            {
+              "entity": "Ops",
+              "sloc": [
+                {
+                  "column": 9,
+                  "file": "ops.ads",
+                  "line": 1
+                }
+              ],
+              "coverage": "all"
+            }
+          ],
+          "claims": [],
+          "records": {
+            "flow": [
+              {
+                "col": 13,
+                "file": "ops.ads",
+                "how_proved": "flow",
+                "line": 7,
+                "message": {
+                  "text": "implicit aspect Always_Terminates on \"Ordinary\" has been proved, subprogram will terminate"
+                },
+                "rule": "SUBPROGRAM_TERMINATION",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Ops.Ordinary"
+              },
+              {
+                "col": 13,
+                "file": "ops.ads",
+                "how_proved": "flow",
+                "line": 8,
+                "message": {
+                  "text": "implicit aspect Always_Terminates on \"Unused\" has been proved, subprogram will terminate"
+                },
+                "rule": "SUBPROGRAM_TERMINATION",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Ops.Unused"
+              },
+              {
+                "col": 13,
+                "file": "ops.ads",
+                "how_proved": "flow",
+                "line": 5,
+                "message": {
+                  "text": "implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate"
+                },
+                "rule": "SUBPROGRAM_TERMINATION",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Ops.Read"
+              },
+              {
+                "col": 13,
+                "file": "ops.ads",
+                "how_proved": "flow",
+                "line": 6,
+                "message": {
+                  "text": "implicit aspect Always_Terminates on \"Expression\" has been proved, subprogram will terminate"
+                },
+                "rule": "SUBPROGRAM_TERMINATION",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Ops.Expression"
+              }
+            ],
+            "proof": [],
+            "warn_error": []
+          },
+          "guard_fields": {
+            "progress": "PROGRESS_PROOF",
+            "stop_reason": "STOP_REASON_NONE",
+            "pragma_assume": [],
+            "skip_proof": [],
+            "skip_flow_proof": []
+          }
+        }
+      },
+      "sarif": {
+        "driver": "FSF 16.1.0",
+        "invocation_exit": 0,
+        "execution_successful": true,
+        "results": [
+          {
+            "ruleId": "SUBPROGRAM_TERMINATION",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "implicit aspect Always_Terminates on \"Ordinary\" has been proved, subprogram will terminate"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "ops.ads"
+                  },
+                  "region": {
+                    "startLine": 7,
+                    "startColumn": 13
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Ops.Ordinary"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "SUBPROGRAM_TERMINATION",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "implicit aspect Always_Terminates on \"Unused\" has been proved, subprogram will terminate"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "ops.ads"
+                  },
+                  "region": {
+                    "startLine": 8,
+                    "startColumn": 13
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Ops.Unused"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "SUBPROGRAM_TERMINATION",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "ops.ads"
+                  },
+                  "region": {
+                    "startLine": 5,
+                    "startColumn": 13
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Ops.Read"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "SUBPROGRAM_TERMINATION",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "implicit aspect Always_Terminates on \"Expression\" has been proved, subprogram will terminate"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "ops.ads"
+                  },
+                  "region": {
+                    "startLine": 6,
+                    "startColumn": 13
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Ops.Expression"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "operator-reassociation",
+            "kind": "open",
+            "level": "warning",
+            "message": {
+              "text": "possible reassociation due to missing parentheses [operator-reassociation]"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "main.adb"
+                  },
+                  "region": {
+                    "startLine": 6,
+                    "startColumn": 40
+                  }
+                }
+              }
+            ],
+            "suppressions": [
+              {
+                "kind": "external"
+              }
+            ]
+          }
+        ]
+      },
+      "declared_inventory": {
+        "application_package": {
+          "name": "Ops",
+          "assigned": false,
+          "states": [
+            "State"
+          ],
+          "functions": [
+            "Read",
+            "Expression",
+            "Ordinary",
+            "Unused"
+          ],
+          "procedures": {},
+          "writes": {},
+          "formals": {
+            "Read": [],
+            "Expression": [
+              [
+                "X",
+                "in"
+              ]
+            ],
+            "Ordinary": [
+              [
+                "X",
+                "in"
+              ]
+            ],
+            "Unused": [
+              [
+                "X",
+                "in"
+              ]
+            ]
+          }
+        },
+        "indexed_packages": true,
+        "application_kind": "assigned"
+      },
+      "raw_policy": {
+        "outcome": "accepted",
+        "stats": {
+          "units": 2,
+          "entities": 6,
+          "flow_checks": 4,
+          "proof_checks": 0,
+          "limitation_notes": 0,
+          "imported_entities": 0,
+          "trusted_math_notes": 0,
+          "vendor_spec_entities": 0,
+          "array_initialization_advisories": 0,
+          "operator_reassociation_advisories": 1,
+          "assignment_advisories": 0,
+          "image_advisories": 0,
+          "termination_checks": 4,
+          "initialization_checks": 0
+        }
+      },
+      "projected_policy": {
+        "outcome": "accepted",
+        "stats": {
+          "units": 2,
+          "entities": 6,
+          "flow_checks": 4,
+          "proof_checks": 0,
+          "limitation_notes": 0,
+          "imported_entities": 0,
+          "trusted_math_notes": 0,
+          "vendor_spec_entities": 0,
+          "array_initialization_advisories": 0,
+          "operator_reassociation_advisories": 1,
+          "assignment_advisories": 0,
+          "image_advisories": 0,
+          "termination_checks": 4,
+          "initialization_checks": 0
+        }
+      }
+    },
+    "negative-unused": {
+      "run_id": "20261130T154509-3554011f192a",
+      "outcome": "failure",
+      "managed_returncode": 1,
+      "duration_seconds": 5.178666783,
+      "available_cpus": 8,
+      "worker_allocation": {
+        "actual": 1,
+        "automatic": 6,
+        "requested": 1
+      },
+      "cpu_affinity": [
+        0
+      ],
+      "resource_reason": "Match the shipped one-worker application proof recipe for expression-function producer discovery",
+      "task": "#464",
+      "inputs": {
+        "main.adb": "56317df96407ab81c1e3a39af4b8952b53e86a224a665e7240aa494ddbab8b57",
+        "program.gpr": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb"
+      },
+      "effective_gnatprove_argv": [
+        "gnatprove",
+        "-P",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/expression-functions-464-producer/negative-unused/input/program.gpr",
+        "--subdirs=explore/expression-functions",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=continue",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--steps=100000",
+        "--timeout=0",
+        "--memlimit=1000",
+        "--no-loop-unrolling",
+        "--no-inlining",
+        "-j1"
+      ],
+      "report_location": "negative-unused/work/obj/explore/expression-functions/gnatprove",
+      "files": {
+        "gnatprove.out": {
+          "raw_bytes": 1879,
+          "sha256": "9abc8090ca1ac2580ecfc762efa59ce660832db0e5504fcc1dfe4832b36e24e4",
+          "managed_copy": "reports/0/obj/explore/expression-functions/gnatprove/gnatprove.out"
+        },
+        "gnatprove.sarif": {
+          "raw_bytes": 32676,
+          "sha256": "a544fdf647f0183c9ed520bdb31dd841563cdc0bce7a13b87eb05cc9e3512dd2",
+          "managed_copy": "reports/0/obj/explore/expression-functions/gnatprove/gnatprove.sarif"
+        },
+        "main~1.spark": {
+          "raw_bytes": 5936,
+          "sha256": "15fcb039bd7a11c81bfc691cf574e220fbdbd2e244a51559e0426847d279b1fa",
+          "managed_copy": "reports/0/obj/explore/expression-functions/gnatprove/main~1.spark",
+          "projected_bytes": 4889,
+          "projected_sha256": "02de25d56c3596e9ee608780dcba5a8769cb3e694d7cc119e188bf3367653266"
+        }
+      },
+      "units": {
+        "main~1.spark": {
+          "coverage": [
+            {
+              "entity": "Main.Bad",
+              "sloc": [
+                {
+                  "column": 13,
+                  "file": "main.adb",
+                  "line": 5
+                }
+              ],
+              "coverage": "all"
+            },
+            {
+              "entity": "Main",
+              "sloc": [
+                {
+                  "column": 11,
+                  "file": "main.adb",
+                  "line": 1
+                }
+              ],
+              "coverage": "all"
+            }
+          ],
+          "claims": [
+            {
+              "claim": {
+                "entity": "Main",
+                "predicate": "CLAIM_EFFECTS"
+              },
+              "dependencies": []
+            },
+            {
+              "claim": {
+                "entity": "Main",
+                "predicate": "CLAIM_AORTE"
+              },
+              "dependencies": []
+            }
+          ],
+          "records": {
+            "flow": [
+              {
+                "col": 13,
+                "file": "main.adb",
+                "how_proved": "flow",
+                "line": 5,
+                "message": {
+                  "text": "implicit aspect Always_Terminates on \"Bad\" has been proved, subprogram will terminate"
+                },
+                "rule": "SUBPROGRAM_TERMINATION",
+                "severity": "info",
+                "unproved_status": {
+                  "status": "unknown"
+                },
+                "entity": "Main.Bad"
+              }
+            ],
+            "proof": [
+              {
+                "cntexmp": {
+                  "main.adb": {
+                    "current": {
+                      "5": [
+                        {
+                          "kind": "variable",
+                          "name": "X",
+                          "value": "-1"
+                        }
+                      ]
+                    },
+                    "previous": {}
+                  }
+                },
+                "col": 49,
+                "file": "main.adb",
+                "how_proved": "prover",
+                "line": 5,
+                "message": {
+                  "text": "range check might fail, cannot prove lower bound for X"
+                },
+                "rule": "VC_RANGE_CHECK",
+                "severity": "high",
+                "unproved_status": {
+                  "status": "gave_up"
+                },
+                "entity": "Main.Bad"
+              }
+            ],
+            "warn_error": []
+          },
+          "guard_fields": {
+            "progress": "PROGRESS_PROOF",
+            "stop_reason": "STOP_REASON_NONE",
+            "pragma_assume": [],
+            "skip_proof": [],
+            "skip_flow_proof": []
+          }
+        }
+      },
+      "sarif": {
+        "driver": "FSF 16.1.0",
+        "invocation_exit": 42,
+        "execution_successful": true,
+        "results": [
+          {
+            "ruleId": "SUBPROGRAM_TERMINATION",
+            "kind": "pass",
+            "level": "none",
+            "message": {
+              "text": "implicit aspect Always_Terminates on \"Bad\" has been proved, subprogram will terminate"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "main.adb"
+                  },
+                  "region": {
+                    "startLine": 5,
+                    "startColumn": 13
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Main.Bad"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "VC_RANGE_CHECK",
+            "kind": "fail",
+            "level": "none",
+            "message": {
+              "text": "range check might fail, cannot prove lower bound for X"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "main.adb"
+                  },
+                  "region": {
+                    "startLine": 5,
+                    "startColumn": 49
+                  }
+                },
+                "logicalLocations": [
+                  {
+                    "name": "Main.Bad"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "declared_inventory": {
+        "application_functions": [
+          "Bad"
+        ],
+        "application_formals": {
+          "Bad": [
+            [
+              "X",
+              "in"
+            ]
+          ]
+        },
+        "application_kind": "static"
+      },
+      "raw_policy": {
+        "outcome": "rejected",
+        "reason": "application: expected a proved application range, length, overflow, division or index check"
+      },
+      "projected_policy": {
+        "outcome": "rejected",
+        "reason": "application: expected a proved application range, length, overflow, division or index check"
+      }
+    }
+  }
+}
