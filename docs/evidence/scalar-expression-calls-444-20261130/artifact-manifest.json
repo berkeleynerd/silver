@@ -2824,6 +2824,31 @@
     "sha256_uncompressed": "640be0e67f086800c9324d4fdea7240b0d186cf407a05b98ac57ca3c282a0452",
     "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T194105-08623043886e/native.log"
   },
+  "runs/20261130T194226-3160e70bdcc2/events.jsonl.gz": {
+    "bytes": 221276,
+    "sha256_uncompressed": "4d0ccd75eb57a3788de2991e2d0328d92bafc36df5b92461708a29a9c3afb1ce",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T194226-3160e70bdcc2/events.jsonl"
+  },
+  "runs/20261130T194226-3160e70bdcc2/lean-focused-evidence.json.gz": {
+    "bytes": 10964,
+    "sha256_uncompressed": "392553afc1fa1739851bfd9af7204119a0da355bb925761cecc4402feb498a63",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T194226-3160e70bdcc2/lean-focused-evidence.json"
+  },
+  "runs/20261130T194226-3160e70bdcc2/lean-focused.log.gz": {
+    "bytes": 12531,
+    "sha256_uncompressed": "1cd6f3503527159bd5c1630c85ff11f283f17933a0989f8558b855ea11735d14",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T194226-3160e70bdcc2/lean-focused.log"
+  },
+  "runs/20261130T194436-8a8a4d9ff87e/events.jsonl.gz": {
+    "bytes": 405428,
+    "sha256_uncompressed": "6c79c779d39b26c5ffec07412217e44d9370e3c1ebf28dbdea4870738731e79c",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T194436-8a8a4d9ff87e/events.jsonl"
+  },
+  "runs/20261130T194436-8a8a4d9ff87e/native.log.gz": {
+    "bytes": 854,
+    "sha256_uncompressed": "ccebc70517dfd3bde3cdb2d5bfbf2d2d70ee981a707d496b73e0f1a542b81fa4",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T194436-8a8a4d9ff87e/native.log"
+  },
   "typed-dispatch/run_admission_79.py.gz": {
     "bytes": 1334,
     "sha256_uncompressed": "45563f156a57f8e7016cd5875f96c098d2e7c70c5eaa5471f8e8c5d3970677e1",

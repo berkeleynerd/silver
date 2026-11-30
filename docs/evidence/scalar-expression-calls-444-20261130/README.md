@@ -759,3 +759,31 @@ hashes and original paths in `artifact-manifest.json`. Retained files were
 decompressed and compared byte-for-byte during collection. Reused prior native
 reports that accompany a focused run do not enlarge its selected scope.
 No complete native/Lean checkpoint or final implementation review is claimed.
+
+## Sample execution and mixed Integer reading — 2026-11-30 19:41–19:45 UTC
+
+The three planned Rosetta candidates pass managed application proof, build,
+independent report audit and exact output in `20261130T194105-08623043886e`.
+The [task review](../../../rosetta/assessment-scalar-expressions-20261130.md)
+records source commits, counts and scope. Original sources, all selected
+application-unit reports, runner, outputs and hashes are retained in
+`rosetta-focused/`. Their sample success does not establish universal assurance
+or add a supported mapping before final capability validation.
+
+`20261130T194226-3160e70bdcc2` passes the focused mixed Integer grammar target
+`Silver.ScalarCallMixedSigned` on two workers/threads, CPUs 6–7. All 270 audited
+module source hashes match integration `825ed14bee`. This proves ordinary
+operator/token, grouping, `abs` and sign readings around a primary grammar,
+with disjoint call occurrences and source extents. Concrete primary/Boolean
+grammar instantiation and endpoint integration remain open.
+
+Five updated legacy regression methods pass in
+`20261130T194436-8a8a4d9ff87e` (20.102 seconds unittest elapsed, five managed
+workers on CPUs 0–4, 16 MiB soft stack). They replace superseded whole-RHS-only
+expectations with the intended initializer, return and expression-call rules;
+unsafe declared-result arithmetic, closed local frames and direct/nested reads
+of procedure outputs remain negative controls. This focused result covers the
+test changes in `83a7017fa2`, not the complete suite. The managed events and test
+log retain the selected method identities and actual inputs. The source bytes
+for the executable remain `c3983faa0e`; later edits in this checkpoint affect
+proofs, tests, samples and documentation only.
