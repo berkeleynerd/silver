@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarExpressionFunctionBody
 public import Silver.FunctionHeaderSource
+public import Silver.FunctionDeclarationTypeSpan
 public import Silver.ProcedureNameTerminals
 
 @[expose] public section
@@ -189,5 +190,129 @@ theorem localHeader_layout {text : Source} {outer : ParserState} {arguments : Bo
     rw [Predicate.ActiveFlow.initial_model, path]
   rw [entry, integerLayout]
   rfl
+
+/-- The native declaration reader completes the existing formal and result
+header before it chooses the parenthesized function-body alternative. -/
+def localHeaderChecks (text : Source) (outer : ParserState) (arguments : Bool) : Prop :=
+  ¬functionHeaderRejected text outer arguments ∧
+    (functionHeaderParameters text outer arguments).position ≠ 0 ∧
+    (functionHeaderResult text outer arguments).after ≠ 0 ∧
+    (functionHeaderFrame text outer arguments).position ≠ 0 ∧
+    (parameterFrame text (functionHeaderFrame text outer arguments)).position ≠ 0
+
+instance (text : Source) (outer : ParserState) (arguments : Bool) :
+    Decidable (localHeaderChecks text outer arguments) := inferInstanceAs (Decidable (_ ∧ _))
+
+/-- The header remains in the enclosing unit, even when the package reader
+addresses a pooled prefix whose first byte in this file exceeds one. -/
+theorem localHeader_advances {text : Source} {outer : ParserState} {arguments : Bool}
+    (valid : Expressions.ValidState text outer) (checked : localHeaderChecks text outer arguments) :
+    outer.position < (functionHeaderFrame text outer arguments).position := by
+  let start := fixedAfter text outer.position "function" true
+  let first := functionNameFirst text outer
+  let last := functionNameAfter text outer
+  let initial := functionHeaderInitial text outer
+  let header := functionHeaderParameters text outer arguments
+  let resultStart := fixedAfter text header.position "return" true
+  let result := functionHeaderResult text outer arguments
+  have allowed := checked.1
+  simp only [functionHeaderRejected, not_or, Bool.not_eq_true'] at allowed
+  have entered : outer.position < start :=
+    Expressions.model_fixed_advances text _ "function" true valid.1 (by decide) allowed.1
+  have startBound := fixedAfter_result_bound text outer.position "function" true (by decide)
+  have nameStarts : start ≤ first := (ScalarExpression.skip_bounds text start startBound).1
+  have nameBounds := newNameAllowed_span text outer first last arguments (Bool.eq_true_of_ne_false allowed.2.2.2.1)
+  have marked : last < initial.position := Expressions.model_fixed_advances text last "(" false
+    (function_nameAfter_bound text first) (by decide) allowed.2.1
+  have formals : initial.position < header.position :=
+    (parametersModel_position text initial arguments).2.resolve_left checked.2.1
+  have returnBound : resultStart ≤ text.length + 1 := fixedAfter_result_bound text _ "return" true (by decide)
+  have resultSpan := (functionTypeAt_span text header resultStart returnBound).resolve_left checked.2.2.1
+  have returnToken : resultStart ≠ 0 := by
+    intro zero
+    have positive := resultSpan.1
+    simp [zero, skipAt] at positive
+  have headerEnd : header.position ≤ text.length + 1 := (parametersModel_position text initial arguments).1
+  have ret := Expressions.model_fixed_advances text header.position "return" true headerEnd (by decide) returnToken
+  have resultStarts : resultStart ≤ skipAt text resultStart :=
+    (ScalarExpression.skip_bounds text resultStart returnBound).1
+  have typeEnds : skipAt text resultStart < result.after := resultSpan.2.1
+  have body := Expressions.model_fixed_advances text result.after "is" true resultSpan.2.2 (by decide) checked.2.2.2.1
+  change outer.position < fixedAfter text result.after "is" true
+  omega
+
+def readLocal (file : OriginalFile) (grammars : Predicate.ParseContext → Visibility.Catalog → Readers file.prefixBytes)
+    (outer : ParserState) (arguments : Bool) (earlier : Bodies) : Option CheckedBody := do
+  if localHeaderChecks file.prefixBytes outer arguments then
+    let frame := functionHeaderFrame file.prefixBytes outer arguments
+    let bound := parameterFrame file.prefixBytes frame
+    let ctx := boundContext frame bound
+    let sig := localSignature file.prefixBytes outer arguments
+    let body ← readBody (grammars ctx (localCatalog frame)) (callerAt ctx) earlier bound.position (initialFlow ctx) sig.result
+    if outer.position < body.after then some body else none
+  else none
+
+/-- The result signature, first physical formal, local bindings and visibility
+catalogue are all projections of the original header at this declaration.
+The same parsed body runs on every fitting invocation of the source function. -/
+theorem readLocal_sound {file : OriginalFile}
+    {grammars : Predicate.ParseContext → Visibility.Catalog → Readers file.prefixBytes}
+    {outer : ParserState} {arguments : Bool} {static reached : Bodies} {body : CheckedBody}
+    (valid : Expressions.ValidState file.prefixBytes outer)
+    (started : file.first ≤ outer.position)
+    (grammatical : let frame := functionHeaderFrame file.prefixBytes outer arguments
+      let ctx := boundContext frame (parameterFrame file.prefixBytes frame)
+      (grammars ctx (localCatalog frame)).Original (callerAt ctx))
+    (same : SameDeclarations static reached)
+    (safe : ∀ id prev, reached id = some prev → ∀ entry, prev.Sound entry)
+    (accepted : readLocal file grammars outer arguments static = some body) :
+    let text := file.prefixBytes
+    let frame := functionHeaderFrame text outer arguments
+    let bound := parameterFrame text frame
+    let ctx := boundContext frame bound
+    let sig := localSignature text outer arguments
+    FunctionHeaderReady text outer arguments ∧ ParameterFramesAt frame frame.firstParameter bound ∧
+      sig.Valid ∧ outer.position < body.after ∧ (∃ start close, BodyAt (grammars ctx (localCatalog frame)) (callerAt ctx)
+        bound.position body start close) ∧
+      ∀ entry, (localBody frame.firstParameter sig body.result reached).Sound entry := by
+  dsimp only [readLocal] at accepted
+  split at accepted
+  · rename_i passed
+    obtain ⟨read, source, rest⟩ := Option.bind_eq_some_iff.mp accepted
+    split at rest
+    · rename_i progress
+      have bodyId : read = body := Option.some.inj rest
+      subst body
+      let frame := functionHeaderFrame file.prefixBytes outer arguments
+      let bound := parameterFrame file.prefixBytes frame
+      let ctx := boundContext frame bound
+      let sig := localSignature file.prefixBytes outer arguments
+      have header := functionHeader_ready_of_parts valid passed.1 passed.2.1 passed.2.2.1
+      have installed : ParameterFramesAt frame frame.firstParameter bound := parameterFrames_reading passed.2.2.2.2
+      have frameFields := installed.fields
+      have samePosition : bound.position = frame.position := by rw [frameFields]
+      have begins : file.first ≤ bound.position := by
+        rw [samePosition]
+        exact Nat.le_trans started (Nat.le_of_lt (localHeader_advances valid passed))
+      have endBound : bound.position ≤ file.prefixBytes.length + 1 := by rw [samePosition]; exact header.valid.1
+      have original : (grammars ctx (localCatalog frame)).Original (callerAt ctx) := grammatical
+      obtain ⟨start, close, spelling, atStart, startBound, returned⟩ := readBody_source begins endBound original source
+      have signatureValid : sig.Valid := by
+        apply signatureModel_valid header.valid.functions header.signature header.valid.arrayTypes
+        intro index lower upper
+        apply installed.typeIds_known index lower
+        have firstWithin : frame.firstParameter ≤ frame.functions.parameters.length := header.signature.2.2.2.1
+        change index < frame.firstParameter + (frame.functions.parameters.length - frame.firstParameter + 1) at upper
+        omega
+      refine ⟨header, installed, signatureValid, progress, ⟨start, close, spelling⟩, ?_⟩
+      have layout := localHeader_layout header passed.2.2.2.2
+      change callerAt ctx = localCaller sig.formals ∧ initialFlow ctx = localFlow sig.formals at layout
+      change readResult (grammars ctx (localCatalog frame)) (callerAt ctx) static start (initialFlow ctx)
+        sig.result = some read.result at returned
+      rw [layout.1] at original returned
+      rw [layout.2] at returned
+      exact localBody_sound frame.firstParameter atStart startBound original same safe returned
+    · contradiction
+  · contradiction
 
 end Silver.ScalarFunctions.ExpressionFunctions

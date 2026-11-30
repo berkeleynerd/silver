@@ -155,4 +155,26 @@ theorem parameterFrameModel_model (frame : ParserState) (index : Nat) :
       simp [parameterFrameModelBody, Expr.eval, apply2, Frame.locals, Locals.set, modelCalls, Field.get, zero, advancedReduced]
 
 end FunctionDeclarationNative
+/-- A rejected parameter list returns cursor zero. Every accepted path stays
+inside the original text and advances beyond the start of this list. -/
+theorem parametersModel_position (text : Source) (state : ParserState) (arguments : Bool) :
+    (parametersModel text state arguments).position ≤ text.length + 1 ∧
+      ((parametersModel text state arguments).position = 0 ∨
+        state.position < (parametersModel text state arguments).position) := by
+  rw [parametersModel]
+  split
+  · exact ⟨Nat.zero_le _, .inl rfl⟩
+  · rename_i nonzero
+    have bounds := parameterStep_position text state arguments
+    have step := bounds.2.resolve_left nonzero
+    split
+    · exact ⟨bounds.1, .inr step⟩
+    · split
+      · obtain ⟨bound, zero | rest⟩ := parametersModel_position text (parameterStep text state arguments).state arguments
+        · exact ⟨bound, .inl zero⟩
+        · exact ⟨bound, .inr (Nat.lt_trans step rest)⟩
+      · exact ⟨Nat.zero_le _, .inl rfl⟩
+termination_by Predicate.remainingAt text state.position
+decreasing_by assumption
+
 end Silver.Compose
