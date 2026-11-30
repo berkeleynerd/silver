@@ -418,7 +418,7 @@ theorem readLocalDeclaration_sound {file : OriginalFile} {outer : ParserState} {
   have count : p.locals.length = outer.functions.items.length := by
     simpa only [List.length_map] using congrArg List.length matched.firsts
   refine ⟨finishLocal_valid valid header original.extent.2.2, progress,
-    Prefix.appendLocal_valid prior sound, Prefix.matches_append_local matched header body,
+    Prefix.appendLocal_valid prior sound (by intro _ _ _; rfl), Prefix.matches_append_local matched header body,
     body, start, close, original, rfl, ?_⟩
   intro globals
   rw [← count]

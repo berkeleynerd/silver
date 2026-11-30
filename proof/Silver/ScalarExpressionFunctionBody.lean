@@ -126,6 +126,7 @@ execution uses the private store reached at this particular invocation. -/
 structure PackageFunction where
   firstFormal : Nat
   signature : Signature
+  reads : List Packages.Cell
   run : Frame → List Value → Option Value
 
 def PackageFunction.atFrame (f : PackageFunction) (globals : Frame) : Body :=
@@ -147,12 +148,62 @@ def Prefix.bodies (p : Prefix) (globals : Frame) : Bodies
 
 def Prefix.closed (p : Prefix) : Bodies := Initializers.closedBodies p.bodies Initializers.emptyFrame
 
+def CallerIndependent (b : Body) : Prop :=
+  ∀ first second inputs, b.execute first inputs = b.execute second inputs
+
+def PackageFunction.LocalOn (f : PackageFunction) (schema : StateSchema) : Prop :=
+  ∀ first second, schema.Fits first → schema.Fits second → ∀ inputs, ArgumentsFit f.signature.formals inputs →
+    EqualOn f.reads first second → f.run first inputs = f.run second inputs
+
+/-- An ordinary function already checked by the package library keeps its
+native ordinal and reads the globals of each invocation. -/
+def PackageFunction.ofLibrary (library : RoutineLibrary) (first id : Nat) (signature : Signature)
+    (effects : Effects) : PackageFunction :=
+  ⟨first, signature, effects.reads, fun globals inputs => some (library.environment.functions id globals inputs)⟩
+
+theorem PackageFunction.ofLibrary_valid {library : RoutineLibrary} {schema : StateSchema} {id : Nat}
+    {signature : Signature} {effects : Effects} (first : Nat)
+    (typed : library.environment.Typed schema) (locality : library.environment.LocalOn library.effects)
+    (selected : lookupRoutine library.effects id = some ⟨.function signature, effects⟩)
+    (readonly : effects.writes = []) :
+    let f := PackageFunction.ofLibrary library first id signature effects
+    (∀ frame, schema.Fits frame → ∀ allowed, (f.atFrame frame).Sound allowed) ∧ f.LocalOn schema := by
+  have mapped : (lookupRoutine library.effects id).map RoutineEffects.signature =
+      lookupRoutine library.environment.signatures id := by
+    rw [locality.footprints.1]
+    cases id with
+    | zero => rfl
+    | succ i =>
+      change (library.effects[i]?).map RoutineEffects.signature = (library.effects.map RoutineEffects.signature)[i]?
+      rw [List.getElem?_map]
+  have declared : lookupRoutine library.environment.signatures id = some (.function signature) := by
+    rw [← mapped, selected]
+    rfl
+  constructor
+  · intro frame fits _ _ _ inputs actuals
+    exact ⟨_, rfl, typed.functions id signature declared frame fits inputs actuals⟩
+  · intro left right _ _ inputs _ same
+    apply congrArg some
+    apply Eq.symm
+    apply locality.functions id ⟨.function signature, effects⟩ selected left right inputs
+    change EqualOn (effects.reads ++ effects.writes) left right
+    change EqualOn effects.reads left right at same
+    simpa only [readonly, List.append_nil] using same
+
+/-- The package library uses one-based native routine identifiers. Closed local
+functions and missing routine slots have no captured package cells. -/
+def Prefix.reads (p : Prefix) : Callee → List Packages.Cell
+  | .localFunction _ | .packageFunction 0 => []
+  | .packageFunction (i + 1) => (p.routines[i]?.join.map PackageFunction.reads).getD []
+
 structure Prefix.Valid (p : Prefix) (schema : StateSchema) : Prop where
   localBodies : ∀ b ∈ p.locals, ∀ allowed, b.Sound allowed
   packageBodies : ∀ f, some f ∈ p.routines → ∀ frame, schema.Fits frame → ∀ allowed, (f.atFrame frame).Sound allowed
+  localIndependent : ∀ b ∈ p.locals, CallerIndependent b
+  packageLocalOn : ∀ f, some f ∈ p.routines → f.LocalOn schema
 
 theorem Prefix.empty_valid (schema : StateSchema) : ({} : Prefix).Valid schema :=
-  ⟨by simp, by simp⟩
+  ⟨by simp, by simp, by simp, by simp⟩
 
 theorem Prefix.bodies_declarations (p : Prefix) (left right : Frame) :
     SameDeclarations (p.bodies left) (p.bodies right) := by
@@ -162,6 +213,37 @@ theorem Prefix.bodies_declarations (p : Prefix) (left right : Frame) :
     | zero => rfl
     | succ i =>
       cases h : p.routines[i]?.join <;> simp [bodies, h, PackageFunction.atFrame, Body.declaration]
+
+/-- Identical actual values give identical results across enclosing caller states.
+For a package call only the cells read by that declaration must agree. -/
+theorem Prefix.bodies_agree {p : Prefix} {schema : StateSchema} (valid : p.Valid schema)
+    {first second : Frame} (firstFits : schema.Fits first) (secondFits : schema.Fits second)
+    {id : Callee} {body : Body} (selected : p.bodies first id = some body)
+    (same : EqualOn (p.reads id) first second) (left right : State) {inputs : List Value}
+    (fit : ArgumentsFit body.signature.formals inputs) :
+    ∃ other, p.bodies second id = some other ∧ body.execute left inputs = other.execute right inputs := by
+  cases id with
+  | localFunction i =>
+    cases i with
+    | zero => cases selected
+    | succ i =>
+      change p.locals[i]? = some body at selected
+      exact ⟨body, selected, valid.localIndependent body (List.mem_of_getElem? selected) left right inputs⟩
+  | packageFunction i =>
+    cases i with
+    | zero => cases selected
+    | succ i =>
+      change p.routines[i]?.join.map (·.atFrame first) = some body at selected
+      obtain ⟨f, stored, rfl⟩ := Option.map_eq_some_iff.mp selected
+      cases slot : p.routines[i]? with
+      | none => simp [slot] at stored
+      | some entry =>
+        have found : entry = some f := by simpa [slot] using stored
+        have position := slot.trans (congrArg some found)
+        refine ⟨f.atFrame second, ?_, ?_⟩
+        · simp [bodies, position]
+        · apply valid.packageLocalOn f (List.mem_of_getElem? position) first second firstFits secondFits inputs fit
+          simpa [reads, position] using same
 
 theorem Prefix.closed_sound {p : Prefix} {schema : StateSchema} (valid : p.Valid schema)
     {id b} (found : p.closed id = some b) (allowed : State → Prop) : b.Sound allowed := by
@@ -197,12 +279,16 @@ def Prefix.appendLocal (p : Prefix) (body : Body) : Prefix :=
   {p with locals := p.locals ++ [body]}
 
 theorem Prefix.appendLocal_valid {p : Prefix} {schema : StateSchema} {body : Body} (valid : p.Valid schema)
-    (checked : ∀ allowed, body.Sound allowed) : (p.appendLocal body).Valid schema := by
-  refine ⟨?_, valid.packageBodies⟩
-  intro b member
-  rcases List.mem_append.mp member with old | added
-  · exact valid.localBodies b old
-  · simpa only [List.mem_singleton.mp added] using checked
+    (checked : ∀ allowed, body.Sound allowed) (closed : CallerIndependent body) : (p.appendLocal body).Valid schema := by
+  refine ⟨?_, valid.packageBodies, ?_, valid.packageLocalOn⟩
+  · intro b member
+    rcases List.mem_append.mp member with old | added
+    · exact valid.localBodies b old
+    · simpa only [List.mem_singleton.mp added] using checked
+  · intro b member
+    rcases List.mem_append.mp member with old | added
+    · exact valid.localIndependent b old
+    · simpa only [List.mem_singleton.mp added] using closed
 
 theorem Prefix.appendLocal_new (p : Prefix) (body : Body) (globals : Frame) :
     (p.appendLocal body).bodies globals (.localFunction (p.locals.length + 1)) = some body := by

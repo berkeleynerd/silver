@@ -121,6 +121,12 @@ def PackageHeader.valueSignature (h : PackageHeader) : Signature :=
 def PackageHeader.layout (h : PackageHeader) (file : OriginalFile) : FrameLayout :=
   ApplicationPackageFrameLayout.layout file.prefixBytes.length h.signature.info h.context
 
+/-- An expression body uses Ordinary_Input with no watched object. Its
+package effect includes the original operand and every nested actual. -/
+def PackageHeader.bodyReads (h : PackageHeader) (body : CheckedBody) : ScalarReadEffects.ReadEffect :=
+  let value := body.result.originalInput.value
+  ReadEffects.complete ⟨h.context, h.catalog, none⟩ value.term value.nested
+
 /-- Bind the passed values and load the specification constants into fresh
 locals. Private cells and all earlier package calls use the reached globals
 of this invocation. -/
@@ -128,6 +134,7 @@ def PackageHeader.function (h : PackageHeader) (file : OriginalFile) (prior : Pr
     (inputs : List InputBinding) (specification : List LocalInitializer) : PackageFunction where
   firstFormal := h.item.formalFirst
   signature := h.valueSignature
+  reads := h.signature.info.effectCells (h.bodyReads body).stateReads
   run globals values := do
     let bound := bindInputs Initializers.emptyFrame inputs values
     let state ← checkedInitializeLocals ⟨globals, bound⟩ specification
@@ -210,12 +217,6 @@ theorem finish_package_fields {text globals info} (eligible : (packageHeader tex
     change (h.signature.info.routines.set (info.completed + 1 - 1) item)[i]? = info.routines[i]?
     rw [Nat.add_one_sub_one, List.getElem?_set_ne different.symm, signed.otherRoutines i different]
 
-/-- An expression body uses Ordinary_Input with no watched object. Its
-package effect includes the original operand and every nested actual. -/
-def PackageHeader.bodyReads (h : PackageHeader) (body : CheckedBody) : ScalarReadEffects.ReadEffect :=
-  let value := body.result.originalInput.value
-  ReadEffects.complete ⟨h.context, h.catalog, none⟩ value.term value.nested
-
 def readPackageCompletion (file : OriginalFile)
     (grammars : ParseContext → Visibility.Catalog → Readers file.prefixBytes)
     (globals : ParserState) (info : PackageBindings.Metadata) (prior : Prefix) :
@@ -252,13 +253,17 @@ def Prefix.appendRoutine (prior : Prefix) (routine : Option PackageFunction) : P
 
 theorem Prefix.appendRoutine_valid {prior : Prefix} {schema : StateSchema} {routine : Option PackageFunction}
     (valid : prior.Valid schema)
-    (checked : ∀ f, routine = some f → ∀ frame, schema.Fits frame → ∀ allowed, (f.atFrame frame).Sound allowed) :
-    (prior.appendRoutine routine).Valid schema := by
-  refine ⟨valid.localBodies, ?_⟩
-  intro f member
-  rcases List.mem_append.mp member with earlier | last
-  · exact valid.packageBodies f earlier
-  · exact checked f (List.mem_singleton.mp last).symm
+    (checked : ∀ f, routine = some f → ∀ frame, schema.Fits frame → ∀ allowed, (f.atFrame frame).Sound allowed)
+    (locality : ∀ f, routine = some f → f.LocalOn schema) : (prior.appendRoutine routine).Valid schema := by
+  refine ⟨valid.localBodies, ?_, valid.localIndependent, ?_⟩
+  · intro f member
+    rcases List.mem_append.mp member with earlier | last
+    · exact valid.packageBodies f earlier
+    · exact checked f (List.mem_singleton.mp last).symm
+  · intro f member
+    rcases List.mem_append.mp member with earlier | last
+    · exact valid.packageLocalOn f earlier
+    · exact locality f (List.mem_singleton.mp last).symm
 
 theorem Prefix.appendRoutine_new (prior : Prefix) (routine : Option PackageFunction) (frame : Frame) :
     (prior.appendRoutine routine).bodies frame (.packageFunction (prior.routines.length + 1)) =
