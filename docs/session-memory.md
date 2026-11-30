@@ -1,5 +1,23 @@
 # Session memory
 
+## 2026-11-30 — Pause scalar-expression work for an sbx service restart
+
+The owner requested a safe pause for an sbx service restart and explicitly
+selected **“Let the proof finish”** for the active native helper check
+`20261130T173909-fceac5e5128f`. Start no new implementation or validation while
+draining that run. Save its actual terminal outcome, commit the current work,
+preserve the warm caches and managed evidence, and leave the workers idle until
+the owner resumes. This does not authorize a feature merge or change the
+remaining #444 assurance requirements.
+
+The local restart packet is `.silver/restart-checkpoints/20261130-444/README.md`
+in the repository root, outside `tmp/` on the persistent host mount. It records
+the worktrees, verified and unverified proof branches, source snapshots, scratch
+archives, supplementary Git bundle and next checks. The root checkout has
+unrelated local changes and must not be reset. Keep the worktrees and their warm
+caches in place, and recheck managed runs and the eight-CPU allocation after
+restart. The stop-Worca instruction remains. CLI memory was not updated.
+
 ## 2026-11-30 — Scalar expression calls and ordinary operators selected
 
 After the planning cleanup merged, the owner asked which proposal to select
