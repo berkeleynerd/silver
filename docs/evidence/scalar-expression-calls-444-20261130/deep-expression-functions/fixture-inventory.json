@@ -1,0 +1,1291 @@
+{
+  "expr08": {
+    "successors": 8,
+    "chain_function_count": 9,
+    "other_function_count": 1,
+    "Main_target": "F7",
+    "uncalled_function": "F8",
+    "body_form": "expression",
+    "body_arithmetic_operators": 17,
+    "negative_subtype_signs": 2,
+    "charged_operators": 19,
+    "source_bytes": 929,
+    "original_sha256": "63e76bf7354cacca6fcb1649826c2ffefba7866c5850b1c0e020e5dbfda9f1e6",
+    "gpr_sha256": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb",
+    "source_members": [
+      [
+        "F0",
+        "X",
+        "X * X"
+      ],
+      [
+        "F1",
+        "X",
+        "(F0 (X) / 32768) * X"
+      ],
+      [
+        "F2",
+        "X",
+        "(F1 (X) / 32768) * X"
+      ],
+      [
+        "F3",
+        "X",
+        "(F2 (X) / 32768) * X"
+      ],
+      [
+        "F4",
+        "X",
+        "(F3 (X) / 32768) * X"
+      ],
+      [
+        "F5",
+        "X",
+        "(F4 (X) / 32768) * X"
+      ],
+      [
+        "F6",
+        "X",
+        "(F5 (X) / 32768) * X"
+      ],
+      [
+        "F7",
+        "X",
+        "(F6 (X) / 32768) * X"
+      ],
+      [
+        "F8",
+        "X",
+        "(F7 (X) / 32768) * X"
+      ],
+      [
+        "Ignore",
+        "Unused_Input",
+        "0"
+      ]
+    ]
+  },
+  "expr16": {
+    "successors": 16,
+    "chain_function_count": 17,
+    "other_function_count": 1,
+    "Main_target": "F15",
+    "uncalled_function": "F16",
+    "body_form": "expression",
+    "body_arithmetic_operators": 33,
+    "negative_subtype_signs": 2,
+    "charged_operators": 35,
+    "source_bytes": 1511,
+    "original_sha256": "eb44009573681890d89e74bac4ed3d648463f5e1936dd4158ea37275b5f42027",
+    "gpr_sha256": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb",
+    "source_members": [
+      [
+        "F0",
+        "X",
+        "X * X"
+      ],
+      [
+        "F1",
+        "X",
+        "(F0 (X) / 32768) * X"
+      ],
+      [
+        "F2",
+        "X",
+        "(F1 (X) / 32768) * X"
+      ],
+      [
+        "F3",
+        "X",
+        "(F2 (X) / 32768) * X"
+      ],
+      [
+        "F4",
+        "X",
+        "(F3 (X) / 32768) * X"
+      ],
+      [
+        "F5",
+        "X",
+        "(F4 (X) / 32768) * X"
+      ],
+      [
+        "F6",
+        "X",
+        "(F5 (X) / 32768) * X"
+      ],
+      [
+        "F7",
+        "X",
+        "(F6 (X) / 32768) * X"
+      ],
+      [
+        "F8",
+        "X",
+        "(F7 (X) / 32768) * X"
+      ],
+      [
+        "F9",
+        "X",
+        "(F8 (X) / 32768) * X"
+      ],
+      [
+        "F10",
+        "X",
+        "(F9 (X) / 32768) * X"
+      ],
+      [
+        "F11",
+        "X",
+        "(F10 (X) / 32768) * X"
+      ],
+      [
+        "F12",
+        "X",
+        "(F11 (X) / 32768) * X"
+      ],
+      [
+        "F13",
+        "X",
+        "(F12 (X) / 32768) * X"
+      ],
+      [
+        "F14",
+        "X",
+        "(F13 (X) / 32768) * X"
+      ],
+      [
+        "F15",
+        "X",
+        "(F14 (X) / 32768) * X"
+      ],
+      [
+        "F16",
+        "X",
+        "(F15 (X) / 32768) * X"
+      ],
+      [
+        "Ignore",
+        "Unused_Input",
+        "0"
+      ]
+    ]
+  },
+  "expr30": {
+    "successors": 30,
+    "chain_function_count": 31,
+    "other_function_count": 1,
+    "Main_target": "F29",
+    "uncalled_function": "F30",
+    "body_form": "expression",
+    "body_arithmetic_operators": 61,
+    "negative_subtype_signs": 2,
+    "charged_operators": 63,
+    "source_bytes": 2533,
+    "original_sha256": "32251ce7cddf270830150cdaf23fd90ac3195a793a2ee93cf68fa73df26f6def",
+    "gpr_sha256": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb",
+    "source_members": [
+      [
+        "F0",
+        "X",
+        "X * X"
+      ],
+      [
+        "F1",
+        "X",
+        "(F0 (X) / 32768) * X"
+      ],
+      [
+        "F2",
+        "X",
+        "(F1 (X) / 32768) * X"
+      ],
+      [
+        "F3",
+        "X",
+        "(F2 (X) / 32768) * X"
+      ],
+      [
+        "F4",
+        "X",
+        "(F3 (X) / 32768) * X"
+      ],
+      [
+        "F5",
+        "X",
+        "(F4 (X) / 32768) * X"
+      ],
+      [
+        "F6",
+        "X",
+        "(F5 (X) / 32768) * X"
+      ],
+      [
+        "F7",
+        "X",
+        "(F6 (X) / 32768) * X"
+      ],
+      [
+        "F8",
+        "X",
+        "(F7 (X) / 32768) * X"
+      ],
+      [
+        "F9",
+        "X",
+        "(F8 (X) / 32768) * X"
+      ],
+      [
+        "F10",
+        "X",
+        "(F9 (X) / 32768) * X"
+      ],
+      [
+        "F11",
+        "X",
+        "(F10 (X) / 32768) * X"
+      ],
+      [
+        "F12",
+        "X",
+        "(F11 (X) / 32768) * X"
+      ],
+      [
+        "F13",
+        "X",
+        "(F12 (X) / 32768) * X"
+      ],
+      [
+        "F14",
+        "X",
+        "(F13 (X) / 32768) * X"
+      ],
+      [
+        "F15",
+        "X",
+        "(F14 (X) / 32768) * X"
+      ],
+      [
+        "F16",
+        "X",
+        "(F15 (X) / 32768) * X"
+      ],
+      [
+        "F17",
+        "X",
+        "(F16 (X) / 32768) * X"
+      ],
+      [
+        "F18",
+        "X",
+        "(F17 (X) / 32768) * X"
+      ],
+      [
+        "F19",
+        "X",
+        "(F18 (X) / 32768) * X"
+      ],
+      [
+        "F20",
+        "X",
+        "(F19 (X) / 32768) * X"
+      ],
+      [
+        "F21",
+        "X",
+        "(F20 (X) / 32768) * X"
+      ],
+      [
+        "F22",
+        "X",
+        "(F21 (X) / 32768) * X"
+      ],
+      [
+        "F23",
+        "X",
+        "(F22 (X) / 32768) * X"
+      ],
+      [
+        "F24",
+        "X",
+        "(F23 (X) / 32768) * X"
+      ],
+      [
+        "F25",
+        "X",
+        "(F24 (X) / 32768) * X"
+      ],
+      [
+        "F26",
+        "X",
+        "(F25 (X) / 32768) * X"
+      ],
+      [
+        "F27",
+        "X",
+        "(F26 (X) / 32768) * X"
+      ],
+      [
+        "F28",
+        "X",
+        "(F27 (X) / 32768) * X"
+      ],
+      [
+        "F29",
+        "X",
+        "(F28 (X) / 32768) * X"
+      ],
+      [
+        "F30",
+        "X",
+        "(F29 (X) / 32768) * X"
+      ],
+      [
+        "Ignore",
+        "Unused_Input",
+        "0"
+      ]
+    ]
+  },
+  "block30": {
+    "successors": 30,
+    "chain_function_count": 31,
+    "other_function_count": 1,
+    "Main_target": "F29",
+    "uncalled_function": "F30",
+    "body_form": "ordinary",
+    "body_arithmetic_operators": 61,
+    "negative_subtype_signs": 2,
+    "charged_operators": 63,
+    "source_bytes": 3262,
+    "original_sha256": "fc6c9e51de892d28960a0366045dcfe75a9f68935cefd1b7cc4ff2d0541f2f98",
+    "gpr_sha256": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb",
+    "source_members": [
+      [
+        "F0",
+        "X",
+        "X * X"
+      ],
+      [
+        "F1",
+        "X",
+        "(F0 (X) / 32768) * X"
+      ],
+      [
+        "F2",
+        "X",
+        "(F1 (X) / 32768) * X"
+      ],
+      [
+        "F3",
+        "X",
+        "(F2 (X) / 32768) * X"
+      ],
+      [
+        "F4",
+        "X",
+        "(F3 (X) / 32768) * X"
+      ],
+      [
+        "F5",
+        "X",
+        "(F4 (X) / 32768) * X"
+      ],
+      [
+        "F6",
+        "X",
+        "(F5 (X) / 32768) * X"
+      ],
+      [
+        "F7",
+        "X",
+        "(F6 (X) / 32768) * X"
+      ],
+      [
+        "F8",
+        "X",
+        "(F7 (X) / 32768) * X"
+      ],
+      [
+        "F9",
+        "X",
+        "(F8 (X) / 32768) * X"
+      ],
+      [
+        "F10",
+        "X",
+        "(F9 (X) / 32768) * X"
+      ],
+      [
+        "F11",
+        "X",
+        "(F10 (X) / 32768) * X"
+      ],
+      [
+        "F12",
+        "X",
+        "(F11 (X) / 32768) * X"
+      ],
+      [
+        "F13",
+        "X",
+        "(F12 (X) / 32768) * X"
+      ],
+      [
+        "F14",
+        "X",
+        "(F13 (X) / 32768) * X"
+      ],
+      [
+        "F15",
+        "X",
+        "(F14 (X) / 32768) * X"
+      ],
+      [
+        "F16",
+        "X",
+        "(F15 (X) / 32768) * X"
+      ],
+      [
+        "F17",
+        "X",
+        "(F16 (X) / 32768) * X"
+      ],
+      [
+        "F18",
+        "X",
+        "(F17 (X) / 32768) * X"
+      ],
+      [
+        "F19",
+        "X",
+        "(F18 (X) / 32768) * X"
+      ],
+      [
+        "F20",
+        "X",
+        "(F19 (X) / 32768) * X"
+      ],
+      [
+        "F21",
+        "X",
+        "(F20 (X) / 32768) * X"
+      ],
+      [
+        "F22",
+        "X",
+        "(F21 (X) / 32768) * X"
+      ],
+      [
+        "F23",
+        "X",
+        "(F22 (X) / 32768) * X"
+      ],
+      [
+        "F24",
+        "X",
+        "(F23 (X) / 32768) * X"
+      ],
+      [
+        "F25",
+        "X",
+        "(F24 (X) / 32768) * X"
+      ],
+      [
+        "F26",
+        "X",
+        "(F25 (X) / 32768) * X"
+      ],
+      [
+        "F27",
+        "X",
+        "(F26 (X) / 32768) * X"
+      ],
+      [
+        "F28",
+        "X",
+        "(F27 (X) / 32768) * X"
+      ],
+      [
+        "F29",
+        "X",
+        "(F28 (X) / 32768) * X"
+      ],
+      [
+        "F30",
+        "X",
+        "(F29 (X) / 32768) * X"
+      ],
+      [
+        "Ignore",
+        "Unused_Input",
+        "0"
+      ]
+    ]
+  },
+  "guard-expr": {
+    "successors": 29,
+    "chain_function_count": 30,
+    "other_function_count": 2,
+    "Main_target": "Guarded",
+    "uncalled_function": "F29",
+    "body_form": "expression",
+    "body_arithmetic_operators": 61,
+    "negative_subtype_signs": 2,
+    "charged_operators": 63,
+    "source_bytes": 2619,
+    "original_sha256": "ba930612d907ee60f6fec52d3300b0b04d9d191696cd548b7cb22368bbc73faf",
+    "gpr_sha256": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb",
+    "source_members": [
+      [
+        "F0",
+        "X",
+        "X * X"
+      ],
+      [
+        "F1",
+        "X",
+        "(F0 (X) / 32768) * X"
+      ],
+      [
+        "F2",
+        "X",
+        "(F1 (X) / 32768) * X"
+      ],
+      [
+        "F3",
+        "X",
+        "(F2 (X) / 32768) * X"
+      ],
+      [
+        "F4",
+        "X",
+        "(F3 (X) / 32768) * X"
+      ],
+      [
+        "F5",
+        "X",
+        "(F4 (X) / 32768) * X"
+      ],
+      [
+        "F6",
+        "X",
+        "(F5 (X) / 32768) * X"
+      ],
+      [
+        "F7",
+        "X",
+        "(F6 (X) / 32768) * X"
+      ],
+      [
+        "F8",
+        "X",
+        "(F7 (X) / 32768) * X"
+      ],
+      [
+        "F9",
+        "X",
+        "(F8 (X) / 32768) * X"
+      ],
+      [
+        "F10",
+        "X",
+        "(F9 (X) / 32768) * X"
+      ],
+      [
+        "F11",
+        "X",
+        "(F10 (X) / 32768) * X"
+      ],
+      [
+        "F12",
+        "X",
+        "(F11 (X) / 32768) * X"
+      ],
+      [
+        "F13",
+        "X",
+        "(F12 (X) / 32768) * X"
+      ],
+      [
+        "F14",
+        "X",
+        "(F13 (X) / 32768) * X"
+      ],
+      [
+        "F15",
+        "X",
+        "(F14 (X) / 32768) * X"
+      ],
+      [
+        "F16",
+        "X",
+        "(F15 (X) / 32768) * X"
+      ],
+      [
+        "F17",
+        "X",
+        "(F16 (X) / 32768) * X"
+      ],
+      [
+        "F18",
+        "X",
+        "(F17 (X) / 32768) * X"
+      ],
+      [
+        "F19",
+        "X",
+        "(F18 (X) / 32768) * X"
+      ],
+      [
+        "F20",
+        "X",
+        "(F19 (X) / 32768) * X"
+      ],
+      [
+        "F21",
+        "X",
+        "(F20 (X) / 32768) * X"
+      ],
+      [
+        "F22",
+        "X",
+        "(F21 (X) / 32768) * X"
+      ],
+      [
+        "F23",
+        "X",
+        "(F22 (X) / 32768) * X"
+      ],
+      [
+        "F24",
+        "X",
+        "(F23 (X) / 32768) * X"
+      ],
+      [
+        "F25",
+        "X",
+        "(F24 (X) / 32768) * X"
+      ],
+      [
+        "F26",
+        "X",
+        "(F25 (X) / 32768) * X"
+      ],
+      [
+        "F27",
+        "X",
+        "(F26 (X) / 32768) * X"
+      ],
+      [
+        "F28",
+        "X",
+        "(F27 (X) / 32768) * X"
+      ],
+      [
+        "F29",
+        "X",
+        "(F28 (X) / 32768) * X"
+      ],
+      [
+        "Guarded",
+        "X",
+        "X >= 0 and then X <= 32767 and then (F28 (X) / 32768) * X <= 1073741824"
+      ],
+      [
+        "Ignore",
+        "Unused_Input",
+        "0"
+      ]
+    ],
+    "formals_and_results": [
+      [
+        "F0",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F1",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F2",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F3",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F4",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F5",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F6",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F7",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F8",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F9",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F10",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F11",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F12",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F13",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F14",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F15",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F16",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F17",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F18",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F19",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F20",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F21",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F22",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F23",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F24",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F25",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F26",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F27",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F28",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F29",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "Guarded",
+        "X",
+        "Integer",
+        "Boolean"
+      ],
+      [
+        "Ignore",
+        "Unused_Input",
+        "Small",
+        "Result"
+      ]
+    ]
+  },
+  "guard-block": {
+    "successors": 29,
+    "chain_function_count": 30,
+    "other_function_count": 2,
+    "Main_target": "Guarded",
+    "uncalled_function": "F29",
+    "body_form": "ordinary",
+    "body_arithmetic_operators": 61,
+    "negative_subtype_signs": 2,
+    "charged_operators": 63,
+    "source_bytes": 3352,
+    "original_sha256": "5bc5a23043746b265875e858d30215d58eafcd36151e3f666f0915a9051736d6",
+    "gpr_sha256": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb",
+    "source_members": [
+      [
+        "F0",
+        "X",
+        "X * X"
+      ],
+      [
+        "F1",
+        "X",
+        "(F0 (X) / 32768) * X"
+      ],
+      [
+        "F2",
+        "X",
+        "(F1 (X) / 32768) * X"
+      ],
+      [
+        "F3",
+        "X",
+        "(F2 (X) / 32768) * X"
+      ],
+      [
+        "F4",
+        "X",
+        "(F3 (X) / 32768) * X"
+      ],
+      [
+        "F5",
+        "X",
+        "(F4 (X) / 32768) * X"
+      ],
+      [
+        "F6",
+        "X",
+        "(F5 (X) / 32768) * X"
+      ],
+      [
+        "F7",
+        "X",
+        "(F6 (X) / 32768) * X"
+      ],
+      [
+        "F8",
+        "X",
+        "(F7 (X) / 32768) * X"
+      ],
+      [
+        "F9",
+        "X",
+        "(F8 (X) / 32768) * X"
+      ],
+      [
+        "F10",
+        "X",
+        "(F9 (X) / 32768) * X"
+      ],
+      [
+        "F11",
+        "X",
+        "(F10 (X) / 32768) * X"
+      ],
+      [
+        "F12",
+        "X",
+        "(F11 (X) / 32768) * X"
+      ],
+      [
+        "F13",
+        "X",
+        "(F12 (X) / 32768) * X"
+      ],
+      [
+        "F14",
+        "X",
+        "(F13 (X) / 32768) * X"
+      ],
+      [
+        "F15",
+        "X",
+        "(F14 (X) / 32768) * X"
+      ],
+      [
+        "F16",
+        "X",
+        "(F15 (X) / 32768) * X"
+      ],
+      [
+        "F17",
+        "X",
+        "(F16 (X) / 32768) * X"
+      ],
+      [
+        "F18",
+        "X",
+        "(F17 (X) / 32768) * X"
+      ],
+      [
+        "F19",
+        "X",
+        "(F18 (X) / 32768) * X"
+      ],
+      [
+        "F20",
+        "X",
+        "(F19 (X) / 32768) * X"
+      ],
+      [
+        "F21",
+        "X",
+        "(F20 (X) / 32768) * X"
+      ],
+      [
+        "F22",
+        "X",
+        "(F21 (X) / 32768) * X"
+      ],
+      [
+        "F23",
+        "X",
+        "(F22 (X) / 32768) * X"
+      ],
+      [
+        "F24",
+        "X",
+        "(F23 (X) / 32768) * X"
+      ],
+      [
+        "F25",
+        "X",
+        "(F24 (X) / 32768) * X"
+      ],
+      [
+        "F26",
+        "X",
+        "(F25 (X) / 32768) * X"
+      ],
+      [
+        "F27",
+        "X",
+        "(F26 (X) / 32768) * X"
+      ],
+      [
+        "F28",
+        "X",
+        "(F27 (X) / 32768) * X"
+      ],
+      [
+        "F29",
+        "X",
+        "(F28 (X) / 32768) * X"
+      ],
+      [
+        "Guarded",
+        "X",
+        "X >= 0 and then X <= 32767 and then (F28 (X) / 32768) * X <= 1073741824"
+      ],
+      [
+        "Ignore",
+        "Unused_Input",
+        "0"
+      ]
+    ],
+    "formals_and_results": [
+      [
+        "F0",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F1",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F2",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F3",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F4",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F5",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F6",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F7",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F8",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F9",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F10",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F11",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F12",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F13",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F14",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F15",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F16",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F17",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F18",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F19",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F20",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F21",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F22",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F23",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F24",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F25",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F26",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F27",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F28",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "F29",
+        "X",
+        "Small",
+        "Result"
+      ],
+      [
+        "Guarded",
+        "X",
+        "Integer",
+        "Boolean"
+      ],
+      [
+        "Ignore",
+        "Unused_Input",
+        "Small",
+        "Result"
+      ]
+    ]
+  },
+  "formal-neutral": {
+    "source_bytes": 313,
+    "charged_operators": 0,
+    "body_arithmetic_operators": 0,
+    "negative_subtype_signs": 0,
+    "body_form": "matched expression and ordinary",
+    "original_sha256": "caefa89b89725ef1852324358277600ddee192dba88c3b7163cac3e3c81aa45f",
+    "gpr_sha256": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb",
+    "source_members": [
+      [
+        "Expression",
+        "X",
+        "0"
+      ],
+      [
+        "Ordinary",
+        "X",
+        "0"
+      ]
+    ],
+    "Main_target": [
+      "Expression",
+      "Ordinary"
+    ]
+  }
+}

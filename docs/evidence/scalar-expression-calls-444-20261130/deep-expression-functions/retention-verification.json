@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-30",
+  "retention_base_commit": "5fddc06a9fef9fb530137eecdc844b4f961783a6",
+  "source_packet": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/expression-functions-464-producer/multiplication-chain-20261130",
+  "original_file_sha256": {
+    "producer-review.md": "0a096d6bd3c0a6b22cda97e4d8766d522305040186de27ca8a242f02c9f37269",
+    "producer-artifacts.tar.gz": "89f689e5a1fe91101060f0957cc551b825f7a349abea2d53866bec4f261aa70e",
+    "artifact-manifest.json": "6a9a7db177334966ba56b6524cf602f66f1052aa3421bdd1c5b9d43c2ef90613",
+    "report-inventory.json": "2cc768a996d51a7388157f96a2d9ca2267c4453a4ca538883753358725334a01",
+    "fixture-inventory.json": "03d018c32a66571e54e5a88541706cc601148be745a358f6837dd64a335ac70e"
+  },
+  "archive_member_count": 61,
+  "checks": [
+    "All 61 archive member hashes, sizes and original retained bytes; SMT gzip decompressed for its uncompressed archive member",
+    "Seven managed run IDs, success records, durations, commands, source/GPR input digests, worker/affinity settings and 12 tool digests matching earlier producer run 20261130T154427-0ef009045fd1",
+    "Native/SARIF diagnostic identities and absence of suppression/skips/pragma-assume; full source coverage and one termination witness per declared function",
+    "Original recorded application-policy acceptance, source size/operator counts and report class inventories",
+    "Maximum-depth and guarded source pairs equal after replacing only expression/block function-body spelling",
+    "Guarded translations: 121/10 top-level declarations and 27/0 definition axioms; raw split overflow attempts inspected",
+    "Neutral-X pair: both exact UNUSED_VARIABLE warnings with mandatory termination records"
+  ],
+  "limitations": "This checks retained evidence only. No prover, compiler, fixture, or application-policy auditor was rerun; the recorded auditor acceptance is historical. It establishes no universal portfolio-completion theorem.",
+  "runs": {
+    "expr08": {
+      "managed_run": "20261130T160008-6fb0f3c78c1c",
+      "source_sha256": "63e76bf7354cacca6fcb1649826c2ffefba7866c5850b1c0e020e5dbfda9f1e6",
+      "source_bytes": 929,
+      "charged_operators": 19,
+      "termination_checks": 10,
+      "safety_checks": 8,
+      "duration_seconds": 8.537966088
+    },
+    "expr16": {
+      "managed_run": "20261130T160058-cced9e695d88",
+      "source_sha256": "eb44009573681890d89e74bac4ed3d648463f5e1936dd4158ea37275b5f42027",
+      "source_bytes": 1511,
+      "charged_operators": 35,
+      "termination_checks": 18,
+      "safety_checks": 16,
+      "duration_seconds": 13.409282334
+    },
+    "expr30": {
+      "managed_run": "20261130T160222-a6570de5fe03",
+      "source_sha256": "32251ce7cddf270830150cdaf23fd90ac3195a793a2ee93cf68fa73df26f6def",
+      "source_bytes": 2533,
+      "charged_operators": 63,
+      "termination_checks": 32,
+      "safety_checks": 30,
+      "duration_seconds": 18.666589997
+    },
+    "block30": {
+      "managed_run": "20261130T160355-24f8430b90c9",
+      "source_sha256": "fc6c9e51de892d28960a0366045dcfe75a9f68935cefd1b7cc4ff2d0541f2f98",
+      "source_bytes": 3262,
+      "charged_operators": 63,
+      "termination_checks": 32,
+      "safety_checks": 30,
+      "duration_seconds": 15.792069657
+    },
+    "guard-expr": {
+      "managed_run": "20261130T160508-d7351cbeb268",
+      "source_sha256": "ba930612d907ee60f6fec52d3300b0b04d9d191696cd548b7cb22368bbc73faf",
+      "source_bytes": 2619,
+      "charged_operators": 63,
+      "termination_checks": 32,
+      "safety_checks": 32,
+      "duration_seconds": 547.375938624
+    },
+    "guard-block": {
+      "managed_run": "20261130T161457-cabab0bcb4b9",
+      "source_sha256": "5bc5a23043746b265875e858d30215d58eafcd36151e3f666f0915a9051736d6",
+      "source_bytes": 3352,
+      "charged_operators": 63,
+      "termination_checks": 32,
+      "safety_checks": 32,
+      "duration_seconds": 15.830402358
+    },
+    "formal-neutral": {
+      "managed_run": "20261130T161553-8a16a28906e7",
+      "source_sha256": "caefa89b89725ef1852324358277600ddee192dba88c3b7163cac3e3c81aa45f",
+      "source_bytes": 313,
+      "charged_operators": 0,
+      "termination_checks": 2,
+      "safety_checks": 0,
+      "duration_seconds": 10.84838782
+    }
+  },
+  "verification_seconds": 0.028406868979800493
+}
