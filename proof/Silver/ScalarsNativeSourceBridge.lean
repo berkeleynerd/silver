@@ -72,6 +72,13 @@ theorem negate_sound (calls : Native.Calls) (source : InterpretedSource calls)
   rw [interpreted_functions calls source .negate] at accepted ⊢
   exact checkedNegate_sound accepted ha
 
+theorem absolute_sound (calls : Native.Calls) (source : InterpretedSource calls)
+    {bounds : Interval} {a : Int}
+    (accepted : (calls .absolute bounds).safe = true) (ha : bounds.Contains a) :
+    (calls .absolute bounds).bounds.Contains (magnitude a) ∧ InRange (magnitude a) := by
+  rw [interpreted_functions calls source .absolute] at accepted ⊢
+  exact checkedAbsolute_sound accepted ha
+
 theorem actual_source_correspondence : NativeSourceChecks.CheckedSource ∧
     ∀ calls, InterpretedSource calls → ∀ fn, calls fn = fn.eval :=
   ⟨NativeSourceChecks.checked_source, interpreted_functions⟩
