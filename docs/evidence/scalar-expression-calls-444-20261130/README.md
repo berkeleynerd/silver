@@ -1044,3 +1044,69 @@ readers, actual declaration/package dispatch, concrete read/alias effects and
 original-source endpoint closure. Complete native and Lean assurance, complete
 applicable regressions, final Rosetta metadata and independent implementation
 review remain required. PR #466 remains draft.
+
+## Full scalar-result source and package dependencies — through 22:00 UTC
+
+The [updated focused index](resumed-2200-run-index.json) contains 83 terminal
+attempts in the same resumed window (34 successes, 49 failures); it includes the
+prior indices and keeps every failed status. The native containing-unit run is
+still active and excluded from these terminal counts.
+
+Two lead checks now close the retained scalar package's new representation and
+its private-state identity link:
+
+| Scope | Run | Audited modules / declarations | Delivery commit |
+| --- | --- | ---: | --- |
+| Native object-read bits and semantic package-frame identity | `20261130T214113-3bdbeee64601` | 202 / 24,019 | `0a83c29e4c` |
+| Full scalar result and retained actual scalar-package source | `20261130T215232-e5155a85fc02` | 181 / 27,934 | `ec10f10970` |
+
+Both are incremental Linux checks with a fresh axiom audit and the existing
+three foundations, on CPU 4 with one worker/thread. The frame input digest is
+`102a96ed35f8e4c37e8c244ab631f3df3d60f3dcfbd8a20d40802076a49e179d`;
+the package input digest is
+`9f7c6938679e33b7c0f24469b695926ecc809bb0e03c251c2708af65f8ff9e0f`.
+
+The first frame attempt rebuilt dependencies for 652.660 seconds before failing
+on Boolean simplification, explicit rewrite arguments and unused-simp checks.
+The warm repair passed in 19.325 managed seconds. The full package audit took
+326.269 managed seconds; earlier attempts retain their failures. Repairs addressed
+proof case selection, a malformed match alternative, an unavailable tactic and
+the missing `Init.Data.Repr` unfolding import needed by kernel token equality.
+The intermediate builds of typed bodies and model equations do not substitute
+for the final successful actual-source/audit result.
+
+The full result keeps the prior value/interval result as an explicit projection
+and adds the native read-effect field. It checks Character-valued unary dispatch
+(including `abs`), literal/binary/closing equations and complete result clauses,
+full array-attribute execution, the actual five-field record and Invalid value,
+all retained declarations and thirteen retained header clauses. The source
+witness also consumes the environment, reference, openings and read-effects
+checks. It does not claim correspondence for the readers relocated into
+`Silver_Output_Profile`; their old source checks remain pending replacement
+with the actual new reader witness and affected endpoint callers.
+
+The array source repair `9ce8efd9df` is integrated as `2a0edd28be` after run
+`20261130T213947-c57c7bd56a45` passed 37 modules / 6,539 declarations on its
+recorded worktree. It covers the raw endpoint-pair storage, Cell_Bounds, read
+fallbacks/hulls and strengthened headers. Its broader scalar focus exposed an
+obsolete old-reader theorem: an atom/group-only reader cannot equal the new
+precedence reader on ordinary `1 + 2`. That theorem and its consumers must be
+replaced; no source check is waived.
+
+The expression-function dependency audit `20261130T215502-ed1cbedc10bb` passed
+450 modules / 44,020 declarations, covering `ApplicationPackageScalarReadIdentity`,
+`FunctionDeclarationModelContracts` and `ScalarExpressionFunctionSource`.
+Checked commit `2c9ef8d505` is integrated as `4a556b0cf3`. This remains evidence
+on the captured worktree inputs and excludes the still-developing package
+completion/producer modules. Original Boolean leaves also passed in
+`20261130T214814-f9a3fdfb1b09` (311 modules / 32,117 declarations), integrated
+as `2f957c83e2`.
+
+The read-effect collector's source/semantic connection, concrete declaration and
+package completion, relocated readers and their old consumers, producer/check
+inventory and final endpoint closure remain in progress. Complete native/Lean
+assurance, complete applicable regressions, final Rosetta updates and independent
+implementation review remain outstanding. These are necessary delivery work,
+not deferred follow-ups. Selected proof-worker settings remain GPT-6.2 Astra Max;
+live runtime settings and whole-team cost are unavailable. Source and solver
+processes remain within guest CPUs 0–7.
