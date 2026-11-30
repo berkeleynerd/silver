@@ -1,7 +1,7 @@
 module
 
 public import Silver.PredicateConditionAdmission
-public import Silver.ScalarArrayGrammarRecognition
+public import Silver.ScalarArrayGrammarModes
 
 @[expose] public section
 
@@ -32,6 +32,18 @@ def readCountedBound (text : Source) (context : ParseContext) (position : Nat)
     (facts : ActiveFlow) (first after : Nat) : ScalarExpression.Result :=
   if (countedBoundGate text context position facts first after).after = 0 then ScalarExpression.invalid
   else readScalarInFlow text context position facts first after
+
+/-- A single restricted read computes exactly the conditionally repeated full
+read. Its subscript checks use the original named table and source identities. -/
+theorem readCountedBound_single_pass (text : Source) (context : ParseContext) (position : Nat)
+    (facts : ActiveFlow) (first after : Nat) :
+    readCountedBound text context position facts first after = countedBoundGate text context position facts first after := by
+  unfold readCountedBound
+  split
+  · rename_i failed
+    exact (ScalarExpression.ArrayGrammar.read_failed failed).symm
+  · rename_i accepted
+    exact ScalarExpression.ArrayGrammar.read_enableAll accepted
 
 theorem readCountedBound_original {text : Source} {context : ParseContext} {position : Nat}
     {facts : ActiveFlow} {first after : Nat}

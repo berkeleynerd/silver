@@ -1,5 +1,6 @@
 module
 
+public import Silver.ScalarArrayGrammarModes
 public import Silver.ScalarPrecedenceResults
 public import Silver.PredicateFlowInvariant
 
@@ -157,5 +158,13 @@ theorem read_no_flow {facts : ActiveFlow} (empty : facts.count = 0) (text : Sour
     read text position names facts declarations arrays maskFirst maskAfter allowSign initials elaborating mode =
       ArrayGrammar.read text position names arrays maskFirst maskAfter allowSign initials elaborating mode := by
   simp only [read, ArrayGrammar.read, Native.table_summary, empty_ranges empty]
+
+/-- A successful restricted read already has the complete result returned by
+an unrestricted read, including when the flat flow has a partial count. -/
+theorem read_enableAll {text position names facts declarations arrays maskFirst maskAfter allowSign initials elaborating mode}
+    (accepted : (read text position names facts declarations arrays maskFirst maskAfter allowSign initials elaborating mode).after ≠ 0) :
+    read text position names facts declarations arrays maskFirst maskAfter allowSign initials elaborating .allElements =
+      read text position names facts declarations arrays maskFirst maskAfter allowSign initials elaborating mode := by
+  simpa only [read_projected] using ArrayGrammar.read_enableAll (by simpa only [read_projected] using accepted)
 
 end Silver.ScalarExpression.FlowReader
