@@ -1,0 +1,43 @@
+      First : constant Literal_Position := Skip_At (Text, State.Position);
+      After : constant Literal_Position := Name_After (Text, First);
+      Colon_After : constant Literal_Position := Take_Token (Text, After, Colon);
+      Constant_After : constant Literal_Position := Take_Token (Text, Colon_After, Constant_Keyword);
+      Type_First : constant Literal_Position := Skip_At
+        (Text, (if Constant_After /= 0 then Constant_After else Colon_After));
+      Type_After : constant Literal_Position := Take_Token (Text, Type_First, Boolean_Name);
+      Value_First : constant Literal_Position := Take_Token (Text, Type_After, Assignment);
+      Context : Body_Context := Context_Of ((State, False, False));
+      Value : Condition_Result (State.Scalar_Names.Count);
+      Following : Literal_Position;
+   begin
+      if not New_Name_Allowed (Text, State, First, After, Arguments)
+        or else Type_After = 0 or else Value_First = 0
+        or else State.Boolean_Names.Count = Max_Boolean_Bindings
+        or else Name_Is (Text, First, After, "boolean")
+        or else Lookup_Name (Text, State.Names, Type_First, Type_After) /= 0
+        or else Scalar_Expressions.Lookup (Text, State.Scalar_Names, Type_First, Type_After) /= 0
+        or else Array_Bindings.Lookup (Text, State.Array_Names.Names, Type_First, Type_After) /= 0
+           or else Array_Bindings.Lookup_Type (Text, State.Array_Names.Names.Types, Type_First, Type_After) /= 0
+        or else Lookup_Subtype (Text, State.Subtype_Names, Type_First, Type_After) /= 0
+        or else Lookup_Boolean (Text, State.Boolean_Names, Type_First, Type_After) /= 0
+           or else Functions.Lookup (Text, State.Functions, Type_First, Type_After) /= 0
+           or else Procedures.Lookup (Text, State.Procedures, Type_First, Type_After) /= 0
+           or else Formal_Hides (Text, State, Type_First, Type_After)
+           or else (State.Hiding.Integer_Hidden and then Name_Is (Text, Type_First, Type_After, "integer"))
+           or else (State.Hiding.Boolean_Hidden and then Name_Is (Text, Type_First, Type_After, "boolean"))
+           or else (State.Hiding.Character_Hidden and then Name_Is (Text, Type_First, Type_After, "character"))
+      then return Invalid_State; end if;
+      Context.Scalar_Names := State.Scalar_Names;
+      Context.Elaborating := True;
+      Context.Mask_First := First;
+      Context.Mask_After := After;
+      Read_Condition_Into
+        (Text, Context, Value_First, Initial_Flow (Context), Value, State.Array_Names.Values);
+      Following := Take_Token (Text, Value.After, Semicolon);
+      if Following <= State.Position then return Invalid_State; end if;
+      return (State with delta Position => Following,
+        Boolean_Names =>
+          (Count => State.Boolean_Names.Count + 1,
+           Items => (State.Boolean_Names.Items with delta State.Boolean_Names.Count + 1 =>
+             (First, After, Constant_After = 0, 0, 0, False, False))));
+   end Boolean_Declaration_At;

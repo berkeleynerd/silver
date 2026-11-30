@@ -1,0 +1,19 @@
+{
+  "monitor_thread": "01a222a8-90f1-7b03-bd33-32279ddb8a8a",
+  "runtime_model": "gpt-6.1-sol",
+  "runtime_effort": "high",
+  "runtime_confirmation": "Own matching rollout turn_context",
+  "monitor_turn_start_utc": "2026-11-28T17:47:10.978Z",
+  "first_report_sample_utc": "2026-11-28T17:48:25.100662+00:00",
+  "terminal_report_sample_utc": "2026-11-28T23:05:28.975280+00:00",
+  "observation_finish_utc": "2026-11-28T23:06:19.989606+00:00",
+  "monitor_wall_seconds": 19149.012,
+  "native_tool_seconds": 19076.843,
+  "managed_duration_seconds": 19084.038634977,
+  "purpose": "Read-only continuous native monitoring, diagnostic notification, terminal exit/release verification",
+  "achieved_result": "Native tool exit0 with all21878 checks proved; strict auditor failure at known package-binding advisory origins, true outer1; full worker release verified; no complete assurance claim.",
+  "material_findings": "Two operator-reassociation warning rows outside frozen compiler origin allowance, first observed18:40:17UTC; exact rows preserved and owners immediately notified.",
+  "monetary_cost": "Unavailable",
+  "token_evidence": "Latest own cumulative rollout usage in monitor-runtime.json; includes previous monitor turn, not isolated work or unique content; cached tokens separately recorded.",
+  "follow_on_work": "None; parent owns retained full packet, input/tool rehash reconciliation, diagnosis/review and conclusion."
+}

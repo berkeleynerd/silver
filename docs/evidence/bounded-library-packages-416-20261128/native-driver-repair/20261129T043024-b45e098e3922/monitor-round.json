@@ -1,0 +1,19 @@
+{
+  "monitor_thread": "01a222a8-90f1-7b03-bd33-32279ddb8a8a",
+  "actual_model": "gpt-6.1-sol",
+  "actual_effort": "high",
+  "runtime_confirmation": "Own matching turn_context",
+  "monitor_turn_start_utc": "2026-11-29T04:30:56.117Z",
+  "first_report_sample_utc": "2026-11-29T04:31:28.856709+00:00",
+  "last_report_sample_utc": "2026-11-29T04:32:35.236672+00:00",
+  "observer_record_finished_utc": "2026-11-29T04:34:57.026692+00:00",
+  "monitor_wall_seconds": 240.91,
+  "native_tool_seconds": 63.169,
+  "managed_duration_seconds": 75.000735424,
+  "purpose": "Read-only native diagnostic/origin observation, exact terminal and process/lease/worker-release verification",
+  "achieved_result": "Native0, strict audit phase completed, managed success, true outer0;81units/all21878checks info;0unexpected origins; all8worker share released and owners notified.",
+  "material_findings": "No new unresolved diagnostic or unexpected advisory; prior two package_binding origin sites absent.",
+  "cache_scope": "746authorized prior standard Why3 session/shape pairs plus ordinary solver cache; fresh reports/provenance. No clean-run or speedup claim.",
+  "tokens": "Available own-rollout counter endpoints/delta in monitor-runtime.json; monetary cost unavailable.",
+  "follow_on_work": "None by observer. Native parent alone retains/verifies provenance and dispatches Rosetta after verification."
+}

@@ -1,0 +1,49 @@
+{
+  "utc": "2026-11-28T23:05:28.975280+00:00",
+  "noninfo_flow_proof": [],
+  "unexpected_warn_error": [
+    {
+      "report": "silver_package_bindings.spark",
+      "category": "warn_error",
+      "row": {
+        "check_tree": {},
+        "col": 36,
+        "file": "silver_package_bindings.adb",
+        "how_proved": "trivial",
+        "line": 69,
+        "message": {
+          "text": "possible reassociation due to missing parentheses [operator-reassociation]"
+        },
+        "rule": "operator-reassociation",
+        "severity": "warning",
+        "suppressed": "",
+        "unproved_status": {
+          "status": "unknown"
+        }
+      },
+      "entity": null
+    },
+    {
+      "report": "silver_package_bindings.spark",
+      "category": "warn_error",
+      "row": {
+        "check_tree": {},
+        "col": 49,
+        "file": "silver_package_bindings.adb",
+        "how_proved": "trivial",
+        "line": 85,
+        "message": {
+          "text": "possible reassociation due to missing parentheses [operator-reassociation]"
+        },
+        "rule": "operator-reassociation",
+        "severity": "warning",
+        "suppressed": "",
+        "unproved_status": {
+          "status": "unknown"
+        }
+      },
+      "entity": null
+    }
+  ],
+  "stderr_diagnostics": []
+}

@@ -1,0 +1,113 @@
+{
+  "run": "20261129T043024-b45e098e3922",
+  "host": "linux-x86_64",
+  "native_source_commit": "22ba4b539f346bcbd8817265286d3620b2b74c57",
+  "semantic_complete_gate": "20261129T042410-aab88f744c07",
+  "semantic_commit": "fa36cfc2921fb96696c8e3ce7672494c03781c93",
+  "managed_outcome": "success",
+  "managed_returncode": null,
+  "managed_error": null,
+  "failure_keys": [],
+  "native_tool_returncode": 0,
+  "audit_started_utc": "2026-11-29T04:31:34.956144+00:00",
+  "audit_completed_utc": "2026-11-29T04:31:41.962189+00:00",
+  "actual_outer_exit": {
+    "utc": "2026-11-29T04:31:41.998428+00:00",
+    "returncode": 0
+  },
+  "complete_auditor_output": [
+    "81 units, 1370 entities, 2060 flow_checks, 19818 proof_checks, 388 limitation_notes, 18 imported_entities, 6243 trusted_math_notes, 62 vendor_spec_entities, 7 array_initialization_advisories, 37 operator_reassociation_advisories"
+  ],
+  "native_tool_seconds": 63.169,
+  "managed_seconds": 75.001,
+  "checkpoint_utc": "2026-11-29T04:35:50.597884+00:00",
+  "start_utc": "2026-11-29T04:30:27.056364+00:00",
+  "finished_utc": "2026-11-29T04:31:41.969717+00:00",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "allocation": {
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "initial_state": {
+    "sessions_present": true,
+    "cache_entries_present": true
+  },
+  "fresh_expected_units": 81,
+  "actual_reports": 81,
+  "missing_units": [],
+  "unexpected_units": [],
+  "report_totals": {
+    "flow": {
+      "info": 2060
+    },
+    "proof": {
+      "info": 19818
+    },
+    "coverage": {
+      "all": 1290,
+      "spec": 80
+    }
+  },
+  "unresolved_flow_proof_count": 0,
+  "unlisted_advisory_count": 0,
+  "valid_metadata": {
+    "flow": {
+      "info": 2
+    },
+    "proof": {
+      "info": 61
+    },
+    "unit_reassociation_warnings": 0
+  },
+  "verified_old_root_rows": 12,
+  "input_hashes_rechecked": 2671,
+  "tool_hashes_rechecked": 12,
+  "manifest_complete": true,
+  "manifest_reports": 83,
+  "actual_command": [
+    "gnatprove",
+    "-P",
+    "../../../silver.gpr",
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60",
+    "-j",
+    "8",
+    "--memcached-server=file:/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/proof-cache/gnatprove/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+    "-f",
+    "--subdirs=packages-416-metadata-22ba4b539f",
+    "-XSILVER_HOST=linux-x86_64"
+  ],
+  "archive_member_count": 99,
+  "archive_sha256": "567690e6b457d563b460c9bbef07bcc4776f885e5173005bfb3b58c15aaa75de",
+  "previous_failed_full_archive_verified": true,
+  "original_full_namespace": {
+    "original_files": 3749,
+    "missing": [],
+    "changed": [],
+    "added_files": 0
+  },
+  "ordinary_solver_cache": {
+    "original_files": 156825,
+    "missing": [],
+    "changed": [],
+    "added_files": 1
+  }
+}

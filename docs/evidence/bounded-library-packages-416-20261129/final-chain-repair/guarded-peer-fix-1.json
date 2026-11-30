@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-29T03:47:59.902442+00:00",
+  "path": "proof/Silver/ApplicationPackageMainStringBounds.lean",
+  "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/431-application-bounds/proof/Silver/ApplicationPackageMainStringBounds.lean",
+  "before_sha256": "567c80f97638e283eaf2462f1e27513de768eb4aa91d654d93f5ca63d02af77c",
+  "after_sha256": "24f9e640e3dc382c05df3b69d3d670ae2b5743a9055d479b12f4d33f0256bdb3",
+  "reason": "Repair both empty StatementsBoundsOrigin constructor cases reported by retained helper gate 20261129T034211-3970555c2efa; peer remains source owner."
+}

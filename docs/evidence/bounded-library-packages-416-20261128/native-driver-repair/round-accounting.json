@@ -1,0 +1,178 @@
+{
+  "review_target": "5f36ac112b..ce9614e5de",
+  "implementation_and_diagnosis": {
+    "selected": "GPT-6 Astra Max",
+    "runtime_model": "gpt-6.2-astra",
+    "runtime_effort": "max",
+    "round_started_utc": "2026-11-28T17:17:26.915Z",
+    "checkpoint_utc": "2026-11-28T17:37:40.276984+00:00",
+    "elapsed_seconds": 1213.362,
+    "purpose": "Repair driver and arithmetic findings without changing accepted inputs, evidence guarantees or auditor policy.",
+    "result": "Five final complete units and all 584 checks passed. One intermediate scratch design had four dead outputs and was repaired.",
+    "native_five_final_unit_command_seconds": 651.548,
+    "native_three_probe_command_seconds": 80.989,
+    "thread_usage_before_turn": {
+      "utc": "2026-11-28T15:13:55.558Z",
+      "cumulative": {
+        "input_tokens": 34826299,
+        "cached_input_tokens": 34603392,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 121829,
+        "reasoning_output_tokens": 53980,
+        "total_tokens": 34948128
+      }
+    },
+    "thread_usage_at_checkpoint": {
+      "utc": "2026-11-28T17:37:00.885Z",
+      "cumulative": {
+        "input_tokens": 44403364,
+        "cached_input_tokens": 44146816,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 154124,
+        "reasoning_output_tokens": 66987,
+        "total_tokens": 44557488
+      }
+    },
+    "billed_cost": null
+  },
+  "independent_source_review": {
+    "selected": "GPT-6 Astra Max",
+    "runtime_model": "gpt-6-astra",
+    "runtime_effort": "max",
+    "start_utc": "2026-11-28T17:23:33Z",
+    "finish_utc": "2026-11-28T17:26:34Z",
+    "elapsed_seconds": 181,
+    "purpose": "Independent review of the source contracts, full input domains, observable behavior and the first three native packets.",
+    "result": "No material source finding. Accepted pending complete driver and predicate unit evidence and separate source correspondence. Rechecked 15 raw artifacts.",
+    "reported_tokens": null,
+    "billed_cost": null
+  },
+  "independent_terminal_native_review": {
+    "selected": "GPT-6 Astra Max",
+    "runtime_model": "gpt-6-astra",
+    "runtime_effort": "max",
+    "start_utc": "2026-11-28T17:37:10Z",
+    "finish_utc": "2026-11-28T17:38:42Z",
+    "elapsed_seconds": 92,
+    "purpose": "Resolve focused-native acceptance against the original obligations and warnings on final source ce9614e5de.",
+    "result": "Accepted all five final whole units, 56 owned entities, 584 checks, 25 retained artifacts and all diagnostic dispositions. Complete native audit and separate semantic/source correspondence remain outstanding.",
+    "reported_tokens": null,
+    "billed_cost": null
+  },
+  "complete_native_terminal": {
+    "run": "20261128T174527-fc6100058a6b",
+    "source": "ce9614e5de077415cbe16f9d4c8efe830d45bb8e",
+    "runtime_model": "gpt-6.2-astra",
+    "runtime_effort": "max",
+    "terminal_collection_turn_start_utc": "2026-11-28T23:04:08.097Z",
+    "terminal_collection_checkpoint_utc": "2026-11-28T23:10:48.257897+00:00",
+    "terminal_collection_elapsed_seconds": 400.161,
+    "native_tool_seconds": 19076.843,
+    "managed_native_command_seconds": 19084.039,
+    "purpose": "Retain the terminal native run, diagnose its strict auditor outcome and verify the raw reports, prior artifacts and exact source applicability.",
+    "result": "GNATprove proved all 21,878 checks. The auditor rejected the package-binding reassociation origin. Two rows occupy the same locations in SPARK and SARIF. All 100 archive members and 83 original registry reports were checked. Primary differs in six tracked files.",
+    "routine_monitor": "20261128T174527-fc6100058a6b/monitor-round.json",
+    "thread_usage_before_collection": {
+      "utc": "2026-11-28T19:33:00.699Z",
+      "cumulative": {
+        "input_tokens": 79514269,
+        "cached_input_tokens": 79156608,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 206195,
+        "reasoning_output_tokens": 89278,
+        "total_tokens": 79720464
+      }
+    },
+    "latest_thread_usage_at_checkpoint": {
+      "utc": "2026-11-28T23:10:29.112Z",
+      "cumulative": {
+        "input_tokens": 82000641,
+        "cached_input_tokens": 81554048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 221306,
+        "reasoning_output_tokens": 94322,
+        "total_tokens": 82221947
+      }
+    },
+    "billed_cost": null
+  },
+  "package_bindings_repair": {
+    "reviewed_source": "0a67fbcbb6..22ba4b539f",
+    "purpose": "Preserve full-domain native behavior while removing the two package metadata reassociation warnings.",
+    "implementation_and_terminal_verification": {
+      "runtime_model": "gpt-6.2-astra",
+      "runtime_effort": "max",
+      "turn_start_utc": "2026-11-28T23:16:39.402Z",
+      "checkpoint_utc": "2026-11-28T23:27:58.587718+00:00",
+      "elapsed_to_checkpoint_seconds": 679.186,
+      "native_focused_command_seconds": [
+        38.424,
+        27.87
+      ],
+      "result": "Whole Valid_Metadata and the complete containing unit passed on the exact four added bytes. Both SPARK/SARIF warning locations are absent.",
+      "latest_cumulative_usage": {
+        "utc": "2026-11-28T23:27:37.499Z",
+        "cumulative": {
+          "input_tokens": 88654059,
+          "cached_input_tokens": 88183552,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 250744,
+          "reasoning_output_tokens": 103901,
+          "total_tokens": 88904803
+        }
+      },
+      "billed_cost": null
+    },
+    "independent_critical_review": {
+      "runtime_model": "gpt-6-astra",
+      "runtime_effort": "max",
+      "initial_source_window_utc": [
+        "2026-11-28T23:18:15Z",
+        "2026-11-28T23:18:39Z"
+      ],
+      "initial_source_elapsed_seconds": 24,
+      "combined_review_window_utc": [
+        "2026-11-28T23:20:57Z",
+        "2026-11-28T23:26:23Z"
+      ],
+      "combined_elapsed_seconds": 326,
+      "result": "Accepted native semantics, the two SPARK/SARIF focus packets, and the exact Lean model groups, 1,775-token source shape and generated certificate. The reviewer matched all 162 source lines and the final newline. Separate complete native and Lean validation remains required.",
+      "native_body_sha256": "3d8b88c03e6f935ee3502bb62cce32f917dd78b9e393f7ffb61c25c972b82b2f",
+      "reviewed_lean_sha256": {
+        "PackageBindingsExpressions.lean": "016f77cd7936f871f28818871c4c5dda2d31eebe6ef5646cd0e026a4c9a176b7",
+        "PackageBindingsSourceShape.lean": "8f9c5220a6ac765d1389ffa1dce88f070092f13130c3c8a58028c92bb2cdff9c",
+        "PackageBindingsBodyCertificate.lean": "83560549a9a11e52be3f9d0fa83359c36997d018ae184502ea8d4b070c94da54"
+      },
+      "token_usage": null,
+      "billed_cost": null
+    }
+  },
+  "final_complete_native": {
+    "run": "20261129T043024-b45e098e3922",
+    "source": "22ba4b539f346bcbd8817265286d3620b2b74c57",
+    "complete_lean_run": "20261129T042410-aab88f744c07",
+    "semantic_commit": "fa36cfc2921fb96696c8e3ce7672494c03781c93",
+    "purpose": "Run and verify complete warm compiler assurance after the full Lean checkpoint and arrange the authorized primary build and regression handoff.",
+    "runtime_model": "gpt-6.2-astra",
+    "runtime_effort": "max",
+    "native_tool_seconds": 63.169,
+    "managed_command_seconds": 75.001,
+    "native_parent_turn_start_utc": "2026-11-29T04:28:56.311Z",
+    "retention_checkpoint_utc": "2026-11-29T04:36:19.182911+00:00",
+    "parent_elapsed_to_checkpoint_seconds": 442.872,
+    "result": "Full GNATprove discharge and both strict auditor invocations passed. All 83 fresh reports match the complete manifest. The two old package warnings are absent; 37 prior permitted reassociation advisories are classified. The prior failed native namespace and cache entries were preserved. Primary matches the tracked native inputs and requires reconciliation of 12 Lean source paths.",
+    "routine_monitor": "20261129T043024-b45e098e3922/monitor-round.json",
+    "latest_cumulative_thread_usage": {
+      "utc": "2026-11-29T04:35:54.354Z",
+      "cumulative": {
+        "input_tokens": 101407665,
+        "cached_input_tokens": 100743296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 281906,
+        "reasoning_output_tokens": 117670,
+        "total_tokens": 101689571
+      }
+    },
+    "billed_cost": null
+  }
+}

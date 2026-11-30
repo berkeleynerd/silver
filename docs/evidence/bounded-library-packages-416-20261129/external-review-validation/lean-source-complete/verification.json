@@ -1,0 +1,223 @@
+{
+  "terminal_verification_utc": "2026-11-30T05:21:10.641262+00:00",
+  "validator_commit": "67836dbd1a427a6f166d46b2f985b26072503dd6",
+  "matching_primary_implementation": "7b1bcce6dffc94066e62be20789558e7c9302e30",
+  "validated_platform": "linux-x86_64",
+  "lean_version": "4.34.1",
+  "focused": {
+    "run_id": "20261130T051337-c616b8fc3f4e",
+    "outer_exit": 0,
+    "outer_start_utc": "2026-11-30T05:13:36.665135+00:00",
+    "outer_end_utc": "2026-11-30T05:14:07.625614+00:00",
+    "managed_outcome": "success",
+    "managed_reported_returncode": null,
+    "managed_seconds": 27.214,
+    "outer_seconds": 30.96,
+    "phases": [
+      {
+        "phase": "build",
+        "started_at": "2026-11-30T05:13:48.060794+00:00",
+        "finished_at": "2026-11-30T05:13:56.874064+00:00",
+        "elapsed_seconds": 8.813,
+        "exit_code": 0
+      },
+      {
+        "phase": "audit",
+        "started_at": "2026-11-30T05:13:58.076990+00:00",
+        "finished_at": "2026-11-30T05:14:05.200302+00:00",
+        "elapsed_seconds": 7.123,
+        "exit_code": 0
+      }
+    ],
+    "freshly_built": {
+      "Silver.ApplicationPackageModelImportsLibraries": "1.5s",
+      "Silver.ApplicationPackageModelImports": "1.5s"
+    },
+    "decl_count": 204918,
+    "module_count": 1506,
+    "foundations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": 16384,
+        "automatic": null,
+        "requested": 16384
+      },
+      "threads": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      },
+      "workers": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      }
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "stack_bytes": [
+      16777216,
+      16777216
+    ],
+    "max_child_rss_kib": 2629488,
+    "tools_sha256": {
+      ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d"
+    },
+    "log_sha256": "b95fbd9a0bae727c68b7785afefd896edc4a87a3e71fb36a59863d95244049b6",
+    "captured_head": "4832249801dbc960ce4a5c427246fcbca91541d6",
+    "captured_scope": "focused",
+    "targets": [
+      "Silver.ApplicationPackageModelImports",
+      "Silver.PredicateCorrespondence",
+      "Silver.PredicateExamples",
+      "Silver.SourceCertificates"
+    ],
+    "resource_observations": {
+      "count": 4,
+      "interval_seconds": 10,
+      "first_utc": "2026-11-30T05:13:36.624405+00:00",
+      "last_utc": "2026-11-30T05:14:06.635772+00:00",
+      "max_sampled_summed_process_rss_kib": 1092548,
+      "min_sampled_host_memavailable_kib": 62549728
+    }
+  },
+  "complete": {
+    "run_id": "20261130T051903-4326b88c55a2",
+    "outer_exit": 0,
+    "outer_start_utc": "2026-11-30T05:19:02.733639+00:00",
+    "outer_end_utc": "2026-11-30T05:19:45.610619+00:00",
+    "managed_outcome": "success",
+    "managed_reported_returncode": null,
+    "managed_seconds": 39.053,
+    "outer_seconds": 42.877,
+    "phases": [
+      {
+        "phase": "build",
+        "started_at": "2026-11-30T05:19:14.094997+00:00",
+        "finished_at": "2026-11-30T05:19:27.702703+00:00",
+        "elapsed_seconds": 13.608,
+        "exit_code": 0
+      },
+      {
+        "phase": "audit",
+        "started_at": "2026-11-30T05:19:31.255556+00:00",
+        "finished_at": "2026-11-30T05:19:38.365885+00:00",
+        "elapsed_seconds": 7.11,
+        "exit_code": 0
+      }
+    ],
+    "freshly_built": {
+      "Silver.Source": "1.1s",
+      "Silver.ApplicationPackageBasicChecking": "1.1s",
+      "Silver.ApplicationPackageRoutineFrameBinding": "1.3s",
+      "Silver.ProcedureMetadataSourceBridge": "1.4s",
+      "Silver": "1.2s",
+      "Silver.Audit": "6.5s"
+    },
+    "decl_count": 220190,
+    "module_count": 1686,
+    "foundations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": 16384,
+        "automatic": null,
+        "requested": 16384
+      },
+      "threads": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      },
+      "workers": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      }
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "stack_bytes": [
+      16777216,
+      16777216
+    ],
+    "max_child_rss_kib": 2729952,
+    "tools_sha256": {
+      ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d"
+    },
+    "log_sha256": "e811cc66bea2a6a1fdd9371c071fa2e62a7abed85e0f48bfb8c158f7d8de8f54",
+    "captured_head": "67836dbd1a427a6f166d46b2f985b26072503dd6",
+    "captured_scope": "complete",
+    "targets": [
+      "Silver.Audit"
+    ],
+    "resource_observations": {
+      "count": 5,
+      "interval_seconds": 10,
+      "first_utc": "2026-11-30T05:19:02.694190+00:00",
+      "last_utc": "2026-11-30T05:19:42.749906+00:00",
+      "max_sampled_summed_process_rss_kib": 3212800,
+      "min_sampled_host_memavailable_kib": 62450740
+    }
+  },
+  "matching_focused_and_complete_governed_files": 1796,
+  "governed_files_rehashed_from_each_git_snapshot": 1796,
+  "matching_live_tools": 2,
+  "workspace_input_files_rehashed": 1688,
+  "compiled_files_rehashed": 10108,
+  "complete_module_set_equals_source_and_workspace": true,
+  "audited_endpoint_modules": [
+    "Silver.ApplicationPackageModelImports",
+    "Silver.ApplicationPackageModelImportsLibraries",
+    "Silver.ApplicationPackageOriginalSourceAssurance",
+    "Silver.AuthoritativeSource",
+    "Silver.PredicateCorrespondence",
+    "Silver.PredicateExamples",
+    "Silver.SourceCertificates"
+  ],
+  "canonical_authoritative_source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/src",
+  "resource_release": {
+    "timestamp": "2026-11-30T05:21:10.641262+00:00",
+    "reserved_workers": 0,
+    "active_runs": [],
+    "lean_or_lake_process_count": 0,
+    "registry": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb"
+  },
+  "surviving_focused_module_objects": {
+    "failed_run_id": "20261130T013359-d1462217fc20",
+    "failed_outer_exit": 1,
+    "before_retry_utc": "2026-11-30T05:12:49.750763+00:00",
+    "focused_closure_modules": 1506,
+    "matches_before_retry_vs_after_complete_object_trace_marker": 1504,
+    "missing_before_retry": [
+      "Silver.ApplicationPackageModelImports",
+      "Silver.ApplicationPackageModelImportsLibraries"
+    ],
+    "failed_run_individual_successful_builds": 242
+  }
+}

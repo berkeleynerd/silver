@@ -1,5 +1,74 @@
 # Session memory
 
+## 2026-11-30 — Merge bounded library packages
+
+After the repaired PR passed complete native and Lean/source validation and
+independent regression/readiness reconciliation, the owner instructed
+**“Please merge.”** This authorizes merging
+[PR #424](https://github.com/berkeleynerd/silver/pull/424) and completing its linked
+issue and board records. The accepted candidate was `9002601fc8`, with governed
+implementation `7b1bcce6df`; the merge-authorization update changes documentation
+only. The [validated checkpoint](bounded-library-packages.md#external-review-validation--2026-11-30)
+remains applicable. This supersedes the earlier merge hold for this PR.
+
+The bounded package increment is complete on Linux. The remaining Ravenscar
+increments and milestone stay open; no successor implementation is selected.
+The eight-CPU allocation and stop-Worca instruction remain. CLI memory was not
+updated.
+
+## 2026-11-30 — Package-review validation complete
+
+The owner-authorized #416 / PR #424 validation sequence is complete. The
+[repaired checkpoint](bounded-library-packages.md#external-review-validation--2026-11-30)
+links complete native and Lean/source assurance, the reviewed minimal proof
+repairs, successful fresh regressions and independent complete-inventory reuse
+acceptance. Earlier failed attempts keep their failed status; warm caches were
+preserved. Findings are repaired and validated in the PR, with issues remaining
+open until merge. PR #424 is ready for owner review and remains unmerged.
+
+This is a validation handoff, not a new authorization. No feature merge or
+successor implementation is authorized. The host reports eight CPUs and the
+validation used allowed guest CPUs 0–7; all proof/test runs have finished. Worca
+remains stopped. CLI memory was not updated.
+
+## 2026-11-29 — Resume package-review proof validation
+
+After the source-only repair checkpoint and the proof scope/timing estimate, the
+owner instructed **“Proceed.”** This authorizes focused complete native
+contracts, focused Lean repair checks, complete native and Lean/source assurance,
+and the applicable application/regression checks for #416 / PR #424. It supersedes
+the earlier no-new-proof-run boundary for this delivery. Repair failures within
+that scope, preserve successful caches and failed evidence, and keep all work
+within the host's shared eight-CPU allocation. No feature merge or successor
+implementation is authorized. The [response record](reviews/review-f6b7e22223/README.md)
+tracks validation outcomes. Worca remains stopped; CLI memory was not updated.
+
+## 2026-11-29 — Repair the external package review without new proof runs
+
+After reviewing Claude Fable 5.2 Max's PR #424 report and the independent
+assessment, the owner instructed **“Let's make all required changes but stop
+short of running any new proof runs.”** Implement the confirmed runtime filename
+exclusions, source-only executable semantics and procedure-mode repair, own-witness
+safety exports, joint import model, native wrapper composition, report-policy
+negative tests and record corrections within the existing #416 delivery.
+The [review response](reviews/review-f6b7e22223/README.md) records findings,
+repair ownership, evidence and the deferred validation sequence.
+
+Do not launch Lean, Lake, GNATprove, solver experiments or tests that invoke
+them. Source-certificate generation without kernel execution, static inspection,
+ordinary compilation and tests that only exercise existing auditors are within
+scope. No new assurance result or merge readiness may be claimed from these
+edits. Preserve prior successful and failed evidence as history. Complete proof
+validation and merge remain outstanding; no successor feature is authorized.
+The shared eight-CPU ceiling and stop-Worca instruction remain. CLI memory was
+not updated.
+
+The source repairs and scoped static reviews are now integrated in PR #424's
+branch. Ordinary compiler build, admission/catalogue checks and the native/Python
+report-auditor tests passed; no new proof run followed this restriction. The
+repair record retains implementation identities and the eleven rejection cases.
+Findings #437–#441 stay open awaiting validation, and PR #424 remains draft.
+
 ## 2026-11-29 — Refine performance tickets before returning to #424
 
 The owner instructed **“Let's update the tickets with the refinements suggested
@@ -18,6 +87,26 @@ feature merge is selected. The completed reduced delivery and closed milestone
 instruction remain. Prefer useful batching without making it mandatory. CLI
 memory was not updated.
 
+## 2026-11-29 — Bounded-package delivery checkpoint
+
+Complete native and Lean/actual-source assurance, the current compiler build and
+complete regression/sample coverage passed for the integrated #416 fragment.
+Independent review accepted the minimal test-fixture repair and complete
+inventory reuse; the original failed full attempt retains its status. The
+[capability record](bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
+links the actual evidence and scoped review. Include a file and Queue/Definition
+are the two precise Rosetta mappings; the counter remains a composition sample
+and broad packages remains unsupported. Final rendering and the affected Rosetta
+tests passed; independent closing reconciliation accepted exact candidate
+`bfe6f52743` and the final complete coverage account. The
+[verbatim verdict](evidence/bounded-library-packages-416-20261129/final-rosetta/closing-review.original.md.gz)
+is retained separately from implementation/proof reviews. PR #424 is ready for
+owner review and remains unmerged.
+This is a delivery checkpoint, not a new authorization or policy. No feature
+merge or successor implementation is authorized. The separately authorized
+performance planning below remains queued without experiments. Worca remains
+stopped. CLI memory was not updated.
+
 ## 2026-11-29 — Reopen #373 for build and proof performance tracking
 
 The owner asked whether to enrich and reopen #373 with optimization subtickets
@@ -35,6 +124,50 @@ in place. Milestone 24 remains closed; the reopened umbrella and new follow-ups
 are outside an active implementation milestone, while #381/#382 retain their
 historical milestone association. Existing merge holds and the stop-Worca
 instruction remain. CLI memory was not updated.
+
+## 2026-11-28 — Investigate native verification cost
+
+The owner instructed **“We will need to investigate the slowness of native
+verification.”** Inspect current and retained native evidence alongside the
+authorized #416 delivery. Preserve productive jobs and caches, distinguish
+observed timings from inferred costs, and keep the host's shared eight-CPU
+allocation. The [bounded diagnosis](evidence/bounded-library-packages-416-20261128/native-performance-diagnosis/README.md)
+records the workload, solver limits, host observations and next focused checks.
+The existing deferred [#381](https://github.com/berkeleynerd/silver/issues/381)
+is the home for a later demonstrated-hotspot comparison; this investigation does
+not select a broad benchmark, change proof strategy or authorize a merge.
+Worca remains stopped. CLI memory was not updated.
+
+## 2026-11-28 — Increase the native solver timeout where timeouts were observed
+
+The owner instructed **“Double all default timeouts if it will help.”**
+The active #416 containing-unit run recorded six provisional array-declaration
+roots with all 18 main-prover attempts timing out at the configured 30 seconds,
+without a reported counterexample. This authorizes raising the shared native
+compiler proof default to **60 seconds per prover** for subsequent focused and
+complete runs. Preserve the productive live run and its captured 30-second
+policy; do not relabel its results as a run under the new policy.
+
+The [timeout record](evidence/bounded-library-packages-416-20261128/native-timeout-policy/README.md)
+retains the diagnostic and the pending focused verification. Longer runtime is
+not yet a demonstrated fix. Lean has no wall-clock cutoff in the managed runner;
+its resource limits and ordinary elaboration errors are distinct. No evidence
+currently supports increasing unrelated test, network or counterexample budgets.
+The host eight-CPU ceiling, complete discharge and source correspondence remain
+required. This change may accompany PR #424 and authorizes no merge or successor.
+
+## 2026-11-27 — Independent open-PR reviews and package admission repairs
+
+The owner requested independent review of the outstanding PRs in sequence and
+then instructed **“Proceed”** with #424's two confirmed admission blockers first.
+The [review and response](reviews/review-3c0dde8f0d/README.md) preserves the
+reports, exact-source reproductions and dispositions. Findings
+[#426](https://github.com/berkeleynerd/silver/issues/426) and
+[#427](https://github.com/berkeleynerd/silver/issues/427) are part of the existing
+authorized #416 delivery; finish their native, language/catalogue and source-proof
+repairs before completing the feature. No Oracle amendment, feature merge or
+successor implementation is authorized by this instruction. The earlier
+eight-CPU allocation and instruction to stop Worca continue to apply.
 
 ## 2026-11-22 — Bounded packages and Ravenscar feasibility authorized
 

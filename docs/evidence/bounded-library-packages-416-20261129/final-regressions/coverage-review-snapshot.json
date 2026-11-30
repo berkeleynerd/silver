@@ -1,0 +1,17 @@
+{
+  "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/delivery-reconciliation-416-20261129.md",
+  "whole_file_sha256": "cee4e2f729386264960fa75bc60917f0298fb3a2f762874dc870f3f9888e95d3",
+  "acceptance_section_sha256": "313fcf4a565ef28d17a4af2941e4bb1942522c8617872438bcb32cd22ffd1995",
+  "review_target": "cd71121f75d8c95fd02d7a86858b6b0ce734d103",
+  "scope": "Independent test-only fixture repair and complete regression inventory/reuse acceptance; final docs/Rosetta candidate review remains separate",
+  "retained": {
+    "coverage-review.original.md.gz": {
+      "gzip_sha256": "de50870b2579cbece444487a91e6ceab463210bd51f10860d02c9b0a6f93f359",
+      "raw_sha256": "cee4e2f729386264960fa75bc60917f0298fb3a2f762874dc870f3f9888e95d3"
+    },
+    "coverage-acceptance.original.md.gz": {
+      "gzip_sha256": "79e901699ae44ebcd88b76afdc1fec3aac879dedadd85c5385f11a67c31bf354",
+      "raw_sha256": "313fcf4a565ef28d17a4af2941e4bb1942522c8617872438bcb32cd22ffd1995"
+    }
+  }
+}

@@ -214,7 +214,7 @@ def validMetadataBody : Expr .truth :=
         (.gt (.field .formalFirst item) (.number 0)))
         (.le (.field .formalFirst item) (.field .parameterCount procedures)))
         (.le (.field .formalCount item)
-          (.natAdd (.natSub (.field .parameterCount procedures) (.field .formalFirst item)) (.number 1))))
+          (.natAdd (.group (.natSub (.field .parameterCount procedures) (.field .formalFirst item))) (.number 1))))
 
 def appendFormalBody : Expr .metadata := .extendFormal (.variable "procedures") (.variable "item")
 def appendBody : Expr .metadata := .extendSignature (.variable "procedures") (.variable "item")

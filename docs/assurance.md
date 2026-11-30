@@ -68,6 +68,66 @@ The assurance targets are the User's Guide definitions of
 The [trusted boundary](trusted-boundary.md) names the frontend, proof tools,
 runtime imports, ABI and environmental assumptions used throughout.
 
+## Bounded library packages
+
+**Repaired proof checkpoint, 2026-11-30:** the
+[external-review response](reviews/review-f6b7e22223/README.md) has passed complete
+Linux x86_64 native and Lean/source validation. Package-name admission, the
+source-only pipeline, the closed joint import model and native-wrapper
+composition are covered by the repaired checkpoint. Both public pipeline
+endpoints consume agreement between arbitrary original readings of the same
+Bundle, including ordered checks and execution in every environment. Safety
+exports cover the program's actual fallback. The wrapper composes checked
+native callees on successful and rejected paths, with their reached-state
+preconditions; the complete audit includes the concrete `Actual.modelImports`
+witness and `model_imports_nonempty` theorem.
+
+The [current capability checkpoint](bounded-library-packages.md#external-review-validation--2026-11-30)
+separates complete proof evidence, regression applicability and readiness.
+The [earlier reconciliation](bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
+and its `bfe6f52743` closing verdict retain their original input scope. Examples
+exercise the universal/source argument below and do not replace it.
+`ApplicationPackageOriginalSourceAssurance` connects accepted native `Analyze`
+execution on the original specification/body/Main Bundle to source-derived
+declaration and routine inventories, checked effects, initialization and runtime
+safety. It constructs the authoritative-source interpretation internally from
+the native import meanings, preserving the same Bundle through parsing,
+generation, proof and build. The source witness carries syntax and reader
+relations; semantic checking and discharge are derived conclusions.
+
+The [assembled-chain review](reviews/review-packages-final-chain-43d569b217.md)
+identified two missing joins, repaired and independently reviewed in the
+[final chain packet](evidence/bounded-library-packages-416-20261129/final-chain-repair/README.md).
+Ordered original initializer execution now produces each following initializer's
+store and the public/private values used by Main (#430). `SourceInitialized`
+equates the resulting complete execution with `Program.execution`. The
+`BodyBounds` result follows actual Ada String endpoints and every concatenation
+grouping through Main's reached statements and iterations as package calls
+update state (#431). Both properties are derived from native acceptance and
+exposed by the accepted-source and executable-pipeline endpoints.
+
+`ApplicationPackageOriginalToolAssurance.checks_exact` relates its typed checks
+to the complete modeled obligations, including raw package and Main/local-callable
+range expressions, initializer arithmetic, String/Character/argument bounds,
+Boolean checks and routine/body obligations. The endpoint covers every runtime
+argument list and the specified external-effect failure outcomes. The
+[endpoint packet](evidence/bounded-library-packages-416-20261128/original-source-final/README.md)
+records the earlier focused successes; the final chain packet records the
+subsequent complete source/module/axiom/provenance checkpoint.
+
+These theorems retain the documented external-tool premises. In particular,
+faithful generation associates emitted checks with source schemas; it does not
+prove that physical GNATprove generation omitted no required obligation.
+Complete production of obligations, permitted static elimination, pinned-solver
+completion and compilation/runtime preservation remain explicit trusted-tool
+assumptions. The repaired consistency model supplies source-only parse,
+generation and build operations on the original Bundle, with one artifact whose
+execution agrees with every original reading. The separate closed import model
+establishes joint inhabitation of the package reader/library assumptions. Neither
+model verifies GNATprove or GNAT or removes the external-tool premises above.
+The package source endpoint and both models are imported by the whole-project
+root and covered by the [complete audit](evidence/bounded-library-packages-416-20261129/external-review-validation/lean-source-complete/README.md).
+
 ## Small nonrecursive scalar functions
 
 The [function increment](scalar-functions.md) extends ordered Main declarations
@@ -155,8 +215,9 @@ remain mandatory. The pinned producer emits no procedure termination witness;
 the procedure termination argument therefore belongs to the constructed
 declaration and body semantics. The
 [producer/capacity record](scalar-procedures-report-capacity.md) derives the
-49,279,744-byte report envelope, including the #391 formal advisories, and
-unchanged 64 MiB allocation. Focused tests
+49,279,744-byte report envelope, including the #391 formal advisories, within
+the then-selected 64 MiB allocation. The [package extension](bounded-library-packages-report-capacity.md)
+raises the shared allocation to 256 MiB. Focused tests
 exercise these rules; they do not replace complete compiler or source proofs.
 
 ## Named constrained Integer-array inputs
@@ -201,7 +262,7 @@ objects and freshly auditing module coverage and the permitted foundations.
 The [final regression record](evidence/named-array-parameters-410-20261121/final-regression/README.md)
 distinguishes the full suite, affected rechecks and final metadata checks. The feature-local
 [producer account](named-array-parameters-report-capacity.md) retains the existing
-49,279,744-byte report envelope in 64 MiB under the pinned producer premises;
+49,279,744-byte report envelope within the then-selected 64 MiB allocation under the pinned producer premises;
 it is a storage argument, separate from automatic discharge. The two
 [Rosetta driver assessments](../rosetta/assessment-named-array-parameters-20261121.md)
 derive expected results and full-domain arithmetic bounds; sample success does
@@ -1202,8 +1263,20 @@ accepted that connection. The [delivery evidence](bounded-string-characters.md#d
 records the successful complete native and actual-source checkpoints, final
 regression coverage and independent source review.
 
+`Predicate.Program.checks` retains the normalized program's schemas.
+`PredicateScalarHeaderInventory` additionally follows the original shell and
+declaration histories to retain raw inline Integer range expressions in Main
+objects and every local callable, including unused definitions. Each expression
+keeps its declaration-time scalar and array scope. `Current.checks source program`
+combines these inventories; the source relation and complete discharge are
+derived separately from the admitted meaning. Its finite mathematical inventory
+uses `Classical.choose` on proved existence, not a compiler operation or an
+additional admission condition. The [#428 repair record](evidence/bounded-library-packages-416-20261128/standalone-scalar-headers-428/README.md)
+distinguishes focused validation from the outstanding complete checkpoint.
+
 `Current.all_obligations_discharge` proves terminating mathematical discharge
-for every admitted meaning; `fragment_checks_valid` supplies schema validity.
+of the combined source-dependent inventory for every admitted meaning;
+`fragment_checks_valid` supplies schema validity.
 `automatic_discharge_complete` returns the small uniform declaration-fragment
 certificate after admission. Source-specific path schemas are discharged by the
 separate universal theorem, not by that uniform calculation. The step bound in
@@ -1218,7 +1291,9 @@ faithful completed parsing, obligation generation, completion of proof for every
 source schema accepted by the Lean endpoint-discharge checker, fixed-library
 proof completion, same-source build completion, and preservation and realization
 of modeled execution.
-The generation relation must associate every emitted range, length, index, overflow or
+Generation retains the same source and parsed program throughout the pipeline;
+its completion contract applies to admitted source/program pairs. The generation
+relation must associate every emitted range, length, index, overflow or
 nonzero-divisor check with its source schema; that association alone does not establish that the producer
 omitted no required obligation. Faithful and complete GNATprove generation,
 applicable static elimination, accurate diagnostics and the accepted report
@@ -1341,6 +1416,9 @@ entities may carry successful `SUBPROGRAM_TERMINATION` flow records and
 discharge requirements as Main. No function postcondition is assumed. The
 capability record retains the completed function delivery evidence.
 
+The following report rules describe the standalone/Main scope; package scopes
+and their different source origins are specified below.
+
 The [procedure increment](scalar-procedures.md) extends that exact
 source inventory to every local procedure and the exact spelling and mode of
 every subprogram formal, including unused declarations. Each procedure `out`
@@ -1410,7 +1488,27 @@ shares `Diagnostic_Message`, so it cannot establish that these classifications
 are sufficiently narrow. Mutation tests guard their owner, formal/mode,
 template and provenance restrictions in both auditors.
 
-The application warning list also permits the pinned `imprecise-image` advisory
+For a bounded package application, the same audit additionally selects a
+package scope from the original specification/body. That scope owns the package
+root and every source-declared routine, including unused ones; it admits no
+runtime callee, package postcondition claim or nonempty warning list.
+Initialization, termination and formal-advisory records bind the declaration
+file (`package.ads`); ordinary body advisories bind `package.adb`, and proved
+safety records may originate in either original package file. Main may import
+a subset of the declared package routines, only at the specification origin.
+Missing required unit/entity coverage or output/termination evidence is rejected.
+
+Hidden-state unused-write messages bind the exact source-derived transitive
+`May_Write` set of the named procedure. Main uses lowercase qualified
+`package.state`; package-body reports use the bare body declaration spelling.
+Both require the exact unqualified specification spelling of the procedure.
+Explicit writable-formal copy-back is the separate bare-target case described
+above. The native auditor derives inventories from the actual source analysis;
+the Python auditor receives independent source inventories. The package mutation
+tests exercise both paths. Indexed `~1.spark` filenames identify report artifacts
+and never replace the original `.ads`/`.adb` diagnostic origins.
+
+The Main warning list also permits the pinned `imprecise-image` advisory
 described in the [Image producer record](for-loops-integers-image.md). Its full
 message is accepted only with the producer's exact `Image`, `image` or `IMAGE`
 attribute spelling; all remaining bytes must match. The warning severity,
@@ -1452,7 +1550,8 @@ These specifications describe byte traversal, quoted strings, nesting, audited
 fields, entities, dependencies and every emitted record, without calling the
 executable acceptance traversal. Shared elementary predicates and immutable
 tables do not replace that refinement. Retained application audit data has a
-67,108,864-byte domain; runtime data retains 262,144 bytes. These are storage
+268,435,456-byte domain under the [package capacity account](bounded-library-packages-report-capacity.md);
+runtime data retains 262,144 bytes. These are storage
 bounds after the streaming projection of unaudited `check_tree` values, not
 limits on original evidence-file length. The original reports remain unchanged,
 and every record and policy-relevant field remains in the audited input.
@@ -1594,7 +1693,7 @@ policies. Both depend on faithful producer reports.
 Run the complete compiler audit with `python3 scripts/dev.py prove --full`.
 It forces analysis and refreshes reports, with explicit logical options:
 `--mode=all --report=all --warnings=error --checks-as-errors=on --level=2
---prover=cvc5,z3,altergo --timeout=30`, all selected units, configurable workers
+--prover=cvc5,z3,altergo --timeout=60`, all selected units, configurable workers
 (default all available cores), and the host-local native solver cache.
 Full analysis may reuse native proof results and is not a cold-performance claim.
 Optional `--cold` allocates separate fresh output/session/cache directories while

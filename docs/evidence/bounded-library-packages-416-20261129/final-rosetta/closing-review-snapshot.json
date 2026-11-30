@@ -1,0 +1,9 @@
+{
+  "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/delivery-reconciliation-416-20261129.md",
+  "reviewed_candidate": "bfe6f52743c7a374784186991fe992b777fc3881",
+  "verdict": "accepted for #416 / PR #424 merge readiness",
+  "whole_file_sha256": "b3a4a3c211351aeff6e9f1fe86c3b8eeacd59ef2ba7f8016786c790fbfed7786",
+  "acceptance_section_sha256": "1a66f39db44eebf904ab826c615b40ff6c4967293e1edef58a05e92013b8bcc7",
+  "subsequent_delta_authorized": "Strictly clerical attribution/report and replacement of pending placeholders; routine compare/link check; no further independent follow-up required",
+  "scope": "788 retained original + 17 fresh affected certificate file + 12 fresh Rosetta file = 817 literal / 808 normalized, zero uncovered/failing/skipped IDs; exact generated support/mappings and source/evidence applicability"
+}

@@ -1,0 +1,1543 @@
+{
+  "run": "20261127T195636-5b2a2f886237",
+  "source_report": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261127T195636-5b2a2f886237/reports/0/silver_output_profile.spark",
+  "required_names": 58,
+  "coverage": [
+    {
+      "name": "Accepts_Application",
+      "matches": [
+        {
+          "entity": "214",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.ads",
+              "line": 139
+            }
+          ],
+          "coverage": "all",
+          "checks": 3,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Actual_Name_Step",
+      "matches": [
+        {
+          "entity": "7",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 5707
+            }
+          ],
+          "coverage": "all",
+          "checks": 32,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Analyze",
+      "matches": [
+        {
+          "entity": "113",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.ads",
+              "line": 123
+            }
+          ],
+          "coverage": "all",
+          "checks": 8,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Analyze_Model",
+      "matches": [
+        {
+          "entity": "100",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.ads",
+              "line": 120
+            }
+          ],
+          "coverage": "all",
+          "checks": 2,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Append_Parameter",
+      "matches": [
+        {
+          "entity": "81",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 7089
+            }
+          ],
+          "coverage": "all",
+          "checks": 6,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Append_Procedure_Parameter",
+      "matches": [
+        {
+          "entity": "259",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 7250
+            }
+          ],
+          "coverage": "all",
+          "checks": 6,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Argument_At",
+      "matches": [
+        {
+          "entity": "11",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 2708
+            }
+          ],
+          "coverage": "all",
+          "checks": 21,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Array_Declaration_At",
+      "matches": [
+        {
+          "entity": "112",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 2535
+            }
+          ],
+          "coverage": "all",
+          "checks": 66,
+          "unproved": [
+            {
+              "check_col": 73,
+              "check_file": "silver_output_profile.adb",
+              "check_line": 2606,
+              "check_tree": [
+                {
+                  "proof_attempts": {},
+                  "transformations": {}
+                },
+                {
+                  "proof_attempts": {
+                    "CVC5": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    },
+                    "Z3": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    },
+                    "altergo": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    }
+                  },
+                  "transformations": {
+                    "introduce_premises": [
+                      {
+                        "proof_attempts": {
+                          "CVC5_CE": {
+                            "result": "Timeout",
+                            "steps": 1,
+                            "time": 10
+                          }
+                        },
+                        "transformations": {}
+                      }
+                    ]
+                  }
+                }
+              ],
+              "col": 73,
+              "entity": 112,
+              "file": "silver_output_profile.adb",
+              "how_proved": "prover",
+              "line": 2606,
+              "message": {
+                "text": "range check might fail, cannot prove lower bound for Type_First"
+              },
+              "msg_id": 2061,
+              "rule": "VC_RANGE_CHECK",
+              "severity": "medium",
+              "unproved_status": {
+                "memory": false,
+                "status": "limit",
+                "steps": false,
+                "time": true
+              }
+            },
+            {
+              "check_col": 73,
+              "check_file": "silver_output_profile.adb",
+              "check_line": 2607,
+              "check_tree": [
+                {
+                  "proof_attempts": {},
+                  "transformations": {}
+                },
+                {
+                  "proof_attempts": {
+                    "CVC5": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    },
+                    "Z3": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    },
+                    "altergo": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    }
+                  },
+                  "transformations": {
+                    "introduce_premises": [
+                      {
+                        "proof_attempts": {
+                          "CVC5_CE": {
+                            "result": "Timeout",
+                            "steps": 1,
+                            "time": 10
+                          }
+                        },
+                        "transformations": {}
+                      }
+                    ]
+                  }
+                }
+              ],
+              "col": 73,
+              "entity": 112,
+              "file": "silver_output_profile.adb",
+              "how_proved": "prover",
+              "line": 2607,
+              "message": {
+                "text": "range check might fail, cannot prove lower bound for Type_First"
+              },
+              "msg_id": 2064,
+              "rule": "VC_RANGE_CHECK",
+              "severity": "medium",
+              "unproved_status": {
+                "memory": false,
+                "status": "limit",
+                "steps": false,
+                "time": true
+              }
+            },
+            {
+              "check_col": 75,
+              "check_file": "silver_output_profile.adb",
+              "check_line": 2608,
+              "check_tree": [
+                {
+                  "proof_attempts": {},
+                  "transformations": {}
+                },
+                {
+                  "proof_attempts": {
+                    "CVC5": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    },
+                    "Z3": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    },
+                    "altergo": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    }
+                  },
+                  "transformations": {
+                    "introduce_premises": [
+                      {
+                        "proof_attempts": {
+                          "CVC5_CE": {
+                            "result": "Timeout",
+                            "steps": 1,
+                            "time": 10
+                          }
+                        },
+                        "transformations": {}
+                      }
+                    ]
+                  }
+                }
+              ],
+              "col": 75,
+              "entity": 112,
+              "file": "silver_output_profile.adb",
+              "how_proved": "prover",
+              "line": 2608,
+              "message": {
+                "text": "range check might fail, cannot prove lower bound for Type_First"
+              },
+              "msg_id": 2067,
+              "rule": "VC_RANGE_CHECK",
+              "severity": "medium",
+              "unproved_status": {
+                "memory": false,
+                "status": "limit",
+                "steps": false,
+                "time": true
+              }
+            }
+          ]
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": false
+    },
+    {
+      "name": "Array_Declaration_Model",
+      "matches": [
+        {
+          "entity": "39",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 2193
+            }
+          ],
+          "coverage": "all",
+          "checks": 62,
+          "unproved": [
+            {
+              "check_col": 73,
+              "check_file": "silver_output_profile.adb",
+              "check_line": 2262,
+              "check_tree": [
+                {
+                  "proof_attempts": {},
+                  "transformations": {}
+                },
+                {
+                  "proof_attempts": {
+                    "CVC5": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    },
+                    "Z3": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    },
+                    "altergo": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    }
+                  },
+                  "transformations": {
+                    "introduce_premises": [
+                      {
+                        "proof_attempts": {
+                          "CVC5_CE": {
+                            "result": "Timeout",
+                            "steps": 1,
+                            "time": 10
+                          }
+                        },
+                        "transformations": {}
+                      }
+                    ]
+                  }
+                }
+              ],
+              "col": 73,
+              "entity": 39,
+              "file": "silver_output_profile.adb",
+              "how_proved": "prover",
+              "line": 2262,
+              "message": {
+                "text": "range check might fail, cannot prove lower bound for Type_First"
+              },
+              "msg_id": 2001,
+              "rule": "VC_RANGE_CHECK",
+              "severity": "medium",
+              "unproved_status": {
+                "memory": false,
+                "status": "limit",
+                "steps": false,
+                "time": true
+              }
+            },
+            {
+              "check_col": 73,
+              "check_file": "silver_output_profile.adb",
+              "check_line": 2263,
+              "check_tree": [
+                {
+                  "proof_attempts": {},
+                  "transformations": {}
+                },
+                {
+                  "proof_attempts": {
+                    "CVC5": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    },
+                    "Z3": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    },
+                    "altergo": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    }
+                  },
+                  "transformations": {
+                    "introduce_premises": [
+                      {
+                        "proof_attempts": {
+                          "CVC5_CE": {
+                            "result": "Timeout",
+                            "steps": 1,
+                            "time": 10
+                          }
+                        },
+                        "transformations": {}
+                      }
+                    ]
+                  }
+                }
+              ],
+              "col": 73,
+              "entity": 39,
+              "file": "silver_output_profile.adb",
+              "how_proved": "prover",
+              "line": 2263,
+              "message": {
+                "text": "range check might fail, cannot prove lower bound for Type_First"
+              },
+              "msg_id": 2004,
+              "rule": "VC_RANGE_CHECK",
+              "severity": "medium",
+              "unproved_status": {
+                "memory": false,
+                "status": "limit",
+                "steps": false,
+                "time": true
+              }
+            },
+            {
+              "check_col": 75,
+              "check_file": "silver_output_profile.adb",
+              "check_line": 2264,
+              "check_tree": [
+                {
+                  "proof_attempts": {},
+                  "transformations": {}
+                },
+                {
+                  "proof_attempts": {
+                    "CVC5": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    },
+                    "Z3": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    },
+                    "altergo": {
+                      "result": "Timeout",
+                      "steps": 1,
+                      "time": 30
+                    }
+                  },
+                  "transformations": {
+                    "introduce_premises": [
+                      {
+                        "proof_attempts": {
+                          "CVC5_CE": {
+                            "result": "Timeout",
+                            "steps": 1,
+                            "time": 10
+                          }
+                        },
+                        "transformations": {}
+                      }
+                    ]
+                  }
+                }
+              ],
+              "col": 75,
+              "entity": 39,
+              "file": "silver_output_profile.adb",
+              "how_proved": "prover",
+              "line": 2264,
+              "message": {
+                "text": "range check might fail, cannot prove lower bound for Type_First"
+              },
+              "msg_id": 2007,
+              "rule": "VC_RANGE_CHECK",
+              "severity": "medium",
+              "unproved_status": {
+                "memory": false,
+                "status": "limit",
+                "steps": false,
+                "time": true
+              }
+            }
+          ]
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": false
+    },
+    {
+      "name": "Array_Type_At",
+      "matches": [
+        {
+          "entity": "17",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 1549
+            }
+          ],
+          "coverage": "all",
+          "checks": 15,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Assignment_At",
+      "matches": [
+        {
+          "entity": "273",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 2806
+            }
+          ],
+          "coverage": "all",
+          "checks": 9,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Bare_Target",
+      "matches": [
+        {
+          "entity": "287",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 3601
+            }
+          ],
+          "coverage": "all",
+          "checks": 10,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Basic_Body",
+      "matches": [
+        {
+          "entity": "27",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 6272
+            }
+          ],
+          "coverage": "all",
+          "checks": 73,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Boolean_Atom_After",
+      "matches": [
+        {
+          "entity": "8",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 3697
+            }
+          ],
+          "coverage": "all",
+          "checks": 24,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Boolean_Declaration_At",
+      "matches": [
+        {
+          "entity": "264",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 2648
+            }
+          ],
+          "coverage": "all",
+          "checks": 42,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Boolean_Hides_Integer",
+      "matches": [
+        {
+          "entity": "178",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 648
+            }
+          ],
+          "coverage": "all",
+          "checks": 9,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Boolean_Target",
+      "matches": [
+        {
+          "entity": "153",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 4958
+            }
+          ],
+          "coverage": "all",
+          "checks": 9,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Call_After",
+      "matches": [
+        {
+          "entity": "243",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 657
+            }
+          ],
+          "coverage": "all",
+          "checks": 19,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Callee_At",
+      "matches": [
+        {
+          "entity": "86",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 5579
+            }
+          ],
+          "coverage": "all",
+          "checks": 14,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Character_At",
+      "matches": [
+        {
+          "entity": "111",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 892
+            }
+          ],
+          "coverage": "all",
+          "checks": 23,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Character_Declaration_At",
+      "matches": [
+        {
+          "entity": "57",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 1733
+            }
+          ],
+          "coverage": "all",
+          "checks": 37,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Comparison_At",
+      "matches": [
+        {
+          "entity": "202",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 2835
+            }
+          ],
+          "coverage": "all",
+          "checks": 8,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Context_Of",
+      "matches": [
+        {
+          "entity": "188",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 2946
+            }
+          ],
+          "coverage": "all",
+          "checks": 1,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Expression_At",
+      "matches": [
+        {
+          "entity": "1",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 1355
+            }
+          ],
+          "coverage": "all",
+          "checks": 25,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Expression_Step",
+      "matches": [
+        {
+          "entity": "268",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 1248
+            }
+          ],
+          "coverage": "all",
+          "checks": 20,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Expression_Tail",
+      "matches": [
+        {
+          "entity": "55",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 1314
+            }
+          ],
+          "coverage": "all",
+          "checks": 14,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Function_Declaration_At",
+      "matches": [
+        {
+          "entity": "56",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 2662
+            }
+          ],
+          "coverage": "all",
+          "checks": 18,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Function_Type_At",
+      "matches": [
+        {
+          "entity": "89",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 6828
+            }
+          ],
+          "coverage": "all",
+          "checks": 18,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Hidden_Word",
+      "matches": [
+        {
+          "entity": "238",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 6778
+            }
+          ],
+          "coverage": "all",
+          "checks": 42,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Indexed_At",
+      "matches": [
+        {
+          "entity": "171",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 808
+            }
+          ],
+          "coverage": "all",
+          "checks": 35,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Is_Application_Member",
+      "matches": [
+        {
+          "entity": "200",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.ads",
+              "line": 137
+            }
+          ],
+          "coverage": "all",
+          "checks": 2,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Lookup_Boolean",
+      "matches": [
+        {
+          "entity": "270",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 611
+            }
+          ],
+          "coverage": "all",
+          "checks": 32,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Lookup_Boolean_Model",
+      "matches": [
+        {
+          "entity": "120",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 588
+            }
+          ],
+          "coverage": "all",
+          "checks": 26,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Lookup_Subtype",
+      "matches": [
+        {
+          "entity": "227",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 551
+            }
+          ],
+          "coverage": "all",
+          "checks": 32,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Lookup_Subtype_Model",
+      "matches": [
+        {
+          "entity": "58",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 528
+            }
+          ],
+          "coverage": "all",
+          "checks": 26,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Loop_Body",
+      "matches": [
+        {
+          "entity": "106",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 6407
+            }
+          ],
+          "coverage": "all",
+          "checks": 101,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "New_Name_Allowed",
+      "matches": [
+        {
+          "entity": "122",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 1420
+            }
+          ],
+          "coverage": "all",
+          "checks": 25,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Output_At",
+      "matches": [
+        {
+          "entity": "117",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 2823
+            }
+          ],
+          "coverage": "all",
+          "checks": 6,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Package_Callee",
+      "matches": [
+        {
+          "entity": "135",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 8744
+            }
+          ],
+          "coverage": "all",
+          "checks": 11,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Primary_Model",
+      "matches": [
+        {
+          "entity": "289",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 3743
+            }
+          ],
+          "coverage": "all",
+          "checks": 27,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Procedure_Callee_At",
+      "matches": [
+        {
+          "entity": "12",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 6225
+            }
+          ],
+          "coverage": "all",
+          "checks": 14,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Procedure_Declaration_At",
+      "matches": [
+        {
+          "entity": "110",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 2671
+            }
+          ],
+          "coverage": "all",
+          "checks": 17,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Read_Primary_Into",
+      "matches": [
+        {
+          "entity": "129",
+          "locations": [
+            {
+              "column": 14,
+              "file": "silver_output_profile.adb",
+              "line": 4104
+            }
+          ],
+          "coverage": "all",
+          "checks": 89,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Read_Relation_Into",
+      "matches": [
+        {
+          "entity": "234",
+          "locations": [
+            {
+              "column": 14,
+              "file": "silver_output_profile.adb",
+              "line": 4116
+            }
+          ],
+          "coverage": "all",
+          "checks": 155,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Read_String_In_Flow",
+      "matches": [
+        {
+          "entity": "68",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 3278
+            }
+          ],
+          "coverage": "all",
+          "checks": 18,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Relation_Model",
+      "matches": [
+        {
+          "entity": "94",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 3756
+            }
+          ],
+          "coverage": "all",
+          "checks": 30,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Same_Parser_State",
+      "matches": [
+        {
+          "entity": "233",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 1935
+            }
+          ],
+          "coverage": "all",
+          "checks": 3,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Scalar_Declaration_At",
+      "matches": [
+        {
+          "entity": "24",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 1683
+            }
+          ],
+          "coverage": "all",
+          "checks": 24,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Scalar_Type_At",
+      "matches": [
+        {
+          "entity": "72",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 1511
+            }
+          ],
+          "coverage": "all",
+          "checks": 24,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Static_Boolean_Primary",
+      "matches": [
+        {
+          "entity": "163",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 8035
+            }
+          ],
+          "coverage": "all",
+          "checks": 24,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "String_Declaration_At",
+      "matches": [
+        {
+          "entity": "44",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 1776
+            }
+          ],
+          "coverage": "all",
+          "checks": 20,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Subtype_Declaration_At",
+      "matches": [
+        {
+          "entity": "265",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 1627
+            }
+          ],
+          "coverage": "all",
+          "checks": 47,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Valid_Booleans",
+      "matches": [
+        {
+          "entity": "137",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 221
+            }
+          ],
+          "coverage": "all",
+          "checks": 9,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Valid_Context",
+      "matches": [
+        {
+          "entity": "222",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 3038
+            }
+          ],
+          "coverage": "all",
+          "checks": 13,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Valid_State",
+      "matches": [
+        {
+          "entity": "189",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 330
+            }
+          ],
+          "coverage": "all",
+          "checks": 13,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Valid_Subtypes",
+      "matches": [
+        {
+          "entity": "103",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 266
+            }
+          ],
+          "coverage": "all",
+          "checks": 10,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Value_At",
+      "matches": [
+        {
+          "entity": "175",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 1126
+            }
+          ],
+          "coverage": "all",
+          "checks": 27,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    },
+    {
+      "name": "Visible_State",
+      "matches": [
+        {
+          "entity": "50",
+          "locations": [
+            {
+              "column": 13,
+              "file": "silver_output_profile.adb",
+              "line": 8680
+            }
+          ],
+          "coverage": "all",
+          "checks": 12,
+          "unproved": []
+        }
+      ],
+      "independent_all_coverage": true,
+      "all_reported_checks_proved": true
+    }
+  ],
+  "missing_independent_all_coverage": [],
+  "unresolved_reported_checks": [
+    "Array_Declaration_At",
+    "Array_Declaration_Model"
+  ],
+  "report_all_entity_count": 298,
+  "report_flow_checks": 697,
+  "report_proof_checks": 5194
+}

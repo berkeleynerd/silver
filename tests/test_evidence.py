@@ -139,7 +139,7 @@ class ProofEvidenceTests(unittest.TestCase):
                             {"arg": 2, "predicate": "CLAIM_EFFECTS"}]}]
         self.sarif["runs"][0]["invocations"][0]["commandLine"] += " --no-inlining"
 
-    def audit_functions(self, names: tuple[str, ...] = ("mixed", "UNUSED")) -> dict[str, int]:
+    def audit_functions(self, names: tuple[str, ...] = ("MiXeD", "Unused")) -> dict[str, int]:
         (self.path / "main.spark").write_text(json.dumps(self.report))
         self.refresh_reports()
         return audit_reports(self.path, {"main"}, application_kind="assigned",
@@ -182,7 +182,8 @@ class ProofEvidenceTests(unittest.TestCase):
     def test_function_inventory_is_independent_of_report_entities(self) -> None:
         self.prepare_functions()
         for names in ((), ("MiXeD",), ("MiXeD", "Unused", "Absent"),
-                      ("MiXeD", "mixed"), ("Main.Unused",), ("Bad__Name",)):
+                      ("MiXeD", "mixed"), ("mixed", "UNUSED"),
+                      ("Main.Unused",), ("Bad__Name",)):
             with self.subTest(names=names), self.assertRaises(EvidenceError):
                 self.audit_functions(names)
         with self.assertRaisesRegex(EvidenceError, "requires an application"):
@@ -1115,7 +1116,9 @@ class CompilerHideInfoPolicyTests(unittest.TestCase):
                        "Diagnostic_Message", "Raw_Diagnostic_Message",
                        "Output_Message", "Raw_Output_Message",
                        "Formal_Advisory_Message", "Raw_Formal_Advisory_Message",
-                       "Object_Policy", "Raw_Object_Policy"):
+                       "Object_Policy", "Raw_Object_Policy",
+                       "Application_Metadata.Valid", "Application_Metadata.Owned_Views_Match",
+                       "aPpLiCaTiOn_MeTaDaTa . VaLiD"):
             with self.subTest(target=target):
                 self.source('PrAgMa -- caller-local abstraction\n AnNoTaTe\n'
                             '(GnAtPrOvE, -- producer\n HiDe_InFo, "Expression_Function_Body", '
@@ -1127,7 +1130,8 @@ class CompilerHideInfoPolicyTests(unittest.TestCase):
 
     def test_hide_info_requires_exact_complete_pragma(self) -> None:
         for target in ("Raw_List_Spec", "Formal_Advisory_Message",
-                       "Raw_Formal_Advisory_Message", "Object_Policy", "Raw_Object_Policy"):
+                       "Raw_Formal_Advisory_Message", "Object_Policy", "Raw_Object_Policy",
+                       "Application_Metadata.Valid", "Application_Metadata.Owned_Views_Match"):
             safe = f'pragma Annotate (GNATprove, Hide_Info, "Expression_Function_Body", {target});'
             mutations = (safe.replace("GNATprove", "Other_Tool"),
                          safe.replace("Hide_Info", "False_Positive"),
@@ -1141,6 +1145,10 @@ class CompilerHideInfoPolicyTests(unittest.TestCase):
                          safe.replace(f'{target})', f'{target}, List_Spec)'),
                          safe.replace(');', ')'), safe.replace(');', ';'),
                          safe.replace(');', '));'), safe.replace(');', ') Extra;'))
+            if target.startswith("Application_Metadata."):
+                mutations += (safe.replace("Application_Metadata.", "Other_Package."),
+                              safe.replace("Application_Metadata.", ""),
+                              safe.replace(target, "Application_Metadata.Other_Guard"))
             for annotation in mutations:
                 with self.subTest(target=target, annotation=annotation):
                     self.source(annotation)
@@ -1889,6 +1897,58 @@ class VendorProofEvidenceTests(unittest.TestCase):
                     del image["spark"][key]
                 with self.assertRaises(EvidenceError):
                     audit()
+
+
+class PackageReportEvidenceTests(unittest.TestCase):
+    def setUp(self) -> None:
+        ProofEvidenceTests.setUp(self)
+        self.sarif["runs"][0]["invocations"][0]["commandLine"] += " --no-inlining"
+        _, self.reports, self.inventory = library_reports.package_report_fixture()
+
+    def audit(self) -> dict[str, int]:
+        # Regenerate matching SARIF and summary for each isolated mutation.
+        # Rejection must come from package policy, not stale companion files.
+        diagnostics = []
+        summary = []
+        flow = proof = 0
+        for unit, report in self.reports.items():
+            (self.path / (unit + "~1.spark")).write_text(json.dumps(report))
+            owned = {key for key, item in report["entities"].items()
+                     if any(Path(location["file"]).stem == unit for location in item["sloc"])}
+            count = sum(report["spark"].get(key) == "all" for key in owned)
+            summary.append(f"in unit {unit}~1, {count} subprograms and packages out of {len(owned)} analyzed")
+            flow += sum(r["severity"] == "info" for r in report["flow"])
+            proof += len(report["proof"])
+            for section in ("flow", "proof", "warn_error"):
+                for record in report[section]:
+                    warning = record["severity"] == "warning"
+                    diagnostics.append({
+                        "ruleId": record["rule"], "kind": "open" if warning else "pass",
+                        "level": "warning" if warning else "none", "message": record["message"],
+                        "locations": [{"physicalLocation": {
+                            "artifactLocation": {"uri": record["file"]},
+                            "region": {"startLine": record["line"], "startColumn": record["col"]}}}]})
+        (self.path / "gnatprove.out").write_text(
+            f"Total {flow + proof} {flow} {proof} . .\n" + "\n".join(summary) + "\n")
+        self.sarif["runs"][0]["results"] = diagnostics
+        (self.path / "gnatprove.sarif").write_text(json.dumps(self.sarif))
+        return audit_reports(self.path, {"main", "audit_state"}, application_kind="assigned",
+                             application_package=self.inventory, indexed_main=True, indexed_packages=True)
+
+    def test_package_owned_coverage_and_optional_import_are_accepted(self) -> None:
+        result = self.audit()
+        self.assertEqual((result["units"], result["termination_checks"], result["initialization_checks"]),
+                         (2, 2, 1))
+        self.reports["main"] = library_reports.package_import_report()
+        self.assertEqual(self.audit()["units"], 2)
+
+    def test_package_report_policy_rejects_missing_and_misattributed_evidence(self) -> None:
+        for label, unit, report, reason in library_reports.package_report_rejections():
+            with self.subTest(mutation=label):
+                _, self.reports, self.inventory = library_reports.package_report_fixture()
+                self.reports[unit] = report
+                with self.assertRaisesRegex(EvidenceError, reason):
+                    self.audit()
 
 
 if __name__ == "__main__":

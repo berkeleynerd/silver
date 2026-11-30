@@ -29,11 +29,12 @@ theorem ActualNameFreeTrace.nameEnd {text : Source}
     (positionBound : position ≤ text.length + 1)
     (accepted : nameAfter text (skipAt text position) ≠ 0)
     (finishBound : nameAfter text (skipAt text position) ≤ limit) :
-    ActualNameFreeTrace text limit targetFirst targetAfter (nameAfter text (skipAt text position)) := by
+    ActualNameFreeCursor text limit targetFirst targetAfter (nameAfter text (skipAt text position)) := by
+  intro boundary
   obtain ⟨positive, bytes, source⟩ := nameAfter_source accepted
   have start := skipAt_advances text position positionBound positive
   have bounds := Named.identifier_bounds source
-  exact (trace.identifier (by omega) rfl positive source finishBound).2
+  exact (trace.identifier (by omega) rfl positive source finishBound boundary).2
 
 /-- Indexed Characters traverse the String identifier, both parentheses and
 exactly the scalar expression retained by the source reading. -/
@@ -83,27 +84,33 @@ theorem ActualNameFreeTrace.indexedElement {text : Source}
 
 /-- Character source expressions cannot hide an Integer read from the native
 alias scanner, including scalar indexes inside parenthesized String indexing. -/
-theorem ActualNameFreeTrace.characterSyntax {text : Source}
+theorem ActualNameFreeCursor.characterSyntax {text : Source}
     {names : BindingEnvironment} {scalarNames : ScalarExpression.Environment}
     {arrays : ArrayBindings.Table} {initials : ArrayBindings.Initials} {elaborating : Bool}
     {position target limit targetFirst targetAfter : Nat} {expression : Character.Expr} {result : ValueResult}
-    (trace : ActualNameFreeTrace text limit targetFirst targetAfter position)
+    (trace : ActualNameFreeCursor text limit targetFirst targetAfter position)
     (source : CharacterAt text names scalarNames arrays initials elaborating position expression result)
     (positionBound : position ≤ text.length + 1) (finishBound : result.after ≤ limit)
     (targetFound : ScalarExpression.lookup text scalarNames targetFirst targetAfter = target)
     (targetBound : target ≤ ArrayBindings.scalarLimit) :
     characterMentions target expression = false ∧
-      ActualNameFreeTrace text limit targetFirst targetAfter result.after := by
+      ActualNameFreeCursor text limit targetFirst targetAfter result.after := by
   induction source with
   | literal _ literal =>
       have start := skipAt_advances text _ positionBound literal.positive
       have finish := literal.following
-      exact ⟨rfl, trace.character (by dsimp only [characterValue] at finishBound; omega) rfl literal finishBound⟩
+      have startByte := literal.opening
+      have exactTrace := trace (.ofByte (by omega))
+      exact ⟨rfl, (exactTrace.character (by dsimp only [characterValue] at finishBound; omega) rfl literal finishBound).cursor⟩
   | reference _ _ selected nonzero _ _ _ =>
       have nameFields := lookupName_found (selected ▸ nonzero)
-      exact ⟨rfl, trace.nameEnd positionBound (by omega) finishBound⟩
+      have named := Nat.ne_of_gt (Nat.lt_of_le_of_lt (Nat.zero_le _) nameFields.2.1)
+      exact ⟨rfl, (trace (.ofName named)).nameEnd positionBound named finishBound⟩
   | indexed _ _ _ indexed =>
-      exact trace.indexedElement indexed positionBound finishBound targetFound targetBound
+      have fields := lookupName_found indexed.targetPositive
+      have named := Nat.ne_of_gt (Nat.lt_of_le_of_lt (Nat.zero_le _) fields.2.1)
+      obtain ⟨free, following⟩ := (trace (.ofName named)).indexedElement indexed positionBound finishBound targetFound targetBound
+      exact ⟨free, following.cursor⟩
   | @parenthesized position inner result opening _ child closing ih =>
       have openBound := fixedAfter_result_bound text (skipAt text position) "(" false (by decide)
       have childBound := character_after_bounded child
@@ -130,7 +137,7 @@ theorem ActualNameFreeTrace.characterSyntax {text : Source}
           (fixedAfter text position "(" false) :=
         trace.fixedSymbol (byte := '(') positionBound (by unfold OrdinarySymbol; decide) opening' openLimit
       rw [← sameOpen] at afterOpen
-      obtain ⟨free, afterChild⟩ := ih afterOpen openBound (by dsimp only at finishBound; omega)
-      exact ⟨free, afterChild.fixedSymbol (byte := ')') childBound (by unfold OrdinarySymbol; decide) closing finishBound⟩
+      obtain ⟨free, afterChild⟩ := ih afterOpen.cursor openBound (by dsimp only at finishBound; omega)
+      exact ⟨free, (afterChild.fixedSymbol (byte := ')') childBound (by unfold OrdinarySymbol; decide) closing finishBound).cursor⟩
 
 end Silver.Predicate

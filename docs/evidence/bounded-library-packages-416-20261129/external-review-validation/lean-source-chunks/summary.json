@@ -1,0 +1,186 @@
+{
+  "run": "20261130T011847-2b94b546b766",
+  "host": "linux-x86_64",
+  "lean_version": "4.34.1",
+  "validator_commit": "4832249801dbc960ce4a5c427246fcbca91541d6",
+  "primary_source_commit": "233b4dc6ea",
+  "outcome": "success",
+  "outer_exit": 0,
+  "managed_seconds": 850.760363232,
+  "outer_interval_seconds_from_launch_exit": 854.471718,
+  "artifact_elapsed_seconds": 853.953,
+  "launch": {
+    "command": [
+      "/usr/bin/python3",
+      "scripts/check_lean.py",
+      "--task",
+      "424-review-lean",
+      "--memory-mb",
+      "6144",
+      "--target",
+      "Silver.OutputBodyLines1",
+      "--target",
+      "Silver.OutputBodyLines2",
+      "--target",
+      "Silver.OutputBodyLines3",
+      "--target",
+      "Silver.OutputBodyLines4",
+      "--target",
+      "Silver.OutputBodyLines5",
+      "--target",
+      "Silver.OutputBodyLines6",
+      "--target",
+      "Silver.OutputBodyLines7"
+    ],
+    "time": "2026-11-30T01:18:47.048552+00:00",
+    "commit": "4832249801dbc960ce4a5c427246fcbca91541d6",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "stack_bytes": [
+      16777216,
+      16777216
+    ],
+    "memory": [
+      "MemTotal:       65931660 kB",
+      "MemAvailable:   63064896 kB",
+      "SwapTotal:             0 kB"
+    ]
+  },
+  "allocation": {
+    "memory_mb": {
+      "actual": 6144,
+      "automatic": null,
+      "requested": 6144
+    },
+    "threads": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    },
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "configuration": {
+    "clean": false,
+    "memory_mb": 6144,
+    "provenance": false,
+    "replay": false,
+    "threads": 8,
+    "workers": 0
+  },
+  "targets": [
+    "Silver.OutputBodyLines1",
+    "Silver.OutputBodyLines2",
+    "Silver.OutputBodyLines3",
+    "Silver.OutputBodyLines4",
+    "Silver.OutputBodyLines5",
+    "Silver.OutputBodyLines6",
+    "Silver.OutputBodyLines7"
+  ],
+  "fresh_target_build_seconds_reported_by_lake": {
+    "Silver.OutputBodyLines1": 738,
+    "Silver.OutputBodyLines3": 770,
+    "Silver.OutputBodyLines6": 786,
+    "Silver.OutputBodyLines5": 800,
+    "Silver.OutputBodyLines4": 804,
+    "Silver.OutputBodyLines2": 808,
+    "Silver.OutputBodyLines7": 833
+  },
+  "audited_modules": [
+    "Silver.Admission",
+    "Silver.AxiomAudit",
+    "Silver.CertificateWitness",
+    "Silver.Cursor",
+    "Silver.Lexical",
+    "Silver.OutputBodyLines1",
+    "Silver.OutputBodyLines2",
+    "Silver.OutputBodyLines3",
+    "Silver.OutputBodyLines4",
+    "Silver.OutputBodyLines5",
+    "Silver.OutputBodyLines6",
+    "Silver.OutputBodyLines7",
+    "Silver.SourceLexer"
+  ],
+  "audited_module_count": 13,
+  "audited_declarations": 28213,
+  "foundations": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "phases": [
+    {
+      "phase": "build",
+      "started_at": "2026-11-30T01:18:58.192649+00:00",
+      "finished_at": "2026-11-30T01:32:54.775516+00:00",
+      "elapsed_seconds": 836.533,
+      "exit_code": 0
+    },
+    {
+      "phase": "audit",
+      "started_at": "2026-11-30T01:32:56.130808+00:00",
+      "finished_at": "2026-11-30T01:32:59.092625+00:00",
+      "elapsed_seconds": 2.962,
+      "exit_code": 0
+    }
+  ],
+  "captured_inputs_verified_against_git": 1796,
+  "tool_sha256": {
+    ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d"
+  },
+  "clean_build": false,
+  "kernel_recheck": null,
+  "child_maxrss_kib_reported_by_driver": 2328780,
+  "memory_observations": {
+    "sample_count": 86,
+    "first_utc": "2026-11-30T01:18:47.010548+00:00",
+    "last_utc": "2026-11-30T01:32:57.579276+00:00",
+    "maximum_sampled_sum_rss_kib": 9054900,
+    "maximum_sampled_sum_rss_utc": "2026-11-30T01:20:37.095922+00:00",
+    "processes_in_that_sample": 9,
+    "minimum_sampled_mem_available_kib": 58039540,
+    "minimum_sampled_mem_available_utc": "2026-11-30T01:20:37.095922+00:00",
+    "sampled_maximum_rss_kib_by_input_or_comm": {
+      "python3": 356420,
+      "lake": 877896,
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.silver/linux-x86_64/proof/Silver/OutputBodyLines1.lean": 1984976,
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.silver/linux-x86_64/proof/Silver/OutputBodyLines5.lean": 2007680,
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.silver/linux-x86_64/proof/Silver/OutputBodyLines3.lean": 995052,
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.silver/linux-x86_64/proof/Silver/OutputBodyLines2.lean": 2025080,
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.silver/linux-x86_64/proof/Silver/OutputBodyLines7.lean": 1716696,
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.silver/linux-x86_64/proof/Silver/OutputBodyLines4.lean": 2329456,
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.silver/linux-x86_64/proof/Silver/OutputBodyLines6.lean": 1203156,
+      ".lake/silver-focused-audit.lean": 484320
+    },
+    "interpretation": "Sampling may miss peaks; summed RSS may double-count shared pages. Sampled RSS and driver RUSAGE_CHILDREN maxrss are distinct counters; neither is an aggregate true job peak."
+  },
+  "scope_exclusions": [
+    "authoritative-source union",
+    "joint import/source endpoint integration",
+    "whole-project module/axiom/provenance audit",
+    "independent full kernel replay"
+  ],
+  "collected_utc": "2026-11-30T01:37:48.812664+00:00"
+}

@@ -92,6 +92,32 @@ private theorem literal_not_digit (text : Source) (position : Nat)
     simp [ScalarLiteral.numeral, ScalarLiteral.digitsTail, Nat.not_lt.mpr digit]
   simp [ScalarLiteral.read, ScalarLiteral.mantissa, leading, ScalarLiteral.invalid, Guarded.invalidDecimal]
 
+theorem identifier_not_dot {text bytes : Source} {first finish : Nat}
+    (identifier : Named.IdentifierAt text first bytes finish) : Cursor.byteAt text first ≠ 46 := by
+  cases identifier with
+  | identifier _ letter _ =>
+      intro dot
+      simp [Named.letter, dot] at letter
+
+theorem scalarLiteral_not_dot {text : Source} {first value finish : Nat}
+    (literal : ScalarLiteral.IntegerAt text first value finish) : Cursor.byteAt text first ≠ 46 := by
+  intro dot
+  have noNumber := literal_not_digit text first (by simp [ScalarLiteral.digitValue, dot])
+  rw [ScalarLiteral.read_complete literal] at noNumber
+  have advance := (ScalarLiteral.integer_bounds literal).1
+  dsimp only at noNumber
+  omega
+
+theorem NameBoundary.ofIdentifier {text bytes : Source} {position finish limit : Nat}
+    (identifier : Named.IdentifierAt text (skipAt text position) bytes finish) :
+    NameBoundary text position limit := .ofByte (identifier_not_dot identifier)
+
+theorem NameBoundary.ofName {text : Source} {position limit : Nat}
+    (named : nameAfter text (skipAt text position) ≠ 0) : NameBoundary text position limit := by
+  apply NameBoundary.ofByte
+  intro dot
+  exact named (by simp [nameAfter, Named.identifierEnd, Named.letter, dot])
+
 theorem actualNameStep_symbol {text : Source} {position first limit targetFirst targetAfter : Nat}
     (skipped : skipAt text position = first) (positive : position ≠ 0)
     (before : position < limit) (firstBefore : first < limit)
@@ -103,7 +129,7 @@ theorem actualNameStep_symbol {text : Source} {position first limit targetFirst 
   have noCharacter : characterLiteralAfter text first = 0 := by
     simp only [characterLiteralAfter, symbol.2.2.2.1, false_and, and_false, ↓reduceIte]
   simp [actualNameStep, skipped, positive, Nat.not_le.mpr before,
-    Nat.not_le.mpr firstBefore, noName, noNumber, noCharacter, symbol.2.2.1, symbol.2.2.2.1, symbol.2.2.2.2]
+    Nat.not_le.mpr firstBefore, noName, noNumber, noCharacter, read_unqualified_of_no_name skipped noName, symbol.2.2.1, symbol.2.2.2.1, symbol.2.2.2.2]
 
 theorem ActualNameFreeTrace.symbol {text : Source} {position first limit targetFirst targetAfter : Nat}
     (trace : ActualNameFreeTrace text limit targetFirst targetAfter position)

@@ -36,7 +36,11 @@ def procedureDeclarationBody : Command .state :=
         (.update .hiding
           (.update .procedures
             (.update .functions (.update .subtypes
-              (.update .arrayEnvironment (.update .pure (.update .position .initial opening) (.truth true))
+              (.update .arrayEnvironment
+                (.update .packageAfter
+                  (.update .packageFirst
+                    (.update .contextFirst (.update .pure (.update .position .initial opening) (.truth true))
+                      (.field .contextFirst state)) (.field .packageFirst state)) (.field .packageAfter state))
                 (.emptyArrayFrame state)) (.field .subtypes state))
               (.field .functions state))
             (.field .procedures state))
@@ -83,6 +87,8 @@ def declarationInitial (calls : Calls) (text : Source) (state : ParserState)
     (parts : DeclarationParts) : ParserState :=
   {initialState with
     position := parts.opening, pure := true,
+    contextFirst := state.contextFirst, packageFirst := state.packageFirst,
+    packageAfter := state.packageAfter,
     arrayNames := {types := state.arrayNames.types},
     subtypeNames := state.subtypeNames, functions := state.functions, procedures := state.procedures,
     «hiding» := calls .hideName text (calls .hiddenOuter text state) parts.first parts.after,

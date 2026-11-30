@@ -1,0 +1,42 @@
+{
+  "utc": "2026-11-29T04:33:49.169994+00:00",
+  "complete_lean_run": "20261129T042410-aab88f744c07",
+  "semantic_commit": "fa36cfc2921fb96696c8e3ce7672494c03781c93",
+  "primary_commit": "ceebf071b97f7a59f4663f6c5cdfb9e526502653",
+  "captured_lean_sources": 1779,
+  "byte_identical": 1767,
+  "different": {
+    "proof/Silver/ApplicationPackageOriginalAssembly.lean": {
+      "primary_sha256": "7a8ca8e2fe2d9b3cb491c3f69053cdd07f4a14ad43aee6f76a64190537b8aa21",
+      "lean_sha256": "85124a30283698cf1b8734db6461b6f4d68ac79fa938ae79acc445f1cc4bebe7"
+    },
+    "proof/Silver/ApplicationPackageOriginalAssurance.lean": {
+      "primary_sha256": "a9fa9c89f3e36ef854dab3732335814856cf52a0754293be476bb43ffce7f42b",
+      "lean_sha256": "efd19973ad2714e7852fe755b6af11aa034eb689e369f70c25827a852ae5c3ab"
+    },
+    "proof/Silver/ApplicationPackageOriginalInitialization.lean": {
+      "primary_sha256": "b2c26d85174f42b488d3ba6e774ee633ba0b963ddbb384ca16e490ca07fd0b63",
+      "lean_sha256": "12712fcea5a6c6e4cd71aa757c78f32b3477abc3903f0284a66534f82095b7ce"
+    },
+    "proof/Silver/ApplicationPackageOriginalSourceAssurance.lean": {
+      "primary_sha256": "0e3614aa70d5a9c1ae42036968727b64f848f461df6c9faad6a61171c112e68d",
+      "lean_sha256": "4e82e17b541378b06eb69bc1de34cd61dece3159eb435a1997c0f3f553f3f076"
+    },
+    "proof/Silver/ApplicationPackageOriginalToolAssurance.lean": {
+      "primary_sha256": "865a810a9df5e54eb8623dd063f4ab7eadcb7f627cd9a01263918d12f63d90b4",
+      "lean_sha256": "217e7e1809ea18b65cc965643603b98e6316d458710384aeb1796e12f0e0c1a2"
+    },
+    "proof/Silver/ComposeBooleanDeclarationCandidate.lean": {
+      "primary_sha256": "a732e62cd234a0a6f213e05c64aca2f27af743ed9e0c957f0b9be94f617c5879",
+      "lean_sha256": "1e5bc326f3d0b6bfec1fe23b881e3c3605b319823869abbca877bb1cab8a760e"
+    }
+  },
+  "missing": [
+    "proof/Silver/ApplicationPackageMainStringBounds.lean",
+    "proof/Silver/ApplicationPackageOriginalElaboration.lean",
+    "proof/Silver/ApplicationPackageOriginalElaborationStore.lean",
+    "proof/Silver/ApplicationStringBoundsExecution.lean",
+    "proof/Silver/ApplicationStringBoundsPaths.lean",
+    "proof/Silver/ApplicationStringBoundsSafety.lean"
+  ]
+}

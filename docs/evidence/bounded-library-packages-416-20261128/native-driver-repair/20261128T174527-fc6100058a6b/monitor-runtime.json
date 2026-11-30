@@ -1,0 +1,41 @@
+{
+  "thread": "01a222a8-90f1-7b03-bd33-32279ddb8a8a",
+  "own_matching_contexts": [
+    {
+      "timestamp": "2026-11-28T14:56:42.297Z",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "turn_id": "01a222a8-910a-7fe2-a173-ef08e07d6889"
+    },
+    {
+      "timestamp": "2026-11-28T17:47:10.978Z",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "turn_id": "01a22344-a4ea-7231-99dd-c8b83d38b6cd"
+    }
+  ],
+  "own_last_usage": {
+    "timestamp": "2026-11-28T23:04:57.904Z",
+    "info": {
+      "total_token_usage": {
+        "input_tokens": 117565231,
+        "cached_input_tokens": 117072640,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 79218,
+        "reasoning_output_tokens": 17261,
+        "total_tokens": 117644449
+      },
+      "last_token_usage": {
+        "input_tokens": 240482,
+        "cached_input_tokens": 240256,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 124,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 240606
+      },
+      "last_usage_includes_reasoning": true,
+      "model_context_window": 475000
+    }
+  },
+  "measurement_scope_note": "Usage is the latest available own-rollout record; may include previous monitor turn and does not isolate this resumed monitoring work. Monetary cost unavailable."
+}

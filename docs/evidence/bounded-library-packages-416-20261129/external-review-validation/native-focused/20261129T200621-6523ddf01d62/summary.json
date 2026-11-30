@@ -1,0 +1,169 @@
+{
+  "check": "catalogue",
+  "run": "20261129T200621-6523ddf01d62",
+  "task": "424-review-native-catalogue",
+  "source_commit": "dbc1cfc3fc29f2f4cbe83f983d47cde8c2a75c6b",
+  "outcome": "success",
+  "managed_seconds": 52.878066428,
+  "outer": {
+    "check": "catalogue",
+    "command": [
+      "python3",
+      "scripts/dev.py",
+      "prove",
+      "--task",
+      "424-review-native-catalogue",
+      "--unit",
+      "silver_catalogue.adb"
+    ],
+    "started": "2026-11-29T20:06:20.993541+00:00",
+    "finished": "2026-11-29T20:07:16.667693+00:00",
+    "outer_returncode": 0,
+    "outer_seconds": 55.67417512301472
+  },
+  "allocation": {
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "focused_policy": "final-policy",
+  "focused_options": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "focused_report": {
+    "entity_count": 8,
+    "flow_checks": 6,
+    "proof_checks": 27
+  },
+  "selected_reports": [
+    {
+      "file": "silver_catalogue.spark",
+      "selected": {
+        " 1": {
+          "name": "Silver_Catalogue.Export_Compositions",
+          "sloc": [
+            {
+              "column": 14,
+              "file": "silver_catalogue.adb",
+              "line": 1713
+            }
+          ]
+        },
+        " 2": {
+          "name": "Silver_Catalogue.Export_Constructs",
+          "sloc": [
+            {
+              "column": 14,
+              "file": "silver_catalogue.adb",
+              "line": 38
+            }
+          ]
+        },
+        " 3": {
+          "name": "Silver_Catalogue.Export_Tokens",
+          "sloc": [
+            {
+              "column": 14,
+              "file": "silver_catalogue.adb",
+              "line": 1930
+            }
+          ]
+        },
+        " 4": {
+          "name": "Silver_Catalogue.Form_Tokens",
+          "sloc": [
+            {
+              "column": 14,
+              "file": "silver_catalogue.adb",
+              "line": 1901
+            }
+          ]
+        },
+        " 5": {
+          "name": "Silver_Catalogue.Bytes",
+          "sloc": [
+            {
+              "column": 14,
+              "file": "silver_catalogue.adb",
+              "line": 13
+            }
+          ]
+        },
+        " 6": {
+          "name": "Silver_Catalogue.Export_Rules",
+          "sloc": [
+            {
+              "column": 14,
+              "file": "silver_catalogue.adb",
+              "line": 1845
+            }
+          ]
+        },
+        " 7": {
+          "name": "Silver_Catalogue",
+          "sloc": [
+            {
+              "column": 9,
+              "file": "silver_catalogue.ads",
+              "line": 1
+            }
+          ]
+        },
+        " 8": {
+          "name": "Silver_Catalogue.Export",
+          "sloc": [
+            {
+              "column": 14,
+              "file": "silver_catalogue.ads",
+              "line": 2
+            }
+          ]
+        }
+      },
+      "coverage": {
+        " 1": "all",
+        " 2": "all",
+        " 3": "all",
+        " 4": "all",
+        " 5": "all",
+        " 6": "all",
+        " 7": "all",
+        " 8": "all"
+      },
+      "flow_checks": 6,
+      "proof_checks": 27,
+      "progress": "PROGRESS_PROOF",
+      "stop_reason": "STOP_REASON_NONE",
+      "skipped_flow_proof": [],
+      "skipped_proof": [],
+      "pragma_assume": [],
+      "modular_assumption_records": 14,
+      "warn_error_rules": {
+        "('error', 'info')": 6
+      }
+    }
+  ],
+  "prepared_input_count": 2671,
+  "current_inputs_mismatches": [],
+  "tools_rechecked": 12,
+  "current_tool_mismatches": []
+}

@@ -1,0 +1,46 @@
+{
+  "monitor-final-status.json": {
+    "bytes": 5241,
+    "sha256": "a1f8b344cd4a6c8c60197f8a15dc10ba7e86f4b48bf2da6f9bd49bad2e163eb9"
+  },
+  "monitor-findings-20261128T184017.json": {
+    "bytes": 1295,
+    "sha256": "34655aa5f17ad083a111639185e62cce6cfdb866c100eae6db6cd704df91067b"
+  },
+  "monitor-observation.md": {
+    "bytes": 2738,
+    "sha256": "7744b0b914d291ae88dcf25c5e3c97f4f94bf92050db3434caf4ec3690d2e416"
+  },
+  "monitor-process-samples.jsonl": {
+    "bytes": 17045,
+    "sha256": "116c1a41dd77ea09bdee7f092cb4cd76980d3c253fd7517ad9d3fae978aac203"
+  },
+  "monitor-progress.jsonl": {
+    "bytes": 917925,
+    "sha256": "fb0c84b64bf16765527d1b3baa6ea6a5c1f3a140352c3827ef8a726850217790"
+  },
+  "monitor-raw-findings.json": {
+    "bytes": 1295,
+    "sha256": "24a04ed3218c2895f3aa2bc5860d216d13de8c6f0400b68f97b6ce1436a2d74f"
+  },
+  "monitor-round.json": {
+    "bytes": 1427,
+    "sha256": "260e6c2b860bb483982b66bd59f7860bb5dd9da87162aa2174891ca4e228a7ff"
+  },
+  "monitor-runtime.json": {
+    "bytes": 1303,
+    "sha256": "3c18bebb0dfa05a2cb7ceccbb2b877b0b621e25c64dba85438275b495c424bad"
+  },
+  "monitor-terminal-managed-status.json": {
+    "bytes": 11198,
+    "sha256": "e3cc36593a3095a7c80375d87d94d7dd8945079b4ec13aa88912a2db5eddbe22"
+  },
+  "monitor-terminal-processes.json": {
+    "bytes": 157,
+    "sha256": "3c280bfeffb10b1dfdbe7518ad6073c2319ec27cca1361c37d0df8ba6a91324f"
+  },
+  "monitor-unit-status.json": {
+    "bytes": 19063,
+    "sha256": "7c8900be0a6e49d0d75c178525ccfd0725a1e7d5f908c4bbeac0bd5a635ad1bb"
+  }
+}

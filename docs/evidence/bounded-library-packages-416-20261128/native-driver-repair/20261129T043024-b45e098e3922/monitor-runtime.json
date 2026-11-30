@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-11-29T04:30:56.117Z",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "thread": "01a222a8-90f1-7b03-bd33-32279ddb8a8a",
+  "matching_own_rollout": "/home/agent/.codex/sessions/2026/11/28/rollout-2026-11-28T14-56-42-01a222a8-90f1-7b03-bd33-32279ddb8a8a.jsonl",
+  "usage_at_turn_start": {
+    "timestamp": "2026-11-28T23:06:37.834Z",
+    "usage": {
+      "input_tokens": 118538041,
+      "cached_input_tokens": 118043904,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 83151,
+      "reasoning_output_tokens": 18425,
+      "total_tokens": 118621192
+    }
+  },
+  "latest_available_usage": {
+    "timestamp": "2026-11-29T04:33:56.596Z",
+    "usage": {
+      "input_tokens": 121832820,
+      "cached_input_tokens": 121088640,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 87187,
+      "reasoning_output_tokens": 19315,
+      "total_tokens": 121920007
+    }
+  },
+  "token_evidence_scope": "Own-rollout cumulative counter difference for this resumed monitor turn through the recorded endpoint; excludes later final collection. Counts cached input separately; no model-quality or wall-speed inference.",
+  "monetary_cost": "Unavailable",
+  "observed_turn_counter_delta": {
+    "input_tokens": 3294779,
+    "cached_input_tokens": 3044736,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4036,
+    "reasoning_output_tokens": 890,
+    "total_tokens": 3298815
+  }
+}

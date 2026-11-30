@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-29T03:50:09.658861+00:00",
+  "target_modules_present": [
+    "Silver.ApplicationPackageOriginalElaborationStore",
+    "Silver.ApplicationStringBoundsExecution",
+    "Silver.ApplicationStringBoundsPaths",
+    "Silver.ApplicationStringBoundsSafety",
+    "Silver.ApplicationPackageMainStringBounds"
+  ],
+  "changed_callees_present": [
+    "Silver.ApplicationPackageOriginalInitialization",
+    "Silver.ApplicationPackageOriginalValues",
+    "Silver.ApplicationPackageOriginalAssembly"
+  ],
+  "module_count": 995,
+  "fresh_audit": "92,405 declarations; propext, Classical.choice, Quot.sound",
+  "outer_exit": 0,
+  "scope_claim": "Focused complete-helper contracts and imported changed callees only; no complete assurance claim."
+}

@@ -1,0 +1,102 @@
+{
+  "run": "20261128T231750-ce5f8cb7d4a7",
+  "source_commit": "22ba4b539f346bcbd8817265286d3620b2b74c57",
+  "sha256": "3d8b88c03e6f935ee3502bb62cce32f917dd78b9e393f7ffb61c25c972b82b2f",
+  "previous_run": "20261128T174527-fc6100058a6b",
+  "only_changed_prepared_input": "src/silver_package_bindings.adb",
+  "input_hashes_rechecked": 2671,
+  "tool_hashes_rechecked": 12,
+  "identical_tools_to_previous": true,
+  "policy": "canonical focused whole-selection",
+  "options": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "scope": [
+    "compiler",
+    "--limit-subp=silver_package_bindings.ads:164"
+  ],
+  "outcome": "success",
+  "focused_report": {
+    "entity_count": 1,
+    "flow_checks": 2,
+    "proof_checks": 61,
+    "subprograms": [
+      "Silver_Package_Bindings.Valid_Metadata"
+    ]
+  },
+  "entity_coverage": {
+    "Silver_Package_Bindings.Valid_Metadata": "all"
+  },
+  "full_domain_valid_metadata": {
+    "declaration": [
+      {
+        "column": 13,
+        "file": "silver_package_bindings.ads",
+        "line": 164
+      }
+    ],
+    "checks": {
+      "flow": 2,
+      "proof": 61
+    }
+  },
+  "all_flow_proof_informational_without_suppression": true,
+  "empty_skip_and_pragma_assume_lists": true,
+  "warn_error_by_rule": {
+    "contracts-recursive": 3,
+    "numeric-variant": 3
+  },
+  "package_reassociation_rows_in_spark_and_sarif": 0,
+  "host": "linux-x86_64",
+  "allocation": {
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "start_utc": "2026-11-28T23:17:53.327454+00:00",
+  "finish_utc": "2026-11-28T23:18:31.744317+00:00",
+  "managed_seconds": 38.424,
+  "inputs_sha256_manifest_digest": "0fc6da36cfb811cebd154bdca8ce80a6d13ffdc35c15c3e08055e0b08e7d4806",
+  "archive": {
+    "events.jsonl.gz": {
+      "sha256_uncompressed": "63b31f1dd5447685f8ea3e0d264f101cb356fb2bde8551d103adb66c7d23737a",
+      "bytes_uncompressed": 462254
+    },
+    "native.log.gz": {
+      "sha256_uncompressed": "5dd0cc7c3d1cccb0e1cfa09320491b2f398f6450165591faca866dd8dbf18816",
+      "bytes_uncompressed": 9895
+    },
+    "silver_package_bindings.spark.gz": {
+      "sha256_uncompressed": "55bdcb7bbd48b7609c20f225e96d7e364b70c43d11d36c4eea59ab17efad1b3a",
+      "bytes_uncompressed": 114692
+    },
+    "gnatprove.sarif.gz": {
+      "sha256_uncompressed": "81ce5a4e72ece7bb076788479431c540660b83adf48e67d57323272589367b3e",
+      "bytes_uncompressed": 264031
+    },
+    "gnatprove.out.gz": {
+      "sha256_uncompressed": "b250379a7be42ae936e08a25d8e32168c1ed8dd82bd83f23a9362956caef755a",
+      "bytes_uncompressed": 8499
+    }
+  },
+  "recheck_utc": "2026-11-28T23:21:19.412468+00:00"
+}

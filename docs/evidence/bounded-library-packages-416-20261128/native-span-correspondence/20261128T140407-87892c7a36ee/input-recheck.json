@@ -1,0 +1,150 @@
+{
+  "rechecked_at": "2026-11-28T15:05:08.050645+00:00",
+  "run_id": "20261128T140407-87892c7a36ee",
+  "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416",
+  "outcome": "interrupted",
+  "classification": "managed status reports interrupted/inactive; runner absent; no durable finished event",
+  "started_at": "2026-11-28T14:04:11.251881+00:00",
+  "finished_at": null,
+  "duration_seconds": null,
+  "first_absent_observation": "Monitor reported source runner and all Lean processes absent around 14:58 UTC; minute precision only.",
+  "cause": "Unknown. Host uptime did not reset and readable kernel log supplied no OOM/kill diagnostic. Cgroup memory counters were not exposed.",
+  "scope": [
+    "Silver.FunctionSourceParts.DeclarationHeaderFormalTypeAtSpec",
+    "Silver.FunctionSourceParts.DeclarationHeaderFunctionTypeAtSpec",
+    "Silver.NativeTypeSpanContracts",
+    "Silver.NativeTypeSpanSourceParts",
+    "Silver.OutputSourceBridge",
+    "Silver.ScalarExpressionSourceChecks"
+  ],
+  "allocation": {
+    "memory_mb": {
+      "actual": 16384,
+      "automatic": null,
+      "requested": 16384
+    },
+    "threads": {
+      "actual": 2,
+      "automatic": 2,
+      "requested": 2
+    },
+    "workers": {
+      "actual": 2,
+      "automatic": 2,
+      "requested": 2
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "captured_sources": 1773,
+  "captured_tools": 2,
+  "changed_before_next_run": {
+    "sources": [],
+    "tools": []
+  },
+  "retained": {
+    "events.jsonl": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T140407-87892c7a36ee/events.jsonl",
+      "sha256": "c9768f5e05cdedc382a4db0cb2d228689dfbf9c4eba96a30cc82b9b41e16ce10"
+    },
+    "lean-focused.log": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.silver/linux-x86_64/lean-focused.log",
+      "sha256": "981290ffacf077445bd26ff29f55df008e40d40f1d49d8e39ba34b635ec887ea"
+    },
+    "driver.log": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/native-span-source.log",
+      "sha256": "c5c5ec9721dd8198fbf99bcde4b20d041ca64282d534bcc459c0580e24600066"
+    }
+  },
+  "output_line_artifacts": {
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines0.olean": {
+      "sha256": "4f2d674b034f2abff6885d793f34979f8b030171b27a623eae901d6ea205f618",
+      "bytes": 1505192,
+      "mtime_utc": "2026-11-28T14:24:51.079860+00:00"
+    },
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines0.trace": {
+      "sha256": "91e2f3fd6283771d4d7a32f007fddd25c20920f3d7c1d13c24400b07b6ee9206",
+      "bytes": 2569,
+      "mtime_utc": "2026-11-28T14:24:53.300571+00:00"
+    },
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines1.olean": {
+      "sha256": "857a6868996ffc47fdfcf75bf2a12c6180838b382cf6d31ab471a7318ee00af3",
+      "bytes": 1445560,
+      "mtime_utc": "2026-11-27T20:13:39.332634+00:00"
+    },
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines1.trace": {
+      "sha256": "b09fe7fa4b29ab1d3e202647bef71a8d428e98fdceb2458734674d9b965590ca",
+      "bytes": 2617,
+      "mtime_utc": "2026-11-27T20:13:41.092868+00:00"
+    },
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines2.olean": {
+      "sha256": "1f83cb9cd7c7aa262c08181282efa7a59ec91368095d094d6b089d7ec2e0b7fe",
+      "bytes": 1518696,
+      "mtime_utc": "2026-11-28T14:26:11.451237+00:00"
+    },
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines2.trace": {
+      "sha256": "6b9215d78a13285cdcf078bc5eb2bb960fb2061a6ec3065ea7c9b8045cd09f02",
+      "bytes": 2569,
+      "mtime_utc": "2026-11-28T14:26:13.615483+00:00"
+    },
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines3.olean": {
+      "sha256": "887008e99179b8aacb96638f54f20ffcdf726b2bec5115ceaeb39b82bf2fd113",
+      "bytes": 1523920,
+      "mtime_utc": "2026-11-28T14:40:19.482861+00:00"
+    },
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines3.trace": {
+      "sha256": "f84f314ea9b1b581c888df83ff32fbfd3a587c77cd491f6a5aa2467aea7dc289",
+      "bytes": 2569,
+      "mtime_utc": "2026-11-28T14:40:21.152013+00:00"
+    },
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines4.olean": {
+      "sha256": "0bd51bf5434335602e9c04e615d539f9b7e415784343fec607e27776e54f8d42",
+      "bytes": 1445224,
+      "mtime_utc": "2026-11-28T14:42:08.216738+00:00"
+    },
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines4.trace": {
+      "sha256": "71d615bd03ab45a0080ec3b154c489f16352b02e8aad0697a4aab0036a41aabf",
+      "bytes": 2569,
+      "mtime_utc": "2026-11-28T14:42:09.869644+00:00"
+    },
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines5.olean": {
+      "sha256": "5af3d1c2190faaa10b65da523fd32f9cea8daea813717b88ec959d03ce152b73",
+      "bytes": 1521536,
+      "mtime_utc": "2026-11-28T14:55:09.689611+00:00"
+    },
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines5.trace": {
+      "sha256": "b2700ed2f35210ded39ee81df04c92e4514229d72508631c66672a53ac460132",
+      "bytes": 2569,
+      "mtime_utc": "2026-11-28T14:55:11.833280+00:00"
+    },
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines6.olean": {
+      "sha256": "c31fd1d6d7996651974fe2877920f795953135423314ca59e608ca2f5da47973",
+      "bytes": 1471536,
+      "mtime_utc": "2026-11-28T14:56:10.916935+00:00"
+    },
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines6.trace": {
+      "sha256": "010c04ba8ecaf72a9a8eb817383fff868830799857035f1a869483bc9f32082a",
+      "bytes": 2569,
+      "mtime_utc": "2026-11-28T14:56:12.507146+00:00"
+    },
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines7.olean": null,
+    ".silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/OutputBodyLines7.trace": {
+      "sha256": "fd493994af03cd5c52e4d54273e60d2524079e4fd6669b426f3423a2c050121d",
+      "bytes": 2617,
+      "mtime_utc": "2026-11-27T20:56:01.941459+00:00"
+    }
+  },
+  "fresh_audit": [],
+  "retention_note": "The ordinary terminal retainer raised StopIteration for the absent finished event before writing/rechecking. This separate packet preserves interruption honestly; the original ledger was not edited.",
+  "next_check": "Resume the identical focused scope incrementally on matching source/tool inputs, preserving completed objects and obtaining a fresh aggregate audit. No source/pin/candidate synchronization before success.",
+  "completed_lines": [
+    "\u2714 [176/180] Built Silver.OutputBodyLines0 (940s)",
+    "\u2714 [177/181] Built Silver.OutputBodyLines2 (944s)",
+    "\u2714 [178/182] Built Silver.OutputBodyLines3 (927s)",
+    "\u2714 [179/184] Built Silver.OutputBodyLines4 (956s)",
+    "\u2714 [180/185] Built Silver.OutputBodyLines5 (890s)",
+    "\u2714 [182/202] Built Silver.OutputBodyLines6 (842s)"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "rechecked_at": "2026-11-28T17:40:38.750288+00:00",
+  "run_id": "20261128T173720-f390f9940df0",
+  "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416",
+  "outcome": "success",
+  "duration_seconds": 135.528463362,
+  "started_at": "2026-11-28T17:37:23.333425+00:00",
+  "finished_at": "2026-11-28T17:39:38.862145+00:00",
+  "scope": [
+    "Silver.ApplicationUnitsSourceBridge",
+    "Silver.FunctionBindingsSourceBridge",
+    "Silver.ProcedureBindingsSourceBridge"
+  ],
+  "allocation": {
+    "memory_mb": {
+      "actual": 16384,
+      "automatic": null,
+      "requested": 16384
+    },
+    "threads": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    },
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "captured_sources": 1773,
+  "captured_tools": 2,
+  "changed_before_next_run": {
+    "sources": [],
+    "tools": []
+  },
+  "retained": {
+    "events.jsonl": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T173720-f390f9940df0/events.jsonl",
+      "sha256": "2547a8839233ef3504b86e6612956bfd5e71677598a458ab85c0116311e30a46"
+    },
+    "lean-focused.log": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T173720-f390f9940df0/lean-focused.log",
+      "sha256": "1ec8ce88d9f43a9e06706e43b0d54c57ff50dff543d8aedc153bbd1fac7a6ddd"
+    },
+    "lean-focused-evidence.json": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T173720-f390f9940df0/lean-focused-evidence.json",
+      "sha256": "db626230a1bb849542998d7a3137ae5160ec977b7b8a1e3192a13fa514cdf46f"
+    }
+  },
+  "failure_keys": [],
+  "fresh_audit": [
+    "Silver axiom audit passed: 18570 declarations; foundations: [propext, Classical.choice, Quot.sound]"
+  ]
+}

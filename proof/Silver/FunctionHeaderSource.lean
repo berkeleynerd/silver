@@ -27,6 +27,8 @@ instance (text : Source) (state : ParserState) (arguments : Bool) :
 def functionHeaderInitial (text : Source) (state : ParserState) : ParserState :=
   {initialState with
     position := fixedAfter text (functionNameAfter text state) "(" false, pure := true,
+    contextFirst := state.contextFirst, packageFirst := state.packageFirst,
+    packageAfter := state.packageAfter,
     subtypeNames := state.subtypeNames, functions := state.functions, procedures := state.procedures,
     arrayNames := {types := state.arrayNames.types},
     «hiding» := hideName text (hiddenOuter text state) (functionNameFirst text state) (functionNameAfter text state),
@@ -115,7 +117,7 @@ theorem functionHeader_ready {text state arguments}
     refine ⟨fixedAfter_result_bound text _ "(" false (by decide), empty.2.1, empty.2.2.1,
       empty.2.2.2.1, Nat.le_refl _, empty.2.2.2.2.2.1, ArrayBindings.ValidNativeEnvironment.emptyItems valid.arrayTypes,
       valid.2.2.2.2.2.2.2.1, empty.booleans, valid.functions, Nat.le_refl _, cap,
-      valid.procedures, Nat.zero_le _, Nat.zero_le _⟩
+      valid.procedures, Nat.zero_le _, Nat.zero_le _, valid.unit⟩
   have headerValid : ValidState text header := parametersModel_state_valid initialValid
   have frameValid : ValidState text frame := model_state_position_valid text header headerValid _
     (fixedAfter_result_bound text _ "is" true (by decide))

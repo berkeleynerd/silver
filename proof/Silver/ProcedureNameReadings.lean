@@ -8,7 +8,7 @@ public import Silver.ProcedureNameTraceTraversal
 namespace Silver.Predicate
 open Compose
 
-/-- The executable lexical exclusion prevents a scalar token from resolving
+/-- The executable lexical exclusion prevents a bare scalar token from resolving
 to the writable target's binding. Lookup identity, rather than its spelling
 or a uniqueness assumption about the environment, establishes the conclusion. -/
 theorem ActualNameFreeTrace.scalarName {text bytes : Source}
@@ -17,12 +17,12 @@ theorem ActualNameFreeTrace.scalarName {text bytes : Source}
     (trace : ActualNameFreeTrace text limit targetFirst targetAfter position)
     (before : position < limit) (skipped : skipAt text position = first)
     (firstPositive : first ≠ 0) (identifier : Named.IdentifierAt text first bytes finish)
-    (finishBound : finish ≤ limit)
+    (finishBound : finish ≤ limit) (boundary : NameBoundary text finish limit)
     (found : ScalarExpression.lookup text names first finish = index)
     (targetFound : ScalarExpression.lookup text names targetFirst targetAfter = target)
     (targetPositive : target ≠ 0) :
     index ≠ target ∧ ActualNameFreeTrace text limit targetFirst targetAfter finish := by
-  obtain ⟨excluded, rest⟩ := trace.identifier before skipped firstPositive identifier finishBound
+  obtain ⟨excluded, rest⟩ := trace.identifier before skipped firstPositive identifier finishBound boundary
   refine ⟨?_, rest⟩
   intro same
   rw [same] at found
@@ -36,12 +36,12 @@ theorem ActualNameFreeTrace.booleanName {text bytes : Source}
     (trace : ActualNameFreeTrace text limit targetFirst targetAfter position)
     (before : position < limit) (skipped : skipAt text position = first)
     (firstPositive : first ≠ 0) (identifier : Named.IdentifierAt text first bytes finish)
-    (finishBound : finish ≤ limit)
+    (finishBound : finish ≤ limit) (boundary : NameBoundary text finish limit)
     (found : BooleanBindings.lookup text names first finish = index)
     (targetFound : BooleanBindings.lookup text names targetFirst targetAfter = target)
     (targetPositive : target ≠ 0) :
     index ≠ target ∧ ActualNameFreeTrace text limit targetFirst targetAfter finish := by
-  obtain ⟨excluded, rest⟩ := trace.identifier before skipped firstPositive identifier finishBound
+  obtain ⟨excluded, rest⟩ := trace.identifier before skipped firstPositive identifier finishBound boundary
   refine ⟨?_, rest⟩
   intro same
   rw [same] at found

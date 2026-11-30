@@ -1,0 +1,14 @@
+{
+  "event": "diagnostic",
+  "kind": "prove",
+  "monotonic_ns": 65170436859473,
+  "next_step": "Coordinate minimal full-domain success-position and consumed-name-span contract facts with the lead, verify complete changed type-reader callees and affected callers, then all four failing helpers. Preserve bodies/domains/obligations; no integrated native audit until focused gates pass. Prepared policy-script integration is separately authorized only after rechecking primary ownership and clean tracked state.",
+  "run_id": "20261127T195636-5b2a2f886237",
+  "scope": [
+    "compiler",
+    "silver_output_profile"
+  ],
+  "summary": "Terminal Output_Profile unit run failed after 36,602.364s: all 697 flow checks and 5,186/5,194 proof checks passed; all 58 inventoried helper names have independent all coverage. Six Type_First lower-bound range checks remain in Array_Declaration_Model/At at 2262/2263/2264 and 2606/2607/2608; Equal_Name Right_First < Right_After remains at Parameter_Step6895:17 and Procedure_Parameter_Step7182:17. All 2,641 captured inputs and 12 tools rehashed unchanged after termination. Full evidence retained in native-continuation/20261127T195636-5b2a2f886237. Isolated Model60 also failed; no unchanged follow-on probe.",
+  "task": "packages-416-existing-helper-unit-contract",
+  "utc": "2026-11-28T06:10:36.958759+00:00"
+}

@@ -1,0 +1,84 @@
+{
+  "archive_round_trip_compared_to_originals": true,
+  "archive_members": {
+    "driver/launch.json": {
+      "bytes": 1032,
+      "sha256": "16b8a4f34034e0e16bde951bb065ec6cfccc7861f3495b29284695c2904a2d90",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-union-01/launch.json"
+    },
+    "driver/exit.json": {
+      "bytes": 100,
+      "sha256": "13a361edf588d111a6754e750e19507e1b8cd84fcb09352125c18859a11c0511",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-union-01/exit.json"
+    },
+    "driver/outer.log": {
+      "bytes": 22991,
+      "sha256": "59f38da9626bb73526bb3466bb3463bf6424e2142be1faa93f3fc6e036e2538c",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-union-01/outer.log"
+    },
+    "driver/source.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-union-01/source.diff"
+    },
+    "driver/run.py": {
+      "bytes": 1632,
+      "sha256": "39023432612ea61bb408a82a00959c6e9e442b47213e46fd1abf6bd0853a8119",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/run.py"
+    },
+    "driver/sample-run.py": {
+      "bytes": 2215,
+      "sha256": "3d6ef1838ad6c90a0e6fe64aed96190f6dec732978df724eada59713305dc69d",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/sample-run.py"
+    },
+    "driver/preflight.json": {
+      "bytes": 1164,
+      "sha256": "a32f7ec7a53f1ab39929a9f306e4bcafcb17f6fe75887c48dd2ae15526ccf591",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-union-01.preflight.json"
+    },
+    "driver/resources.jsonl": {
+      "bytes": 1219640,
+      "sha256": "331ec79d562f82603943767681c7336cfce62d0246dcc2ebde0290a41aea9eb4",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-union-01.resources.jsonl"
+    },
+    "managed/events.jsonl": {
+      "bytes": 216592,
+      "sha256": "289a90ee04aaa7933db9226b3f6730ef03044252012a06dfb1643c9688050b89",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T013359-d1462217fc20/events.jsonl"
+    },
+    "managed/retained-failure.log": {
+      "bytes": 22307,
+      "sha256": "5fa191816df3c8d0714489ef6cfb21d4ad53e162a164d58834eead78ff5908b2",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T013359-d1462217fc20/reports/0/lean-focused.log"
+    },
+    "managed/current-failure-before-retry.log": {
+      "bytes": 22307,
+      "sha256": "5fa191816df3c8d0714489ef6cfb21d4ad53e162a164d58834eead78ff5908b2",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-union-01/before-retry/original-focused.log"
+    },
+    "source/captured-inputs.json": {
+      "bytes": 220764,
+      "sha256": "fc15386a42ece7e90512a2ed94793cfa4024159c9d1a13f729f523a47442af93",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-union-01/before-retry/captured-inputs.json"
+    },
+    "source/input-verification.json": {
+      "bytes": 871192,
+      "sha256": "a5109f703ce6fa45fbc0780bf7cf493f43fdb5da1a1a01daea7c0d06e81d339f",
+      "original": "Derived from captured source map and immutable Git trees 4832249801dbc960ce4a5c427246fcbca91541d6 and 11381916fa6c52f132b1611b509d929f18623436"
+    }
+  },
+  "artifacts": {
+    "README.md": {
+      "bytes": 5456,
+      "sha256": "6976920aff2315dbaeabb199d74c8d54dc6f4552690dfc7b1f6de6f56b52bf53"
+    },
+    "summary.json": {
+      "bytes": 58487,
+      "sha256": "9fb126755d3bb72d0702f8bdfa39789ef0c2d86f2d1115a8c5cebf588802f786"
+    },
+    "run-packet.tar.gz": {
+      "bytes": 403641,
+      "sha256": "63b3afad3775c36f8cc076a18695ff56540df069ee42072d52be1aa6bd1247e4"
+    }
+  }
+}

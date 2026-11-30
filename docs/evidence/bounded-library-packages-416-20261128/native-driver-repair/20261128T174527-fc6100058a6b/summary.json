@@ -1,0 +1,148 @@
+{
+  "run": "20261128T174527-fc6100058a6b",
+  "host": "linux-x86_64",
+  "source_commit": "ce9614e5de077415cbe16f9d4c8efe830d45bb8e",
+  "outcome": "failure",
+  "managed_returncode": null,
+  "managed_error": "EvidenceError: silver_package_bindings: unexpected operator-reassociation advisory",
+  "outer_observed_exit": {
+    "utc": "2026-11-28T23:03:34.665389+00:00",
+    "returncode": 1
+  },
+  "auditor_started": true,
+  "auditor_completed": false,
+  "aggregate_raw_report_counts": {
+    "coverage": {
+      "all": 1290,
+      "spec": 80
+    },
+    "flow": {
+      "info": 2060
+    },
+    "proof": {
+      "info": 19818
+    }
+  },
+  "noninfo_flow_proof_count": 0,
+  "unlisted_advisory_count": 2,
+  "warn_error_counts": [
+    {
+      "rule": "array-initialization",
+      "severity": "warning",
+      "count": 7
+    },
+    {
+      "rule": "contracts-recursive",
+      "severity": "warning",
+      "count": 183
+    },
+    {
+      "rule": "error",
+      "severity": "info",
+      "count": 64
+    },
+    {
+      "rule": "error",
+      "severity": "warning",
+      "count": 6243
+    },
+    {
+      "rule": "numeric-variant",
+      "severity": "warning",
+      "count": 205
+    },
+    {
+      "rule": "operator-reassociation",
+      "severity": "warning",
+      "count": 39
+    }
+  ],
+  "reported_failure_keys": [],
+  "managed_elapsed_seconds": 19084.039,
+  "source_sha256": {
+    "silver.adb": "413f1f4a5d44df2cfefc1a93e5a657c31d30cb128aea43a41343be7f2ca9fc2f",
+    "silver_application_report_metadata.ads": "84e39ca8848a355f2d153d550aaca07ebac589eb2dbc0d7cc8a4d9c255141f4e",
+    "silver_application_units.ads": "b43c74d6eb6a6671e70fc3e6a50a0b90d89aff78ce3bb3c960d0661b5242f038",
+    "silver_application_units.adb": "36643a0dbda4a1530ad30c97bdbf9c8597a208fc89c402f2389cfcae606b10cb",
+    "silver_function_bindings.ads": "190a07da5153ebd429128f8b6fb975042542f54d0d6ec8a27e46e3c216001c33",
+    "silver_procedure_bindings.ads": "66904227e5789474c631caa421306975d5e394ae0378d6181fa6c8a50ce5ddfd"
+  },
+  "input_rechecks": 2671,
+  "tool_rechecks": 12,
+  "changed_inputs": [],
+  "changed_tools": [],
+  "manifest_report_count": null,
+  "mismatched_reports": [],
+  "start": "2026-11-28T17:45:30.047805+00:00",
+  "finish": "2026-11-28T23:03:34.440177+00:00",
+  "rehash_utc": "2026-11-28T23:06:53.465708+00:00",
+  "allocation": {
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "resource_reason": "",
+  "initial_state": {
+    "sessions_present": false,
+    "cache_entries_present": true
+  },
+  "mode": "full",
+  "actual_command": [
+    "gnatprove",
+    "-P",
+    "../../../silver.gpr",
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60",
+    "-j",
+    "8",
+    "--memcached-server=file:/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/proof-cache/gnatprove/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+    "-f",
+    "--subdirs=packages-416-driver-full-20261128",
+    "-XSILVER_HOST=linux-x86_64"
+  ],
+  "terminal_phases": {
+    "preflight": {
+      "utc": "2026-11-28T17:45:34.232467+00:00"
+    },
+    "native-tool": {
+      "returncode": 0,
+      "utc": "2026-11-28T23:03:32.033710+00:00"
+    }
+  },
+  "complete_auditor_output": [],
+  "retained_spark_files": 81,
+  "archive_members": 100,
+  "archive_sha256": "64e1246ef441345d64b0bbd6bc4026389b09a9b72b881459740431d0e6e52b1d",
+  "report_directory": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/obj/packages-416-driver-full-20261128/gnatprove",
+  "prior_solver_cache_snapshot_sha256": "51a145a951a69ca38499a1cf4ea5ffb97f342892593efca58d762cb0538000dd",
+  "prior_solver_cache_files": 30316,
+  "case_namespace_fresh": true,
+  "expected_compiler_units": 81,
+  "missing_unit_reports": [],
+  "preserved_prior_namespace_exact": true,
+  "prior_cache_archive_verified": true,
+  "independent_focused_results": {
+    "entities": 56,
+    "flow": 114,
+    "proof": 470
+  },
+  "semantic_commit": "7b1f690b2d513eb0d7f15caa61e82f4211955758"
+}

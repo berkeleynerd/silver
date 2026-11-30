@@ -17,11 +17,14 @@ def hiddenWord (text : Source) (state : ParserState) (word : String) : Bool :=
   functionHides text state.functions word ||
     state.procedures.items.any (fun item => nameIs text item.first item.after bytes) ||
     state.names.any (fun item => nameIs text item.first item.after bytes) ||
-    state.scalarNames.any (fun item => nameIs text item.first item.after bytes) ||
-    state.booleanNames.any (fun item => nameIs text item.first item.after bytes) ||
+    state.scalarNames.any (fun item => decide (item.qualifierFirst = 0) &&
+      nameIs text item.first item.after bytes) ||
+    state.booleanNames.any (fun item => decide (item.qualifierFirst = 0) &&
+      nameIs text item.first item.after bytes) ||
     state.arrayNames.names.any (fun item => nameIs text item.first item.after bytes) ||
     state.arrayNames.types.any (fun item => nameIs text item.first item.after bytes) ||
-    state.subtypeNames.items.any (fun item => nameIs text item.first item.after bytes)
+    state.subtypeNames.items.any (fun item => decide (item.qualifierFirst = 0) &&
+      nameIs text item.first item.after bytes)
 
 def hiddenOuter (text : Source) (state : ParserState) : HiddenMarks :=
   ⟨state.hiding.integerHidden || hiddenWord text state "integer",
@@ -139,9 +142,9 @@ def appendParameter (frame : ParserState) (parameter : FunctionBindings.Formal) 
   else if parameter.kind = .integer then
     if frame.scalarNames.length = ScalarExpression.maxBindings then invalidState
     else {frame with scalarNames := frame.scalarNames ++
-      [⟨parameter.first, parameter.after, parameter.bounds, false, parameter.bounds, false⟩]}
+      [{first := parameter.first, after := parameter.after, bounds := parameter.bounds, isStatic := false, declaredBounds := parameter.bounds, mutable := false}]}
   else if frame.booleanNames.length = BooleanBindings.maxBindings then invalidState
-  else {frame with booleanNames := frame.booleanNames ++ [⟨parameter.first, parameter.after, false⟩]}
+  else {frame with booleanNames := frame.booleanNames ++ [{first := parameter.first, after := parameter.after, mutable := false}]}
 
 def parameterFrameModel (frame : ParserState) (index : Nat) : ParserState :=
   if frame.position = 0 then invalidState
@@ -195,6 +198,8 @@ def functionDeclarationAt (text : Source) (state : ParserState) (arguments : Boo
       state.functions.parameters.length = FunctionBindings.maxFormals then invalidState else
   let initial := {initialState with
     position := opening, pure := true,
+    contextFirst := state.contextFirst, packageFirst := state.packageFirst,
+    packageAfter := state.packageAfter,
     subtypeNames := state.subtypeNames, functions := state.functions, procedures := state.procedures,
     arrayNames := {types := state.arrayNames.types},
     «hiding» := hideName text (hiddenOuter text state) first after,

@@ -1,0 +1,53 @@
+[
+  {
+    "label": "model",
+    "run_id": "20261128T072126-dff59669ac02",
+    "targets": [
+      "Silver.ProcedureDeclarationModelSource"
+    ],
+    "outcome": "success",
+    "duration_seconds": 768.42996305,
+    "workers": 4,
+    "threads": 4,
+    "memory_mb": 8192,
+    "cpu_affinity": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "audit": "Silver axiom audit passed: 68807 declarations; foundations: [propext, Classical.choice, Quot.sound]",
+    "inputs": 1767,
+    "kernel_recheck": null,
+    "changed_after_capture": {
+      "sources": [],
+      "tools": []
+    }
+  },
+  {
+    "label": "source",
+    "run_id": "20261128T073439-ba3e0612dafa",
+    "targets": [
+      "Silver.FunctionSourceParts.VisibilityHiddenWord",
+      "Silver.OutputSourceBridge"
+    ],
+    "outcome": "success",
+    "duration_seconds": 78.12515351,
+    "workers": 4,
+    "threads": 4,
+    "memory_mb": 8192,
+    "cpu_affinity": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "audit": "Silver axiom audit passed: 94688 declarations; foundations: [propext, Classical.choice, Quot.sound]",
+    "inputs": 1767,
+    "kernel_recheck": null,
+    "changed_after_capture": {
+      "sources": [],
+      "tools": []
+    }
+  }
+]

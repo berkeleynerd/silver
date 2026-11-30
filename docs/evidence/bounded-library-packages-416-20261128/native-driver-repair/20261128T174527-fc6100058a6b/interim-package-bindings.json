@@ -1,0 +1,90 @@
+{
+  "observed_utc": "2026-11-28T18:42:50.529774+00:00",
+  "run": "20261128T174527-fc6100058a6b",
+  "classification": "completed unit report within active native phase",
+  "native_exit": null,
+  "auditor_outcome": null,
+  "source_commit": "ce9614e5de077415cbe16f9d4c8efe830d45bb8e",
+  "file": "src/silver_package_bindings.adb",
+  "source_sha256": "21f668c90945d60b13939b06a71ca5eb4c634478cf3aa8140a0cf53a282dd9dc",
+  "raw_report_uncompressed_sha256": "d308fe0c8dc2018784df3cf1318de1b5b341706608609fdd763459a7f0e0f16b",
+  "raw_report_archive_sha256": "28dbce73e8752b7d9c78230111a8597838069c5e2dbc65bb9ee38883b5166a5f",
+  "unit_entities": {
+    "all": 15
+  },
+  "unit_severity": {
+    "flow": {
+      "info": 28
+    },
+    "proof": {
+      "info": 123
+    }
+  },
+  "entity": {
+    "name": "Silver_Package_Bindings.Valid_Metadata",
+    "sloc": [
+      {
+        "column": 13,
+        "file": "silver_package_bindings.ads",
+        "line": 164
+      }
+    ]
+  },
+  "helper_severity": {
+    "flow": {
+      "info": 2
+    },
+    "proof": {
+      "info": 61
+    }
+  },
+  "unlisted_advisories": [
+    {
+      "check_tree": {},
+      "col": 36,
+      "file": "silver_package_bindings.adb",
+      "how_proved": "trivial",
+      "line": 69,
+      "message": {
+        "text": "possible reassociation due to missing parentheses [operator-reassociation]"
+      },
+      "rule": "operator-reassociation",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {},
+      "col": 49,
+      "file": "silver_package_bindings.adb",
+      "how_proved": "trivial",
+      "line": 85,
+      "message": {
+        "text": "possible reassociation due to missing parentheses [operator-reassociation]"
+      },
+      "rule": "operator-reassociation",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "candidate_in_memory_sha256": "3d8b88c03e6f935ee3502bb62cce32f917dd78b9e393f7ffb61c25c972b82b2f",
+  "proposed_sites": [
+    {
+      "line": 69,
+      "before": "Info.Parameter_Count - Info.Routines (I).Formal_First + 1",
+      "after": "(Info.Parameter_Count - Info.Routines (I).Formal_First) + 1"
+    },
+    {
+      "line": 85,
+      "before": "Info.Routines (I).Formal_First + Info.Routines (I).Count - 1",
+      "after": "(Info.Routines (I).Formal_First + Info.Routines (I).Count) - 1"
+    }
+  ],
+  "focused_selector": "silver_package_bindings.ads:164",
+  "containing_unit": "silver_package_bindings.adb"
+}

@@ -1,0 +1,118 @@
+{
+  "run": "20261128T133448-d27a293d30aa",
+  "entity": "Silver_Output_Profile.Procedure_Parameter_Step",
+  "selector": "--limit-subp=silver_output_profile.adb:7159",
+  "outcome": "success",
+  "input_manifest_sha256": "1e5aed646f3cb1725fead3d9eb1ae03f7901863cfa1ba11d60fab7138f8c4573",
+  "input_recheck": {
+    "count": 2671,
+    "mismatches": []
+  },
+  "tool_recheck": {
+    "count": 12,
+    "mismatches": []
+  },
+  "source_sha256": {
+    "src/silver_output_profile.adb": "f5f43f29b4b6e0e5848c23f3adb0d8c581a2f7e98815929eee7bfee6728fc03b",
+    "src/silver_scalar_expressions.ads": "2a314d3fdab6f37fb1558357a1dfa84ed3871b84341c65480cda1710cf6aa824"
+  },
+  "checked_at_utc": "2026-11-28T13:36:24.470224+00:00",
+  "start_utc": "2026-11-28T13:34:51.058597+00:00",
+  "finish_utc": "2026-11-28T13:36:24.028154+00:00",
+  "duration_seconds": 92.974,
+  "allocation": {
+    "workers": {
+      "actual": 6,
+      "automatic": 6,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "options": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "focused_report": {
+    "entity_count": 1,
+    "flow_checks": 2,
+    "proof_checks": 20,
+    "subprograms": [
+      "Silver_Output_Profile.Procedure_Parameter_Step"
+    ]
+  },
+  "coverage": {
+    " 1": "all"
+  },
+  "progress": "PROGRESS_PROOF",
+  "stop_reason": "STOP_REASON_NONE",
+  "skip_flow_proof": [],
+  "skip_proof": [],
+  "pragma_assume": [],
+  "termination_rules": [
+    "SUBPROGRAM_TERMINATION"
+  ],
+  "severity_by_category": {
+    "flow": {
+      "info": 2
+    },
+    "proof": {
+      "info": 20
+    }
+  },
+  "unresolved": [],
+  "original_roots_on_these_inputs": [
+    {
+      "previous_line": 7182,
+      "line": 7189,
+      "column": 17,
+      "rule": "VC_PRECONDITION",
+      "severity": "info",
+      "message": {
+        "text": "precondition proved"
+      },
+      "how_proved": "prover",
+      "solver_stats_for_reported_check": {
+        "Z3": {
+          "count": 7,
+          "max_steps": 42,
+          "max_time": 0.0510179996490479
+        }
+      }
+    }
+  ],
+  "artifacts": {
+    "events.jsonl.gz": {
+      "uncompressed_bytes": 462245,
+      "uncompressed_sha256": "9098c8b77c6e7fd0a018c6fb74578202b37ed7eaf0b17c7921c489e3352a06ae"
+    },
+    "native.log.gz": {
+      "uncompressed_bytes": 7243,
+      "uncompressed_sha256": "1be517ad145378972f7124b2d84074944d2f772f2a8b968f78dac1ac215af4ed"
+    },
+    "silver_output_profile.spark.gz": {
+      "uncompressed_bytes": 125552,
+      "uncompressed_sha256": "424949d0bd48770e6ad46cdc591e4f190cb64629333afa049ffa0fecf6d9356e"
+    },
+    "gnatprove.out.gz": {
+      "uncompressed_bytes": 8501,
+      "uncompressed_sha256": "3868dbdec002dd20e904e806a648b369e5020432197e9de83a49e4e8362a008e"
+    },
+    "gnatprove.sarif.gz": {
+      "uncompressed_bytes": 251719,
+      "uncompressed_sha256": "48d5b0bae3ddc94a48db2120de5f84421ba0a04109d46260d3c7adb8d8156ba0"
+    }
+  }
+}

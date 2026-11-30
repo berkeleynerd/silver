@@ -9,7 +9,7 @@ namespace Silver.Compose
 open Silver.Compose.Expressions Named
 
 private theorem function_invalid_valid (text : Source) : ValidState text invalidState := by
-  simp [ValidState, ValidCursor, ValidNames, NameState.Valid, invalidState,
+  simp [ValidState, Names.ValidContext, Names.ValidNameState, ValidCursor, ValidNames, NameState.Valid, invalidState,
     ScalarExpression.ValidEnvironment, ScalarExpression.maxBindings,
     ArrayBindings.ValidNativeEnvironment, ArrayBindings.ValidTable, ArrayBindings.ValidTypes,
     ArrayBindings.Env.table, ArrayBindings.ValidInitials, ArrayBindings.maxTypes, ArrayBindings.maxBindings,
@@ -71,6 +71,8 @@ theorem functionDeclarationAt_valid (text : Source) (state : ParserState) (argum
       omega
     generalize initialEq : ({initialState with
       position := opening, pure := true, subtypeNames := state.subtypeNames, functions := state.functions,
+      contextFirst := state.contextFirst, packageFirst := state.packageFirst,
+      packageAfter := state.packageAfter,
       procedures := state.procedures,
       arrayNames := {types := state.arrayNames.types},
       «hiding» := hideName text (hiddenOuter text state) first after,

@@ -1,6 +1,6 @@
 module
 
-public import Silver.ProcedureNameSelectors
+public import Silver.ProcedureNameQualified
 public import Silver.ComposeBounds
 
 @[expose] public section
@@ -8,13 +8,13 @@ public import Silver.ComposeBounds
 namespace Silver.Predicate
 open Compose
 
-theorem ActualNameFreeTrace.validityOperation {text : Source}
-    {position limit targetFirst targetAfter : Nat} {hidden : Bool}
-    (trace : ActualNameFreeTrace text limit targetFirst targetAfter position)
+theorem ActualNameFreeCursor.validityOperation {text : Source}
+    {position limit targetFirst targetAfter contextFirst packageFirst packageAfter : Nat} {hidden : Bool}
+    (trace : ActualNameFreeCursor text limit targetFirst targetAfter position)
     (positionBound : position ≤ text.length + 1)
-    (accepted : Names.operationAfter text position .validity hidden ≠ 0)
-    (finishBound : Names.operationAfter text position .validity hidden ≤ limit) :
-    ActualNameFreeTrace text limit targetFirst targetAfter (Names.operationAfter text position .validity hidden) := by
+    (accepted : Names.operationAfter text position .validity hidden contextFirst packageFirst packageAfter ≠ 0)
+    (finishBound : Names.operationAfter text position .validity hidden contextFirst packageFirst packageAfter ≤ limit) :
+    ActualNameFreeCursor text limit targetFirst targetAfter (Names.operationAfter text position .validity hidden contextFirst packageFirst packageAfter) := by
   simp only [Names.operationAfter, reduceCtorEq, or_self, ↓reduceIte] at accepted finishBound ⊢
   split at accepted
   · contradiction
@@ -29,19 +29,19 @@ theorem ActualNameFreeTrace.validityOperation {text : Source}
         "input_is_valid" true ≤ limit at finishBound
       have dotPositive : fixedAfter text (fixedAfter text position "silver_arguments" true) "." false ≠ 0 := qualified
       have prefixPositive := Compose.Expressions.model_fixed_input_nonzero text _ "." false dotPositive
-      have prefixBound := fixedAfter_result_bound text position "silver_arguments" true (by decide)
-      have dotBound := fixedAfter_result_bound text (fixedAfter text position "silver_arguments" true) "." false (by decide)
-      have dotAdvance := Compose.Expressions.model_fixed_advances text _ "." false prefixBound (by decide) dotPositive
-      have callAdvance := Compose.Expressions.model_fixed_advances text _ "input_is_valid" true dotBound (by decide) accepted
-      have afterPrefix := trace.fixedIdentifier (word := "silver_arguments") positionBound (by decide) prefixPositive (by omega)
-      have previous := validityPrefix_previous positionBound prefixPositive
-      exact afterPrefix.validitySelector prefixBound previous.1 previous.2 accepted finishBound
+      obtain ⟨reference, reading, qualified, endEq⟩ := validityReference positionBound accepted
+      have start : NameBoundary text position limit := .ofFixed positionBound prefixPositive (by decide)
+      change ActualNameFreeCursor text limit targetFirst targetAfter
+        (fixedAfter text (fixedAfter text (fixedAfter text position "silver_arguments" true) "." false)
+          "input_is_valid" true)
+      rw [← endEq] at finishBound ⊢
+      exact ((trace start).reference reading positionBound finishBound).cursor
     · rename_i plain
       rw [ite_eq_right plain] at finishBound ⊢
       split at accepted
       · rename_i used
         rw [ite_eq_left used] at finishBound ⊢
-        exact trace.fixedIdentifier (word := "input_is_valid") positionBound (by decide) accepted finishBound
+        exact (trace (.ofFixed positionBound accepted (by decide))).fixedIdentifier (word := "input_is_valid") positionBound (by decide) accepted finishBound
       · contradiction
 
 end Silver.Predicate

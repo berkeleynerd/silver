@@ -1,0 +1,22 @@
+{
+  "launch.py": {
+    "sha256": "465bf31ca8f7e6060c34fc4a804cb27017f0cf240d7a093c0d421b625956a1c4",
+    "retained": "driver-launch.py"
+  },
+  "launch.json": {
+    "sha256": "223cafbcecd3c6451f573bba3f1e8faaab127e63f311fa9be125f13c198c9999",
+    "retained": "driver-launch.json"
+  },
+  "outer-exit.json": {
+    "sha256": "b05d06bdb8d613a26988d6902ff6af1b5153dd3fb44ee2b6e3afa84ed7fb6fce",
+    "retained": "driver-outer-exit.json"
+  },
+  "launcher.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "retained": "driver-launcher.log.gz"
+  },
+  "outer.log": {
+    "sha256": "e98f7a64fa0debee7d9cb34180f7409be15c22f3c0b3020ada11995d755073ac",
+    "retained": "driver-outer.log.gz"
+  }
+}

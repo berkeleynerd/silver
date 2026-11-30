@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-29T04:23:59.055475+00:00",
+  "implementation_commit": "fa36cfc2921fb96696c8e3ce7672494c03781c93",
+  "disposition": "accepted_deltas_with_focused_success",
+  "reviews": [
+    {
+      "reviewed_commit": "3445695ae27244b5e73257d2f20775b2b420d261",
+      "scope": "All eleven #430/#431 proof repairs and their source/runtime joins",
+      "report_sha256": "2ddb3ce773962fed851378c53764ea140d8d6ed0f36406c8f3837f6f56318222",
+      "disposition": "accepted"
+    },
+    {
+      "reviewed_file": "proof/Silver/ComposeBooleanDeclarationCandidate.lean",
+      "reviewed_sha256": "1e5bc326f3d0b6bfec1fe23b881e3c3605b319823869abbca877bb1cab8a760e",
+      "report_sha256": "c506bfc7dfe2411720fa6e3322fab084d77e47f04e98d1ecfcaebe382a81af9f",
+      "disposition": "static source/semantic accepted; all three required focused targets passed in 20261129T042115-d3692d57a58d"
+    }
+  ],
+  "source_changes_since_first_review": [
+    "proof/Silver/ComposeBooleanDeclarationCandidate.lean"
+  ],
+  "claim": "Exact independently reviewed deltas plus focused success compose this snapshot; no claim that the reviewer inspected a commit identifier created after those reviews."
+}

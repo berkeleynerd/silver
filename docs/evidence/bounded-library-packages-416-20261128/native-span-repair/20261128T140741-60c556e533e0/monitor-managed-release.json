@@ -1,0 +1,128 @@
+{
+  "registry": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb",
+  "host": "linux-x86_64",
+  "machine": "silver",
+  "runs": [
+    {
+      "run_id": "20261128T140741-60c556e533e0",
+      "task": "#416",
+      "kind": "prove",
+      "scope": [
+        "compiler"
+      ],
+      "state": "interrupted",
+      "active": false,
+      "workers": 6,
+      "directory": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T140741-60c556e533e0",
+      "fingerprint": "f791ce3b956d4529fb6ccf10ab25e07dce909c5eca2fd1aa30f1581ff6afcc7e",
+      "command": [
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alr/bin/alr",
+        "-s",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/settings",
+        "-C",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/toolchain",
+        "-n",
+        "--no-tty",
+        "exec",
+        "--",
+        "gnatprove",
+        "-P",
+        "../../../silver.gpr",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60",
+        "-j",
+        "6",
+        "--memcached-server=file:/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/proof-cache/gnatprove/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+        "-f",
+        "-XSILVER_HOST=linux-x86_64"
+      ],
+      "reason": "",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout",
+      "resources": [
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/toolchain",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/obj",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/proof-containers/obj",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/proof-cache/gnatprove"
+      ],
+      "started_at": "2026-11-28T14:07:44.826677+00:00",
+      "finished_at": null,
+      "duration_seconds": null,
+      "returncode": null,
+      "error": null,
+      "failure_keys": [],
+      "evidence": [
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/obj/gnatprove"
+      ],
+      "retained_report_count": 0,
+      "allocation": {
+        "workers": {
+          "actual": 6,
+          "automatic": 6,
+          "requested": null
+        }
+      },
+      "resource_reductions": [],
+      "resource_reason": "CPUs 0-1 reserved for the concurrent authoritative source-certificate proof",
+      "effective_reserved_workers": 6,
+      "cpu_affinity": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "effective_cpu_affinity": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "cpu_limit_reason": "host's eight-CPU allocation",
+      "effective_resource_reason": "CPUs 0-1 reserved for the concurrent authoritative source-certificate proof"
+    }
+  ],
+  "notes": [
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 12078174457948,
+      "next_check": "Refresh runs status before allocating workers. Preserve the shared source inputs at 1501ff7f8a through its terminal result. Charge_Unit follows a passing Package_Main_At. Use the checked Boolean adapters for Object value imports. Review and integrate the body-entry commit after the shared source run, then check the completion reader and body declaration fold before whole-bundle assurance.",
+      "summary": "2026-11-27 15:25 UTC, Linux x86-64. Draft PR 424 at 3c0dde8f0d. Active managed runs: native Package_Main_At 20261127T151023-9629746d06d6, authoritative Lean source 20261127T151426-5b6f06cce28c, private Boolean initializer 20261127T151759-9c6cd485a1a6. Original body entry passed 20261127T152431-a0459e2a76bf in tmp/packages-416-proof, private commit eac8dc653f.",
+      "task": "#416",
+      "utc": "2026-11-27T15:25:43.784839+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410"
+    },
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 13990213681471,
+      "next_check": "Refresh managed status in tmp/named-array-parameters-410. Resume the cached support, call and import source checks from the input set at 1501ff7f8a on stable inputs. Use the retained native diagnosis for the three Main preconditions and the Package_Body_At call at line 9572. Review the private heads before integrating them.",
+      "summary": "At 15:55 UTC on 2026-11-27 the Linux runner held zero of eight workers and had no active runs. Draft PR 424 and tmp/named-array-parameters-410 match at 3c0dde8f0d. The shared source check was interrupted, the Boolean initializer passed, and Package_Main_At has three open preconditions. Charge_Unit and public Imported_Package passed. Analyze_Application has one open callee precondition. Private worktree heads and exact runs are recorded at https://github.com/berkeleynerd/silver/issues/416#issuecomment-7222679550.",
+      "task": "#416",
+      "utc": "2026-11-27T15:57:35.874885+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410"
+    },
+    {
+      "event": "checkpoint",
+      "monotonic_ns": 14087979983400,
+      "next_check": "Check the existing private Main probe for the name span and Application_Tail inputs. Trace Info.Units preservation across Package_Signature_At and Package_Spec_At for the Analyze_Application failure at 9572:7. Check whole changed helpers and public wrappers. Coordinate imported-call and Boolean native leaf proofs and the shared authoritative source batch with the lead. Private integration candidates in order are 33df2e0219, e3a0bc8d88, 2d5ec7bf7b, 9be9a096e3 and df58c1e37d. The architecture window result is 2699cde2d9.",
+      "summary": "Native/call handoff on Linux x86-64. Private feat/bounded-packages-native-416 at df58c1e37d, published feature at 3c0dde8f0d. On Ada 95c0f3b3 Main passed 25/28 and Analyze_Application 29/30. Charge_Unit 34/34 and Imported_Package public selector 39/39 passed. Private e3a0bc8d88 and 2d5ec7bf7b passed the complete recursive static Boolean result and original-expression focused checks. 151426-5b6f06cce28c shared authoritative source is interrupted. The ledger showed zero reservations of eight at 15:56 UTC. Handoff and exact IDs are in tmp/packages-416-native/tmp/native-continuation-checkpoint-20261127-1220.md.",
+      "task": "#416",
+      "utc": "2026-11-27T15:59:13.641187+00:00",
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-native"
+    }
+  ],
+  "available_cpus": 8,
+  "reserved_workers": 0,
+  "diagnostics_required": [],
+  "total_runs": 12,
+  "omitted_completed_runs": 11
+}

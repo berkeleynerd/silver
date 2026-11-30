@@ -1,0 +1,29 @@
+{
+  "utc": "2026-11-28T07:43:24.772115+00:00",
+  "run_id": "20261128T053127-9c8c703174a1",
+  "outcome": "failure",
+  "duration_seconds": 7859.577385038,
+  "tool_returncode": 1,
+  "captured_sources": 1765,
+  "captured_tools": 2,
+  "changed_before_any_workspace_mutation": {
+    "sources": [],
+    "tools": []
+  },
+  "targets": [
+    "Silver.ApplicationPackageOriginalSourceAssurance",
+    "Silver.PredicateCorrespondence"
+  ],
+  "workers": 4,
+  "cpu_affinity": [
+    0,
+    1,
+    4,
+    5
+  ],
+  "log_sha256": "64257db26fba74e15fdb460c871764a3bd54cea476cc2dd8bedf375c3e253fcb",
+  "retained_log_origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261128T053127-9c8c703174a1/reports/0/lean-focused.log",
+  "failed_modules": 31,
+  "memory_limited_modules": 23,
+  "fresh_axiom_audit_completed": false
+}

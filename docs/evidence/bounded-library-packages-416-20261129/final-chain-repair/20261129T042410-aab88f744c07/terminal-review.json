@@ -1,0 +1,211 @@
+{
+  "utc": "2026-11-29T04:27:02.237989+00:00",
+  "run_id": "20261129T042410-aab88f744c07",
+  "implementation_commit": "fa36cfc2921fb96696c8e3ce7672494c03781c93",
+  "review_basis": {
+    "utc": "2026-11-29T04:23:59.055475+00:00",
+    "implementation_commit": "fa36cfc2921fb96696c8e3ce7672494c03781c93",
+    "disposition": "accepted_deltas_with_focused_success",
+    "reviews": [
+      {
+        "reviewed_commit": "3445695ae27244b5e73257d2f20775b2b420d261",
+        "scope": "All eleven #430/#431 proof repairs and their source/runtime joins",
+        "report_sha256": "2ddb3ce773962fed851378c53764ea140d8d6ed0f36406c8f3837f6f56318222",
+        "disposition": "accepted"
+      },
+      {
+        "reviewed_file": "proof/Silver/ComposeBooleanDeclarationCandidate.lean",
+        "reviewed_sha256": "1e5bc326f3d0b6bfec1fe23b881e3c3605b319823869abbca877bb1cab8a760e",
+        "report_sha256": "c506bfc7dfe2411720fa6e3322fab084d77e47f04e98d1ecfcaebe382a81af9f",
+        "disposition": "static source/semantic accepted; all three required focused targets passed in 20261129T042115-d3692d57a58d"
+      }
+    ],
+    "source_changes_since_first_review": [
+      "proof/Silver/ComposeBooleanDeclarationCandidate.lean"
+    ],
+    "claim": "Exact independently reviewed deltas plus focused success compose this snapshot; no claim that the reviewer inspected a commit identifier created after those reviews."
+  },
+  "host": "linux-x86_64",
+  "lean_version": "4.34.1",
+  "outcome": "success",
+  "outer_exit": {
+    "utc": "2026-11-29T04:24:53.937941+00:00",
+    "returncode": 0
+  },
+  "managed_started_at": "2026-11-29T04:24:13.423103+00:00",
+  "managed_finished_at": "2026-11-29T04:24:53.902730+00:00",
+  "managed_duration_seconds": 40.479417981,
+  "tool_elapsed_seconds": 43.446,
+  "launcher_elapsed_seconds": 44.068064,
+  "phases": [
+    {
+      "phase": "build",
+      "started_at": "2026-11-29T04:24:21.149514+00:00",
+      "finished_at": "2026-11-29T04:24:35.036069+00:00",
+      "elapsed_seconds": 13.887,
+      "exit_code": 0
+    },
+    {
+      "phase": "audit",
+      "started_at": "2026-11-29T04:24:39.032327+00:00",
+      "finished_at": "2026-11-29T04:24:46.512509+00:00",
+      "elapsed_seconds": 7.48,
+      "exit_code": 0
+    }
+  ],
+  "scope": "complete",
+  "mode": "incremental",
+  "clean_build": false,
+  "kernel_replay": false,
+  "axiom_audit": "passed",
+  "fresh_module_coverage_matches_evidence_and_project_inventory": true,
+  "module_count": 1669,
+  "declaration_count": 219642,
+  "actual_foundations": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "all_twelve_repair_modules_present": [
+    "Silver.ApplicationPackageOriginalInitialization",
+    "Silver.ApplicationPackageOriginalAssembly",
+    "Silver.ApplicationPackageOriginalAssurance",
+    "Silver.ApplicationPackageOriginalToolAssurance",
+    "Silver.ApplicationPackageOriginalSourceAssurance",
+    "Silver.ApplicationPackageOriginalElaborationStore",
+    "Silver.ApplicationPackageOriginalElaboration",
+    "Silver.ApplicationStringBoundsExecution",
+    "Silver.ApplicationStringBoundsPaths",
+    "Silver.ApplicationStringBoundsSafety",
+    "Silver.ApplicationPackageMainStringBounds",
+    "Silver.ComposeBooleanDeclarationCandidate"
+  ],
+  "captured_source_count": 1779,
+  "captured_tool_count": 2,
+  "workspace_input_count": 1671,
+  "compiled_artifact_count": 10006,
+  "provenance_maps_present": [
+    "inputs_sha256",
+    "workspace_inputs_sha256",
+    "tools_sha256",
+    "artifacts_sha256",
+    "log_sha256"
+  ],
+  "all_authoritative_sources_tools_workspace_and_compiled_artifacts_independently_rehashed_unchanged": true,
+  "independent_hash_recheck": "independent-hash-recheck.json",
+  "runner_audited_compiled_artifact_stability": "Passed: check_lean.py compared the complete compiled-artifact map after fresh audit and before evidence publication. Independent terminal recheck additionally matched all10006 entries and the complete inventory.",
+  "inputs_digest_sha256": "4b889655fef95456d3216bb7fea45768e4f59012c98b2a62e6a2cb94d4194919",
+  "native_package_bindings_sha256": "3d8b88c03e6f935ee3502bb62cce32f917dd78b9e393f7ffb61c25c972b82b2f",
+  "candidate_sha256": "1e5bc326f3d0b6bfec1fe23b881e3c3605b319823869abbca877bb1cab8a760e",
+  "allocation": {
+    "memory_mb": {
+      "actual": 16384,
+      "automatic": null,
+      "requested": 16384
+    },
+    "threads": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    },
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "diagnostics": [],
+  "failure_keys": [],
+  "scope_claim": "Complete incremental Lean project build, fresh complete module/axiom audit and provenance passed on these exact Linux inputs. Native/build/regression integration and primary applicability remain parent-owned checkpoints.",
+  "selected_model": "GPT-6.1 Sol",
+  "selected_effort": "High",
+  "runtime_model": "not independently exposed",
+  "runtime_effort": "not independently exposed",
+  "token_telemetry": "unavailable",
+  "cost_telemetry": "unavailable",
+  "monitor_started_at": "2026-11-29T04:24:50+00:00",
+  "monitor_elapsed_seconds": 132.238,
+  "harness_goal": null,
+  "cli_memory_updated": false,
+  "retained": {
+    "launch.py": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/complete-gate-2/launch.py",
+      "raw_sha256": "bff1e91fea0e3fc4584b5ca832d6d96d40967443135a82e160a56bf703486693",
+      "retained_sha256": "bff1e91fea0e3fc4584b5ca832d6d96d40967443135a82e160a56bf703486693",
+      "bytes": 3913
+    },
+    "launch.json": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/complete-gate-2/launch.json",
+      "raw_sha256": "4d855b3da7e199b6f61477d8b8e55b499056245fa45779ef3b3bf1ad9e92f8cc",
+      "retained_sha256": "4d855b3da7e199b6f61477d8b8e55b499056245fa45779ef3b3bf1ad9e92f8cc",
+      "bytes": 2506
+    },
+    "expected-inputs.json": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/complete-gate-2/expected-inputs.json",
+      "raw_sha256": "9824a8133bd0d10bdaeca95622af92a505419fd85fb6a651c430951d299ba79e",
+      "retained_sha256": "9824a8133bd0d10bdaeca95622af92a505419fd85fb6a651c430951d299ba79e",
+      "bytes": 218204
+    },
+    "accepted-review.json": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/complete-gate-2/accepted-review.json",
+      "raw_sha256": "cff3734aa6740640c919ca0c14e86147339e67ed868f77b52d9faf9ef539ffbc",
+      "retained_sha256": "cff3734aa6740640c919ca0c14e86147339e67ed868f77b52d9faf9ef539ffbc",
+      "bytes": 1175
+    },
+    "outer-exit.json": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/complete-gate-2/outer-exit.json",
+      "raw_sha256": "c063cbad7329e0ee174332fc9e3166504c51cb6c122e2aeeb4efdf0cec0ef9e6",
+      "retained_sha256": "c063cbad7329e0ee174332fc9e3166504c51cb6c122e2aeeb4efdf0cec0ef9e6",
+      "bytes": 67
+    },
+    "outer.log": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/complete-gate-2/outer.log",
+      "raw_sha256": "45da45ca02dbe601c6c23ae94189a991d489fcd8b7dd92c601d12b556a0d4d27",
+      "retained_file": "outer.log.gz",
+      "retained_sha256": "35808b7d88be27c3674b692a3006d16daa4f4b00f754fd0dc6d9545913cc3616",
+      "raw_bytes": 221919
+    },
+    "repair-review.original.md.gz": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/docs/evidence/bounded-library-packages-416-20261129/final-chain-repair/independent-review.original.md.gz",
+      "raw_sha256": "2ddb3ce773962fed851378c53764ea140d8d6ed0f36406c8f3837f6f56318222",
+      "retained_sha256": "fbd4e564a4df5457759bcb2a74ed8e4be775164e5e94525ec05732be348e7286"
+    },
+    "fixture-review.original.md.gz": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/docs/evidence/bounded-library-packages-416-20261129/final-chain-repair/boolean-candidate-repair/independent-review.original.md.gz",
+      "raw_sha256": "c506bfc7dfe2411720fa6e3322fab084d77e47f04e98d1ecfcaebe382a81af9f",
+      "retained_sha256": "114f2ae08cab4a929b8fa80451a3b57581519890def0448b6bb0e261abf46f17"
+    },
+    "events.jsonl": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T042410-aab88f744c07/events.jsonl",
+      "raw_sha256": "37cca3f58fed3a0d6b8d51bc0c6757e63d0b98284f9cfa00b29bfc40dbe67717",
+      "retained_file": "events.jsonl.gz",
+      "retained_sha256": "b43ff34ac86f9c82e8e00d1c5c69ca2e8906314097735516e525f43112152719",
+      "raw_bytes": 213667
+    },
+    "lean-proof.log": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T042410-aab88f744c07/lean-proof.log",
+      "raw_sha256": "7e204bb78c0452b1045ad54406ab293343c8d57329c2dc2fc4d8a6c595861ecc",
+      "retained_file": "lean-proof.log.gz",
+      "retained_sha256": "3191ca17fc79e7db0e16329b0f1d8d092051cef1619a612f32cc2e70cd41470b",
+      "raw_bytes": 221495
+    },
+    "lean-evidence.json": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T042410-aab88f744c07/lean-evidence.json",
+      "raw_sha256": "25bbdc2345264fcf577416eecc6c90b2ce2f6da758daed1fddcfcbe79d3dcb86",
+      "retained_file": "lean-evidence.json.gz",
+      "retained_sha256": "5d18d1cd29467ca1dfbb1ae1428ae54e2a7f881b9cb1fd164f90817027db519e",
+      "raw_bytes": 1961892
+    }
+  },
+  "next_step": "Parent verifies native/primary applicability and resource release, then wakes native owner. No native launch performed by monitor."
+}

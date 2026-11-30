@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-28T07:20:54.944482+00:00",
+  "run_id": "20261128T071224-1afc74ff6105",
+  "outcome": "success",
+  "duration_seconds": 492.407664281,
+  "captured_sources": 1767,
+  "changed_before_visibility_repair": {
+    "sources": [],
+    "tools": []
+  },
+  "scope_note": "Pre Hidden_Word semantic guard repair. Frozen result retained before applying that dependency change; final applicability must be rechecked."
+}

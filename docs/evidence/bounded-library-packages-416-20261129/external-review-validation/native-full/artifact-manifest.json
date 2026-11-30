@@ -1,0 +1,29 @@
+{
+  "archive_file_members_round_tripped": 186,
+  "artifacts": {
+    "README.md": {
+      "bytes": 7332,
+      "sha256": "7f711eba973444fd19eb4f92003ca8e81d112b40d6447fd5fcc49e0499cabc32"
+    },
+    "affected-helper-rows.json": {
+      "bytes": 669985,
+      "sha256": "263e42dc3b3479543c5dce5c17d0548e94c47d452af55adc6f2b7debbbf76865"
+    },
+    "collect.py": {
+      "bytes": 7016,
+      "sha256": "e041cdee5e5ad73f561ee9075084eb06da52f12e70db774dca743624681bd6fb"
+    },
+    "run-packet.tar.gz": {
+      "bytes": 5939504,
+      "sha256": "de6037c3c47e978c1d173be44065e718c62fd93cc5a84e4180cd4ba3a58601bb"
+    },
+    "summary.json": {
+      "bytes": 3359,
+      "sha256": "d3b12edc0bcb2116b121096ad9061e8ac9b71bb42aa5f2d4c447caa594e9e351"
+    },
+    "unit-coverage.json": {
+      "bytes": 402923,
+      "sha256": "4a7ad9b1f92b9806cf90acc7bc2e967b6074f2ebe23cd4b347f4cdaa902dd3b9"
+    }
+  }
+}

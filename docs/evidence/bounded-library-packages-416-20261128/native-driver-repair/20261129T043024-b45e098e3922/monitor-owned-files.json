@@ -1,0 +1,42 @@
+{
+  "monitor-final-status.json": {
+    "bytes": 5499,
+    "sha256": "1c15d451b9bab3dce9085ea9c2dea2371559faf1420fd94d03811111da9969b5"
+  },
+  "monitor-observation.md": {
+    "bytes": 2938,
+    "sha256": "73bc4aea24eb23e66b3238536f84e500b71335bacc776c9c316d553eb2c8a1d2"
+  },
+  "monitor-process-samples.jsonl": {
+    "bytes": 308,
+    "sha256": "9f80cf6c4620261cfc74d2cd68c004bf738cd31a3dc53e62b28a204d58797ec4"
+  },
+  "monitor-progress.jsonl": {
+    "bytes": 8581,
+    "sha256": "7e37a740ec7712e9a95c0f97c0c7c49fb8253ce6f3834c5277f7950edad6eca3"
+  },
+  "monitor-raw-findings.json": {
+    "bytes": 135,
+    "sha256": "849ddf755016c1cac7bbe6aeb576f78557a8bd453a3f92cddcd6d08eca54c0a3"
+  },
+  "monitor-round.json": {
+    "bytes": 1387,
+    "sha256": "1c975165186d4b8c69d8e2706ac9aba0c0ddde6eb9692f5206d3136ce0b2a722"
+  },
+  "monitor-runtime.json": {
+    "bytes": 1410,
+    "sha256": "31175098aff9730ff3e6a2757333d377f52f60a3da18b3f33892e87ef53c9815"
+  },
+  "monitor-terminal-managed-status.json": {
+    "bytes": 25761,
+    "sha256": "856cc7aac977d54ce7ec649585471a9824541cb20e79da3e2669f41f7d5c84f6"
+  },
+  "monitor-terminal-processes.json": {
+    "bytes": 437,
+    "sha256": "1c588ef5bb5cb69850aa3b7938577875d6b0ef57d443e9b57500dbf5d51b7e82"
+  },
+  "monitor-unit-status.json": {
+    "bytes": 19063,
+    "sha256": "7c8900be0a6e49d0d75c178525ccfd0725a1e7d5f908c4bbeac0bd5a635ad1bb"
+  }
+}

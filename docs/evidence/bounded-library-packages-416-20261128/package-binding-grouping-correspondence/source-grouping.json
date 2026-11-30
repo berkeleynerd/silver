@@ -1,0 +1,34 @@
+{
+  "prepared_at": "2026-11-28T23:19:17.992529+00:00",
+  "native_commit": "22ba4b539f346bcbd8817265286d3620b2b74c57",
+  "local_native_commit": "fa493a5e0fbdb16eeda12c01789fa9a86cbf6136",
+  "native_source": {
+    "path": "src/silver_package_bindings.adb",
+    "before_sha256": "21f668c90945d60b13939b06a71ca5eb4c634478cf3aa8140a0cf53a282dd9dc",
+    "after_sha256": "3d8b88c03e6f935ee3502bb62cce32f917dd78b9e393f7ffb61c25c972b82b2f",
+    "before_tokens": 1771,
+    "after_tokens": 1775,
+    "added_parenthesis_tokens": 4
+  },
+  "generator_sha256": "7808394c0c09768b41ff050d76e4fb05b45c76dccc1a14cd535dfd0379dd176f",
+  "review_inputs": {
+    "proof/Silver/PackageBindingsExpressions.lean": {
+      "before_sha256": "045b42a3c5dff5bb6c5794d093ac31acc1c2b143bd1305a7fe5b27a1dced1fd1",
+      "after_sha256": "016f77cd7936f871f28818871c4c5dda2d31eebe6ef5646cd0e026a4c9a176b7"
+    },
+    "proof/Silver/PackageBindingsSourceShape.lean": {
+      "before_sha256": "d0fcadc771f468f4f4457325c8922e42243a8e3bb0742abf5bb38fd150c75634",
+      "after_sha256": "8f9c5220a6ac765d1389ffa1dce88f070092f13130c3c8a58028c92bb2cdff9c"
+    },
+    "proof/Silver/PackageBindingsBodyCertificate.lean": {
+      "before_sha256": "db169fc1dbf584a0364def4fc2c0ed2413bce65f10828faec552271a5785359d",
+      "after_sha256": "83560549a9a11e52be3f9d0fa83359c36997d018ae184502ea8d4b070c94da54"
+    }
+  },
+  "unchanged_model_and_source_checks": {
+    "proof/Silver/PackageBindings.lean": "ab9b7256eefa214c6d0845955e74f0ebbdeb9b95b2b8f42b2e6f3423af98d7f1",
+    "proof/Silver/PackageBindingsEquations.lean": "63a78af1297d22b0d115cbd410d6745112034155e57d2a397a3ddd9d62d7c0d4",
+    "proof/Silver/PackageBindingsSourceChecks.lean": "ea91c306346aefede3eb6e02aebd20a3fa431191b8e2c2f591305d2ab1fe4f11",
+    "proof/Silver/PackageBindingsSourceBridge.lean": "233fe5198b60bd0ca7c19e47acc4f4133df0966e4f70c1f724f82258122bc2a3"
+  }
+}

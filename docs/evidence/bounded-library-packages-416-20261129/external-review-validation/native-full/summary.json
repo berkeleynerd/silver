@@ -1,0 +1,110 @@
+{
+  "run": "20261129T202741-0db6075092bf",
+  "host": "linux-x86_64",
+  "outcome": "success",
+  "worktree": {
+    "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout",
+    "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout"
+  },
+  "native_source_revision": "dbc1cfc3fc",
+  "private_head_at_launch": "0acc5a179392e12feceae9028f822b829dabc1f8",
+  "primary_commit_at_launch": "da25f169216a41fead99f152c60ba1cf8ce61b59",
+  "primary_commit_at_terminal": "68608c1d6a6489e9896c2454479a2a24c9b4ddea",
+  "native_tracked_inputs_matching_primary": 154,
+  "primary_tools_compared": 12,
+  "primary_tool_mismatches": [],
+  "generated_source_comparison_to_primary": {
+    ".silver/linux-x86_64/generated/silver_build.ads": {
+      "exact_bytes_equal": false,
+      "equal_after_only_checkout_root_path_substitution": true
+    },
+    ".silver/linux-x86_64/generated/silver_image_config.ads": {
+      "exact_bytes_equal": false,
+      "equal_after_only_checkout_root_path_substitution": true
+    },
+    ".silver/linux-x86_64/generated/silver_library_sources.ads": {
+      "exact_bytes_equal": true,
+      "equal_after_only_checkout_root_path_substitution": true
+    }
+  },
+  "managed_seconds": 15632.649637405,
+  "outer": {
+    "command": [
+      "python3",
+      "scripts/dev.py",
+      "prove",
+      "--task",
+      "424-review-native-full",
+      "--full",
+      "--",
+      "--subdirs=packages-416-metadata-22ba4b539f"
+    ],
+    "started": "2026-11-29T20:27:41.600546+00:00",
+    "finished": "2026-11-30T00:48:17.837756+00:00",
+    "outer_seconds": 15635.933380134986,
+    "outer_returncode": 0
+  },
+  "phase_seconds": {
+    "preflight": 3.73634305,
+    "native-tool": 15620.32947707,
+    "audit": 7.669865003
+  },
+  "allocation": {
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "initial_state": {
+    "sessions_present": true,
+    "cache_entries_present": true
+  },
+  "command": [
+    "gnatprove",
+    "-P",
+    "../../../silver.gpr",
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60",
+    "-j",
+    "8",
+    "--memcached-server=file:/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/proof-cache/gnatprove/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+    "-f",
+    "--subdirs=packages-416-metadata-22ba4b539f",
+    "-XSILVER_HOST=linux-x86_64"
+  ],
+  "units": 81,
+  "entity_coverage": {
+    "all": 1290,
+    "spec": 80
+  },
+  "flow_checks": 2060,
+  "proof_checks": 19845,
+  "manifest_reports": 83,
+  "manifest_and_report_digests_verified": true,
+  "previous_success_manifest_and_report_digests_verified": true,
+  "prepared_inputs_rehashed": 2671,
+  "changed_inputs": [],
+  "tools_rehashed": 12,
+  "changed_tools": [],
+  "strict_auditor_output": [
+    "Complete GNATprove evidence: 81 units, 1370 entities, 2060 flow_checks, 19845 proof_checks, 388 limitation_notes, 18 imported_entities, 6243 trusted_math_notes, 62 vendor_spec_entities, 7 array_initialization_advisories, 37 operator_reassociation_advisories"
+  ],
+  "completed_utc": "2026-11-30T00:49:39.517265+00:00"
+}

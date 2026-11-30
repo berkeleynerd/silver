@@ -37,7 +37,7 @@ theorem ActualNameFreeTrace.lengthSyntax {text : Source} {context : ParseContext
       have attributeAdvance := Compose.Expressions.model_fixed_advances text _ "length" true tickBound (by decide) fullPositive
       have afterName := (trace.identifier (by dsimp only at finishBound; omega) rfl nameFields.1 identifier (by
         dsimp only at finishBound
-        omega)).2
+        omega) (.ofFixed bounds.2.2.2 tickPositive (by decide))).2
       have afterAttribute := afterName.fixedAttribute bounds.2.2.2 (by decide) (by decide) fullPositive (by
         simpa only [afterEq] using finishBound)
       simpa only [afterEq] using afterAttribute

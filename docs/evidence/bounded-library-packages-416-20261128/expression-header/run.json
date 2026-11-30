@@ -1,0 +1,21 @@
+{
+  "run_id": "20261128T070733-0772947128ff",
+  "targets": [
+    "Silver.ComposeExpressionHeaderSourcePart",
+    "Silver.OutputSourceBridge"
+  ],
+  "outcome": "success",
+  "duration_seconds": 73.449021372,
+  "workers": 4,
+  "threads": 4,
+  "memory_mb": 8192,
+  "cpu_affinity": [
+    2,
+    3,
+    6,
+    7
+  ],
+  "audit": "Silver axiom audit passed: 96864 declarations; foundations: [propext, Classical.choice, Quot.sound]",
+  "inputs": 1767,
+  "kernel_recheck": null
+}

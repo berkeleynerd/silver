@@ -1,0 +1,85 @@
+{
+  "utc": "2026-11-29T03:48:36.389958+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "scripts/check_lean.py",
+    "--task",
+    "#416",
+    "--memory-mb",
+    "16384",
+    "--target",
+    "Silver.ApplicationPackageOriginalElaborationStore",
+    "--target",
+    "Silver.ApplicationStringBoundsExecution",
+    "--target",
+    "Silver.ApplicationStringBoundsPaths",
+    "--target",
+    "Silver.ApplicationStringBoundsSafety",
+    "--target",
+    "Silver.ApplicationPackageMainStringBounds"
+  ],
+  "implementation_base_commit": "0fc1527c41fe93d6b84b44b429abaeb9bbc71971",
+  "guarded_uncommitted_changes": [
+    {
+      "path": "proof/Silver/ApplicationPackageOriginalInitialization.lean",
+      "after_sha256": "12712fcea5a6c6e4cd71aa757c78f32b3477abc3903f0284a66534f82095b7ce"
+    },
+    {
+      "path": "proof/Silver/ApplicationPackageOriginalAssembly.lean",
+      "after_sha256": "85124a30283698cf1b8734db6461b6f4d68ac79fa938ae79acc445f1cc4bebe7"
+    },
+    {
+      "path": "proof/Silver/ApplicationPackageOriginalAssurance.lean",
+      "after_sha256": "efd19973ad2714e7852fe755b6af11aa034eb689e369f70c25827a852ae5c3ab"
+    },
+    {
+      "path": "proof/Silver/ApplicationPackageOriginalToolAssurance.lean",
+      "after_sha256": "217e7e1809ea18b65cc965643603b98e6316d458710384aeb1796e12f0e0c1a2"
+    },
+    {
+      "path": "proof/Silver/ApplicationPackageOriginalSourceAssurance.lean",
+      "after_sha256": "4e82e17b541378b06eb69bc1de34cd61dece3159eb435a1997c0f3f553f3f076"
+    },
+    {
+      "path": "proof/Silver/ApplicationPackageOriginalElaborationStore.lean",
+      "after_sha256": "a9b09255a63d87aa1a289da3a5606eec5ed69feba2f7554b061722e9c102a241"
+    },
+    {
+      "path": "proof/Silver/ApplicationPackageOriginalElaboration.lean",
+      "after_sha256": "edd85d920b589ad9c0190bcc3885e7f2eeefbb0d2dbafca33bffd823802e4e09"
+    },
+    {
+      "path": "proof/Silver/ApplicationStringBoundsExecution.lean",
+      "after_sha256": "1f09e48114687922bb8d6f86918b677f1fb1fc61233fdf4a3a9c7e99eec8de64"
+    },
+    {
+      "path": "proof/Silver/ApplicationStringBoundsPaths.lean",
+      "after_sha256": "1af27797ee3135caad972ee284a2d7b0dbaad2e6ca8eacc58c00605c22aa5695"
+    },
+    {
+      "path": "proof/Silver/ApplicationStringBoundsSafety.lean",
+      "after_sha256": "a08bc029bc9d968d456a412ec70c679c9c3287d915ac6201aaac0aa51ba3a692"
+    },
+    {
+      "path": "proof/Silver/ApplicationPackageMainStringBounds.lean",
+      "after_sha256": "24f9e640e3dc382c05df3b69d3d670ae2b5743a9055d479b12f4d33f0256bdb3"
+    }
+  ],
+  "launch_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "reserved_workers_before_launch": 0,
+  "allocation_choice": "Automatic available CPUs for focused mathematical helper contracts; prior dense unchanged source candidates are cached.",
+  "memory_before_launch": {
+    "MemTotal": "65931660 kB",
+    "MemAvailable": "63670444 kB",
+    "SwapTotal": "0 kB"
+  }
+}

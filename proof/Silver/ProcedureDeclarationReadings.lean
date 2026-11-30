@@ -61,6 +61,8 @@ instance (text : Source) (state : ParserState) (arguments : Bool) :
 def procedureHeaderInitial (text : Source) (state : ParserState) : ParserState :=
   {initialState with
     position := fixedAfter text (procedureNameAfter text state) "(" false, pure := true,
+    contextFirst := state.contextFirst, packageFirst := state.packageFirst,
+    packageAfter := state.packageAfter,
     subtypeNames := state.subtypeNames, functions := state.functions, procedures := state.procedures,
     arrayNames := {types := state.arrayNames.types},
     «hiding» := hideName text (hiddenOuter text state) (procedureNameFirst text state) (procedureNameAfter text state),

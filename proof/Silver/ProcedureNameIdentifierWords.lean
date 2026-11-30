@@ -131,12 +131,13 @@ theorem ActualNameFreeTrace.fixedIdentifier {text : Source}
     (pattern : IdentifierPattern (word.toList.map Char.toNat) = true)
     (accepted : fixedAfter text position word true ≠ 0)
     (finishBound : fixedAfter text position word true ≤ limit) :
-    ActualNameFreeTrace text limit targetFirst targetAfter (fixedAfter text position word true) := by
+    ActualNameFreeCursor text limit targetFirst targetAfter (fixedAfter text position word true) := by
+  intro boundary
   obtain ⟨bytes, source⟩ := fixedIdentifier_source positionBound pattern accepted
   have start := ScalarExpression.skip_bounds text position positionBound
   change position ≤ skipAt text position ∧ skipAt text position ≤ text.length + 1 at start
   obtain ⟨positive, _, _, _⟩ := fixedAfter_fields positionBound accepted
   have bounds := Named.identifier_bounds source
-  exact (trace.identifier (by omega) rfl positive source finishBound).2
+  exact (trace.identifier (by omega) rfl positive source finishBound boundary).2
 
 end Silver.Predicate

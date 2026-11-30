@@ -1,0 +1,124 @@
+{
+  "source_commit": "dbc1cfc3fc",
+  "native_source_changed_by_this_stream": false,
+  "cases": 43,
+  "rejected_cases": 36,
+  "successful_compile_prove_build_run_cases": 7,
+  "success_control_names": [
+    "Counter",
+    "Direct_IO",
+    "IO_Exceptions",
+    "Machine_Code",
+    "Sequential_IO",
+    "Unchecked_Conversion",
+    "Unchecked_Deallocation"
+  ],
+  "all_passed": true,
+  "raw_producer_reports_round_trip_verified": 56,
+  "terminal": {
+    "finished_at": "2026-11-29T20:09:32.192419+00:00",
+    "completed_names": 43,
+    "requested_names": 43,
+    "compiler_sha256_before": "754354388c8fa64ef8c52b4afaa79a010cb68a2fd3227a94d50f5fe8ad649063",
+    "compiler_sha256": "754354388c8fa64ef8c52b4afaa79a010cb68a2fd3227a94d50f5fe8ad649063",
+    "all_passed": true,
+    "affinity": [
+      0
+    ]
+  },
+  "runs": [
+    {
+      "name": "build",
+      "run": "20261129T200811-e3e3ea746996",
+      "managed_seconds": 7.352994617,
+      "outer": {
+        "name": "build",
+        "command": [
+          "python3",
+          "scripts/dev.py",
+          "build",
+          "--task",
+          "424-review-native-controls-build"
+        ],
+        "outer_returncode": 0,
+        "outer_seconds": 10.591526011005044,
+        "started": "2026-11-29T20:08:11.234422+00:00",
+        "finished": "2026-11-29T20:08:21.825943+00:00"
+      },
+      "allocation": {
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "input_files_rehashed": 2671,
+      "changed_inputs": [],
+      "tools_rehashed": 12,
+      "changed_tools": []
+    },
+    {
+      "name": "controls",
+      "run": "20261129T200822-aee6ca6e484e",
+      "managed_seconds": 67.702997844,
+      "outer": {
+        "name": "controls",
+        "command": [
+          "python3",
+          "scripts/dev.py",
+          "tool",
+          "--task",
+          "424-review-native-name-controls",
+          "--jobs",
+          "1",
+          "--workspace",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64",
+          "--input",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/probe.py",
+          "--input",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/inputs",
+          "--input",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/src",
+          "--input",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/silver.gpr",
+          "--input",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/generated",
+          "--input",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.silver/linux-x86_64/compiler/bin/silver",
+          "--",
+          "python3",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/tmp/pr424-native-name-controls-20261129/probe.py"
+        ],
+        "outer_returncode": 0,
+        "outer_seconds": 70.65030863299035,
+        "started": "2026-11-29T20:08:21.826923+00:00",
+        "finished": "2026-11-29T20:09:32.477237+00:00"
+      },
+      "allocation": {
+        "workers": {
+          "actual": 1,
+          "automatic": 8,
+          "requested": 1
+        }
+      },
+      "cpu_affinity": [
+        0
+      ],
+      "input_files_rehashed": 290,
+      "changed_inputs": [],
+      "tools_rehashed": 12,
+      "changed_tools": []
+    }
+  ],
+  "finished_utc": "2026-11-29T20:10:50.989270+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-11-29T04:02:51.672568+00:00",
+  "reviewed_implementation_commit": "3445695ae27244b5e73257d2f20775b2b420d261",
+  "implementation_base_commit": "0fc1527c41fe93d6b84b44b429abaeb9bbc71971",
+  "disposition": "accepted",
+  "issues": [
+    "#430",
+    "#431"
+  ],
+  "reviewer": "/root/416_final_chain_review",
+  "selected_model": "GPT-6 Astra",
+  "selected_effort": "Max",
+  "runtime_settings": "not independently exposed",
+  "review_utc_start": "2026-11-29T03:57:12Z",
+  "review_utc_finish": "2026-11-29T04:00:44Z",
+  "reported_elapsed_seconds": 212,
+  "proof_workers_used": 0,
+  "report_origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/final-chain-delta-review-416-430-431-20261129.md",
+  "report_sha256": "2ddb3ce773962fed851378c53764ea140d8d6ed0f36406c8f3837f6f56318222",
+  "retained_report": "independent-review.original.md.gz",
+  "remaining": "Complete Lean/provenance, final complete native/build/regression and delivery are separate checkpoints."
+}

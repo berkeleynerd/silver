@@ -91,7 +91,7 @@ theorem actualNameFree_range_alias {text bytes : Source}
     (skipped : skipAt text (fixedAfter text position ".." false) = first)
     (positive : first ≠ 0)
     (identifier : Named.IdentifierAt text first bytes finish) (finishBound : finish ≤ limit)
-    (same : Named.equalName text first finish targetFirst targetAfter = true) :
+    (boundary : NameBoundary text finish limit) (same : Named.equalName text first finish targetFirst targetAfter = true) :
     actualNameFree text position limit targetFirst targetAfter = false := by
   apply Bool.eq_false_iff.mpr
   intro accepted
@@ -101,7 +101,7 @@ theorem actualNameFree_range_alias {text bytes : Source}
   change fixedAfter text position ".." false ≤ skipAt text (fixedAfter text position ".." false) ∧ _ at start
   have bounds := Named.identifier_bounds identifier
   have afterRange := trace.fixedRange positionBound range (by omega)
-  have excluded := (afterRange.identifier (by omega) skipped positive identifier finishBound).1
+  have excluded := (afterRange.identifier (by omega) skipped positive identifier finishBound boundary).1
   rw [same] at excluded
   contradiction
 

@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-29T04:21:03.777439+00:00",
+  "path": "proof/Silver/ComposeBooleanDeclarationCandidate.lean",
+  "before_sha256": "a732e62cd234a0a6f213e05c64aca2f27af743ed9e0c957f0b9be94f617c5879",
+  "after_sha256": "1e5bc326f3d0b6bfec1fe23b881e3c3605b319823869abbca877bb1cab8a760e",
+  "prior_full_failure": "20261129T040257-f0340f7c985a",
+  "prior_failure_retained_before_application": true,
+  "review_origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/boolean-declaration-candidate-review-416-20261129.md",
+  "review_sha256": "c506bfc7dfe2411720fa6e3322fab084d77e47f04e98d1ecfcaebe382a81af9f",
+  "review_disposition": "Static source/semantic acceptance of exact applied bytes, pending full focused validation.",
+  "review_selected_model": "GPT-6 Astra",
+  "review_selected_effort": "Max",
+  "review_runtime_settings": "not independently exposed",
+  "review_elapsed_seconds": 76,
+  "change": "Only eight fixture tokens restoring the two qualifier endpoints and known/value defaults; no native/model/contract changes."
+}

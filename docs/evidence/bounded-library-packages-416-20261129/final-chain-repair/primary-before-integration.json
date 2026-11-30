@@ -1,0 +1,22 @@
+{
+  "utc": "2026-11-29T03:55:47.057122+00:00",
+  "primary_worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410",
+  "primary_head": "ceebf071b97f7a59f4663f6c5cdfb9e526502653",
+  "checked_src_proof_scripts_paths": 1824,
+  "owned_repair_differences": [
+    "proof/Silver/ApplicationPackageMainStringBounds.lean",
+    "proof/Silver/ApplicationPackageOriginalAssembly.lean",
+    "proof/Silver/ApplicationPackageOriginalAssurance.lean",
+    "proof/Silver/ApplicationPackageOriginalElaboration.lean",
+    "proof/Silver/ApplicationPackageOriginalElaborationStore.lean",
+    "proof/Silver/ApplicationPackageOriginalInitialization.lean",
+    "proof/Silver/ApplicationPackageOriginalSourceAssurance.lean",
+    "proof/Silver/ApplicationPackageOriginalToolAssurance.lean",
+    "proof/Silver/ApplicationStringBoundsExecution.lean",
+    "proof/Silver/ApplicationStringBoundsPaths.lean",
+    "proof/Silver/ApplicationStringBoundsSafety.lean"
+  ],
+  "other_differences": [],
+  "native_package_bindings_sha256": "3d8b88c03e6f935ee3502bb62cce32f917dd78b9e393f7ffb61c25c972b82b2f",
+  "claim": "Preintegration applicability comparison, not validation of an integrated primary revision."
+}

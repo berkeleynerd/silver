@@ -1,0 +1,48 @@
+{
+  "utc": "2026-11-29T04:17:26.549320+00:00",
+  "active_frozen_complete_run": "20261129T040257-f0340f7c985a",
+  "failed_module": "Silver.ComposeBooleanDeclarationCandidate",
+  "diagnostic": "candidate_matches at18:55 decides false; complete build still active and no source mutations permitted yet",
+  "source": "src/silver_output_profile.adb",
+  "source_sha256": "f5f43f29b4b6e0e5848c23f3adb0d8c581a2f7e98815929eee7bfee6728fc03b",
+  "source_body_lines": [
+    4917,
+    4959
+  ],
+  "candidate_path": "proof/Silver/ComposeBooleanDeclarationCandidate.lean",
+  "before_sha256": "a732e62cd234a0a6f213e05c64aca2f27af743ed9e0c957f0b9be94f617c5879",
+  "draft_sha256": "1e5bc326f3d0b6bfec1fe23b881e3c3605b319823869abbca877bb1cab8a760e",
+  "old_token_count": 535,
+  "extracted_current_token_count": 543,
+  "token_diff": [
+    {
+      "operation": "insert",
+      "old_range": [
+        527,
+        527
+      ],
+      "new_range": [
+        527,
+        535
+      ],
+      "before_tokens": [],
+      "after_tokens": [
+        ",",
+        "0",
+        ",",
+        "0",
+        ",",
+        "false",
+        ",",
+        "false"
+      ]
+    }
+  ],
+  "semantic_context": "Current ComposeBooleanDeclarationNative.Expr.render addBoolean already renders qualifiers0/0 and known/value false/false. Its Expr.eval and ComposeDeclarationAdmission.addBooleanBinding use BooleanBindings.Binding defaults exactly. Native Boolean_Declaration_At already writes all seven fields. Existing ComposeHelperSourceCandidate.candidate_boolean_declaration directly checks current complete source against current typed rendering. Only the separate independent token fixture is stale. This extraction is diagnostic; a focused Lean source/model check is still required.",
+  "next_focused_targets": [
+    "Silver.ComposeBooleanDeclarationCandidate",
+    "Silver.ComposeHelperSourceCandidate",
+    "Silver.ComposeBooleanDeclarationLibraries"
+  ],
+  "application_status": "scratch only, not applied or validated; wait for current complete run terminal retention first"
+}

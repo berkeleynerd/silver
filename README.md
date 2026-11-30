@@ -254,9 +254,27 @@ regression coverage and scoped independent reviews are retained in the
 [capability record](docs/named-array-parameters.md#delivery-assurance-and-validation).
 The [producer account](docs/named-array-parameters-report-capacity.md) retains
 the existing report envelope. Writable, returned, unconstrained and Boolean
-named arrays remain unsupported. The accompanying delivery is prepared for
-[PR #412](https://github.com/berkeleynerd/silver/pull/412); merge requires a
-separate owner instruction.
+named arrays remain unsupported. The capability was delivered through
+[PR #412](https://github.com/berkeleynerd/silver/pull/412), merged on 2026-11-22.
+
+The [bounded library-package fragment #416](docs/bounded-library-packages.md)
+adds one application package specification/body beside Main, with exported
+Integer subtypes, initialized Integer/Boolean constants and ordered scalar
+routines, including zero-formal accessors and updates to private initialized
+Integer/Boolean state. Every routine is checked over its full declared formal
+and state domains, including unused routines. The three original files share
+4,096 source bytes and 63 arithmetic/concatenation operators and remain unchanged
+through proof and compilation. [Include a file](samples/rosetta_include_a_file/main.adb)
+and [Queue/Definition](samples/rosetta_queue_definition/main.adb) are the two
+selected Rosetta mappings; the private counter is a composition sample.
+Private types, package arrays, package I/O and broader packages remain excluded.
+The [November 30 repaired checkpoint](docs/bounded-library-packages.md#external-review-validation--2026-11-30)
+records complete Linux x86_64 native and Lean/actual-source assurance, a current
+compiler build and independently accepted complete regression coverage after the
+[external-review repairs](docs/reviews/review-f6b7e22223/README.md). Earlier
+checkpoints and failed attempts retain their original scope. Delivery through
+[PR #424](https://github.com/berkeleynerd/silver/pull/424) was authorized on
+2026-11-30.
 
 The [Find square difference sample](samples/find_square_difference.adb) stores
 the first matching index and prints ` 501` followed by a newline.
@@ -354,9 +372,12 @@ inputs and builds; they do not establish a universal stack bound.
 The compiler does not raise the process limit automatically. Earlier Linux
 8 MiB observations below retain their exact build/platform scope.
 
-Retained application audit data uses a 64 MiB library-level buffer, and the auditor reads that buffer
+Retained application audit data uses a 256 MiB library-level buffer, and the auditor reads that buffer
 without a report-sized stack copy. A streaming reader validates and omits only
-unaudited proof-tree metadata; original reports remain on disk. The earlier
+unaudited proof-tree metadata; original reports remain on disk. The
+[package capacity account](docs/bounded-library-packages-report-capacity.md)
+derives the per-report allocation; package and Main audits reuse that buffer.
+The earlier
 2 MiB stack allocation produced
 `Storage_Error` with a 2 MiB stack even for the null and Hello World samples;
 that historical result predates the [capacity repair](docs/report-capacity.md).

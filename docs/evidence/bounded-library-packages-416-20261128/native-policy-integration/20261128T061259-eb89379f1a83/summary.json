@@ -1,0 +1,57 @@
+{
+  "run": "20261128T061259-eb89379f1a83",
+  "outcome": "success",
+  "duration_seconds": 7.535869373,
+  "allocation": {
+    "workers": {
+      "actual": 4,
+      "automatic": 4,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    2,
+    3,
+    6,
+    7
+  ],
+  "captured_input_count": 1986,
+  "captured_input_mismatches": [],
+  "rechecked_utc": "2026-11-28T06:14:28.496216+00:00",
+  "test_count": 79,
+  "reported_test_seconds": 3.144,
+  "prior_primary_head": "9b8b6dfc59097965a68822765910250c31c01b9e",
+  "integration": [
+    {
+      "prepared": "82a03c1413",
+      "integrated": "9fe8d31f28"
+    },
+    {
+      "prepared": "84d9054704",
+      "integrated": "15574a6410"
+    },
+    {
+      "prepared": "2b85e2654a",
+      "integrated": "a74d5e6d0d"
+    }
+  ],
+  "primary_head": "a74d5e6d0d9da840163d9d48528b83350a87e22a",
+  "primary_tracked_clean": true,
+  "only_conflict": "docs/session-memory.md append; retained both independent dated owner-decision entries",
+  "original_run_captured_inputs_changed_after_retention": [
+    "scripts/check_evidence.py"
+  ],
+  "exact_prepared_implementation": true,
+  "artifacts": [
+    {
+      "file": "events.jsonl.gz",
+      "uncompressed_sha256": "3046aa55e9bbdb0a365762106d3355a229809ccd039d724d45aba345152771fa",
+      "compressed_sha256": "aba3b3bd2f1364e36d2098242d26a619bde860515a8fd352b7e7ab0e70227260"
+    },
+    {
+      "file": "native.log.gz",
+      "uncompressed_sha256": "8f15d22572d7d4022123d5cf31c8f37c763ff33daafb5c3b7ee418e178ba1748",
+      "compressed_sha256": "683dc820d58c22d1569ab2c0623309bb1acaa8830ed2e3654fc0c918a1f2610c"
+    }
+  ]
+}

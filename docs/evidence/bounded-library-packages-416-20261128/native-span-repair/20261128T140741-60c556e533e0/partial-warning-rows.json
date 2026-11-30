@@ -1,0 +1,212 @@
+[
+  {
+    "report": "silver.spark",
+    "category": "flow",
+    "entity": 9,
+    "check_tree": {},
+    "col": 13,
+    "file": "silver.adb",
+    "how_proved": "flow",
+    "line": 575,
+    "message": {
+      "text": "\"Report_Last\" is set by \"Read_Package_Proof\" but not used after the call"
+    },
+    "msg_id": 24,
+    "rule": "INEFFECTIVE",
+    "severity": "warning",
+    "tracefile": "silver__flow__1.trace",
+    "unproved_status": {
+      "status": "unknown"
+    },
+    "entity_details": {
+      "name": "Silver.Compile",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver.adb",
+          "line": 114
+        }
+      ]
+    }
+  },
+  {
+    "report": "silver.spark",
+    "category": "flow",
+    "entity": 9,
+    "check_tree": {},
+    "col": 13,
+    "file": "silver.adb",
+    "how_proved": "flow",
+    "line": 575,
+    "message": {
+      "text": "\"Report_Read\" is set by \"Read_Package_Proof\" but not used after the call"
+    },
+    "msg_id": 25,
+    "rule": "INEFFECTIVE",
+    "severity": "warning",
+    "tracefile": "silver__flow__2.trace",
+    "unproved_status": {
+      "status": "unknown"
+    },
+    "entity_details": {
+      "name": "Silver.Compile",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver.adb",
+          "line": 114
+        }
+      ]
+    }
+  },
+  {
+    "report": "silver.spark",
+    "category": "flow",
+    "entity": 9,
+    "check_tree": {},
+    "col": 13,
+    "file": "silver.adb",
+    "how_proved": "flow",
+    "line": 575,
+    "message": {
+      "text": "\"Report_Too_Long\" is set by \"Read_Package_Proof\" but not used after the call"
+    },
+    "msg_id": 26,
+    "rule": "INEFFECTIVE",
+    "severity": "warning",
+    "tracefile": "silver__flow__3.trace",
+    "unproved_status": {
+      "status": "unknown"
+    },
+    "entity_details": {
+      "name": "Silver.Compile",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver.adb",
+          "line": 114
+        }
+      ]
+    }
+  },
+  {
+    "report": "silver.spark",
+    "category": "flow",
+    "entity": 9,
+    "check_tree": {},
+    "col": 13,
+    "file": "silver.adb",
+    "how_proved": "flow",
+    "line": 608,
+    "message": {
+      "text": "\"Observed\" is set by \"Same_Package_Sources\" but not used after the call"
+    },
+    "msg_id": 27,
+    "rule": "INEFFECTIVE",
+    "severity": "warning",
+    "tracefile": "silver__flow__4.trace",
+    "unproved_status": {
+      "status": "unknown"
+    },
+    "entity_details": {
+      "name": "Silver.Compile",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver.adb",
+          "line": 114
+        }
+      ]
+    }
+  },
+  {
+    "report": "silver.spark",
+    "category": "flow",
+    "entity": 9,
+    "check_tree": {},
+    "col": 13,
+    "file": "silver.adb",
+    "how_proved": "flow",
+    "line": 608,
+    "message": {
+      "text": "\"Observed_Last\" is set by \"Same_Package_Sources\" but not used after the call"
+    },
+    "msg_id": 28,
+    "rule": "INEFFECTIVE",
+    "severity": "warning",
+    "tracefile": "silver__flow__5.trace",
+    "unproved_status": {
+      "status": "unknown"
+    },
+    "entity_details": {
+      "name": "Silver.Compile",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver.adb",
+          "line": 114
+        }
+      ]
+    }
+  },
+  {
+    "report": "silver.spark",
+    "category": "flow",
+    "entity": 9,
+    "check_tree": {},
+    "col": 13,
+    "file": "silver.adb",
+    "how_proved": "flow",
+    "line": 628,
+    "message": {
+      "text": "\"Observed\" is set by \"Same_Package_Sources\" but not used after the call"
+    },
+    "msg_id": 29,
+    "rule": "INEFFECTIVE",
+    "severity": "warning",
+    "tracefile": "silver__flow__6.trace",
+    "unproved_status": {
+      "status": "unknown"
+    },
+    "entity_details": {
+      "name": "Silver.Compile",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver.adb",
+          "line": 114
+        }
+      ]
+    }
+  },
+  {
+    "report": "silver.spark",
+    "category": "flow",
+    "entity": 9,
+    "check_tree": {},
+    "col": 13,
+    "file": "silver.adb",
+    "how_proved": "flow",
+    "line": 628,
+    "message": {
+      "text": "\"Observed_Last\" is set by \"Same_Package_Sources\" but not used after the call"
+    },
+    "msg_id": 30,
+    "rule": "INEFFECTIVE",
+    "severity": "warning",
+    "tracefile": "silver__flow__7.trace",
+    "unproved_status": {
+      "status": "unknown"
+    },
+    "entity_details": {
+      "name": "Silver.Compile",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver.adb",
+          "line": 114
+        }
+      ]
+    }
+  }
+]

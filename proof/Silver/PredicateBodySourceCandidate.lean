@@ -1,5 +1,7 @@
 module
 
+public import Silver.PredicateContextSourcePart
+public import Silver.PredicateLoopSourcePart
 public import Silver.PredicateSourceRequirements
 public import Silver.PredicateBodyExpectedTokens
 meta import Silver.CertificateWitness
@@ -145,9 +147,8 @@ private theorem candidate_statement_body_body : Source.expressionBody "statement
   rw [BodyNative.rendered_statement_body]
   decide +kernel
 
-private theorem candidate_loop_body_body : ordinaryFunction "loop_body" SourceShape.bodyTokens = some LoopNative.render := by
-  rw [LoopNative.rendered_candidate]
-  decide +kernel
+private theorem candidate_loop_body_body : ordinaryFunction "loop_body" SourceShape.bodyTokens = some LoopNative.render :=
+  LoopSourceParts.loop_body
 
 private theorem candidate_conditional_body_body : ordinaryFunction "conditional_body" SourceShape.bodyTokens = some (BodyNative.conditionalFunction.render "conditional_body") := by
   rw [BodyNative.rendered_conditional_body]
@@ -175,8 +176,7 @@ private theorem candidate_read_body_body : ordinaryFunction "read_body" SourceSh
   decide +kernel
 
 private theorem candidate_context_of_body : Source.expressionBody "context_of" SourceShape.bodyTokens = some ((Adapter.contextExpr.render).drop 1).dropLast := by
-  rw [Adapter.context_of_candidate]
-  decide +kernel
+  exact ContextSourceParts.context_of
 
 private theorem candidate_expand_body_body : Source.expressionBody "expand_body" SourceShape.bodyTokens = some ((Adapter.expandExpr.render).drop 1).dropLast := by
   rw [Adapter.expand_body_candidate]
@@ -480,9 +480,9 @@ private theorem candidate_string_target_declaration : Lexical.SourceBridge.recor
 
 private theorem candidate_valid_context_body : Source.expressionBody "valid_context" SourceShape.bodyTokens = some valid_context_expression := by
   change Source.expressionBody "valid_context" SourceShape.bodyTokens =
-    some (Silver.SourceBridge.expectedTokens "Valid_Names (Text, Context.Names) and then Scalar_Expressions.Valid_Environment (Text, Context.Scalar_Names) and then Array_Bindings.Valid_Metadata (Text, Context.Array_Names) and then Valid_Booleans (Text, Context.Boolean_Names) and then Valid_Name_State (Text, Context.Mask_First, Context.Mask_After) and then Valid_Declaration_Values (Context.Scalar_Names, Context.Declaration_Count) and then Valid_Mutable_Bounds (Context.Scalar_Names) and then (for all Index in 1 .. Context.Scalar_Names.Count => (if Context.Scalar_Names.Items (Index).Mutable and then not Context.Elaborating then Context.Scalar_Names.Items (Index).Bounds = Context.Scalar_Names.Items (Index).Declared_Bounds)) and then Valid_Name_State (Text, Context.Dynamic_First, Context.Dynamic_After)")
+    some (Silver.SourceBridge.expectedTokens "Context.Context_First <= Text'Last + 1 and then Valid_Name_State (Text, Context.Package_First, Context.Package_After) and then Valid_Names (Text, Context.Names) and then Scalar_Expressions.Valid_Environment (Text, Context.Scalar_Names) and then Array_Bindings.Valid_Metadata (Text, Context.Array_Names) and then Valid_Booleans (Text, Context.Boolean_Names) and then Valid_Name_State (Text, Context.Mask_First, Context.Mask_After) and then Valid_Declaration_Values (Context.Scalar_Names, Context.Declaration_Count) and then Valid_Mutable_Bounds (Context.Scalar_Names) and then (for all Index in 1 .. Context.Scalar_Names.Count => (if Context.Scalar_Names.Items (Index).Mutable and then not Context.Elaborating then Context.Scalar_Names.Items (Index).Bounds = Context.Scalar_Names.Items (Index).Declared_Bounds)) and then Valid_Name_State (Text, Context.Dynamic_First, Context.Dynamic_After)")
   rw [BodyExpectedTokens.validContextExpression]
-  kernel_exact (Eq.refl (some ["valid_names", "(", "text", ",", "context", ".", "names", ")", "and", "then", "scalar_expressions", ".", "valid_environment", "(", "text", ",", "context", ".", "scalar_names", ")", "and", "then", "array_bindings", ".", "valid_metadata", "(", "text", ",", "context", ".", "array_names", ")", "and", "then", "valid_booleans", "(", "text", ",", "context", ".", "boolean_names", ")", "and", "then", "valid_name_state", "(", "text", ",", "context", ".", "mask_first", ",", "context", ".", "mask_after", ")", "and", "then", "valid_declaration_values", "(", "context", ".", "scalar_names", ",", "context", ".", "declaration_count", ")", "and", "then", "valid_mutable_bounds", "(", "context", ".", "scalar_names", ")", "and", "then", "(", "for", "all", "index", "in", "1", "..", "context", ".", "scalar_names", ".", "count", "=>", "(", "if", "context", ".", "scalar_names", ".", "items", "(", "index", ")", ".", "mutable", "and", "then", "not", "context", ".", "elaborating", "then", "context", ".", "scalar_names", ".", "items", "(", "index", ")", ".", "bounds", "=", "context", ".", "scalar_names", ".", "items", "(", "index", ")", ".", "declared_bounds", ")", ")", "and", "then", "valid_name_state", "(", "text", ",", "context", ".", "dynamic_first", ",", "context", ".", "dynamic_after", ")"]))
+  kernel_exact (Eq.refl (some ["context", ".", "context_first", "<=", "text", "'", "last", "+", "1", "and", "then", "valid_name_state", "(", "text", ",", "context", ".", "package_first", ",", "context", ".", "package_after", ")", "and", "then", "valid_names", "(", "text", ",", "context", ".", "names", ")", "and", "then", "scalar_expressions", ".", "valid_environment", "(", "text", ",", "context", ".", "scalar_names", ")", "and", "then", "array_bindings", ".", "valid_metadata", "(", "text", ",", "context", ".", "array_names", ")", "and", "then", "valid_booleans", "(", "text", ",", "context", ".", "boolean_names", ")", "and", "then", "valid_name_state", "(", "text", ",", "context", ".", "mask_first", ",", "context", ".", "mask_after", ")", "and", "then", "valid_declaration_values", "(", "context", ".", "scalar_names", ",", "context", ".", "declaration_count", ")", "and", "then", "valid_mutable_bounds", "(", "context", ".", "scalar_names", ")", "and", "then", "(", "for", "all", "index", "in", "1", "..", "context", ".", "scalar_names", ".", "count", "=>", "(", "if", "context", ".", "scalar_names", ".", "items", "(", "index", ")", ".", "mutable", "and", "then", "not", "context", ".", "elaborating", "then", "context", ".", "scalar_names", ".", "items", "(", "index", ")", ".", "bounds", "=", "context", ".", "scalar_names", ".", "items", "(", "index", ")", ".", "declared_bounds", ")", ")", "and", "then", "valid_name_state", "(", "text", ",", "context", ".", "dynamic_first", ",", "context", ".", "dynamic_after", ")"]))
 
 private theorem candidate_valid_body_body : Source.expressionBody "valid_body" SourceShape.bodyTokens = some valid_body_expression := by
   decide +kernel

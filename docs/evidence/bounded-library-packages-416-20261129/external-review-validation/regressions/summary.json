@@ -1,0 +1,580 @@
+{
+  "scope": "31 fresh regression identities in five batches; actual final discovery only, independent full reuse/applicability acceptance is separate",
+  "host": "linux-x86_64",
+  "primary_commit": "7b1bcce6dffc94066e62be20789558e7c9302e30",
+  "launch": {
+    "utc": "2026-11-30T05:21:10.846200+00:00",
+    "platform": "Linux-7.0.14-x86_64-with-glibc2.41",
+    "python": "3.14.8 (main, Oct  2 2026, 02:30:18) [GCC 14.2.0]",
+    "primary_commit": "7b1bcce6dffc94066e62be20789558e7c9302e30",
+    "stack_limit_bytes": [
+      16777216,
+      -1
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": "31 fresh test identities; final independent reuse review is separate"
+  },
+  "outer_exit": {
+    "started_at": "2026-11-30T05:21:10.846200+00:00",
+    "finished_at": "2026-11-30T05:26:07.159530+00:00",
+    "returncode": 0,
+    "source_inputs_unchanged": true
+  },
+  "outer_interval_seconds": 296.31333,
+  "fresh_execution_count": 31,
+  "fresh_distinct_id_count": 31,
+  "fresh_outcomes": {
+    "ok": 31
+  },
+  "discovery": {
+    "utc": "2026-11-30T05:21:16.837669+00:00",
+    "execution_count": 822,
+    "distinct_id_count": 822,
+    "normalized_count": 813,
+    "duplicate_ids": {},
+    "discovery_errors": []
+  },
+  "discovered_literal_ids_sorted_lf_sha256": "e06a5f1b5874341af363830bad7d5e63237e2f5c63e1a63918bf85544353abb4",
+  "all_fresh_ids_in_actual_discovery": true,
+  "batches": [
+    {
+      "phase": "source-policy",
+      "run_id": "20261130T052117-5b378818bef6",
+      "outer_exit": {
+        "phase": "source-policy",
+        "command": [
+          "/usr/bin/python3",
+          "scripts/dev.py",
+          "test",
+          "--task",
+          "pr424-regression-refresh",
+          "--",
+          "-p",
+          "test_lean_source.py",
+          "-k",
+          "test_include_str_is_confined_to_the_source_bindings",
+          "-k",
+          "test_only_audit_roots_use_legacy_full_imports",
+          "-k",
+          "test_compose_candidate_has_no_authoritative_source_dependencies",
+          "-k",
+          "test_compose_source_checks_retain_authoritative_dependencies",
+          "-k",
+          "test_procedure_name_checks_join_candidates_to_authoritative_source",
+          "-k",
+          "test_checked_in_certificates_equal_regeneration",
+          "-k",
+          "test_output_body_split_preserves_every_line_proof_and_ordered_reconstruction",
+          "-k",
+          "test_current_compiler_sources_satisfy_byte_policy"
+        ],
+        "started_at": "2026-11-30T05:21:17.070410+00:00",
+        "finished_at": "2026-11-30T05:21:32.038686+00:00",
+        "elapsed_seconds": 14.968309429998044,
+        "returncode": 0
+      },
+      "managed_outcome": "success",
+      "managed_finished_returncode": null,
+      "test_phase_returncode": 0,
+      "managed_seconds": 11.771008437,
+      "test_seconds_reported_by_unittest": 7.489,
+      "allocation": {
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "captured_input_count": 2019,
+      "captured_input_map_canonical_sha256": "e7a7f164ae4f491170fb0a6dfe85ed0173ed923adb318f8965fc3c00b0a682c1",
+      "unittest_command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v",
+        "-p",
+        "test_lean_source.py",
+        "-k",
+        "test_include_str_is_confined_to_the_source_bindings",
+        "-k",
+        "test_only_audit_roots_use_legacy_full_imports",
+        "-k",
+        "test_compose_candidate_has_no_authoritative_source_dependencies",
+        "-k",
+        "test_compose_source_checks_retain_authoritative_dependencies",
+        "-k",
+        "test_procedure_name_checks_join_candidates_to_authoritative_source",
+        "-k",
+        "test_checked_in_certificates_equal_regeneration",
+        "-k",
+        "test_output_body_split_preserves_every_line_proof_and_ordered_reconstruction",
+        "-k",
+        "test_current_compiler_sources_satisfy_byte_policy"
+      ],
+      "test_results": [
+        {
+          "id": "test_lean_source.CompilerSourcePolicyTests.test_checked_in_certificates_equal_regeneration",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_lean_source.CompilerSourcePolicyTests.test_compose_candidate_has_no_authoritative_source_dependencies",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_lean_source.CompilerSourcePolicyTests.test_compose_source_checks_retain_authoritative_dependencies",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_lean_source.CompilerSourcePolicyTests.test_current_compiler_sources_satisfy_byte_policy",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_lean_source.CompilerSourcePolicyTests.test_include_str_is_confined_to_the_source_bindings",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_lean_source.CompilerSourcePolicyTests.test_only_audit_roots_use_legacy_full_imports",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_lean_source.CompilerSourcePolicyTests.test_output_body_split_preserves_every_line_proof_and_ordered_reconstruction",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_lean_source.CompilerSourcePolicyTests.test_procedure_name_checks_join_candidates_to_authoritative_source",
+          "outcome": "ok"
+        }
+      ]
+    },
+    {
+      "phase": "platforms",
+      "run_id": "20261130T052132-411911517d81",
+      "outer_exit": {
+        "phase": "platforms",
+        "command": [
+          "/usr/bin/python3",
+          "scripts/dev.py",
+          "test",
+          "--task",
+          "pr424-regression-refresh",
+          "--",
+          "-p",
+          "test_platforms.py"
+        ],
+        "started_at": "2026-11-30T05:21:32.588140+00:00",
+        "finished_at": "2026-11-30T05:25:24.556514+00:00",
+        "elapsed_seconds": 231.9684050210053,
+        "returncode": 0
+      },
+      "managed_outcome": "success",
+      "managed_finished_returncode": null,
+      "test_phase_returncode": 0,
+      "managed_seconds": 228.742823721,
+      "test_seconds_reported_by_unittest": 224.477,
+      "allocation": {
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "captured_input_count": 2019,
+      "captured_input_map_canonical_sha256": "e7a7f164ae4f491170fb0a6dfe85ed0173ed923adb318f8965fc3c00b0a682c1",
+      "unittest_command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v",
+        "-p",
+        "test_platforms.py"
+      ],
+      "test_results": [
+        {
+          "id": "test_platforms.InstallationEnvironmentTests.test_bootstrap_requires_complete_bounded_runtime_sources",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_platforms.InstallationEnvironmentTests.test_bootstrap_reserves_the_library_evidence_precondition_suffix",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_platforms.InstallationEnvironmentTests.test_generated_tool_command_anchors_and_quotes_installation",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_platforms.InstallationEnvironmentTests.test_symlinked_tmpdir_preserves_platform_setup_and_routing",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_platforms.PlatformIsolationTests.test_cached_build_log_cannot_replace_fresh_lean_audit",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_platforms.PlatformIsolationTests.test_concurrent_different_host_setups_do_not_collide",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_platforms.PlatformIsolationTests.test_development_commands_keep_project_outputs_and_audit_in_native_host",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_platforms.PlatformIsolationTests.test_development_output_overrides_fail_before_invoking_tools",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_platforms.PlatformIsolationTests.test_each_host_setup_preserves_other_hosts_and_shared_inputs",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_platforms.PlatformIsolationTests.test_failed_proof_invalidates_only_its_host_evidence",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_platforms.PlatformIsolationTests.test_foreign_execution_is_rejected_before_side_effects",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_platforms.PlatformIsolationTests.test_lean_auto_and_explicit_resources_are_recorded_and_isolated",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_platforms.PlatformIsolationTests.test_lean_full_and_clean_modes_record_their_actual_checks",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_platforms.PlatformIsolationTests.test_legacy_archives_are_read_only_inputs",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_platforms.PlatformIsolationTests.test_platform_aliases_and_disjoint_paths",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_platforms.PlatformIsolationTests.test_unchanged_context_setup_preserves_generated_file_mtimes",
+          "outcome": "ok"
+        }
+      ]
+    },
+    {
+      "phase": "package-names",
+      "run_id": "20261130T052525-00357cfb28c7",
+      "outer_exit": {
+        "phase": "package-names",
+        "command": [
+          "/usr/bin/python3",
+          "scripts/dev.py",
+          "test",
+          "--task",
+          "pr424-regression-refresh",
+          "--",
+          "-p",
+          "test_library_packages.py",
+          "-k",
+          "test_noncolliding_predefined_unit_spellings_remain_package_identities",
+          "-k",
+          "test_runtime_filename_package_identities_are_excluded_before_compilation",
+          "-k",
+          "test_standard_itself_and_character_image_names_remain_package_identities",
+          "-k",
+          "test_standard_package_identities_are_excluded_before_compilation",
+          "-k",
+          "test_toolchain_package_identities_are_excluded_before_compilation"
+        ],
+        "started_at": "2026-11-30T05:25:25.073345+00:00",
+        "finished_at": "2026-11-30T05:25:46.457432+00:00",
+        "elapsed_seconds": 21.384134525986155,
+        "returncode": 0
+      },
+      "managed_outcome": "success",
+      "managed_finished_returncode": null,
+      "test_phase_returncode": 0,
+      "managed_seconds": 18.141907572,
+      "test_seconds_reported_by_unittest": 13.977,
+      "allocation": {
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "captured_input_count": 2019,
+      "captured_input_map_canonical_sha256": "e7a7f164ae4f491170fb0a6dfe85ed0173ed923adb318f8965fc3c00b0a682c1",
+      "unittest_command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v",
+        "-p",
+        "test_library_packages.py",
+        "-k",
+        "test_noncolliding_predefined_unit_spellings_remain_package_identities",
+        "-k",
+        "test_runtime_filename_package_identities_are_excluded_before_compilation",
+        "-k",
+        "test_standard_itself_and_character_image_names_remain_package_identities",
+        "-k",
+        "test_standard_package_identities_are_excluded_before_compilation",
+        "-k",
+        "test_toolchain_package_identities_are_excluded_before_compilation"
+      ],
+      "test_results": [
+        {
+          "id": "test_library_packages.LibraryPackageTests.test_noncolliding_predefined_unit_spellings_remain_package_identities",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_library_packages.LibraryPackageTests.test_runtime_filename_package_identities_are_excluded_before_compilation",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_library_packages.LibraryPackageTests.test_standard_itself_and_character_image_names_remain_package_identities",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_library_packages.LibraryPackageTests.test_standard_package_identities_are_excluded_before_compilation",
+          "outcome": "ok"
+        },
+        {
+          "id": "test_library_packages.LibraryPackageTests.test_toolchain_package_identities_are_excluded_before_compilation",
+          "outcome": "ok"
+        }
+      ]
+    },
+    {
+      "phase": "catalogue",
+      "run_id": "20261130T052547-4fd9f56206c4",
+      "outer_exit": {
+        "phase": "catalogue",
+        "command": [
+          "/usr/bin/python3",
+          "scripts/dev.py",
+          "test",
+          "--task",
+          "pr424-regression-refresh",
+          "--",
+          "-p",
+          "test_silver.py",
+          "-k",
+          "test_catalogue_is_json"
+        ],
+        "started_at": "2026-11-30T05:25:46.976265+00:00",
+        "finished_at": "2026-11-30T05:25:54.454338+00:00",
+        "elapsed_seconds": 7.478104577981867,
+        "returncode": 0
+      },
+      "managed_outcome": "success",
+      "managed_finished_returncode": null,
+      "test_phase_returncode": 0,
+      "managed_seconds": 4.232159464,
+      "test_seconds_reported_by_unittest": 0.184,
+      "allocation": {
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "captured_input_count": 2019,
+      "captured_input_map_canonical_sha256": "e7a7f164ae4f491170fb0a6dfe85ed0173ed923adb318f8965fc3c00b0a682c1",
+      "unittest_command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v",
+        "-p",
+        "test_silver.py",
+        "-k",
+        "test_catalogue_is_json"
+      ],
+      "test_results": [
+        {
+          "id": "test_silver.SilverIntegrationTests.test_catalogue_is_json",
+          "outcome": "ok"
+        }
+      ]
+    },
+    {
+      "phase": "native-auditor",
+      "run_id": "20261130T052555-1da21ca2c4f7",
+      "outer_exit": {
+        "phase": "native-auditor",
+        "command": [
+          "/usr/bin/python3",
+          "scripts/dev.py",
+          "test",
+          "--task",
+          "pr424-regression-refresh",
+          "--",
+          "-p",
+          "test_library_reports.py",
+          "-k",
+          "test_package_report_policy_uses_original_source_metadata"
+        ],
+        "started_at": "2026-11-30T05:25:55.001053+00:00",
+        "finished_at": "2026-11-30T05:26:06.600424+00:00",
+        "elapsed_seconds": 11.599404059990775,
+        "returncode": 0
+      },
+      "managed_outcome": "success",
+      "managed_finished_returncode": null,
+      "test_phase_returncode": 0,
+      "managed_seconds": 8.366378181,
+      "test_seconds_reported_by_unittest": 4.353,
+      "allocation": {
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "captured_input_count": 2019,
+      "captured_input_map_canonical_sha256": "e7a7f164ae4f491170fb0a6dfe85ed0173ed923adb318f8965fc3c00b0a682c1",
+      "unittest_command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v",
+        "-p",
+        "test_library_reports.py",
+        "-k",
+        "test_package_report_policy_uses_original_source_metadata"
+      ],
+      "test_results": [
+        {
+          "id": "test_library_reports.LibraryReportTests.test_package_report_policy_uses_original_source_metadata",
+          "outcome": "ok"
+        }
+      ]
+    }
+  ],
+  "tracked_before_after_input_count": 2011,
+  "tracked_inputs_unchanged": true,
+  "tracked_inputs_match_frozen_git": true,
+  "compiler_before": {
+    "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+    "sha256": "85fcb5fadc8b5f04fe773767dff1249ca4649ae002befd89d56bb6f3eb1dda1e"
+  },
+  "compiler_after": {
+    "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+    "sha256": "85fcb5fadc8b5f04fe773767dff1249ca4649ae002befd89d56bb6f3eb1dda1e"
+  },
+  "all_managed_input_maps_equal": true,
+  "managed_input_count_each": 2019,
+  "managed_extra_input_sha256": {
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver": "85fcb5fadc8b5f04fe773767dff1249ca4649ae002befd89d56bb6f3eb1dda1e",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/generated/silver_build.ads": "ac59083d4594bfc60c90621ad3f4d0c1bb9808e58a7c3ade25617d47799fb89b",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/generated/silver_image_config.ads": "e5b6efb5d85a328de66bc7c140e0143103d34b779efe3d5f5058d0cdfbb5a1b2",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/generated/silver_library_sources.ads": "be5a0d9ee5d93e6fe08d4b5c653ae1a1a497fbb52191f7bb393c9d1b6bc182bf",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/toolchain/alire.toml": "5f5e5e459ad972ce7d5f2db631f5140ae6820971ca8927bc07a306981a9570fd",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/toolchain/alire/alire.lock": "ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/toolchain/alire/settings.toml": "bd556e5161cf0b4d53f6dac0d6c1b26b3afb659c04ff474e9f3830489f161bcd",
+    "/usr/bin/python3.14": "81d98c05d0d5ac32bc02a56e9354e7826556f94fbb2df9d399083ef38dbd1068"
+  },
+  "settings": {
+    "soft_stack_bytes": 16777216,
+    "hard_stack_bytes": -1,
+    "hard_stack_interpretation": "RLIM_INFINITY",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "managed_workers_each": 8,
+    "native_lean_tool_scope": "Only the Python executable and compiler plus six generated/toolchain context files are added to the managed tracked-source map. This packet does not assert a broader native/Lean toolchain hash inventory."
+  },
+  "review_boundary": {
+    "preflight_partition": "789 prior passes + 2 recent Python passes + 31 fresh results; proposal attributed to retained independent preflight",
+    "final_822_outcome_union_accepted": false,
+    "applicability_acceptance": "Pending independent lead/reviewer decision",
+    "original_full_run": "20261129T131503-f46328209465 remains failed (outer 1, 816 passes and 1 error)",
+    "separate_lean_assurance": "Outside this regression packet"
+  },
+  "collection": {
+    "selected_model": "GPT-6.1 Sol",
+    "selected_effort": "High",
+    "actual_live_model_effort": "Unavailable",
+    "whole_team_tokens_cost": "Unavailable",
+    "validation_launched_by_collector": false,
+    "cli_memory_updated": false,
+    "collected_utc": "2026-11-30T05:29:14.248586+00:00"
+  }
+}

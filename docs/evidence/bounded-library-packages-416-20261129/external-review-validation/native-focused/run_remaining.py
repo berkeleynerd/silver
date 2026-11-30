@@ -1,0 +1,16 @@
+import datetime, json, pathlib, subprocess, time, sys, hashlib
+root=pathlib.Path.cwd()
+out=root/'tmp/pr424-native-focused-20261129'
+checks=[('analyze-model-spec',['--subprogram','silver_output_profile.ads:120']),('analyze-spec',['--subprogram','silver_output_profile.ads:123']),('is-application-member-spec',['--subprogram','silver_output_profile.ads:137']),('accepts-application-spec',['--subprogram','silver_output_profile.ads:139']),('catalogue',['--unit','silver_catalogue.adb'])]
+for name,args in checks:
+ command=['python3','scripts/dev.py','prove','--task','424-review-native-'+name]+args
+ start=time.monotonic(); utc=datetime.datetime.now(datetime.timezone.utc).isoformat()
+ print(json.dumps({'check':name,'started':utc,'command':command}),flush=True)
+ with (out/(name+'.log')).open('w') as log:
+  result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT)
+ record={'check':name,'command':command,'started':utc,'finished':datetime.datetime.now(datetime.timezone.utc).isoformat(),'outer_returncode':result.returncode,'outer_seconds':time.monotonic()-start}
+ (out/(name+'-outer.json')).write_text(json.dumps(record,indent=2)+'\n')
+ print(json.dumps(record),flush=True)
+ if result.returncode:
+  (out/'stopped-failure.txt').write_text(name+'\n'); sys.exit(result.returncode)
+(out/'all-focused-completed.txt').write_text(datetime.datetime.now(datetime.timezone.utc).isoformat()+'\n')

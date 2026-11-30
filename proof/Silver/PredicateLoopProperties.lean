@@ -220,21 +220,29 @@ theorem loopNameAllowed_space {text : Source} {context : ParseContext} {header :
 theorem loopInner_arraysReady {text : Source} {context : ParseContext} (header : LoopHeader)
     (ready : context.ArraysReady text) : (loopInner context header).ArraysReady text := ready
 
+theorem loopInner_valid_environment_of_binder {text : Source} {context : ParseContext} {scan : BodyScan}
+    (arrays : ArrayBindings.ValidTable text context.arrayTable)
+    (valid : ScalarExpression.ValidEnvironment text context.scalarNames)
+    (firstPositive : (loopHeader text context scan).first ≠ 0)
+    (ordered : (loopHeader text context scan).first < (loopHeader text context scan).after)
+    (space : context.scalarNames.length ≠ ScalarExpression.maxBindings)
+    (positive : (loopHeader text context scan).entry.position ≠ 0) :
+    ScalarExpression.ValidEnvironment text (loopInner context (loopHeader text context scan)).scalarNames := by
+  have typed := loopHeader_bounds_bounded arrays positive
+  have afterBound := model_name_valid text (loopFirst text scan)
+  exact ScalarExpression.validEnvironment_append valid (by have := valid.1; omega)
+    ⟨Nat.pos_of_ne_zero firstPositive, ordered, afterBound,
+      typed, typed, Or.inl ⟨rfl, rfl⟩⟩
+
 theorem loopInner_valid_environment {text : Source} {context : ParseContext} {scan : BodyScan}
     (arrays : ArrayBindings.ValidTable text context.arrayTable)
     (valid : ScalarExpression.ValidEnvironment text context.scalarNames)
     (allowed : loopNameAllowed text context (loopHeader text context scan) = true)
     (positive : (loopHeader text context scan).entry.position ≠ 0) :
     ScalarExpression.ValidEnvironment text (loopInner context (loopHeader text context scan)).scalarNames := by
-  have typed := loopHeader_bounds_bounded arrays positive
   simp only [loopNameAllowed, Bool.and_eq_true, decide_eq_true_eq] at allowed
-  have firstPositive := allowed.1.1.1.1
-  have ordered := allowed.1.1.1.2
-  have space := allowed.2
-  have afterBound := model_name_valid text (loopFirst text scan)
-  exact ScalarExpression.validEnvironment_append valid (by have := valid.1; omega)
-    ⟨Nat.pos_of_ne_zero firstPositive, ordered, afterBound,
-      typed, typed⟩
+  exact loopInner_valid_environment_of_binder arrays valid
+    allowed.1.1.1.1.1 allowed.1.1.1.1.2 allowed.2 positive
 
 theorem loopBody_shape {text : Source} {context : ParseContext} {scan : BodyScan}
     (positive : (loopBody (catalog := catalog) (procedures := procedures) text context scan).position ≠ 0) :

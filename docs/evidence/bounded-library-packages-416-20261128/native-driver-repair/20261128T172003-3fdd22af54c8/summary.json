@@ -1,0 +1,178 @@
+{
+  "run": "20261128T172003-3fdd22af54c8",
+  "entity": "Silver.Compile.B_2.Same_Package_Sources",
+  "selector": "--limit-subp=silver.adb:267",
+  "outcome": "failure",
+  "input_manifest_sha256": "450d43c4a0824dc491e9689d56ba210d5917419e963ea06cf2158534ea16b3df",
+  "input_recheck": {
+    "count": 2671,
+    "mismatches": []
+  },
+  "tool_recheck": {
+    "count": 12,
+    "mismatches": []
+  },
+  "source_sha256": {
+    "src/silver.adb": "3c03c14f84df58c287f166a3d872eb9e8cac8f106ef3082da6202c96f061c8c2",
+    "src/silver_application_report_metadata.ads": "84e39ca8848a355f2d153d550aaca07ebac589eb2dbc0d7cc8a4d9c255141f4e",
+    "src/silver_application_units.ads": "b43c74d6eb6a6671e70fc3e6a50a0b90d89aff78ce3bb3c960d0661b5242f038",
+    "src/silver_application_units.adb": "36643a0dbda4a1530ad30c97bdbf9c8597a208fc89c402f2389cfcae606b10cb",
+    "src/silver_function_bindings.ads": "190a07da5153ebd429128f8b6fb975042542f54d0d6ec8a27e46e3c216001c33",
+    "src/silver_procedure_bindings.ads": "66904227e5789474c631caa421306975d5e394ae0378d6181fa6c8a50ce5ddfd"
+  },
+  "checked_at_utc": "2026-11-28T17:21:27.569875+00:00",
+  "start_utc": "2026-11-28T17:20:06.455910+00:00",
+  "finish_utc": "2026-11-28T17:20:32.916722+00:00",
+  "duration_seconds": 26.466,
+  "allocation": {
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "options": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "focused_report": null,
+  "coverage": {
+    " 1": "all"
+  },
+  "progress": "PROGRESS_PROOF",
+  "stop_reason": "STOP_REASON_NONE",
+  "skip_flow_proof": [],
+  "skip_proof": [],
+  "pragma_assume": [],
+  "termination_rules": [],
+  "severity_by_category": {
+    "flow": {
+      "warning": 4,
+      "info": 1
+    },
+    "proof": {
+      "info": 9
+    }
+  },
+  "unresolved": [
+    {
+      "category": "flow",
+      "check_tree": {},
+      "col": 15,
+      "entity": 1,
+      "file": "silver.adb",
+      "how_proved": "flow",
+      "line": 279,
+      "message": {
+        "text": "\"Package_Observed\" is set by \"Same_Source\" but not used after the call"
+      },
+      "msg_id": 0,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "silver__flow__0.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "category": "flow",
+      "check_tree": {},
+      "col": 33,
+      "entity": 1,
+      "file": "silver.adb",
+      "how_proved": "flow",
+      "line": 279,
+      "message": {
+        "text": "\"Package_Last\" is set by \"Same_Source\" but not used after the call"
+      },
+      "msg_id": 1,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "silver__flow__1.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "category": "flow",
+      "check_tree": {},
+      "col": 15,
+      "entity": 1,
+      "file": "silver.adb",
+      "how_proved": "flow",
+      "line": 285,
+      "message": {
+        "text": "\"Package_Observed\" is set by \"Same_Source\" but not used after the call"
+      },
+      "msg_id": 2,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "category": "flow",
+      "check_tree": {},
+      "col": 33,
+      "entity": 1,
+      "file": "silver.adb",
+      "how_proved": "flow",
+      "line": 285,
+      "message": {
+        "text": "\"Package_Last\" is set by \"Same_Source\" but not used after the call"
+      },
+      "msg_id": 3,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "original_roots_on_these_inputs": [],
+  "raw_warn_error_by_rule": {
+    "contracts-recursive": 3,
+    "error": 3,
+    "numeric-variant": 2
+  },
+  "array_and_reassociation_advisories": [],
+  "artifacts": {
+    "events.jsonl.gz": {
+      "uncompressed_bytes": 493859,
+      "uncompressed_sha256": "bf43d996722b99a6c11ba0d0c35c1030667cc8d7728a26566923eb27a27b3f2e"
+    },
+    "native.log.gz": {
+      "uncompressed_bytes": 7667,
+      "uncompressed_sha256": "ae6e6c20de5482900e50458788d9705827e323ebba27534f1a4e5d6b560acfd4"
+    },
+    "silver.spark.gz": {
+      "uncompressed_bytes": 41551,
+      "uncompressed_sha256": "b9cdb4eb3ed0760a1e76032f6392099edc4dcbb4ad15b481f01e01dccf78d637"
+    },
+    "gnatprove.out.gz": {
+      "uncompressed_bytes": 8452,
+      "uncompressed_sha256": "52372e75cc04c6c3a8b6767a00a85b1faf939d928531b40cde7e4795ae4cbae8"
+    },
+    "gnatprove.sarif.gz": {
+      "uncompressed_bytes": 248995,
+      "uncompressed_sha256": "f56ad7d3a855807fe811a30761cfe458428060ead3ab1f8785a99d54b272a31d"
+    }
+  }
+}

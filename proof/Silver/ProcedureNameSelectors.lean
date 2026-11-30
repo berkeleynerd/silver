@@ -2,12 +2,13 @@ module
 
 public import Silver.ProcedureNameIdentifierWords
 public import Silver.ComposeBounds
+public import Silver.ScalarProcedureSyntax
 
 @[expose] public section
 
-/-! Only the validity selector is skipped. Its preceding dot is distinguished
-from both bytes of a contiguous range delimiter; ordinary identifiers keep the
-same scanner equation over arbitrary metadata and source prefixes. -/
+/-! The dot branch handles the validity selector and both bytes of a range.
+At a package identifier the qualified-reference branch consumes a complete
+validity query in one step. -/
 namespace Silver.Predicate
 open Compose
 
@@ -29,7 +30,7 @@ theorem actualNameStep_dot {text : Source} {position first limit targetFirst tar
   have noName : nameAfter text first = 0 := by
     simp [nameAfter, Named.identifierEnd, Named.letter, dot]
   simp [actualNameStep, skipped, positive, Nat.not_le.mpr before,
-    Nat.not_le.mpr firstBefore, dot, characterLiteralAfter, noNumber, noName]
+    Nat.not_le.mpr firstBefore, dot, characterLiteralAfter, noNumber, noName, read_unqualified_of_no_name skipped noName]
 
 theorem actualNameStep_plainDot {text : Source} {position first limit targetFirst targetAfter : Nat}
     (skipped : skipAt text position = first) (positive : position ≠ 0)
@@ -233,57 +234,80 @@ theorem ActualNameFreeTrace.validitySelector {text : Source} {position limit tar
   | done => omega
   | step _ _ _ _ rest => simpa only [step] using rest
 
-/-- Constructive admission for every well-tokenized qualified query whose
-writable target has the selector's length, hence including its exact spelling.
-There is no already-successful lexical trace hypothesis. -/
+/-- Both tokens and the intervening single dot constitute one qualified
+reference, including accepted case and trivia variations. -/
+theorem validityReference {text : Source} {position : Nat}
+    (bounded : position ≤ text.length + 1)
+    (accepted : fixedAfter text
+      (fixedAfter text (fixedAfter text position "silver_arguments" true) "." false)
+      "input_is_valid" true ≠ 0) :
+    ∃ reference, QualifiedNames.At text position reference ∧ reference.qualifierFirst ≠ 0 ∧
+      reference.after = fixedAfter text
+        (fixedAfter text (fixedAfter text position "silver_arguments" true) "." false) "input_is_valid" true := by
+  let packageEnd := fixedAfter text position "silver_arguments" true
+  let dot := skipAt text packageEnd
+  have dotPresent := Compose.Expressions.model_fixed_input_nonzero text _ "input_is_valid" true accepted
+  have packagePresent := Compose.Expressions.model_fixed_input_nonzero text _ "." false dotPresent
+  have packageBound := fixedAfter_result_bound text position "silver_arguments" true (by decide)
+  have dotBound := fixedAfter_result_bound text packageEnd "." false (by decide)
+  obtain ⟨packagePositive, _, _, _⟩ := fixedAfter_fields bounded packagePresent
+  obtain ⟨packageBytes, packageName⟩ := fixedIdentifier_source bounded (by decide) packagePresent
+  obtain ⟨dotPositive, within, matched, dotAfter⟩ := fixedAfter_fields packageBound dotPresent
+  change dot + 1 ≤ text.length + 1 at within
+  change fixedAfter text packageEnd "." false = dot + 1 at dotAfter
+  simp only [fixedAt, Bool.and_eq_true, decide_eq_true_eq] at matched
+  have first := matched.1.2 ⟨0, by decide⟩
+  have dotByte : Cursor.byteAt text dot = 46 := lowercase_symbol (by decide) (by simpa [dot, packageEnd] using first)
+  obtain ⟨memberPositive, _, _, _⟩ := fixedAfter_fields dotBound accepted
+  obtain ⟨memberBytes, memberName⟩ := fixedIdentifier_source dotBound (by decide) accepted
+  have single : QualifiedNames.singleDot text dot := by
+    refine ⟨Nat.pos_of_ne_zero dotPositive, by omega, dotByte, ?_⟩
+    by_cases last : dot = text.length
+    · exact .inl last
+    · refine .inr ?_
+      intro repeated
+      have fixed : skipAt text (dot + 1) = dot + 1 := by
+        simp only [skipAt, Nat.add_one_ne_zero, ↓reduceIte]
+        rw [Cursor.triviaPosition_equation text _ (by omega) (by omega)]
+        simp [show ¬dot + 1 > text.length by omega, repeated, whitespace]
+      have rejected := fixedValidity_dot_rejected (position := dot + 1) (by omega) fixed repeated
+      have success : fixedAfter text (dot + 1) "input_is_valid" true ≠ 0 := by
+        rw [← dotAfter]
+        exact accepted
+      contradiction
+  change skipAt text (fixedAfter text packageEnd "." false) ≠ 0 at memberPositive
+  change Named.IdentifierAt text (skipAt text (fixedAfter text packageEnd "." false)) memberBytes _ at memberName
+  rw [dotAfter] at memberPositive memberName
+  exact ⟨_, .qualified (Nat.pos_of_ne_zero packagePositive) packageName single
+    (Nat.pos_of_ne_zero memberPositive) memberName, packagePositive,
+    congrArg (fun cursor => fixedAfter text cursor "input_is_valid" true) dotAfter.symm⟩
+
+/-- A well-tokenized qualified validity query scans successfully for every
+target spelling, because the native step consumes the complete reference. -/
 theorem actualNameFree_qualifiedValidity {text : Source} {position targetFirst targetAfter : Nat}
     (bounded : position ≤ text.length + 1)
     (accepted : fixedAfter text
       (fixedAfter text (fixedAfter text position "silver_arguments" true) "." false)
-      "input_is_valid" true ≠ 0)
-    (targetLength : targetAfter - targetFirst = 14) :
+      "input_is_valid" true ≠ 0) :
     actualNameFree text position
       (fixedAfter text (fixedAfter text (fixedAfter text position "silver_arguments" true) "." false)
         "input_is_valid" true) targetFirst targetAfter = true := by
-  let packageEnd := fixedAfter text position "silver_arguments" true
-  let finish := fixedAfter text (fixedAfter text packageEnd "." false) "input_is_valid" true
-  have dotPositive := Compose.Expressions.model_fixed_input_nonzero text _ "input_is_valid" true accepted
-  have prefixPositive := Compose.Expressions.model_fixed_input_nonzero text _ "." false dotPositive
-  have prefixBound := fixedAfter_result_bound text position "silver_arguments" true (by decide)
-  have dotBound := fixedAfter_result_bound text packageEnd "." false (by decide)
-  have finishBound := fixedAfter_result_bound text (fixedAfter text packageEnd "." false) "input_is_valid" true (by decide)
-  have dotAdvance := Compose.Expressions.model_fixed_advances text packageEnd "." false prefixBound (by decide) dotPositive
-  have callAdvance := Compose.Expressions.model_fixed_advances text _ "input_is_valid" true dotBound (by decide) accepted
-  have prefixFacts := validityPrefix_previous bounded prefixPositive
-  have selectorStep := validitySelector_step (targetFirst := targetFirst) (targetAfter := targetAfter)
-    (limit := finish) prefixBound prefixFacts.1 prefixFacts.2 accepted (Nat.le_refl _)
-  change actualNameStep text packageEnd finish targetFirst targetAfter = ⟨finish, true⟩ at selectorStep
-  have afterPrefix : ActualNameFreeTrace text finish targetFirst targetAfter packageEnd :=
-    .step (by dsimp only [packageEnd] at *; omega) (by dsimp only [finish] at *; omega)
-      (by simpa only [selectorStep] using accepted) (by simp only [selectorStep])
-      (by simpa only [selectorStep] using (ActualNameFreeTrace.done accepted :
-        ActualNameFreeTrace text finish targetFirst targetAfter finish))
-  obtain ⟨firstPositive, _, _, prefixAfter⟩ := fixedAfter_fields bounded prefixPositive
-  obtain ⟨bytes, identifier⟩ := fixedIdentifier_source bounded (by decide) prefixPositive
-  have first := ScalarExpression.skip_bounds text position bounded
-  change position ≤ skipAt text position ∧ skipAt text position ≤ text.length + 1 at first
-  have positionPositive := Compose.Expressions.model_fixed_input_nonzero text position "silver_arguments" true prefixPositive
-  have prefixAdvance := (Named.identifier_bounds identifier).2.2.1
-  have firstStep := actualNameStep_identifier (targetFirst := targetFirst) (targetAfter := targetAfter)
-    (after := finish) rfl positionPositive firstPositive (by dsimp only [packageEnd, finish] at *; omega)
-    identifier (by dsimp only [packageEnd, finish] at *; omega)
-  change actualNameStep text position finish targetFirst targetAfter =
-    ⟨packageEnd, !Named.equalName text (skipAt text position) packageEnd targetFirst targetAfter⟩ at firstStep
-  have different : Named.equalName text (skipAt text position) packageEnd targetFirst targetAfter = false := by
-    have length : packageEnd - skipAt text position = 16 := by
-      change packageEnd = skipAt text position + 16 at prefixAfter
-      omega
-    simp [Named.equalName, length, targetLength]
-  have whole : ActualNameFreeTrace text finish targetFirst targetAfter position :=
-    .step positionPositive (by dsimp only [packageEnd, finish] at *; omega)
-      (by simpa only [firstStep] using prefixPositive) (by simp only [firstStep, different, Bool.not_false])
-      (by simpa only [firstStep] using afterPrefix)
-  exact whole.complete finishBound bounded
+  obtain ⟨reference, reading, qualified, endEq⟩ := validityReference bounded accepted
+  have nonzero : reference.after ≠ 0 := endEq ▸ accepted
+  have read := QualifiedNames.read_complete reading
+  have advance := (QualifiedNames.read_success text position bounded (read ▸ nonzero)).2.2
+  rw [read] at advance
+  have positive : position ≠ 0 := by
+    intro zero
+    simp [zero, fixedAfter] at accepted
+  rw [← endEq]
+  have step := actualNameStep_qualified (targetFirst := targetFirst) (targetAfter := targetAfter)
+    reading qualified bounded (Nat.le_refl _)
+  have whole : ActualNameFreeTrace text reference.after targetFirst targetAfter position :=
+    .step positive advance.1 (by simpa only [step] using nonzero) (by simp only [step])
+      (by simpa only [step] using (ActualNameFreeTrace.done nonzero :
+        ActualNameFreeTrace text reference.after targetFirst targetAfter reference.after))
+  exact whole.complete advance.2 bounded
 
 /-- The original collision: a target spelled Input_Is_Valid remains separate
 from the qualified library query, for every source, case, trivia and target span. -/
@@ -292,14 +316,12 @@ theorem qualifiedValidity_same_spelling {text : Source} {position targetFirst ta
     (accepted : fixedAfter text
       (fixedAfter text (fixedAfter text position "silver_arguments" true) "." false)
       "input_is_valid" true ≠ 0)
-    (targetName : Named.nameIs text targetFirst targetAfter
+    (_targetName : Named.nameIs text targetFirst targetAfter
       ("input_is_valid".toList.map Char.toNat) = true) :
     actualNameFree text position
       (fixedAfter text (fixedAfter text (fixedAfter text position "silver_arguments" true) "." false)
         "input_is_valid" true) targetFirst targetAfter = true ∧
       ∀ cell, ScalarProcedures.conditionMentions cell .inputValid = false := by
-  have length := (Bool.and_eq_true_iff.mp targetName).1
-  change decide (targetAfter - targetFirst = 14) = true at length
-  exact ⟨actualNameFree_qualifiedValidity bounded accepted (of_decide_eq_true length), fun _ => rfl⟩
+  exact ⟨actualNameFree_qualifiedValidity bounded accepted, fun _ => rfl⟩
 
 end Silver.Predicate

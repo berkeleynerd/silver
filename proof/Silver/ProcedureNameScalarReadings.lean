@@ -1,6 +1,7 @@
 module
 
 public import Silver.ProcedureNameReadings
+public import Silver.ProcedureNameQualified
 public import Silver.ScalarExpressionAdmission
 public import Silver.ScalarProcedureSyntax
 
@@ -58,11 +59,44 @@ theorem ActualNameFreeTrace.scalarOpening {text : Source}
   · exact innerBefore
   · omega
 
+private theorem atom_not_dot {text names maskFirst maskAfter allowSign position value}
+    (source : ScalarExpression.AtomAt text names maskFirst maskAfter allowSign position value) :
+    Cursor.byteAt text (ScalarExpression.skip text position) ≠ 46 := by
+  cases source with
+  | unsigned _ _ _ literal => exact scalarLiteral_not_dot literal
+  | signed _ _ sign _ _ => rcases sign with plus | minus <;> omega
+  | name _ _ _ _ reference _ _ _ =>
+      cases reference with
+      | bare _ identifier _ | qualified _ identifier _ _ _ =>
+          simpa only [show QualifiedNames.skip = ScalarExpression.skip from rfl,
+            show ∀ t p, ScalarExpression.skip t (ScalarExpression.skip t p) = ScalarExpression.skip t p
+              from QualifiedNames.skip_idempotent] using identifier_not_dot identifier
+
+theorem scalarAtom_skip_not_dot {text names maskFirst maskAfter allowSign position value}
+    (source : ScalarExpression.AtomAt text names maskFirst maskAfter allowSign
+      (ScalarExpression.skip text position) value) :
+    Cursor.byteAt text (skipAt text position) ≠ 46 := by
+  have found := atom_not_dot source
+  change Cursor.byteAt text (QualifiedNames.skip text (QualifiedNames.skip text position)) ≠ 46 at found
+  rwa [QualifiedNames.skip_idempotent] at found
+
+private theorem scalarSyntax_boundary {text names maskFirst maskAfter allowSign position value limit}
+    (source : ScalarExpression.SyntaxAt text names maskFirst maskAfter allowSign position value) :
+    NameBoundary text position limit := by
+  apply NameBoundary.ofByte
+  cases source with
+  | atom _ _ _ atom => exact scalarAtom_skip_not_dot atom
+  | signed opened | unary opened | grouped opened | binary opened =>
+      have starts := opened.2.2.1
+      change Cursor.byteAt text (skipAt text position) = 40 at starts
+      omega
+
 theorem ActualNameFreeTrace.scalarOperator {text : Source}
     {position finish limit targetFirst targetAfter : Nat}
     (trace : ActualNameFreeTrace text limit targetFirst targetAfter position)
     (source : ScalarExpression.BinaryTokenAt text (ScalarExpression.skip text position) finish)
-    (positionBound : position ≤ text.length + 1) (finishBound : finish ≤ limit) :
+    (positionBound : position ≤ text.length + 1) (finishBound : finish ≤ limit)
+    (boundary : NameBoundary text finish limit) :
     ActualNameFreeTrace text limit targetFirst targetAfter finish := by
   have first := ScalarExpression.skip_bounds text position positionBound
   have bounds := ScalarExpression.binaryToken_bounds source
@@ -79,7 +113,7 @@ theorem ActualNameFreeTrace.scalarOperator {text : Source}
       unfold OrdinarySymbol
       decide
   | word positive identifier _ =>
-      exact (trace.identifier (first := ScalarExpression.skip text position) (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) rfl (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) identifier finishBound).2
+      exact (trace.identifier (first := ScalarExpression.skip text position) (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) rfl (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) identifier finishBound boundary).2
 
 theorem ActualNameFreeTrace.scalarAtom {text : Source} {names : ScalarExpression.Environment}
     {maskFirst maskAfter position target limit targetFirst targetAfter : Nat}
@@ -101,14 +135,44 @@ theorem ActualNameFreeTrace.scalarAtom {text : Source} {names : ScalarExpression
       have atSign := trace.skipped positive (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) positionBound
       have afterSign := atSign.scalarSign (skipAt_idempotent _ _) sign (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
       exact ⟨rfl, afterSign.number (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) rfl number finishBound⟩
-  | name positive _ _ _ identifier found indexPositive _ =>
-      have bounds := Named.identifier_bounds identifier
-      by_cases targetPositive : target = 0
-      · obtain ⟨_, following⟩ := trace.identifier (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) rfl positive identifier finishBound
-        exact ⟨by simp only [integerMentions, targetPositive, beq_eq_false_iff_ne]; exact Ne.symm indexPositive, following⟩
-      · obtain ⟨different, following⟩ := trace.scalarName (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) rfl positive identifier
-          finishBound found targetFound targetPositive
-        exact ⟨by simpa only [integerMentions, beq_eq_false_iff_ne] using different.symm, following⟩
+  | @name resolved index positive _ _ _ reference found indexPositive _ =>
+      have atPosition : QualifiedNames.At text position resolved := by
+        have equation := QualifiedNames.read_complete reference
+        change QualifiedNames.read text (QualifiedNames.skip text position) = resolved at equation
+        rw [QualifiedNames.read_skipped] at equation
+        have success : (QualifiedNames.read text position).after ≠ 0 := by
+          cases reference with
+          | bare _ identifier _ =>
+              have bounds := Named.identifier_bounds identifier
+              rw [equation]
+              dsimp only
+              omega
+          | qualified _ _ _ _ identifier =>
+              have bounds := Named.identifier_bounds identifier
+              rw [equation]
+              dsimp only
+              omega
+        simpa only [equation] using QualifiedNames.read_sound text position success
+      have following := trace.reference atPosition positionBound finishBound
+      refine ⟨?_, following⟩
+      cases atPosition with
+      | bare namePositive identifier bare =>
+          dsimp only at finishBound
+          have start : position ≤ QualifiedNames.skip text position := first.1
+          have bounds := Named.identifier_bounds identifier
+          by_cases targetPositive : target = 0
+          · simp only [integerMentions, targetPositive, beq_eq_false_iff_ne]
+            exact Ne.symm indexPositive
+          · obtain ⟨different, _⟩ := trace.scalarName (by omega) rfl
+              (Nat.ne_of_gt namePositive) identifier finishBound (.inr bare) found targetFound targetPositive
+            simpa only [integerMentions, beq_eq_false_iff_ne] using different.symm
+      | qualified qualifierPositive _ _ _ _ =>
+          by_cases targetPositive : target = 0
+          · simp only [integerMentions, targetPositive, beq_eq_false_iff_ne]
+            exact Ne.symm indexPositive
+          · have different := scalarLookup_qualified_ne_bare
+              (Nat.ne_of_gt qualifierPositive) found targetFound targetPositive
+            simpa only [integerMentions, beq_eq_false_iff_ne] using different.symm
 
 theorem integerMentions_binary {left right result : ScalarExpression.Parsed} {operator target : Nat}
     (source : ScalarExpression.binary left right operator = some result)
@@ -178,7 +242,7 @@ theorem ActualNameFreeTrace.scalarSyntax {text : Source} {names : ScalarExpressi
       have closed := closing.2.2.2
       obtain ⟨leftFree, afterLeft⟩ := ihl (trace.scalarOpening opened positionBound (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega))
         (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
-      obtain ⟨rightFree, afterRight⟩ := ihr (afterLeft.scalarOperator operator leftBounds.2.2 (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega))
+      obtain ⟨rightFree, afterRight⟩ := ihr (afterLeft.scalarOperator operator leftBounds.2.2 (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) (scalarSyntax_boundary rightSource))
         operatorBounds.2.2 (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
       refine ⟨by simpa only using integerMentions_binary combination leftFree rightFree, ?_⟩
       rw [← same] at afterRight

@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-29T04:22:19.284427+00:00",
+  "focused_targets": [
+    "Silver.ComposeBooleanDeclarationCandidate",
+    "Silver.ComposeHelperSourceCandidate",
+    "Silver.ComposeBooleanDeclarationLibraries"
+  ],
+  "source_semantic_modules_present": [
+    "Silver.ComposeBooleanDeclarationCandidate",
+    "Silver.ComposeHelperSourceCandidate",
+    "Silver.ComposeBooleanDeclarationLibraries",
+    "Silver.ComposeBooleanDeclarationNative",
+    "Silver.ComposeBooleanDeclarationSource",
+    "Silver.ComposeDeclarationAdmission",
+    "Silver.BooleanBindings"
+  ],
+  "module_count": 290,
+  "declaration_count": 32546,
+  "foundations": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "outer_exit": 0,
+  "corrected_candidate_sha256": "1e5bc326f3d0b6bfec1fe23b881e3c3605b319823869abbca877bb1cab8a760e",
+  "review_condition_satisfied": "All three targets requested by independent static review passed with the exact reviewed bytes; this is source/model/candidate coverage, not pin equality alone.",
+  "complete_assurance": "still pending"
+}

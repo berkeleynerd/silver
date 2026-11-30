@@ -1,6 +1,6 @@
 module
 
-public import Silver.BooleanBindingsSourceChecks
+public import Silver.BooleanBindingsSourceCandidate
 public import Silver.PredicateXorSourceBridge
 public import Silver.PredicateCountedBoundSource
 public import Silver.PredicateFlowReaders
@@ -27,7 +27,7 @@ structure Checked : Prop where
   readers : FlowReaders.Checked SourceShape.bodyTokens
 
 private theorem boolean_bindings_checked : BooleanBindings.SourceChecks.Checked SourceShape.bodyTokens := by
-  constructor <;> decide +kernel
+  exact BooleanBindings.SourceCandidate.checked
 
 private theorem xor_scanner_checked : XorSourceBridge.Checked SourceShape.bodyTokens := by
   constructor

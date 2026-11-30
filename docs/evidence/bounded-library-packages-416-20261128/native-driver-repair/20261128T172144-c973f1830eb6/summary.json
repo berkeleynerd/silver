@@ -1,0 +1,109 @@
+{
+  "run": "20261128T172144-c973f1830eb6",
+  "entity": "Silver.Compile.B_2.Same_Package_Sources",
+  "selector": "--limit-subp=silver.adb:267",
+  "outcome": "success",
+  "input_manifest_sha256": "9c2f57dd879ac43ef5e76f55a1269ed49c2df6f15d19bb65adb9bcb7320c8067",
+  "input_recheck": {
+    "count": 2671,
+    "mismatches": []
+  },
+  "tool_recheck": {
+    "count": 12,
+    "mismatches": []
+  },
+  "source_sha256": {
+    "src/silver.adb": "413f1f4a5d44df2cfefc1a93e5a657c31d30cb128aea43a41343be7f2ca9fc2f",
+    "src/silver_application_report_metadata.ads": "84e39ca8848a355f2d153d550aaca07ebac589eb2dbc0d7cc8a4d9c255141f4e",
+    "src/silver_application_units.ads": "b43c74d6eb6a6671e70fc3e6a50a0b90d89aff78ce3bb3c960d0661b5242f038",
+    "src/silver_application_units.adb": "36643a0dbda4a1530ad30c97bdbf9c8597a208fc89c402f2389cfcae606b10cb",
+    "src/silver_function_bindings.ads": "190a07da5153ebd429128f8b6fb975042542f54d0d6ec8a27e46e3c216001c33",
+    "src/silver_procedure_bindings.ads": "66904227e5789474c631caa421306975d5e394ae0378d6181fa6c8a50ce5ddfd"
+  },
+  "checked_at_utc": "2026-11-28T17:22:46.172282+00:00",
+  "start_utc": "2026-11-28T17:21:47.446643+00:00",
+  "finish_utc": "2026-11-28T17:22:16.962536+00:00",
+  "duration_seconds": 29.521,
+  "allocation": {
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "options": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "focused_report": {
+    "entity_count": 1,
+    "flow_checks": 3,
+    "proof_checks": 13,
+    "subprograms": [
+      "Silver.Compile.B_2.Same_Package_Sources"
+    ]
+  },
+  "coverage": {
+    " 1": "all"
+  },
+  "progress": "PROGRESS_PROOF",
+  "stop_reason": "STOP_REASON_NONE",
+  "skip_flow_proof": [],
+  "skip_proof": [],
+  "pragma_assume": [],
+  "termination_rules": [],
+  "severity_by_category": {
+    "flow": {
+      "info": 3
+    },
+    "proof": {
+      "info": 13
+    }
+  },
+  "unresolved": [],
+  "original_roots_on_these_inputs": [],
+  "raw_warn_error_by_rule": {
+    "contracts-recursive": 3,
+    "error": 3,
+    "numeric-variant": 2
+  },
+  "array_and_reassociation_advisories": [],
+  "artifacts": {
+    "events.jsonl.gz": {
+      "uncompressed_bytes": 462170,
+      "uncompressed_sha256": "eb4dd39d0d2e7eff80d83e45486db39f88e75876c465d80e56efd602b815b5f6"
+    },
+    "native.log.gz": {
+      "uncompressed_bytes": 6561,
+      "uncompressed_sha256": "9f396b6f2e5f9b466a6eae5a001c24f988d0f6bdc67354fa0598d10714661955"
+    },
+    "silver.spark.gz": {
+      "uncompressed_bytes": 51945,
+      "uncompressed_sha256": "08c4b5fb60d24ca8130bc769e7bbcea7d82faf8559bf485b90ea1664098b7ddc"
+    },
+    "gnatprove.out.gz": {
+      "uncompressed_bytes": 8634,
+      "uncompressed_sha256": "c86521d1e1b43316da79562b685403520205b23463673a9b9661639bc7e3c55a"
+    },
+    "gnatprove.sarif.gz": {
+      "uncompressed_bytes": 249407,
+      "uncompressed_sha256": "08c86afb889e0f2307389ce7abda695dc98000d422c95ebfe684bee12c295894"
+    }
+  }
+}

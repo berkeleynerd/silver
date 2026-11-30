@@ -1,6 +1,7 @@
 module
 
 public import Silver.ProcedureNameAttributes
+public import Silver.ProcedureNameScalarReadings
 public import Silver.ScalarArrayGrammarSyntax
 
 @[expose] public section
@@ -10,6 +11,21 @@ open Compose ScalarProcedures
 
 private theorem skipAt_eq_scalarSkip (text : Source) (position : Nat) :
     skipAt text position = ScalarExpression.skip text position := rfl
+
+theorem arraySyntax_boundary {text names arrays maskFirst maskAfter mode allowSign position value limit}
+    (source : ScalarExpression.ArrayGrammar.SourceAt text names arrays maskFirst maskAfter mode allowSign position value) :
+    NameBoundary text position limit := by
+  apply NameBoundary.ofByte
+  cases source with
+  | ordinary _ _ _ atom => exact scalarAtom_skip_not_dot atom
+  | shape _ _ _ _ query =>
+      cases query with
+      | read _ identifier => exact identifier_not_dot identifier
+  | indexed _ _ _ _ _ _ identifier => exact identifier_not_dot identifier
+  | signed opened | unary opened | grouped opened | binary opened =>
+      have starts := opened.2.2.1
+      change Cursor.byteAt text (skipAt text position) = 40 at starts
+      omega
 
 /-- A bounds query traverses its prefix and the full attribute designator.
 All admitted designators are long enough to exclude a Character literal at the tick. -/
@@ -34,7 +50,9 @@ theorem ActualNameFreeTrace.arrayAttribute {text : Source} {names : ScalarExpres
       have wordLength : 2 ≤ query.word.length := by cases query <;> decide
       have longName : 2 ≤ designator.length := by omega
       have afterPrefix := (trace.identifier (first := ScalarExpression.skip text position)
-        (by omega) rfl positive identifier (by omega)).2
+        (by omega) rfl positive identifier (by omega) (.ofByte (by
+          change Cursor.byteAt text (ScalarExpression.skip text prefixEnd) ≠ 46
+          omega))).2
       exact afterPrefix.attribute (by omega) rfl tickWithin tickByte spelling longName finishBound
 
 /-- Scanner traversal proves scalar noninterference for the complete expression
@@ -72,7 +90,10 @@ theorem ActualNameFreeTrace.arraySyntax {text : Source} {names : ScalarExpressio
       have closeStart := ScalarExpression.skip_bounds text index.after indexBounds.2.2
       have closeEnd := closing.2.2.2
       have afterName := (trace.identifier (first := ScalarExpression.skip text position)
-        (by omega) rfl positive identifier (by omega)).2
+        (by omega) rfl positive identifier (by omega) (.ofByte (by
+          have startByte := opening.2.2.1
+          change Cursor.byteAt text (ScalarExpression.skip text after) ≠ 46
+          omega))).2
       have afterOpen := afterName.scalarSymbol opening (by unfold OrdinarySymbol; decide)
         nameBounds.2.2.2 (by omega)
       obtain ⟨indexFree, afterIndex⟩ := ih afterOpen (by omega) (by omega)
@@ -123,7 +144,7 @@ theorem ActualNameFreeTrace.arraySyntax {text : Source} {names : ScalarExpressio
       have closed := closing.2.2.2
       obtain ⟨leftFree, afterLeft⟩ := ihl (trace.scalarOpening opened positionBound (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega))
         (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
-      obtain ⟨rightFree, afterRight⟩ := ihr (afterLeft.scalarOperator operator leftBounds.2.2 (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega))
+      obtain ⟨rightFree, afterRight⟩ := ihr (afterLeft.scalarOperator operator leftBounds.2.2 (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) (arraySyntax_boundary rightSource))
         operatorBounds.2.2 (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
       refine ⟨by simpa only using integerMentions_binary combination leftFree rightFree, ?_⟩
       rw [← same] at afterRight

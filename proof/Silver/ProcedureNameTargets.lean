@@ -78,7 +78,7 @@ theorem WritableNameAt.apart {text : Source} {context : ParseContext}
     (source : WritableNameAt text context position after cell)
     (targetSpelling : CellSpelling text context targetFirst targetAfter target)
     (trace : ActualNameFreeTrace text limit targetFirst targetAfter position)
-    (before : position < limit) (afterBound : after ≤ limit) :
+    (before : position < limit) (afterBound : after ≤ limit) (boundary : NameBoundary text after limit) :
     cell ≠ target ∧ ActualNameFreeTrace text limit targetFirst targetAfter after := by
   cases source with
   | @name first bytes skipped positive identifier spelling =>
@@ -86,20 +86,20 @@ theorem WritableNameAt.apart {text : Source} {context : ParseContext}
     | integer found nonzero =>
         cases targetSpelling with
         | integer targetFound targetPositive =>
-            obtain ⟨apart, rest⟩ := trace.scalarName before skipped positive identifier afterBound found targetFound targetPositive
+            obtain ⟨apart, rest⟩ := trace.scalarName before skipped positive identifier afterBound boundary found targetFound targetPositive
             exact ⟨fun same => apart (Cell.integer.inj same), rest⟩
         | boolean =>
-            refine ⟨?_, (trace.identifier before skipped positive identifier afterBound).2⟩
+            refine ⟨?_, (trace.identifier before skipped positive identifier afterBound boundary).2⟩
             intro same
             cases same
     | boolean absent found nonzero =>
         cases targetSpelling with
         | integer =>
-            refine ⟨?_, (trace.identifier before skipped positive identifier afterBound).2⟩
+            refine ⟨?_, (trace.identifier before skipped positive identifier afterBound boundary).2⟩
             intro same
             cases same
         | boolean _ targetFound targetPositive =>
-            obtain ⟨apart, rest⟩ := trace.booleanName before skipped positive identifier afterBound found targetFound targetPositive
+            obtain ⟨apart, rest⟩ := trace.booleanName before skipped positive identifier afterBound boundary found targetFound targetPositive
             exact ⟨fun same => apart (Cell.boolean.inj same), rest⟩
 
 end Silver.Predicate

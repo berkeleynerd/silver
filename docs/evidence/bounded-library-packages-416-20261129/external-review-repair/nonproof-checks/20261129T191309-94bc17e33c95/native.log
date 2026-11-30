@@ -1,0 +1,10 @@
+test_noncolliding_predefined_unit_spellings_remain_package_identities (test_library_packages.LibraryPackageTests.test_noncolliding_predefined_unit_spellings_remain_package_identities) ... ok
+test_runtime_filename_package_identities_are_excluded_before_compilation (test_library_packages.LibraryPackageTests.test_runtime_filename_package_identities_are_excluded_before_compilation) ... ok
+test_standard_itself_and_character_image_names_remain_package_identities (test_library_packages.LibraryPackageTests.test_standard_itself_and_character_image_names_remain_package_identities) ... ok
+test_standard_package_identities_are_excluded_before_compilation (test_library_packages.LibraryPackageTests.test_standard_package_identities_are_excluded_before_compilation) ... ok
+test_toolchain_package_identities_are_excluded_before_compilation (test_library_packages.LibraryPackageTests.test_toolchain_package_identities_are_excluded_before_compilation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 13.999s
+
+OK

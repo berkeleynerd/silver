@@ -30,7 +30,8 @@
   "scalar-procedures",
   "named-scalar-arguments",
   "bounded-string-building",
-  "named-integer-array-parameters"
+  "named-integer-array-parameters",
+  "bounded-library-packages"
  ],
  "tasks": {
   "100 doors": {
@@ -32423,19 +32424,27 @@
    "effects": [
     {
      "effect": "console-output",
-     "explanation": "The included package's procedure prints a line to show that the other file's code was used."
+     "explanation": "Main prints the value returned by the separately compiled Included package's Twice function."
     }
    ],
    "surface": [
-    "packages",
-    "procedures"
+    "bounded-library-packages",
+    "integer-image"
    ],
    "outlook": "likely",
    "risks": [],
    "size": 20,
-   "approach": "A small package in its own source file declares one parameterless procedure that calls Silver_IO.Put_Line with a fixed message, and Main withs that package and calls the procedure. There are no loops, arithmetic or data, so control flow is a single call, and the only new capability needed is multi-file compilation units with user-defined packages.",
-   "summary": "The program only needs a with clause on a user package in another file and one call to a procedure that prints a literal, so every check is trivial. Silver needs user packages and procedures plus multi-file support, and nothing in the Oracle conflicts with this.",
-   "confidence": "high"
+   "approach": "The original specification, body and Main form a three-file application: Included exports Digit (0..9) and Twice, whose body returns (Value + Value), while Main assigns Included.Twice (4) to Result and prints it with Integer Image. The function checks its complete declared input domain, giving a sum in 0..18, and output remains in Main.",
+   "summary": "The original specification/body/Main sample faithfully demonstrates calling source from other files and prints exactly a leading space, 8 and LF. Its precise bounded-library-packages mapping and [delivery assessment](../../assessment-bounded-packages-20261122.md#delivery-checkpoint) retain task/source fidelity, complete native/Lean assurance and accepted regression coverage; the fresh manifest checks preserve all original unit bytes through proof/build and verify the exact output.",
+   "confidence": "high",
+   "review": {
+    "date": "2026-11-28",
+    "record": "assessment-bounded-packages-20261122.md",
+    "setting_evidence": "Selected spawn setting; actual runtime model and effort are not independently confirmed",
+    "method": "November 28 implementing-team cached task/source review and independent FIFO/output derivation; November 29 delivery reconciliation separately records complete native/Lean assurance, current build, fresh original-unit manifest execution and independently accepted complete regression coverage",
+    "model": "gpt-6.1-sol",
+    "effort": "high"
+   }
   },
   "Inconsummate numbers in base 10": {
    "revision": 414267,
@@ -54920,38 +54929,28 @@
    "effects": [
     {
      "effect": "console-output",
-     "explanation": "The demo prints each popped value and the outcome of popping from an empty queue."
+     "explanation": "Main prints initial/final emptiness, full-push and empty-pop outcomes, and the successful FIFO values 11, 22 and 33."
     }
    ],
    "surface": [
-    "integers",
-    "ranged-subtypes",
-    "booleans",
-    "arrays",
-    "records",
-    "for-loops",
-    "while-loops",
-    "procedures",
-    "functions",
-    "packages",
-    "scalar-image",
-    "put"
+    "bounded-library-packages",
+    "scalar-boolean-objects",
+    "integer-image"
    ],
    "outlook": "likely",
-   "risks": [
-    {
-     "obligation": "index",
-     "explanation": "Head and Tail are ranged indexes advanced by explicit wraparound (if Idx = Capacity then Idx := 1 else Idx + 1), and Count is a range type guarded by Count < Capacity before Push and Count > 0 before Pop, so each check is local."
-    },
-    {
-     "obligation": "range",
-     "explanation": "Push on a full queue and Pop on an empty queue are guarded and return a Boolean Ok flag so the failure outcome is visible and nothing is silently dropped."
-    }
-   ],
-   "size": 70,
-   "approach": "The queue is a record holding a fixed-capacity circular array of Integer plus Head index and Count, with Push, Pop and Is_Empty as procedures and functions in a non-generic package. Push and Pop test full or empty just before touching the array, report failure through an out Boolean, and wrap the index explicitly instead of using mod. Main pushes ten values, pops them in a while loop until Is_Empty, then pops once more from the empty queue and prints a visible \"queue empty\" message.",
-   "summary": "A bounded circular-buffer FIFO needs only ranged indexes, an array, a record and guarded procedures, so every check follows from types and guards placed just before use; the empty-pop error is handled by a returned flag rather than an exception, and the pointer, generic and tasking variants in the existing solution are avoided.",
-   "confidence": "high"
+   "risks": [],
+   "size": 85,
+   "approach": "The separate Queue specification exports Element (0..99), Push, Pop and Empty; its body holds two initialized scalar cells and Count (0..2), while Main drives the operations and prints their outcomes. Push appends at counts zero or one and reports False without changing a full queue; Pop initializes both outputs, returns and removes the oldest cell when present, shifts the second cell when needed, and reports False on an empty queue.",
+   "summary": "The two-cell implementation supplies FIFO push, pop and empty over the complete declared input/state domains, with explicit full-push refusal and handled empty-pop failure. The driver produces the seven expected lines for insertion order 11, 22, 33, initial/final emptiness, full refusal and empty pop; its [delivery assessment](../../../assessment-bounded-packages-20261122.md#delivery-checkpoint) separates complete language assurance, exact-original-unit manifest execution and scoped task/source review.",
+   "confidence": "high",
+   "review": {
+    "date": "2026-11-28",
+    "record": "assessment-bounded-packages-20261122.md",
+    "setting_evidence": "Selected spawn setting; actual runtime model and effort are not independently confirmed",
+    "method": "November 28 implementing-team cached task/source review and independent FIFO/output derivation; November 29 delivery reconciliation separately records complete native/Lean assurance, current build, fresh original-unit manifest execution and independently accepted complete regression coverage",
+    "model": "gpt-6.1-sol",
+    "effort": "high"
+   }
   },
   "Queue/Usage": {
    "revision": 411822,

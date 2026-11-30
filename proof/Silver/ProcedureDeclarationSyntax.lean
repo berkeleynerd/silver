@@ -249,6 +249,9 @@ abbrev Calls := (fn : Function) → fn.type.meaning
 
 def nativeContextOf (scan : Predicate.ScanResult) : Predicate.Native.Context :=
   { names := scan.state.names
+    contextFirst := scan.state.contextFirst
+    packageFirst := scan.state.packageFirst
+    packageAfter := scan.state.packageAfter
     dynamicFirst := scan.state.dynamicFirst
     dynamicAfter := scan.state.dynamicAfter
     scalarNames := ScalarExpression.bodyEnvironment scan.state.scalarNames
@@ -339,6 +342,9 @@ inductive Field : Ty → Ty → Type
   | scalarNames : Field .state .scalars
   | assignedInFunctions : Field .state .truth
   | position : Field .state .number
+  | contextFirst : Field .state .number
+  | packageFirst : Field .state .number
+  | packageAfter : Field .state .number
   | functions : Field .state .metadata
   | procedures : Field .state .procedures
   | pure : Field .state .truth
@@ -388,6 +394,9 @@ def Field.name : Field a b → List String
   | .scalarNames => ["scalar_names"]
   | .assignedInFunctions => ["assigned_in_functions"]
   | .position => ["position"]
+  | .contextFirst => ["context_first"]
+  | .packageFirst => ["package_first"]
+  | .packageAfter => ["package_after"]
   | .functions => ["functions"]
   | .procedures => ["procedures"]
   | .pure => ["pure"]
@@ -437,6 +446,9 @@ def Field.get : Field a b → a.meaning → b.meaning
   | .scalarNames, value => value.scalarNames
   | .assignedInFunctions, value => value.assignedInFunctions
   | .position, value => value.position
+  | .contextFirst, value => value.contextFirst
+  | .packageFirst, value => value.packageFirst
+  | .packageAfter, value => value.packageAfter
   | .functions, value => value.functions
   | .procedures, value => value.procedures
   | .pure, value => value.pure
@@ -476,6 +488,9 @@ inductive StateField : Ty → Type
   | scalarNames : StateField .scalars
   | assignedInFunctions : StateField .truth
   | position : StateField .number
+  | contextFirst : StateField .number
+  | packageFirst : StateField .number
+  | packageAfter : StateField .number
   | functions : StateField .metadata
   | procedures : StateField .procedures
   | pure : StateField .truth
@@ -492,6 +507,9 @@ def StateField.name : StateField ty → String
   | .scalarNames => "scalar_names"
   | .assignedInFunctions => "assigned_in_functions"
   | .position => "position"
+  | .contextFirst => "context_first"
+  | .packageFirst => "package_first"
+  | .packageAfter => "package_after"
   | .functions => "functions"
   | .procedures => "procedures"
   | .pure => "pure"
@@ -508,6 +526,9 @@ def StateField.set : StateField ty → ParserState → ty.meaning → ParserStat
   | .scalarNames, state, value => {state with scalarNames := value}
   | .assignedInFunctions, state, value => {state with assignedInFunctions := value}
   | .position, state, value => {state with position := value}
+  | .contextFirst, state, value => {state with contextFirst := value}
+  | .packageFirst, state, value => {state with packageFirst := value}
+  | .packageAfter, state, value => {state with packageAfter := value}
   | .functions, state, value => {state with functions := value}
   | .procedures, state, value => {state with procedures := value}
   | .pure, state, value => {state with pure := value}
@@ -613,7 +634,7 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .neMode left right => decide (left.eval calls locals ≠ right.eval calls locals)
   | .procedureScalarBinding parameter =>
       let item := parameter.eval calls locals
-      ⟨item.first, item.after, item.bounds, false, item.bounds, decide (item.mode ≠ .input)⟩
+      {first := item.first, after := item.after, bounds := item.bounds, isStatic := false, declaredBounds := item.bounds, mutable := decide (item.mode ≠ .input)}
   | .mode value => value | .endStop => .endOnly
   | .procedureFormalAt procedures index => ProcedureBindings.parameter (procedures.eval calls locals) (index.eval calls locals)
   | .procedureFormal first after scalarKind bounds typeId parameterMode =>
@@ -624,7 +645,7 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .appendProcedureBoolean frame parameter =>
       let before := frame.eval calls locals
       let item := parameter.eval calls locals
-      {before with booleanNames := before.booleanNames ++ [⟨item.first, item.after, decide (item.mode ≠ .input)⟩]}
+      {before with booleanNames := before.booleanNames ++ [{first := item.first, after := item.after, mutable := decide (item.mode ≠ .input)}]}
   | .anyWritable procedures first =>
       ((procedures.eval calls locals).parameters.drop (first.eval calls locals - 1)).any (fun parameter => parameter.mode != .input)
   | .eqMode left right => decide (left.eval calls locals = right.eval calls locals)
@@ -652,14 +673,14 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .appendBoolean frame parameter =>
       let before := frame.eval calls locals
       let item := parameter.eval calls locals
-      {before with booleanNames := before.booleanNames ++ [⟨item.first, item.after, false⟩]}
+      {before with booleanNames := before.booleanNames ++ [{first := item.first, after := item.after, mutable := false}]}
   | .typeResult after scalarKind bounds typeId => ⟨after.eval calls locals, scalarKind.eval calls locals, bounds.eval calls locals, typeId.eval calls locals⟩
   | .stepResult state closed => ⟨state.eval calls locals, closed.eval calls locals⟩
   | .formal first after scalarKind bounds typeId => ⟨first.eval calls locals, after.eval calls locals, scalarKind.eval calls locals, bounds.eval calls locals, typeId.eval calls locals⟩
   | .signature first after formalFirst count scalarKind bounds => ⟨first.eval calls locals, after.eval calls locals,
       formalFirst.eval calls locals, count.eval calls locals, scalarKind.eval calls locals, bounds.eval calls locals⟩
   | .scalarBinding first after bounds mutable declared static => ⟨first.eval calls locals, after.eval calls locals,
-      bounds.eval calls locals, mutable.eval calls locals, declared.eval calls locals, static.eval calls locals⟩
+      bounds.eval calls locals, mutable.eval calls locals, declared.eval calls locals, static.eval calls locals, 0, 0⟩
   | .scan state assigned output => ⟨state.eval calls locals, assigned.eval calls locals, output.eval calls locals⟩
   | .add left right => left.eval calls locals + right.eval calls locals
   | .sub left right => left.eval calls locals - right.eval calls locals
@@ -684,7 +705,7 @@ def Expr.render : Expr ty → List String
       [".", "first", ",", "after", "=>"] ++ parameter.render ++ [".", "after", ",", "bounds", "=>"] ++
       parameter.render ++ [".", "bounds", ",", "static", "=>", "false", ",", "declared_bounds", "=>"] ++
       parameter.render ++ [".", "bounds", ",", "mutable", "=>"] ++ parameter.render ++
-      [".", "mode", "/=", "procedures", ".", "input", ")"]
+      [".", "mode", "/=", "procedures", ".", "input", ",", "qualifier_first", "=>", "0", ",", "qualifier_after", "=>", "0", ")"]
   | .mode .input => ["procedures", ".", "input"] | .mode .output => ["procedures", ".", "output"]
   | .mode .inputOutput => ["procedures", ".", "input_output"] | .endStop => ["end_only"]
   | .procedureFormalAt procedures index => procedures.render ++ [".", "parameters", "("] ++ index.render ++ [")"]
@@ -699,7 +720,7 @@ def Expr.render : Expr ty → List String
       frame.render ++ [".", "boolean_names", ".", "items", "with", "delta"] ++ frame.render ++
       [".", "boolean_names", ".", "count", "+", "1", "=>", "("] ++ parameter.render ++ [".", "first", ","] ++
       parameter.render ++ [".", "after", ","] ++ parameter.render ++
-      [".", "mode", "/=", "procedures", ".", "input", ")", ")", ")", ")"]
+      [".", "mode", "/=", "procedures", ".", "input", ",", "0", ",", "0", ",", "false", ",", "false", ")", ")", ")", ")"]
   | .anyWritable procedures first => ["(", "for", "some", "index", "in"] ++ first.render ++ [".."] ++
       procedures.render ++ [".", "parameter_count", "=>"] ++ procedures.render ++
       [".", "parameters", "(", "index", ")", ".", "mode", "/=", "procedures", ".", "input", ")"]
@@ -741,14 +762,15 @@ def Expr.render : Expr ty → List String
       frame.render ++ [".", "boolean_names", ".", "count", "+", "1", ",", "items", "=>", "("] ++
       frame.render ++ [".", "boolean_names", ".", "items", "with", "delta"] ++ frame.render ++
       [".", "boolean_names", ".", "count", "+", "1", "=>", "("] ++ parameter.render ++ [".", "first", ","] ++
-      parameter.render ++ [".", "after", ",", "false", ")", ")", ")", ")"]
+      parameter.render ++ [".", "after", ",", "false", ",", "0", ",", "0", ",", "false", ",", "false", ")", ")", ")", ")"]
   | .typeResult after scalarKind bounds typeId => ["("] ++ separated [after.render, scalarKind.render, bounds.render, typeId.render] ++ [")"]
   | .stepResult state closed => ["("] ++ separated [state.render, closed.render] ++ [")"]
   | .formal first after scalarKind bounds typeId => ["("] ++ separated [first.render, after.render, scalarKind.render, bounds.render, typeId.render] ++ [")"]
   | .signature first after formalFirst count scalarKind bounds => ["("] ++
       separated [first.render, after.render, formalFirst.render, count.render, scalarKind.render, bounds.render] ++ [")"]
   | .scalarBinding first after bounds mutable declared static => ["("] ++
-      separated [first.render, after.render, bounds.render, mutable.render, declared.render, static.render] ++ [")"]
+      separated [first.render, after.render, bounds.render, mutable.render, declared.render, static.render,
+        ["0"], ["0"]] ++ [")"]
   | .scan state assigned output => ["("] ++ separated [state.render, assigned.render, output.render] ++ [")"]
   | .add left right => left.render ++ ["+"] ++ right.render
   | .sub left right => left.render ++ ["-"] ++ right.render

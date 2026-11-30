@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-29T04:33:37.110839+00:00",
+  "managed_pid_present": false,
+  "launcher_pid_present": false,
+  "remaining_private_native_processes": [],
+  "original_run_lease": {
+    "path": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T043024-b45e098e3922/lease",
+    "device_major": 0,
+    "device_minor": 29,
+    "inode": 32509745,
+    "matching_proc_locks": []
+  }
+}

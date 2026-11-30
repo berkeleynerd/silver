@@ -1,0 +1,9 @@
+{
+  "finished_at": "2026-11-29T18:18:33.307770+00:00",
+  "completed_names": 17,
+  "requested_names": 17,
+  "compiler_sha256": "dcfe69c0218225de9f5c69040722aafd0a81d4a84164faf56827be5c2e48d122",
+  "affinity": [
+    0
+  ]
+}

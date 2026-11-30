@@ -1,0 +1,20 @@
+{
+  "original_full_namespace": {
+    "original_files": 3749,
+    "missing": [],
+    "changed": [],
+    "added_files": 0
+  },
+  "ordinary_solver_cache": {
+    "original_files": 156825,
+    "missing": [],
+    "changed": [],
+    "added_files": 1
+  },
+  "previous_failed_outcome": "failure",
+  "previous_outer_exit": {
+    "utc": "2026-11-28T23:03:34.665389+00:00",
+    "returncode": 1
+  },
+  "previous_packet_sha256": "64e1246ef441345d64b0bbd6bc4026389b09a9b72b881459740431d0e6e52b1d"
+}

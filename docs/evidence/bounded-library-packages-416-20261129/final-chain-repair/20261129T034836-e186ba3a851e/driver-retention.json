@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-29T03:49:28.555757+00:00",
+  "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/helper-gate-2",
+  "sha256": {
+    "launch.py": "2a06cfe4298996986c982ce5a96ae37718770990847a02fa70d754fd63596e90",
+    "launch.json": "b38b05beb14a87e6049c8b875a8f732e90d031d70b09262f04a334fb186e8860",
+    "outer-exit.json": "658e6e957d915813e0be051b0705cfef8cbabfe7d6f5c6162dd554e38dc0d3df",
+    "expected-inputs.json": "92e9d3802fe4055488715be946260adef9f4598fa853ce0c8c530c102e2efc0a",
+    "outer.log": "541d29b650d050fca675d7eb26c759aae84cc7a94ad0bba6906367073d83d8cd"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "rechecked_at": "2026-11-29T04:25:04.145802+00:00",
+  "run_id": "20261129T042410-aab88f744c07",
+  "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416",
+  "outcome": "success",
+  "duration_seconds": 40.479417981,
+  "started_at": "2026-11-29T04:24:13.423103+00:00",
+  "finished_at": "2026-11-29T04:24:53.902730+00:00",
+  "scope": "complete",
+  "allocation": {
+    "memory_mb": {
+      "actual": 16384,
+      "automatic": null,
+      "requested": 16384
+    },
+    "threads": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    },
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "captured_sources": 1779,
+  "captured_tools": 2,
+  "changed_before_next_run": {
+    "sources": [],
+    "tools": []
+  },
+  "retained": {
+    "events.jsonl": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T042410-aab88f744c07/events.jsonl",
+      "sha256": "37cca3f58fed3a0d6b8d51bc0c6757e63d0b98284f9cfa00b29bfc40dbe67717"
+    },
+    "lean-proof.log": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T042410-aab88f744c07/lean-proof.log",
+      "sha256": "7e204bb78c0452b1045ad54406ab293343c8d57329c2dc2fc4d8a6c595861ecc"
+    },
+    "lean-evidence.json": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261129T042410-aab88f744c07/lean-evidence.json",
+      "sha256": "25bbdc2345264fcf577416eecc6c90b2ce2f6da758daed1fddcfcbe79d3dcb86"
+    }
+  },
+  "failure_keys": [],
+  "fresh_audit": [
+    "Silver axiom audit passed: 219642 declarations; foundations: [propext, Classical.choice, Quot.sound]",
+    "Silver axiom audit passed: 219642 declarations; foundations: [propext, Classical.choice, Quot.sound]"
+  ]
+}

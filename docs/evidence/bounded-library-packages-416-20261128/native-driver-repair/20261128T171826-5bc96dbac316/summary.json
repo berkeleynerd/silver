@@ -1,0 +1,107 @@
+{
+  "run": "20261128T171826-5bc96dbac316",
+  "entity": "Silver_Application_Units.Pack",
+  "selector": "--limit-subp=silver_application_units.ads:89",
+  "outcome": "success",
+  "input_manifest_sha256": "450d43c4a0824dc491e9689d56ba210d5917419e963ea06cf2158534ea16b3df",
+  "input_recheck": {
+    "count": 2671,
+    "mismatches": []
+  },
+  "tool_recheck": {
+    "count": 12,
+    "mismatches": []
+  },
+  "source_sha256": {
+    "src/silver.adb": "3c03c14f84df58c287f166a3d872eb9e8cac8f106ef3082da6202c96f061c8c2",
+    "src/silver_application_report_metadata.ads": "84e39ca8848a355f2d153d550aaca07ebac589eb2dbc0d7cc8a4d9c255141f4e",
+    "src/silver_application_units.ads": "b43c74d6eb6a6671e70fc3e6a50a0b90d89aff78ce3bb3c960d0661b5242f038",
+    "src/silver_application_units.adb": "36643a0dbda4a1530ad30c97bdbf9c8597a208fc89c402f2389cfcae606b10cb",
+    "src/silver_function_bindings.ads": "190a07da5153ebd429128f8b6fb975042542f54d0d6ec8a27e46e3c216001c33",
+    "src/silver_procedure_bindings.ads": "66904227e5789474c631caa421306975d5e394ae0378d6181fa6c8a50ce5ddfd"
+  },
+  "checked_at_utc": "2026-11-28T17:21:27.225756+00:00",
+  "start_utc": "2026-11-28T17:18:29.580007+00:00",
+  "finish_utc": "2026-11-28T17:18:54.574691+00:00",
+  "duration_seconds": 25.002,
+  "allocation": {
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "options": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "focused_report": {
+    "entity_count": 1,
+    "flow_checks": 2,
+    "proof_checks": 55,
+    "subprograms": [
+      "Silver_Application_Units.Pack"
+    ]
+  },
+  "coverage": {
+    " 1": "all"
+  },
+  "progress": "PROGRESS_PROOF",
+  "stop_reason": "STOP_REASON_NONE",
+  "skip_flow_proof": [],
+  "skip_proof": [],
+  "pragma_assume": [],
+  "termination_rules": [
+    "SUBPROGRAM_TERMINATION"
+  ],
+  "severity_by_category": {
+    "flow": {
+      "info": 2
+    },
+    "proof": {
+      "info": 55
+    }
+  },
+  "unresolved": [],
+  "original_roots_on_these_inputs": [],
+  "raw_warn_error_by_rule": {},
+  "array_and_reassociation_advisories": [],
+  "artifacts": {
+    "events.jsonl.gz": {
+      "uncompressed_bytes": 462244,
+      "uncompressed_sha256": "c0b43467ab6eb9d93b3e19de245b12afa77dff3a4bcf4ba0d9135e6c02c5e9f7"
+    },
+    "native.log.gz": {
+      "uncompressed_bytes": 9601,
+      "uncompressed_sha256": "cda2d150eee91bdd95d5ea28d4de65162ff7f8ed347f355b94adb572a3de28d9"
+    },
+    "silver_application_units.spark.gz": {
+      "uncompressed_bytes": 106829,
+      "uncompressed_sha256": "f40fd4719487fc6cf7bf74038cc5e669cb600d61d501a3e3a488f0e55890f945"
+    },
+    "gnatprove.out.gz": {
+      "uncompressed_bytes": 8627,
+      "uncompressed_sha256": "387673a0ecb9cbdbc492889c3275bbff22b8bc6e51fecc56bd556fc340757d8e"
+    },
+    "gnatprove.sarif.gz": {
+      "uncompressed_bytes": 261823,
+      "uncompressed_sha256": "d345571265691d1f2c63722015c3f09cd0461a88b061c6255a6042fc3bea4bc9"
+    }
+  }
+}

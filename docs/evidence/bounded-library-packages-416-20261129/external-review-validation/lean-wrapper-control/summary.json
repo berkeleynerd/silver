@@ -1,0 +1,243 @@
+{
+  "host": "linux-x86_64",
+  "target": "Silver.ApplicationAdmissionPackageComposition",
+  "old_source_commit": "8c3c57994191bd90308911b28c4594be767e0874",
+  "checked_source_commit": "065bab040f8db76bf46f0a4cb0bff8b40e28e88d",
+  "integrated_primary_commit": "933c5541ba1f071d67f085109242cd17a9499f87",
+  "review_record_commit": "fb4c0acf99",
+  "source_patch_bytes": 4690,
+  "source_patch_matches_committed_delta": true,
+  "captured_source_map_changed_files": [
+    "proof/Silver/ApplicationAdmissionPackageComposition.lean"
+  ],
+  "captured_configurations_and_tool_maps_equal": true,
+  "checked_module_sha256": "61fa51732e3b21be817b14e4a84ec895c4e79a9f1790595b6f7d521b5ffdcead",
+  "runs": [
+    {
+      "run": "20261130T004958-58935b615192",
+      "driver_attempt": "wrapper-control-01",
+      "managed_outcome": "failure",
+      "managed_seconds": 24.794208627,
+      "outer_exit": 1,
+      "outer_interval_seconds_from_launch_exit": 28.585693,
+      "launch": {
+        "command": [
+          "/usr/bin/python3",
+          "scripts/check_lean.py",
+          "--task",
+          "424-review-lean",
+          "--memory-mb",
+          "16384",
+          "--target",
+          "Silver.ApplicationAdmissionPackageComposition"
+        ],
+        "time": "2026-11-30T00:49:58.404069+00:00",
+        "commit": "8c3c57994191bd90308911b28c4594be767e0874",
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "stack_bytes": [
+          16777216,
+          -1
+        ],
+        "memory": [
+          "MemTotal:       65931660 kB",
+          "MemAvailable:   63098924 kB",
+          "SwapTotal:             0 kB"
+        ]
+      },
+      "child_maxrss_kib": 1069668,
+      "allocation": {
+        "memory_mb": {
+          "actual": 16384,
+          "automatic": null,
+          "requested": 16384
+        },
+        "threads": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        },
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "configuration": {
+        "clean": false,
+        "memory_mb": 16384,
+        "provenance": false,
+        "replay": false,
+        "threads": 8,
+        "workers": 0
+      },
+      "captured_input_files": 1796,
+      "captured_target_source_sha256": "a1a24655cb105d682ad0ad3858028f1a11a60d628ed3c89a1bced7567b34f68f",
+      "tools_sha256": {
+        ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d",
+        ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+      },
+      "phases": [
+        {
+          "elapsed_seconds": 17.096,
+          "exit_code": 1,
+          "finished_at": "2026-11-30T00:50:26.951017+00:00",
+          "phase": "build",
+          "started_at": "2026-11-30T00:50:09.855392+00:00"
+        }
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ApplicationAdmissionPackageComposition.lean:111:114:Tactic `simp` failed with a nested error:",
+        "lean:build:Silver/ApplicationAdmissionPackageComposition.lean:136:18:This simp argument is unused:",
+        "lean:build:Silver/ApplicationAdmissionPackageComposition.lean:148:59:This simp argument is unused:",
+        "lean:build:Silver/ApplicationAdmissionPackageComposition.lean:175:91:Tactic `simp` failed with a nested error:",
+        "lean:build:Silver/ApplicationAdmissionPackageComposition.lean:99:63:Tactic `simp` failed with a nested error:"
+      ],
+      "simp_timeouts": 3,
+      "heartbeat_limit": 200000,
+      "unused_simp_arguments": 2,
+      "fresh_audit_completed": false
+    },
+    {
+      "run": "20261130T005146-8fc8ef140e69",
+      "driver_attempt": "wrapper-control-02",
+      "managed_outcome": "success",
+      "managed_seconds": 20.581497789,
+      "outer_exit": 0,
+      "outer_interval_seconds_from_launch_exit": 24.260488,
+      "launch": {
+        "command": [
+          "/usr/bin/python3",
+          "scripts/check_lean.py",
+          "--task",
+          "424-review-lean",
+          "--memory-mb",
+          "16384",
+          "--target",
+          "Silver.ApplicationAdmissionPackageComposition"
+        ],
+        "time": "2026-11-30T00:51:45.899977+00:00",
+        "commit": "8c3c57994191bd90308911b28c4594be767e0874",
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "stack_bytes": [
+          16777216,
+          -1
+        ],
+        "memory": [
+          "MemTotal:       65931660 kB",
+          "MemAvailable:   63067164 kB",
+          "SwapTotal:             0 kB"
+        ]
+      },
+      "child_maxrss_kib": 2110876,
+      "allocation": {
+        "memory_mb": {
+          "actual": 16384,
+          "automatic": null,
+          "requested": 16384
+        },
+        "threads": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        },
+        "workers": {
+          "actual": 8,
+          "automatic": 8,
+          "requested": null
+        }
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "configuration": {
+        "clean": false,
+        "memory_mb": 16384,
+        "provenance": false,
+        "replay": false,
+        "threads": 8,
+        "workers": 0
+      },
+      "captured_input_files": 1796,
+      "captured_target_source_sha256": "61fa51732e3b21be817b14e4a84ec895c4e79a9f1790595b6f7d521b5ffdcead",
+      "tools_sha256": {
+        ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d",
+        ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+      },
+      "phases": [
+        {
+          "elapsed_seconds": 5.381,
+          "exit_code": 0,
+          "finished_at": "2026-11-30T00:52:02.334592+00:00",
+          "phase": "build",
+          "started_at": "2026-11-30T00:51:56.953830+00:00"
+        },
+        {
+          "elapsed_seconds": 4.245,
+          "exit_code": 0,
+          "finished_at": "2026-11-30T00:52:07.812574+00:00",
+          "phase": "audit",
+          "started_at": "2026-11-30T00:52:03.567809+00:00"
+        }
+      ],
+      "failure_keys": [],
+      "fresh_audit_completed": true,
+      "audited_modules": 790,
+      "audited_declarations": 85812,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_version": "4.34.1",
+      "warm_build": true,
+      "fresh_target_build_log": "Built Silver.ApplicationAdmissionPackageComposition (1.7s)",
+      "focused_evidence_elapsed_seconds": 23.824,
+      "clean_build": false,
+      "independent_kernel_replay": null
+    }
+  ],
+  "scope_exclusions": [
+    "authoritative wrapper source checks",
+    "concrete native callee joins",
+    "closed joint Imports model",
+    "public original-source assurance endpoints",
+    "complete source/module/axiom/provenance checkpoint"
+  ],
+  "verification_scope": "Original completed driver/managed captures, their exact source delta and Git snapshots. Current mutable validator sources are not claimed equal to earlier captures.",
+  "collected_utc": "2026-11-30T01:11:47.332413+00:00"
+}

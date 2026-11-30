@@ -1,0 +1,13 @@
+# Independent Main scalar-header determinacy review
+
+I reviewed `ApplicationPackageMainHeaderSyntaxUnique.lean` at `6321a15a32`. Its Git blob matches the introduction at `4e8342b4b8`. I found no actionable defect in the source argument.
+
+- **Raw range endpoints.** `Header.SourceAt` binds the entire incoming parser state. Absence and presence of `range` have contradictory token tests. When it is present, the same scalar and array tables, zero name mask, enabled sign and full element-read mode feed the canonical expression parser. Its result fixes the low expression. The equal low-reader results give the same position for `..` and hence the same input for the high expression. The bounds needed for canonical parsing follow from `fixedAfter_result_bound` for each token, for arbitrary starting positions. This matches `Scalar_Constraint_At` and the defaults of `Read_Expression`. See `ApplicationPackageMainHeaderSyntaxUnique.lean` lines 11–48 and `silver_output_profile.adb` lines 1485–1509.
+- **Top-level and local order.** A scalar header is emitted exactly when the callable, array-type and subtype alternatives fail and the scalar reader succeeds. Every other constructor advances with the same `declarationAt` result, including both array kinds and both Character/String alternatives. `begin` ends the walk. In callable locals, integer and Boolean declarations use the native scalar-first order. Matched scalar rows compare their incoming states and both raw endpoint expressions before the induction continues. See the helper at lines 50–159 and `silver_output_profile.adb` at lines 2691, 2766 and 6980.
+- **Independent histories.** The callable comparison handles function, procedure, other and stop for both readings. Source acceptance rules out mismatched alternatives. Two callable readings start locals at the same header frame and continue at the same callable reader result, even when their definitions, auxiliary checks or final frames were initially quantified independently. `MainHeaders.SourceAt` uses the common source indices and inventory fields and ignores the identity of the evidence witness. `main_headers` constructs the inventories from the existing declaration histories. The uniqueness theorem adds no chosen reading, discharge premise, capacity limit or equality of header lists. See the helper at lines 161–199 and `ApplicationPackageOriginalScalarHeaders.lean` at lines 234–246 and 318–340.
+
+This was static source review. Lean elaboration and kernel acceptance of the new helper remain unverified.
+
+## Review attribution
+
+Selected reviewer: GPT-6 Astra / Max. Reviewed on 2026-11-29. Runtime-confirmed model/effort, elapsed time and token/cost measurements are unavailable. No compiler, proof tool, solver or test was run.

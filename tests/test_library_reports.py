@@ -15,6 +15,86 @@ from scripts.platforms import alire_command, native_layout, tool_environment
 
 ROOT = Path(__file__).resolve().parents[1]
 ACCEPTED_REPORTS = ROOT / "docs/evidence/advisory-policy-391-20261116/auditors"
+PACKAGE_REPORTS = (ROOT / "docs/evidence/bounded-library-packages-416-20261122/report-policy"
+                   / "package-selected-policy-probe")
+
+
+def package_report_fixture():
+    """Retained producer reports; expected metadata is read from the source declarations.
+
+    The native probe derives its own inventory from these three original sources.
+    The Python auditor gets the independently written inventory below, never one
+    inferred from the reports under test.
+    """
+    sources = tuple((PACKAGE_REPORTS / "src" / name).read_text() for name in
+                    ("audit_state.ads", "audit_state.adb", "main.adb"))
+    reports = {unit: json.loads((PACKAGE_REPORTS / "reports" / (unit + "~1.spark")).read_text())
+               for unit in ("main", "audit_state")}
+    inventory = dict(
+        name="Audit_State", assigned=True, functions=("Read", "Ignore"),
+        procedures={"Produce": ("Answer",), "Depend": (), "Reset": (), "Replace": ()},
+        formals={"Produce": (("Answer", "out"), ("Unread", "in")),
+                 "Depend": (("Value", "in out"), ("Drop", "in")),
+                 "Reset": (), "Replace": (), "Read": (), "Ignore": (("Unused", "in"),)},
+        states=("Stored", "Never", "Flag"),
+        writes={"Produce": (), "Depend": (), "Reset": ("Stored", "Flag"),
+                "Replace": ("Stored",)},
+    )
+    return sources, reports, inventory
+
+
+def package_import_report():
+    report = package_report_fixture()[1]["main"]
+    report["entities"][" 42"] = {"name": "Audit_State.Reset", "sloc": [
+        {"file": "audit_state.ads", "line": 7, "column": 14}]}
+    report["assumptions"] = [{"claim": {"arg": 1, "predicate": "CLAIM_EFFECTS"},
+                              "assumptions": [{"arg": 42, "predicate": "CLAIM_EFFECTS"}]}]
+    return report
+
+
+def package_report_rejections():
+    """Single policy mutations shared by native and Python auditor tests."""
+    base = package_report_fixture()[1]
+    value = copy.deepcopy(base["audit_state"])
+    value["spark"].pop(" 3")
+    yield "missing owned coverage", "audit_state", value, "application coverage"
+    value = copy.deepcopy(base["audit_state"])
+    value["entities"].pop(" 7")
+    value["spark"].pop(" 7")
+    value["assumptions"] = [item for item in value["assumptions"] if item["claim"]["arg"] != 7]
+    yield "missing unused routine", "audit_state", value, "missing or duplicate source procedure"
+    value = copy.deepcopy(base["audit_state"])
+    value["flow"] = [r for r in value["flow"]
+                     if not (r["rule"] == "SUBPROGRAM_TERMINATION" and r["entity"] == 1)]
+    yield "missing function termination", "audit_state", value, "missing source function termination"
+    value = copy.deepcopy(base["audit_state"])
+    value["flow"] = [r for r in value["flow"] if r["rule"] != "UNINITIALIZED"]
+    yield "missing output initialization", "audit_state", value, "missing source procedure output"
+    value = copy.deepcopy(base["audit_state"])
+    next(r for r in value["flow"] if r["rule"] == "UNINITIALIZED")["file"] = "audit_state.adb"
+    yield "wrong output origin", "audit_state", value, "unexpected procedure output initialization"
+    value = copy.deepcopy(base["audit_state"])
+    next(r for r in value["flow"] if r["rule"] == "SUBPROGRAM_TERMINATION")["file"] = "audit_state.adb"
+    yield "wrong termination origin", "audit_state", value, "unexpected function termination"
+    value = copy.deepcopy(base["audit_state"])
+    value["assumptions"].append({"claim": {"arg": 5, "predicate": "CLAIM_POST"}, "assumptions": []})
+    yield "package postcondition claim", "audit_state", value, "unapproved claim"
+    value = package_import_report()
+    value["entities"][" 42"]["name"] = "Audit_State.Unknown"
+    yield "undeclared package import", "main", value, "unexpected entities"
+    value = package_import_report()
+    value["entities"][" 42"]["sloc"][0]["file"] = "audit_state.adb"
+    yield "wrong import origin", "main", value, "unexpected entity declaration"
+    value = copy.deepcopy(base["main"])
+    next(r for r in value["flow"] if '"audit_state.stored"' in r["message"]["text"])["message"] = {
+        "text": '"audit_state.never" is set by "Reset" but not used after the call'}
+    yield "unwritten declared state", "main", value, "assignment: unexpected flow diagnostic"
+    value = copy.deepcopy(base["main"])
+    next(r for r in value["flow"] if '"audit_state.flag"' in r["message"]["text"])["message"] = {
+        "text": '"audit_state.flag" is set by "Replace" but not used after the call'}
+    # Reset writes Flag; Replace only writes Stored. Neither has explicit
+    # writable formals, so a package-wide union or copy-back rule cannot suffice.
+    yield "state written only by another callee", "main", value, "assignment: unexpected flow diagnostic"
 
 
 def accepted_report_cases():
@@ -294,17 +374,34 @@ end Probe;
         cls.temp.cleanup()
 
     def accepts(self, value: dict | str, interface: bool = False, *, kind: str | None = None,
-                application_source: str | None = None) -> bool:
+                application_source: str | None = None,
+                package_sources: tuple[str, str, str] | None = None) -> bool:
         source = value if isinstance(value, str) else json.dumps(value)
         command = [self.directory / "library_reports_probe",
                    kind if kind else "interface" if interface else "body"]
         if application_source is not None:
             command.append(application_source)
+        if package_sources is not None:
+            self.assertIsNone(application_source)
+            self.assertIn(kind, ("package-main", "package-body"))
+            command.extend(package_sources)
         result = subprocess.run(command,
                                 input=source, capture_output=True, text=True, timeout=10)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn(result.stdout, ("accepted\n", "rejected\n"))
         return result.stdout == "accepted\n"
+
+    def test_package_report_policy_uses_original_source_metadata(self) -> None:
+        sources, reports, _ = package_report_fixture()
+        for unit, report in reports.items():
+            with self.subTest(unit=unit):
+                self.assertTrue(self.accepts(report, package_sources=sources,
+                    kind="package-main" if unit == "main" else "package-body"))
+        self.assertTrue(self.accepts(package_import_report(), kind="package-main", package_sources=sources))
+        for label, unit, report, _ in package_report_rejections():
+            with self.subTest(mutation=label):
+                self.assertFalse(self.accepts(report, package_sources=sources,
+                    kind="package-main" if unit == "main" else "package-body"))
 
     def test_main_complete_reports_and_optimized_empty_checks(self) -> None:
         for count in (0, 1, 2, 9):
@@ -939,7 +1036,7 @@ end Probe;
 
     def test_application_report_bound_preserves_runtime_domain(self) -> None:
         data = json.dumps(assignment_report(False))
-        padded = data + " " * (67_108_864 - len(data))
+        padded = data + " " * (268_435_456 - len(data))
         self.assertTrue(self.accepts(padded, kind="static"))
         self.assertFalse(self.accepts(padded + " ", kind="static"))
         runtime = json.dumps(report())

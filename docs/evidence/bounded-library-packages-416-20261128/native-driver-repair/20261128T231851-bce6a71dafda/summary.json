@@ -1,0 +1,113 @@
+{
+  "run": "20261128T231851-bce6a71dafda",
+  "source_commit": "22ba4b539f346bcbd8817265286d3620b2b74c57",
+  "sha256": "3d8b88c03e6f935ee3502bb62cce32f917dd78b9e393f7ffb61c25c972b82b2f",
+  "previous_run": "20261128T174527-fc6100058a6b",
+  "only_changed_prepared_input": "src/silver_package_bindings.adb",
+  "input_hashes_rechecked": 2671,
+  "tool_hashes_rechecked": 12,
+  "identical_tools_to_previous": true,
+  "policy": "canonical focused whole-selection",
+  "options": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "scope": [
+    "compiler",
+    "silver_package_bindings"
+  ],
+  "outcome": "success",
+  "focused_report": {
+    "entity_count": 15,
+    "flow_checks": 28,
+    "proof_checks": 123
+  },
+  "entity_coverage": {
+    "Silver_Package_Bindings.Lookup_Routine": "all",
+    "Silver_Package_Bindings.In_Unit": "all",
+    "Silver_Package_Bindings.Lookup_Export": "all",
+    "Silver_Package_Bindings.Export_Lookup_Model": "all",
+    "Silver_Package_Bindings.Within": "all",
+    "Silver_Package_Bindings.Is_Identifier": "all",
+    "Silver_Package_Bindings": "all",
+    "Silver_Package_Bindings.Union": "all",
+    "Silver_Package_Bindings.Routine_Lookup_Model": "all",
+    "Silver_Package_Bindings.Complete_Metadata": "all",
+    "Silver_Package_Bindings.Same_Name": "all",
+    "Silver_Package_Bindings.Valid_Name": "all",
+    "Silver_Package_Bindings.Lookup_State": "all",
+    "Silver_Package_Bindings.Valid_Metadata": "all",
+    "Silver_Package_Bindings.State_Lookup_Model": "all"
+  },
+  "full_domain_valid_metadata": {
+    "declaration": [
+      {
+        "column": 13,
+        "file": "silver_package_bindings.ads",
+        "line": 164
+      }
+    ],
+    "checks": {
+      "flow": 2,
+      "proof": 61
+    }
+  },
+  "all_flow_proof_informational_without_suppression": true,
+  "empty_skip_and_pragma_assume_lists": true,
+  "warn_error_by_rule": {
+    "contracts-recursive": 3,
+    "numeric-variant": 3
+  },
+  "package_reassociation_rows_in_spark_and_sarif": 0,
+  "host": "linux-x86_64",
+  "allocation": {
+    "workers": {
+      "actual": 8,
+      "automatic": 8,
+      "requested": null
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "start_utc": "2026-11-28T23:18:54.885198+00:00",
+  "finish_utc": "2026-11-28T23:19:22.749310+00:00",
+  "managed_seconds": 27.87,
+  "inputs_sha256_manifest_digest": "0fc6da36cfb811cebd154bdca8ce80a6d13ffdc35c15c3e08055e0b08e7d4806",
+  "archive": {
+    "events.jsonl.gz": {
+      "sha256_uncompressed": "c4c405c86a7f8e82e1dd5aaad0a7c9a34855c4847b333a0ff77ccdbb9295fb3f",
+      "bytes_uncompressed": 462099
+    },
+    "native.log.gz": {
+      "sha256_uncompressed": "4ea4d9562d0f541521087e386e2f009ddb80414177e49c422b181f6273394a9e",
+      "bytes_uncompressed": 11706
+    },
+    "silver_package_bindings.spark.gz": {
+      "sha256_uncompressed": "08d81c5ec981ca0b5f9d92e5e83ba96d26d3eadfe9b788f444580a34ecbafe41",
+      "bytes_uncompressed": 252912
+    },
+    "gnatprove.sarif.gz": {
+      "sha256_uncompressed": "b218a14ac3e0e70a5df569c0b001f186da1128a10feeb221d34e16e58cb1d8d5",
+      "bytes_uncompressed": 82133
+    },
+    "gnatprove.out.gz": {
+      "sha256_uncompressed": "7580c51e98bdc98a2a94d867b1254fe7adde09f5a0fdab8efcd56f1c9a58e0e9",
+      "bytes_uncompressed": 4842
+    }
+  },
+  "recheck_utc": "2026-11-28T23:21:19.764293+00:00"
+}

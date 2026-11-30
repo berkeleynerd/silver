@@ -1,0 +1,10 @@
+{
+  "started_at": "2026-11-29T15:42:38.828085+00:00",
+  "finished_at": "2026-11-29T15:44:08.748088+00:00",
+  "returncode": 0,
+  "elapsed_seconds": 89.92001334400265,
+  "source_inputs_unchanged": true,
+  "compiler_unchanged": true,
+  "complete_proof_source_tool_applicability": true,
+  "reserved_workers_at_terminal": 0
+}

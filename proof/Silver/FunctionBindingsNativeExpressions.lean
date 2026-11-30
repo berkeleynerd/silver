@@ -208,7 +208,7 @@ def validMetadataBody : Expr .truth :=
         (.gt (.field .formalFirst item) (.number 0)))
         (.le (.field .formalFirst item) (.field .parameterCount functions)))
         (.le (.field .formalCount item)
-          (.natAdd (.natSub (.field .parameterCount functions) (.field .formalFirst item)) (.number 1))))
+          (.natAdd (.group (.natSub (.field .parameterCount functions) (.field .formalFirst item))) (.number 1))))
         (.not (.app (.function .isEmpty) (.field .resultBounds item))))
 
 def appendFormalBody : Expr .metadata := .extendFormal (.variable "functions") (.variable "item")

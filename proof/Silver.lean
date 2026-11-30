@@ -1,5 +1,10 @@
 module
 
+public import Silver.ApplicationUnits
+public import Silver.ApplicationPackageOriginalSourceAssurance
+public import Silver.ApplicationPackageModelImports
+public import Silver.PackageDefinitions
+
 public import Silver.Source
 public import Silver.PredicateCorrespondence
 public import Silver.PredicateNativeSourceBridge
@@ -44,5 +49,13 @@ public import Silver.ScalarFunctionFrameFlow
 public import Silver.ProcedureBindingsSourceBridge
 public import Silver.ProcedureMetadataSemantics
 public import Silver.ProcedureMetadataSourceBridge
+
+-- Package lemmas and exact-source checks retained in the whole-project audit.
+public import Silver.ApplicationPackageBasicChecking
+public import Silver.ApplicationPackageBooleanInitializerCandidate
+public import Silver.ApplicationPackageRoutineFrameBinding
+public import Silver.ApplicationPackageSpellingSourceChecks
+public import Silver.ApplicationPhasedAssurance
+public import Silver.NamesOperationSourceChecks
 
 @[expose] public section

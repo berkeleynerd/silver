@@ -1,0 +1,22 @@
+{
+  "retained_at": "2026-11-29T03:37:45.328860+00:00",
+  "run_id": "20261128T234803-805bb23cfc5a",
+  "outer_exit": {
+    "utc": "2026-11-29T03:36:31.036537+00:00",
+    "returncode": 0
+  },
+  "files": {
+    "outer-exit.json": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/final-package-driver/outer-exit.json",
+      "uncompressed_sha256": "bac3a8aedf449661d6cc5dced10152d47ff44259b180345f352576f08a6fc0b2",
+      "retained_sha256": "bac3a8aedf449661d6cc5dced10152d47ff44259b180345f352576f08a6fc0b2",
+      "bytes": 67
+    },
+    "outer.log.gz": {
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/final-package-driver/outer.log",
+      "uncompressed_sha256": "11ec50806ee6bdf1cfd4ea69f8ad762375988c086d98f933a6c290cb8e6c024a",
+      "retained_sha256": "164dcf13ca91469d080f96845ceff1c87fbe8556200fd6808712ccbc87d7ef4d",
+      "bytes": 120887
+    }
+  }
+}

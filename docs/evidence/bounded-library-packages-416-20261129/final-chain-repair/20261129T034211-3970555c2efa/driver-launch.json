@@ -1,0 +1,107 @@
+{
+  "utc": "2026-11-29T03:42:11.097921+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "scripts/check_lean.py",
+    "--task",
+    "#416",
+    "--memory-mb",
+    "16384",
+    "--target",
+    "Silver.ApplicationPackageOriginalElaborationStore",
+    "--target",
+    "Silver.ApplicationStringBoundsExecution",
+    "--target",
+    "Silver.ApplicationStringBoundsPaths",
+    "--target",
+    "Silver.ApplicationStringBoundsSafety",
+    "--target",
+    "Silver.ApplicationPackageMainStringBounds"
+  ],
+  "implementation_base_commit": "0fc1527c41fe93d6b84b44b429abaeb9bbc71971",
+  "guarded_uncommitted_changes": [
+    {
+      "path": "proof/Silver/ApplicationPackageOriginalInitialization.lean",
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/ApplicationPackageOriginalInitialization.lean",
+      "before_sha256": "b2c26d85174f42b488d3ba6e774ee633ba0b963ddbb384ca16e490ca07fd0b63",
+      "after_sha256": "12712fcea5a6c6e4cd71aa757c78f32b3477abc3903f0284a66534f82095b7ce"
+    },
+    {
+      "path": "proof/Silver/ApplicationPackageOriginalAssembly.lean",
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/ApplicationPackageOriginalAssembly.lean",
+      "before_sha256": "7a8ca8e2fe2d9b3cb491c3f69053cdd07f4a14ad43aee6f76a64190537b8aa21",
+      "after_sha256": "85124a30283698cf1b8734db6461b6f4d68ac79fa938ae79acc445f1cc4bebe7"
+    },
+    {
+      "path": "proof/Silver/ApplicationPackageOriginalAssurance.lean",
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/ApplicationPackageOriginalAssurance.lean",
+      "before_sha256": "a9fa9c89f3e36ef854dab3732335814856cf52a0754293be476bb43ffce7f42b",
+      "after_sha256": "efd19973ad2714e7852fe755b6af11aa034eb689e369f70c25827a852ae5c3ab"
+    },
+    {
+      "path": "proof/Silver/ApplicationPackageOriginalToolAssurance.lean",
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/ApplicationPackageOriginalToolAssurance.lean",
+      "before_sha256": "865a810a9df5e54eb8623dd063f4ab7eadcb7f627cd9a01263918d12f63d90b4",
+      "after_sha256": "217e7e1809ea18b65cc965643603b98e6316d458710384aeb1796e12f0e0c1a2"
+    },
+    {
+      "path": "proof/Silver/ApplicationPackageOriginalSourceAssurance.lean",
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/ApplicationPackageOriginalSourceAssurance.lean",
+      "before_sha256": "0e3614aa70d5a9c1ae42036968727b64f848f461df6c9faad6a61171c112e68d",
+      "after_sha256": "4e82e17b541378b06eb69bc1de34cd61dece3159eb435a1997c0f3f553f3f076"
+    },
+    {
+      "path": "proof/Silver/ApplicationPackageOriginalElaborationStore.lean",
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/ApplicationPackageOriginalElaborationStore.lean",
+      "before_sha256": null,
+      "after_sha256": "26b2b054698c50cb7f2951f8604a7cd228c031cb7ab78b4297a4a9587af88ed2"
+    },
+    {
+      "path": "proof/Silver/ApplicationPackageOriginalElaboration.lean",
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/ordered-elaboration-430/ApplicationPackageOriginalElaboration.lean",
+      "before_sha256": null,
+      "after_sha256": "edd85d920b589ad9c0190bcc3885e7f2eeefbb0d2dbafca33bffd823802e4e09"
+    },
+    {
+      "path": "proof/Silver/ApplicationStringBoundsExecution.lean",
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/431-application-bounds/proof/Silver/ApplicationStringBoundsExecution.lean",
+      "before_sha256": null,
+      "after_sha256": "1f09e48114687922bb8d6f86918b677f1fb1fc61233fdf4a3a9c7e99eec8de64"
+    },
+    {
+      "path": "proof/Silver/ApplicationStringBoundsPaths.lean",
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/431-application-bounds/proof/Silver/ApplicationStringBoundsPaths.lean",
+      "before_sha256": null,
+      "after_sha256": "1af27797ee3135caad972ee284a2d7b0dbaad2e6ca8eacc58c00605c22aa5695"
+    },
+    {
+      "path": "proof/Silver/ApplicationStringBoundsSafety.lean",
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/431-application-bounds/proof/Silver/ApplicationStringBoundsSafety.lean",
+      "before_sha256": null,
+      "after_sha256": "a08bc029bc9d968d456a412ec70c679c9c3287d915ac6201aaac0aa51ba3a692"
+    },
+    {
+      "path": "proof/Silver/ApplicationPackageMainStringBounds.lean",
+      "origin": "/home/canto/src/github.com/berkeleynerd/silver/tmp/431-application-bounds/proof/Silver/ApplicationPackageMainStringBounds.lean",
+      "before_sha256": null,
+      "after_sha256": "567c80f97638e283eaf2462f1e27513de768eb4aa91d654d93f5ca63d02af77c"
+    }
+  ],
+  "launch_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "reserved_workers_before_launch": 0,
+  "allocation_choice": "Automatic available CPUs for focused mathematical helper contracts; prior dense unchanged source candidates are cached.",
+  "memory_before_launch": {
+    "MemTotal": "65931660 kB",
+    "MemAvailable": "63697068 kB",
+    "SwapTotal": "0 kB"
+  }
+}

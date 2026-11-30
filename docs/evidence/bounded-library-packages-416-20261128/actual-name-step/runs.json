@@ -1,0 +1,265 @@
+{
+  "step-model": {
+    "run": "20261128T074603-c856f9aa2897",
+    "started": "2026-11-28T07:46:06.970679+00:00",
+    "finished": "2026-11-28T07:46:32.752341+00:00",
+    "outcome": "success",
+    "targets": [
+      "Silver.ProcedureNameFreeNative"
+    ],
+    "workers": 8,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": 8192,
+        "automatic": null,
+        "requested": 8192
+      },
+      "threads": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      },
+      "workers": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      }
+    },
+    "fingerprint": "c74bd393a813a607b8c95668495eabd309a1275be60f9af7c449226633667ae8",
+    "console_sha256": "4ff97b02af3f5c94b2c96f82ced06b369f9e0f80a5ad869d8e81a63e81b034a0",
+    "sources_exact_recheck": 1767,
+    "tools_exact_recheck": 2,
+    "checked_at": "2026-11-28T07:47:25.185949+00:00",
+    "fresh_audit": "Silver axiom audit passed: 16497 declarations; foundations: [propext, Classical.choice, Quot.sound]"
+  },
+  "grammar": {
+    "run": "20261128T075000-6896eb3741ad",
+    "started": "2026-11-28T07:50:03.735843+00:00",
+    "finished": "2026-11-28T07:51:02.569579+00:00",
+    "outcome": "success",
+    "targets": [
+      "Silver.ProcedureNameActualsApart"
+    ],
+    "workers": 8,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": 8192,
+        "automatic": null,
+        "requested": 8192
+      },
+      "threads": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      },
+      "workers": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      }
+    },
+    "fingerprint": "067b356458cbe50d7b792a99579b4d66d29fd6443e3b9bd8c131412c99eeb273",
+    "console_sha256": "b03e42d5c7bd3dfc109d6c5730bd5dd0c03280595a01b2217541dcce84970534",
+    "sources_exact_recheck": 1767,
+    "tools_exact_recheck": 2,
+    "checked_at": "2026-11-28T07:51:13.164454+00:00",
+    "fresh_audit": "Silver axiom audit passed: 13098 declarations; foundations: [propext, Classical.choice, Quot.sound]"
+  },
+  "package-callers": {
+    "run": "20261128T075113-ffd42ada1f5e",
+    "started": "2026-11-28T07:51:16.731138+00:00",
+    "finished": "2026-11-28T08:03:19.074088+00:00",
+    "outcome": "success",
+    "targets": [
+      "Silver.ApplicationPackageCallFinishImports",
+      "Silver.ApplicationPackageCallsArgumentAliases",
+      "Silver.ApplicationPackageSourceEffects"
+    ],
+    "workers": 8,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": 8192,
+        "automatic": null,
+        "requested": 8192
+      },
+      "threads": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      },
+      "workers": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      }
+    },
+    "fingerprint": "fdb7f025e4093a15a82da6a2d50bba8133078384f14385244b592d18c305c8a7",
+    "console_sha256": "a002d6ac8675ea01d9482c49327889ca22995206249f370475f450dabcd745fa",
+    "sources_exact_recheck": 1767,
+    "tools_exact_recheck": 2,
+    "checked_at": "2026-11-28T08:03:24.097437+00:00",
+    "fresh_audit": "Silver axiom audit passed: 79741 declarations; foundations: [propext, Classical.choice, Quot.sound]"
+  },
+  "final-step-model": {
+    "run": "20261128T080719-eb2f5123f6a8",
+    "started": "2026-11-28T08:07:22.503588+00:00",
+    "finished": "2026-11-28T08:07:48.388291+00:00",
+    "outcome": "success",
+    "targets": [
+      "Silver.ProcedureNameFreeNative"
+    ],
+    "workers": 8,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": 8192,
+        "automatic": null,
+        "requested": 8192
+      },
+      "threads": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      },
+      "workers": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      }
+    },
+    "fingerprint": "c165b525423c2d4b8959849817f9196a319bc0f9a17dee907997389d6994db53",
+    "console_sha256": "20ab6a26266825161a9061777d774d5817055cef6ea274753e64df2b2480d9cc",
+    "sources_exact_recheck": 1767,
+    "tools_exact_recheck": 2,
+    "checked_at": "2026-11-28T08:08:17.535165+00:00",
+    "fresh_audit": "Silver axiom audit passed: 16497 declarations; foundations: [propext, Classical.choice, Quot.sound]"
+  },
+  "final-package-callers": {
+    "run": "20261128T080818-d866dcdc755e",
+    "started": "2026-11-28T08:08:21.070534+00:00",
+    "finished": "2026-11-28T08:08:55.844991+00:00",
+    "outcome": "success",
+    "targets": [
+      "Silver.ApplicationPackageCallFinishImports",
+      "Silver.ApplicationPackageCallsArgumentAliases",
+      "Silver.ApplicationPackageSourceEffects"
+    ],
+    "workers": 8,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": 8192,
+        "automatic": null,
+        "requested": 8192
+      },
+      "threads": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      },
+      "workers": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      }
+    },
+    "fingerprint": "d7fa29147c56e4e5c77e5bd977394888ad3426e57d3d5e2f0fb63e215d0a15b3",
+    "console_sha256": "86b097253e4af41a1bf90e03aeef3a6e8eddd95854e1e1fdc88ba7ca9c7307fa",
+    "sources_exact_recheck": 1767,
+    "tools_exact_recheck": 2,
+    "checked_at": "2026-11-28T08:09:03.285715+00:00",
+    "fresh_audit": "Silver axiom audit passed: 79741 declarations; foundations: [propext, Classical.choice, Quot.sound]"
+  },
+  "source": {
+    "run": "20261128T080903-db2be51e8e1c",
+    "started": "2026-11-28T08:09:07.090536+00:00",
+    "finished": "2026-11-28T08:10:18.890997+00:00",
+    "outcome": "success",
+    "targets": [
+      "Silver.OutputSourceBridge",
+      "Silver.ProcedureNameSourceParts.Step"
+    ],
+    "workers": 8,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": 8192,
+        "automatic": null,
+        "requested": 8192
+      },
+      "threads": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      },
+      "workers": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      }
+    },
+    "fingerprint": "9d77f321773ee690c6838dffe8a3c26d6892894a6f5c1da140ffd77e207b2158",
+    "console_sha256": "6b3ba6a71116f0dec28d2f272dd56b7975ad85c5a20a7c37832fffdaac19e236",
+    "sources_exact_recheck": 1767,
+    "tools_exact_recheck": 2,
+    "checked_at": "2026-11-28T08:10:24.482718+00:00",
+    "fresh_audit": "Silver axiom audit passed: 98788 declarations; foundations: [propext, Classical.choice, Quot.sound]"
+  }
+}
