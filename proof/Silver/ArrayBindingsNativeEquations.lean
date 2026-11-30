@@ -31,6 +31,24 @@ def EnvironmentType (environment : Env) : Prop :=
 def validNameState (text : Source) (first after : Nat) : Bool :=
   decide ((first = 0 ∧ after = 0) ∨ NameSpan text first after)
 
+/-- The native array has one pair of machine endpoints at every physical
+slot. No ordering or allocation invariant is part of its type. -/
+def StorageType (cells : InitializerCells.Storage) : Prop :=
+  ∀ slot, 0 < slot → slot ≤ maxElements → (cells slot).Bounded
+
+def singletonStorage (values : Initials) : InitializerCells.Storage :=
+  InitializerCells.ofList (values.map Integer.Interval.singleton)
+
+theorem singletonStorage_typed {values : Initials} (typed : ValidInitials values) : StorageType (singletonStorage values) := by
+  intro slot _ _
+  have bounded := initialValue_inRange typed slot
+  simp only [singletonStorage, InitializerCells.ofList, initialValue, List.getD_eq_getElem?_getD,
+    List.getElem?_map] at bounded ⊢
+  cases lookup : values[slot - 1]? <;> rw [lookup] at bounded <;> exact ⟨bounded, bounded⟩
+
+def Calls.readSingletonBounds (calls : Calls) (names : Table) (values : Initials) :=
+  calls.readBounds names (singletonStorage values)
+
 structure Primitives (calls : Calls) : Prop where
   equalName : ∀ text, ValidText text → ∀ first after otherFirst otherAfter,
     Span text first after → Span text otherFirst otherAfter →
@@ -65,7 +83,8 @@ structure Equations (calls : Calls) : Prop where
     calls.validMetadata text names = validMetadataBody.eval calls ({text,names} : Context).locals
   validEnvironment : ∀ text, ValidText text → ∀ environment, EnvironmentType environment →
     calls.validEnvironment text environment = validEnvironmentBody.eval calls ({text,environment} : Context).locals
-  hullModel : ∀ values, ValidInitials values → ∀ first last,
+  cellBounds : ∀ cell, cell.Bounded → calls.cellBounds cell = cellBoundsBody.eval calls ({cell} : Context).locals
+  hullModel : ∀ values, StorageType values → ∀ first last,
     0 < first → first ≤ last → last ≤ maxElements →
     calls.hullModel values first last = hullBody.eval calls ({values,first,last} : Context).locals
   contains : ∀ item indices, BindingType item → indices.Bounded →
@@ -73,7 +92,7 @@ structure Equations (calls : Calls) : Prop where
   elementSlot : ∀ item indexValue, ValidNativeBinding item → item.viewSlot = 0 → item.bounds.Contains indexValue →
     calls.elementSlot item indexValue = elementSlotBody.eval calls ({item,indexValue} : Context).locals
   readBounds : ∀ names values elaborating target indices,
-    names.items.length ≤ maxBindings → ValidInitials values → 0 < target → target ≤ names.items.length →
+    names.items.length ≤ maxBindings → StorageType values → 0 < target → target ≤ names.items.length →
     ValidNativeBinding (binding names.items target) → ArrayBindings.contains (binding names.items target) indices = true →
     calls.readBounds names values elaborating target indices =
       if elaborating && decide ((binding names.items target).viewSlot = 0) then calls.hullModel values
@@ -86,9 +105,9 @@ def lookupEquation (calls : Calls) (text : Source) (names : Table) (first after 
   else if calls.equalName text (binding names.items index).first (binding names.items index).after first after
   then index else calls.lookupModel text names first after (index - 1)
 
-def hullEquation (calls : Calls) (values : Initials) (first last : Nat) : Integer.Interval :=
-  if first = last then calls.singleton (initialValue values first)
-  else calls.join (calls.hullModel values first (last - 1)) (calls.singleton (initialValue values last))
+def hullEquation (calls : Calls) (values : InitializerCells.Storage) (first last : Nat) : Integer.Interval :=
+  if first = last then calls.cellBounds (values first)
+  else calls.join (calls.hullModel values first (last - 1)) (calls.cellBounds (values last))
 
 theorem lookup_denotation (calls : Calls) (text : Source) (names : Table) (first after index : Nat) :
     lookupBody.eval calls ({text,names,first,after,index} : Context).locals =
@@ -96,7 +115,7 @@ theorem lookup_denotation (calls : Calls) (text : Source) (names : Table) (first
   dsimp +instances only [lookupBody, Expr.eval, Context.locals, Calls.get, Field.get, apply5, apply3, apply2]
   simp [lookupEquation, Bool.or_eq_true, or_assoc]
 
-theorem hull_denotation (calls : Calls) (values : Initials) (first last : Nat) :
+theorem hull_denotation (calls : Calls) (values : InitializerCells.Storage) (first last : Nat) :
     hullBody.eval calls ({values,first,last} : Context).locals = hullEquation calls values first last := by
   dsimp +instances only [hullBody, Expr.eval, Context.locals, Calls.get, apply3, apply2]
   simp [hullEquation]
@@ -110,18 +129,10 @@ theorem lookupFrom_bound (text : Source) (names : Metadata) (first after index :
 theorem lookup_bound (text : Source) (names : Metadata) (first after : Nat) :
     lookup text names first after ≤ names.length := ArrayBindings.lookup_bound text names first after
 
-theorem hullModel_step (values : Initials) (first last : Nat) (order : first ≤ last) :
-    hullModel values first last =
-      if first = last then Integer.Interval.singleton (initialValue values first)
-      else (hullModel values first (last - 1)).join (Integer.Interval.singleton (initialValue values last)) := by
-  by_cases same : first = last
-  · subst last
-    simp [hullModel, hullFrom, Integer.Interval.join, Integer.Interval.normalize,
-      Integer.Interval.empty, Integer.Interval.singleton, Integer.Interval.isEmpty]
-  · have previous : last - 1 + 1 - first + 1 = last + 1 - first := by omega
-    have finalSlot : first + (last - 1 + 1 - first) = last := by omega
-    simp only [same, ↓reduceIte, hullModel]
-    rw [← previous, hullFrom, finalSlot]
+theorem interpreted_cellBounds (calls : Calls) (equations : Equations calls) (cell : Integer.Interval)
+    (typed : cell.Bounded) : calls.cellBounds cell = InitializerCells.cellBounds cell := by
+  rw [equations.cellBounds cell typed]
+  rfl
 
 theorem elementSlot_bounds {item : Binding} (valid : ValidBinding item) {index : Int}
     (inside : item.bounds.Contains index) : 0 < elementSlot item index ∧ elementSlot item index ≤ maxElements := by
@@ -199,27 +210,24 @@ theorem interpreted_lookupType (calls : Calls) (primitives : Primitives calls) (
   rfl
 
 theorem interpreted_hullModel (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
-    (values : Initials) (valid : ValidInitials values) (first last : Nat)
+    (cells : InitializerCells.Storage) (valid : StorageType cells) (first last : Nat)
     (positive : 0 < first) (order : first ≤ last) (bounded : last ≤ maxElements) :
-    calls.hullModel values first last = hullModel values first last := by
+    calls.hullModel cells first last = InitializerCells.hullModel cells first last := by
   induction last generalizing first with
   | zero => omega
   | succ last ih =>
-      rw [equations.hullModel values valid first (last + 1) positive order bounded, hull_denotation]
-      unfold hullEquation
-      by_cases same : first = last + 1
-      · simp only [same, ↓reduceIte, primitives.singleton _ (initialValue_inRange valid _)]
-        rw [hullModel_step values (last + 1) (last + 1) (by omega)]
-        simp
-      · have before : first ≤ last := by omega
-        simp only [same, ↓reduceIte, Nat.add_sub_cancel]
-        have prefixBounded : (hullModel values first last).Bounded := hullFrom_bounded valid first _
-        have finalBounded : (Integer.Interval.singleton (initialValue values (last + 1))).Bounded :=
-          ⟨initialValue_inRange valid _, initialValue_inRange valid _⟩
-        rw [ih first positive before (by omega), primitives.singleton _ (initialValue_inRange valid _),
-          primitives.join _ _ prefixBounded finalBounded,
-          hullModel_step values first (last + 1) order]
-        simp only [same, ↓reduceIte, Nat.add_sub_cancel]
+    rw [equations.hullModel cells valid first (last + 1) positive order bounded, hull_denotation,
+      InitializerCells.hullModel_step cells first (last + 1) order]
+    unfold hullEquation
+    by_cases same : first = last + 1
+    · simp only [same, ↓reduceIte, interpreted_cellBounds calls equations _ (valid _ (by omega) bounded)]
+    · have before : first ≤ last := by omega
+      simp only [same, ↓reduceIte, Nat.add_sub_cancel]
+      have prefixBounded : (InitializerCells.hullModel cells first last).Bounded :=
+        InitializerCells.hullFrom_bounded cells first _ fun offset inside => valid _ (by omega) (by omega)
+      have finalBounded := valid (last + 1) (by omega) bounded
+      rw [ih first positive before (by omega), interpreted_cellBounds calls equations _ finalBounded,
+        primitives.join _ _ prefixBounded (InitializerCells.cellBounds_bounded finalBounded)]
 
 theorem interpreted_contains (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
     (item : Binding) (indices : Integer.Interval) (itemType : BindingType item) (indexType : indices.Bounded) :
@@ -240,13 +248,13 @@ theorem interpreted_elementSlot (calls : Calls) (equations : Equations calls)
   omega
 
 theorem interpreted_readBounds (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
-    (names : Table) (values : Initials) (elaborating : Bool) (target : Nat) (indices : Integer.Interval)
-    (metadataCap : names.items.length ≤ maxBindings) (valuesValid : ValidInitials values)
+    (names : Table) (values : InitializerCells.Storage) (elaborating : Bool) (target : Nat) (indices : Integer.Interval)
+    (metadataCap : names.items.length ≤ maxBindings) (valuesValid : StorageType values)
     (positive : 0 < target) (targetBound : target ≤ names.items.length)
     (itemValid : ValidNativeBinding (binding names.items target)) (inside : contains (binding names.items target) indices = true) :
-    calls.readBounds names values elaborating target indices = readViewBounds names.items values elaborating target indices := by
+    calls.readBounds names values elaborating target indices = InitializerCells.readViewBounds names.items values elaborating target indices := by
   rw [equations.readBounds names values elaborating target indices metadataCap valuesValid positive targetBound itemValid inside]
-  unfold readViewBounds readBounds
+  unfold InitializerCells.readViewBounds InitializerCells.readBounds
   by_cases stored : (binding names.items target).viewSlot = 0
   · have bounds := inside
     simp only [contains, decide_eq_true_eq] at bounds
@@ -262,11 +270,24 @@ theorem interpreted_readBounds (calls : Calls) (primitives : Primitives calls) (
   · simp [stored]
 
 
+/-- Ordinary scalar readers still supply exact initialized points. Their
+result is the singleton specialization of the full pair-valued native call. -/
+theorem interpreted_readSingletonBounds (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
+    (names : Table) (values : Initials) (elaborating : Bool) (target : Nat) (indices : Integer.Interval)
+    (metadataCap : names.items.length ≤ maxBindings) (valuesValid : ValidInitials values)
+    (positive : 0 < target) (targetBound : target ≤ names.items.length)
+    (itemValid : ValidNativeBinding (binding names.items target)) (inside : contains (binding names.items target) indices = true) :
+    calls.readSingletonBounds names values elaborating target indices = readViewBounds names.items values elaborating target indices :=
+  (interpreted_readBounds calls primitives equations names _ elaborating target indices metadataCap
+    (singletonStorage_typed valuesValid) positive targetBound itemValid inside).trans
+    (InitializerCells.readViewBounds_singletons ..)
+
 def modelCalls : Calls where
   lookupModel := fun text names => lookupFrom text names.items
   lookup := fun text names => ArrayBindings.lookup text names.items
-  hullModel := ArrayBindings.hullModel
-  readBounds := fun names => ArrayBindings.readViewBounds names.items
+  cellBounds := InitializerCells.cellBounds
+  hullModel := InitializerCells.hullModel
+  readBounds := fun names => InitializerCells.readViewBounds names.items
   contains := ArrayBindings.contains
   elementSlot := ArrayBindings.elementSlot
   equalName := Named.equalName
@@ -509,9 +530,10 @@ theorem model_equations : Equations modelCalls where
     (validMetadata_meaning modelCalls model_primitives (fun _ _ => rfl) (fun _ _ _ _ => rfl) text valid names typed).symm
   validEnvironment text valid environment typed :=
     (validEnvironment_meaning modelCalls (fun _ _ _ _ => rfl) text valid environment typed).symm
+  cellBounds _ _ := rfl
   hullModel values _ first last _ order _ := by
     rw [hull_denotation]
-    exact hullModel_step values first last order
+    exact InitializerCells.hullModel_step values first last order
   contains item indices _ _ := by
     change contains item indices = (!indices.isEmpty && decide (indices.lower ≥ item.bounds.lower) &&
       decide (indices.upper ≤ item.bounds.upper))

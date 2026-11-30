@@ -29,11 +29,11 @@ theorem interpreted_elementSlot (calls : Native.Calls) (source : InterpretedSour
   Native.interpreted_elementSlot calls source.definitions item index valid stored inside
 
 theorem interpreted_readBounds (calls : Native.Calls) (source : InterpretedSource calls)
-    (names : Table) (values : Initials) (elaborating : Bool) (target : Nat) (indices : Integer.Interval)
-    (metadataCap : names.items.length ≤ maxBindings) (valuesValid : ValidInitials values)
+    (names : Table) (values : InitializerCells.Storage) (elaborating : Bool) (target : Nat) (indices : Integer.Interval)
+    (metadataCap : names.items.length ≤ maxBindings) (valuesValid : Native.StorageType values)
     (positive : 0 < target) (targetBound : target ≤ names.items.length)
     (itemValid : ValidNativeBinding (binding names.items target)) (inside : contains (binding names.items target) indices = true) :
-    calls.readBounds names values elaborating target indices = readViewBounds names.items values elaborating target indices :=
+    calls.readBounds names values elaborating target indices = InitializerCells.readViewBounds names.items values elaborating target indices :=
   Native.interpreted_readBounds calls source.primitives source.definitions names values elaborating target indices
     metadataCap valuesValid positive targetBound itemValid inside
 
@@ -77,17 +77,18 @@ structure ImplementationCorrect (calls : Native.Calls) : Prop where
   lookupType : ∀ text, Native.ValidText text → ∀ types, ValidTypes text types →
     ∀ first after, first ≤ text.length + 1 → after ≤ text.length + 1 →
       calls.lookupType text types first after = ArrayBindings.lookupType text types first after
-  hullModel : ∀ values, ValidInitials values → ∀ first last,
+  cellBounds : ∀ value, value.Bounded → calls.cellBounds value = InitializerCells.cellBounds value
+  hullModel : ∀ values, Native.StorageType values → ∀ first last,
     0 < first → first ≤ last → last ≤ maxElements →
-      calls.hullModel values first last = ArrayBindings.hullModel values first last
+      calls.hullModel values first last = InitializerCells.hullModel values first last
   contains : ∀ item indices, Native.BindingType item → indices.Bounded →
     calls.contains item indices = ArrayBindings.contains item indices
   elementSlot : ∀ item index, ValidNativeBinding item → item.viewSlot = 0 → item.bounds.Contains index →
     calls.elementSlot item index = ArrayBindings.elementSlot item index
   readBounds : ∀ names values elaborating target indices,
-    names.items.length ≤ maxBindings → ValidInitials values → 0 < target → target ≤ names.items.length →
+    names.items.length ≤ maxBindings → Native.StorageType values → 0 < target → target ≤ names.items.length →
     ValidNativeBinding (binding names.items target) → ArrayBindings.contains (binding names.items target) indices = true →
-      calls.readBounds names values elaborating target indices = readViewBounds names.items values elaborating target indices
+      calls.readBounds names values elaborating target indices = InitializerCells.readViewBounds names.items values elaborating target indices
 
 theorem interpreted_complete (calls : Native.Calls) (source : InterpretedSource calls) :
     ImplementationCorrect calls where
@@ -96,6 +97,7 @@ theorem interpreted_complete (calls : Native.Calls) (source : InterpretedSource 
   lookup := interpreted_lookup calls source
   lookupTypeModel := Native.interpreted_lookupTypeModel calls source.primitives source.definitions
   lookupType := interpreted_lookupType calls source
+  cellBounds := Native.interpreted_cellBounds calls source.definitions
   hullModel := Native.interpreted_hullModel calls source.primitives source.definitions
   contains := interpreted_contains calls source
   elementSlot := interpreted_elementSlot calls source
@@ -114,9 +116,9 @@ theorem actual_predicate_correspondence : SourceChecks.CheckedSource ∧
 
 theorem actual_source_correspondence : SourceChecks.CheckedSource ∧
     ∀ calls, InterpretedSource calls → ∀ names values elaborating target indices,
-      names.items.length ≤ maxBindings → ValidInitials values → 0 < target → target ≤ names.items.length →
+      names.items.length ≤ maxBindings → Native.StorageType values → 0 < target → target ≤ names.items.length →
       ValidNativeBinding (binding names.items target) → contains (binding names.items target) indices = true →
-      calls.readBounds names values elaborating target indices = readViewBounds names.items values elaborating target indices :=
+      calls.readBounds names values elaborating target indices = InitializerCells.readViewBounds names.items values elaborating target indices :=
   ⟨SourceChecks.checked_source, interpreted_readBounds⟩
 
 end Silver.ArrayBindings.SourceBridge
