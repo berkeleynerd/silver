@@ -925,3 +925,58 @@ can be selected without a second call interpreter or an assumed self-soundness
 premise. The source-derived construction, #469 assignment reading, expression-body
 producer/source bridge and complete endpoints remain required. These focused
 results are not final assurance or a feature-completion claim.
+
+## Immutable snapshots, text operands and expression bodies — through 20:45 UTC
+
+The [next focused index](resumed-2045-run-index.json) preserves eighteen terminal
+attempts: nine successes, eight failures and one interruption. Its 44 added
+compressed artifacts retain the original input inventories, outcomes and logs;
+failed Lean logs include the runner's `reports/0/` copies. Earlier artifacts are
+unchanged. The lead compared every captured audited module with the exact
+checked commit below, without rerunning a successful proof.
+
+| Focused scope | Run | Modules / declarations | Checked commit; delivery integration |
+| --- | --- | ---: | --- |
+| Ordered declaration cells and generic earlier callable bodies | `20261130T202704-86107797f947` | 291 / 30,930 | `bcca8d5c51` |
+| Shared text operands and reached byte-store projection | `20261130T203333-d6b0da164303` | 289 / 30,896 | `2d75db98b3` |
+| Mixed expression-function results and fresh invocation frames | `20261130T203659-7d8b696a2106` | 286 / 30,809 | `f20c9841c4`; `1ee2f91103` |
+| Original String/Character syntax and ordered Integer components | `20261130T203939-96bc3ddcb06d` | 290 / 31,183 | `e721ebc9af`; `431c09da55` |
+| Body text comparison length and byte evaluation | `20261130T204118-933416033108` | 93 / 10,377 | `5f1cbf3730`; `0960f6adb1` |
+| Immutable interval refinement and affected flow consumers | `20261130T204134-d1b7ae5251a8` | 408 / 34,788 | `67c6941cac`; `fadf6ce6be` |
+
+These Linux Lean 4.34.1 results use incremental builds and fresh imported-module
+axiom audits with the existing three foundations. Initializer and expression-body
+checks used CPU 5, one worker and one thread; the flow checks used CPUs 6–7,
+two workers and two threads. The first expression-body focus reused a separately
+copied initializer cache from successful run `20261130T203333-d6b0da164303` at
+`14ef262367`, retaining Lake metadata and object sidecars. Its original tested
+parent predates the shared text extraction; its full closure is verified here
+against `f20c9841c4`, not asserted to equal the later integrated closure. The
+next substantive body target must check that combination. The original seed
+record is retained as `expression-body-cache-seed.json`.
+
+The immutable-flow change separates writability from guard refinement. Readonly
+declaration snapshots with non-singleton intervals can be refined; singleton
+declarations retain their prior exact readings, and lexical loop indexes retain
+the existing empty-range allowance. Failed broader run
+`20261130T202751-10ddba5dfa28` found local loop/body proof transport errors.
+The two repaired targets passed `20261130T204024-faa3b4b3de91` before the
+six-target downstream audit above. Neither run changes native inputs or weakens
+the admitted domains. The actual `Reads_Flow_Bounds`, `Bare_Target` and
+`Valid_Flow` source bridges remain to be checked.
+
+The text proofs recover ordered Image/index/slice components and original
+group extents, and evaluate body comparisons against reached byte stores and
+affine length summaries. They do not yet instantiate every successful native
+text reader. The expression-body proof checks mixed Integer/Boolean results
+over all fitting invocation arguments; source-ordered callable construction,
+actual headers/formal layout, package frames, producer bindings and final
+endpoints remain unfinished. No new self-soundness premise is accepted.
+
+Native implementation remains `c3983faa0e`. The complete relation-helper check
+is still active at this cutoff. Its queue includes both maintained initializer/
+expression-function test modules (17 methods, including the new guarded
+snapshot/text comparison test), four report consumers and complete
+output-profile containing-unit coverage. None of those pending results is
+claimed here. The complete native and Lean assurance checkpoints have not
+started; PR #466 remains draft.

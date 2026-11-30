@@ -1,0 +1,762 @@
+[
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerSourceDeclarations"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T202217-ce8874078293",
+    "outcome": "failure",
+    "duration_seconds": 12.030129761,
+    "returncode": 1,
+    "fingerprint": "475fe5396fa8b752513081c188faf3e7b566ae362fb7c612cdeb68463166368b",
+    "focused_report": null
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerSourceDeclarations"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T202259-f88fc39c1963",
+    "outcome": "failure",
+    "duration_seconds": 12.041491909,
+    "returncode": 1,
+    "fingerprint": "1d26954d9ca6dee75d217142c65ab3011196026fe60d294d0a707c0403174a78",
+    "focused_report": null
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerSourceDeclarations"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T202353-0b7b71336426",
+    "outcome": "failure",
+    "duration_seconds": 12.468709163,
+    "returncode": 1,
+    "fingerprint": "064de0ae1bbac4a5ff16c71d6f89fc62abb537587fa82db6181e2e9c50daeb66",
+    "focused_report": null
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.PredicateFlowInvariant"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T202440-af80081aed2d",
+    "outcome": "failure",
+    "duration_seconds": 12.37463091,
+    "returncode": 1,
+    "fingerprint": "6e76256c011ad340b0e61598537ab940b73502d7f25ac2e919e832234d86d54b",
+    "focused_report": null
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerSourceDeclarations"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T202517-41ea986bdfb9",
+    "outcome": "failure",
+    "duration_seconds": 13.834950323,
+    "returncode": 1,
+    "fingerprint": "9586c15a8a08e3b89ccc8320b11199347cdd429a02e8aec5a5ca7ffd1ae7d431",
+    "focused_report": null
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.PredicateConditionFlowValidity",
+      "Silver.PredicateFlowInvariant"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T202541-3c7667e1e468",
+    "outcome": "success",
+    "duration_seconds": 48.772730422,
+    "returncode": null,
+    "fingerprint": "244978ed8a8cb7004e22f77da0a2d91267c405d623a520140e118443dbafa46e",
+    "focused_report": null,
+    "targets": [
+      "Silver.PredicateFlowInvariant",
+      "Silver.PredicateConditionFlowValidity"
+    ],
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 2,
+    "inputs_digest_sha256": "9e92c0fa7c274d15b08824d8d0991ca6f138b1cd114cc3bc9d5b31cd49d817d4",
+    "audited_modules": 80,
+    "audit_evidence_elapsed_seconds": 52.354
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerSourceDeclarations"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T202548-514ea7cc3fb5",
+    "outcome": "success",
+    "duration_seconds": 22.602302921,
+    "returncode": null,
+    "fingerprint": "296925f1502fb8739265afd58bd50b891b90fb20fa8396ee8c2b38e3c8fd42e3",
+    "focused_report": null,
+    "targets": [
+      "Silver.ScalarInitializerSourceDeclarations"
+    ],
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 1,
+    "inputs_digest_sha256": "e24294469a2e74d6264b101df5f438f2fe70355d9f229f7f62d4a6bcc8e2d239",
+    "audited_modules": 290,
+    "audit_evidence_elapsed_seconds": 26.117
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerOccurrenceTables",
+      "Silver.ScalarInitializerSourceDeclarations"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T202704-86107797f947",
+    "outcome": "success",
+    "duration_seconds": 36.032969635,
+    "returncode": null,
+    "fingerprint": "ad2f8fe1129f4cb1c78f451594a17f0050d162e5589b1568692f177c0ef6b14b",
+    "focused_report": null,
+    "targets": [
+      "Silver.ScalarInitializerSourceDeclarations",
+      "Silver.ScalarInitializerOccurrenceTables"
+    ],
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 1,
+    "inputs_digest_sha256": "eb03608675bc88ef8bae08a369529a46063a23779ac1ec3b85047228b46a400e",
+    "audited_modules": 291,
+    "audit_evidence_elapsed_seconds": 39.639,
+    "proof_checked_commit": "bcca8d5c51",
+    "audited_captured_modules_matched": 291,
+    "uncaptured_modules": []
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.FunctionBodyFrameReadiness",
+      "Silver.FunctionLocalAnalysis",
+      "Silver.PredicateConditionValidity",
+      "Silver.PredicateHeaderFlow",
+      "Silver.PredicateLoopFlowValidity"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T202751-10ddba5dfa28",
+    "outcome": "failure",
+    "duration_seconds": 657.289220311,
+    "returncode": 1,
+    "fingerprint": "63ccfd5989b99d2fafe025272f681e1ed266f7b6f14e6b7354ba85641541be6c",
+    "focused_report": null
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerOccurrenceTables",
+      "Silver.ScalarInitializerText"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T203301-2c6890e4fad0",
+    "outcome": "failure",
+    "duration_seconds": 18.396360858,
+    "returncode": 1,
+    "fingerprint": "3264dacbd76225c87ed88a69902deac8f05d5476eebda0439e7659f3cb4d03b2",
+    "focused_report": null
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerOccurrenceTables",
+      "Silver.ScalarInitializerText"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T203333-d6b0da164303",
+    "outcome": "success",
+    "duration_seconds": 28.607741507,
+    "returncode": null,
+    "fingerprint": "66e19b8502e8a89a6bc60f29786bd348030c7730c7f26849360ad6b75d73e853",
+    "focused_report": null,
+    "targets": [
+      "Silver.ScalarInitializerText",
+      "Silver.ScalarInitializerOccurrenceTables"
+    ],
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 1,
+    "inputs_digest_sha256": "9aaa10a166cfdeed1b04eaed27c907670c40f63e6418570a463639e1fd821849",
+    "audited_modules": 289,
+    "audit_evidence_elapsed_seconds": 31.858,
+    "proof_checked_commit": "2d75db98b3",
+    "audited_captured_modules_matched": 289,
+    "uncaptured_modules": []
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerTextSource"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T203642-9724630a8316",
+    "outcome": "interrupted",
+    "duration_seconds": 12.205286944,
+    "returncode": null,
+    "fingerprint": "fb8f37cb62d3c5c753dd4f47d73b7b59da2c3fd7e8922277e8e944d1f9342773",
+    "focused_report": null
+  },
+  {
+    "task": "#464",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarExpressionFunctionBody"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T203659-7d8b696a2106",
+    "outcome": "success",
+    "duration_seconds": 37.066198496,
+    "returncode": null,
+    "fingerprint": "f1ad316640b7d20ccebe7ce7b5bb75512d74239a864199e003ffa483a8682a94",
+    "focused_report": null,
+    "targets": [
+      "Silver.ScalarExpressionFunctionBody"
+    ],
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 1,
+    "inputs_digest_sha256": "b02179f386ef9e85b8fc19e3711080ffb871c33a7972ffb81c967b13a886aef2",
+    "audited_modules": 286,
+    "audit_evidence_elapsed_seconds": 40.838,
+    "proof_checked_commit": "f20c9841c4",
+    "audited_captured_modules_matched": 286,
+    "uncaptured_modules": []
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerTextSource"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T203829-8517ed7ac04c",
+    "outcome": "failure",
+    "duration_seconds": 23.335184397,
+    "returncode": 1,
+    "fingerprint": "e3bfdc691fab9050e833efe7eda84d89addea272d22dd40389937813a2cca4bb",
+    "focused_report": null
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerTextSource"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T203939-96bc3ddcb06d",
+    "outcome": "success",
+    "duration_seconds": 18.472587255,
+    "returncode": null,
+    "fingerprint": "0ea1d83c35a5a3da85fe53b6972d85c7d23aca3655de543a6f49047b1de4e427",
+    "focused_report": null,
+    "targets": [
+      "Silver.ScalarInitializerTextSource"
+    ],
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 1,
+    "inputs_digest_sha256": "ab5489491502dcc15289bb9132560bc23a68efbdd064ae4891bd77c53e78478a",
+    "audited_modules": 290,
+    "audit_evidence_elapsed_seconds": 21.755,
+    "proof_checked_commit": "e721ebc9af",
+    "audited_captured_modules_matched": 290,
+    "uncaptured_modules": []
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.PredicateBodyMeaning",
+      "Silver.PredicateLoopFlowValidity"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T204024-faa3b4b3de91",
+    "outcome": "success",
+    "duration_seconds": 31.042030342,
+    "returncode": null,
+    "fingerprint": "dbefa5629c7828bf993c7e0c5f9035cf1ad36b92e3ac472b1dc4409f870964d5",
+    "focused_report": null,
+    "targets": [
+      "Silver.PredicateLoopFlowValidity",
+      "Silver.PredicateBodyMeaning"
+    ],
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 2,
+    "inputs_digest_sha256": "fd00e914bb05281120d1f0d12553004c5b8125f06ff613811e592cb54d9ed6e0",
+    "audited_modules": 270,
+    "audit_evidence_elapsed_seconds": 34.427,
+    "proof_checked_commit": "67c6941cac",
+    "audited_captured_modules_matched": 270,
+    "uncaptured_modules": []
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerText"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T204118-933416033108",
+    "outcome": "success",
+    "duration_seconds": 21.392082522,
+    "returncode": null,
+    "fingerprint": "c7c3b2ed1edf6b15b21908c87e9574ae2741eb237346aa57fa1de930e6dab051",
+    "focused_report": null,
+    "targets": [
+      "Silver.ScalarInitializerText"
+    ],
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 1,
+    "inputs_digest_sha256": "93df192d0f2d8cabd742c07cf4fc2a163f5ee0100f246362a730292eb731ae0d",
+    "audited_modules": 93,
+    "audit_evidence_elapsed_seconds": 24.752,
+    "proof_checked_commit": "5f1cbf3730",
+    "audited_captured_modules_matched": 93,
+    "uncaptured_modules": []
+  },
+  {
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.FunctionLocalAnalysis",
+      "Silver.PredicateBodyFlowValidity",
+      "Silver.PredicateHeaderFlow",
+      "Silver.ProcedureFrameMeaning",
+      "Silver.ScalarCallMixedReachedConditions",
+      "Silver.ScalarFunctionFrameFlow"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "run_id": "20261130T204134-d1b7ae5251a8",
+    "outcome": "success",
+    "duration_seconds": 97.859505233,
+    "returncode": null,
+    "fingerprint": "2d975c29af891467d25d4ddfac7064b5cf594c615f722d129f83f20d57b1e95b",
+    "focused_report": null,
+    "targets": [
+      "Silver.FunctionLocalAnalysis",
+      "Silver.PredicateBodyFlowValidity",
+      "Silver.PredicateHeaderFlow",
+      "Silver.ProcedureFrameMeaning",
+      "Silver.ScalarCallMixedReachedConditions",
+      "Silver.ScalarFunctionFrameFlow"
+    ],
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 2,
+    "inputs_digest_sha256": "277a7a03dfee4b4f0d63b2d2c1384f8f58a375ea86976331e19c6686e6b66f96",
+    "audited_modules": 408,
+    "audit_evidence_elapsed_seconds": 101.251,
+    "proof_checked_commit": "67c6941cac",
+    "audited_captured_modules_matched": 408,
+    "uncaptured_modules": []
+  }
+]

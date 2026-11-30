@@ -1,0 +1,14 @@
+{
+  "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/proof",
+  "seed_source_commit": "14ef26236789dc506514d8e24ba543916eb5bf66",
+  "source_last_terminal_run": "20261130T203333-d6b0da164303",
+  "copy": "independent cp -a --reflink=auto of complete managed proof workspace with .lake and all sidecars",
+  "sample_verified_sha256": {
+    ".silver-cache-tools.json": "d5d9dc13a8156687a6504db858a783cec42b53334528538da74511465f27cdc1",
+    "lake-manifest.json": "e52d6eea105825cb3d7876a90901cc651aee6094cab579041357f1180b390595",
+    ".lake/build/lib/lean/Silver/ScalarInitializerEntries.olean": "2976b6f17403e4f275c6938c376576b7d6e635499b64224f6d63988a7aad6ed0",
+    ".lake/build/lib/lean/Silver/ScalarCallMixedBooleanExecution.olean": "79aaf6a93d6912596f108602a9cc036db339f124699d0494dcb6a3a77bc07e32"
+  },
+  "destination": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/proof",
+  "toolchain": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/.tools/linux-x86_64/lean"
+}
