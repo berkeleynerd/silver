@@ -1,5 +1,22 @@
 # Session memory
 
+## 2026-11-30 — Language inventory reconciliation prepared for review
+
+The owner-authorized #442 planning response now has a
+[durable reconciliation](language-planning-coverage.md), the completed external
+review and all original/addition ID dispositions. Scoped proposals #444–#458 are
+on the Silver board in Backlog; no new milestone or implementation batch is
+selected. The existing completion guidance now requires scoped open work or
+reasoned limits for identified residual forms and interactions, checked at
+closing review. The delivery is prepared for PR review; #442 remains open until
+its completion commit merges.
+
+This records work under the authorization below, not new language support or a
+new owner decision. The Ravenscar/Jorvik order and capacity/performance
+authorizations remain. Policy/design choices for future features stay explicit
+in the record and issues; no proof, test, experiment, Oracle amendment or merge
+is authorized by this entry. Worca remains stopped. CLI memory was not updated.
+
 ## 2026-11-30 — Language planning coverage is the current unit of work
 
 After requesting the inventory review and its tracking issue, the owner
