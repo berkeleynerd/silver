@@ -16,6 +16,19 @@ structure CheckedBody where
   result : Result
   after : Nat
 
+/-- One original typed operand and its complete nested-call table, in the
+same representation used by executable call actuals. -/
+def Result.originalInput : Result → ParsedInput ReadExpression
+  | .integer checked => checked.original.input ExpressionActual.integer
+  | .boolean checked => checked.original.input ExpressionActual.boolean
+
+theorem Result.payloadFacts {file : OriginalFile} {readers caller position} {result : Result}
+    (source : result.OriginalAt (file := file) readers caller position) :
+    PayloadFacts file caller position result.originalInput := by
+  cases result with
+  | integer checked => exact source.2
+  | boolean checked => exact source.2
+
 def readBody (readers : Readers text) (caller : Caller) (bodies : Bodies)
     (position : Nat) (flow : Predicate.Flow) (domain : ScalarType) : Option CheckedBody := do
   let start := fixedAfter text position "(" false
@@ -105,6 +118,17 @@ def boundContext (frame bound : ParserState) : Predicate.ParseContext :=
 def initialFlow (ctx : Predicate.ParseContext) : Predicate.Flow :=
   ctx.flow (Predicate.ActiveFlow.initial ctx.scalarNames (Predicate.initialFacts ctx.hasArguments))
 
+theorem initialFlow_declared (ctx : Predicate.ParseContext) (closed : ctx.hasArguments = false)
+    (body : ctx.elaborating = false) :
+    initialFlow ctx = ⟨entryContext, ctx.analysis.declared⟩ := by
+  have path : Predicate.initialFacts ctx.hasArguments = entryContext := by rw [closed]; rfl
+  simp only [initialFlow, Predicate.ParseContext.flow, Predicate.ParseContext.analysis, ArrayViews.analysis,
+    ArrayFlow.analysis, ArrayFlow.ranges, ArrayBindings.viewRanges, ArrayBindings.viewElaborating,
+    Predicate.ScalarMetadata.analysis, body, Bool.false_and]
+  change (⟨Predicate.initialFacts ctx.hasArguments, ArrayBindings.integerRanges _ [] false
+    (Predicate.ActiveFlow.initial ctx.scalarNames _).model.scalars⟩ : Predicate.Flow) = _
+  rw [Predicate.ActiveFlow.initial_model, path]
+
 /-- The closed catalogue masks all current formal spellings and exposes
 only the already completed Main-local signatures at the original header. -/
 def localCatalog (frame : ParserState) : Visibility.Catalog :=
@@ -180,15 +204,7 @@ theorem localHeader_layout {text : Source} {outer : ParserState} {arguments : Bo
     rw [noArguments, shape, integerLayout, booleanLayout]
     rfl
   refine ⟨sameCaller, ?_⟩
-  have path : Predicate.initialFacts ctx.hasArguments = entryContext := by rw [noArguments]; rfl
-  have entry : initialFlow ctx = ⟨entryContext, ctx.analysis.declared⟩ := by
-    simp only [initialFlow, Predicate.ParseContext.flow, Predicate.ParseContext.analysis, ArrayViews.analysis,
-      ArrayFlow.analysis, ArrayFlow.ranges, ArrayBindings.viewRanges, ArrayBindings.viewElaborating,
-      Predicate.ScalarMetadata.analysis]
-    change (⟨Predicate.initialFacts ctx.hasArguments, ArrayBindings.integerRanges _ [] false
-      (Predicate.ActiveFlow.initial ctx.scalarNames _).model.scalars⟩ : Predicate.Flow) = _
-    rw [Predicate.ActiveFlow.initial_model, path]
-  rw [entry, integerLayout]
+  rw [initialFlow_declared ctx noArguments rfl, integerLayout]
   rfl
 
 /-- The native declaration reader completes the existing formal and result

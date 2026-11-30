@@ -14,24 +14,6 @@ set_option maxHeartbeats 3000000
 
 attribute [local irreducible] ScalarExpression.ArrayGrammar.read
 
-private theorem parameters_progress (text : Source) (state : ParserState) (arguments : Bool) :
-    (parametersModel text state arguments).position = 0 ∨
-      state.position < (parametersModel text state arguments).position := by
-  rw [parametersModel]
-  split
-  · exact .inl rfl
-  · rename_i nonzero
-    have step := (parameterStep_position text state arguments).2.resolve_left nonzero
-    split
-    · exact .inr step
-    · split
-      · rcases parameters_progress text (parameterStep text state arguments).state arguments with zero | rest
-        · exact .inl zero
-        · exact .inr (Nat.lt_trans step rest)
-      · exact .inl rfl
-termination_by Predicate.remainingAt text state.position
-decreasing_by assumption
-
 private def LocalFields (before after : ParserState) : Prop :=
   after.functions = before.functions ∧ after.firstParameter = before.firstParameter ∧ after.pure = before.pure
 
@@ -204,7 +186,7 @@ theorem model_traversal_contracts : TraversalContracts modelCalls where
       have fields := parametersAt_fields zero
       unfold ParameterFieldsPreserved at fields
       have purity := congrArg ParserState.pure fields
-      exact .inr ⟨(parameters_progress text state arguments).resolve_left zero,
+      exact .inr ⟨(parametersModel_position text state arguments).2.resolve_left zero,
         congrArg List.length extension.items, extension.grows, extension.firstParameter,
         purity⟩
   locals text tv state arguments valid :=
