@@ -1,0 +1,69 @@
+{
+  "archive_round_trip_compared_to_originals": true,
+  "archive_members": {
+    "driver/launch.json": {
+      "bytes": 824,
+      "sha256": "45522f8be263117687ef1b56fe9a918e54092648bc10854b83ccba8a1e9e1199",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-lines-01/launch.json"
+    },
+    "driver/exit.json": {
+      "bytes": 99,
+      "sha256": "2f032a1f0706f1b9e0d936a024755993e460a7bc26e9e61cdf9d2881b6af54a3",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-lines-01/exit.json"
+    },
+    "driver/outer.log": {
+      "bytes": 2372,
+      "sha256": "512ae512f739f13998a5b174cb4084674fd6ba6f9032044fb6c1649c6edca156",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-lines-01/outer.log"
+    },
+    "driver/source.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-lines-01/source.diff"
+    },
+    "driver/run.py": {
+      "bytes": 1632,
+      "sha256": "39023432612ea61bb408a82a00959c6e9e442b47213e46fd1abf6bd0853a8119",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/run.py"
+    },
+    "driver/resources.jsonl": {
+      "bytes": 138159,
+      "sha256": "f19c16bdba0c0256c6e2a0aff85e995896515d0119a6cd64f394ca6299058885",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/actual-name-step-416/tmp/pr424-review-lean/source-lines-01.resources.jsonl"
+    },
+    "managed/events.jsonl": {
+      "bytes": 217072,
+      "sha256": "c684da9f3fe6f9d10d1c58ac7102e85ac938329f9ef454ac319c3b2b2bfba1bf",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T011847-2b94b546b766/events.jsonl"
+    },
+    "managed/lean-focused.log": {
+      "bytes": 1936,
+      "sha256": "fb1310837c193b9a2f4e713c1fbf746161eb627ef6476277b719cf083cc47263",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T011847-2b94b546b766/lean-focused.log"
+    },
+    "managed/lean-focused-evidence.json": {
+      "bytes": 1869,
+      "sha256": "3d3d782e49f113b7656fcb6ac95915c4d9c8b85661dc44a5d7c72af505d98f05",
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T011847-2b94b546b766/lean-focused-evidence.json"
+    },
+    "source/input-verification.json": {
+      "bytes": 400053,
+      "sha256": "021f91bdb49c9624a06cba04cf9782fc2446a2acc27e5d6fe465b496f9f6c195",
+      "original": "Derived from captured source map and the two immutable Git trees"
+    }
+  },
+  "artifacts": {
+    "README.md": {
+      "bytes": 3963,
+      "sha256": "9116329eac32b71d4b2f82b672ac84bf9726fdb683b9dbb2d18ac6ff60a395f0"
+    },
+    "summary.json": {
+      "bytes": 5793,
+      "sha256": "a00f2a9737db6af5a78884bde83458f60b0f5448e8872331dade61c5d8a2a8a5"
+    },
+    "run-packet.tar.gz": {
+      "bytes": 224770,
+      "sha256": "e333fe9b93d543107c4d85f30dcebc76f96cdcdb010fb37b3c1b82e659b66545"
+    }
+  }
+}
