@@ -10,7 +10,10 @@ record, and no implementation or change to the Ravenscar/Jorvik order is selecte
 
 The [original audit](evidence/language-planning-coverage-442-20261130/initial-audit/report.md)
 and its [machine-readable rows](evidence/language-planning-coverage-442-20261130/initial-audit/residual-items.json)
-are retained unchanged. They describe frozen main
+retain the audit text and IDs. The issue snapshot is compressed; the sole
+presentation change is its link in the readable report, recorded in
+[provenance](evidence/language-planning-coverage-442-20261130/initial-audit/provenance.json).
+They describe frozen main
 `53240e2e603a7b096eab471e6c49a6043cc3aee9`, after the bounded-package delivery,
 and a 121-open-issue snapshot. Their 54 IDs and provisional 22/32 split are
 historical candidates, not a ticket quota or an exhaustive inventory of Ada.

@@ -1,0 +1,13 @@
+{
+  "audit_commit": "53240e2e603a7b096eab471e6c49a6043cc3aee9",
+  "original_files_sha256": {
+    "report.md": "c0499eb5698f08b74d2055c76d27832f861da22b9fb00e0b2b2da4ba2c4b3372",
+    "residual-items.json": "4c1dbcd9d7e026944885db60b780dadd593fe598908c17b99c3a2d52a5aadbca",
+    "callables.md": "7b4bf1340f942c18f675c6545659004248f62a12b1ca5104d57d192f7183c25f",
+    "values.md": "2232b5b6578827e53c1a30e8cebc3aa0ca4061486f60339520b1a1f9c7c5904f",
+    "roadmap.md": "792d949ead3404099da415862633578c694d5dede51b40be0a691113d1c8a29d",
+    "roadmap.json": "72a92b1f295d514267fad88e0d2172fda0617c171b33ff229067dc30e87ec301",
+    "open-issues.json": "529dec728f0f865a6d8908a3a06296d3aabd51ad9a7ed9436527991daca066ee"
+  },
+  "presentation_change": "report.md changes only the open-issues.json link to open-issues.json.gz; the snapshot decompresses to the exact original bytes. All other audit text and files are unchanged."
+}

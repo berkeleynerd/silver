@@ -21,7 +21,7 @@ in prose alone is a planning-coverage problem.
   `d4f790c57acc6f787d0bb35d2dbd1a3c926b04b8`.
 - Reviewed current `language.md`, relevant capability records and `roadmap.md`
   against the full bodies of **121 open GitHub issues**, retained in
-  [the issue snapshot](open-issues.json). Closed delivery issues count as history,
+  [the issue snapshot](open-issues.json.gz). Closed delivery issues count as history,
   not open coverage for their excluded forms.
 - Three selected GPT-6.1 Sol / Extra High inventory subthreads supplied
   [callable/package evidence](callables.md), [value/array/String/loop evidence](values.md)
