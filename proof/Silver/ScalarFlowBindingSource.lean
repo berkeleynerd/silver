@@ -17,7 +17,7 @@ def header : List String := expectedTokens
   "(Names : Scalar_Expressions.Environment; Facts : Scalar_Flow; Declaration_Count : Scalar_Expressions.Binding_Count; Index : Scalar_Expressions.Binding_Index) return Scalar_Expressions.Binding"
 
 def Checked (tokens : List String) : Prop :=
-  functionHeader "scalar_binding_at" "is" tokens = some header ∧
+  CheckedBoundsGuard tokens ∧ functionHeader "scalar_binding_at" "is" tokens = some header ∧
   (qualifiedExpressionBody "scalar_binding_at" tokens).map (fun body => ["("] ++ body ++ [")"]) =
     some (readingItem.renderWith .flat)
 
@@ -41,7 +41,7 @@ theorem point_active (names : NameStorage) (facts : FlowStorage) (declarations i
     active_name names index positive active]
   by_cases inFlow : index ≤ facts.count
   · simp only [inFlow, true_and, ↓reduceIte, active_value facts index positive inFlow,
-      ScalarMetadata.readingBinding, Bool.or_eq_true, decide_eq_true_eq]
+      ScalarMetadata.readingBinding, boundsGuard_meaning]
   · simp only [inFlow, false_and, ↓reduceIte]
 
 theorem point_outside_flow (names : NameStorage) (facts : FlowStorage) (declarations index : Nat)

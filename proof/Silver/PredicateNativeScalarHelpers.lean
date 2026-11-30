@@ -95,6 +95,7 @@ inductive Expr : Ty → Type
   | declarations : Expr .context → Expr .number
   | bindingAt : Expr .names → Expr .number → Expr .binding
   | mutable : Expr .binding → Expr .truth
+  | readsBounds : Expr .binding → Expr .number → Expr .number → Expr .truth
   | lower : Expr .interval → Expr .value
   | upper : Expr .interval → Expr .value
   | resultBounds : Expr .result → Expr .interval
@@ -145,6 +146,8 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .declarations context => (context.eval calls locals).declarationCount
   | .bindingAt environment index => ScalarExpression.binding (environment.eval calls locals) (index.eval calls locals)
   | .mutable item => (item.eval calls locals).mutable
+  | .readsBounds item index declarationCountExpr =>
+      FlowSourceBridge.boundsGuard.eval (item.eval calls locals) (index.eval calls locals) (declarationCountExpr.eval calls locals)
   | .lower bounds => (bounds.eval calls locals).lower
   | .upper bounds => (bounds.eval calls locals).upper
   | .resultBounds result => (result.eval calls locals).bounds
@@ -219,6 +222,8 @@ def Expr.render : Expr ty → List String
   | .declarations context => context.render ++ [".", "declaration_count"]
   | .bindingAt environment index => environment.render ++ [".", "items", "("] ++ index.render ++ [")"]
   | .mutable item => item.render ++ [".", "mutable"]
+  | .readsBounds item index declarationCountExpr =>
+      ["reads_flow_bounds", "("] ++ item.render ++ [","] ++ index.render ++ [","] ++ declarationCountExpr.render ++ [")"]
   | .lower bounds => bounds.render ++ [".", "lower"]
   | .upper bounds => bounds.render ++ [".", "upper"]
   | .resultBounds result => result.render ++ [".", "bounds"]
@@ -296,7 +301,7 @@ def bareTargetBody : Expr .number :=
         (.qualifierFirst reference) (.qualifierAfter reference)) <|
     .group <| .ite (.andThen (.ne index (.number 0))
       (.andThen (.eq last (.variable "after"))
-        (.group (.orElse (.mutable (.bindingAt (.names context) index)) (.gt index (.declarations context))))))
+        (.readsBounds (.bindingAt (.names context) index) index (.declarations context))))
       index (.number 0)
 
 def refinedFlowBody : Expr .flow :=
@@ -378,7 +383,7 @@ def bareTargetEquation (calls : Calls) (text : Source) (context : Native.Context
   let last := reference.after
   let index := calls.qualifiedLookup text context.scalarNames reference.first last reference.qualifierFirst reference.qualifierAfter
   if decide (index ≠ 0) && (decide (last = after) &&
-      ((ScalarExpression.binding context.scalarNames index).mutable || decide (index > context.declarationCount)))
+      ScalarMetadata.readsFlowBounds (ScalarExpression.binding context.scalarNames index) index context.declarationCount)
   then index else 0
 
 def refinedFlowEquation (calls : Calls) (facts : ActiveFlow) (index : Nat)
@@ -695,6 +700,7 @@ theorem model_equations : DefinitionEquations modelCalls where
 theorem model_sized : SizedModels modelCalls := interpreted_sized model_primitives model_equations
 
 structure Checked (tokens : List String) : Prop where
+  boundsGuard : FlowSourceBridge.CheckedBoundsGuard tokens
   invalid : expressionDeclaration "invalid_condition" tokens =
     some (invalidBody.render.tail.dropLast, expectedTokens "with Ghost => Static")
   invalidHeader : functionHeader "invalid_condition" "is" tokens =
@@ -708,7 +714,7 @@ structure Checked (tokens : List String) : Prop where
     some (expectedTokens "(Bounds : Scalars.Interval; Operator : Scalars.Comparison; Threshold : Scalars.Value; Truth : Boolean) return Scalars.Interval")
   bareTarget : expressionDeclaration "bare_target" tokens = some (bareTargetBody.render, [])
   bareTargetHeader : functionHeader "bare_target" ";" tokens = some (expectedTokens
-    "(Text : String; Context : Body_Context; Position, After : Literal_Position) return Scalar_Expressions.Binding_Count with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Context (Text, Context) and then Position <= Text'Last + 1 and then After <= Text'Last + 1, Post => Bare_Target'Result <= Context.Scalar_Names.Count and then (Bare_Target'Result = 0 or else Context.Scalar_Names.Items (Bare_Target'Result).Mutable or else Bare_Target'Result > Context.Declaration_Count)")
+    "(Text : String; Context : Body_Context; Position, After : Literal_Position) return Scalar_Expressions.Binding_Count with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Context (Text, Context) and then Position <= Text'Last + 1 and then After <= Text'Last + 1, Post => Bare_Target'Result <= Context.Scalar_Names.Count and then (Bare_Target'Result = 0 or else Reads_Flow_Bounds (Context.Scalar_Names.Items (Bare_Target'Result), Bare_Target'Result, Context.Declaration_Count))")
   refinedFlow : expressionDeclaration "refined_flow" tokens =
     some (refinedFlowBody.render, expectedTokens "with Ghost => Static, Pre => Index <= Facts.Count")
   refinedFlowHeader : functionHeader "refined_flow" "is" tokens = some (expectedTokens
