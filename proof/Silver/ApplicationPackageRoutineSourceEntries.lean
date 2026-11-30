@@ -9,10 +9,6 @@ open Compose Compose.Expressions Predicate Packages ApplicationPackageBodies App
 open ApplicationPackageInitializers ApplicationPackageRoutineResults
 open ApplicationPackageBodies.Recursive ApplicationPackageBodies.SourceSyntax
 
-theorem state_schema_equal {before after : PackageBindings.Metadata} (same : before.states = after.states) :
-    before.stateSchema = after.stateSchema := by
-  simp only [PackageBindings.Metadata.stateSchema, PackageBindings.Metadata.stateAt, same]
-
 /-- A derived checker fact at one original native prefix. It is kept separate
 from RoutineEntriesAt, whose fields contain source syntax/history only. -/
 def EntryCheckedAt (schema : StateSchema) (row : RoutineRead) (entry : SummaryRoutineEntry) : Prop :=

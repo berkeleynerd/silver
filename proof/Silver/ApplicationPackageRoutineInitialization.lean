@@ -1,6 +1,6 @@
 module
 
-public import Silver.ApplicationPackageInitializerInventory
+public import Silver.ApplicationPackageObjectInventories
 public import Silver.ApplicationPackageUnitObjectHistory
 public import Silver.ApplicationPackageCompletionLocalHistory
 public import Silver.ApplicationPackageCompletionLayout
