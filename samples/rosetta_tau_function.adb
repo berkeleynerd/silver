@@ -18,10 +18,8 @@ procedure Main is
       return Count;
    end Tau;
 
-   Value : Divisor_Count := 0;
 begin
    for N in 1 .. 100 loop
-      Value := Tau (N);
-      Silver_IO.Put_Line (Integer'Image (N) & ":" & Integer'Image (Value));
+      Silver_IO.Put_Line (Integer'Image (N) & ":" & Integer'Image (Tau (N)));
    end loop;
 end Main;
