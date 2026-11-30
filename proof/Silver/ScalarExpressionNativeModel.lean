@@ -246,11 +246,11 @@ def tableGroupStep (recurse : TableReader) (text : Source) (position : Nat) (nam
 def tableReadStep (recurse : TableReader) (text : Source) (position : Nat) (names : Environment)
     (maskFirst maskAfter : Nat) (allowSign : Bool) (arrays : ArrayBindings.Table)
     (initials : ArrayBindings.Initials) (elaborating : Bool) (arrayReads : ArrayReadMode) : Result :=
-  let first := skip text position
-  if first = 0 ∨ first > text.length then invalid
-  else if Cursor.byteAt text first = 40 then
-    tableGroupStep (@recurse) text first names maskFirst maskAfter arrays initials elaborating arrayReads
-  else tableAtomStep (@recurse) text first names maskFirst maskAfter allowSign arrays initials elaborating arrayReads
+  checkedNestedStep text (fun q =>
+    let first := skip text q
+    if first = 0 ∨ first > text.length then invalid else
+      tableAtomStep (@recurse) text first names maskFirst maskAfter false arrays initials elaborating arrayReads)
+    (fun q => recurse text q names maskFirst maskAfter true arrays initials elaborating arrayReads) position allowSign
 
 def collectOpenings (text : Source) (current : Precedence.OpeningRun) : Precedence.OpeningRun :=
   if bounded : current.position ≤ text.length + 1 then
