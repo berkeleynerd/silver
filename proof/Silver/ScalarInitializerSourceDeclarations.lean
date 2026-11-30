@@ -29,20 +29,26 @@ private theorem occupied_cell {facts : Facts} {args : Inputs} {stores : Stores} 
   change scalarLimit + 1 + item.offset ≤ cell ∧ cell < scalarLimit + 1 + item.offset + item.descriptor.length at inside
   omega
 
+/-- In a stored native frame, scalar slots end at scalarLimit. Package
+routine-local byte identities use a different layout and need no such cap. -/
+def Target.StoredScalarSlot : Target → Prop
+  | .integer i _ _ => i ≤ scalarLimit
+  | _ => True
+
 /-- The data written by an Integer aggregate and the intervals of its
 concrete semantic addresses advance together. Boolean aggregates reserve
 physical slots without creating Integer addresses. -/
 theorem CapturedPrefix.step {seed : Ranges} {before : Facts} {args : Inputs} {stores : Stores}
     (prior : CapturedPrefix seed before) (fitting : before.Fits args stores) (caller : Caller)
     (t : Target) (rhs : t.Operand) (a : t.Abstract) (v : t.Concrete)
-    (placed : t.Placed before rhs) (matchValue : t.Matches args.input a v) :
+    (placed : t.Placed before rhs) (slot : t.StoredScalarSlot) (matchValue : t.Matches args.input a v) :
     CapturedPrefix seed (t.installFacts before caller rhs a) := by
   cases t with
   | integer index mutable domain =>
     refine ⟨prior.stored, ?_⟩
     intro cell above
     simp only [Target.installFacts]
-    have different : cell ≠ index := by have low := placed.1; omega
+    have different : cell ≠ index := by change index ≤ scalarLimit at slot; omega
     simpa only [put, different, ↓reduceIte] using prior.high cell above
   | boolean | text | metadata => exact ⟨prior.stored, prior.high⟩
   | booleanArray item =>
@@ -98,13 +104,14 @@ theorem CapturedPrefix.step {seed : Ranges} {before : Facts} {args : Inputs} {st
 theorem Trace.capturedPrefix {ctx : EntryContext} {args : Inputs} {seed : Ranges}
     {before final : Facts} {items : List Declaration} {start out : Stores}
     (trace : Trace ctx args before start items final out) (formed : Formed ctx before items)
+    (slots : ∀ d ∈ items, d.target.StoredScalarSlot)
     (fitting : before.Fits args start) (prior : CapturedPrefix seed before) :
     CapturedPrefix seed final := by
   induction trace with
   | done => exact prior
   | @step before stores d rest final out a v admitted _ matchValue fits _ ih =>
-    exact ih (formed.2.2 a admitted) fits
-      (prior.step fitting (d.scope.caller ctx before) d.target d.rhs a v formed.1.placed matchValue)
+    exact ih (formed.2.2 a admitted) (fun other h => slots other (List.mem_cons_of_mem _ h)) fits
+      (prior.step fitting (d.scope.caller ctx before) d.target d.rhs a v formed.1.placed (slots d List.mem_cons_self) matchValue)
 
 /-- Recover the complete captured range function from the parser's active
 scalar prefix and its stored array cells. Above the scalar limit the parser

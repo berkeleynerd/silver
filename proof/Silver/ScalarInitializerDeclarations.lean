@@ -203,10 +203,28 @@ def Target.Matches (input : Source) : (t : Target) → t.Abstract → t.Concrete
   | .text _ cell, _, value => value.Fits input cell.domain
   | _, _, _ => True
 
+/-- Main uses native slot indices. A package routine uses the first original
+name byte as a persistent address across compacted frames. Both allocations
+must preserve every existing physical array cell. -/
+def Facts.FreshInteger (facts : Facts) (i : Nat) : Prop :=
+  facts.captured i = none ∧ ∀ old ∈ facts.integerArrays, ¬old.descriptor.ContainsCell i
+
+theorem Facts.freshInteger_slot {facts : Facts} {i : Nat} (slot : i ≤ ArrayBindings.scalarLimit)
+    (fresh : facts.captured i = none) : facts.FreshInteger i := by
+  refine ⟨fresh, ?_⟩
+  intro old _ inside
+  have lower := inside.1
+  change ArrayBindings.scalarLimit + 1 + old.offset ≤ i at lower
+  omega
+
+theorem Facts.freshInteger_package {facts : Facts} {i : Nat} (empty : facts.integerArrays = [])
+    (fresh : facts.captured i = none) : facts.FreshInteger i :=
+  ⟨fresh, fun _ member => by rw [empty] at member; cases member⟩
+
 /-- These are allocation and kind facts about the new source binding. The
 runtime theorem is independent of the spellings and the previous values. -/
 def Target.Placed (facts : Facts) : (t : Target) → t.Operand → Prop
-  | .integer i _ _, _ => i ≤ ArrayBindings.scalarLimit ∧ facts.captured i = none
+  | .integer i _ _, _ => facts.FreshInteger i
   | .boolean i _, _ => facts.booleans.initialized i = false
   | .integerArray item, terms =>
       item.isBoolean = false ∧ item.viewSlot = 0 ∧ item.offset = facts.used ∧
@@ -319,8 +337,9 @@ theorem Target.install_fits {before : Facts} {args : Inputs} {stores : Stores} (
       put_fits fitting.declared domain, fitting.texts, ?_, fitting.allocated⟩
     intro old mem offset within
     have same := fitting.arrays old mem offset within
-    have capped := placed.1
-    have distinct : old.descriptor.base + offset ≠ i := by simp only [ArrayBindings.Binding.descriptor]; omega
+    have distinct : old.descriptor.base + offset ≠ i := by
+      rintro rfl
+      exact placed.2 old mem ⟨Nat.le_add_right _ _, Nat.add_lt_add_left within _⟩
     have address := old.descriptor.address_offset offset
     change old.descriptor.address (old.bounds.lower + (offset : Int)) = _ at address
     simpa only [Target.installFacts, Target.installStores, ArrayDescriptor.project, address, put, distinct, ↓reduceIte] using same

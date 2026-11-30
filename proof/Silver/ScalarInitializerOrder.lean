@@ -50,7 +50,7 @@ theorem Target.extends (before : Facts) (stores : Stores) (caller : Caller) (t :
   | integer i m d =>
     refine ⟨?_, fun _ h => ⟨h, rfl⟩, fun _ _ h => ⟨h, rfl⟩⟩
     intro j b h
-    have distinct : j ≠ i := by rintro rfl; rw [placed.2] at h; cases h
+    have distinct : j ≠ i := by rintro rfl; rw [placed.1] at h; cases h
     simpa only [installFacts, installStores, put, distinct, ↓reduceIte] using And.intro h (rfl : stores.frame.integers j = _)
   | boolean i m =>
     refine ⟨fun _ _ h => ⟨h, rfl⟩, ?_, fun _ _ h => ⟨h, rfl⟩⟩

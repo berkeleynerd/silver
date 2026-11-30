@@ -36,7 +36,7 @@ theorem original_integer_row {file : OriginalFile} {span : ApplicationUnits.Span
     (within : file.Contains span) (starts : span.first < p) (bounded : p ≤ file.prefixBytes.length + 1)
     (ends : reading.original.after ≤ span.after) (source : g.Original (s.caller ctx before) ExpressionActual.integer)
     (earlier : EarlierBodiesReady ctx.schema s.earlier)
-    (placed : i ≤ ArrayBindings.scalarLimit ∧ before.captured i = none)
+    (placed : before.FreshInteger i)
     (accepted : Mixed.checkInteger g (s.caller ctx before) (s.earlier (initialState ctx.schema))
       p (s.flow ctx before) = some reading)
     (included : (!reading.bounds.isEmpty && reading.bounds.included domain) = true) :
