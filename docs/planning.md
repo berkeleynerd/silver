@@ -151,8 +151,8 @@ authorization, and neither replaces the existing merge authorization.
 At bounded capability closure, enumerate the identified unfinished forms,
 positions and interactions in the capability record. Account for gaps found
 during delivery and review; a complete Ada/SPARK inventory is not required.
-For each item, link an existing or new scoped Backlog issue for proposed future
-work, or record a deliberate limitation with its rationale. A coherent work
+For each item, link a scoped open issue for future work, placing new proposals
+in Backlog, or record a deliberate limitation with its rationale. A coherent work
 package may cover several named subscopes if each has an explicit completion
 boundary. A generic umbrella or stage link alone does not cover those subscopes.
 
