@@ -17,25 +17,56 @@ structure CheckedReading where
   original : WrittenCall ReadExpression
   domain : ScalarType
 
+def checkWrittenWith (file : OriginalFile) (ctx : Predicate.ParseContext) (catalog : Visibility.Catalog)
+    (mask : NameSpan) (read : FunctionBindings.Formal → Nat → Option (ParsedInput ReadExpression))
+    (bodies : Bodies) (p : Nat) (kind : FunctionBindings.ScalarKind) (flow : Predicate.Flow) : Option CheckedReading := do
+  let original ← readWrittenCall file.text ctx catalog mask read p kind
+  let entry := original.entry file p kind ReadExpression.term
+  let domain ← checkAt (expressionActualOps (callerAt ctx)) (original.materialize file p kind).nested bodies flow entry.key
+  some ⟨original, domain⟩
+
+def CheckedReading.evaluateWith (checked : CheckedReading) (file : OriginalFile) (ctx : Predicate.ParseContext)
+    (bodies : Bodies) (p : Nat) (kind : FunctionBindings.ScalarKind) (state : State) : Option Value :=
+  let key := (checked.original.entry file p kind ReadExpression.term).key
+  evaluateAt (expressionActualOps (callerAt ctx)) (checked.original.materialize file p kind).nested
+    bodies state key
+
 /-- The checker uses source-selected definitions and their signatures. The
 choice of private frame for this static check is immaterial by
 `checkAt_declarations`. -/
 def checkWrittenCall (file : OriginalFile) (ctx : Predicate.ParseContext) (catalog : Visibility.Catalog)
     (mask : NameSpan) (read : FunctionBindings.Formal → Nat → Option (ParsedInput ReadExpression))
     (defs : List Definition) (routines : List PhasedRoutineEntry) (schema : StateSchema)
-    (p : Nat) (kind : FunctionBindings.ScalarKind) (flow : Predicate.Flow) : Option CheckedReading := do
-  let original ← readWrittenCall file.text ctx catalog mask read p kind
-  let entry := original.entry file p kind ReadExpression.term
-  let domain ← checkAt (expressionActualOps (callerAt ctx)) (original.materialize file p kind).nested
-    (programBodies defs routines (initialState schema)) flow entry.key
-  some ⟨original, domain⟩
+    (p : Nat) (kind : FunctionBindings.ScalarKind) (flow : Predicate.Flow) : Option CheckedReading :=
+  checkWrittenWith file ctx catalog mask read (programBodies defs routines (initialState schema)) p kind flow
 
 def CheckedReading.evaluate (checked : CheckedReading) (file : OriginalFile) (ctx : Predicate.ParseContext)
     (defs : List Definition) (routines : List PhasedRoutineEntry) (p : Nat) (kind : FunctionBindings.ScalarKind)
     (privateFrame : Frame) (state : State) : Option Value :=
-  let key := (checked.original.entry file p kind ReadExpression.term).key
-  evaluateAt (expressionActualOps (callerAt ctx)) (checked.original.materialize file p kind).nested
-    (programBodies defs routines privateFrame) state key
+  checked.evaluateWith file ctx (programBodies defs routines privateFrame) p kind state
+
+theorem checked_with_bodies {file : OriginalFile} {ctx catalog mask} {g : InputGrammar file.prefixBytes ReadExpression}
+    {static reached : Bodies} {p kind flow checked} (started : file.first ≤ p)
+    (bounded : p ≤ file.prefixBytes.length + 1) (valid : file.Valid)
+    (operands : ∀ formal start value, p < start → start ≤ file.prefixBytes.length + 1 →
+      g.At formal start value → PayloadFacts file (callerAt ctx) start value)
+    (same : SameDeclarations static reached)
+    (safe : ∀ id body, reached id = some body → ∀ incoming, body.Sound ((callerAt ctx).Allows incoming))
+    (accepted : checkWrittenWith file ctx catalog mask g.read static p kind flow = some checked)
+    (state : State) (allowed : (callerAt ctx).Allows flow state) :
+    WrittenCallAt file.text ctx catalog mask g p kind checked.original ∧
+      ∃ value, checked.evaluateWith file ctx reached p kind state = some value ∧ checked.domain.Contains value := by
+  obtain ⟨original, parsed, rest⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨domain, admitted, finished⟩ := Option.bind_eq_some_iff.mp rest
+  cases finished
+  have written := (readWrittenCall_iff bounded).mp parsed
+  have table := written.materialize_in_unit started bounded valid operands
+  have agrees := checked_execution (expressionActualOps_sound (callerAt ctx)) table.readable safe
+  let entries := (original.materialize file p kind).nested
+  let root := (original.entry file p kind ReadExpression.term).key
+  change checkAt (expressionActualOps (callerAt ctx)) entries static flow root = some domain at admitted
+  rw [checkAt_declarations _ _ same] at admitted
+  exact ⟨written, agrees flow root domain admitted state allowed⟩
 
 private theorem checked_with_frame {file : OriginalFile} {ctx catalog mask} {g : InputGrammar file.prefixBytes ReadExpression}
     {defs routines schema library p kind flow checked} (started : file.first ≤ p)
@@ -48,18 +79,10 @@ private theorem checked_with_frame {file : OriginalFile} {ctx catalog mask} {g :
     (state : State) (allowed : (callerAt ctx).Allows flow state) :
     WrittenCallAt file.text ctx catalog mask g p kind checked.original ∧
       ∃ value, checked.evaluate file ctx defs routines p kind privateFrame state = some value ∧ checked.domain.Contains value := by
-  obtain ⟨original, parsed, rest⟩ := Option.bind_eq_some_iff.mp accepted
-  obtain ⟨domain, admitted, finished⟩ := Option.bind_eq_some_iff.mp rest
-  cases finished
-  have written := (readWrittenCall_iff bounded).mp parsed
-  have table := written.materialize started bounded fileValid operands
-  have agrees := checked_expression_actuals (callerAt ctx) (fun _ => privateFrame) localChecked valid forms packages
-    (fun _ _ => privateFits) table.readable
-  let entries := (original.materialize file p kind).nested
-  let root := (original.entry file p kind ReadExpression.term).key
-  change checkAt (expressionActualOps (callerAt ctx)) entries (programBodies defs routines (initialState schema)) flow root = some domain at admitted
-  rw [checkAt_declarations _ _ (programBodies_declarations defs routines (initialState schema) privateFrame)] at admitted
-  exact ⟨written, agrees flow root domain admitted state allowed⟩
+  exact checked_with_bodies started bounded fileValid (fun f start value _ _ => operands f start value)
+    (programBodies_declarations defs routines (initialState schema) privateFrame)
+    (program_bodies_sound (callerAt ctx) (fun _ => privateFrame) localChecked valid forms packages (fun _ _ => privateFits))
+    accepted state allowed
 
 def mainState (reached : Applications.Execution) (input : Source) (valid : Bool) : State :=
   ⟨reached.values, input, valid, reached.integers, reached.booleans⟩

@@ -199,6 +199,18 @@ theorem WrittenCallAt.materialize {file : OriginalFile} {caller ctx catalog mask
     PayloadFacts file caller position ⟨call.args.after, call.materialize file position kind⟩ :=
   source_facts source started bounded valid (fun arg member => operands _ _ _ (source.payloads arg member))
 
+theorem WrittenCallAt.materialize_in_unit {file : OriginalFile} {caller ctx catalog mask}
+    {g : InputGrammar file.prefixBytes ReadExpression} {p kind call} (source : WrittenCallAt file.text ctx catalog mask g p kind call)
+    (started : file.first ≤ p) (bounded : p ≤ file.prefixBytes.length + 1) (valid : file.Valid)
+    (operands : ∀ formal start value, p < start → start ≤ file.prefixBytes.length + 1 →
+      g.At formal start value → PayloadFacts file caller start value) :
+    PayloadFacts file caller p ⟨call.args.after, call.materialize file p kind⟩ := by
+  apply source_facts source started bounded valid
+  intro arg member
+  have range := source.payload_range bounded member
+  exact operands _ _ _ range.1 (by change arg.selection.payloadFirst ≤ file.text.bytes.length + 1; omega)
+    (source.payloads arg member)
+
 theorem WrittenCallAt.table_lookup {file : OriginalFile} {caller ctx catalog mask} {g : InputGrammar file.prefixBytes ReadExpression}
     {position kind call} (source : WrittenCallAt file.text ctx catalog mask g position kind call)
     (started : file.first ≤ position) (bounded : position ≤ file.prefixBytes.length + 1) (valid : file.Valid)

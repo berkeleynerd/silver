@@ -158,6 +158,46 @@ private theorem arguments_properties {text : Text} {ctx catalog mask} {g : Input
 
 def OriginalFile.text (file : OriginalFile) : Text := ⟨1, file.prefixBytes⟩
 
+theorem WrittenCallAt.bounds {text : Text} {ctx catalog mask} {g : InputGrammar text.bytes α}
+    {position kind call} (source : WrittenCallAt text ctx catalog mask g position kind call)
+    (bounded : position ≤ text.bytes.length + 1) : position < call.args.after ∧ call.args.after ≤ text.bytes.length + 1 := by
+  have head := (head_first bounded source.header.head).1
+  have args := arguments_properties bounded source.header source.args
+  exact ⟨Nat.lt_of_le_of_lt head args.2.1, args.2.2.1⟩
+
+theorem WrittenCallAt.payload_range {text : Text} {ctx catalog mask} {g : InputGrammar text.bytes α}
+    {position kind call} (source : WrittenCallAt text ctx catalog mask g position kind call)
+    (bounded : position ≤ text.bytes.length + 1) {arg} (member : arg ∈ call.args.written) :
+    position < arg.selection.payloadFirst ∧ arg.selection.payloadFirst < arg.input.after ∧
+      arg.input.after < call.args.after ∧ call.args.after ≤ text.bytes.length + 1 := by
+  have head := (head_first bounded source.header.head).1
+  have args := arguments_properties bounded source.header source.args
+  have item := args.2.2.2 arg member
+  exact ⟨Nat.lt_of_le_of_lt head item.1, item.2.1, item.2.2, args.2.2.1⟩
+
+private theorem InputsAt.with_payloads {text catalog callee} {first last ordinals p named seen args}
+    {left right : InputGrammar text.bytes α}
+    (source : InputsAt text catalog callee left first last ordinals p named seen args)
+    (inputs : ∀ arg ∈ args.written, right.At (sourceFormal catalog callee arg.selection.formal) arg.selection.payloadFirst arg.input) :
+    InputsAt text catalog callee right first last ordinals p named seen args := by
+  induction source with
+  | nil => exact .nil
+  | cons step _ ih =>
+    exact .cons ⟨step.selected, step.fresh, inputs _ List.mem_cons_self, step.delimiter⟩
+      (ih (fun arg m => inputs arg (List.mem_cons_of_mem _ m)))
+
+theorem WrittenCallAt.with_payloads {text : Text} {ctx catalog mask p kind call} {left right : InputGrammar text.bytes α}
+    (source : WrittenCallAt text ctx catalog mask left p kind call)
+    (inputs : ∀ arg ∈ call.args.written, right.At (sourceFormal catalog call.header.callee arg.selection.formal)
+      arg.selection.payloadFirst arg.input) : WrittenCallAt text ctx catalog mask right p kind call := by
+  rcases call with ⟨⟨callee, nameAfter, opening⟩, args⟩
+  obtain ⟨header, original⟩ := source
+  refine ⟨header, ?_⟩
+  dsimp only at original inputs ⊢
+  cases original with
+  | bare => exact .bare
+  | inputs list => exact .inputs (list.with_payloads inputs)
+
 def WrittenCall.entry (call : WrittenCall α) (file : OriginalFile) (position : Nat)
     (kind : FunctionBindings.ScalarKind) (meaning : α → β) : Entry β :=
   let site := file.site ⟨Compose.skipAt file.prefixBytes position, call.args.after⟩
