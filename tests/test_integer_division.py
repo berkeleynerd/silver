@@ -135,10 +135,10 @@ class IntegerDivisionTests(unittest.TestCase):
 
     def test_admission_operator_words_are_case_insensitive_whole_tokens(self) -> None:
         for expression in (b'(7 MoD 3)', b'(7 rEm 3)', b'((7)mod(3))',
-                           b'(7-- operator follows comment\nREM-- right follows comment\n3)', b'(7/3)'):
+                           b'(7-- operator follows comment\nREM-- right follows comment\n3)', b'(7/3)', b'7 / 3'):
             self.check(program(b'X:Integer:=' + expression + b';', b'null;'))
         for expression in (b'(7mod 3)', b'(7 rem3)', b'(7 modulus 3)', b'(7 rem_ 3)',
-                           b'(7 /= 3)', b'7 / 3', b'(7 / -3)', b'(7 mod -3)', b'(7 rem -3)'):
+                           b'(7 /= 3)', b'(7 / -3)', b'(7 mod -3)', b'(7 rem -3)'):
             self.check(program(b'X:Integer:=' + expression + b';', b'null;'), 2)
 
     def test_admission_division_shares_exactly_the_existing_operator_budget(self) -> None:
