@@ -1,7 +1,6 @@
 module
 
-public import Silver.ScalarArrayAttributeEquations
-public import Silver.ScalarExpressionNativeTableStep
+public import Silver.ScalarExpressionNativeArrayAtomEquation
 
 @[expose] public section
 
@@ -29,47 +28,6 @@ private theorem tableReader_bounds {text : Source} {names : Environment} {arrays
       0 < (tableReader text position names maskFirst maskAfter allowSign arrays initials elaborating arrayReads).operands ∧
       (tableReader text position names maskFirst maskAfter allowSign arrays initials elaborating arrayReads).operands ≤ maxOperands :=
   table_read_bounds bound success
-
-theorem interpreted_arrayAtom (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
-    (text : Source) (valid : ValidText text) (position : Nat) (names : Environment) (maskFirst maskAfter target : Nat)
-    (arrays : ArrayBindings.Table) (initials : ArrayBindings.Initials) (elaborating : Bool)
-    (bound : position ≤ text.length + 1) (environment : ValidEnvironment text names)
-    (mask : ValidMask text maskFirst maskAfter) (metadata : ArrayBindings.ValidTable text arrays)
-    (values : ArrayBindings.ValidInitials initials) (targetPositive : 0 < target) (targetBound : target ≤ arrays.items.length)
-    (recurse : ∀ next sign, position < next → next ≤ text.length + 1 →
-      calls.readExpression text next names maskFirst maskAfter sign arrays [] false .noElements = tableReader text next names maskFirst maskAfter sign arrays [] false .noElements) :
-    calls.readArrayAtom text position names maskFirst maskAfter target arrays initials elaborating =
-      tableArrayAtomStep (@tableReader) text position names maskFirst maskAfter target arrays initials elaborating := by
-  rw [equations.arrayAtom text valid position names maskFirst maskAfter target arrays initials elaborating
-      bound environment mask metadata values targetPositive targetBound, arrayAtom_denotation]
-  unfold arrayAtomEquation tableArrayAtomStep
-  rw [interpreted_symbol calls primitives equations text valid position 40 bound (by decide)]
-  dsimp only
-  split
-  · rfl
-  · rename_i opened
-    have opening := symbol_bounds bound (show symbol text position 40 ≠ 0 by omega)
-    rw [recurse _ true opening.1 opening.2]
-    have childType : ResultType (tableReader text (symbol text position 40) names maskFirst maskAfter true arrays [] false .noElements) :=
-      tableReader_type valid opening.2
-    have childBound : (tableReader text (symbol text position 40) names maskFirst maskAfter true arrays [] false .noElements).after ≤ text.length + 1 := by
-      by_cases zero : (tableReader text (symbol text position 40) names maskFirst maskAfter true arrays [] false .noElements).after = 0
-      · omega
-      · exact (tableReader_bounds opening.2 zero).2.1
-    rw [interpreted_symbol calls primitives equations text valid _ 41 childBound (by decide)]
-    have itemValid := (metadata.binding_valid targetPositive targetBound).2.1
-    have itemType := ArrayBindings.validNativeBinding_type itemValid
-    rw [ArrayBindings.Native.interpreted_contains calls.arrays primitives.arrayPrimitives primitives.arrayEquations
-      _ _ itemType childType.2.1]
-    split
-    · rfl
-    · rename_i accepted
-      have inside : ArrayBindings.contains (ArrayBindings.binding arrays.items target)
-          (tableReader text (symbol text position 40) names maskFirst maskAfter true arrays [] false .noElements).bounds = true := by
-        cases found : ArrayBindings.contains (ArrayBindings.binding arrays.items target)
-          (tableReader text (symbol text position 40) names maskFirst maskAfter true arrays [] false .noElements).bounds <;> simp_all
-      rw [ArrayBindings.Native.interpreted_readBounds calls.arrays primitives.arrayPrimitives primitives.arrayEquations
-        arrays initials elaborating target _ metadata.2.1 values targetPositive targetBound itemValid inside]
 
 theorem interpreted_atom (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
     (text : Source) (valid : ValidText text) (position : Nat) (names : Environment) (maskFirst maskAfter : Nat)
@@ -364,7 +322,7 @@ theorem model_equations : Equations modelCalls where
   binary _ _ _ _ _ _ := by rw [binary_denotation]; rfl
   close _ _ _ _ _ := by rw [close_denotation]; rfl
   arrayAttribute := by intros; rw [arrayAttribute_denotation]; exact (arrayAttribute_model_equation ..).symm
-  arrayAtom := by intros; rw [arrayAtom_denotation]; rfl
+  arrayAtom := by intros; exact singleton_arrayAtom_model ..
   atom := by
     intros
     rw [atom_denotation]
