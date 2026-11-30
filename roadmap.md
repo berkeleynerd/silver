@@ -39,7 +39,7 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Current unit of work, 2026-11-30: language planning coverage
+**Planning cleanup complete, 2026-11-30 (PR #459): language planning coverage
 [#442](https://github.com/berkeleynerd/silver/issues/442).** The owner
 [selected this cleanup](docs/session-memory.md#2026-11-30--language-planning-coverage-is-the-current-unit-of-work)
 after the bounded-package delivery. The
@@ -48,9 +48,10 @@ the initial audit, completed independent review and all G/N dispositions. It
 connects scoped Backlog proposals #444–#458, reasoned current limits and broader
 research, refreshes the affected stage bodies, and exercises the amended
 feature completion and closing-review guidance. The original 54-row count and
-22/32 split are historical, not a feature or ticket quota. The issue holds live progress and
-completion criteria; the planning delivery is prepared for PR review and #442
-stays open until its completion commit merges.
+22/32 split are historical, not a feature or ticket quota. Independent readiness
+review found no consequential findings, and the owner
+[authorized the merge](docs/session-memory.md#2026-11-30--merge-language-planning-coverage).
+The issue closes through the completion commit in PR #459.
 
 These proposals create no new milestone or implementation batch. The remaining
 Ravenscar/Jorvik order below is preserved, as are capacity/performance

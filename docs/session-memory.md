@@ -1,5 +1,21 @@
 # Session memory
 
+## 2026-11-30 — Merge language planning coverage
+
+After the independent readiness review of `f4a0be98fe` found no consequential
+findings, the owner instructed **“Please merge.”** This authorizes merging
+[PR #459](https://github.com/berkeleynerd/silver/pull/459) and completing
+[#442](https://github.com/berkeleynerd/silver/issues/442)'s issue and board records.
+The [reconciliation](language-planning-coverage.md) accounts for the original
+inventory and review additions, retains the independent review and response,
+and applies the residual-scope completion guidance. This final record update
+changes no inventory disposition, proposal scope or assurance input.
+
+The planning cleanup is complete. Proposals #444–#458 remain Backlog with no
+implementation selected. The Ravenscar/Jorvik order, capacity/performance
+authorizations, eight-CPU allocation and stop-Worca instruction remain.
+CLI memory was not updated.
+
 ## 2026-11-30 — Language inventory reconciliation prepared for review
 
 The owner-authorized #442 planning response now has a
