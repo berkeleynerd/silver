@@ -17,16 +17,16 @@ structure Value where
   bounds : Integer.Interval
   reads : ReadEffect
 
-structure Readers where
-  integer : Source → ParseContext → Nat → ActiveFlow → Visibility.Catalog → FullResult
-  boolean : Source → ParseContext → Nat → ActiveFlow → Visibility.Catalog → ConditionResult × ReadEffect
+structure Readers (text : Source) where
+  integer : ParseContext → Nat → ActiveFlow → Visibility.Catalog → FullResult
+  boolean : ParseContext → Nat → ActiveFlow → Visibility.Catalog → ConditionResult × ReadEffect
 
-def Kind.value (k : Kind) (calls : Readers) (text : Source) (ctx : ParseContext) (catalog : Visibility.Catalog)
+def Kind.value {text : Source} (k : Kind) (calls : Readers text) (ctx : ParseContext) (catalog : Visibility.Catalog)
     (scan : BodyScan) : Value :=
   let start := scalarAssignmentStart text scan
   match k with
-  | .integer => let v := calls.integer text ctx start scan.facts catalog; ⟨v.after, v.bounds, v.reads⟩
-  | .boolean => let v := calls.boolean text ctx start scan.facts catalog; ⟨v.1.after, .empty, v.2⟩
+  | .integer => let v := calls.integer ctx start scan.facts catalog; ⟨v.after, v.bounds, v.reads⟩
+  | .boolean => let v := calls.boolean ctx start scan.facts catalog; ⟨v.1.after, .empty, v.2⟩
 
 def Kind.target : Kind → Source → ParseContext → Nat → Nat
   | .integer => scalarTarget
