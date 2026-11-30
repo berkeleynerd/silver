@@ -55,6 +55,8 @@ def Expr.scoped (scope : Imperative.Scope) : Expr ty → Bool
   | .check safe bounds => safe.scoped scope && bounds.scoped scope
   | .deltaAfter value after => value.scoped scope && after.scoped scope
   | .deltaBounds value bounds => value.scoped scope && bounds.scoped scope
+  | .unaryCase operator positive negative absolute otherwise =>
+      operator.scoped scope && positive.scoped scope && negative.scoped scope && absolute.scoped scope && otherwise.scoped scope
   | .operatorCase operator adding subtracting multiplying dividing modulo remainder otherwise =>
       operator.scoped scope && adding.scoped scope && subtracting.scoped scope &&
       multiplying.scoped scope && dividing.scoped scope && modulo.scoped scope &&

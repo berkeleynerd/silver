@@ -38,7 +38,7 @@ inductive Function
   | literalResult | unaryResult | binaryResult | closeResult
   | readArrayAtom | readAtom | readUnary | readCompound | readGroup | readExpression | readExpressionDefault | readExpressionIndex
   | arrayLookup | arrayTypeLookup | arrayContains | arrayReadBounds | readArrayAttribute | scalarSingleton
-  | integerLiteral | equalName | scalarChecked | scalarNegate | scalarAdd | scalarSubtract | scalarMultiply | scalarDivide | scalarModulo | scalarRemainder | scalarNormalize
+  | integerLiteral | equalName | scalarChecked | scalarNegate | scalarAbsolute | scalarAdd | scalarSubtract | scalarMultiply | scalarDivide | scalarModulo | scalarRemainder | scalarNormalize
   deriving DecidableEq
 
 def Function.name : Function → List String
@@ -59,6 +59,7 @@ def Function.name : Function → List String
   | .readGroup => ["read_group"] | .readExpression | .readExpressionDefault | .readExpressionIndex => ["read_expression"]
   | .integerLiteral => ["silver_scalar_literals", ".", "read_integer"]
   | .equalName => ["equal_name"] | .scalarChecked => ["scalars", ".", "checked"]
+  | .scalarAbsolute => ["scalars", ".", "absolute"]
   | .scalarNegate => ["scalars", ".", "negate"] | .scalarAdd => ["scalars", ".", "add"]
   | .scalarSubtract => ["scalars", ".", "subtract"] | .scalarMultiply => ["scalars", ".", "multiply"]
   | .scalarDivide => ["scalars", ".", "divide"]
@@ -93,7 +94,7 @@ def Function.type : Function → Ty
   | .integerLiteral => .arrow .source (.arrow .number .literal)
   | .equalName => .arrow .source (.arrow .number (.arrow .number (.arrow .number (.arrow .number .truth))))
   | .scalarChecked => .arrow .integer (.arrow .integer .check)
-  | .scalarNegate => .arrow .interval .check
+  | .scalarNegate | .scalarAbsolute => .arrow .interval .check
   | .scalarAdd | .scalarSubtract | .scalarMultiply | .scalarDivide | .scalarModulo | .scalarRemainder => .arrow .interval (.arrow .interval .check)
   | .scalarNormalize => .arrow .interval .interval
 
@@ -119,6 +120,7 @@ def Calls.get (calls : Calls) : (fn : Function) → fn.type.meaning
   | .arrayReadBounds => calls.arrays.readBounds
   | .integerLiteral => calls.integerLiteral | .equalName => calls.equalName
   | .scalarChecked => calls.scalars.checked | .scalarNegate => calls.scalars.negate
+  | .scalarAbsolute => calls.scalars.absolute
   | .scalarAdd => calls.scalars.add | .scalarSubtract => calls.scalars.subtract
   | .scalarMultiply => calls.scalars.multiply | .scalarNormalize => calls.scalars.normalize
   | .scalarDivide => calls.scalars.divide | .scalarModulo => calls.scalars.modulo
@@ -216,6 +218,7 @@ inductive Expr : Ty → Type
   | check : Expr .truth → Expr .interval → Expr .check
   | deltaAfter : Expr .result → Expr .number → Expr .result
   | deltaBounds : Expr .result → Expr .interval → Expr .result
+  | unaryCase : Expr .number → Expr .check → Expr .check → Expr .check → Expr .check → Expr .check
   | operatorCase : Expr .number → Expr .check → Expr .check → Expr .check → Expr .check → Expr .check → Expr .check → Expr .check → Expr .check
   | invalid : Expr .result
   | invalidCheck : Expr .check
@@ -287,6 +290,10 @@ def Expr.render : Expr ty → List String
   | .check safe bounds => positional [safe.render, bounds.render]
   | .deltaAfter value after => ["("] ++ value.render ++ ["with", "delta", "after", "=>"] ++ after.render ++ [")"]
   | .deltaBounds value bounds => ["("] ++ value.render ++ ["with", "delta", "bounds", "=>"] ++ bounds.render ++ [")"]
+  | .unaryCase operator positive negative absolute otherwise =>
+      ["case"] ++ operator.render ++ ["is", "when", "'+'", "=>"] ++ positive.render ++
+      [",", "when", "'-'", "=>"] ++ negative.render ++ [",", "when", "'a'", "=>"] ++ absolute.render ++
+      [",", "when", "others", "=>"] ++ otherwise.render
   | .operatorCase operator adding subtracting multiplying dividing modulo remainder otherwise =>
       ["case"] ++ operator.render ++ ["is", "when", "'+'", "=>"] ++ adding.render ++
       [",", "when", "'-'", "=>"] ++ subtracting.render ++ [",", "when", "'*'", "=>"] ++
@@ -341,6 +348,10 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .check safe bounds => ⟨safe.eval calls locals, bounds.eval calls locals⟩
   | .deltaAfter value after => {value.eval calls locals with after := after.eval calls locals}
   | .deltaBounds value bounds => {value.eval calls locals with bounds := bounds.eval calls locals}
+  | .unaryCase operator positive negative absolute otherwise =>
+      if operator.eval calls locals = 43 then positive.eval calls locals
+      else if operator.eval calls locals = 45 then negative.eval calls locals
+      else if operator.eval calls locals = 97 then absolute.eval calls locals else otherwise.eval calls locals
   | .operatorCase operator adding subtracting multiplying dividing modulo remainder otherwise =>
       if operator.eval calls locals = 43 then adding.eval calls locals
       else if operator.eval calls locals = 45 then subtracting.eval calls locals
@@ -719,6 +730,9 @@ def Expr.wellFormed : Expr ty → Bool
   | .check safe bounds => safe.wellFormed && safe.condition && bounds.wellFormed && bounds.simple
   | .deltaAfter value after => value.wellFormed && value.primary && after.wellFormed && after.simple
   | .deltaBounds value bounds => value.wellFormed && value.primary && bounds.wellFormed && bounds.simple
+  | .unaryCase operator positive negative absolute otherwise =>
+      operator.wellFormed && operator.simple && positive.wellFormed && positive.simple && negative.wellFormed &&
+        negative.simple && absolute.wellFormed && absolute.simple && otherwise.wellFormed && otherwise.simple
   | .operatorCase operator adding subtracting multiplying dividing modulo remainder otherwise => operator.wellFormed && operator.simple &&
       adding.wellFormed && adding.simple && subtracting.wellFormed && subtracting.simple &&
       multiplying.wellFormed && multiplying.simple && dividing.wellFormed && dividing.simple &&

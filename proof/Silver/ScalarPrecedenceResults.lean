@@ -10,6 +10,9 @@ can describe a scalar scope, array metadata, or a table of named array views.
 Every operator inspects the bounds and operand count of its immediate children. -/
 namespace Silver.ScalarExpression.Native
 
+def ResultType (value : Result) : Prop :=
+  value.after ≤ 4097 ∧ value.bounds.Bounded ∧ value.operands ≤ maxOperands
+
 def literalResult (number : ScalarLiteral.Result) (negative : Bool) : Result :=
   let checked := Integer.checked (Integer.Interval.singleton (signedValue number.value negative))
   if number.after = 0 ∨ checked.safe = false then invalid

@@ -72,6 +72,7 @@ def readFuel : Nat → Reader
 structure ScalarCalls where
   checked : Int → Int → Integer.CheckResult
   negate : Integer.Interval → Integer.CheckResult
+  absolute : Integer.Interval → Integer.CheckResult
   add : Integer.Interval → Integer.Interval → Integer.CheckResult
   subtract : Integer.Interval → Integer.Interval → Integer.CheckResult
   multiply : Integer.Interval → Integer.Interval → Integer.CheckResult
@@ -83,6 +84,7 @@ structure ScalarCalls where
 def scalarModel : ScalarCalls where
   checked a b := Integer.checked ⟨a, b⟩
   negate := Integer.checkedNegate
+  absolute := Integer.checkedAbsolute
   add := Integer.checkedAdd
   subtract := Integer.checkedSubtract
   multiply := Integer.checkedMultiply

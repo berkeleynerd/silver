@@ -7,8 +7,6 @@ public import Silver.ScalarExpressionNativeRecursion
 namespace Silver.ScalarExpression.Native
 
 def ValidText (text : Source) : Prop := 0 < text.length ∧ text.length ≤ 4096
-def ResultType (value : Result) : Prop :=
-  value.after ≤ 4097 ∧ value.bounds.Bounded ∧ value.operands ≤ maxOperands
 def LiteralType (value : ScalarLiteral.Result) : Prop :=
   value.after ≤ 4097 ∧ value.value ≤ ScalarLiteral.maxMagnitude
 
