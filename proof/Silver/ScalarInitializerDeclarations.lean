@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarInitializerText
+public import Silver.ScalarInitializerAggregates
 public import Silver.ScalarCallExpressionActuals
 public import Silver.ScalarCallSelectedBodies
 

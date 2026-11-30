@@ -107,12 +107,6 @@ theorem original_boolean_array_form {file : OriginalFile} {span : ApplicationUni
   obtain ⟨c, present, rfl⟩ := List.mem_map.mp m
   exact tables.terms c present
 
-def TextTerm.integerOperands : TextTerm → List IntegerOperand
-  | .literal _ | .reference _ | .argument => []
-  | .image value | .characterAt _ value => [value]
-  | .slice _ lower upper => [lower, upper]
-  | .concatenate left right => left.integerOperands ++ right.integerOperands
-
 /-- A resolved String/Character tree retains the ordinary String operands as
 well as each parsed Integer subtree in source order. -/
 structure TextReading where

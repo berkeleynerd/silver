@@ -1,6 +1,8 @@
 module
 
-public import Silver.ScalarInitializerAggregates
+public import Silver.ScalarInitializerCapture
+public import Silver.ComposeBindingBounds
+public import Silver.PathBounds
 public import Silver.StringLengths
 public import Silver.StringObjectBounds
 
@@ -232,6 +234,22 @@ inductive TextTerm
   | characterAt (target : Nat) (index : IntegerOperand)
   | concatenate (left right : TextTerm)
 
+def TextTerm.integerOperands : TextTerm → List IntegerOperand
+  | .literal _ | .reference _ | .argument => []
+  | .image value | .characterAt _ value => [value]
+  | .slice _ lower upper => [lower, upper]
+  | .concatenate left right => left.integerOperands ++ right.integerOperands
+
+def TextTerm.calls (term : TextTerm) : List Key :=
+  term.integerOperands.flatMap IntegerOperand.calls
+
+/-- The argument-library initializer is a header production. Subsequent
+source operands read that value through its declared name. -/
+def TextTerm.usesArgument : TextTerm → Bool
+  | .argument => true
+  | .concatenate l r => l.usesArgument || r.usesArgument
+  | _ => false
+
 def TextTerm.check (names : TextNames) (caller : Caller) (checker : Checker) (flow : Predicate.Flow) :
     TextTerm → Option TextEstimate
   | .literal bytes =>
@@ -294,11 +312,11 @@ private theorem slice_valid_bounds {base : Bounds} {a b : Int} (original : base.
       exact Or.inl (show b < a by omega)
     · exact Or.inr (Int.le_trans positive nonnull.1)
 
-theorem TextTerm.sound {names : TextNames} {store : TextStore} {caller : Caller} {checker : Checker}
+theorem TextTerm.sound_of_argument {names : TextNames} {store : TextStore} {caller : Caller} {checker : Checker}
     {evaluator : Evaluator} {flow : Predicate.Flow} {state : State}
     (calls : Agrees caller.Allows checker evaluator) (allowed : caller.Allows flow state)
-    (strings : names.Fits state.input store) (input : Bindings.Printable state.input)
-    (cap : state.input.length ≤ maxSourceLength) (term : TextTerm) {e : TextEstimate}
+    (strings : names.Fits state.input store) (cap : state.input.length ≤ maxSourceLength)
+    (term : TextTerm) (input : term.usesArgument = true → Bindings.Printable state.input) {e : TextEstimate}
     (checked : term.check names caller checker flow = some e) :
     ∃ v, term.evaluate store evaluator state = some v ∧ e.Fits state.input v := by
   induction term generalizing e with
@@ -317,7 +335,7 @@ theorem TextTerm.sound {names : TextNames} {store : TextStore} {caller : Caller}
   | argument =>
     simp only [check] at checked
     split at checked
-    · cases checked; exact ⟨_, rfl, TextDomain.estimate_fits (domain := .argument) ⟨canonical_valid _ input cap, rfl⟩⟩
+    · cases checked; exact ⟨_, rfl, TextDomain.estimate_fits (domain := .argument) ⟨canonical_valid _ (input rfl) cap, rfl⟩⟩
     · contradiction
   | image term =>
     obtain ⟨cell, found, result⟩ := Option.bind_eq_some_iff.mp checked
@@ -365,9 +383,81 @@ theorem TextTerm.sound {names : TextNames} {store : TextStore} {caller : Caller}
   | concatenate left right ihl ihr =>
     obtain ⟨a, ca, tail⟩ := Option.bind_eq_some_iff.mp checked
     obtain ⟨b, cb, combined⟩ := Option.bind_eq_some_iff.mp tail
-    obtain ⟨l, rl, fl⟩ := ihl ca
-    obtain ⟨r, rr, fr⟩ := ihr cb
+    obtain ⟨l, rl, fl⟩ := ihl (fun used => input (by simp [usesArgument, used])) ca
+    obtain ⟨r, rr, fr⟩ := ihr (fun used => input (by simp [usesArgument, used])) cb
     obtain ⟨v, run, fits⟩ := TextEstimate.concatenate_sound fl fr cap combined
     exact ⟨v, by simp [evaluate, rl, rr, run], fits⟩
+
+theorem TextTerm.sound {names : TextNames} {store : TextStore} {caller : Caller} {checker : Checker}
+    {evaluator : Evaluator} {flow : Predicate.Flow} {state : State}
+    (calls : Agrees caller.Allows checker evaluator) (allowed : caller.Allows flow state)
+    (strings : names.Fits state.input store) (input : Bindings.Printable state.input)
+    (cap : state.input.length ≤ maxSourceLength) (term : TextTerm) {e : TextEstimate}
+    (checked : term.check names caller checker flow = some e) :
+    ∃ v, term.evaluate store evaluator state = some v ∧ e.Fits state.input v :=
+  term.sound_of_argument calls allowed strings cap (fun _ => input) checked
+
+/-- Original fixed bounds accompany the reached byte store, including null
+String slices. Dynamic objects cannot be indexed and have the input length. -/
+def TextNames.byteStore (names : TextNames) (values : Bindings.Values) : TextStore := fun i =>
+  ⟨values i, (names.fixed i).getD (.canonical (values i).length)⟩
+
+structure TextNames.Describes (names : TextNames) (shape : Bindings.Shape) : Prop where
+  shape_eq : names.shape = shape
+  fixed : ∀ i b, names.fixed i = some b → b.Valid
+
+theorem TextNames.Describes.fits {names : TextNames} {shape : Bindings.Shape}
+    (describes : names.Describes shape) {input : Source} {values : Bindings.Values}
+    (fitting : Bindings.Fits shape input values) (cap : input.length ≤ maxSourceLength) :
+    names.Fits input (names.byteStore values) := by
+  intro i cell found
+  have entry := fitting i ⟨cell.domain.lengthBound, cell.mutable⟩
+    (by rw [← describes.shape_eq]; simp only [TextNames.shape, found, Option.map_some])
+  cases domain : cell.domain with
+  | fixed b =>
+    have fixed : names.fixed i = some b := by simp [TextNames.fixed, found, domain]
+    have len : (values i).length = b.length := by simpa only [domain, TextDomain.lengthBound, Bindings.Bound.length] using entry.1
+    simpa only [TextValue.Fits, byteStore, fixed, Option.getD_some, domain] using
+      (show (TextValue.mk (values i) b).Valid ∧ b = b from ⟨⟨entry.2, len, describes.fixed i b fixed⟩, rfl⟩)
+  | argument =>
+    have len : (values i).length = input.length := by simpa only [domain, TextDomain.lengthBound, Bindings.Bound.length] using entry.1
+    have missing : names.fixed i = none := by simp [TextNames.fixed, found, domain]
+    simpa only [TextValue.Fits, byteStore, missing, Option.getD_none, domain, TextValue.canonical] using
+      And.intro (canonical_valid _ entry.2 (len ▸ cap)) len
+
+def TextNames.ofBindings (source : Bindings.BindingEnvironment) : TextNames := fun i =>
+  (source.get i).map fun cell => ⟨if cell.dynamic then .argument else .fixed (BindingInfo.objectBounds cell), cell.mutable⟩
+
+theorem TextNames.ofBindings_describes {source : Bindings.BindingEnvironment} (valid : NamesBoundsValid source) :
+    (ofBindings source).Describes source.shape := by
+  constructor
+  · funext i
+    cases found : source.get i with
+    | none => simp [ofBindings, shape, Bindings.BindingEnvironment.shape, found]
+    | some cell =>
+      cases mode : cell.dynamic with
+      | true => simp [ofBindings, shape, Bindings.BindingEnvironment.shape, found, mode, Bindings.BindingInfo.cell,
+          Bindings.BindingInfo.bound, TextDomain.lengthBound]
+      | false => simp [ofBindings, shape, Bindings.BindingEnvironment.shape, found, mode, Bindings.BindingInfo.cell,
+          Bindings.BindingInfo.bound, TextDomain.lengthBound, BindingInfo.boundsValid_length (valid i cell found) mode]
+  · intro i b chosen
+    cases found : source.get i with
+    | none => simp [ofBindings, fixed, found] at chosen
+    | some cell =>
+      cases mode : cell.dynamic with
+      | true => simp [ofBindings, fixed, found, mode] at chosen
+      | false =>
+        simp [TextNames.fixed, ofBindings, found, mode] at chosen
+        exact chosen ▸ BindingInfo.boundsValid_valid (valid i cell found) mode
+
+theorem TextTerm.byteStore_sound {names : TextNames} {caller : Caller} {checker : Checker}
+    {evaluator : Evaluator} {flow : Predicate.Flow} {state : State} (describes : names.Describes caller.shape)
+    (calls : Agrees caller.Allows checker evaluator) (allowed : caller.Allows flow state)
+    (bounded : flow.path.Bounded) (term : TextTerm) (written : term.usesArgument = false) {e : TextEstimate}
+    (checked : term.check names caller checker flow = some e) :
+    ∃ value, term.evaluate (names.byteStore state.values) evaluator state = some value ∧ e.Fits state.input value := by
+  obtain ⟨_, within, _⟩ := allowed.2.2
+  have cap := PathFacts.Context.input_bound bounded within
+  exact term.sound_of_argument calls allowed (describes.fits allowed.2.1 cap) cap (by simp [written]) checked
 
 end Silver.ScalarFunctions.Initializers
