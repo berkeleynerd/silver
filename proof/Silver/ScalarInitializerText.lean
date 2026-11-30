@@ -243,6 +243,13 @@ def TextTerm.integerOperands : TextTerm → List IntegerOperand
 def TextTerm.calls (term : TextTerm) : List Key :=
   term.integerOperands.flatMap IntegerOperand.calls
 
+/-- Named_Seen in the String scanner, and Nonliteral_Seen in Character_At,
+come from the original operands, including an Image or fixed subscript. -/
+def TextTerm.nonliteral : TextTerm → Bool
+  | .literal _ => false
+  | .concatenate left right => left.nonliteral || right.nonliteral
+  | _ => true
+
 /-- The argument-library initializer is a header production. Subsequent
 source operands read that value through its declared name. -/
 def TextTerm.usesArgument : TextTerm → Bool

@@ -183,6 +183,41 @@ theorem TextSyntax.parts {text ctx integers kind p after reading}
       omega
     · simp only [TextReading.concatenate, TextTerm.usesArgument, left.noArgument, right.noArgument, Bool.or_self]
 
+/-- A typed Character comparison reads exactly one byte, including a fixed
+String element selected by a reached, possibly call-bearing Integer operand. -/
+theorem TextSyntax.character_summary {text ctx g kind p after reading}
+    (source : TextSyntax text ctx g kind p after reading) (character : kind = .character)
+    (metadata : Compose.NamesBoundsValid ctx.names) (caller : Caller) (checker : Checker) (flow : Predicate.Flow)
+    {summary : Compose.LengthSummary}
+    (checked : reading.term.inferLength (TextNames.ofBindings ctx.names) caller checker flow = some summary) :
+    summary = ⟨1, 1, 0, false⟩ := by
+  induction source with
+  | stringLiteral | stringName | image | slice | concatenate => contradiction
+  | characterLiteral literal =>
+    have printable := literal.printable
+    simpa [TextReading.literal, TextTerm.inferLength, TextTerm.check, printable, maxSourceLength,
+      TextEstimate.fixed, StringObjectBounds.Bounds.canonical, StringObjectBounds.Bounds.length,
+      Bindings.Bound.summary, Compose.LengthSummary.ofExact, eq_comm] using checked
+  | @characterName _ _ target info name typed =>
+    have valid := (metadata _ _ name.typed).2.2
+    rw [typed] at valid
+    obtain ⟨fixed, _, first, last⟩ := Compose.fixedBoundsValid_character valid
+    have cell : TextNames.ofBindings ctx.names target = some ⟨.fixed ⟨1, 1⟩, info.mutable⟩ := by
+      simp only [TextNames.ofBindings, name.typed, Option.map_some, fixed, Bool.false_eq_true,
+        ↓reduceIte, Compose.BindingInfo.objectBounds, first, last]
+    change ((TextNames.ofBindings ctx.names target).map (fun c => c.domain.estimate)).map TextEstimate.length =
+      some summary at checked
+    rw [cell] at checked
+    exact (Option.some.inj checked).symm
+  | element =>
+    obtain ⟨est, found, rfl⟩ := Option.map_eq_some_iff.mp checked
+    obtain ⟨base, _, next⟩ := Option.bind_eq_some_iff.mp found
+    obtain ⟨indices, _, finished⟩ := Option.bind_eq_some_iff.mp next
+    split at finished
+    · cases finished; rfl
+    · contradiction
+  | grouped _ _ _ ih => exact ih character checked
+
 theorem TextSyntax.original_form {file : OriginalFile} {ctx : Predicate.ParseContext} {g kind p after reading}
     {span : ApplicationUnits.Span} (source : TextSyntax file.prefixBytes ctx g kind p after reading)
     (within : file.Contains span) (starts : span.first < p) (bounded : p ≤ file.prefixBytes.length + 1)
