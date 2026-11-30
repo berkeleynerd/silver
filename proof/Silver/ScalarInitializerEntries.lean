@@ -34,13 +34,29 @@ theorem emptyFacts_fits (args : Inputs) : emptyFacts.Fits args (freshStores empt
 
 def localLayout : FrameLayout := ⟨Address.local, Address.local⟩
 
+def closedBodies (earlier : Frame → Bodies) (globals : Frame) : Bodies
+  | .localFunction id => earlier globals (.localFunction id)
+  | .packageFunction _ => none
+
+theorem EarlierBodiesReady.closed {schema : StateSchema} {earlier : Frame → Bodies} (ready : EarlierBodiesReady schema earlier) :
+    EarlierBodiesReady schema (closedBodies earlier) := by
+  constructor
+  · intro f g id
+    cases id with
+    | localFunction i => exact ready.declarations f g (.localFunction i)
+    | packageFunction => rfl
+  · intro frame fit id body selected allowed
+    cases id with
+    | localFunction i => exact ready.sound fit (id := .localFunction i) selected allowed
+    | packageFunction => cases selected
+
 /-- Main-local routines initialize their closed locals before the parameter
 frame is bound. Source selection still uses the entire formal-name mask. -/
 def Declaration.closedLocal (d : Declaration) (formalNames : List PackageBindings.NameSpan) : Declaration :=
   {d with scope := {d.scope with
     layout := localLayout
     catalog := {d.scope.catalog with role := .closedLocal, library := {}, formals := formalNames}
-    packages := []}}
+    earlier := closedBodies d.scope.earlier}}
 
 def closedContext : EntryContext := ⟨[], .empty, emptyRanges, {}, entryContext, false⟩
 def closedInputs : Inputs := ⟨[], true, emptyFrame⟩

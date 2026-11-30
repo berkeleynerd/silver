@@ -91,18 +91,18 @@ def originalBooleanArray (file : OriginalFile) (span : ApplicationUnits.Span) (s
 theorem original_integer_array_form {file : OriginalFile} {span : ApplicationUnits.Span} (s : Scope)
     {ctx : EntryContext} {before : Facts} {item : ArrayBindings.Binding} {cs : List (Component IntegerOperand)}
     (tables : ComponentTables file span (s.caller ctx before) ExpressionActual.integer cs)
-    (locals : DefinitionsChecked [] s.definitions) (packages : SummaryRoutinesSafeFrom ctx.schema .empty s.packages)
+    (earlier : EarlierBodiesReady ctx.schema s.earlier)
     (placed : (Target.integerArray item).Placed before (cs.map Component.term)) (fresh : (Target.integerArray item).FreshArray before) :
     (originalIntegerArray file span s item cs).Form ctx before :=
-  ⟨⟨locals, packages, tables.readable⟩, trivial, placed, fresh, tables.inside⟩
+  ⟨⟨earlier, tables.readable⟩, trivial, placed, fresh, tables.inside⟩
 
 theorem original_boolean_array_form {file : OriginalFile} {span : ApplicationUnits.Span} (s : Scope)
     {ctx : EntryContext} {before : Facts} {item : ArrayBindings.Binding} {cs : List (Component BooleanOperand)}
     (tables : ComponentTables file span (s.caller ctx before) ExpressionActual.boolean cs)
-    (locals : DefinitionsChecked [] s.definitions) (packages : SummaryRoutinesSafeFrom ctx.schema .empty s.packages)
+    (earlier : EarlierBodiesReady ctx.schema s.earlier)
     (placed : (Target.booleanArray item).Placed before (cs.map Component.term)) (fresh : (Target.booleanArray item).FreshArray before) :
     (originalBooleanArray file span s item cs).Form ctx before := by
-  refine ⟨⟨locals, packages, tables.readable⟩, ?_, placed, fresh, tables.inside⟩
+  refine ⟨⟨earlier, tables.readable⟩, ?_, placed, fresh, tables.inside⟩
   intro t m
   obtain ⟨c, present, rfl⟩ := List.mem_map.mp m
   exact tables.terms c present
@@ -127,9 +127,9 @@ def originalText (file : OriginalFile) (span : ApplicationUnits.Span) (s : Scope
 theorem original_text_form {file : OriginalFile} {span : ApplicationUnits.Span} (s : Scope)
     {ctx : EntryContext} {before : Facts} {index : Nat} (cell : TextCell) {reading : TextReading}
     (tables : ComponentTables file span (s.caller ctx before) ExpressionActual.integer reading.components)
-    (locals : DefinitionsChecked [] s.definitions) (packages : SummaryRoutinesSafeFrom ctx.schema .empty s.packages)
+    (earlier : EarlierBodiesReady ctx.schema s.earlier)
     (placed : before.texts index = none) :
     (originalText file span s index cell reading).Form ctx before :=
-  ⟨⟨locals, packages, tables.readable⟩, trivial, placed, trivial, tables.inside⟩
+  ⟨⟨earlier, tables.readable⟩, trivial, placed, trivial, tables.inside⟩
 
 end Silver.ScalarFunctions.Initializers

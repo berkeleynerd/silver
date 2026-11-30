@@ -35,9 +35,9 @@ theorem original_integer_row {file : OriginalFile} {span : ApplicationUnits.Span
     {p i : Nat} (m : Bool) {domain : Interval} {reading : Mixed.CheckedInteger}
     (within : file.Contains span) (starts : span.first < p) (bounded : p ≤ file.prefixBytes.length + 1)
     (ends : reading.original.after ≤ span.after) (source : g.Original (s.caller ctx before) ExpressionActual.integer)
-    (locals : DefinitionsChecked [] s.definitions) (packages : SummaryRoutinesSafeFrom ctx.schema .empty s.packages)
+    (earlier : EarlierBodiesReady ctx.schema s.earlier)
     (placed : i ≤ ArrayBindings.scalarLimit ∧ before.captured i = none)
-    (accepted : Mixed.checkInteger g (s.caller ctx before) (selectedBodies s.catalog s.definitions s.packages (initialState ctx.schema))
+    (accepted : Mixed.checkInteger g (s.caller ctx before) (s.earlier (initialState ctx.schema))
       p (s.flow ctx before) = some reading)
     (included : (!reading.bounds.isEmpty && reading.bounds.included domain) = true) :
     let d := originalInteger file span s i m domain reading
@@ -48,10 +48,10 @@ theorem original_integer_row {file : OriginalFile} {span : ApplicationUnits.Span
   cases done
   have originalAt := (g.recognizes bounded).mp parsedAt
   have original := source (Nat.le_trans within.1 (Nat.le_of_lt starts)) bounded originalAt
-  refine ⟨originalAt, original, ⟨⟨locals, packages, original.readable⟩, trivial, placed, trivial,
+  refine ⟨originalAt, original, ⟨⟨earlier, original.readable⟩, trivial, placed, trivial,
     entry_inside_declaration original within starts ends⟩, ?_⟩
   change captureInteger (checkAt (expressionActualOps (s.caller ctx before)) parsed.value.entries
-    (selectedBodies s.catalog s.definitions s.packages (initialState ctx.schema))) (s.flow ctx before) domain parsed.value.term = some bounds
+    (s.earlier (initialState ctx.schema))) (s.flow ctx before) domain parsed.value.term = some bounds
   unfold captureInteger
   rw [inferred]
   exact ite_eq_left included
@@ -60,7 +60,7 @@ theorem original_integer_evaluation (file : OriginalFile) (span : ApplicationUni
     (ctx : EntryContext) (before : Facts) (i : Nat) (m : Bool) (domain : Interval) (reading : Mixed.CheckedInteger)
     (args : Inputs) (stores : Stores) :
     (originalInteger file span s i m domain reading).read args stores =
-      reading.evaluate (s.caller ctx before) (selectedBodies s.catalog s.definitions s.packages args.globals)
+      reading.evaluate (s.caller ctx before) (s.earlier args.globals)
         (s.state args stores) := by
   change reading.original.value.term.evaluate ((s.withEntries reading.original.value.entries).evaluator args.globals)
     (s.state args stores) = _
@@ -76,9 +76,9 @@ theorem original_boolean_row {file : OriginalFile} {span : ApplicationUnits.Span
     {p i : Nat} (m : Bool) {reading : Mixed.CheckedBoolean}
     (within : file.Contains span) (starts : span.first < p) (bounded : p ≤ file.prefixBytes.length + 1)
     (ends : reading.original.after ≤ span.after) (source : g.Original (s.caller ctx before) ExpressionActual.boolean)
-    (locals : DefinitionsChecked [] s.definitions) (packages : SummaryRoutinesSafeFrom ctx.schema .empty s.packages)
+    (earlier : EarlierBodiesReady ctx.schema s.earlier)
     (fresh : before.booleans.initialized i = false)
-    (accepted : Mixed.checkBoolean g (s.caller ctx before) (selectedBodies s.catalog s.definitions s.packages (initialState ctx.schema))
+    (accepted : Mixed.checkBoolean g (s.caller ctx before) (s.earlier (initialState ctx.schema))
       p (s.flow ctx before) = some reading) :
     let d := originalBoolean file span s i m reading
     g.At p reading.original ∧ Mixed.Facts file (s.caller ctx before) ExpressionActual.boolean p reading.original ∧
@@ -88,7 +88,7 @@ theorem original_boolean_row {file : OriginalFile} {span : ApplicationUnits.Span
   cases done
   have originalAt := (g.recognizes bounded).mp parsedAt
   have original := source (Nat.le_trans within.1 (Nat.le_of_lt starts)) bounded originalAt
-  refine ⟨originalAt, original, ⟨⟨locals, packages, original.readable⟩, original.term, fresh, trivial,
+  refine ⟨originalAt, original, ⟨⟨earlier, original.readable⟩, original.term, fresh, trivial,
     entry_inside_declaration original within starts ends⟩, ?_⟩
   exact Option.map_eq_some_iff.mpr ⟨flows, analyzed, rfl⟩
 
@@ -96,7 +96,7 @@ theorem original_boolean_evaluation (file : OriginalFile) (span : ApplicationUni
     (ctx : EntryContext) (before : Facts) (i : Nat) (m : Bool) (reading : Mixed.CheckedBoolean)
     (args : Inputs) (stores : Stores) :
     (originalBoolean file span s i m reading).read args stores =
-      reading.evaluate (s.caller ctx before) (selectedBodies s.catalog s.definitions s.packages args.globals)
+      reading.evaluate (s.caller ctx before) (s.earlier args.globals)
         (s.state args stores) := by
   change reading.original.value.term.evaluate ((s.withEntries reading.original.value.entries).evaluator args.globals)
     (s.state args stores) = _

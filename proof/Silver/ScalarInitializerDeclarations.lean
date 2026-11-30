@@ -56,9 +56,23 @@ structure Facts.Fits (facts : Facts) (args : Inputs) (stores : Stores) : Prop wh
 structure Scope where
   layout : FrameLayout
   catalog : Visibility.Catalog
-  definitions : List Definition
-  packages : List SummaryRoutineEntry
+  earlier : Frame → Bodies
   entries : List (Occurrence.Entry ExpressionActual)
+
+/-- A callable prefix has the same declarations for every reached package
+frame. Its previously checked bodies execute on every admitted input in
+each fitting frame. Source-order construction supplies these laws. -/
+structure EarlierBodiesReady (schema : StateSchema) (earlier : Frame → Bodies) : Prop where
+  declarations : ∀ f g, SameDeclarations (earlier f) (earlier g)
+  sound : ∀ {frame}, schema.Fits frame → ∀ {id body}, earlier frame id = some body →
+    ∀ allowed, body.Sound allowed
+
+theorem selectedBodies_ready (catalog : Visibility.Catalog) {definitions : List Definition}
+    {packages : List SummaryRoutineEntry} {schema : StateSchema} (locals : DefinitionsChecked [] definitions)
+    (safe : SummaryRoutinesSafeFrom schema .empty packages) :
+    EarlierBodiesReady schema (selectedBodies catalog definitions packages) :=
+  ⟨selectedBodies_declarations catalog definitions packages,
+    fun fit _ _ selected allowed => selectedBodies_sound locals safe fit selected allowed⟩
 
 def viewField (addresses : Nat → Address) (global localValues : Nat → α) : Nat → α := fun i =>
   match addresses i with | .global k => global k | .local k => localValues k
@@ -88,14 +102,14 @@ theorem Scope.allowed (scope : Scope) {ctx facts args stores} (entry : Inputs.Fi
       ⟨entry.ranges, fitting.captured⟩ scope.layout⟩
 
 def Scope.checker (s : Scope) (ctx : EntryContext) (caller : Caller) : Checker :=
-  checkAt (expressionActualOps caller) s.entries (selectedBodies s.catalog s.definitions s.packages (initialState ctx.schema))
+  checkAt (expressionActualOps caller) s.entries (s.earlier (initialState ctx.schema))
 
 /-- Evaluation consults the written operands and executable bodies. Only the
 static check uses the caller's abstract facts. -/
 def evaluationCaller : Caller := ⟨false, Bindings.emptyShape, .empty, {}, fun _ => True⟩
 
 def Scope.evaluator (s : Scope) (globals : Frame) : Evaluator :=
-  evaluateAt (expressionActualOps evaluationCaller) s.entries (selectedBodies s.catalog s.definitions s.packages globals)
+  evaluateAt (expressionActualOps evaluationCaller) s.entries (s.earlier globals)
 
 private theorem evaluate_caller (a b : Caller) (entries : List (Occurrence.Entry ExpressionActual))
     (bodies : Bodies) (fuel : Nat) :
@@ -109,13 +123,12 @@ private theorem evaluate_caller (a b : Caller) (entries : List (Occurrence.Entry
     rfl
 
 theorem Scope.evaluator_with_caller (s : Scope) (frame : Frame) (caller : Caller) :
-    s.evaluator frame = evaluateAt (expressionActualOps caller) s.entries (selectedBodies s.catalog s.definitions s.packages frame) := by
+    s.evaluator frame = evaluateAt (expressionActualOps caller) s.entries (s.earlier frame) := by
   funext state key
   exact congrFun (congrFun (evaluate_caller _ _ _ _ (key.site.width + 1)) state) key
 
 structure Scope.Ready (s : Scope) (ctx : EntryContext) (caller : Caller) : Prop where
-  definitions : DefinitionsChecked [] s.definitions
-  packages : SummaryRoutinesSafeFrom ctx.schema .empty s.packages
+  earlier : EarlierBodiesReady ctx.schema s.earlier
   actuals : ∀ e ∈ s.entries, ∀ a ∈ e.written, a.2.value.Readable caller
 
 theorem Scope.agrees {s : Scope} {ctx : EntryContext} {caller : Caller} {args : Inputs}
@@ -123,9 +136,9 @@ theorem Scope.agrees {s : Scope} {ctx : EntryContext} {caller : Caller} {args : 
     Agrees caller.Allows (s.checker ctx caller) (s.evaluator args.globals) := by
   rw [Scope.evaluator_with_caller s _ caller]
   unfold checker
-  rw [checkAt_declarations _ _ (selectedBodies_declarations s.catalog s.definitions s.packages (initialState ctx.schema) args.globals)]
+  rw [checkAt_declarations _ _ (ready.earlier.declarations (initialState ctx.schema) args.globals)]
   exact checked_execution (expressionActualOps_sound caller) ready.actuals
-    (fun _ _ selected _ => selectedBodies_sound ready.definitions ready.packages entry.globals selected _)
+    (fun _ _ selected _ => ready.earlier.sound entry.globals selected _)
 
 inductive Target
   | integer (index : Nat) (mutable : Bool) (declared : Interval)
