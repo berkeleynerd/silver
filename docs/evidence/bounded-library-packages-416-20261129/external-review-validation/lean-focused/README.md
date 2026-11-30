@@ -42,7 +42,7 @@ focus-evidence files. Its index records the scopes, fingerprints, timings and
 maximum child RSS. The archive contents were compared with the original files.
 Its SHA-256 is `39e8c138f39a7eb07ce529e884c1a2ca9ac2f45b7fc19dabc04f2e5b5911ab5b`.
 
-## Pending wrapper check
+## Handoff after the initial model checks
 
 After the final pure-model check, the managed ledger showed zero reserved
 workers. The lead received the eight CPUs for the complete native audit.
@@ -57,7 +57,58 @@ python3 scripts/check_lean.py --task 424-review-lean --memory-mb 16384 \
   --target Silver.ApplicationAdmissionPackageComposition
 ```
 
-Its downstream wrapper calls, arbitrary-reading agreement, complete import
-model, authoritative output-body source and complete provenance checkpoint
-still require validation. The complete native and Lean jobs share the eight
-CPUs. The runtime model/effort and team token/cost measurements were unavailable.
+At that handoff the downstream wrapper calls, arbitrary-reading agreement,
+complete import model, authoritative output-body source and complete provenance
+checkpoint still required validation. The native and Lean jobs shared the
+eight CPUs. The runtime model/effort and team token/cost measurements were
+unavailable.
+
+## Wrapper calls and original-reading checks on 2026-11-30
+
+The three focused Linux x86_64 runs below each exited zero and ran a fresh
+axiom audit under Lean 4.34.1. Each used the automatic eight workers and eight
+threads, a 16,384 MiB per-process limit and a 16 MiB stack. Each audit found
+only `propext`, `Classical.choice` and `Quot.sound`. The archive records the
+input commit plus the exact working-tree patch captured before each run.
+
+| Managed run | Checked commit | Focused targets in `Silver` | Audited modules | Audited declarations |
+| --- | --- | --- | ---: | ---: |
+| `20261130T010245-ec148612ed5e` | `a2e193f5e4` | `ApplicationPackageNativeWrapperSignature`, `ApplicationPackageOriginalSelection` | 995 | 92,352 |
+| `20261130T010847-71a473be7ee8` | `c407760164` | `ApplicationPackageNativeWrapperCalls` | 809 | 86,455 |
+| `20261130T011059-38ac26b6aba2` | `cc0f247c5c` | `ApplicationPackageNativeWrapper`, `ApplicationPackageOriginalToolAssurance`, `ApplicationPackageNamesSourceCandidate` | 1,085 | 96,950 |
+
+The signature proof carries the exact component types at the updated header
+position, the duplicate-name decision, the formal-start update and the frame
+at the next iteration. It uses the existing signature execution and the
+unchanged final result on the zero-formal path. The original-reading proof
+projects the first argument position and rewrites the literal using the
+same parsed parts.
+
+The callee proof transfers a complete specification execution to the actual
+Signature procedure for every reached loop frame. A returned failure retains
+its original result. A ready exit uses the same finishing fields. The checked
+wrapper consumes these native operations, its bounded charge loop and its
+metadata, function and procedure guards. The aggregate also audited the
+original-tool endpoint and the copied name-token candidate. The authoritative
+source comparison, joint import model and complete provenance audit are
+separate checks.
+
+| Earlier managed attempts | Recorded result |
+| --- | --- |
+| `20261130T005239-3ea81a1eca04` | The name candidate, original syntax, Main string bounds and original assurance built. Native Signature and original argument selection failed. |
+| `20261130T005535-4ce3eab2837c`, `20261130T010021-702bcbc7bc96`, `20261130T010200-ca2f8578b591` | Original selection built. The signature retry first exposed the syntax of the state-validity dictionary, then the ready result under the two dictionaries and the unreduced ready match. |
+| `20261130T010353-c27db4cf3ec1` | The original-tool endpoint built. The callee module reported helper visibility, result-proof syntax, a deprecated lemma and elaboration failures. |
+| `20261130T010542-0a5d4bb961ee`, `20261130T010745-a22a05f04804` | Concrete specification execution exceeded the heartbeat budget. Transporting the result first over a symbolic signature slot elaborated at the existing budget. Two unused public parameter diagnostics remained until the proof named their interpreted specification result. |
+| `20261130T010952-0eee42f8998a` | Three wrapper guard rewrites encountered local text bindings. Reducing those bindings exposed the pooled slice and unit prefix used by the guard equations. |
+
+The run archive contains all eleven attempts in
+order. It includes the managed events and logs, the driver's commands, source
+diffs and outer exits, the recorded diagnoses and the three successful audit
+files. For each success, all 1,796 source/configuration inputs were rehashed
+against that Git tree and both installed builder binaries matched. Each
+captured patch matched the Git delta to the checked commit, and every archive
+member was read back and compared to its original bytes. The archive SHA-256
+is `2a47df08367f52c3f64936a516dd3a918870a82fc61b678870e607b073598205`.
+The lead recorded Astra / Max for this validation work. Managed time and
+maximum child RSS are in the archive index. Runtime model and effort, token
+counts and cost were unavailable. [Run archive](wrapper-join-runs.tar.gz)
