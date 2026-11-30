@@ -1300,3 +1300,47 @@ Complete native/Lean assurance, the final source/producer/endpoint joins,
 applicable full regression inventory, Rosetta closure and independent delivery
 review remain pending. Proof-worker selection remains GPT-6.2 Astra Max;
 live lead settings and whole-team usage are unavailable.
+
+
+## Assignment bodies, ordered objects and the Main producer task — through 23:45 UTC
+
+The [updated focused index](resumed-2345-run-index.json) adds the later terminal
+attempts and includes the #469 assignment runs. Its cumulative 211 attempts
+(85 successes, 125 failures and one interruption) are focused development
+attempts, predominantly small elaboration checks, not integrated checkpoints.
+Earlier archived bytes and failed outcomes remain unchanged.
+
+The following checked worker commits have been reviewed and integrated:
+
+| Scope | Worker commit → delivery commit | Successful managed check |
+| --- | --- | --- |
+| Typed Integer/Boolean assignment bodies and 528-token source fragment | `f0fc65af16` → `427a739292` | `20261130T232319-78097f85cf76`, 352 modules / 34,508 declarations |
+| Nested RHS and destination conversion obligations | `fe8e34a7b7` → `64a8d27549` | `20261130T232622-8e2f5870b6e7`, 486 / 41,166 |
+| Existing actual evaluation/schema preservation and original assignment reading | `9077c842f8`, `4e14958bab` → `e9d28265d1`, `c73fd6fd90` | `20261130T233255-965256a5f346`, 490 / 41,411 |
+| Ordered object source traversal and runtime stores | `29966cd2d8` → `60f607e832` | `20261130T232524-0d974f83d8ad`, 322 / 32,489 |
+| Empty object frames and actual argument declaration prefix | `def9848563` → `2f81f4345b` | `20261130T232929-356518ec7f93`, 323 / 32,494 |
+| Matched package expression-completion reader | `8e8bb55bd1` → `24d8e987d1` | `20261130T233918-2254203699a4`, 654 / 64,026 |
+| Original positional/named argument ordering | `083a20a912` → `bb80ee04e9` | `20261130T233758-83926c3cfc37`, 487 / 41,181 |
+
+The delivery's own `20261130T232435-1d95b3fb5ff2` audit checks the source result
+obligation collector and stored-object dispatcher together: 514 modules /
+43,545 declarations, with the existing allowed foundations. The original
+assignment source fragment does not replace the full Output_Profile certificate.
+The matched package reader now derives its original frame and uses the original
+completion to select body, closing cursor, result checks and read mask. Its
+specification/private-prefix and final program joins remain pending.
+
+The [admitted Main producer packet](package-main-producer/README.md), committed
+as `46f1c818cc`, retains the concrete division task following a package
+expression-function call. Run `20261130T233042-f290d042986c` passes five producer
+checks in 6.082 seconds; all 12 native tool executable digests match the delivery
+installation. The abstract function result and declared interval are present
+in the submitted task, without a package body equality. The earlier successful
+raw nonmember probe is retained separately and is not Silver validation.
+
+At this checkpoint Linux detects eight CPUs. Live proof-process descendants
+and threads are constrained to their allocations: native 0–3, initializer 4,
+package/root focused rotation 5, full reader certificate 6, and reader/statement
+integration 7. The native containing-unit run and full reader certificate remain
+active. Complete compiler/Lean assurance, final endpoint integration, applicable
+full regression coverage and final Rosetta/review reconciliation remain open.
