@@ -52,14 +52,19 @@ theorem flowValidCheck_of_domain {context : ParseContext} {facts : ActiveFlow}
       simpa only [writable, ite_true] using contained
     simp only [flowCellCheck, writable, ite_true, nonempty, Bool.not_false, included, Bool.and_self]
   | false =>
+    have included : includedCheck (facts.values.getD (index - 1) Integer.Interval.empty)
+        (ScalarExpression.binding context.scalarNames index).bounds = true := by
+      apply includedCheck_of_contains
+      simpa only [writable, Bool.false_eq_true, ite_false] using contained
     by_cases declared : index ≤ context.declarationCount
-    · have same := ready.compatible.immutable index positive active writable declared
-      simp only [flowCellCheck, writable, Bool.false_eq_true, ite_false, Nat.not_lt.mpr declared, same, decide_true]
-    · have included : includedCheck (facts.values.getD (index - 1) Integer.Interval.empty)
-          (ScalarExpression.binding context.scalarNames index).bounds = true := by
-        apply includedCheck_of_contains
-        simpa only [writable, Bool.false_eq_true, ite_false] using contained
-      simpa only [flowCellCheck, writable, Bool.false_eq_true, ite_false, Nat.lt_of_not_ge declared, ite_true] using included
+    · by_cases wide : (ScalarExpression.binding context.scalarNames index).bounds.lower <
+          (ScalarExpression.binding context.scalarNames index).bounds.upper
+      · have nonempty := ready.nonempty index _ (.inr ⟨declared, wide⟩) cell
+        simp only [flowCellCheck, writable, Bool.false_eq_true, ite_false, Nat.not_lt.mpr declared, wide,
+          ite_true, nonempty, Bool.not_false, included, Bool.and_self]
+      · have fixed := ready.compatible.immutable index positive active writable declared (Int.not_lt.mp wide)
+        simp only [flowCellCheck, writable, Bool.false_eq_true, ite_false, Nat.not_lt.mpr declared, wide, fixed, decide_true]
+    · simpa only [flowCellCheck, writable, Bool.false_eq_true, ite_false, Nat.lt_of_not_ge declared, ite_true] using included
 
 end Silver.ApplicationPackageCalls
 

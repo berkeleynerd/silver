@@ -29,6 +29,7 @@ def flowCellCheck (context : ParseContext) (facts : ActiveFlow) (index : Nat) : 
   let value := facts.values.getD (index - 1) .empty
   if item.mutable then !value.isEmpty && includedCheck value item.declaredBounds
   else if index > context.declarationCount then includedCheck value item.bounds
+  else if item.bounds.lower < item.bounds.upper then !value.isEmpty && includedCheck value item.bounds
   else decide (value = item.bounds)
 
 def flowValidCheck (context : ParseContext) (facts : ActiveFlow) : Bool :=
