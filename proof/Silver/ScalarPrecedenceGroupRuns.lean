@@ -1,6 +1,6 @@
 module
 
-public import Silver.ScalarPrecedenceCheckedTail
+public import Silver.ScalarPrecedenceCheckedExpression
 
 @[expose] public section
 
@@ -220,5 +220,87 @@ theorem grouped_run (text : Source) (factor term read : Nat → Result)
   dsimp only
   rw [checkedGroupTail_closeRun]
   exact openings_closeRun read _ _ atOpening p 0 bounded
+
+private theorem summarized_tail {text level} (names : Environment) (boundsAt : Integer.Ranges)
+    (rhs : Nat → Option Parsed) (span : SourceBounds text (fun p v => rhs p = some v))
+    (head : Option Parsed) (headBounds : ∀ v, head = some v → v.after ≠ 0 ∧ v.after ≤ text.length + 1) :
+    checkedTail text level (fun q => summarizeIn names boundsAt (rhs q)) (summarizeIn names boundsAt head) =
+      summarizeIn names boundsAt (head.bind (readTail text level rhs)) := by
+  have h := checkedTail_bind_summary (level := level) names boundsAt rhs span head headBounds
+  dsimp only at h
+  by_cases zero : (summarizeIn names boundsAt head).after = 0
+  · rw [checkedTail_zero_input _ _ _ zero]
+    simpa only [zero, ↓reduceIte] using h
+  · simpa only [zero, ↓reduceIte] using h
+
+private theorem tail_success_bounds {text level readOperand} (operand : SourceBounds text (fun p v => readOperand p = some v))
+    {head : Option Parsed} (headBounds : ∀ v, head = some v → v.after ≠ 0 ∧ v.after ≤ text.length + 1) :
+    ∀ v, head.bind (readTail text level readOperand) = some v → v.after ≠ 0 ∧ v.after ≤ text.length + 1 := by
+  intro v reading
+  obtain ⟨first, initial, found⟩ := Option.bind_eq_some_iff.mp reading
+  have start := headBounds first initial
+  have source := readTail_sound (Operand := fun p v => readOperand p = some v) (fun _ _ _ h => h) found
+  have bounds := source.bounds operand start.2
+  exact ⟨by omega, bounds.2⟩
+
+theorem resumeClosed_summary (names : Environment) (boundsAt : Integer.Ranges)
+    {text : Source} {primary : Nat → Option Parsed} (span : SourceBounds text (fun p v => primary p = some v))
+    (head : Option Parsed) (headBounds : ∀ v, head = some v → v.after ≠ 0 ∧ v.after ≤ text.length + 1) :
+    resumeClosed text (checkedFactor text (fun q => summarizeIn names boundsAt (primary q)))
+        (checkedTerm text (fun q => summarizeIn names boundsAt (primary q))) (summarizeIn names boundsAt head) =
+      summarizeIn names boundsAt (resumeGroup text primary head) := by
+  have factors : checkedFactor text (fun q => summarizeIn names boundsAt (primary q)) =
+      fun q => summarizeIn names boundsAt (readFactor text primary q) := funext (checked_factor_summary names boundsAt)
+  unfold resumeClosed resumeGroup
+  rw [factors, summarized_tail names boundsAt _ (factor_reader_bounds span) head headBounds]
+  rw [checkedTail_right_congr (fun q b => checked_term_summary names boundsAt span q b)]
+  exact summarized_tail names boundsAt _ (term_reader_bounds span) _ (tail_success_bounds (factor_reader_bounds span) headBounds)
+
+/-- Supply the original atom and recursively read child to connect the actual
+resume-after-close step to the grammar at each source opening. The proof keeps
+the preceding and following checked intermediates and the failure projection. -/
+theorem opening_result (names : Environment) (boundsAt : Integer.Ranges) {text : Source}
+    (atom child : Nat → Option Parsed)
+    (primaryBounds : SourceBounds text (fun p v => readPrimary text atom child p = some v))
+    (childBounds : SourceBounds text (fun p v => child p = some v))
+    {p q : Nat} (opening : SymbolAt text p 40 q) (sign : Bool) :
+    summarizeIn names boundsAt (readExpression text (readPrimary text atom child) p sign) =
+      let primary := fun i => summarizeIn names boundsAt (readPrimary text atom child i)
+      resumeClosed text (checkedFactor text primary) (checkedTerm text primary)
+        (closeResult text (summarizeIn names boundsAt (child q))) := by
+  dsimp only
+  rw [readExpression_opening text atom child opening]
+  have same := close_group_summary boundsAt text names (child q)
+  change closeResult text (summarizeIn names boundsAt (child q)) = summarizeIn names boundsAt (closeGroup text (child q)) at same
+  rw [same]
+  apply Eq.symm
+  apply resumeClosed_summary names boundsAt primaryBounds
+  intro v found
+  unfold closeGroup at found
+  obtain ⟨inner, readInner, closed⟩ := Option.bind_eq_some_iff.mp found
+  dsimp only at closed
+  split at closed
+  · cases closed
+  · rename_i present
+    cases closed
+    have qBound : q ≤ text.length + 1 := by have h := opening.2.1; rw [opening.2.2.2]; omega
+    exact ⟨present, (symbol_bounds (childBounds _ _ qBound readInner).2 present).2⟩
+
+theorem grouped_ordinary_read (names : Environment) (boundsAt : Integer.Ranges) {text : Source}
+    (atom child : Nat → Option Parsed) (ordinary : ∀ p, p ≤ text.length + 1 →
+      child p = readExpression text (readPrimary text atom child) p true)
+    (primaryBounds : SourceBounds text (fun p v => readPrimary text atom child p = some v))
+    (childBounds : SourceBounds text (fun p v => child p = some v))
+    (p : Nat) (bounded : p ≤ text.length + 1) :
+    let run := openings text p 0 bounded
+    let primary := fun i => summarizeIn names boundsAt (readPrimary text atom child i)
+    checkedGroupTail text (checkedFactor text primary) (checkedTerm text primary)
+      run.additional (summarizeIn names boundsAt (child run.position)) =
+        closeResult text (summarizeIn names boundsAt (child p)) := by
+  dsimp only
+  apply grouped_run text _ _ (fun i => summarizeIn names boundsAt (child i)) _ p bounded
+  intro position opened bound source
+  rw [ordinary position bound]
+  exact opening_result names boundsAt atom child primaryBounds childBounds source true
 
 end Silver.ScalarExpression.Native

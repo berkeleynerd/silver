@@ -45,12 +45,12 @@ theorem checked_factor_summary (p : Nat) :
   · rfl
   · exact absolute_result_summary boundsAt names _
 
-private theorem factor_span (span : SourceBounds text (fun p v => primary p = some v)) :
+theorem factor_reader_bounds (span : SourceBounds text (fun p v => primary p = some v)) :
     SourceBounds text (fun p v => readFactor text primary p = some v) := by
   intro p v b found
   exact FactorAt.bounds span p v b (readFactor_sound (fun _ _ _ h => h) _ _ b found)
 
-private theorem term_span (span : SourceBounds text (fun p v => primary p = some v)) :
+theorem term_reader_bounds (span : SourceBounds text (fun p v => primary p = some v)) :
     SourceBounds text (fun p v => readTerm text primary p = some v) := by
   intro p v b found
   exact TermAt.bounds span p v b (readTerm_sound (fun _ _ _ h => h) _ _ b found)
@@ -81,9 +81,9 @@ theorem checked_term_summary (span : SourceBounds text (fun p v => primary p = s
       fun q => summarizeIn names boundsAt (readFactor text primary q) := funext (checked_factor_summary names boundsAt)
   unfold checkedTerm readTerm
   rw [factors]
-  apply checkedTail_bind_summary names boundsAt _ (factor_span span)
+  apply checkedTail_bind_summary names boundsAt _ (factor_reader_bounds span)
   intro v found
-  have range := factor_span span p v bounded found
+  have range := factor_reader_bounds span p v bounded found
   exact ⟨by omega, range.2⟩
 
 theorem checked_signed_summary (span : SourceBounds text (fun p v => primary p = some v))
@@ -142,7 +142,7 @@ theorem checked_expression_summary (span : SourceBounds text (fun p v => primary
   rw [checked_signed_summary names boundsAt span p bounded sign]
   dsimp only
   rw [checkedTail_right_congr (fun q bound => checked_term_summary names boundsAt span q bound)]
-  apply checkedTail_bind_summary names boundsAt _ (term_span span)
+  apply checkedTail_bind_summary names boundsAt _ (term_reader_bounds span)
   intro v found
   have reading := readSignedTerm_sound (Primary := fun q v => primary q = some v) (fun _ _ _ h => h) sign p v bounded found
   have limits := SignedTermAt.bounds span sign p v bounded reading
