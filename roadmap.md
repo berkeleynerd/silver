@@ -42,14 +42,38 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 **Selected next, 2026-11-30: scalar expression calls and ordinary operators
 [#444](https://github.com/berkeleynerd/silver/issues/444).** The owner
 [authorized this batch](docs/session-memory.md#2026-11-30--scalar-expression-calls-and-ordinary-operators-selected)
-after the planning cleanup. It covers calls in executable scalar expression
-positions and nested actuals, ordinary operator spelling, unary signs and
-Integer `abs`, with Main/local initializer calls and expression-function bodies
-explicitly retained in the plan. Establish elaboration/value semantics and the
-pinned producer's operator behavior before choosing the implementation; current
-support remains as specified in language.md. The capability plan and meaningful
-increment issues precede implementation, followed by one shared complete
-validation and independent review checkpoint.
+through [PR #460](https://github.com/berkeleynerd/silver/pull/460) after the planning
+cleanup. [Milestone 29](https://github.com/berkeleynerd/silver/milestone/29),
+**Scalar expression calls and ordinary operators**, contains the
+[bounded capability plan](docs/scalar-expression-calls.md) and all five increments
+below, recorded together before implementation. It covers typed executable
+expression calls and nested actuals, ordinary Integer spelling/signs/`abs`,
+Main/local initializer calls and expression-function bodies. Tau function and
+Named parameters improve existing Rosetta mappings; Function definition targets
+one new faithful sample/assessment mapping. Current support remains as specified
+in language.md; this plan claims no implementation or validation result.
+
+| Order | Planned increment | Issue |
+| --- | --- | --- |
+| 1 | Ordinary Integer operators, checked precedence and pinned producer behavior | [#461](https://github.com/berkeleynerd/silver/issues/461) |
+| 2 | Typed expression calls at every selected executable position, including output prefixes and transitive effects | [#462](https://github.com/berkeleynerd/silver/issues/462) |
+| 3a | Main/routine initializer calls, concrete snapshots and abstract declaration values | [#463](https://github.com/berkeleynerd/silver/issues/463) |
+| 3b | Bounded scalar expression-function declarations and source/producer correspondence | [#464](https://github.com/berkeleynerd/silver/issues/464) |
+| 4 | Shared complete assurance, Rosetta samples, independent critical review and delivery reconciliation | [#465](https://github.com/berkeleynerd/silver/issues/465) |
+
+The dependency order is #461 → #462 → #463/#464 → #465, with one shared final
+checkpoint after focused complete-contract and relevant full-domain Lean checks.
+The [first producer round](docs/scalar-expression-calls.md#first-producer-round-and-association-decision--2026-11-30)
+selects checked left-associated same-level chains under the existing pinned
+GNAT/SPARK premise, with a narrowly classified application advisory extension
+and complete semantic/source/discharge proof still required. It is experimental
+discovery, not capability validation. Establish the initializer
+concrete-store/abstract-interval invariant, retaining legacy singleton precision,
+staticness, String shape requirements and body widening, before extending its
+consumers. The plan also names recursive array-read/operand-budget interactions
+and compatible package expression-body forms. Closed Main-local frame expansion
+remains #446, package object elaboration restrictions remain, and the existing
+4096/64/63 source/expression/operator limits are unchanged.
 
 This one batch precedes protected objects #417. The remaining Ravenscar sequence
 below then resumes, followed immediately by Jorvik reassessment #422. The other
@@ -70,11 +94,12 @@ review found no consequential findings, and the owner
 [authorized the merge](docs/session-memory.md#2026-11-30--merge-language-planning-coverage).
 The issue closes through the completion commit in PR #459.
 
-These proposals create no new milestone or implementation batch. The remaining
-Ravenscar/Jorvik order below is preserved, as are capacity/performance
-authorizations. Future choices about expression, effect, String, array-capacity
-and input rules remain explicit in the scoped issues; no next language
-implementation is selected by this cleanup.
+The cleanup itself created no implementation batch; the subsequent #444
+selection above is the current milestone. Other inventory proposals remain
+Backlog. The remaining Ravenscar/Jorvik order below is preserved, as are
+capacity/performance authorizations. Future choices about effect, String,
+array-capacity and input rules remain explicit in the scoped issues; the cleanup
+alone selected no language implementation.
 
 **Delivered language capability, 2026-11-21.** The owner selected
 [#410](https://github.com/berkeleynerd/silver/issues/410) on 2026-11-21, in

@@ -1,0 +1,343 @@
+# Scalar expression calls and ordinary operators
+
+**Authorized capability plan, 2026-11-30; implementation and validation pending.**
+The owner selected [#444](https://github.com/berkeleynerd/silver/issues/444)
+after the language-planning cleanup and instructed **“Proceed.”** The
+[dated authorization](session-memory.md#2026-11-30--scalar-expression-calls-and-ordinary-operators-selected)
+is on main through [PR #460](https://github.com/berkeleynerd/silver/pull/460),
+merge `91bc7c0074`. [Milestone 29](https://github.com/berkeleynerd/silver/milestone/29),
+**Scalar expression calls and ordinary operators**, is one delivery batch before
+protected objects #417. The remaining Ravenscar order and immediate Jorvik
+reassessment #422 then resume. Feature merge remains a separate owner decision.
+
+This record plans a change to the current language; it establishes no new
+support or proof result. [language.md](../language.md) and the
+[catalogue](../catalogue/silver.json) remain authoritative for current support.
+The [Oracle](../oracle.md) is unchanged: admission must be decidable, every
+admitted program must automatically discharge all required obligations over all
+permitted inputs and compositions, and the source admitted, proved and compiled
+must be the same actual Ada/SPARK source. Samples do not establish that guarantee.
+
+## Outcome and motivating programs
+
+Allow the existing Integer/Boolean functions to compose as typed expression
+operands, including nested actuals, declaration initializers and bounded Ada
+expression-function bodies. Admit ordinary Integer operator spelling at already
+delimited positions, unary signs on names, mixed precedence and `abs`, with
+every intermediate checked. Checked left-associated same-level chains are
+selected under the pinned producer premise described below. This shares the scalar reader, typed evaluation,
+call ordering, effect summaries and actual-source proofs in one batch.
+
+| Delivery driver | Required behavior and composition | Mapping gained |
+| --- | --- | --- |
+| [Tau function](../rosetta/t/tau-function/task.wiki), existing [sample](../samples/rosetta_tau_function.adb) | Preserve all 100 inputs `1 .. 100` and their divisor-count output; call `Tau(N)` directly in `Integer'Image` and the output expression. Keep its declared result interval `0 .. 100`. | Improve an already supported mapping; no new task count. |
+| [Named parameters](../rosetta/n/named-parameters/task.wiki), existing [sample](../samples/rosetta_named_parameters.adb) | Preserve positional, reordered named, mixed and reversed-value calls and results `2, 2, 2, -2`; use direct Image calls and a safe nested named-call example. Inner declared result ranges must fit outer formal ranges. | Improve an already supported mapping; no new task count. |
+| [Function definition](../rosetta/f/function-definition/task.wiki) | Define `Multiply` with two arguments returning their product, using separate explicit `in` formals and named Integer subtypes, for example inputs `-1000 .. 1000` and result `-1000000 .. 1000000`. Demonstrate ordinary `A * B`, the selected expression-body syntax and direct Image calls, with independent positive, negative and zero expected results. | Target one new delivered sample/assessment mapping after proof/build/execution and task review. |
+
+Function definition is already expressible using a block-bodied function and
+temporary; its new mapping is a delivery/reassessment gain, not evidence that
+#444 makes a formerly impossible algorithm expressible. A faithful
+[Roots of a function](../rosetta/r/roots-of-a-function/task.wiki) sample is an
+optional later choice, not a promised fourth delivery. Higher-order Function
+composition is not unlocked: a fixed `F(G(X))` wrapper does not implement its
+required function-taking/function-returning `compose` interface.
+
+## Ordered increments
+
+All five issues belong to milestone 29. Live status, implementation claims,
+handoffs and run evidence belong on those issues; this table records the order
+and completion boundary. An unfinished increment does not complete #444.
+
+| Order | Increment | Completion and focused evidence |
+| --- | --- | --- |
+| 1 | [#461 Ordinary Integer operators and checked precedence](https://github.com/berkeleynerd/silver/issues/461) | Extend native/Lean grammar, interval operations and source correspondence for ordinary spelling, signs, `abs`, mixed precedence and checked left-associated same-level chains. Establish the narrow application advisory classification from the observed pinned producer. Distinguish subtraction/division association, sign precedence, signed minimum/`abs` overflow, static/empty cases, token boundaries and budgets. |
+| 2 | [#462 Typed calls throughout executable scalar expressions](https://github.com/berkeleynerd/silver/issues/462) | Integrate typed calls at every executable position below, including both statement walkers, routine bodies, package calls, procedure output prefixes and transitive read/effect summaries. Establish complete contracts and full-domain Lean/source composition for declared results, argument-order independence, aliasing and hiding. |
+| 3a | [#463 Initializer calls and declaration value semantics](https://github.com/berkeleynerd/silver/issues/463) | Establish the concrete-store/abstract-environment invariant, preserve legacy singleton precision and staticness, and cover scalar and downstream array/String/Character consumers, per-invocation locals and existing package frames. Focus-check changed declaration helpers, consumers and source endpoints. |
+| 3b | [#464 Scalar expression-function declarations](https://github.com/berkeleynerd/silver/issues/464) | Admit the bounded body alternative for existing function signatures, including compatible package definitions/specification matching. Preserve actual author source; establish complete-domain body, ordering, termination/discharge and actual-source bridges, including the actual producer witness/report alternatives. |
+| 4 | [#465 Integrated assurance, Rosetta samples and delivery](https://github.com/berkeleynerd/silver/issues/465) | Combine every increment at one stable checkpoint; complete native Bronze/Silver and Lean/source/module/axiom assurance, applicable regressions, faithful sample proof/build/execution and independent critical review; reconcile docs, catalogue, Rosetta metadata and unfinished scope. Publish a reviewable feature PR. |
+
+The dependency order is **#461 → #462 → #463/#464 → #465**. The two declaration
+increments share the resulting expression semantics; their contracts and source
+interfaces must be coordinated even if their implementation work is separable.
+Each issue includes implementation, focused verification, review and final
+evidence-applicability checks. A newly discovered semantic mechanism requires a
+recorded scope reassessment before another expensive integrated run.
+
+## Planned semantics and preserved boundaries
+
+Functions retain current signatures, declared domains, visibility and effects.
+Integer results contribute exactly their complete declared result interval;
+neither a literal actual nor a callee body returning a literal narrows it.
+Boolean results carry no predicate relation about arguments, scalar ranges,
+String bounds or input validity. Function calls remain non-Ada-static, including
+calls with singleton result subtypes. Every callable, including unused bodies,
+is checked over its full declared formal/state domains.
+
+Every explicit actual is checked against the same incoming state. Named order,
+nesting or a preceding Boolean actual cannot establish facts for another
+actual. Ordinary reached short-circuit guards retain their existing rules;
+an opaque Boolean call cannot act as such a guard. Propagate reads through
+nested actuals and earlier calls, including hidden package-state reads, into
+the caller's effect and writable-alias checks. Procedure calls remain statements;
+writable actuals remain distinct mutable bare scalar names with the existing
+copy-back rules. Package functions remain read-only.
+
+Earlier-only calls still exclude direct/indirect recursion. Finite loops and
+call ordering must yield actual evaluators and termination/discharge proofs;
+an assumed result oracle or a model unconnected to source is insufficient.
+Preserve ordinary hiding, unqualified earlier-completed package calls, qualified
+Main calls and the no-parentheses spelling of zero-formal package functions.
+The expression-body form is ordinary `function F (X : in T) return R is (E);`,
+with existing signatures and no local declarations. Package-body completions
+retain matching earlier specification signatures, completion order and existing
+zero-formal forms. Expression-function definitions directly in package
+specifications remain excluded to preserve the current explicit spec/body shape.
+Zero-formal Main-local functions, new signatures, defaults, overloading,
+higher-order values, new I/O and broader package/frame forms are not added.
+
+The complete application keeps its **4096-byte source**, **64 embedded-expression
+operand** and **63 program-wide arithmetic/concatenation operator** limits.
+Use one function application as one leaf of its enclosing scalar expression,
+with each typed actual retaining its existing independent expression cap and
+all nested arithmetic charged once to the source-wide operator budget. This
+preserves existing whole-RHS calls with more than 64 separate formals/actuals;
+charging all descendant actual leaves to one enclosing cap would be a different
+intentional language change. Prove this accounting and nesting behavior rather
+than introducing a call-depth cap. Parentheses do not change Ada meaning or
+justify changing static/empty-domain legality rules.
+Exponentiation and a cap increase are not part of this batch; #92's capacity
+deferral remains in force.
+
+### First producer round and association decision — 2026-11-30
+
+The lead reports experimental managed run `20261130T143038-51c75f636c21`, using
+the exact application proof switches with `--no-inlining` and one worker.
+Eight bounded functions produced 13 proved checks. Four ungrouped same-level
+chains (`+`/`-`, `*`/`/`, `/`/`mod`, and `rem`/`*`) produced exact hidden
+`warn_error` operator-reassociation records; explicitly grouped, mixed-precedence,
+signed-`mod` and `abs` cases did not. Retain its original sources, command and
+native JSON/SARIF reports with the #461 producer evidence before final validation.
+This is experimental producer discovery, not canonical helper or complete
+capability assurance.
+
+Select checked **left-associated same-level chains**, with every intermediate
+checked and parentheses preserving grouping. Unary sign applies to the whole
+first term under Ada's grammar: for example `-5 mod 3` is `-2`, whereas
+`(-5) mod 3` is `1`. Preserve the special directly signed Integer minimum and
+independently reject out-of-range static subexpressions. The existing
+[pinned GNAT/SPARK boundary](trusted-boundary.md#audit-of-the-boundary) documents
+that GNAT does not exercise Ada's arithmetic-reassociation permission and that
+GNATprove follows GNAT's association. The application extension must classify
+only the exact producer-derived advisory, with matching native/SARIF identity
+and provenance; it contributes no discharged check and excuses no missing or
+failed obligation. Compiler-only classification does not already admit it for
+applications. Complete semantic/discharge and actual-source arguments and
+independent critical review remain required. No Oracle amendment or blanket
+warning allowance is selected.
+
+### Initializer value model
+
+The selected design separates source execution from admission abstraction.
+At runtime, each declaration evaluates against the current concrete store and
+captures its actual value in source order; later writes do not change a prior
+snapshot. Routine locals are freshly initialized on every invocation. Admission
+uses abstract intervals, Boolean information and String/array shape facts that
+must contain every corresponding concrete value. The invariant connecting these
+stores must compose across declarations, actual evaluation, calls and body entry.
+A declared result range is not an exact runtime value: do not evaluate one input
+at admission, choose a range endpoint or substitute hidden source.
+
+Call-free declaration rules must retain their existing exact singleton precision
+and separate Ada-staticness classification. A call may introduce a non-singleton
+abstract value; copies and subsequent expressions must safely propagate that
+information while preserving concrete runtime snapshots. Keep the current
+executable-body widening rules for mutable objects and the full-domain checks
+of routine bodies. Repeated/captured calls do not gain unproved value correlations.
+
+Explicitly cover Integer and Boolean initializers and downstream aggregate,
+Image, slice and Character-index consumers. Existing fixed String rules still
+require exact inferred endpoints and length; a non-singleton result interval
+does not waive those checks. Static constraints/aggregate choices remain static.
+The detailed abstract precision and consumer acceptance rules must be settled
+and proved in #463 before implementation relies on them.
+
+Closed Main-local routine initializers may call earlier functions only using
+their currently permitted initializer operands: literals, earlier locals and
+admitted type metadata. Reading formals, outer objects or package values in
+those initializer frames remains [#446](https://github.com/berkeleynerd/silver/issues/446).
+Package routines already bind formals and captured state before local
+initialization; their existing frame must be handled separately. Main's
+declaration execution occurs when Main is invoked after library elaboration;
+assess qualified package calls there under the initializer model. Package
+specification/private-state object elaboration retains its existing exclusion of
+callable initialization and adds no executable elaboration statements or pragmas.
+
+## Position and residual-scope matrix
+
+This matrix is the planning checklist for identified positions and interactions.
+It is not a claim that they are implemented. At #465 closure, replace pending
+choices with delivered evidence, a scoped open successor, or a deliberate limit
+and rationale under [planning](planning.md#delivery-batches).
+
+| Position or interaction | Planned coverage or retained limit | Owner |
+| --- | --- | --- |
+| Scalar Integer/Boolean assignment; arithmetic/grouping | Typed call results under ordinary operators and Boolean forms; retain destination ranges and incoming target reads. | #461/#462 |
+| `if`/`elsif`, relations, Boolean logic | Both relation operands; bare/grouped Boolean calls; `not`, eager and short-circuit forms in every existing enclosing scope; no exported call predicates. | #462 |
+| Ordinary function terminal return | Integer/Boolean expression calls, nested calls and operators; retain single terminal return, full result domains and nonempty Integer result rules. | #462 |
+| Image and String consumers | Calls in `Integer'Image` under existing output, concatenation, String assignment and comparison positions; initializer consumers additionally require the declaration model. No new String/Character results or conversion. | #462/#463 |
+| Integer/Boolean array-cell RHS | Typed call expressions/conditions with incoming-state index/RHS checking; preserve component semantics and enclosing-scope availability. | #462 |
+| Integer/Boolean array read/write subscript | Safe declared call-result intervals and ordinary spelling; propagate existing recursive array-read restrictions through actuals, including named-array interactions, without admitting otherwise excluded component reads. | #461/#462 |
+| Character read and String element target index | Scalar calls in fixed-bound String indexes with existing bound/nonempty checks; dynamic-length indexing stays excluded. | #462 |
+| String slice endpoints | Calls wherever existing nonstatic endpoints are legal; retain static conditional-region endpoints and exact-bound requirements. | #462/#463 |
+| Counted-loop lower/upper bounds | Both bounds, reverse/null/nested loops; capture before mutable widening and retain binder hiding. Account for array reads inside call actuals under the current constant/read-only-component bound restriction. | #462 |
+| Scalar input actuals and named-array inputs | Positional/named/mixed/reordered nested scalar calls; preserve same incoming state, exact named-array identity, bare array inputs, writable bare-name and transitive alias rules. | #462 |
+| Procedure ordered `out` prefix | Calls in Integer/Boolean RHSs using the same pre-output frame for every prefix expression; no direct or nested actual read of any `out`, including a previously initialized output. Preserve order and full declared writable ranges at ordinary body entry. | #462 |
+| Main scalar declaration initializer | Concrete ordered snapshots and sound abstract declared-result values, including qualified package calls, prior-value copies and Boolean results; retain self/forward/cycle exclusion. | #463 |
+| Main array aggregate component initializer | Integer and Boolean components under the declaration invariant; exact existing aggregate forms, static singleton choices and storage bounds remain. | #463 |
+| Main String/Character initializer | Nested Image arguments, slice endpoints and Character indexes; preserve exact String endpoint/length and fixed-bound index rules. | #463 |
+| Main-local routine scalar initializer | Earlier-call results over existing initializer-readable operands, with per-invocation snapshot semantics; formal/outer/package access remains outside this batch. | #463; broader frame #446 |
+| Package-routine scalar initializer | Earlier-completed calls in the existing formal/capture frame, including zero-formal calls and full declared state/formal domains. | #463 |
+| Expression-function declaration/body | Existing Main-local and package-body Integer/Boolean definitions, nested calls, ordinary operators, matching specs and exact author source; establish producer termination/report alternatives. Package-spec definitions remain excluded to retain explicit body completions. No hidden ordinary-body rewrite. | #464 |
+| Package constant/private-state object elaboration | Keep callable initialization excluded; package elaboration/dependency changes are not needed for expression composition. | Deliberate existing package limit |
+| Ada-static bounds, choices and guard thresholds | Ordinary operator spelling/`abs` subject to static legality; user calls remain nonstatic even for singleton result ranges. | #461/#463; retained Ada-static boundary |
+| Same-level operator chains | Checked left association selected from the first producer round; implement the narrow application advisory classification and complete semantic/source/discharge evidence. Preserve explicit grouping and all intermediate checks. | #461 |
+| Broader signatures, effects and routine frames | No new String/Character/array results, writable arrays, captures, nested declarations, I/O, early returns or general recursion; these are independent forms rather than prerequisites for this typed surface. | Deliberate bounded scope; #446 retains its frame remit |
+| Protected/time calls and operators | No such application construct is currently admitted; review composition when the subsequent Ravenscar increments select them. | #417/#420 and their shared assurance |
+
+## Decisions before dependent implementation
+
+1. **Producer coverage and advisory implementation (#461).** The first round
+   selects checked left association; establish its complete source/discharge
+   argument and exact application report classification. Retain producer cases
+   distinguishing safe left association from an overflowing alternative, unary
+   sign precedence, Integer minimum/`abs`, static folding and empty-domain rules.
+   Expression functions need their own observed safety/termination/report
+   inventory in #464; the first arithmetic probe does not settle it.
+2. **Initializer abstraction (#463).** Settle how nonsingleton Integer/Boolean
+   values, arrays, repeated copies and fixed String consumers are represented
+   while retaining legacy singleton precision, source-order snapshots, staticness
+   and body widening. Prove the concrete-store/abstract-environment invariant
+   before extending the affected reader/consumer contracts.
+3. **Composition details (#462/#464).** Preserve recursive array-read restrictions
+   inside subscript/bound call actuals and prove the selected call operand
+   charging. Implement compatible package-body expression-function completions
+   without expanding elaboration or #446 frames. Confirm their actual producer
+   safety/termination/report inventory and prove the corresponding source bridge.
+
+Resolve these questions in this record and the affected issue before committing
+to an implementation that depends on the answer. They are bounded design work
+within the owner-authorized batch, not additional approval ceremonies.
+
+## Verification, reuse and shared delivery checkpoint
+
+Use the installed working tree and host-specific paths reported by
+`scripts/dev.py paths`; the lead owns tool/cache/workspace preparation. Preserve
+other hosts' `.tools/<host>/` and `.silver/<host>/` artifacts. The planning host
+was observed as Linux x86_64; native validation must report the platform actually
+used, and retained Linux ARM64/macOS evidence is a distinct claim.
+
+Before any expensive integrated native or Lean run, read the managed summary and
+establish successful focused verification for every new helper's complete
+contract and each changed helper contract, including affected callees/callers
+and all permitted failure/empty states. Use canonical `dev.py prove --unit FILE`
+or `--subprogram FILE:LINE`, inspect the policy and complete-helper coverage, and
+batch relevant full-domain Lean targets. A pending/failed helper contract blocks
+the broad checkpoint. Experimental direct GNATprove probes discover producer
+behavior; they do not become canonical helper or complete assurance evidence.
+
+The focused map must cover native scalar/condition/declaration readers, both
+statement walkers, package-call/effect paths, native report coverage and every
+changed downstream initializer consumer. Corresponding Lean work must cover raw
+author-source parsing/evaluation, precedence, typed calls, complete-domain body
+semantics, initialization, termination, automatic obligation discharge and
+composition with every admitted source position. Review source-shape pins with
+the actual source and semantic changes; changing a pin alone proves nothing.
+
+Reevaluate source-derived producer/report capacity before integration. The old
+per-call `source_bytes / 5` charging used statement boundaries and does not cover
+short nested calls or bare internal zero-formal package results. Separate
+procedure/write-site charging from source-distinct function occurrences and
+reprove their joint conversion/check-site bound without charging a token twice.
+Account for `abs`, expression-body returns without a `return` keyword, implicit
+producer formulas and advisory multiplicity, and retained package reports after
+projection. Establish the actual representation/resource bound, including deep
+expression/call stack use; unchanged admission caps alone do not prove it.
+
+Reuse matching successful evidence only after checking its exact relevant inputs,
+tool configuration, dependency coverage and obligation/report inventory under
+[development.md](../development.md#proof-loop-and-validation). The shared scalar
+reader and source certificates are the main expected common costs: integrate
+stable native/Lean edits before the final actual-source checkpoint rather than
+repeating it for each sample or declaration syntax. Changed compiler/contracts,
+raw-source models, report policy or selected library dependency inventories
+require fresh affected evidence; unchanged sample-only metadata does not require
+an unrelated compiler proof rerun. Focused successes never replace the complete
+native audit, source correspondence, provenance or module/axiom audit.
+
+At the stable combined checkpoint, complete native Bronze/Silver assurance,
+Lean/actual-source and module/axiom assurance, applicable regression coverage and
+sample application proof/build/execution. Extend existing position matrices in
+`test_scalar_functions.py`, `test_scalar_procedures.py`, `test_library_packages.py`
+and `test_integer_division.py`; preserve range, hiding, named-argument, transitive
+alias, static/empty, array/index, String/Image, source and operand-budget boundary
+tests. Initializer regressions must distinguish same-source/different-input
+results, snapshots, nonstatic constants and package elaboration rejection.
+
+Reserve within the shared **eight-CPU allocation**, including every native worker,
+Lean process thread and concurrent managed reservation. Use allowed guest CPU IDs
+and enforce affinity/cpuset for existing threads and descendants; use bounded
+counts and the required resource reason when automatic allocation exceeds that
+ceiling. Serialize dense runs that cannot share it. Preserve productive jobs,
+failed/interrupted run inputs and successful matching evidence; state the reason
+for an identical-success expensive rerun. Follow the existing diagnostic ledger
+and reassess uncertain proof design after repeated unsuccessful repairs.
+
+Independent critical review must assess source semantics/correspondence,
+association, initialization, argument-order independence, transitive effects,
+aliasing and full-domain automatic discharge, followed by delivery reconciliation.
+Record exact implementation/review targets, managed run IDs, evidence reuse,
+failed/interrupted attempts and repair causes on the issues with detailed
+evidence here. At delivery record elapsed time, overlapping runs/pauses,
+expensive checkpoint attempts and actual mapping gains separately from improved
+samples. No such implementation or validation result is claimed by this plan.
+
+## Documentation and Rosetta closure
+
+At #465 delivery, update language, generated catalogue, this record, samples,
+roadmap capability status and precise Rosetta metadata together. Review existing
+`scalar-functions`, `scalar-procedures`, `named-scalar-arguments` and
+`bounded-library-packages` descriptions for changed placement rules. A precise
+`scalar-expression-calls` identifier and, if useful, `ordinary-scalar-expressions`
+may describe the delivered fragment; initializer/expression-function inclusion
+and checked left association must be explicit. Do not mark broad `functions`, `packages`
+or other coarse identifiers supported merely because these samples are delivered.
+
+Rewrite affected task approaches, summaries and review metadata from the actual
+validated samples; remove stale prepared/pending claims. Update the assessor's
+today's-language description and source records, run
+`python3 rosetta/refresh.py --render`, and reconcile stage issue constructs and
+Stage fields under [planning](planning.md#rosetta-progression). Record Function
+definition as a new mapping only after faithful task review and application
+evidence; Tau/Named parameters remain improvements to existing mappings.
+
+Reconcile every matrix row against actual language restrictions and evidence.
+For identified unfinished forms/positions/interactions, retain a scoped open
+successor or a deliberate reasoned limitation; a generic umbrella/stage link or
+exclusion sentence alone does not close the accounting. The other inventory
+proposals remain Backlog, and this batch does not authorize their implementation.
+
+## Agent settings and evidence labels
+
+| Work | Selected/planned model and effort | Reporting boundary |
+| --- | --- | --- |
+| This documentation implementation | GPT-6.1 Sol, Extra High, selected by the lead | Selected control setting; the live runtime model/effort is not independently exposed. |
+| New contract/proof design, uncertain diagnosis and source correspondence | GPT-6 Astra, Max | Required project starting point; record actual selections and evidence on the issue before the work. |
+| Established substantial implementation/proof | GPT-6.1 Sol, Extra High | Return to this category after unresolved design is settled. |
+| Independent critical proof/contract/source review | GPT-6 Astra, Max | Independent review target and evidence must be recorded separately from implementation. |
+| Routine monitoring/evidence coordination | GPT-6.1 Sol, High | More reasoning does not accelerate a running proof job. |
+
+The latter rows are planned settings, not claims that agents were launched.
+Runtime setting telemetry, model billing and cost/token totals are unavailable
+to this documentation subthread; do not infer them from selected labels or saved
+defaults. This plan was prepared by static document/issue inspection only: no
+build, test, native proof or Lean proof was run for it.
