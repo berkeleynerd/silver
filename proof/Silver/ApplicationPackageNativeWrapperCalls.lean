@@ -41,7 +41,7 @@ set_option backward.dsimp.instances true
 
 /-- Read an out-parameter observation from the native execution relation.
 The callee contracts below prove existence and uniqueness on the reached domains. -/
-private noncomputable def returnedValue {α : Type} (returns : α → Prop) (fallback : α) : α := by
+noncomputable def returnedValue {α : Type} (returns : α → Prop) (fallback : α) : α := by
   classical
   exact if existsReturn : ∃ value, returns value then existsReturn.choose else fallback
 
@@ -50,7 +50,7 @@ private theorem returnedValue_eq {α : Type} (returns : α → Prop) (fallback v
     returnedValue returns fallback = value := by
   have existsReturn : ∃ result, returns result := ⟨value, (determined value).mpr rfl⟩
   unfold returnedValue
-  rw [dif_pos existsReturn]
+  rw [dite_eq_left existsReturn]
   exact (determined _).mp existsReturn.choose_spec
 
 noncomputable def nativeCharge (storage : WrapperStorage) (text : Source) (remaining : Nat) : ChargeResult :=
@@ -78,7 +78,7 @@ private theorem signature_result (storage : WrapperStorage) {text : Source} (val
   (returnedValue_eq _ _ _ (source.signature_with_append storage.assertions storage.procedures storage.signatureBacking
     storage.signature valid frame framed info false)).trans (source.completion.signature.meaning valid frame framed info false)
 
-private noncomputable def specificationProcedures (storage : WrapperStorage) : ApplicationPackageProcedure.ProcedureCalls :=
+noncomputable def specificationProcedures (storage : WrapperStorage) : ApplicationPackageProcedure.ProcedureCalls :=
   {storage.procedures with signature := source.nativeSignature storage}
 
 private noncomputable def specificationCalls (reader : BooleanElaboration.Native.Reader) (storage : WrapperStorage) :
@@ -92,7 +92,8 @@ private theorem specification_step (reader : BooleanElaboration.Native.Reader) (
       specificationStep (modelSpecificationCalls reader) text state := by
   let objects := source.completion.objects
   let branches := {objects.specificationBranches reader storage.specification with signature := source.nativeSignature storage}
-  change specificationStep (objects.names.specification branches) text state = _
+  have dictionary : source.specificationCalls reader storage = objects.names.specification branches := rfl
+  rw [dictionary]
   apply objects.names.specification_step branches reader valid state framed
   · exact source.signature_result storage valid state.exports framed state.info
   · exact interpreted_subtypeDeclaration _ objects.names.shared.inherited text valid state.exports false
@@ -110,39 +111,51 @@ private theorem specification_loop (reader : BooleanElaboration.Native.Reader) (
   induction run with
   | returned step => exact .returned ((same _ framed).trans step)
   | ready step => exact .ready ((same _ framed).trans step)
-  | next step _ ih =>
-    have after := specification_step_framed reader valid _ framed
-    rw [← source.completion.objects.specification_step reader storage.specification valid _ framed, step] at after
+  | @next before _ _ step _ ih =>
+    have baseStep := source.completion.objects.specification_step reader storage.specification valid before framed
+    have after := specification_step_framed reader valid before framed
+    rw [← baseStep, step] at after
     exact .next ((same _ framed).trans step) (ih after)
 
-/-- Reuse the complete Specification execution, replacing its Signature
-procedure on each reached loop frame. Its start and finish never call Signature. -/
-private theorem specification_execution (reader : BooleanElaboration.Native.Reader) (mainOther : ApplicationPackageMain.Calls)
-    (other : ApplicationAdmission.Calls) (storage : WrapperStorage) {text : Source} (valid : ValidText text)
+/-- The Signature procedure is called only inside the specification loop. -/
+private theorem specification_exec_with_signature (base : SpecificationCalls)
+    (signature : Source → ParserState → PackageBindings.Metadata → Bool → SignatureResult)
+    {text : Source} {info : PackageBindings.Metadata} {result : ApplicationPackageDeclarations.SpecificationResult}
+    (framed : SpecificationStartFramed text (specificationStart base text info))
+    (loop : ∀ {state exit}, SpecificationLoop base text state exit → ReaderFrame text state.exports →
+      SpecificationLoop {base with signature} text state exit)
+    (original : SpecificationExec base text info result) :
+    SpecificationExec {base with signature} text info result := by
+  have start : specificationStart {base with signature} text info = specificationStart base text info := rfl
+  have finish (state : SpecificationState) :
+      finishSpecification {base with signature} text state = finishSpecification base text state := rfl
+  unfold SpecificationExec at original ⊢
+  rw [start]
+  cases selected : specificationStart base text info with
+  | returned _ => simpa only [selected] using original
+  | loop state =>
+    rw [selected] at framed
+    rw [selected] at original
+    obtain ⟨ending, run, observed⟩ := original
+    refine ⟨ending, loop run framed, ?_⟩
+    cases ending with
+    | returned _ => exact observed
+    | ready finalState => exact observed.trans (finish finalState).symm
+
+private theorem specification_execution (reader : BooleanElaboration.Native.Reader)
+    (storage : WrapperStorage) {text : Source} (valid : ValidText text)
     (info : PackageBindings.Metadata) :
     SpecificationExec (source.specificationCalls reader storage) text info (readSpecification reader text info) := by
   let objects := source.completion.objects
   let base := objects.specification reader storage.specification
-  have original : SpecificationExec base text info (readSpecification reader text info) :=
-    (SpecificationNative.exec_iff base {storage.procedures with signature := readSignature} storage.specificationBacking
-      storage.specification text info _).mp
-      ((source.specification_call reader mainOther other storage.procedures storage.specificationBacking
-        storage.specification text valid info _).mpr rfl)
-  have start : specificationStart base text info = specificationStart (modelSpecificationCalls reader) text info :=
-    objects.names.specification_start (objects.specificationBranches reader storage.specification) reader valid info
-  have unchanged : specificationStart (source.specificationCalls reader storage) text info =
-      specificationStart base text info := rfl
-  have framed := specification_start_framed reader text info
-  unfold SpecificationExec at original ⊢
-  rw [unchanged]
-  cases selected : specificationStart base text info with
-  | returned result => simpa only [selected] using original
-  | loop state =>
-    rw [← start, selected] at framed
-    rw [selected] at original
-    obtain ⟨ending, run, observed⟩ := original
-    refine ⟨ending, source.specification_loop reader storage valid run framed, ?_⟩
-    cases ending <;> exact observed
+  have start := objects.names.specification_start (objects.specificationBranches reader storage.specification)
+    reader valid info
+  change specificationStart base text info = specificationStart (modelSpecificationCalls reader) text info at start
+  apply specification_exec_with_signature base (source.nativeSignature storage)
+  · rw [start]
+    exact specification_start_framed reader text info
+  · exact fun run state => source.specification_loop reader storage valid run state
+  · exact objects.specification_exec reader storage.specification valid info
 
 noncomputable def nativeSpecification (reader : BooleanElaboration.Native.Reader) (storage : WrapperStorage)
     (text : Source) (info : PackageBindings.Metadata) : ApplicationAdmission.SpecificationResult :=
@@ -159,13 +172,15 @@ theorem nativeSpecification_eq (reader : BooleanElaboration.Native.Reader) (main
   apply returnedValue_eq
   intro result
   rw [SpecificationNative.exec_iff]
-  have actual := source.specification_execution reader mainOther other storage valid info
+  have actual : SpecificationExec (source.specificationCalls reader storage) text info
+      ((source.calls reader mainOther other).packageSpecification text info) :=
+    source.specification_execution reader storage valid info
   constructor
   · exact fun run => run.unique actual
   · rintro rfl
     exact actual
 
-private def unitLocals (storage : WrapperStorage) (text : Source) (exports : ParserState) (info : PackageBindings.Metadata) :
+def unitLocals (storage : WrapperStorage) (text : Source) (exports : ParserState) (info : PackageBindings.Metadata) :
     ApplicationNative.Locals :=
   ((storage.unit.set .source "text" text).set .state "exports" exports).set .metadata "info" info
 
@@ -238,8 +253,9 @@ theorem normalizedUnit (sources : Bundle) (valid : sources.Valid) (kind : UnitKi
   have domain : ValidText (sources.unitSource kind) := by
     unfold ValidText
     constructor <;> omega
-  exact ⟨slice, by rw [slice]; exact congrArg (ApplicationUnits.Native.SourceValue.mk 1)
-    (source.normalization _ domain.2), domain⟩
+  refine ⟨slice, ?_, domain⟩
+  rw [slice]
+  exact congrArg (ApplicationUnits.Native.SourceValue.mk 1) (source.normalization _ domain.2)
 
 end InterpretedSource
 end Silver.ApplicationPackageSourceBridge
