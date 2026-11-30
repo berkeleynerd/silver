@@ -9,7 +9,7 @@ Cursor and interval facts are derived here; correspondence with the executable
 Ada reader is established separately by the native source equations. -/
 namespace Silver.ScalarExpression.ArrayGrammar
 
-private theorem tableAtom_bounds {text : Source} {names : Environment} {arrays : ArrayBindings.Table}
+theorem tableAtom_bounds {text : Source} {names : Environment} {arrays : ArrayBindings.Table}
     {maskFirst maskAfter : Nat} {child : ArrayReadMode → Nat → Option Parsed}
     (children : ∀ mode, Precedence.SourceBounds text (fun p v => child mode p = some v))
     (mode : ArrayReadMode) :
