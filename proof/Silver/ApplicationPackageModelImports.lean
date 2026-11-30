@@ -10,7 +10,7 @@ namespace Silver.ApplicationPackageOriginal.Actual
 open ApplicationPackages ApplicationPackageBodies ApplicationPackageBodies.Recursive
 open Compose Predicate
 
-private def seedBasic : BasicCalls where
+def seedBasic : BasicCalls where
   skipAt := Compose.skipAt
   nameAfter := Compose.nameAfter
   takeToken := tokenAfter
@@ -25,13 +25,13 @@ private def seedBasic : BasicCalls where
   packageCallee := ApplicationPackageCalls.packageCallee ApplicationPackageCalls.modelCalls
 
 /-- The projected assertion retains the native argument-name witness. -/
-private noncomputable def projectedValidContext (text : Source) (context : ParseContext) : Bool := by
+noncomputable def projectedValidContext (text : Source) (context : ParseContext) : Bool := by
   classical
   exact decide (ApplicationPackageActual.ContextDomain text context)
 
 /-- The seed supplies nonrecursive fields. Installation replaces all three
 recursive call symbols before exposing the original source dictionaries. -/
-private noncomputable def seed : Readers where
+noncomputable def seed : Readers where
   basic := seedBasic
   statement := {
     takeToken := tokenAfter
@@ -64,10 +64,10 @@ private noncomputable def seed : Readers where
   validFlow := ApplicationPackageCalls.flowValidCheck
   validBody := ApplicationPackageCalls.bodyValidCheck
 
-private noncomputable def installedReaders : Readers :=
+noncomputable def installedReaders : Readers :=
   ModelLibraries.recursive.readers (RecursiveModel.raw ModelLibraries.recursive ModelLibraries.leaves.effects seed)
 
-private noncomputable def modelCompletion : ApplicationPackageCompletion.Library where
+noncomputable def modelCompletion : ApplicationPackageCompletion.Library where
   objects := ModelLibraries.objects
   signature := {
     call := ApplicationPackageDeclarations.readSignature
@@ -79,13 +79,13 @@ private noncomputable def modelCompletion : ApplicationPackageCompletion.Library
   recursive := RecursiveModel.native_equations ModelLibraries.recursive ModelLibraries.leaves.effects seed
   prior := fun ty _ => ty.default
 
-private noncomputable def modelMain : ApplicationPackageMain.BodyLibraries where
+noncomputable def modelMain : ApplicationPackageMain.BodyLibraries where
   declarations := ModelLibraries.declarations
   flow := ModelLibraries.leaves.flow
   readers := SourceSyntax.sourceReaders installedReaders
   source := RecursiveModel.native_equations ModelLibraries.recursive ModelLibraries.leaves.effects seed
 
-private noncomputable def mainOther : ApplicationPackageMain.Calls where
+noncomputable def mainOther : ApplicationPackageMain.Calls where
   importedPackage := ApplicationPackageMain.IdentityLibraries.modelImported
   samePackageSpelling := ApplicationPackageMain.IdentityLibraries.modelSpelling
   readContext text first packageFirst packageAfter := Names.readContext text first packageFirst packageAfter
@@ -100,7 +100,7 @@ private noncomputable def mainOther : ApplicationPackageMain.Calls where
   skipAt := Compose.skipAt
   completed := Predicate.completed
 
-private noncomputable def admissionOther : ApplicationAdmission.Calls where
+noncomputable def admissionOther : ApplicationAdmission.Calls where
   allowedSource := ModelLibraries.declarations.identity.output.allowed
   chargeUnit := ApplicationAdmission.chargeUnit
   stateValid := ApplicationPackageFrames.stateValid

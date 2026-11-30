@@ -19,7 +19,7 @@ private theorem helpers : HelperEquations Compose.Expressions.modelCalls
 private theorem lexical : Compose.Lexical.Meaning Compose.Expressions.modelCalls.primitive :=
   Compose.Lexical.interpreted_primitives Guarded.Expressions.modelCalls fixedAt Compose.Lexical.model_interpreted
 
-private def shared : ApplicationPackageImports.Imports where
+def shared : ApplicationPackageImports.Imports where
   composed := Compose.Expressions.modelCalls
   domain := Predicate.OuterReadiness.domain
   inherited := helpers.toRawHelperEquations
@@ -30,7 +30,7 @@ private def shared : ApplicationPackageImports.Imports where
   packagePrimitives := PackageBindings.Native.model_primitives
   packageEquations := PackageBindings.Native.model_equations
 
-private def names : ApplicationPackageDeclarations.NameLibraries where
+def names : ApplicationPackageDeclarations.NameLibraries where
   shared := shared
   header := {
     calls := FunctionDeclarationNative.modelCalls
@@ -76,14 +76,14 @@ def declarations : ApplicationPackageMain.DeclarationLibraries where
     outputSource := Output.Expressions.model_interpreted.primitive }
   helpers := helpers
 
-private def inherited : ApplicationPackageBodies.Inherited.Libraries where
+def inherited : ApplicationPackageBodies.Inherited.Libraries where
   inherited := shared.composed
   domain := shared.domain
   source := shared.inherited
   calls := Predicate.BodyLibraries.modelCalls
   definitions := Predicate.BodyLibraries.model_definitions shared.inherited lexical
 
-private def effects : ApplicationPackageEffects.Imports where
+def effects : ApplicationPackageEffects.Imports where
   packages := shared.packages
   packagePrimitives := shared.packagePrimitives
   packageEquations := shared.packageEquations
@@ -98,7 +98,7 @@ private def effects : ApplicationPackageEffects.Imports where
   nameScan := Predicate.actualNameFree
   nameDefinitions := Predicate.ProcedureNameNative.model_definitions
 
-private def actual : ApplicationPackageActual.Library where
+def actual : ApplicationPackageActual.Library where
   composed := inherited.inherited
   domain := inherited.domain
   inherited := inherited.source
@@ -121,7 +121,7 @@ private def actual : ApplicationPackageActual.Library where
 
 /-- The original return body calls Take_Token on the fixed return keyword.
 Its import dictionary uses the same token function as Actual_After. -/
-private def returnCalls : FunctionDeclarationNative.Calls
+def returnCalls : FunctionDeclarationNative.Calls
   | .take => shared.composed.function .takeToken
   | symbol => FunctionDeclarationNative.modelCalls symbol
 
@@ -136,7 +136,7 @@ def leaves : ApplicationPackageCompletion.LeafLibraries where
     definition := fun text _ context scan mark _ =>
       (FunctionDeclarationNative.returnAfter_imports returnCalls text context scan mark ⟨rfl, rfl⟩).symm }
 
-private def validity : ApplicationPackageCalls.ValidityImports.Library where
+def validity : ApplicationPackageCalls.ValidityImports.Library where
   calls := ⟨shared.composed, ApplicationPackageCalls.includedCheck,
     ApplicationPackageCalls.flowValidCheck, ApplicationPackageCalls.bodyValidCheck⟩
   domain := shared.domain
