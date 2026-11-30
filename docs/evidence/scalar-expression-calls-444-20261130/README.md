@@ -787,3 +787,64 @@ test changes in `83a7017fa2`, not the complete suite. The managed events and tes
 log retain the selected method identities and actual inputs. The source bytes
 for the executable remain `c3983faa0e`; later edits in this checkpoint affect
 proofs, tests, samples and documentation only.
+
+## Initializer, expression-body and concrete-reader checks — 19:46–20:07 UTC
+
+The [continued run index](resumed-2008-run-index.json) records 66 completed
+managed attempts from 19:36 through the 20:05 launches: 36 successes and 30
+failures. The failures comprise one native build attempt before its missing
+ghost-call arguments were repaired, and 29 focused Lean construction/elaboration
+failures; they remain failures. Existing records are referenced without replacing
+their outcomes. The manifest adds 201 original event/log/report artifacts, each
+compressed and checked against its original bytes. Native source inventories in
+all eleven canonical proof runs in this index match `c3983faa0e`.
+
+| Canonical native scope | Run | Flow / proof | Managed elapsed |
+| --- | --- | ---: | ---: |
+| `Function_Result_At` | `20261130T194156-d4f817b8f920` | 2 / 6 | 36.869 s |
+| `Expression_Body` | `20261130T194237-b65548c780a2` | 2 / 9 | 47.220 s |
+| `Function_Return` | `20261130T194327-ec8c1dabde2d` | 2 / 8 | 42.942 s |
+| `Initialization_Context` | `20261130T194651-79e294879706` | 2 / 0 | 25.526 s |
+| `Integer_Initializer` | `20261130T194720-617afb7a5f54` | 2 / 7 | 50.994 s |
+| `Boolean_Initializer_Model` | `20261130T194814-798bdd9f97a3` | 2 / 7 | 72.899 s |
+| `Boolean_Initializer_After` | `20261130T194930-66522a47d5d2` | 3 / 9 | 119.083 s |
+| `Scalar_Declaration_At` | `20261130T195132-98868d531b99` | 2 / 23 | 262.323 s |
+| `Boolean_Declaration_At` | `20261130T195557-80e6fe4f2d38` | 4 / 39 | 471.564 s |
+| Whole `Silver_Scalar_Expressions`, 23 entities | `20261130T200500-32e2dd22e5be` | 43 / 188 | 42.321 s |
+| Whole `Silver_Catalogue`, 8 entities | `20261130T200545-95567ba6895e` | 6 / 27 | 66.897 s |
+
+These runs use five managed workers on CPUs 0–4 and the canonical focused
+policy. This is complete coverage of the named helper/unit scopes, not of all
+changed compiler helpers. The native inventory additionally checks source-level
+contracts, ghost bodies and expression functions: compiled call edges alone
+miss the `Boolean_Initializer_After` postcondition's reference to
+`Boolean_Initializer_Model`. The remaining output-profile work will use one
+canonical containing-unit check after the interval aggregate reader and two
+previously difficult shared readers pass their current complete contracts.
+Affected library-report callers also remain to reconcile. No integrated native
+checkpoint has started.
+
+| Focused Lean scope | Run | Audited modules / declarations | Integration |
+| --- | --- | ---: | --- |
+| Concrete Integer primaries, original input grammar and reached execution | `20261130T195246-68809129796b` | 275 / 29,823 | `cbb67bcd3e` |
+| Heterogeneous ordered declarations, String/Character and array snapshots | `20261130T195607-165ae84df828` | 242 / 28,023 | `836429c4c2` |
+| Boolean comparison/logical tokens and reached outgoing flow | `20261130T195955-80fe5577283e` | 279 / 29,996 | `b5667a92bc` |
+| Fresh Main/closed-local/package entries and original Integer declaration rows | `20261130T200227-1635470088ce` | 282 / 30,529 | `ec3bffbaa5` |
+
+Every captured audited module hash in these four runs matches its listed
+integration commit. These are incremental focused builds with fresh axiom
+audits, using CPUs 6–7 for concrete readers and CPU 5 for initializers. They
+preserve the original allowed foundations. The original-row theorem still has
+explicit source grammar, scope readiness, placement and declaration-containment
+premises; their concrete admission/reader instantiation and the final program
+endpoints remain unfinished. The later 20:03 initializer success contains a
+subsequent Boolean extension and is retained separately, without attributing
+those bytes to `ec3bffbaa5`.
+
+Maintained package expression-function regression
+`20261130T200354-3439465df854` passes the actual original-source proof, build,
+report audit and expected output ` 6 14\n`. Its test is committed as
+`4bb7135d04`: `Snapshot` calls `Twice(Read)`, Main captures the initial value,
+and a subsequent state write changes the later call's result. It complements
+the initializer snapshot tests, rather than replacing their complete run or
+the universal proof.
