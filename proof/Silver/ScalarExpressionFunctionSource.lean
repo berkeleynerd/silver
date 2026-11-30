@@ -315,4 +315,97 @@ theorem readLocal_sound {file : OriginalFile}
     · contradiction
   · contradiction
 
+/-- The physical first slots and all value domains of the callable prefix
+agree with the compiler's completed metadata at this declaration cursor. -/
+structure Prefix.Matches (p : Prefix) (state : ParserState) : Prop where
+  firsts : p.locals.map Body.firstFormal = state.functions.items.map FunctionBindings.Signature.formalFirst
+  signatures : p.locals.map Body.signature = catalogSignatures state.functions state.arrayNames.types
+
+def finishLocal (text : Source) (outer : ParserState) (arguments : Bool) (following : Nat) : ParserState :=
+  let frame := functionHeaderFrame text outer arguments
+  let first := functionNameFirst text outer
+  let after := functionNameAfter text outer
+  let entry := functionSourceEntry frame first after (functionHeaderResult text outer arguments)
+  {outer with
+    position := following
+    functions := FunctionBindings.append frame.functions entry
+    «hiding» := hideName text outer.hiding first after
+    subtypeNames := {outer.subtypeNames with hiddenCalls := outer.subtypeNames.hiddenCalls.add text first after}}
+
+def readLocalDeclaration (file : OriginalFile) (grammars : ParseContext → Visibility.Catalog → Readers file.prefixBytes)
+    (outer : ParserState) (arguments : Bool) (p : Prefix) : Option (ParserState × Prefix) := do
+  let body ← readLocal file grammars outer arguments p.closed
+  let frame := functionHeaderFrame file.prefixBytes outer arguments
+  let signature := localSignature file.prefixBytes outer arguments
+  return (finishLocal file.prefixBytes outer arguments body.after,
+    p.appendLocal (localBody frame.firstParameter signature body.result p.closed))
+
+theorem finishLocal_valid {text outer arguments following} (valid : Expressions.ValidState text outer)
+    (header : FunctionHeaderReady text outer arguments) (bound : following ≤ text.length + 1) :
+    Expressions.ValidState text (finishLocal text outer arguments following) := by
+  have appended := FunctionBindings.append_valid header.valid.functions header.room header.signature
+  obtain ⟨_, names, dynamic, target, capacity, scalars, arrays, subtypes, booleans, _, first, rest⟩ := valid
+  refine ⟨bound, names, dynamic, target, capacity, scalars, arrays, subtypes, booleans, appended, ?_, rest⟩
+  exact Nat.le_trans first (Nat.succ_le_succ (Nat.le_of_lt header.grows))
+
+theorem Prefix.matches_append_local {text : Source} {outer : ParserState} {arguments : Bool}
+    {p : Prefix} (matched : p.Matches outer) (header : FunctionHeaderReady text outer arguments)
+    (body : CheckedBody) :
+    (p.appendLocal (localBody (functionHeaderFrame text outer arguments).firstParameter
+      (localSignature text outer arguments) body.result p.closed)).Matches (finishLocal text outer arguments body.after) := by
+  let frame := functionHeaderFrame text outer arguments
+  let entry := functionSourceEntry frame (functionNameFirst text outer) (functionNameAfter text outer)
+    (functionHeaderResult text outer arguments)
+  have items : frame.functions.items = outer.functions.items := header.items
+  have types : frame.arrayNames.types = outer.arrayNames.types := header.arrayTypes
+  have before : catalogSignatures frame.functions outer.arrayNames.types =
+      catalogSignatures outer.functions outer.arrayNames.types :=
+    (congrArg (catalogSignatures frame.functions ·) types.symm).trans header.catalogPrefix
+  constructor
+  · change (p.locals ++ [_]).map Body.firstFormal =
+      (frame.functions.items ++ [entry]).map FunctionBindings.Signature.formalFirst
+    simp only [List.map_append, List.map_cons, List.map_nil, matched.firsts, items] <;> rfl
+  · change (p.locals ++ [_]).map Body.signature =
+      catalogSignatures (FunctionBindings.append frame.functions entry) outer.arrayNames.types
+    simp only [List.map_append, List.map_cons, List.map_nil, matched.signatures, catalogSignatures_append, before]
+    exact congrArg (fun sig => catalogSignatures outer.functions outer.arrayNames.types ++ [sig])
+      (congrArg (fun actualTypes => signatureModel frame.functions entry actualTypes) types)
+
+/-- A successful expression declaration installs the checked implementation
+under the next actual function ID. Its body closes over the earlier prefix,
+and the resulting parser state and callable prefix can be used by the next
+declaration. This also checks functions that will never be called. -/
+theorem readLocalDeclaration_sound {file : OriginalFile} {outer : ParserState} {arguments : Bool}
+    {grammars : ParseContext → Visibility.Catalog → Readers file.prefixBytes}
+    {schema : StateSchema} {p next : Prefix} {following : ParserState}
+    (valid : Expressions.ValidState file.prefixBytes outer) (started : file.first ≤ outer.position)
+    (grammatical : let frame := functionHeaderFrame file.prefixBytes outer arguments
+      let ctx := boundContext frame (parameterFrame file.prefixBytes frame)
+      (grammars ctx (localCatalog frame)).Original (callerAt ctx))
+    (prior : p.Valid schema) (matched : p.Matches outer)
+    (accepted : readLocalDeclaration file grammars outer arguments p = some (following, next)) :
+    Expressions.ValidState file.prefixBytes following ∧ outer.position < following.position ∧
+      next.Valid schema ∧ next.Matches following ∧
+      ∃ body start close,
+        let frame := functionHeaderFrame file.prefixBytes outer arguments
+        let bound := parameterFrame file.prefixBytes frame
+        let ctx := boundContext frame bound
+        BodyAt (grammars ctx (localCatalog frame)) (callerAt ctx) bound.position body start close ∧
+        following.position = body.after ∧
+        ∀ globals, next.bodies globals (.localFunction (outer.functions.items.length + 1)) =
+          some (localBody frame.firstParameter (localSignature file.prefixBytes outer arguments) body.result p.closed) := by
+  unfold readLocalDeclaration at accepted
+  obtain ⟨body, read, equal⟩ := Option.bind_eq_some_iff.mp accepted
+  cases equal
+  obtain ⟨header, _, _, progress, ⟨start, close, original⟩, sound⟩ :=
+    readLocal_sound valid started grammatical (fun _ => rfl) (fun _ _ found => Prefix.closed_sound prior found) read
+  have count : p.locals.length = outer.functions.items.length := by
+    simpa only [List.length_map] using congrArg List.length matched.firsts
+  refine ⟨finishLocal_valid valid header original.extent.2.2, progress,
+    Prefix.appendLocal_valid prior sound, Prefix.matches_append_local matched header body,
+    body, start, close, original, rfl, ?_⟩
+  intro globals
+  rw [← count]
+  exact p.appendLocal_new _ globals
+
 end Silver.ScalarFunctions.ExpressionFunctions

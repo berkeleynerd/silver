@@ -98,6 +98,9 @@ structure FunctionHeaderReady (text : Source) (state : ParserState) (arguments :
       (functionNameFirst text state) (functionNameAfter text state) (functionHeaderResult text state arguments))
   catalogPrefix : catalogSignatures (functionHeaderFrame text state arguments).functions
     (functionHeaderFrame text state arguments).arrayNames.types = catalogSignatures state.functions state.arrayNames.types
+  items : (functionHeaderFrame text state arguments).functions.items = state.functions.items
+  grows : state.functions.parameters.length < (functionHeaderFrame text state arguments).functions.parameters.length
+  room : (functionHeaderFrame text state arguments).functions.items.length < FunctionBindings.maxFunctions
 
 /-- The header and the parameter/result readers establish these facts before
 the declaration dispatches to either source body form. -/
@@ -168,7 +171,12 @@ theorem functionHeader_ready_of_parts {text state arguments}
     change catalogSignatures header.functions header.arrayNames.types = _
     rw [catalog, headerInfo.arrayTypes]
     exact catalogSignatures_append_parameters state.functions more valid.functions
-  exact ⟨frameValid, closed, emptyIntegers, emptyBooleans, headerInfo.arrayTypes, firstPositive, signature, catalogPrefix⟩
+  have items : frame.functions.items = state.functions.items := headerInfo.items
+  have room : frame.functions.items.length < FunctionBindings.maxFunctions := by
+    rw [items]
+    exact Nat.lt_of_le_of_ne valid.functions.1 admitted.2.2.2.2.1
+  exact ⟨frameValid, closed, emptyIntegers, emptyBooleans, headerInfo.arrayTypes, firstPositive,
+    signature, catalogPrefix, items, headerInfo.grows, room⟩
 
 theorem functionHeader_ready {text state arguments}
     (valid : ValidState text state) (stages : FunctionHeaderStages text state arguments) :

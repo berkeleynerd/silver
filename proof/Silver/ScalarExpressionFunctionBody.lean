@@ -121,4 +121,101 @@ theorem localBody_sound {file : OriginalFile} {readers : Readers file.prefixByte
   exact (readResult_sound started bounded original same
     (fun id body present flow => safe id body present _) accepted (localFrame_allows fitting)).2
 
+/-- Package function identity and signature are fixed at declaration; its
+execution uses the private store reached at this particular invocation. -/
+structure PackageFunction where
+  firstFormal : Nat
+  signature : Signature
+  run : Frame → List Value → Option Value
+
+def PackageFunction.atFrame (f : PackageFunction) (globals : Frame) : Body :=
+  ⟨f.firstFormal, f.signature, fun _ => f.run globals⟩
+
+/-- Both lists are in source declaration order. A package procedure occupies
+its native routine slot but supplies no callable scalar result. -/
+structure Prefix where
+  locals : List Body := []
+  routines : List (Option PackageFunction) := []
+
+def Prefix.bodies (p : Prefix) (globals : Frame) : Bodies
+  | .localFunction id => match id with
+    | 0 => none
+    | i + 1 => p.locals[i]?
+  | .packageFunction id => match id with
+    | 0 => none
+    | i + 1 => (p.routines[i]?.join).map (·.atFrame globals)
+
+def Prefix.closed (p : Prefix) : Bodies := Initializers.closedBodies p.bodies Initializers.emptyFrame
+
+structure Prefix.Valid (p : Prefix) (schema : StateSchema) : Prop where
+  localBodies : ∀ b ∈ p.locals, ∀ allowed, b.Sound allowed
+  packageBodies : ∀ f, some f ∈ p.routines → ∀ frame, schema.Fits frame → ∀ allowed, (f.atFrame frame).Sound allowed
+
+theorem Prefix.empty_valid (schema : StateSchema) : ({} : Prefix).Valid schema :=
+  ⟨by simp, by simp⟩
+
+theorem Prefix.bodies_declarations (p : Prefix) (left right : Frame) :
+    SameDeclarations (p.bodies left) (p.bodies right) := by
+  rintro (i | i)
+  · cases i <;> rfl
+  · cases i with
+    | zero => rfl
+    | succ i =>
+      cases h : p.routines[i]?.join <;> simp [bodies, h, PackageFunction.atFrame, Body.declaration]
+
+theorem Prefix.closed_sound {p : Prefix} {schema : StateSchema} (valid : p.Valid schema)
+    {id b} (found : p.closed id = some b) (allowed : State → Prop) : b.Sound allowed := by
+  cases id with
+  | packageFunction => cases found
+  | localFunction i =>
+    cases i with
+    | zero => cases found
+    | succ i => exact valid.localBodies b (List.mem_of_getElem? (by exact found)) allowed
+
+theorem Prefix.ready {p : Prefix} {schema : StateSchema} (valid : p.Valid schema) :
+    Initializers.EarlierBodiesReady schema p.bodies := by
+  refine ⟨p.bodies_declarations, ?_⟩
+  intro frame fits id b found allowed
+  cases id with
+  | localFunction i =>
+    cases i with
+    | zero => cases found
+    | succ i => exact closed_sound valid (id := .localFunction (i + 1)) found allowed
+  | packageFunction i =>
+    cases i with
+    | zero => cases found
+    | succ i =>
+      change (p.routines[i]?.join).map (·.atFrame frame) = some b at found
+      obtain ⟨f, selected, rfl⟩ := Option.map_eq_some_iff.mp found
+      cases slot : p.routines[i]? with
+      | none => simp [slot] at selected
+      | some entry =>
+        have same : entry = some f := by simpa [slot] using selected
+        exact valid.packageBodies f (List.mem_of_getElem? (slot.trans (congrArg some same))) frame fits allowed
+
+def Prefix.appendLocal (p : Prefix) (body : Body) : Prefix :=
+  {p with locals := p.locals ++ [body]}
+
+theorem Prefix.appendLocal_valid {p : Prefix} {schema : StateSchema} {body : Body} (valid : p.Valid schema)
+    (checked : ∀ allowed, body.Sound allowed) : (p.appendLocal body).Valid schema := by
+  refine ⟨?_, valid.packageBodies⟩
+  intro b member
+  rcases List.mem_append.mp member with old | added
+  · exact valid.localBodies b old
+  · simpa only [List.mem_singleton.mp added] using checked
+
+theorem Prefix.appendLocal_new (p : Prefix) (body : Body) (globals : Frame) :
+    (p.appendLocal body).bodies globals (.localFunction (p.locals.length + 1)) = some body := by
+  simp [bodies, appendLocal]
+
+theorem Prefix.appendLocal_old {p : Prefix} {i : Nat} {previous : Body} (body : Body) (globals : Frame)
+    (selected : p.bodies globals (.localFunction i) = some previous) :
+    (p.appendLocal body).bodies globals (.localFunction i) = some previous := by
+  cases i with
+  | zero => cases selected
+  | succ i =>
+    change p.locals[i]? = some previous at selected
+    change (p.locals ++ [body])[i]? = some previous
+    rw [List.getElem?_append_left (List.getElem?_eq_some_iff.mp selected).1, selected]
+
 end Silver.ScalarFunctions.ExpressionFunctions
