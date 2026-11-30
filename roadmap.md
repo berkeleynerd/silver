@@ -39,18 +39,25 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Current unit of work, 2026-11-30: language planning coverage
+**Planning cleanup complete, 2026-11-30 (PR #459): language planning coverage
 [#442](https://github.com/berkeleynerd/silver/issues/442).** The owner
 [selected this cleanup](docs/session-memory.md#2026-11-30--language-planning-coverage-is-the-current-unit-of-work)
-after the bounded-package delivery. Reconcile the language-gap inventory with
-the pending Claude Fable 5.2 / Max / Ultracode review, give each retained item a
-scoped issue or explicit disposition, refresh affected umbrellas, and make that
-accounting part of feature completion and closing review. The initial count of
-54 is provisional; this is not a commitment to 54 implementations or tickets.
-The issue holds live progress and completion criteria. Workflow drafting can
-proceed while the review runs; final inventory decisions and feature ticketing
-follow its assessment. The remaining Ravenscar/Jorvik order below is preserved,
-and no next feature implementation is selected by this planning task.
+after the bounded-package delivery. The
+[reconciliation and review response](docs/language-planning-coverage.md) retains
+the initial audit, completed independent review and all G/N dispositions. It
+connects scoped Backlog proposals #444–#458, reasoned current limits and broader
+research, refreshes the affected stage bodies, and exercises the amended
+feature completion and closing-review guidance. The original 54-row count and
+22/32 split are historical, not a feature or ticket quota. Independent readiness
+review found no consequential findings, and the owner
+[authorized the merge](docs/session-memory.md#2026-11-30--merge-language-planning-coverage).
+The issue closes through the completion commit in PR #459.
+
+These proposals create no new milestone or implementation batch. The remaining
+Ravenscar/Jorvik order below is preserved, as are capacity/performance
+authorizations. Future choices about expression, effect, String, array-capacity
+and input rules remain explicit in the scoped issues; no next language
+implementation is selected by this cleanup.
 
 **Delivered language capability, 2026-11-21.** The owner selected
 [#410](https://github.com/berkeleynerd/silver/issues/410) on 2026-11-21, in
@@ -1371,7 +1378,13 @@ authorization: each still needs its own scope, the owner's authorization and the
 complete assurance in [development.md](development.md).
 
 The assessments are model judgments, not proofs, and the corpus underrepresents
-input handling, failure outcomes, modularity and library design. The owner's
+input handling, failure outcomes, modularity and library design. The
+[November 30 reconciliation](docs/language-planning-coverage.md) records concrete
+candidate drivers beyond that corpus: a conversion table with a printing helper,
+a self-checking package with failure status, statistics over argument characters,
+an integer argument driving a table, and a bounded stack with an in-place sort.
+They motivate future scope choices; they are not supported samples or selected
+implementation work. The owner's
 [Ravenscar priority of 2026-11-22](#ravenscar-priority--2026-11-22) supersedes the
 former plan to wait until the natural surface was filled out before reassessing
 parallelism. Bounded packages, protected state, static tasks, entries and absolute
@@ -1403,8 +1416,12 @@ For each area, enumerate its admitted forms, legal positions and interactions
 with the other existing features. Each remaining exclusion must have a concrete
 semantic, assurance or resource reason. An unimplemented interaction stays open;
 it must not disappear into an unspecified later increment while the area is
-called closed. Resource policies, including the current source and output size
-bounds, are explicit project choices, not requirements of SPARK's Silver level.
+called closed. At bounded closure, apply the
+[residual-disposition rule](docs/planning.md#delivery-batches) and its existing
+closing-review check to identified unfinished forms and interactions; a generic
+stage link alone is insufficient, and a full Ada inventory is not required.
+
+Resource policies, including the current source and output size bounds, are explicit project choices, not requirements of SPARK's Silver level.
 They remain in force until any change is implemented and justified. A proof or
 tool failure for already-admitted source remains a defect, not a new exclusion.
 

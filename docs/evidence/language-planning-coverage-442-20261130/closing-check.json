@@ -1,0 +1,204 @@
+{
+  "audit_hashes_reconstructed": 7,
+  "review_hashes_verified": 5,
+  "unique_original_ids": 54,
+  "unique_consolidated_additions": 16,
+  "local_markdown_files_checked": 10,
+  "missing_relative_file_links": [],
+  "whitespace": "passed",
+  "governed_source_unchanged": [
+    "oracle.md",
+    "language.md",
+    "catalogue",
+    "src",
+    "proof",
+    "samples",
+    "rosetta",
+    "scripts"
+  ],
+  "issues": [
+    {
+      "number": 4,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "3b5877b5a7fc49b95493c660264507df7e63ec663893f81455a8d5d03c5f50b5",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhBCEso"
+    },
+    {
+      "number": 6,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "3e577343232be21cf9a76e66c87b422c719a6b8d17c14f86615d555e0ebbd24a",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhBB8Sk"
+    },
+    {
+      "number": 11,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "ed5a7800acac6f68525a65392fff87c61950f9a8234bc9de6a32246d9b9158f7",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhBB8vk"
+    },
+    {
+      "number": 12,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "c38fc05becc3cd94e82b71438f817b5de85ae92999b777d53da15d6c73a3256b",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhBB82k"
+    },
+    {
+      "number": 33,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "710cf0c5ef97d09877e9576665f9855f773f7a36b4bcbf179643b2495cdc2b4f",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhBG8Z0"
+    },
+    {
+      "number": 395,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "bb593e71577264fc99c1414acf0e71c67adcff701decd9915d37524ede104dad",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhKgIDM"
+    },
+    {
+      "number": 442,
+      "state": "OPEN",
+      "status": "In progress",
+      "body_sha256": "c841f287dd5dce5bcd723e3e54d08979848e8dc0108869f4d9177772a76b6755",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNDsMc"
+    },
+    {
+      "number": 444,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "b38a7dd424643d0ff582e4dd6a23efc5141b71e4df276da5b2ee72f092ab285c",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNFTWw"
+    },
+    {
+      "number": 445,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "1b22bcee28d0d4be33e313eb0f8cd924eefae2dc76aa0a2530954613454c40c9",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNFTc4"
+    },
+    {
+      "number": 446,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "86c41410b2876e05e6b7668f0b6947a2010c3ac220432b11267a39337c643e31",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNFTig"
+    },
+    {
+      "number": 447,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "4ea916eb6ef8324f0b3e196b3a8eebddafb434aeab66d04623b70643589c339e",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNFTn8"
+    },
+    {
+      "number": 448,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "dcb6bfa09e554b0de530b3521df0df1fe32e59aedb78eba8f30e5706a8bd1cd5",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNFTtc"
+    },
+    {
+      "number": 449,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "d029faa4345022d49211503ee02f4f892f45d9f6925b0bd981fc94240a819d7f",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNFTys"
+    },
+    {
+      "number": 450,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "2ab1dd14d6969b087d73549331769cf8def28d149c64a8d61ecd5221ce47b652",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNFT3w"
+    },
+    {
+      "number": 451,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "32667f5ebbf92634ce958149f39f4adff2cb5b01a272e8cfdbd1738a4668e5fd",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNFT8k"
+    },
+    {
+      "number": 452,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "e296ff8b3a6bcc99605abaf0b754bde2b3bcbc56849545f58b1bd79e27f90257",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNFUDg"
+    },
+    {
+      "number": 453,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "883a1256abc81504cedf3942782e8ac1b4cd410e210ea9fa7b4371677badd65e",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNFUJE"
+    },
+    {
+      "number": 454,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "3ab9c494062ab3a32b8a559747ba0d91da3dd9667dcc18dbc1567e1154de8fd5",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNFUO0"
+    },
+    {
+      "number": 455,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "0e879b75031487415bfc0d9af70c36694362b4285adccdc106f2b5034fea3a75",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNFUT8"
+    },
+    {
+      "number": 456,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "d5739bb986e3183a0e2e11e3ec9564249c9830d34c12527bcd78d6199bb9d7cf",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNFUZ4"
+    },
+    {
+      "number": 457,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "d3d18aff24045d80840ecb67e28f06b850d3ee6e2887450aa61bd8d09effdc94",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNFUg0"
+    },
+    {
+      "number": 458,
+      "state": "OPEN",
+      "status": "Backlog",
+      "body_sha256": "ee8538dc79bfe165a746b34fd2391122ef7b6060d89d0ce172c344fe516bb830",
+      "item_id": "PVTI_lAHOAd-1yc4BnN6ozhNFUo0"
+    }
+  ],
+  "status_options": [
+    {
+      "id": "ab12ddab",
+      "name": "Backlog"
+    },
+    {
+      "id": "dc73232e",
+      "name": "Ready"
+    },
+    {
+      "id": "7b3386fc",
+      "name": "In progress"
+    },
+    {
+      "id": "a84251b2",
+      "name": "In review"
+    },
+    {
+      "id": "a2228007",
+      "name": "Done"
+    }
+  ],
+  "new_issues_count": 15,
+  "platform": "Linux x86_64",
+  "checked_at_utc": "2026-11-30T13:54:01.399805+00:00",
+  "validation_scope": "Documentation, evidence integrity and live issue/board consistency only; no tests/builds/proofs/experiments.",
+  "reviewed_code_baseline": "53240e2e603a7b096eab471e6c49a6043cc3aee9",
+  "review_evidence_commit": "868a412071",
+  "record_sha256": "c91b271b4d289a915fdff510e42e93aaf6589272de19f3cf724479c8660e8269"
+}
