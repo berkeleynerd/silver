@@ -9,6 +9,12 @@ first, accepted the recommendation of
 checks, complete native and Lean/actual-source assurance, relevant Rosetta
 samples and independent review, through a reviewable delivery PR.
 
+The owner additionally authorized **Claude Fable 5.2 Max** reviews of proof
+designs. The lead requested a read-only review of nested call interpretation,
+initializer snapshots and original-source correspondence before the dependent
+implementation. This adds an independent design opinion; it does not replace
+the focused contracts, complete assurance or final implementation review.
+
 The batch covers scalar calls in executable expression positions and nested
 actuals, ordinary operator spelling, unary signs and Integer `abs`. Main/local
 initializer calls and expression-function bodies remain explicit parts of the
