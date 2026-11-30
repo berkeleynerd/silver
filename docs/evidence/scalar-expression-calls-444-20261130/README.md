@@ -1246,3 +1246,57 @@ native containing-unit run and full Output_Profile certificate remain active;
 their results are not included in the terminal totals. After the successful
 lead check, CPU 4 was assigned to the initializer worker, leaving source work
 on 6–7, package work on 5 and native verification on 0–3.
+
+## Reached readers, initializer stores and recursive obligations — through 23:22 UTC
+
+The [23:22 cumulative index](resumed-2322-run-index.json) records 184 terminal
+attempts in the same resumed window: 72 successes, 111 failures and one
+interruption. These remain mostly small focused elaboration attempts and
+experimental diagnostics, not integrated assurance checkpoints.
+
+Original array-declaration execution and successor metadata (`79f67f1a75`)
+pass delivery reconciliation `20261130T230407-11df5a1140f3`: 311 modules,
+32,127 declarations, 30.549 runner seconds. String/Character source headers,
+actual object bounds, installed values and successor metadata integrate at
+`92b1abe27b`. Fixed source-depth mixed readers, a unique typed assignment RHS,
+checked store updates and arbitrary-watch actual-list effects integrate through
+`69bf78aba7`, backed by the worker runs retained in the index. The assignment's
+original source consumer and complete program endpoints are still in progress.
+
+Stable delivery run `20261130T231957-3a311a67afe3` passes six targets:
+`ScalarCallResultObligations`, `ScalarInitializerSourceTextStores`, and the
+package `Tables`, `Locality`, `Conditions` and `Readers` targets. It audits 547
+modules and 44,370 declarations with the unchanged three foundations. Its
+22.846 runner seconds include a 6.886-second warm build and 4.253-second fresh
+axiom audit, on CPU 4. The captured input digest is
+`09673440471480a00bda0d955ab35975c95ecf063c6cbd3a894e60bd459eed85`.
+The recursive collector and its [design](design/normalized-expression-obligations.md)
+are committed at `a763ef40bd` and `e6494d6bb8`. They retain nested-actual
+boundaries, reached Boolean flows, original actual schemas and the function's
+declared return conversion. They do not replace source/program coverage or the
+explicit physical solver-completion premise.
+
+The package repair at `ba64fa4c58` establishes the total shared-library locality
+bridge, equality with fitting original invocations, unchanged earlier callers,
+immutable-seed locality and native/library ordinal alignment. Its concrete
+scalar-only reached grammar is in `73832f8146`. The six-target delivery audit
+reconciles the worker dependency differences. Original specification/private
+entry construction and final native-reader connections remain open.
+
+The earlier delivery reconciliation `20261130T230932-6ff4795da0e3` built all
+524 Lake jobs but failed the runner's input-stability check before its axiom
+audit: the lead added proof modules during the run. It remains failed. The
+stable rerun reused those completed objects; nothing was waived. Two collector
+attempts then failed at the named-array branch of a proof because Lean needed
+an explicit conversion to the inherited actual checker before case splitting.
+The fix changes no collector, theorem statement or admitted domain.
+
+At this checkpoint the native containing-unit focus still runs on CPUs 0–3;
+the isolated authoritative Output_Profile certificate on CPU 6 has completed
+three of eight large chunks. Initializer work uses CPU 4, package work CPU 5
+and reader work CPU 7, with coordinated short lead loans. Inspected live
+threads remain within these sets. Native source inputs are unchanged.
+Complete native/Lean assurance, the final source/producer/endpoint joins,
+applicable full regression inventory, Rosetta closure and independent delivery
+review remain pending. Proof-worker selection remains GPT-6.2 Astra Max;
+live lead settings and whole-team usage are unavailable.

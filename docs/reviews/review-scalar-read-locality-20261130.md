@@ -56,6 +56,19 @@ applicable regressions, Rosetta closure and independent implementation review
 pending until the final integrated checkpoint. This design review and its
 helper repairs do not make PR #466 merge-ready.
 
+At delivery `e6494d6bb8`, F1's total capture-based extension and equality to
+every fitting original invocation are checked, including unchanged earlier
+function and procedure behavior (`ba64fa4c58`). F3 now has a checked locality
+lemma for the concrete immutable specification seeds; construction of the
+actual specification/private-frame entry remains pending. Concrete package
+grammar shape is checked at every recursive depth and reached flow
+(`73832f8146`), and prefix/native/library identities are aligned. These helper
+results passed the stable six-target delivery run
+`20261130T231957-3a311a67afe3`: 547 modules and 44,370 declarations, fresh axiom
+audit, unchanged foundations. The original source/entry and full-reader joins
+listed above still need completion; these findings are not closed merely by
+the helper audit.
+
 The F2 validation batched `ScalarCallReadEffectWatch` and the integrated
 `ScalarInitializerSourceArrays`: 320 modules and 32,452 declarations, with the
 unchanged three foundations, in 28.637 seconds reported by the Lean runner.
