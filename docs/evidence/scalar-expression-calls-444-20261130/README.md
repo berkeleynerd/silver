@@ -1110,3 +1110,71 @@ implementation review remain outstanding. These are necessary delivery work,
 not deferred follow-ups. Selected proof-worker settings remain GPT-6.2 Astra Max;
 live runtime settings and whole-team cost are unavailable. Source and solver
 processes remain within guest CPUs 0–7.
+
+## Concrete read footprints and initializer integration — through 22:27 UTC
+
+The [22:25 terminal index](resumed-2225-run-index.json) extends the same resumed
+window to 117 terminal attempts: 50 successes, 66 failures and one interruption.
+These totals include the earlier indices. The interrupted package build had
+already emitted local proof diagnostics; its retained status is not a success.
+The native containing-unit proof and isolated full Output_Profile certificate
+build were still active at this cutoff and are excluded from these totals.
+
+| Focused scope | Run | Audited modules / declarations | Delivery commit |
+| --- | --- | ---: | --- |
+| Concrete mixed root/actual read collector and union algebra | `20261130T220034-985e8d9f17ed` | 247 / 27,262 | `d3afa43d64` |
+| Original Boolean initializer rows, physical array bridge and scalar denotations | `20261130T220555-a82e9cea571e` | 308 / 34,922 | `2a84042cff` |
+| Source-selected package expression completion | `20261130T220911-bc52196f8ec8` | 477 / 41,730 | `7ebd7e984f` |
+| Scalar/Boolean frame address and read-bit equality | `20261130T221157-f5fc9af8221e` | 248 / 27,283 | `e11ba07148` |
+| Concrete semantic-cell footprint coverage | `20261130T221434-ae2f83dc388a` | 249 / 27,345 | `29c654b2e1` |
+| Earlier-function prefix execution locality | `20261130T221545-50d4d4fa384c` | 477 / 41,747 | `3fdb7d0c7e` |
+| Mixed-operand execution locality | `20261130T222048-4689a8b65efa` | 250 / 27,405 | `7dbcad705f` |
+| Concrete scalar initializer execution and written aggregate checks | `20261130T222204-ede20a7e76d4` | 301 / 31,750 | `5720bcdf15` |
+| Complete nested-call-table execution locality | `20261130T222240-0d28acf57bc3` | 300 / 31,591 | `460bf8748a` |
+
+The complete call-table result uses the existing finite-fuel evaluator and the
+checked earlier-function prefix. It derives equality of results when the two
+private frames agree on the concrete mixed footprint, including every written
+nested actual; it does not assume an arbitrary whole-operand effect theorem.
+The package-specialized execution theorem explicitly requires scalar-only array
+shape, which the actual closed package header/reader must establish. Generic
+occurrence-table well-formedness alone is insufficient. The new endpoint
+instantiation and original stored-mask/source connection remain work in progress.
+The earlier-callee summaries are induction hypotheses over previously checked
+bodies, not user-supplied facts or new trusted axioms.
+
+The source worker also checked full-result equations and exact extracted source
+fragments for the relocated Integer phases and Binding_Read/Call_Value. Those
+fragment results (`20261130T220103-ac2254d9bf1f` and
+`20261130T220458-6ac5e5eeb785`) do not yet establish the shared whole-file extraction;
+the authoritative Output_Profile certificate/witness is being built once in
+`tmp/output-reader-certificate-462` under the managed runner. The ordinary
+precedence recurrences now pass scalar-only, metadata and all table-read-mode
+checks, including source-length fuel saturation, in runs
+`20261130T221946-1099d892066f`, `20261130T222234-032568bf5869` and
+`20261130T222335-c974d487d461`. Their replacement actual-source endpoint is still
+pending; no failing source check has been waived or replaced by a pin alone.
+
+After integrating the initializer rows/aggregate checks, delivery run
+`20261130T222543-c329cfae16d5` passed the combined targets
+`ScalarInitializerSourceExecution`, `ScalarInitializerSourceAggregateChecks`,
+`ScalarInitializerSourceBoolean` and `ScalarCallReadEffectCalls`: 315 modules,
+32,470 declarations and 54.139 managed seconds on delivery `5720bcdf15`.
+This reconciles the dependency differences previously recorded for the initializer
+worktree results. This later run is outside the 22:25 terminal-index cutoff and
+will be retained in the next packet extension.
+
+All these results are incremental Linux checks with a fresh axiom audit and the
+same three foundations. The successful full call-table check took 128.422 managed
+seconds, including 109.989 seconds rebuilding its imported dependency closure;
+its own module built in 1.1 seconds. Local failed attempts retain their recorded
+proof elaboration/simplification errors. The Boolean header repair passed at the
+existing default heartbeat limit after factoring the duplicated cursor proof.
+
+The selected worker settings remain GPT-6.2 Astra Max. The host's eight-CPU
+allocation is enforced by inherited per-thread affinity: native 0–3, lead 4,
+initializer/package rotation 5, isolated source certificate 6 and remaining
+reader work 7. Actual process/thread inspection found no process outside these
+assigned sets. Complete native/Lean assurance, final source/producer/endpoint
+joins, applicable regression coverage, final Rosetta metadata and independent
+implementation review remain necessary before delivery.
