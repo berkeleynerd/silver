@@ -1,3 +1,4 @@
+with Silver_Scalar_Literals;
 with Silver_Profile;
 with Silver_Output_Lexical;
 with Silver_Scalars;
@@ -127,6 +128,7 @@ package Silver_Scalar_Expressions with SPARK_Mode => On is
            and then not Silver_Scalars.Is_Empty (Read_Array_Attribute'Result.Bounds)
            and then Read_Array_Attribute'Result.Operands = 1
            and then Read_Array_Attribute'Result.Static);
+
    --  Consecutive openings cost source bytes but no operators. Keep their
    --  count in one frame, including when some enclosing groups have tails.
    type Opening_Run is record
@@ -150,25 +152,28 @@ package Silver_Scalar_Expressions with SPARK_Mode => On is
            and then Read_Openings'Result.Additional <= Read_Openings'Result.Position - Position,
          Static => Read_Openings'Result = Openings_Model (Text, (Position, 0)));
 
-   --  A leading sign applies to the first complete multiplying term. Both
-   --  binary precedence levels associate to the left. The mask excludes a
-   --  newly declared loop index from its own bounds.
-   function Read_Expression
-     (Text : String; Position : Literal_Position; Names : Environment;
-      Mask_First : Literal_Position := 0; Mask_After : Literal_Position := 0;
-      Allow_Sign : Boolean := True;
-      Arrays : Silver_Array_Bindings.Metadata := Silver_Array_Bindings.Empty_Metadata;
-      Initials : Silver_Array_Bindings.Element_Array := Silver_Array_Bindings.Empty_Values;
-      Elaborating : Boolean := False;
-      Array_Reads : Array_Read_Mode := All_Elements)
+   function Literal_Result
+     (Number : Silver_Scalar_Literals.Literal_Result; Negative : Boolean)
       return Expression_Result
+     with Post => Literal_Result'Result.After = 0
+       or else (Literal_Result'Result.After = Number.After
+         and then Literal_Result'Result.Operands = 1);
+   function Unary_Result (Operand : Expression_Result; Operator : Character)
+      return Expression_Result
+     with Post => Unary_Result'Result.After = 0
+       or else (Unary_Result'Result.After = Operand.After
+         and then Unary_Result'Result.Operands = Operand.Operands);
+   function Binary_Result
+     (Left, Right : Expression_Result; Operator : Character) return Expression_Result
+     with Post => Binary_Result'Result.After = 0
+       or else (Binary_Result'Result.After = Right.After
+         and then Binary_Result'Result.Operands >= Left.Operands
+         and then Binary_Result'Result.Operands >= Right.Operands);
+   function Close_Result (Text : String; Value : Expression_Result) return Expression_Result
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Environment (Text, Names)
-         and then Valid_Name_State (Text, Mask_First, Mask_After)
-         and then Silver_Array_Bindings.Valid_Metadata (Text, Arrays),
-       Post => Read_Expression'Result.After = 0
-         or else (Read_Expression'Result.After in Position + 1 .. Text'Last + 1
-           and then Read_Expression'Result.Operands > 0),
-       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 5);
+         and then Value.After <= Text'Last + 1,
+       Post => Close_Result'Result.After = 0
+         or else (Close_Result'Result.After in Value.After + 1 .. Text'Last + 1
+           and then Close_Result'Result.Operands = Value.Operands);
 end Silver_Scalar_Expressions;
