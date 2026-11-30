@@ -126,6 +126,9 @@ For each authorized increment:
    current-language description and rendered progression, then update or close
    the stage issue, following [planning](docs/planning.md#rosetta-progression). Exercise
    boundaries, nearby rejected forms and interactions with existing constructs.
+   Enumerate identified unfinished forms, positions and interactions in the
+   capability record, with scoped issue links or reasoned limitations under the
+   [delivery-batch guidance](docs/planning.md#delivery-batches).
    Shared typed rules are useful when expansion makes duplicate metadata costly;
    a general catalogue framework is not a prerequisite now.
 5. Run full validation, record actual evidence and mark the capability supported.
@@ -522,3 +525,9 @@ as history rather than inventing their missing model or cost data.
   evidence. External validation keeps its actual host/input scope. File open
   actions as `type: finding` or `type: follow-up` issues without treating every
   suggestion as mandatory work. Reuse existing records and ordinary validation rules.
+- At closing review of a bounded capability, check the actual language rules and
+  capability record against the identified unfinished forms, positions and
+  interactions and their disposition links. Confirm that issue scopes name the
+  covered subscopes and completion boundaries, or that deliberate limitations
+  have reasons, following [planning](docs/planning.md#delivery-batches). Preserve
+  the completed delivery's narrow scope while keeping remaining work visible.

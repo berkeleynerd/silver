@@ -148,6 +148,22 @@ building new metrics infrastructure. Use these observations to size the
 provisional successor. Planning approval is separate from implementation
 authorization, and neither replaces the existing merge authorization.
 
+At bounded capability closure, enumerate the identified unfinished forms,
+positions and interactions in the capability record. Account for gaps found
+during delivery and review; a complete Ada/SPARK inventory is not required.
+For each item, link an existing or new scoped Backlog issue for proposed future
+work, or record a deliberate limitation with its rationale. A coherent work
+package may cover several named subscopes if each has an explicit completion
+boundary. A generic umbrella or stage link alone does not cover those subscopes.
+
+Check this accounting against the actual restrictions in `language.md` and the
+capability record. Exclusion prose alone is not a disposition and does not
+commit the project to implementation. Unselected broader research may remain
+roadmap direction with a reason rather than becoming an implementation issue.
+Keep narrowly completed issues complete, with remaining work visible through
+the disposition links; do not imply that a bounded delivery completes its
+broader construct.
+
 ## Agent routine
 
 The primary coding agent implements owner-authorized work. The planning agent
@@ -189,7 +205,9 @@ does that, with the decision recorded in session memory.
 6. **Completion.** Close the issue through its commit, and update the roadmap's
    capability/milestone completion record, `language.md`, the catalogue, samples
    and capability record together as [development.md](../development.md) requires.
-   This records delivered support; live task status remains on the board.
+   Reconcile identified unfinished forms, positions and interactions under the
+   [delivery-batch guidance](#delivery-batches). This records delivered support;
+   live task status remains on the board.
 
 Parallel streams use separate worktrees and branches. Preserve unrelated edits
 and untracked files; never use a bare `git stash` in the shared checkout.
