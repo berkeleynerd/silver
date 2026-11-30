@@ -7154,6 +7154,14 @@ is
    end Read_Input_Step;
 
    No_Function_Inputs : constant Function_Input_Set := (others => False);
+   --  The loop and the recursive model use this same logical array update.
+   function Mark_Input (Seen : Function_Input_Set; Slot : Functions.Formal_Index) return Function_Input_Set
+     with Global => null,
+       Post => (for all I in Functions.Formal_Index =>
+         Mark_Input'Result (I) = (if I = Slot then True else Seen (I)));
+   function Mark_Input (Seen : Function_Input_Set; Slot : Functions.Formal_Index) return Function_Input_Set is
+     (Seen with delta Slot => True);
+
    function Input_Tail_Model
      (Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow;
       Catalog : Function_Catalog; Head : Function_Head; Policy : Input_Policy;
@@ -7182,7 +7190,7 @@ is
         (declare Combined : constant Scalar_Expressions.Read_Effect := Scalar_Expressions.Union_Reads (Reads, Step.Reads);
          begin (if Ordinal = Last then (Step.After, Combined) else Input_Tail_Model
            (Text, Context, Step.After, Facts, Catalog, Head, Policy, Initials, First, Last, Ordinal + 1,
-            Step.Named, (Seen with delta Step.Selected => True), Combined)))));
+            Step.Named, Mark_Input (Seen, Step.Selected), Combined)))));
 
    function Read_Many_Inputs
      (Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow;
@@ -7239,7 +7247,7 @@ is
                   return (Step.After, Combined);
                end if;
                declare
-                  Updated : constant Function_Input_Set := (Seen with delta Step.Selected => True);
+                  Updated : constant Function_Input_Set := Mark_Input (Seen, Step.Selected);
                   Next : constant Input_Result := Input_Tail_Model
                     (Text, Context, Step.After, Facts, Catalog, Head, Policy, Initials,
                      First, Last, Ordinal + 1, Step.Named, Updated, Combined) with Ghost => Static;
