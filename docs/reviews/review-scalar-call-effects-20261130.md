@@ -3,7 +3,7 @@
 The owner-authorized Claude Fable 5.2 Max review examined three uncompiled
 drafts against `67a4db6f18`: the typed callable catalogue, actual-input reader
 and scalar read-effect transformation. The
-[original report](../evidence/scalar-expression-calls-444-20261130/external-call-effects-review/report.md)
+[original report](../evidence/scalar-expression-calls-444-20261130/external-call-effects-review/run/report.md)
 and retained input/execution packet identify that scope. The selected and
 applied model was `claude-fable-5-2` at Max; the review finished in 1,363.727
 seconds. It ran read-only through Claude CLI without Worca and performed no
