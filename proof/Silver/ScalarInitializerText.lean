@@ -460,4 +460,54 @@ theorem TextTerm.byteStore_sound {names : TextNames} {caller : Caller} {checker 
   have cap := PathFacts.Context.input_bound bounded within
   exact term.sound_of_argument calls allowed (describes.fits allowed.2.1 cap) cap (by simp [written]) checked
 
+/-- String comparisons use the affine length summary at the reached path. Its
+dynamic occurrences each contribute the actual input length. An empty Image
+domain is retained so its static siblings are still charged by the scanner. -/
+def TextTerm.inferLength (names : TextNames) (caller : Caller) (checker : Checker) (flow : Predicate.Flow) :
+    TextTerm → Option LengthSummary
+  | .concatenate left right => do
+    let a ← left.inferLength names caller checker flow
+    let b ← right.inferLength names caller checker flow
+    some (a.add b)
+  | .image operand => (operand.infer checker flow).map LengthSummary.ofImage
+  | atom => (atom.check names caller checker flow).map TextEstimate.length
+
+def TextTerm.evaluateBytes (store : TextStore) (evaluator : Evaluator) (state : State) : TextTerm → Option Source
+  | .concatenate left right => do
+    let a ← left.evaluateBytes store evaluator state
+    let b ← right.evaluateBytes store evaluator state
+    some (a ++ b)
+  | atom => (atom.evaluate store evaluator state).map TextValue.bytes
+
+theorem TextTerm.length_sound {names : TextNames} {caller : Caller} {checker : Checker}
+    {evaluator : Evaluator} {flow : Predicate.Flow} {state : State} (describes : names.Describes caller.shape)
+    (calls : Agrees caller.Allows checker evaluator) (allowed : caller.Allows flow state)
+    (bounded : flow.path.Bounded) (term : TextTerm) {summary : LengthSummary}
+    (written : term.usesArgument = false) (checked : term.inferLength names caller checker flow = some summary) :
+    ∃ bytes, term.evaluateBytes (names.byteStore state.values) evaluator state = some bytes ∧
+      Bindings.Printable bytes ∧ summary.Contains state.input.length bytes.length := by
+  have atom (t : TextTerm) {s : LengthSummary} (ordinary : t.usesArgument = false)
+      (inferred : (t.check names caller checker flow).map TextEstimate.length = some s) :
+      ∃ bytes, (t.evaluate (names.byteStore state.values) evaluator state).map TextValue.bytes = some bytes ∧
+        Bindings.Printable bytes ∧ s.Contains state.input.length bytes.length := by
+    obtain ⟨estimate, found, rfl⟩ := Option.map_eq_some_iff.mp inferred
+    obtain ⟨value, reached, fit⟩ := t.byteStore_sound describes calls allowed bounded ordinary found
+    exact ⟨value.bytes, by rw [reached]; rfl, fit.1.printable, fit.2.1⟩
+  induction term generalizing summary with
+  | literal | reference | argument | slice | characterAt => exact atom _ written checked
+  | image operand =>
+    obtain ⟨interval, found, rfl⟩ := Option.map_eq_some_iff.mp checked
+    obtain ⟨i, reached, member⟩ := operand.sound calls allowed found
+    exact ⟨Image.bytes i, by simp [evaluateBytes, evaluate, reached, TextValue.canonical],
+      image_printable _, LengthSummary.image_contains interval i member _⟩
+  | concatenate left right ihl ihr =>
+    obtain ⟨a, lhs, tail⟩ := Option.bind_eq_some_iff.mp checked
+    obtain ⟨b, rhs, done⟩ := Option.bind_eq_some_iff.mp tail
+    cases done
+    obtain ⟨l, r⟩ := Bool.or_eq_false_iff.mp written
+    obtain ⟨x, runX, printX, lenX⟩ := ihl l lhs
+    obtain ⟨y, runY, printY, lenY⟩ := ihr r rhs
+    exact ⟨x ++ y, by simp [evaluateBytes, runX, runY], fun byte h => (List.mem_append.mp h).elim (printX byte) (printY byte),
+      by simpa only [List.length_append] using LengthSummary.add_contains lenX lenY⟩
+
 end Silver.ScalarFunctions.Initializers
