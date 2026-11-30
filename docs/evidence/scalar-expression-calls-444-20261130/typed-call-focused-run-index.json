@@ -1,0 +1,933 @@
+[
+  {
+    "run_id": "20261130T165906-be269b1d0cec",
+    "task": "#467",
+    "kind": "tool-gnatprove",
+    "scope": [
+      "mode:all",
+      "project:../../../silver.gpr",
+      "--limit-line=silver_output_profile.adb:5414"
+    ],
+    "workers": 6,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 6,
+        "automatic": 6,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 765.413636701,
+    "returncode": null,
+    "fingerprint": "1b0b20e04a6833130d331fb48fe5aa5cbcb88e280179b73f2f69f0994decc3e6",
+    "focused_policy": "experimental",
+    "flow_records": 743,
+    "proof_records": 2,
+    "native_source_commit": "67a4db6f188bb69a15f82224282125ef892ae693",
+    "native_source_files_matched": 141,
+    "unproved_checks": [],
+    "note": "Only line 5414 assertion and its precondition are selected proof records; report metadata/global flow records do not establish complete-helper coverage."
+  },
+  {
+    "run_id": "20261130T165941-a3c0b8d6e7e4",
+    "task": "#461",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarPrecedenceOpeningSource"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 61.950756852,
+    "returncode": null,
+    "fingerprint": "71e5172b7e3ef82c0aa6896595ce250b94dd2d614bb69f5c317653df6e5e1042",
+    "declarations_audited": 8899,
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 2,
+    "audited_modules": 79,
+    "proof_commit": "fdb3a4d309",
+    "delivery_commit": "1012201106",
+    "audited_module_inputs_match_both_commits": true
+  },
+  {
+    "run_id": "20261130T170338-5367ff1cb5c2",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallOccurrence"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 11.812433882,
+    "returncode": 1,
+    "fingerprint": "70409a850340457944c82a9a4ccf384b573d72a2c7924e4539929817701b0024"
+  },
+  {
+    "run_id": "20261130T170518-64d91cb21658",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCheckedCallOccurrence"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 19.168399701,
+    "returncode": null,
+    "fingerprint": "afa1432afe4aa14def8caa1a71db2f33489158af8825309cf1772562809083ba",
+    "declarations_audited": 6895,
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 2,
+    "audited_modules": 50,
+    "proof_commit": "49fcc7d49e",
+    "delivery_commit": "b89d9526ec",
+    "audited_module_inputs_match_both_commits": true
+  },
+  {
+    "run_id": "20261130T170755-56baf36ba35c",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallOccurrenceFuel"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 18.463507404,
+    "returncode": null,
+    "fingerprint": "2067ea20f1b5bddc3bcf10c3c854f6fc9028b7e78b609c706538ed2487817e96",
+    "declarations_audited": 6906,
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 2,
+    "audited_modules": 51,
+    "draft_sources_sha256": {
+      "proof/Silver/ScalarCallOccurrenceFuel.lean": "f826cd4092d16a8f27c5dadc02beb256ea5b43fd028eb56c305d2ffd1204a5be",
+      "proof/Silver/ScalarCheckedCallOccurrence.lean": "0cca4f403a49ce485f54c545d6a60fc3a3bda66617d9a5b73f089245ad951c9f"
+    },
+    "note": "Intermediate draft; committed fuel evidence is the 171950 body-and-visibility import closure."
+  },
+  {
+    "run_id": "20261130T170841-cec916fbc40e",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallOccurrenceBodies"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 448.736815457,
+    "returncode": 1,
+    "fingerprint": "48cdac8243bb1d78523d37535606a6a63facc5936f444eceb8268c8b35483d2e"
+  },
+  {
+    "run_id": "20261130T171223-4a59cf2d1e3d",
+    "task": "#467",
+    "kind": "prove",
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:4945"
+    ],
+    "workers": 5,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 5,
+        "automatic": 5,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 1244.185571493,
+    "returncode": 1,
+    "fingerprint": "fb5c19fbf52e42e42967b42d37c0ba49d2a81b9a58dc07365506089b9bfffa63",
+    "focused_policy": "final-policy",
+    "flow_records": 2,
+    "proof_records": 155,
+    "native_source_commit": "67a4db6f188bb69a15f82224282125ef892ae693",
+    "native_source_files_matched": 141,
+    "unproved_checks": [
+      "silver_output_profile.adb:5314:21:VC_ASSERT"
+    ]
+  },
+  {
+    "run_id": "20261130T171641-59bd7a6b21cf",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallOccurrenceBodies",
+      "Silver.ScalarCallableVisibility"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 16.217477694,
+    "returncode": 1,
+    "fingerprint": "a92bfbf7d7424e9b8291ecd7ab6e2413f38dde0d8645362c26f41d7500138495"
+  },
+  {
+    "run_id": "20261130T171909-01967cf4eb19",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallOccurrenceBodies",
+      "Silver.ScalarCallableVisibility"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 13.47154061,
+    "returncode": 1,
+    "fingerprint": "7593765aaa486606c01408777ef9331e5709960faaae2943cd0ea8e9064fac3b"
+  },
+  {
+    "run_id": "20261130T171950-570f26a238ef",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallOccurrenceBodies",
+      "Silver.ScalarCallableVisibility"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 19.701324784,
+    "returncode": null,
+    "fingerprint": "2b130619a3aaf93703a115a0b1f9e242aaf30110d910697732d034b02fbc506c",
+    "declarations_audited": 22970,
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 2,
+    "audited_modules": 192,
+    "proof_commit": "1472cac3a9",
+    "delivery_commit": "c6d1a40736",
+    "audited_module_inputs_match_both_commits": true
+  },
+  {
+    "run_id": "20261130T172122-e49a6b963011",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallIntegerOperands",
+      "Silver.ScalarCallOccurrencePackage"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 40.706134998,
+    "returncode": 1,
+    "fingerprint": "2c20bafe94a99a42947026502f1c15bf0de0a4377ff9cb3874cea622706f530f"
+  },
+  {
+    "run_id": "20261130T172233-a025cf7dd833",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallIntegerOperands",
+      "Silver.ScalarCallOccurrencePackage"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 20.191126766,
+    "returncode": null,
+    "fingerprint": "faedb7a56266df9fc72bd7a6a80d827d9a67bd3700fd1cc92c3fbecad7e04fe5",
+    "declarations_audited": 25086,
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 2,
+    "audited_modules": 218,
+    "proof_commit": "6eb554c24e",
+    "delivery_commit": "69bd639689",
+    "audited_module_inputs_match_both_commits": true
+  },
+  {
+    "run_id": "20261130T172919-64d00a6a2e86",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallOperandErasure"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 11.626394287,
+    "returncode": 1,
+    "fingerprint": "4050521683327b436adfb13f36dee825d03f520e58ce22cfef57ea5d183198e5"
+  },
+  {
+    "run_id": "20261130T173025-491452eed8e0",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallOperandErasure"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 18.189177065,
+    "returncode": null,
+    "fingerprint": "ee5ed263b00ef39135f4a11b6e6415533fc8fe7bcead135d82430efd1b93c48d",
+    "declarations_audited": 7233,
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 2,
+    "audited_modules": 54,
+    "proof_commit": "fc30c1af4c",
+    "delivery_commit": "0a9bbab773",
+    "audited_module_inputs_match_both_commits": true
+  },
+  {
+    "run_id": "20261130T173322-6eb8cf9bf2d1",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallBooleanOperands"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 11.942253723,
+    "returncode": 1,
+    "fingerprint": "b2c09913b53db4c6b99da9d67b7dddca1ad2aea2e0f759a84f7632013fe45a95",
+    "started_at": "2026-11-30T17:33:25.589090+00:00",
+    "finished_at": "2026-11-30T17:33:37.531547+00:00",
+    "failure_keys": [
+      "lean:build:Silver/ScalarCallBooleanOperands.lean:110:2:Tactic `split` failed: Could not split an `if` or `match` expression in the goal",
+      "lean:build:Silver/ScalarCallBooleanOperands.lean:176:16:unsolved goals",
+      "lean:build:Silver/ScalarCallBooleanOperands.lean:203:14:unsolved goals"
+    ]
+  },
+  {
+    "run_id": "20261130T173421-93f515f92dfc",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallBooleanOperands"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 19.117302989,
+    "returncode": null,
+    "fingerprint": "116a858660e5500a33cec033127ed3b6daf9805887836717f9784b37e2367b45",
+    "started_at": "2026-11-30T17:34:24.667298+00:00",
+    "finished_at": "2026-11-30T17:34:43.784787+00:00",
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 2,
+    "declarations_audited": 7386,
+    "audited_modules": 55,
+    "proof_commit": "a1dd1f1b6c",
+    "audited_module_inputs_match_proof_commit": true,
+    "delivery_commit": "0298949aa0",
+    "audited_module_inputs_match_both_commits": true
+  },
+  {
+    "run_id": "20261130T173536-616fb84c7f01",
+    "task": "#467",
+    "kind": "prove",
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:4401"
+    ],
+    "workers": 5,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 5,
+        "automatic": 5,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 22.174158787,
+    "returncode": 1,
+    "fingerprint": "9a49761cc19955688b21ff491ef8f8a5126d654d0b1b3c00038ee4cb4bf211d6",
+    "started_at": "2026-11-30T17:35:39.255660+00:00",
+    "finished_at": "2026-11-30T17:36:01.423631+00:00",
+    "focused_policy": "canonical",
+    "focused_options": [
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=error",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60"
+    ],
+    "focused_report": null,
+    "native_source_files_captured": 141,
+    "native_source_commit": null,
+    "native_body_sha256": "4b530a46bffbdbbb219be103bf1a121974e80eed38ad5f162ac50fbd8eb40ca2",
+    "note": "Uncommitted first helper candidate, failed E0007: subtype constraint depends on variable input Flow; not the committed repaired body. Reports retained after this front-end failure are not claimed as fresh proof output; native.log supplies the E0007 diagnosis."
+  },
+  {
+    "run_id": "20261130T173618-ad7845fb7a94",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallExpressionActuals"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 12.356332215,
+    "returncode": 1,
+    "fingerprint": "3fd1bd9dad8055d96b34e8cd653859bc61099b2fd5a199accc30cb506a140339",
+    "started_at": "2026-11-30T17:36:22.172519+00:00",
+    "finished_at": "2026-11-30T17:36:34.528932+00:00",
+    "failure_keys": [
+      "lean:build:Silver/ScalarCallExpressionActuals.lean:88:38:Tactic `rfl` failed: The left-hand side",
+      "lean:build:Silver/ScalarCallExpressionActuals.lean:92:81:Tactic `rfl` failed: The left-hand side"
+    ]
+  },
+  {
+    "run_id": "20261130T173706-5abc8a23593c",
+    "task": "#467",
+    "kind": "prove",
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:4401"
+    ],
+    "workers": 5,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 5,
+        "automatic": 5,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 24.726800946,
+    "returncode": 0,
+    "fingerprint": "6cc3f70d501331eea48e1e1b9e117c01b9d953ac64adecf181a9bf5b0312980c",
+    "started_at": "2026-11-30T17:37:09.514468+00:00",
+    "finished_at": "2026-11-30T17:37:34.234796+00:00",
+    "focused_policy": "canonical",
+    "focused_options": [
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=error",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60"
+    ],
+    "focused_report": {
+      "entity_count": 1,
+      "flow_checks": 1,
+      "proof_checks": 7,
+      "subprograms": [
+        "Silver_Output_Profile.Refine_Slot_Into"
+      ]
+    },
+    "native_source_files_captured": 141,
+    "native_source_commit": "ded2917441127e6fd8d5a511ec041f43b4517cba",
+    "native_source_files_matched": 141,
+    "flow_records": 1,
+    "proof_records": 7,
+    "progress": "PROGRESS_PROOF",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  },
+  {
+    "run_id": "20261130T173752-79abd7206521",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallExpressionActuals"
+    ],
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 20.538885796,
+    "returncode": null,
+    "fingerprint": "df658bc02b603a4db0da39b24aa14e059142705bb3a91ab14e0dea779e5d3254",
+    "started_at": "2026-11-30T17:37:55.820728+00:00",
+    "finished_at": "2026-11-30T17:38:16.359801+00:00",
+    "axiom_audit": "passed",
+    "clean_build": false,
+    "kernel_recheck": null,
+    "lean_version": "4.34.1",
+    "threads_per_process": 2,
+    "declarations_audited": 25382,
+    "audited_modules": 221,
+    "proof_commit": "f507e9ac87",
+    "audited_module_inputs_match_proof_commit": true,
+    "delivery_commit": null,
+    "note": "Proof commit was supplied for integration; no delivery counterpart asserted by this checkpoint."
+  },
+  {
+    "run_id": "20261130T173759-1d90b675f994",
+    "task": "#467",
+    "kind": "tool-gnatprove",
+    "scope": [
+      "mode:all",
+      "project:../../../silver.gpr",
+      "silver_output_profile.adb",
+      "--limit-subp=silver_output_profile.adb:4959",
+      "--limit-line=silver_output_profile.adb:5329"
+    ],
+    "workers": 5,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 5,
+        "automatic": 5,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 43.242125329,
+    "returncode": null,
+    "fingerprint": "4bbe552e7ad2a086b0aea02490ce96afdcd8045d4b9150dd9073c225cb493d91",
+    "started_at": "2026-11-30T17:38:02.070266+00:00",
+    "finished_at": "2026-11-30T17:38:45.281173+00:00",
+    "focused_policy": "experimental",
+    "focused_options": null,
+    "focused_report": null,
+    "native_source_files_captured": 141,
+    "native_source_commit": "ded2917441127e6fd8d5a511ec041f43b4517cba",
+    "native_source_files_matched": 141,
+    "flow_records": 2,
+    "proof_records": 3,
+    "progress": "PROGRESS_PROOF",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": [],
+    "note": "Only three selected caller records; not complete-helper coverage. Terminal returncode null; native-tool phase-end returncode zero."
+  },
+  {
+    "run_id": "20261130T173909-fceac5e5128f",
+    "task": "#467",
+    "kind": "prove",
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:4959"
+    ],
+    "workers": 5,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 5,
+        "automatic": 5,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 1152.854465326,
+    "returncode": 0,
+    "fingerprint": "79100aab51edd02bc4e26b4b347b55cd9c2679093ea6f0071005e3005b7e32d1",
+    "started_at": "2026-11-30T17:39:12.671858+00:00",
+    "finished_at": "2026-11-30T17:58:25.520143+00:00",
+    "focused_policy": "canonical",
+    "focused_options": [
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=error",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60"
+    ],
+    "focused_report": {
+      "entity_count": 1,
+      "flow_checks": 2,
+      "proof_checks": 157,
+      "subprograms": [
+        "Silver_Output_Profile.Read_Relation_Into"
+      ]
+    },
+    "native_source_files_captured": 141,
+    "native_source_commit": "ded2917441127e6fd8d5a511ec041f43b4517cba",
+    "native_source_files_matched": 141,
+    "flow_records": 2,
+    "proof_records": 157,
+    "progress": "PROGRESS_PROOF",
+    "skip_flow_proof": [],
+    "skip_proof": [],
+    "pragma_assume": []
+  }
+]

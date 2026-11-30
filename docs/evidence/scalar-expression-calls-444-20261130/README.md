@@ -474,3 +474,169 @@ assurance. Complete helper/caller validation, admitted-source preservation,
 actual-source correspondence, full native/Lean assurance and independent
 implementation review remain outstanding. The call-free implementation is
 still pending the authorized capability's remaining increments.
+
+## Focused call models and native diagnostics — 2026-11-30, through 17:33 UTC
+
+This #444 / #462 / #467 / #468 addition retains fourteen terminal runs: twelve
+Lean attempts, one experimental native line diagnostic and the subsequent
+failed canonical native helper check. The [native record](native-focused-467.md)
+keeps the successful line-5414 assertion/precondition distinct from complete
+helper coverage. Canonical `20261130T171223-4a59cf2d1e3d` remains failed with
+one unproved false-flow slot equality at `silver_output_profile.adb:5314:21`.
+Its later transports, final equality and postcondition proving do not establish
+the complete helper contract. Both native inventories match `67a4db6f18`.
+
+The following Linux Lean 4.34.1 focused incremental builds and axiom audits
+pass with the existing foundations `[propext, Classical.choice, Quot.sound]`.
+They use two managed Lake workers and two Lean threads per process on CPUs 6–7.
+Every audited Lean module in the five commit-matched rows has been checked
+against both named proof and delivery commits. Durations include managed
+overhead; these are neither clean builds nor complete kernel/provenance checks.
+
+| Run | Focused target(s) in `Silver` | Proof / delivery commits | Declarations | Managed seconds |
+| --- | --- | --- | ---: | ---: |
+| `20261130T165941-a3c0b8d6e7e4` | `ScalarPrecedenceOpeningSource` | `fdb3a4d309` / `1012201106` | 8,899 | 61.95 |
+| `20261130T170518-64d91cb21658` | `ScalarCheckedCallOccurrence` | `49fcc7d49e` / `b89d9526ec` | 6,895 | 19.17 |
+| `20261130T170755-56baf36ba35c` | `ScalarCallOccurrenceFuel`, intermediate draft | Captured draft hashes only | 6,906 | 18.46 |
+| `20261130T171950-570f26a238ef` | `ScalarCallOccurrenceBodies`, `ScalarCallableVisibility` | `1472cac3a9` / `c6d1a40736` | 22,970 | 19.70 |
+| `20261130T172233-a025cf7dd833` | `ScalarCallIntegerOperands`, `ScalarCallOccurrencePackage` | `6eb554c24e` / `69bd639689` | 25,086 | 20.19 |
+| `20261130T173025-491452eed8e0` | `ScalarCallOperandErasure` | `fc30c1af4c` / `0a9bbab773` | 7,233 | 18.19 |
+
+The opening-reader result concerns its reviewed declaration fragments and
+interpreted contract; authoritative extraction from the final original Ada bytes
+remains open. The call results establish typed occurrence lookup, written-actual
+permutation, adequate-fuel evaluation, visible callable selection and execution
+of checked local definitions against their earlier prefix in the Lean models.
+The Integer/package row covers operators, subscripts and package functions with
+a fitting caller-supplied private frame, including preservation from empty write
+effects. The erasure row characterizes successful Integer erasure by an empty
+complete call list and preserves interval inference, checked evaluation and
+staticness. These model results do not construct the source-derived occurrence
+table/frame projection, enable native calls or close original-source semantics.
+
+The intermediate fuel-only run uses earlier versions of
+`ScalarCallOccurrenceFuel` and `ScalarCheckedCallOccurrence`; their exact two
+draft hashes are in [the focused index](typed-call-focused-run-index.json).
+The body-and-visibility run checks their committed versions in its import
+closure and supplies the commit-matched fuel evidence.
+
+All six unsuccessful Lean attempts retain their failed terminal outcomes and
+original compiler logs. Each used the same two-CPU worker/thread allocation:
+
+| Run | Failed construction or elaboration scope | Managed seconds |
+| --- | --- | ---: |
+| `20261130T170338-5367ff1cb5c2` | `ScalarCallOccurrence`: unresolved association-arrangement goal | 11.81 |
+| `20261130T170841-cec916fbc40e` | `ScalarCallOccurrenceBodies`: empty-prefix proof and strict-linter diagnostics | 448.74 |
+| `20261130T171641-59bd7a6b21cf` | Bodies/visibility batch: visibility simplifier recursion and linter diagnostics | 16.22 |
+| `20261130T171909-01967cf4eb19` | Bodies/visibility batch: unavailable tactic and remaining newest-selection goals | 13.47 |
+| `20261130T172122-e49a6b963011` | Integer/package batch: package-frame equality transport | 40.71 |
+| `20261130T172919-64d00a6a2e86` | `ScalarCallOperandErasure`: operator reduction goals and strict-linter diagnostics | 11.63 |
+
+`typed-call-focused-run-index.json` records terminal outcomes, scopes,
+allocations, fingerprints and bounded commit correspondence. The manifest adds
+40 deterministic gzip artifacts: original events once per run, successful Lean
+audits/logs, failed Lean logs, and the two native logs/selected-unit reports.
+Previously retained objects and earlier `previous-evidence/` snapshots are not
+duplicated. All 318 manifest artifacts passed decompression, size and SHA-256
+checks; document whitespace checks passed. Collection and hashing used one
+process on CPU 0 with no validation command run by this evidence subthread.
+Agent model/effort telemetry, token/cost totals and whole-team elapsed time were
+unavailable.
+
+Complete native helper/caller validation, Boolean/reached-flow call integration,
+source-derived occurrence/frame construction, expression-function completion,
+actual-source correspondence, full native/Lean assurance and independent
+implementation review remain open. This checkpoint makes no complete capability
+or newly supported-language claim.
+
+
+## Restart evidence reconciliation — 2026-11-30, through 17:58 UTC
+
+The documentation checkpoint `920dbaf473` had not been integrated at delivery
+commit `871c22d010`. Its entire 44-file evidence delta applied cleanly here;
+all fourteen original terminal attempts and their source linkage remain.
+The capability record already summarized the first two Lean successes, so those
+rows are retained without duplication. Five commit-matched Lean scopes in the
+preceding table and the Boolean counterpart below were already present in the
+delivery history; preserving their evidence requires no proof rerun. The final
+expression-actual proof commit still needed integration at the restart boundary.
+
+The [focused index](typed-call-focused-run-index.json) now contains 22 terminal
+attempts: the original fourteen plus four Lean attempts and four native attempts.
+There are seven commit-matched successful Lean audit scopes in total; the
+intermediate fuel-only success remains a separately labeled draft result.
+The two additional successful Linux Lean 4.34.1 focused builds/audits used two
+Lake workers and two threads per process on CPUs 6–7, with populated caches:
+
+| Run | Focused target in `Silver` | Proof / delivery commits | Declarations | Managed seconds |
+| --- | --- | --- | ---: | ---: |
+| `20261130T173421-93f515f92dfc` | `ScalarCallBooleanOperands` | `a1dd1f1b6c` / `0298949aa0` | 7,386 | 19.117 |
+| `20261130T173752-79abd7206521` | `ScalarCallExpressionActuals` | `f507e9ac87` / not asserted here | 25,382 | 20.539 |
+
+All 55 and 221 audited module input hashes respectively match the named proof
+commits; the Boolean closure also matches its named delivery counterpart.
+The audits report the existing `[propext, Classical.choice, Quot.sound]`
+foundations. These are incremental focused audits, with no clean-build or
+complete kernel/provenance claim. Boolean checking and complete typed-actual
+model composition still take the occurrence table, source readability and
+application-state frame projection as inputs.
+
+Failed `20261130T173322-6eb8cf9bf2d1` (Boolean operands, 11.942 s) and
+`20261130T173618-ad7845fb7a94` (expression actuals, 12.356 s) retain failed
+terminal outcomes and original construction/elaboration diagnostics. The
+successful later runs do not relabel them. The uncompiled source-formal draft
+on `3709ee06f3` has no successful audit claimed by this packet.
+
+The [native record](native-focused-467.md#slot-refinement-repair-and-final-complete-helper-success--1758-utc)
+retains the first slot-helper candidate's E0007 failure, the successful complete
+slot helper, the experimental three-record caller probe and the successful
+complete relation reader. The latter finished at 17:58:25 UTC with 2 flow and
+157 proof records discharged in 1,152.854 s. All three successful native
+inventories match repaired source commit `ded2917441`; they used five automatic
+workers on CPUs 0–4. Earlier native complete-helper failures stay failed.
+The compiler build and 81 selected regressions at that repaired source remain
+pending; their earlier successes cover `67a4db6f18`.
+
+### Completed call-effects design review and lead response
+
+The [raw second review](external-call-effects-review/run/report.md),
+[submitted prompt](external-call-effects-review/inputs/prompt.md), three exact
+uncompiled draft inputs and [execution summary](external-call-effects-review/execution.json)
+are retained under `external-call-effects-review/`. Original launch, activation,
+exit records, launcher scripts, compressed stream and stderr are also retained;
+the frozen baseline checkout is identified by `67a4db6f18` and is not duplicated.
+The [lead response](../../reviews/review-scalar-call-effects-20261130.md)
+accepts the required #462 integration dispositions. A1/A2 describe missing
+planned joins in uncompiled drafts, rather than defects in current-main
+behavior. A3–A5 retain the full-domain proof/consumer obligations, and the
+existing alias policy remains in force. Archival and the response do not
+implement these joins or validate the candidate integration.
+
+Fable 5.2 Max was selected, applied and observed; the launch enforced CPU 5 and
+Read/Glob/Grep only. It completed 17:12:34–17:35:18 UTC, with 47 Read, 18 Grep
+and 7 Glob calls. Launcher elapsed was 1,363.727 s. Vendor-reported usage is
+80 input, 468,063 cache-creation input, 8,560,533 cache-read input and 133,223
+output tokens (116,943 thinking tokens), at reported cost $14.5306746.
+These are that review's reported values, not whole-team or OpenAI runtime
+telemetry. The metadata retains their original categories and raw values.
+
+### Retention checks and remaining assurance
+
+The existing manifest now covers 350 deterministic gzip artifacts, including
+30 added original run/log/report objects and two compressed external-review
+streams. The review's separate manifest covers all twelve original packet files;
+plain prompt/report/input/metadata bytes are retained exactly. All manifest
+objects passed decompression where applicable, byte-count and SHA-256 checks;
+all previously retained checkpoint objects remain byte-identical. The original
+fourteen index entries remain unchanged. Document whitespace and relative
+reference checks passed. Collection and hashing used one process on CPU 6,
+without compiler, prover, Lean, test or Claude launches. This evidence worker's
+runtime model/effort and token/cost telemetry are unavailable.
+
+These records supplement the existing [service restart handoff](service-restart-handoff.md).
+Original-source table construction/binding, package-frame closure, complete
+reader source correspondence, effect/alias integration, initializer and
+expression-function integration, enriched-context automatic discharge, complete
+native/Lean assurance, behavioral coverage, Rosetta reconciliation and independent
+implementation/delivery review remain open. No newly admitted construct,
+feature-wide success or merge authorization is claimed.

@@ -49,3 +49,70 @@ copied again. The failed run retains its events, native log and original target
 `previous-reports/` snapshots are not treated as this run's output. A later
 `--limit-line` diagnostic remains experimental and cannot replace a canonical
 complete-helper check.
+
+## Equality transport diagnostic and subsequent complete-helper failure
+
+Both later native input inventories contain 141 source files matching
+`67a4db6f188bb69a15f82224282125ef892ae693`. The diagnostic
+`20261130T165906-be269b1d0cec` succeeds in 765.41 managed seconds with six
+automatic workers on CPUs 0–5. Its direct `tool -- gnatprove` invocation uses
+`--limit-line=silver_output_profile.adb:5414` and remains **experimental**.
+The original target report contains exactly two proof records: the line-5414
+`VC_ASSERT` and its `VC_PRECONDITION`, both proved. Its 743 flow records, broad
+entity metadata and global log summary of 2,099 checks do not establish complete
+helper coverage. Original events and log are retained under
+`runs/20261130T165906-be269b1d0cec/`, with target reports in its
+`exploratory-evidence/0/` directory.
+
+The following canonical complete-helper check
+`20261130T171223-4a59cf2d1e3d` **fails** after 1,244.19 managed seconds. It
+selects `Read_Relation_Into` at declaration line 4945 with five automatic workers
+on CPUs 0–4 and the same final policy listed above. Its one owned entity is
+enabled for `all`; the report has proof progress, 2 flow and 155 proof records,
+and empty skip/pragma-assume lists. Exactly one assertion remains unproved:
+`silver_output_profile.adb:5314:21:VC_ASSERT`, a false-flow slot equality.
+The seven transport calls, final line-5414 assertion/precondition and helper
+postcondition discharge within this failed run. Those conditional downstream
+proofs do not discharge the earlier assertion or establish the complete contract.
+The failed run's original selected-unit report, SARIF, text report, input events
+and log are retained under `runs/20261130T171223-4a59cf2d1e3d/`.
+
+The native owner is isolating the remaining obligation. This checkpoint claims
+neither a successful complete relation reader nor readiness for integration.
+
+
+## Slot refinement repair and final complete-helper success — 17:58 UTC
+
+The first `Refine_Slot_Into` candidate, canonical run
+`20261130T173536-616fb84c7f01`, failed in 22.174 s with SPARK E0007: its
+subtype constraint depended on variable input `Flow`. Its uncommitted native
+body hash is retained in the focused index; it is not the repaired commit.
+The successor uses the immutable ghost entry copy's inferred constraint.
+The failed run's native log supplies the E0007 diagnosis; reports retained by
+the runner after that front-end failure are not claimed as fresh proof output.
+
+| Run | Actual selected scope | Result | Managed seconds |
+| --- | --- | --- | ---: |
+| `20261130T173706-5abc8a23593c` | Complete `Refine_Slot_Into`, declaration line 4401 | 1 flow / 7 proof records discharged | 24.727 |
+| `20261130T173759-1d90b675f994` | Experimental caller probe, line 5329 | Three selected proof records discharged | 43.242 |
+| `20261130T173909-fceac5e5128f` | Complete `Read_Relation_Into`, declaration line 4959 | 2 flow / 157 proof records discharged | 1,152.854 |
+
+All three successful runs' 141 captured native source hashes match
+`ded2917441127e6fd8d5a511ec041f43b4517cba`. Its
+`src/silver_output_profile.adb` SHA-256 is
+`a7f87d12a52e39916ed313b225fc52cd77cbb1c2daa6ae9e15a889f4fbefb6e5`.
+Both complete helpers use the canonical policy above, one selected owned entity
+and `PROGRESS_PROOF`; every flow/proof record is informational and discharged,
+with empty skip-flow, skip-proof and pragma-assume lists. Both exit zero.
+The experimental probe's finished return-code field is null; its native-tool
+phase-end records zero. Its selected range check, model-call precondition and
+false-flow assertion do not independently establish complete-helper coverage.
+All four attempts used five automatic workers on CPUs 0–4.
+
+The repaired caller's postcondition, false-flow equality and final model-call
+checks pass. Earlier failed runs remain failed. Events, native logs and target
+SPARK/SARIF/text reports are retained once under each run ID, preserving
+`reports/`, `focused-evidence/` and `exploratory-evidence/` labels. These are
+Linux x86_64 focused results with existing caches; the later compiler build,
+81 selected regressions and feature-wide native/Lean assurance remain pending
+at this checkpoint. No validation was launched to collect these records.

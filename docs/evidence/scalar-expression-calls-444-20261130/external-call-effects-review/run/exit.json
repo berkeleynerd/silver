@@ -1,0 +1,140 @@
+{
+  "started_at": "2026-11-30T17:12:34.327993+00:00",
+  "finished_at": "2026-11-30T17:35:18.104822+00:00",
+  "elapsed_seconds": 1363.7265741029987,
+  "returncode": 0,
+  "activation": {
+    "model": "claude-fable-5-2",
+    "effort": "max"
+  },
+  "observed_models": [
+    "claude-fable-5-2"
+  ],
+  "tool_counts": {
+    "Read": 47,
+    "Grep": 18,
+    "Glob": 7
+  },
+  "successful_result": true,
+  "failure": null,
+  "result": {
+    "duration_api_ms": 1355268,
+    "stop_reason": "end_turn",
+    "session_id": "9c3d18de-db6c-4195-8036-79d03d3aaa3d",
+    "total_cost_usd": 14.530674600000001,
+    "usage": {
+      "input_tokens": 80,
+      "cache_creation_input_tokens": 468063,
+      "cache_read_input_tokens": 8560533,
+      "output_tokens": 133223,
+      "output_tokens_details": {
+        "thinking_tokens": 116943
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 468063,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 28189,
+          "cache_read_input_tokens": 465982,
+          "cache_creation_input_tokens": 5304,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5304
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-2": {
+        "inputTokens": 80,
+        "outputTokens": 133223,
+        "cacheReadInputTokens": 8560533,
+        "cacheCreationInputTokens": 468063,
+        "webSearchRequests": 0,
+        "costUSD": 14.530674600000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 116943,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 468063,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 73,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "# Review: typed read effects, object identity and writable alias checks (#462 / #444)\n\n**This is a static review of three uncompiled drafts against baseline `67a4db6f18`.** I ran nothing; no draft was compiled, proved or tested, so nothing here validates an implementation.\n\n## Verdict\n\nThe representation is sufficient: a private-state bitset plus one watched `(defining span, kind)` identity can express every existing scalar alias check. The `Private_State_Of` / `Callee_Reads` repair is sound, and I found no defect in the code the packet shows.\n\nThe packet omits joins its own interfaces depend on. Two of them admit SPARK-illegal programs if left out, so they block enabling calls. One contract is incomplete.\n\n| ID | Severity | Finding |\n|---|---|---|\n| A1 | must repair before enabling calls | Nothing in the packet produces `Condition.Reads`; without a Boolean object-read join, Boolean state reads drop out of routine summaries |\n| A2 | must repair before enabling calls | Writable-versus-writable distinctness disappears with the lexical replay; it needs an explicit identity comparison |\n| A3 | required proof obligation already planned | `Private_State_Of` proves \"no false ID\" only; \"no missed ID\" needs a catalogue invariant the sketch does not state |\n| A4 | required proof obligation already planned | Watch non-interference and state/watch coherence, needed for the per-target replay |\n| A5 | required proof obligation already planned | Boolean-array, String, Character and Image joins (Main only) |\n| A6 | optional | Three simplifications and one language decision to record |\n\nA3 and A4 are new statements of the planned identity/alias obligation, not separately tracked items.\n\n**What is assurance-critical.** As I read SPARK RM 6.4.2 (not confirmed by a producer run), only two alias checks are needed for GNATprove to accept a call:\n- two writable actuals must not name one object;\n- a writable actual that is private state must not be a global of the callee, which requires complete `May_Read`/`May_Write` summaries.\n\nThe sibling-read rule and the \"`May_Write` versus input reads\" rule are Silver's own conservative rules for by-copy scalars. A lost read is assurance-critical only when it reaches a routine summary. Elsewhere it makes the compiler accept a program `language.md:809-813` excludes, which still proves.\n\n## Q1. Sufficiency, by path\n\n| Path | Result |\n|---|---|\n| Local procedure call | Watch is the binding span from `Scalar_Target`/`Boolean_Target`; `Object_Read` sets the bit at the atom. Local functions add nothing because their frames are closed. Sufficient. |\n| Package-internal | A state row carries `States (s).Name`, so `Private_State_Of` returns `s`; an explicit read sets both bit `s` and the watched bit. Sufficient. |\n| Qualified Main | The watch is a Main span and never a state. `Callee_Reads` adds `May_Read`; the watched bit stays false. Sufficient. |\n| Nested call | `Policy.Watch` threads through every level; effects union. Sufficient. |\n| Subscript | `Subscript.Reads` (`prepare-effects.py:43`); the array object itself is effect-free. Sufficient. |\n| Bare zero-formal | `Read_User_Call` zero branch into `Call_Value` and `Callee_Reads` (`typed-input.ada:240-242`). Sufficient. |\n| Formal labels | `Input_Association` selects by spelling and never hands a label to the expression reader. Correct. |\n| Boolean | Join missing from the packet (A1). |\n| Image, String, Character | Join missing from the packet (A5). |\n\nThe per-target replay happens only at the outer procedure statement, because functions have no writable actuals. It multiplies work by the number of non-state writable targets and does not compound with nesting; the baseline already replays (`src/silver_output_profile.adb:6934-6936`).\n\n### A1. No producer for `Condition.Reads`\n\n- **Anchors.** `typed-input.ada:45-46` consumes `Condition.Reads`. `prepare-effects.py:43,46` patches only the Integer atom and subscript. Baseline `Boolean_Atom_After` (`:4475-4498`) returns a cursor only; `Condition_Result` (`:4165-4168`) has no effect field.\n- **Failing route if omitted.** This is rejected today: the prefix scan at `:10179` records `Ready` and `:9743-9746` rejects the call. With typed effects and no Boolean join, `Get.May_Read` is empty and `Get (Ready)` is admitted, though `Ready` is both the `out` actual and a global input of `Get`.\n\n```ada\npackage P is\n   pragma SPARK_Mode (On);\n   procedure Get (Flag : out Boolean);\n   procedure Run;\nend P;\npackage body P is\n   pragma SPARK_Mode (On);\n   Ready : Boolean := False;\n   procedure Get (Flag : out Boolean) is\n   begin\n      Flag := not Ready;\n   end Get;\n   procedure Run is\n   begin\n      Get (Ready);\n   end Run;\nend P;\n```\n\n- **Smallest repair.**\n  - The unqualified hit at `:4495` returns `Object_Read (\u2026, Boolean_Kind, False)` on the binding's span; qualified hits and literals return `No_Reads`.\n  - `Condition_Result` gains `Reads`; `Invalid_Condition` and `Invalidate_Condition` (`:4169`, `:4213`) set `No_Reads`.\n  - `Same_Condition` (`:4255`) compares `Reads`. The comment at `:4224` says each `Logical_Equal` body is proved, so an omission should fail there.\n  - Negation, grouping, relations, Boolean equality and both chain forms union their operands.\n- **Focused check.** The program above and three variants must be rejected: a guard read, a `False and then Ready` arm, an empty loop. `Get (Other)` stays accepted. Run `dev.py prove --subprogram` on the changed atom, primary and `Same_Condition`.\n\n### A2. Writable-versus-writable distinctness\n\n- **Anchors.** `Procedure_Payloads_Free` scans every association, writable siblings included (`:6886-6893`); `Package_Call_At` loops over all `J /= I` (`:9747-9751`). `Procedure_Target_Actual` (`:6676-6699`) reads a bare name and yields no effect.\n- **Failing route if omitted.** `Both (X, X)` with two `in out` formals has no input payload, so every `Watched_Object` is false and the call is admitted.\n- **Smallest repair.** Compare `(Definition, Kind)` for every pair of writable targets. Equivalently, give each writable payload the effect `Object_Read (target)` in the alias pass.\n- **Focused check.** `Both (X, X)`, `Both (A => X, B => X)` and the same state twice in a package routine are rejected; `Both (X, Y)` is accepted.\n\n## Q2. Do spans identify the same object?\n\nYes, under the invariants below. Spans identify declarations, not activations. That is enough: there is no recursion and a callee's frame is never merged into a caller's.\n\n| Case | What the frame holds | Outcome |\n|---|---|---|\n| Package state | `States (s).Name` itself (`:9160-9163`, `:9176-9178`), copied by `Routine_Frame` (`:10074-10075`) | Identity holds |\n| Spec/body formals | Frames bind `Body_Name` (`:10105`, `:10195`); labels compare `Spec_Name` (`typed-catalog.ada:154`) | Never compared as identities |\n| Copied or compacted frames | `Hide_Outer` moves rows and keeps spans (`:9053`, `:9067`) | Spans survive; indexes do not |\n| Same-spelled local or formal | Different span; the exact-span test rejects it | Does not acquire the state ID |\n| Loop binder over a state | Binder row wins lookup | Reads resolve to the binder |\n| Imported constants | Spec spans with a qualifier; `Object_Read` returns no effect | Never a watch, never state |\n| Main-local formals | Signature spans in a frame built from `Initial_State` (`:8408-8416`) | Unique and closed |\n\n**Smallest required invariants.**\n1. **State names are valid and pairwise distinct by spelling.** True by construction (`:9124`, and `:9130` via `Package_Name_Fresh` `:8820-8831`). It is absent from `Packages.Valid_Metadata` (`src/silver_package_bindings.adb:35-48`) and from `Valid_Function_Catalog` (`typed-catalog.ada:17-20`). Lean has it as `StateDeclarations.names`/`.spelling` (`proof/Silver/ApplicationPackageVisibleStateLayout.lean:49-54`).\n2. **A visible row carries a state's span exactly when it is that state's row.** Lean: `stateIndex` (`ApplicationPackageFrameLayout.lean:25-27`) and `GlobalRowsClear` (`ApplicationPackageGlobalShadowHistory.lean:19-23`).\n3. **`Catalog.Library_Info.States` is the table the frame was built from**, with `State_Count = 0` for `Closed_Local` and single-unit catalogues.\n4. **Spans are injective within a frame** (`RowsValid.unique`, `ApplicationPackageFrameLayout.lean:69-72`). This is needed only for conservativity; soundness does not need it.\n\n**A3, the incomplete precondition.** `Private_State_Of`'s postcondition says a non-zero result matches. `Lookup_State` scans downward by spelling (`adb:120-134`), so a later same-spelled state would return 0 for a real state and silently skip the state-target check. Invariant 1 rules this out, but the sketch does not state it. Close it with one Lean lemma: under `StateDeclarations`, `Private_State_Of` equals `stateIndex`.\n\n**Role, mask and precedence order.** Correct as drafted:\n- `No_User_Calls` exits first.\n- `Head_Hidden` checks both masks, every binding kind, subtypes and the full formal slice before any callable lookup.\n- Unqualified names resolve to local functions in Main and closed locals, and to earlier completions in package routines.\n- Qualified names resolve only in Main, against the imported package.\n\n## Q3. Joins in the call/input interfaces\n\n| Property | Where preserved | Remaining join |\n|---|---|---|\n| Array-read mode | `Policy.Array_Reads` into the Integer input (`typed-input.ada:52`) and the condition reader (`:45`) | Call dispatch inside the reader must pass its inherited policy, never `Ordinary_Input` (`:6-7`). The Boolean-array primary (`:4441-4465` baseline) has no mode today and must apply it (`language.md:699-702`). |\n| Formal-name mask | `Catalog.Formals` in `Head_Hidden` (`typed-catalog.ada:45`), fixed per body | None |\n| Named permutation | `Seen` plus exact arity (`typed-input.ada:94`, `:164-192`); `Union_Reads` is order-independent | None |\n| Operand budget | Each Integer input has its own count, dropped at `:55-56`; the call is one operand (`:201`) | None |\n| Common flow | One `Facts` for every step; Boolean outcome flows dropped at `:46` | The Boolean call primary must return both flows unchanged |\n| Identity table | `:49-53` passes both `Context.Scalar_Names` and `Exec_Context => Context` | Require the two tables to be the same whenever calls are enabled |\n\n## Q4. Contracts and lemmas\n\n**Minimum native contracts.**\n1. `Reads` is part of every functional model the Static postconditions compare.\n2. Failure is canonical: `After = 0` implies `Reads = No_Reads`.\n3. `Within (Reads.State_Reads, Catalog.Library_Info.State_Count)` on every reader, as `Object_Read` already states.\n4. Watch non-interference (A4): changing `Watch` changes only `Watched_Object`. This makes the replay's same-cursor requirement provable.\n5. State/watch coherence (A4): if `Private_State_Of (Watch) = s /= 0`, then `Watched_Object = State_Reads (s)`. It follows from the three drafted postconditions and is preserved by union. The earlier false-bit draft would have violated it.\n6. Role closure: `Closed_Local` and `No_User_Calls` reads have empty `State_Reads`. This justifies the local branch of `Call_Value` (`typed-input.ada:202-204`).\n7. Outer procedure, both walkers:\n   - A2's identity check;\n   - one replay per non-state target;\n   - `May_Write` disjoint from every actual's `State_Reads`;\n   - a state target outside the callee's `May_Read` and `May_Write`;\n   - a statement summary containing all actual reads and the callee's `May_Read`.\n\n**Minimum Lean lemmas.**\n1. `Private_State_Of` equals `stateIndex` under `StateDeclarations` (A3).\n2. Visible winner: a row read at an occurrence is the lookup winner of its own span. Extend `scalar_source_original_lookup` (`ApplicationPackageScalarReadIdentity.lean:46-66`) to call-bearing syntax and Boolean atoms.\n3. Effect soundness by induction over the typed reading: every global cell in the tree's semantic read set has its bit set. The read set extends `integerReads`/`conditionReads` (`PackageReindex.lean:71-77`, `:130-136`) with callee effects at call leaves, assuming `EffectSummaries.Included` for earlier routines. The converse gives exactness.\n4. The watched bit equals `valueMentions` (`ScalarProcedureSyntax.lean:47-99`), extended at call leaves by \"an actual mentions the cell, or the cell is global and in the callee's reads\". Soundness uses lemmas 1 and 3; the converse uses `RowsValid.unique`.\n5. Scalar cells lie outside every array's cells, so `No_Reads` for bare arrays and `Subscript.Reads` for components match `valueMentions`.\n6. Watch non-interference, and order independence of the input fold.\n7. Call-free agreement: on call-free trees the new inference equals the old, and typed reads are contained in the lexical `stateReads`/`actualNameFree` result. No admitted program is lost.\n\n**Already sound as drafted.**\n- The representation and the repair.\n- Structural effects over both short-circuit arms.\n- Failed and speculative paths: effects are returned values of `Global => null` functions and every failing return is `Invalid`, so nothing leaks.\n- Shape-only attributes, literals and nominal bare-array actuals as `No_Reads`.\n- Labels, precedence and the input interfaces.\n\n**Needs implementation.**\n- A1 and A2.\n- A5: the String-layer result records need a `Reads` field. Otherwise `Bump (X, Integer'Image (X) = \"1\")` is admitted in Main against `language.md:809-813`.\n- The statement-level unions the prior review already requires (N3, not repeated).\n\n**Design defects.** None found in the shown code.\n\n**A6, optional.**\n- Replace the spelled lookup in `Private_State_Of` with an exact-span scan; it equals `stateIndex` with no premise.\n- `prepare-effects.py:36-39` adds the `Reads` equation only on the success side of the four builder postconditions; add the failure side.\n- Record an `in out` state target's own incoming read in the actual's `State_Reads`, as `:9722-9724` does lexically.\n- Decision to record: the \"`May_Write` versus input reads\" rule now bites in Main, for example `P.Update (Arg => P.Read_S)` when `Update` writes the state `Read_S` reads. That follows `language.md:953-961` as written and is not SPARK-required as I read the RM. The representation supports keeping or relaxing it.\n\n## Not established\n\n- The flat reader, the condition reader and both outer-procedure walkers are not in the packet. I inferred the extended `Read_Integer_Expression` signature, `Read_Condition_Into (\u2026, Catalog, Policy)` and `Matching_Close` from call sites.\n- My SPARK RM 6.4.2 classification is from the rule text as I recall it. Two producer probes would settle it: the A1 program should draw an aliasing error, and `Write (Target => State, Arg => Earlier_Read)` should not.\n- That `Logical_Equal` bodies are checked rests on the source comment at `:4224`.",
+    "ttft_ms": 2332,
+    "type": "result",
+    "duration_ms": 1362333,
+    "uuid": "fa9feb45-0e9e-431b-8354-b20635a4d7dc",
+    "ttft_stream_ms": 1685,
+    "time_to_request_ms": 912,
+    "first_content_frame_ms": 1685,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "model_usage_since_last_result": {
+      "claude-fable-5-2": {
+        "inputTokens": 80,
+        "outputTokens": 133223,
+        "cacheReadInputTokens": 8560533,
+        "cacheCreationInputTokens": 468063,
+        "webSearchRequests": 0,
+        "costUSD": 14.530674600000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 116943,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 468063,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "credential_expires_at": "2026-12-09T03:05:29.630Z"
+  }
+}

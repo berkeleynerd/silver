@@ -1,0 +1,89 @@
+{
+  "started_at": "2026-11-30T17:12:34.327993+00:00",
+  "finished_at": "2026-11-30T17:35:18.104822+00:00",
+  "elapsed_seconds": 1363.7265741029987,
+  "returncode": 0,
+  "activation": {
+    "model": "claude-fable-5-2",
+    "effort": "max"
+  },
+  "observed_models": [
+    "claude-fable-5-2"
+  ],
+  "tool_counts": {
+    "Read": 47,
+    "Grep": 18,
+    "Glob": 7
+  },
+  "successful_result": true,
+  "failure": null,
+  "selected_model": "claude-fable-5-2",
+  "selected_effort": "max",
+  "affinity": [
+    5
+  ],
+  "applied_settings": {
+    "model": "claude-fable-5-2",
+    "effort": "max"
+  },
+  "reviewed_source_commit": "67a4db6f188bb69a15f82224282125ef892ae693",
+  "reviewed_inputs": "Three uncompiled draft interfaces retained under inputs/; frozen baseline above.",
+  "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "reported_cost_usd": 14.530674600000001,
+  "reported_usage": {
+    "input_tokens": 80,
+    "cache_creation_input_tokens": 468063,
+    "cache_read_input_tokens": 8560533,
+    "output_tokens": 133223,
+    "output_tokens_details": {
+      "thinking_tokens": 116943
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 468063,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 28189,
+        "cache_read_input_tokens": 465982,
+        "cache_creation_input_tokens": 5304,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5304
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "disposition": "Archival boundary: findings are dispositioned in docs/reviews/review-scalar-call-effects-20261130.md by the lead; this packet does not implement or validate those dispositions.",
+  "metadata_sources": {
+    "run/launch.json": {
+      "bytes": 923,
+      "sha256": "24ccd6c4d43a64e14432a4634ae940c14921265f395ddcb9993ca7e9b1a1a684",
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/run/launch.json"
+    },
+    "run/activation.json": {
+      "bytes": 807,
+      "sha256": "12620df85fc873dac70ff81fbca273eac6b49e9f5fa84a2db6296283b5644512",
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/run/activation.json"
+    },
+    "run/exit.json": {
+      "bytes": 18834,
+      "sha256": "907a85009e3e1874214e3fcf9a70a67ea313b9dbe3d644406facaa3fcea79df5",
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/run/exit.json"
+    }
+  }
+}
