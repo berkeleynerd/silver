@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarCallAssignmentObligations
 public import Silver.ScalarCallSummaryExecution
+public import Silver.ScalarCallInheritedInputs
 
 @[expose] public section
 
@@ -96,5 +97,56 @@ theorem original_call {caller : Caller} {entries bodies key} {resolved : Resolve
     rw [input_values caller flow]
   · simp only [expressionCallObligations, callObligationsAt, Occurrence.callObligations, found, ordered]
     exact input_schemas ..
+
+private theorem original_list (args : List (ScalarAssociations.Entry (Payload ExpressionActual)))
+    (inherited : ∀ arg ∈ args, ∃ actual, arg.2.value = .ofExisting actual) :
+    ∃ earlier : List (ScalarAssociations.Entry (Payload Actual)), args = earlier.map originalArgument := by
+  induction args with
+  | nil => exact ⟨[], rfl⟩
+  | cons arg rest ih =>
+    obtain ⟨value, matched⟩ := inherited arg List.mem_cons_self
+    obtain ⟨earlier, tail⟩ := ih fun a member => inherited a (List.mem_cons_of_mem _ member)
+    exact ⟨(arg.1, ⟨arg.2.span, value⟩) :: earlier,
+      congr (congrArg List.cons (show arg = originalArgument (arg.1, ⟨arg.2.span, value⟩) from by
+        rcases arg with ⟨slot, span, term⟩
+        cases matched
+        rfl)) tail⟩
+
+/-- Recover the previously admitted actuals in formal order from the written
+source. A named selector changes which slot is selected, leaving its payload
+and byte span with that slot. Bare calls have no argument occurrences. -/
+theorem original_order {file : OriginalFile} {ctx catalog mask facts tv nv p kind call}
+    (source : WrittenCallAt file.text ctx catalog mask (inheritedGrammar file.prefixBytes ctx facts tv nv) p kind call)
+    {bodies} {resolved : Resolved ExpressionActual}
+    (found : resolve (call.materialize file p kind).nested bodies (call.entry file p kind ReadExpression.term).key =
+      some resolved) :
+    ∃ args : List (ScalarAssociations.Entry (Payload Actual)),
+      resolved.arguments = args.map originalArgument ∧
+      args.map Prod.fst = List.range' resolved.body.firstFormal resolved.body.signature.formals.length := by
+  have legacy {formal p input} (hit : InheritedAt file.prefixBytes ctx facts formal p input) :
+      ∃ actual, input.value = .atom (.ofExisting actual) := by cases hit; exact ⟨_, rfl⟩
+  have input (arg) (member : arg ∈ call.args.written) : ∃ actual, arg.input.value = .atom (.ofExisting actual) := by
+    have original : InheritedAt file.prefixBytes ctx facts _ _ arg.input := source.payloads arg member
+    exact legacy original
+  have children : call.nested = [] := by
+    apply List.flatMap_eq_nil_iff.mpr
+    intro arg member
+    obtain ⟨actual, eq⟩ := input arg member
+    rw [eq]
+    rfl
+  let root := call.entry file p kind ReadExpression.term
+  have rootOnly : Occurrence.lookup (call.materialize file p kind).nested root.key = some root := by
+    simp only [WrittenCall.materialize, ReadExpression.call, children, Occurrence.lookup, decide_true,
+      List.filter_cons_of_pos, List.filter_nil, ↓reduceIte, root]
+  obtain ⟨entry, located, _, order, keys⟩ := resolve_source found
+  have named : entry = root := Option.some.inj (located.symm.trans rootOnly)
+  rw [named] at order
+  obtain ⟨args, same⟩ := original_list resolved.arguments (fun arg present => by
+    obtain ⟨written, member, rfl⟩ := List.mem_map.mp (order.mem_iff.mpr present)
+    obtain ⟨value, eq⟩ := input written member
+    exact ⟨value, congrArg ReadExpression.term eq⟩)
+  refine ⟨args, same, ?_⟩
+  rw [same, List.map_map] at keys
+  exact keys
 
 end Silver.ScalarFunctions.Occurrence.Mixed.Assignments
