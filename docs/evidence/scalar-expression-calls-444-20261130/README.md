@@ -402,3 +402,55 @@ The separately retained [deep expression-function packet](deep-expression-functi
 records seven successful producer controls, the large matched search-time
 difference, and enriched-context/source requirements. It establishes no new
 language support or universal solver fallback.
+
+## Flat call-free reader checkpoint — 2026-11-30, through 16:55 UTC
+
+This bounded #444 / #467 addition retains four previously uncovered completed
+native runs. The [helper record](native-focused-467.md) now distinguishes the
+two successful typed-head helpers from the failed complete `Read_Relation_Into`
+check `20261130T163006-dbc55556891e`. That failed final-policy check remains a
+blocker to the expensive integrated checkpoint; its original failure reports
+and exact inputs are retained, without repeating the earlier successful files.
+
+| Run | Outcome and actual scope | Managed elapsed |
+| --- | --- | ---: |
+| `20261130T165000-32dc923e9766` | Success: compiler build of shared numerical grammar/flow-bound relocation and branch-local equality transports at `67a4db6f18`; six automatic workers on CPUs 0–5. | 7.47 s |
+| `20261130T165212-1a2c8f27837f` | Success: installed compiler's native catalogue agrees with every prepared JSON value and is byte-identical to the checked-in catalogue; one worker on CPU 0. | 4.81 s |
+| `20261130T165242-e292c6c265bf` | Success: 81 selected admission/catalogue tests; 145.841 s in unittest; one worker on CPU 0. | 150.78 s |
+
+All 141 native source files in both the build and test input inventories match
+`67a4db6f188bb69a15f82224282125ef892ae693`. The test inventory's 66 captured
+test/catalogue files also match that commit. The catalogue command captures its
+renderer, catalogue, native catalogue source and installed compiler hash; it
+does not capture all 141 sources. The exact commands, input hashes, tool settings,
+allocations and terminal outcomes remain in each original event stream.
+Successful build/tool finished events have null `returncode`; their native-tool
+phase-end events record zero. This is Linux x86_64 evidence only.
+
+`flat-reader/` retains the exact 81-test selector, its selected identities and
+the catalogue comparison script. The selector extends the preceding 79-test
+selection with two catalogue controls and continues to exclude native
+compile/execute methods and the two Rosetta/compiled bounded-prefix methods.
+The selected identities agree with the terminal unittest log. The generated
+native catalogue is not duplicated: its log records byte equality, and the
+checked-in input at the named commit has SHA-256
+`87abc1871fe09c2807347db2cf69c4e87c60b4f707278e8b73c28a9304f0abac`.
+The lead's native handoff records a 16 MiB test stack; stack size is not captured
+by the managed events and is a lead-reported setting.
+
+`native-flat-reader-run-index.json` summarizes only these four terminal runs.
+Later partial runs are excluded. The manifest adds 14 deterministic gzip
+artifacts containing original events/logs, the failed helper reports and the
+three scratch inputs/outputs above; the previously retained files remain
+unchanged. Evidence collection used one process on CPU 0 under the host's
+eight-CPU allocation, with no proof, build, test or experiment run by this
+subthread. Live agent model/effort and token/cost measurements were unavailable.
+All 274 manifest artifacts passed decompression, size and SHA-256 verification;
+the 81 selected test identities matched the terminal log, and document
+whitespace checks passed. These checks inspect retained evidence only.
+
+These examples and focused checks establish neither typed calls nor universal
+assurance. Complete helper/caller validation, admitted-source preservation,
+actual-source correspondence, full native/Lean assurance and independent
+implementation review remain outstanding. The call-free implementation is
+still pending the authorized capability's remaining increments.
