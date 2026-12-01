@@ -1,6 +1,6 @@
 module
 
-public import Silver.ScalarExpressionFunctionPackageSourceReaders
+public import Silver.ScalarExpressionFunctionPackageConditions
 public import Silver.ScalarCallRoutineReturn
 
 @[expose] public section

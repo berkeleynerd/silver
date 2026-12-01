@@ -45,9 +45,12 @@ noncomputable def PackageHeader.sourceReaders (h : PackageHeader) (file : Origin
   let joined := reachedSource file ctx h.catalog {} (fun f => ctx.flow f) bodies lengths
   PackageShape.reachedDeclaration joined .allElements (ActiveFlow.initial ctx.scalarNames (initialFacts ctx.hasArguments))
 
-theorem PackageHeader.sourceReaders_original (h : PackageHeader) {file : OriginalFile} (prior : Prefix)
+theorem PackageHeader.sourceReaders_valid (h : PackageHeader) {file : OriginalFile} (prior : Prefix)
     (original : file.Valid) (valid : ValidText file.prefixBytes) (framed : ReaderFrame file.prefixBytes h.frame) :
-    (h.sourceReaders file prior valid framed).Original (callerAt h.context) := by
+    let ctx := h.context
+    let bodies := prior.bodies (initialState h.signature.info.stateSchema)
+    let lengths := reachedInherited file.prefixBytes ctx [] valid framed.native.base.2.1
+    (reachedSource file ctx h.catalog {} ctx.flow bodies lengths).Valid ctx ctx.flow bodies := by
   let ctx := h.context
   have full := framed.native.ready.baseReady framed.typed.scalarCount
   have ready : ScalarMetadata.ContextReady ctx.scalarNames ctx.declarationCount ctx.elaborating := by
@@ -56,21 +59,27 @@ theorem PackageHeader.sourceReaders_original (h : PackageHeader) {file : Origina
     change index ≤ 0 at inside
     omega
   have arrays : ctx.ArraysReady file.prefixBytes := framed.native.base.arrays.1
-  let facts := ActiveFlow.initial ctx.scalarNames (initialFacts ctx.hasArguments)
   let model := fun f : ActiveFlow => ctx.flow f
   let lengths := reachedInherited file.prefixBytes ctx [] valid framed.native.base.2.1
   let bodies := prior.bodies (initialState h.signature.info.stateSchema)
   have environment : ReachedContext (file := file) ctx model bodies lengths :=
     ⟨original, framed.native.bounds, ready, fun a b => ctx.flow_join a b, modelsRefinement_flow ctx [] full.size,
       fun _ => rfl, fun _ _ => rfl, reachedInherited_valid framed.native.bounds.normal ready arrays⟩
-  have bounded : facts.path.Bounded := by
-    change (initialFacts ctx.hasArguments).Bounded
-    cases ctx.hasArguments
-    · exact Nat.zero_le _
-    · exact PathFacts.Context.initial_bounded (Nat.le_refl _)
+  exact reachedDepth_valid (catalog := h.catalog) (mask := {}) environment (file.prefixBytes.length + 2)
+
+theorem initial_path_bounded (ctx : ParseContext) :
+    (ActiveFlow.initial ctx.scalarNames (initialFacts ctx.hasArguments)).path.Bounded := by
+  change (initialFacts ctx.hasArguments).Bounded
+  cases ctx.hasArguments
+  · exact Nat.zero_le _
+  · exact PathFacts.Context.initial_bounded (Nat.le_refl _)
+
+theorem PackageHeader.sourceReaders_original (h : PackageHeader) {file : OriginalFile} (prior : Prefix)
+    (original : file.Valid) (valid : ValidText file.prefixBytes) (framed : ReaderFrame file.prefixBytes h.frame) :
+    (h.sourceReaders file prior valid framed).Original (callerAt h.context) := by
   exact PackageShape.reached_declaration_original
-    (reachedDepth_valid (catalog := h.catalog) (mask := {}) environment (file.prefixBytes.length + 2))
-    (ScalarMetadata.initial_compatible _ _ _) bounded
+    (h.sourceReaders_valid prior original valid framed)
+    (ScalarMetadata.initial_compatible _ _ _) (initial_path_bounded h.context)
 
 theorem PackageHeader.sourceReaders_shape (h : PackageHeader) {file : OriginalFile} (prior : Prefix)
     (valid : ValidText file.prefixBytes) (framed : ReaderFrame file.prefixBytes h.frame)
