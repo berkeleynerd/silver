@@ -69,14 +69,15 @@ private theorem selectedStep {r p s} (input : OperandInputs r p s) (routines : C
 the file's input stores, reconstruct each reached source step from the
 successful native scanner, check its obligations, and seed the next step
 with the exact newly captured intervals and source-ordered callable prefix. -/
-theorem recover {r : Readers} {p : MainWalk.Program} {args : Inputs} (file : p.file.Valid) (entry : args.Fits p.context)
+theorem recoverWith {invariant : MainWalk.Cursor → Prop} {r : Readers} {p : MainWalk.Program} {args : Inputs} (file : p.file.Valid) (entry : args.Fits p.context)
     (readers : ∀ s, p.file.first ≤ s.parser.position → s.parser.position ≤ p.file.prefixBytes.length + 1 →
-      Ready p s → MainPhysical.OperandInputs r p s ∧ Callables p s) (fuel : Nat)
+      Ready p s → invariant s → MainPhysical.OperandInputs r p s ∧ Callables p s)
+    (preserved : ∀ {s next row checks}, MainWalk.Step p s next row checks → invariant s → invariant next) (fuel : Nat)
     {s : MainWalk.Cursor} {stores : Stores} (first : p.file.first ≤ s.parser.position)
-    (bound : s.parser.position ≤ p.file.prefixBytes.length + 1) (ready : Ready p s) (fit : s.facts.Fits args stores)
+    (bound : s.parser.position ≤ p.file.prefixBytes.length + 1) (ready : Ready p s) (fit : s.facts.Fits args stores) (initial : invariant s)
     (accepted : (scan r p fuel (Cursor.state s)).control.position ≠ 0) :
     ∃ final rows checks, Walk p (MainPhysical.OperandInputs r p) s final rows checks ∧
-      Cursor.state final = scan r p fuel (Cursor.state s) := by
+      Cursor.state final = scan r p fuel (Cursor.state s) ∧ invariant final := by
   induction fuel generalizing s stores with
   | zero => exact False.elim (accepted rfl)
   | succ n ih =>
@@ -88,7 +89,7 @@ theorem recover {r : Readers} {p : MainWalk.Program} {args : Inputs} (file : p.f
       split at accepted
       · rename_i done
         rw [ite_eq_left done]
-        exact ⟨s, [], some [], .done s position done, rfl⟩
+        exact ⟨s, [], some [], .done s position done, rfl, initial⟩
       · rename_i more
         rw [ite_eq_right more]
         dsimp only at accepted ⊢
@@ -96,15 +97,27 @@ theorem recover {r : Readers} {p : MainWalk.Program} {args : Inputs} (file : p.f
         · exact False.elim (accepted rfl)
         · rename_i success
           rw [ite_eq_right success]
-          obtain ⟨input, callables⟩ := readers s first bound ready
+          obtain ⟨input, callables⟩ := readers s first bound ready initial
           obtain ⟨next, row, head, parsed, exactState⟩ := selectedStep input callables ready.objects.scalars.count success
           rw [exactState] at accepted ⊢
           have checked := parsed.checked file first bound ready entry fit
           obtain ⟨nextStore, _, nextFit⟩ := checked.execution
-          obtain ⟨final, rest, tailChecks, tail, output⟩ := ih (Nat.le_trans first (Nat.le_of_lt checked.advances))
-            checked.bounded checked.ready nextFit accepted
+          obtain ⟨final, rest, tailChecks, tail, output, last⟩ := ih (Nat.le_trans first (Nat.le_of_lt checked.advances))
+            checked.bounded checked.ready nextFit (preserved parsed initial) accepted
           exact ⟨final, row.toList ++ rest, appendChecks head tailChecks,
             .next position (by change ¬fixedAfter p.file.prefixBytes s.parser.position "begin" true ≠ 0 at more; omega)
-              input parsed tail, output⟩
+              input parsed tail, output, last⟩
+
+theorem recover {r : Readers} {p : MainWalk.Program} {args : Inputs} (file : p.file.Valid) (entry : args.Fits p.context)
+    (readers : ∀ s, p.file.first ≤ s.parser.position → s.parser.position ≤ p.file.prefixBytes.length + 1 →
+      Ready p s → MainPhysical.OperandInputs r p s ∧ Callables p s) (fuel : Nat)
+    {s : MainWalk.Cursor} {stores : Stores} (first : p.file.first ≤ s.parser.position)
+    (bound : s.parser.position ≤ p.file.prefixBytes.length + 1) (ready : Ready p s) (fit : s.facts.Fits args stores)
+    (accepted : (scan r p fuel (Cursor.state s)).control.position ≠ 0) :
+    ∃ final rows checks, Walk p (MainPhysical.OperandInputs r p) s final rows checks ∧
+      Cursor.state final = scan r p fuel (Cursor.state s) := by
+  obtain ⟨final, rows, checks, path, output, _⟩ := recoverWith (invariant := fun _ => True) file entry
+    (fun cursor first bound ready _ => readers cursor first bound ready) (fun _ _ => True.intro) fuel first bound ready fit True.intro accepted
+  exact ⟨final, rows, checks, path, output⟩
 
 end Silver.ScalarFunctions.Initializers.MainPhysical
