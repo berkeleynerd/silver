@@ -209,4 +209,69 @@ theorem value_leaf {text : Source} (origin : ReadEffects.Context) (g : Grammar t
         rw [native] at positive ⊢
         exact image_leaf origin g bodies flow p absent named positive
 
+/-- The element reader supplies its actual mutable or immutable prefix, the
+original index expression, the checked index range and its full read mask. -/
+theorem element_leaf {text : Source} (origin : ReadEffects.Context) (g : Grammar text IntegerOperand)
+    (bodies : Bodies) (flow : Flow) (p : Nat) (bound : p ≤ text.length + 1)
+    (noQuote : characterLiteralAfter text (skipAt text p) = 0)
+    (positive : (NativeText.IndexedAtom.read text origin.names p true (fun i => integerResult origin bodies flow (g.read i))).after ≠ 0) :
+    ∃ v, OriginalLeaf origin.names g origin bodies flow .character p v
+      (NativeText.IndexedAtom.read text origin.names p true (fun i => integerResult origin bodies flow (g.read i))) := by
+  let ctx := origin.names
+  let h := headAt text ctx p
+  let integer := fun i => integerResult origin bodies flow (g.read i)
+  let lo := integer h.start
+  let stop := fixedAfter text lo.after ")" false
+  change (NativeText.IndexedAtom.read text ctx p true integer).after ≠ 0 at positive
+  unfold NativeText.IndexedAtom.read at positive
+  dsimp only at positive
+  split at positive
+  · exact False.elim (positive rfl)
+  rename_i ready
+  split at positive
+  · exact False.elim (positive rfl)
+  rename_i low
+  simp only [↓reduceIte] at positive
+  split at positive
+  · exact False.elim (positive rfl)
+  rename_i accept
+  have present : lo.after ≠ 0 := fun zero => low (Or.inl zero)
+  have nonempty : lo.bounds.isEmpty = false := Bool.eq_false_iff.mpr (fun e => low (Or.inr e))
+  have finish : stop ≠ 0 := positive
+  obtain ⟨name, headRead⟩ := index_head bound (Bool.eq_false_iff.mpr ready)
+  have accepted : rejectsElement p stop name.info lo = false := by rw [headRead.row]; exact Bool.eq_false_iff.mpr accept
+  have bounds := element_bounds nonempty accepted
+  have opening := ScalarExpression.symbolAt_iff.mp headRead.openAt
+  have startBound := (symbol_extent (name.source.extent bound).2 headRead.openAt).2
+  obtain ⟨index, readIndex⟩ := integer_at g origin bodies flow startBound present
+  have close : SymbolAt text index.after 41 stop := symbol_of_fixed (word := ")") (by decide) (by decide)
+    (g.bounds startBound readIndex.source).2 (by change fixedAfter text index.after ")" false = fixedAfter text lo.after ")" false; rw [readIndex.cursor]) finish
+  have mark : GroupScan.contains text h.start .indexRange = false := Bool.eq_false_iff.mpr headRead.mark
+  have native : NativeText.IndexedAtom.read text ctx p true integer = elementResult h.target stop lo := by
+    simp only [NativeText.IndexedAtom.read, ite_eq_right ready, ite_eq_right low, ↓reduceIte, ite_eq_right accept]
+    rfl
+  change ∃ _, OriginalLeaf _ _ _ _ _ _ _ _ (NativeText.IndexedAtom.read text ctx p true integer)
+  rw [native]
+  let c : Initializers.Component IntegerOperand := ⟨h.start, index⟩
+  refine ⟨(TextReading.element name.target c).parsed stop, ?_, rfl, ?_, ?_⟩
+  · change ∃ head, characterHead text ctx p = some head ∧ head.At g _
+    have valid : name.info.dynamic = false ∧ (headAt text ctx p).start ≠ 0 ∧ GroupScan.contains text (headAt text ctx p).start .indexRange = false :=
+      ⟨headRead.fixed, opening.2, mark⟩
+    simp only [characterHead, noQuote, ne_self_iff_false, ↓reduceDIte, headRead.found, Bind.bind, Option.bind,
+      headRead.string, Bool.false_eq_true, opening.1, dite_eq_left valid]
+    exact ⟨_, rfl, index, readIndex.source, stop, close, rfl⟩
+  · change lo.reads = _
+    rw [readIndex.mask]
+    simp only [textReads, TextReading.parsed, TextReading.element, ReadEffects.text, componentEntries, List.flatMap_cons,
+      List.flatMap_nil, List.append_nil, ReadEffects.complete, ReadEffects.actual, c, Initializers.Component.term]
+  · intro checker covered
+    have captured := capture_full readIndex nonempty (covered c List.mem_cons_self)
+    have base : (TextNames.ofBindings ctx.names).fixed name.target = some (BindingInfo.objectBounds name.info) := by
+      simp [TextNames.fixed, TextNames.ofBindings, name.source.typed, headRead.fixed]
+    change captureInteger checker flow .full index.value.term = some lo.bounds at captured
+    change StringIndexing.indexCheck (BindingInfo.objectBounds name.info).first (BindingInfo.objectBounds name.info).length lo.bounds = true at bounds
+    change ((TextTerm.characterAt name.target index.value.term).check (TextNames.ofBindings ctx.names) (callerAt ctx) checker flow).map _ = _
+    simp only [TextTerm.check, base, Bind.bind, Option.bind, captured, bounds, ↓reduceIte, Option.map_some]
+    rfl
+
 end Silver.ScalarFunctions.Occurrence.Mixed.OutputStatement
