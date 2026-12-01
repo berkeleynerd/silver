@@ -42,7 +42,7 @@ private theorem integer_zero (file : OriginalFile) (c catalog mask facts cells) 
 
 attribute [local irreducible] NativeInput.callsAt reachedSource checkInteger checkBoolean calls storedReaders
 
-private theorem calls_matched {file ctx state before} {s : Scope} (same : Matched ctx s state)
+theorem calls_matched {file ctx state before} {s : Scope} (same : Matched ctx s state)
     (first after : Nat) (mask : NameSpan) :
     let c := initializationContext state first after
     calls file c s.catalog mask (booleanDeclarationFacts state) before =

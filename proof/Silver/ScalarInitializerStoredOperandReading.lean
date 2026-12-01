@@ -130,4 +130,22 @@ theorem storedBoolean {file : OriginalFile} {ctx state before} {s : Scope} (orig
   exact read.trans (congrArg NativeBoolean.cursor ((stored_caller stored layout first after).booleanResult
     ((storedReaders file ctx s state before).booleans c mask) bodies p (initializerFlow state first after before.cells)))
 
+/-- The checker for a text declaration uses exactly the occurrence entries
+of its reached Integer components and the state before this declaration. -/
+theorem storedText {file : OriginalFile} {ctx state before} {s : Scope}
+    (stored : StoredPrefix file ctx state before) (layout : s.layout = localLayout)
+    (v : Occurrence.Mixed.Parsed TextReading) (entries : v.value.entries = componentEntries v.value.term.components) :
+    let c := textObjectContext file.prefixBytes state
+    let bodies := s.earlier (Packages.initialState ctx.schema)
+    let flow := initializerFlow state (declarationFirst file.prefixBytes state) (declarationAfter file.prefixBytes state) before.cells
+    v.value.term.term.check (TextNames.ofBindings state.names) (callerAt c)
+      (checkAt (expressionActualOps (callerAt c)) v.value.entries bodies) flow =
+        v.value.term.estimate file.prefixBytes state before ctx s := by
+  let c := textObjectContext file.prefixBytes state
+  have agree : SameReader (callerAt c) (s.caller ctx before) :=
+    stored_caller stored layout (declarationFirst file.prefixBytes state) (declarationAfter file.prefixBytes state)
+  dsimp only [TextReading.estimate, Scope.withEntries, Scope.checker]
+  rw [entries, agree.ops]
+  exact agree.text _ _ _ _
+
 end Silver.ScalarFunctions.Initializers.OperandReading
