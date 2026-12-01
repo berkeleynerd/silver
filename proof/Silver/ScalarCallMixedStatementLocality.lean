@@ -29,22 +29,6 @@ def Statement.PackageShape : Statement → Prop
   | .arrayAssignment _ => False
   | .output value => value.PackageShape
 
-structure Runtime.Agrees (cells : List Cell) (left right : Runtime) : Prop where
-  shared : SharedAgreement cells left.shared right.shared
-  values : right.values = left.values
-  input : right.input = left.input
-  inputValid : right.inputValid = left.inputValid
-  effects : right.effects = left.effects
-
-theorem Runtime.Agrees.write {cells left right} (same : Runtime.Agrees cells left right)
-    (layout : FrameLayout) (target : Target) (value : ScalarFunctions.Value) :
-    (left.write layout target value).Agrees cells (right.write layout target value) :=
-  ⟨same.shared.write _ _, same.values, same.input, same.inputValid, same.effects⟩
-
-theorem Runtime.Agrees.emit {cells left right} (same : Runtime.Agrees cells left right)
-    (effect : Sequence.Effect) : (left.emit effect).Agrees cells (right.emit effect) :=
-  ⟨same.shared, same.values, same.input, same.inputValid, congrArg (fun es => es ++ [effect]) same.effects⟩
-
 private theorem assigned {ctx env layout before target rhs after}
     (ran : (Statement.assignment target rhs).run ctx env layout before = some after) :
     ∃ value, rhs.evaluate ctx (env.functions.bodies before.shared.globals) (before.state layout) = some value ∧
