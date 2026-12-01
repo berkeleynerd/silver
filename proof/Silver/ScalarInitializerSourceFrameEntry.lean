@@ -16,14 +16,8 @@ theorem StoredPrefix.empty {file : OriginalFile} {ctx : EntryContext} {state : C
     (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes state.subtypeNames)
     (path : ctx.path = (Compose.booleanDeclarationFacts state).path)
     (arguments : decide (state.dynamicFirst ≠ 0) = ctx.hasArguments) : StoredPrefix file ctx state emptyFacts := by
-  refine ⟨⟨initial_capturedPrefix .., ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩, ⟨used, ⟨⟨types, ?_, ?_⟩, ?_⟩⟩,
+  refine ⟨storedScalarPrefix_empty scalars arrays, ⟨?_, ?_⟩, ⟨used, ⟨⟨types, ?_, ?_⟩, ?_⟩⟩,
     ⟨?_, ?_, ?_⟩, subtypes, path, ⟨arguments, ?_, ?_⟩⟩
-  · simp [arrays]
-  · rw [arrays]; rfl
-  · rw [scalars]; exact Nat.zero_le _
-  · intro i _
-    change ScalarExpression.ranges state.scalarNames i = none
-    simp [scalars, ScalarExpression.ranges] <;> omega
   · rw [bits]; exact Nat.zero_le _
   · rw [arrays, bits]
     change BooleanBindings.analysis [] = ({} : Boolean.Analysis)
@@ -64,7 +58,7 @@ theorem ArgumentSourceRow.storedPrefix {file ctx facts before after fallback}
   cases row.source with
   | argument parts allowed following vacant literal =>
     have positive := (Compose.newNameAllowed_span _ _ _ _ _ allowed).1
-    refine ⟨⟨⟨scalars.captured.stored, scalars.captured.high⟩, scalars.mode, scalars.arrays, scalars.count, scalars.scalars⟩,
+    refine ⟨⟨⟨scalars.captured.stored, scalars.captured.high⟩, scalars.mode, scalars.arrays, scalars.count, scalars.scalars, scalars.flags⟩,
       ⟨bits.count, bits.analysis⟩, ⟨arrays.used, arrays.environment⟩, ⟨projected, ?_, ?_⟩, subtypes, ?_, ⟨?_, ready, ?_⟩⟩
     · change (before.names ++ [_]).length ≤ Compose.maxBindings
       rw [vacant]; exact (show 1 ≤ Compose.maxBindings by decide)

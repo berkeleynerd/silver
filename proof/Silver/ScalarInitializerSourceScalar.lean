@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarInitializerSourceDeclarations
+public import Silver.ScalarInitializerReaderFlags
 public import Silver.ComposeScalarDeclarations
 public import Silver.PredicateBodyScanner
 
@@ -49,6 +50,7 @@ structure StoredScalarPrefix (state : Compose.ParserState) (facts : Facts) : Pro
   arrays : ArrayBindings.integerNames state.arrayNames.names = facts.integerArrays
   count : state.scalarNames.length ≤ ArrayBindings.scalarLimit
   scalars : ∀ index, index ≤ ArrayBindings.scalarLimit → ScalarExpression.ranges state.scalarNames index = facts.captured index
+  flags : ReaderFlags state.scalarNames facts.scalars.static facts.scalars.refinable
 
 theorem StoredScalarPrefix.flow_eq {state facts} (prefixRows : StoredScalarPrefix state facts) (first after : Nat) :
     initializerFlow state first after facts.cells = ⟨(Compose.booleanDeclarationFacts state).path, facts.captured⟩ := by
@@ -70,13 +72,15 @@ theorem StoredScalarPrefix.fresh {state facts} (prefixRows : StoredScalarPrefix 
 
 theorem storedScalarPrefix_empty {state : Compose.ParserState} (scalars : state.scalarNames = [])
     (arrays : state.arrayNames.names = []) : StoredScalarPrefix state emptyFacts := by
-  refine ⟨initial_capturedPrefix emptyRanges emptyRanges .empty {}, ?_, ?_, ?_, ?_⟩
+  refine ⟨initial_capturedPrefix emptyRanges emptyRanges .empty {}, ?_, ?_, ?_, ?_, ?_⟩
   · rw [arrays]; intro _ h; cases h
   · rw [arrays]; rfl
   · rw [scalars]; exact Nat.zero_le _
   · intro i _
     rw [scalars]
     simp [ScalarExpression.ranges, emptyFacts, initialFacts, emptyRanges] <;> omega
+  · rw [scalars]
+    exact ReaderFlags.empty
 
 structure IntegerHeader where
   name : PackageBindings.NameSpan
@@ -319,7 +323,7 @@ theorem StoredScalarPrefix.integer {file arguments state before ctx s integers r
   change state.scalarNames.length ≠ ArrayBindings.scalarLimit at available
   have count := prefixRows.count
   have room : state.scalarNames.length + 1 ≤ ArrayBindings.scalarLimit := by omega
-  refine ⟨⟨prefixRows.captured.stored, ?_⟩, prefixRows.mode, prefixRows.arrays, ?_, ?_⟩
+  refine ⟨⟨prefixRows.captured.stored, ?_⟩, prefixRows.mode, prefixRows.arrays, ?_, ?_, ?_⟩
   · intro i high
     change put before.captured (state.scalarNames.length + 1) _ i = _
     rw [put, ite_eq_right (by omega : i ≠ state.scalarNames.length + 1)]
@@ -333,5 +337,13 @@ theorem StoredScalarPrefix.integer {file arguments state before ctx s integers r
     by_cases fresh : i = state.scalarNames.length + 1
     · rw [put, put, ite_eq_left fresh, ite_eq_left fresh]; rfl
     · rw [put, put, ite_eq_right fresh, ite_eq_right fresh]; exact prefixRows.scalars i low
+  · let caller := s.caller ctx before
+    change ReaderFlags (state.scalarNames ++ [read.head.binding caller read.value])
+      (put before.scalars.static (state.scalarNames.length + 1)
+        (!(decide (read.head.constantAfter = 0)) && read.value.original.value.term.isStatic caller.analysis.static))
+      (put before.scalars.refinable (state.scalarNames.length + 1)
+        (decide (read.head.constantAfter = 0) || decide (read.value.bounds.lower < read.value.bounds.upper)))
+    simpa only [IntegerHeader.binding, ne_eq, decide_not] using
+      prefixRows.flags.append (read.head.binding caller read.value)
 
 end Silver.ScalarFunctions.Initializers

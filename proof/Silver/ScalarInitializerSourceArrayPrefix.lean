@@ -134,7 +134,7 @@ theorem ArrayReading.prefix {file state s ctx before args stores} (read : ArrayR
   | integers out =>
     have kind : item.isBoolean = false := by
       simpa only [item, parts, Compose.ArrayDeclarationParts.binding, ArrayReading.isBoolean] using header.kind
-    refine ⟨rfl, ⟨captured, mode, ?_, scalars.count, ?_⟩, ⟨bits.count, ?_⟩, ⟨rfl, valid⟩⟩
+    refine ⟨rfl, ⟨captured, mode, ?_, scalars.count, ?_, scalars.flags⟩, ⟨bits.count, ?_⟩, ⟨rfl, valid⟩⟩
     · change integerNames (state.arrayNames.names ++ [item]) = before.integerArrays ++ [item]
       rw [integerNames_append_integer _ kind, scalars.arrays]
     · intro i low
@@ -145,7 +145,7 @@ theorem ArrayReading.prefix {file state s ctx before args stores} (read : ArrayR
   | booleans out =>
     have kind : item.isBoolean = true := by
       simpa only [item, parts, Compose.ArrayDeclarationParts.binding, ArrayReading.isBoolean] using header.kind
-    refine ⟨rfl, ⟨captured, mode, ?_, scalars.count, scalars.scalars⟩, ⟨bits.count, ?_⟩, ⟨rfl, valid⟩⟩
+    refine ⟨rfl, ⟨captured, mode, ?_, scalars.count, scalars.scalars, scalars.flags⟩, ⟨bits.count, ?_⟩, ⟨rfl, valid⟩⟩
     · exact (integerNames_append_boolean _ kind).trans scalars.arrays
     · have fresh := allocation.boolean_fresh scalars bits parts
       have old : ∀ i, item.booleanDescriptor.ContainsCell i →

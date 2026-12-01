@@ -158,7 +158,7 @@ theorem BooleanSourceAt.prefix {file arguments state before ctx s conditions rea
     StoredScalarPrefix (read.nextState file state) after ∧ StoredBooleanPrefix (read.nextState file state) after := by
   have space := source.space bits
   refine ⟨⟨⟨prefixRows.captured.stored, prefixRows.captured.high⟩, prefixRows.mode, prefixRows.arrays,
-    prefixRows.count, prefixRows.scalars⟩, ⟨?_, ?_⟩⟩
+    prefixRows.count, prefixRows.scalars, prefixRows.flags⟩, ⟨?_, ?_⟩⟩
   · change (state.booleanNames ++ [_]).length ≤ BooleanBindings.maxBindings
     simpa only [List.length_append, List.length_singleton] using Nat.succ_le_of_lt space
   · change ArrayBindings.booleanAnalysis state.arrayNames.names (BooleanBindings.analysis (state.booleanNames ++ [_])) =

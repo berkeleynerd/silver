@@ -113,7 +113,7 @@ theorem TextObjectSourceAt.prefix {file arguments state before ctx s kind intege
     StoredScalarPrefix control final ∧ StoredBooleanPrefix control final ∧ StoredArrayPrefix file.prefixBytes control final ∧
       StoredTextPrefix control final := by
   let info := read.binding file.prefixBytes state kind
-  refine ⟨⟨⟨scalars.captured.stored, scalars.captured.high⟩, scalars.mode, scalars.arrays, scalars.count, scalars.scalars⟩,
+  refine ⟨⟨⟨scalars.captured.stored, scalars.captured.high⟩, scalars.mode, scalars.arrays, scalars.count, scalars.scalars, scalars.flags⟩,
     ⟨bits.count, bits.analysis⟩, ⟨arrays.used, arrays.environment⟩, ⟨?_, ?_, ?_⟩⟩
   · change Bindings.put before.texts (state.names.length + 1) (some (TextCell.ofBinding info)) = TextNames.ofBindings (state.names ++ [info])
     rw [texts.names, textNames_append]

@@ -23,11 +23,12 @@ theorem StoredPrefix.sameObjects {file ctx before after facts} (p : StoredPrefix
     (same : SameObjects before after)
     (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes after.subtypeNames)
     (table : ArrayBindings.ValidTable file.prefixBytes after.arrayNames.table) : StoredPrefix file ctx after facts := by
-  refine ⟨⟨p.scalars.captured, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, table, ?_⟩, ⟨?_, ?_, ?_⟩, subtypes, ?_, ⟨?_, ?_, ?_⟩⟩
+  refine ⟨⟨p.scalars.captured, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, table, ?_⟩, ⟨?_, ?_, ?_⟩, subtypes, ?_, ⟨?_, ?_, ?_⟩⟩
   · rw [same.arrays]; exact p.scalars.mode
   · rw [same.arrays]; exact p.scalars.arrays
   · rw [same.scalars]; exact p.scalars.count
   · rw [same.scalars]; exact p.scalars.scalars
+  · rw [same.scalars]; exact p.scalars.flags
   · rw [same.booleans]; exact p.bits.count
   · rw [same.arrays, same.booleans]; exact p.bits.analysis
   · rw [same.used]; exact p.arrays.used
