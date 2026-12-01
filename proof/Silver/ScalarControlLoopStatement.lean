@@ -9,43 +9,45 @@ public import Silver.ScalarControlBlockAppend
 namespace Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Loop
 open Predicate ApplicationPackages Packages ControlBlocks
 
-structure ChildCalls where
-  ordinary : ParseContext → ApplicationScan → BodyStop → ApplicationScan
-  application : ParseContext → ApplicationScan → BodyStop → Bool → ApplicationScan
-  valid : ParseContext → BodyScan → Bool
+inductive ChildCalls : Scanner → Type
+  | ordinary (reader : ParseContext → ApplicationScan → BodyStop → ApplicationScan) : ChildCalls .ordinary
+  | application (reader : ParseContext → ApplicationScan → BodyStop → Bool → ApplicationScan)
+      (valid : ParseContext → BodyScan → Bool) : ChildCalls .application
 
-def ChildCalls.run {file} (calls : ChildCalls) (s : Site file) (r : Result) : Scanner → ApplicationScan
-  | .ordinary => calls.ordinary (s.inner r) (s.enter r) .endOnly
-  | .application => calls.application (s.inner r) (s.enter r) .endOnly true
+def ChildCalls.run {file scanner} (calls : ChildCalls scanner) (s : Site file) (r : Result) : ApplicationScan :=
+  match calls with
+  | .ordinary read => read (s.inner r) (s.enter r) .endOnly
+  | .application read _ => read (s.inner r) (s.enter r) .endOnly true
 
 def childAllowed (before inside : ApplicationScan) : Scanner → Bool
   | .ordinary => decide (before.scan.position < inside.scan.position)
   | .application => decide (inside.scan.position ≠ 0)
 
-def outerAllowed (calls : ChildCalls) (ctx : ParseContext) (result : ApplicationScan) : Scanner → Bool
-  | .ordinary => true
-  | .application => calls.valid ctx result.scan
+def outerAllowed {scanner} (calls : ChildCalls scanner) (ctx : ParseContext) (result : ApplicationScan) : Bool :=
+  match calls with
+  | .ordinary _ => true
+  | .application _ valid => valid ctx result.scan
 
 def ending {file} (s : Site file) (r : Result) (inside : ApplicationScan) : ApplicationScan :=
   Ordinary.close file.prefixBytes (s.afterBody r inside) "loop"
 
-noncomputable def statement {file} (scanner : Scanner) (s : Site file) (calls : ChildCalls) : ApplicationScan :=
+noncomputable def statement {file} (scanner : Scanner) (s : Site file) (calls : ChildCalls scanner) : ApplicationScan :=
   match read scanner s with
   | none => Basic.invalid s.before
   | some r =>
-    let inside := calls.run s r scanner
+    let inside := calls.run s r
     if !childAllowed s.before inside scanner then Basic.invalid s.before else
     let result := ending s r inside
-    if result.scan.position ≤ s.before.scan.position ∨ !outerAllowed calls s.ctx result scanner then Basic.invalid s.before
+    if result.scan.position ≤ s.before.scan.position ∨ !outerAllowed calls s.ctx result then Basic.invalid s.before
     else result
 
-structure Source {file} (scanner : Scanner) (s : Site file) (calls : ChildCalls) (r : Result)
+structure Source {file} (scanner : Scanner) (s : Site file) (calls : ChildCalls scanner) (r : Result)
     (after : ApplicationScan) : Prop where
   opened : read scanner s = some r
-  child : childAllowed s.before (calls.run s r scanner) scanner = true
+  child : childAllowed s.before (calls.run s r) scanner = true
   advanced : s.before.scan.position < after.scan.position
-  valid : outerAllowed calls s.ctx after scanner = true
-  ended : after = ending s r (calls.run s r scanner)
+  valid : outerAllowed calls s.ctx after = true
+  ended : after = ending s r (calls.run s r)
 
 theorem source {file scanner s calls}
     (accepted : (statement (file := file) scanner s calls).scan.position ≠ 0) :
@@ -55,18 +57,18 @@ theorem source {file scanner s calls}
     rw [statement, found] at accepted
     exact False.elim (accepted rfl)
   | some r =>
-    let result := ending s r (calls.run s r scanner)
-    cases child : childAllowed s.before (calls.run s r scanner) scanner with
+    let result := ending s r (calls.run s r)
+    cases child : childAllowed s.before (calls.run s r) scanner with
     | false =>
       have failed : statement scanner s calls = Basic.invalid s.before := by simp [statement, found, child]
       rw [failed] at accepted
       exact False.elim (accepted rfl)
     | true =>
       have finish : statement scanner s calls =
-          (if result.scan.position ≤ s.before.scan.position ∨ !outerAllowed calls s.ctx result scanner
+          (if result.scan.position ≤ s.before.scan.position ∨ !outerAllowed calls s.ctx result
            then Basic.invalid s.before else result) := by
         simp [statement, found, child, result]
-      by_cases bad : result.scan.position ≤ s.before.scan.position ∨ !outerAllowed calls s.ctx result scanner
+      by_cases bad : result.scan.position ≤ s.before.scan.position ∨ !outerAllowed calls s.ctx result
       · rw [finish, ite_eq_left bad] at accepted
         exact False.elim (accepted rfl)
       rw [ite_eq_right bad] at finish
@@ -78,13 +80,13 @@ theorem source {file scanner s calls}
 
 
 theorem Source.exit_fields {file scanner s calls r after} (found : Source (file := file) scanner s calls r after) :
-    let inside := calls.run s r scanner
+    let inside := calls.run s r
     after.scan.facts = (s.afterBody r inside).scan.facts ∧ after.reads = inside.reads ∧ after.writes = inside.writes ∧
     after.allowProcedureCalls = r.input.allowProcedureCalls ∧ inside.scan.position ≠ 0 := by
-  have positive : (ending s r (calls.run s r scanner)).scan.position ≠ 0 := by
+  have positive : (ending s r (calls.run s r)).scan.position ≠ 0 := by
     rw [← found.ended]
     exact Nat.ne_of_gt (Nat.lt_of_le_of_lt (Nat.zero_le _) found.advanced)
-  have entered := @Ordinary.close_present file.prefixBytes (s.afterBody r (calls.run s r scanner)) "loop" positive
+  have entered := @Ordinary.close_present file.prefixBytes (s.afterBody r (calls.run s r)) "loop" positive
   rw [found.ended]
   exact ⟨rfl, rfl, rfl, rfl, entered.1⟩
 
@@ -98,7 +100,7 @@ theorem Source.composed {file : OriginalFile} {scanner s calls r after layout he
     {innerLengths : ConditionGrammar file.prefixBytes} {code : Block}
     (readers : Statements.ReaderFacts file (s.inner r) s.catalog s.bodies innerLengths)
     (child : Composition file (s.inner r) s.catalog s.bodies layout innerLengths
-      (s.enter r) code (calls.run s r scanner)) :
+      (s.enter r) code (calls.run s r)) :
     Composition file s.ctx s.catalog s.bodies layout s.lengths s.before
       (.iteration (s.inner r) (s.ctx.scalarNames.length + 1) header code .empty) after := by
   have analysis := inner_analysis s r declared space
