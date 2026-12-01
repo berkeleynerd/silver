@@ -13,6 +13,15 @@ open Ordinary (OriginalBody Scope)
 abbrev Tail := Scope → ApplicationScan → BodyStop → Bool → ApplicationScan
 abbrev Reader := Scope → ApplicationScan → ApplicationScan
 
+inductive ChildSite | arm | alternative | loop
+
+def ChildSite.stop : ChildSite → BodyStop
+  | .arm => .arm
+  | .alternative | .loop => .endOnly
+
+def ChildSite.run (site : ChildSite) (child : Tail) (scope : Scope) (input : ApplicationScan) :=
+  child scope input site.stop true
+
 def validCell (ctx : ParseContext) (facts : ActiveFlow) (offset : Nat) : Bool :=
   let slot := offset + 1
   let row := ScalarExpression.binding ctx.scalarNames slot
@@ -64,7 +73,7 @@ noncomputable def readArm {file} (p : OriginalBody file) (child : Tail) (scope :
   if raw.1.after = 0 then none else
     let entered := Guard.branch scope.text state.value raw
     if entered.scan.position ≤ start then none else
-      let branch := child scope entered .arm true
+      let branch := ChildSite.arm.run child scope entered
       if branch.scan.position = 0 then none else some ⟨branch, state.yes, state.haveYes, raw.1.whenFalse, start⟩
 
 def exitArm (scope : Scope) (read : Statement.ReadArm) : Statement.ArmStep :=
@@ -86,7 +95,7 @@ def validate (scope : Scope) (before result : ApplicationScan) : ApplicationScan
 
 def elseBranch (child : Tail) (scope : Scope) (state : Statement.Arms) : ApplicationScan :=
   let found := fixedAfter scope.text state.value.scan.position "else" true
-  if found ≠ 0 then child scope (atPosition state.value found) .endOnly true else state.value
+  if found ≠ 0 then ChildSite.alternative.run child scope (atPosition state.value found) else state.value
 
 def closeIf (child : Tail) (scope : Scope) (before : ApplicationScan) (state : Statement.Arms) : ApplicationScan :=
   let branch := elseBranch child scope state
@@ -106,12 +115,33 @@ noncomputable def conditional {file} (p : OriginalBody file) (child : Tail) (sco
 def loopCalls (child : Tail) (scope : Scope) : Loop.ChildCalls .application :=
   .application (fun ctx => child {scope with ctx}) (validBody scope.text)
 
-noncomputable def statement {file} (p : OriginalBody file) (child : Tail) (scope : Scope) (input : ApplicationScan) : ApplicationScan :=
-  if input.scan.position = 0 then Basic.invalid input
-  else if fixedAfter scope.text input.scan.position "if" true ≠ 0 then conditional p child scope input
-  else if fixedAfter scope.text input.scan.position "for" true ≠ 0 then
-    Loop.statement .application (p.loopSite scope input) (loopCalls child scope)
-  else basic p scope input
+theorem loop_child {file} (child : Tail) (scope : Scope) (site : Loop.Site file) (r : Loop.Result) :
+    (loopCalls child scope).run site r = ChildSite.loop.run child {scope with ctx := site.inner r} (site.enter r) := rfl
+
+inductive Branch | invalid | conditional | loop | basic
+inductive Keyword | conditional | loop
+
+def Keyword.word : Keyword → String | .conditional => "if" | .loop => "for"
+
+def Keyword.after (keyword : Keyword) (scope : Scope) (input : ApplicationScan) :=
+  fixedAfter scope.text input.scan.position keyword.word true
+
+def select (scope : Scope) (input : ApplicationScan) : Branch :=
+  if input.scan.position = 0 then .invalid
+  else if Keyword.conditional.after scope input ≠ 0 then .conditional
+  else if Keyword.loop.after scope input ≠ 0 then .loop
+  else .basic
+
+noncomputable def Branch.run {file} (branch : Branch) (p : OriginalBody file)
+    (child : Tail) (scope : Scope) (input : ApplicationScan) : ApplicationScan :=
+  match branch with
+  | .invalid => Basic.invalid input
+  | .conditional => Application.conditional p child scope input
+  | .loop => Loop.statement .application (p.loopSite scope input) (loopCalls child scope)
+  | .basic => Application.basic p scope input
+
+noncomputable def statement {file} (p : OriginalBody file) (child : Tail) (scope : Scope) (input : ApplicationScan) :=
+  (select scope input).run p child scope input
 
 /-- Lexical recursion passes the same complete catalogue and procedure table
 to every nested tail, with the extended context only inside a loop. -/
