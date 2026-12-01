@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarBasicStatementComposition
 public import Silver.ScalarControlOrdinaryChoices
+public import Silver.ScalarControlProcedureTables
 
 @[expose] public section
 
@@ -49,6 +50,29 @@ def OriginalBody.Decode {file} (p : OriginalBody file) (scope : Scope) (before a
     ((before.allowProcedureCalls = false ∨ (scope.catalog.role = .closedLocal ∧ scope.procedures.items = [])) →
       code.NoProcedures)
 
+def OriginalBody.Traits {file} (p : OriginalBody file) (scope : Scope) (permission : Bool) (code : Block) : Prop :=
+  code.LoopScopes scope.ctx ∧ code.LocalBinders p.layout ∧
+    ((permission = false ∨ (scope.catalog.role = .closedLocal ∧ scope.procedures.items = [])) → code.NoProcedures) ∧
+    scope.tables.selectedBlock code
+
+abbrev OriginalBody.Reading {file} (p : OriginalBody file) (scope : Scope) (flag : Bool) (before after : ApplicationScan) :=
+  BlockReading file scope (p.sources.bodies scope.catalog) p.layout (p.sources.lengths [] scope.ctx) (p.Traits scope flag) before after
+
+theorem OriginalBody.Reading.decode {file p scope before after}
+    (reading : OriginalBody.Reading (file := file) p scope before.allowProcedureCalls before after) :
+    p.Decode scope before after := by
+  obtain ⟨code, original, scopes, binders, disabled, _⟩ := reading.decoded
+  exact ⟨code, original, scopes, binders, disabled⟩
+
+theorem OriginalBody.Reading.calls {file p scope flag before after env}
+    (reading : OriginalBody.Reading (file := file) p scope flag before after) (tables : scope.tables.Matches env) :
+    ∃ code, Composition file scope.ctx scope.catalog (p.sources.bodies scope.catalog) p.layout
+      (p.sources.lengths [] scope.ctx) before code after ∧ code.LoopScopes scope.ctx ∧ code.LocalBinders p.layout ∧
+      ((flag = false ∨ (scope.catalog.role = .closedLocal ∧ scope.procedures.items = [])) → code.NoProcedures) ∧
+      code.CallsMatch env := by
+  obtain ⟨code, original, scopes, binders, disabled, selected⟩ := reading.decoded
+  exact ⟨code, original, scopes, binders, disabled, tables.block selected⟩
+
 /-- Raw entry facts for the original caller, its expression and length
 readers and its active store layout. No checked statement is an input. -/
 structure OriginalBody.Entry {file} (p : OriginalBody file) (scope : Scope) (before : ApplicationScan) : Prop where
@@ -95,20 +119,31 @@ theorem OriginalBody.Entry.basicSource {file p scope before} (entry : OriginalBo
     entry.mode, (entry.mode ▸ entry.ready.scalars).toBaseReady, entry.flags, entry.compatible.count,
     entry.locals, entry.library⟩
 
-theorem OriginalBody.Entry.basic {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
+theorem OriginalBody.Entry.basicReading {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
     (accepted : ((p.site scope before).read).scan.position ≠ 0) :
-    p.Decode scope before (p.site scope before).read ∧
+    p.Reading scope before.allowProcedureCalls before (p.site scope before).read ∧
     (p.site scope before).read.allowProcedureCalls = before.allowProcedureCalls ∧
       before.scan.position < (p.site scope before).read.scan.position := by
   let s := p.site scope before
   have ctx : s.ctx.model = scope.ctx := entry.model
   obtain ⟨result, environment⟩ := entry.basicSource accepted
-  obtain ⟨code, read, scopes, binders, disabled⟩ := result.composition environment entry.caller
-  refine ⟨⟨code, ?_, ?_, binders, disabled⟩, result.fields⟩
+  obtain ⟨code, read, scopes, binders, disabled, selected⟩ := selected_leaf result environment entry.caller
+  refine ⟨⟨code, ?_, ?_, binders, disabled, ?_⟩, result.fields⟩
   · change Composition file s.ctx.model scope.catalog (p.sources.bodies scope.catalog) p.layout
       (p.sources.lengths [] s.ctx.model) before code (p.site scope before).read at read
     rw [ctx] at read
     exact read
   · exact ctx ▸ scopes
+  · change (ProcedureTables.mk scope.procedures scope.catalog.library s.ctx.model.arrayTypes scope.catalog.role).selectedBlock code at selected
+    rw [ctx] at selected
+    exact selected
+
+theorem OriginalBody.Entry.basic {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
+    (accepted : ((p.site scope before).read).scan.position ≠ 0) :
+    p.Decode scope before (p.site scope before).read ∧
+    (p.site scope before).read.allowProcedureCalls = before.allowProcedureCalls ∧
+      before.scan.position < (p.site scope before).read.scan.position := by
+  obtain ⟨reading, fields⟩ := entry.basicReading accepted
+  exact ⟨OriginalBody.Reading.decode reading, fields⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary

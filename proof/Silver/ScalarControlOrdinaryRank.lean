@@ -81,21 +81,30 @@ noncomputable def OriginalBody.ordinary_scan {file} (p : OriginalBody file) (sco
     (before : ApplicationScan) (stop : BodyStop) (required : Bool) : ApplicationScan :=
   p.nativeRead ⟨.bodyCall stop required, scope, before⟩
 
+theorem OriginalBody.ordinary_scan_reading {file} (p : OriginalBody file) {scope before stop required}
+    (place : p.Local scope) (entry : p.Entry scope before) (enabled : before.allowProcedureCalls = true)
+    (accepted : (p.ordinary_scan scope before stop required).scan.position ≠ 0) :
+    let out := p.ordinary_scan scope before stop required
+    p.Reading scope before.allowProcedureCalls before out ∧ p.Entry scope out ∧ out.allowProcedureCalls = true ∧
+      before.scan.position ≤ out.scan.position ∧ (required = true → before.scan.position < out.scan.position) := by
+  cases required with
+  | false =>
+    have result := p.native_result ⟨.tail stop, scope, before⟩ place entry trivial accepted
+    exact ⟨result.original, result.returned.entry place entry, result.returned.flag.trans enabled,
+      result.returned.forward, fun h => Bool.noConfusion h⟩
+  | true =>
+    have result := p.native_result ⟨.read stop, scope, before⟩ place entry trivial accepted
+    exact ⟨result.original, result.returned.entry place entry, result.returned.flag.trans enabled,
+      result.returned.forward, fun _ => result.advanced rfl⟩
+
 theorem OriginalBody.ordinary_scan_source {file} (p : OriginalBody file) {scope before stop required}
     (place : p.Local scope) (entry : p.Entry scope before) (enabled : before.allowProcedureCalls = true)
     (accepted : (p.ordinary_scan scope before stop required).scan.position ≠ 0) :
     let out := p.ordinary_scan scope before stop required
     p.Decode scope before out ∧ p.Entry scope out ∧ out.allowProcedureCalls = true ∧
       before.scan.position ≤ out.scan.position ∧ (required = true → before.scan.position < out.scan.position) := by
-  cases required with
-  | false =>
-    have result := p.native_result ⟨.tail stop, scope, before⟩ place entry trivial accepted
-    exact ⟨result.original.decoded, result.returned.entry place entry, result.returned.flag.trans enabled,
-      result.returned.forward, fun h => Bool.noConfusion h⟩
-  | true =>
-    have result := p.native_result ⟨.read stop, scope, before⟩ place entry trivial accepted
-    exact ⟨result.original.decoded, result.returned.entry place entry, result.returned.flag.trans enabled,
-      result.returned.forward, fun _ => result.advanced rfl⟩
+  obtain ⟨reading, rest⟩ := p.ordinary_scan_reading place entry enabled accepted
+  exact ⟨OriginalBody.Reading.decode reading, rest⟩
 
 theorem OriginalBody.ordinary_tail {file} (p : OriginalBody file) {scope before stop}
     (place : p.Local scope) (entry : p.Entry scope before) (enabled : before.allowProcedureCalls = true)

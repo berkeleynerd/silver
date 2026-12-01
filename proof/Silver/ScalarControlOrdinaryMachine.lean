@@ -59,9 +59,6 @@ theorem Successor.entry {file p scope before after} (step : Successor (file := f
     (localFrame : p.Local scope) (entry : p.Entry scope before) : p.Entry scope after :=
   entry.withScan localFrame.role after (Nat.le_trans entry.started step.forward) step.bounded step.facts.cells step.facts.path
 
-abbrev OriginalBody.Reading {file} (p : OriginalBody file) (scope : Scope) (flag : Bool) (before after : ApplicationScan) :=
-  BlockReading file scope (p.sources.bodies scope.catalog) p.layout (p.sources.lengths [] scope.ctx) (p.Traits scope flag) before after
-
 structure Result {file} (p : OriginalBody file) (routine : Routine) (scope : Scope) (before after : ApplicationScan) : Prop where
   returned : Successor p scope before after
   advanced : Strict routine = true → before.scan.position < after.scan.position
@@ -82,8 +79,8 @@ def OriginalBody.SoundCalls {file} (p : OriginalBody file) (run : BodyReader) : 
 theorem OriginalBody.Entry.basicResult {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
     (localFrame : p.Local scope) (positive : (p.site scope before).read.scan.position ≠ 0) :
     Result p .statement scope before (p.site scope before).read := by
-  obtain ⟨decoded, flag, advance⟩ := entry.basic positive
+  obtain ⟨reading, flag, advance⟩ := entry.basicReading positive
   have next := entry.basicReturned localFrame.role positive
-  exact ⟨⟨next.bounded, ⟨next.compatible, next.path⟩, flag, Nat.le_of_lt advance⟩, fun _ => advance, ⟨decoded⟩⟩
+  exact ⟨⟨next.bounded, ⟨next.compatible, next.path⟩, flag, Nat.le_of_lt advance⟩, fun _ => advance, reading⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary

@@ -22,22 +22,20 @@ theorem OriginalBody.Entry.basicReturned {file p scope before} (entry : Original
   rw [ctx] at good
   exact entry.withScan role _ (Nat.le_trans entry.started (Nat.le_of_lt advance)) good.1 good.2.cells good.2.path
 
-def OriginalBody.Traits {file} (p : OriginalBody file) (scope : Scope) (permission : Bool) (code : Block) : Prop :=
-  code.LoopScopes scope.ctx ∧ code.LocalBinders p.layout ∧
-    ((permission = false ∨ (scope.catalog.role = .closedLocal ∧ scope.procedures.items = [])) → code.NoProcedures)
-
 theorem OriginalBody.empty_traits {file} (p : OriginalBody file) (scope : Scope) (permission : Bool) :
-    p.Traits scope permission .empty := ⟨trivial, trivial, fun _ => trivial⟩
+    p.Traits scope permission .empty := ⟨trivial, trivial, fun _ => trivial, trivial⟩
 
 theorem OriginalBody.append_traits {file p scope flag a b}
     (one : OriginalBody.Traits (file := file) p scope flag a) (two : p.Traits scope flag b) :
     p.Traits scope flag (a.append b) :=
-  ⟨one.1.append two.1, one.2.1.append two.2.1, fun h => (one.2.2 h).append (two.2.2 h)⟩
+  ⟨one.1.append two.1, one.2.1.append two.2.1, fun h => (one.2.2.1 h).append (two.2.2.1 h),
+    ProcedureTables.selected_append one.2.2.2 two.2.2.2⟩
 
 theorem OriginalBody.choice_traits {file p scope flag yes no} (guard : Control.Arm)
     (a : OriginalBody.Traits (file := file) p scope flag yes) (b : p.Traits scope flag no) :
     p.Traits scope flag (.conditional guard yes no .empty) :=
-  ⟨⟨a.1, b.1, trivial⟩, ⟨a.2.1, b.2.1, trivial⟩, fun h => ⟨a.2.2 h, b.2.2 h, trivial⟩⟩
+  ⟨⟨a.1, b.1, trivial⟩, ⟨a.2.1, b.2.1, trivial⟩, fun h => ⟨a.2.2.1 h, b.2.2.1 h, trivial⟩,
+    ⟨a.2.2.2, b.2.2.2, trivial⟩⟩
 
 /-- Local and Main roots retain their actual catalogue throughout the
 ordinary scanner. The two reader families are instantiated at the copied

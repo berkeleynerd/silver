@@ -48,11 +48,12 @@ theorem loop_result {file p run scope before} (sound : OriginalBody.SoundCalls (
   have disabled : (before.allowProcedureCalls = false ∨ (scope.catalog.role = .closedLocal ∧ scope.procedures.items = [])) →
       full.NoProcedures := by
     intro absent
-    refine ⟨props.2.2 ?_, trivial⟩
+    refine ⟨props.2.2.1 ?_, trivial⟩
     change (s.enter r).allowProcedureCalls = false ∨ (scope.catalog.role = .closedLocal ∧ scope.procedures.items = [])
     rw [permit]
     exact absent
-  refine ⟨⟨?_, ?_, ?_, Nat.le_of_lt source.advanced⟩, fun _ => source.advanced, ⟨full, decoded, scopes, locals, disabled⟩⟩
+  refine ⟨⟨?_, ?_, ?_, Nat.le_of_lt source.advanced⟩, fun _ => source.advanced,
+    ⟨full, decoded, scopes, locals, disabled, props.2.2.2, trivial⟩⟩
   · rw [source.ended]
     exact fixedAfter_result_bound file.prefixBytes _ ";" false (by decide)
   · rw [source.exit_fields.1]
@@ -94,6 +95,7 @@ theorem OriginalBody.ordinary_read {file} (p : OriginalBody file) {scope before 
     let out := p.executeFuel fuel (.read stop) scope before
     p.Decode scope before out ∧ p.Entry scope out ∧ out.allowProcedureCalls = true ∧ before.scan.position < out.scan.position := by
   have result := p.executeFuel_sound fuel (.read stop) scope before localFrame entry trivial positive
-  exact ⟨result.original.decoded, result.returned.entry localFrame entry, result.returned.flag.trans enabled, result.advanced rfl⟩
+  exact ⟨OriginalBody.Reading.decode result.original, result.returned.entry localFrame entry,
+    result.returned.flag.trans enabled, result.advanced rfl⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary
