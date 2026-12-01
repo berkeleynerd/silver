@@ -17,7 +17,7 @@ structure LocalProcedure where
   bound : ParserState
   ready : ParserState
   outputs : List OutputPrefix.Row
-  statements : Statements.Block
+  statements : ControlBlocks.Block
 
 def LocalProcedure.inputStart (d : LocalProcedure) : ParserState :=
   {d.bound with position := fixedAfter d.file.prefixBytes d.bound.position "begin" true}
@@ -66,11 +66,11 @@ noncomputable def LocalProcedure.run (d : LocalProcedure) (prior : Prefix)
     (installInputs d.locals.control stores.frame (ScalarProcedures.inputTypes d.signature.formals) values) stores
   let initialized ← OutputPrefix.runOutputs d.inputStart d.locals.control.scalarNames.length
     ((closedPrefix prior).bodies emptyFrame) d.outputs initial
-  let final ← Statements.Block.run d.context (procedureEnvironment prior earlier) localLayout initialized d.statements
+  let final ← ControlBlocks.Block.run d.context (procedureEnvironment prior earlier) localLayout initialized d.statements
   return d.targets.map (outputValue final.shared.locals)
 
 def LocalProcedure.bodyCheck (d : LocalProcedure) (prior : Prefix) : Option Statements.CheckResult :=
-  Statements.Block.check d.context ((closedPrefix prior).bodies emptyFrame)
+  ControlBlocks.Block.check d.context localLayout ((closedPrefix prior).bodies emptyFrame)
     (d.context.flow d.start.scan.facts) d.statements
 
 noncomputable def LocalProcedure.initializerChecks (d : LocalProcedure) (arguments : Bool) (header : ParserState) (prior : Prefix) :
@@ -82,7 +82,7 @@ noncomputable def LocalProcedure.initializerChecks (d : LocalProcedure) (argumen
 /-- All premises describe the original scanner and its frame layout. In
 particular, neither fitting results nor safe body execution are premises. -/
 structure ProcedureAt (d : LocalProcedure) (outer : ParserState) (arguments : Bool) (prior : Prefix)
-    (header : ParserState) (lengths : ConditionGrammar d.file.prefixBytes) (after : ApplicationScan) : Prop where
+    (earlier : ScalarProcedures.Environment) (header : ParserState) (lengths : ConditionGrammar d.file.prefixBytes) (after : ApplicationScan) : Prop where
   fileValid : d.file.Valid
   headerRead : ClosedHeaderAt d.file.prefixBytes outer arguments true header
   headerValid : Expressions.ValidState d.file.prefixBytes header
@@ -101,14 +101,16 @@ structure ProcedureAt (d : LocalProcedure) (outer : ParserState) (arguments : Bo
   outputReaders : let ctx := procedurePrefixContext d.inputStart d.locals.control.scalarNames.length
     (reachedSource d.file ctx (ProcedureBodyNative.closedCatalog header) ⟨0, 0⟩ (fun facts => ctx.flow facts)
       ((closedPrefix prior).bodies emptyFrame) lengths).Valid ctx (fun facts => ctx.flow facts) ((closedPrefix prior).bodies emptyFrame)
-  body : Statements.SourceAt d.file d.context (ProcedureBodyNative.closedCatalog header)
-    ((closedPrefix prior).bodies emptyFrame) lengths d.start d.statements after
+  body : ControlBlocks.Composition d.file d.context (ProcedureBodyNative.closedCatalog header)
+    ((closedPrefix prior).bodies emptyFrame) localLayout lengths d.start d.statements after
+  bodyScope : d.statements.Silent
+  bodyCalls : d.statements.CallsMatch (procedureEnvironment prior earlier)
   bodyReaders : Statements.ReaderFacts d.file d.context (ProcedureBodyNative.closedCatalog header)
     ((closedPrefix prior).bodies emptyFrame) lengths
   modes : ∀ formal ∈ d.signature.formals, formal.mode = .input ∨ formal.domain.IsScalar
 
-theorem ProcedureAt.contextPure {d outer arguments prior header lengths after}
-    (source : ProcedureAt d outer arguments prior header lengths after) : d.context.pure = true := by
+theorem ProcedureAt.contextPure {d outer arguments prior earlier header lengths after}
+    (source : ProcedureAt d outer arguments prior earlier header lengths after) : d.context.pure = true := by
   have locals := source.headerRead.bodyRanges (readStoredObjects_source source.declarations)
   change d.ready.pure = true
   calc
@@ -123,8 +125,8 @@ theorem ProcedureAt.contextPure {d outer arguments prior header lengths after}
       exact preserved
     _ = true := header_pure source.headerRead
 
-theorem ProcedureAt.noArguments {d outer arguments prior header lengths after}
-    (source : ProcedureAt d outer arguments prior header lengths after) : d.context.hasArguments = false := by
+theorem ProcedureAt.noArguments {d outer arguments prior earlier header lengths after}
+    (source : ProcedureAt d outer arguments prior earlier header lengths after) : d.context.hasArguments = false := by
   have locals := source.headerRead.bodyRanges (readStoredObjects_source source.declarations)
   have absent := (congrArg ParserState.dynamicFirst source.parameters.fields).trans
     ((congrArg ParserState.dynamicFirst locals.fields).trans source.headerRead.emptyObjects.2.2.2)
@@ -133,13 +135,13 @@ theorem ProcedureAt.noArguments {d outer arguments prior header lengths after}
   rw [ready]
   rfl
 
-theorem ProcedureAt.bodyEffects {d outer arguments prior header lengths after}
-    (source : ProcedureAt d outer arguments prior header lengths after)
-    {env layout state out} (ran : Statements.Block.run d.context env layout state d.statements = some out) :
-    out.effects = state.effects := source.body.pure_effects source.contextPure source.noArguments ran
+theorem ProcedureAt.bodyEffects {d outer arguments prior earlier header lengths after}
+    (source : ProcedureAt d outer arguments prior earlier header lengths after)
+    {env layout state out} (ran : ControlBlocks.Block.run d.context env layout state d.statements = some out) :
+    out.effects = state.effects := d.statements.silent_effects source.bodyScope ran
 
-theorem ProcedureAt.outputLayout {d outer arguments prior header lengths after}
-    (source : ProcedureAt d outer arguments prior header lengths after) : OutputLayout d.context.analysis d.targets := by
+theorem ProcedureAt.outputLayout {d outer arguments prior earlier header lengths after}
+    (source : ProcedureAt d outer arguments prior earlier header lengths after) : OutputLayout d.context.analysis d.targets := by
   have declarations := readStoredObjects_source source.declarations
   have valid := declarations.closedValid source.headerValid
     (source.headerRead.emptyObjects.1 ▸ ScalarMetadata.headerReady_empty)
@@ -155,9 +157,9 @@ theorem ProcedureAt.outputLayout {d outer arguments prior header lengths after}
 /-- An invocation uses actual initializer values, evaluates every out RHS in
 one input frame, executes the written body, and reads its written formal cells.
 The returned checks are exactly the initializer, prefix and body checks. -/
-theorem ProcedureAt.invocation {d outer arguments prior header lengths after}
-    (source : ProcedureAt d outer arguments prior header lengths after) {schema : StateSchema}
-    (safe : prior.Valid schema) (earlier : ScalarProcedures.Environment)
+theorem ProcedureAt.invocation {d outer arguments prior earlier header lengths after}
+    (source : ProcedureAt d outer arguments prior earlier header lengths after) {schema : StateSchema}
+    (safe : prior.Valid schema) (earlierValid : earlier.Valid)
     {values : List ScalarFunctions.Value} (fitting : ArgumentsFit (ScalarProcedures.inputTypes d.signature.formals) values) :
     ∃ initChecks bodyChecks result,
       d.initializerChecks arguments header prior = some initChecks ∧
@@ -184,9 +186,11 @@ theorem ProcedureAt.invocation {d outer arguments prior header lengths after}
       (d.outputs.map (OutputPrefix.Row.domain d.inputStart d.locals.control.scalarNames.length)) outputs initial).Fits
       d.context localLayout [] (d.context.flow d.start.scan.facts) := outputsFit
   have emptyValid : StateSchema.Valid [] := by simp [StateSchema.Valid]
-  obtain ⟨bodyChecks, final, bodyChecked, bodyDischarged, bodyRan, finalFit⟩ := source.body.checked_run
-    (env := procedureEnvironment prior earlier) (reference := emptyFrame) source.bodyReaders priorValid emptyValid
-    (localLayout_context d.context.analysis) bodyFit
+  obtain ⟨bodyChecks, bodyChecked, bodyDischarged⟩ := source.body.checked source.bodyReaders
+  obtain ⟨final, bodyRan, finalFit⟩ := source.body.executed
+    (env := procedureEnvironment prior earlier) (reference := emptyFrame) source.bodyReaders priorValid
+    ⟨earlierValid, SharedEnvironment.empty_typed [], SharedEnvironment.empty_localOn.footprints⟩
+    source.bodyCalls emptyValid (localLayout_context d.context.analysis) bodyFit d.statements.localBinders
   refine ⟨initChecks, bodyChecks, d.targets.map (outputValue final.shared.locals), initChecked, initDischarged,
     bodyChecked, ?_, ?_, ?_⟩
   · rw [discharged_append, outputsChecked, bodyDischarged]; rfl
@@ -194,11 +198,11 @@ theorem ProcedureAt.invocation {d outer arguments prior header lengths after}
     change (do
       let entered ← OutputPrefix.runOutputs d.inputStart d.locals.control.scalarNames.length
         ((closedPrefix prior).bodies emptyFrame) d.outputs initial
-      let final ← Statements.Block.run d.context (procedureEnvironment prior earlier) localLayout entered d.statements
+      let final ← ControlBlocks.Block.run d.context (procedureEnvironment prior earlier) localLayout entered d.statements
       pure (d.targets.map (outputValue final.shared.locals))) = _
     rw [outputsRan]
     change (do
-      let final ← Statements.Block.run d.context (procedureEnvironment prior earlier) localLayout _ d.statements
+      let final ← ControlBlocks.Block.run d.context (procedureEnvironment prior earlier) localLayout _ d.statements
       pure (d.targets.map (outputValue final.shared.locals))) = _
     rw [bodyRan]; rfl
   · have fit := outputValues_fit source.outputLayout finalFit.declared
@@ -206,8 +210,8 @@ theorem ProcedureAt.invocation {d outer arguments prior header lengths after}
     exact fit
 
 /-- Static discharge is independent of whether the procedure is ever called. -/
-theorem ProcedureAt.checked {d outer arguments prior header lengths after}
-    (source : ProcedureAt d outer arguments prior header lengths after) {schema : StateSchema}
+theorem ProcedureAt.checked {d outer arguments prior earlier header lengths after}
+    (source : ProcedureAt d outer arguments prior earlier header lengths after) {schema : StateSchema}
     (safe : prior.Valid schema) :
     ∃ initChecks bodyChecks,
       d.initializerChecks arguments header prior = some initChecks ∧
@@ -242,9 +246,9 @@ noncomputable def LocalProcedure.append (d : LocalProcedure) (prior : Prefix)
   ⟨earlier.signatures ++ [d.signature], fun identity inputs =>
     if identity = earlier.signatures.length + 1 then (d.run prior earlier inputs).getD [] else earlier.values identity inputs⟩
 
-theorem ProcedureAt.append_valid {d outer arguments prior header lengths after}
-    (source : ProcedureAt d outer arguments prior header lengths after) {schema : StateSchema}
-    (safe : prior.Valid schema) {earlier : ScalarProcedures.Environment} (valid : earlier.Valid) :
+theorem ProcedureAt.append_valid {d outer arguments prior earlier header lengths after}
+    (source : ProcedureAt d outer arguments prior earlier header lengths after) {schema : StateSchema}
+    (safe : prior.Valid schema) (valid : earlier.Valid) :
     (d.append prior earlier).Valid := by
   intro identity signature found inputs fitting
   by_cases newest : identity = earlier.signatures.length + 1
@@ -252,7 +256,7 @@ theorem ProcedureAt.append_valid {d outer arguments prior header lengths after}
     have same : d.signature = signature := by
       simpa only [LocalProcedure.append, ScalarProcedures.lookup_append_new, Option.some.injEq] using found
     subst signature
-    obtain ⟨_, _, result, _, _, _, _, ran, contained⟩ := source.invocation safe earlier fitting
+    obtain ⟨_, _, result, _, _, _, _, ran, contained⟩ := source.invocation safe valid fitting
     simpa only [LocalProcedure.append, ↓reduceIte, ran, Option.getD_some] using contained
   · have positive := ScalarProcedures.lookup_nonzero found
     have old : ScalarProcedures.lookup earlier.signatures identity = some signature := by

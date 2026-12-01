@@ -75,7 +75,8 @@ structure LocalAt (d : LocalFunction) (outer : ParserState) (arguments : Bool) (
       (storedReaders d.file closedContext scope) header emptyFacts = some d.locals
   parameters : ParameterFramesAt d.locals.control d.locals.control.firstParameter d.bound
   body : TailAt d.file d.context (ExpressionFunctions.localCatalog header)
-    ((closedPrefix prior).bodies emptyFrame) lengths d.start d.tail after d.resultType
+    ((closedPrefix prior).bodies emptyFrame) localLayout lengths d.start d.tail after d.resultType
+  bodyScope : d.tail.statements.Silent ∧ d.tail.statements.NoProcedures
   bodyReaders : Statements.ReaderFacts d.file d.context (ExpressionFunctions.localCatalog header)
     ((closedPrefix prior).bodies emptyFrame) lengths
   arrays : d.context.ArraysReady d.file.prefixBytes
@@ -116,9 +117,9 @@ theorem LocalAt.noArguments {d outer arguments prior header lengths after}
 
 theorem LocalAt.bodyEffects {d outer arguments prior header lengths after}
     (source : LocalAt d outer arguments prior header lengths after)
-    {env layout state out} (ran : Statements.Block.run d.context env layout state d.tail.statements = some out) :
+    {env layout state out} (ran : ControlBlocks.Block.run d.context env layout state d.tail.statements = some out) :
     out.effects = state.effects :=
-  source.body.statements.pure_effects source.contextPure source.noArguments ran
+  d.tail.statements.silent_effects source.bodyScope.1 ran
 
 /-- A source-derived local definition is callable over its entire declared
 formal product, including unused routines. Its value is the original tail's
@@ -136,7 +137,10 @@ theorem LocalAt.sound {d outer arguments prior header lengths after}
         d.context localLayout [] (d.context.flow d.start.scan.facts) := fit
   have emptyValid : StateSchema.Valid [] := by simp [StateSchema.Valid]
   obtain ⟨checks, value, _, _, executed, contained⟩ := source.body.checked_run (env := localEnvironment prior) (reference := emptyFrame) source.bodyReaders source.arrays
-    (closedPrefix_valid safe) emptyValid (localLayout_context d.context.analysis) runtimeFits
+    (closedPrefix_valid safe)
+    ⟨ScalarProcedures.Environment.empty_valid, SharedEnvironment.empty_typed [], SharedEnvironment.empty_localOn.footprints⟩
+    (d.tail.statements.noProcedures_match source.bodyScope.2 _) (d.tail.statements.localBinders)
+    emptyValid (localLayout_context d.context.analysis) runtimeFits
   refine ⟨value, ?_, contained⟩
   change d.run prior values = some value
   rw [LocalFunction.run, initialized]
@@ -159,7 +163,7 @@ theorem LocalAt.checked {d outer arguments prior header lengths after}
     ∃ initChecks bodyChecks,
       d.initializerChecks arguments header prior = some initChecks ∧
       (∀ check ∈ initChecks, check.InFragment) ∧
-      d.tail.check d.context ((closedPrefix prior).bodies emptyFrame) (d.context.flow d.start.scan.facts)
+      d.tail.check d.context localLayout ((closedPrefix prior).bodies emptyFrame) (d.context.flow d.start.scan.facts)
         (RoutineReturn.domain d.resultType) = some bodyChecks ∧ discharged bodyChecks = true := by
   have elaboration := source.headerRead.originalElaboration source.fileValid source.outerValid source.first prior safe source.declarations
   obtain ⟨initChecks, initChecked, initDischarged⟩ := elaboration.obligations
