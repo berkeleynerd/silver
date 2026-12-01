@@ -1430,3 +1430,61 @@ integrate as `1a8da2a085` and `c8b3500104`, backed by worker checks
 stores while extending subtype/named-array metadata and collecting both bound
 checks. The full source-certificate run has now completed its aggregate
 certificate and continues with the final helper target and fresh audit.
+
+### Authoritative reader source and routine joins — December 1, through 01:21 UTC
+
+The [01:21 index](resumed-0121-run-index.json) retains 56 completed managed
+attempts in this interval: 18 successes, 37 failures and one interruption.
+Failures remain failures; most are short focused elaboration attempts. The
+index uses terminal time, so it includes the long source check that began the
+previous evening. These are partial checks with incremental object reuse,
+not a complete native or Lean checkpoint.
+
+`20261130T220828-162aa2141b1b` finished at 00:55:10 UTC. All eight relocated
+OutputBodyLines certificate chunks, their aggregate and the eight-helper
+`Silver.ScalarOutputReaderSourceChecks` target passed, followed by a fresh
+audit of 270 modules and 108,062 declarations. The runner took 10,000.909 s;
+the build took 9,970.084 s and the audit 7.267 s. Its source target is
+`bbc7d6ee335b456483f063e75cb9d1366efb9f8e`, integrated as `3fba28ed68`.
+The original Ada file has SHA256
+`ec82bcd6863ef0b9c7d4e69635520d0415266f7149b0a6e02cc9b6f73962515a`.
+This establishes the named eight helpers, not every consumer or endpoint.
+
+The successor consumer-source check `20261201T005643-737c70f4123c` reuses this
+same physical proof workspace after its source snapshot advanced to
+`7268d9fe1d`. The retained [cache-transfer record](source-reuse/462-consumer-source-seed.json.gz)
+names the original successful run, source/object hashes and build times,
+unchanged Ada/generator/tools, and the destination fingerprint. Its
+uncompressed SHA256 is
+`bd5b56060f7f41a76d727e098d4010c3ff754ca7a07cb1c3e48e54f753c8aa70`.
+That successor is still running at this cutoff.
+
+The ordinary local function/procedure checks now include actual invocation
+frames, unused-definition obligations, closed-body effect preservation and
+the exact native wrapper's body/return/closing-name observations. The
+function/purity reconciliation `20261201T011309-85fcc98c307d` passes 642
+audited modules and 56,661 declarations at `75aa79755d`. The earlier handoff
+count of 645 was Lake's build-job count, not the audit's module count.
+The array-write operand result at `968a5c67e7`, run
+`20261201T011902-05a237090b88`, passes 503 audited modules and 42,094
+declarations; its commit message's 504 likewise counts Lake jobs. It checks
+both original operands and the explicit index obligation; its native source
+join and statement constructor remain in progress.
+
+Package completion/catalogue source fragments, success-to-prefix steps and
+the complete declared completion postcondition pass focused checks through
+`778c93baf9`. Main's interleaved object/type/routine walk integrates as
+`40a91c705f`, backed by `20261201T011908-de359c48186c` (659 modules,
+57,353 declarations). Its conclusion runs the actual object declarations
+and preserves the exact callable prefixes while collecting all source-order
+checks. Constructing that walk from positive raw native helper results
+remains necessary at the program endpoints.
+
+Native containing-unit run `20261130T211729-e7b57117a8fc` remains active.
+The host detects eight CPUs; thread affinity checks keep that process tree
+on 0–3, the initializer stream on 4, package/root focused checks serially on
+5, the authoritative source check on 6, and reader/root focused checks
+serially on 7. No process outside this allocation was launched for a proof.
+Mixed output/text, array writes, procedure calls, control-flow source joins,
+ordinary package callable construction, both final endpoints, complete
+assurance, final regression/Rosetta coverage and delivery review remain open.
