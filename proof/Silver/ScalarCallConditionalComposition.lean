@@ -3,6 +3,7 @@ module
 public import Silver.ScalarCallControlCondition
 public import Silver.ScalarCallStatementProgress
 public import Silver.ScalarCallLoopHeader
+public import Silver.ScalarCallProcedureStatementSource
 
 @[expose] public section
 
@@ -14,27 +15,32 @@ An elsif is a conditional in the false alternative. -/
 inductive Block
   | empty
   | basic (head : Statements.Statement) (rest : Block)
+  | procedure (call : ProcedureCall.Statement) (rest : Block)
   | conditional (arm : Control.Arm) (yes no rest : Block)
   | iteration (inner : ParseContext) (index : Nat) (header : Loops.Header) (body rest : Block)
 
-def Block.check (ctx : ParseContext) (bodies : Bodies) (flow : Flow) : Block → Option Statements.CheckResult
+def Block.check (ctx : ParseContext) (layout : FrameLayout) (bodies : Bodies) (flow : Flow) : Block → Option Statements.CheckResult
   | .empty => some ⟨flow, []⟩
   | .basic head rest => do
     let first ← head.check ctx bodies flow
-    let tail ← rest.check ctx bodies first.flow
+    let tail ← rest.check ctx layout bodies first.flow
     return ⟨tail.flow, first.obligations ++ tail.obligations⟩
+  | .procedure call rest => do
+    let checks ← call.payload.check (callerAt ctx) bodies flow
+    let tail ← rest.check ctx layout bodies (call.after ctx layout flow)
+    return ⟨tail.flow, checks ++ tail.obligations⟩
   | .conditional arm yes no rest => do
     let flows ← arm.condition.original.value.term.analyze (callerAt ctx)
       (checkAt (expressionActualOps (callerAt ctx)) arm.condition.original.value.entries bodies) flow
-    let positive ← yes.check ctx bodies (flows true)
-    let negative ← no.check ctx bodies (flows false)
-    let tail ← rest.check ctx bodies (positive.flow.join negative.flow)
+    let positive ← yes.check ctx layout bodies (flows true)
+    let negative ← no.check ctx layout bodies (flows false)
+    let tail ← rest.check ctx layout bodies (positive.flow.join negative.flow)
     return ⟨tail.flow, arm.checks ctx bodies flow ++ positive.obligations ++ negative.obligations ++ tail.obligations⟩
 
   | .iteration inner index header body rest => do
     if !header.check ctx bodies flow index then none else
-    let iteration ← body.check inner bodies (header.entry ctx flow index)
-    let tail ← rest.check ctx bodies (header.exit ctx flow iteration.flow)
+    let iteration ← body.check inner layout bodies (header.entry ctx flow index)
+    let tail ← rest.check ctx layout bodies (header.exit ctx flow iteration.flow)
     return ⟨tail.flow, header.obligations ctx bodies flow ++ iteration.obligations ++ tail.obligations⟩
 
 def Block.run (ctx : ParseContext) (env : Statements.Environment) (layout : FrameLayout)
@@ -42,6 +48,9 @@ def Block.run (ctx : ParseContext) (env : Statements.Environment) (layout : Fram
   | .empty => some state
   | .basic head rest => do
     let next ← head.run ctx env layout state
+    rest.run ctx env layout next
+  | .procedure call rest => do
+    let next ← call.run ctx env layout state
     rest.run ctx env layout next
   | .conditional arm yes no rest => do
     let truth ← arm.choose ctx (env.functions.bodies state.shared.globals) (state.state layout)
@@ -56,32 +65,45 @@ def Block.run (ctx : ParseContext) (env : Statements.Environment) (layout : Fram
 These facts are derived from the original declaration and loop allocation. -/
 def Block.LocalBinders (layout : FrameLayout) : Block → Prop
   | .empty => True
-  | .basic _ rest => rest.LocalBinders layout
+  | .basic _ rest | .procedure _ rest => rest.LocalBinders layout
   | .conditional _ yes no rest => yes.LocalBinders layout ∧ no.LocalBinders layout ∧ rest.LocalBinders layout
   | .iteration _ index _ body rest =>
     (∃ identity, layout.integers index = .local identity) ∧ body.LocalBinders layout ∧ rest.LocalBinders layout
+
+/-- Each resolved call names a declaration in the reached runtime prefix.
+This is metadata correspondence, separate from that prefix's universal safety. -/
+def Block.CallsMatch (env : Statements.Environment) : Block → Prop
+  | .empty => True
+  | .basic _ rest => rest.CallsMatch env
+  | .procedure call rest => call.Matches env ∧ rest.CallsMatch env
+  | .conditional _ yes no rest => yes.CallsMatch env ∧ no.CallsMatch env ∧ rest.CallsMatch env
+  | .iteration _ _ _ body rest => body.CallsMatch env ∧ rest.CallsMatch env
 
 /-- The composition argument uses the original basic readings and the actual
 guard outcomes. The native control walk must separately establish its token,
 cursor and mask transitions; this relation does not assert that correspondence.
 In particular both child bodies are required before their joined continuation. -/
-inductive Walk (file : OriginalFile) (catalog : Visibility.Catalog) (bodies : Bodies) :
+inductive Walk (file : OriginalFile) (catalog : Visibility.Catalog) (bodies : Bodies) (layout : FrameLayout) :
     (ctx : ParseContext) → ConditionGrammar file.prefixBytes → ApplicationScan → Block → ApplicationScan → Prop
-  | empty {ctx lengths scan} : Walk file catalog bodies ctx lengths scan .empty scan
+  | empty {ctx lengths scan} : Walk file catalog bodies layout ctx lengths scan .empty scan
   | basic {ctx lengths before middle after head rest}
       (headRead : Statements.StepAt file ctx catalog bodies lengths before head middle)
-      (tail : Walk file catalog bodies ctx lengths middle rest after) :
-      Walk file catalog bodies ctx lengths before (.basic head rest) after
+      (tail : Walk file catalog bodies layout ctx lengths middle rest after) :
+      Walk file catalog bodies layout ctx lengths before (.basic head rest) after
+  | procedure {ctx lengths before middle after call rest}
+      (headRead : ProcedureCall.At file ctx catalog bodies layout before call middle)
+      (tail : Walk file catalog bodies layout ctx lengths middle rest after) :
+      Walk file catalog bodies layout ctx lengths before (.procedure call rest) after
   | conditional {ctx lengths} {before testInput yesAfter noInput noAfter joined after : ApplicationScan}
       {arm : Control.Arm} {yes no rest : Block}
       (guard : Control.Original file ctx catalog (fun f => ctx.flow f) bodies testInput arm)
       (incoming : testInput.scan.facts = before.scan.facts)
-      (positive : Walk file catalog bodies ctx lengths arm.thenInput yes yesAfter)
-      (negative : Walk file catalog bodies ctx lengths noInput no noAfter)
+      (positive : Walk file catalog bodies layout ctx lengths arm.thenInput yes yesAfter)
+      (negative : Walk file catalog bodies layout ctx lengths noInput no noAfter)
       (falseInput : noInput.scan.facts = arm.condition.whenFalse)
       (join : ctx.flow joined.scan.facts = (ctx.flow yesAfter.scan.facts).join (ctx.flow noAfter.scan.facts))
-      (tail : Walk file catalog bodies ctx lengths joined rest after) :
-      Walk file catalog bodies ctx lengths before (.conditional arm yes no rest) after
+      (tail : Walk file catalog bodies layout ctx lengths joined rest after) :
+      Walk file catalog bodies layout ctx lengths before (.conditional arm yes no rest) after
 
   | iteration {ctx inner lengths innerLengths before bodyInput bodyAfter joined after index header body rest}
       (operands : Loops.Header.Operands file ctx header)
@@ -90,21 +112,21 @@ inductive Walk (file : OriginalFile) (catalog : Visibility.Catalog) (bodies : Bo
       (names : inner.names.shape = ctx.names.shape)
       (bodyReaders : Statements.ReaderFacts file inner catalog bodies innerLengths)
       (entered : inner.flow bodyInput.scan.facts = header.entry ctx (ctx.flow before.scan.facts) index)
-      (inside : Walk file catalog bodies inner innerLengths bodyInput body bodyAfter)
+      (inside : Walk file catalog bodies layout inner innerLengths bodyInput body bodyAfter)
       (exited : ctx.flow joined.scan.facts = header.exit ctx (ctx.flow before.scan.facts) (inner.flow bodyAfter.scan.facts))
-      (tail : Walk file catalog bodies ctx lengths joined rest after) :
-      Walk file catalog bodies ctx lengths before (.iteration inner index header body rest) after
+      (tail : Walk file catalog bodies layout ctx lengths joined rest after) :
+      Walk file catalog bodies layout ctx lengths before (.iteration inner index header body rest) after
 
 abbrev Composition (file : OriginalFile) (ctx : ParseContext) (catalog : Visibility.Catalog)
-    (bodies : Bodies) (lengths : ConditionGrammar file.prefixBytes) := Walk file catalog bodies ctx lengths
+    (bodies : Bodies) (layout : FrameLayout) (lengths : ConditionGrammar file.prefixBytes) := Walk file catalog bodies layout ctx lengths
 
 /-- Check every branch on its own reached flow and concatenate all its
 obligations before the continuation. This does not depend on running the guard
 or on whether a body is reachable in a particular invocation. -/
-theorem Composition.checked {file ctx catalog bodies lengths before code after}
-    (source : Composition file ctx catalog bodies lengths before code after)
+theorem Composition.checked {file ctx catalog bodies layout lengths before code after}
+    (source : Composition file ctx catalog bodies layout lengths before code after)
     (readers : Statements.ReaderFacts file ctx catalog bodies lengths) :
-    ∃ checks, code.check ctx bodies (ctx.flow before.scan.facts) = some ⟨ctx.flow after.scan.facts, checks⟩ ∧
+    ∃ checks, code.check ctx layout bodies (ctx.flow before.scan.facts) = some ⟨ctx.flow after.scan.facts, checks⟩ ∧
       discharged checks = true := by
   induction source with
   | empty => exact ⟨[], rfl, rfl⟩
@@ -114,6 +136,13 @@ theorem Composition.checked {file ctx catalog bodies lengths before code after}
     refine ⟨first ++ rest, ?_, ?_⟩
     · simp [Block.check, headChecked, tailChecked]
     · rw [discharged_append, headDischarged, tailDischarged]; rfl
+  | @procedure ctx lengths before middle after call code head tail ih =>
+    obtain ⟨_, checked, discharged, flow⟩ := head.facts
+    obtain ⟨rest, tailChecked, tailDischarged⟩ := ih readers
+    rw [flow] at tailChecked
+    refine ⟨call.payload.obligations (callerAt ctx) bodies (ctx.flow before.scan.facts) ++ rest, ?_, ?_⟩
+    · simp [Block.check, checked, tailChecked]
+    · rw [Predicate.discharged_append, discharged, tailDischarged]; rfl
   | @conditional ctx lengths before testInput yesAfter noInput noAfter joined after arm yes no rest
       guard incoming positive negative falseInput join tail ihYes ihNo ihTail =>
     obtain ⟨positiveChecks, positiveChecked, positiveDischarged⟩ := ihYes readers
@@ -128,13 +157,13 @@ theorem Composition.checked {file ctx catalog bodies lengths before code after}
     refine ⟨arm.checks ctx bodies (ctx.flow before.scan.facts) ++ positiveChecks ++ negativeChecks ++ tailChecks, ?_, ?_⟩
     · simp only [Block.check, guardChecked]
       change (do
-        let p ← yes.check ctx bodies (ctx.flow arm.condition.whenTrue)
-        let n ← no.check ctx bodies (ctx.flow arm.condition.whenFalse)
-        let t ← rest.check ctx bodies (p.flow.join n.flow)
+        let p ← yes.check ctx layout bodies (ctx.flow arm.condition.whenTrue)
+        let n ← no.check ctx layout bodies (ctx.flow arm.condition.whenFalse)
+        let t ← rest.check ctx layout bodies (p.flow.join n.flow)
         pure (⟨t.flow, arm.checks ctx bodies (ctx.flow before.scan.facts) ++ p.obligations ++ n.obligations ++ t.obligations⟩ : Statements.CheckResult)) = _
       rw [positiveChecked, negativeChecked]
       change (do
-        let t ← rest.check ctx bodies ((ctx.flow yesAfter.scan.facts).join (ctx.flow noAfter.scan.facts))
+        let t ← rest.check ctx layout bodies ((ctx.flow yesAfter.scan.facts).join (ctx.flow noAfter.scan.facts))
         pure (⟨t.flow, _ ++ _ ++ _ ++ t.obligations⟩ : Statements.CheckResult)) = _
       rw [tailChecked]
       rfl
@@ -148,48 +177,57 @@ theorem Composition.checked {file ctx catalog bodies lengths before code after}
     rw [exited] at tailChecked
     refine ⟨header.obligations ctx bodies (ctx.flow before.scan.facts) ++ bodyChecks ++ tailChecks, ?_, ?_⟩
     · simp only [Block.check, headerChecked, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-      change (body.check inner bodies (header.entry ctx (ctx.flow before.scan.facts) index)).bind _ = _
+      change (body.check inner layout bodies (header.entry ctx (ctx.flow before.scan.facts) index)).bind _ = _
       rw [bodyChecked]
-      change (rest.check ctx bodies (header.exit ctx (ctx.flow before.scan.facts) (inner.flow bodyAfter.scan.facts))).bind _ = _
+      change (rest.check ctx layout bodies (header.exit ctx (ctx.flow before.scan.facts) (inner.flow bodyAfter.scan.facts))).bind _ = _
       rw [tailChecked]
       rfl
     · rw [discharged_append, discharged_append, header.discharged headerChecked, bodyDischarged, tailDischarged]
       rfl
 
 /-- Structural preservation is proved separately from the body's totality. -/
-theorem Composition.progress {file ctx catalog static lengths before code after}
-    (source : Composition file ctx catalog static lengths before code after)
+theorem Composition.progress {file ctx catalog static layout lengths before code after}
+    (source : Composition file ctx catalog static layout lengths before code after)
     (readers : Statements.ReaderFacts file ctx catalog static lengths)
-    {env : Statements.Environment} {layout : FrameLayout} {state result : Statements.Runtime}
-    (unique : layout.Injective) (ran : code.run ctx env layout state = some result) :
+    {env : Statements.Environment} {schema : StateSchema} {state result : Statements.Runtime}
+    (frame : layout.Context schema ctx.analysis) (locals : code.LocalBinders layout)
+    (ran : code.run ctx env layout state = some result) :
     Loops.Progress ctx.analysis layout state result := by
   induction source generalizing state result with
   | empty => cases ran; exact Loops.Progress.refl _ _ _
   | basic head _ ih =>
     obtain ⟨next, first, rest⟩ := Option.bind_eq_some_iff.mp ran
-    exact (head.progress readers unique first).trans (ih readers rest)
+    exact (head.progress readers frame.unique first).trans (ih readers frame locals rest)
+  | procedure head _ ih =>
+    obtain ⟨next, first, rest⟩ := Option.bind_eq_some_iff.mp ran
+    exact (ProcedureCall.Statement.progress head.facts.2.1 frame first).trans
+      (ih readers frame locals rest)
   | conditional guard incoming positive negative falseInput join tail ihYes ihNo ihTail =>
     obtain ⟨truth, _, selected⟩ := Option.bind_eq_some_iff.mp ran
     cases truth with
     | false =>
       obtain ⟨next, branch, rest⟩ := Option.bind_eq_some_iff.mp selected
-      exact (ihNo readers branch).trans (ihTail readers rest)
+      exact (ihNo readers frame locals.2.1 branch).trans (ihTail readers frame locals.2.2 rest)
     | true =>
       obtain ⟨next, branch, rest⟩ := Option.bind_eq_some_iff.mp selected
-      exact (ihYes readers branch).trans (ihTail readers rest)
+      exact (ihYes readers frame locals.1 branch).trans (ihTail readers frame locals.2.2 rest)
   | iteration operands headerChecked analysis names bodyReaders entered inside exited tail ihBody ihTail =>
     obtain ⟨next, loopRun, restRun⟩ := Option.bind_eq_some_iff.mp ran
-    have moved := Loops.Header.progress unique (fun a b bodyRun => analysis ▸ ihBody bodyReaders bodyRun) loopRun
-    exact moved.trans (ihTail readers restRun)
+    obtain ⟨identity, localIndex⟩ := locals.1
+    have innerFrame : layout.Context schema _ := analysis.symm ▸ frame.withIndex localIndex _
+    have moved := Loops.Header.progress frame.unique
+      (fun a b bodyRun => analysis ▸ ihBody bodyReaders innerFrame locals.2.1 bodyRun) loopRun
+    exact moved.trans (ihTail readers frame locals.2.2 restRun)
 
 /-- Every invocation follows only its selected branch, with the same input,
 validity and rejection state used by the guard. Both branch checks remain in
 `checked`; execution joins the selected exit before running the continuation. -/
 theorem Composition.executed {file ctx catalog lengths before code after}
     {env : Statements.Environment} {reference : Frame} {layout : FrameLayout} {schema : StateSchema}
-    (source : Composition file ctx catalog (env.functions.bodies reference) lengths before code after)
+    (source : Composition file ctx catalog (env.functions.bodies reference) layout lengths before code after)
     (readers : Statements.ReaderFacts file ctx catalog (env.functions.bodies reference) lengths)
-    (prefixValid : env.functions.Valid schema) (valid : schema.Valid)
+    (prefixValid : env.functions.Valid schema) (callable : ProcedureCall.Callable env schema)
+    (matched : code.CallsMatch env) (valid : schema.Valid)
     (frame : layout.Context schema ctx.analysis) {state : Statements.Runtime}
     (fits : state.Fits ctx layout schema (ctx.flow before.scan.facts))
     (locals : code.LocalBinders layout) :
@@ -198,7 +236,14 @@ theorem Composition.executed {file ctx catalog lengths before code after}
   | empty => exact ⟨state, rfl, fits⟩
   | basic head _ ih =>
     obtain ⟨_, next, _, _, firstRun, nextFits⟩ := head.checked_run readers prefixValid valid frame fits
-    obtain ⟨out, restRun, final⟩ := ih readers frame nextFits locals
+    obtain ⟨out, restRun, final⟩ := ih readers matched frame nextFits locals
+    exact ⟨out, by simp [Block.run, firstRun, restRun], final⟩
+  | procedure head _ ih =>
+    obtain ⟨arguments, checked, _, flow⟩ := head.facts
+    obtain ⟨next, firstRun, nextFits, _⟩ := ProcedureCall.Statement.executed
+      arguments checked prefixValid callable matched.1 valid frame fits
+    rw [← flow] at nextFits
+    obtain ⟨out, restRun, final⟩ := ih readers matched.2 frame nextFits locals
     exact ⟨out, by simp [Block.run, firstRun, restRun], final⟩
   | @conditional ctx lengths before testInput yesAfter noInput noAfter joined after arm yes no rest
       guard incoming positive negative falseInput join tail ihYes ihNo ihTail =>
@@ -217,21 +262,21 @@ theorem Composition.executed {file ctx catalog lengths before code after}
       have branchFit : state.Fits ctx layout schema (ctx.flow noInput.scan.facts) := by
         rw [falseInput]
         exact ⟨fits.globals, fits.declared, fits.strings, selected, fits.effects⟩
-      obtain ⟨next, branchRun, nextFits⟩ := ihNo readers frame branchFit locals.2.1
+      obtain ⟨next, branchRun, nextFits⟩ := ihNo readers matched.2.1 frame branchFit locals.2.1
       have joinedFit : next.Fits ctx layout schema (ctx.flow joined.scan.facts) := by
         rw [join]
         exact ⟨nextFits.globals, nextFits.declared, nextFits.strings, Flow.join_right nextFits.allowed, nextFits.effects⟩
-      obtain ⟨out, restRun, final⟩ := ihTail readers frame joinedFit locals.2.2
+      obtain ⟨out, restRun, final⟩ := ihTail readers matched.2.2 frame joinedFit locals.2.2
       exact ⟨out, by simp [Block.run, evaluated, branchRun, restRun], final⟩
     | true =>
       have branchFit : state.Fits ctx layout schema (ctx.flow arm.thenInput.scan.facts) := by
         rw [guard.checked.2.1]
         exact ⟨fits.globals, fits.declared, fits.strings, selected, fits.effects⟩
-      obtain ⟨next, branchRun, nextFits⟩ := ihYes readers frame branchFit locals.1
+      obtain ⟨next, branchRun, nextFits⟩ := ihYes readers matched.1 frame branchFit locals.1
       have joinedFit : next.Fits ctx layout schema (ctx.flow joined.scan.facts) := by
         rw [join]
         exact ⟨nextFits.globals, nextFits.declared, nextFits.strings, Flow.join_left nextFits.allowed, nextFits.effects⟩
-      obtain ⟨out, restRun, final⟩ := ihTail readers frame joinedFit locals.2.2
+      obtain ⟨out, restRun, final⟩ := ihTail readers matched.2.2 frame joinedFit locals.2.2
       exact ⟨out, by simp [Block.run, evaluated, branchRun, restRun], final⟩
 
   | @iteration ctx inner lengths innerLengths before bodyInput bodyAfter joined after index header body rest
@@ -244,11 +289,11 @@ theorem Composition.executed {file ctx catalog lengths before code after}
           result.Fits inner layout schema (inner.flow bodyAfter.scan.facts) ∧
           Loops.Progress inner.analysis layout current result := by
       have inputFit : current.Fits inner layout schema (inner.flow bodyInput.scan.facts) := entered.symm ▸ fit
-      obtain ⟨result, ran, final⟩ := ihBody bodyReaders innerFrame inputFit locals.2.1
-      exact ⟨result, ran, final, Composition.progress inside bodyReaders frame.unique ran⟩
+      obtain ⟨result, ran, final⟩ := ihBody bodyReaders matched.1 innerFrame inputFit locals.2.1
+      exact ⟨result, ran, final, Composition.progress inside bodyReaders innerFrame locals.2.1 ran⟩
     obtain ⟨next, loopRun, nextFits, _⟩ := header.run_sound operands headerChecked prefixValid frame localIndex analysis names bodySound fits
     have joined : next.Fits ctx layout schema (ctx.flow joined.scan.facts) := exited.symm ▸ nextFits
-    obtain ⟨out, tailRun, final⟩ := ihTail readers frame joined locals.2.2
+    obtain ⟨out, tailRun, final⟩ := ihTail readers matched.2 frame joined locals.2.2
     exact ⟨out, by change (header.run ctx env layout index _ state).bind _ = _; rw [loopRun]; exact tailRun, final⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlBlocks
