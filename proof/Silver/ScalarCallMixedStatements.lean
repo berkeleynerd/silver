@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarCallStatementRuntime
+public import Silver.ScalarCallRejectReading
 public import Silver.ScalarCallArrayWriteReading
 public import Silver.ScalarOutputStatementReading
 
@@ -18,6 +19,7 @@ open Predicate Packages PackageBindings ApplicationPackages ApplicationPackageBo
 The source relation below chooses the target at the original statement cursor. -/
 inductive Statement
   | null
+  | reject
   | assignment (target : Target) (value : Assignments.Rhs)
   | arrayAssignment (value : ArrayWrite.Payload)
   | output (value : OutputStatement.Payload)
@@ -36,6 +38,7 @@ def checkedRhs (ctx : ParseContext) (static : Bodies) (flow : Flow) : Assignment
 
 def Statement.check (ctx : ParseContext) (static : Bodies) (flow : Flow) : Statement → Option CheckResult
   | .null => some ⟨flow, []⟩
+  | .reject => some ⟨{flow with path := flow.path.reject}, []⟩
   | .assignment target rhs =>
     if checkedRhs ctx static flow rhs && target.check ctx.analysis (callerAt ctx).booleans rhs.domain then
       some ⟨target.after rhs.domain flow, rhs.obligations (callerAt ctx) static flow target⟩
@@ -53,6 +56,7 @@ def Block.check (ctx : ParseContext) (static : Bodies) (flow : Flow) : Block →
 def Statement.run (ctx : ParseContext) (env : Environment) (layout : FrameLayout)
     (s : Runtime) : Statement → Option Runtime
   | .null => some s
+  | .reject => some (s.emit .reject)
   | .assignment target rhs => do
     let value ← rhs.evaluate ctx (env.functions.bodies s.shared.globals) (s.state layout)
     let _ ← target.checkedWrite value (s.state layout)
@@ -81,6 +85,8 @@ inductive StepAt (file : OriginalFile) (ctx : ParseContext) (catalog : Visibilit
         [.word "null", .symbol ";"]).position) :
       StepAt file ctx catalog static lengths before .null
         {before with scan := bodyTokens file.prefixBytes before.scan [.word "null", .symbol ";"]}
+  | reject {before after} (source : Rejection.At file ctx before after) :
+      StepAt file ctx catalog static lengths before .reject after
   | assignment {before rhs} (present : before.scan.position ≠ 0)
       (selected : basicKind file.prefixBytes ctx before.scan = Basic.assignmentKind rhs)
       (source : Assignments.At file ctx (reachedSource file ctx catalog ⟨0, 0⟩ (fun f => ctx.flow f) static lengths)
@@ -136,6 +142,7 @@ theorem StepAt.checked {file ctx catalog static lengths before item after}
       Predicate.discharged checks = true := by
   cases source with
   | null => exact ⟨[], rfl, rfl⟩
+  | reject original => exact ⟨[], by simp only [Statement.check, original.flow], rfl⟩
   | @assignment rhs present selected original start bounded compatible within accepted progress =>
     let target := functionAssignmentTarget file.prefixBytes ctx before.scan
     let entry := ctx.flow before.scan.facts
@@ -206,6 +213,20 @@ theorem StepAt.checked_run {file ctx catalog lengths before item after}
   obtain ⟨checks, checked, discharged⟩ := source.checked readers
   cases source with
   | null => exact ⟨checks, s, checked, discharged, rfl, fits⟩
+  | reject original =>
+    refine ⟨checks, s.emit .reject, checked, discharged, rfl, ?_⟩
+    rw [original.flow]
+    refine ⟨fits.globals, fits.declared, fits.strings, ⟨?_, fits.allowed.2⟩, ?_⟩
+    · change (ctx.flow before.scan.facts).path.reject.Allows s.inputValid s.input.length
+        ((s.effects ++ [Sequence.Effect.reject]).contains Sequence.Effect.reject)
+      simpa only [List.contains_append, List.contains_cons, beq_self_eq_true, Bool.true_or, Bool.or_true]
+        using PathFacts.Context.reject_sound fits.allowed.1
+    · intro effect member
+      rcases List.mem_append.mp member with earlier | rejected
+      · exact fits.effects effect earlier
+      · have equal := List.mem_singleton.mp rejected
+        subst effect
+        trivial
   | @assignment rhs present selected original start bounded compatible within accepted progress =>
     let target := functionAssignmentTarget file.prefixBytes ctx before.scan
     let static := env.functions.bodies reference
@@ -291,9 +312,14 @@ theorem StepAt.checked_run {file ctx catalog lengths before item after}
 operation. Its caller receives the original effect trace on return. -/
 theorem StepAt.pure_effects {file ctx catalog static lengths before item after}
     (source : StepAt file ctx catalog static lengths before item after) (pure : ctx.pure = true)
+    (closed : ctx.hasArguments = false)
     {env layout state out} (ran : item.run ctx env layout state = some out) : out.effects = state.effects := by
   cases source with
   | null => cases ran; rfl
+  | reject original =>
+    have enabled := original.arguments
+    rw [closed] at enabled
+    contradiction
   | assignment =>
     obtain ⟨v, _, tail⟩ := Option.bind_eq_some_iff.mp ran
     obtain ⟨_, _, done⟩ := Option.bind_eq_some_iff.mp tail
@@ -312,12 +338,13 @@ theorem StepAt.pure_effects {file ctx catalog static lengths before item after}
 
 theorem SourceAt.pure_effects {file ctx catalog static lengths before block after}
     (source : SourceAt file ctx catalog static lengths before block after) (pure : ctx.pure = true)
+    (closed : ctx.hasArguments = false)
     {env layout state out} (ran : Block.run ctx env layout state block = some out) : out.effects = state.effects := by
   induction source generalizing state out with
   | nil => cases ran; rfl
   | cons head _ ih =>
     obtain ⟨middle, first, rest⟩ := Option.bind_eq_some_iff.mp ran
-    exact (ih rest).trans (head.pure_effects pure first)
+    exact (ih rest).trans (head.pure_effects pure closed first)
 
 /-- The final scan is the one reached by the complete source trace. Each
 statement checks at its own incoming flow and runs at its reached store. -/

@@ -10,7 +10,7 @@ namespace Silver.ScalarFunctions.Occurrence.Mixed.Statements
 open Packages Predicate ExpressionFunctions
 
 def Statement.footprint (layout : FrameLayout) (prior : Prefix) : Statement → Effects
-  | .null => {}
+  | .null | .reject => {}
   | .assignment target rhs =>
     ⟨ReadEffects.Footprint.complete layout prior.reads rhs.expression.term rhs.expression.nested,
       globalCells layout [ScalarProcedures.targetCell target]⟩
@@ -23,6 +23,7 @@ def Block.footprint (layout : FrameLayout) (prior : Prefix) : Block → Effects
 
 def Statement.PackageShape : Statement → Prop
   | .null => True
+  | .reject => False
   | .assignment _ rhs => ReadEffects.Locality.actualScalar rhs.expression.term ∧
     ∀ entry ∈ rhs.expression.nested, ∀ arg ∈ entry.written, ReadEffects.Locality.actualScalar arg.2.value
   -- Array assignments are excluded by the package routine's scalar grammar.
@@ -41,6 +42,7 @@ theorem Statement.run_changes {ctx env layout before after item} (ran : Statemen
     ChangesOnly (item.footprint layout env.functions).writes before.shared.globals after.shared.globals := by
   cases item with
   | null => cases ran; exact changesOnly_refl _ _
+  | reject => cases ran; exact changesOnly_refl _ _
   | assignment target rhs =>
     obtain ⟨value, _, rfl⟩ := assigned ran
     exact before.shared.write_globals layout (ScalarProcedures.targetCell target) value
@@ -76,6 +78,7 @@ theorem Statement.run_agrees {ctx env layout item cells left right first second 
     first.Agrees cells second := by
   cases item with
   | null => cases lrun; cases rrun; exact same
+  | reject => exact False.elim shape
   | assignment target rhs =>
     obtain ⟨a, firstRead, rfl⟩ := assigned lrun
     obtain ⟨b, secondRead, rfl⟩ := assigned rrun

@@ -55,6 +55,7 @@ theorem StepAt.progress {file ctx catalog static lengths before item after}
   obtain ⟨checks, checked, _⟩ := source.checked readers
   cases source with
   | null => cases ran; exact Progress.refl _ _ _
+  | reject => cases ran; exact Runtime.emit_progress _ _ _ _
   | @assignment rhs present selected original start bounded compatible within accepted progress =>
     simp only [Statement.check] at checked
     split at checked

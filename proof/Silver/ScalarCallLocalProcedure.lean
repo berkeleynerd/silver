@@ -123,10 +123,20 @@ theorem ProcedureAt.contextPure {d outer arguments prior header lengths after}
       exact preserved
     _ = true := header_pure source.headerRead
 
+theorem ProcedureAt.noArguments {d outer arguments prior header lengths after}
+    (source : ProcedureAt d outer arguments prior header lengths after) : d.context.hasArguments = false := by
+  have locals := source.headerRead.bodyRanges (readStoredObjects_source source.declarations)
+  have absent := (congrArg ParserState.dynamicFirst source.parameters.fields).trans
+    ((congrArg ParserState.dynamicFirst locals.fields).trans source.headerRead.emptyObjects.2.2.2)
+  have ready := (congrArg ParserState.dynamicFirst source.outputs.fields).trans absent
+  change decide (d.ready.dynamicFirst ≠ 0) = false
+  rw [ready]
+  rfl
+
 theorem ProcedureAt.bodyEffects {d outer arguments prior header lengths after}
     (source : ProcedureAt d outer arguments prior header lengths after)
     {env layout state out} (ran : Statements.Block.run d.context env layout state d.statements = some out) :
-    out.effects = state.effects := source.body.pure_effects source.contextPure ran
+    out.effects = state.effects := source.body.pure_effects source.contextPure source.noArguments ran
 
 theorem ProcedureAt.outputLayout {d outer arguments prior header lengths after}
     (source : ProcedureAt d outer arguments prior header lengths after) : OutputLayout d.context.analysis d.targets := by

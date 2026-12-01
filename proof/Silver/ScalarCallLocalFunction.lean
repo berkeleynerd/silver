@@ -105,11 +105,20 @@ theorem LocalAt.contextPure {d outer arguments prior header lengths after}
 
 /-- The original closed header excludes observable statement effects, so
 returning just the function value discards no output or rejection event. -/
+theorem LocalAt.noArguments {d outer arguments prior header lengths after}
+    (source : LocalAt d outer arguments prior header lengths after) : d.context.hasArguments = false := by
+  have locals := source.headerRead.bodyRanges (readStoredObjects_source source.declarations)
+  have absent := (congrArg ParserState.dynamicFirst source.parameters.fields).trans
+    ((congrArg ParserState.dynamicFirst locals.fields).trans source.headerRead.emptyObjects.2.2.2)
+  change decide (d.bound.dynamicFirst ≠ 0) = false
+  rw [absent]
+  rfl
+
 theorem LocalAt.bodyEffects {d outer arguments prior header lengths after}
     (source : LocalAt d outer arguments prior header lengths after)
     {env layout state out} (ran : Statements.Block.run d.context env layout state d.tail.statements = some out) :
     out.effects = state.effects :=
-  source.body.statements.pure_effects source.contextPure ran
+  source.body.statements.pure_effects source.contextPure source.noArguments ran
 
 /-- A source-derived local definition is callable over its entire declared
 formal product, including unused routines. Its value is the original tail's
