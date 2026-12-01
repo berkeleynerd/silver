@@ -68,7 +68,7 @@ theorem Payload.inputs_agree {p : Payload} {cells : List Cell} {left right : Run
     simp only [Occurrence.evaluateInputs, each arg List.mem_cons_self,
       ih (fun a member => each a (List.mem_cons_of_mem _ member))]
 
-private theorem outputs_exact {layout targets values state out}
+theorem outputs_exact {layout targets values state out}
     (ran : checkedSharedOutputs layout targets values state = some out) :
     out = copySharedOutputs layout targets values state := by
   induction targets generalizing values state out with
