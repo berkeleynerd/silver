@@ -49,7 +49,7 @@ structure StoredBooleanPrefix (state : Compose.ParserState) (facts : Facts) : Pr
 def booleanDeclarationGrammar {text : Source} (state : Compose.ParserState)
     (conditions : Predicate.ParseContext → PackageBindings.NameSpan → Mixed.Grammar text BooleanOperand) :=
   let parts := Compose.booleanDeclarationParts text state
-  conditions (Compose.booleanDeclarationContext state parts) ⟨parts.first, parts.after⟩
+  conditions (Compose.booleanDeclarationContext state parts) ⟨0, 0⟩
 
 /-- The declaration tests the written Boolean type, all visible namespaces and
 the formal mask before reading its condition with the current physical cells. -/

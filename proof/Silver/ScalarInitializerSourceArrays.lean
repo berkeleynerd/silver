@@ -21,6 +21,12 @@ abbrev ArrayOperandGrammar (text : Source) (α : Type) :=
 def arrayComponentGrammar (state : Compose.ParserState) (parts : Compose.ArrayDeclarationParts) (grammar : ArrayOperandGrammar text α) :=
   grammar (initializationContext state parts.first parts.after) ⟨parts.first, parts.after⟩
 
+/-- Boolean_Initializer_Model and Boolean_Initializer_After pass the
+declaration name in Initialization_Context and select Ordinary_Input. -/
+def arrayBooleanGrammar (state : Compose.ParserState) (parts : Compose.ArrayDeclarationParts)
+    (grammar : ArrayOperandGrammar text BooleanOperand) :=
+  grammar (initializationContext state parts.first parts.after) ⟨0, 0⟩
+
 inductive ArrayReading
   | integers (values : AggregateReading IntegerOperand Interval)
   | booleans (values : AggregateReading BooleanOperand Unit)
@@ -96,7 +102,7 @@ def readArrayDeclaration (file : OriginalFile) (arguments : Bool) (state : Compo
   let flow := initializerFlow state parts.first parts.after before.cells
   if parts.isBoolean then
     (readArrayComponents file.prefixBytes state parts (decide (Compose.BooleanArrayDeclarationReady file.prefixBytes state arguments parts))
-      (arrayComponentGrammar state parts booleans) (booleanComponentCheck caller bodies flow)).map .booleans
+      (arrayBooleanGrammar state parts booleans) (booleanComponentCheck caller bodies flow)).map .booleans
   else
     (readArrayComponents file.prefixBytes state parts (decide (Compose.ArrayDeclarationReady file.prefixBytes state arguments parts))
       (arrayComponentGrammar state parts integers) (integerComponentCheck caller bodies flow parts.componentBounds)).map .integers
@@ -125,7 +131,7 @@ def ArrayReading.Source (file : OriginalFile) (arguments : Bool) (state : Compos
       AggregateValuesAt (arrayComponentGrammar state parts integers) (integerComponentCheck caller bodies flow parts.componentBounds)
         parts.length (arrayComponentsFirst text state parts) out ∧ state.position < arrayFollowing text out.after
   | .booleans out => Compose.BooleanArrayDeclarationReady text state arguments parts ∧
-      AggregateValuesAt (arrayComponentGrammar state parts booleans) (booleanComponentCheck caller bodies flow)
+      AggregateValuesAt (arrayBooleanGrammar state parts booleans) (booleanComponentCheck caller bodies flow)
         parts.length (arrayComponentsFirst text state parts) out ∧ state.position < arrayFollowing text out.after
 
 theorem readArrayDeclaration_iff {file arguments state before ctx s integers booleans read}
@@ -175,7 +181,7 @@ theorem ArrayReading.Source.row {file arguments state before ctx s integers bool
     (layout : s.layout = localLayout) (path : ctx.path = (Compose.booleanDeclarationFacts state).path)
     (io : (arrayComponentGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) integers).Original
       (s.caller ctx before) ExpressionActual.integer)
-    (bo : (arrayComponentGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) booleans).Original
+    (bo : (arrayBooleanGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) booleans).Original
       (s.caller ctx before) ExpressionActual.boolean)
     (earlier : EarlierBodiesReady ctx.schema s.earlier) :
     (read.row file state s).Form ctx before ∧ (read.row file state s).admit ctx before = some (read.captured file state s) := by
@@ -211,7 +217,7 @@ theorem readArrayDeclaration_row {file arguments state before ctx s integers boo
     (layout : s.layout = localLayout) (path : ctx.path = (Compose.booleanDeclarationFacts state).path)
     (io : (arrayComponentGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) integers).Original
       (s.caller ctx before) ExpressionActual.integer)
-    (bo : (arrayComponentGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) booleans).Original
+    (bo : (arrayBooleanGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) booleans).Original
       (s.caller ctx before) ExpressionActual.boolean)
     (earlier : EarlierBodiesReady ctx.schema s.earlier) :
     (read.row file state s).Form ctx before ∧ (read.row file state s).admit ctx before = some (read.captured file state s) :=

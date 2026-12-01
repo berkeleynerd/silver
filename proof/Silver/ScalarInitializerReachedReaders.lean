@@ -96,7 +96,8 @@ theorem storedObject_original {file : OriginalFile} {arguments ctx s state befor
     row.Original file state (s.caller ctx before) (storedReaders file ctx s state before) := by
   cases row with
   | integer r => exact (storedReaders_original original layout prefixReady _ _ _).1
-  | array r => exact storedReaders_original original layout prefixReady _ _ _
+  | array r => exact ⟨(storedReaders_original original layout prefixReady _ _ _).1,
+      (storedReaders_original original layout prefixReady _ _ _).2⟩
   | text k r => exact (storedReaders_original original layout prefixReady _ _ _).1
   | boolean r =>
     let parts := booleanDeclarationParts file.prefixBytes state

@@ -17,7 +17,7 @@ def textObjectContext (text : Silver.Source) (state : Compose.ParserState) :=
   initializationContext state (Compose.declarationFirst text state) (Compose.declarationAfter text state)
 
 def textObjectIntegers (state : Compose.ParserState) (integers : ArrayOperandGrammar text IntegerOperand) :=
-  integers (textObjectContext text state) ⟨Compose.declarationFirst text state, Compose.declarationAfter text state⟩
+  integers (textObjectContext text state) ⟨0, 0⟩
 
 structure TextObjectRead where
   value : Mixed.Parsed TextReading

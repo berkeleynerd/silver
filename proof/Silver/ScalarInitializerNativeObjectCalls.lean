@@ -72,7 +72,7 @@ structure At (r : Readers) (file : OriginalFile) (s : ParserState) (before : Fac
     BooleanArrayDeclarationReady file.prefixBytes s arguments p → arrayComponentsFirst file.prefixBytes s p ≠ 0 →
     ∀ start, arrayComponentsFirst file.prefixBytes s p ≤ start → start ≤ file.prefixBytes.length + 1 →
       NativeArrayReads.booleanModel r.conditionModel file.prefixBytes s before.cells start p.first p.after catalog =
-      NativeBoolean.cursor (Mixed.checkBoolean (arrayComponentGrammar s p g.booleans) (scope.caller ctx before)
+      NativeBoolean.cursor (Mixed.checkBoolean (arrayBooleanGrammar s p g.booleans) (scope.caller ctx before)
         (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells))
   character : characterFields (NativeTextObjects.characterResult r.text file.prefixBytes s before.cells catalog).toValueResult =
     characterFields (NativeTextObjects.characterValueOf (NativeTextObjects.operand file s before ctx scope .character g))

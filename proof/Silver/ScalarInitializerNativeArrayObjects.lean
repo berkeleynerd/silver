@@ -101,7 +101,7 @@ theorem projected (file : OriginalFile) (arguments : Bool) (s : ParserState) (be
     let flow := initializerFlow s p.first p.after before.cells
     (if p.isBoolean then
       declaration t s before.cells p (decide (BooleanArrayDeclarationReady t s arguments p))
-        (supplied (arrayComponentGrammar s p g.booleans) (booleanComponentCheck caller bodies flow) (fun _ => .singleton 0))
+        (supplied (arrayBooleanGrammar s p g.booleans) (booleanComponentCheck caller bodies flow) (fun _ => .singleton 0))
      else
       declaration t s before.cells p (decide (ArrayDeclarationReady t s arguments p))
         (supplied (arrayComponentGrammar s p g.integers) (integerComponentCheck caller bodies flow p.componentBounds) id)) =
@@ -109,7 +109,7 @@ theorem projected (file : OriginalFile) (arguments : Bool) (s : ParserState) (be
   dsimp only [readArrayDeclaration]
   split
   · rw [declaration_source]
-    cases read : readArrayComponents _ _ _ _ (arrayComponentGrammar s _ g.booleans) _ with
+    cases read : readArrayComponents _ _ _ _ (arrayBooleanGrammar s _ g.booleans) _ with
     | none => rfl
     | some out =>
       have length := components_length read

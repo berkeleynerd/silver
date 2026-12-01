@@ -109,7 +109,7 @@ theorem source {ri rb} (file : OriginalFile) (arguments : Bool) (s : ParserState
       BooleanArrayDeclarationReady file.prefixBytes s arguments p → arrayComponentsFirst file.prefixBytes s p ≠ 0 →
       ∀ start, arrayComponentsFirst file.prefixBytes s p ≤ start → start ≤ file.prefixBytes.length + 1 →
         booleanModel rb file.prefixBytes s before.cells start p.first p.after catalog =
-        NativeBoolean.cursor (Mixed.checkBoolean (arrayComponentGrammar s p g.booleans) (scope.caller ctx before)
+        NativeBoolean.cursor (Mixed.checkBoolean (arrayBooleanGrammar s p g.booleans) (scope.caller ctx before)
           (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells))) :
     object ri rb file.prefixBytes s before.cells (arrayDeclarationParts file.prefixBytes s) arguments catalog =
       NativeArrayObjects.project (NativeArrayObjects.readingState file s before.cells)

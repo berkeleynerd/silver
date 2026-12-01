@@ -73,7 +73,7 @@ def StoredObject.after (file : OriginalFile) (state : Compose.ParserState) (s : 
 def StoredObject.Original (file : OriginalFile) (state : Compose.ParserState) (caller : Caller) (g : StoredReaders file) : StoredObject → Prop
   | .integer r => (r.head.grammar state g.integers).Original caller ExpressionActual.integer
   | .array _ => (arrayComponentGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) g.integers).Original caller ExpressionActual.integer ∧
-      (arrayComponentGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) g.booleans).Original caller ExpressionActual.boolean
+      (arrayBooleanGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) g.booleans).Original caller ExpressionActual.boolean
   | .boolean _ => (booleanDeclarationGrammar state g.booleans).Original caller ExpressionActual.boolean
   | .text .. => (textObjectIntegers state g.integers).Original caller ExpressionActual.integer
 

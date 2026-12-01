@@ -166,7 +166,7 @@ theorem readArrayDeclaration_step {file arguments state before ctx s integers bo
     (layout : s.layout = localLayout) (path : ctx.path = (Compose.booleanDeclarationFacts state).path)
     (io : (arrayComponentGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) integers).Original
       (s.caller ctx before) ExpressionActual.integer)
-    (bo : (arrayComponentGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) booleans).Original
+    (bo : (arrayBooleanGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) booleans).Original
       (s.caller ctx before) ExpressionActual.boolean)
     (earlier : EarlierBodiesReady ctx.schema s.earlier) {args stores}
     (entry : Inputs.Fits args ctx) (fit : Facts.Fits before args stores) :

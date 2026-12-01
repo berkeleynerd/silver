@@ -74,7 +74,7 @@ theorem ArrayReading.Source.evaluation {file arguments state before ctx s intege
     (types : ArrayBindings.ValidTypes file.prefixBytes state.arrayNames.types) (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes state.subtypeNames)
     (io : (arrayComponentGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) integers).Original
       (s.caller ctx before) ExpressionActual.integer)
-    (bo : (arrayComponentGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) booleans).Original
+    (bo : (arrayBooleanGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) booleans).Original
       (s.caller ctx before) ExpressionActual.boolean)
     (args : Inputs) (stores : Stores) :
     (read.row file state s).read args stores = read.values file state s ctx before args stores := by
@@ -112,7 +112,7 @@ theorem ArrayReading.Source.execute {file arguments state before ctx s integers 
     (layout : s.layout = localLayout) (path : ctx.path = (Compose.booleanDeclarationFacts state).path)
     (io : (arrayComponentGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) integers).Original
       (s.caller ctx before) ExpressionActual.integer)
-    (bo : (arrayComponentGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) booleans).Original
+    (bo : (arrayBooleanGrammar state (Compose.arrayDeclarationParts file.prefixBytes state) booleans).Original
       (s.caller ctx before) ExpressionActual.boolean)
     (earlier : EarlierBodiesReady ctx.schema s.earlier) {args stores} (entry : Inputs.Fits args ctx) (fit : Facts.Fits before args stores) :
     let d := read.row file state s

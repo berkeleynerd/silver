@@ -9,7 +9,7 @@ open Occurrence Occurrence.Mixed Predicate Compose
 
 /-- Initializer expressions read the source arguments, text and Boolean
 bindings and the scalar flags used by nested guards and static bounds. -/
-private structure SameReader (a b : Caller) : Prop where
+structure SameReader (a b : Caller) : Prop where
   arguments : a.hasArguments = b.hasArguments
   names : a.shape = b.shape
   bits : a.booleans = b.booleans
@@ -69,7 +69,7 @@ private theorem SameReader.ops {a b : Caller} (agree : SameReader a b) : express
   funext check f domain v
   cases v <;> cases domain <;> simp [ExpressionActual.check, ScalarFunctions.Actual.check, agree.boolean]
 
-private theorem SameReader.integerResult {a b : Caller} {text : Source} (agree : SameReader a b)
+theorem SameReader.integerResult {a b : Caller} {text : Source} (agree : SameReader a b)
     (g : Grammar text IntegerOperand) (bodies : Bodies) (p : Nat) (f : Flow) :
     NativeInteger.Operand.fromSource a (checkInteger g a bodies p f) =
       NativeInteger.Operand.fromSource b (checkInteger g b bodies p f) := by
@@ -77,7 +77,7 @@ private theorem SameReader.integerResult {a b : Caller} {text : Source} (agree :
   rw [checked]
   cases checkInteger g b bodies p f <;> simp [NativeInteger.Operand.fromSource, agree.static]
 
-private theorem SameReader.booleanResult {a b : Caller} {text : Source} (agree : SameReader a b)
+theorem SameReader.booleanResult {a b : Caller} {text : Source} (agree : SameReader a b)
     (g : Grammar text BooleanOperand) (bodies : Bodies) (p : Nat) (f : Flow) :
     checkBoolean g a bodies p f = checkBoolean g b bodies p f := by simp only [checkBoolean, agree.ops, agree.boolean]
 
