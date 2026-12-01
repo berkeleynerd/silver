@@ -35,7 +35,7 @@ private theorem expressionReadable {left right : Caller} (args : left.hasArgumen
   | boolean term => exact booleanReadable args shape bits term
   | integer | array => exact id
 
-private theorem originalCaller {file : OriginalFile} {left right : Caller} (args : left.hasArguments = right.hasArguments)
+theorem originalCaller {file : OriginalFile} {left right : Caller} (args : left.hasArguments = right.hasArguments)
     (shape : left.shape = right.shape) (bits : left.booleans = right.booleans) {p} {r : ParsedInput ReadExpression}
     (actual : PayloadFacts file left p r) : PayloadFacts file right p r := by
   refine ⟨expressionReadable args shape bits _ actual.term, actual.unique, ?_, actual.inside, actual.calls⟩
