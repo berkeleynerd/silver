@@ -1488,3 +1488,53 @@ serially on 7. No process outside this allocation was launched for a proof.
 Mixed output/text, array writes, procedure calls, control-flow source joins,
 ordinary package callable construction, both final endpoints, complete
 assurance, final regression/Rosetta coverage and delivery review remain open.
+
+### Original array operands and routine headers — December 1, 01:38 UTC
+
+The [01:38 index](resumed-0138-run-index.json) retains the next 22 completed
+focused attempts: six successes and sixteen failures. They use the existing
+warm workspaces. Failed elaboration attempts remain failed, including the
+array-domain projection, implicit incoming-flow argument and new statement
+imports; none establishes a complete capability checkpoint.
+
+Delivery `3a4f79fe6b` is covered by `20261201T013351-5a640df488ee`, with a fresh
+audit of 45,847 declarations. Original array target membership supplies storage
+mutability and declared component ranges; both original operands produce their
+checks and the explicit array-index obligation. The output payload covers exact
+text evaluation, valid emitted effects and read locality. Connecting those
+payloads to the native statement scanner remains in progress.
+
+The sixteen routine-header/formal and parameter-frame helper contracts integrate
+as `cc6ccab748`, from worker `cb7d269fc5`. Focused worker run
+`20261201T013013-0fc3734217cb` passes 517 audited modules and 46,146 declarations.
+The retained physical fragment checks 4,938 tokens; whole-file instantiation
+remains part of the source checkpoint. Worker `f3eb31535d`, delivered as
+`d9e7307b01`, recovers Main's selected object/type step and the entire installed
+expression-function state. Run `20261201T013512-f15d562d08a2` passes 661 audited
+modules and 57,367 declarations. These are focused, freshly audited results.
+
+The continuing native containing-unit run remains on guest CPUs 0–3 and the
+authoritative consumer-source run on CPU 6. The three remaining proof streams
+share CPUs 4, 5 and 7, with the lead and initializer worker explicitly handing
+CPU 4 between checks. The restarted host reports eight CPUs, allowed mask 0–7;
+the inspected proof threads retain their assigned masks. No running native
+proof or authoritative source checkpoint was restarted for these changes.
+
+At the next [01:44 cutoff](resumed-0144-run-index.json), eleven further attempts
+are retained, with four successes and seven failed focused elaborations.
+`20261201T013956-8e69aa3d3747` passes the array statement execution and locality
+targets: 521 audited modules, 45,736 declarations, 28.062 managed seconds.
+Delivery `30315a06a8` connects the original operands to the concrete selected
+component, preserves declared ranges and incoming flow, and bounds shared
+writes by the finite list of the array's components. Source success-to-reading
+construction is still being integrated separately.
+
+The Integer and Boolean assignment bodies and both Boolean component helpers
+integrate as `725393c6c3` from worker `c6a2586ed6`. The physical fragment run
+`20261201T013618-9aadb7f36378` audits 514 modules and 46,015 declarations; its
+1,917 tokens were independently lexed in the kernel from 10,759 original
+source bytes. `f1609b23fc`, from worker `bcd3da8e36`, connects a selected output
+arm to its checked payload and exact successor scan. Worker run
+`20261201T014055-9979112461e4` audits 508 modules and 45,231 declarations.
+The lower physical text-scanner-to-grammar join and the central output
+execution constructor remain in progress at this cutoff.
