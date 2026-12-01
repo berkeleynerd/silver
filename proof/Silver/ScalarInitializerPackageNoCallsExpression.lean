@@ -64,7 +64,7 @@ theorem readPrimaryAt_value (user array) {text : Source} (valid : ValidText text
     change unobserved (closeResult text (summarizeIn names (ranges names) _)) = _
     rw [close_group_summary]
 
-private theorem readPrimaryAt_reads (user array) (text : Source) (names : ScalarExpression.Environment) (first after : Nat) :
+theorem readPrimaryAt_reads (user array) (text : Source) (names : ScalarExpression.Environment) (first after : Nat) :
     NoReads (readPrimaryAt user array text names first after) := by
   intro p
   unfold readPrimaryAt
