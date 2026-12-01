@@ -1538,3 +1538,41 @@ arm to its checked payload and exact successor scan. Worker run
 `20261201T014055-9979112461e4` audits 508 modules and 45,231 declarations.
 The lower physical text-scanner-to-grammar join and the central output
 execution constructor remain in progress at this cutoff.
+
+### Array successors, valid output effects and declaration inputs — December 1, 02:00 UTC
+
+The [02:00 index](resumed-0200-run-index.json) retains 22 further completed
+focused attempts: six successes and sixteen failures. These use the existing
+warm Linux workspaces; none is complete feature validation. The failed attempts
+include local elaboration, source-token reduction and renderer repairs. Their
+original outcomes remain intact.
+
+Delivery `621a09ae92` adds checked output execution and preserves validity of
+the complete observable-effect list. Run `20261201T014542-76dce733c773` audits
+525 modules and 46,093 declarations. The original native array bodies now
+produce both operand readings and the exact statement successor, integrated as
+`bf89977ae9` and `fba5cbad14`. Worker runs
+`20261201T014721-2be7e52838e2` and `20261201T014908-53bc6bf5b748` pass their
+focused reading and dispatcher targets. The latter used the previous central
+statement dependency; the array constructor is unchanged, and the integrated
+dependency check remains pending at this cutoff.
+
+Initializer commits `13b40e05eb`, `28eac5ce69` and `def89e36f5` integrate worker
+`749790d6b7`, `69a0d1ef82` and `891297c23d`. The corrected Integer/Boolean
+declaration wrappers take the actual interval-valued component pool rather than
+the legacy `List Int` snapshot. Run `20261201T015031-3fc18a71ae67` passes 672
+modules and 58,148 declarations, including Main invocation, output bindings and
+original declaration-header/body fragment checks. Full array-state transport
+through Main remains in progress.
+
+The first expression-input procedure payload passes run
+`20261201T015513-80f37f76e9fb`, auditing 499 modules and 41,855 declarations.
+It establishes nested input checks, evaluation in one incoming state and
+callee result domains. The subsequent explicit `in out` input and local/package
+copyback extension is a new draft at this cutoff, not covered by that success.
+Native association, alias and dispatcher joins also remain open.
+
+The native containing-unit proof and authoritative consumer-source check
+continue on CPUs 0–3 and 6. Worker checks use CPUs 4, 5 and 7, with explicit
+handoff of CPU 4 between the lead and initializer stream. The host reports
+eight CPUs and active proof-thread affinity remains within those allocations.
