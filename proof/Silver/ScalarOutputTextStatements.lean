@@ -114,12 +114,12 @@ theorem selected (op : Op) {text ctx catalog assignments read input other}
   all_goals cases op <;> simp only [dispatch, Basic.dispatchBody, positive, ↓reduceIte, Basic.selected_kind,
     chosen, Op.kind, arm_eq, failed, Bool.false_eq_true]
 
-/-- Resolve all Integer expressions through the original String grammar. Each
+/-- Resolve all Integer expressions through the original String or Character grammar. Each
 component in the resulting table lies within this operand's original span. -/
 theorem text_execution {file : OriginalFile} {ctx : ParseContext} {g : Grammar file.prefixBytes IntegerOperand}
-    {p v} {static reached : Bodies} {flow : Flow} {state : ScalarFunctions.State} {length : LengthSummary}
+    {kind p v} {static reached : Bodies} {flow : Flow} {state : ScalarFunctions.State} {length : LengthSummary}
     (start : file.first ≤ p) (bounded : p ≤ file.prefixBytes.length + 1)
-    (original : (textGrammar ctx g .string).At p v) (integers : g.Original (callerAt ctx) ExpressionActual.integer)
+    (original : (textGrammar ctx g kind).At p v) (integers : g.Original (callerAt ctx) ExpressionActual.integer)
     (names : NamesBoundsValid ctx.names) (same : SameDeclarations static reached)
     (safe : ∀ id body, reached id = some body → ∀ f, body.Sound ((callerAt ctx).Allows f))
     (path : flow.path.Bounded) (allowed : (callerAt ctx).Allows flow state)
@@ -128,7 +128,7 @@ theorem text_execution {file : OriginalFile} {ctx : ParseContext} {g : Grammar f
     ∃ bytes, v.value.term.term.evaluateBytes ((TextNames.ofBindings ctx.names).byteStore state.values)
         (evaluateAt (expressionActualOps (callerAt ctx)) v.value.entries reached) state = some bytes ∧
       Bindings.Printable bytes ∧ length.Contains state.input.length bytes.length := by
-  have parsed := textGrammar_original bounded (((textGrammar ctx g .string).recognizes bounded).mpr original)
+  have parsed := textGrammar_original bounded (((textGrammar ctx g kind).recognizes bounded).mpr original)
   have parts := parsed.source.parts bounded
   have readable : ∀ e ∈ v.value.entries, e.Readable (callerAt ctx) := by
     intro e member
