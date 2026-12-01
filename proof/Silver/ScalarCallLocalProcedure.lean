@@ -1,0 +1,177 @@
+module
+
+public import Silver.ScalarCallLocalFunction
+public import Silver.ScalarCallProcedureBodyNative
+public import Silver.ScalarInitializerOutputBindings
+
+@[expose] public section
+
+namespace Silver.ScalarFunctions.Occurrence.Mixed.Ordinary
+open Predicate Compose Packages PackageBindings Initializers ExpressionFunctions ApplicationPackages
+
+/-- The closed procedure retains its actual per-call object rows, fixed output
+reader and statement body. Return values come from that body's resulting cells. -/
+structure LocalProcedure where
+  file : OriginalFile
+  locals : StoredBlock
+  bound : ParserState
+  ready : ParserState
+  outputs : List OutputPrefix.Row
+  statements : Statements.Block
+
+def LocalProcedure.inputStart (d : LocalProcedure) : ParserState :=
+  {d.bound with position := fixedAfter d.file.prefixBytes d.bound.position "begin" true}
+
+def LocalProcedure.context (d : LocalProcedure) : ParseContext :=
+  procedurePrefixContext d.ready d.locals.control.scalarNames.length
+
+def LocalProcedure.start (d : LocalProcedure) : ApplicationScan :=
+  applicationOf (bodyOf ⟨d.ready, decide (d.ready.position > d.inputStart.position), false⟩)
+
+def LocalProcedure.signature (d : LocalProcedure) : ScalarProcedures.Signature :=
+  ⟨procedureFormals d.locals.control⟩
+
+def LocalProcedure.targets (d : LocalProcedure) : List Target :=
+  ScalarProcedures.outputTargets d.locals.control.scalarNames.length d.locals.control.booleanNames.length
+    d.bound.scalarNames.length d.bound.booleanNames.length d.signature.formals
+
+def procedureEnvironment (prior : Prefix) (earlier : ScalarProcedures.Environment) : Statements.Environment :=
+  ⟨closedPrefix prior, earlier, .empty⟩
+
+def outputValue (frame : ScalarFunctions.Frame) : Target → ScalarFunctions.Value
+  | .integer identity _ => .integer (frame.integers identity)
+  | .boolean identity => .boolean (frame.booleans identity)
+
+def OutputLayout (analysis : Integer.Analysis) (targets : List Target) : Prop :=
+  ∀ target ∈ targets, match target with
+    | .integer identity bounds => analysis.declared identity = some bounds
+    | .boolean _ => True
+
+theorem outputValues_fit {analysis : Integer.Analysis} {targets : List Target} {frame : ScalarFunctions.Frame}
+    (layout : OutputLayout analysis targets) (fit : Integer.Fits analysis.declared frame.integers) :
+    ArgumentsFit (targets.map ScalarProcedures.targetType) (targets.map (outputValue frame)) := by
+  induction targets with
+  | nil => trivial
+  | cons target targets ih =>
+    refine ⟨?_, ih (fun item member => layout item (List.mem_cons_of_mem _ member))⟩
+    have known := layout target (List.mem_cons_self ..)
+    cases target with
+    | integer identity bounds => exact fit identity bounds known
+    | boolean identity => trivial
+
+noncomputable def LocalProcedure.run (d : LocalProcedure) (prior : Prefix)
+    (earlier : ScalarProcedures.Environment) (values : List ScalarFunctions.Value) : Option (List ScalarFunctions.Value) := do
+  let stores ← executeDeclarations closedInputs (freshStores emptyFrame) d.locals.rows
+  let initial := closedRuntime
+    (installInputs d.locals.control stores.frame (ScalarProcedures.inputTypes d.signature.formals) values) stores
+  let initialized ← OutputPrefix.runOutputs d.inputStart d.locals.control.scalarNames.length
+    ((closedPrefix prior).bodies emptyFrame) d.outputs initial
+  let final ← Statements.Block.run d.context (procedureEnvironment prior earlier) localLayout initialized d.statements
+  return d.targets.map (outputValue final.shared.locals)
+
+def LocalProcedure.bodyCheck (d : LocalProcedure) (prior : Prefix) : Option Statements.CheckResult :=
+  Statements.Block.check d.context ((closedPrefix prior).bodies emptyFrame)
+    (d.context.flow d.start.scan.facts) d.statements
+
+noncomputable def LocalProcedure.initializerChecks (d : LocalProcedure) (arguments : Bool) (header : ParserState) (prior : Prefix) :
+    Option (List Predicate.Check) :=
+  let scope := closedObjectScope header true prior
+  readStoredChecks .closedLocal d.file arguments closedContext scope
+    (storedReaders d.file closedContext scope) header emptyFacts
+
+/-- All premises describe the original scanner and its frame layout. In
+particular, neither fitting results nor safe body execution are premises. -/
+structure ProcedureAt (d : LocalProcedure) (outer : ParserState) (arguments : Bool) (prior : Prefix)
+    (header : ParserState) (lengths : ConditionGrammar d.file.prefixBytes) (after : ApplicationScan) : Prop where
+  fileValid : d.file.Valid
+  headerRead : ClosedHeaderAt d.file.prefixBytes outer arguments true header
+  headerValid : Expressions.ValidState d.file.prefixBytes header
+  outerValid : Expressions.ValidState d.file.prefixBytes outer
+  first : d.file.first ≤ header.position
+  firstFormal : 0 < header.firstProcedureParameter
+  declarations : let scope := closedObjectScope header true prior
+    readStoredObjects .closedLocal d.file arguments closedContext scope
+      (storedReaders d.file closedContext scope) header emptyFacts = some d.locals
+  parameters : ProcedureInputFramesAt d.locals.control d.locals.control.firstProcedureParameter d.bound
+  inputValid : Expressions.ValidState d.file.prefixBytes d.inputStart
+  inputFirst : d.file.first ≤ d.inputStart.position
+  outputs : OutputPrefix.SourceAt d.file d.inputStart d.locals.control.scalarNames.length
+    (ProcedureBodyNative.closedCatalog header) ((closedPrefix prior).bodies emptyFrame) lengths
+    (OutputPrefix.formalWindow d.inputStart) d.inputStart d.outputs d.ready
+  outputReaders : let ctx := procedurePrefixContext d.inputStart d.locals.control.scalarNames.length
+    (reachedSource d.file ctx (ProcedureBodyNative.closedCatalog header) ⟨0, 0⟩ (fun facts => ctx.flow facts)
+      ((closedPrefix prior).bodies emptyFrame) lengths).Valid ctx (fun facts => ctx.flow facts) ((closedPrefix prior).bodies emptyFrame)
+  body : Statements.SourceAt d.file d.context (ProcedureBodyNative.closedCatalog header)
+    ((closedPrefix prior).bodies emptyFrame) lengths d.start d.statements after
+  bodyReaders : Statements.ReaderFacts d.file d.context (ProcedureBodyNative.closedCatalog header)
+    ((closedPrefix prior).bodies emptyFrame) lengths
+  modes : ∀ formal ∈ d.signature.formals, formal.mode = .input ∨ formal.domain.IsScalar
+
+theorem ProcedureAt.outputLayout {d outer arguments prior header lengths after}
+    (source : ProcedureAt d outer arguments prior header lengths after) : OutputLayout d.context.analysis d.targets := by
+  have declarations := readStoredObjects_source source.declarations
+  have valid := declarations.closedValid source.headerValid
+    (source.headerRead.emptyObjects.1 ▸ ScalarMetadata.headerReady_empty)
+  have locals := source.headerRead.bodyRanges declarations
+  have positive : 0 < d.locals.control.firstProcedureParameter :=
+    (congrArg ParserState.firstProcedureParameter locals.fields).symm ▸ source.firstFormal
+  intro target member
+  cases target with
+  | boolean => trivial
+  | integer identity bounds =>
+    exact OutputPrefix.SourceAt.outputTargetRange source.parameters source.outputs valid.1 positive member
+
+/-- An invocation uses actual initializer values, evaluates every out RHS in
+one input frame, executes the written body, and reads its written formal cells.
+The returned checks are exactly the initializer, prefix and body checks. -/
+theorem ProcedureAt.invocation {d outer arguments prior header lengths after}
+    (source : ProcedureAt d outer arguments prior header lengths after) {schema : StateSchema}
+    (safe : prior.Valid schema) (earlier : ScalarProcedures.Environment)
+    {values : List ScalarFunctions.Value} (fitting : ArgumentsFit (ScalarProcedures.inputTypes d.signature.formals) values) :
+    ∃ initChecks bodyChecks result,
+      d.initializerChecks arguments header prior = some initChecks ∧
+      (∀ check ∈ initChecks, check.InFragment) ∧
+      d.bodyCheck prior = some ⟨d.context.flow after.scan.facts, bodyChecks⟩ ∧
+      discharged (OutputPrefix.schemas d.inputStart d.locals.control.scalarNames.length
+        ((closedPrefix prior).bodies emptyFrame) d.outputs ++ bodyChecks) = true ∧
+      d.run prior earlier values = some result ∧ ArgumentsFit (ScalarProcedures.outputTypes d.signature.formals) result := by
+  have elaboration := source.headerRead.originalElaboration source.fileValid source.outerValid source.first prior safe source.declarations
+  obtain ⟨initChecks, initChecked, initDischarged⟩ := elaboration.obligations
+  obtain ⟨stores, initialized, fit⟩ := elaboration.procedureInvocation source.headerRead
+    (readStoredObjects_source source.declarations) source.headerValid source.firstFormal source.parameters fitting
+  let initial := closedRuntime (installInputs d.locals.control stores.frame (ScalarProcedures.inputTypes d.signature.formals) values) stores
+  have inputFit : initial.Fits (procedurePrefixContext d.inputStart d.locals.control.scalarNames.length) localLayout []
+      ((procedurePrefixContext d.inputStart d.locals.control.scalarNames.length).flow
+        (procedurePrefixFacts d.inputStart d.locals.control.scalarNames.length)) := fit
+  have priorValid := closedPrefix_valid safe
+  obtain ⟨outputsChecked, outputs, _, _, outputsRan, outputsFit⟩ := source.outputs.installed
+    (reached := (closedPrefix prior).bodies emptyFrame) source.outputReaders
+    source.inputFirst source.inputValid.1 source.inputValid (by intro _; rfl)
+    (fun id body selected _ => ExpressionFunctions.Prefix.closed_sound safe (id := id)
+      (by simpa only [closedPrefix_bodies] using selected) _) inputFit
+  have bodyFit : (OutputPrefix.installOutputs d.inputStart
+      (d.outputs.map (OutputPrefix.Row.domain d.inputStart d.locals.control.scalarNames.length)) outputs initial).Fits
+      d.context localLayout [] (d.context.flow d.start.scan.facts) := outputsFit
+  have emptyValid : StateSchema.Valid [] := by simp [StateSchema.Valid]
+  obtain ⟨bodyChecks, final, bodyChecked, bodyDischarged, bodyRan, finalFit⟩ := source.body.checked_run
+    (env := procedureEnvironment prior earlier) (reference := emptyFrame) source.bodyReaders priorValid emptyValid
+    (localLayout_context d.context.analysis) bodyFit
+  refine ⟨initChecks, bodyChecks, d.targets.map (outputValue final.shared.locals), initChecked, initDischarged,
+    bodyChecked, ?_, ?_, ?_⟩
+  · rw [discharged_append, outputsChecked, bodyDischarged]; rfl
+  · rw [LocalProcedure.run, initialized]
+    change (do
+      let entered ← OutputPrefix.runOutputs d.inputStart d.locals.control.scalarNames.length
+        ((closedPrefix prior).bodies emptyFrame) d.outputs initial
+      let final ← Statements.Block.run d.context (procedureEnvironment prior earlier) localLayout entered d.statements
+      pure (d.targets.map (outputValue final.shared.locals))) = _
+    rw [outputsRan]
+    change (do
+      let final ← Statements.Block.run d.context (procedureEnvironment prior earlier) localLayout _ d.statements
+      pure (d.targets.map (outputValue final.shared.locals))) = _
+    rw [bodyRan]; rfl
+  · have fit := outputValues_fit source.outputLayout finalFit.declared
+    rw [LocalProcedure.targets, ScalarProcedures.outputTargets_types _ _ _ _ _ source.modes] at fit
+    exact fit
+
+end Silver.ScalarFunctions.Occurrence.Mixed.Ordinary
