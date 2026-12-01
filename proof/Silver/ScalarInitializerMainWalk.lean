@@ -72,6 +72,74 @@ structure ExpressionAt (p : Program) (s : Cursor) (body : CheckedBody) : Prop wh
     p.function.expression p.file.prefixBytes c bound.position (functionHeaderResult p.file.prefixBytes s.parser p.arguments)
       (localCatalog h) = ⟨body.after, (NativeInput.parsedResult ⟨c, localCatalog h, none⟩ body.result.originalInput).reads⟩
 
+private theorem expressionGuards {file : OriginalFile} {grammars outer arguments earlier body}
+    (accepted : readLocal file grammars outer arguments earlier = some body) :
+    localHeaderChecks file.prefixBytes outer arguments ∧
+      fixedAfter file.prefixBytes (functionHeaderFrame file.prefixBytes outer arguments).position "(" false ≠ 0 ∧
+      outer.position < body.after := by
+  dsimp only [readLocal] at accepted
+  split at accepted
+  · rename_i header
+    obtain ⟨result, resultRead, next⟩ := Option.bind_eq_some_iff.mp accepted
+    split at next
+    · rename_i progress
+      cases next
+      have samePosition : (parameterFrame file.prefixBytes (functionHeaderFrame file.prefixBytes outer arguments)).position =
+          (functionHeaderFrame file.prefixBytes outer arguments).position := by
+        let frame := functionHeaderFrame file.prefixBytes outer arguments
+        have read : ParameterFramesAt frame frame.firstParameter (parameterFrame file.prefixBytes frame) :=
+          parameterFrames_reading header.2.2.2.2
+        have fields := read.fields
+        unfold ParameterFrameFieldsPreserved at fields
+        have position := congrArg ParserState.position fields
+        exact position
+      refine ⟨header, ?_, progress⟩
+      rw [← samePosition]
+      dsimp only [ExpressionFunctions.readBody] at resultRead
+      split at resultRead
+      · contradiction
+      · assumption
+    · contradiction
+  · contradiction
+
+private theorem expressionRun (calls : FunctionBodyNative.Calls) (text : Source)
+    (outer frame : ParserState) (first after : Nat) (mark : FunctionTypeResult) (arguments : Bool) (following : Nat)
+    (opened : fixedAfter text frame.position "(" false ≠ 0) (locals : frame.position ≠ 0)
+    (bound : (parameterFrame text frame).position ≠ 0)
+    (observed : (calls.expression text (boundContext frame (parameterFrame text frame))
+      (parameterFrame text frame).position mark (localCatalog frame)).after = following)
+    (advances : outer.position < following) :
+    FunctionBodyNative.run calls text outer frame first after mark arguments =
+      ({text, outer, frame, first, after, resultType := mark, arguments, catalog := localCatalog frame,
+        expressionForm := true, locals := frame, following} : FunctionBodyNative.Frame).install := by
+  have init : FunctionBodyNative.Frame.initial calls text outer frame first after mark arguments =
+      ({text, outer, frame, first, after, resultType := mark, arguments, catalog := localCatalog frame,
+        expressionForm := true, locals := frame} : FunctionBodyNative.Frame) := by
+    unfold FunctionBodyNative.Frame.initial
+    rw [decide_eq_true opened]
+    rfl
+  simp only [boundContext] at observed
+  rw [FunctionBodyNative.run, init]
+  simp only [FunctionBodyNative.implementation, FunctionBodyNative.Tree.eval,
+    FunctionBodyNative.Guard.eval, decide_eq_true_eq, locals, bound, observed,
+    Nat.not_le_of_gt advances, ↓reduceIte, FunctionBodyNative.Frame.install]
+
+/-- The observed original expression result determines the entire native
+outer installation. Its first formal, signature, name mask and terminal
+cursor therefore come from this written declaration. -/
+theorem ExpressionAt.installed {p s body} (source : ExpressionAt p s body) :
+    FunctionBodyNative.declaration p.function p.file.prefixBytes s.parser p.arguments =
+      finishLocal p.file.prefixBytes s.parser p.arguments body.after := by
+  obtain ⟨header, opened, progress⟩ := expressionGuards source.read
+  have completed : ¬((functionHeaderResult p.file.prefixBytes s.parser p.arguments).after = 0 ∨
+      (functionHeaderFrame p.file.prefixBytes s.parser p.arguments).position = 0) :=
+    not_or.mpr ⟨header.2.2.1, header.2.2.2.1⟩
+  rw [FunctionBodyNative.declaration_at, ite_eq_right header.1, ite_eq_right header.2.1, ite_eq_right completed,
+    expressionRun _ _ _ _ _ _ _ _ body.after opened header.2.2.2.1 header.2.2.2.2
+      (congrArg NativeInput.Result.after source.native) progress]
+  simp only [FunctionBodyNative.Frame.install, finishLocal, Bool.or_false]
+  rfl
+
 /-- Each alternative follows the native dispatcher and keeps its actual
 source reading. Only an object creates an executable initializer row. -/
 inductive Step (p : Program) : Cursor → Cursor → Option Declaration → Option (List Predicate.Check) → Prop
@@ -92,10 +160,10 @@ inductive Step (p : Program) : Cursor → Cursor → Option Declaration → Opti
       Ordinary.ProcedureObservations p.procedure d.file.prefixBytes s.parser p.arguments d.locals.control d.bound d.ready after.scan →
       Step p s {s with parser := next, procedures := d.append s.functions s.procedures} none
         (MainDispatch.procedureChecks d p.arguments (procedureHeaderFrame d.file.prefixBytes s.parser p.arguments) s.functions)
-  | expression {s body} : ExpressionAt p s body →
-      p.choose s = some (.function (finishLocal p.file.prefixBytes s.parser p.arguments body.after)) →
+  | expression {s body next} : ExpressionAt p s body →
+      p.choose s = some (.function next) →
       Step p s {s with
-        parser := finishLocal p.file.prefixBytes s.parser p.arguments body.after
+        parser := next
         functions := s.functions.appendLocal (MainDispatch.expressionBody p.file s.parser p.arguments s.functions body)} none
         (some (MainDispatch.expressionChecks p.file s.parser p.arguments s.functions body))
 
@@ -172,6 +240,8 @@ theorem Step.checked {p s next row checks} (parsed : Step p s next row checks) (
     exact skipped rfl progress bounded ⟨stored, ready.functions, source.append_valid ready.functions ready.procedures⟩
       (MainDispatch.procedureChecks_discharged source ready.functions) fit
   | expression parsed selected =>
+    obtain ⟨rfl, _⟩ := MainDispatch.choose_source selected
+    rw [parsed.installed]
     obtain ⟨advance, bounded, stored, safe, raw⟩ := MainDispatch.expressionStep parsed.valid start parsed.original
       ready.functions ready.objects parsed.read
     exact skipped rfl advance bounded ⟨stored, safe, ready.procedures⟩ raw fit
