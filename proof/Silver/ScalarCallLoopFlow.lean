@@ -50,39 +50,48 @@ theorem counted_sound {ctx inner : ParseContext} {schema : StateSchema} {layout 
         · exact PathFacts.Context.join_right (by simpa only [nil, ↓reduceIte] using final.allowed.1)
     · simpa only [loopExit, empty, Bool.false_eq_true, ↓reduceIte] using final.allowed.2
 
-/-- A constant-array iterable supplies a nonempty finite sequence whose
-components all lie in its declared domain. Its original array identity and
-element values are captured outside the body fold. -/
+/-- The constant array identity and index order are captured once. Each
+iteration reads its component from the current store and restores only the
+lexical element binder. Writes to other objects remain visible. -/
 theorem array_sound {ctx inner : ParseContext} {schema : StateSchema} {layout : FrameLayout}
-    {before after : Flow} {index identity : Nat} {components : Integer.Interval}
-    {body : Runtime → Option Runtime} {state : Runtime} {values : List Int}
+    {before after : Flow} {index identity : Nat} {array : Integer.ArrayDescriptor}
+    {body : Runtime → Option Runtime} {state : Runtime} {reverse : Bool}
     (context : layout.Context schema ctx.analysis)
     (localIndex : layout.integers index = .local identity)
-    (analysis : inner.analysis = ctx.analysis.withIndex index components)
+    (analysis : inner.analysis = ctx.analysis.withIndex index array.componentBounds)
     (names : inner.names.shape = ctx.names.shape)
     (bodySound : ∀ current,
-      current.Fits inner layout schema (arrayLoopEntry ctx.analysis before index components) →
+      current.Fits inner layout schema (arrayLoopEntry ctx.analysis before index array.componentBounds) →
       ∃ result, body current = some result ∧ result.Fits inner layout schema after ∧
         Progress inner.analysis layout current result)
     (fits : state.Fits ctx layout schema before)
-    (nonempty : values ≠ []) (contained : ∀ value ∈ values, components.Contains value) :
-    ∃ result, run (iteration layout index body) state values = some result ∧
+    (ready : arrayLoopReady ctx.analysis before index array = true) :
+    ∃ result, run (fun current component => iteration layout index body current
+        (array.project (current.shared.view layout).integers component)) state
+        (Integer.iterationValues reverse array.bounds.lower array.bounds.upper) = some result ∧
       result.Fits ctx layout schema (arrayLoopExit ctx.analysis before after) ∧
       Progress ctx.analysis layout state result := by
+  have properties := (arrayLoopReady_iff ctx.analysis before index array).mp ready
+  have nonempty := Integer.iterationValues_nonempty (reverse := reverse) properties.1.2
   have widened : state.Fits ctx layout schema ⟨before.path, ctx.analysis.widen before.scalars⟩ :=
     ⟨fits.globals, fits.declared, fits.strings,
       ⟨fits.allowed.1, Integer.Analysis.widen_fits fits.allowed.2 fits.declared⟩, fits.effects⟩
-  have body value (member : value ∈ values) : ∀ current,
-      current.Fits inner layout schema (loopEntry ctx.analysis before index components) →
-      ∃ result, body current = some result ∧ result.Fits inner layout schema after ∧
-        Progress inner.analysis layout current result := by
-    intro current fit
-    apply bodySound current
+  have bodies (component : Int)
+      (member : component ∈ Integer.iterationValues reverse array.bounds.lower array.bounds.upper)
+      (current : Runtime)
+      (fit : current.Fits ctx layout schema ⟨before.path, ctx.analysis.widen before.scalars⟩) :
+      ∃ result, iteration layout index body current (array.project (current.shared.view layout).integers component) = some result ∧
+        result.Fits ctx layout schema ⟨after.path, ctx.analysis.widen before.scalars⟩ ∧
+        Progress ctx.analysis layout current result := by
+    have inside : array.bounds.Contains component := Integer.iterationValues_contains member
+    have contained : array.componentBounds.Contains (array.project (current.shared.view layout).integers component) :=
+      fit.declared _ _ (properties.2.2.2.1 component inside)
+    apply iteration_sound context localIndex analysis names ?_ fit contained
+    intro entered enteredFits
+    apply bodySound entered
     simpa only [loopEntry, loopContext, arrayLoopEntry,
-      Integer.Interval.contains_nonempty (contained value member), Bool.false_eq_true, ↓reduceIte] using fit
-  obtain ⟨result, ran, final, progress⟩ := run_sound
-    (fun value member current fit => iteration_sound context localIndex analysis names (body value member)
-      fit (contained value member)) widened
+      Integer.Interval.contains_nonempty contained, Bool.false_eq_true, ↓reduceIte] using enteredFits
+  obtain ⟨result, ran, final, progress⟩ := run_sound bodies widened
   exact ⟨result, ran, by simpa only [nonempty, ↓reduceIte, arrayLoopExit] using final, progress⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.Loops
