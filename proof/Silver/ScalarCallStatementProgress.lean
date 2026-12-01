@@ -74,6 +74,10 @@ theorem StepAt.progress {file ctx catalog static lengths before item after}
     obtain ⟨_, _, done⟩ := Option.bind_eq_some_iff.mp tail
     cases done
     exact Runtime.write_progress value unique (array_target storage.1 storage.2 evaluated)
+  | textAssignment =>
+    obtain ⟨_, _, done⟩ := Option.map_eq_some_iff.mp ran
+    cases done
+    exact ⟨rfl, rfl, ⟨[], (List.append_nil _).symm⟩, fun _ _ => rfl⟩
   | output original names compatible within =>
     obtain ⟨effect, _, done⟩ := Option.map_eq_some_iff.mp ran
     cases done

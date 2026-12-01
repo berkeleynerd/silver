@@ -9,7 +9,7 @@ namespace Silver.ScalarFunctions.Occurrence.Mixed
 open Predicate Packages Statements
 
 def Statements.Statement.Silent : Statements.Statement → Prop
-  | .null | .assignment _ _ | .arrayAssignment _ => True
+  | .null | .assignment _ _ | .arrayAssignment _ | .textAssignment _ => True
   | .reject | .output _ => False
 
 theorem Statements.Statement.silent_effects {item : Statements.Statement} {ctx env layout state out}
@@ -21,6 +21,10 @@ theorem Statements.Statement.silent_effects {item : Statements.Statement} {ctx e
     obtain ⟨_, _, rest⟩ := Option.bind_eq_some_iff.mp ran
     obtain ⟨_, _, done⟩ := Option.bind_eq_some_iff.mp rest
     cases done; rfl
+  | textAssignment =>
+    obtain ⟨_, _, done⟩ := Option.map_eq_some_iff.mp ran
+    cases done
+    rfl
   | arrayAssignment =>
     obtain ⟨pair, _, rest⟩ := Option.bind_eq_some_iff.mp ran
     rcases pair with ⟨target, value⟩

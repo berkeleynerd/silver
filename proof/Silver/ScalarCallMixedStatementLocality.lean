@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarCallMixedStatements
 public import Silver.ScalarCallReadEffectCalls
+public import Silver.ScalarTextAssignmentEffects
 public import Silver.ScalarCallArrayWriteEffects
 
 @[expose] public section
@@ -15,6 +16,7 @@ def Statement.footprint (layout : FrameLayout) (prior : Prefix) : Statement → 
     ⟨ReadEffects.Footprint.complete layout prior.reads rhs.expression.term rhs.expression.nested,
       globalCells layout [ScalarProcedures.targetCell target]⟩
   | .arrayAssignment value => value.footprint layout prior
+  | .textAssignment value => ⟨value.footprint layout prior, []⟩
   | .output value => ⟨value.footprint layout prior, []⟩
 
 def Block.footprint (layout : FrameLayout) (prior : Prefix) : Block → Effects
@@ -28,6 +30,7 @@ def Statement.PackageShape : Statement → Prop
     ∀ entry ∈ rhs.expression.nested, ∀ arg ∈ entry.written, ReadEffects.Locality.actualScalar arg.2.value
   -- Array assignments are excluded by the package routine's scalar grammar.
   | .arrayAssignment _ => False
+  | .textAssignment value => value.PackageShape
   | .output value => value.PackageShape
 
 private theorem assigned {ctx env layout before target rhs after}
@@ -57,6 +60,10 @@ theorem Statement.run_changes {ctx env layout before after item} (ran : Statemen
     have same : written = ScalarProcedures.targetCell target := List.mem_singleton.mp member
     apply globalCells_mem.mpr
     exact ⟨written, same ▸ payload.evaluation_target evaluated, placed⟩
+  | textAssignment payload =>
+    obtain ⟨_, _, done⟩ := Option.map_eq_some_iff.mp ran
+    cases done
+    exact changesOnly_refl _ _
   | output payload =>
     obtain ⟨effect, _, done⟩ := Option.map_eq_some_iff.mp ran
     cases done
@@ -94,6 +101,22 @@ theorem Statement.run_agrees {ctx env layout item cells left right first second 
     cases Option.some.inj agree
     exact same.write layout target a
   | arrayAssignment => cases shape
+  | textAssignment payload =>
+    obtain ⟨a, firstRead, firstEq⟩ := Option.map_eq_some_iff.mp lrun
+    obtain ⟨b, secondRead, secondEq⟩ := Option.map_eq_some_iff.mp rrun
+    have agree := payload.evaluate_agrees ctx (left.state layout) layout prefixValid leftFits rightFits shape
+      (same.shared.mono (fun c member => covered c (Or.inl member)))
+    have rightView : ReadEffects.Locality.state (left.state layout) layout right.shared = right.state layout := by
+      simp only [ReadEffects.Locality.state, Runtime.state, same.values, same.input, same.inputValid]
+    rw [rightView] at agree
+    change payload.evaluate ctx (env.functions.bodies right.shared.globals) (right.state layout) =
+      payload.evaluate ctx (env.functions.bodies left.shared.globals) (left.state layout) at agree
+    rw [firstRead, secondRead] at agree
+    cases Option.some.inj agree
+    cases firstEq
+    cases secondEq
+    exact ⟨same.shared, congrArg (fun values => Bindings.put values payload.target _) same.values,
+      same.input, same.inputValid, same.effects⟩
   | output payload =>
     obtain ⟨a, firstRead, firstEq⟩ := Option.map_eq_some_iff.mp lrun
     obtain ⟨b, secondRead, secondEq⟩ := Option.map_eq_some_iff.mp rrun

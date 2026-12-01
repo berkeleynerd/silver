@@ -4,6 +4,7 @@ public import Silver.ScalarCallStatementRuntime
 public import Silver.ScalarCallRejectReading
 public import Silver.ScalarCallArrayWriteReading
 public import Silver.ScalarOutputStatementReading
+public import Silver.ScalarTextAssignmentReading
 
 public import Silver.ScalarOutputBasicDispatch
 public import Silver.ScalarCallAssignmentObligations
@@ -22,6 +23,7 @@ inductive Statement
   | reject
   | assignment (target : Target) (value : Assignments.Rhs)
   | arrayAssignment (value : ArrayWrite.Payload)
+  | textAssignment (value : TextAssignment.Payload)
   | output (value : OutputStatement.Payload)
 
 abbrev Block := List Statement
@@ -44,6 +46,7 @@ def Statement.check (ctx : ParseContext) (static : Bodies) (flow : Flow) : State
       some ⟨target.after rhs.domain flow, rhs.obligations (callerAt ctx) static flow target⟩
     else none
   | .arrayAssignment value => (value.check (callerAt ctx) static flow).map fun checks => ⟨flow, checks⟩
+  | .textAssignment value => (value.check ctx static flow).map fun checks => ⟨flow, checks⟩
   | .output value => (value.check ctx static flow).map fun checks => ⟨flow, checks⟩
 
 def Block.check (ctx : ParseContext) (static : Bodies) (flow : Flow) : Block → Option CheckResult
@@ -52,6 +55,9 @@ def Block.check (ctx : ParseContext) (static : Bodies) (flow : Flow) : Block →
     let first ← head.check ctx static flow
     let rest ← Block.check ctx static first.flow tail
     return ⟨rest.flow, first.obligations ++ rest.obligations⟩
+
+def Runtime.writeText (s : Runtime) (target : Nat) (bytes : Source) : Runtime :=
+  {s with values := Bindings.put s.values target bytes}
 
 def Statement.run (ctx : ParseContext) (env : Environment) (layout : FrameLayout)
     (s : Runtime) : Statement → Option Runtime
@@ -65,6 +71,7 @@ def Statement.run (ctx : ParseContext) (env : Environment) (layout : FrameLayout
     let (target, value) ← payload.evaluate (callerAt ctx) (env.functions.bodies s.shared.globals) (s.state layout)
     let _ ← target.checkedWrite value (s.state layout)
     return s.write layout target value
+  | .textAssignment payload => (payload.evaluate ctx (env.functions.bodies s.shared.globals) (s.state layout)).map (s.writeText payload.target)
   | .output payload => (payload.emit ctx (env.functions.bodies s.shared.globals) (s.state layout)).map s.emit
 
 def Block.run (ctx : ParseContext) (env : Environment) (layout : FrameLayout) (s : Runtime) :
@@ -110,6 +117,10 @@ inductive StepAt (file : OriginalFile) (ctx : ParseContext) (catalog : Visibilit
         (bodyToken file.prefixBytes (r.finish ctx catalog before).scan (.symbol ";")).position) :
       StepAt file ctx catalog static lengths before (.arrayAssignment r.payload)
         (Basic.finish file.prefixBytes before (r.finish ctx catalog before))
+  | textAssignment {before payload after}
+      (source : TextAssignment.At (file := file) ⟨ctx, before, catalog, static, lengths⟩ payload after)
+      (ready : (TextAssignment.Site.mk ctx before catalog static lengths : TextAssignment.Site file).Ready) :
+      StepAt file ctx catalog static lengths before (.textAssignment payload) after
   | output {before payload after}
       (source : OutputStatement.At file ctx catalog static lengths before payload after)
       (names : Compose.NamesBoundsValid ctx.names)
@@ -178,6 +189,11 @@ theorem StepAt.checked {file ctx catalog static lengths before item after}
     obtain ⟨_, _, checks, checked, discharged⟩ := original.checked readers.readers arrays readers.body
     refine ⟨checks, ?_, discharged⟩
     simp only [Statement.check, checked, Option.map_some, r.finishFacts progress]
+  | textAssignment original _ =>
+    obtain ⟨checks, accepted, discharged⟩ := original.checked
+    dsimp only [TextAssignment.Site.flow] at accepted
+    refine ⟨checks, ?_, discharged⟩
+    simp only [Statement.check, accepted, Option.map_some, original.fields.2.2.2.1]
   | output original _ _ _ =>
     obtain ⟨⟨checks, checked, discharged⟩, same, _⟩ := original.checked
     exact ⟨checks, by simp only [Statement.check, checked, Option.map_some, same], discharged⟩
@@ -277,6 +293,16 @@ theorem StepAt.checked_run {file ctx catalog lengths before item after}
     · simp only [Statement.check, accepted, Option.map_some, r.finishFacts progress]
     · simp [Statement.run, evaluated, write]
     · simpa only [r.finishFacts progress] using finalFit
+  | @textAssignment payload after original ready =>
+    have permission : (callerAt ctx).Allows (ctx.flow before.scan.facts) (s.state layout) :=
+      ⟨trivial, fits.strings, s.effects.contains .reject, fits.allowed⟩
+    obtain ⟨bytes, evaluated, stored⟩ := original.evaluated ready
+      (env.functions.bodies_declarations reference s.shared.globals)
+      (fun _ _ hit _ => (ExpressionFunctions.Prefix.ready prefixValid).sound fits.globals hit _) permission
+    refine ⟨checks, s.writeText payload.target bytes, checked, discharged, ?_, ?_⟩
+    · simp only [Statement.run, evaluated, Option.map_some]
+    · rw [original.fields.2.2.2.1]
+      exact ⟨fits.globals, fits.declared, stored, fits.allowed, fits.effects⟩
   | @output payload after original names compatible within =>
     obtain ⟨⟨checks, accepted, safeChecks⟩, sameFacts, _⟩ := original.checked
     obtain ⟨start, bounded, operand⟩ := original.operand
@@ -329,6 +355,10 @@ theorem StepAt.pure_effects {file ctx catalog static lengths before item after}
     obtain ⟨pair, _, tail⟩ := Option.bind_eq_some_iff.mp ran
     rcases pair with ⟨target, value⟩
     obtain ⟨_, _, done⟩ := Option.bind_eq_some_iff.mp tail
+    cases done
+    rfl
+  | textAssignment =>
+    obtain ⟨_, _, done⟩ := Option.map_eq_some_iff.mp ran
     cases done
     rfl
   | output original _ _ _ =>

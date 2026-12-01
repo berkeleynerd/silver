@@ -11,7 +11,7 @@ theorem Statements.StepAt.silent {file ctx catalog bodies lengths before item af
     (source : Statements.StepAt file ctx catalog bodies lengths before item after)
     (pure : ctx.pure = true) (closed : ctx.hasArguments = false) : item.Silent := by
   cases source with
-  | null | assignment | arrayAssignment => trivial
+  | null | assignment | arrayAssignment | textAssignment => trivial
   | reject original => exact Bool.noConfusion (closed.symm.trans original.arguments)
   | output original _ _ _ => exact Bool.noConfusion (pure.symm.trans original.impure)
 
