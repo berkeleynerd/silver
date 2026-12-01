@@ -41,7 +41,7 @@ theorem procedure_stores {file : OriginalFile} {ctx outer facts arguments calls}
 noncomputable def functionChecks (d : Ordinary.LocalFunction) (arguments : Bool)
     (header : ParserState) (prior : Prefix) : Option (List Predicate.Check) := do
   let initial ← d.initializerChecks arguments header prior
-  let body ← d.tail.check d.context ((Ordinary.closedPrefix prior).bodies emptyFrame) (d.context.flow d.start.scan.facts)
+  let body ← d.tail.check d.context localLayout ((Ordinary.closedPrefix prior).bodies emptyFrame) (d.context.flow d.start.scan.facts)
     (RoutineReturn.domain d.resultType)
   return initial ++ body.map .path
 
@@ -72,8 +72,8 @@ theorem functionChecks_discharged {d outer arguments prior header lengths after}
   obtain ⟨initial, body, readInitial, initialOk, readBody, bodyOk⟩ := source.checked safe
   exact ⟨_, by rw [functionChecks, readInitial, readBody]; rfl, checkedAppend initialOk bodyOk⟩
 
-theorem procedureChecks_discharged {d outer arguments prior header lengths after}
-    (source : Ordinary.ProcedureAt d outer arguments prior header lengths after)
+theorem procedureChecks_discharged {d outer arguments prior earlier header lengths after}
+    (source : Ordinary.ProcedureAt d outer arguments prior earlier header lengths after)
     {schema : Packages.StateSchema} (safe : prior.Valid schema) :
     Discharged (procedureChecks d arguments header prior) := by
   obtain ⟨initial, body, readInitial, initialOk, readBody, bodyOk⟩ := source.checked safe

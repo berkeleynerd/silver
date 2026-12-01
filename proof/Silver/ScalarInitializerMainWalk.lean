@@ -156,7 +156,8 @@ inductive Step (p : Program) : Cursor → Cursor → Option Declaration → Opti
         (MainDispatch.functionChecks d p.arguments (functionHeaderFrame d.file.prefixBytes s.parser p.arguments) s.functions)
   | procedure {s next} (d : Ordinary.LocalProcedure) {lengths after} : d.file = p.file →
       p.choose s = some (.procedure next) →
-      Ordinary.ProcedureAt d s.parser p.arguments s.functions (procedureHeaderFrame d.file.prefixBytes s.parser p.arguments) lengths after →
+      Ordinary.ProcedureAt d s.parser p.arguments s.functions s.procedures
+        (procedureHeaderFrame d.file.prefixBytes s.parser p.arguments) lengths after →
       Ordinary.ProcedureObservations p.procedure d.file.prefixBytes s.parser p.arguments d.locals.control d.bound d.ready after.scan →
       Step p s {s with parser := next, procedures := d.append s.functions s.procedures} none
         (MainDispatch.procedureChecks d p.arguments (procedureHeaderFrame d.file.prefixBytes s.parser p.arguments) s.functions)

@@ -31,7 +31,8 @@ structure Callables (p : MainWalk.Program) (s : MainWalk.Cursor) : Prop where
       Ordinary.FunctionObservations d p.function s.parser p.arguments after) ∨ ∃ body, ExpressionAt p s body
   procedure : (ProcedureBodyNative.declaration p.procedure p.file.prefixBytes s.parser p.arguments).position ≠ 0 →
     ∃ (d : Ordinary.LocalProcedure), ∃ lengths after, d.file = p.file ∧
-      Ordinary.ProcedureAt d s.parser p.arguments s.functions (procedureHeaderFrame d.file.prefixBytes s.parser p.arguments) lengths after ∧
+      Ordinary.ProcedureAt d s.parser p.arguments s.functions s.procedures
+        (procedureHeaderFrame d.file.prefixBytes s.parser p.arguments) lengths after ∧
       Ordinary.ProcedureObservations p.procedure d.file.prefixBytes s.parser p.arguments d.locals.control d.bound d.ready after.scan
 
 private theorem selectedStep {r p s} (input : OperandInputs r p s) (routines : Callables p s)
