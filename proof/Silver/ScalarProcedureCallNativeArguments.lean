@@ -68,22 +68,33 @@ inductive ArgumentAt (file : OriginalFile) (bodies : Bodies) (site : Site)
     ArgumentAt file bodies site f row (some (.inputOutput (procedureTargetIdentity site.ctx row.target)))
       (some (procedureTargetIdentity site.ctx row.target))
 
-theorem row_argument {file} (s : Sources file) {c : Site} (context : Context s c) {p f row}
+noncomputable def slotInput {file} (s : Sources file) (c : Site) (f : ProcedureBindings.Formal) (row : Actual) :
+    Option Argument := match f.mode with
+  | .input => (originalArgument s c row.first f).map (.expression row.first)
+  | .output => none
+  | .inputOutput => some (.inputOutput (procedureTargetIdentity c.ctx row.target))
+
+def slotOutput (c : Site) (f : ProcedureBindings.Formal) (row : Actual) : Option Target :=
+  if f.mode = .input then none else some (procedureTargetIdentity c.ctx row.target)
+
+theorem exact_argument {file} (s : Sources file) {c : Site} (context : Context s c) {p f row}
     (start : file.first ≤ p) (bounded : p ≤ file.prefixBytes.length + 1)
     (physical : row = payloadBody.eval c (originalRead s) p f) (positive : row.after ≠ 0)
-    (formalBounds : f.bounds.Bounded) : ∃ input output, ArgumentAt file (s.bodies c.catalog) c f row input output := by
+    (formalBounds : f.bounds.Bounded) :
+    ArgumentAt file (s.bodies c.catalog) c f row (slotInput s c f row) (slotOutput c f row) := by
   have accepted : (payloadBody.eval c (originalRead s) p f).after ≠ 0 := physical ▸ positive
   by_cases input : f.mode = .input
   · obtain ⟨a, parsed, _, _, same⟩ := original_input s bounded input accepted
     have first : row.first = p := congrArg Actual.first (physical.trans same)
     have absent : row.object = none := congrArg Actual.object (physical.trans same)
     have noState : row.state = 0 := congrArg Actual.state (physical.trans same)
+    have atRow : originalArgument s c row.first f = some a := first ▸ parsed
+    simp only [slotInput, slotOutput, input, atRow, Option.map_some, ↓reduceIte]
     unfold originalArgument at parsed
     rw [context.flow] at parsed
     obtain ⟨source, checked, _⟩ := NativeInput.readAt_checked context.readers start bounded context.compatible
       context.within context.arrays context.body parsed
-    refine ⟨_, _, .expression input absent noState (first ▸ source) ?_⟩
-    exact checked
+    exact .expression input absent noState (first ▸ source) checked
   · obtain ⟨positiveTarget, present, value⟩ := writable_row input accepted
     have has : WritableAt c f row := by
       rw [physical.trans value]
@@ -92,8 +103,14 @@ theorem row_argument {file} (s : Sources file) {c : Site} (context : Context s c
     rw [← physical] at target
     cases mode : f.mode with
     | input => exact False.elim (input mode)
-    | output => exact ⟨_, _, .output mode has target⟩
-    | inputOutput => exact ⟨_, _, .inputOutput mode has target⟩
+    | output => simpa only [slotInput, slotOutput, mode, reduceCtorEq, ↓reduceIte] using ArgumentAt.output (file := file) (bodies := s.bodies c.catalog) mode has target
+    | inputOutput => simpa only [slotInput, slotOutput, mode, reduceCtorEq, ↓reduceIte] using ArgumentAt.inputOutput (file := file) (bodies := s.bodies c.catalog) mode has target
+
+theorem row_argument {file} (s : Sources file) {c : Site} (context : Context s c) {p f row}
+    (start : file.first ≤ p) (bounded : p ≤ file.prefixBytes.length + 1)
+    (physical : row = payloadBody.eval c (originalRead s) p f) (positive : row.after ≠ 0)
+    (formalBounds : f.bounds.Bounded) : ∃ input output, ArgumentAt file (s.bodies c.catalog) c f row input output :=
+  ⟨_, _, exact_argument s context start bounded physical positive formalBounds⟩
 
 inductive ArgumentsAt (file : OriginalFile) (bodies : Bodies) (c : Invocation) (rows : Nat → Actual) :
     List Nat → List Argument → List Target → Prop
@@ -111,6 +128,15 @@ theorem gather {file bodies c rows order}
     obtain ⟨arg, target, row⟩ := original i List.mem_cons_self
     obtain ⟨inputs, outputs, tail⟩ := ih (fun j member => original j (List.mem_cons_of_mem _ member))
     exact ⟨_, _, .cons row tail⟩
+
+private theorem gather_slots {file bodies c rows order} {input : Nat → Option Argument} {output : Nat → Option Target}
+    (original : ∀ i ∈ order, ArgumentAt file bodies c.site (c.parameter i) (rows i) (input i) (output i)) :
+    ArgumentsAt file bodies c rows order (order.filterMap input) (order.filterMap output) := by
+  induction order with
+  | nil => exact .nil
+  | cons i order ih =>
+    have next := ArgumentsAt.cons (original i List.mem_cons_self) (ih (fun j h => original j (List.mem_cons_of_mem _ h)))
+    cases a : input i <;> cases t : output i <;> simpa [List.filterMap_cons, a, t] using next
 
 private theorem inputs_cons (f : ScalarProcedures.Formal) (rest) :
     ScalarProcedures.inputTypes (f :: rest) = if f.mode = .output then ScalarProcedures.inputTypes rest
@@ -154,14 +180,21 @@ theorem ArgumentsAt.checks {file bodies c rows order inputs outputs}
       · exact meaning.readable.2
       · exact original arg rest
 
-theorem checked_arguments {file} (s : Sources file) {c : Invocation} (frame : Context s c.site)
+noncomputable def Invocation.payload {file} (c : Invocation) (s : Sources file) (rows : Nat → Actual) : ProcedureCall.Payload :=
+  ⟨semanticSignature c.site.catalog c.site.locals c.head c.site.ctx.arrayTypes,
+   c.slots.filterMap (fun i => slotInput s c.site (c.parameter i) (rows i)),
+   c.slots.filterMap (fun i => slotOutput c.site (c.parameter i) (rows i))⟩
+
+structure SlotAt {file} (s : Sources file) (c : Site) (f : ProcedureBindings.Formal) (row : Actual) : Prop where
+  start : file.first ≤ row.first
+  bounded : row.first ≤ file.prefixBytes.length + 1
+  physical : row = payloadBody.eval c (originalRead s) row.first f
+  present : row.after ≠ 0
+
+theorem CallAt.original_slots {file} (s : Sources file) {c : Invocation} (frame : Context s c.site)
     (started : file.first ≤ c.after) (bounded : c.after ≤ file.prefixBytes.length + 1)
     {start parsed entries final result} (source : CallAt c (originalRead s) start parsed entries final result) :
-    ∃ p : ProcedureCall.Payload, p.signature = semanticSignature c.site.catalog c.site.locals c.head c.site.ctx.arrayTypes ∧
-      ArgumentsAt file (s.bodies c.site.catalog) c parsed.rows c.slots p.inputs p.outputs ∧
-      OriginalArguments file (callerAt c.site.ctx) p.inputs ∧
-      p.check (callerAt c.site.ctx) (s.bodies c.site.catalog) (c.site.ctx.flow c.site.before.scan.facts) =
-        some (p.obligations (callerAt c.site.ctx) (s.bodies c.site.catalog) (c.site.ctx.flow c.site.before.scan.facts)) := by
+    ∀ i ∈ c.slots, SlotAt s c.site (c.parameter i) (parsed.rows i) := by
   have bytes : c.site.text.bytes = file.prefixBytes := congrArg (fun t : Text => t.bytes) frame.text
   have cursor : file.first ≤ start.cursor ∧ start.cursor ≤ file.prefixBytes.length + 1 := by
     cases source.opening with
@@ -173,19 +206,47 @@ theorem checked_arguments {file} (s : Sources file) {c : Invocation} (frame : Co
   have reached := source.traversal.reached s bytes cursor.1 cursor.2 (fun _ member =>
     let window := source.opening.window member
     ⟨window.2.1, window.2.2.1⟩)
-  have rows (i : Nat) (member : i ∈ c.slots) : ∃ a t, ArgumentAt file (s.bodies c.site.catalog) c.site (c.parameter i) (parsed.rows i) a t := by
-    obtain ⟨r, written, selected, stored, guard⟩ := source.formals member
-    obtain ⟨span, _, physical⟩ := reached r written
-    have original := stored.trans physical.payload
-    rw [selected] at original
-    exact row_argument s frame span.start span.bounded original guard.present (frame.bounds source.opening member)
-  obtain ⟨inputs, outputs, gathered⟩ := gather rows
+  intro i member
+  obtain ⟨r, written, selected, stored, guard⟩ := source.formals member
+  obtain ⟨span, _, physical⟩ := reached r written
+  have row := stored.trans physical.payload
+  rw [selected] at row
+  have ok := row ▸ guard.present
+  have first : (parsed.rows i).first = r.selection.payloadFirst := by
+    by_cases input : (c.parameter i).mode = .input
+    · exact congrArg Actual.first (row.trans (input_rows input ok).2)
+    · exact congrArg Actual.first (row.trans (writable_row input ok).2.2)
+  exact ⟨first ▸ span.start, first ▸ span.bounded, first ▸ row, guard.present⟩
+
+theorem checked_payload {file} (s : Sources file) {c : Invocation} (frame : Context s c.site)
+    (started : file.first ≤ c.after) (bounded : c.after ≤ file.prefixBytes.length + 1)
+    {start parsed entries final result} (source : CallAt c (originalRead s) start parsed entries final result) :
+    let p := c.payload s parsed.rows
+    ArgumentsAt file (s.bodies c.site.catalog) c parsed.rows c.slots p.inputs p.outputs ∧
+      OriginalArguments file (callerAt c.site.ctx) p.inputs ∧
+      p.check (callerAt c.site.ctx) (s.bodies c.site.catalog) (c.site.ctx.flow c.site.before.scan.facts) =
+        some (p.obligations (callerAt c.site.ctx) (s.bodies c.site.catalog) (c.site.ctx.flow c.site.before.scan.facts)) := by
+  let p := c.payload s parsed.rows
+  have slots := source.original_slots s frame started bounded
+  have gathered : ArgumentsAt file (s.bodies c.site.catalog) c parsed.rows c.slots p.inputs p.outputs :=
+    gather_slots (fun i member =>
+      let row := slots i member
+      exact_argument s frame row.start row.bounded row.physical row.present (frame.bounds source.opening member))
   obtain ⟨original, inputCheck, outputCheck⟩ := gathered.checks
-  let p : ProcedureCall.Payload := ⟨semanticSignature c.site.catalog c.site.locals c.head c.site.ctx.arrayTypes, inputs, outputs⟩
-  refine ⟨p, rfl, gathered, original, ?_⟩
-  change (if checkInputs _ (ScalarProcedures.inputTypes (c.slots.map c.semantic)) inputs &&
-    ScalarProcedures.checkTargets _ _ (ScalarProcedures.outputTypes (c.slots.map c.semantic)) outputs then some _ else none) = _
+  refine ⟨gathered, original, ?_⟩
+  change (if checkInputs _ (ScalarProcedures.inputTypes (c.slots.map c.semantic)) p.inputs &&
+    ScalarProcedures.checkTargets _ _ (ScalarProcedures.outputTypes (c.slots.map c.semantic)) p.outputs then some _ else none) = _
   rw [inputCheck, outputCheck]
   rfl
+
+theorem checked_arguments {file} (s : Sources file) {c : Invocation} (frame : Context s c.site)
+    (started : file.first ≤ c.after) (bounded : c.after ≤ file.prefixBytes.length + 1)
+    {start parsed entries final result} (source : CallAt c (originalRead s) start parsed entries final result) :
+    ∃ p : ProcedureCall.Payload, p.signature = semanticSignature c.site.catalog c.site.locals c.head c.site.ctx.arrayTypes ∧
+      ArgumentsAt file (s.bodies c.site.catalog) c parsed.rows c.slots p.inputs p.outputs ∧
+      OriginalArguments file (callerAt c.site.ctx) p.inputs ∧
+      p.check (callerAt c.site.ctx) (s.bodies c.site.catalog) (c.site.ctx.flow c.site.before.scan.facts) =
+        some (p.obligations (callerAt c.site.ctx) (s.bodies c.site.catalog) (c.site.ctx.flow c.site.before.scan.facts)) :=
+  ⟨c.payload s parsed.rows, rfl, checked_payload s frame started bounded source⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ProcedureCallNative
