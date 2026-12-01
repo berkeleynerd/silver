@@ -27,31 +27,35 @@ inductive TextPart | primary | sequence
 
 /-- Each leaf pairs the same original cursor and end with its observed native
 atom. The enclosing table is used when checking that leaf's executed calls. -/
-inductive Parts {text : Source} (ctx : ParseContext) (g : Grammar text IntegerOperand)
-    (origin : ReadEffects.Context) (checker : Checker) (flow : Flow) :
+inductive TextTree {text : Source} (ctx : ParseContext) (g : Grammar text IntegerOperand)
+    (leaf : Parsed TextReading → NativeText.Atom → Prop) :
     TextPart → Nat → Parsed TextReading → List NativeText.Piece → Prop
   | atom {p v} (piece : NativeText.Piece) (noOpen : ¬ ∃ n, SymbolAt text p 40 n)
       (original : (textAtoms text ctx g .string).At p v)
       (position : piece.position = p) (after : piece.value.after = v.after)
-      (size : v.value.term.term.inferLength (TextNames.ofBindings ctx.names) (callerAt ctx) checker flow =
-        some piece.value.toValueResult.lengthSummary)
-      (mask : piece.value.reads = textReads origin v) :
-      Parts ctx g origin checker flow .primary p v [piece]
+      (accepted : leaf v piece.value) :
+      TextTree ctx g leaf .primary p v [piece]
   | group {p opened v closed pieces} (opening : SymbolAt text p 40 opened)
-      (child : Parts ctx g origin checker flow .sequence opened v pieces)
+      (child : TextTree ctx g leaf .sequence opened v pieces)
       (closing : SymbolAt text v.after 41 closed) :
-      Parts ctx g origin checker flow .primary p (v.unary id closed) pieces
-  | first {p v pieces} (child : Parts ctx g origin checker flow .primary p v pieces) :
-      Parts ctx g origin checker flow .sequence p v pieces
-  | append {p left right next a b} (front : Parts ctx g origin checker flow .sequence p left a)
-      (joined : SymbolAt text left.after 38 next) (last : Parts ctx g origin checker flow .primary next right b) :
-      Parts ctx g origin checker flow .sequence p (left.binary TextReading.concatenate right) (a ++ b)
+      TextTree ctx g leaf .primary p (v.unary id closed) pieces
+  | first {p v pieces} (child : TextTree ctx g leaf .primary p v pieces) :
+      TextTree ctx g leaf .sequence p v pieces
+  | append {p left right next a b} (front : TextTree ctx g leaf .sequence p left a)
+      (joined : SymbolAt text left.after 38 next) (last : TextTree ctx g leaf .primary next right b) :
+      TextTree ctx g leaf .sequence p (left.binary TextReading.concatenate right) (a ++ b)
 
-theorem Parts.extent {text ctx g origin checker flow kind p v pieces}
-    (parts : Parts (text := text) ctx g origin checker flow kind p v pieces) (bound : p ≤ text.length + 1) :
+abbrev Parts {text : Source} (ctx : ParseContext) (g : Grammar text IntegerOperand) (origin : ReadEffects.Context)
+    (checker : Checker) (flow : Flow) :=
+  TextTree ctx g (fun v atom =>
+    v.value.term.term.inferLength (TextNames.ofBindings ctx.names) (callerAt ctx) checker flow =
+      some atom.toValueResult.lengthSummary ∧ atom.reads = textReads origin v)
+
+theorem TextTree.extent {text ctx g leaf kind p v pieces}
+    (parts : TextTree (text := text) ctx g leaf kind p v pieces) (bound : p ≤ text.length + 1) :
     p < v.after ∧ v.after ≤ text.length + 1 := by
   induction parts with
-  | atom _ _ original _ _ _ _ => exact (textAtoms _ _ _ .string).bounds bound original
+  | atom _ _ original _ _ _ => exact (textAtoms _ _ _ .string).bounds bound original
   | group opening _ closed ih =>
     have openBounds := symbol_extent bound opening
     have inside := ih openBounds.2
@@ -84,11 +88,11 @@ private theorem close_part {text : Source} {ctx : ParseContext} {g : Grammar tex
   have one : (textLevel ctx g .string (textGrammar ctx g .string)).At p v := ⟨head, full, suffix _ tail⟩
   exact textDepth_complete g (text.length + 2) (text.length + 3) p (by omega) (Nat.le_refl _) bound one
 
-private theorem Parts.parsed {text ctx g origin checker flow kind p v pieces}
-    (parts : Parts (text := text) ctx g origin checker flow kind p v pieces) (bound : p ≤ text.length + 1) :
+private theorem TextTree.parsed {text ctx g leaf kind p v pieces}
+    (parts : TextTree (text := text) ctx g leaf kind p v pieces) (bound : p ≤ text.length + 1) :
     ParsedPart ctx g kind p v := by
   induction parts with
-  | atom _ noOpen original _ _ _ _ => exact .atom noOpen original
+  | atom _ noOpen original _ _ _ => exact .atom noOpen original
   | @group _ _ inner _ _ opening _ closing ih =>
     have stopped : ¬ ∃ n, SymbolAt text inner.after 38 n := by
       rintro ⟨_, amp⟩
@@ -102,8 +106,8 @@ private theorem Parts.parsed {text ctx g origin checker flow kind p v pieces}
     have right := ir (symbol_extent (left.extent bound).2 joined).2
     exact ⟨head, single, fun _ tail => suffix _ (.next (op := ()) joined right tail)⟩
 
-theorem Parts.original {text ctx g origin checker flow p v pieces}
-    (parts : Parts (text := text) ctx g origin checker flow .sequence p v pieces) (bound : p ≤ text.length + 1)
+theorem TextTree.original {text ctx g leaf p v pieces}
+    (parts : TextTree (text := text) ctx g leaf .sequence p v pieces) (bound : p ≤ text.length + 1)
     (stop : ¬ ∃ n, SymbolAt text v.after 38 n) : (textGrammar ctx g .string).At p v :=
   close_part (parts.parsed bound) bound stop
 
@@ -112,7 +116,8 @@ theorem Parts.accumulated {text ctx g origin checker flow kind p v pieces}
     ∃ length, v.value.term.term.inferLength (TextNames.ofBindings ctx.names) (callerAt ctx) checker flow = some length ∧
       pieces.foldl NativeText.Accumulated.add initial = ⟨initial.summary.add length, unionReads initial.reads (textReads origin v)⟩ := by
   induction parts generalizing initial with
-  | atom piece _ _ _ _ size mask =>
+  | atom piece _ _ _ _ accepted =>
+    obtain ⟨size, mask⟩ := accepted
     exact ⟨_, size, by simp only [List.foldl_cons, List.foldl_nil, NativeText.Accumulated.add, mask]; rfl⟩
   | group _ _ _ ih => exact ih initial
   | first _ ih => exact ih initial

@@ -23,7 +23,7 @@ theorem LeafAt.part {text ctx g origin checker flow p v atom}
     (leaf : LeafAt (text := text) ctx g origin checker flow .string p v atom)
     (closed : ¬ ∃ n, ScalarExpression.SymbolAt text p 40 n) :
     Parts ctx g origin checker flow .primary p v [⟨p, atom⟩] :=
-  .atom _ closed leaf.source rfl leaf.cursor leaf.length leaf.mask
+  .atom _ closed leaf.source rfl leaf.cursor ⟨leaf.length, leaf.mask⟩
 
 theorem quoted_leaf {text : Source} {ctx : ParseContext} (g : Grammar text IntegerOperand)
     (origin : ReadEffects.Context) (checker : Checker) (flow : Flow) (p : Nat)

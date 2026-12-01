@@ -1,0 +1,212 @@
+module
+
+public import Silver.ScalarOutputEmbeddedText
+
+@[expose] public section
+
+namespace Silver.ScalarFunctions.Occurrence.Mixed.OutputStatement
+open Compose Initializers Predicate ScalarReadEffects ScalarExpression.Native NativeText.IndexedAtom
+open ScalarExpression (SymbolAt)
+
+structure IndexHeadAt {text : Source} (ctx : ParseContext) (p : Nat) (name : ResolvedTextName text ctx p) (element : Bool) : Prop where
+  found : resolveTextName text ctx p = some name
+  id : name.target = (headAt text ctx p).target
+  row : name.info = (headAt text ctx p).info
+  string : name.info.isCharacter = false
+  fixed : name.info.dynamic = false
+  openAt : SymbolAt text name.after 40 (headAt text ctx p).start
+  mark : GroupScan.contains text (headAt text ctx p).start .indexRange ≠ element
+
+private theorem index_head {text : Source} {ctx : ParseContext} {p : Nat} {element : Bool}
+    (bounded : p ≤ text.length + 1) (ready : tests.any (Test.eval text ctx p (headAt text ctx p) element) = false) :
+    ∃ name, IndexHeadAt (text := text) ctx p name element := by
+  let h := headAt text ctx p
+  have clear (t : Test) (member : t ∈ tests) : t.eval text ctx p h element = false :=
+    Bool.eq_false_iff.mpr (List.any_eq_false.mp ready t member)
+  have pos : h.target ≠ 0 := of_decide_eq_false (clear .absent (by simp [tests]))
+  have visible : ScalarExpression.lookup text ctx.scalarNames h.first h.after = 0 :=
+    Classical.not_not.mp (of_decide_eq_false (clear .scalar (by simp [tests])))
+  have fixed : h.info.dynamic = false := clear .dynamic (by simp [tests])
+  have str : h.info.isCharacter = false := clear .character (by simp [tests])
+  have advance : p < h.start := Nat.lt_of_not_ge (of_decide_eq_false (clear .noProgress (by simp [tests])))
+  have mark : GroupScan.contains text h.start .indexRange ≠ element := of_decide_eq_false (clear .wrongMark (by simp [tests]))
+  obtain ⟨name, found, after, slot, info⟩ := resolved_name pos visible
+  have span := name.source.extent bounded
+  have opening : fixedAfter text name.after "(" false = h.start := by rw [after]; rfl
+  exact ⟨name, found, slot, info, info ▸ str, info ▸ fixed,
+    symbol_of_fixed (by decide) (by decide) span.2 opening (Nat.ne_of_gt (Nat.lt_of_le_of_lt (Nat.zero_le _) advance)), mark⟩
+
+private theorem capture_full {text : Source} {g : Grammar text IntegerOperand} {origin bodies flow i parsed result checker}
+    (read : IntegerAt g origin bodies flow i parsed result) (nonempty : result.bounds.isEmpty = false)
+    (same : parsed.value.term.infer (checkAt (expressionActualOps (callerAt origin.names)) parsed.value.entries bodies) flow =
+      parsed.value.term.infer checker flow) :
+    captureInteger checker flow .full parsed.value.term = some result.bounds := by
+  have bounds := inferred_bounded read.inferred
+  have full : result.bounds.included .full = true := by
+    simp [Integer.Interval.included, Integer.Interval.full, bounds.1.1, bounds.2.2]
+  simp [captureInteger, ← same, read.inferred, nonempty, full]
+
+private theorem slice_bounds {text ctx p following info lo hi}
+    (low : lo.bounds.isEmpty = false) (valid : rejectsSlice text ctx p following info lo hi = false) :
+    hi.bounds.isEmpty = false ∧ StringIndexing.sliceCheck info.firstIndex (BindingInfo.objectBounds info).length lo.bounds hi.bounds = true := by
+  simp only [rejectsSlice, decide_eq_false_iff_not] at valid
+  have high : hi.bounds.isEmpty = false := Bool.eq_false_iff.mpr (by intro empty; exact valid (Or.inr (Or.inl empty)))
+  refine ⟨high, ?_⟩
+  simp only [Integer.Interval.isEmpty, decide_eq_false_iff_not] at low high
+  apply decide_eq_true
+  change _ ∧ _ ∧ _ ∧ (_ ∨ (_ ∧ _))
+  simp only [BindingInfo.objectBounds, StringObjectBounds.Bounds.length]
+  omega
+
+private theorem element_bounds {p following info lo}
+    (low : lo.bounds.isEmpty = false) (valid : rejectsElement p following info lo = false) :
+    StringIndexing.indexCheck info.firstIndex (BindingInfo.objectBounds info).length lo.bounds = true := by
+  simp only [rejectsElement, decide_eq_false_iff_not] at valid
+  simp only [Integer.Interval.isEmpty, decide_eq_false_iff_not] at low
+  apply decide_eq_true
+  change _ ∧ _ ∧ _
+  simp only [BindingInfo.objectBounds, StringObjectBounds.Bounds.length]
+  omega
+
+private theorem slice_reads (origin : ReadEffects.Context) (target after : Nat) (lo hi : Initializers.Component IntegerOperand) :
+    textReads origin ((TextReading.slice target lo hi).parsed after) =
+      unionReads (ReadEffects.complete origin (.integer lo.term) lo.parsed.value.entries)
+        (ReadEffects.complete origin (.integer hi.term) hi.parsed.value.entries) := by
+  simp only [textReads, TextReading.parsed, TextReading.slice, ReadEffects.text, componentEntries, List.flatMap_cons,
+    List.flatMap_nil, List.append_nil, List.map_append, collectReads_append, ReadEffects.complete, ReadEffects.actual]
+  rw [unionReads_assoc, ← unionReads_assoc _ _ (collectReads _), unionReads_comm
+    (ReadEffects.integer origin hi.term) (collectReads _), unionReads_assoc, unionReads_assoc]
+
+theorem slice_leaf {text : Source} (origin : ReadEffects.Context) (g : Grammar text IntegerOperand)
+    (bodies : Bodies) (flow : Flow) (p : Nat) (bound : p ≤ text.length + 1)
+    (noQuote : (literalAt text (skipAt text p)).after = 0)
+    (positive : (read text origin.names p false (fun i => integerResult origin bodies flow (g.read i))).after ≠ 0) :
+    ∃ v, OriginalLeaf origin.names g origin bodies flow .string p v
+      (read text origin.names p false (fun i => integerResult origin bodies flow (g.read i))) := by
+  let ctx := origin.names
+  let h := headAt text ctx p
+  let integer := fun i => integerResult origin bodies flow (g.read i)
+  let lo := integer h.start
+  let mid := fixedAfter text lo.after ".." false
+  let hi := integer mid
+  let stop := fixedAfter text hi.after ")" false
+  change (read text ctx p false integer).after ≠ 0 at positive
+  unfold NativeText.IndexedAtom.read at positive
+  dsimp only at positive
+  split at positive
+  · exact False.elim (positive rfl)
+  rename_i ready
+  split at positive
+  · exact False.elim (positive rfl)
+  rename_i low
+  simp only [Bool.false_eq_true, ↓reduceIte] at positive
+  split at positive
+  · exact False.elim (positive rfl)
+  rename_i delimiter
+  split at positive
+  · exact False.elim (positive rfl)
+  rename_i accept
+  split at positive
+  · exact False.elim (positive rfl)
+  rename_i fits
+  have present : lo.after ≠ 0 := fun missing => low (Or.inl missing)
+  have loOk : lo.bounds.isEmpty = false := Bool.eq_false_iff.mpr (fun empty => low (Or.inr empty))
+  have finish : stop ≠ 0 := positive
+  have hiPos : hi.after ≠ 0 := by intro zero; exact finish (by simp [stop, zero, fixedAfter])
+  obtain ⟨name, headRead⟩ := index_head bound (Bool.eq_false_iff.mpr ready)
+  have accepted : rejectsSlice text ctx p stop name.info lo hi = false := by rw [headRead.row]; exact Bool.eq_false_iff.mpr accept
+  obtain ⟨hiOk, bounds⟩ := slice_bounds loOk accepted
+  have opening := (ScalarExpression.symbolAt_iff.mp headRead.openAt).1
+  have startBound := (symbol_extent (name.source.extent bound).2 headRead.openAt).2
+  obtain ⟨l, lowAt⟩ := integer_at g origin bodies flow startBound present
+  have range : PunctuationAt text l.after ".." mid := (punctuation_iff (by decide)).mpr
+    ⟨by change fixedAfter text l.after ".." false = fixedAfter text lo.after ".." false; rw [lowAt.cursor], delimiter⟩
+  have midBound := (rangeAfter_extent (g.bounds startBound lowAt.source).2 range).2
+  obtain ⟨u, highAt⟩ := integer_at g origin bodies flow midBound hiPos
+  have close : SymbolAt text u.after 41 stop := symbol_of_fixed (word := ")") (by decide) (by decide)
+    (g.bounds midBound highAt.source).2 (by change fixedAfter text u.after ")" false = fixedAfter text hi.after ")" false; rw [highAt.cursor]) finish
+  have mark : GroupScan.contains text h.start .indexRange = true  := by
+    cases chosen : GroupScan.contains text h.start .indexRange with
+    | false => exact False.elim (headRead.mark chosen)
+    | true => rfl
+  have native : read text ctx p false integer = sliceResult h.target stop lo hi := by
+    simp only [NativeText.IndexedAtom.read, ite_eq_right ready, ite_eq_right low, Bool.false_eq_true, ↓reduceIte, ite_eq_right delimiter,
+      ite_eq_right accept, ite_eq_right fits]
+    rfl
+  change ∃ _, OriginalLeaf _ _ _ _ _ _ _ _ (read text ctx p false integer)
+  rw [native]
+  let a : Initializers.Component IntegerOperand := ⟨h.start, l⟩
+  let b : Initializers.Component IntegerOperand := ⟨mid, u⟩
+  refine ⟨(TextReading.slice name.target a b).parsed stop, ?_, rfl, ?_, ?_⟩
+  · change ∃ head, stringHead text ctx p = some head ∧ head.At g _
+    have opened : fixedAfter text name.after "(" false ≠ 0 := by
+      rw [NativeText.ImageAtom.fixed_of_symbol (by decide) (by decide) headRead.openAt]
+      exact (ScalarExpression.symbolAt_iff.mp headRead.openAt).2
+    have symbol := ScalarExpression.symbolAt_iff.mp headRead.openAt
+    have valid : name.info.dynamic = false ∧ (headAt text ctx p).start ≠ 0 ∧ GroupScan.contains text (headAt text ctx p).start .indexRange = true :=
+      ⟨headRead.fixed, symbol.2, mark⟩
+    rw [stringHead, dite_eq_right (missing_literal noQuote)]
+    simp only [headRead.found, dite_eq_left headRead.string, dite_eq_right opened, opening,
+      dite_eq_left valid]
+    exact ⟨_, rfl, l, lowAt.source, mid, range, u, highAt.source, stop, close, rfl⟩
+  · rw [slice_reads]
+    change unionReads lo.reads hi.reads = _
+    rw [lowAt.mask, highAt.mask]
+    rfl
+  · intro checker covered
+    have lc := capture_full lowAt loOk (covered a List.mem_cons_self)
+    have hc := capture_full highAt hiOk (covered b (List.mem_cons_of_mem _ List.mem_cons_self))
+    have base : (TextNames.ofBindings ctx.names).fixed name.target = some (BindingInfo.objectBounds name.info) := by
+      simp [TextNames.fixed, TextNames.ofBindings, name.source.typed, headRead.fixed]
+    change ((TextTerm.slice name.target l.value.term u.value.term).check (TextNames.ofBindings ctx.names) (callerAt ctx) checker flow).map _ = _
+    change captureInteger checker flow .full l.value.term = some lo.bounds at lc
+    change captureInteger checker flow .full u.value.term = some hi.bounds at hc
+    change StringIndexing.sliceCheck (BindingInfo.objectBounds name.info).first (BindingInfo.objectBounds name.info).length lo.bounds hi.bounds = true at bounds
+    simp only [TextTerm.check, base, Bind.bind, Option.bind, lc, hc, bounds, ↓reduceIte, Option.map_some]
+    rfl
+
+theorem value_leaf {text : Source} (origin : ReadEffects.Context) (g : Grammar text IntegerOperand)
+    (bodies : Bodies) (flow : Flow) (p : Nat) (bound : p ≤ text.length + 1) (names : NamesBoundsValid origin.names.names)
+    (positive : (NativeText.ValueAtom.read text origin.names p (fun i => integerResult origin bodies flow (g.read i))).after ≠ 0)
+    (capacity : (NativeText.ValueAtom.read text origin.names p (fun i => integerResult origin bodies flow (g.read i))).staticLength ≤ maxSourceLength) :
+    ∃ v, OriginalLeaf origin.names g origin bodies flow .string p v
+      (NativeText.ValueAtom.read text origin.names p (fun i => integerResult origin bodies flow (g.read i))) := by
+  let ctx := origin.names
+  let h := headAt text ctx p
+  let integer := fun i => integerResult origin bodies flow (g.read i)
+  let quoted := literalAt text h.first
+  let raw := NativeText.ValueAtom.read text ctx p integer
+  change raw.after ≠ 0 at positive
+  change raw.staticLength ≤ maxSourceLength at capacity
+  change ∃ v, OriginalLeaf ctx g origin bodies flow .string p v raw
+  by_cases quote : quoted.after ≠ 0
+  · have native : raw = ⟨quoted, noReads⟩ := by
+      simp only [raw, NativeText.ValueAtom.read, NativeText.ValueAtom.choose, NativeText.ValueAtom.branches,
+        NativeText.ValueAtom.Branches.select, NativeText.ValueAtom.Guard.test, ← show h = headAt text ctx p from rfl,
+        ← show quoted = literalAt text h.first from rfl, decide_eq_true_eq, ite_eq_left quote]
+    rw [native] at capacity ⊢
+    exact OriginalLeaf.of_all bound (fun checker => quoted_leaf g origin checker flow p quote capacity)
+  · have absent := Classical.not_not.mp quote
+    by_cases slice : h.target ≠ 0 ∧ h.info.isCharacter = false ∧ h.start ≠ 0
+    · have native : raw = NativeText.IndexedAtom.read text ctx p false integer := by
+        simp only [raw, NativeText.ValueAtom.read, NativeText.ValueAtom.choose, NativeText.ValueAtom.branches,
+          NativeText.ValueAtom.Branches.select, NativeText.ValueAtom.Guard.test, ← show h = headAt text ctx p from rfl,
+          ← show quoted = literalAt text h.first from rfl, decide_eq_true_eq, ite_eq_right quote, ite_eq_left slice]
+      rw [native] at positive ⊢
+      exact slice_leaf origin g bodies flow p bound absent positive
+    · by_cases named : h.target ≠ 0 ∧ h.info.isCharacter = false ∧ ScalarExpression.lookup text ctx.scalarNames h.first h.after = 0
+      · have native : raw = NativeText.ValueAtom.reference h := by
+          simp only [raw, NativeText.ValueAtom.read, NativeText.ValueAtom.choose, NativeText.ValueAtom.branches,
+            NativeText.ValueAtom.Branches.select, NativeText.ValueAtom.Guard.test, ← show h = headAt text ctx p from rfl,
+            ← show quoted = literalAt text h.first from rfl, decide_eq_true_eq, ite_eq_right quote, ite_eq_right slice, ite_eq_left named]
+        have plain : h.start = 0 := Classical.byContradiction (fun openParen => slice ⟨named.1, named.2.1, openParen⟩)
+        rw [native]
+        exact OriginalLeaf.of_all bound (fun checker => string_name_leaf g origin checker flow p names absent named.2.1 named.1 plain named.2.2)
+      · have native : raw = NativeText.ImageAtom.read text ctx p integer := by
+          simp only [raw, NativeText.ValueAtom.read, NativeText.ValueAtom.choose, NativeText.ValueAtom.branches,
+            NativeText.ValueAtom.Branches.select, NativeText.ValueAtom.Guard.test, ← show h = headAt text ctx p from rfl,
+            ← show quoted = literalAt text h.first from rfl, decide_eq_true_eq, ite_eq_right quote, ite_eq_right slice, ite_eq_right named]
+        rw [native] at positive ⊢
+        exact image_leaf origin g bodies flow p absent named positive
+
+end Silver.ScalarFunctions.Occurrence.Mixed.OutputStatement
