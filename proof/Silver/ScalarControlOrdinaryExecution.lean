@@ -60,6 +60,20 @@ theorem loop_result {file p run scope before} (sound : OriginalBody.SoundCalls (
   · have input := congrArg ApplicationScan.allowProcedureCalls checked.input
     exact source.exit_fields.2.2.2.1.trans input
 
+theorem OriginalBody.transition_sound {file} {p : OriginalBody file} {run : BodyReader} (prior : p.SoundCalls run) :
+    p.SoundCalls (p.transition run) := by
+  intro routine scope before place entry selected accepted
+  cases routine with
+  | statement => exact dispatch_result prior place entry accepted
+  | loopBody => exact loop_result prior place entry accepted
+  | conditional => exact conditional_result prior place entry selected accepted
+  | alternative => exact alternative_result prior place entry accepted
+  | tailModel stop => exact tail_model_result prior place entry stop accepted
+  | tail stop =>
+    have earlier := prior (.tailModel stop) scope before place entry trivial accepted
+    exact ⟨earlier.returned, earlier.advanced, earlier.original⟩
+  | read stop => exact read_result prior place entry stop accepted
+
 /-- Simultaneous induction covers every accepted execution depth and each
 mutually recursive native routine. Every child result, guard, loop scope and
 tail is reconstructed from its parsed bytes. -/
@@ -69,18 +83,7 @@ theorem OriginalBody.executeFuel_sound {file} (p : OriginalBody file) (fuel : Na
   | zero =>
     intro routine scope before _ _ _ accepted
     exact False.elim (accepted rfl)
-  | succ n prior =>
-    intro routine scope before place entry selected accepted
-    cases routine with
-    | statement => exact dispatch_result prior place entry accepted
-    | loopBody => exact loop_result prior place entry accepted
-    | conditional => exact conditional_result prior place entry selected accepted
-    | alternative => exact alternative_result prior place entry accepted
-    | tailModel stop => exact tail_model_result prior place entry stop accepted
-    | tail stop =>
-      have earlier := prior (.tailModel stop) scope before place entry trivial accepted
-      exact ⟨earlier.returned, earlier.advanced, earlier.original⟩
-    | read stop => exact read_result prior place entry stop accepted
+  | succ _ prior => exact p.transition_sound prior
 
 /-- Ordinary Read_Body physically enables Basic_Body's default procedure
 argument. Closed local functions still exclude every procedure via their

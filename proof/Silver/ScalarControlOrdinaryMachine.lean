@@ -27,13 +27,8 @@ noncomputable def OriginalBody.recursive {file} (p : OriginalBody file) (run : B
 def loopChildren (run : BodyReader) (scope : Scope) : Loop.ChildCalls .ordinary :=
   .ordinary (fun ctx before stop => run (.read stop) {scope with ctx} before)
 
-/-- Each recursive invocation consumes a level. Each same-level basic or
-condition call uses the physical reader at its actual source context. The
-successful cases below range over every finite execution depth. -/
-noncomputable def OriginalBody.executeFuel {file} (p : OriginalBody file) : Nat → BodyReader
-  | 0 => fun _ _ before => Basic.invalid before
-  | n + 1 => fun routine scope before =>
-    let run := p.executeFuel n
+noncomputable def OriginalBody.transition {file} (p : OriginalBody file) (run : BodyReader) : BodyReader :=
+  fun routine scope before =>
     let recurs := p.recursive run
     match routine with
     | .statement => model recurs {scope, before} dispatch
@@ -43,6 +38,12 @@ noncomputable def OriginalBody.executeFuel {file} (p : OriginalBody file) : Nat 
     | .tailModel stop => model recurs {scope, before, stop} tailModelBody
     | .tail stop => run (.tailModel stop) scope before
     | .read stop => execute recurs {scope, before, stop} readFunction
+
+/-- Each recursive invocation consumes a level. Each same-level basic or
+condition call uses the physical reader at its actual source context. -/
+noncomputable def OriginalBody.executeFuel {file} (p : OriginalBody file) : Nat → BodyReader
+  | 0 => fun _ _ before => Basic.invalid before
+  | n + 1 => p.transition (p.executeFuel n)
 
 def Strict : Routine → Bool
   | .statement | .loopBody | .conditional | .read _ => true
