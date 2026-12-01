@@ -452,3 +452,14 @@ compiler/prover time is not a model-quality comparison.
 
 | December 1, 03:45–04:27 | Continuing proof/source roles under the recorded Astra Max selection; current lead runtime settings and whole-team token/cost telemetry are not independently exposed. | Package physical readers, original declaration rows and stored installation invariants pass focused checks; the Character rejection repair preserves guards and compares only installed success fields. Ordinary control and application-tail source joins advance. The [04:27 packet](evidence/scalar-expression-calls-444-20261130/README.md#package-initializer-observations--december-1-0427-utc) retains 75 terminal attempts and their actual outcomes. Native containing-unit verification continues on frozen source; complete assurance and final delivery remain pending. |
 | December 1, 04:27–04:50 | Existing proof workers report persisted GPT-6.2 Astra Max settings; root live settings and whole-team cost are unavailable. The String worker independently inspects package assembly, then owns the specification-seed bridge. | Original String/Character readers, Main object alternatives, catalogue preservation and local-frame ordinary recursion pass focused checks. Package source-order invariants and a combined four-target audit pass. The [04:50 packet](evidence/scalar-expression-calls-444-20261130/README.md#physical-text-readers-and-package-entry--december-1-0450-utc) retains all 56 terminal attempts. Specification seeds, exact local read effects, no-call global reader specializations, package-role dispatch, final endpoints and complete validation remain required delivery work. Native containing-unit proof continues. |
+
+### December 1, 05:18 UTC continuation
+
+The [current evidence packet](evidence/scalar-expression-calls-444-20261130/README.md#seeded-package-entry-and-complete-initializer-branches--december-1-0518-utc)
+records the original specification-seed entry, exact Integer/Boolean local
+initializer branches and their read footprints, plus the physical application
+arm walk. The package declaration sequence, concrete callable/source assembly
+and no-call package reader specialization remain in progress. A raw qualified
+Boolean self-mask difference is being checked against the actual nonlocal
+source domain; no reachable language defect or complete delivery is claimed.
+The containing-unit native proof remains active on the unchanged Ada sources.

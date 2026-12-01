@@ -1892,3 +1892,67 @@ The two Main worker batches explicitly used CPUs 4 and 7 with two workers and
 two threads, while root and control work used 6 and 5. After their completion,
 the package seed worker took CPU 7 and Main returned to CPU 4. The shared
 allocation remains eight; no native interruption or cache reset was needed.
+
+## Seeded package entry and complete initializer branches — December 1, 05:18 UTC
+
+The [run index](resumed-0518-run-index.json) retains 42 terminal focused
+attempts after 04:50 through 05:18 UTC: 10 successes and 32 failures. Each new
+compressed artifact was compared with its source bytes. Failed elaborations
+remain failed, including the combined build that finished successfully but
+whose evidence was rejected because the lead integrated other governed inputs
+while it ran. The following successful integration used a frozen inventory.
+
+`fe2ca017c8` integrates the original specification-seed entry from worker
+`f7b60688ad`. It includes specification Integer/Boolean constants, hidden
+constant flags and the complete formal domains on each invocation. It derives
+the stored reader state, source-byte frontier and row order from the original
+specification inventory and physical Routine_Frame. Its concrete execution
+loads the same original seeds before the local declaration trace. Worker run
+`20261201T050515-9978ef2359c6` passed 879 modules / 78,472 declarations.
+This resolves the seed-entry omission noted above; the complete local walk is
+still being connected.
+
+`ec119afd50` and `6699410ac9` retain the complete physical Integer and Boolean
+initializer results and tie their effects to the same original parsed operands.
+`61493bca97` derives scalar-only locality of the complete reached grammar,
+including nested actuals and Boolean chains, and covers the original row's
+read footprint using the stored earlier-function summaries. Combined delivery
+run `20261201T051001-17a35afd3edf` passed 933 modules / 82,493 declarations,
+with a fresh axiom audit. The six inspected root/seed/rank source files still
+match its captured inputs. That batch also includes ordinary source recursion
+at `6f391356a2`, integrated from worker `9a00df148b`; the worker is still
+connecting the rank guards to each legitimate original recursive call.
+
+`ddfeb09f94` combines each complete physical Integer/Boolean branch with its
+formed, admitted original row, stored successor and covered read effects.
+The reader domain comes from the live Hide_Outer result and its actual
+Valid_State guard. Run `20261201T051648-e677730372d6` passed 893 modules /
+78,716 declarations; both owned files still match their captured hashes.
+The semicolon/next-declaration sequence and authoritative package endpoint
+remain current delivery work, not assumptions supplied by these checks.
+
+The control worker's physical application conditionals and every advancing
+ELSIF arm integrate at `b3cc894f69`, with run
+`20261201T050158-5bf03a9a6cf3` (761 modules / 58,717 declarations).
+`4b129795d8` retains global-identity agreement through copied loop frames,
+checked by `20261201T045626-6af82edf1849` (755 / 57,884). The ordinary/application
+block must also retain the actual earlier procedure table for each call;
+that association is being added before the concrete callable binding is claimed.
+Main expression-body checks are still building their worker import closure.
+
+The no-call package-reader investigation found a raw Boolean mask discrepancy:
+with the qualified stored Boolean P.X and a self mask P, the old helper can
+return a cursor where the changed leaf rejects the qualifier. This is not yet
+a reachable admitted package counterexample. The worker is proving the actual
+source-derived nonlocal domain and binding the current callbacks; unrestricted
+old/new reader equality is not claimed. This remains required #463 work.
+
+At 05:18:22 UTC native run `20261130T211729-e7b57117a8fc` had reached
+Procedure_Body_At, entity 74244. All 46 sampled threads in 45 descendant
+processes were confined to CPUs 0–3. Its Ada source hash remains
+`ec82bcd6863ef0b9c7d4e69635520d0415266f7149b0a6e02cc9b6f73962515a`.
+The other lanes remain Main/closed CPU 4, control/source CPU 5, root package
+assembly CPU 6, and package seed/no-call CPU 7. The worker sessions retain
+GPT-6.2 Astra / Max selections; the lead's live model/effort was not independently
+confirmed. All results above are focused Linux checks; complete assurance,
+regression closure, Rosetta delivery and final review are still outstanding.
