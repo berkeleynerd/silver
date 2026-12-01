@@ -1,5 +1,7 @@
 module
 
+public import Silver.ScalarCallArrayWriteReading
+
 public import Silver.ScalarOutputBasicDispatch
 public import Silver.ScalarCallAssignmentObligations
 public import Silver.ScalarExpressionFunctionBody
@@ -37,6 +39,7 @@ The source relation below chooses the target at the original statement cursor. -
 inductive Statement
   | null
   | assignment (target : Target) (value : Assignments.Rhs)
+  | arrayAssignment (value : ArrayWrite.Payload)
 
 abbrev Block := List Statement
 
@@ -56,6 +59,7 @@ def Statement.check (ctx : ParseContext) (static : Bodies) (flow : Flow) : State
     if checkedRhs ctx static flow rhs && target.check ctx.analysis (callerAt ctx).booleans rhs.domain then
       some ⟨target.after rhs.domain flow, rhs.obligations (callerAt ctx) static flow target⟩
     else none
+  | .arrayAssignment value => (value.check (callerAt ctx) static flow).map fun checks => ⟨flow, checks⟩
 
 def Block.check (ctx : ParseContext) (static : Bodies) (flow : Flow) : Block → Option CheckResult
   | [] => some ⟨flow, []⟩
@@ -72,6 +76,10 @@ def Statement.run (ctx : ParseContext) (env : Environment) (layout : FrameLayout
   | .null => some s
   | .assignment target rhs => do
     let value ← rhs.evaluate ctx (env.functions.bodies s.shared.globals) (s.state layout)
+    let _ ← target.checkedWrite value (s.state layout)
+    return s.write layout target value
+  | .arrayAssignment payload => do
+    let (target, value) ← payload.evaluate (callerAt ctx) (env.functions.bodies s.shared.globals) (s.state layout)
     let _ ← target.checkedWrite value (s.state layout)
     return s.write layout target value
 
@@ -107,6 +115,15 @@ inductive StepAt (file : OriginalFile) (ctx : ParseContext) (catalog : Visibilit
       StepAt file ctx catalog static lengths before
         (.assignment (functionAssignmentTarget file.prefixBytes ctx before.scan) rhs)
         (Basic.finish file.prefixBytes before (rhs.finish file.prefixBytes ctx catalog before))
+  | arrayAssignment {before r} (present : before.scan.position ≠ 0)
+      (selected : basicKind file.prefixBytes ctx before.scan = r.kind)
+      (source : ArrayWrite.At file ctx catalog static lengths before.scan r)
+      (arrays : ctx.ArraysReady file.prefixBytes)
+      (advanced : before.scan.position < r.value.after)
+      (progress : before.scan.position <
+        (bodyToken file.prefixBytes (r.finish ctx catalog before).scan (.symbol ";")).position) :
+      StepAt file ctx catalog static lengths before (.arrayAssignment r.payload)
+        (Basic.finish file.prefixBytes before (r.finish ctx catalog before))
 
 inductive SourceAt (file : OriginalFile) (ctx : ParseContext) (catalog : Visibility.Catalog)
     (static : Bodies) (lengths : ConditionGrammar file.prefixBytes) :
@@ -164,6 +181,10 @@ theorem StepAt.checked {file ctx catalog static lengths before item after}
         readers.body accepted⟩
     change (Statement.assignment target rhs).check ctx static entry = some ⟨ctx.flow final.scan.facts, _⟩
     simp only [Statement.check, rhsOK, targetOK, Bool.and_self, ↓reduceIte, after]
+  | @arrayAssignment r present selected original arrays advanced progress =>
+    obtain ⟨_, _, checks, checked, discharged⟩ := original.checked readers.readers arrays readers.body
+    refine ⟨checks, ?_, discharged⟩
+    simp only [Statement.check, checked, Option.map_some, r.finishFacts progress]
 
 theorem SourceAt.checked {file ctx catalog static lengths before block after}
     (source : SourceAt file ctx catalog static lengths before block after)
@@ -224,6 +245,28 @@ theorem StepAt.checked_run {file ctx catalog lengths before item after}
     refine ⟨checks, s.write layout target value, checked, discharged, ?_, after ▸ finalFit⟩
     change (Statement.assignment target rhs).run ctx env layout s = some _
     simp [Statement.run, evaluated, write]
+  | @arrayAssignment r present selected original arrays advanced progress =>
+    let entry := ctx.flow before.scan.facts
+    obtain ⟨indexSource, valueSource, checks, accepted, safeChecks⟩ :=
+      original.checked readers.readers arrays readers.body
+    have permission : (callerAt ctx).Allows entry (s.state layout) :=
+      ⟨trivial, fits.strings, s.effects.contains .reject, fits.allowed⟩
+    obtain ⟨index, value, inside, evaluated, contained⟩ := r.payload.evaluated indexSource valueSource accepted
+      (env.functions.bodies_declarations reference s.shared.globals)
+      (fun _ _ hit _ => (ExpressionFunctions.Prefix.ready prefixValid).sound fits.globals hit _) permission
+    have storage := r.payload.sourceStorage (facts := before.scan.facts) arrays original.member original.mutable readers.body
+    obtain ⟨targetOK, unchanged⟩ := r.payload.targetChecked storage.1 inside storage.2
+    have write := Target.checkedWrite_agrees (state := s.state layout) targetOK contained
+    have updated := sharedTarget_fits frame valid fits.globals fits.declared fits.allowed.2 targetOK contained
+    have finalFit : (s.write layout (r.payload.target index) value).Fits ctx layout schema entry := by
+      dsimp only [entry]
+      rw [← unchanged]
+      exact ⟨updated.1, updated.2.1, fits.strings,
+        by simpa only [Target.after_path, Runtime.write, entry] using fits.allowed.1, updated.2.2⟩
+    refine ⟨checks, s.write layout (r.payload.target index) value, ?_, safeChecks, ?_, ?_⟩
+    · simp only [Statement.check, accepted, Option.map_some, r.finishFacts progress]
+    · simp [Statement.run, evaluated, write]
+    · simpa only [r.finishFacts progress] using finalFit
 
 /-- A source-selected body inside a pure routine cannot emit an observable
 operation. Its caller receives the original effect trace on return. -/
@@ -234,6 +277,12 @@ theorem StepAt.pure_effects {file ctx catalog static lengths before item after}
   | null => cases ran; rfl
   | assignment =>
     obtain ⟨v, _, tail⟩ := Option.bind_eq_some_iff.mp ran
+    obtain ⟨_, _, done⟩ := Option.bind_eq_some_iff.mp tail
+    cases done
+    rfl
+  | arrayAssignment =>
+    obtain ⟨pair, _, tail⟩ := Option.bind_eq_some_iff.mp ran
+    rcases pair with ⟨target, value⟩
     obtain ⟨_, _, done⟩ := Option.bind_eq_some_iff.mp tail
     cases done
     rfl

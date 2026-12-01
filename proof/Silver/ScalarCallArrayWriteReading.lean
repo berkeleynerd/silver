@@ -1,11 +1,12 @@
 module
 
 public import Silver.ScalarCallArrayWriteStorage
+public import Silver.ScalarOutputBasicDispatch
 
 @[expose] public section
 
 namespace Silver.ScalarFunctions.Occurrence.Mixed.ArrayWrite
-open Predicate Compose
+open Predicate Compose ApplicationPackages
 
 structure Reading where
   item : ArrayBindings.Binding
@@ -20,6 +21,27 @@ def Reading.formal (r : Reading) : FunctionBindings.Formal :=
 
 def Reading.valueStart (r : Reading) (text : Source) : Nat :=
   fixedAfter text (fixedAfter text r.index.original.after ")" false) ":=" false
+
+def Reading.kind (r : Reading) : BasicKind :=
+  if r.item.isBoolean then .booleanArrayAssignment else .arrayAssignment
+
+/-- The original assignment leaves flow facts and the scalar write mask
+unchanged, while merging both independently checked operand read masks. -/
+def Reading.finish (r : Reading) (ctx : ParseContext) (catalog : Visibility.Catalog)
+    (before : ApplicationScan) : ApplicationScan :=
+  let reads := ReadEffects.complete ⟨ctx, catalog, none⟩ r.payload.subscript.value.term r.payload.subscript.value.nested
+  let value := ReadEffects.complete ⟨ctx, catalog, none⟩ r.value.value.term r.value.value.nested
+  {before with
+    scan := {before.scan with position := r.value.after, assigned := true}
+    reads := PackageBindings.stateUnion before.reads (PackageBindings.stateUnion reads.stateReads value.stateReads)}
+
+theorem Reading.finishFacts {r : Reading} {text : Source} {ctx : ParseContext}
+    {catalog : Visibility.Catalog} {before : ApplicationScan}
+    (progress : before.scan.position <
+      (bodyToken text (r.finish ctx catalog before).scan (.symbol ";")).position) :
+    (Basic.finish text before (r.finish ctx catalog before)).scan.facts = before.scan.facts := by
+  simp only [Basic.finish, Nat.not_le.mpr progress, ↓reduceIte]
+  rfl
 
 structure At (file : OriginalFile) (ctx : ParseContext) (catalog : Visibility.Catalog)
     (static : Bodies) (lengths : ConditionGrammar file.prefixBytes) (before : BodyScan) (r : Reading) : Prop where
