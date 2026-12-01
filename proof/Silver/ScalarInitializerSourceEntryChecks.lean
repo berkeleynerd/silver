@@ -100,7 +100,7 @@ theorem StoredObjectsAt.afterMainArgument {file : OriginalFile} {header cursor :
   let d := argumentRow file header cursor
   have arg := argument_source_row (file := file) (ctx := ctx) rfl base.texts.names argument
   have entry := sourceMainInputs_fit valid globals bits (some fallback) raw
-  have seed := arg.storedPrefix base.scalars base.bits base.arrays base.texts.metadata base.subtypes rfl
+  have seed := arg.storedPrefix base.scalars base.bits base.arrays base.texts.metadata base.subtypes rfl rfl base.reader.scalars
   obtain ⟨v, read, matched, nextFit, kept, _⟩ := Declaration.execute entry fit arg.form arg.admitted
   have tail := source.elaboration layout earlier original start (argumentFollowingBound arg.source) seed entry nextFit
   have headOrder : ∀ other ∈ result.rows, d.site.unit = other.site.unit ∧ d.site.span.after ≤ other.site.span.first := by

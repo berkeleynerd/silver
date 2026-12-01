@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarInitializerSourceTextStores
+public import Silver.PredicateScalarHeaderReady
 
 @[expose] public section
 
@@ -76,6 +77,36 @@ def StoredObject.Original (file : OriginalFile) (state : Compose.ParserState) (c
   | .boolean _ => (booleanDeclarationGrammar state g.booleans).Original caller ExpressionActual.boolean
   | .text .. => (textObjectIntegers state g.integers).Original caller ExpressionActual.integer
 
+/-- These properties are established by the original declaration sequence
+and are needed when its RHS calls recursively enter a reached reader. -/
+structure StoredReaderContext (ctx : EntryContext) (state : Compose.ParserState) : Prop where
+  arguments : decide (state.dynamicFirst ≠ 0) = ctx.hasArguments
+  scalars : Predicate.ScalarMetadata.HeaderReady state.scalarNames
+  sizes : ∀ info ∈ state.names, info.staticLength ≤ maxSourceLength
+
+private theorem IntegerSourceAt.readerContext {file arguments state before ctx s integers read}
+    (source : IntegerSourceAt file arguments state before ctx s integers read) (ready : StoredReaderContext ctx state) :
+    StoredReaderContext ctx (read.nextState (s.caller ctx before) state) := by
+  obtain ⟨nonempty, inside⟩ := Bool.and_eq_true_iff.mp source.included
+  have inhab : read.value.bounds.isEmpty = false := by simpa only [Bool.not_eq_true'] using nonempty
+  simp only [Integer.Interval.included, inhab, Bool.false_or, decide_eq_true_eq] at inside
+  exact ⟨ready.arguments, ready.scalars.append (item := read.head.binding (s.caller ctx before) read.value) inhab (fun _ => inside), ready.sizes⟩
+
+private theorem TextObjectSourceAt.readerContext {file arguments state before ctx s kind integers read}
+    (source : TextObjectSourceAt file arguments state before ctx s kind integers read) (ready : StoredReaderContext ctx state) :
+    StoredReaderContext ctx (read.nextState file.prefixBytes state kind) := by
+  refine ⟨ready.arguments, ready.scalars, ?_⟩
+  intro info member
+  rcases List.mem_append.mp member with old | fresh
+  · exact ready.sizes info old
+  · obtain rfl := List.mem_singleton.mp fresh
+    cases kind with
+    | character => exact (show 1 ≤ maxSourceLength by decide)
+    | string =>
+      obtain ⟨bounded, nonempty, _, _⟩ := source.accepted.2.2.2.2
+      have fits := (decide_eq_true_eq.mp bounded).2.resolve_left (by simp [nonempty])
+      exact Nat.le_trans (Nat.le_add_right _ _) fits
+
 structure StoredPrefix (file : OriginalFile) (ctx : EntryContext) (state : Compose.ParserState) (before : Facts) : Prop where
   scalars : StoredScalarPrefix state before
   bits : StoredBooleanPrefix state before
@@ -83,6 +114,7 @@ structure StoredPrefix (file : OriginalFile) (ctx : EntryContext) (state : Compo
   texts : StoredTextPrefix state before
   subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes state.subtypeNames
   path : ctx.path = (Compose.booleanDeclarationFacts state).path
+  reader : StoredReaderContext ctx state
 
 /-- These fields support the following original declaration in the same
 runtime execution. Correspondence does not assume an arbitrary successor. -/
@@ -115,7 +147,7 @@ theorem StoredObject.step {file arguments state before ctx s g r}
     refine ⟨span, form, admitted, ?_⟩
     intro args stores v fit matched
     exact ⟨p.scalars.integer src, ⟨p.bits.count, p.bits.analysis⟩, ⟨p.arrays.used, p.arrays.environment⟩,
-      ⟨p.texts.names, p.texts.count, p.texts.metadata⟩, p.subtypes, p.path⟩
+      ⟨p.texts.names, p.texts.count, p.texts.metadata⟩, p.subtypes, p.path, src.readerContext p.reader⟩
   | boolean r =>
     have src := readBooleanDeclaration_iff.mp read
     obtain ⟨_, form, admitted⟩ := src.row first bound p.scalars p.bits layout p.path original earlier
@@ -124,7 +156,7 @@ theorem StoredObject.step {file arguments state before ctx s g r}
     refine ⟨span, form, admitted, ?_⟩
     intro args stores v fit matched
     obtain ⟨scalars, bits⟩ := src.prefix p.scalars p.bits
-    exact ⟨scalars, bits, ⟨p.arrays.used, p.arrays.environment⟩, ⟨p.texts.names, p.texts.count, p.texts.metadata⟩, p.subtypes, p.path⟩
+    exact ⟨scalars, bits, ⟨p.arrays.used, p.arrays.environment⟩, ⟨p.texts.names, p.texts.count, p.texts.metadata⟩, p.subtypes, p.path, ⟨p.reader.arguments, p.reader.scalars, p.reader.sizes⟩⟩
   | array r =>
     have position := (Compose.Expressions.model_arrayParts_valid _ _ bound p.subtypes p.arrays.environment.1.1).position
     have src := (readArrayDeclaration_iff position).mp read
@@ -135,13 +167,13 @@ theorem StoredObject.step {file arguments state before ctx s g r}
     intro args stores v fit matched
     have head := src.header bound p.arrays.environment.1 p.subtypes
     obtain ⟨_, sc, bi, ar⟩ := r.prefix head p.scalars p.bits p.arrays fit form matched
-    cases r <;> exact ⟨sc, bi, ar, ⟨p.texts.names, p.texts.count, p.texts.metadata⟩, p.subtypes, p.path⟩
+    cases r <;> exact ⟨sc, bi, ar, ⟨p.texts.names, p.texts.count, p.texts.metadata⟩, p.subtypes, p.path, ⟨p.reader.arguments, p.reader.scalars, p.reader.sizes⟩⟩
   | text k r =>
     have src := readTextObject_iff.mp read
     obtain ⟨span, form, admitted⟩ := src.row first bound p.scalars p.texts layout p.path original earlier
     refine ⟨span, form, admitted, ?_⟩
     intro args stores v fit matched
     obtain ⟨sc, bi, ar, tx⟩ := src.prefix p.scalars p.bits p.arrays p.texts matched
-    exact ⟨sc, bi, ar, tx, p.subtypes, p.path⟩
+    exact ⟨sc, bi, ar, tx, p.subtypes, p.path, src.readerContext p.reader⟩
 
 end Silver.ScalarFunctions.Initializers

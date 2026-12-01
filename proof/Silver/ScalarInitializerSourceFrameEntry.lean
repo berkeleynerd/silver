@@ -14,9 +14,10 @@ theorem StoredPrefix.empty {file : OriginalFile} {ctx : EntryContext} {state : C
     (arrays : state.arrayNames.names = []) (used : state.arrayNames.used = 0)
     (types : ArrayBindings.ValidTypes file.prefixBytes state.arrayNames.types)
     (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes state.subtypeNames)
-    (path : ctx.path = (Compose.booleanDeclarationFacts state).path) : StoredPrefix file ctx state emptyFacts := by
+    (path : ctx.path = (Compose.booleanDeclarationFacts state).path)
+    (arguments : decide (state.dynamicFirst ≠ 0) = ctx.hasArguments) : StoredPrefix file ctx state emptyFacts := by
   refine ⟨⟨initial_capturedPrefix .., ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩, ⟨used, ⟨⟨types, ?_, ?_⟩, ?_⟩⟩,
-    ⟨?_, ?_, ?_⟩, subtypes, path⟩
+    ⟨?_, ?_, ?_⟩, subtypes, path, ⟨arguments, ?_, ?_⟩⟩
   · simp [arrays]
   · rw [arrays]; rfl
   · rw [scalars]; exact Nat.zero_le _
@@ -41,6 +42,9 @@ theorem StoredPrefix.empty {file : OriginalFile} {ctx : EntryContext} {state : C
   · rw [texts]; intro slot info found
     simp [Bindings.BindingEnvironment.get] at found
 
+  · rw [scalars]; exact Predicate.ScalarMetadata.headerReady_empty
+  · rw [texts]; intro _ member; cases member
+
 private theorem emptyPath {state : Compose.ParserState} (absent : state.dynamicFirst = 0) :
     entryContext = (Compose.booleanDeclarationFacts state).path := by
   simp [entryContext, Compose.booleanDeclarationFacts, Predicate.ActiveFlow.initial, absent]
@@ -53,20 +57,26 @@ theorem ArgumentSourceRow.storedPrefix {file ctx facts before after fallback}
     (scalars : StoredScalarPrefix before facts) (bits : StoredBooleanPrefix before facts)
     (arrays : StoredArrayPrefix file.prefixBytes before facts) (names : Compose.NamesBoundsValid before.names)
     (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes before.subtypeNames)
-    (path : ctx.path = PathFacts.Context.initial maxSourceLength) :
+    (path : ctx.path = PathFacts.Context.initial maxSourceLength)
+    (arguments : ctx.hasArguments = true) (ready : Predicate.ScalarMetadata.HeaderReady before.scalarNames) :
     StoredPrefix file ctx after ((argumentRow file before after).next ctx facts ()) := by
   have projected := row.projected
   cases row.source with
   | argument parts allowed following vacant literal =>
     have positive := (Compose.newNameAllowed_span _ _ _ _ _ allowed).1
     refine ⟨⟨⟨scalars.captured.stored, scalars.captured.high⟩, scalars.mode, scalars.arrays, scalars.count, scalars.scalars⟩,
-      ⟨bits.count, bits.analysis⟩, ⟨arrays.used, arrays.environment⟩, ⟨projected, ?_, ?_⟩, subtypes, ?_⟩
+      ⟨bits.count, bits.analysis⟩, ⟨arrays.used, arrays.environment⟩, ⟨projected, ?_, ?_⟩, subtypes, ?_, ⟨?_, ready, ?_⟩⟩
     · change (before.names ++ [_]).length ≤ Compose.maxBindings
       rw [vacant]; exact (show 1 ≤ Compose.maxBindings by decide)
     · apply Compose.namesBoundsValid_append names
       exact ⟨show InRange 1 by decide, show InRange 0 by decide, rfl⟩
     · change ctx.path = (if _ ≠ 0 then PathFacts.Context.initial maxSourceLength else _)
       simpa only [ne_eq, Nat.ne_of_gt positive, not_false_eq_true, ↓reduceIte] using path
+    · exact (decide_eq_true (Nat.ne_of_gt positive)).trans arguments.symm
+    · intro info member
+      rcases List.mem_append.mp member with old | fresh
+      · rw [vacant] at old; cases old
+      · obtain rfl := List.mem_singleton.mp fresh; exact Nat.zero_le _
 
 /-- In the single-unit route, the header cursor and unit qualification can
 change independently of the initially empty object frame. -/
@@ -78,5 +88,6 @@ theorem singleMainStoredPrefix (bytes : Source) (position contextFirst : Nat) (s
   · exact ⟨Nat.zero_le _, fun _ h => by cases h⟩
   · exact ⟨Nat.zero_le _, fun _ h => by cases h⟩
   · exact emptyPath rfl
+  · rfl
 
 end Silver.ScalarFunctions.Initializers

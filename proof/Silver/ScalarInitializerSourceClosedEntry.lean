@@ -28,14 +28,14 @@ theorem ClosedHeaderAt.entry {file : OriginalFile} {outer arguments proc frame}
     · exact fixedAfter_result_bound _ _ "is" true (by decide)
     · change StoredPrefix _ _ {parametersAt _ _ _ with position := _} _
       rw [fields]
-      exact StoredPrefix.empty rfl rfl rfl rfl rfl valid.arrayTypes valid.2.2.2.2.2.2.2.1 rfl
+      exact StoredPrefix.empty rfl rfl rfl rfl rfl valid.arrayTypes valid.2.2.2.2.2.2.2.1 rfl rfl
   | procedure parsed =>
     have fields := procedureParametersAt_fields parsed
     constructor
     · exact fixedAfter_result_bound _ _ "is" true (by decide)
     · change StoredPrefix _ _ {procedureParametersAt _ _ _ with position := _} _
       rw [fields]
-      exact StoredPrefix.empty rfl rfl rfl rfl rfl valid.arrayTypes valid.2.2.2.2.2.2.2.1 rfl
+      exact StoredPrefix.empty rfl rfl rfl rfl rfl valid.arrayTypes valid.2.2.2.2.2.2.2.1 rfl rfl
 
 def closedObjectScope (frame : ParserState) (procedureBody : Bool) (prior : Prefix) : Scope :=
   let catalog := if procedureBody then
