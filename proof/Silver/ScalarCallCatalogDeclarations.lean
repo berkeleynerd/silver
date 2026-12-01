@@ -16,10 +16,12 @@ def lookup (catalog : Visibility.Catalog) (types : ArrayBindings.TypeEnvironment
   | .localFunction 0 | .packageFunction 0 => none
   | .localFunction (i + 1) => catalog.locals.items[i]?.map fun item =>
       declarationBody item.formalFirst (Predicate.signatureModel catalog.locals item types)
-  | .packageFunction (i + 1) => catalog.library.routines[i]?.bind fun item =>
-      match item.signature catalog.library with
-      | .function signature => some (declarationBody item.formalFirst signature)
-      | .procedure _ => none
+  | .packageFunction (i + 1) =>
+      if i < catalog.library.completed then
+        catalog.library.routines[i]?.bind fun item => match item.signature catalog.library with
+          | .function signature => some (declarationBody item.formalFirst signature)
+          | .procedure _ => none
+      else none
 
 private theorem local_declaration {p : Prefix} {locals : FunctionBindings.Metadata}
     {types : ArrayBindings.TypeEnvironment}
@@ -35,19 +37,21 @@ private theorem local_declaration {p : Prefix} {locals : FunctionBindings.Metada
   exact ⟨slots.symm, domains.symm⟩
 
 private theorem package_declaration {p : Prefix} {info : PackageBindings.Metadata} (slots : p.PackageSlots info)
-    (count : p.routines.length = info.routines.length) (globals : Frame) (i : Nat) :
-    ((info.routines[i]?).bind fun item => match item.signature info with
+    (count : p.routines.length = info.completed) (within : info.completed ≤ info.routines.length) (globals : Frame) (i : Nat) :
+    (if i < info.completed then (info.routines[i]?).bind fun item => match item.signature info with
       | .function signature => some (declarationBody item.formalFirst signature)
-      | .procedure _ => none).map Body.declaration =
+      | .procedure _ => none else none).map Body.declaration =
         ((p.routines[i]?.join).map (·.atFrame globals)).map Body.declaration := by
   cases parsed : p.routines[i]? with
   | none =>
     have bound := List.getElem?_eq_none_iff.mp parsed
-    have outside : info.routines[i]? = none := List.getElem?_eq_none (count ▸ bound)
+    have outside : ¬ i < info.completed := Nat.not_lt.mpr (count ▸ bound)
     simp [outside]
   | some slot =>
     obtain ⟨bound, _⟩ := List.getElem?_eq_some_iff.mp parsed
-    have present : i < info.routines.length := count ▸ bound
+    have visible : i < info.completed := count ▸ bound
+    have present := Nat.lt_of_lt_of_le visible within
+    rw [ite_eq_left visible]
     let item := info.routines[i]
     have native : info.routineAt (i + 1) = item := by
       simp [PackageBindings.Metadata.routineAt, List.getD_eq_getElem?_getD, present, item]
@@ -64,13 +68,14 @@ private theorem package_declaration {p : Prefix} {info : PackageBindings.Metadat
       simp [sig, first, declarationBody, Body.declaration, PackageFunction.atFrame]
 
 /-- Both physical tables agree with the declarations used in a reached
-execution, including absent indices and procedure slots. The local
-signature uses the array types visible at this declaration cursor. -/
+execution. Future package bodies, absent indices and procedure slots are
+excluded. Local signatures use the array types visible at this cursor. -/
 theorem sameDeclarations (catalog : Visibility.Catalog) (types : ArrayBindings.TypeEnvironment) (p : Prefix)
     (firsts : p.locals.map Body.firstFormal = catalog.locals.items.map FunctionBindings.Signature.formalFirst)
     (signatures : p.locals.map Body.signature = Predicate.catalogSignatures catalog.locals types)
-    (slots : p.PackageSlots catalog.library) (count : p.routines.length = catalog.library.routines.length)
-    (globals : Frame) : SameDeclarations (lookup catalog types) (p.bodies globals) := by
+    (slots : p.PackageSlots catalog.library) (count : p.routines.length = catalog.library.completed)
+    (within : catalog.library.completed ≤ catalog.library.routines.length) (globals : Frame) :
+    SameDeclarations (lookup catalog types) (p.bodies globals) := by
   intro id
   cases id with
   | localFunction i =>
@@ -82,6 +87,6 @@ theorem sameDeclarations (catalog : Visibility.Catalog) (types : ArrayBindings.T
   | packageFunction i =>
     cases i with
     | zero => rfl
-    | succ i => exact package_declaration slots count globals i
+    | succ i => exact package_declaration slots count within globals i
 
 end Silver.ScalarFunctions.Occurrence.CatalogDeclarations
