@@ -1835,3 +1835,60 @@ result or a count of remaining obligations. Live affinity inspection found
 no proof/solver thread outside guest CPUs 0–7; Linux detects eight CPUs.
 Allocation remains native 0–3 and focused workers 4, 5, 6 and 7. No complete
 checkpoint or supported-feature/merge-ready claim is made.
+
+## Physical text readers and package entry — December 1, 04:50 UTC
+
+The [run index](resumed-0450-run-index.json) retains 56 terminal attempts
+after 04:27 through 04:50 UTC: 22 successes and 34 failures. New compressed
+artifacts were compared with their source bytes when retained. These are warm
+focused checks and fresh audits, not the complete assurance checkpoint.
+
+`4cd97f6497` derives the stored hidden frame and the positive, nonempty
+defining-name mask from successful package declaration parsing. Run
+`20261201T043639-e52319f813dd` passes 873 modules / 78,410 declarations.
+`c731cad517` establishes the source-byte freshness invariant from formal order
+and preserves it through scalar local installation; its focused run
+`20261201T044158-be1eb48c3fcc` passes 248 modules / 28,505 declarations.
+The three owned proof files still match their captured input hashes.
+`d21e9e402e` supplies native row ordering, hiding/append preservation and the
+distinction between a captured state identity and a new local identity.
+
+Combined delivery run `20261201T044602-73ee578ec886` passes 931 modules /
+82,399 declarations for the package layout, complete original String reader,
+Character installation and ordinary statement sequence. Its preceding failed
+attempt retains two layout proof errors and a missing worker dependency,
+`1cde1429c2`, subsequently integrated as `6c58d9b765`. The successful check
+uses that dependency. It precedes the later Main-catalogue and ordinary
+execution integrations, whose worker checks are recorded below.
+
+`11740de8cb` integrates the full original String reader from worker
+`9d6cb6015f`; its run `20261201T043940-fd30a6a4483e` passes 562 modules /
+47,525 declarations. The complete Main object alternatives and callable
+catalogue preservation integrate as `82de7d2a6c` and `f552843d30`.
+Their worker checks are `20261201T044610-60fe9527be2a` (788 / 62,242) and
+`20261201T044646-a13bce26f7ca` (790 / 62,282). Ordinary finite-depth reader
+execution integrates as `c0a7609945`, checked by
+`20261201T044524-56acd3812f91` (691 / 55,982). That theorem currently has
+the local-frame restriction; package-routine dispatch still needs its own
+physical reader and frame connection. These results do not establish final
+Main/package execution endpoints or complete source correspondence.
+
+An independent Astra Max inspection by the completed String worker identified
+required package assembly work: specification constants must seed the entry
+alongside formals; exact initializer read masks must reach the routine effect
+summary; and non-local object callbacks need the changed no-call reader
+specializations. These remain in the current #463/#444 delivery, without
+reclassifying constants, assuming successful initialization or deferring source
+correspondence. The existing source-derived specification seeds and their
+concrete execution are the basis of the entry repair. The local freshness
+lemma above covers formal-only facts and is not claimed as the complete
+package-entry invariant. Failed effect-equality drafts remain failed.
+
+At 04:49:21 UTC native run `20261130T211729-e7b57117a8fc` was checking
+`Function_Locals_Model` after progressing through the body and parameter
+helpers. All 62 inspected live threads were confined to CPUs 0–3. The frozen
+Ada SHA-256 remains `ec82bcd6863ef0b9c7d4e69635520d0415266f7149b0a6e02cc9b6f73962515a`.
+The two Main worker batches explicitly used CPUs 4 and 7 with two workers and
+two threads, while root and control work used 6 and 5. After their completion,
+the package seed worker took CPU 7 and Main returned to CPU 4. The shared
+allocation remains eight; no native interruption or cache reset was needed.
