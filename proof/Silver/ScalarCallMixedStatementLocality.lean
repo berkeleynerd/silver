@@ -15,6 +15,7 @@ def Statement.footprint (layout : FrameLayout) (prior : Prefix) : Statement → 
     ⟨ReadEffects.Footprint.complete layout prior.reads rhs.expression.term rhs.expression.nested,
       globalCells layout [ScalarProcedures.targetCell target]⟩
   | .arrayAssignment value => value.footprint layout prior
+  | .output value => ⟨value.footprint layout prior, []⟩
 
 def Block.footprint (layout : FrameLayout) (prior : Prefix) : Block → Effects
   | [] => {}
@@ -26,6 +27,7 @@ def Statement.PackageShape : Statement → Prop
     ∀ entry ∈ rhs.expression.nested, ∀ arg ∈ entry.written, ReadEffects.Locality.actualScalar arg.2.value
   -- Array assignments are excluded by the package routine's scalar grammar.
   | .arrayAssignment _ => False
+  | .output value => value.PackageShape
 
 structure Runtime.Agrees (cells : List Cell) (left right : Runtime) : Prop where
   shared : SharedAgreement cells left.shared right.shared
@@ -38,6 +40,10 @@ theorem Runtime.Agrees.write {cells left right} (same : Runtime.Agrees cells lef
     (layout : FrameLayout) (target : Target) (value : ScalarFunctions.Value) :
     (left.write layout target value).Agrees cells (right.write layout target value) :=
   ⟨same.shared.write _ _, same.values, same.input, same.inputValid, same.effects⟩
+
+theorem Runtime.Agrees.emit {cells left right} (same : Runtime.Agrees cells left right)
+    (effect : Sequence.Effect) : (left.emit effect).Agrees cells (right.emit effect) :=
+  ⟨same.shared, same.values, same.input, same.inputValid, congrArg (fun es => es ++ [effect]) same.effects⟩
 
 private theorem assigned {ctx env layout before target rhs after}
     (ran : (Statement.assignment target rhs).run ctx env layout before = some after) :
@@ -65,6 +71,10 @@ theorem Statement.run_changes {ctx env layout before after item} (ran : Statemen
     have same : written = ScalarProcedures.targetCell target := List.mem_singleton.mp member
     apply globalCells_mem.mpr
     exact ⟨written, same ▸ payload.evaluation_target evaluated, placed⟩
+  | output payload =>
+    obtain ⟨effect, _, done⟩ := Option.map_eq_some_iff.mp ran
+    cases done
+    exact changesOnly_refl _ _
 
 theorem Block.run_changes {ctx env layout block before after} (ran : Block.run ctx env layout before block = some after) :
     ChangesOnly (Block.footprint layout env.functions block).writes before.shared.globals after.shared.globals := by
@@ -97,6 +107,21 @@ theorem Statement.run_agrees {ctx env layout item cells left right first second 
     cases Option.some.inj agree
     exact same.write layout target a
   | arrayAssignment => cases shape
+  | output payload =>
+    obtain ⟨a, firstRead, firstEq⟩ := Option.map_eq_some_iff.mp lrun
+    obtain ⟨b, secondRead, secondEq⟩ := Option.map_eq_some_iff.mp rrun
+    have agree := payload.emit_agrees ctx (left.state layout) layout prefixValid leftFits rightFits shape
+      (same.shared.mono (fun c member => covered c (Or.inl member)))
+    have rightView : ReadEffects.Locality.state (left.state layout) layout right.shared = right.state layout := by
+      simp only [ReadEffects.Locality.state, Runtime.state, same.values, same.input, same.inputValid]
+    rw [rightView] at agree
+    change payload.emit ctx (env.functions.bodies right.shared.globals) (right.state layout) =
+      payload.emit ctx (env.functions.bodies left.shared.globals) (left.state layout) at agree
+    rw [firstRead, secondRead] at agree
+    cases Option.some.inj agree
+    cases firstEq
+    cases secondEq
+    exact same.emit a
 
 /-- Within the package declaration's scalar grammar, every new nested call
 is evaluated with its earlier routine's declared footprint in the reached

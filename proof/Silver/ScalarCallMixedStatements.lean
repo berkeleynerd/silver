@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarCallArrayWriteReading
+public import Silver.ScalarOutputStatementReading
 
 public import Silver.ScalarOutputBasicDispatch
 public import Silver.ScalarCallAssignmentObligations
@@ -28,6 +29,7 @@ structure Runtime.Fits (s : Runtime) (ctx : ParseContext) (layout : FrameLayout)
   declared : Integer.Fits ctx.analysis.declared (s.shared.view layout).integers
   strings : Bindings.Fits ctx.names.shape s.input s.values
   allowed : flow.Allows s.inputValid s.input.length (s.effects.contains .reject) (s.shared.view layout).integers
+  effects : ∀ effect ∈ s.effects, effect.Valid
 
 structure Environment where
   functions : ExpressionFunctions.Prefix
@@ -40,6 +42,7 @@ inductive Statement
   | null
   | assignment (target : Target) (value : Assignments.Rhs)
   | arrayAssignment (value : ArrayWrite.Payload)
+  | output (value : OutputStatement.Payload)
 
 abbrev Block := List Statement
 
@@ -60,6 +63,7 @@ def Statement.check (ctx : ParseContext) (static : Bodies) (flow : Flow) : State
       some ⟨target.after rhs.domain flow, rhs.obligations (callerAt ctx) static flow target⟩
     else none
   | .arrayAssignment value => (value.check (callerAt ctx) static flow).map fun checks => ⟨flow, checks⟩
+  | .output value => (value.check ctx static flow).map fun checks => ⟨flow, checks⟩
 
 def Block.check (ctx : ParseContext) (static : Bodies) (flow : Flow) : Block → Option CheckResult
   | [] => some ⟨flow, []⟩
@@ -70,6 +74,9 @@ def Block.check (ctx : ParseContext) (static : Bodies) (flow : Flow) : Block →
 
 def Runtime.write (s : Runtime) (layout : FrameLayout) (target : Target) (value : ScalarFunctions.Value) : Runtime :=
   {s with shared := s.shared.write (layout.place (ScalarProcedures.targetCell target)) value}
+
+def Runtime.emit (s : Runtime) (effect : Sequence.Effect) : Runtime :=
+  {s with effects := s.effects ++ [effect]}
 
 def Statement.run (ctx : ParseContext) (env : Environment) (layout : FrameLayout)
     (s : Runtime) : Statement → Option Runtime
@@ -82,6 +89,7 @@ def Statement.run (ctx : ParseContext) (env : Environment) (layout : FrameLayout
     let (target, value) ← payload.evaluate (callerAt ctx) (env.functions.bodies s.shared.globals) (s.state layout)
     let _ ← target.checkedWrite value (s.state layout)
     return s.write layout target value
+  | .output payload => (payload.emit ctx (env.functions.bodies s.shared.globals) (s.state layout)).map s.emit
 
 def Block.run (ctx : ParseContext) (env : Environment) (layout : FrameLayout) (s : Runtime) :
     Block → Option Runtime
@@ -124,6 +132,12 @@ inductive StepAt (file : OriginalFile) (ctx : ParseContext) (catalog : Visibilit
         (bodyToken file.prefixBytes (r.finish ctx catalog before).scan (.symbol ";")).position) :
       StepAt file ctx catalog static lengths before (.arrayAssignment r.payload)
         (Basic.finish file.prefixBytes before (r.finish ctx catalog before))
+  | output {before payload after}
+      (source : OutputStatement.At file ctx catalog static lengths before payload after)
+      (names : Compose.NamesBoundsValid ctx.names)
+      (compatible : ScalarMetadata.OverlayCompatible ctx.scalarNames ctx.declarationCount before.scan.facts)
+      (within : before.scan.facts.path.Bounded) :
+      StepAt file ctx catalog static lengths before (.output payload) after
 
 inductive SourceAt (file : OriginalFile) (ctx : ParseContext) (catalog : Visibility.Catalog)
     (static : Bodies) (lengths : ConditionGrammar file.prefixBytes) :
@@ -185,6 +199,9 @@ theorem StepAt.checked {file ctx catalog static lengths before item after}
     obtain ⟨_, _, checks, checked, discharged⟩ := original.checked readers.readers arrays readers.body
     refine ⟨checks, ?_, discharged⟩
     simp only [Statement.check, checked, Option.map_some, r.finishFacts progress]
+  | output original _ _ _ =>
+    obtain ⟨⟨checks, checked, discharged⟩, same, _⟩ := original.checked
+    exact ⟨checks, by simp only [Statement.check, checked, Option.map_some, same], discharged⟩
 
 theorem SourceAt.checked {file ctx catalog static lengths before block after}
     (source : SourceAt file ctx catalog static lengths before block after)
@@ -241,7 +258,7 @@ theorem StepAt.checked_run {file ctx catalog lengths before item after}
     have updated := sharedTarget_fits frame valid fits.globals fits.declared fits.allowed.2 targetOK contained
     have finalFit : (s.write layout target value).Fits ctx layout schema (target.after rhs.domain entry) :=
       ⟨updated.1, updated.2.1, fits.strings,
-        by simpa only [Target.after_path, Runtime.write, entry] using fits.allowed.1, updated.2.2⟩
+        ⟨by simpa only [Target.after_path, Runtime.write, entry] using fits.allowed.1, updated.2.2⟩, fits.effects⟩
     refine ⟨checks, s.write layout target value, checked, discharged, ?_, after ▸ finalFit⟩
     change (Statement.assignment target rhs).run ctx env layout s = some _
     simp [Statement.run, evaluated, write]
@@ -262,16 +279,46 @@ theorem StepAt.checked_run {file ctx catalog lengths before item after}
       dsimp only [entry]
       rw [← unchanged]
       exact ⟨updated.1, updated.2.1, fits.strings,
-        by simpa only [Target.after_path, Runtime.write, entry] using fits.allowed.1, updated.2.2⟩
+        ⟨by simpa only [Target.after_path, Runtime.write, entry] using fits.allowed.1, updated.2.2⟩, fits.effects⟩
     refine ⟨checks, s.write layout (r.payload.target index) value, ?_, safeChecks, ?_, ?_⟩
     · simp only [Statement.check, accepted, Option.map_some, r.finishFacts progress]
     · simp [Statement.run, evaluated, write]
     · simpa only [r.finishFacts progress] using finalFit
+  | @output payload after original names compatible within =>
+    obtain ⟨⟨checks, accepted, safeChecks⟩, sameFacts, _⟩ := original.checked
+    obtain ⟨start, bounded, operand⟩ := original.operand
+    have permission : (callerAt ctx).Allows (ctx.flow before.scan.facts) (s.state layout) :=
+      ⟨trivial, fits.strings, s.effects.contains .reject, fits.allowed⟩
+    have integers :
+        ((reachedSource file ctx catalog ⟨0, 0⟩ (fun f => ctx.flow f) (env.functions.bodies reference) lengths).integer
+          .allElements before.scan.facts).Original (callerAt ctx) ExpressionActual.integer :=
+      readers.readers.integer .allElements before.scan.facts compatible within
+    have path : (ctx.flow before.scan.facts).path.Bounded := by
+      simpa only [ParseContext.flow_path] using within
+    obtain ⟨bytes, emitted, validEffect, _⟩ := payload.emits start bounded operand integers names
+      (env.functions.bodies_declarations reference s.shared.globals)
+      (fun _ _ hit _ => (ExpressionFunctions.Prefix.ready prefixValid).sound fits.globals hit _) path permission accepted
+    have unchangedReject : (s.effects ++ [payload.op.effect bytes]).contains .reject = s.effects.contains .reject := by
+      cases payload.op <;> simp [OutputStatement.Op.effect]
+    have finalFit : (s.emit (payload.op.effect bytes)).Fits ctx layout schema (ctx.flow before.scan.facts) := by
+      refine ⟨fits.globals, fits.declared, fits.strings, ?_, ?_⟩
+      · change (ctx.flow before.scan.facts).Allows s.inputValid s.input.length
+          ((s.effects ++ [payload.op.effect bytes]).contains .reject) (s.shared.view layout).integers
+        rw [unchangedReject]
+        exact fits.allowed
+      · intro effect member
+        rcases List.mem_append.mp member with old | added
+        · exact fits.effects effect old
+        · exact List.mem_singleton.mp added ▸ validEffect
+    refine ⟨checks, s.emit (payload.op.effect bytes), ?_, safeChecks, ?_, ?_⟩
+    · simp only [Statement.check, accepted, Option.map_some, sameFacts]
+    · simp only [Statement.run, emitted, Option.map_some]
+    · simpa only [sameFacts] using finalFit
 
 /-- A source-selected body inside a pure routine cannot emit an observable
 operation. Its caller receives the original effect trace on return. -/
 theorem StepAt.pure_effects {file ctx catalog static lengths before item after}
-    (source : StepAt file ctx catalog static lengths before item after) (_pure : ctx.pure = true)
+    (source : StepAt file ctx catalog static lengths before item after) (pure : ctx.pure = true)
     {env layout state out} (ran : item.run ctx env layout state = some out) : out.effects = state.effects := by
   cases source with
   | null => cases ran; rfl
@@ -286,6 +333,10 @@ theorem StepAt.pure_effects {file ctx catalog static lengths before item after}
     obtain ⟨_, _, done⟩ := Option.bind_eq_some_iff.mp tail
     cases done
     rfl
+  | output original _ _ _ =>
+    have impure := original.impure
+    rw [pure] at impure
+    contradiction
 
 theorem SourceAt.pure_effects {file ctx catalog static lengths before block after}
     (source : SourceAt file ctx catalog static lengths before block after) (pure : ctx.pure = true)
