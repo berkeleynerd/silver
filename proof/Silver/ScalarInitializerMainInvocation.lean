@@ -20,7 +20,7 @@ theorem single_ready (bytes : Source) (calls : MainDispatch.Calls) (position con
     Ready (mainProgram (.single bytes) [] .empty {} none {} calls) (singleStart position contextFirst) :=
   ⟨singleMainStoredPrefix bytes position contextFirst [] .empty {}, Prefix.empty_valid [], ScalarProcedures.Environment.empty_valid⟩
 
-private theorem following_bound {text : Source} {header cursor fallback}
+theorem argumentFollowing_bound {text : Source} {header cursor fallback}
     (source : ArgumentAt text header fallback cursor) : cursor.position ≤ text.length + 1 := by
   cases source with
   | argument parts _ _ _ _ =>
@@ -28,6 +28,38 @@ private theorem following_bound {text : Source} {header cursor fallback}
     have ending := argumentParts_following text header
     rw [parts] at ending
     exact ending ▸ fixedAfter_result_bound text _ ";" false (by decide)
+
+/-- Prepend the optional argument to the original declaration sequence and
+retain its own mandatory checks and the execution of the complete list. -/
+theorem prependArgument {file ctx facts before after fallback} {args : Inputs} {stores nextStores : Stores} {final : Cursor} {rows checks}
+    (arg : ArgumentSourceRow file ctx facts before after fallback) (entry : args.Fits ctx) (fit : facts.Fits args stores)
+    (tail : ObjectElaboration file ctx ((argumentRow file before after).next ctx facts ()) args nextStores
+      ⟨final.parser, final.facts, rows⟩ checks)
+    (locations : ∀ other ∈ rows, other.site.unit = file.kind ∧ after.position - (file.first - 1) ≤ other.site.span.first) :
+    let d := argumentRow file before after
+    ObjectElaboration file ctx facts args stores ⟨final.parser, final.facts, d :: rows⟩
+      (appendChecks (some ((d.initializerChecks ctx facts).map .path)) checks) := by
+  let d := argumentRow file before after
+  have order : ∀ other ∈ rows, d.site.unit = other.site.unit ∧ d.site.span.after ≤ other.site.span.first := by
+    intro other member
+    obtain ⟨unit, following⟩ := locations other member
+    exact ⟨unit.symm, following⟩
+  have formed : Formed ctx facts (d :: rows) :=
+    ⟨arg.form, order, fun a h => by cases Option.some.inj (arg.admitted.symm.trans h); exact tail.formed⟩
+  have admitted : checkDeclarations ctx facts (d :: rows) = some final.facts := by
+    change ((d.admit ctx facts).bind _) = _
+    rw [arg.admitted]
+    exact tail.admitted
+  obtain ⟨later, emitted, safe⟩ := tail.obligations
+  refine ⟨tail.beginToken, formed, admitted, tail.prefixAtBegin, ?_, ordered_execution entry formed admitted fit⟩
+  refine ⟨(d.initializerChecks ctx facts).map .path ++ later, ?_, ?_⟩
+  · rw [emitted]
+    rfl
+  · intro check member
+    rcases List.mem_append.mp member with head | rest
+    · obtain ⟨obligation, atValue, rfl⟩ := List.mem_map.mp head
+      exact List.all_eq_true.mp (d.initializerChecks_discharge arg.form arg.admitted) obligation atValue
+    · exact safe _ rest
 
 /-- First_Or_Default executes before the ordinary declaration dispatcher.
 Carry its actual selected argument and stored bytes through every later
@@ -52,27 +84,8 @@ theorem afterArgument {file : OriginalFile} {schema : StateSchema} (globals : In
   have entry := sourceMainInputs_fit schemaValid globals bits (some fallback) raw
   have next := arg.storedPrefix stored.scalars stored.bits stored.arrays stored.texts.metadata stored.subtypes rfl rfl stored.reader.scalars
   obtain ⟨_, _, _, nextFit, _, _⟩ := Declaration.execute entry fit arg.form arg.admitted
-  obtain ⟨ready, tail, locations⟩ := path.elaboration valid started (following_bound arg.source) ⟨next, earlier, previous⟩ entry nextFit
-  have order : ∀ other ∈ rows, d.site.unit = other.site.unit ∧ d.site.span.after ≤ other.site.span.first := by
-    intro other member
-    obtain ⟨unit, following⟩ := locations other member
-    exact ⟨unit.symm, following⟩
-  have formed : Formed p.context initial (d :: rows) :=
-    ⟨arg.form, order, fun a h => by cases Option.some.inj (arg.admitted.symm.trans h); exact tail.formed⟩
-  have admitted : checkDeclarations p.context initial (d :: rows) = some final.facts := by
-    change ((d.admit p.context initial).bind _) = _
-    rw [arg.admitted]
-    exact tail.admitted
-  obtain ⟨later, emitted, safe⟩ := tail.obligations
-  refine ⟨ready, ⟨tail.beginToken, formed, admitted, ready.objects, ?_, ordered_execution entry formed admitted fit⟩⟩
-  refine ⟨(d.initializerChecks p.context initial).map .path ++ later, ?_, ?_⟩
-  · rw [emitted]
-    rfl
-  · intro check member
-    rcases List.mem_append.mp member with head | rest
-    · obtain ⟨obligation, atValue, rfl⟩ := List.mem_map.mp head
-      exact List.all_eq_true.mp (d.initializerChecks_discharge arg.form arg.admitted) obligation atValue
-    · exact safe _ rest
+  obtain ⟨ready, tail, locations⟩ := path.elaboration valid started (argumentFollowing_bound arg.source) ⟨next, earlier, previous⟩ entry nextFit
+  exact ⟨ready, prependArgument arg entry fit tail locations⟩
 
 /-- Enter Main with the actual process arguments, stored declaration values
 and the callable environments produced by this original source traversal. -/
