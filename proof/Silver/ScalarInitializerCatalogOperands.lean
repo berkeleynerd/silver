@@ -122,10 +122,12 @@ theorem observed {file : OriginalFile} {ctx state before} {s : Scope} (original 
     (stored : StoredPrefix file ctx state before) (layout : s.layout = localLayout) (same : Matched ctx s state)
     (start : file.first ≤ state.position) (bound : state.position ≤ file.prefixBytes.length + 1)
     (arguments : Bool) (text : NativeTextObjects.Readers)
-    (character : NativeObjects.characterFields (NativeTextObjects.characterResult text file.prefixBytes state before.cells s.catalog).toValueResult =
-      NativeObjects.characterFields (NativeTextObjects.characterValueOf (NativeTextObjects.operand file state before ctx s .character (storedReaders file ctx s state before))))
-    (string : NativeObjects.stringFields (NativeTextObjects.stringResult text file.prefixBytes state before.cells s.catalog).toExpressionResult =
-      NativeObjects.stringFields (NativeTextObjects.stringValueOf (NativeTextObjects.operand file state before ctx s .string (storedReaders file ctx s state before)))) :
+    (character : NativeObjects.CharacterInstallation file.prefixBytes state arguments
+      (NativeTextObjects.characterResult text file.prefixBytes state before.cells s.catalog).toValueResult
+      (NativeTextObjects.characterValueOf (NativeTextObjects.operand file state before ctx s .character (storedReaders file ctx s state before))))
+    (string : NativeObjects.StringInstallation file.prefixBytes state arguments
+      (NativeTextObjects.stringResult text file.prefixBytes state before.cells s.catalog).toExpressionResult
+      (NativeTextObjects.stringValueOf (NativeTextObjects.operand file state before ctx s .string (storedReaders file ctx s state before)))) :
     NativeObjects.At (readers file text) file state before ctx s (storedReaders file ctx s state before) s.catalog arguments := by
   let p := arrayDeclarationParts file.prefixBytes state
   refine ⟨scalarObserved stored layout same bound, booleanObserved original stored layout same start bound, ?_, ?_, character, string⟩

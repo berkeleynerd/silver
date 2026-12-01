@@ -46,6 +46,32 @@ theorem string_fields (text : Source) (s : ParserState) (arguments : Bool) (v : 
     NativeTextObjects.finishString text s arguments v =
       NativeTextObjects.finishString text s arguments (stringFields v) := rfl
 
+/-- Only accepted declarations install operand fields. A native reader can retain a
+partially read value when it returns a zero cursor. Both guards must still agree. -/
+structure Installation {α : Type} (allowed : α → Prop) (fields : α → α) (native source : α) : Prop where
+  accepted : allowed native ↔ allowed source
+  stored : allowed native → fields native = fields source
+
+abbrev CharacterInstallation (text : Source) (s : ParserState) (args : Bool) :=
+  Installation (NativeTextObjects.characterAllowed text s args) characterFields
+
+abbrev StringInstallation (text : Source) (s : ParserState) (args : Bool) :=
+  Installation (NativeTextObjects.stringAllowed text s args) stringFields
+
+theorem CharacterInstallation.result {text s args native source} (same : CharacterInstallation text s args native source) :
+    NativeTextObjects.finishCharacter text s args native = NativeTextObjects.finishCharacter text s args source := by
+  by_cases ok : NativeTextObjects.characterAllowed text s args native
+  · exact (character_fields ..).trans ((congrArg (NativeTextObjects.finishCharacter text s args) (same.stored ok)).trans
+      (character_fields ..).symm)
+  · simp only [NativeTextObjects.finishCharacter, ite_eq_right ok, ite_eq_right (fun h => ok (same.accepted.mpr h))]
+
+theorem StringInstallation.result {text s args native source} (same : StringInstallation text s args native source) :
+    NativeTextObjects.finishString text s args native = NativeTextObjects.finishString text s args source := by
+  by_cases ok : NativeTextObjects.stringAllowed text s args native
+  · exact (string_fields ..).trans ((congrArg (NativeTextObjects.finishString text s args) (same.stored ok)).trans
+      (string_fields ..).symm)
+  · simp only [NativeTextObjects.finishString, ite_eq_right ok, ite_eq_right (fun h => ok (same.accepted.mpr h))]
+
 /-- These premises refer to the operand readers at their actual arguments.
 The successful and rejected whole-object helper results and Main's selected
 arm are derived below. -/
@@ -74,10 +100,12 @@ structure At (r : Readers) (file : OriginalFile) (s : ParserState) (before : Fac
       NativeArrayReads.booleanModel r.conditionModel file.prefixBytes s before.cells start p.first p.after catalog =
       NativeBoolean.cursor (Mixed.checkBoolean (arrayBooleanGrammar s p g.booleans) (scope.caller ctx before)
         (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells))
-  character : characterFields (NativeTextObjects.characterResult r.text file.prefixBytes s before.cells catalog).toValueResult =
-    characterFields (NativeTextObjects.characterValueOf (NativeTextObjects.operand file s before ctx scope .character g))
-  string : stringFields (NativeTextObjects.stringResult r.text file.prefixBytes s before.cells catalog).toExpressionResult =
-    stringFields (NativeTextObjects.stringValueOf (NativeTextObjects.operand file s before ctx scope .string g))
+  character : CharacterInstallation file.prefixBytes s arguments
+    (NativeTextObjects.characterResult r.text file.prefixBytes s before.cells catalog).toValueResult
+    (NativeTextObjects.characterValueOf (NativeTextObjects.operand file s before ctx scope .character g))
+  string : StringInstallation file.prefixBytes s arguments
+    (NativeTextObjects.stringResult r.text file.prefixBytes s before.cells catalog).toExpressionResult
+    (NativeTextObjects.stringValueOf (NativeTextObjects.operand file s before ctx scope .string g))
 
 abbrev Control (file : OriginalFile) (s : ParserState) (before : Facts) (ctx : EntryContext) (scope : Scope) :=
   fun value : StoredObject => value.control file s (scope.caller ctx before)
@@ -142,11 +170,9 @@ theorem At.objects {r file s before ctx scope g} (arguments : Bool) (library : P
     exact (NativeBoolean.finish_congr source.boolean).trans (NativeBoolean.projected file arguments s before ctx scope g)
   · rw [textReading file arguments s before ctx scope g .character]
     change NativeTextObjects.finishCharacter t s arguments _ = _
-    exact (character_fields _ _ _ _).trans ((congrArg (NativeTextObjects.finishCharacter t s arguments) source.character).trans
-      ((character_fields _ _ _ _).symm.trans (NativeTextObjects.character_projected file s before ctx scope arguments g)))
+    exact source.character.result.trans (NativeTextObjects.character_projected file s before ctx scope arguments g)
   · rw [textReading file arguments s before ctx scope g .string]
     change NativeTextObjects.finishString t s arguments _ = _
-    exact (string_fields _ _ _ _).trans ((congrArg (NativeTextObjects.finishString t s arguments) source.string).trans
-      ((string_fields _ _ _ _).symm.trans (NativeTextObjects.string_projected file s before ctx scope arguments g)))
+    exact source.string.result.trans (NativeTextObjects.string_projected file s before ctx scope arguments g)
 
 end Silver.ScalarFunctions.Initializers.NativeObjects
