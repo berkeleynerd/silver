@@ -85,7 +85,7 @@ def bodyTokens : List String :=
   expectedTokens "Following : constant Literal_Position := Take_Token (Text, Value.After, Semicolon); begin (if" ++
   ((guards.map Guard.tokens).intersperse (expectedTokens "or else")).flatten ++
   expectedTokens "then Invalid_State else (State with delta Position => Following, Scalar_Names => Scalar_Expressions.Append (State.Scalar_Names," ++
-  expectedTokens "(First, After, Value.Bounds, Constant_After /= 0 and then Value.Static, Constraint.Bounds, Constant_After = 0, 0, 0)))))"
+  expectedTokens "(First, After, Value.Bounds, Constant_After /= 0 and then Value.Static, Constraint.Bounds, Constant_After = 0, 0, 0))))"
 
 def initializerTokens : List String :=
   expectedTokens "declare Context : constant Body_Context := Initialization_Context (State, First, After);" ++
@@ -104,33 +104,35 @@ structure Checked (tokens : List String) : Prop where
     "and then Scalar_Declaration_At'Result.Functions = State.Functions and then Scalar_Declaration_At'Result.Procedures = State.Procedures" ++ expectedTokens
     "and then Scalar_Declaration_At'Result.First_Procedure_Parameter = State.First_Procedure_Parameter and then Scalar_Declaration_At'Result.First_Parameter = State.First_Parameter and then Scalar_Declaration_At'Result.Pure = State.Pure))")
   header : functionHeader "scalar_declaration_at" "is" tokens = some signature
-  body : Source.expressionBody "scalar_declaration_at" tokens = some bodyTokens
+  body : expressionDeclaration "scalar_declaration_at" tokens = some (bodyTokens, [])
   initializerSpec : functionHeader "integer_initializer" ";" tokens = some (initializerSignature ++ expectedTokens
     "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Position <= Text'Last + 1 and then After <= Text'Last + 1" ++ expectedTokens
     "and then Valid_State (Text, State) and then Valid_Function_Catalog (Text, Catalog), Post => (Runtime => (if Integer_Initializer'Result.After /= 0 then" ++ expectedTokens
     "Integer_Initializer'Result.After in Position + 1 .. Text'Last + 1), Static => Valid_Result_Reads (Catalog, No_Watched_Object, Integer_Initializer'Result.After, Integer_Initializer'Result.Reads))")
   initializerHeader : functionHeader "integer_initializer" "is" tokens = some initializerSignature
-  initializerBody : Source.expressionBody "integer_initializer" tokens = some initializerTokens
+  initializerBody : expressionDeclaration "integer_initializer" tokens = some (initializerTokens, [])
 
 def Frame.run (f : Frame) : ParserState := if guards.any (Guard.reject f) then invalidState else f.install
 
 abbrev Reader := Source → Nat → ScalarExpression.Environment → Nat → Nat → ArrayBindings.Table →
-  ArrayBindings.Initials → Bool → Predicate.ActiveFlow → Nat → ParseContext → Visibility.Catalog →
+  ArrayBindings.InitializerCells.Storage → Bool → Predicate.ActiveFlow → Nat → ParseContext → Visibility.Catalog →
     ScalarExpression.Native.FullResult
 
 /-- The native scalar reader sees the complete pre-widening context, the
 physical initialization table and the catalogue. Integer_Initializer
 returns its full record, including reads and the operand count. -/
-def initializer (read : Reader) (text : Source) (state : ParserState) (position first after : Nat)
+def initializer (read : Reader) (text : Source) (state : ParserState) (cells : ArrayBindings.InitializerCells.Storage)
+    (position first after : Nat)
     (catalog : Visibility.Catalog) : ScalarExpression.Native.FullResult :=
   let c := initializationContext state first after
-  read text position c.scalarNames c.maskFirst c.maskAfter c.arrayTable state.arrayNames.values true
+  read text position c.scalarNames c.maskFirst c.maskAfter c.arrayTable cells true
     (booleanDeclarationFacts state) c.declarationCount c catalog
 
-def declaration (read : Reader) (text : Source) (state : ParserState) (arguments : Bool) (catalog : Visibility.Catalog) :
+def declaration (read : Reader) (text : Source) (state : ParserState) (cells : ArrayBindings.InitializerCells.Storage)
+    (arguments : Bool) (catalog : Visibility.Catalog) :
     ParserState :=
   let h := integerHeader text state
-  let v := initializer read text state h.valueFirst h.name.first h.name.after catalog
+  let v := initializer read text state cells h.valueFirst h.name.first h.name.after catalog
   (Frame.mk text state arguments h ⟨v.after, v.bounds, v.isStatic⟩).run
 
 set_option maxHeartbeats 1000000 in
