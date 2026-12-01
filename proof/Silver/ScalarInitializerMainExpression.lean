@@ -19,7 +19,7 @@ noncomputable def expression (invocation : OriginalFile) (text : Source) (ctx : 
     (CatalogDeclarations.lookup catalog ctx.arrayTypes) (initializerLengths file.prefixBytes ctx)
   NativeBody.implementation.eval text calls mark (fixedAfter text position "(" false)
 
-private theorem ordinaryLengths {file : OriginalFile} {ctx : ParseContext} {bodies : Bodies}
+theorem ordinaryLengths {file : OriginalFile} {ctx : ParseContext} {bodies : Bodies}
     (sizes : ∀ info ∈ ctx.names, info.staticLength ≤ maxSourceLength) :
     (initializerLengths file.prefixBytes ctx).Valid ctx ctx.flow bodies := by
   have flow : (fun facts => ArrayBindings.InitializerCells.flow ctx facts (ArrayBindings.InitializerCells.ofList [])) = ctx.flow := by
