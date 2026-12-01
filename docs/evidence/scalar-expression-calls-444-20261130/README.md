@@ -1683,3 +1683,51 @@ Lean process and its threads stay on CPU 4. The other worker allocations
 remain CPU 5 and CPU 7, with lead checks on CPU 6. The host reports eight
 allowed CPUs. Complete native/Lean assurance, final regression/Rosetta
 closure and independent implementation review remain outstanding.
+
+### Rejection and recursive procedure composition — December 1, 03:05 UTC
+
+The [03:05 index](resumed-0305-run-index.json) retains 63 completed focused
+attempts since the previous cutoff: 22 successes and 41 failures. These are
+warm incremental builds followed by fresh audits. Failed attempts, including
+elaboration repairs and an input-inventory change, retain their failed status.
+They are not complete feature assurance.
+
+`834e478e22` connects the inherited Reject statement to original selection,
+semicolon progress, path transfer and the observable rejection trace. Closed
+routine effect preservation now uses both the original purity flag and the
+no-arguments fact derived through the actual header/declaration/parameter walk.
+Purity alone does not exclude Reject. Run `20261201T025508-a84b38d5c514`
+passes 650 modules / 56,775 declarations across the statement, locality,
+function and procedure targets.
+
+Original procedure signatures, formal ordering, semantic alias separation and
+final native effect masks integrate through `f9e42d20a6`. The worker's
+`20261201T025259-584ad6a9414d` passes 617 modules / 50,355 declarations.
+`af6003e64f` and `f275d3e0e5` connect that original reading to checked execution,
+all copyback conversions, package-state reset and preservation of readonly
+binders. Their focused audits pass 50,431 and 50,438 declarations respectively.
+The recursive body in `df9aad6127` uses one caller layout for checking and
+execution, and composes those procedure statements with guards and both loop
+forms. Run `20261201T030302-bca98054b667` passes 632 modules / 51,138
+declarations. Runtime signatures/effects must still be joined to the original
+declaration prefix when constructing the complete body from native success.
+
+The physical Main declaration/array batch integrates as `86c951ffa4`, with
+worker run `20261201T025059-8de89f1a0e13` passing 688 modules / 58,525
+declarations. Original Put/Put_Line recovery and Character indexing/grouping
+integrate through `2ac80219bc`; the latter's 799-token native fragment and
+semantic reading pass `20261201T025808-e2e4bf0a1d4e` (534 modules / 46,691
+declarations). `9127b3fc50` integrates loop execution locality; its worker
+check passes 311 modules / 32,178 declarations. Each result applies to its
+captured inputs. Subsequent shared-definition changes need reconciliation at
+the stable delivery checkpoint.
+
+Native run `20261130T211729-e7b57117a8fc` continues on the frozen output-profile
+source. At this cutoff it has advanced to the Boolean relation helper. A live
+check found all 80 threads across its 79 processes restricted to guest CPUs
+0–3, with no exception. Initializer, procedure/locality, lead and text/source
+checks retain CPUs 4, 5, 6 and 7 respectively. The host reports eight CPUs.
+Complete source walks and ordinary/package routine construction, remaining
+text mutations and initializer reader joins, final program endpoints, complete
+native/Lean validation, regression/Rosetta closure and independent final review
+remain open. No merge or supported-feature claim is made.
