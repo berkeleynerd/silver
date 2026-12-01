@@ -90,4 +90,20 @@ theorem Original.selected {file ctx catalog model static before arm} {bodies : B
       (callerAt ctx).Allows (model (outcome arm.condition.result truth)) state :=
   ConditionReading.execution source.reading.source source.reading.branches same safe allowed
 
+/-- Executing an original guard preserves the caller's actual rejection flag
+on the chosen continuation, including short-circuit paths and joins. -/
+theorem Original.selectedFlow {file ctx catalog model static before arm} {bodies : Bodies} {state : State}
+    {rejected : Bool} (source : Original file ctx catalog model static before arm)
+    (same : SameDeclarations static bodies)
+    (safe : ∀ id body, bodies id = some body → ∀ f, body.Sound ((callerAt ctx).Allows f))
+    (allowed : (callerAt ctx).Allows (model before.scan.facts) state)
+    (incoming : (model before.scan.facts).Allows state.inputValid state.input.length rejected state.integers) :
+    ∃ truth, arm.choose ctx bodies state = some truth ∧
+      (model (outcome arm.condition.result truth)).Allows state.inputValid state.input.length rejected state.integers := by
+  have analyzed := source.reading.branches.checked
+  rw [checkAt_declarations _ _ same] at analyzed
+  exact arm.condition.original.value.term.sound_flow
+    (checked_execution (expressionActualOps_sound _) source.reading.source.readable safe)
+    source.reading.source.term allowed.1 allowed.2.1 incoming analyzed
+
 end Silver.ScalarFunctions.Occurrence.Mixed.Control

@@ -108,10 +108,12 @@ private theorem callFree_value {term : IntegerOperand} {plain : Integer.Expr} {c
 
 private theorem comparisonFlows_sound {caller : Caller} {flow : Predicate.Flow} {state : State}
     {checker : Checker} {evaluator : Evaluator} {op : Integer.Comparison} {left right : IntegerOperand}
-    {l r : Integer.Interval} {a b : Int} (allowed : caller.Allows flow state)
+    {l r : Integer.Interval} {a b : Int} {rejected : Bool}
+    (allowed : flow.Allows state.inputValid state.input.length rejected state.integers)
     (checkedL : left.infer checker flow = some l) (checkedR : right.infer checker flow = some r)
     (first : left.evaluate evaluator state = some a) (second : right.evaluate evaluator state = some b) :
-    caller.Allows (comparisonFlows caller flow op left right (op.evaluate a b)) state := by
+    (comparisonFlows caller flow op left right (op.evaluate a b)).Allows
+      state.inputValid state.input.length rejected state.integers := by
   cases erasedL : left.callFree with
   | none => simpa only [comparisonFlows, erasedL] using allowed
   | some exprL =>
@@ -119,44 +121,37 @@ private theorem comparisonFlows_sound {caller : Caller} {flow : Predicate.Flow} 
     | none => simpa only [comparisonFlows, erasedL, erasedR] using allowed
     | some exprR =>
       simp only [comparisonFlows, erasedL, erasedR]
-      obtain ⟨invariant, strings, rejected, permission⟩ := allowed
-      refine ⟨invariant, strings, rejected, permission.1, Integer.refineComparison_sound permission.2 ?_⟩
-      rw [callFree_value erasedL checkedL permission.2 first, callFree_value erasedR checkedR permission.2 second]
+      refine ⟨allowed.1, Integer.refineComparison_sound allowed.2 ?_⟩
+      rw [callFree_value erasedL checkedL allowed.2 first, callFree_value erasedR checkedR allowed.2 second]
 
-private theorem Caller.allows_join_left {caller : Caller} {left right : Predicate.Flow} {state : State}
-    (allowed : caller.Allows left state) : caller.Allows (left.join right) state := by
-  obtain ⟨invariant, strings, rejected, permission⟩ := allowed
-  exact ⟨invariant, strings, rejected, Predicate.Flow.join_left permission⟩
-
-private theorem Caller.allows_join_right {caller : Caller} {left right : Predicate.Flow} {state : State}
-    (allowed : caller.Allows right state) : caller.Allows (left.join right) state := by
-  obtain ⟨invariant, strings, rejected, permission⟩ := allowed
-  exact ⟨invariant, strings, rejected, Predicate.Flow.join_right permission⟩
-
-/-- The checked value comes from executing only the reached operands. Its
-outgoing flow still contains this caller state. -/
-theorem BooleanOperand.sound {caller : Caller} {checker : Checker} {evaluator : Evaluator}
+/-- Every reached operand and branch join preserves the input and rejection
+status of the state in which the guard executes. -/
+theorem BooleanOperand.sound_flow {caller : Caller} {checker : Checker} {evaluator : Evaluator}
     (nested : Agrees caller.Allows checker evaluator) (term : BooleanOperand)
-    {flow : Predicate.Flow} {flows : OutcomeFlows} {state : State}
-    (readable : term.Readable caller) (allowed : caller.Allows flow state)
+    {flow : Predicate.Flow} {flows : OutcomeFlows} {state : State} {rejected : Bool}
+    (readable : term.Readable caller) (invariant : caller.stateInvariant state)
+    (strings : Bindings.Fits caller.shape state.input state.values)
+    (allowed : flow.Allows state.inputValid state.input.length rejected state.integers)
     (analyzed : term.analyze caller checker flow = some flows) :
-    ∃ value, term.evaluate evaluator state = some value ∧ caller.Allows (flows value) state := by
+    ∃ value, term.evaluate evaluator state = some value ∧
+      (flows value).Allows state.inputValid state.input.length rejected state.integers := by
+  have permits {f : Predicate.Flow} (permission : f.Allows state.inputValid state.input.length rejected state.integers) :
+      caller.Allows f state := ⟨invariant, strings, rejected, permission⟩
   induction term generalizing flow flows with
   | existing condition =>
     simp only [analyze] at analyzed
     split at analyzed
     · rename_i checked
       cases analyzed
-      obtain ⟨invariant, strings, rejected, permission⟩ := allowed
-      exact ⟨_, condition.checkedEvaluate_of_checkBounds strings readable permission checked,
-        invariant, strings, rejected, condition.refine_sound strings readable permission⟩
+      exact ⟨_, condition.checkedEvaluate_of_checkBounds strings readable allowed checked,
+        condition.refine_sound strings readable allowed⟩
     · contradiction
   | call key =>
     simp only [analyze] at analyzed
     split at analyzed
     · rename_i checked
       cases analyzed
-      obtain ⟨value, executed, returned⟩ := nested flow key .boolean checked.2 state allowed
+      obtain ⟨value, executed, returned⟩ := nested flow key .boolean checked.2 state (permits allowed)
       cases value with
       | integer | array => contradiction
       | boolean value => exact ⟨value, by simp [evaluate, checked.1, executed], allowed⟩
@@ -168,18 +163,18 @@ theorem BooleanOperand.sound {caller : Caller} {checker : Checker} {evaluator : 
       cases analyzed
       simp only [Bool.and_eq_true, Option.isSome_iff_exists] at checked
       obtain ⟨⟨l, checkedL⟩, ⟨r, checkedR⟩⟩ := checked
-      obtain ⟨a, first, _⟩ := left.sound nested allowed checkedL
-      obtain ⟨b, second, _⟩ := right.sound nested allowed checkedR
+      obtain ⟨a, first, _⟩ := left.sound nested (permits allowed) checkedL
+      obtain ⟨b, second, _⟩ := right.sound nested (permits allowed) checkedR
       exact ⟨_, by simp [evaluate, first, second], comparisonFlows_sound allowed checkedL checkedR first second⟩
     · contradiction
-  | textCompare relation => exact relation.sound nested readable allowed analyzed
+  | textCompare relation => exact relation.sound_flow nested readable (permits allowed) allowed analyzed
   | indexed array index =>
     simp only [analyze, Option.bind_eq_some_iff] at analyzed
     obtain ⟨bounds, inferred, selected⟩ := analyzed
     split at selected
     · rename_i checked
       cases selected
-      obtain ⟨value, read, inside⟩ := index.sound nested allowed inferred
+      obtain ⟨value, read, inside⟩ := index.sound nested (permits allowed) inferred
       have boundsOk := of_decide_eq_true (Bool.and_eq_true_iff.mp checked).2
       have fits : array.bounds.Contains value := ⟨Int.le_trans boundsOk.2.2.1 inside.1,
         Int.le_trans inside.2 boundsOk.2.2.2⟩
@@ -201,15 +196,27 @@ theorem BooleanOperand.sound {caller : Caller} {checker : Checker} {evaluator : 
       unfold shortCircuitFlows
       split
       · exact fitsR
-      · exact Caller.allows_join_right fitsR
+      · exact Predicate.Flow.join_right fitsR
     · exact ⟨a, by simp [evaluate, first, go],
         by simpa only [shortCircuitFlows, ite_eq_right go] using
-          (Caller.allows_join_left (right := r a) fitsL)⟩
+          (Predicate.Flow.join_left (right := r a) fitsL)⟩
   | eager op left right ihl ihr =>
     obtain ⟨l, checkedL, remaining⟩ := Option.bind_eq_some_iff.mp analyzed
     obtain ⟨r, checkedR, rfl⟩ := Option.map_eq_some_iff.mp remaining
     obtain ⟨a, first, _⟩ := ihl readable.1 allowed checkedL
     obtain ⟨b, second, _⟩ := ihr readable.2 allowed checkedR
     exact ⟨op.run a b, by simp [evaluate, first, second], allowed⟩
+
+/-- The checked value comes from executing only the reached operands. Its
+outgoing flow still contains this caller state. -/
+theorem BooleanOperand.sound {caller : Caller} {checker : Checker} {evaluator : Evaluator}
+    (nested : Agrees caller.Allows checker evaluator) (term : BooleanOperand)
+    {flow : Predicate.Flow} {flows : OutcomeFlows} {state : State}
+    (readable : term.Readable caller) (allowed : caller.Allows flow state)
+    (analyzed : term.analyze caller checker flow = some flows) :
+    ∃ value, term.evaluate evaluator state = some value ∧ caller.Allows (flows value) state := by
+  obtain ⟨rejected, incoming⟩ := allowed.2.2
+  obtain ⟨value, executed, selected⟩ := term.sound_flow nested readable allowed.1 allowed.2.1 incoming analyzed
+  exact ⟨value, executed, allowed.1, allowed.2.1, rejected, selected⟩
 
 end Silver.ScalarFunctions.Occurrence

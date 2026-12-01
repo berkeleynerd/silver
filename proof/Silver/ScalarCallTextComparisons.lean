@@ -81,26 +81,37 @@ theorem TextOperator.lengths {op : TextOperator} {path : PathFacts.Context} {a b
       exact ⟨by simpa [oneCharacter, LengthSummary.ofExact_contains, Bindings.Bound.summary, Bindings.Summary.length] using la,
         by simpa [oneCharacter, LengthSummary.ofExact_contains, Bindings.Bound.summary, Bindings.Summary.length] using lb⟩
 
-theorem TextOperator.outcome_sound {caller : Caller} {flow : Flow} {state : State} {a b : LengthSummary}
-    {left right : Source} (op : TextOperator) (allowed : caller.Allows flow state)
+theorem TextOperator.outcome_flow {flow : Flow} {state : State} {a b : LengthSummary}
+    {left right : Source} {rejected : Bool} (op : TextOperator)
+    (allowed : flow.Allows state.inputValid state.input.length rejected state.integers)
     (la : a.Contains state.input.length left.length) (lb : b.Contains state.input.length right.length) :
-    caller.Allows (op.outcome flow a b (op.compare left right)) state := by
+    (op.outcome flow a b (op.compare left right)).Allows state.inputValid state.input.length rejected state.integers := by
   cases op with
   | character op => exact allowed
   | string unequal =>
       by_cases same : left = right
       · subst right
-        obtain ⟨inv, strings, rejected, path, scalars⟩ := allowed
-        have refined : caller.Allows {flow with path := refineLengthOverlap flow.path a b} state :=
-          ⟨inv, strings, rejected, refineLengthOverlap_sound path la lb, scalars⟩
+        have refined : ({flow with path := refineLengthOverlap flow.path a b} : Flow).Allows
+            state.inputValid state.input.length rejected state.integers :=
+          ⟨refineLengthOverlap_sound allowed.1 la lb, allowed.2⟩
         cases unequal <;> simpa [outcome, compare] using refined
       · cases unequal <;> simpa [outcome, compare, same] using allowed
 
-theorem TextRelation.sound {caller : Caller} {checker : Checker} {evaluator : Evaluator}
+theorem TextOperator.outcome_sound {caller : Caller} {flow : Flow} {state : State} {a b : LengthSummary}
+    {left right : Source} (op : TextOperator) (allowed : caller.Allows flow state)
+    (la : a.Contains state.input.length left.length) (lb : b.Contains state.input.length right.length) :
+    caller.Allows (op.outcome flow a b (op.compare left right)) state := by
+  obtain ⟨invariant, strings, rejected, incoming⟩ := allowed
+  exact ⟨invariant, strings, rejected, op.outcome_flow (state := state) incoming la lb⟩
+
+theorem TextRelation.sound_flow {caller : Caller} {checker : Checker} {evaluator : Evaluator}
     {flow : Flow} {state : State} {branches : Bool → Flow} (relation : TextRelation)
     (nested : Agrees caller.Allows checker evaluator) (readable : relation.Readable caller)
-    (allowed : caller.Allows flow state) (checked : relation.analyze caller checker flow = some branches) :
-    ∃ value, relation.evaluate evaluator state = some value ∧ caller.Allows (branches value) state := by
+    (allowed : caller.Allows flow state) {rejected : Bool}
+    (incoming : flow.Allows state.inputValid state.input.length rejected state.integers)
+    (checked : relation.analyze caller checker flow = some branches) :
+    ∃ value, relation.evaluate evaluator state = some value ∧
+      (branches value).Allows state.inputValid state.input.length rejected state.integers := by
   obtain ⟨a, left, tail⟩ := Option.bind_eq_some_iff.mp checked
   obtain ⟨b, right, last⟩ := Option.bind_eq_some_iff.mp tail
   split at last
@@ -109,7 +120,16 @@ theorem TextRelation.sound {caller : Caller} {checker : Checker} {evaluator : Ev
     have bounded := (textPathBounded_iff _).mp (Bool.and_eq_true_iff.mp ok).1
     obtain ⟨x, rx, _, lx⟩ := relation.left.length_sound readable.1 nested allowed bounded readable.2.1 left
     obtain ⟨y, ry, _, ly⟩ := relation.right.length_sound readable.1 nested allowed bounded readable.2.2 right
-    exact ⟨_, by simp [evaluate, rx, ry], relation.op.outcome_sound allowed lx ly⟩
+    exact ⟨_, by simp [evaluate, rx, ry], relation.op.outcome_flow (state := state) incoming lx ly⟩
   · contradiction
+
+theorem TextRelation.sound {caller : Caller} {checker : Checker} {evaluator : Evaluator}
+    {flow : Flow} {state : State} {branches : Bool → Flow} (relation : TextRelation)
+    (nested : Agrees caller.Allows checker evaluator) (readable : relation.Readable caller)
+    (allowed : caller.Allows flow state) (checked : relation.analyze caller checker flow = some branches) :
+    ∃ value, relation.evaluate evaluator state = some value ∧ caller.Allows (branches value) state := by
+  obtain ⟨rejected, incoming⟩ := allowed.2.2
+  obtain ⟨value, executed, selected⟩ := relation.sound_flow nested readable allowed incoming checked
+  exact ⟨value, executed, allowed.1, allowed.2.1, rejected, selected⟩
 
 end Silver.ScalarFunctions.Occurrence
