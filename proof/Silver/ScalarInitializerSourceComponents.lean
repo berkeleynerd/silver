@@ -47,7 +47,7 @@ theorem aggregateNext_bound (text : Source) (after n : Nat) (bound : after ≤ t
   · exact bound
   · exact Compose.fixedAfter_result_bound text after "," false (by decide)
 
-private theorem aggregateNext_progress {text : Source} {after n : Nat} (bound : after ≤ text.length + 1)
+theorem aggregateNext_progress {text : Source} {after n : Nat} (bound : after ≤ text.length + 1)
     (present : aggregateNext text after n ≠ 0) : after ≤ aggregateNext text after n := by
   unfold aggregateNext at present ⊢
   split at present

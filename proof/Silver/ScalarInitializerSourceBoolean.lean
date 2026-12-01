@@ -14,7 +14,7 @@ private theorem booleanHeader_fields {text state arguments} {parts : Compose.Boo
   simp only [Compose.booleanDeclarationReady, Bool.and_eq_true, decide_eq_true_eq, and_assoc] at ready
   exact ⟨ready.1, ready.2.1, ready.2.2.1, ready.2.2.2.1⟩
 
-private theorem booleanHeader_extent {text : Source} {state : Compose.ParserState} {arguments}
+theorem booleanHeader_extent {text : Source} {state : Compose.ParserState} {arguments}
     (bound : state.position ≤ text.length + 1)
     (ready : Compose.booleanDeclarationReady text state arguments (Compose.booleanDeclarationParts text state) = true) :
     state.position < (Compose.booleanDeclarationParts text state).valueFirst ∧

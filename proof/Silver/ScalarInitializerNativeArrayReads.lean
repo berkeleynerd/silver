@@ -75,11 +75,15 @@ private theorem declaration_supplied {text : Source} {s : ParserState} {cells : 
     {p : ArrayDeclarationParts} {ready : Bool} {read : Nat → Option NativeArrayValues.Value}
     (g : Mixed.Grammar text α) (check : Component α → Option β) (encode : β → Integer.Interval)
     (bounded : p.position ≤ text.length + 1)
-    (same : ∀ start, start ≤ text.length + 1 → start ≠ 0 → (read start).bind usable = (NativeArrayValues.supplied g check encode start).bind usable) :
+    (same : ready = true → arrayComponentsFirst text s p ≠ 0 →
+      ∀ start, arrayComponentsFirst text s p ≤ start → start ≤ text.length + 1 →
+        (read start).bind usable = (NativeArrayValues.supplied g check encode start).bind usable) :
     NativeArrayObjects.declaration text s cells p ready read =
       NativeArrayObjects.declaration text s cells p ready (NativeArrayValues.supplied g check encode) := by
   unfold NativeArrayObjects.declaration
-  rw [scan_supplied g check encode same _ _ _ (arrayComponentsFirst_bound _ _ _ bounded)]
+  cases ready with
+  | false => rfl
+  | true => rw [scan_supplied g check encode _ _ _ (arrayComponentsFirst_bound _ _ _ bounded) (same rfl)]
 
 attribute [local irreducible] fixedAfter scalarTypeAt arrayTypeAt ScalarExpression.ArrayGrammar.read
 
@@ -96,11 +100,15 @@ theorem source {ri rb} (file : OriginalFile) (arguments : Bool) (s : ParserState
     (ctx : EntryContext) (scope : Scope) (g : StoredReaders file) (catalog : Visibility.Catalog)
     (integers : let p := arrayDeclarationParts file.prefixBytes s
       let caller := scope.caller ctx before
-      ∀ start, start ≤ file.prefixBytes.length + 1 → start ≠ 0 → integerRaw ri file.prefixBytes s before.cells start p.first p.after catalog =
+      ArrayDeclarationReady file.prefixBytes s arguments p → arrayComponentsFirst file.prefixBytes s p ≠ 0 →
+      ∀ start, arrayComponentsFirst file.prefixBytes s p ≤ start → start ≤ file.prefixBytes.length + 1 →
+        integerRaw ri file.prefixBytes s before.cells start p.first p.after catalog =
         NativeInteger.Operand.fromSource caller (Mixed.checkInteger (arrayComponentGrammar s p g.integers) caller
           (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells)))
     (booleans : let p := arrayDeclarationParts file.prefixBytes s
-      ∀ start, start ≤ file.prefixBytes.length + 1 → start ≠ 0 → booleanModel rb file.prefixBytes s before.cells start p.first p.after catalog =
+      BooleanArrayDeclarationReady file.prefixBytes s arguments p → arrayComponentsFirst file.prefixBytes s p ≠ 0 →
+      ∀ start, arrayComponentsFirst file.prefixBytes s p ≤ start → start ≤ file.prefixBytes.length + 1 →
+        booleanModel rb file.prefixBytes s before.cells start p.first p.after catalog =
         NativeBoolean.cursor (Mixed.checkBoolean (arrayComponentGrammar s p g.booleans) (scope.caller ctx before)
           (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells))) :
     object ri rb file.prefixBytes s before.cells (arrayDeclarationParts file.prefixBytes s) arguments catalog =
@@ -111,12 +119,12 @@ theorem source {ri rb} (file : OriginalFile) (arguments : Bool) (s : ParserState
   unfold object
   split
   · apply declaration_supplied _ _ _ bounded
-    intro start within nonzero
-    rw [booleans start within nonzero]
+    intro passed first start lower within
+    rw [booleans (of_decide_eq_true passed) first start lower within]
     exact boolean_operand _ _ _ _ _
   · apply declaration_supplied _ _ _ bounded
-    intro start within nonzero
-    rw [integers start within nonzero]
+    intro passed first start lower within
+    rw [integers (of_decide_eq_true passed) first start lower within]
     exact integer_operand _ _ _ _ _ _
 
 /-- At a successful object step the physical result is the component store

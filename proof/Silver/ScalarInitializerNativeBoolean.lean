@@ -89,6 +89,13 @@ def cursor : Option Mixed.CheckedBoolean → Nat
   | some value => value.original.after
   | none => 0
 
+theorem finish_congr {text state arguments} {a b : Nat}
+    (same : booleanDeclarationReady text state arguments (booleanDeclarationParts text state) = true → a = b) :
+    finish text state arguments a = finish text state arguments b := by
+  cases ready : booleanDeclarationReady text state arguments (booleanDeclarationParts text state) with
+  | false => simp only [finish, ready, Bool.not_false, ↓reduceIte]
+  | true => rw [same ready]
+
 /-- A rejected mixed condition and a rejected header both reconstruct the
 native invalid state. An accepted term installs the exact written Boolean
 name, mutability and semicolon cursor. -/

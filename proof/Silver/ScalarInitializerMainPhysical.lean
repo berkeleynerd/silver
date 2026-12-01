@@ -41,7 +41,7 @@ theorem declaration_control (r : Readers) (f : Mixed.FunctionBodyNative.Calls) (
 
 abbrev OperandInputs (r : Readers) (p : MainWalk.Program) (s : MainWalk.Cursor) :=
   NativeObjects.At r p.file s.parser s.facts p.context (p.scope s)
-    (storedReaders p.file p.context (p.scope s) s.parser s.facts) (mainCatalog s.parser p.library)
+    (storedReaders p.file p.context (p.scope s) s.parser s.facts) (mainCatalog s.parser p.library) p.arguments
 
 noncomputable abbrev readings (p : MainWalk.Program) (s : MainWalk.Cursor) := ObjectKind.read p.file p.arguments s.parser s.facts p.context
   (p.scope s) (storedReaders p.file p.context (p.scope s) s.parser s.facts)

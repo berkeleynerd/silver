@@ -50,22 +50,28 @@ theorem string_fields (text : Source) (s : ParserState) (arguments : Bool) (v : 
 The successful and rejected whole-object helper results and Main's selected
 arm are derived below. -/
 structure At (r : Readers) (file : OriginalFile) (s : ParserState) (before : Facts) (ctx : EntryContext)
-    (scope : Scope) (g : StoredReaders file) (catalog : Visibility.Catalog) : Prop where
+    (scope : Scope) (g : StoredReaders file) (catalog : Visibility.Catalog) (arguments : Bool) : Prop where
   integer : let h := integerHeader file.prefixBytes s
+    h.allowed file.prefixBytes s arguments = true →
     NativeArrayReads.integerRaw r.integer file.prefixBytes s before.cells h.valueFirst h.name.first h.name.after catalog =
       NativeInteger.Operand.fromSource (scope.caller ctx before) (NativeInteger.checkedOperand file s before ctx scope g)
   boolean : let h := booleanDeclarationParts file.prefixBytes s
+    booleanDeclarationReady file.prefixBytes s arguments h = true →
     (r.condition file.prefixBytes (booleanDeclarationContext s h) h.valueFirst (booleanDeclarationFacts s)
       s.scalarNames.length before.cells catalog).1.after =
         NativeBoolean.cursor (Mixed.checkBoolean (booleanDeclarationGrammar s g.booleans) (scope.caller ctx before)
           (scope.earlier (Packages.initialState ctx.schema)) h.valueFirst (initializerFlow s h.first h.after before.cells))
   arrayInteger : let p := arrayDeclarationParts file.prefixBytes s
     let caller := scope.caller ctx before
-    ∀ start, start ≤ file.prefixBytes.length + 1 → start ≠ 0 → NativeArrayReads.integerRaw r.integer file.prefixBytes s before.cells start p.first p.after catalog =
+    ArrayDeclarationReady file.prefixBytes s arguments p → arrayComponentsFirst file.prefixBytes s p ≠ 0 →
+    ∀ start, arrayComponentsFirst file.prefixBytes s p ≤ start → start ≤ file.prefixBytes.length + 1 →
+      NativeArrayReads.integerRaw r.integer file.prefixBytes s before.cells start p.first p.after catalog =
       NativeInteger.Operand.fromSource caller (Mixed.checkInteger (arrayComponentGrammar s p g.integers) caller
         (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells))
   arrayBoolean : let p := arrayDeclarationParts file.prefixBytes s
-    ∀ start, start ≤ file.prefixBytes.length + 1 → start ≠ 0 → NativeArrayReads.booleanModel r.conditionModel file.prefixBytes s before.cells start p.first p.after catalog =
+    BooleanArrayDeclarationReady file.prefixBytes s arguments p → arrayComponentsFirst file.prefixBytes s p ≠ 0 →
+    ∀ start, arrayComponentsFirst file.prefixBytes s p ≤ start → start ≤ file.prefixBytes.length + 1 →
+      NativeArrayReads.booleanModel r.conditionModel file.prefixBytes s before.cells start p.first p.after catalog =
       NativeBoolean.cursor (Mixed.checkBoolean (arrayComponentGrammar s p g.booleans) (scope.caller ctx before)
         (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells))
   character : characterFields (NativeTextObjects.characterResult r.text file.prefixBytes s before.cells catalog).toValueResult =
@@ -111,9 +117,11 @@ private theorem textReading (file : OriginalFile) (arguments : Bool) (s : Parser
         (readTextObject file arguments s before ctx scope kind g.integers) := by
   cases kind <;> simp only [MainDispatch.ObjectKind.read] <;> split <;> rename_i found <;> (conv => rhs; rw [found]) <;> rfl
 
+attribute [local irreducible] integerHeader arrayDeclarationParts booleanDeclarationParts
+
 theorem At.objects {r file s before ctx scope g} (arguments : Bool) (library : PackageBindings.Metadata)
     (functions : Mixed.FunctionBodyNative.Calls) (procedures : Mixed.ProcedureBodyNative.Calls)
-    (source : At r file s before ctx scope g (mainCatalog s library)) :
+    (source : At r file s before ctx scope g (mainCatalog s library) arguments) :
     MainDispatch.ObjectResults (r.calls before.cells functions procedures) file.prefixBytes s arguments library
       (fun row : MainDispatch.ObjectAt file arguments s before ctx scope g => Control file s before ctx scope row.val)
       (MainDispatch.ObjectKind.read file arguments s before ctx scope g) := by
@@ -124,15 +132,14 @@ theorem At.objects {r file s before ctx scope g} (arguments : Bool) (library : P
   · rw [integerReading]
     change (NativeInteger.Frame.mk t s arguments h
       (NativeArrayReads.integerRaw r.integer t s before.cells h.valueFirst h.name.first h.name.after c)).run = _
-    rw [source.integer]
-    exact NativeInteger.projected file arguments s before ctx scope g
+    exact (NativeInteger.Frame.run_congr source.integer).trans (NativeInteger.projected file arguments s before ctx scope g)
   · rw [arrayReading]
     exact congrArg NativeArrayObjects.State.control
       (NativeArrayReads.source file arguments s before ctx scope g c source.arrayInteger source.arrayBoolean)
   · rw [booleanReading]
     change NativeBoolean.run r.condition t s before.cells arguments c = _
-    rw [NativeBoolean.run_eq, source.boolean]
-    exact NativeBoolean.projected file arguments s before ctx scope g
+    rw [NativeBoolean.run_eq]
+    exact (NativeBoolean.finish_congr source.boolean).trans (NativeBoolean.projected file arguments s before ctx scope g)
   · rw [textReading file arguments s before ctx scope g .character]
     change NativeTextObjects.finishCharacter t s arguments _ = _
     exact (character_fields _ _ _ _).trans ((congrArg (NativeTextObjects.finishCharacter t s arguments) source.character).trans

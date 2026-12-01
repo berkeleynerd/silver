@@ -144,6 +144,19 @@ private theorem passes (f : Frame) :
     simp [guards, Guard.reject, IntegerHeader.allowed, Integer.Interval.included, empty,
       Nat.not_le, Int.not_lt] <;> grind only
 
+private theorem Frame.rejectedHeader (f : Frame) (bad : f.header.allowed f.text f.state f.arguments ≠ true) :
+    f.run = invalidState := by
+  have reject : guards.any (Guard.reject f) = true :=
+    Bool.eq_true_of_ne_false (fun ok => bad ((passes f).mp ok).1)
+  exact ite_eq_left reject
+
+theorem Frame.run_congr {text state arguments} {h : IntegerHeader} {a b : Operand} (same : h.allowed text state arguments = true → a = b) :
+    (Frame.mk text state arguments h a).run = (Frame.mk text state arguments h b).run := by
+  by_cases accepted : h.allowed text state arguments = true
+  · rw [same accepted]
+  · exact ((Frame.mk text state arguments h a).rejectedHeader accepted).trans
+      ((Frame.mk text state arguments h b).rejectedHeader accepted).symm
+
 /-- Integer_Initializer is called on the initialization context and the
 written name mask, with the physical cell table in force at this declaration.
 No expression can start at the missing assignment cursor. -/

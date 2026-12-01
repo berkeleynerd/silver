@@ -38,6 +38,23 @@ theorem arrayComponentsFirst_bound (text : Source) (state : Compose.ParserState)
     · exact Compose.fixedAfter_result_bound _ _ "=>" false (by decide)
   · exact bound
 
+/-- A usable aggregate header places the first original component inside the
+current declaration's source unit, including a singleton association. -/
+theorem arrayComponentsFirst_extent {text : Source} {state : Compose.ParserState} {arguments : Bool}
+    (bound : state.position ≤ text.length + 1)
+    (types : ArrayBindings.ValidTypes text state.arrayNames.types)
+    (subtypes : IntegerSubtypes.ValidEnvironment text state.subtypeNames)
+    (ready : let p := Compose.arrayDeclarationParts text state
+      Compose.ArrayDeclarationReady text state arguments p ∨ Compose.BooleanArrayDeclarationReady text state arguments p)
+    (first : arrayComponentsFirst text state (Compose.arrayDeclarationParts text state) ≠ 0) :
+    state.position < arrayComponentsFirst text state (Compose.arrayDeclarationParts text state) ∧
+      arrayComponentsFirst text state (Compose.arrayDeclarationParts text state) ≤ text.length + 1 := by
+  let parts := Compose.arrayDeclarationParts text state
+  have position := (Compose.Expressions.model_arrayParts_valid _ _ bound subtypes types).position
+  cases ready <;> rename_i accepted <;>
+    exact arrayValuesStart_extent (parts := parts) rfl bound accepted.1 accepted.2.2.2.2.2.1
+      accepted.2.2.2.2.2.2.1 accepted.2.2.2.1 types subtypes (Compose.arrayAggregate_sound position first)
+
 def readArrayComponents (text : Source) (state : Compose.ParserState) (parts : Compose.ArrayDeclarationParts)
     (ready : Bool) (g : Mixed.Grammar text α) (check : Component α → Option β) : Option (AggregateReading α β) := do
   if ready then

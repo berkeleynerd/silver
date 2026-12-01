@@ -82,7 +82,7 @@ private theorem scan_step (text : Source) (read : Nat → Option NativeArrayValu
 
 private theorem scan_agrees_from {text : Source} {a b : Nat → Option NativeArrayValues.Value} {allowed : Nat → Prop}
     (same : ∀ p, allowed p → p ≠ 0 → (a p).bind usable = (b p).bind usable)
-    (next : ∀ p v count, allowed p → (b p).bind usable = some v → allowed (aggregateNext text v.after count))
+    (next : ∀ p v count, allowed p → p ≠ 0 → (b p).bind usable = some v → allowed (aggregateNext text v.after count))
     (n position : Nat) (s : Pool) (start : allowed position) :
     scan text a n position s = scan text b n position s := by
   induction n generalizing position s with
@@ -93,23 +93,25 @@ private theorem scan_agrees_from {text : Source} {a b : Nat → Option NativeArr
     · rw [scan_step _ _ _ _ _ missing, scan_step _ _ _ _ _ missing, same position start missing]
       cases parsed : (b position).bind usable with
       | none => rfl
-      | some v => exact ih _ _ (next position v n start parsed)
+      | some v => exact ih _ _ (next position v n start missing parsed)
 
 theorem scan_agrees {text : Source} {a b : Nat → Option NativeArrayValues.Value}
     (same : ∀ p, (a p).bind usable = (b p).bind usable) (n position : Nat) (s : Pool) :
     scan text a n position s = scan text b n position s :=
-  scan_agrees_from (allowed := fun _ => True) (fun p _ _ => same p) (fun _ _ _ _ _ => trivial) n position s trivial
+  scan_agrees_from (allowed := fun _ => True) (fun p _ _ => same p) (fun _ _ _ _ _ _ => trivial) n position s trivial
 
 /-- Each original grammar result bounds its own cursor. Taking the written
 comma preserves this limit, including a missing delimiter returning zero.
 The raw component reader is called only at a nonzero in-range cursor. -/
 theorem scan_supplied {text : Source} {read : Nat → Option NativeArrayValues.Value} (g : Mixed.Grammar text α)
-    (check : Component α → Option β) (encode : β → Integer.Interval)
-    (same : ∀ p, p ≤ text.length + 1 → p ≠ 0 → (read p).bind usable = (supplied g check encode p).bind usable)
-    (n position : Nat) (s : Pool) (start : position ≤ text.length + 1) :
+    (check : Component α → Option β) (encode : β → Integer.Interval) (n position : Nat) (s : Pool)
+    (start : position ≤ text.length + 1)
+    (same : position ≠ 0 → ∀ p, position ≤ p → p ≤ text.length + 1 → (read p).bind usable = (supplied g check encode p).bind usable) :
     scan text read n position s = scan text (supplied g check encode) n position s := by
-  apply scan_agrees_from same _ n position s start
-  intro p v count within parsed
+  let allowed := fun p => p ≤ text.length + 1 ∧ (p ≠ 0 → position ≠ 0 ∧ position ≤ p)
+  apply scan_agrees_from (allowed := allowed) (fun p h active => same (h.2 active).1 p (h.2 active).2 h.1)
+    _ n position s ⟨start, fun active => ⟨active, Nat.le_refl _⟩⟩
+  intro p v count reached active parsed
   obtain ⟨w, source, used⟩ := Option.bind_eq_some_iff.mp parsed
   obtain ⟨value, found, next⟩ := Option.bind_eq_some_iff.mp source
   obtain ⟨bound, _, installed⟩ := Option.bind_eq_some_iff.mp next
@@ -118,7 +120,10 @@ theorem scan_supplied {text : Source} {read : Nat → Option NativeArrayValues.V
   split at used
   · contradiction
   · cases used
-    exact aggregateNext_bound text _ count (g.bounds within ((g.recognizes within).mp found)).2
+    have extent := g.bounds reached.1 ((g.recognizes reached.1).mp found)
+    exact ⟨aggregateNext_bound text _ count extent.2, fun nonzero =>
+      ⟨(reached.2 active).1, Nat.le_trans (reached.2 active).2
+        (Nat.le_trans (Nat.le_of_lt extent.1) (aggregateNext_progress extent.2 nonzero))⟩⟩
 
 private theorem integer_cell (after : Nat) (b d : Integer.Interval) (static : Bool) :
     (integerValue ⟨after, b, static⟩ d).bind usable =
