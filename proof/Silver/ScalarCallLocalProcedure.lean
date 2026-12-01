@@ -174,4 +174,63 @@ theorem ProcedureAt.invocation {d outer arguments prior header lengths after}
     rw [LocalProcedure.targets, ScalarProcedures.outputTargets_types _ _ _ _ _ source.modes] at fit
     exact fit
 
+/-- Static discharge is independent of whether the procedure is ever called. -/
+theorem ProcedureAt.checked {d outer arguments prior header lengths after}
+    (source : ProcedureAt d outer arguments prior header lengths after) {schema : StateSchema}
+    (safe : prior.Valid schema) :
+    ∃ initChecks bodyChecks,
+      d.initializerChecks arguments header prior = some initChecks ∧
+      (∀ check ∈ initChecks, check.InFragment) ∧
+      d.bodyCheck prior = some ⟨d.context.flow after.scan.facts, bodyChecks⟩ ∧
+      discharged (OutputPrefix.schemas d.inputStart d.locals.control.scalarNames.length
+        ((closedPrefix prior).bodies emptyFrame) d.outputs ++ bodyChecks) = true := by
+  have elaboration := source.headerRead.originalElaboration source.fileValid source.outerValid source.first prior safe source.declarations
+  obtain ⟨initChecks, initChecked, initDischarged⟩ := elaboration.obligations
+  obtain ⟨bodyChecks, bodyChecked, bodyDischarged⟩ := source.body.checked source.bodyReaders
+  have compatible : let ctx := procedurePrefixContext d.inputStart d.locals.control.scalarNames.length
+      ScalarMetadata.OverlayCompatible ctx.scalarNames ctx.declarationCount
+        (procedurePrefixFacts d.inputStart d.locals.control.scalarNames.length) :=
+    ScalarMetadata.initial_compatible ..
+  have within : (procedurePrefixFacts d.inputStart d.locals.control.scalarNames.length).path.Bounded := by
+    change (Predicate.initialFacts (procedurePrefixContext d.inputStart d.locals.control.scalarNames.length).hasArguments).Bounded
+    cases (procedurePrefixContext d.inputStart d.locals.control.scalarNames.length).hasArguments with
+    | false => exact Nat.zero_le _
+    | true => exact PathFacts.Context.initial_bounded (Nat.le_refl _)
+  have checks := source.outputs.checks source.outputReaders source.inputFirst source.inputValid.1 compatible within source.inputValid.arrays.1
+  have prefixChecked : discharged (OutputPrefix.schemas d.inputStart d.locals.control.scalarNames.length
+      ((closedPrefix prior).bodies emptyFrame) d.outputs) = true := by
+    apply List.all_eq_true.mpr
+    intro obligation member
+    obtain ⟨row, present, contained⟩ := List.mem_flatMap.mp member
+    exact List.all_eq_true.mp (checks row present).2.2.2 obligation contained
+  refine ⟨initChecks, bodyChecks, initChecked, initDischarged, bodyChecked, ?_⟩
+  rw [discharged_append, prefixChecked, bodyDischarged]; rfl
+
+noncomputable def LocalProcedure.append (d : LocalProcedure) (prior : Prefix)
+    (earlier : ScalarProcedures.Environment) : ScalarProcedures.Environment :=
+  ⟨earlier.signatures ++ [d.signature], fun identity inputs =>
+    if identity = earlier.signatures.length + 1 then (d.run prior earlier inputs).getD [] else earlier.values identity inputs⟩
+
+theorem ProcedureAt.append_valid {d outer arguments prior header lengths after}
+    (source : ProcedureAt d outer arguments prior header lengths after) {schema : StateSchema}
+    (safe : prior.Valid schema) {earlier : ScalarProcedures.Environment} (valid : earlier.Valid) :
+    (d.append prior earlier).Valid := by
+  intro identity signature found inputs fitting
+  by_cases newest : identity = earlier.signatures.length + 1
+  · subst identity
+    have same : d.signature = signature := by
+      simpa only [LocalProcedure.append, ScalarProcedures.lookup_append_new, Option.some.injEq] using found
+    subst signature
+    obtain ⟨_, _, result, _, _, _, _, ran, contained⟩ := source.invocation safe earlier fitting
+    simpa only [LocalProcedure.append, ↓reduceIte, ran, Option.getD_some] using contained
+  · have positive := ScalarProcedures.lookup_nonzero found
+    have old : ScalarProcedures.lookup earlier.signatures identity = some signature := by
+      simp only [LocalProcedure.append, ScalarProcedures.lookup, positive, ↓reduceIte] at found ⊢
+      have inside := (List.getElem?_eq_some_iff.mp found).1
+      have limit : identity - 1 < earlier.signatures.length := by
+        simp only [List.length_append, List.length_singleton] at inside
+        omega
+      simpa only [List.getElem?_append_left limit] using found
+    simpa only [LocalProcedure.append, newest, ↓reduceIte] using valid identity signature old inputs fitting
+
 end Silver.ScalarFunctions.Occurrence.Mixed.Ordinary

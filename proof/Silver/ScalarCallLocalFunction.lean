@@ -69,6 +69,7 @@ structure LocalAt (d : LocalFunction) (outer : ParserState) (arguments : Bool) (
   outerValid : Expressions.ValidState d.file.prefixBytes outer
   first : d.file.first ≤ header.position
   firstFormal : 0 < header.firstParameter
+  resultRead : d.resultType = functionHeaderResult d.file.prefixBytes outer arguments
   declarations : let scope := closedObjectScope header false prior
     readStoredObjects .closedLocal d.file arguments closedContext scope
       (storedReaders d.file closedContext scope) header emptyFacts = some d.locals
@@ -103,6 +104,27 @@ theorem LocalAt.sound {d outer arguments prior header lengths after}
 
 theorem LocalFunction.independent (d : LocalFunction) (prior : Prefix) : CallerIndependent (d.asBody prior) :=
   fun _ _ _ => rfl
+
+noncomputable def LocalFunction.initializerChecks (d : LocalFunction) (arguments : Bool) (header : ParserState) (prior : Prefix) :
+    Option (List Predicate.Check) :=
+  let scope := closedObjectScope header false prior
+  readStoredChecks .closedLocal d.file arguments closedContext scope
+    (storedReaders d.file closedContext scope) header emptyFacts
+
+/-- Initializer and body/return schemas are derived without invoking this
+definition. Earlier callees are the already checked declaration prefix. -/
+theorem LocalAt.checked {d outer arguments prior header lengths after}
+    (source : LocalAt d outer arguments prior header lengths after)
+    {schema : StateSchema} (safe : prior.Valid schema) :
+    ∃ initChecks bodyChecks,
+      d.initializerChecks arguments header prior = some initChecks ∧
+      (∀ check ∈ initChecks, check.InFragment) ∧
+      d.tail.check d.context ((closedPrefix prior).bodies emptyFrame) (d.context.flow d.start.scan.facts)
+        (RoutineReturn.domain d.resultType) = some bodyChecks ∧ discharged bodyChecks = true := by
+  have elaboration := source.headerRead.originalElaboration source.fileValid source.outerValid source.first prior safe source.declarations
+  obtain ⟨initChecks, initChecked, initDischarged⟩ := elaboration.obligations
+  obtain ⟨bodyChecks, bodyChecked, bodyDischarged⟩ := source.body.checked source.bodyReaders source.arrays
+  exact ⟨initChecks, bodyChecks, initChecked, initDischarged, bodyChecked, bodyDischarged⟩
 
 theorem LocalAt.append_valid {d outer arguments prior header lengths after}
     (source : LocalAt d outer arguments prior header lengths after)

@@ -42,6 +42,26 @@ structure TailAt (file : OriginalFile) (ctx : ParseContext) (catalog : Visibilit
   compatible : ScalarMetadata.OverlayCompatible ctx.scalarNames ctx.declarationCount after.scan.facts
   within : after.scan.facts.path.Bounded
 
+/-- The body and return are checked even when no call executes the routine.
+This conclusion needs the original readers, not a fitting invocation value. -/
+theorem TailAt.checked {file ctx catalog static lengths before tail after resultType}
+    (source : TailAt file ctx catalog static lengths before tail after resultType)
+    (readers : Statements.ReaderFacts file ctx catalog static lengths)
+    (arrays : ctx.ArraysReady file.prefixBytes) :
+    ∃ checks, tail.check ctx static (ctx.flow before.scan.facts) (RoutineReturn.domain resultType) = some checks ∧
+      discharged checks = true := by
+  obtain ⟨bodyChecks, bodyChecked, bodyDischarged⟩ := source.statements.checked readers
+  obtain ⟨_, _, _, returnedChecked, returnedDischarged⟩ := RoutineReturn.source_checks
+    readers.readers source.start source.bounded source.compatible source.within arrays readers.body source.returned
+  refine ⟨bodyChecks ++ NativeInput.obligations tail.returned (callerAt ctx) static
+    (ctx.flow after.scan.facts) (RoutineReturn.domain resultType), ?_, ?_⟩
+  · rw [Tail.check, bodyChecked]
+    change (if tail.returned.value.term.check (callerAt ctx)
+      (checkAt (expressionActualOps (callerAt ctx)) tail.returned.value.nested static)
+        (ctx.flow after.scan.facts) (RoutineReturn.domain resultType) then some _ else none) = _
+    rw [returnedChecked]; rfl
+  · rw [discharged_append, bodyDischarged, returnedDischarged]; rfl
+
 /-- Statement and terminal-return obligations are collected from the same
 original reading that is executed, over every fitting invocation frame. -/
 theorem TailAt.checked_run {file ctx catalog lengths before tail after resultType}
