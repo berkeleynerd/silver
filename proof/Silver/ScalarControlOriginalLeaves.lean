@@ -74,11 +74,10 @@ theorem OriginalBody.Entry.readers {file p scope before} (entry : OriginalBody.E
   unfold reachedSource
   exact reachedDepth_valid entry.ready _
 
-theorem OriginalBody.Entry.basic {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
+theorem OriginalBody.Entry.basicSource {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
     (accepted : ((p.site scope before).read).scan.position ≠ 0) :
-    p.Decode scope before (p.site scope before).read ∧
-    (p.site scope before).read.allowProcedureCalls = before.allowProcedureCalls ∧
-      before.scan.position < (p.site scope before).read.scan.position := by
+    let s := p.site scope before
+    BasicStatement.Original s s.read ∧ ProcedureCallNative.Context p.sources s.procedure := by
   let s := p.site scope before
   have ctx : s.ctx.model = scope.ctx := entry.model
   have ready : s.text.Ready := by
@@ -89,12 +88,21 @@ theorem OriginalBody.Entry.basic {file p scope before} (entry : OriginalBody.Ent
   have flow : s.sources.model [] s.ctx.model = s.ctx.model.flow := ctx ▸ entry.scalarFlow
   have arrays : s.ctx.model.ArraysReady file.prefixBytes := ctx ▸ entry.arrays
   have result := BasicStatement.of_success s ready flow arrays accepted
-  have environment : ProcedureCallNative.Context p.sources s.procedure := by
-    change ProcedureCallNative.Context p.sources ⟨file.text, s.ctx.model, scope.catalog, scope.procedures, before⟩
-    rw [ctx]
-    exact ⟨rfl, entry.scalarFlow, entry.readers.readers, entry.compatible, entry.path, entry.arrays,
-      entry.mode, (entry.mode ▸ entry.ready.scalars).toBaseReady, entry.flags, entry.compatible.count,
-      entry.locals, entry.library⟩
+  refine ⟨result, ?_⟩
+  change ProcedureCallNative.Context p.sources ⟨file.text, s.ctx.model, scope.catalog, scope.procedures, before⟩
+  rw [ctx]
+  exact ⟨rfl, entry.scalarFlow, entry.readers.readers, entry.compatible, entry.path, entry.arrays,
+    entry.mode, (entry.mode ▸ entry.ready.scalars).toBaseReady, entry.flags, entry.compatible.count,
+    entry.locals, entry.library⟩
+
+theorem OriginalBody.Entry.basic {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
+    (accepted : ((p.site scope before).read).scan.position ≠ 0) :
+    p.Decode scope before (p.site scope before).read ∧
+    (p.site scope before).read.allowProcedureCalls = before.allowProcedureCalls ∧
+      before.scan.position < (p.site scope before).read.scan.position := by
+  let s := p.site scope before
+  have ctx : s.ctx.model = scope.ctx := entry.model
+  obtain ⟨result, environment⟩ := entry.basicSource accepted
   obtain ⟨code, read, scopes, binders, disabled⟩ := result.composition environment entry.caller
   refine ⟨⟨code, ?_, ?_, binders, disabled⟩, result.fields⟩
   · change Composition file s.ctx.model scope.catalog (p.sources.bodies scope.catalog) p.layout
