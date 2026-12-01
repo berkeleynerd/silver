@@ -124,26 +124,17 @@ structure ReaderFacts (file : OriginalFile) (ctx : ParseContext) (catalog : Visi
   flags : ctx.booleanNames.length ≤ BooleanBindings.maxBindings
   body : ctx.elaborating = false
 
-/-- Each shared write uses the resolved layout and the earlier callables at
-the frame reached by that particular statement. -/
-theorem StepAt.checked_run {file ctx catalog lengths before item after}
-    {env : Environment} {reference : Frame} {layout : FrameLayout} {schema : StateSchema}
-    (source : StepAt file ctx catalog (env.functions.bodies reference) lengths before item after)
-    (readers : ReaderFacts file ctx catalog (env.functions.bodies reference) lengths)
-    (prefixValid : env.functions.Valid schema) (valid : schema.Valid)
-    (frame : layout.Context schema ctx.analysis) {s : Runtime}
-    (fits : s.Fits ctx layout schema (ctx.flow before.scan.facts)) :
-    ∃ checks out,
-      item.check ctx (env.functions.bodies reference) (ctx.flow before.scan.facts) =
-        some ⟨ctx.flow after.scan.facts, checks⟩ ∧
-      Predicate.discharged checks = true ∧ item.run ctx env layout s = some out ∧
-      out.Fits ctx layout schema (ctx.flow after.scan.facts) := by
+/-- The source-selected statement produces its obligations from its incoming
+physical flow, including in a routine which is never invoked. -/
+theorem StepAt.checked {file ctx catalog static lengths before item after}
+    (source : StepAt file ctx catalog static lengths before item after)
+    (readers : ReaderFacts file ctx catalog static lengths) :
+    ∃ checks, item.check ctx static (ctx.flow before.scan.facts) = some ⟨ctx.flow after.scan.facts, checks⟩ ∧
+      Predicate.discharged checks = true := by
   cases source with
-  | null present selected progress =>
-    exact ⟨[], s, rfl, rfl, rfl, fits⟩
+  | null => exact ⟨[], rfl, rfl⟩
   | @assignment rhs present selected original start bounded compatible within accepted progress =>
     let target := functionAssignmentTarget file.prefixBytes ctx before.scan
-    let static := env.functions.bodies reference
     let entry := ctx.flow before.scan.facts
     let raw := rhs.scan file.prefixBytes ctx before.scan
     let final := Basic.finish file.prefixBytes before (rhs.finish file.prefixBytes ctx catalog before)
@@ -168,6 +159,58 @@ theorem StepAt.checked_run {file ctx catalog lengths before item after}
       cases rhs with
       | integer value => exact decide_eq_true proof
       | boolean value => exact Option.isSome_iff_exists.mpr ⟨_, proof⟩
+    refine ⟨rhs.obligations (callerAt ctx) static entry target, ?_,
+      original.obligations_discharge readers.readers start bounded compatible within readers.base readers.flags
+        readers.body accepted⟩
+    change (Statement.assignment target rhs).check ctx static entry = some ⟨ctx.flow final.scan.facts, _⟩
+    simp only [Statement.check, rhsOK, targetOK, Bool.and_self, ↓reduceIte, after]
+
+theorem SourceAt.checked {file ctx catalog static lengths before block after}
+    (source : SourceAt file ctx catalog static lengths before block after)
+    (readers : ReaderFacts file ctx catalog static lengths) :
+    ∃ checks, Block.check ctx static (ctx.flow before.scan.facts) block = some ⟨ctx.flow after.scan.facts, checks⟩ ∧
+      Predicate.discharged checks = true := by
+  induction source with
+  | nil => exact ⟨[], rfl, rfl⟩
+  | cons head _ ih =>
+    obtain ⟨first, checked, discharged⟩ := head.checked readers
+    obtain ⟨rest, checkedRest, dischargedRest⟩ := ih
+    refine ⟨first ++ rest, ?_, ?_⟩
+    · simp [Block.check, checked, checkedRest]
+    · rw [Predicate.discharged_append, discharged, dischargedRest, Bool.and_self]
+
+/-- Each shared write uses the resolved layout and the earlier callables at
+the frame reached by that particular statement. -/
+theorem StepAt.checked_run {file ctx catalog lengths before item after}
+    {env : Environment} {reference : Frame} {layout : FrameLayout} {schema : StateSchema}
+    (source : StepAt file ctx catalog (env.functions.bodies reference) lengths before item after)
+    (readers : ReaderFacts file ctx catalog (env.functions.bodies reference) lengths)
+    (prefixValid : env.functions.Valid schema) (valid : schema.Valid)
+    (frame : layout.Context schema ctx.analysis) {s : Runtime}
+    (fits : s.Fits ctx layout schema (ctx.flow before.scan.facts)) :
+    ∃ checks out,
+      item.check ctx (env.functions.bodies reference) (ctx.flow before.scan.facts) =
+        some ⟨ctx.flow after.scan.facts, checks⟩ ∧
+      Predicate.discharged checks = true ∧ item.run ctx env layout s = some out ∧
+      out.Fits ctx layout schema (ctx.flow after.scan.facts) := by
+  obtain ⟨checks, checked, discharged⟩ := source.checked readers
+  cases source with
+  | null => exact ⟨checks, s, checked, discharged, rfl, fits⟩
+  | @assignment rhs present selected original start bounded compatible within accepted progress =>
+    let target := functionAssignmentTarget file.prefixBytes ctx before.scan
+    let static := env.functions.bodies reference
+    let entry := ctx.flow before.scan.facts
+    let final := Basic.finish file.prefixBytes before (rhs.finish file.prefixBytes ctx catalog before)
+    change (if checkedRhs ctx static entry rhs && target.check ctx.analysis (callerAt ctx).booleans rhs.domain then
+      some (⟨target.after rhs.domain entry, rhs.obligations (callerAt ctx) static entry target⟩ : CheckResult)
+      else none) = some ⟨ctx.flow final.scan.facts, checks⟩ at checked
+    have guards : checkedRhs ctx static entry rhs && target.check ctx.analysis (callerAt ctx).booleans rhs.domain := by
+      by_cases ok : (checkedRhs ctx static entry rhs && target.check ctx.analysis (callerAt ctx).booleans rhs.domain) = true
+      · exact ok
+      · simp [ok] at checked
+    have targetOK := (Bool.and_eq_true_iff.mp guards).2
+    have actual := Option.some.inj ((ite_eq_left guards).symm.trans checked)
+    have after : target.after rhs.domain entry = ctx.flow final.scan.facts := congrArg CheckResult.flow actual
     have permission : (callerAt ctx).Allows entry (s.state layout) :=
       ⟨trivial, fits.strings, s.effects.contains .reject, fits.allowed⟩
     obtain ⟨value, evaluated, contained⟩ := original.evaluated readers.readers start bounded compatible within
@@ -178,13 +221,9 @@ theorem StepAt.checked_run {file ctx catalog lengths before item after}
     have finalFit : (s.write layout target value).Fits ctx layout schema (target.after rhs.domain entry) :=
       ⟨updated.1, updated.2.1, fits.strings,
         by simpa only [Target.after_path, Runtime.write, entry] using fits.allowed.1, updated.2.2⟩
-    refine ⟨rhs.obligations (callerAt ctx) static entry target, s.write layout target value, ?_,
-      original.obligations_discharge readers.readers start bounded compatible within readers.base readers.flags
-        readers.body accepted, ?_, after ▸ finalFit⟩
-    · change (Statement.assignment target rhs).check ctx static entry = some ⟨ctx.flow final.scan.facts, _⟩
-      simp only [Statement.check, rhsOK, targetOK, Bool.and_self, ↓reduceIte, after]
-    · change (Statement.assignment target rhs).run ctx env layout s = some _
-      simp [Statement.run, evaluated, write]
+    refine ⟨checks, s.write layout target value, checked, discharged, ?_, after ▸ finalFit⟩
+    change (Statement.assignment target rhs).run ctx env layout s = some _
+    simp [Statement.run, evaluated, write]
 
 /-- The final scan is the one reached by the complete source trace. Each
 statement checks at its own incoming flow and runs at its reached store. -/
