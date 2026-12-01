@@ -49,6 +49,17 @@ noncomputable def storedReaders (file : OriginalFile) (ctx : EntryContext) (s : 
   ⟨fun c mask => (grammar c mask).integer .allElements (booleanDeclarationFacts state),
     fun c mask => conditionOperand ((grammar c mask).condition .allElements) (booleanDeclarationFacts state)⟩
 
+theorem storedReachedContext {file : OriginalFile} {ctx state before} (original : file.Valid)
+    (stored : StoredPrefix file ctx state before) (bodies : Bodies) (first after : Nat) :
+    let c := initializationContext state first after
+    ReachedContext (file := file) c (fun f => ArrayBindings.InitializerCells.flow c f before.cells)
+      bodies (initializerLengths file.prefixBytes c) := by
+  let c := initializationContext state first after
+  exact ⟨original, stored.texts.metadata, stored.reader.scalars.contextReady stored.scalars.count,
+    fun a b => ArrayBindings.InitializerCells.flow_join c a b _,
+    (fun f i op threshold truth low => ArrayBindings.InitializerCells.flow_refine c f _ i op threshold truth
+      (Nat.le_trans low stored.scalars.count)), fun _ => rfl, fun _ _ => rfl, initializerLengths_valid _ stored.reader.sizes⟩
+
 /-- The reached expression grammar is instantiated with the actual physical
 interval store and its arithmetic refinement laws. Both source masks are kept. -/
 theorem storedReaders_original {file : OriginalFile} {ctx s state before}
@@ -62,11 +73,7 @@ theorem storedReaders_original {file : OriginalFile} {ctx s state before}
   let model := fun facts => ArrayBindings.InitializerCells.flow c facts before.cells
   let bodies := s.earlier (initialState ctx.schema)
   let lengths := initializerLengths file.prefixBytes c
-  have env : ReachedContext (file := file) c model bodies lengths :=
-    ⟨original, stored.texts.metadata, stored.reader.scalars.contextReady stored.scalars.count,
-      fun a b => ArrayBindings.InitializerCells.flow_join c a b _,
-      (fun f i op threshold truth low => ArrayBindings.InitializerCells.flow_refine c f _ i op threshold truth
-        (Nat.le_trans low stored.scalars.count)), fun _ => rfl, fun _ _ => rfl, initializerLengths_valid _ stored.reader.sizes⟩
+  have env := storedReachedContext original stored bodies first after
   have ready : (reachedSource file c s.catalog mask model bodies lengths).Valid c model bodies := reachedDepth_valid env _
   have compatible : ScalarMetadata.OverlayCompatible c.scalarNames c.declarationCount (booleanDeclarationFacts state) :=
     ScalarMetadata.initial_compatible ..
