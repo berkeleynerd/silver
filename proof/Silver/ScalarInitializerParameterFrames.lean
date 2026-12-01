@@ -56,7 +56,7 @@ theorem closedRuntime_fits
     (closedRuntime frame stores).Fits (procedurePrefixContext state count) localLayout []
       ((procedurePrefixContext state count).flow (procedurePrefixFacts state count)) := by
   rw [closedInitialFlow state count absent]
-  refine ⟨(fun _ absent => by cases absent), fit, ?_, entryContext_allows _, fit⟩
+  refine ⟨(fun _ absent => by cases absent), fit, ?_, ⟨entryContext_allows _, fit⟩, by simp [closedRuntime]⟩
   change Bindings.Fits state.names.shape [] _
   rw [strings]
   intro i info present

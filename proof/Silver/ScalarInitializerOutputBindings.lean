@@ -148,7 +148,7 @@ theorem SourceAt.installed {file frame count catalog static lengths formals rows
   · rw [runOutputs, evaluated]
     rfl
   · rw [initialFlow]
-    refine ⟨fit.globals, fitting, ?_, ?_, fitting⟩
+    refine ⟨fit.globals, fitting, ?_, ⟨?_, fitting⟩, fit.effects⟩
     · change Bindings.Fits final.names.shape _ _; rw [names]; exact fit.strings
     · change (Predicate.initialFacts (decide (final.dynamicFirst ≠ 0))).Allows _ _ _
       rw [arguments]; exact fit.allowed.1

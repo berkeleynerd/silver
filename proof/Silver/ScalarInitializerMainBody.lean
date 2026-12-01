@@ -93,7 +93,7 @@ theorem ObjectElaboration.mainInvocation {file schema globals bits option raw in
   have prefixRows := elaboration.prefixAtBegin
   have ranges := prefixRows.bodyFits fit
   have args := sourceMainInputs_fit valid globals bits option raw
-  refine ⟨stores, ran, args.globals, ranges, ?_, ?_, ?_⟩
+  refine ⟨stores, ran, args.globals, ranges, ?_, ⟨?_, ?_⟩, by simp [mainRuntime]⟩
   · have strings := fit.texts.shape
     rw [prefixRows.texts.names, (TextNames.ofBindings_describes prefixRows.texts.metadata).shape_eq] at strings
     exact strings
