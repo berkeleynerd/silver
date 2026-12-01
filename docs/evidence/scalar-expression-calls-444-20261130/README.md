@@ -1731,3 +1731,52 @@ Complete source walks and ordinary/package routine construction, remaining
 text mutations and initializer reader joins, final program endpoints, complete
 native/Lean validation, regression/Rosetta closure and independent final review
 remain open. No merge or supported-feature claim is made.
+
+### Original statement and package initializer joins — December 1, 03:45 UTC
+
+The [03:45 index](resumed-0345-run-index.json) retains 64 completed focused
+attempts since 03:05: 25 successes and 39 failures. Builds are incremental in
+warm workspaces; successful managed runs include fresh axiom audits. All failed
+attempts retain their failed status, including a run that built the package-object
+source fragment but then failed in a separate local-loop target. This checkpoint
+is partial validation, not complete feature assurance.
+
+The text assignment constructor now participates in original statement reading,
+checked runtime execution, recursive scope, package effects and relational
+locality. Worker `8b8c10d47f` integrates as `494a86d5c6`; its six-target caller
+check `20261201T033037-58425f57f850` passes 730 modules / 60,210 declarations.
+Original Integer and Boolean assignment reconstruction integrates as `5ff8483b52`
+from `3ee446fbbd`; `20261201T034157-e0b57be625b4` passes 548 modules / 47,632
+declarations. All three loop headers, binder capacity, copied entry and
+empty/definite/possible exit flows integrate as `482247e9c6`; worker run
+`20261201T034104-bd0d74a5f4cc` passes 540 modules / 47,491 declarations.
+
+Stored initializer facts now retain static/refinable fields and distinguish
+the declared-name context mask from the native Ordinary_Input mask. The latter
+is empty for Boolean/Boolean-array and text subreaders; Integer_Initializer
+passes its explicit mask. `d61e920d3f`, `5726b9e0ee` and `1ce92d3ee2` integrate as
+`0ba3b1b3d8`, `6205946b09` and `47bf1c9e97`. The final five-target worker check
+`20261201T033604-8f52c04c6a06` passes 753 modules / 61,078 declarations, including
+three original source-fragment targets. Package-frame mapping uses the shared
+reader-transport lemmas, not the Main-only local-slot correspondence premise.
+
+The package invocation/library adapter in `d385c74656` passes
+`20261201T032121-c525f65256c2` (881 modules / 74,719 declarations); ordered
+initializer locality in `7f615c36b1` passes `20261201T032345-f15ae2f59d16`
+(302 modules / 31,798 declarations). These adapters still require construction
+of their body, layout and initializer contracts from original completion.
+`6e116c9e04` gives the changed Package_Object_At its own staged interpreter and
+source rendering and recovers the actual ordinary local-declaration walk.
+Run `20261201T034320-59a17eb52fb3` passes 707 modules / 69,050 declarations.
+The 1,125-token extracted object fragment built in
+`20261201T033752-e8200ae90d9b`; that overall run remains failed. The final
+whole-file certified token binding is still required.
+
+Native containing-unit run `20261130T211729-e7b57117a8fc` remains active on
+unchanged output-profile bytes. The [subsequent live affinity observation](affinity-0347.json)
+records the observed processes/threads, no CPU exception and the unchanged
+source SHA-256. The allocation remains native 0–3, initializer 4, control source
+5, lead 6 and text/application-tail 7, within the host's eight-CPU allocation.
+Physical statement/control traversal, Main/closed/package initializer and
+callable-prefix construction, final program endpoints, complete native/Lean
+assurance, regression/Rosetta closure and independent final review remain open.

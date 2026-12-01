@@ -1,0 +1,124 @@
+{
+  "cpu_reason": "host's eight-CPU allocation",
+  "selected_cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "processes": [
+    {
+      "pid": 137424,
+      "command": "/usr/bin/python3 scripts/dev.py prove --task #444 --unit silver_output_profile.adb ",
+      "threads": [
+        {
+          "tid": 137424,
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "pid": 137469,
+      "command": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/bin/gnatprove -P ../../../silver.gpr --mode=all --report=all --warnings=error --checks-as-errors=on --level=2 --prover=cvc5,z3,altergo --timeout=60 -u silver_output_profile.adb -j 4 --memcached-server=file:/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/obj/focused/97769bfda44bef44/cache/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329 -f --subdirs=focused/97769bfda44bef44 -XSILVER_HOST=linux-x86_64 ",
+      "threads": [
+        {
+          "tid": 137469,
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "pid": 137717,
+      "command": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/why3server -j 4 --socket /tmp/why3server_137469.sock ",
+      "threads": [
+        {
+          "tid": 137717,
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "pid": 451491,
+      "command": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/gnatwhy3 --timeout 60 --steps 0 --ce-steps 0 --memlimit 1000 --prover cvc5,z3,altergo --proof per_check --force -j 4 --counterexample on --giant-step-rac on --rac-prover cvc5 --warn-prover cvc5 --ce-timeout 10 --entity 62482 /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/obj/focused/97769bfda44bef44/gnatprove/silver_output_profile__basic_body.gnat-json ",
+      "threads": [
+        {
+          "tid": 451491,
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "pid": 461000,
+      "command": "/bin/sh -lc taskset -c 7 python3 scripts/check_lean.py --task '#462' --target Silver.ScalarBasicStatementSuccessor > tmp/462-basic-successor-1.log 2>&1 ",
+      "threads": [
+        {
+          "tid": 461000,
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "pid": 461001,
+      "command": "python3 scripts/check_lean.py --task #462 --target Silver.ScalarBasicStatementSuccessor ",
+      "threads": [
+        {
+          "tid": 461001,
+          "cpus": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "pid": 461092,
+      "command": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/cvc5 --prenex-quant=none --stats-internal /tmp/why_5611e2_silver_output_profile-T-defqtvc.smt2 ",
+      "threads": [
+        {
+          "tid": 461092,
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "exceptions": [],
+  "output_profile_sha256": "ec82bcd6863ef0b9c7d4e69635520d0415266f7149b0a6e02cc9b6f73962515a",
+  "observed_at": "2026-12-01T03:47:11.029952+00:00"
+}
