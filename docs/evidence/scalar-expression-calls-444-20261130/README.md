@@ -1576,3 +1576,110 @@ The native containing-unit proof and authoritative consumer-source check
 continue on CPUs 0–3 and 6. Worker checks use CPUs 4, 5 and 7, with explicit
 handoff of CPU 4 between the lead and initializer stream. The host reports
 eight CPUs and active proof-thread affinity remains within those allocations.
+
+### Complete consumer source and procedure composition — December 1, 02:15 UTC
+
+The [02:15 index](resumed-0215-run-index.json) retains 23 completed attempts:
+eleven successes and twelve failures. It includes the authoritative consumer
+checkpoint `20261201T005643-737c70f4123c`, which completed at 02:11:24 UTC with
+767 audited modules and 155,544 declarations. Its build took 4,452.673 seconds,
+the fresh audit 9.826 seconds and the managed run 4,476.240 seconds. It used
+one worker and one Lean thread on guest CPU 6, retaining the earlier documented
+source-certificate workspace. This is the complete selected consumer-source
+closure, not the complete feature or whole-project checkpoint.
+
+The nineteen checked consumer theorems integrate as `2b30f5a308` from worker
+`a7d53b6095`. The compressed
+[completion comparison](source-transfer/462-consumer-source-completion.json.gz)
+and [workspace seed record](source-transfer/462-consumer-source-seed.json.gz)
+retain their binding inputs and object hashes. At `2b30f5a308` all 747 versioned
+audited modules match; the other twenty modules are generated certificates.
+All 141 authoritative Ada inputs, ten script inputs, the generator and tools
+match. At later `041d14eabf`, two audited modules changed to preserve the exact
+rejection flag: `ScalarCallBooleanOperands` and `ScalarCallTextComparisons`.
+The successful older closure remains evidence for its recorded bytes; the
+affected closure must be checked on the final combined inputs.
+
+`997f2e7a83` adds mixed expression and explicit in-out inputs, complete
+conversion schemas, and local/package procedure execution with checked
+copyback. Run `20261201T020048-96486785cd16` passes 528 modules / 46,196
+declarations. `369a5333bc` adds input and copyback locality from earlier
+callables' proved footprints; run `20261201T020505-13e83befaaae` passes 529 /
+46,208. These results preserve arbitrary caller input/rejection flags, current
+String values and observable effects. Native association and visible-state
+reset correspondence are still being connected to these payload theorems.
+
+Original procedure selection and physical formals integrate as `2358b0a2a2`.
+The unified original actual traversal, alias guards and early semicolon return
+integrate as `0345107a2c`; run `20261201T021013-4c91cc94ef92` passes 517 /
+45,806. Its new source predicates still require their fragment and authoritative
+instantiations. Control and text trace modules integrate as `dffaefb722`,
+`f1c53f10cd` and `041d14eabf`; their focused audits do not yet construct every
+native text leaf or a complete control walk. The earlier integrated Main entry,
+formal selection and guard batch `20261201T020848-6ac3fa61a547` passes 672 /
+58,065 on its captured inputs.
+
+Initializer worker `042e44b2e5` passes run `20261201T021424-43a881544d9d`, with
+663 modules and 57,898 declarations. It checks Character/String guards and
+actual declaration fragments, physical aggregate installation, and the complete
+Boolean reader record. Integration and final reached-cursor transport are
+pending at this cutoff.
+
+After the consumer run finished, CPU 6 was reassigned to the lead's focused
+composition checks. Initializer work now owns CPU 4 continuously, procedure
+source work CPU 5, text/control source work CPU 7, and the continuing native
+containing-unit proof retains CPUs 0–3. No native source or productive run was
+restarted. Complete native and Lean assurance, all remaining source/statement
+joins and both final program endpoints remain open.
+
+### Loop state and original procedure successors — December 1, 02:36 UTC
+
+The [02:36 index](resumed-0236-run-index.json) retains 42 completed focused
+attempts since 02:15: thirteen successes and twenty-nine failures. These are
+incremental warm-workspace checks. Failed elaborations and the input-stability
+failure remain failed; they do not count as successful assurance.
+
+`b0dd84fc06` adds the finite loop execution contract over arbitrary input and
+rejection flags, persistent package/local writes, fixed String shapes and the
+entire accumulated effect trace. `f079f226a1` adds actual readonly-target
+preservation for the existing basic statements, recursive conditional
+progress, counted-loop empty/definite/uncertain exit flow, and nonempty
+constant-array iteration. The stable combined checkpoint
+`20261201T023447-827e77899e51` passes 571 modules / 47,836 declarations, with
+only `propext`, `Classical.choice` and `Quot.sound`. It also checks the
+integrated native procedure successor closure. These loop contracts still
+require construction from native loop headers and bodies; no full-source
+program endpoint is claimed.
+
+The previous loop/progress attempt built and audited successfully but remained
+failed because the lead added the next proof module before its final inventory
+comparison. The stable combined checkpoint froze the complete inventory, reused
+the matching successful objects, rebuilt the changed conditional induction,
+and performed a fresh audit. This is the actual manual incremental-reuse basis.
+
+Worker procedure commits `826ff375fb`, `e9013c70af` and `2ce5eddca9` integrate
+as `e2b49b2e50`, `417477d255` and `2db78f43cb`. They derive formal-order output
+updates, physical write-bit membership and local/Main/package successor flow
+from the original calls and source layouts. Semantic sibling/hidden alias
+checks and central statement/declaration-prefix integration remain open.
+
+Initializer worker `1f8531bbd8`, integrated as `001fc8286c`, passes
+`20261201T022752-f091d7dc47a3` with 680 modules / 58,357 declarations. It
+derives all five native object-helper choices from their reached operands and
+proves that static-bound observations agree across physical array stores.
+It does not assume equality of whole readers whose dynamic array values can
+differ. Reached Main store transport remains in progress.
+
+Text workers `7e13719ba4` and `951520769e` integrate as `523300d875` and
+`6ea3dad2cb`. Their original String-name/literal and Image checks pass
+`20261201T022706-8beb65b1eb83` (46,480 declarations) and
+`20261201T023131-7c8eea6a5175` (46,524 declarations). Scanner decomposition,
+remaining text mutations and the native control walk remain incomplete.
+
+The native containing-unit proof `20261130T211729-e7b57117a8fc` is still
+active on unchanged Ada. A live thread-affinity check confirmed all its
+processes and solver descendants stay on CPUs 0–3; the active initializer
+Lean process and its threads stay on CPU 4. The other worker allocations
+remain CPU 5 and CPU 7, with lead checks on CPU 6. The host reports eight
+allowed CPUs. Complete native/Lean assurance, final regression/Rosetta
+closure and independent implementation review remain outstanding.

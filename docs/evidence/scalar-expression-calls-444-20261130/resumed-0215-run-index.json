@@ -1,0 +1,1056 @@
+[
+  {
+    "run_id": "20261201T005643-737c70f4123c",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarOutputConsumerSourceChecks"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 4476.239548458,
+    "returncode": null,
+    "fingerprint": "30bb1b8637c822c790a830ae908d052d9700c5884d0e1fd4af1cc7c06c23f9e5",
+    "lean": {
+      "targets": [
+        "Silver.ScalarOutputConsumerSourceChecks"
+      ],
+      "axiom_audit": "passed",
+      "inputs_digest_sha256": "7c8b79d0898d4a37879cdd16566a018319caad31bfbfee132bed4d9544fc1094",
+      "phases": [
+        {
+          "phase": "build",
+          "started_at": "2026-12-01T00:56:57.368091+00:00",
+          "finished_at": "2026-12-01T02:11:10.091323+00:00",
+          "elapsed_seconds": 4452.673,
+          "exit_code": 0
+        },
+        {
+          "phase": "audit",
+          "started_at": "2026-12-01T02:11:11.682180+00:00",
+          "finished_at": "2026-12-01T02:11:21.508096+00:00",
+          "elapsed_seconds": 9.826,
+          "exit_code": 0
+        }
+      ],
+      "module_count": 767
+    }
+  },
+  {
+    "run_id": "20261201T015957-50e9cfb346df",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallMixedStatementLocality",
+      "Silver.ScalarCallProcedureExecution"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 21.718126238,
+    "returncode": 1,
+    "fingerprint": "fe4afd1ab3bbe7acdbd33c0fffdb70d24692280e52b225065ce79cf60959cf9a"
+  },
+  {
+    "run_id": "20261201T020004-7382d211d662",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarProcedureCallNativeFormals"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 17.03415319,
+    "returncode": 1,
+    "fingerprint": "6080fd199de0eb1127817dd4649b6dc84d5336b1b41cc1ae9760ed6111d49137"
+  },
+  {
+    "run_id": "20261201T020048-96486785cd16",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallMixedStatementLocality",
+      "Silver.ScalarCallProcedureExecution"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 24.367644749,
+    "returncode": null,
+    "fingerprint": "e7ca20d1740c0780c2da3c007f09b8d3f7322113514a08f81fdcfb26e09e5ebe",
+    "lean": {
+      "targets": [
+        "Silver.ScalarCallProcedureExecution",
+        "Silver.ScalarCallMixedStatementLocality"
+      ],
+      "axiom_audit": "passed",
+      "inputs_digest_sha256": "26a0dc9bde802ecd25ed3e74ed45b16190368033ed8ec961ecbeb47db9c61d40",
+      "phases": [
+        {
+          "phase": "build",
+          "started_at": "2026-12-01T02:01:01.435361+00:00",
+          "finished_at": "2026-12-01T02:01:08.435763+00:00",
+          "elapsed_seconds": 7.0,
+          "exit_code": 0
+        },
+        {
+          "phase": "audit",
+          "started_at": "2026-12-01T02:01:09.727072+00:00",
+          "finished_at": "2026-12-01T02:01:14.140379+00:00",
+          "elapsed_seconds": 4.413,
+          "exit_code": 0
+        }
+      ],
+      "module_count": 528
+    }
+  },
+  {
+    "run_id": "20261201T020053-e71768e3a22c",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarProcedureCallNativeHeadFragmentTrial"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 247.209289489,
+    "returncode": null,
+    "fingerprint": "ba71190e3f629f02f3b9ad659b9e71006d2a4571ab5e5ef52a0abaae45b13f1d",
+    "lean": {
+      "targets": [
+        "Silver.ScalarProcedureCallNativeHeadFragmentTrial"
+      ],
+      "axiom_audit": "passed",
+      "inputs_digest_sha256": "8d8a52b41a4bbb4f55935b83b4eac9df5b1e0389915e363b68ab7152c19174c4",
+      "phases": [
+        {
+          "phase": "build",
+          "started_at": "2026-12-01T02:01:07.866993+00:00",
+          "finished_at": "2026-12-01T02:04:57.761768+00:00",
+          "elapsed_seconds": 229.895,
+          "exit_code": 0
+        },
+        {
+          "phase": "audit",
+          "started_at": "2026-12-01T02:04:59.069143+00:00",
+          "finished_at": "2026-12-01T02:05:02.682893+00:00",
+          "elapsed_seconds": 3.614,
+          "exit_code": 0
+        }
+      ],
+      "module_count": 207
+    }
+  },
+  {
+    "run_id": "20261201T020309-469852ee6967",
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerNativeArrayObjects",
+      "Silver.ScalarInitializerTextObjectFragmentTrial"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 57.219438532,
+    "returncode": 1,
+    "fingerprint": "21f8b54ec995803778b29d5f9b8b777d7df4de41126b8844b01e23214a1aea6c"
+  },
+  {
+    "run_id": "20261201T020430-88f7aa8e5437",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallMixedStatementLocality",
+      "Silver.ScalarCallProcedureLocality"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 20.323466354,
+    "returncode": 1,
+    "fingerprint": "eb5458010e0365119cfba96ebcbd363e1fcd745159bd6f51ecddd9a4085105cf"
+  },
+  {
+    "run_id": "20261201T020505-13e83befaaae",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallMixedStatementLocality",
+      "Silver.ScalarCallProcedureLocality"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 23.523701644,
+    "returncode": null,
+    "fingerprint": "a259f9e6542a5fc4ab794e208f3c391853c752b24a4572dcb8df9dcc2f29c8b0",
+    "lean": {
+      "targets": [
+        "Silver.ScalarCallProcedureLocality",
+        "Silver.ScalarCallMixedStatementLocality"
+      ],
+      "axiom_audit": "passed",
+      "inputs_digest_sha256": "d420fc8377934514b98992dbc159e2f4a3e487ba98e41f655000689bbd3b7533",
+      "phases": [
+        {
+          "phase": "build",
+          "started_at": "2026-12-01T02:05:18.202064+00:00",
+          "finished_at": "2026-12-01T02:05:24.789672+00:00",
+          "elapsed_seconds": 6.588,
+          "exit_code": 0
+        },
+        {
+          "phase": "audit",
+          "started_at": "2026-12-01T02:05:26.127711+00:00",
+          "finished_at": "2026-12-01T02:05:30.603757+00:00",
+          "elapsed_seconds": 4.476,
+          "exit_code": 0
+        }
+      ],
+      "module_count": 529
+    }
+  },
+  {
+    "run_id": "20261201T020540-9b76a5cf6799",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarProcedureCallNativeGuards"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 22.595456304,
+    "returncode": 1,
+    "fingerprint": "7dbc358ca1c072b960760826bc03cfac49eff61b594e01366db42a4a46163c13"
+  },
+  {
+    "run_id": "20261201T020543-c8de4f87b272",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallControlCondition",
+      "Silver.ScalarOutputOperandTrace",
+      "Silver.ScalarOutputValueAtom"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 29.081976319,
+    "returncode": null,
+    "fingerprint": "8ba179559ce129a0091385794c8af7e83ca15657744689c444be61b218abea2e",
+    "lean": {
+      "targets": [
+        "Silver.ScalarCallControlCondition",
+        "Silver.ScalarOutputOperandTrace",
+        "Silver.ScalarOutputValueAtom"
+      ],
+      "axiom_audit": "passed",
+      "inputs_digest_sha256": "8269c5191e368969802cbd1561f4b8c208ab413823e40740c8936b46443938a2",
+      "phases": [
+        {
+          "phase": "build",
+          "started_at": "2026-12-01T02:05:58.452643+00:00",
+          "finished_at": "2026-12-01T02:06:07.970835+00:00",
+          "elapsed_seconds": 9.518,
+          "exit_code": 0
+        },
+        {
+          "phase": "audit",
+          "started_at": "2026-12-01T02:06:09.327827+00:00",
+          "finished_at": "2026-12-01T02:06:14.513838+00:00",
+          "elapsed_seconds": 5.186,
+          "exit_code": 0
+        }
+      ],
+      "module_count": 527
+    }
+  },
+  {
+    "run_id": "20261201T020551-3e8c76e745bf",
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerNativeArrayModels",
+      "Silver.ScalarInitializerNativeTextGuards",
+      "Silver.ScalarInitializerPrimitiveFragmentTrial",
+      "Silver.ScalarInitializerTextObjectFragmentTrial"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 139.888224179,
+    "returncode": 1,
+    "fingerprint": "0b782e88401c36db820c40f7a10c66f42d26e9016853ef567d721157a3324672"
+  },
+  {
+    "run_id": "20261201T020623-f6c4baa5b798",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarProcedureCallNativeGuards"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 26.984269057,
+    "returncode": null,
+    "fingerprint": "3f76870bfd02fe0077c918ae197fd15812ba29de1f2da68698c403cfb899ab3f",
+    "lean": {
+      "targets": [
+        "Silver.ScalarProcedureCallNativeGuards"
+      ],
+      "axiom_audit": "passed",
+      "inputs_digest_sha256": "2b69660ee785d8fdc56a8dc486a34f765d52a653d1d7e8e2703363d521ae9b6e",
+      "phases": [
+        {
+          "phase": "build",
+          "started_at": "2026-12-01T02:06:37.799103+00:00",
+          "finished_at": "2026-12-01T02:06:46.467415+00:00",
+          "elapsed_seconds": 8.668,
+          "exit_code": 0
+        },
+        {
+          "phase": "audit",
+          "started_at": "2026-12-01T02:06:47.740784+00:00",
+          "finished_at": "2026-12-01T02:06:52.363987+00:00",
+          "elapsed_seconds": 4.623,
+          "exit_code": 0
+        }
+      ],
+      "module_count": 503
+    }
+  },
+  {
+    "run_id": "20261201T020738-1c62ce3bc111",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarProcedureCallNativeCall"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 13.593074012,
+    "returncode": 1,
+    "fingerprint": "a7d3ec1ba545bcf3f4e196845bc16116d392e4fed98d7a81602dd4d4c7164958"
+  },
+  {
+    "run_id": "20261201T020848-6ac3fa61a547",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallControlCondition",
+      "Silver.ScalarInitializerMainInvocation",
+      "Silver.ScalarProcedureCallNativeFormals"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 57.767567202,
+    "returncode": null,
+    "fingerprint": "0c12b005357db9193eb009097b94b160832331fbc86259a7627a45d29c6e56c7",
+    "lean": {
+      "targets": [
+        "Silver.ScalarProcedureCallNativeFormals",
+        "Silver.ScalarCallControlCondition",
+        "Silver.ScalarInitializerMainInvocation"
+      ],
+      "axiom_audit": "passed",
+      "inputs_digest_sha256": "d6873b9ee3bfe9244da2a36ad38a362dce68f5323ee0c5c919d83be23e50caa6",
+      "phases": [
+        {
+          "phase": "build",
+          "started_at": "2026-12-01T02:09:01.063234+00:00",
+          "finished_at": "2026-12-01T02:09:42.778578+00:00",
+          "elapsed_seconds": 41.715,
+          "exit_code": 0
+        },
+        {
+          "phase": "audit",
+          "started_at": "2026-12-01T02:09:44.070036+00:00",
+          "finished_at": "2026-12-01T02:09:48.422919+00:00",
+          "elapsed_seconds": 4.353,
+          "exit_code": 0
+        }
+      ],
+      "module_count": 672
+    }
+  },
+  {
+    "run_id": "20261201T020854-c7b15205b40e",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarProcedureCallNativeDispatch"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 13.630220968,
+    "returncode": 1,
+    "fingerprint": "72278a28d42ff68e9d3b71b6c8834ffe443677d03b13841f875943593ec189ac"
+  },
+  {
+    "run_id": "20261201T020932-375c342327d9",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarProcedureCallNativeDispatch"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 15.165154687,
+    "returncode": 1,
+    "fingerprint": "2a43e39d1cf442bbbb9f5cc582aee350a28d85d0a0036ff36ab7c6aeb227b770"
+  },
+  {
+    "run_id": "20261201T021013-4c91cc94ef92",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarProcedureCallNativeDispatch"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 19.97857825,
+    "returncode": null,
+    "fingerprint": "c70006ce626ff532aaee10fd7248f4d8cd56e1045ee49da836645872539f1c6b",
+    "lean": {
+      "targets": [
+        "Silver.ScalarProcedureCallNativeDispatch"
+      ],
+      "axiom_audit": "passed",
+      "inputs_digest_sha256": "af1d91b0ccfd9dbf51efb7cfb7e97242aaf6f492d17da77070e84313623b750c",
+      "phases": [
+        {
+          "phase": "build",
+          "started_at": "2026-12-01T02:10:25.334916+00:00",
+          "finished_at": "2026-12-01T02:10:30.707056+00:00",
+          "elapsed_seconds": 5.372,
+          "exit_code": 0
+        },
+        {
+          "phase": "audit",
+          "started_at": "2026-12-01T02:10:31.814591+00:00",
+          "finished_at": "2026-12-01T02:10:35.537105+00:00",
+          "elapsed_seconds": 3.723,
+          "exit_code": 0
+        }
+      ],
+      "module_count": 517
+    }
+  },
+  {
+    "run_id": "20261201T021037-60a065347a54",
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerArrayModelFragmentTrial",
+      "Silver.ScalarInitializerNativeTextGuards",
+      "Silver.ScalarInitializerPrimitiveFragmentTrial",
+      "Silver.ScalarInitializerTextObjectFragmentTrial"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 46.332857899,
+    "returncode": 1,
+    "fingerprint": "4e40bc4157a27b8b463a75217143b6225ea9a491ed33e8cf2bd09482bc771ce6"
+  },
+  {
+    "run_id": "20261201T021100-3b4686b5de6a",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallControlCondition",
+      "Silver.ScalarOutputOperandTrace",
+      "Silver.ScalarOutputValueAtom"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 123.666383309,
+    "returncode": null,
+    "fingerprint": "2c5bf33e1f70d3791b19a6b54e9cc4e3b51c03c5ab7d671f4e9fea37d5c9fc9d",
+    "lean": {
+      "targets": [
+        "Silver.ScalarCallControlCondition",
+        "Silver.ScalarOutputOperandTrace",
+        "Silver.ScalarOutputValueAtom"
+      ],
+      "axiom_audit": "passed",
+      "inputs_digest_sha256": "31f55e58bdf0b21aadc9a9ea9f001bb1ecc3fd48250e7c77bba658fc5d6b6eb7",
+      "phases": [
+        {
+          "phase": "build",
+          "started_at": "2026-12-01T02:11:15.886713+00:00",
+          "finished_at": "2026-12-01T02:12:54.804446+00:00",
+          "elapsed_seconds": 98.918,
+          "exit_code": 0
+        },
+        {
+          "phase": "audit",
+          "started_at": "2026-12-01T02:13:01.986464+00:00",
+          "finished_at": "2026-12-01T02:13:06.136544+00:00",
+          "elapsed_seconds": 4.15,
+          "exit_code": 0
+        }
+      ],
+      "module_count": 527
+    }
+  },
+  {
+    "run_id": "20261201T021253-0e110fbb6144",
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerNativeTextGuards"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 18.053719725,
+    "returncode": 1,
+    "fingerprint": "b76ee03ac8a77165c6f569f9a5dca1b4dba9e4521ec9fcccfa499092d763545d"
+  },
+  {
+    "run_id": "20261201T021254-9abceb00d595",
+    "task": "#462",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallConditionalComposition"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "failure",
+    "duration_seconds": 14.473763797,
+    "returncode": 1,
+    "fingerprint": "dac69da73abcca44e60889548554b48e0d2400a5e49bd6a072a9a48503e81af5"
+  },
+  {
+    "run_id": "20261201T021348-b88cade94c05",
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerNativeTextGuards"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 22.276802521,
+    "returncode": null,
+    "fingerprint": "6c4e834d1d713408c56c63687cc016557e151b9093c7013c10a58ffd22d967b1",
+    "lean": {
+      "targets": [
+        "Silver.ScalarInitializerNativeTextGuards"
+      ],
+      "axiom_audit": "passed",
+      "inputs_digest_sha256": "f14d63117a04ea68e7cf457022940e7e2ce8a347d0c2964bd4487486fd05aa62",
+      "phases": [
+        {
+          "phase": "build",
+          "started_at": "2026-12-01T02:14:00.906548+00:00",
+          "finished_at": "2026-12-01T02:14:07.655790+00:00",
+          "elapsed_seconds": 6.749,
+          "exit_code": 0
+        },
+        {
+          "phase": "audit",
+          "started_at": "2026-12-01T02:14:08.750124+00:00",
+          "finished_at": "2026-12-01T02:14:12.892674+00:00",
+          "elapsed_seconds": 4.143,
+          "exit_code": 0
+        }
+      ],
+      "module_count": 654
+    }
+  },
+  {
+    "run_id": "20261201T021424-43a881544d9d",
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerArrayModelFragmentTrial",
+      "Silver.ScalarInitializerNativeTextGuards",
+      "Silver.ScalarInitializerPrimitiveFragmentTrial",
+      "Silver.ScalarInitializerTextObjectFragmentTrial"
+    ],
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "allocation": {
+      "memory_mb": {
+        "actual": null,
+        "automatic": null,
+        "requested": null
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": null
+      }
+    },
+    "outcome": "success",
+    "duration_seconds": 23.423279173,
+    "returncode": null,
+    "fingerprint": "58d4100a163c0426536e95af1ac44b0e6f0dbdae61dd2d643b2a4d3eda538571",
+    "lean": {
+      "targets": [
+        "Silver.ScalarInitializerNativeTextGuards",
+        "Silver.ScalarInitializerTextObjectFragmentTrial",
+        "Silver.ScalarInitializerArrayModelFragmentTrial",
+        "Silver.ScalarInitializerPrimitiveFragmentTrial"
+      ],
+      "axiom_audit": "passed",
+      "inputs_digest_sha256": "f14d63117a04ea68e7cf457022940e7e2ce8a347d0c2964bd4487486fd05aa62",
+      "phases": [
+        {
+          "phase": "build",
+          "started_at": "2026-12-01T02:14:37.122082+00:00",
+          "finished_at": "2026-12-01T02:14:43.340349+00:00",
+          "elapsed_seconds": 6.218,
+          "exit_code": 0
+        },
+        {
+          "phase": "audit",
+          "started_at": "2026-12-01T02:14:44.593787+00:00",
+          "finished_at": "2026-12-01T02:14:49.360603+00:00",
+          "elapsed_seconds": 4.767,
+          "exit_code": 0
+        }
+      ],
+      "module_count": 663
+    }
+  }
+]
