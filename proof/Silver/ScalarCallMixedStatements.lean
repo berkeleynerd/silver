@@ -225,6 +225,28 @@ theorem StepAt.checked_run {file ctx catalog lengths before item after}
     change (Statement.assignment target rhs).run ctx env layout s = some _
     simp [Statement.run, evaluated, write]
 
+/-- A source-selected body inside a pure routine cannot emit an observable
+operation. Its caller receives the original effect trace on return. -/
+theorem StepAt.pure_effects {file ctx catalog static lengths before item after}
+    (source : StepAt file ctx catalog static lengths before item after) (_pure : ctx.pure = true)
+    {env layout state out} (ran : item.run ctx env layout state = some out) : out.effects = state.effects := by
+  cases source with
+  | null => cases ran; rfl
+  | assignment =>
+    obtain ⟨v, _, tail⟩ := Option.bind_eq_some_iff.mp ran
+    obtain ⟨_, _, done⟩ := Option.bind_eq_some_iff.mp tail
+    cases done
+    rfl
+
+theorem SourceAt.pure_effects {file ctx catalog static lengths before block after}
+    (source : SourceAt file ctx catalog static lengths before block after) (pure : ctx.pure = true)
+    {env layout state out} (ran : Block.run ctx env layout state block = some out) : out.effects = state.effects := by
+  induction source generalizing state out with
+  | nil => cases ran; rfl
+  | cons head _ ih =>
+    obtain ⟨middle, first, rest⟩ := Option.bind_eq_some_iff.mp ran
+    exact (ih rest).trans (head.pure_effects pure first)
+
 /-- The final scan is the one reached by the complete source trace. Each
 statement checks at its own incoming flow and runs at its reached store. -/
 theorem SourceAt.checked_run {file ctx catalog lengths before block after}
