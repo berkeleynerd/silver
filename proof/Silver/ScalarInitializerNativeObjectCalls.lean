@@ -72,11 +72,56 @@ theorem StringInstallation.result {text s args native source} (same : StringInst
       (string_fields ..).symm)
   · simp only [NativeTextObjects.finishString, ite_eq_right ok, ite_eq_right (fun h => ok (same.accepted.mpr h))]
 
+theorem characterPosition {text : Source} {s : ParserState} {args : Bool} {v : ValueResult} :
+    (NativeTextObjects.finishCharacter text s args v).position ≠ 0 ↔ NativeTextObjects.characterAllowed text s args v := by
+  unfold NativeTextObjects.finishCharacter
+  split
+  · rename_i allowed
+    exact ⟨fun _ => allowed, fun _ => Nat.ne_of_gt (Nat.lt_of_le_of_lt (Nat.zero_le _) allowed.2)⟩
+  · rename_i denied
+    exact ⟨fun falseCursor => False.elim (falseCursor rfl), fun h => False.elim (denied h)⟩
+
+theorem stringPosition {text : Source} {s : ParserState} {args : Bool} {v : ExpressionResult} :
+    (NativeTextObjects.finishString text s args v).position ≠ 0 ↔ NativeTextObjects.stringAllowed text s args v := by
+  unfold NativeTextObjects.finishString
+  split
+  · rename_i allowed
+    exact ⟨fun _ => allowed, fun _ => allowed.2.1⟩
+  · rename_i denied
+    exact ⟨fun falseCursor => False.elim (falseCursor rfl), fun h => False.elim (denied h)⟩
+
+/-- Rejection at the original declaration produces no candidate. On its
+successful branch the semantic reader must recover all installed fields. -/
+theorem CharacterInstallation.of_native {text : Source} {s : ParserState} {args : Bool} {native source : ValueResult}
+    (fields : NativeTextObjects.characterAllowed text s args native → characterFields native = characterFields source) :
+    CharacterInstallation text s args native
+      (if (NativeTextObjects.finishCharacter text s args native).position ≠ 0 then source else invalidValue) := by
+  by_cases keep : NativeTextObjects.characterAllowed text s args native
+  · rw [ite_eq_left (characterPosition.mpr keep)]
+    have ok : NativeTextObjects.characterAllowed text s args (characterFields native) := keep
+    rw [fields keep] at ok
+    exact ⟨⟨fun _ => ok, fun _ => keep⟩, fields⟩
+  · rw [ite_eq_right (fun nonzero => keep (characterPosition.mp nonzero))]
+    exact ⟨⟨fun h => False.elim (keep h), fun impossible => False.elim (Nat.not_lt_zero _ impossible.2)⟩,
+      fun h => False.elim (keep h)⟩
+
+theorem StringInstallation.of_native {text : Source} {s : ParserState} {args : Bool} {native source : ExpressionResult}
+    (fields : NativeTextObjects.stringAllowed text s args native → stringFields native = stringFields source) :
+    StringInstallation text s args native
+      (if (NativeTextObjects.finishString text s args native).position ≠ 0 then source else invalidExpression) := by
+  by_cases keep : NativeTextObjects.stringAllowed text s args native
+  · rw [ite_eq_left (stringPosition.mpr keep)]
+    have ok : NativeTextObjects.stringAllowed text s args (stringFields native) := keep
+    rw [fields keep] at ok
+    exact ⟨⟨fun _ => ok, fun _ => keep⟩, fields⟩
+  · rw [ite_eq_right (fun nonzero => keep (stringPosition.mp nonzero))]
+    exact ⟨⟨fun h => False.elim (keep h), fun impossible => False.elim (impossible.2.1 rfl)⟩, fun h => False.elim (keep h)⟩
+
 /-- These premises refer to the operand readers at their actual arguments.
 The successful and rejected whole-object helper results and Main's selected
 arm are derived below. -/
 structure At (r : Readers) (file : OriginalFile) (s : ParserState) (before : Facts) (ctx : EntryContext)
-    (scope : Scope) (g : StoredReaders file) (catalog : Visibility.Catalog) (arguments : Bool) : Prop where
+    (scope : Scope) (g : StoredReaders file) (catalog : Visibility.Catalog) (arguments : Bool) (accepted : TextKind → Bool) : Prop where
   integer : let h := integerHeader file.prefixBytes s
     h.allowed file.prefixBytes s arguments = true →
     NativeArrayReads.integerRaw r.integer file.prefixBytes s before.cells h.valueFirst h.name.first h.name.after catalog =
@@ -102,10 +147,10 @@ structure At (r : Readers) (file : OriginalFile) (s : ParserState) (before : Fac
         (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells))
   character : CharacterInstallation file.prefixBytes s arguments
     (NativeTextObjects.characterResult r.text file.prefixBytes s before.cells catalog).toValueResult
-    (NativeTextObjects.characterValueOf (NativeTextObjects.operand file s before ctx scope .character g))
+    (if accepted .character then NativeTextObjects.characterValueOf (NativeTextObjects.operand file s before ctx scope .character g) else invalidValue)
   string : StringInstallation file.prefixBytes s arguments
     (NativeTextObjects.stringResult r.text file.prefixBytes s before.cells catalog).toExpressionResult
-    (NativeTextObjects.stringValueOf (NativeTextObjects.operand file s before ctx scope .string g))
+    (if accepted .string then NativeTextObjects.stringValueOf (NativeTextObjects.operand file s before ctx scope .string g) else invalidExpression)
 
 abbrev Control (file : OriginalFile) (s : ParserState) (before : Facts) (ctx : EntryContext) (scope : Scope) :=
   fun value : StoredObject => value.control file s (scope.caller ctx before)
@@ -147,32 +192,43 @@ private theorem textReading (file : OriginalFile) (arguments : Bool) (s : Parser
 
 attribute [local irreducible] integerHeader arrayDeclarationParts booleanDeclarationParts
 
-theorem At.objects {r file s before ctx scope g} (arguments : Bool) (library : PackageBindings.Metadata)
+theorem At.objects {r file s before ctx scope g accepted} (arguments : Bool) (library : PackageBindings.Metadata)
     (functions : Mixed.FunctionBodyNative.Calls) (procedures : Mixed.ProcedureBodyNative.Calls)
-    (source : At r file s before ctx scope g (mainCatalog s library) arguments) :
+    (source : At r file s before ctx scope g (mainCatalog s library) arguments accepted) :
     MainDispatch.ObjectResults (r.calls before.cells functions procedures) file.prefixBytes s arguments library
       (fun row : MainDispatch.ObjectAt file arguments s before ctx scope g => Control file s before ctx scope row.val)
-      (MainDispatch.ObjectKind.read file arguments s before ctx scope g) := by
+      (MainDispatch.ObjectKind.guarded accepted (MainDispatch.ObjectKind.read file arguments s before ctx scope g)) := by
   let c := mainCatalog s library
   let t := file.prefixBytes
   let h := integerHeader t s
   constructor
-  · rw [integerReading]
+  · simp only [MainDispatch.ObjectKind.guarded]
+    rw [integerReading]
     change (NativeInteger.Frame.mk t s arguments h
       (NativeArrayReads.integerRaw r.integer t s before.cells h.valueFirst h.name.first h.name.after c)).run = _
     exact (NativeInteger.Frame.run_congr source.integer).trans (NativeInteger.projected file arguments s before ctx scope g)
-  · rw [arrayReading]
+  · simp only [MainDispatch.ObjectKind.guarded]
+    rw [arrayReading]
     exact congrArg NativeArrayObjects.State.control
       (NativeArrayReads.source file arguments s before ctx scope g c source.arrayInteger source.arrayBoolean)
-  · rw [booleanReading]
+  · simp only [MainDispatch.ObjectKind.guarded]
+    rw [booleanReading]
     change NativeBoolean.run r.condition t s before.cells arguments c = _
     rw [NativeBoolean.run_eq]
     exact (NativeBoolean.finish_congr source.boolean).trans (NativeBoolean.projected file arguments s before ctx scope g)
-  · rw [textReading file arguments s before ctx scope g .character]
-    change NativeTextObjects.finishCharacter t s arguments _ = _
-    exact source.character.result.trans (NativeTextObjects.character_projected file s before ctx scope arguments g)
-  · rw [textReading file arguments s before ctx scope g .string]
-    change NativeTextObjects.finishString t s arguments _ = _
-    exact source.string.result.trans (NativeTextObjects.string_projected file s before ctx scope arguments g)
+  · change NativeTextObjects.finishCharacter t s arguments _ = _
+    apply source.character.result.trans
+    cases gate : accepted .character
+    · simp only [MainDispatch.ObjectKind.guarded, gate, Bool.false_eq_true, ↓reduceIte]
+      exact ite_eq_right (fun ok => Nat.not_lt_zero _ ok.2)
+    · simp only [MainDispatch.ObjectKind.guarded, gate, ↓reduceIte]
+      exact (NativeTextObjects.character_projected file s before ctx scope arguments g).trans (textReading _ _ _ _ _ _ _ .character).symm
+  · change NativeTextObjects.finishString t s arguments _ = _
+    apply source.string.result.trans
+    cases gate : accepted .string
+    · simp only [MainDispatch.ObjectKind.guarded, gate, Bool.false_eq_true, ↓reduceIte]
+      exact ite_eq_right (fun ok => ok.2.1 rfl)
+    · simp only [MainDispatch.ObjectKind.guarded, gate, ↓reduceIte]
+      exact (NativeTextObjects.string_projected file s before ctx scope arguments g).trans (textReading _ _ _ _ _ _ _ .string).symm
 
 end Silver.ScalarFunctions.Initializers.NativeObjects

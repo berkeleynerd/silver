@@ -11,6 +11,11 @@ open Occurrence Predicate Compose MainDispatch MainWalk NativeObjects
 abbrev State := NativeArrayObjects.State
 abbrev Storage := ArrayBindings.InitializerCells.Storage
 
+/-- Supply the original object and callable helpers at each reached physical
+cell store. Main's source choices then preserve the native text rejection. -/
+def program (r : Readers) (p : MainWalk.Program) : MainWalk.Program :=
+  {p with nativeAt := fun cells => r.calls cells p.function p.procedure}
+
 def Cursor.state (s : MainWalk.Cursor) : State := ⟨s.parser, s.facts.cells⟩
 
 def array (readers : Readers) (text : Source) (s : State) (arguments : Bool) (catalog : Visibility.Catalog) :=
@@ -41,10 +46,10 @@ theorem declaration_control (r : Readers) (f : Mixed.FunctionBodyNative.Calls) (
 
 abbrev OperandInputs (r : Readers) (p : MainWalk.Program) (s : MainWalk.Cursor) :=
   NativeObjects.At r p.file s.parser s.facts p.context (p.scope s)
-    (storedReaders p.file p.context (p.scope s) s.parser s.facts) (mainCatalog s.parser p.library) p.arguments
+    (storedReaders p.file p.context (p.scope s) s.parser s.facts) (mainCatalog s.parser p.library) p.arguments (p.textAccepted s)
 
-noncomputable abbrev readings (p : MainWalk.Program) (s : MainWalk.Cursor) := ObjectKind.read p.file p.arguments s.parser s.facts p.context
-  (p.scope s) (storedReaders p.file p.context (p.scope s) s.parser s.facts)
+noncomputable abbrev readings (p : MainWalk.Program) (s : MainWalk.Cursor) := ObjectKind.guarded (p.textAccepted s)
+  (ObjectKind.read p.file p.arguments s.parser s.facts p.context (p.scope s) (storedReaders p.file p.context (p.scope s) s.parser s.facts))
 
 theorem objects {r p s} (input : OperandInputs r p s) (count : s.parser.scalarNames.length ≤ ArrayBindings.scalarLimit) :
     ObjectResults (calls r s.facts.cells p.function p.procedure) p.file.prefixBytes s.parser p.arguments p.library
@@ -65,7 +70,7 @@ private def arrayKind : ObjectKind → Bool
 
 private theorem kindOfReading (p : MainWalk.Program) (s : MainWalk.Cursor) (kind : ObjectKind) :
     ((readings p s kind).map (fun row => arrayObject row.val)).getD (arrayKind kind) = arrayKind kind := by
-  cases kind <;> simp only [readings, ObjectKind.read] <;> split <;> rfl
+  cases kind <;> simp only [readings, ObjectKind.guarded, ObjectKind.read] <;> repeat' first | rfl | split
 
 private theorem objectCells {r : Readers} {p : MainWalk.Program} {s : MainWalk.Cursor} (input : OperandInputs r p s)
     (count : s.parser.scalarNames.length ≤ ArrayBindings.scalarLimit)

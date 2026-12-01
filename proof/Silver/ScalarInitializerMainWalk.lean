@@ -15,7 +15,9 @@ structure Program where
   arguments : Bool
   context : EntryContext
   library : PackageBindings.Metadata
-  native : MainDispatch.Calls
+  nativeAt : ArrayBindings.InitializerCells.Storage → MainDispatch.Calls
+
+def Program.native (p : Program) : MainDispatch.Calls := p.nativeAt emptyFacts.cells
 
 def Program.function (p : Program) : FunctionBodyNative.Calls := p.native.function
 def Program.procedure (p : Program) : ProcedureBodyNative.Calls := p.native.procedure
@@ -26,6 +28,16 @@ structure Cursor where
   functions : Prefix
   procedures : ScalarProcedures.Environment
 
+/-- Main selects these alternatives by running the original declarations on
+the physical array interval store of this cursor. Each zero result retains
+the native lexical and operand-budget rejection before source decoding. -/
+def Program.textAccepted (p : Program) (s : Cursor) : TextKind → Bool :=
+  let calls := p.nativeAt s.facts.cells
+  let catalog := Occurrence.mainCatalog s.parser p.library
+  fun kind =>
+    let call := match kind with | .character => calls.character | .string => calls.string
+    decide ((call p.file.prefixBytes s.parser p.arguments catalog).position ≠ 0)
+
 def Program.scope (p : Program) (s : Cursor) : Scope :=
   MainDispatch.objectScope s.parser p.library s.functions
 
@@ -34,7 +46,7 @@ abbrev Program.Object (p : Program) (s : Cursor) := MainDispatch.ObjectAt p.file
 
 noncomputable def Program.choose (p : Program) (s : Cursor) :
     Option (MainDispatch.Choice (p.Object s)) :=
-  MainDispatch.read p.file p.arguments s.parser s.facts p.context p.library s.functions p.function p.procedure
+  MainDispatch.read p.file p.arguments s.parser s.facts p.context p.library s.functions p.function p.procedure (p.textAccepted s)
 
 /-- Native object helpers are linked on this exact reached frame, including
 the rejected helpers that preceded a successful object. -/
@@ -43,7 +55,7 @@ def Program.ObjectResults (p : Program) (s : Cursor) : Prop :=
   let readers := storedReaders p.file p.context scope s.parser s.facts
   MainDispatch.ObjectResults p.native p.file.prefixBytes s.parser p.arguments p.library
     (fun r : p.Object s => r.val.control p.file s.parser (scope.caller p.context s.facts))
-    (MainDispatch.ObjectKind.read p.file p.arguments s.parser s.facts p.context scope readers)
+    (MainDispatch.ObjectKind.guarded (p.textAccepted s) (MainDispatch.ObjectKind.read p.file p.arguments s.parser s.facts p.context scope readers))
 
 def Program.afterObject (p : Program) (s : Cursor) (object : p.Object s) : Cursor :=
   {s with

@@ -65,6 +65,13 @@ def candidate (functions : Mixed.FunctionBodyNative.Calls) (procedures : Mixed.P
   | .boolean => (read .boolean).map .object
   | .character => (read .character).map .object
 
+/-- A rejected native text alternative has no source row. The typed grammar
+still supplies the complete original reading for each accepted alternative. -/
+def ObjectKind.guarded (accepted : TextKind → Bool) (read : ObjectKind → Option α) : ObjectKind → Option α
+  | .character => if accepted .character then read .character else none
+  | .string => if accepted .string then read .string else none
+  | kind => read kind
+
 /-- Declaration_At chooses the arm once. Its implementation and its source
 reading have the same priority, including the final String fallback. -/
 def choose (functions : Mixed.FunctionBodyNative.Calls) (procedures : Mixed.ProcedureBodyNative.Calls)
@@ -77,14 +84,14 @@ def choose (functions : Mixed.FunctionBodyNative.Calls) (procedures : Mixed.Proc
 
 noncomputable def read (file : OriginalFile) (arguments : Bool) (state : ParserState) (before : Facts)
     (ctx : EntryContext) (info : PackageBindings.Metadata) (prior : Prefix)
-    (functions : Mixed.FunctionBodyNative.Calls) (procedures : Mixed.ProcedureBodyNative.Calls) :
+    (functions : Mixed.FunctionBodyNative.Calls) (procedures : Mixed.ProcedureBodyNative.Calls) (accepted : TextKind → Bool) :
     let s := objectScope state info prior
     Option (Choice (ObjectAt file arguments state before ctx s (storedReaders file ctx s state before))) :=
   let s := objectScope state info prior
   let g := storedReaders file ctx s state before
   choose functions procedures file.prefixBytes state arguments
     (fun r : ObjectAt file arguments state before ctx s g => r.val.control file state (s.caller ctx before))
-    (ObjectKind.read file arguments state before ctx s g)
+    (ObjectKind.guarded accepted (ObjectKind.read file arguments state before ctx s g))
 
 /-- Each of these equations concerns a primitive object helper at this one
 original file/cursor and its actual Main_Catalog. The surrounding statement

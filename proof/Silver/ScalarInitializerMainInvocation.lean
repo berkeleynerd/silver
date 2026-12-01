@@ -9,7 +9,7 @@ open Occurrence Packages Predicate Compose ExpressionFunctions
 
 def mainProgram (file : OriginalFile) (schema : StateSchema) (globals : Integer.Analysis) (bits : Boolean.Analysis)
     (option : Option Source) (library : PackageBindings.Metadata) (calls : MainDispatch.Calls) : Program :=
-  ⟨file, option.isSome, mainContext schema globals bits option.isSome, library, calls⟩
+  ⟨file, option.isSome, mainContext schema globals bits option.isSome, library, fun _ => calls⟩
 
 /-- The initial cursor of a single-file Main follows its actual header. Its
 package and local namespaces and object storage are empty at that point. -/
