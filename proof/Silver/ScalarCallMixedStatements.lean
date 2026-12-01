@@ -1,0 +1,213 @@
+module
+
+public import Silver.ScalarOutputBasicDispatch
+public import Silver.ScalarCallAssignmentObligations
+public import Silver.ScalarExpressionFunctionBody
+public import Silver.PackageSharedCallSafety
+
+@[expose] public section
+
+namespace Silver.ScalarFunctions.Occurrence.Mixed.Statements
+open Predicate Packages PackageBindings ApplicationPackages ApplicationPackageBodies.Basic
+
+structure Runtime where
+  shared : SharedState
+  values : Bindings.Values
+  input : Source
+  inputValid : Bool
+  effects : List Sequence.Effect := []
+
+def Runtime.state (s : Runtime) (layout : FrameLayout) : State :=
+  ⟨s.values, s.input, s.inputValid, (s.shared.view layout).integers, (s.shared.view layout).booleans⟩
+
+structure Runtime.Fits (s : Runtime) (ctx : ParseContext) (layout : FrameLayout)
+    (schema : StateSchema) (flow : Flow) : Prop where
+  globals : schema.Fits s.shared.globals
+  declared : Integer.Fits ctx.analysis.declared (s.shared.view layout).integers
+  strings : Bindings.Fits ctx.names.shape s.input s.values
+  allowed : flow.Allows s.inputValid s.input.length (s.effects.contains .reject) (s.shared.view layout).integers
+
+structure Environment where
+  functions : ExpressionFunctions.Prefix
+  procedures : ScalarProcedures.Environment
+  library : RoutineLibrary
+
+/-- Scalar destinations share one mixed RHS, including a whole function call.
+The source relation below chooses the target at the original statement cursor. -/
+inductive Statement
+  | null
+  | assignment (target : Target) (value : Assignments.Rhs)
+
+abbrev Block := List Statement
+
+structure CheckResult where
+  flow : Flow
+  obligations : List Predicate.Obligation
+
+def checkedRhs (ctx : ParseContext) (static : Bodies) (flow : Flow) : Assignments.Rhs → Bool
+  | .integer v => decide (v.original.value.term.infer
+      (checkAt (expressionActualOps (callerAt ctx)) v.original.value.entries static) flow = some v.bounds)
+  | .boolean v => (v.original.value.term.analyze (callerAt ctx)
+      (checkAt (expressionActualOps (callerAt ctx)) v.original.value.entries static) flow).isSome
+
+def Statement.check (ctx : ParseContext) (static : Bodies) (flow : Flow) : Statement → Option CheckResult
+  | .null => some ⟨flow, []⟩
+  | .assignment target rhs =>
+    if checkedRhs ctx static flow rhs && target.check ctx.analysis (callerAt ctx).booleans rhs.domain then
+      some ⟨target.after rhs.domain flow, rhs.obligations (callerAt ctx) static flow target⟩
+    else none
+
+def Block.check (ctx : ParseContext) (static : Bodies) (flow : Flow) : Block → Option CheckResult
+  | [] => some ⟨flow, []⟩
+  | head :: tail => do
+    let first ← head.check ctx static flow
+    let rest ← Block.check ctx static first.flow tail
+    return ⟨rest.flow, first.obligations ++ rest.obligations⟩
+
+def Runtime.write (s : Runtime) (layout : FrameLayout) (target : Target) (value : ScalarFunctions.Value) : Runtime :=
+  {s with shared := s.shared.write (layout.place (ScalarProcedures.targetCell target)) value}
+
+def Statement.run (ctx : ParseContext) (env : Environment) (layout : FrameLayout)
+    (s : Runtime) : Statement → Option Runtime
+  | .null => some s
+  | .assignment target rhs => do
+    let value ← rhs.evaluate ctx (env.functions.bodies s.shared.globals) (s.state layout)
+    let _ ← target.checkedWrite value (s.state layout)
+    return s.write layout target value
+
+def Block.run (ctx : ParseContext) (env : Environment) (layout : FrameLayout) (s : Runtime) :
+    Block → Option Runtime
+  | [] => some s
+  | head :: tail => do
+    let next ← head.run ctx env layout s
+    Block.run ctx env layout next tail
+
+/-- Each source step retains the admission cursor, exact mixed RHS and the
+scanner transition including the terminating semicolon. -/
+inductive StepAt (file : OriginalFile) (ctx : ParseContext) (catalog : Visibility.Catalog)
+    (static : Bodies) (lengths : ConditionGrammar file.prefixBytes) :
+    ApplicationScan → Statement → ApplicationScan → Prop
+  | null {before} (present : before.scan.position ≠ 0)
+      (selected : basicKind file.prefixBytes ctx before.scan = .null)
+      (progress : before.scan.position < (bodyTokens file.prefixBytes before.scan
+        [.word "null", .symbol ";"]).position) :
+      StepAt file ctx catalog static lengths before .null
+        {before with scan := bodyTokens file.prefixBytes before.scan [.word "null", .symbol ";"]}
+  | assignment {before rhs} (present : before.scan.position ≠ 0)
+      (selected : basicKind file.prefixBytes ctx before.scan = Basic.assignmentKind rhs)
+      (source : Assignments.At file ctx (reachedSource file ctx catalog ⟨0, 0⟩ (fun f => ctx.flow f) static lengths)
+        (fun f => ctx.flow f) static before.scan rhs)
+      (start : file.first ≤ scalarAssignmentStart file.prefixBytes before.scan)
+      (bounded : scalarAssignmentStart file.prefixBytes before.scan ≤ file.prefixBytes.length + 1)
+      (compatible : ScalarMetadata.OverlayCompatible ctx.scalarNames ctx.declarationCount before.scan.facts)
+      (within : before.scan.facts.path.Bounded)
+      (accepted : (rhs.scan file.prefixBytes ctx before.scan).position ≠ 0)
+      (progress : before.scan.position < (bodyToken file.prefixBytes
+        (rhs.scan file.prefixBytes ctx before.scan) (.symbol ";")).position) :
+      StepAt file ctx catalog static lengths before
+        (.assignment (functionAssignmentTarget file.prefixBytes ctx before.scan) rhs)
+        (Basic.finish file.prefixBytes before (rhs.finish file.prefixBytes ctx catalog before))
+
+inductive SourceAt (file : OriginalFile) (ctx : ParseContext) (catalog : Visibility.Catalog)
+    (static : Bodies) (lengths : ConditionGrammar file.prefixBytes) :
+    ApplicationScan → Block → ApplicationScan → Prop
+  | nil {scan} : SourceAt file ctx catalog static lengths scan [] scan
+  | cons {before middle after head tail} : StepAt file ctx catalog static lengths before head middle →
+      SourceAt file ctx catalog static lengths middle tail after →
+      SourceAt file ctx catalog static lengths before (head :: tail) after
+
+structure ReaderFacts (file : OriginalFile) (ctx : ParseContext) (catalog : Visibility.Catalog)
+    (static : Bodies) (lengths : ConditionGrammar file.prefixBytes) : Prop where
+  readers : (reachedSource file ctx catalog ⟨0, 0⟩ (fun f => ctx.flow f) static lengths).Valid ctx
+    (fun f => ctx.flow f) static
+  base : ScalarMetadata.BaseReady ctx.scalarNames ctx.declarationCount
+  flags : ctx.booleanNames.length ≤ BooleanBindings.maxBindings
+  body : ctx.elaborating = false
+
+/-- Each shared write uses the resolved layout and the earlier callables at
+the frame reached by that particular statement. -/
+theorem StepAt.checked_run {file ctx catalog lengths before item after}
+    {env : Environment} {reference : Frame} {layout : FrameLayout} {schema : StateSchema}
+    (source : StepAt file ctx catalog (env.functions.bodies reference) lengths before item after)
+    (readers : ReaderFacts file ctx catalog (env.functions.bodies reference) lengths)
+    (prefixValid : env.functions.Valid schema) (valid : schema.Valid)
+    (frame : layout.Context schema ctx.analysis) {s : Runtime}
+    (fits : s.Fits ctx layout schema (ctx.flow before.scan.facts)) :
+    ∃ checks out,
+      item.check ctx (env.functions.bodies reference) (ctx.flow before.scan.facts) =
+        some ⟨ctx.flow after.scan.facts, checks⟩ ∧
+      Predicate.discharged checks = true ∧ item.run ctx env layout s = some out ∧
+      out.Fits ctx layout schema (ctx.flow after.scan.facts) := by
+  cases source with
+  | null present selected progress =>
+    exact ⟨[], s, rfl, rfl, rfl, fits⟩
+  | @assignment rhs present selected original start bounded compatible within accepted progress =>
+    let target := functionAssignmentTarget file.prefixBytes ctx before.scan
+    let static := env.functions.bodies reference
+    let entry := ctx.flow before.scan.facts
+    let raw := rhs.scan file.prefixBytes ctx before.scan
+    let final := Basic.finish file.prefixBytes before (rhs.finish file.prefixBytes ctx catalog before)
+    have finalFacts : final.scan.facts = raw.facts := by
+      have originalScan : (rhs.finish file.prefixBytes ctx catalog before).scan = raw := by
+        simp [Assignments.Rhs.finish, accepted, raw]
+      change (Basic.finish _ _ _).scan.facts = _
+      unfold Basic.finish
+      dsimp only
+      rw [originalScan, ite_eq_right (Nat.not_le.mpr progress)]
+      rfl
+    have assigned := original.projected_call
+    obtain ⟨_, typed, changed⟩ :=
+      assignment_result_checks readers.base readers.flags compatible.count readers.body (assigned ▸ accepted)
+    rw [Assignments.Rhs.callResult_domain] at typed changed
+    rw [← assigned] at changed
+    have targetOK : target.check ctx.analysis (callerAt ctx).booleans rhs.domain = true := typed
+    have after : target.after rhs.domain entry = ctx.flow final.scan.facts :=
+      changed.trans (congrArg (fun facts => ctx.flow facts) finalFacts.symm)
+    have rhsOK : checkedRhs ctx static entry rhs = true := by
+      have proof := (original.source_and_check readers.readers start bounded compatible within).2
+      cases rhs with
+      | integer value => exact decide_eq_true proof
+      | boolean value => exact Option.isSome_iff_exists.mpr ⟨_, proof⟩
+    have permission : (callerAt ctx).Allows entry (s.state layout) :=
+      ⟨trivial, fits.strings, s.effects.contains .reject, fits.allowed⟩
+    obtain ⟨value, evaluated, contained⟩ := original.evaluated readers.readers start bounded compatible within
+      (env.functions.bodies_declarations reference s.shared.globals)
+      (fun _ _ hit _ => (ExpressionFunctions.Prefix.ready prefixValid).sound fits.globals hit _) permission
+    have write := Target.checkedWrite_agrees (state := s.state layout) targetOK contained
+    have updated := sharedTarget_fits frame valid fits.globals fits.declared fits.allowed.2 targetOK contained
+    have finalFit : (s.write layout target value).Fits ctx layout schema (target.after rhs.domain entry) :=
+      ⟨updated.1, updated.2.1, fits.strings,
+        by simpa only [Target.after_path, Runtime.write, entry] using fits.allowed.1, updated.2.2⟩
+    refine ⟨rhs.obligations (callerAt ctx) static entry target, s.write layout target value, ?_,
+      original.obligations_discharge readers.readers start bounded compatible within readers.base readers.flags
+        readers.body accepted, ?_, after ▸ finalFit⟩
+    · change (Statement.assignment target rhs).check ctx static entry = some ⟨ctx.flow final.scan.facts, _⟩
+      simp only [Statement.check, rhsOK, targetOK, Bool.and_self, ↓reduceIte, after]
+    · change (Statement.assignment target rhs).run ctx env layout s = some _
+      simp [Statement.run, evaluated, write]
+
+/-- The final scan is the one reached by the complete source trace. Each
+statement checks at its own incoming flow and runs at its reached store. -/
+theorem SourceAt.checked_run {file ctx catalog lengths before block after}
+    {env : Environment} {reference : Frame} {layout : FrameLayout} {schema : StateSchema}
+    (source : SourceAt file ctx catalog (env.functions.bodies reference) lengths before block after)
+    (readers : ReaderFacts file ctx catalog (env.functions.bodies reference) lengths)
+    (prefixValid : env.functions.Valid schema) (valid : schema.Valid)
+    (frame : layout.Context schema ctx.analysis) {s : Runtime}
+    (fits : s.Fits ctx layout schema (ctx.flow before.scan.facts)) :
+    ∃ checks out,
+      Block.check ctx (env.functions.bodies reference) (ctx.flow before.scan.facts) block =
+        some ⟨ctx.flow after.scan.facts, checks⟩ ∧
+      Predicate.discharged checks = true ∧ Block.run ctx env layout s block = some out ∧
+      out.Fits ctx layout schema (ctx.flow after.scan.facts) := by
+  induction source generalizing s with
+  | nil => exact ⟨[], s, rfl, rfl, rfl, fits⟩
+  | cons head _ ih =>
+    obtain ⟨first, middle, checked, safe, ran, next⟩ := head.checked_run readers prefixValid valid frame fits
+    obtain ⟨rest, out, checkedRest, safeRest, ranRest, final⟩ := ih next
+    refine ⟨first ++ rest, out, ?_, ?_, ?_, final⟩
+    · simp [Block.check, checked, checkedRest]
+    · rw [Predicate.discharged_append, safe, safeRest, Bool.and_self]
+    · simp [Block.run, ran, ranRest]
+
+end Silver.ScalarFunctions.Occurrence.Mixed.Statements
