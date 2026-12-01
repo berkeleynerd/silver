@@ -178,10 +178,10 @@ private theorem parameterTargetRange (i b : Nat) (formals : List ScalarProcedure
 /-- Integer copy-back follows the original formal order. An in-out value lies
 in the readable-input group, while an out-only value lies in the subsequent
 output group; both have their source-declared subtype at the final body cursor. -/
-theorem SourceAt.outputTargetRange {file locals bound catalog static lengths rows final}
+theorem SourceAt.outputTargetRange {file locals bound position catalog static lengths rows final}
     (inputs : ProcedureInputFramesAt locals locals.firstProcedureParameter bound)
-    (outputs : SourceAt file bound locals.scalarNames.length catalog static lengths
-      (formalWindow bound) bound rows final)
+    (outputs : SourceAt file {bound with position} locals.scalarNames.length catalog static lengths
+      (formalWindow bound) {bound with position} rows final)
     (valid : Expressions.ValidState file.prefixBytes locals) (first : 0 < locals.firstProcedureParameter)
     {id bounds} (member : Target.integer id bounds ∈ ScalarProcedures.outputTargets locals.scalarNames.length
       locals.booleanNames.length bound.scalarNames.length bound.booleanNames.length (Initializers.procedureFormals locals)) :
