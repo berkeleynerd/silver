@@ -156,4 +156,30 @@ theorem run_sound {ctx : ParseContext} {schema : StateSchema} {layout : FrameLay
       exact firstFits
     · simpa only [empty, List.cons_ne_nil, ↓reduceIte] using final
 
+/-- Progress for a successful body is enough for the fold's structural
+preservation facts; it is not an assumption that the body succeeds. -/
+theorem iteration_progress {analysis : Integer.Analysis} {layout : FrameLayout}
+    {index : Nat} {bounds : Integer.Interval} {body : Runtime → Option Runtime}
+    {state result : Runtime} {value : Int}
+    (unique : layout.Injective)
+    (progress : ∀ before after, body before = some after →
+      Progress (analysis.withIndex index bounds) layout before after)
+    (ran : iteration layout index body state value = some result) :
+    Progress analysis layout state result := by
+  obtain ⟨finished, bodyRan, same⟩ := Option.map_eq_some_iff.mp ran
+  cases same
+  have moved := progress _ _ bodyRan
+  refine ⟨moved.input, moved.inputValid, moved.effects, ?_⟩
+  exact restored_iteration_readonly unique moved.readonly
+
+theorem run_progress {analysis : Integer.Analysis} {layout : FrameLayout}
+    {step : Runtime → Int → Option Runtime} {state result : Runtime} {values : List Int}
+    (progress : ∀ before value after, step before value = some after → Progress analysis layout before after)
+    (ran : run step state values = some result) : Progress analysis layout state result := by
+  induction values generalizing state with
+  | nil => cases ran; exact Progress.refl _ _ _
+  | cons value rest ih =>
+    obtain ⟨next, first, tail⟩ := Option.bind_eq_some_iff.mp ran
+    exact (progress _ _ _ first).trans (ih tail)
+
 end Silver.ScalarFunctions.Occurrence.Mixed.Loops

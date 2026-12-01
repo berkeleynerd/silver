@@ -142,4 +142,21 @@ theorem Header.run_sound {file : OriginalFile} {ctx inner : ParseContext}
       ((Integer.Interval.singleton_contains _ _).mpr rfl) ((Integer.Interval.singleton_contains _ _).mpr rfl)
   | array reverse descriptor => exact array_sound (reverse := reverse) context localIndex analysis names bodySound fits checked
 
+/-- Evaluating a header has no writes or effects; every iteration preserves
+its input, extends the trace and restores the old binder. -/
+theorem Header.progress {ctx : ParseContext} {env : Statements.Environment} {layout : FrameLayout}
+    {index : Nat} {header : Header} {body : Runtime → Option Runtime} {state result : Runtime}
+    (unique : layout.Injective)
+    (bodyProgress : ∀ before after, body before = some after →
+      Progress (ctx.analysis.withIndex index header.bounds) layout before after)
+    (ran : header.run ctx env layout index body state = some result) :
+    Progress ctx.analysis layout state result := by
+  cases header with
+  | counted reverse lower upper =>
+    obtain ⟨a, _, tail⟩ := Option.bind_eq_some_iff.mp ran
+    obtain ⟨b, _, rest⟩ := Option.bind_eq_some_iff.mp tail
+    exact run_progress (fun _ _ _ found => iteration_progress unique bodyProgress found) rest
+  | range => exact run_progress (fun _ _ _ found => iteration_progress unique bodyProgress found) ran
+  | array => exact run_progress (fun _ _ _ found => iteration_progress unique bodyProgress found) ran
+
 end Silver.ScalarFunctions.Occurrence.Mixed.Loops
