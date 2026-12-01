@@ -27,7 +27,7 @@ structure TailLaws (calls : Calls) (scope : Scope) (domain : ApplicationScan →
     model calls {scope, before := a, stop} tailModelBody
   tailPost : ∀ a stop, domain a → calls.tail scope a stop = calls.tailModel scope a stop
   readBody : ∀ a stop, domain a → calls.read scope a stop = execute calls {scope, before := a, stop} readFunction
-  closed : ∀ a, domain a → domain (calls.statement scope a)
+  closed : ∀ a, domain a → a.scan.position < (calls.statement scope a).scan.position → domain (calls.statement scope a)
   bounded : ∀ a, domain a → a.scan.position ≤ scope.text.length + 1
   progress : ∀ a, domain a → (calls.statement scope a).scan.position ≠ 0 →
     a.scan.position < (calls.statement scope a).scan.position
@@ -52,9 +52,9 @@ private theorem model_trace {calls scope domain} (laws : TailLaws calls scope do
   · rw [equation, ite_eq_left stalled] at accepted
     exact False.elim (accepted rfl)
   rw [ite_eq_right stalled] at equation
-  have validNext := laws.closed before legal
-  have upper := laws.bounded next validNext
   have advance : before.scan.position < next.scan.position := Nat.lt_of_not_ge stalled
+  have validNext := laws.closed before legal advance
+  have upper := laws.bounded next validNext
   have less : scope.text.length + 1 - next.scan.position < scope.text.length + 1 - before.scan.position := by omega
   obtain ⟨items, following⟩ := model_trace laws stop next validNext (equation ▸ accepted)
   exact ⟨next :: items, equation ▸ .cons zero (.inr (Bool.eq_false_iff.mpr stopped)) advance following⟩
@@ -86,8 +86,9 @@ theorem TailLaws.read_trace {calls scope domain} (laws : TailLaws calls scope do
     change (calls.statement scope before).scan.position = 0
     rw [laws.statement before legal, dispatch_eq, ite_eq_left missing]
     rfl
-  obtain ⟨items, following⟩ := laws.tail_trace (laws.closed before legal) (equation ▸ accepted)
-  exact ⟨next :: items, equation ▸ .cons present (.inl rfl) (laws.progress before legal zero) following⟩
+  have advance := laws.progress before legal zero
+  obtain ⟨items, following⟩ := laws.tail_trace (laws.closed before legal advance) (equation ▸ accepted)
+  exact ⟨next :: items, equation ▸ .cons present (.inl rfl) advance following⟩
 
 theorem Trace.terminal {calls scope stop required before items after}
     (source : Trace calls scope stop required before items after) :
@@ -106,7 +107,7 @@ theorem Trace.composition {calls scope stop required before items after} {file :
     {bodies : Bodies} {layout : FrameLayout} {lengths : ConditionGrammar file.prefixBytes}
     (source : Trace calls scope stop required before items after)
     {domain : ApplicationScan → Prop} (legal : domain before)
-    (closed : ∀ a, domain a → domain (calls.statement scope a))
+    (closed : ∀ a, domain a → a.scan.position < (calls.statement scope a).scan.position → domain (calls.statement scope a))
     {property : Block → Prop} (empty : property .empty)
     (append : ∀ {first rest}, property first → property rest → property (first.append rest))
     (step : ∀ a, domain a → a.scan.position ≠ 0 → a.scan.position < (calls.statement scope a).scan.position →
@@ -116,7 +117,7 @@ theorem Trace.composition {calls scope stop required before items after} {file :
   | done => exact ⟨.empty, .empty, empty⟩
   | @cons _ before _ _ present _ advanced _ ih =>
     obtain ⟨head, headRead, headProperty⟩ := step before legal present advanced
-    obtain ⟨tail, tailRead, tailProperty⟩ := ih (closed before legal)
+    obtain ⟨tail, tailRead, tailProperty⟩ := ih (closed before legal advanced)
     exact ⟨head.append tail, headRead.append tailRead, append headProperty tailProperty⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary
