@@ -34,7 +34,7 @@ theorem Loop.Site.binder_after {file : OriginalFile} {s : Loop.Site file} {scann
   exact Nat.lt_of_lt_of_le (Expressions.model_fixed_advances _ _ _ _ limit (by decide) forToken)
     (skipAt_advances _ _ (fixedAfter_result_bound _ _ "for" true (by decide)) present)
 
-private theorem widenedCompatible {names declarations facts}
+theorem Loop.widenedCompatible {names declarations facts}
     (source : ScalarMetadata.OverlayCompatible names declarations facts) :
     ScalarMetadata.OverlayCompatible names declarations (facts.widen names) := by
   have count := source.count
@@ -50,7 +50,7 @@ private theorem copiedCompatible {names declarations facts} (row : ScalarExpress
     (path : PathFacts.Context) :
     ScalarMetadata.OverlayCompatible (names ++ [row]) declarations
       {(facts.widen names).append row.bounds with path} := by
-  have wide := widenedCompatible source
+  have wide := Loop.widenedCompatible source
   refine ⟨?_, ?_⟩
   · change ((facts.widen names).append row.bounds).count = _
     simp only [ActiveFlow.append_count, wide.count, List.length_append, List.length_singleton]
