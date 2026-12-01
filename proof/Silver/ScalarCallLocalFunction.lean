@@ -80,6 +80,37 @@ structure LocalAt (d : LocalFunction) (outer : ParserState) (arguments : Bool) (
     ((closedPrefix prior).bodies emptyFrame) lengths
   arrays : d.context.ArraysReady d.file.prefixBytes
 
+theorem header_pure {text outer arguments proc header}
+    (source : ClosedHeaderAt text outer arguments proc header) : header.pure = true := by
+  cases source with
+  | function parsed =>
+    change (parametersAt _ _ _).pure = true
+    rw [parametersAt_fields parsed]; rfl
+  | procedure parsed =>
+    change (procedureParametersAt _ _ _).pure = true
+    rw [procedureParametersAt_fields parsed]; rfl
+
+theorem LocalAt.contextPure {d outer arguments prior header lengths after}
+    (source : LocalAt d outer arguments prior header lengths after) : d.context.pure = true := by
+  have locals := source.headerRead.bodyRanges (readStoredObjects_source source.declarations)
+  change d.bound.pure = true
+  calc
+    d.bound.pure = d.locals.control.pure := by
+      have preserved := congrArg ParserState.pure source.parameters.fields
+      exact preserved
+    _ = header.pure := by
+      have preserved := congrArg ParserState.pure locals.fields
+      exact preserved
+    _ = true := header_pure source.headerRead
+
+/-- The original closed header excludes observable statement effects, so
+returning just the function value discards no output or rejection event. -/
+theorem LocalAt.bodyEffects {d outer arguments prior header lengths after}
+    (source : LocalAt d outer arguments prior header lengths after)
+    {env layout state out} (ran : Statements.Block.run d.context env layout state d.tail.statements = some out) :
+    out.effects = state.effects :=
+  source.body.statements.pure_effects source.contextPure ran
+
 /-- A source-derived local definition is callable over its entire declared
 formal product, including unused routines. Its value is the original tail's
 value after that invocation's actual initializer and statement execution. -/

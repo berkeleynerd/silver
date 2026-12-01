@@ -107,6 +107,27 @@ structure ProcedureAt (d : LocalProcedure) (outer : ParserState) (arguments : Bo
     ((closedPrefix prior).bodies emptyFrame) lengths
   modes : ∀ formal ∈ d.signature.formals, formal.mode = .input ∨ formal.domain.IsScalar
 
+theorem ProcedureAt.contextPure {d outer arguments prior header lengths after}
+    (source : ProcedureAt d outer arguments prior header lengths after) : d.context.pure = true := by
+  have locals := source.headerRead.bodyRanges (readStoredObjects_source source.declarations)
+  change d.ready.pure = true
+  calc
+    d.ready.pure = d.bound.pure := by
+      have preserved := congrArg ParserState.pure source.outputs.fields
+      exact preserved
+    _ = d.locals.control.pure := by
+      have preserved := congrArg ParserState.pure source.parameters.fields
+      exact preserved
+    _ = header.pure := by
+      have preserved := congrArg ParserState.pure locals.fields
+      exact preserved
+    _ = true := header_pure source.headerRead
+
+theorem ProcedureAt.bodyEffects {d outer arguments prior header lengths after}
+    (source : ProcedureAt d outer arguments prior header lengths after)
+    {env layout state out} (ran : Statements.Block.run d.context env layout state d.statements = some out) :
+    out.effects = state.effects := source.body.pure_effects source.contextPure ran
+
 theorem ProcedureAt.outputLayout {d outer arguments prior header lengths after}
     (source : ProcedureAt d outer arguments prior header lengths after) : OutputLayout d.context.analysis d.targets := by
   have declarations := readStoredObjects_source source.declarations
