@@ -15,7 +15,7 @@ private theorem characterLength {text c g k p after reading}
   | grouped _ _ _ ih => exact ih kind
   | stringLiteral | stringName | slice | image | concatenate => contradiction
 
-private theorem sourceGrammar {file : OriginalFile} {ctx state before} {s : Scope}
+theorem textIntegerOriginal {file : OriginalFile} {ctx state before} {s : Scope}
     (original : file.Valid) (stored : StoredPrefix file ctx state before) :
     let c := textObjectContext file.prefixBytes state
     ((storedReaders file ctx s state before).integers c ⟨0,0⟩).Original (callerAt c) ExpressionActual.integer := by
@@ -54,7 +54,7 @@ theorem characterOperand {file : OriginalFile} {ctx state before} {s : Scope}
   change NativeTextObjects.characterResult (readers file) file.prefixBytes state before.cells s.catalog = CharacterAtom.read file.prefixBytes c integer p at eq
   rw [eq] at positive
   obtain ⟨v, row⟩ := OutputStatement.read_character_original origin g bodies flow stored.texts.metadata
-    (sourceGrammar (s := s) original stored) p started bounds positive
+    (textIntegerOriginal (s := s) original stored) p started bounds positive
   have parsed := ((textGrammar c g .character).recognizes bounds).mpr row.source
   have data := textGrammar_original bounds parsed
   have check := (characterLength data.source rfl (TextNames.ofBindings state.names) (callerAt c)
