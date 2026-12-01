@@ -86,7 +86,7 @@ def Header.run (ctx : ParseContext) (env : Statements.Environment) (layout : Fra
       (descriptor.project (current.shared.view layout).integers component)) state
       (Integer.iterationValues reverse descriptor.bounds.lower descriptor.bounds.upper)
 
-private theorem boundValue {file : OriginalFile} {ctx : ParseContext} {static reached : Bodies}
+theorem boundValue {file : OriginalFile} {ctx : ParseContext} {static reached : Bodies}
     {flow : Flow} {value : CheckedInteger} {state : State}
     (original : ∃ start, Facts file (callerAt ctx) ExpressionActual.integer start value.original)
     (checked : infer ctx static flow value = some value.bounds)

@@ -64,23 +64,15 @@ def run (step : Runtime → Int → Option Runtime) (state : Runtime) : List Int
     let next ← step state value
     run step next rest
 
-/-- The loop induction uses the actual body's full contract. It does not
-assume a successful invocation for any particular input. -/
-theorem iteration_sound {ctx inner : ParseContext} {schema : StateSchema} {layout : FrameLayout}
-    {before after : Flow} {index identity : Nat} {bounds : Integer.Interval}
-    {body : Runtime → Option Runtime} {state : Runtime} {value : Int}
+theorem enter_fits {ctx inner : ParseContext} {schema : StateSchema} {layout : FrameLayout}
+    {before : Flow} {index identity : Nat} {bounds : Integer.Interval} {state : Runtime} {value : Int}
     (context : layout.Context schema ctx.analysis)
     (localIndex : layout.integers index = .local identity)
     (analysis : inner.analysis = ctx.analysis.withIndex index bounds)
     (names : inner.names.shape = ctx.names.shape)
-    (bodySound : ∀ current, current.Fits inner layout schema (loopEntry ctx.analysis before index bounds) →
-      ∃ result, body current = some result ∧ result.Fits inner layout schema after ∧
-        Progress inner.analysis layout current result)
     (fits : state.Fits ctx layout schema ⟨before.path, ctx.analysis.widen before.scalars⟩)
     (within : bounds.Contains value) :
-    ∃ result, iteration layout index body state value = some result ∧
-      result.Fits ctx layout schema ⟨after.path, ctx.analysis.widen before.scalars⟩ ∧
-      Progress ctx.analysis layout state result := by
+    (enter layout index value state).Fits inner layout schema (loopEntry ctx.analysis before index bounds) := by
   let entered := enter layout index value state
   have enteredGlobals : schema.Fits entered.shared.globals := by
     simpa only [entered, enter, SharedState.local_integer_globals _ localIndex] using fits.globals
@@ -99,9 +91,28 @@ theorem iteration_sound {ctx inner : ParseContext} {schema : StateSchema} {layou
         ((state.shared.write (layout.place (.integer index)) (.integer value)).view layout).integers
       rw [state.shared.write_integer_view context.unique index value]
       exact Integer.put_fits fits.allowed.2 within
-  have enteredFits : entered.Fits inner layout schema (loopEntry ctx.analysis before index bounds) :=
-    ⟨enteredGlobals, enteredDeclared, by simpa only [names, entered, enter] using fits.strings,
-      enteredAllowed, fits.effects⟩
+  exact ⟨enteredGlobals, enteredDeclared, by simpa only [names, entered, enter] using fits.strings,
+    enteredAllowed, fits.effects⟩
+
+/-- The loop induction uses the actual body's full contract. It does not
+assume a successful invocation for any particular input. -/
+theorem iteration_sound {ctx inner : ParseContext} {schema : StateSchema} {layout : FrameLayout}
+    {before after : Flow} {index identity : Nat} {bounds : Integer.Interval}
+    {body : Runtime → Option Runtime} {state : Runtime} {value : Int}
+    (context : layout.Context schema ctx.analysis)
+    (localIndex : layout.integers index = .local identity)
+    (analysis : inner.analysis = ctx.analysis.withIndex index bounds)
+    (names : inner.names.shape = ctx.names.shape)
+    (bodySound : ∀ current, current.Fits inner layout schema (loopEntry ctx.analysis before index bounds) →
+      ∃ result, body current = some result ∧ result.Fits inner layout schema after ∧
+        Progress inner.analysis layout current result)
+    (fits : state.Fits ctx layout schema ⟨before.path, ctx.analysis.widen before.scalars⟩)
+    (within : bounds.Contains value) :
+    ∃ result, iteration layout index body state value = some result ∧
+      result.Fits ctx layout schema ⟨after.path, ctx.analysis.widen before.scalars⟩ ∧
+      Progress ctx.analysis layout state result := by
+  let entered := enter layout index value state
+  have enteredFits := enter_fits context localIndex analysis names fits within
   obtain ⟨finished, executed, finishedFits, progressed⟩ := bodySound entered enteredFits
   let result := restore layout index state finished
   have globals : schema.Fits result.shared.globals := by
