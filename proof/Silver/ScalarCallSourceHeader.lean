@@ -1,5 +1,6 @@
 module
 
+public import Silver.ScalarCallMixedGroupMarks
 public import Silver.ScalarCallSourceFormals
 
 @[expose] public section
@@ -103,6 +104,7 @@ inductive OpeningAt (text : Source) (catalog : Visibility.Catalog) (callee : Cal
       (¬ ∃ after, PunctuationAt text nameAfter "(" after) → OpeningAt text catalog callee position nameAfter .bare
   | inputs {cursor} : (sourceSignature catalog callee).count ≠ 0 →
       PunctuationAt text nameAfter "(" cursor → position < cursor → ValidWindow catalog callee →
+      Mixed.GroupScan.contains text cursor .matchingClose = true →
       OpeningAt text catalog callee position nameAfter
         (.inputs cursor (sourceSignature catalog callee).formalFirst (sourceSignature catalog callee).count)
 
@@ -112,7 +114,8 @@ def readOpening (text : Source) (catalog : Visibility.Catalog) (callee : Callee)
   let item := sourceSignature catalog callee
   if item.count = 0 then
     if cursor = 0 then some .bare else none
-  else if position < cursor ∧ ValidWindow catalog callee then some (.inputs cursor item.formalFirst item.count)
+  else if position < cursor ∧ ValidWindow catalog callee ∧ Mixed.GroupScan.contains text cursor .matchingClose then
+    some (.inputs cursor item.formalFirst item.count)
   else none
 
 theorem readOpening_iff {text catalog callee position nameAfter opening} :
@@ -134,15 +137,15 @@ theorem readOpening_iff {text catalog callee position nameAfter opening} :
       · rename_i valid
         cases read
         exact .inputs positive ((punctuation_iff (by decide)).mpr ⟨rfl, Nat.ne_of_gt (Nat.zero_lt_of_lt valid.1)⟩)
-          valid.1 valid.2
+          valid.1 valid.2.1 valid.2.2
       · contradiction
   · intro written
     cases written with
     | bare zero absent =>
       simp [readOpening, zero, (no_punctuation_iff (by decide)).mp absent]
-    | inputs positive written advanced valid =>
+    | inputs positive written advanced valid matched =>
       have token := (punctuation_iff (by decide)).mp written
-      simp [readOpening, positive, token.1, advanced, valid]
+      simp [readOpening, positive, token.1, advanced, valid, matched]
 
 structure Header where
   callee : Callee
@@ -216,7 +219,7 @@ theorem OpeningAt.bounds {text catalog callee position after opening} (bounded :
       0 < first ∧ 0 < count ∧ first + count - 1 ≤ inputLimit catalog callee := by
   cases source with
   | bare => trivial
-  | inputs positive written _ window =>
+  | inputs positive written _ window _ =>
     obtain ⟨token, found⟩ := (punctuation_iff (by decide)).mp written
     have advanced := Compose.Expressions.model_fixed_advances text after "(" false bounded
       (by decide) (token ▸ found)

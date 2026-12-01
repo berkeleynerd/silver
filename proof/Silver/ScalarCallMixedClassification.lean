@@ -1,5 +1,6 @@
 module
 
+public import Silver.ScalarCallMixedBooleanExecution
 public import Silver.ScalarCallMixedGroupMarks
 public import Silver.ScalarPrecedenceGroupRuns
 
