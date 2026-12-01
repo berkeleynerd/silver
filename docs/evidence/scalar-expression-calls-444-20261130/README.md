@@ -1780,3 +1780,58 @@ source SHA-256. The allocation remains native 0–3, initializer 4, control sour
 Physical statement/control traversal, Main/closed/package initializer and
 callable-prefix construction, final program endpoints, complete native/Lean
 assurance, regression/Rosetta closure and independent final review remain open.
+
+## Package initializer observations — December 1, 04:27 UTC
+
+The [run index](resumed-0427-run-index.json) retains the 75 terminal focused
+attempts after 03:45 through 04:27 UTC: 27 successes, 47 failures and one
+interruption. This is a warm incremental checkpoint with fresh successful axiom
+audits, not complete feature assurance. Failed attempts retain their outcomes.
+The existing artifact manifest records each compressed source event/log and
+evidence file; every newly compressed file was decompressed and checked against
+its original bytes.
+
+`4acbbc657f` connects package initializer readers to the stored source-identity
+layout and completed callable prefix. Run `20261201T041119-5f9eec77c12f`
+passes 78,340 audited declarations. The native callback binding at
+`177be056df` passes `20261201T042541-76a2567e1355`: 876 modules and 78,496
+declarations. All 2,163 captured input hashes match that committed source.
+The Integer call retains its explicit self mask; the Boolean call retains the
+context mask but supplies the original empty input mask. The array-free package
+frame is proved independent of the physical array pool, while the pool remains
+an explicit callback input.
+
+`082115fd24` proves the physical header/semicolon bounds and the native
+Integer/Boolean installation steps' preservation of stored reader facts.
+`20261201T042129-3bcf5f455d4d` passes 874 modules / 78,390 declarations.
+`d2ed3fca38` then recovers formed and admitted original declaration rows from
+successful native branches, with the next stored facts. Its run
+`20261201T042257-7a61fb46a825` passes 880 modules / 78,512 declarations;
+all 2,162 captured inputs match. These lemmas still require the enclosing
+physical declaration traversal and caller invariants to be constructed.
+
+The text-initializer correspondence repair at `7cfd2e0c4e` preserves every
+native declaration guard and compares installed fields only after acceptance.
+A failed native Character close can retain unused fields while returning a
+zero cursor; it must not be equated with a fully cleared rejected operand.
+Both sides still produce the same rejected declaration state.
+`20261201T041139-c4c2f87b9064` passes 756 modules / 61,014 declarations.
+The recursive Character success-field proof at `a0926d5c80` passes
+`20261201T041813-866db6c6916a` (763 / 61,771), and String trace/budget
+reconstruction at `1a3bcff0c5` passes `20261201T041927-85775c4ee3c8`
+(254 / 27,802). Their remaining semantic/source joins are not yet claimed.
+
+Ordinary control leaves, guard domains and loop blocks at `1e12b65e58` pass
+`20261201T041707-cd02c42449f5` (683 / 55,826). The original application-tail
+and package effect transport are integrated at `da378791c8` and `2ac8731a2f`;
+their retained runs are `20261201T040713-4e816da61b48` and
+`20261201T040825-838affd05cba`. Original ordinary source selectors are integrated
+at `651188b9e0`, with run `20261201T041159-18f94e248ee6` (507 / 47,699).
+
+Native containing-unit run `20261130T211729-e7b57117a8fc` is still active on
+frozen Ada. At 04:26:39 its active entity is `Alternative_Body`, after the
+earlier `Loop_Body` process exited. This is progress, not a terminal proof
+result or a count of remaining obligations. Live affinity inspection found
+no proof/solver thread outside guest CPUs 0–7; Linux detects eight CPUs.
+Allocation remains native 0–3 and focused workers 4, 5, 6 and 7. No complete
+checkpoint or supported-feature/merge-ready claim is made.
