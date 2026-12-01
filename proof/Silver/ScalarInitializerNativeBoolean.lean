@@ -38,7 +38,7 @@ structure Checked (tokens : List String) : Prop where
   header : functionHeader "boolean_declaration_at" "is" tokens = some signature
   body : BooleanDeclarationNative.SourceChecks.ordinaryFunction "boolean_declaration_at" tokens = some bodyTokens
 
-abbrev Reader := Source → ParseContext → Nat → ActiveFlow → Nat → ArrayBindings.InitializerCells.Storage → Visibility.Catalog → ConditionResult
+abbrev Reader := Source → ParseContext → Nat → ActiveFlow → Nat → ArrayBindings.InitializerCells.Storage → Visibility.Catalog → ConditionResult × ScalarReadEffects.ReadEffect
 
 /-- The syntax of the unique call above fixes its source expression to
 State.Array_Names.Values. The physical component field of that very state
@@ -46,7 +46,7 @@ is interval-valued. The old lexical command frame supplies the other
 arguments, all of which are unchanged by this field projection. -/
 def imports (reader : Reader) (cells : ArrayBindings.InitializerCells.Storage) (catalog : Visibility.Catalog) : BooleanDeclarationNative.Imports :=
   {BooleanDeclarationNative.modelImports with
-    conditionInto := fun text c pos facts count _ => reader text c.model pos facts count cells catalog}
+    conditionInto := fun text c pos facts count _ => (reader text c.model pos facts count cells catalog).1}
 
 def run (reader : Reader) (text : Source) (state : ParserState) (cells : ArrayBindings.InitializerCells.Storage)
     (arguments : Bool) (catalog : Visibility.Catalog) : ParserState :=
@@ -66,7 +66,7 @@ theorem run_eq (reader : Reader) (text : Source) (state : ParserState) (cells : 
     let parts := booleanDeclarationParts text state
     run reader text state cells arguments catalog = finish text state arguments
       (reader text (booleanDeclarationContext state parts) parts.valueFirst (booleanDeclarationFacts state)
-        state.scalarNames.length cells catalog).after := by
+        state.scalarNames.length cells catalog).1.after := by
   let i := imports reader cells catalog
   have parts (t : Source) (s : ParserState) : BooleanDeclarationNative.parts i t s = booleanDeclarationParts t s :=
     BooleanDeclarationNative.model_parts t s
@@ -80,7 +80,7 @@ theorem run_eq (reader : Reader) (text : Source) (state : ParserState) (cells : 
   rw [BooleanDeclarationNative.denotation]
   simp only [BooleanDeclarationNative.equation, parts, reject, facts, finish]
   change (if _ then invalidState else
-    let after := (reader text (BooleanDeclarationNative.elaborationContext i state _).model _ _ _ _ catalog).after
+    let after := (reader text (BooleanDeclarationNative.elaborationContext i state _).model _ _ _ _ catalog).1.after
     let following := fixedAfter text after ";" false
     if following ≤ state.position then invalidState else addBooleanBinding state _ following) = _
   rw [context]
