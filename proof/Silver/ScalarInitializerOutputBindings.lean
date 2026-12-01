@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarInitializerParameterFrames
 public import Silver.ScalarCallOutputPrefixExecution
+public import Silver.ScalarProcedureLayout
 
 @[expose] public section
 
@@ -151,5 +152,65 @@ theorem SourceAt.installed {file frame count catalog static lengths formals rows
     · change Bindings.Fits final.names.shape _ _; rw [names]; exact fit.strings
     · change (Predicate.initialFacts (decide (final.dynamicFirst ≠ 0))).Allows _ _ _
       rw [arguments]; exact fit.allowed.1
+
+private theorem parameterTargetRange (i b : Nat) (formals : List ScalarProcedures.Formal) (analysis : Integer.Analysis) :
+    ∀ id bounds, Target.integer id bounds ∈ ScalarProcedures.parameterTargets i b formals →
+      (ScalarProcedures.parameterAnalysis i formals analysis).declared id = some bounds := by
+  induction formals generalizing i b analysis with
+  | nil => simp [ScalarProcedures.parameterTargets]
+  | cons formal tail ih =>
+    rcases formal with ⟨mode, domain⟩
+    cases domain with
+    | array _ => exact ih i b analysis
+    | boolean =>
+      intro id bounds present
+      rcases List.mem_cons.mp present with impossible | later
+      · contradiction
+      · exact ih i (b + 1) analysis id bounds later
+    | integer declared =>
+      intro id bounds present
+      rcases List.mem_cons.mp present with first | later
+      · cases first
+        rw [ScalarProcedures.parameterAnalysis, ScalarProcedures.parameterAnalysis_preserves (Nat.le_refl _)]
+        simp only [Integer.put, ↓reduceIte]
+      · exact ih (i + 1) b _ id bounds later
+
+/-- Integer copy-back follows the original formal order. An in-out value lies
+in the readable-input group, while an out-only value lies in the subsequent
+output group; both have their source-declared subtype at the final body cursor. -/
+theorem SourceAt.outputTargetRange {file locals bound catalog static lengths rows final}
+    (inputs : ProcedureInputFramesAt locals locals.firstProcedureParameter bound)
+    (outputs : SourceAt file bound locals.scalarNames.length catalog static lengths
+      (formalWindow bound) bound rows final)
+    (valid : Expressions.ValidState file.prefixBytes locals) (first : 0 < locals.firstProcedureParameter)
+    {id bounds} (member : Target.integer id bounds ∈ ScalarProcedures.outputTargets locals.scalarNames.length
+      locals.booleanNames.length bound.scalarNames.length bound.booleanNames.length (Initializers.procedureFormals locals)) :
+    (procedurePrefixContext final locals.scalarNames.length).analysis.declared id = some bounds := by
+  let fs := Initializers.procedureFormals locals
+  let count := locals.scalarNames.length
+  have same : Initializers.procedureFormals bound = fs := by
+    have fields := congrArg Initializers.procedureFormals inputs.fields
+    exact fields
+  have order := outputs.windowDomains.trans (congrArg ScalarProcedures.outTypes same)
+  have layout := outputs.outputTables (inputs.valid valid first).2.2.2.2.2.1.1
+  rw [order] at layout
+  have full : (procedurePrefixContext final count).analysis.declared =
+      (ScalarProcedures.parameterAnalysis bound.scalarNames.length (ScalarProcedures.outFormals fs)
+        (procedurePrefixContext bound count).analysis).declared := by
+    rw [ScalarProcedures.parameterAnalysis_declared, ScalarProcedures.outFormals_domains]
+    exact layout
+  rw [full]
+  rcases ScalarProcedures.outputTargets_members _ _ _ _ _ _ member with input | output
+  · have within := ScalarProcedures.parameterTargets_within _ _ _ _ input
+    change id ≤ locals.scalarNames.length + ScalarProcedures.integerCount
+      ((ScalarProcedures.inputFormals fs).map ScalarProcedures.Formal.domain) at within
+    rw [ScalarProcedures.inputFormals_domains] at within
+    have low : id ≤ bound.scalarNames.length := inputs.lengths.1.symm ▸ within
+    rw [ScalarProcedures.parameterAnalysis_preserves low]
+    have boundAnalysis := inputs.arrayAnalysis valid first count (Nat.le_refl _)
+    change (ArrayViews.analysis bound.arrayNames.names (functionScalarAnalysis bound count)).declared id = some bounds
+    rw [boundAnalysis]
+    exact parameterTargetRange _ _ _ _ id bounds input
+  · exact parameterTargetRange _ _ _ _ id bounds output
 
 end Silver.ScalarFunctions.Occurrence.Mixed.OutputPrefix
