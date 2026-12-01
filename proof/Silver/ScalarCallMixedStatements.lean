@@ -1,5 +1,6 @@
 module
 
+public import Silver.ScalarCallStatementRuntime
 public import Silver.ScalarCallArrayWriteReading
 public import Silver.ScalarOutputStatementReading
 
@@ -12,29 +13,6 @@ public import Silver.PackageSharedCallSafety
 
 namespace Silver.ScalarFunctions.Occurrence.Mixed.Statements
 open Predicate Packages PackageBindings ApplicationPackages ApplicationPackageBodies.Basic
-
-structure Runtime where
-  shared : SharedState
-  values : Bindings.Values
-  input : Source
-  inputValid : Bool
-  effects : List Sequence.Effect := []
-
-def Runtime.state (s : Runtime) (layout : FrameLayout) : State :=
-  ⟨s.values, s.input, s.inputValid, (s.shared.view layout).integers, (s.shared.view layout).booleans⟩
-
-structure Runtime.Fits (s : Runtime) (ctx : ParseContext) (layout : FrameLayout)
-    (schema : StateSchema) (flow : Flow) : Prop where
-  globals : schema.Fits s.shared.globals
-  declared : Integer.Fits ctx.analysis.declared (s.shared.view layout).integers
-  strings : Bindings.Fits ctx.names.shape s.input s.values
-  allowed : flow.Allows s.inputValid s.input.length (s.effects.contains .reject) (s.shared.view layout).integers
-  effects : ∀ effect ∈ s.effects, effect.Valid
-
-structure Environment where
-  functions : ExpressionFunctions.Prefix
-  procedures : ScalarProcedures.Environment
-  library : RoutineLibrary
 
 /-- Scalar destinations share one mixed RHS, including a whole function call.
 The source relation below chooses the target at the original statement cursor. -/
@@ -71,12 +49,6 @@ def Block.check (ctx : ParseContext) (static : Bodies) (flow : Flow) : Block →
     let first ← head.check ctx static flow
     let rest ← Block.check ctx static first.flow tail
     return ⟨rest.flow, first.obligations ++ rest.obligations⟩
-
-def Runtime.write (s : Runtime) (layout : FrameLayout) (target : Target) (value : ScalarFunctions.Value) : Runtime :=
-  {s with shared := s.shared.write (layout.place (ScalarProcedures.targetCell target)) value}
-
-def Runtime.emit (s : Runtime) (effect : Sequence.Effect) : Runtime :=
-  {s with effects := s.effects ++ [effect]}
 
 def Statement.run (ctx : ParseContext) (env : Environment) (layout : FrameLayout)
     (s : Runtime) : Statement → Option Runtime
