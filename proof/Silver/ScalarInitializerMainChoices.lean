@@ -104,26 +104,29 @@ private theorem project_object (control : α → ParserState) (value : Option α
 attribute [local irreducible] Mixed.FunctionBodyNative.declaration Mixed.ProcedureBodyNative.declaration
   arrayTypeDeclarationAt subtypeDeclarationAt
 
+theorem ObjectResults.arms {calls text state arguments info} {object : α → ParserState} {read : ObjectKind → Option α}
+    (native : ObjectResults calls text state arguments info object read) :
+    Arm.read calls text state arguments (mainCatalog state info) = fun a => project (Choice.control object)
+      (candidate calls.function calls.procedure text state arguments read a) := by
+  funext a
+  cases a with
+  | function | procedure | arrayType | subtype => rfl
+  | integer => exact native.integer.trans (project_object object _).symm
+  | array => exact native.array.trans (project_object object _).symm
+  | boolean => exact native.boolean.trans (project_object object _).symm
+  | character => exact native.character.trans (project_object object _).symm
+
 theorem declaration_choice {calls text state arguments info} {object : α → ParserState} {read : ObjectKind → Option α}
     (native : ObjectResults calls text state arguments info object read) :
     declaration calls text state arguments info =
       project (Choice.control object) (choose calls.function calls.procedure text state arguments object read) := by
   let row := candidate calls.function calls.procedure text state arguments read
-  have same : Arm.read calls text state arguments (mainCatalog state info) =
-      fun a => project (Choice.control object) (row a) := by
-    funext a
-    cases a with
-    | function | procedure | arrayType | subtype => rfl
-    | integer => exact native.integer.trans (project_object object _).symm
-    | array => exact native.array.trans (project_object object _).symm
-    | boolean => exact native.boolean.trans (project_object object _).symm
-    | character => exact native.character.trans (project_object object _).symm
   change (match select _ arms with
     | some a => Arm.read calls text state arguments (mainCatalog state info) a
     | none => calls.string text state arguments (mainCatalog state info)) =
     project (Choice.control object) (match select (fun a => project (Choice.control object) (row a)) arms with
       | some a => row a | none => (read .string).map .object)
-  rw [same, native.string]
+  rw [native.arms, native.string]
   cases select (fun a => project (Choice.control object) (row a)) arms with
   | some a => rfl
   | none => exact (project_object object _).symm

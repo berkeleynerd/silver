@@ -21,13 +21,15 @@ private theorem appendChecks_discharged {first second}
 
 /-- Every nonempty iteration has the original dispatch result, the reached
 prefix and its source checks. The native begin test stops this traversal. -/
-inductive At (p : Program) : Cursor → Cursor → List Declaration → Option (List Predicate.Check) → Prop
+inductive Walk (p : Program) (observed : Cursor → Prop) : Cursor → Cursor → List Declaration → Option (List Predicate.Check) → Prop
   | done (s : Cursor) : s.parser.position ≠ 0 → fixedAfter p.file.prefixBytes s.parser.position "begin" true ≠ 0 →
-      At p s s [] (some [])
+      Walk p observed s s [] (some [])
   | next {s middle final row rest headChecks tailChecks} : s.parser.position ≠ 0 →
       fixedAfter p.file.prefixBytes s.parser.position "begin" true = 0 →
-      p.ObjectResults s → Step p s middle row headChecks → At p middle final rest tailChecks →
-      At p s final (row.toList ++ rest) (appendChecks headChecks tailChecks)
+      observed s → Step p s middle row headChecks → Walk p observed middle final rest tailChecks →
+      Walk p observed s final (row.toList ++ rest) (appendChecks headChecks tailChecks)
+
+abbrev At (p : Program) := Walk p p.ObjectResults
 
 private theorem leading {p : Program} {s middle : Cursor} {row : Option Declaration} {rest : List Declaration}
     (source : SourceRow p s middle row) (advance : s.parser.position < middle.parser.position)
@@ -74,7 +76,7 @@ private theorem appendRow {p : Program} {s middle final : Cursor} {row : Option 
 type, expression function, ordinary function and procedure in order. The
 outer frame at begin contains precisely the executed initializer values. Its
 callable environments contain precisely the completed source declarations. -/
-theorem At.elaboration {p initial final rows checks} (path : At p initial final rows checks)
+theorem Walk.elaboration {p observed initial final rows checks} (path : Walk p observed initial final rows checks)
     (valid : p.file.Valid) (first : p.file.first ≤ initial.parser.position)
     (bounded : initial.parser.position ≤ p.file.prefixBytes.length + 1) (seed : Ready p initial)
     {args start} (entry : args.Fits p.context) (fit : initial.facts.Fits args start) :
@@ -93,5 +95,7 @@ theorem At.elaboration {p initial final rows checks} (path : At p initial final 
     refine ⟨finished, ⟨tail.beginToken, formed, admitted, finished.objects,
       appendChecks_discharged step.obligations tail.obligations,
       ordered_execution entry formed admitted fit⟩, leading step.rowSource step.advances positions⟩
+
+abbrev At.elaboration {p initial final rows checks} (path : At p initial final rows checks) := Walk.elaboration path
 
 end Silver.ScalarFunctions.Initializers.MainWalk

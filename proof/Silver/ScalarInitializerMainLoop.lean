@@ -17,9 +17,11 @@ theorem Step.native {p s next row checks} (source : Step p s next row checks) (o
     rw [chosen] at same
     exact same
 
-theorem At.positive {p s final rows checks} (path : At p s final rows checks) : s.parser.position ≠ 0 := by
+theorem Walk.positive {p observed s final rows checks} (path : Walk p observed s final rows checks) : s.parser.position ≠ 0 := by
   cases path with
   | done _ positive _ | next positive _ _ _ _ => exact positive
+
+theorem At.positive {p s final rows checks} (path : At p s final rows checks) : s.parser.position ≠ 0 := Walk.positive path
 
 theorem At.native {p s final rows checks} (path : At p s final rows checks) :
     Iterations p.file.prefixBytes (fun frame => declaration p.native p.file.prefixBytes frame p.arguments p.library) s.parser final.parser := by
