@@ -65,6 +65,22 @@ private theorem target_kind {s : Site} {p f} (found : (s.target p f).after ≠ 0
         rw [ite_eq_right accepted]
         exact Or.inr ⟨rfl, (not_or.mp accepted).1, rfl⟩
 
+/-- A selected writable scalar is an active unqualified row of the appropriate kind. -/
+theorem WritableAt.bare_cell {s : Site} {f row} (original : WritableAt s f row) :
+    match ScalarProcedures.targetCell (procedureTargetIdentity s.ctx row.target) with
+    | .integer i => (0 < i ∧ i ≤ s.ctx.scalarNames.length) ∧ (ScalarExpression.binding s.ctx.scalarNames i).qualifierFirst = 0
+    | .boolean i => (0 < i ∧ i ≤ s.ctx.booleanNames.length) ∧ (BooleanBindings.binding s.ctx.booleanNames i).qualifierFirst = 0 := by
+  have positive := original.target ▸ original.accepted
+  have selected := target_kind positive
+  have bounds := procedureTargetActual_bounds s.text.bytes s.ctx row.first s.before.scan.facts f
+  change (s.target row.first f).scalar ≤ s.ctx.scalarNames.length ∧ (s.target row.first f).flag ≤ s.ctx.booleanNames.length at bounds
+  rw [← original.target] at bounds selected
+  rcases selected with ⟨scalar, found⟩ | ⟨missing, flag, found⟩
+  · rw [procedureTargetIdentity, ite_eq_right scalar]
+    exact ⟨⟨Nat.pos_of_ne_zero scalar, bounds.1⟩, scalar_bare (s := s) found scalar⟩
+  · rw [procedureTargetIdentity, ite_eq_left missing]
+    exact ⟨⟨Nat.pos_of_ne_zero flag, bounds.2⟩, boolean_bare (s := s) found flag⟩
+
 private def packCell (k : ScalarKind) (i : Nat) : Cell := match k with | .integer => .integer i | .boolean => .boolean i
 
 private def asPlace (k : ScalarKind) : Address → Place
