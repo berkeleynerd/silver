@@ -1344,3 +1344,89 @@ package/root focused rotation 5, full reader certificate 6, and reader/statement
 integration 7. The native containing-unit run and full reader certificate remain
 active. Complete compiler/Lean assurance, final endpoint integration, applicable
 full regression coverage and final Rosetta/review reconciliation remain open.
+
+## Invocation frames and original call wrappers — 2026-12-01 through 00:45 UTC
+
+The [next focused index](resumed-0045-run-index.json) covers 80 attempts that
+finished after the previous cutoff and by 00:45 UTC: 24 successes, 55 failures
+and one interrupted trial. These are development checks, chiefly small Lean
+elaboration attempts. They are not 80 complete assurance runs. Retained logs
+and input inventories preserve the unsuccessful attempts and their outcomes.
+
+| Integrated scope | Delivery commit | Successful managed evidence |
+| --- | --- | --- |
+| Raw initializer/header checks and argument entry | `aa7415b431` | `20261201T000200-26e3a099bd2c`: 451 modules / 38,853 declarations |
+| Expression result/native input equivalence | `8b39888970` | `20261201T000334-5b3e1fd37b7a`: 687 / 65,133 |
+| Original null/scalar assignment execution and shared-state locality | `d4c3a43ca0`, `d6003dc40e` | `20261201T000535-1fc595aa7436`: 500 / 44,842; `20261201T001235-8029373ea7a4`: 505 / 45,030 |
+| Initializer Length_At comparison and closed parameter frames | `4f4d0ac061`, `6e8a110f57` | `20261201T001006-a7e40ec912ad`: 312 / 32,175; `20261201T002547-de14d435a5fe`: 594 / 49,226 |
+| Native argument delimiter/selection/effects and complete input loop | `bc347bf512`, `48b3b30a45`, `e0c7e10489` | `20261201T001456-50310f942f68`: 290 / 31,012; `20261201T001916-44b41a4190f6`: 502 / 42,156; `20261201T003518-8fc8086d108e`: 504 / 42,401 |
+| Expression_Body and interleaved package routine prefix | `73c56db71c` | `20261201T002348-a9c3b63a23f7`: 831 / 72,004 |
+| Procedure body/declaration wrappers and unchanged header | `a75660411e` | `20261201T003101-73a48a379b31`: 433 / 42,987 |
+| Concrete original initializer readers and output installation | `3eb2cf1605`, `a190f9e220` | `20261201T004026-cb419baace93`: 605 / 49,677 |
+| Original Read_User_Call and complete watch-independent result projection | `67dd2cdc3e` | `20261201T003830-58800edc4cf3`: 505 / 42,457 |
+
+Module/declaration counts describe each audit's import closure and must not be
+added together. The worker successes precede delivery integration; their
+captured inputs remain the basis of those claims. The output-installation
+result imports the lead's then-uncommitted OutputPrefixExecution module, whose
+bytes are captured in the worker inventory. The lead's combined reconciliation
+is still pending at this cutoff.
+
+The reached initializer grammar now derives each operand's source facts from
+its actual declaration state, mask and interval-valued cells. Output RHSs use
+one fixed pre-output invocation frame; the resulting vector is installed in
+formal order before the ordinary body. Original call wrappers preserve both
+the value/cursor and the full read effects, including rejected paths. These
+joins do not yet establish the final program guarantee.
+
+The lead's routine batch first failed on namespace/record and Option-bind
+reductions; fixes preserve its statements and domains. A separate bounded
+435-token Procedure_Prefix diagnostic then grew to about 18 GiB RSS in roughly
+two minutes. The lead interrupted that local batch and split the renderer's
+lexical reductions at token boundaries, retaining kernel checks for every
+piece. The full source-certificate and native jobs were not interrupted.
+Fragments remain diagnostic candidates until connected to the authoritative
+whole-file extraction.
+
+At 00:45 UTC, native containing-unit run `20261130T211729-e7b57117a8fc`
+remains active on CPUs 0–3. Source run `20261130T220828-162aa2141b1b`
+has passed all eight OutputBodyLines chunks and is building the aggregate
+certificate on CPU 6. Initializer, delivery/package and statement workers use
+CPUs 4, 5 and 7 respectively. The host detects eight CPUs; inspected live
+threads remain inside 0–7. Selected proof-worker settings remain GPT-6.2 Astra
+Max; live lead settings are not exposed.
+
+The explicit remaining source/model work includes output and text statements,
+array writes, procedure-call transfers, branch and loop composition, ordinary
+declaration carriers, interleaved Main/package declarations and both final
+program endpoints. Legacy call-free source assertions must be replaced or
+reconnected to the actual new readers. Complete native/Lean assurance,
+applicable regression coverage, final Rosetta records and independent delivery
+review follow that integration. The draft feature is not merge-ready.
+
+### Routine reconciliation at 00:48 UTC
+
+Delivery run `20261201T004815-b72d672933a0` passes the combined routine,
+initializer output/Main-entry and bounded native-fragment targets: 636 modules,
+54,637 declarations, with the usual three foundations. Its build took 9.057 s
+using the preceding focused builds; its fresh audit took 5.885 s. It is a warm
+focused reconciliation, not a clean or complete Lean checkpoint. The
+[00:50 index](resumed-0050-run-index.json) includes this result and its failed
+predecessors. Root proof commit `14b80b5984` retains the six production modules;
+`d06f3a7f98` integrates the Main runtime entry.
+
+The split Procedure_Prefix and Function_Body_At fragment checks compiled in
+33 s and 60 s in the preceding failed batch. That batch still failed because
+the ordinary-function execution theorem needed an explicit Option-bind
+reduction. The successful reconciliation reused those fragment objects and
+rechecked the repaired theorem. These are checks against extracted original
+fragments, with exact full-file binding still required. No native source or
+admission domain changed in this repair.
+
+The original group-scanner semantics and Main type-declaration preservation
+integrate as `1a8da2a085` and `c8b3500104`, backed by worker checks
+`20261201T004721-67b2ad7ac8a5` (115 modules / 12,310 declarations) and
+`20261201T004855-b8c9b7e46732` (593 / 49,293). The latter preserves object
+stores while extending subtype/named-array metadata and collecting both bound
+checks. The full source-certificate run has now completed its aggregate
+certificate and continues with the final helper target and fresh audit.
