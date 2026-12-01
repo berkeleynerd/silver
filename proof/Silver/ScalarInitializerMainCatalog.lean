@@ -44,11 +44,11 @@ theorem At.noncallable {text library state next prior} (frame : At text library 
   · rw [fields.functions, types, catalogSignatures_typePrefix _ _ _ frame.metadata frame.known.functions]; exact frame.locals.signatures
   · rw [fields.functions]; exact frame.metadata
 
-private theorem objectFields (file : OriginalFile) (s : ParserState) (caller : Caller) (value : StoredObject) :
+theorem objectFields (file : OriginalFile) (s : ParserState) (caller : Caller) (value : StoredObject) :
     NoncallableTypeExtension s (value.control file s caller) := by
   cases value <;> exact ⟨rfl, rfl, [], (List.append_nil _).symm⟩
 
-private theorem typeFields {text arguments state kind next} (read : readMainType text arguments state = some (kind, next)) :
+theorem typeFields {text arguments state kind next} (read : readMainType text arguments state = some (kind, next)) :
     NoncallableTypeExtension state next := by
   dsimp only [readMainType] at read
   split at read

@@ -7,7 +7,7 @@ public import Silver.ScalarInitializerClosedBodyRanges
 namespace Silver.ScalarFunctions.Initializers
 open Occurrence Compose Integer Predicate
 
-private theorem IntegerSourceAt.nextValid {file arguments state before ctx s integers read}
+theorem IntegerSourceAt.nextValid {file arguments state before ctx s integers read}
     (source : IntegerSourceAt file arguments state before ctx s integers read)
     (valid : Expressions.ValidState file.prefixBytes state) (ready : ScalarMetadata.HeaderReady state.scalarNames) :
     Expressions.ValidState file.prefixBytes (read.nextState (s.caller ctx before) state) ∧
@@ -35,7 +35,7 @@ private theorem IntegerSourceAt.nextValid {file arguments state before ctx s int
   exact ⟨⟨cursor, valid.2.1, valid.2.2.1, valid.2.2.2.1,
       valid.2.2.2.2.1, extended, valid.2.2.2.2.2.2⟩, ready.append (item := binding) inhab (fun _ => inside)⟩
 
-private theorem BooleanSourceAt.nextValid {file arguments state before ctx s conditions read}
+theorem BooleanSourceAt.nextValid {file arguments state before ctx s conditions read}
     (source : BooleanSourceAt file arguments state before ctx s conditions read)
     (valid : Expressions.ValidState file.prefixBytes state) : Expressions.ValidState file.prefixBytes (read.nextState file state) := by
   let parts := booleanDeclarationParts file.prefixBytes state

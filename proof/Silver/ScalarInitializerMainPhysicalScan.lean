@@ -69,10 +69,11 @@ private theorem selectedStep {r p s} (input : OperandInputs r p s) (routines : C
 the file's input stores, reconstruct each reached source step from the
 successful native scanner, check its obligations, and seed the next step
 with the exact newly captured intervals and source-ordered callable prefix. -/
-theorem recoverWith {invariant : MainWalk.Cursor → Prop} {r : Readers} {p : MainWalk.Program} {args : Inputs} (file : p.file.Valid) (entry : args.Fits p.context)
+theorem recoverWithDomain {invariant : MainWalk.Cursor → Prop} {r : Readers} {p : MainWalk.Program} {args : Inputs} (file : p.file.Valid) (entry : args.Fits p.context)
     (readers : ∀ s, p.file.first ≤ s.parser.position → s.parser.position ≤ p.file.prefixBytes.length + 1 →
       Ready p s → invariant s → MainPhysical.OperandInputs r p s ∧ Callables p s)
-    (preserved : ∀ {s next row checks}, MainWalk.Step p s next row checks → invariant s → invariant next) (fuel : Nat)
+    (preserved : ∀ {s next row checks}, MainWalk.Step p s next row checks → Ready p s → Ready p next →
+      next.parser.position ≤ p.file.prefixBytes.length + 1 → invariant s → invariant next) (fuel : Nat)
     {s : MainWalk.Cursor} {stores : Stores} (first : p.file.first ≤ s.parser.position)
     (bound : s.parser.position ≤ p.file.prefixBytes.length + 1) (ready : Ready p s) (fit : s.facts.Fits args stores) (initial : invariant s)
     (accepted : (scan r p fuel (Cursor.state s)).control.position ≠ 0) :
@@ -103,10 +104,22 @@ theorem recoverWith {invariant : MainWalk.Cursor → Prop} {r : Readers} {p : Ma
           have checked := parsed.checked file first bound ready entry fit
           obtain ⟨nextStore, _, nextFit⟩ := checked.execution
           obtain ⟨final, rest, tailChecks, tail, output, last⟩ := ih (Nat.le_trans first (Nat.le_of_lt checked.advances))
-            checked.bounded checked.ready nextFit (preserved parsed initial) accepted
+            checked.bounded checked.ready nextFit (preserved parsed ready checked.ready checked.bounded initial) accepted
           exact ⟨final, row.toList ++ rest, appendChecks head tailChecks,
             .next position (by change ¬fixedAfter p.file.prefixBytes s.parser.position "begin" true ≠ 0 at more; omega)
               input parsed tail, output, last⟩
+
+theorem recoverWith {invariant : MainWalk.Cursor → Prop} {r : Readers} {p : MainWalk.Program} {args : Inputs} (file : p.file.Valid) (entry : args.Fits p.context)
+    (readers : ∀ s, p.file.first ≤ s.parser.position → s.parser.position ≤ p.file.prefixBytes.length + 1 →
+      Ready p s → invariant s → MainPhysical.OperandInputs r p s ∧ Callables p s)
+    (preserved : ∀ {s next row checks}, MainWalk.Step p s next row checks → invariant s → invariant next) (fuel : Nat)
+    {s : MainWalk.Cursor} {stores : Stores} (first : p.file.first ≤ s.parser.position)
+    (bound : s.parser.position ≤ p.file.prefixBytes.length + 1) (ready : Ready p s) (fit : s.facts.Fits args stores) (initial : invariant s)
+    (accepted : (scan r p fuel (Cursor.state s)).control.position ≠ 0) :
+    ∃ final rows checks, Walk p (MainPhysical.OperandInputs r p) s final rows checks ∧
+      Cursor.state final = scan r p fuel (Cursor.state s) ∧ invariant final := by
+  exact recoverWithDomain (invariant := invariant) file entry readers (fun step _ _ _ prior => preserved step prior) fuel
+    first bound ready fit initial accepted
 
 theorem recover {r : Readers} {p : MainWalk.Program} {args : Inputs} (file : p.file.Valid) (entry : args.Fits p.context)
     (readers : ∀ s, p.file.first ≤ s.parser.position → s.parser.position ≤ p.file.prefixBytes.length + 1 →
