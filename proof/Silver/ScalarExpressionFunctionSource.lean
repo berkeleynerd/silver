@@ -221,8 +221,11 @@ instance (text : Source) (outer : ParserState) (arguments : Bool) :
 
 /-- The header remains in the enclosing unit, even when the package reader
 addresses a pooled prefix whose first byte in this file exceeds one. -/
-theorem localHeader_advances {text : Source} {outer : ParserState} {arguments : Bool}
-    (valid : Expressions.ValidState text outer) (checked : localHeaderChecks text outer arguments) :
+theorem localHeader_advances_of_parts {text : Source} {outer : ParserState} {arguments : Bool}
+    (valid : Expressions.ValidState text outer) (allowed : ¬functionHeaderRejected text outer arguments)
+    (parameters : (functionHeaderParameters text outer arguments).position ≠ 0)
+    (resultRead : (functionHeaderResult text outer arguments).after ≠ 0)
+    (bodyStart : (functionHeaderFrame text outer arguments).position ≠ 0) :
     outer.position < (functionHeaderFrame text outer arguments).position := by
   let start := fixedAfter text outer.position "function" true
   let first := functionNameFirst text outer
@@ -231,7 +234,6 @@ theorem localHeader_advances {text : Source} {outer : ParserState} {arguments : 
   let header := functionHeaderParameters text outer arguments
   let resultStart := fixedAfter text header.position "return" true
   let result := functionHeaderResult text outer arguments
-  have allowed := checked.1
   simp only [functionHeaderRejected, not_or, Bool.not_eq_true'] at allowed
   have entered : outer.position < start :=
     Expressions.model_fixed_advances text _ "function" true valid.1 (by decide) allowed.1
@@ -241,9 +243,9 @@ theorem localHeader_advances {text : Source} {outer : ParserState} {arguments : 
   have marked : last < initial.position := Expressions.model_fixed_advances text last "(" false
     (function_nameAfter_bound text first) (by decide) allowed.2.1
   have formals : initial.position < header.position :=
-    (parametersModel_position text initial arguments).2.resolve_left checked.2.1
+    (parametersModel_position text initial arguments).2.resolve_left parameters
   have returnBound : resultStart ≤ text.length + 1 := fixedAfter_result_bound text _ "return" true (by decide)
-  have resultSpan := (functionTypeAt_span text header resultStart returnBound).resolve_left checked.2.2.1
+  have resultSpan := (functionTypeAt_span text header resultStart returnBound).resolve_left resultRead
   have returnToken : resultStart ≠ 0 := by
     intro zero
     have positive := resultSpan.1
@@ -253,9 +255,14 @@ theorem localHeader_advances {text : Source} {outer : ParserState} {arguments : 
   have resultStarts : resultStart ≤ skipAt text resultStart :=
     (ScalarExpression.skip_bounds text resultStart returnBound).1
   have typeEnds : skipAt text resultStart < result.after := resultSpan.2.1
-  have body := Expressions.model_fixed_advances text result.after "is" true resultSpan.2.2 (by decide) checked.2.2.2.1
+  have body := Expressions.model_fixed_advances text result.after "is" true resultSpan.2.2 (by decide) bodyStart
   change outer.position < fixedAfter text result.after "is" true
   omega
+
+theorem localHeader_advances {text : Source} {outer : ParserState} {arguments : Bool}
+    (valid : Expressions.ValidState text outer) (checked : localHeaderChecks text outer arguments) :
+    outer.position < (functionHeaderFrame text outer arguments).position :=
+  localHeader_advances_of_parts valid checked.1 checked.2.1 checked.2.2.1 checked.2.2.2.1
 
 def readLocal (file : OriginalFile) (grammars : Predicate.ParseContext → Visibility.Catalog → Readers file.prefixBytes)
     (outer : ParserState) (arguments : Bool) (earlier : Bodies) : Option CheckedBody := do
