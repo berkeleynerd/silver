@@ -40,7 +40,7 @@ theorem AggregateValuesAt.positive {g : Mixed.Grammar text α} {check : Componen
     (source : AggregateValuesAt g check n p out) : p ≠ 0 := by
   cases source <;> assumption
 
-private theorem aggregateNext_bound (text : Source) (after n : Nat) (bound : after ≤ text.length + 1) :
+theorem aggregateNext_bound (text : Source) (after n : Nat) (bound : after ≤ text.length + 1) :
     aggregateNext text after n ≤ text.length + 1 := by
   unfold aggregateNext
   split

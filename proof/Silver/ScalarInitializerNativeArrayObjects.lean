@@ -22,9 +22,9 @@ def installBinding (s : ParserState) (p : ArrayDeclarationParts) (following : Na
     result.cells⟩
 
 def declaration (text : Source) (state : ParserState) (before : Storage) (p : ArrayDeclarationParts)
-    (ready : Bool) (read : Nat → Option NativeArrayValues.Value) : State :=
+    (ready : Bool) (read : Nat → Option NativeArrayValues.Value) (first : Nat := arrayComponentsFirst text state p) : State :=
   if ready then
-    match scan text read p.length (arrayComponentsFirst text state p) ⟨state.arrayNames.used, before⟩ with
+    match scan text read p.length first ⟨state.arrayNames.used, before⟩ with
     | none => invalid
     | some (after, result) =>
       let following := arrayFollowing text after

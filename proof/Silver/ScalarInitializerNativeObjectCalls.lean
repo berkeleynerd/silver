@@ -61,11 +61,11 @@ structure At (r : Readers) (file : OriginalFile) (s : ParserState) (before : Fac
           (scope.earlier (Packages.initialState ctx.schema)) h.valueFirst (initializerFlow s h.first h.after before.cells))
   arrayInteger : let p := arrayDeclarationParts file.prefixBytes s
     let caller := scope.caller ctx before
-    ∀ start, NativeArrayReads.integerRaw r.integer file.prefixBytes s before.cells start p.first p.after catalog =
+    ∀ start, start ≤ file.prefixBytes.length + 1 → start ≠ 0 → NativeArrayReads.integerRaw r.integer file.prefixBytes s before.cells start p.first p.after catalog =
       NativeInteger.Operand.fromSource caller (Mixed.checkInteger (arrayComponentGrammar s p g.integers) caller
         (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells))
   arrayBoolean : let p := arrayDeclarationParts file.prefixBytes s
-    ∀ start, NativeArrayReads.booleanModel r.conditionModel file.prefixBytes s before.cells start p.first p.after catalog =
+    ∀ start, start ≤ file.prefixBytes.length + 1 → start ≠ 0 → NativeArrayReads.booleanModel r.conditionModel file.prefixBytes s before.cells start p.first p.after catalog =
       NativeBoolean.cursor (Mixed.checkBoolean (arrayComponentGrammar s p g.booleans) (scope.caller ctx before)
         (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells))
   character : characterFields (NativeTextObjects.characterResult r.text file.prefixBytes s before.cells catalog).toValueResult =

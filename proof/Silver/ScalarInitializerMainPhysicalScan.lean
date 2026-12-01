@@ -35,12 +35,13 @@ structure Callables (p : MainWalk.Program) (s : MainWalk.Cursor) : Prop where
       Ordinary.ProcedureObservations p.procedure d.file.prefixBytes s.parser p.arguments d.locals.control d.bound d.ready after.scan
 
 private theorem selectedStep {r p s} (input : OperandInputs r p s) (routines : Callables p s)
+    (count : s.parser.scalarNames.length ≤ ArrayBindings.scalarLimit)
     (accepted : (declaration r p.function p.procedure p.file.prefixBytes (Cursor.state s) p.arguments p.library).control.position ≠ 0) :
     ∃ next row checks, MainWalk.Step p s next row checks ∧
       declaration r p.function p.procedure p.file.prefixBytes (Cursor.state s) p.arguments p.library = Cursor.state next := by
   let native := declaration r p.function p.procedure p.file.prefixBytes (Cursor.state s) p.arguments p.library
   have eqControl := (declaration_control r p.function p.procedure p.file.prefixBytes (Cursor.state s) p.arguments p.library).trans
-    (declaration_choice (input.objects p.arguments p.library p.function p.procedure))
+    (declaration_choice (objects input count))
   change native.control = project (Choice.control (fun row : p.Object s =>
     Control p.file s.parser s.facts p.context (p.scope s) row.val)) (p.choose s) at eqControl
   cases parsed : p.choose s with
@@ -49,7 +50,7 @@ private theorem selectedStep {r p s} (input : OperandInputs r p s) (routines : C
     rw [parsed] at eqControl
     have positive : (nextState p s choice).control.position ≠ 0 := fun zero =>
       accepted ((congrArg ParserState.position eqControl).trans zero)
-    have next := chosen input parsed positive
+    have next := chosen input count parsed positive
     cases choice with
     | object row => exact ⟨_, _, _, .object s row parsed, next⟩
     | typeDecl kind result => exact ⟨_, _, _, .typeDecl parsed, next⟩
@@ -95,7 +96,7 @@ theorem recover {r : Readers} {p : MainWalk.Program} {args : Inputs} (file : p.f
         · rename_i success
           rw [ite_eq_right success]
           obtain ⟨input, callables⟩ := readers s first bound ready
-          obtain ⟨next, row, head, parsed, exactState⟩ := selectedStep input callables success
+          obtain ⟨next, row, head, parsed, exactState⟩ := selectedStep input callables ready.objects.scalars.count success
           rw [exactState] at accepted ⊢
           have checked := parsed.checked file first bound ready entry fit
           obtain ⟨nextStore, _, nextFit⟩ := checked.execution

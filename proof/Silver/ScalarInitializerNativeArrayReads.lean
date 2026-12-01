@@ -57,19 +57,36 @@ def integerRaw (read : NativeInteger.Reader) (text : Source) (s : ParserState) (
 
 def object (readInteger : NativeInteger.Reader) (readBoolean : ModelReader) (text : Source) (s : ParserState)
     (cells : ArrayBindings.InitializerCells.Storage) (p : ArrayDeclarationParts) (arguments : Bool)
-    (catalog : Visibility.Catalog) : NativeArrayObjects.State :=
+    (catalog : Visibility.Catalog) (first : Nat := arrayComponentsFirst text s p) : NativeArrayObjects.State :=
   if p.isBoolean then
     NativeArrayObjects.declaration text s cells p (decide (BooleanArrayDeclarationReady text s arguments p))
-      fun start => booleanValue (booleanModel readBoolean text s cells start p.first p.after catalog)
+      (fun start => booleanValue (booleanModel readBoolean text s cells start p.first p.after catalog)) first
   else
     NativeArrayObjects.declaration text s cells p (decide (ArrayDeclarationReady text s arguments p))
-      fun start => integerValue (integerRaw readInteger text s cells start p.first p.after catalog) p.componentBounds
+      (fun start => integerValue (integerRaw readInteger text s cells start p.first p.after catalog) p.componentBounds) first
 
 theorem declaration_agrees {text s cells p ready} {left right : Nat → Option NativeArrayValues.Value}
     (same : ∀ start, (left start).bind usable = (right start).bind usable) :
     NativeArrayObjects.declaration text s cells p ready left = NativeArrayObjects.declaration text s cells p ready right := by
   unfold NativeArrayObjects.declaration
   rw [scan_agrees same]
+
+private theorem declaration_supplied {text : Source} {s : ParserState} {cells : ArrayBindings.InitializerCells.Storage}
+    {p : ArrayDeclarationParts} {ready : Bool} {read : Nat → Option NativeArrayValues.Value}
+    (g : Mixed.Grammar text α) (check : Component α → Option β) (encode : β → Integer.Interval)
+    (bounded : p.position ≤ text.length + 1)
+    (same : ∀ start, start ≤ text.length + 1 → start ≠ 0 → (read start).bind usable = (NativeArrayValues.supplied g check encode start).bind usable) :
+    NativeArrayObjects.declaration text s cells p ready read =
+      NativeArrayObjects.declaration text s cells p ready (NativeArrayValues.supplied g check encode) := by
+  unfold NativeArrayObjects.declaration
+  rw [scan_supplied g check encode same _ _ _ (arrayComponentsFirst_bound _ _ _ bounded)]
+
+attribute [local irreducible] fixedAfter scalarTypeAt arrayTypeAt ScalarExpression.ArrayGrammar.read
+
+theorem headerPosition_bound (t : Source) (s : ParserState) : (arrayDeclarationParts t s).position ≤ t.length + 1 := by
+  have endpoint : (arrayDeclarationParts t s).position = fixedAfter t (fixedAfter t (arrayDeclarationParts t s).typeAfter ":=" false) "(" false := rfl
+  rw [endpoint]
+  exact fixedAfter_result_bound t _ "(" false (by decide)
 
 /-- Component readers see the same source declaration state for every slot.
 The native declaration updates only the accumulating interval pool. The two
@@ -79,26 +96,27 @@ theorem source {ri rb} (file : OriginalFile) (arguments : Bool) (s : ParserState
     (ctx : EntryContext) (scope : Scope) (g : StoredReaders file) (catalog : Visibility.Catalog)
     (integers : let p := arrayDeclarationParts file.prefixBytes s
       let caller := scope.caller ctx before
-      ∀ start, integerRaw ri file.prefixBytes s before.cells start p.first p.after catalog =
+      ∀ start, start ≤ file.prefixBytes.length + 1 → start ≠ 0 → integerRaw ri file.prefixBytes s before.cells start p.first p.after catalog =
         NativeInteger.Operand.fromSource caller (Mixed.checkInteger (arrayComponentGrammar s p g.integers) caller
           (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells)))
     (booleans : let p := arrayDeclarationParts file.prefixBytes s
-      ∀ start, booleanModel rb file.prefixBytes s before.cells start p.first p.after catalog =
+      ∀ start, start ≤ file.prefixBytes.length + 1 → start ≠ 0 → booleanModel rb file.prefixBytes s before.cells start p.first p.after catalog =
         NativeBoolean.cursor (Mixed.checkBoolean (arrayComponentGrammar s p g.booleans) (scope.caller ctx before)
           (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells))) :
     object ri rb file.prefixBytes s before.cells (arrayDeclarationParts file.prefixBytes s) arguments catalog =
       NativeArrayObjects.project (NativeArrayObjects.readingState file s before.cells)
         (readArrayDeclaration file arguments s before ctx scope g.integers g.booleans) := by
   refine Eq.trans ?_ (NativeArrayObjects.projected file arguments s before ctx scope g)
+  have bounded := headerPosition_bound file.prefixBytes s
   unfold object
   split
-  · apply declaration_agrees
-    intro start
-    rw [booleans start]
+  · apply declaration_supplied _ _ _ bounded
+    intro start within nonzero
+    rw [booleans start within nonzero]
     exact boolean_operand _ _ _ _ _
-  · apply declaration_agrees
-    intro start
-    rw [integers start]
+  · apply declaration_supplied _ _ _ bounded
+    intro start within nonzero
+    rw [integers start within nonzero]
     exact integer_operand _ _ _ _ _ _
 
 /-- At a successful object step the physical result is the component store

@@ -80,18 +80,45 @@ private theorem scan_step (text : Source) (read : Nat → Option NativeArrayValu
   | none => rfl
   | some v => by_cases bad : v.after = 0 <;> simp only [Option.bind_eq_bind, usable, Option.bind_some, bad, ↓reduceIte, Option.bind_none]
 
-theorem scan_agrees {text : Source} {a b : Nat → Option NativeArrayValues.Value}
-    (same : ∀ p, (a p).bind usable = (b p).bind usable) (n position : Nat) (s : Pool) :
+private theorem scan_agrees_from {text : Source} {a b : Nat → Option NativeArrayValues.Value} {allowed : Nat → Prop}
+    (same : ∀ p, allowed p → p ≠ 0 → (a p).bind usable = (b p).bind usable)
+    (next : ∀ p v count, allowed p → (b p).bind usable = some v → allowed (aggregateNext text v.after count))
+    (n position : Nat) (s : Pool) (start : allowed position) :
     scan text a n position s = scan text b n position s := by
   induction n generalizing position s with
   | zero => rfl
   | succ n ih =>
     by_cases missing : position = 0
     · subst position; rw [scan, scan]; rfl
-    · rw [scan_step _ _ _ _ _ missing, scan_step _ _ _ _ _ missing, same]
-      cases (b position).bind usable with
+    · rw [scan_step _ _ _ _ _ missing, scan_step _ _ _ _ _ missing, same position start missing]
+      cases parsed : (b position).bind usable with
       | none => rfl
-      | some v => exact ih _ _
+      | some v => exact ih _ _ (next position v n start parsed)
+
+theorem scan_agrees {text : Source} {a b : Nat → Option NativeArrayValues.Value}
+    (same : ∀ p, (a p).bind usable = (b p).bind usable) (n position : Nat) (s : Pool) :
+    scan text a n position s = scan text b n position s :=
+  scan_agrees_from (allowed := fun _ => True) (fun p _ _ => same p) (fun _ _ _ _ _ => trivial) n position s trivial
+
+/-- Each original grammar result bounds its own cursor. Taking the written
+comma preserves this limit, including a missing delimiter returning zero.
+The raw component reader is called only at a nonzero in-range cursor. -/
+theorem scan_supplied {text : Source} {read : Nat → Option NativeArrayValues.Value} (g : Mixed.Grammar text α)
+    (check : Component α → Option β) (encode : β → Integer.Interval)
+    (same : ∀ p, p ≤ text.length + 1 → p ≠ 0 → (read p).bind usable = (supplied g check encode p).bind usable)
+    (n position : Nat) (s : Pool) (start : position ≤ text.length + 1) :
+    scan text read n position s = scan text (supplied g check encode) n position s := by
+  apply scan_agrees_from same _ n position s start
+  intro p v count within parsed
+  obtain ⟨w, source, used⟩ := Option.bind_eq_some_iff.mp parsed
+  obtain ⟨value, found, next⟩ := Option.bind_eq_some_iff.mp source
+  obtain ⟨bound, _, installed⟩ := Option.bind_eq_some_iff.mp next
+  cases installed
+  unfold usable at used
+  split at used
+  · contradiction
+  · cases used
+    exact aggregateNext_bound text _ count (g.bounds within ((g.recognizes within).mp found)).2
 
 private theorem integer_cell (after : Nat) (b d : Integer.Interval) (static : Bool) :
     (integerValue ⟨after, b, static⟩ d).bind usable =

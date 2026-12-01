@@ -28,7 +28,7 @@ inductive ArrayReading
 def arrayComponentsFirst (text : Source) (state : Compose.ParserState) (parts : Compose.ArrayDeclarationParts) :=
   Compose.arrayAggregatePosition text state parts parts.length
 
-private theorem arrayComponentsFirst_bound (text : Source) (state : Compose.ParserState) (parts : Compose.ArrayDeclarationParts)
+theorem arrayComponentsFirst_bound (text : Source) (state : Compose.ParserState) (parts : Compose.ArrayDeclarationParts)
     (bound : parts.position ≤ text.length + 1) : arrayComponentsFirst text state parts ≤ text.length + 1 := by
   unfold arrayComponentsFirst Compose.arrayAggregatePosition
   split
