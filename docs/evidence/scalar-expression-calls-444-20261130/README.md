@@ -3245,3 +3245,60 @@ complete assurance claim. The [15:06 resource sample](resources-1507-dec2.json)
 finds eight detected CPUs, all observed proof/tool thread affinities inside 0–7,
 no exceptions and about 46.26 GiB available RAM. This is a point observation,
 not a peak-memory measurement.
+
+## Native-flow and current-reader integration — December 2, 15:55 UTC
+
+Integration commits `48b62cc703` and `ca52a6caa6` now carry the checked
+package installations and reader declarations described above. Main's actual
+declaration entry, stored-cell typing and installed-cell typing passed
+`20261202T150738-dfd1527d5655` (94,546 declarations), integrated as
+`259dd1511a`. The shared physical header-site argument passed
+`20261202T151747-fe240c994bce` (76,982 declarations), integrated as
+`ea870363d9`. The shared declaration walk, single-file initializer readers
+and actual body entry passed `20261202T152213-650d1ec10490` (101,503
+declarations), integrated as `0a653e75b0`.
+
+Counted-wrapper source focus `20261202T150612-456b8fa713fc` passed 49,952
+declarations and retains the separate No_Inline source check. Scalar/String
+forwarding source parts passed `20261202T152651-e982df8f4767`, auditing
+46,415 declarations. These part checks still require complete-file transport.
+The physical forwarding semantic attempt `20261202T153402-a6b8aedfd851`
+failed during elaboration before its audit; its type and resulting equality
+diagnostics are retained. It is not a solver-timeout or memory failure.
+
+Root integration `8876055486` proves that every successful basic statement
+preserves complete native scalar-flow validity. Scalar assignment derives its
+endpoint bounds and declared-range containment from the valid environment and
+accepted native guards; other statement arms preserve the cells or change only
+the path. Focused run `20261202T155219-63f8125a869c` passed 724 build jobs
+and audited 58,496 declarations. This leaf is an input to the remaining body
+propagation; it does not introduce an extra program-endpoint premise.
+An independent Astra Max read-only review of `8876055486` found no dropped
+domain or state-preservation gap across the six statement constructors; the
+separate `basic_domain` argument retains the cursor and path bounds.
+
+The old frozen source batch has also exposed stale procedure-body and
+procedure-prefix source interfaces. The current executable procedure-body model
+already represents Local_Catalog and its forwarding through local initializers,
+output prefixes and statement readers. The authoritative aggregate is being
+updated to that model; the old conditional model must not be asserted equal to
+current Ada. These repairs, body-flow propagation, full source transport and
+complete combined Lean validation remain unfinished.
+
+Integration seeded 562 source-matched module families (8,992 files) from Main's
+immutable donor for `20261202T152213-650d1ec10490`. The donor manifest SHA-256
+is `36812d8e2ced7041e4a7644c762a7250c0c6daedffca8d8d55f137b55273105b`;
+the local transfer record is
+`tmp/integrated-endpoints-444-dec2/tmp/single-verified-cache-20261202T152213-650d1ec10490.json`,
+relative to the primary checkout. Source closures, tools and copied files were
+compared before installation; the Basic flow run then performed its own audit.
+This describes cache reuse, not a clean replay.
+
+During this checkpoint the observed proof, compiler and solver threads were all confined
+to guest CPUs 0–7, with no affinity exception. Native uses 0–3, package Lean 4,
+regressions 5, the frozen source batch 6, and focused Main/root checks share 7
+sequentially. Native limits remain 60 seconds / 1,000 MiB. Complete native
+refresh and the original regression remain active; the regression is compiling
+the existing 64-part dynamic-expression boundary under its three-hour timeout.
+The final test census has 874 distinct identities, including the still-pending
+nominal-array initializer regression. No complete delivery or merge is claimed.
