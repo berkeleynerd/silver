@@ -554,3 +554,19 @@ continue under the recorded Astra Max selection; live lead settings and total
 team cost remain unreported. Complete source/entry integration and final
 delivery validation remain required. No native behavior or solver policy
 changed; the complete native audit continues and PR #466 remains draft.
+
+### December 2, 09:52 UTC continuation
+
+The [source and initialization checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#single-main-source-endpoint-and-ordered-package-values--december-2-0952-utc)
+records the single-Main source/selector theorem, ordered packed-package values,
+current static Boolean source bodies, String-prefix regression/model review and
+the passing 33-check catalogue-unit proof. Existing proof subthreads retain
+their recorded Astra Max selection; live lead settings and total team cost
+remain unreported. The independent prefix reviewer did not author that model.
+
+Current source facades and the complete native audit are still running within
+the eight-CPU allocation. The remaining final endpoint work must use the current
+original-source programs and their complete check inventories; the old package
+external-tool model cannot be reused merely by substituting new literal source
+checks. Full String correspondence, package-source closure, complete validation
+and delivery review remain required. PR #466 remains draft and is not merge-ready.

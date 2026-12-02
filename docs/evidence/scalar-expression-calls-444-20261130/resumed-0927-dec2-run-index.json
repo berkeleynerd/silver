@@ -1,0 +1,137 @@
+[
+  {
+    "run_id": "20261202T083004-aa2e08a689e9",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallConditionNativeCharacterComparison"
+    ],
+    "outcome": "failure",
+    "duration_seconds": 16.276619148,
+    "started_at": "2026-12-02T08:30:10.479433+00:00",
+    "finished_at": "2026-12-02T08:30:26.756116+00:00"
+  },
+  {
+    "run_id": "20261202T084948-210b8d831801",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallConditionNativeStringOperands"
+    ],
+    "outcome": "failure",
+    "duration_seconds": 14.307547397,
+    "started_at": "2026-12-02T08:49:54.056261+00:00",
+    "finished_at": "2026-12-02T08:50:08.363944+00:00"
+  },
+  {
+    "run_id": "20261202T085107-4ec16b8c1803",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallConditionNativeStringOperands"
+    ],
+    "outcome": "failure",
+    "duration_seconds": 16.994026609,
+    "started_at": "2026-12-02T08:51:12.330570+00:00",
+    "finished_at": "2026-12-02T08:51:29.324649+00:00"
+  },
+  {
+    "run_id": "20261202T085305-57fc1ace413e",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarInitializerApplicationExecution",
+      "Silver.ScalarInitializerStaticBooleanReaders"
+    ],
+    "outcome": "failure",
+    "duration_seconds": 1353.176479379,
+    "started_at": "2026-12-02T08:53:11.087354+00:00",
+    "finished_at": "2026-12-02T09:15:44.263960+00:00"
+  },
+  {
+    "run_id": "20261202T085434-7c2282ee35f4",
+    "task": "#444",
+    "scope": [
+      "mode:all",
+      "compiler"
+    ],
+    "outcome": "failure",
+    "duration_seconds": 0.509990455,
+    "started_at": "2026-12-02T08:54:40.376946+00:00",
+    "finished_at": "2026-12-02T08:54:40.886528+00:00"
+  },
+  {
+    "run_id": "20261202T090546-e6100e7a13cd",
+    "task": "#463",
+    "scope": [
+      "Silver.ScalarInitializerSingleCompile",
+      "Silver.ScalarInitializerSingleCompileFragmentTrial",
+      "Silver.ScalarInitializerSingleFormImports"
+    ],
+    "outcome": "failure",
+    "duration_seconds": 51.083429937,
+    "started_at": "2026-12-02T09:05:53.440626+00:00",
+    "finished_at": "2026-12-02T09:06:44.524139+00:00"
+  },
+  {
+    "run_id": "20261202T091602-a7ea1147d538",
+    "task": "#463",
+    "scope": [
+      "Silver.ScalarInitializerSingleCompile",
+      "Silver.ScalarInitializerSingleSourceCheckTrial",
+      "Silver.ScalarInitializerSingleSpecCheckTrial"
+    ],
+    "outcome": "success",
+    "duration_seconds": 78.629962954,
+    "started_at": "2026-12-02T09:16:08.826563+00:00",
+    "finished_at": "2026-12-02T09:17:27.456753+00:00"
+  },
+  {
+    "run_id": "20261202T091717-1fb8432abe1a",
+    "task": "#444",
+    "scope": [
+      "Silver.ApplicationPackageCompletionFooterSimulation",
+      "Silver.ScalarInitializerApplicationExecution",
+      "Silver.ScalarInitializerStaticBooleanReaders",
+      "Silver.StaticBooleanSourceCandidate"
+    ],
+    "outcome": "failure",
+    "duration_seconds": 252.711468659,
+    "started_at": "2026-12-02T09:17:23.064809+00:00",
+    "finished_at": "2026-12-02T09:21:35.776336+00:00"
+  },
+  {
+    "run_id": "20261202T092151-80f8f6b00279",
+    "task": "#444",
+    "scope": [
+      "-p",
+      "test_scalar_expression_calls.py",
+      "-k",
+      "elaborating_concatenation_prefixes"
+    ],
+    "outcome": "success",
+    "duration_seconds": 11.222763014,
+    "started_at": "2026-12-02T09:21:57.643089+00:00",
+    "finished_at": "2026-12-02T09:22:08.865832+00:00"
+  },
+  {
+    "run_id": "20261202T092309-6c2882603b70",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallStringPrefixes"
+    ],
+    "outcome": "success",
+    "duration_seconds": 26.5863846,
+    "started_at": "2026-12-02T09:23:20.003657+00:00",
+    "finished_at": "2026-12-02T09:23:46.590241+00:00"
+  },
+  {
+    "run_id": "20261202T092458-e184a7b39ef4",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallConditionNativeCharacterComparison",
+      "Silver.ScalarCallConditionNativeStringOperands",
+      "Silver.ScalarCallReachedDeclarations"
+    ],
+    "outcome": "success",
+    "duration_seconds": 104.393842867,
+    "started_at": "2026-12-02T09:25:06.342082+00:00",
+    "finished_at": "2026-12-02T09:26:50.736146+00:00"
+  }
+]
