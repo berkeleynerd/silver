@@ -160,7 +160,7 @@ namespace Silver.Predicate.Native.ScalarHelpers
 
 def Expr.prefix : Expr ty → Bool
   | .referenceFirst _ | .referenceAfter _ | .qualifierFirst _ | .qualifierAfter _
-  | .readReference _ _ | .qualifiedLookup _ _ _ _ _ _ => true
+  | .readReference _ _ | .qualifiedLookup _ _ _ _ _ _ | .readsBounds _ _ _ => true
   | .variable _ | .scalarComparison _ | .names _ | .declarations _ | .bindingAt _ _
   | .mutable _ | .lower _ | .upper _ | .resultBounds _ | .resultAfter _
   | .resultStatic _ | .count _ | .cell _ _ | .skip _ _ | .nameAfter _ _
@@ -170,15 +170,15 @@ def Expr.prefix : Expr ty → Bool
   | .number _ | .truth _ | .eq _ _ | .ne _ _ | .gt _ _ | .valueEq _ _
   | .andThen _ _ | .orElse _ _ | .ite _ _ _ | .elsif _ _ _ | .group _
   | .local _ _ _ _ | .locals _ | .operatorCase _ _ _ _ _ _ _ | .emptyPath _
-  | .replace _ _ _ | .condition _ _ _ _ => false
+  | .replace _ _ _ | .condition _ _ _ _ _ => false
 
 def Expr.primary : Expr ty → Bool
   | .referenceFirst _ | .referenceAfter _ | .qualifierFirst _ | .qualifierAfter _
-  | .readReference _ _ | .qualifiedLookup _ _ _ _ _ _ => true
+  | .readReference _ _ | .qualifiedLookup _ _ _ _ _ _ | .readsBounds _ _ _ => true
   | .variable _ | .number _ | .truth _ | .scalarComparison _ | .names _
   | .declarations _ | .bindingAt _ _ | .mutable _ | .lower _ | .upper _
   | .resultBounds _ | .resultAfter _ | .resultStatic _ | .count _ | .cell _ _
-  | .group _ | .emptyPath _ | .replace _ _ _ | .condition _ _ _ _ | .skip _ _
+  | .group _ | .emptyPath _ | .replace _ _ _ | .condition _ _ _ _ _ | .skip _ _
   | .nameAfter _ _ | .lookup _ _ _ _ | .scalarRefine _ _ _ _ | .scalarEmpty _
   | .scalarSwap _ | .scalarOperator _ | .refineKeep _ _ _ _ | .bareTarget _ _ _ _
   | .refinedFlow _ _ _ _ _ => true
@@ -217,6 +217,9 @@ def Expr.wellFormed : Expr ty → Bool
   | .variable _ | .number _ | .truth _ | .scalarComparison _ => true
   | .names value | .declarations value => value.prefix && value.wellFormed
   | .mutable value => value.prefix && value.wellFormed
+  | .readsBounds item index declarationCountExpr =>
+      item.expression && index.expression && declarationCountExpr.expression &&
+      item.wellFormed && index.wellFormed && declarationCountExpr.wellFormed
   | .lower value | .upper value => value.prefix && value.wellFormed
   | .resultBounds value | .resultAfter value | .resultStatic value => value.prefix && value.wellFormed
   | .count value => value.prefix && value.wellFormed
@@ -241,7 +244,7 @@ def Expr.wellFormed : Expr ty → Bool
   | .emptyPath facts => facts.primary && facts.wellFormed
   | .replace facts index bounds => facts.prefix && index.expression && bounds.expression &&
       facts.wellFormed && index.wellFormed && bounds.wellFormed
-  | .condition size after yes no => size.expression && after.expression && yes.expression && no.expression &&
+  | .condition size after _ yes no => size.expression && after.expression && yes.expression && no.expression &&
       size.wellFormed && after.wellFormed && yes.wellFormed && no.wellFormed
   | .skip text position | .nameAfter text position =>
       text.expression && position.expression && text.wellFormed && position.wellFormed
