@@ -590,3 +590,16 @@ checkpoint records its exact next focused check. These intermediate proofs do
 not yet establish full semantic preservation. Native/source audits continue
 unchanged under the eight-CPU allocation, with final validation and review still
 required. PR #466 remains draft.
+
+### December 2, 11:22 UTC continuation
+
+The [selected-execution checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#selected-execution-and-actual-header-bounds--december-2-1122-utc)
+retains focused evidence for fixed single/packed Main readings, the actual
+header String-bound trace, canonical local length readers and the complete
+ordered package/Main check inventory. Local and Main reading agreement still
+depends on the anchored body proofs being finished. The full Integer-result
+bridge and current relational external-tool integration also remain open.
+Existing proof workers retain their recorded Astra Max selection; live lead
+settings and team cost remain unavailable. Both long-running audits continue
+unchanged within the eight-CPU allocation. These intermediate results do not
+complete #444 or make PR #466 ready to merge.

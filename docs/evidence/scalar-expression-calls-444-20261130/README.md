@@ -2786,3 +2786,57 @@ with approximately 49 GiB available memory. These are an instantaneous
 observation, not a retained peak or evidence of a solver-policy change.
 Final complete assurance, regression/Rosetta reconciliation and independent
 review remain outstanding; the feature and draft PR #466 are not complete.
+
+## Selected execution and actual header bounds — December 2, 11:22 UTC
+
+The [continuation index](resumed-1122-dec2-run-index.json) retains 27 additional
+terminal Lean attempts: ten successes and seventeen failed development attempts.
+The snapshot was collected at 11:20:56 UTC; later attempts are not included.
+Original managed logs and outcomes, including the failed attempts, are retained
+in the artifact manifest. These are focused worker results awaiting integration:
+
+| Result | Run | Modules / declarations |
+| --- | --- | --- |
+| Single-unit and packed Main selected before runtime arguments | `20261202T105628-945142db2342` | 1,257 / 98,845 |
+| Actual ordered header String bounds, including dynamic input origins and shifted null slices | `20261202T110013-47d9a55431d2` | 1,093 / 93,747 |
+| Both physical local routine producers retain the canonical length readers | `20261202T110940-5a4b21820be8` | 1,022 / 86,344 |
+| Package reading with fixed public/private/routine/Main checks and observable execution | `20261202T111248-d12dd077b86d` | recorded audit: 117,351 declarations |
+| Local declarations, formals and return operand agree, conditional on anchored body agreement | `20261202T111420-8a01cfeb4c02` | 790 / 65,026 |
+| Complete selected Main agrees, conditional on anchored local/Main body agreement | `20261202T111538-088ddc876d10` | 1,156 / 94,413 |
+
+The header proof replays the original declarations from arbitrary fitting
+initial stores and an arbitrary initial bounds store. It preserves the actual
+per-row trace and proves the final bounds are compatible with the original
+dynamic argument. It does not infer bounds from byte equality alone. Remaining
+header subexpression sites, Boolean/String comparisons and body-bound claims
+still require their explicit connections.
+
+Full Integer unary/binary result fusion passed in
+`20261202T105749-4ea6802c97d0`. The following tail/expression proofs are still
+being checked. Their failed attempts concern Lean elaboration and cursor
+rewriting, not native solver resource limits. The original flat Integer worker
+still needs the complete mixed grammar connection, including groups, calls and
+interval-valued array cells. The current relational tool contract is being
+checked separately; its mathematical model remains explicitly conditional on
+the pending proof that anchored source readings agree. That condition is not
+being added to the trusted external-tool assumptions or treated as discharged.
+
+The delivery source batch and complete native audit remain on their original
+inputs. The source batch has built `ComposeExpressionSourceCandidate` in
+1,746 seconds and is checking `ComposeDeclarationSourceCandidate`; the terminal
+module/axiom audit remains pending. At 11:21 the native audit was processing
+`Basic_Body`. Its 80 finalized reports still contained 14,562 proved records,
+all severity `info`, with the final Output_Profile report outstanding.
+
+At 11:07, the observed native processes and all their threads were confined to
+CPUs 0–3, the delivery Lean processes to CPU 6, and the worker check to CPU 7.
+Other proof workers retain the managed CPU 4/5 allocations when active. About
+56 GiB was available at the nearby memory observation. This is an instantaneous
+observation, not peak-memory evidence. The unchanged 60-second / 1,000 MiB
+native policy has no newly observed unresolved resource failure in finalized
+reports; no 4,000 MiB comparison or global limit increase was performed.
+
+The proof subthreads retain their recorded Astra Max selection. Root runtime
+settings and total team cost remain unavailable. Final integration, complete
+assurance, regression/Rosetta reconciliation and independent delivery review
+are required before claiming completion. PR #466 remains draft.
