@@ -364,7 +364,8 @@ The same audit includes the lightweight declaration catalogue at `610fb11f56`,
 integrated as `f0c1cd1cf9`. Its declaration section is extracted unchanged
 from `ScalarInitializerPackedReaderDeclarations` into
 `ScalarWorkerDeclarationCatalog`, retaining the namespace and original public
-facade. The extracted section's SHA-256 is
+facade. The extracted section (the bytes after `@[expose]`, including the final
+newline) has SHA-256
 `0ff0e91ee94d6c014e12ede2ea79251396191db144b0f91d0c327f22ba2c29e0`.
 This removes 702 unrelated imports from this focused path. It is a dependency
 reduction, not a changed argument; the original packed facade and its consumers
@@ -376,3 +377,22 @@ The preceding `202026`, `202146`, `202237`, `202349` and `203034` attempts
 remain failed in the retained packet. Their local name, reduction and attribute
 diagnostics are not native solver memory failures. The complete native and
 source jobs continue on their frozen inputs; no complete delivery is claimed.
+
+### Single Main statement adapter — 20:44 UTC
+
+`20261202T203952-0b5fbb921fab` passed the complete single Main statement
+adapter and the representation-aware packed body-family construction. Worker
+`5fafa4c06c` is integrated as `d32856359b`. Its 12.243-second build and fresh
+9.977-second audit cover 1,315 modules / 101,885 declarations. All 1,302
+captured proof sources match delivery; the other 13 modules are regenerated
+certificates. The Main statement equality compares the full return after a
+positive declaration read, including a rejected body/footer.
+
+Declaration batches `20261202T203122-8272cb8801f5` and
+`20261202T204039-0b4fc3223b19` remain failed. The latter compiled the complete
+declaration scan and routine-frame lemmas, but declaration-entry and
+function/procedure callers still need local elaboration repairs and a successful
+audit. The concrete public endpoints remain pending. Native-domain packed
+consumers are now checking in an isolated workspace with matching artifacts
+from the idle `171250` audit; its final outcome and transfer identity will be
+recorded separately. No live proof workspace was used as a cache seed.

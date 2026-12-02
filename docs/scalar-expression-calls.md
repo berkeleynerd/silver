@@ -727,3 +727,17 @@ subthreads; live lead settings and whole-team cost remain unavailable. The
 complete native refresh and source checks remain active within eight CPUs.
 Final scanner composition, complete assurance, affected regressions/Rosetta
 reconciliation and independent delivery review are still required.
+
+### December 2, 20:44 UTC continuation
+
+The complete application scanner, declaration callback results and single Main
+statement adapter now pass focused audits; the declaration catalogue has moved
+unchanged behind a narrower import while keeping its original namespace and
+public facade. The [response checkpoints](reviews/review-scalar-endpoints-20261202/README.md#complete-scanner-and-narrower-declaration-imports--2037-utc)
+record exact input applicability and failed attempts. Declaration entry and
+routine callers, packed consumers and concrete public endpoints remain under
+repair or validation. The existing Astra Max proof subthreads continue; live
+lead settings and whole-team cost are unavailable. Productive native/source
+checks retain their frozen inputs and the shared eight-CPU allocation. Complete
+assurance, affected regressions/Rosetta reconciliation and independent delivery
+review remain required; no capability completion or merge readiness is claimed.

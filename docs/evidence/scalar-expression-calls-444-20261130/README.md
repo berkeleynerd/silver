@@ -3730,3 +3730,8 @@ namespace-preserving catalogue extraction. Their seven success/failure run
 records are retained here with their original outcomes. The declaration
 scanner, concrete public callbacks, packed consumers and final combined
 source/endpoint assurance remain pending.
+
+The [20:44 single Main checkpoint](../../reviews/review-scalar-endpoints-20261202/README.md#single-main-statement-adapter--2044-utc)
+adds the successful `20261202T203952-0b5fbb921fab` audit and the failed
+`203122` / `204039` declaration attempts to this packet. Passing individual
+modules in those failed batches is not reported as a successful focused audit.
