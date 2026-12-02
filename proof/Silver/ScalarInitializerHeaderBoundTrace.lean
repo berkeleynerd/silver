@@ -1,7 +1,6 @@
 module
 
-public import Silver.ScalarInitializerHeaderObjectSites
-public import Silver.ScalarInitializerHeaderConditionBounds
+public import Silver.ScalarInitializerHeaderPayloadBounds
 
 @[expose] public section
 
@@ -22,6 +21,7 @@ inductive HeaderInventory (file : OriginalFile) (ctx : EntryContext) : Facts →
   | step {facts site a rest final} :
       site.row.site = file.site ⟨site.parser.position, site.following⟩ →
       StoredTextPrefix site.parser facts → site.row.target.HeaderSites file.prefixBytes site.parser site.row.rhs →
+      Mixed.EntriesAt (Mixed.HeaderEntry file.prefixBytes site.parser.names) site.row.scope.entries →
       site.row.Form ctx facts → site.row.admit ctx facts = some a →
       HeaderInventory file ctx (site.row.next ctx facts a) rest final →
       HeaderInventory file ctx facts (site :: rest) final
@@ -72,33 +72,39 @@ private theorem targetBounds {file : OriginalFile} {parser : ParserState} {facts
 
 /-- Evaluate each row before installing its result. The actual bounds store
 for the following site is the store produced by this exact write. -/
-inductive HeaderBoundsTrace (args : Inputs) : Stores → List HeaderSite → Stores → Prop
-  | done (stores) : HeaderBoundsTrace args stores [] stores
-  | step {stores site rest after} {v : site.row.target.Concrete} :
+inductive HeaderBoundsTrace (ctx : EntryContext) (args : Inputs) : Facts → Stores → List HeaderSite → Stores → Prop
+  | done (facts stores) : HeaderBoundsTrace ctx args facts stores [] stores
+  | step {facts stores site rest after} {a : site.row.target.Abstract} {v : site.row.target.Concrete} :
+      site.row.admit ctx facts = some a →
       site.row.read args stores = some v → site.row.target.conforms args.input v = true →
       site.row.target.HeaderBounds site.parser.names stores.texts (site.row.scope.evaluator args.globals)
         (site.row.scope.state args stores) site.row.rhs v →
-      HeaderBoundsTrace args (site.row.target.installStores stores v) rest after →
-      HeaderBoundsTrace args stores (site :: rest) after
+      site.row.scope.PayloadBounds ctx facts args stores site.parser.names →
+      HeaderBoundsTrace ctx args (site.row.next ctx facts a) (site.row.target.installStores stores v) rest after →
+      HeaderBoundsTrace ctx args facts stores (site :: rest) after
 
-theorem HeaderBoundsTrace.executed {args before sites after} (trace : HeaderBoundsTrace args before sites after) :
+theorem HeaderBoundsTrace.executed {ctx args facts before sites after}
+    (trace : HeaderBoundsTrace ctx args facts before sites after) :
     executeDeclarations args before (sites.map HeaderSite.row) = some after := by
   induction trace with
   | done => rfl
-  | step read conforms _ _ ih => simp only [List.map_cons, executeDeclarations, read, Option.bind_some, conforms, ↓reduceIte]; exact ih
+  | step _ read conforms _ _ _ ih =>
+    simp only [List.map_cons, executeDeclarations, read, Option.bind_some, conforms, ↓reduceIte]
+    exact ih
 
 theorem HeaderInventory.execute {file ctx initial sites final} (inventory : HeaderInventory file ctx initial sites final)
     {args before} (entry : args.Fits ctx) (fit : initial.Fits args before)
     (origins : initial.texts.DynamicBounds args.input before.texts) :
-    ∃ after, HeaderBoundsTrace args before sites after ∧ final.Fits args after ∧ final.texts.DynamicBounds args.input after.texts := by
+    ∃ after, HeaderBoundsTrace ctx args initial before sites after ∧ final.Fits args after ∧ final.texts.DynamicBounds args.input after.texts := by
   induction inventory generalizing before with
-  | done => exact ⟨before, .done _, fit, origins⟩
-  | @step facts site a rest final loc prefixRows source form admitted tail ih =>
+  | done => exact ⟨before, .done _ _, fit, origins⟩
+  | @step facts site a rest final loc prefixRows source payloads form admitted tail ih =>
     obtain ⟨value, read, matched, nextFit, _, trace⟩ := Declaration.execute entry fit form admitted
     have bound := targetBounds (file := file) entry fit prefixRows origins form.ready site.row.target site.row.rhs a value
       source form.readable admitted read
+    have calls := Scope.payloadBounds entry fit prefixRows origins form.ready payloads
     have nextOrigins := trace.dynamicBounds entry ⟨form, by simp, fun _ _ => trivial⟩ fit origins
     obtain ⟨after, more, done, geometry⟩ := ih nextFit nextOrigins
-    exact ⟨after, .step read (site.row.target.conforms_of_match _ _ _ matched) bound more, done, geometry⟩
+    exact ⟨after, .step admitted read (site.row.target.conforms_of_match _ _ _ matched) bound calls more, done, geometry⟩
 
 end Silver.ScalarFunctions.Initializers

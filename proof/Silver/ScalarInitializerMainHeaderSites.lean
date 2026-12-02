@@ -27,8 +27,9 @@ theorem Walk.headerInventory {p observed initial final rows checks} (path : Walk
       obtain ⟨position, form, a, admitted, factsEq⟩ := checked.rowSource
       let site : HeaderSite := ⟨s.parser, (p.afterObject s object).parser.position, object.val.row p.file s.parser (p.scope s)⟩
       have source := object.val.headerSites object.property bounded seed.objects checked.ready.objects
+      have payloads := object.val.headerPayloads object.property bounded seed.objects
       exact ⟨site :: tail, by simp only [List.map_cons, rowsEq]; rfl,
-        .step position seed.objects.texts source form admitted (factsEq ▸ inventory)⟩
+        .step position seed.objects.texts source payloads form admitted (factsEq ▸ inventory)⟩
     | typeDecl | ordinary | procedure | expression => exact ⟨tail, rowsEq, inventory⟩
 
 end Silver.ScalarFunctions.Initializers.MainWalk
@@ -69,7 +70,8 @@ theorem SelectedDeclarations.headerInventory {file schema globals bits library h
     obtain ⟨_, _, _, fitting, _, _⟩ := Declaration.execute entry inhabited argument.form argument.admitted
     obtain ⟨tail, eq, inventory⟩ := scan.path.headerInventory original scan.first scan.bounded scan.ready entry fitting
     exact ⟨site :: tail, by simp only [List.map_cons, site, eq],
-      .step rfl prefixRows (fun _ h => h) argument.form argument.admitted inventory⟩
+      .step rfl prefixRows (fun _ h => h) (fun _ absent => by cases absent)
+        argument.form argument.admitted inventory⟩
 
 /-- Every invocation replays the same located rows in source order. The
 initial backing store supplies both actual endpoints in every unused slot.
@@ -84,7 +86,8 @@ def HeaderBoundsAt (file : OriginalFile) (schema : Packages.StateSchema) (global
         let args := sourceMainInputs schema option raw
         let start : Stores := {before with texts := fun i => ⟨(before.texts i).bytes, backing i⟩}
         NamesBoundsValid final.parser.names ∧ final.parser.names.length ≤ maxBindings ∧
-          ∃ after, HeaderBoundsTrace args start sites after ∧ executeDeclarations args start rows = some after ∧
+          ∃ after, HeaderBoundsTrace (mainContext schema globals bits option.isSome) args header.facts start sites after ∧
+            executeDeclarations args start rows = some after ∧
             final.facts.Fits args after ∧ Trace (mainContext schema globals bits option.isSome) args header.facts start rows final.facts after ∧
             Bindings.Fits final.parser.names.shape args.input (fun i => (after.texts i).bytes) ∧
             (TextStore.bounds after.texts).Compatible final.parser.names args.input
