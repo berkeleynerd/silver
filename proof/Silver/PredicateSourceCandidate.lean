@@ -18,11 +18,15 @@ open Silver.SourceBridge Native NativeSourceChecks
 The final bridge proves equality with freshly certified authoritative tokens. -/
 
 private theorem native_checked : NativeSourceChecks.Checked SourceShape.bodyTokens where
+  character := NativeShapeCandidate.checked.character
+  conditionModels := NativeShapeCandidate.checked.conditionModels
+  conditionTail := NativeShapeCandidate.checked.conditionTail
   validityCallWord := NativeShapeCandidate.checked.validityCallWord
   chain_kind_declaration := NativeShapeCandidate.checked.chain_kind_declaration
   flow := FlowSourceCandidate.checked.flow
   readers := FlowSourceCandidate.checked.readers
   scalarHelpers := NativeHelpersCandidate.checked.scalarHelpers
+  modelContracts := NativeHelpersCandidate.checked.modelContracts
   workers := NativeHelpersCandidate.checked.workers
   same_interval_header := NativeShapeCandidate.checked.same_interval_header
   same_interval_body := NativeShapeCandidate.checked.same_interval_body
@@ -32,6 +36,10 @@ private theorem native_checked : NativeSourceChecks.Checked SourceShape.bodyToke
   same_values_body := NativeShapeCandidate.checked.same_values_body
   same_flow_header := NativeShapeCandidate.checked.same_flow_header
   same_flow_body := NativeShapeCandidate.checked.same_flow_body
+  same_state_set_header := NativeShapeCandidate.checked.same_state_set_header
+  same_state_set_body := NativeShapeCandidate.checked.same_state_set_body
+  same_read_effect_header := NativeShapeCandidate.checked.same_read_effect_header
+  same_read_effect_body := NativeShapeCandidate.checked.same_read_effect_body
   same_condition_header := NativeShapeCandidate.checked.same_condition_header
   same_condition_body := NativeShapeCandidate.checked.same_condition_body
   lemma_condition_equality_impl := NativeShapeCandidate.checked.lemma_condition_equality_impl
@@ -42,47 +50,23 @@ private theorem native_checked : NativeSourceChecks.Checked SourceShape.bodyToke
   bound_of_body := NativeShapeCandidate.checked.bound_of_body
   binding_summary_body := NativeShapeCandidate.checked.binding_summary_body
   scalar_comparison_at_body := NativeShapeCandidate.checked.scalar_comparison_at_body
-  character_condition_body := NativeShapeCandidate.checked.character_condition_body
   length_at_body := NativeShapeCandidate.checked.length_at_body
-  boolean_array_after_body := NativeShapeCandidate.checked.boolean_array_after_body
-  boolean_array_after_spec_header := NativeShapeCandidate.checked.boolean_array_after_spec_header
-  boolean_array_after_impl_header := NativeShapeCandidate.checked.boolean_array_after_impl_header
   boolean_atom_after_body := NativeShapeCandidate.checked.boolean_atom_after_body
   boolean_atom_after_spec_header := NativeShapeCandidate.checked.boolean_atom_after_spec_header
   boolean_atom_after_impl_header := NativeShapeCandidate.checked.boolean_atom_after_impl_header
-  boolean_factor_model_body := NativeShapeCandidate.checked.boolean_factor_model_body
-  boolean_factor_model_spec_header := NativeShapeCandidate.checked.boolean_factor_model_spec_header
-  boolean_factor_model_impl_header := NativeShapeCandidate.checked.boolean_factor_model_impl_header
-  boolean_relation_model_body := NativeShapeCandidate.checked.boolean_relation_model_body
-  boolean_relation_model_spec_header := NativeShapeCandidate.checked.boolean_relation_model_spec_header
-  boolean_relation_model_impl_header := NativeShapeCandidate.checked.boolean_relation_model_impl_header
-  primary_model_body := NativeShapeCandidate.checked.primary_model_body
-  relation_model_body := NativeShapeCandidate.checked.relation_model_body
   chain_token_body := NativeShapeCandidate.checked.chain_token_body
   chain_after_body := NativeShapeCandidate.checked.chain_after_body
-  condition_tail_body := NativeShapeCandidate.checked.condition_tail_body
-  condition_model_body := NativeShapeCandidate.checked.condition_model_body
   summary_of_impl_header := NativeShapeCandidate.checked.summary_of_impl_header
   bound_of_impl_header := NativeShapeCandidate.checked.bound_of_impl_header
   binding_summary_impl_header := NativeShapeCandidate.checked.binding_summary_impl_header
   scalar_comparison_at_spec_header := NativeShapeCandidate.checked.scalar_comparison_at_spec_header
   scalar_comparison_at_impl_header := NativeShapeCandidate.checked.scalar_comparison_at_impl_header
-  character_condition_spec_header := NativeShapeCandidate.checked.character_condition_spec_header
-  character_condition_impl_header := NativeShapeCandidate.checked.character_condition_impl_header
   length_at_spec_header := NativeShapeCandidate.checked.length_at_spec_header
   length_at_impl_header := NativeShapeCandidate.checked.length_at_impl_header
-  primary_model_spec_header := NativeShapeCandidate.checked.primary_model_spec_header
-  primary_model_impl_header := NativeShapeCandidate.checked.primary_model_impl_header
-  relation_model_spec_header := NativeShapeCandidate.checked.relation_model_spec_header
-  relation_model_impl_header := NativeShapeCandidate.checked.relation_model_impl_header
   chain_token_spec_header := NativeShapeCandidate.checked.chain_token_spec_header
   chain_token_impl_header := NativeShapeCandidate.checked.chain_token_impl_header
   chain_after_spec_header := NativeShapeCandidate.checked.chain_after_spec_header
   chain_after_impl_header := NativeShapeCandidate.checked.chain_after_impl_header
-  condition_tail_spec_header := NativeShapeCandidate.checked.condition_tail_spec_header
-  condition_tail_impl_header := NativeShapeCandidate.checked.condition_tail_impl_header
-  condition_model_spec_header := NativeShapeCandidate.checked.condition_model_spec_header
-  condition_model_impl_header := NativeShapeCandidate.checked.condition_model_impl_header
   comparison_result_declaration := NativeShapeCandidate.checked.comparison_result_declaration
   length_result_declaration := NativeShapeCandidate.checked.length_result_declaration
 

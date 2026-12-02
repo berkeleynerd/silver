@@ -239,7 +239,7 @@ def body_context_declaration : List String :=
   (Source.lexLine "record Context_First : Cursor := 1; Package_First, Package_After : Literal_Position := 0; Names : Binding_Environment; Scalar_Names : Scalar_Expressions.Environment; Array_Names : Array_Bindings.Metadata; Subtype_Hiding : Subtype_Visibility; Boolean_Names : Boolean_Environment; True_Hidden, False_Hidden, Elaborating, Pure, Integer_Hidden : Boolean; Mask_First, Mask_After : Literal_Position; Declaration_Count : Scalar_Expressions.Binding_Count; Dynamic_First, Dynamic_After : Literal_Position; end record").getD []
 
 def body_scan_declaration : List String :=
-  (Source.lexLine "(Count : Scalar_Expressions.Binding_Count) is record Facts : Scalar_Flow (Count); Position : Literal_Position; Target : Binding_Count; Capacity : Capacity_Value; Assigned, Output : Boolean; end record").getD []
+  (Source.lexLine "(Count : Scalar_Expressions.Binding_Count) is record Facts : Scalar_Flow (Count); Position : Literal_Position; Target : Binding_Count; Capacity : Capacity_Value; Assigned, Output : Boolean; Reads, Writes : Packages.State_Set := Packages.Empty_State_Set; end record").getD []
 
 def body_stop_declaration : List String :=
   ["(", "end_only", ",", "else_only", ",", "arm_boundary", ",", "return_only", ")"]

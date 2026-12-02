@@ -1,6 +1,8 @@
 module
 
 public import Silver.SourceDeclarations
+public import Silver.ScalarOutputTextContractsFragment
+public import Silver.ScalarInitializerNativeTextObjects
 public import Silver.ComposeArrayDeclarationSource
 public import Silver.ComposeContracts
 public import Silver.ComposeBooleanDeclarationSource
@@ -20,6 +22,8 @@ set_option maxHeartbeats 10000000
 
 namespace Silver.Compose.SourceBridge
 open Silver.SourceBridge
+open Silver.ScalarFunctions.Occurrence.Mixed
+open Silver.ScalarFunctions.Initializers
 
 /-- Array helpers retain their exact native domains, postfix aspects and
 executable-to-ghost refinement. The loop is connected through its checked
@@ -97,52 +101,49 @@ theorem candidate_boolean_declaration :
   · decide +kernel
 
 
+/-- Current atom readers include scalar-call context and full read effects.
+The remaining helpers retain their original typed computations, except the
+Character declaration now consumes the catalogue-aware initializer reader. -/
+abbrev CurrentStringBodiesFor (tokens : List String) : Prop :=
+  NativeText.IndexedAtom.Checked tokens ∧
+  NativeText.CharacterAtom.Checked tokens ∧
+  BooleanDeclarationNative.SourceChecks.ordinaryFunction "concatenated_last" tokens = some StringNative.concatenatedLastBody.render ∧
+  BooleanDeclarationNative.SourceChecks.ordinaryFunction "character_declaration_at" tokens = some NativeTextObjects.characterBodyTokens ∧
+  BooleanDeclarationNative.SourceChecks.ordinaryFunction "guarded_at" tokens = some StringNative.guardedBody.render ∧
+  functionHeader "guarded_at" "is" tokens = some StringNative.SourceChecks.guardedHeader ∧
+  functionHeader "guarded_at" ";" tokens = some StringNative.SourceChecks.guardedContract
+
 /-- Complete String helper source trees, native subtypes, defaults and contracts.
 The exact source excerpts are reviewed together with their typed body equations. -/
 abbrev StringHelperTranslationFor (bodyTokens : List String) : Prop :=
   StringNative.WellFormedTrees ∧
   StringNative.WellScopedTrees ∧
-  StringNative.SourceChecks.Checked bodyTokens ∧
+  CurrentStringBodiesFor bodyTokens ∧
   expressionDeclaration "fixed_bounds_valid" bodyTokens = some (StringNative.fixedBoundsBody.render, []) ∧
   expressionDeclaration "character_literal_after" bodyTokens = some (StringNative.characterLiteralBody.render, []) ∧
   expressionDeclaration "concatenated_first" bodyTokens = some (StringNative.concatenatedFirstBody.render, []) ∧
   functionHeader "fixed_bounds_valid" "is" bodyTokens = some (["(", "length", ":", "capacity_value", ";", "dynamic", ",", "is_character", ":", "boolean", ";", "first_index", ",", "last_index", ":", "scalars", ".", "value", ";", "slot", ":", "binding_index", ")", "return", "boolean"]) ∧
   functionHeader "character_literal_after" ";" bodyTokens = some (["(", "text", ":", "string", ";", "position", ":", "literal_position", ")", "return", "literal_position", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "position", "<=", "text", "'", "last", "+", "1", ",", "post", "=>", "character_literal_after", "'", "result", "=", "0", "or", "else", "character_literal_after", "'", "result", "=", "position", "+", "3"]) ∧
   functionHeader "character_literal_after" "is" bodyTokens = some (["(", "text", ":", "string", ";", "position", ":", "literal_position", ")", "return", "literal_position"]) ∧
-  functionHeader "indexed_at" ";" bodyTokens = some (["(", "text", ":", "string", ";", "position", ":", "literal_position", ";", "names", ":", "binding_environment", ";", "scalar_names", ":", "scalar_expressions", ".", "environment", ";", "arrays", ":", "array_bindings", ".", "metadata", ";", "initials", ":", "array_bindings", ".", "element_array", ";", "elaborating", ",", "character_element", ":", "boolean", ";", "context_first", ":", "cursor", ":=", "1", ")", "return", "value_result", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "context_first", "<=", "text", "'", "last", "+", "1", "and", "then", "position", "<=", "text", "'", "last", "+", "1", "and", "then", "valid_names", "(", "text", ",", "names", ")", "and", "then", "scalar_expressions", ".", "valid_environment", "(", "text", ",", "scalar_names", ")", "and", "then", "array_bindings", ".", "valid_metadata", "(", "text", ",", "arrays", ")", ",", "post", "=>", "indexed_at", "'", "result", ".", "value_first", "<=", "text", "'", "last", "+", "1", "and", "then", "indexed_at", "'", "result", ".", "reference", "<=", "names", ".", "count", "and", "then", "(", "indexed_at", "'", "result", ".", "after", "=", "0", "or", "else", "(", "indexed_at", "'", "result", ".", "after", "in", "position", "+", "1", "..", "text", "'", "last", "+", "1", "and", "then", "indexed_at", "'", "result", ".", "operands", ">", "0", "and", "then", "(", "if", "character_element", "then", "indexed_at", "'", "result", ".", "minimum_length", "=", "1", "and", "then", "indexed_at", "'", "result", ".", "static_length", "=", "1", "and", "then", "not", "indexed_at", "'", "result", ".", "dynamic_seen", "and", "then", "indexed_at", "'", "result", ".", "first_index", "=", "scalars", ".", "singleton", "(", "1", ")", "and", "then", "indexed_at", "'", "result", ".", "last_index", "=", "scalars", ".", "singleton", "(", "1", ")", ")", ")", ")"]) ∧
-  functionHeader "indexed_at" "is" bodyTokens = some (["(", "text", ":", "string", ";", "position", ":", "literal_position", ";", "names", ":", "binding_environment", ";", "scalar_names", ":", "scalar_expressions", ".", "environment", ";", "arrays", ":", "array_bindings", ".", "metadata", ";", "initials", ":", "array_bindings", ".", "element_array", ";", "elaborating", ",", "character_element", ":", "boolean", ";", "context_first", ":", "cursor", ":=", "1", ")", "return", "value_result"]) ∧
-  functionHeader "character_at" ";" bodyTokens = some (["(", "text", ":", "string", ";", "position", ":", "literal_position", ";", "names", ":", "binding_environment", ";", "scalar_names", ":", "scalar_expressions", ".", "environment", ";", "arrays", ":", "array_bindings", ".", "metadata", ":=", "array_bindings", ".", "empty_metadata", ";", "initials", ":", "array_bindings", ".", "element_array", ":=", "array_bindings", ".", "empty_values", ";", "elaborating", ":", "boolean", ":=", "false", ")", "return", "value_result", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "position", "<=", "text", "'", "last", "+", "1", "and", "then", "valid_names", "(", "text", ",", "names", ")", "and", "then", "scalar_expressions", ".", "valid_environment", "(", "text", ",", "scalar_names", ")", "and", "then", "array_bindings", ".", "valid_metadata", "(", "text", ",", "arrays", ")", ",", "post", "=>", "character_at", "'", "result", ".", "value_first", "<=", "text", "'", "last", "+", "1", "and", "then", "character_at", "'", "result", ".", "reference", "<=", "names", ".", "count", "and", "then", "(", "character_at", "'", "result", ".", "after", "=", "0", "or", "else", "(", "character_at", "'", "result", ".", "after", "in", "position", "+", "1", "..", "text", "'", "last", "+", "1", "and", "then", "character_at", "'", "result", ".", "minimum_length", "=", "1", "and", "then", "character_at", "'", "result", ".", "static_length", "=", "1", "and", "then", "not", "character_at", "'", "result", ".", "dynamic_seen", "and", "then", "character_at", "'", "result", ".", "first_index", "=", "scalars", ".", "singleton", "(", "1", ")", "and", "then", "character_at", "'", "result", ".", "last_index", "=", "scalars", ".", "singleton", "(", "1", ")", ")", ")", ",", "subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'", "last", "+", "1", ")", "-", "position", ")"]) ∧
-  functionHeader "character_at" "is" bodyTokens = some (["(", "text", ":", "string", ";", "position", ":", "literal_position", ";", "names", ":", "binding_environment", ";", "scalar_names", ":", "scalar_expressions", ".", "environment", ";", "arrays", ":", "array_bindings", ".", "metadata", ":=", "array_bindings", ".", "empty_metadata", ";", "initials", ":", "array_bindings", ".", "element_array", ":=", "array_bindings", ".", "empty_values", ";", "elaborating", ":", "boolean", ":=", "false", ")", "return", "value_result"]) ∧
+  functionHeader "indexed_at" ";" bodyTokens = some (NativeText.Contracts.AtomHelper.specification .indexed) ∧
+  functionHeader "indexed_at" "is" bodyTokens = some (NativeText.IndexedAtom.header) ∧
+  functionHeader "character_at" ";" bodyTokens = some (NativeText.Contracts.AtomHelper.specification .character) ∧
+  functionHeader "character_at" "is" bodyTokens = some (NativeText.CharacterAtom.header) ∧
   functionHeader "concatenated_first" "is" bodyTokens = some (["(", "left", ":", "expression_state", ";", "right", ":", "value_result", ")", "return", "scalars", ".", "interval"]) ∧
   functionHeader "concatenated_last" "is" bodyTokens = some (["(", "left", ":", "expression_state", ";", "right", ":", "value_result", ")", "return", "scalars", ".", "interval"]) ∧
-  functionHeader "character_declaration_at" ";" bodyTokens = some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "arguments", ":", "boolean", ")", "return", "parser_state", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "state", ")", ",", "post", "=>", "valid_state", "(", "text", ",", "character_declaration_at", "'", "result", ")", "and", "then", "(", "character_declaration_at", "'", "result", ".", "position", "=", "0", "or", "else", "character_declaration_at", "'", "result", ".", "position", ">", "state", ".", "position", ")"]) ∧
-  functionHeader "character_declaration_at" "is" bodyTokens = some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "arguments", ":", "boolean", ")", "return", "parser_state"])
+  functionHeader "character_declaration_at" ";" bodyTokens = some (NativeTextObjects.signature ++ NativeTextObjects.aspects "character_declaration_at") ∧
+  functionHeader "character_declaration_at" "is" bodyTokens = some (NativeTextObjects.signature)
 
 private theorem string_helper_indexed_at_ordinary :
-    BooleanDeclarationNative.SourceChecks.ordinaryFunction "indexed_at"
-      Output.SourceShape.outputImplementation = some StringNative.indexedBody.render := by
-  simp only [StringNative.indexedBody,
-    StringNative.Body.render,
-    StringNative.guard,
-    StringNative.Command.list,
-    List.foldr_cons,
-    List.foldr_nil,
-    StringNative.Command.render,
-    StringNative.Command.renderElse]
-  rfl
+    NativeText.IndexedAtom.Checked Output.SourceShape.outputImplementation where
+  header := by exact Eq.trans (by decide +kernel) NativeText.Contracts.checked_fragment.indexed.header
+  body := by exact Eq.trans (by decide +kernel) NativeText.Contracts.checked_fragment.indexed.body
 
 
 private theorem string_helper_character_at_ordinary :
-    BooleanDeclarationNative.SourceChecks.ordinaryFunction "character_at"
-      Output.SourceShape.outputImplementation = some StringNative.characterBody.render := by
-  simp only [StringNative.characterBody,
-    StringNative.Body.render,
-    StringNative.Command.list,
-    List.foldr_cons,
-    List.foldr_nil,
-    StringNative.Command.render,
-    StringNative.Command.renderElse]
-  rfl
+    NativeText.CharacterAtom.Checked Output.SourceShape.outputImplementation where
+  header := by exact Eq.trans (by decide +kernel) NativeText.Contracts.checked_fragment.character.header
+  body := by exact Eq.trans (by decide +kernel) NativeText.Contracts.checked_fragment.character.body
 
 
 private theorem string_helper_concatenated_last_ordinary :
@@ -161,16 +162,8 @@ private theorem string_helper_concatenated_last_ordinary :
 
 private theorem string_helper_character_declaration_at_ordinary :
     BooleanDeclarationNative.SourceChecks.ordinaryFunction "character_declaration_at"
-      Output.SourceShape.outputImplementation = some StringNative.characterDeclarationBody.render := by
-  simp only [StringNative.characterDeclarationBody,
-    StringNative.Body.render,
-    StringNative.guard,
-    StringNative.Command.list,
-    List.foldr_cons,
-    List.foldr_nil,
-    StringNative.Command.render,
-    StringNative.Command.renderElse]
-  rfl
+      Output.SourceShape.outputImplementation = some NativeTextObjects.characterBodyTokens := by
+  decide +kernel
 
 
 private theorem string_helper_guarded_at_ordinary :
@@ -192,7 +185,7 @@ private theorem string_helper_guarded_at_spec :
   decide +kernel
 
 private theorem string_helper_ordinary_bodies :
-    StringNative.SourceChecks.Checked Output.SourceShape.outputImplementation := by
+    CurrentStringBodiesFor Output.SourceShape.outputImplementation := by
   exact ⟨string_helper_indexed_at_ordinary, string_helper_character_at_ordinary,
     string_helper_concatenated_last_ordinary, string_helper_character_declaration_at_ordinary,
     string_helper_guarded_at_ordinary, string_helper_guarded_at_impl, string_helper_guarded_at_spec⟩
@@ -229,22 +222,22 @@ private theorem string_helper_character_literal_after_impl :
 
 
 private theorem string_helper_indexed_at_spec :
-  functionHeader "indexed_at" ";" Output.SourceShape.outputImplementation = some (["(", "text", ":", "string", ";", "position", ":", "literal_position", ";", "names", ":", "binding_environment", ";", "scalar_names", ":", "scalar_expressions", ".", "environment", ";", "arrays", ":", "array_bindings", ".", "metadata", ";", "initials", ":", "array_bindings", ".", "element_array", ";", "elaborating", ",", "character_element", ":", "boolean", ";", "context_first", ":", "cursor", ":=", "1", ")", "return", "value_result", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "context_first", "<=", "text", "'", "last", "+", "1", "and", "then", "position", "<=", "text", "'", "last", "+", "1", "and", "then", "valid_names", "(", "text", ",", "names", ")", "and", "then", "scalar_expressions", ".", "valid_environment", "(", "text", ",", "scalar_names", ")", "and", "then", "array_bindings", ".", "valid_metadata", "(", "text", ",", "arrays", ")", ",", "post", "=>", "indexed_at", "'", "result", ".", "value_first", "<=", "text", "'", "last", "+", "1", "and", "then", "indexed_at", "'", "result", ".", "reference", "<=", "names", ".", "count", "and", "then", "(", "indexed_at", "'", "result", ".", "after", "=", "0", "or", "else", "(", "indexed_at", "'", "result", ".", "after", "in", "position", "+", "1", "..", "text", "'", "last", "+", "1", "and", "then", "indexed_at", "'", "result", ".", "operands", ">", "0", "and", "then", "(", "if", "character_element", "then", "indexed_at", "'", "result", ".", "minimum_length", "=", "1", "and", "then", "indexed_at", "'", "result", ".", "static_length", "=", "1", "and", "then", "not", "indexed_at", "'", "result", ".", "dynamic_seen", "and", "then", "indexed_at", "'", "result", ".", "first_index", "=", "scalars", ".", "singleton", "(", "1", ")", "and", "then", "indexed_at", "'", "result", ".", "last_index", "=", "scalars", ".", "singleton", "(", "1", ")", ")", ")", ")"]) := by
+  functionHeader "indexed_at" ";" Output.SourceShape.outputImplementation = some (NativeText.Contracts.AtomHelper.specification .indexed) := by
   decide +kernel
 
 
 private theorem string_helper_indexed_at_impl :
-  functionHeader "indexed_at" "is" Output.SourceShape.outputImplementation = some (["(", "text", ":", "string", ";", "position", ":", "literal_position", ";", "names", ":", "binding_environment", ";", "scalar_names", ":", "scalar_expressions", ".", "environment", ";", "arrays", ":", "array_bindings", ".", "metadata", ";", "initials", ":", "array_bindings", ".", "element_array", ";", "elaborating", ",", "character_element", ":", "boolean", ";", "context_first", ":", "cursor", ":=", "1", ")", "return", "value_result"]) := by
+  functionHeader "indexed_at" "is" Output.SourceShape.outputImplementation = some (NativeText.IndexedAtom.header) := by
   decide +kernel
 
 
 private theorem string_helper_character_at_spec :
-  functionHeader "character_at" ";" Output.SourceShape.outputImplementation = some (["(", "text", ":", "string", ";", "position", ":", "literal_position", ";", "names", ":", "binding_environment", ";", "scalar_names", ":", "scalar_expressions", ".", "environment", ";", "arrays", ":", "array_bindings", ".", "metadata", ":=", "array_bindings", ".", "empty_metadata", ";", "initials", ":", "array_bindings", ".", "element_array", ":=", "array_bindings", ".", "empty_values", ";", "elaborating", ":", "boolean", ":=", "false", ")", "return", "value_result", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "position", "<=", "text", "'", "last", "+", "1", "and", "then", "valid_names", "(", "text", ",", "names", ")", "and", "then", "scalar_expressions", ".", "valid_environment", "(", "text", ",", "scalar_names", ")", "and", "then", "array_bindings", ".", "valid_metadata", "(", "text", ",", "arrays", ")", ",", "post", "=>", "character_at", "'", "result", ".", "value_first", "<=", "text", "'", "last", "+", "1", "and", "then", "character_at", "'", "result", ".", "reference", "<=", "names", ".", "count", "and", "then", "(", "character_at", "'", "result", ".", "after", "=", "0", "or", "else", "(", "character_at", "'", "result", ".", "after", "in", "position", "+", "1", "..", "text", "'", "last", "+", "1", "and", "then", "character_at", "'", "result", ".", "minimum_length", "=", "1", "and", "then", "character_at", "'", "result", ".", "static_length", "=", "1", "and", "then", "not", "character_at", "'", "result", ".", "dynamic_seen", "and", "then", "character_at", "'", "result", ".", "first_index", "=", "scalars", ".", "singleton", "(", "1", ")", "and", "then", "character_at", "'", "result", ".", "last_index", "=", "scalars", ".", "singleton", "(", "1", ")", ")", ")", ",", "subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'", "last", "+", "1", ")", "-", "position", ")"]) := by
+  functionHeader "character_at" ";" Output.SourceShape.outputImplementation = some (NativeText.Contracts.AtomHelper.specification .character) := by
   decide +kernel
 
 
 private theorem string_helper_character_at_impl :
-  functionHeader "character_at" "is" Output.SourceShape.outputImplementation = some (["(", "text", ":", "string", ";", "position", ":", "literal_position", ";", "names", ":", "binding_environment", ";", "scalar_names", ":", "scalar_expressions", ".", "environment", ";", "arrays", ":", "array_bindings", ".", "metadata", ":=", "array_bindings", ".", "empty_metadata", ";", "initials", ":", "array_bindings", ".", "element_array", ":=", "array_bindings", ".", "empty_values", ";", "elaborating", ":", "boolean", ":=", "false", ")", "return", "value_result"]) := by
+  functionHeader "character_at" "is" Output.SourceShape.outputImplementation = some (NativeText.CharacterAtom.header) := by
   decide +kernel
 
 
@@ -259,12 +252,12 @@ private theorem string_helper_concatenated_last_impl :
 
 
 private theorem string_helper_character_declaration_at_spec :
-  functionHeader "character_declaration_at" ";" Output.SourceShape.outputImplementation = some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "arguments", ":", "boolean", ")", "return", "parser_state", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "state", ")", ",", "post", "=>", "valid_state", "(", "text", ",", "character_declaration_at", "'", "result", ")", "and", "then", "(", "character_declaration_at", "'", "result", ".", "position", "=", "0", "or", "else", "character_declaration_at", "'", "result", ".", "position", ">", "state", ".", "position", ")"]) := by
+  functionHeader "character_declaration_at" ";" Output.SourceShape.outputImplementation = some (NativeTextObjects.signature ++ NativeTextObjects.aspects "character_declaration_at") := by
   decide +kernel
 
 
 private theorem string_helper_character_declaration_at_impl :
-  functionHeader "character_declaration_at" "is" Output.SourceShape.outputImplementation = some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "arguments", ":", "boolean", ")", "return", "parser_state"]) := by
+  functionHeader "character_declaration_at" "is" Output.SourceShape.outputImplementation = some (NativeTextObjects.signature) := by
   decide +kernel
 
 

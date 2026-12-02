@@ -1,5 +1,6 @@
 module
 
+public import Silver.ScalarOutputTextWorkerFragment
 public import Silver.ComposeBoundIntegerReader
 public import Silver.ScalarInitializerMainDispatch
 public import Silver.ScalarInitializerNativeInteger
@@ -11,6 +12,7 @@ public import Silver.ComposeArrayDeclarationSource
 public import Silver.ComposeContracts
 public import Silver.ComposeBooleanDeclarationSource
 public import Silver.ReviewedOutputShape
+public import Silver.ScalarOutputTextContractsFragment
 import all Init.Data.Repr
 
 @[expose] public section
@@ -22,7 +24,7 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 10000000
 
 namespace Silver.Compose.SourceBridge
-open Silver.SourceBridge
+open Silver.SourceBridge ScalarFunctions.Occurrence.Mixed
 open ScalarFunctions.Initializers
 
 abbrev ExpressionTranslationFor (bodyTokens : List String) : Prop :=
@@ -35,9 +37,9 @@ abbrev ExpressionTranslationFor (bodyTokens : List String) : Prop :=
   Source.expressionBody "lookup_from" bodyTokens =
     some Expressions.lookupFromBody.render ∧
   Source.expressionBody "image_at" bodyTokens =
-    some Expressions.imageBody.render ∧
+    some NativeText.ImageAtom.bodyTokens ∧
   Source.expressionBody "value_at" bodyTokens =
-    some Expressions.valueBody.render ∧
+    some NativeText.ValueAtom.bodyTokens ∧
   Source.expressionBody "new_name_allowed" bodyTokens =
     some Expressions.newNameBody.render ∧
   Source.expressionBody "add_binding" bodyTokens =
@@ -51,13 +53,13 @@ abbrev ExpressionTranslationFor (bodyTokens : List String) : Prop :=
   Source.expressionBody "declaration_at" bodyTokens =
     some MainDispatch.declarationTokens ∧
   Source.expressionBody "argument_at" bodyTokens =
-    some Expressions.argumentBody.render ∧
+    some ScalarFunctions.Initializers.ArgumentSource.bodyTokens ∧
   Source.expressionBody "declarations_at" bodyTokens =
     some MainDispatch.declarationsTokens ∧
   Source.expressionBody "expression_step" bodyTokens =
-    some Expressions.expressionStepBody.render ∧
+    some NativeText.WorkerSource.stepBody ∧
   Source.expressionBody "expression_tail" bodyTokens =
-    some Expressions.tailBody.render ∧
+    some NativeText.WorkerSource.tailBody ∧
   Source.expressionBody "target_at" bodyTokens =
     some Expressions.targetBody.render ∧
   Source.expressionBody "dynamic_at" bodyTokens =
@@ -92,11 +94,11 @@ private theorem expression_fact_04 :
 
 private theorem expression_image :
   Source.expressionBody "image_at" Output.SourceShape.outputImplementation =
-    some Expressions.imageBody.render := by decide +kernel
+    some NativeText.ImageAtom.bodyTokens := by decide +kernel
 
 private theorem expression_fact_05 :
   Source.expressionBody "value_at" Output.SourceShape.outputImplementation =
-    some Expressions.valueBody.render := by decide +kernel
+    some NativeText.ValueAtom.bodyTokens := by decide +kernel
 
 private theorem expression_fact_06 :
   Source.expressionBody "new_name_allowed" Output.SourceShape.outputImplementation =
@@ -124,7 +126,7 @@ private theorem expression_fact_08 :
 
 private theorem expression_fact_09 :
   Source.expressionBody "argument_at" Output.SourceShape.outputImplementation =
-    some Expressions.argumentBody.render := by decide +kernel
+    some ScalarFunctions.Initializers.ArgumentSource.bodyTokens := by decide +kernel
 
 private theorem expression_fact_10 :
   Source.expressionBody "declarations_at" Output.SourceShape.outputImplementation =
@@ -132,11 +134,12 @@ private theorem expression_fact_10 :
 
 private theorem expression_fact_11 :
   Source.expressionBody "expression_step" Output.SourceShape.outputImplementation =
-    some Expressions.expressionStepBody.render := by decide +kernel
+    some NativeText.WorkerSource.stepBody := by
+  exact Eq.trans (by decide +kernel) NativeText.WorkerSource.step_body
 
 private theorem expression_fact_12 :
   Source.expressionBody "expression_tail" Output.SourceShape.outputImplementation =
-    some Expressions.tailBody.render := by decide +kernel
+    some NativeText.WorkerSource.tailBody := by decide +kernel
 
 private theorem expression_fact_13 :
   Source.expressionBody "target_at" Output.SourceShape.outputImplementation =
