@@ -7,7 +7,7 @@ public import Silver.ScalarExpressionNativeTableStep
 
 namespace Silver.ScalarExpression.Native
 
-theorem interpreted_arrayAtom (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
+theorem interpreted_arrayAtom (calls : Calls) (primitives : Primitives calls) (equations : ProjectionEquations calls)
     (text : Source) (valid : ValidText text) (position : Nat) (names : Environment) (maskFirst maskAfter target : Nat)
     (arrays : ArrayBindings.Table) (initials : ArrayBindings.Initials) (elaborating : Bool)
     (bound : position ≤ text.length + 1) (environment : ValidEnvironment text names)

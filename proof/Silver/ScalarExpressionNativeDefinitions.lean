@@ -67,9 +67,10 @@ structure HelperEquations (calls : Calls) : Prop where
   symbol : ∀ text, ValidText text → ∀ position item, position ≤ text.length + 1 → item ≤ 255 →
     calls.symbol text position item = symbolBody.eval calls ({text,position,item} : Context).locals
 
-/-- The older reader equation interface remains separate while its consumers
-are replaced by the physical-reader bridge. No helper-only proof requires it. -/
-structure Equations (calls : Calls) : Prop extends HelperEquations calls where
+/-- Conditional equations for the retained four-field projection models.
+These are mathematical helper interfaces, not current native reader equations.
+The public physical-reader bridge is defined in ScalarExpressionNativeEquations. -/
+structure ProjectionEquations (calls : Calls) : Prop extends HelperEquations calls where
   binaryAfter : ∀ text, ValidText text → ∀ position, position ≤ text.length + 1 →
     calls.binaryAfter text position = binaryAfterBody.eval calls ({text,position} : Context).locals
   literal : ∀ number negative, LiteralType number →
@@ -91,35 +92,8 @@ structure Equations (calls : Calls) : Prop extends HelperEquations calls where
     0 < target → target ≤ arrays.items.length →
     calls.readArrayAtom text position names maskFirst maskAfter target arrays initials elaborating =
       arrayAtomBody.eval calls ({text,position,names,maskFirst,maskAfter,target,arrays,initials,elaborating} : Context).locals
-  atom : ∀ text, ValidText text → ∀ position names maskFirst maskAfter allowSign arrays initials elaborating arrayReads,
-    position ≤ text.length + 1 → ValidEnvironment text names → ValidMask text maskFirst maskAfter →
-    ArrayBindings.ValidTable text arrays → ArrayBindings.ValidInitials initials →
-    calls.readAtom text position names maskFirst maskAfter allowSign arrays initials elaborating arrayReads =
-      atomBody.eval calls ({text,position,names,maskFirst,maskAfter,allowSign,arrays,initials,elaborating,arrayReads} : Context).locals
-  readUnary : ∀ text, ValidText text → ∀ position names maskFirst maskAfter arrays initials elaborating arrayReads,
-    0 < position → position ≤ text.length → (Cursor.byteAt text position = 43 ∨ Cursor.byteAt text position = 45) →
-    ValidEnvironment text names → ValidMask text maskFirst maskAfter →
-    ArrayBindings.ValidTable text arrays → ArrayBindings.ValidInitials initials →
-    calls.readUnary text position names maskFirst maskAfter arrays initials elaborating arrayReads =
-      readUnaryBody.eval calls ({text,position,names,maskFirst,maskAfter,arrays,initials,elaborating,arrayReads} : Context).locals
-  compound : ∀ text, ValidText text → ∀ position names left maskFirst maskAfter arrays initials elaborating arrayReads,
-    position ≤ text.length + 1 → ValidEnvironment text names → ValidMask text maskFirst maskAfter →
-    ArrayBindings.ValidTable text arrays → ArrayBindings.ValidInitials initials → ResultType left →
-    (left.after = 0 ∨ (position < left.after ∧ left.after ≤ text.length + 1 ∧ 0 < left.operands)) →
-    calls.readCompound text position names left maskFirst maskAfter arrays initials elaborating arrayReads =
-      compoundBody.eval calls ({text,position,names,left,maskFirst,maskAfter,arrays,initials,elaborating,arrayReads} : Context).locals
-  group : ∀ text, ValidText text → ∀ position names maskFirst maskAfter arrays initials elaborating arrayReads,
-    0 < position → position ≤ text.length → ValidEnvironment text names → ValidMask text maskFirst maskAfter →
-    ArrayBindings.ValidTable text arrays → ArrayBindings.ValidInitials initials →
-    calls.readGroup text position names maskFirst maskAfter arrays initials elaborating arrayReads =
-      groupBody.eval calls ({text,position,names,maskFirst,maskAfter,arrays,initials,elaborating,arrayReads} : Context).locals
-  expression : ∀ text, ValidText text → ∀ position names maskFirst maskAfter allowSign arrays initials elaborating arrayReads,
-    position ≤ text.length + 1 → ValidEnvironment text names → ValidMask text maskFirst maskAfter →
-    ArrayBindings.ValidTable text arrays → ArrayBindings.ValidInitials initials →
-    calls.readExpression text position names maskFirst maskAfter allowSign arrays initials elaborating arrayReads =
-      expressionBody.eval calls ({text,position,names,maskFirst,maskAfter,allowSign,arrays,initials,elaborating,arrayReads} : Context).locals
 
-instance (calls : Calls) : Coe (Equations calls) (HelperEquations calls) := ⟨Equations.toHelperEquations⟩
+instance (calls : Calls) : Coe (ProjectionEquations calls) (HelperEquations calls) := ⟨ProjectionEquations.toHelperEquations⟩
 
 theorem interpreted_skip (calls : Calls) (primitives : Primitives calls) (equations : HelperEquations calls)
     (text : Source) (valid : ValidText text) (position : Nat) (bound : position ≤ text.length + 1) :
@@ -145,7 +119,7 @@ theorem interpreted_readReference (calls : Calls) (primitives : Primitives calls
     (fun next within => interpreted_skip calls primitives equations text valid next within)
     (fun next within => interpreted_nameAfter calls primitives equations text valid next within)
 
-theorem interpreted_binaryAfter (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
+theorem interpreted_binaryAfter (calls : Calls) (primitives : Primitives calls) (equations : ProjectionEquations calls)
     (text : Source) (valid : ValidText text) (position : Nat) (bound : position ≤ text.length + 1) :
     calls.binaryAfter text position = binaryAfter text position := by
   rw [equations.binaryAfter text valid position bound, binaryAfter_denotation]
@@ -182,7 +156,7 @@ theorem signed_wide {number : ScalarLiteral.Result} (typed : LiteralType number)
   cases negative <;> simp only [signedValue, Bool.false_eq_true, ↓reduceIte, Integer.WideInRange]
   all_goals unfold ScalarLiteral.maxMagnitude at cap; simp only [Int.ofNat_eq_natCast]; omega
 
-theorem interpreted_literal (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
+theorem interpreted_literal (calls : Calls) (primitives : Primitives calls) (equations : ProjectionEquations calls)
     (number : ScalarLiteral.Result) (negative : Bool) (typed : LiteralType number) :
     calls.literalResult number negative = literalResult number negative := by
   rw [equations.literal number negative typed, literal_denotation]
@@ -190,13 +164,13 @@ theorem interpreted_literal (calls : Calls) (primitives : Primitives calls) (equ
     literalResult, Integer.Interval.singleton]
   rfl
 
-theorem interpreted_unary (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
+theorem interpreted_unary (calls : Calls) (primitives : Primitives calls) (equations : ProjectionEquations calls)
     (operand : Result) (negative : Bool) (typed : ResultType operand) :
     calls.unaryResult operand negative = unaryResult operand negative := by
   rw [equations.unary operand negative typed, unary_denotation]
   simp only [unaryEquation, primitives.negate operand.bounds typed.2.1, unaryResult]
 
-theorem interpreted_binary (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
+theorem interpreted_binary (calls : Calls) (primitives : Primitives calls) (equations : ProjectionEquations calls)
     (left right : Result) (operator : Nat) (a : ResultType left) (b : ResultType right) (item : operator ≤ 255) :
     calls.binaryResult left right operator = binaryResult left right operator := by
   rw [equations.binary left right operator a b item, binary_denotation]
@@ -207,7 +181,7 @@ theorem interpreted_binary (calls : Calls) (primitives : Primitives calls) (equa
     primitives.modulo left.bounds right.bounds a.2.1 b.2.1,
     primitives.remainder left.bounds right.bounds a.2.1 b.2.1, binaryResult]
 
-theorem interpreted_close (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
+theorem interpreted_close (calls : Calls) (primitives : Primitives calls) (equations : ProjectionEquations calls)
     (text : Source) (valid : ValidText text) (value : Result) (typed : ResultType value)
     (bound : value.after ≤ text.length + 1) : calls.closeResult text value = closeResult text value := by
   rw [equations.close text valid value typed bound, close_denotation]

@@ -132,7 +132,7 @@ theorem arrayAttribute_equation (calls : Calls) (primitives : Primitives calls) 
 
 /-- The legacy value-only wrapper follows from the retained attribute equation;
 it needs none of the reader equations in the older bundle. -/
-theorem interpreted_arrayAttribute (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
+theorem interpreted_arrayAttribute_projection (calls : Calls) (primitives : Primitives calls) (equations : ProjectionEquations calls)
     (text : Source) (valid : ValidText text) (position : Nat) (names : Environment)
     (arrays : ArrayBindings.Table) (maskFirst maskAfter : Nat) (rangeQuery : Bool)
     (bound : position ≤ text.length + 1) (environment : ValidEnvironment text names)
