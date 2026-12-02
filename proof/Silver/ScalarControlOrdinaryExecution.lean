@@ -7,7 +7,7 @@ public import Silver.ScalarControlOrdinaryGuards
 namespace Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary
 open Predicate BodyNative Compose ApplicationPackages ControlBlocks Packages
 
-private theorem local_layout {site layout} (caller : ProcedureCallNative.CallerFrame site layout)
+theorem local_layout {site layout} (caller : ProcedureCallNative.CallerFrame site layout)
     (role : site.catalog.role ≠ .packageRoutine) : layout = Initializers.localLayout := by
   cases caller with
   | main | closed => rfl
