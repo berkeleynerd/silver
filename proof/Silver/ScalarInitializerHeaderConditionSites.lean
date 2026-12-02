@@ -109,8 +109,8 @@ private theorem levelSites {file : OriginalFile} {ctx catalog mask model bodies 
 /-- Every nested reached Boolean comparison, including each Boolean-array
 component, uses the original frame's text names. Its stored reading retains
 the native String prefix test for both written operands. -/
-theorem reachedHeaderSites {file : OriginalFile} {ctx catalog mask model bodies} (mode)
-    {facts p r} (read : ((reachedSource file ctx catalog mask model bodies (initializerLengths file.prefixBytes ctx)).condition mode).At facts p r) :
+theorem reachedDepthHeaderSites {file : OriginalFile} {ctx catalog mask model bodies} (depth mode)
+    {facts p r} (read : ((reachedDepth file ctx catalog mask model bodies (initializerLengths file.prefixBytes ctx) depth).condition mode).At facts p r) :
     HeaderConditionSites file.prefixBytes ctx r.original.value.term := by
   have lengthAt : SitesAt ctx (initializerLengths file.prefixBytes ctx) := by
     intro _ _ _ source
@@ -119,6 +119,11 @@ theorem reachedHeaderSites {file : OriginalFile} {ctx catalog mask model bodies}
     induction n with
     | zero => exact fun _ _ _ _ source => False.elim source
     | succ n ih => exact fun mode {_ _ _} source => levelSites lengthAt ih mode source
-  exact allDepths (file.prefixBytes.length + 2) mode read
+  exact allDepths depth mode read
+
+theorem reachedHeaderSites {file : OriginalFile} {ctx catalog mask model bodies} (mode)
+    {facts p r} (read : ((reachedSource file ctx catalog mask model bodies (initializerLengths file.prefixBytes ctx)).condition mode).At facts p r) :
+    HeaderConditionSites file.prefixBytes ctx r.original.value.term :=
+  reachedDepthHeaderSites (file.prefixBytes.length + 2) mode read
 
 end Silver.ScalarFunctions.Occurrence.Mixed
