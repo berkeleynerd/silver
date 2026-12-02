@@ -82,6 +82,28 @@ theorem OutputsAt.fields {file info catalog static indices s rows out}
   | @add i rest s next rows out v read _ ih =>
     exact ih.trans (congrArg (fun q : ParserState => {q with position := out.frame.position}) read.fields)
 
+/-- Recover the original signed inputs and the distinct output defining names after all local declarations. -/
+theorem invocation_local_scope {file : OriginalFile} {specText constants info globals length reader cells base locals}
+    (size : ValidText file.prefixBytes) (history : RoutineFrameFacts specText constants file.prefixBytes globals info)
+    (signed : (readSignature file.prefixBytes globals info true).header.position ≠ 0)
+    (present : (packageHeader file.prefixBytes globals info).frame.position ≠ 0)
+    (decls : let h := packageHeader file.prefixBytes globals info
+      enteredLocals (ordinaryCalls file length reader cells base) file.prefixBytes h h.catalog {frame := h.frame} = some locals) :
+    let h := packageHeader file.prefixBytes globals info
+    LocalFrame h.signature.info.states (chosen true h.signature.info (formalIndices h.item)) locals.frame := by
+  let h := packageHeader file.prefixBytes globals info
+  have stateEq : h.signature.info.states = info.states := readSignature_states file.prefixBytes globals info true
+  have order := readSignature_completed_order file.prefixBytes globals info signed
+  have window : HeaderWindow globals.position h.signature.header.position ((formalIndices h.item).map h.signature.info.parameterAt) :=
+    HeaderWindow.of_offsets order.progress order.formals.span order.formals.before
+  have written : ApplicationPackageRoutineFrame.routineFrame routineFrameReaders file.prefixBytes globals
+      h.signature.info h.index h.signature.header.position = h.frame := rfl
+  have header := routineFrame_source rfl rfl rfl (stateEq ▸ history.initial) window written present
+  have fields : ObjectFields file.prefixBytes h.signature.info h.frame :=
+    ⟨packageHeader_frame size history.framed history.typed, routineFrame_closed (calls := routineFrameReaders) rfl rfl history.tables present,
+      header.source.scalarFields⟩
+  exact locals_layout size (enteredLocals_source decls) fields header
+
 /-- The signed input rows and the ordinary local declarations are in source
 order. Output formals may be appended later at earlier defining bytes, and
 their native addresses are still injective across both parts of the table. -/
@@ -102,16 +124,7 @@ theorem invocation_layout {file : OriginalFile} {specText constants info globals
   let init := begun c file.prefixBytes locals
   have stateEq : h.signature.info.states = info.states := readSignature_states file.prefixBytes globals info true
   have schema := state_schema_equal stateEq
-  have order := readSignature_completed_order file.prefixBytes globals info signed
-  have window : HeaderWindow globals.position h.signature.header.position ((formalIndices h.item).map h.signature.info.parameterAt) :=
-    HeaderWindow.of_offsets order.progress order.formals.span order.formals.before
-  have written : ApplicationPackageRoutineFrame.routineFrame routineFrameReaders file.prefixBytes globals
-      h.signature.info h.index h.signature.header.position = h.frame := rfl
-  have header := routineFrame_source rfl rfl rfl (stateEq ▸ history.initial) window written present
-  have fields : ObjectFields file.prefixBytes h.signature.info h.frame :=
-    ⟨packageHeader_frame size history.framed history.typed, routineFrame_closed (calls := routineFrameReaders) rfl rfl history.tables present,
-      header.source.scalarFields⟩
-  have localRows := locals_layout size (enteredLocals_source decls) fields header
+  have localRows := invocation_local_scope size history signed present decls
   have opening := (local_fields size history started signed present decls).2.2.2
   have begunRows : LocalFrame h.signature.info.states (chosen true h.signature.info (formalIndices h.item)) init.frame :=
     localRows.reposition (Nat.le_of_lt (fixed_window (by decide) opening).1)
