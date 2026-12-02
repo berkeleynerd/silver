@@ -81,6 +81,7 @@ theorem candidate_checked : Checked SourceShape.specTokens SourceShape.bodyToken
   scalarBodies := ScalarBodyNative.SourceChecks.candidate_checked
   array_helpers := ArrayBodyNative.SourceChecks.candidate_checked
   counted_bound := FlowSourceCandidate.checked.counted_bound
+  counted_noInline := FlowSourceCandidate.checked.counted_noInline
   bodyWrappers := BodySourceCandidate.checked.bodyWrappers
   adapterWrappers := BodySourceCandidate.checked.adapterWrappers
   lemma_joined_flow_spec := BodySourceCandidate.checked.lemma_joined_flow_spec

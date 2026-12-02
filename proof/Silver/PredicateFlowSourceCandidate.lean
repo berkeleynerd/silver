@@ -3,6 +3,7 @@ module
 public import Silver.BooleanBindingsSourceCandidate
 public import Silver.PredicateXorSourceBridge
 public import Silver.PredicateCountedBoundSource
+public import Silver.PredicateCountedBoundSourcePart
 public import Silver.PredicateFlowReaders
 public import Silver.PredicateCharacterSourceCandidate
 public import Silver.PredicateFlowExpectedTokens
@@ -22,7 +23,8 @@ The final source bridge transports the reviewed shape to authoritative tokens. -
 structure Checked : Prop where
   booleanBindings : BooleanBindings.SourceChecks.Checked SourceShape.bodyTokens
   xorScanner : XorSourceBridge.Checked SourceShape.bodyTokens
-  counted_bound : CountedBoundNative.Checked SourceShape.bodyTokens
+  counted_bound : ScalarFunctions.Occurrence.Mixed.ControlNative.Counted.Checked SourceShape.bodyTokens
+  counted_noInline : CountedBoundNative.noInline SourceShape.bodyTokens = true
   flow : FlowSourceBridge.Checked SourceShape.bodyTokens
   readers : FlowReaders.Checked SourceShape.bodyTokens
 
@@ -34,15 +36,13 @@ private theorem xor_scanner_checked : XorSourceBridge.Checked SourceShape.bodyTo
   · exact CharacterSourceCandidate.xor_body
   all_goals decide +kernel
 
-private theorem counted_bound_checked : CountedBoundNative.Checked SourceShape.bodyTokens := by
-  constructor
-  · decide +kernel
-  · decide +kernel
-  · change functionHeader "read_counted_bound" ";" SourceShape.bodyTokens =
-      some (CountedBoundNative.header ++ Silver.SourceBridge.expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Context (Text, Context) and then Valid_Flow (Context, Facts) and then Position <= Text'Last + 1 and then Valid_Name_State (Text, Mask_First, Mask_After), Post => (Runtime => Read_Counted_Bound'Result.After = 0 or else (Read_Counted_Bound'Result.After in Position + 1 .. Text'Last + 1 and then Read_Counted_Bound'Result.Operands > 0), Static => (if Read_Counted_Bound'Result.After /= 0 then Read_Counted_Bound'Result = Read_Scalar_In_Flow (Text, Context, Position, Facts, Mask_First, Mask_After)))")
-    rw [FlowExpectedTokens.countedSpecSuffix]
-    kernel_exact (Eq.refl (some (CountedBoundNative.header ++ ["with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_context", "(", "text", ",", "context", ")", "and", "then", "valid_flow", "(", "context", ",", "facts", ")", "and", "then", "position", "<=", "text", "'", "last", "+", "1", "and", "then", "valid_name_state", "(", "text", ",", "mask_first", ",", "mask_after", ")", ",", "post", "=>", "(", "runtime", "=>", "read_counted_bound", "'", "result", ".", "after", "=", "0", "or", "else", "(", "read_counted_bound", "'", "result", ".", "after", "in", "position", "+", "1", "..", "text", "'", "last", "+", "1", "and", "then", "read_counted_bound", "'", "result", ".", "operands", ">", "0", ")", ",", "static", "=>", "(", "if", "read_counted_bound", "'", "result", ".", "after", "/=", "0", "then", "read_counted_bound", "'", "result", "=", "read_scalar_in_flow", "(", "text", ",", "context", ",", "position", ",", "facts", ",", "mask_first", ",", "mask_after", ")", ")", ")"])))
-  · decide +kernel
+/-- The current wrapper is the direct catalogue/watch-aware mutable-element
+reader. The older gated-wrapper interpretation remains a conditional model. -/
+private theorem counted_bound_checked :
+    ScalarFunctions.Occurrence.Mixed.ControlNative.Counted.Checked SourceShape.bodyTokens where
+  declaration := Eq.trans (by decide +kernel) counted_bound_part.declaration
+  implementation := Eq.trans (by decide +kernel) counted_bound_part.implementation
+  body := Eq.trans (by decide +kernel) counted_bound_part.body
 
 private theorem native_flow_checked : FlowSourceBridge.Checked SourceShape.bodyTokens := by
   constructor
@@ -87,6 +87,7 @@ theorem checked : Checked where
   booleanBindings := boolean_bindings_checked
   xorScanner := xor_scanner_checked
   counted_bound := counted_bound_checked
+  counted_noInline := by decide +kernel
   flow := native_flow_checked
   readers := native_readers_checked
 
