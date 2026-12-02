@@ -4,6 +4,7 @@ public import Silver.ApplicationUnits
 public import Silver.ApplicationPackageOriginalSourceAssurance
 public import Silver.ApplicationPackageModelImports
 public import Silver.PackageDefinitions
+public import Silver.ScalarExpressionCurrentSourceEndpoints
 
 public import Silver.Source
 public import Silver.PredicateCorrespondence
