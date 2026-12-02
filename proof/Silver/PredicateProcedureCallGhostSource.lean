@@ -3,6 +3,7 @@ module
 public import Silver.PredicateProcedureCallEquations
 public import Silver.ComposeBooleanDeclarationSource
 public import Silver.PredicateRawBody
+public import Silver.SourceDeclarations
 
 @[expose] public section
 
@@ -313,5 +314,63 @@ structure Checked (tokens : List String) : Prop where
   sameBody : expressionDeclaration "same_body" tokens = some (rendered, sameBodyAspects)
   lemmaHeader : procedureHeader "lemma_body_equality" "is" tokens = some lemmaHeader
   lemmaBody : ordinaryBody tokens = some lemmaBody
+
+namespace Application
+
+structure Raw where
+  scan : RawBody
+  allowProcedureCalls : Bool := true
+
+def Raw.project (value : Raw) : ApplicationPackages.ApplicationScan :=
+  value.scan.application value.allowProcedureCalls
+
+inductive BodyOperand | input | component | invalid (arg : BodyOperand)
+
+def BodyOperand.render : BodyOperand → List String
+  | .input => ["scan"]
+  | .component => ["value", ".", "scan"]
+  | .invalid arg => ["invalid_body", "("] ++ arg.render ++ [")"]
+
+def BodyOperand.eval (invalidBodyCall : RawBody → RawBody) (scan : RawBody) (value : Raw) : BodyOperand → RawBody
+  | .input => scan
+  | .component => value.scan
+  | .invalid arg => invalidBodyCall (arg.eval invalidBodyCall scan value)
+
+inductive Construction | aggregate (arg : BodyOperand) | update (arg : BodyOperand)
+
+def Construction.render : Construction → List String
+  | .aggregate arg =>
+      ["count", "=>"] ++ arg.render ++ [".", "count", ",", "scan", "=>"] ++ arg.render ++
+        [",", "others", "=>", "<", ">"]
+  | .update arg => ["value", "with", "delta", "scan", "=>"] ++ arg.render
+
+def Construction.eval (invalidBodyCall : RawBody → RawBody) (scan : RawBody) (value : Raw) : Construction → Raw
+  | .aggregate arg => ⟨arg.eval invalidBodyCall scan value, true⟩
+  | .update arg => {value with scan := arg.eval invalidBodyCall scan value}
+
+def lift : Construction := .aggregate .input
+def fail : Construction := .update (.invalid .component)
+
+/-- Application_Of preserves an arbitrary incoming body's masks. Its
+discriminant is the retained body's count. Invalid_Application changes the
+body through Invalid_Body and preserves the procedure-call flag. -/
+theorem projected (scan : RawBody) (value : Raw) :
+    (lift.eval RawBody.invalid scan value).project =
+      ApplicationPackages.applicationOfWithEffects scan.project scan.reads.toList scan.writes.toList ∧
+    (lift.eval RawBody.invalid scan value).project.count = scan.count ∧
+    (fail.eval RawBody.invalid scan value).project = ApplicationPackages.invalidApplication value.project :=
+  ⟨rfl, rfl, application_invalid value.scan value.allowProcedureCalls⟩
+
+structure Checked (tokens : List String) : Prop where
+  declaration : Lexical.SourceBridge.discriminatedRecordDeclaration "application_scan" tokens = some (expectedTokens
+    "(Count : Scalar_Expressions.Binding_Count) is record Scan : Body_Scan (Count); Allow_Procedure_Calls : Boolean := True; end record")
+  liftHeader : functionHeader "application_of" "is" tokens = some (expectedTokens
+    "(Scan : Body_Scan) return Application_Scan")
+  liftBody : expressionDeclaration "application_of" tokens = some (lift.render, [])
+  failHeader : functionHeader "invalid_application" "is" tokens = some (expectedTokens
+    "(Value : Application_Scan) return Application_Scan")
+  failBody : expressionDeclaration "invalid_application" tokens = some (fail.render, [])
+
+end Application
 
 end Silver.Predicate.ProcedureCallNative.BodyEquality
