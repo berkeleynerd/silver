@@ -2,11 +2,13 @@ module
 
 public import Silver.PredicateBodyAdmission
 public import Silver.PredicateBodyFlow
-public import Silver.SourceDeclarations
+public import Silver.PredicateRawBody
+public import Silver.ComposeBooleanDeclarationSource
 
 @[expose] public section
 
 namespace Silver.Predicate.BodyWrappers
+open ProcedureCallNative.BodyEquality
 
 /-- An independent typed interpretation of the complete invalid-body model,
 including both native discriminants and the preserved scalar values. -/
@@ -20,6 +22,18 @@ structure Calls where
   invalidModel : BodyScan → BodyScan
   invalid : BodyScan → BodyScan
 
+inductive MaskValue | empty | incomingReads | incomingWrites
+
+def MaskValue.render : MaskValue → List String
+  | .empty => ["packages", ".", "empty_state_set"]
+  | .incomingReads => ["scan", ".", "reads"]
+  | .incomingWrites => ["scan", ".", "writes"]
+
+def MaskValue.value (scan : RawBody) : MaskValue → StateCells
+  | .empty => emptyCells
+  | .incomingReads => scan.reads
+  | .incomingWrites => scan.writes
+
 inductive Expr : Ty → Type
   | input : Expr .scan
   | count : Expr .scan → Expr .number
@@ -29,7 +43,7 @@ inductive Expr : Ty → Type
   | emptyPath : Expr .path
   | flow : Expr .number → Expr .path → Expr .values → Expr .flow
   | body : Expr .number → Expr .flow → Expr .number → Expr .number → Expr .number →
-      Expr .truth → Expr .truth → Expr .scan
+      Expr .truth → Expr .truth → MaskValue → MaskValue → Expr .scan
   | invalidModel : Expr .scan → Expr .scan
 
 def Expr.eval (calls : Calls) (scan : BodyScan) : Expr ty → ty.meaning
@@ -38,7 +52,7 @@ def Expr.eval (calls : Calls) (scan : BodyScan) : Expr ty → ty.meaning
   | .values scanExpr => (scanExpr.eval calls scan).facts.values
   | .zero => 0 | .falseValue => false | .emptyPath => PathFacts.Context.empty
   | .flow _ pathExpr valuesExpr => ⟨pathExpr.eval calls scan, valuesExpr.eval calls scan⟩
-  | .body _ flowExpr positionExpr targetExpr capacityExpr assignedExpr outputExpr =>
+  | .body _ flowExpr positionExpr targetExpr capacityExpr assignedExpr outputExpr _ _ =>
       ⟨positionExpr.eval calls scan, targetExpr.eval calls scan, capacityExpr.eval calls scan,
         flowExpr.eval calls scan, assignedExpr.eval calls scan, outputExpr.eval calls scan⟩
   | .invalidModel scanExpr => calls.invalidModel (scanExpr.eval calls scan)
@@ -51,11 +65,12 @@ def Expr.render : Expr ty → List String
   | .flow countExpr pathExpr valuesExpr =>
       ["(", "count", "=>"] ++ countExpr.render ++ [",", "path", "=>"] ++ pathExpr.render ++
         [",", "values", "=>"] ++ valuesExpr.render ++ [")"]
-  | .body countExpr flowExpr positionExpr targetExpr capacityExpr assignedExpr outputExpr =>
+  | .body countExpr flowExpr positionExpr targetExpr capacityExpr assignedExpr outputExpr reads writes =>
       ["(", "count", "=>"] ++ countExpr.render ++ [",", "facts", "=>"] ++ flowExpr.render ++
         [",", "position", "=>"] ++ positionExpr.render ++ [",", "target", "=>"] ++ targetExpr.render ++
         [",", "capacity", "=>"] ++ capacityExpr.render ++ [",", "assigned", "=>"] ++ assignedExpr.render ++
-        [",", "output", "=>"] ++ outputExpr.render ++ [")"]
+        [",", "output", "=>"] ++ outputExpr.render ++ [",", "reads", "=>"] ++ reads.render ++
+        [",", "writes", "=>"] ++ writes.render ++ [")"]
   | .invalidModel scanExpr => ["invalid_body_model", "("] ++ scanExpr.render ++ [")"]
 
 def Expr.Sized (calls : Calls) (scan : BodyScan) : Expr ty → Prop
@@ -65,14 +80,90 @@ def Expr.Sized (calls : Calls) (scan : BodyScan) : Expr ty → Prop
       countExpr.Sized calls scan ∧ pathExpr.Sized calls scan ∧ valuesExpr.Sized calls scan ∧
         countExpr.eval calls scan ≤ ScalarExpression.maxBindings ∧
         (valuesExpr.eval calls scan).length = countExpr.eval calls scan
-  | .body countExpr flowExpr positionExpr targetExpr capacityExpr assignedExpr outputExpr =>
+  | .body countExpr flowExpr positionExpr targetExpr capacityExpr assignedExpr outputExpr _ _ =>
       countExpr.Sized calls scan ∧ flowExpr.Sized calls scan ∧ positionExpr.Sized calls scan ∧
         targetExpr.Sized calls scan ∧ capacityExpr.Sized calls scan ∧ assignedExpr.Sized calls scan ∧
         outputExpr.Sized calls scan ∧ (flowExpr.eval calls scan).count = countExpr.eval calls scan
 
 def invalidBodyExpr : Expr .scan :=
   .body (.count .input) (.flow (.count .input) .emptyPath (.values .input))
-    .zero .zero .zero .falseValue .falseValue
+    .zero .zero .zero .falseValue .falseValue .empty .empty
+
+@[reducible] def Ty.storage : Ty → Type
+  | .number => Nat | .truth => Bool | .path => PathFacts.Native.Context
+  | .values => List Integer.Interval | .flow => RawFlow | .scan => RawBody
+
+/-- Interpret the same record aggregate on all native body fields. Its Count
+discriminants are realized by the actual number of stored scalar values. -/
+def Expr.raw (invalid : RawBody → RawBody) (scan : RawBody) : Expr ty → ty.storage
+  | .input => scan
+  | .count scanExpr => (scanExpr.raw invalid scan).count
+  | .values scanExpr => (scanExpr.raw invalid scan).facts.values
+  | .zero => 0 | .falseValue => false | .emptyPath => PathFacts.Native.empty
+  | .flow _ pathExpr valuesExpr => ⟨pathExpr.raw invalid scan, valuesExpr.raw invalid scan⟩
+  | .body _ facts position target capacity assigned output reads writes =>
+      ⟨position.raw invalid scan, target.raw invalid scan, capacity.raw invalid scan, facts.raw invalid scan,
+        assigned.raw invalid scan, output.raw invalid scan, reads.value scan, writes.value scan⟩
+  | .invalidModel scanExpr => invalid (scanExpr.raw invalid scan)
+
+theorem invalidBody_raw (invalid : RawBody → RawBody) (scan : RawBody) :
+    invalidBodyExpr.raw invalid scan = scan.invalid := rfl
+
+inductive Assignment
+  | copyFacts
+  | path (value : Expr .path)
+  | position (value : Expr .number)
+  | target (value : Expr .number)
+  | capacity (value : Expr .number)
+  | assigned (value : Expr .truth)
+  | output (value : Expr .truth)
+  | reads (value : MaskValue)
+  | writes (value : MaskValue)
+
+def Assignment.render (command : Assignment) : List String :=
+  let (field, value) := match command with
+    | .copyFacts => (["facts"], ["scan", ".", "facts"])
+    | .path expr => (["facts", ".", "path"], expr.render)
+    | .position expr => (["position"], expr.render)
+    | .target expr => (["target"], expr.render)
+    | .capacity expr => (["capacity"], expr.render)
+    | .assigned expr => (["assigned"], expr.render)
+    | .output expr => (["output"], expr.render)
+    | .reads expr => (["reads"], expr.render)
+    | .writes expr => (["writes"], expr.render)
+  ["result", "."] ++ field ++ [":="] ++ value ++ [";"]
+
+def Assignment.run (scan result : RawBody) : Assignment → RawBody
+  | .copyFacts => {result with facts := scan.facts}
+  | .path value => {result with facts := {result.facts with path := value.raw RawBody.invalid scan}}
+  | .position value => {result with position := value.raw RawBody.invalid scan}
+  | .target value => {result with target := value.raw RawBody.invalid scan}
+  | .capacity value => {result with capacity := value.raw RawBody.invalid scan}
+  | .assigned value => {result with assigned := value.raw RawBody.invalid scan}
+  | .output value => {result with output := value.raw RawBody.invalid scan}
+  | .reads value => {result with reads := value.value scan}
+  | .writes value => {result with writes := value.value scan}
+
+def invalidAssignments : List Assignment :=
+  [.copyFacts, .path .emptyPath, .position .zero, .target .zero, .capacity .zero,
+   .assigned .falseValue, .output .falseValue, .reads .empty, .writes .empty]
+
+def implementationTokens : List String :=
+  ["begin", "return", "result", ":", "body_scan", "(", "scan", ".", "count", ")", "do"] ++
+    invalidAssignments.flatMap Assignment.render ++ ["end", "return", ";", "end", "invalid_body", ";"]
+
+def returnedBody (scan initial : RawBody) : RawBody :=
+  invalidAssignments.foldl (Assignment.run scan) initial
+
+/-- The checked writes initialize every field of the extended return object.
+Its two masks agree with the ghost aggregate for every incoming value. -/
+theorem returned_body_model (scan initial : RawBody) (allowProcedureCalls : Bool) :
+    returnedBody scan initial = invalidBodyExpr.raw RawBody.invalid scan ∧
+    (returnedBody scan initial).count = scan.count ∧
+    (returnedBody scan initial).facts.values = scan.facts.values ∧
+    (returnedBody scan initial).application allowProcedureCalls =
+      ApplicationPackages.invalidApplication (scan.application allowProcedureCalls) :=
+  ⟨rfl, rfl, rfl, application_invalid scan allowProcedureCalls⟩
 
 def invalidRhs : Expr .scan := .invalidModel .input
 
@@ -116,5 +207,6 @@ structure Checked (tokens : List String) : Prop where
     some ((invalidBodyExpr.render.drop 1).dropLast, expectedTokens "with Ghost => Static")
   invalidSpec : Silver.SourceBridge.functionHeader "invalid_body" ";" tokens = some invalidSpec
   invalidBody : Silver.SourceBridge.functionHeader "invalid_body" "is" tokens = some invalidHeader
+  implementation : Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "invalid_body" tokens = some implementationTokens
 
 end Silver.Predicate.BodyWrappers

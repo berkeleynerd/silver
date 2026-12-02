@@ -5,6 +5,7 @@ public import Silver.ScalarEnvironmentSourceBridge
 public import Silver.PredicateFlowSourceBridge
 public import Silver.ComposeHelperEquations
 public import Silver.ComposeModelCalls
+public import Silver.ComposeBooleanDeclarationSource
 
 @[expose] public section
 
@@ -86,7 +87,8 @@ theorem body_expression_projection (library : FlowSourceBridge.Calls)
       Adapter.bodyExpr.eval calls frame := by
   have ready : (Adapter.contextOf frame.scan).scalarNames.length ≤ ScalarExpression.maxBindings := by
     simpa only [Adapter.contextOf, ScalarExpression.bodyEnvironment_length] using bounded
-  simp only [Adapter.bodyExpr, Adapter.Expr.eval, Adapter.Field.eval,
+  simp only [Adapter.bodyExpr, Adapter.entryFields, Adapter.EntryFields.expression,
+    Adapter.Expr.eval, Adapter.Field.eval,
     initialCall_interpreted library meaning initial verified _ ready]
 
 /-- Both the imported expression and its actual context-construction site are
@@ -272,6 +274,8 @@ structure Checked (tokens : List String) : Prop where
     some ((bodyExpr.render.drop 1).dropLast, expectedTokens "with Ghost => Static")
   bodySpec : functionHeader "body_of" ";" tokens = some bodySpec
   bodyImpl : functionHeader "body_of" "is" tokens = some bodyHeader
+  bodyAssignments : Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "body_of" tokens =
+    some entryImplementationTokens
   tokenModelHeader : functionHeader "body_token_model" "is" tokens = some tokenHeader
   tokenModel : expressionDeclaration "body_token_model" tokens =
     some ((tokenExpr.render.drop 1).dropLast,
@@ -288,9 +292,13 @@ structure Projection : Prop where
   bodyCount : ∀ calls frame, (bodyExpr.eval calls frame).count = frame.scan.state.scalarNames.length
   wrapperCount : ∀ models wrappers body, ModelEquations models body → Refinement models wrappers →
     ∀ scan, BodyDomain scan → (wrappers.bodyOf scan).count = scan.state.scalarNames.length
+  entry : ∀ calls frame storage,
+    (entryFields.returned calls frame rawInitialFlow storage).application true =
+      ApplicationPackages.applicationOf (Predicate.bodyOf frame.scan) ∧
+    (entryFields.returned calls frame rawInitialFlow storage).count = frame.scan.state.scalarNames.length
 
 theorem projection : Projection :=
   ⟨fun _ _ _ => bodyOf_interpreted, fun _ _ _ => token_interpreted, body_count,
-    fun _ _ _ => bodyOf_count⟩
+    fun _ _ _ => bodyOf_count, entry_application⟩
 
 end Silver.Predicate.Adapter.Wrappers
