@@ -110,21 +110,27 @@ def catalogTokens : List String :=
   expectedTokens "(Formal_Count => 0, Role => Main_Unit, Locals => Frame.Functions, Library_Info => Library_Info," ++
   expectedTokens "Type_Names => Frame.Subtype_Names, Formals => (others => Packages.No_Name))"
 
+def declarationContract := signature ++ expectedTokens "with Global => null, Pre =>" ++ validInputs ++
+    expectedTokens ", Post => Valid_State (Text, Declaration_At'Result) and then (Declaration_At'Result.Position = 0 or else Declaration_At'Result.Position > State.Position)"
+
+def declarationsContract := signature ++ expectedTokens "with Ghost => Static, Global => null, Pre =>" ++ validInputs ++
+    expectedTokens ", Post => Valid_State (Text, Declarations_At'Result), Subprogram_Variant => (Decreases => (Text'Last + 1) - State.Position)"
+
+def readContract := signature ++ expectedTokens "with Global => null, Pre =>" ++ validInputs ++
+    expectedTokens ", Post => (Static => Valid_State (Text, Read_Declarations'Result) and then (Read_Declarations'Result = Declarations_At (Text, State, Arguments, Library_Info)))"
+
 structure Checked (tokens : List String) : Prop where
   catalogHeader : functionHeader "main_catalog" "is" tokens = some (expectedTokens
     "(Frame : Parser_State; Library_Info : Packages.Metadata := Packages.Empty_Metadata) return Function_Catalog")
   catalogBody : expressionDeclaration "main_catalog" tokens = some (catalogTokens, expectedTokens "with Global => null")
-  declarationSpec : functionHeader "declaration_at" ";" tokens = some (signature ++ expectedTokens "with Global => null, Pre =>" ++ validInputs ++
-    expectedTokens ", Post => Valid_State (Text, Declaration_At'Result) and then (Declaration_At'Result.Position = 0 or else Declaration_At'Result.Position > State.Position)")
+  declarationSpec : functionHeader "declaration_at" ";" tokens = some declarationContract
   declarationHeader : functionHeader "declaration_at" "is" tokens = some signature
   declarationBody : Source.expressionBody "declaration_at" tokens = some declarationTokens
-  declarationsSpec : functionHeader "declarations_at" ";" tokens = some (signature ++ expectedTokens "with Ghost => Static, Global => null, Pre =>" ++ validInputs ++
-    expectedTokens ", Post => Valid_State (Text, Declarations_At'Result), Subprogram_Variant => (Decreases => (Text'Last + 1) - State.Position)")
+  declarationsSpec : functionHeader "declarations_at" ";" tokens = some declarationsContract
   declarationsHeader : functionHeader "declarations_at" "is" tokens = some signature
   declarationsBody : Source.expressionBody "declarations_at" tokens = some declarationsTokens
   readHeader : functionHeader "read_declarations" "is" tokens = some signature
-  readSpec : functionHeader "read_declarations" ";" tokens = some (signature ++ expectedTokens "with Global => null, Pre =>" ++ validInputs ++
-    expectedTokens ", Post => (Static => Valid_State (Text, Read_Declarations'Result) and then (Read_Declarations'Result = Declarations_At (Text, State, Arguments, Library_Info)))")
+  readSpec : functionHeader "read_declarations" ";" tokens = some readContract
   readBody : BooleanDeclarationNative.SourceChecks.ordinaryFunction "read_declarations" tokens = some readTokens
 
 /-- The recursive ghost scanner and the imperative reader both stop at the

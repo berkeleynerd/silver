@@ -33,35 +33,14 @@ abbrev ArrayHelperTranslationFor (bodyTokens : List String) : Prop :=
     some (["constant", "string", ":=", "\"boolean\""]) ∧
   Source.declaration "character_type_word" bodyTokens =
     some (["constant", "string", ":=", "\"character\""]) ∧
-  expressionDeclaration "put_array_value" bodyTokens =
-    some ((Expressions.arrayPutBody.render.drop 1 |>.dropLast), (["with", "global", "=>", "null", ",", "pre", "=>", "state", ".", "array_names", ".", "used", "<", "array_bindings", ".", "max_elements"])) ∧
   expressionDeclaration "add_array_binding" bodyTokens =
     some ((Expressions.arrayAddBody.render.drop 1 |>.dropLast), (["with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "state", ")", "and", "then", "state", ".", "array_names", ".", "names", ".", "count", "<", "array_bindings", ".", "max_bindings", "and", "then", "first", ">", "0", "and", "then", "valid_name_state", "(", "text", ",", "first", ",", "after", ")", "and", "then", "array_bindings", ".", "valid_binding", "(", "(", "first", ",", "after", ",", "bounds", ",", "offset", ",", "length", ",", "mutable", ",", "component_bounds", ",", "boolean_elements", ",", "type_id", ",", "0", ")", ")", "and", "then", "type_id", "<=", "state", ".", "array_names", ".", "names", ".", "types", ".", "count", "and", "then", "(", "if", "type_id", "/=", "0", "then", "bounds", "=", "state", ".", "array_names", ".", "names", ".", "types", ".", "items", "(", "type_id", ")", ".", "bounds", "and", "then", "component_bounds", "=", "state", ".", "array_names", ".", "names", ".", "types", ".", "items", "(", "type_id", ")", ".", "component_bounds", ")", "and", "then", "offset", "+", "length", "<=", "state", ".", "array_names", ".", "used", "and", "then", "(", "if", "state", ".", "array_names", ".", "names", ".", "count", ">", "0", "then", "state", ".", "array_names", ".", "names", ".", "items", "(", "state", ".", "array_names", ".", "names", ".", "count", ")", ".", "view_slot", "=", "0", "and", "then", "offset", ">=", "state", ".", "array_names", ".", "names", ".", "items", "(", "state", ".", "array_names", ".", "names", ".", "count", ")", ".", "offset", "+", "state", ".", "array_names", ".", "names", ".", "items", "(", "state", ".", "array_names", ".", "names", ".", "count", ")", ".", "length", ")", "and", "then", "following", "<=", "text", "'", "last", "+", "1", ",", "post", "=>", "valid_state", "(", "text", ",", "add_array_binding", "'", "result", ")", "and", "then", "add_array_binding", "'", "result", ".", "position", "=", "following"])) ∧
-  expressionDeclaration "array_values_model" bodyTokens =
-    some (Expressions.arrayValuesModelBody.render, []) ∧
-  expressionDeclaration "array_declaration_model" bodyTokens =
-    some ((Expressions.arrayDeclarationBody false).render, []) ∧
-  ArrayDeclarationNative.SourceChecks.Checked bodyTokens ∧
-  functionHeader "put_array_value" "is" bodyTokens =
-    some (["(", "state", ":", "parser_state", ";", "value", ":", "scalars", ".", "value", ")", "return", "parser_state"]) ∧
   functionHeader "add_array_binding" "is" bodyTokens =
     some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "first", ",", "after", ":", "literal_position", ";", "bounds", ":", "scalars", ".", "interval", ";", "offset", ",", "length", ":", "array_bindings", ".", "element_count", ";", "mutable", ":", "boolean", ";", "following", ":", "literal_position", ";", "component_bounds", ":", "scalars", ".", "interval", ";", "boolean_elements", ":", "boolean", ":=", "false", ";", "type_id", ":", "array_bindings", ".", "type_count", ":=", "0", ")", "return", "parser_state"]) ∧
-  functionHeader "array_values_model" ";" bodyTokens =
-    some ["(", "text", ":", "string", ";", "source_state", ",", "result_state", ":", "parser_state", ";", "position", ":", "literal_position", ";", "length", ",", "parsed", ":", "array_bindings", ".", "element_count", ";", "component_bounds", ":", "scalars", ".", "interval", ")", "return", "parser_state", "with", "ghost", "=>", "static", ",", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "source_state", ")", "and", "then", "valid_state", "(", "text", ",", "result_state", ")", "and", "then", "position", "<=", "text", "'", "last", "+", "1", "and", "then", "parsed", "<=", "length", "and", "then", "length", "<=", "array_bindings", ".", "max_elements", "-", "source_state", ".", "array_names", ".", "used", "and", "then", "result_state", ".", "array_names", ".", "used", "=", "source_state", ".", "array_names", ".", "used", "+", "parsed", ",", "post", "=>", "valid_state", "(", "text", ",", "array_values_model", "'", "result", ")", "and", "then", "(", "if", "array_values_model", "'", "result", ".", "position", "/=", "0", "then", "array_values_model", "'", "result", ".", "position", ">=", "position", "and", "then", "array_values_model", "'", "result", "=", "(", "result_state", "with", "delta", "position", "=>", "array_values_model", "'", "result", ".", "position", ",", "array_names", "=>", "(", "result_state", ".", "array_names", "with", "delta", "used", "=>", "source_state", ".", "array_names", ".", "used", "+", "length", ",", "values", "=>", "array_values_model", "'", "result", ".", "array_names", ".", "values", ")", ")", "and", "then", "(", "for", "all", "slot", "in", "1", "..", "result_state", ".", "array_names", ".", "used", "=>", "array_values_model", "'", "result", ".", "array_names", ".", "values", "(", "slot", ")", "=", "result_state", ".", "array_names", ".", "values", "(", "slot", ")", ")", ")", ",", "subprogram_variant", "=>", "(", "decreases", "=>", "length", "-", "parsed", ")"] ∧
-  functionHeader "array_values_model" "is" bodyTokens =
-    some (["(", "text", ":", "string", ";", "source_state", ",", "result_state", ":", "parser_state", ";", "position", ":", "literal_position", ";", "length", ",", "parsed", ":", "array_bindings", ".", "element_count", ";", "component_bounds", ":", "scalars", ".", "interval", ")", "return", "parser_state"]) ∧
-  functionHeader "array_values_at" ";" bodyTokens =
-    some ["(", "text", ":", "string", ";", "source_state", ",", "result_state", ":", "parser_state", ";", "position", ":", "literal_position", ";", "length", ",", "parsed", ":", "array_bindings", ".", "element_count", ";", "component_bounds", ":", "scalars", ".", "interval", ")", "return", "parser_state", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "source_state", ")", "and", "then", "valid_state", "(", "text", ",", "result_state", ")", "and", "then", "position", "<=", "text", "'", "last", "+", "1", "and", "then", "parsed", "<=", "length", "and", "then", "length", "<=", "array_bindings", ".", "max_elements", "-", "source_state", ".", "array_names", ".", "used", "and", "then", "result_state", ".", "array_names", ".", "used", "=", "source_state", ".", "array_names", ".", "used", "+", "parsed", ",", "post", "=>", "(", "runtime", "=>", "valid_state", "(", "text", ",", "array_values_at", "'", "result", ")", "and", "then", "(", "if", "array_values_at", "'", "result", ".", "position", "/=", "0", "then", "array_values_at", "'", "result", ".", "position", ">=", "position", "and", "then", "array_values_at", "'", "result", "=", "(", "result_state", "with", "delta", "position", "=>", "array_values_at", "'", "result", ".", "position", ",", "array_names", "=>", "(", "result_state", ".", "array_names", "with", "delta", "used", "=>", "source_state", ".", "array_names", ".", "used", "+", "length", ",", "values", "=>", "array_values_at", "'", "result", ".", "array_names", ".", "values", ")", ")", "and", "then", "(", "for", "all", "slot", "in", "1", "..", "result_state", ".", "array_names", ".", "used", "=>", "array_values_at", "'", "result", ".", "array_names", ".", "values", "(", "slot", ")", "=", "result_state", ".", "array_names", ".", "values", "(", "slot", ")", ")", ")", ",", "static", "=>", "array_values_at", "'", "result", "=", "array_values_model", "(", "text", ",", "source_state", ",", "result_state", ",", "position", ",", "length", ",", "parsed", ",", "component_bounds", ")", "and", "then", "same_parser_state", "(", "array_values_at", "'", "result", ",", "array_values_model", "(", "text", ",", "source_state", ",", "result_state", ",", "position", ",", "length", ",", "parsed", ",", "component_bounds", ")", ")", ")"] ∧
-  functionHeader "array_values_at" "is" bodyTokens =
-    some (["(", "text", ":", "string", ";", "source_state", ",", "result_state", ":", "parser_state", ";", "position", ":", "literal_position", ";", "length", ",", "parsed", ":", "array_bindings", ".", "element_count", ";", "component_bounds", ":", "scalars", ".", "interval", ")", "return", "parser_state"]) ∧
-  functionHeader "array_declaration_model" ";" bodyTokens =
-    some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "arguments", ":", "boolean", ")", "return", "parser_state", "with", "ghost", "=>", "static", ",", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "state", ")", ",", "post", "=>", "valid_state", "(", "text", ",", "array_declaration_model", "'", "result", ")", "and", "then", "(", "array_declaration_model", "'", "result", ".", "position", "=", "0", "or", "else", "array_declaration_model", "'", "result", ".", "position", ">", "state", ".", "position", ")"]) ∧
-  functionHeader "array_declaration_model" "is" bodyTokens =
-    some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "arguments", ":", "boolean", ")", "return", "parser_state"]) ∧
-  functionHeader "array_declaration_at" ";" bodyTokens =
-    some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "arguments", ":", "boolean", ")", "return", "parser_state", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "state", ")", ",", "post", "=>", "(", "runtime", "=>", "valid_state", "(", "text", ",", "array_declaration_at", "'", "result", ")", "and", "then", "(", "array_declaration_at", "'", "result", ".", "position", "=", "0", "or", "else", "array_declaration_at", "'", "result", ".", "position", ">", "state", ".", "position", ")", ",", "static", "=>", "array_declaration_at", "'", "result", "=", "array_declaration_model", "(", "text", ",", "state", ",", "arguments", ")", ")"]) ∧
-  functionHeader "array_declaration_at" "is" bodyTokens =
-    some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "arguments", ":", "boolean", ")", "return", "parser_state"])
+  ScalarFunctions.Initializers.NativeArrayModels.Checked bodyTokens ∧
+  ScalarFunctions.Initializers.NativeArrayModels.Contracts bodyTokens ∧
+  ScalarFunctions.Initializers.NativeArrayModels.Workers bodyTokens ∧
+  ScalarFunctions.Initializers.ArrayObjectSource.Checked bodyTokens
 
 private theorem array_helper_integer_type_word :
   Source.declaration "integer_type_word" Output.SourceShape.outputImplementation =
@@ -79,38 +58,9 @@ private theorem array_helper_character_type_word :
   decide +kernel
 
 
-private theorem array_helper_put_array_value_body :
-  expressionDeclaration "put_array_value" Output.SourceShape.outputImplementation =
-    some ((Expressions.arrayPutBody.render.drop 1 |>.dropLast), (["with", "global", "=>", "null", ",", "pre", "=>", "state", ".", "array_names", ".", "used", "<", "array_bindings", ".", "max_elements"])) := by
-  decide +kernel
-
-
 private theorem array_helper_add_array_binding_body :
   expressionDeclaration "add_array_binding" Output.SourceShape.outputImplementation =
     some ((Expressions.arrayAddBody.render.drop 1 |>.dropLast), (["with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "state", ")", "and", "then", "state", ".", "array_names", ".", "names", ".", "count", "<", "array_bindings", ".", "max_bindings", "and", "then", "first", ">", "0", "and", "then", "valid_name_state", "(", "text", ",", "first", ",", "after", ")", "and", "then", "array_bindings", ".", "valid_binding", "(", "(", "first", ",", "after", ",", "bounds", ",", "offset", ",", "length", ",", "mutable", ",", "component_bounds", ",", "boolean_elements", ",", "type_id", ",", "0", ")", ")", "and", "then", "type_id", "<=", "state", ".", "array_names", ".", "names", ".", "types", ".", "count", "and", "then", "(", "if", "type_id", "/=", "0", "then", "bounds", "=", "state", ".", "array_names", ".", "names", ".", "types", ".", "items", "(", "type_id", ")", ".", "bounds", "and", "then", "component_bounds", "=", "state", ".", "array_names", ".", "names", ".", "types", ".", "items", "(", "type_id", ")", ".", "component_bounds", ")", "and", "then", "offset", "+", "length", "<=", "state", ".", "array_names", ".", "used", "and", "then", "(", "if", "state", ".", "array_names", ".", "names", ".", "count", ">", "0", "then", "state", ".", "array_names", ".", "names", ".", "items", "(", "state", ".", "array_names", ".", "names", ".", "count", ")", ".", "view_slot", "=", "0", "and", "then", "offset", ">=", "state", ".", "array_names", ".", "names", ".", "items", "(", "state", ".", "array_names", ".", "names", ".", "count", ")", ".", "offset", "+", "state", ".", "array_names", ".", "names", ".", "items", "(", "state", ".", "array_names", ".", "names", ".", "count", ")", ".", "length", ")", "and", "then", "following", "<=", "text", "'", "last", "+", "1", ",", "post", "=>", "valid_state", "(", "text", ",", "add_array_binding", "'", "result", ")", "and", "then", "add_array_binding", "'", "result", ".", "position", "=", "following"])) := by
-  decide +kernel
-
-
-private theorem array_helper_array_values_model_body :
-  expressionDeclaration "array_values_model" Output.SourceShape.outputImplementation =
-    some (Expressions.arrayValuesModelBody.render, []) := by
-  decide +kernel
-
-
-private theorem array_helper_array_declaration_model_body :
-  expressionDeclaration "array_declaration_model" Output.SourceShape.outputImplementation =
-    some ((Expressions.arrayDeclarationBody false).render, []) := by
-  decide +kernel
-
-
-private theorem array_helper_array_declaration_at_body :
-  ArrayDeclarationNative.SourceChecks.Checked Output.SourceShape.outputImplementation := by
-  decide +kernel
-
-
-private theorem array_helper_put_array_value_impl :
-  functionHeader "put_array_value" "is" Output.SourceShape.outputImplementation =
-    some (["(", "state", ":", "parser_state", ";", "value", ":", "scalars", ".", "value", ")", "return", "parser_state"]) := by
   decide +kernel
 
 
@@ -120,75 +70,11 @@ private theorem array_helper_add_array_binding_impl :
   decide +kernel
 
 
-private theorem array_helper_array_values_model_spec :
-  functionHeader "array_values_model" ";" Output.SourceShape.outputImplementation =
-    some ["(", "text", ":", "string", ";", "source_state", ",", "result_state", ":", "parser_state", ";", "position", ":", "literal_position", ";", "length", ",", "parsed", ":", "array_bindings", ".", "element_count", ";", "component_bounds", ":", "scalars", ".", "interval", ")", "return", "parser_state", "with", "ghost", "=>", "static", ",", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "source_state", ")", "and", "then", "valid_state", "(", "text", ",", "result_state", ")", "and", "then", "position", "<=", "text", "'", "last", "+", "1", "and", "then", "parsed", "<=", "length", "and", "then", "length", "<=", "array_bindings", ".", "max_elements", "-", "source_state", ".", "array_names", ".", "used", "and", "then", "result_state", ".", "array_names", ".", "used", "=", "source_state", ".", "array_names", ".", "used", "+", "parsed", ",", "post", "=>", "valid_state", "(", "text", ",", "array_values_model", "'", "result", ")", "and", "then", "(", "if", "array_values_model", "'", "result", ".", "position", "/=", "0", "then", "array_values_model", "'", "result", ".", "position", ">=", "position", "and", "then", "array_values_model", "'", "result", "=", "(", "result_state", "with", "delta", "position", "=>", "array_values_model", "'", "result", ".", "position", ",", "array_names", "=>", "(", "result_state", ".", "array_names", "with", "delta", "used", "=>", "source_state", ".", "array_names", ".", "used", "+", "length", ",", "values", "=>", "array_values_model", "'", "result", ".", "array_names", ".", "values", ")", ")", "and", "then", "(", "for", "all", "slot", "in", "1", "..", "result_state", ".", "array_names", ".", "used", "=>", "array_values_model", "'", "result", ".", "array_names", ".", "values", "(", "slot", ")", "=", "result_state", ".", "array_names", ".", "values", "(", "slot", ")", ")", ")", ",", "subprogram_variant", "=>", "(", "decreases", "=>", "length", "-", "parsed", ")"] := by
-  decide +kernel
-
-
-private theorem array_helper_array_values_model_impl :
-  functionHeader "array_values_model" "is" Output.SourceShape.outputImplementation =
-    some (["(", "text", ":", "string", ";", "source_state", ",", "result_state", ":", "parser_state", ";", "position", ":", "literal_position", ";", "length", ",", "parsed", ":", "array_bindings", ".", "element_count", ";", "component_bounds", ":", "scalars", ".", "interval", ")", "return", "parser_state"]) := by
-  decide +kernel
-
-
-private theorem array_helper_array_values_at_spec :
-  functionHeader "array_values_at" ";" Output.SourceShape.outputImplementation =
-    some ["(", "text", ":", "string", ";", "source_state", ",", "result_state", ":", "parser_state", ";", "position", ":", "literal_position", ";", "length", ",", "parsed", ":", "array_bindings", ".", "element_count", ";", "component_bounds", ":", "scalars", ".", "interval", ")", "return", "parser_state", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "source_state", ")", "and", "then", "valid_state", "(", "text", ",", "result_state", ")", "and", "then", "position", "<=", "text", "'", "last", "+", "1", "and", "then", "parsed", "<=", "length", "and", "then", "length", "<=", "array_bindings", ".", "max_elements", "-", "source_state", ".", "array_names", ".", "used", "and", "then", "result_state", ".", "array_names", ".", "used", "=", "source_state", ".", "array_names", ".", "used", "+", "parsed", ",", "post", "=>", "(", "runtime", "=>", "valid_state", "(", "text", ",", "array_values_at", "'", "result", ")", "and", "then", "(", "if", "array_values_at", "'", "result", ".", "position", "/=", "0", "then", "array_values_at", "'", "result", ".", "position", ">=", "position", "and", "then", "array_values_at", "'", "result", "=", "(", "result_state", "with", "delta", "position", "=>", "array_values_at", "'", "result", ".", "position", ",", "array_names", "=>", "(", "result_state", ".", "array_names", "with", "delta", "used", "=>", "source_state", ".", "array_names", ".", "used", "+", "length", ",", "values", "=>", "array_values_at", "'", "result", ".", "array_names", ".", "values", ")", ")", "and", "then", "(", "for", "all", "slot", "in", "1", "..", "result_state", ".", "array_names", ".", "used", "=>", "array_values_at", "'", "result", ".", "array_names", ".", "values", "(", "slot", ")", "=", "result_state", ".", "array_names", ".", "values", "(", "slot", ")", ")", ")", ",", "static", "=>", "array_values_at", "'", "result", "=", "array_values_model", "(", "text", ",", "source_state", ",", "result_state", ",", "position", ",", "length", ",", "parsed", ",", "component_bounds", ")", "and", "then", "same_parser_state", "(", "array_values_at", "'", "result", ",", "array_values_model", "(", "text", ",", "source_state", ",", "result_state", ",", "position", ",", "length", ",", "parsed", ",", "component_bounds", ")", ")", ")"] := by
-  decide +kernel
-
-
-private theorem array_helper_array_values_at_impl :
-  functionHeader "array_values_at" "is" Output.SourceShape.outputImplementation =
-    some (["(", "text", ":", "string", ";", "source_state", ",", "result_state", ":", "parser_state", ";", "position", ":", "literal_position", ";", "length", ",", "parsed", ":", "array_bindings", ".", "element_count", ";", "component_bounds", ":", "scalars", ".", "interval", ")", "return", "parser_state"]) := by
-  decide +kernel
-
-
-private theorem array_helper_array_declaration_model_spec :
-  functionHeader "array_declaration_model" ";" Output.SourceShape.outputImplementation =
-    some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "arguments", ":", "boolean", ")", "return", "parser_state", "with", "ghost", "=>", "static", ",", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "state", ")", ",", "post", "=>", "valid_state", "(", "text", ",", "array_declaration_model", "'", "result", ")", "and", "then", "(", "array_declaration_model", "'", "result", ".", "position", "=", "0", "or", "else", "array_declaration_model", "'", "result", ".", "position", ">", "state", ".", "position", ")"]) := by
-  decide +kernel
-
-
-private theorem array_helper_array_declaration_model_impl :
-  functionHeader "array_declaration_model" "is" Output.SourceShape.outputImplementation =
-    some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "arguments", ":", "boolean", ")", "return", "parser_state"]) := by
-  decide +kernel
-
-
-private theorem array_helper_array_declaration_at_spec :
-  functionHeader "array_declaration_at" ";" Output.SourceShape.outputImplementation =
-    some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "arguments", ":", "boolean", ")", "return", "parser_state", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "state", ")", ",", "post", "=>", "(", "runtime", "=>", "valid_state", "(", "text", ",", "array_declaration_at", "'", "result", ")", "and", "then", "(", "array_declaration_at", "'", "result", ".", "position", "=", "0", "or", "else", "array_declaration_at", "'", "result", ".", "position", ">", "state", ".", "position", ")", ",", "static", "=>", "array_declaration_at", "'", "result", "=", "array_declaration_model", "(", "text", ",", "state", ",", "arguments", ")", ")"]) := by
-  decide +kernel
-
-
-private theorem array_helper_array_declaration_at_impl :
-  functionHeader "array_declaration_at" "is" Output.SourceShape.outputImplementation =
-    some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "arguments", ":", "boolean", ")", "return", "parser_state"]) := by
-  decide +kernel
-
-
 theorem candidate_array_helpers : ArrayHelperTranslationFor Output.SourceShape.outputImplementation := by
-  exact ⟨Expressions.checked_array_precedence,
-    Expressions.checked_array_scopes,
-    array_helper_integer_type_word,
-    array_helper_boolean_type_word,
-    array_helper_character_type_word,
-    array_helper_put_array_value_body,
-    array_helper_add_array_binding_body,
-    array_helper_array_values_model_body,
-    array_helper_array_declaration_model_body,
-    array_helper_array_declaration_at_body,
-    array_helper_put_array_value_impl,
-    array_helper_add_array_binding_impl,
-    array_helper_array_values_model_spec,
-    array_helper_array_values_model_impl,
-    array_helper_array_values_at_spec,
-    array_helper_array_values_at_impl,
-    array_helper_array_declaration_model_spec,
-    array_helper_array_declaration_model_impl,
-    array_helper_array_declaration_at_spec,
-    array_helper_array_declaration_at_impl⟩
+  exact ⟨Expressions.checked_array_precedence, Expressions.checked_array_scopes, array_helper_integer_type_word,
+    array_helper_boolean_type_word, array_helper_character_type_word, array_helper_add_array_binding_body,
+    array_helper_add_array_binding_impl, BooleanArraySource.candidate_models, BooleanArraySource.candidate_contracts,
+    BooleanArraySource.candidate_workers, BooleanArraySource.candidate_objectSource⟩
 
 /-- New initializer and aggregate contracts are checked alongside the shared
 array trees and their scope/precedence predicates. -/

@@ -80,7 +80,7 @@ private theorem scan_step (text : Source) (read : Nat → Option NativeArrayValu
   | none => rfl
   | some v => by_cases bad : v.after = 0 <;> simp only [Option.bind_eq_bind, usable, Option.bind_some, bad, ↓reduceIte, Option.bind_none]
 
-private theorem scan_agrees_from {text : Source} {a b : Nat → Option NativeArrayValues.Value} {allowed : Nat → Prop}
+theorem scan_agrees_from {text : Source} {a b : Nat → Option NativeArrayValues.Value} {allowed : Nat → Prop}
     (same : ∀ p, allowed p → p ≠ 0 → (a p).bind usable = (b p).bind usable)
     (next : ∀ p v count, allowed p → p ≠ 0 → (b p).bind usable = some v → allowed (aggregateNext text v.after count))
     (n position : Nat) (s : Pool) (start : allowed position) :

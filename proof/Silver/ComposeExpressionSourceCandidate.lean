@@ -1,5 +1,9 @@
 module
 
+public import Silver.ComposeBoundIntegerReader
+public import Silver.ScalarInitializerMainDispatch
+public import Silver.ScalarInitializerNativeInteger
+public import Silver.ScalarInitializerNativeTextObjects
 public import Silver.ComposeScalarTypeSourcePart
 public import Silver.ComposeWorkBudgetSource
 public import Silver.SourceDeclarations
@@ -19,6 +23,7 @@ set_option maxHeartbeats 10000000
 
 namespace Silver.Compose.SourceBridge
 open Silver.SourceBridge
+open ScalarFunctions.Initializers
 
 abbrev ExpressionTranslationFor (bodyTokens : List String) : Prop :=
   Expressions.WellFormedTrees ∧
@@ -38,17 +43,17 @@ abbrev ExpressionTranslationFor (bodyTokens : List String) : Prop :=
   Source.expressionBody "add_binding" bodyTokens =
     some (Expressions.addBindingBody.render.drop 1 |>.dropLast) ∧
   Source.expressionBody "string_declaration_at" bodyTokens =
-    some Expressions.stringDeclarationBody.render ∧
+    some NativeTextObjects.stringBodyTokens ∧
   Source.expressionBody "scalar_constraint_at" bodyTokens =
-    some Expressions.scalarConstraintBody.render ∧
+    some BoundIntegerReader.constraint.2 ∧
   Source.expressionBody "scalar_declaration_at" bodyTokens =
-    some Expressions.scalarDeclarationBody.render ∧
+    some NativeInteger.bodyTokens ∧
   Source.expressionBody "declaration_at" bodyTokens =
-    some Expressions.declarationBody.render ∧
+    some MainDispatch.declarationTokens ∧
   Source.expressionBody "argument_at" bodyTokens =
     some Expressions.argumentBody.render ∧
   Source.expressionBody "declarations_at" bodyTokens =
-    some Expressions.declarationsBody.render ∧
+    some MainDispatch.declarationsTokens ∧
   Source.expressionBody "expression_step" bodyTokens =
     some Expressions.expressionStepBody.render ∧
   Source.expressionBody "expression_tail" bodyTokens =
@@ -103,19 +108,19 @@ private theorem expression_fact_07 :
 
 private theorem expression_string_declaration :
   Source.expressionBody "string_declaration_at" Output.SourceShape.outputImplementation =
-    some Expressions.stringDeclarationBody.render := by decide +kernel
+    some NativeTextObjects.stringBodyTokens := by decide +kernel
 
 private theorem expression_scalar_constraint :
   Source.expressionBody "scalar_constraint_at" Output.SourceShape.outputImplementation =
-    some Expressions.scalarConstraintBody.render := by decide +kernel
+    some BoundIntegerReader.constraint.2 := by decide +kernel
 
 private theorem expression_scalar_declaration :
   Source.expressionBody "scalar_declaration_at" Output.SourceShape.outputImplementation =
-    some Expressions.scalarDeclarationBody.render := by decide +kernel
+    some NativeInteger.bodyTokens := by decide +kernel
 
 private theorem expression_fact_08 :
   Source.expressionBody "declaration_at" Output.SourceShape.outputImplementation =
-    some Expressions.declarationBody.render := by decide +kernel
+    some MainDispatch.declarationTokens := by decide +kernel
 
 private theorem expression_fact_09 :
   Source.expressionBody "argument_at" Output.SourceShape.outputImplementation =
@@ -123,7 +128,7 @@ private theorem expression_fact_09 :
 
 private theorem expression_fact_10 :
   Source.expressionBody "declarations_at" Output.SourceShape.outputImplementation =
-    some Expressions.declarationsBody.render := by decide +kernel
+    some MainDispatch.declarationsTokens := by decide +kernel
 
 private theorem expression_fact_11 :
   Source.expressionBody "expression_step" Output.SourceShape.outputImplementation =

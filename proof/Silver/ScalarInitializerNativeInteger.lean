@@ -97,12 +97,14 @@ def signature : List String := expectedTokens "(Text : String; State : Parser_St
 
 def initializerSignature : List String := expectedTokens "(Text : String; State : Parser_State; Position, First, After : Literal_Position; Catalog : Function_Catalog) return Scalar_Expressions.Expression_Result"
 
-structure Checked (tokens : List String) : Prop where
-  declaration : functionHeader "scalar_declaration_at" ";" tokens = some (signature ++ expectedTokens
+def declarationContract := signature ++ expectedTokens
     "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Function_Catalog (Text, Catalog) and then Valid_State (Text, State)," ++ expectedTokens
     "Post => Valid_State (Text, Scalar_Declaration_At'Result) and then (Scalar_Declaration_At'Result.Position = 0 or else (Scalar_Declaration_At'Result.Position > State.Position" ++ expectedTokens
     "and then Scalar_Declaration_At'Result.Functions = State.Functions and then Scalar_Declaration_At'Result.Procedures = State.Procedures" ++ expectedTokens
-    "and then Scalar_Declaration_At'Result.First_Procedure_Parameter = State.First_Procedure_Parameter and then Scalar_Declaration_At'Result.First_Parameter = State.First_Parameter and then Scalar_Declaration_At'Result.Pure = State.Pure))")
+    "and then Scalar_Declaration_At'Result.First_Procedure_Parameter = State.First_Procedure_Parameter and then Scalar_Declaration_At'Result.First_Parameter = State.First_Parameter and then Scalar_Declaration_At'Result.Pure = State.Pure))"
+
+structure Checked (tokens : List String) : Prop where
+  declaration : functionHeader "scalar_declaration_at" ";" tokens = some declarationContract
   header : functionHeader "scalar_declaration_at" "is" tokens = some signature
   body : expressionDeclaration "scalar_declaration_at" tokens = some (bodyTokens, [])
   initializerSpec : functionHeader "integer_initializer" ";" tokens = some (initializerSignature ++ expectedTokens
