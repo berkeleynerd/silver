@@ -3,6 +3,7 @@ module
 public import Silver.ProcedureDeclarationBodyNative
 public import Silver.ProcedureDeclarationOuterNative
 public import Silver.ComposeBooleanDeclarationSource
+public import Silver.ScalarCallProcedureBodyNative
 
 @[expose] public section
 
@@ -45,5 +46,17 @@ structure Checked (tokens : List String) : Prop where
   headers : ∀ item ∈ headers, functionHeader item.1 item.2.1 tokens = some item.2.2
   ordinary : ∀ item ∈ ordinary,
     BooleanDeclarationNative.SourceChecks.ordinaryFunction item.1 tokens = some item.2
+
+/-- The current procedure body passes its closed catalogue through local
+initializers, output-prefix expressions and both statement readers. The older
+`Checked` interface above remains conditional and is not attributed to current
+source. The outer declaration tree and metadata lemma are unchanged. -/
+structure CurrentChecked (tokens : List String) : Prop where
+  body : ScalarFunctions.Occurrence.Mixed.ProcedureBodyNative.Checked tokens
+  declaration : ScalarFunctions.Occurrence.Mixed.ProcedureBodyNative.DeclarationChecked tokens
+  declarationScoped : procedureDeclarationBody.scoped [(.source, "text"), (.state, "state"),
+    (.truth, "arguments")] = true
+  declarationWellFormed : procedureDeclarationBody.wellFormed = true
+  metadataAppend : procedureHeader "lemma_procedure_metadata_append" "is" tokens = some metadataAppendHeader
 
 end Silver.Compose.ProcedureDeclarationNative.HighSourceChecks

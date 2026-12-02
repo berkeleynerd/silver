@@ -39,7 +39,7 @@ structure CheckedSource : Prop where
   argument : ScalarFunctions.Initializers.ArgumentSource.Checked Source.outputBodyTokens
   arrayMetadata : ArrayBindings.SourceChecks.CheckedSource
   procedureMetadata : ProcedureBindings.SourceChecks.CheckedSource
-  procedureDeclarations : ProcedureDeclarationNative.HighSourceChecks.Checked Source.outputBodyTokens
+  procedureDeclarations : ProcedureDeclarationNative.HighSourceChecks.CurrentChecked Source.outputBodyTokens
   procedureDeclarationHelpers : ProcedureDeclarationNative.HelperSourceChecks.Checked Source.outputBodyTokens
   imageLengths : Integer.Image.NativeSource.CheckedSource
   scalarExpressions : ScalarExpression.SourceChecks.CheckedSource
