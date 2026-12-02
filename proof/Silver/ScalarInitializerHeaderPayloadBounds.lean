@@ -17,7 +17,7 @@ def payloadBounds (names : Bindings.BindingEnvironment) (store : TextStore) (eva
 
 /-- The checker's formal-order traversal checks every written actual exactly
 where the evaluator will obtain its value. -/
-private theorem eachInput {check : ScalarType → α → Bool} {formals : List ScalarType} {actuals : List α}
+theorem checkedInputMember {check : ScalarType → α → Bool} {formals : List ScalarType} {actuals : List α}
     (accepted : checkInputs check formals actuals = true) : ∀ actual ∈ actuals, ∃ formal, check formal actual = true := by
   induction formals generalizing actuals with
   | nil => cases actuals with
@@ -72,7 +72,7 @@ theorem callPayloadBounds {text : Source} {caller : Caller} {entries static reac
     obtain ⟨result, ran, resultFits⟩ := callees key.callee _ body flow state allowed values actualDomains
     refine ⟨resolved, values, result, selected, ?_, inputRead, ran, ?_⟩
     · intro arg member
-      obtain ⟨formal, accept⟩ := eachInput checked arg member
+      obtain ⟨formal, accept⟩ := checkedInputMember checked arg member
       have source := sources arg (order.mem_iff.mpr member)
       have canRead := readable arg (order.mem_iff.mpr member)
       cases arg with

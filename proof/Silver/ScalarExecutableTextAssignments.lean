@@ -40,9 +40,21 @@ def AddressBounds (ctx : ParseContext) (static reached : Bodies) (store : TextSt
       ∃ i, index.term.evaluate (evaluateAt (expressionActualOps (callerAt ctx)) index.parsed.value.entries reached) state = some i ∧
         StringIndexing.indexValid (store target).bounds.first (store target).bounds.length i
 
+def AddressSites (file : OriginalFile) (ctx : ParseContext) : TextAssignment.Form → Prop
+  | .whole | .character => True
+  | .element index => EntriesAt (HeaderEntry file.prefixBytes ctx.names) index.parsed.value.entries
+
+theorem addressSites {file : OriginalFile} {s : TextAssignment.Site file} {name form} (address : AddressAt s name form)
+    (ready : s.Ready) (sites : EntryGrammar (HeaderEntry file.prefixBytes s.ctx.names) s.grammar) : AddressSites file s.ctx form := by
+  cases address with
+  | whole | character => trivial
+  | element index =>
+    have opened := symbol_extent (name.source.extent ready.bounded).2 index.head.openAt
+    exact sites (index.start ▸ opened.2) index.index.source
+
 private theorem addressBounds {file : OriginalFile} {s : TextAssignment.Site file} {name form reached store state}
     (address : AddressAt s name form) (ready : s.Ready) (runtime : TextRuntime s.ctx s.static reached store state)
-    (sites : EntryGrammar (HeaderEntry file.prefixBytes s.ctx.names) s.grammar)
+    (sites : AddressSites file s.ctx form)
     (allowed : (callerAt s.ctx).Allows s.flow state) : AddressBounds s.ctx s.static reached store state name.target form := by
   cases address with
   | whole | character => trivial
@@ -52,7 +64,7 @@ private theorem addressBounds {file : OriginalFile} {s : TextAssignment.Site fil
     have bound : c.start ≤ file.prefixBytes.length + 1 := index.start ▸ opened.2
     have start : file.first ≤ c.start := by rw [index.start]; exact Nat.le_trans ready.start (Nat.le_of_lt (Nat.lt_trans named.1 opened.1))
     have original := ready.original start bound index.index.source
-    have table := runtime.table (file := file) original.readable (sites bound index.index.source)
+    have table := runtime.table (file := file) original.readable sites
     have check : c.term.infer (checkAt (expressionActualOps (callerAt s.ctx)) c.parsed.value.entries s.static) s.flow = some lo.bounds :=
       index.index.inferred
     rw [checkAt_declarations _ _ runtime.declarations] at check
@@ -65,6 +77,36 @@ private theorem addressBounds {file : OriginalFile} {s : TextAssignment.Site fil
 /-- The whole, Character and indexed element forms evaluate the original RHS
 against the reached store and retain every object's declaration endpoints when
 installing the resulting bytes. -/
+theorem assignmentBoundsAt {file : OriginalFile} {s : TextAssignment.Site file} {p after reached store state}
+    (source : TextAssignment.At s p after) (ready : s.Ready) (values : EntriesAt (HeaderEntry file.prefixBytes s.ctx.names) p.value.value.entries)
+    (addressAt : AddressSites file s.ctx p.form)
+    (runtime : TextRuntime s.ctx s.static reached store state) (allowed : (callerAt s.ctx).Allows s.flow state) :
+    ∃ rhs written, OperandBounds s.ctx s.static reached store state p.value rhs ∧
+      AddressBounds s.ctx s.static reached store state p.target p.form ∧
+      p.evaluate s.ctx reached state = some written ∧
+      HeaderTextFrame s.ctx.names (store.withValues (Bindings.put state.values p.target written))
+        {state with values := Bindings.put state.values p.target written} := by
+  obtain ⟨written, ran, fit⟩ := source.evaluated ready runtime.declarations runtime.callees allowed
+  cases source with
+  | step name form v _ _ address start bound rhs checks _ =>
+    obtain ⟨_, checked⟩ := checks
+    obtain ⟨_, length, _, _, _, _, _, inferred, accepted, _⟩ := Payload.checked checked
+    obtain ⟨bytes, operand⟩ := runtime.operandAt rhs start bound ready.original values ready.path allowed inferred
+      (fun _ size => assignedLength accepted allowed size)
+    exact ⟨bytes, written, operand, addressBounds address ready runtime addressAt allowed, ran,
+      runtime.frame.withValues {state with values := Bindings.put state.values name.target written} rfl fit⟩
+
+theorem assignmentSites {file : OriginalFile} {s : TextAssignment.Site file} {p after}
+    (source : TextAssignment.At s p after) (ready : s.Ready) (lengths : s.lengths = initializerLengths file.prefixBytes s.ctx) :
+    EntriesAt (HeaderEntry file.prefixBytes s.ctx.names) p.value.value.entries ∧ AddressSites file s.ctx p.form := by
+  have sites : EntryGrammar (HeaderEntry file.prefixBytes s.ctx.names) s.grammar := by
+    unfold TextAssignment.Site.grammar
+    rw [lengths]
+    exact reachedIntegerEntries .allElements _
+  cases source with
+  | step _ _ _ _ _ address _ bound rhs _ _ =>
+    exact ⟨textEntries rhs bound sites, addressSites address ready sites⟩
+
 theorem assignmentBounds {file : OriginalFile} {s : TextAssignment.Site file} {p after reached store state}
     (source : TextAssignment.At s p after) (ready : s.Ready) (lengths : s.lengths = initializerLengths file.prefixBytes s.ctx)
     (runtime : TextRuntime s.ctx s.static reached store state) (allowed : (callerAt s.ctx).Allows s.flow state) :
@@ -73,18 +115,7 @@ theorem assignmentBounds {file : OriginalFile} {s : TextAssignment.Site file} {p
       p.evaluate s.ctx reached state = some written ∧
       HeaderTextFrame s.ctx.names (store.withValues (Bindings.put state.values p.target written))
         {state with values := Bindings.put state.values p.target written} := by
-  have sites : EntryGrammar (HeaderEntry file.prefixBytes s.ctx.names) s.grammar := by
-    unfold TextAssignment.Site.grammar
-    rw [lengths]
-    exact reachedIntegerEntries .allElements _
-  obtain ⟨written, ran, fit⟩ := source.evaluated ready runtime.declarations runtime.callees allowed
-  cases source with
-  | step name form v _ _ address start bound rhs checks _ =>
-    obtain ⟨_, checked⟩ := checks
-    obtain ⟨_, length, _, _, _, _, _, inferred, accepted, _⟩ := Payload.checked checked
-    obtain ⟨bytes, operand⟩ := runtime.operand rhs start bound ready.original sites ready.path allowed inferred
-      (fun _ size => assignedLength accepted allowed size)
-    exact ⟨bytes, written, operand, addressBounds address ready runtime sites allowed, ran,
-      runtime.frame.withValues {state with values := Bindings.put state.values name.target written} rfl fit⟩
+  obtain ⟨values, address⟩ := assignmentSites source ready lengths
+  exact assignmentBoundsAt source ready values address runtime allowed
 
 end Silver.ScalarFunctions.Occurrence.Mixed.Executable

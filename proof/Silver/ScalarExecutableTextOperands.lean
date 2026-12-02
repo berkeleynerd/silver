@@ -32,9 +32,44 @@ def OperandBounds (ctx : ParseContext) (static reached : Bodies) (store : TextSt
   v.value.term.term.SiteBounds ctx.names store (evaluateAt (expressionActualOps (callerAt ctx)) v.value.entries reached) state bytes ∧
     TableBounds ctx static reached store state v.value.entries
 
+theorem textEntries {file : OriginalFile} {ctx : ParseContext} {g : Grammar file.prefixBytes IntegerOperand} {p v kind}
+    (original : (textGrammar ctx g kind).At p v) (bounded : p ≤ file.prefixBytes.length + 1)
+    (sites : EntryGrammar (HeaderEntry file.prefixBytes ctx.names) g) : EntriesAt (HeaderEntry file.prefixBytes ctx.names) v.value.entries := by
+  have parsed := textGrammar_original bounded (((textGrammar ctx g kind).recognizes bounded).mpr original)
+  have parts := parsed.source.parts bounded
+  rw [parsed.entries]
+  intro e member
+  obtain ⟨c, component, inside⟩ := List.mem_flatMap.mp member
+  obtain ⟨_, advanced, high, read⟩ := parts.source c component
+  exact sites (Nat.le_trans (Nat.le_of_lt advanced) (Nat.le_trans high parts.extent.2)) read e inside
+
 /-- The original String or Character reader retains the nested calls of each
 Image, character index and slice endpoint. The inferred size applies to
 the same bytes evaluated by the body, for each legal association. -/
+theorem TextRuntime.operandAt {file : OriginalFile} {ctx static reached store state} (runtime : TextRuntime ctx static reached store state)
+    {g : Grammar file.prefixBytes IntegerOperand} {p v kind flow length}
+    (original : (textGrammar ctx g kind).At p v) (start : file.first ≤ p) (bounded : p ≤ file.prefixBytes.length + 1)
+    (integers : g.Original (callerAt ctx) ExpressionActual.integer) (sites : EntriesAt (HeaderEntry file.prefixBytes ctx.names) v.value.entries)
+    (path : flow.path.Bounded) (allowed : (callerAt ctx).Allows flow state)
+    (inferred : v.value.term.term.inferLength (TextNames.ofBindings ctx.names) (callerAt ctx)
+      (checkAt (expressionActualOps (callerAt ctx)) v.value.entries static) flow = some length)
+    (room : ∀ n, length.Contains state.input.length n → n ≤ maxSourceLength) :
+    ∃ bytes, OperandBounds ctx static reached store state v bytes := by
+  have parsed := textGrammar_original bounded (((textGrammar ctx g kind).recognizes bounded).mpr original)
+  have parts := parsed.source.parts bounded
+  have entries (e) (member : e ∈ v.value.entries) : e.Readable (callerAt ctx) := by
+    rw [parsed.entries] at member
+    obtain ⟨c, component, inside⟩ := List.mem_flatMap.mp member
+    obtain ⟨low, advanced, high, read⟩ := parts.source c component
+    have limit := Nat.le_trans (Nat.le_of_lt advanced) (Nat.le_trans high parts.extent.2)
+    exact (integers (Nat.le_trans start low) limit read).readable e inside
+  have calls := checked_execution (expressionActualOps_sound (callerAt ctx)) entries runtime.callees
+  rw [checkAt_declarations _ _ runtime.declarations] at inferred
+  obtain ⟨bytes, read, _, summary⟩ := v.value.term.term.length_sound (TextNames.ofBindings_describes runtime.frame.metadata)
+    calls allowed path parts.noArgument inferred
+  exact ⟨bytes, runtime.frame.operand calls allowed runtime.printable runtime.capacity _ inferred read (room _ summary),
+    runtime.table (file := file) entries sites⟩
+
 theorem TextRuntime.operand {file : OriginalFile} {ctx static reached store state} (runtime : TextRuntime ctx static reached store state)
     {g : Grammar file.prefixBytes IntegerOperand} {p v kind flow length}
     (original : (textGrammar ctx g kind).At p v) (start : file.first ≤ p) (bounded : p ≤ file.prefixBytes.length + 1)
@@ -43,27 +78,15 @@ theorem TextRuntime.operand {file : OriginalFile} {ctx static reached store stat
     (inferred : v.value.term.term.inferLength (TextNames.ofBindings ctx.names) (callerAt ctx)
       (checkAt (expressionActualOps (callerAt ctx)) v.value.entries static) flow = some length)
     (room : ∀ n, length.Contains state.input.length n → n ≤ maxSourceLength) :
-    ∃ bytes, OperandBounds ctx static reached store state v bytes := by
-  have parsed := textGrammar_original bounded (((textGrammar ctx g kind).recognizes bounded).mpr original)
-  have parts := parsed.source.parts bounded
-  have entries (e) (member : e ∈ v.value.entries) : e.Readable (callerAt ctx) ∧ HeaderEntry file.prefixBytes ctx.names e := by
-    rw [parsed.entries] at member
-    obtain ⟨c, component, inside⟩ := List.mem_flatMap.mp member
-    obtain ⟨low, advanced, high, read⟩ := parts.source c component
-    have limit := Nat.le_trans (Nat.le_of_lt advanced) (Nat.le_trans high parts.extent.2)
-    exact ⟨(integers (Nat.le_trans start low) limit read).readable e inside, sites limit read e inside⟩
-  have calls := checked_execution (expressionActualOps_sound (callerAt ctx)) (fun e m => (entries e m).1) runtime.callees
-  rw [checkAt_declarations _ _ runtime.declarations] at inferred
-  obtain ⟨bytes, read, _, summary⟩ := v.value.term.term.length_sound (TextNames.ofBindings_describes runtime.frame.metadata)
-    calls allowed path parts.noArgument inferred
-  exact ⟨bytes, runtime.frame.operand calls allowed runtime.printable runtime.capacity _ inferred read (room _ summary),
-    runtime.table (file := file) (fun e m => (entries e m).1) (fun e m => (entries e m).2)⟩
+    ∃ bytes, OperandBounds ctx static reached store state v bytes :=
+  runtime.operandAt original start bounded integers (textEntries original bounded sites) path allowed inferred room
 
 /-- Output emits precisely the bytes of the bounds-aware original operand. -/
-theorem outputBounds {file : OriginalFile} {ctx catalog static reached store state before payload after}
-    (source : OutputStatement.At file ctx catalog static (initializerLengths file.prefixBytes ctx) before payload after)
+theorem outputBoundsAt {file : OriginalFile} {ctx catalog static reached store state lengths before payload after}
+    (source : OutputStatement.At file ctx catalog static lengths before payload after)
+    (sites : EntriesAt (HeaderEntry file.prefixBytes ctx.names) payload.operand.value.entries)
     (runtime : TextRuntime ctx static reached store state)
-    (integers : ((reachedSource file ctx catalog ⟨0, 0⟩ ctx.flow static (initializerLengths file.prefixBytes ctx)).integer
+    (integers : ((reachedSource file ctx catalog ⟨0, 0⟩ ctx.flow static lengths).integer
       .allElements before.scan.facts).Original (callerAt ctx) ExpressionActual.integer)
     (path : before.scan.facts.path.Bounded) (allowed : (callerAt ctx).Allows (ctx.flow before.scan.facts) state) :
     ∃ bytes, OperandBounds ctx static reached store state payload.operand bytes ∧
@@ -72,8 +95,19 @@ theorem outputBounds {file : OriginalFile} {ctx catalog static reached store sta
   obtain ⟨checks, checked, _⟩ := source.checked.1
   obtain ⟨length, inferred, _, _, fits, _, _⟩ := payload.checked checked
   obtain ⟨_, permits⟩ := allowed.2.2
-  obtain ⟨bytes, operand⟩ := runtime.operand original start bounded integers (reachedIntegerEntries .allElements _)
+  obtain ⟨bytes, operand⟩ := runtime.operandAt original start bounded integers sites
     path allowed inferred (fun n within => Nat.le_trans within.2.2 (fitsLengthSummary_sound permits.1 within fits))
   exact ⟨bytes, operand, by simp only [OutputStatement.Payload.emit, operand.1.1, Option.map_some]⟩
+
+theorem outputBounds {file : OriginalFile} {ctx catalog static reached store state before payload after}
+    (source : OutputStatement.At file ctx catalog static (initializerLengths file.prefixBytes ctx) before payload after)
+    (runtime : TextRuntime ctx static reached store state)
+    (integers : ((reachedSource file ctx catalog ⟨0, 0⟩ ctx.flow static (initializerLengths file.prefixBytes ctx)).integer
+      .allElements before.scan.facts).Original (callerAt ctx) ExpressionActual.integer)
+    (path : before.scan.facts.path.Bounded) (allowed : (callerAt ctx).Allows (ctx.flow before.scan.facts) state) :
+    ∃ bytes, OperandBounds ctx static reached store state payload.operand bytes ∧
+      payload.emit ctx reached state = some (payload.op.effect bytes) :=
+  outputBoundsAt source (textEntries source.operand.2.2 source.operand.2.1 (reachedIntegerEntries .allElements _))
+    runtime integers path allowed
 
 end Silver.ScalarFunctions.Occurrence.Mixed.Executable
