@@ -107,11 +107,11 @@ theorem expression_body {file : OriginalFile} {ctx : ParseContext} {catalog : Vi
     rfl
 
 noncomputable def runPackageBody (h : PackageHeader) (file : OriginalFile) (prior : Prefix)
-    (valid : ValidText file.prefixBytes) (framed : ReaderFrame file.prefixBytes h.frame) : NativeInput.Result :=
+    (_valid : ValidText file.prefixBytes) (_framed : ReaderFrame file.prefixBytes h.frame) : NativeInput.Result :=
   let ctx := h.context
   let facts := ActiveFlow.initial ctx.scalarNames (initialFacts ctx.hasArguments)
   let bodies := prior.bodies (initialState h.signature.info.stateSchema)
-  let lengths := reachedInherited file.prefixBytes ctx [] valid framed.native.base.2.1
+  let lengths := Initializers.initializerLengths file.prefixBytes ctx
   let calls := NativeInput.callsAt file ctx h.catalog NativeInput.ordinary facts ctx.flow bodies lengths
   implementation.eval file.prefixBytes calls ⟨0, h.item.resultKind, h.item.resultBounds, 0⟩
     (fixedAfter file.prefixBytes h.frame.position "(" false)

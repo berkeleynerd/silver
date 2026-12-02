@@ -121,11 +121,10 @@ theorem reached_contract {file : OriginalFile} {globals : ParserState} {info : P
     stateValid file.prefixBytes out.globals = true ∧
       (out.globals.position = 0 ∨ globals.position < out.globals.position ∧ info.completed < out.info.completed) := by
   let h := packageHeader file.prefixBytes globals info
-  let frame := packageHeader_frame valid framed typed
   let source : Source → ParseContext → Visibility.Catalog → NativeInput.Calls := fun _ ctx catalog =>
     let facts := ActiveFlow.initial ctx.scalarNames (initialFacts ctx.hasArguments)
     let bodies := p.bodies (initialState h.signature.info.stateSchema)
-    let lengths := reachedInherited file.prefixBytes h.context [] valid frame.native.base.2.1
+    let lengths := Initializers.initializerLengths file.prefixBytes ctx
     NativeInput.callsAt file ctx catalog NativeInput.ordinary facts ctx.flow bodies lengths
   exact original_contract reader calls source file.prefixBytes globals info framed.valid
 

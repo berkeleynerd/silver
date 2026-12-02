@@ -2,11 +2,21 @@ module
 
 public import Silver.ScalarExpressionFunctionPackageConditions
 public import Silver.ScalarCallReachedReaders
+public import Silver.ScalarInitializerLengthRelations
 
 @[expose] public section
 
 namespace Silver.ScalarFunctions.ExpressionFunctions.PackageShape
 open Occurrence Occurrence.Mixed Occurrence.ReadEffects.Locality Predicate
+
+/-- A package routine has no text bindings, so its inherited length branch
+cannot succeed. Other relation forms are handled by the mixed scalar reader. -/
+theorem initializer_lengths_shape {text ctx} (closed : ClosedFunctionContext ctx) :
+    ConditionsShape (Initializers.initializerLengths text ctx) := by
+  rintro facts p r ⟨_, _, left, _, _⟩
+  cases left with
+  | binding _ _ found _ _ _ _ _ =>
+    simp [closed.noNames, Bindings.BindingEnvironment.get] at found
 
 private theorem group_conditions {base nested : ConditionGrammar text}
     (leaves : ConditionsShape base) (children : ConditionsShape nested) :
@@ -95,6 +105,14 @@ theorem reached_depth_shape {file : OriginalFile} {ctx catalog mask model bodies
   induction fuel with
   | zero => exact ⟨fun _ _ _ _ h => False.elim h, fun _ _ _ _ h => False.elim h⟩
   | succ fuel previous => exact reached_level_shape closed empty (inherited_reached closed) previous
+
+theorem reached_initializer_shape {file : OriginalFile} {ctx catalog mask model bodies}
+    (closed : ClosedFunctionContext ctx) (fuel : Nat) :
+    ReachedShape (reachedDepth file ctx catalog mask model bodies
+      (Initializers.initializerLengths file.prefixBytes ctx) fuel) := by
+  induction fuel with
+  | zero => exact ⟨fun _ _ _ _ h => False.elim h, fun _ _ _ _ h => False.elim h⟩
+  | succ fuel previous => exact reached_level_shape closed closed.noArrays (initializer_lengths_shape closed) previous
 
 def reachedDeclaration (readers : ReachedReaders text) (mode : ScalarExpression.ArrayReadMode) (facts : ActiveFlow) :
     ExpressionFunctions.Readers text := atDeclaration (readers.integer mode facts) (readers.condition mode) facts

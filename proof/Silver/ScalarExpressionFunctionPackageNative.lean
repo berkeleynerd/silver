@@ -118,11 +118,11 @@ theorem matched_dispatch {file : OriginalFile} {globals : ParserState} {info : P
 /-- The callback closes the ordinary input policy and the one inherited
 grammar over the current original file and private declaration prefix. -/
 noncomputable def reachedExpression (file : OriginalFile) (h : PackageHeader) (prior : Prefix)
-    (valid : ValidText file.prefixBytes) (framed : ReaderFrame file.prefixBytes h.frame) : RunExpression :=
+    (_valid : ValidText file.prefixBytes) (_framed : ReaderFrame file.prefixBytes h.frame) : RunExpression :=
   fun text ctx position resultType catalog =>
     let facts := ActiveFlow.initial ctx.scalarNames (initialFacts ctx.hasArguments)
     let bodies := prior.bodies (initialState h.signature.info.stateSchema)
-    let lengths := reachedInherited file.prefixBytes h.context [] valid framed.native.base.2.1
+    let lengths := Initializers.initializerLengths file.prefixBytes ctx
     let calls := NativeInput.callsAt file ctx catalog NativeInput.ordinary facts ctx.flow bodies lengths
     NativeBody.implementation.eval text calls resultType (fixedAfter text position "(" false)
 

@@ -12,7 +12,7 @@ public import Silver.ApplicationPackageRoutineClosedFrames
 @[expose] public section
 
 namespace Silver.ScalarFunctions.ExpressionFunctions
-open Compose Compose.Expressions Predicate Occurrence Occurrence.Mixed Packages
+open Compose Compose.Expressions Predicate Occurrence Occurrence.Mixed Packages Initializers
 open ApplicationPackageBodies ApplicationPackageDeclarations ApplicationPackageRoutineClosedFrames
 
 /-- The matching signature updates the declaration metadata before the native
@@ -38,18 +38,18 @@ theorem packageHeader_closed {file : OriginalFile} {globals : ParserState} {info
 /-- Actual Function_Result_At reads the completed package prefix with the
 matched catalogue, Ordinary_Input and empty array initials at Initial_Flow. -/
 noncomputable def PackageHeader.sourceReaders (h : PackageHeader) (file : OriginalFile) (prior : Prefix)
-    (valid : ValidText file.prefixBytes) (framed : ReaderFrame file.prefixBytes h.frame) : Readers file.prefixBytes :=
+    (_valid : ValidText file.prefixBytes) (_framed : ReaderFrame file.prefixBytes h.frame) : Readers file.prefixBytes :=
   let ctx := h.context
   let bodies := prior.bodies (initialState h.signature.info.stateSchema)
-  let lengths := reachedInherited file.prefixBytes ctx [] valid framed.native.base.2.1
+  let lengths := initializerLengths file.prefixBytes ctx
   let joined := reachedSource file ctx h.catalog {} (fun f => ctx.flow f) bodies lengths
   PackageShape.reachedDeclaration joined .allElements (ActiveFlow.initial ctx.scalarNames (initialFacts ctx.hasArguments))
 
 theorem PackageHeader.sourceReaders_valid (h : PackageHeader) {file : OriginalFile} (prior : Prefix)
-    (original : file.Valid) (valid : ValidText file.prefixBytes) (framed : ReaderFrame file.prefixBytes h.frame) :
+    (original : file.Valid) (_valid : ValidText file.prefixBytes) (framed : ReaderFrame file.prefixBytes h.frame) :
     let ctx := h.context
     let bodies := prior.bodies (initialState h.signature.info.stateSchema)
-    let lengths := reachedInherited file.prefixBytes ctx [] valid framed.native.base.2.1
+    let lengths := initializerLengths file.prefixBytes ctx
     (reachedSource file ctx h.catalog {} ctx.flow bodies lengths).Valid ctx ctx.flow bodies := by
   let ctx := h.context
   have full := framed.native.ready.baseReady framed.typed.scalarCount
@@ -58,13 +58,20 @@ theorem PackageHeader.sourceReaders_valid (h : PackageHeader) {file : OriginalFi
     intro index positive inside
     change index ≤ 0 at inside
     omega
-  have arrays : ctx.ArraysReady file.prefixBytes := framed.native.base.arrays.1
   let model := fun f : ActiveFlow => ctx.flow f
-  let lengths := reachedInherited file.prefixBytes ctx [] valid framed.native.base.2.1
+  let lengths := initializerLengths file.prefixBytes ctx
   let bodies := prior.bodies (initialState h.signature.info.stateSchema)
+  have lengthsValid : lengths.Valid ctx model bodies := by
+    have same : (fun facts => ArrayBindings.InitializerCells.flow ctx facts (ArrayBindings.InitializerCells.ofList [])) = model := by
+      funext facts
+      exact ArrayBindings.InitializerCells.flow_singletons ctx facts []
+    rw [← same]
+    intro p facts reading started bounded compatible within observed
+    exact initializerLengths_valid (file := file) (ctx := ctx) (bodies := bodies) (ArrayBindings.InitializerCells.ofList [])
+      (fun name member => (framed.typed.names name member).1) started bounded compatible within observed
   have environment : ReachedContext (file := file) ctx model bodies lengths :=
     ⟨original, framed.native.bounds, ready, fun a b => ctx.flow_join a b, modelsRefinement_flow ctx [] full.size,
-      fun _ => rfl, fun _ _ => rfl, reachedInherited_valid framed.native.bounds.normal ready arrays⟩
+      fun _ => rfl, fun _ _ => rfl, lengthsValid⟩
   exact reachedDepth_valid (catalog := h.catalog) (mask := {}) environment (file.prefixBytes.length + 2)
 
 theorem initial_path_bounded (ctx : ParseContext) :
@@ -85,7 +92,7 @@ theorem PackageHeader.sourceReaders_shape (h : PackageHeader) {file : OriginalFi
     (valid : ValidText file.prefixBytes) (framed : ReaderFrame file.prefixBytes h.frame)
     (closed : ClosedFunctionContext h.context) :
     PackageShape.ReadersShape (h.sourceReaders file prior valid framed) :=
-  PackageShape.reached_declaration_shape (PackageShape.reached_depth_shape closed (file.prefixBytes.length + 2)) _ _
+  PackageShape.reached_declaration_shape (PackageShape.reached_initializer_shape closed (file.prefixBytes.length + 2)) _ _
 
 /-- The package completion uses the one reader selected by the original header.
 Its body and closing cursor cannot be supplied by a second declaration scan. -/
