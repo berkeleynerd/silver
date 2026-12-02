@@ -61,3 +61,35 @@ annotation-only delta. Final Rosetta support metadata and rendering remain
 unfinished; changed renderer inputs require their affected test coverage.
 Complete native and Lean/source assurance and final independent delivery
 review remain separate requirements.
+
+## Terminal census and prepared Rosetta follow-up — 17:23 UTC
+
+The same independent subthread reconciled the terminal log with every original
+identity: 873 ran, with 869 passes, three failed identities and one errored
+identity. No late failure appeared. The raw unittest count of 13 failures is
+three certificate subcases plus their parent, eight Compose dependency subcases
+and one output-split case. The procedure-source case is the error. Managed
+outcome is failure, return code 1, at 17:16:00 UTC; unittest elapsed was
+14,191.676 seconds and managed elapsed 14,199.186 seconds.
+
+The isolated Rosetta preparation at `4bedb5537e` passed render
+`20261202T172040-4bfa287b9893` and all 12 fixture tests in
+`20261202T172052-bfe5555f330f` (5.244 test seconds; 12.871 managed seconds).
+It has not yet been integrated or published as supported. On those prepared
+metadata bytes and the reviewed compiler delta, the complete final matrix is:
+
+| Result basis | Identities |
+| --- | ---: |
+| Applicable retained original successes | 845 |
+| Fresh Rosetta successes | 12 |
+| Pending source-policy class | 16 |
+| Pending new nominal-array initializer control | 1 |
+| Total final inventory | 874 |
+
+Use `-p test_lean_source.py -k CompilerSourcePolicyTests` to select precisely
+the 16 policy methods. The file also has one independent NativeCertificateTests
+method; its unchanged fixture dependencies support retaining its original pass.
+Running the whole file would instead yield 17 fresh results and 844 retained
+results; the inventory must not double-count that method. Final acceptance is
+still conditional on current inputs, final native/build assurance, every
+failed/affected identity's fresh success and final independent delivery review.

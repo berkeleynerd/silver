@@ -3490,3 +3490,53 @@ modules. Its known failed identities still need complete final reconciliation.
 Current complete-file source validation, final endpoint specialization, complete
 Lean/native outcomes, regression/Rosetta reconciliation and final independent
 review remain required. PR #466 is draft and no merge readiness is claimed.
+
+## Packed public execution and regression census — December 2, 17:27 UTC
+
+The packed Main and installed-routine batch `20261202T170952-27005440ee9e`
+passed 1,732 modules / 203,080 declarations. The public completion-chain follow-up
+`20261202T171250-508022056434` passed 1,796 modules / 204,378 declarations.
+Integration commits `2b57a5242d` and `3cdb60ea4d` retain these bodies, Main's
+header-selected local callees and every selected function's terminal read in
+`Program.Reading.PhysicalReads`, returned for the same reading by the tool
+pipeline. The worker snapshot still contained the earlier redundant native
+variant and matching `ScalarControlCounted` tokens; current-source combined
+validation remains required. Its exported cache was correctly refused by the
+current integration because those transitive inputs differ; no exception was
+applied and no objects were imported from that packet.
+
+The lead interrupted endpoint focus `20261202T170028-475086d2f42e` at
+17:19:21 UTC after 1,126.048 seconds. Its generic dependencies had built, but
+it had reached a duplicate `OutputBodyLines3` build already completed in the
+delivery source run. Independent comparison matched generated source, normalized
+setup, all 20 dependency facets and actual Lean/Lake binaries. The endpoint
+wrapper also had known name-shadowing/binder repairs still to apply. Its terminal
+status is interrupted; the isolated process group exited and completed objects
+were preserved. The original source-validation run and native audit continued.
+Integration `6d588e1e80` contains the repaired final wrapper, authoritative-source
+specialization and root import, awaiting their focused/current-source check.
+
+Both changed source chunks subsequently passed in the delivery run: Lines3
+in 1,136 seconds and Lines6 in 994 seconds. The aggregate certificate remains
+running. The local recursion-depth repair for the procedure-source assembly is
+committed but not yet validated; the source run's earlier failure remains a
+failure, regardless of its useful completed dependency objects.
+
+The [independent regression reconciliation](../../reviews/review-scalar-regression-applicability-20261202.md#terminal-census-and-prepared-rosetta-follow-up--1723-utc)
+accounts for all 873 original identities and the 874 final inventory. The
+original full run finished failed with 869 successes and four failing identities.
+Prepared Rosetta metadata passed its 12 tests; 16 source-policy methods and the
+new nominal-array control remain to run on applicable final inputs. Complete
+assurance and final delivery acceptance remain pending.
+
+Claude Fable 5.2 Max began a read-only review of the assembled chain at
+`6d588e1e80` in managed run `20261202T172548-96db0d071f81`, on guest CPU 5.
+The launcher verified applied model/effort before submitting the prompt. Its
+report is pending; no verdict is inferred from launch or intermediate reads.
+
+The source-policy rerun `20261202T172932-b9accb98be13` passed all 16 methods
+in 8.449 seconds on integration `6d588e1e80`, with one managed worker on CPU 4.
+It covers the original four failing identities on current certificate/source
+assembly bytes. The one new nominal-array admission control remains queued
+with final compiler checks. Later proof changes still require applicability
+review of the source-policy scan.
