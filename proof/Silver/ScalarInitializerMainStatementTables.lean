@@ -3,7 +3,6 @@ module
 public import Silver.ScalarInitializerMainStatementEntry
 public import Silver.ScalarControlApplicationRebinding
 public import Silver.ApplicationPackageCallsSemantics
-public import Silver.ScalarExpressionFunctionPackageNativeSuccessor
 
 @[expose] public section
 
