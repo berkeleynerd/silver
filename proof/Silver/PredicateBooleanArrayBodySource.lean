@@ -2,6 +2,7 @@ module
 
 public import Silver.PredicateBooleanArrayBodyNative
 public import Silver.SourceDeclarations
+public import Silver.ScalarBooleanArrayAssignmentNative
 
 @[expose] public section
 
@@ -14,23 +15,29 @@ def targetImpl : List String := expectedTokens
 def targetSpec : List String := targetImpl ++ expectedTokens
   "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Context (Text, Context) and then Position <= Text'Last + 1, Post => Array_Target'Result <= Context.Array_Names.Count"
 
-def assignmentImpl : List String := expectedTokens
-  "(Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan"
-def assignmentModelSpec : List String := assignmentImpl ++ expectedTokens
-  "with Ghost => Static, Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan), Post => Valid_Body (Text, Context, Boolean_Array_Assignment_Model'Result) and then (Boolean_Array_Assignment_Model'Result.Position = 0 or else Boolean_Array_Assignment_Model'Result.Position > Scan.Position)"
-def assignmentSpec : List String := assignmentImpl ++ expectedTokens
-  "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan), Post => (Runtime => Valid_Body (Text, Context, Boolean_Array_Assignment_Body'Result) and then (Boolean_Array_Assignment_Body'Result.Position = 0 or else Boolean_Array_Assignment_Body'Result.Position > Scan.Position), Static => Boolean_Array_Assignment_Body'Result =" ++ (Compose.Expressions.call "boolean_array_assignment_model" [["text"], ["context"], ["scan"]]) ++ [")"]
+abbrev assignmentImpl := ScalarFunctions.Occurrence.Mixed.ArrayWriteNative.signature
+abbrev assignmentModelSpec := assignmentImpl ++ ScalarFunctions.Occurrence.Mixed.ArrayWriteNative.modelAspects
+abbrev assignmentSpec := assignmentImpl ++ ScalarFunctions.Occurrence.Mixed.ArrayWriteNative.booleanAspects
+abbrev currentAssignment := ScalarFunctions.Occurrence.Mixed.ArrayWriteNative.booleanTree
 
 structure Checked (tokens : List String) : Prop where
-  precedence : targetBody.wellFormedRoot = true ∧ assignmentBody.wellFormedRoot = true
-  scopes : targetBody.scoped {} = true ∧ assignmentBody.scoped {} = true
+  precedence : targetBody.wellFormedRoot = true
+  scopes : targetBody.scoped {} = true
+  component : ScalarFunctions.Occurrence.Mixed.ArrayWriteNative.TargetChecked tokens
   target_body : qualifiedExpressionBody "array_target" tokens = some targetBody.render
   target_spec : functionHeader "array_target" ";" tokens = some targetSpec
   target_impl : functionHeader "array_target" "is" tokens = some targetImpl
-  assignment_body : Source.expressionBody "boolean_array_assignment_model" tokens = some assignmentBody.render
+  assignment_body : expressionDeclaration "boolean_array_assignment_model" tokens = some (currentAssignment.render .model, [])
+  assignment_runtime : Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "boolean_array_assignment_body" tokens = some (currentAssignment.render .executable)
   assignment_model_spec : functionHeader "boolean_array_assignment_model" ";" tokens = some assignmentModelSpec
   assignment_model_impl : functionHeader "boolean_array_assignment_model" "is" tokens = some assignmentImpl
   assignment_spec : functionHeader "boolean_array_assignment_body" ";" tokens = some assignmentSpec
   assignment_impl : functionHeader "boolean_array_assignment_body" "is" tokens = some assignmentImpl
+
+/-- Structural facts for the retained conditional model only. The current
+assignment source above is the catalogue-aware runtime tree. -/
+theorem legacy_assignment_structure :
+    assignmentBody.wellFormedRoot = true ∧ assignmentBody.scoped {} = true := by
+  decide +kernel
 
 end Silver.Predicate.BooleanArrayBodyNative.SourceChecks
