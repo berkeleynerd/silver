@@ -79,7 +79,7 @@ theorem frame_domain {args : Workers.Inputs} {f : ActiveFlow} (valid : args.vali
   obtain ⟨text, context, locals, subtypes, completed, mask, cells, library, formals, watch⟩ := valid
   exact ⟨rfl, text, context.2.2.1, mask, context.arrays, cells,
     Nat.le_trans context.base.count context.2.2.1.1, locals, subtypes, completed, library,
-    flow.count_le context, flow.2.bounded, context.typed text.2,
+    flow.count_le context, flow.2.bounded, flow.1, context.typed text.2,
     formals, watch, fun _ => ⟨context, flow, rfl, rfl, rfl, rfl⟩⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative.Reached.PhysicalSource
