@@ -16,7 +16,7 @@ private theorem character_literal {text : Source} (origin : ReadEffects.Context)
   let byte := Cursor.byteAt text (skipAt text p + 1)
   let after := characterLiteralAfter text (skipAt text p)
   have printable := (characterLiteral_sound quoted).printable
-  refine ⟨(TextReading.literal [byte]).parsed after, ?_, rfl, ?_, ?_⟩
+  refine ⟨(TextReading.literal [byte]).parsed after, ?_, rfl, ?_, ?_, ⟨rfl, rfl⟩⟩
   · change ∃ h, characterHead text origin.names p = some h ∧ h.At g _
     rw [characterHead, dite_eq_left quoted]
     exact ⟨_, rfl, rfl⟩
@@ -39,7 +39,7 @@ private theorem character_name {text : Source} (origin : ReadEffects.Context) (g
   have valid := names _ _ name.source.typed
   have fixed := fixedBoundsValid_character (typed ▸ valid.2.2)
   have size := (BindingInfo.boundsValid_length valid fixed.1).trans fixed.2.1
-  refine ⟨(TextReading.reference name.target).parsed name.after, ?_, after.symm, ?_, ?_⟩
+  refine ⟨(TextReading.reference name.target).parsed name.after, ?_, after.symm, ?_, ?_, ⟨rfl, rfl⟩⟩
   · change ∃ h, characterHead text origin.names p = some h ∧ h.At g _
     simp only [characterHead, noQuote, ne_self_iff_false, ↓reduceDIte, found, Bind.bind, Option.bind, dite_eq_left typed]
     exact ⟨_, rfl, rfl⟩

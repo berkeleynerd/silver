@@ -2,11 +2,18 @@ module
 
 public import Silver.ScalarOutputOperandTrace
 public import Silver.ScalarOutputValueAtom
+public import Silver.ScalarCallTextOperandCounts
 
 @[expose] public section
 
 namespace Silver.ScalarFunctions.Occurrence.Mixed.OutputStatement
 open Compose Initializers Predicate ScalarReadEffects
+
+/-- These two native fields feed the enclosing scanner's nonliteral check
+and cumulative operand budget. Both use the original source leaf. -/
+structure LeafFields (v : Parsed TextReading) (atom : NativeText.Atom) : Prop where
+  named : atom.nonliteralSeen = v.value.term.term.nonliteral
+  operands : atom.operands = textOperandCount v.value.term.term
 
 /-- A single native atom and its typed reading at the same source position.
 The caller chooses the checker used for any embedded Integer operands. -/
@@ -18,6 +25,7 @@ structure LeafAt {text : Source} (ctx : ParseContext) (g : Grammar text IntegerO
   length : v.value.term.term.inferLength (TextNames.ofBindings ctx.names) (callerAt ctx) checker flow =
     some atom.toValueResult.lengthSummary
   mask : atom.reads = textReads origin v
+  fields : LeafFields v atom
 
 theorem LeafAt.part {text ctx g origin checker flow p v atom}
     (leaf : LeafAt (text := text) ctx g origin checker flow .string p v atom)
@@ -40,7 +48,7 @@ theorem quoted_leaf {text : Source} {ctx : ParseContext} (g : Grammar text Integ
     rw [literalAt, ite_eq_left admitted, stop, size]
   have limit : bytes.length ≤ maxSourceLength := by rwa [value] at capacity
   have printable := List.all_eq_true.mpr (Output.literalAt_bounds literal).2.2
-  refine ⟨(TextReading.literal bytes).parsed after, ?_, ?_, ?_, ?_⟩
+  refine ⟨(TextReading.literal bytes).parsed after, ?_, ?_, ?_, ?_, ?_⟩
   · change ∃ head, stringHead text ctx p = some head ∧ head.At g _
     rw [stringHead, dite_eq_left admitted]
     exact ⟨_, rfl, by change (TextReading.literal _).parsed _ = _; rw [quotedBytes_exact literal, stop]⟩
@@ -50,6 +58,8 @@ theorem quoted_leaf {text : Source} {ctx : ParseContext} (g : Grammar text Integ
     simp [TextTerm.check, printable, limit, TextEstimate.fixed, StringObjectBounds.Bounds.canonical_length,
       LengthSummary.ofExact, Bindings.Bound.summary, ValueResult.lengthSummary]
   · exact (unionReads_empty_left _ noReads_canonical).symm
+  · rw [value]
+    exact ⟨rfl, rfl⟩
 
 theorem missing_literal {text : Source} {p : Nat} (missing : (literalAt text (skipAt text p)).after = 0) :
     ¬ (skipAt text p ≠ 0 ∧ skipAt text p ≤ text.length ∧ Cursor.byteAt text (skipAt text p) = 34 ∧
@@ -85,7 +95,7 @@ theorem string_name_leaf {text : Source} {ctx : ParseContext} (g : Grammar text 
   have unindexed : fixedAfter text name.after "(" false = 0 := by rw [after]; exact plain
   have string : name.info.isCharacter = false := by rw [info]; exact typed
   have valid := names _ _ name.source.typed
-  refine ⟨(TextReading.reference name.target).parsed name.after, ?_, ?_, ?_, ?_⟩
+  refine ⟨(TextReading.reference name.target).parsed name.after, ?_, ?_, ?_, ?_, ⟨rfl, rfl⟩⟩
   · change ∃ head, stringHead text ctx p = some head ∧ head.At g _
     rw [stringHead, dite_eq_right (missing_literal noQuote)]
     simp only [found, dite_eq_left string, dite_eq_left unindexed]

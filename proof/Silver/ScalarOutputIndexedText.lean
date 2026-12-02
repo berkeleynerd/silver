@@ -58,21 +58,6 @@ private theorem slice_bounds {text ctx p following info lo hi}
   simp only [BindingInfo.objectBounds, StringObjectBounds.Bounds.length]
   omega
 
-theorem integer_source_fields {text : Source} (g : Grammar text IntegerOperand) (origin : ReadEffects.Context)
-    (bodies : Bodies) (flow : Flow) {p v} (bound : p ≤ text.length + 1)
-    (positive : (integerResult origin bodies flow (g.read p)).after ≠ 0)
-    (seen : IntegerAt g origin bodies flow p v (integerResult origin bodies flow (g.read p))) :
-    let raw := integerResult origin bodies flow (g.read p)
-    raw.isStatic = v.value.term.sourceStatic origin.names.scalarNames ∧ raw.operands = v.value.term.readCount := by
-  have found := (g.recognizes bound).mpr seen.source
-  by_cases bad : v.after = 0 ∨ v.value.term.readCount > ScalarExpression.maxOperands
-  · exact False.elim (positive (by rw [found, integerResult, ite_eq_left bad]; rfl))
-  have raw := integerResult_read origin bodies flow v _ (fun h => bad (Or.inl h))
-    (Nat.le_of_not_gt (fun h => bad (Or.inr h))) seen.inferred
-  dsimp only
-  rw [found, raw]
-  exact ⟨rfl, rfl⟩
-
 /-- A disallowed written endpoint rejects its physical slice for every
 cursor, interval and operand count, including a dynamic singleton. -/
 theorem rejects_slice_endpoints {text : Source} {ctx : ParseContext} {p : Nat} {lo hi : FullResult}
@@ -152,9 +137,7 @@ theorem slice_leaf {text : Source} (origin : ReadEffects.Context) (g : Grammar t
     cases valid : sliceEndpointsAllowed text ctx p l.value.term u.value.term with
     | true => rfl
     | false =>
-      have a := (integer_source_fields g origin bodies flow startBound present lowAt).1
-      have b := (integer_source_fields g origin bodies flow midBound hiPos highAt).1
-      have impossible := (rejects_slice_endpoints stop name.info a b valid).symm.trans accepted
+      have impossible := (rejects_slice_endpoints stop name.info lowAt.sourceStatic highAt.sourceStatic valid).symm.trans accepted
       contradiction
   have close : SymbolAt text u.after 41 stop := symbol_of_fixed (word := ")") (by decide) (by decide)
     (g.bounds midBound highAt.source).2 (by change fixedAfter text u.after ")" false = fixedAfter text hi.after ")" false; rw [highAt.cursor]) finish
@@ -170,7 +153,7 @@ theorem slice_leaf {text : Source} (origin : ReadEffects.Context) (g : Grammar t
   rw [native]
   let a : Initializers.Component IntegerOperand := ⟨h.start, l⟩
   let b : Initializers.Component IntegerOperand := ⟨mid, u⟩
-  refine ⟨(TextReading.slice name.target a b).parsed stop, ?_, rfl, ?_, ?_⟩
+  refine ⟨(TextReading.slice name.target a b).parsed stop, ?_, rfl, ?_, ?_, ?_⟩
   · change ∃ head, stringHead text ctx p = some head ∧ head.At g _
     have opened : fixedAfter text name.after "(" false ≠ 0 := by
       rw [NativeText.ImageAtom.fixed_of_symbol (by decide) (by decide) headRead.openAt]
@@ -197,6 +180,9 @@ theorem slice_leaf {text : Source} (origin : ReadEffects.Context) (g : Grammar t
     change StringIndexing.sliceCheck (BindingInfo.objectBounds name.info).first (BindingInfo.objectBounds name.info).length lo.bounds hi.bounds = true at bounds
     simp only [TextTerm.check, base, Bind.bind, Option.bind, lc, hc, bounds, ↓reduceIte, Option.map_some]
     rfl
+  · refine ⟨rfl, ?_⟩
+    change lo.operands + hi.operands + 1 = l.value.term.readCount + u.value.term.readCount + 1
+    rw [lowAt.operands, highAt.operands]
 
 theorem value_leaf {text : Source} (origin : ReadEffects.Context) (g : Grammar text IntegerOperand)
     (bodies : Bodies) (flow : Flow) (p : Nat) (bound : p ≤ text.length + 1) (names : NamesBoundsValid origin.names.names)
@@ -315,7 +301,7 @@ theorem element_leaf {text : Source} (origin : ReadEffects.Context) (g : Grammar
   change ∃ _, OriginalLeaf _ _ _ _ _ _ _ _ (NativeText.IndexedAtom.read text origin.names p true integer)
   rw [native]
   let c : Initializers.Component IntegerOperand := ⟨h.start, index⟩
-  refine ⟨(TextReading.element name.target c).parsed stop, ?_, rfl, ?_, ?_⟩
+  refine ⟨(TextReading.element name.target c).parsed stop, ?_, rfl, ?_, ?_, ⟨rfl, congrArg (· + 1) readIndex.operands⟩⟩
   · change ∃ head, characterHead text origin.names p = some head ∧ head.At g _
     have valid : name.info.dynamic = false ∧ (headAt text origin.names p).start ≠ 0 ∧ GroupScan.contains text (headAt text origin.names p).start .indexRange = false :=
       ⟨headRead.fixed, opening.2, mark⟩

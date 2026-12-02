@@ -73,6 +73,8 @@ structure IntegerAt {text : Source} (g : Grammar text IntegerOperand) (origin : 
   cursor : native.after = v.after
   inferred : v.value.term.infer (checkAt (expressionActualOps (callerAt origin.names)) v.value.entries bodies) flow = some native.bounds
   mask : native.reads = ReadEffects.complete origin (.integer v.value.term) v.value.entries
+  sourceStatic : native.isStatic = v.value.term.sourceStatic origin.names.scalarNames
+  operands : native.operands = v.value.term.readCount
 
 theorem integer_at {text : Source} (g : Grammar text IntegerOperand) (origin : ReadEffects.Context)
     (bodies : Bodies) (flow : Flow) {p : Nat} (bound : p ≤ text.length + 1)
@@ -88,7 +90,7 @@ theorem integer_at {text : Source} (g : Grammar text IntegerOperand) (origin : R
     | none => rw [integerResult, ite_eq_right rejected, inferred] at positive; exact False.elim (positive rfl)
     | some b =>
       rw [integerResult_read _ _ _ _ b (by omega) (by omega) inferred]
-      exact ⟨v, (g.recognizes bound).mp parsed, rfl, inferred, rfl⟩
+      exact ⟨v, (g.recognizes bound).mp parsed, rfl, inferred, rfl, rfl, rfl⟩
 
 /-- Once the enclosing expression has been parsed, component lookup in its
 ordered table agrees with lookup in each individual source operand. -/
@@ -104,17 +106,18 @@ structure OriginalLeaf {text : Source} (ctx : ParseContext) (g : Grammar text In
   mask : atom.reads = textReads origin v
   length : ∀ checker, ComponentChecks ctx bodies flow v.value.term.components checker →
     v.value.term.term.inferLength (TextNames.ofBindings ctx.names) (callerAt ctx) checker flow = some atom.toValueResult.lengthSummary
+  fields : LeafFields v atom
 
 theorem OriginalLeaf.checked {text ctx g origin bodies flow kind p v atom} (checker : Checker)
     (h : OriginalLeaf (text := text) ctx g origin bodies flow kind p v atom)
     (checks : ComponentChecks ctx bodies flow v.value.term.components checker) :
-    LeafAt ctx g origin checker flow kind p v atom := ⟨h.source, h.cursor, h.length checker checks, h.mask⟩
+    LeafAt ctx g origin checker flow kind p v atom := ⟨h.source, h.cursor, h.length checker checks, h.mask, h.fields⟩
 
 theorem OriginalLeaf.of_all {text ctx g origin bodies flow kind p atom} (bound : p ≤ List.length text + 1)
     (read : ∀ checker, ∃ v, LeafAt (text := text) ctx g origin checker flow kind p v atom) :
     ∃ v, OriginalLeaf ctx g origin bodies flow kind p v atom := by
   obtain ⟨v, original⟩ := read (fun _ _ => none)
-  refine ⟨v, original.source, original.cursor, original.mask, ?_⟩
+  refine ⟨v, original.source, original.cursor, original.mask, ?_, original.fields⟩
   intro checker _
   obtain ⟨w, leaf⟩ := read checker
   have eq := Option.some.inj ((((textAtoms text ctx g kind).recognizes bound).mpr leaf.source).symm.trans
@@ -190,7 +193,7 @@ theorem image_leaf {text : Source} (origin : ReadEffects.Context) (g : Grammar t
   change ∃ v, OriginalLeaf _ _ _ _ _ _ _ v (NativeText.ImageAtom.read text origin.names p integer)
   rw [physical]
   let c : Initializers.Component IntegerOperand := ⟨h.start, v⟩
-  refine ⟨(TextReading.image c).parsed stop, ?_, rfl, ?_, ?_⟩
+  refine ⟨(TextReading.image c).parsed stop, ?_, rfl, ?_, ?_, ⟨rfl, rfl⟩⟩
   · change ∃ head, stringHead text origin.names p = some head ∧ head.At g _
     exact ⟨_, (image_fallback noQuote noReference).trans (imageHead_at head), v, nested.source, stop, close, rfl⟩
   · change (integer h.start).reads = _
