@@ -1,0 +1,193 @@
+{
+  "observed_at": "2026-12-02T14:11:18.805465+00:00",
+  "detected_cpus": 8,
+  "allowed_cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "meminfo_kib": {
+    "MemTotal": 65921240,
+    "MemAvailable": 52066620
+  },
+  "processes": [
+    {
+      "pid": 105296,
+      "name": "gnatprove",
+      "thread_masks": [
+        {
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "threads": 1
+        }
+      ]
+    },
+    {
+      "pid": 105712,
+      "name": "why3server",
+      "thread_masks": [
+        {
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "threads": 1
+        }
+      ]
+    },
+    {
+      "pid": 105713,
+      "name": "gprbuild",
+      "thread_masks": [
+        {
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "threads": 2
+        }
+      ]
+    },
+    {
+      "pid": 213430,
+      "name": "gnat2why",
+      "thread_masks": [
+        {
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "threads": 1
+        }
+      ]
+    },
+    {
+      "pid": 396164,
+      "name": "lake",
+      "thread_masks": [
+        {
+          "cpus": [
+            6
+          ],
+          "threads": 8
+        }
+      ]
+    },
+    {
+      "pid": 577798,
+      "name": "gnatwhy3",
+      "thread_masks": [
+        {
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "threads": 1
+        }
+      ]
+    },
+    {
+      "pid": 588966,
+      "name": "claude",
+      "thread_masks": [
+        {
+          "cpus": [
+            7
+          ],
+          "threads": 8
+        }
+      ]
+    },
+    {
+      "pid": 620495,
+      "name": "lean",
+      "thread_masks": [
+        {
+          "cpus": [
+            6
+          ],
+          "threads": 5
+        }
+      ]
+    },
+    {
+      "pid": 621255,
+      "name": "alt-ergo",
+      "thread_masks": [
+        {
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "threads": 1
+        }
+      ]
+    },
+    {
+      "pid": 621294,
+      "name": "alt-ergo",
+      "thread_masks": [
+        {
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "threads": 1
+        }
+      ]
+    },
+    {
+      "pid": 621333,
+      "name": "z3",
+      "thread_masks": [
+        {
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "threads": 1
+        }
+      ]
+    },
+    {
+      "pid": 621339,
+      "name": "alt-ergo",
+      "thread_masks": [
+        {
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "threads": 1
+        }
+      ]
+    }
+  ],
+  "affinity_exceptions": [],
+  "measurement": "Agent-collected instantaneous observation, not continuous or peak telemetry. OS support threads can exceed configured Lean worker threads; all share the recorded affinity."
+}

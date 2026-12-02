@@ -661,3 +661,17 @@ and total cost remain unavailable. The eight-CPU allocation and original solver
 limits remain unchanged. Final combined assurance, regression/Rosetta closeout
 and independent delivery review are still required; no completion or merge is
 claimed.
+
+
+### December 2, 14:12 UTC continuation
+
+The [packed-bound and source-policy checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#packed-execution-bounds-and-source-policy-repairs--december-2-1412-utc)
+records passing packed Main operand/bound checks, the 16-test source-policy
+repair, regenerated-certificate parity and focused validation of exact declaration
+moves. The frozen source batch has exposed additional Boolean/Character source
+comparison and recursion-depth failures, now under diagnosis; other targets and
+the complete native audit remain active. Main callee inventory and final facade
+assembly continue. Claude Fable 5.2 Max's physical-library review is still running.
+Existing proof-agent selection remains Astra Max; live lead settings and total
+cost remain unavailable. Final complete assurance, regression/Rosetta reconciliation
+and delivery review are still required. No capability completion or merge is claimed.

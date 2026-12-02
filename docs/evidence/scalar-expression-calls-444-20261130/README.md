@@ -3080,3 +3080,60 @@ Existing proof subthreads retain their recorded Astra Max selection. Runtime
 lead settings and whole-team cost remain unavailable. Complete assurance,
 final regression/Rosetta reconciliation and independent delivery review remain
 outstanding; PR #466 remains draft and unmerged.
+
+
+## Packed execution bounds and source-policy repairs — December 2, 14:12 UTC
+
+Worker `2abb3bf8a9`, integrated as `de2bb77411`, connects packed Main's
+reached String bounds and package Integer/Boolean/expression-body operands to
+the selected native tool execution. Focused run `20261202T140031-7e2ffacbf3b5`
+passed 1,757 build jobs and a fresh 203,739-declaration audit with the normal
+three foundations. The failed and interrupted preceding attempts remain in the
+packet. Main local-routine bounds and final single/packed facade assembly remain
+in progress; this is not complete-program acceptance.
+
+The frozen full regression run exposed stale checked-in source certificates,
+an obsolete test referring to the removed ProcedureNameSourceCandidate, and
+an unwanted authoritative-source dependency in ComposeSourceCandidate. Integration
+commit `59545f7dee` moves the exact bound-reader token declarations into a small
+source-only module and moves the exact `array_parameter_imports` theorem to the
+existing function source bridge. No statement, domain or proof body was changed.
+The procedure test now checks the current writable-identity and sibling-effect
+source checks against the actual Output_Profile body. An independent read-only
+review confirmed the moved blocks byte-identical and the candidate's 882-module
+closure free of source certificates, `include_str`, and the forbidden bridges.
+The 916-module authoritative-check closure retains its full source bridge.
+
+Commit `e3bc215b86` synchronizes eleven checked-in generated certificates with
+the current managed proof workspace. The complete source-policy class passed
+all 16 tests in `20261202T140635-b75e53a5003e`, including independent regeneration
+parity. Focused Lean run `20261202T140706-0728b7e73100` checked both moved-definition
+consumers and freshly audited 72,130 declarations. The affected expensive source
+candidates still require final validation. Two preceding custom-tool attempts
+(`20261202T140515-d90e528f80ec`, `20261202T140553-b7ec59e7c39f`) failed in preflight
+because the integration checkout deliberately has only Lean installed; no test
+or solver ran in either. The successful check used the managed test entry point.
+
+The 09:40 frozen source batch has since reported failed Boolean/Character source
+comparisons and a recursion-depth failure in ComposeHelperSourceCandidate.
+Its other targets are still running. Preserve its completed objects and terminal
+failure status; diagnose the exact source/semantic differences before retrying
+that candidate. The complete native audit remains active on CPUs 0–3. All 18
+original native failing sites already passed complete-helper checks at unchanged
+60-second/1,000 MiB limits. The Main subthread's separate 200,000-heartbeat
+elaboration problem was resolved by explicit formal/cursor arguments; neither
+that failure nor the current source-comparison failure establishes a solver OOM.
+
+Claude Fable 5.2 Max is independently reviewing the physical source-library
+constructor at `7baa9fd2ad`; activation and observed model are checked by the
+launcher. The review is still active, not an acceptance result. The
+[14:11 resource sample](resources-1413-dec2.json) records eight detected CPUs,
+all 31 observed proof/tool threads confined within guest CPUs 0–7, no affinity
+exception, and approximately 49.65 GiB available RAM. This is an instantaneous
+observation, not a measured peak. Lean worker/thread settings remain bounded by
+the reserved CPU set; runtime support threads also inherit that affinity.
+
+The complete regression, native audit, final combined Lean/module/source audit,
+Rosetta reconciliation and independent delivery review remain outstanding.
+The active regression's failures are not relabelled as success by the focused
+repair checks. No solver-memory experiment, feature completion or merge is claimed.
