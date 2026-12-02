@@ -74,11 +74,9 @@ theorem SelectedDeclarations.headerInventory {file schema globals bits library h
 /-- Every invocation replays the same located rows in source order. The
 initial backing store supplies both actual endpoints in every unused slot.
 The last store also satisfies the named-object and dynamic-origin contract. -/
-theorem SelectedDeclarations.headerSiteBounds {file schema globals bits library header arguments option final rows checks}
-    (selected : SelectedDeclarations file schema globals bits library header arguments option final rows checks)
-    (original : file.Valid) (valid : schema.Valid) {initial : Stores}
-    (inhabited : header.facts.Fits (sourceMainInputs schema option []) initial)
-    (empty : header.facts.texts = fun _ => none) :
+def HeaderBoundsAt (file : OriginalFile) (schema : Packages.StateSchema) (globals : Integer.Analysis)
+    (bits : Boolean.Analysis) (header : MainWalk.Cursor) (option : Option Source) (final : MainWalk.Cursor)
+    (rows : List Declaration) : Prop :=
     ∃ sites, sites.map HeaderSite.row = rows ∧
       HeaderInventory file (mainContext schema globals bits option.isSome) header.facts sites final.facts ∧
       ∀ (raw : Arguments.Runtime.Arguments) {before : Stores}
@@ -89,7 +87,14 @@ theorem SelectedDeclarations.headerSiteBounds {file schema globals bits library 
           ∃ after, HeaderBoundsTrace args start sites after ∧ executeDeclarations args start rows = some after ∧
             final.facts.Fits args after ∧ Trace (mainContext schema globals bits option.isSome) args header.facts start rows final.facts after ∧
             Bindings.Fits final.parser.names.shape args.input (fun i => (after.texts i).bytes) ∧
-            (TextStore.bounds after.texts).Compatible final.parser.names args.input := by
+            (TextStore.bounds after.texts).Compatible final.parser.names args.input
+
+theorem SelectedDeclarations.headerSiteBounds {file schema globals bits library header arguments option final rows checks}
+    (selected : SelectedDeclarations file schema globals bits library header arguments option final rows checks)
+    (original : file.Valid) (valid : schema.Valid) {initial : Stores}
+    (inhabited : header.facts.Fits (sourceMainInputs schema option []) initial)
+    (empty : header.facts.texts = fun _ => none) :
+    HeaderBoundsAt file schema globals bits header option final rows := by
   obtain ⟨sites, eq, inventory⟩ := selected.headerInventory original valid inhabited empty
   refine ⟨sites, eq, inventory, ?_⟩
   intro raw before fit backing
