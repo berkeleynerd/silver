@@ -34,8 +34,8 @@ assessment, separate from the unchanged external report.
 | Report finding | State |
 | --- | --- |
 | 1. Medium — acceptance and reading are model-table evaluations; workers attach only site-wise and only on accepted sources | Confirmed. Required before delivery: propagate physical callback agreement through the source-selected scanners and public acceptance/reading endpoints. |
-| 2. Low–Medium — `Execution.primitive` is an ungated direct model equality | Confirmed boundary omission. Derive the primitive structure from existing interpreted-source premises and callee wiring. |
-| 3. Low — residual over-quantification in the F1 domains *[partly inference]* | Confirmed representation-domain excess; no new inconsistent contract or false theorem demonstrated. Constrain native premises to represented masks/formals/watches and derive those facts at callers. |
+| 2. Low–Medium — `Execution.primitive` is an ungated direct model equality | Confirmed boundary omission. Primitive import lemma passed; integrated source repair is `e627c53363`. Generic/current consumers remain pending. |
+| 3. Low — residual over-quantification in the F1 domains *[partly inference]* | Confirmed representation-domain excess; no new inconsistent contract or false theorem demonstrated. Representation helpers and raw/default frame checks passed; physical consumer propagation remains pending. |
 | 4. Low — linked review evidence is absent | Confirmed review-snapshot omission; the packet already exists in delivery. Preserve both packets together and supply that context to follow-up review. |
 
 The report's proposed claim-scoping and boundary-document alternatives are
@@ -106,3 +106,40 @@ the copied report, prompt, launch and activation files retain their source
 bytes. No proofs or tests were run to create this archive. Validation listed in
 the review remains tied to its actual target; this archive makes no claim about
 subsequent proof or native runs.
+
+
+## Focused repair progress — 18:18 UTC
+
+Finding 2's narrow implementation is `da2fae8c78` (delivery `e627c53363`).
+It checks the existing `Skip_At` and `Name_After` Static postcondition headers,
+uses one interpreted lexical table for their result trees, and uses one
+interpreted scalar-expression table for both lookup forms and `Read_Reference`.
+The primitive meaning is then a proved consequence, consumed only after the
+selected source gates. The implementing review deliberately avoided taking the
+entire older `RawHelperEquations` parser interface merely to reuse
+`scalar_primitives`; only these required imports are supplied. No new trusted
+boundary, source restriction or native change is introduced.
+
+The new primitive leaf passed `20261202T181318-1e8cc2b5c846`, with 368 imported
+modules / 49,421 audited declarations. Build elapsed 32.821 seconds, audit
+4.553 seconds, managed total 52.394 seconds. This validates the leaf; its generic
+physical-library and authoritative-source consumers still require rechecking.
+
+Finding 3's span, catalogue-window and watched-replay lemmas passed
+`20261202T180907-36ed3a6dd62d` (71,014 declarations). The actual frame-domain
+policy and default-frame construction passed `20261202T181523-8fa64a1014d3`
+(47,180 declarations). Both used the automatic remaining one worker/thread on
+CPU 5. Earlier attempts `180315-61e8de9fe83a`, `180654-e7f0ea396215` and
+`180837-3267131f0401` remain failed: they diagnosed a zero-mask cast, local
+window/capacity normalization, and deprecated tactic names under warnings as
+errors. These were proof-expression repairs, not solver timeout or memory-limit
+failures. Single/packed consumer propagation is still pending.
+
+Finding 1 is under implementation. The statement/control and declaration
+scanner work has separate Astra Max owners. Native zero-cursor behavior and
+failed alternatives are included; initializer calls must retain the reached
+parser state and concrete cell storage. No acceptance-congruence success is
+claimed yet. The initial two-target attempt `181034-3676a377f425` was interrupted
+to reuse an inspected existing generic cache; its completed objects and actual
+outcome are retained. Current source-dependent families must still rebuild
+where their inputs differ.

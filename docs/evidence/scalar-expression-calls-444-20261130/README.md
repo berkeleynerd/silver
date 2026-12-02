@@ -3582,3 +3582,43 @@ no residual unresolved solver exhaustion has justified changing the 60-second /
 1,000-MiB policy. Source-policy tests passed, and the final nominal-array test
 remains pending. Complete native/Lean assurance, final regression/Rosetta
 reconciliation and independent delivery review still gate completion.
+
+
+### Procedure-source repair validated — 18:02 UTC
+
+Focused run `20261202T175937-705196a642a4` passed
+`Silver.ProcedureDeclarationHighSourceChecks` against delivery `47c24ac772`,
+which includes fix `164d1964d7`. The assembly took 87 seconds, its authoritative
+adapter 1.5 seconds, and the fresh audit accepted 136,727 declarations. Total
+managed elapsed time was 124.979 seconds, using the automatic remaining one
+worker/thread on guest CPU 5. Moving the options before the doc comment and
+using the existing fragment reduction allowance repaired the elaboration; no
+source-token equality or semantic statement was weakened.
+
+The separate combined run still has its frozen earlier inputs and failed
+assembly attempt. Its useful independent targets continue; after it terminates,
+apply the validated fix and reuse matching artifacts. This focused success does
+not change that run's outcome or complete the pending review repairs/audit.
+The now-idle delivery cache is the declared seed for the isolated repair
+workspaces, with all Lean sidecars and Lake metadata preserved. Each recipient
+must let the normal runner synchronize its changed sources and check dependency
+hashes; no recipient success is inferred from the copy.
+
+
+### Review repair leaves — 18:18 UTC
+
+The [response checkpoint](../../reviews/review-scalar-endpoints-20261202/README.md#focused-repair-progress--1818-utc)
+records passing primitive source-import and native representation/default-frame
+lemmas, their exact run scopes, failed attempts and pending consumers. The narrow
+primitive repair is integrated at `e627c53363`; it supplies only the checked
+lexical/scalar imports needed by the five helper operations. No broad legacy
+parser equation package is assumed. Scanner callback congruence remains under
+implementation, split between statement/control and declaration/initializer
+proof owners; all proof owners retain selected Astra Max settings.
+
+The original native refresh and combined source run remain active on unchanged
+inputs. After the latter ends, the validated procedure assembly fix and new
+review repairs still need a current combined check. The three new proof
+workspaces copied the idle delivery cache after `175937-705196a642a4`, preserving
+sidecars and Lake metadata; subsequent cache selection and fresh audits retain
+their own inputs. Copying a cache alone establishes no new validation result.
