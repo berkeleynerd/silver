@@ -29,6 +29,8 @@ private theorem state (storage : WrapperStorage) (text : Source) (frame : Parser
     PackedNative.validState storage text frame = ApplicationPackageFrames.stateValid text frame :=
   ApplicationPackageFrames.ValidityNative.validState_meaning _
 
+attribute [local irreducible] PackageUnit.read PackedNative.unit PackedNative.specification PackageMain.invoke
+
 /-- Substitute both callbacks only on their reached native domains. This
 compares the complete outer result even when Unit, Main or a footer rejects;
 no successful Main or whole-application outcome is an input premise. -/
@@ -46,19 +48,20 @@ theorem analyze (lib : SourceLibraries) (locals : ApplicationNative.Locals)
   have layout (checked : lib.units.valid sources = true) : sources.Valid := by
     rw [lib.unitSource.valid sources represented, ApplicationUnits.validBody_meaning] at checked
     exact ⟨represented, of_decide_eq_true checked⟩
-  have prefix (valid : sources.Valid) (kind : UnitKind) :
+  have sourcePrefix (valid : sources.Valid) (kind : UnitKind) :
       (lib.units.unitPrefix sources kind).bytes = sources.prefix kind :=
     congrArg ApplicationUnits.Native.SourceValue.bytes
       (ApplicationUnits.interpreted_prefix lib.units lib.unitSource sources valid kind)
   have specification (valid : sources.Valid) :
       PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes
         {units := sources.units} = spec := by
-    rw [prefix valid .packageSpecification]
+    rw [sourcePrefix valid .packageSpecification]
     exact PackedNative.specification_eq reader storage _ _
   dsimp only
   unfold callees
   apply PackedOuter.analyze
-  · intro checked _ accepted guard
+  · dsimp only
+    intro checked _ accepted guard
     change lib.units.valid sources = true at checked
     have valid := layout checked
     change (PackedNative.specification reader storage
@@ -67,14 +70,19 @@ theorem analyze (lib : SourceLibraries) (locals : ApplicationNative.Locals)
     change PackedNative.validState storage (lib.units.unitPrefix sources .packageBody).bytes
       (PackedNative.specification reader storage
         (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).exports = true at guard
-    rw [prefix valid .packageBody, specification valid, state] at guard
+    rw [sourcePrefix valid .packageBody, specification valid, state] at guard
     change PackageUnit.read lib.readers.physical.toPhysicalWorkers imports reader sources represented storage backing
         (lib.units.unitPrefix sources .packageBody).bytes
         (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).exports
-        (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).info = _
-    rw [prefix valid .packageBody, specification valid]
-    exact PackageUnit.equal lib.readers imports reader sources valid storage backing rfl accepted guard
-  · intro checked _ accepted guard completed complete mainGuard
+        (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).info =
+      PackedNative.unit imports reader sources represented storage
+        (lib.units.unitPrefix sources .packageBody).bytes
+        (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).exports
+        (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).info
+    rw [sourcePrefix valid .packageBody, specification valid]
+    exact PackageUnit.equal (spec := spec) lib.readers imports reader sources valid storage backing rfl accepted guard
+  · dsimp only
+    intro checked _ accepted guard completed complete mainGuard
     change lib.units.valid sources = true at checked
     have valid := layout checked
     change (PackedNative.specification reader storage
@@ -83,13 +91,13 @@ theorem analyze (lib : SourceLibraries) (locals : ApplicationNative.Locals)
     change PackedNative.validState storage (lib.units.unitPrefix sources .packageBody).bytes
       (PackedNative.specification reader storage
         (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).exports = true at guard
-    rw [prefix valid .packageBody, specification valid, state] at guard
+    rw [sourcePrefix valid .packageBody, specification valid, state] at guard
     let body := PackedNative.unit imports reader sources represented storage (sources.prefix .packageBody) spec.exports spec.info
     change (PackedNative.unit imports reader sources represented storage
       (lib.units.unitPrefix sources .packageBody).bytes
       (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).exports
       (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).info).accepted = true at completed
-    rw [prefix valid .packageBody, specification valid] at completed
+    rw [sourcePrefix valid .packageBody, specification valid] at completed
     have bodyEq : body = imports.readUnit reader (.packed sources .packageBody) (bodyLength represented)
         storage.unit (sources.prefix .packageBody) spec.exports spec.info :=
       PackedNative.unit_eq imports reader sources represented storage storage.unit _ _ _
@@ -107,7 +115,7 @@ theorem analyze (lib : SourceLibraries) (locals : ApplicationNative.Locals)
         (lib.units.unitPrefix sources .packageBody).bytes
         (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).exports
         (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).info).info = true at complete
-    rw [prefix valid .packageBody, specification valid] at complete
+    rw [sourcePrefix valid .packageBody, specification valid] at complete
     change PackedNative.validState storage (sources.pool.take sources.used)
       (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).exports = true at mainGuard
     rw [specification valid, state] at mainGuard
@@ -125,9 +133,28 @@ theorem analyze (lib : SourceLibraries) (locals : ApplicationNative.Locals)
           (lib.units.unitPrefix sources .packageBody).bytes
           (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).exports
           (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).info).info)
-      storage.main sources _ _ = _
-    rw [prefix valid .packageBody, specification valid]
-    exact packed_main_invoke lib.readers.physical lib.base.main valid rfl framed
+      storage.main sources
+        (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).exports
+        (PackedNative.unit imports reader sources represented storage
+          (lib.units.unitPrefix sources .packageBody).bytes
+          (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).exports
+          (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).info).info =
+      PackageMain.invoke
+        (MainPhysical.packedCalls lib.base.main sources
+          (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).exports
+          (PackedNative.unit imports reader sources represented storage
+            (lib.units.unitPrefix sources .packageBody).bytes
+            (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).exports
+            (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).info).info)
+        storage.main sources
+          (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).exports
+          (PackedNative.unit imports reader sources represented storage
+            (lib.units.unitPrefix sources .packageBody).bytes
+            (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).exports
+            (PackedNative.specification reader storage (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}).info).info
+    rw [sourcePrefix valid .packageBody, specification valid]
+    exact packed_main_invoke (sources := sources) (reader := reader) (specification := spec)
+      (info := body.info) (prior := prior) (library := library) lib.readers.physical lib.base.main valid rfl framed
       history.final_units typed complete empty ready storage.main
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.PackedApplication

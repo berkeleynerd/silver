@@ -82,8 +82,8 @@ theorem packed (outer : Application.OuterReaders) (units : ApplicationUnits.Nati
   let lib := libraries source workers execution contracts outer units unitSource cells
   have same := WorkerScanner.PackedApplication.analyze lib ((lib.context ambient).locals sources)
     represented storage backing
-  rw [same] at accepted
-  exact lib.execution ambient storage represented toolContract accepted
+  exact lib.execution ambient storage represented toolContract
+    ((congrArg ApplicationAdmission.AnalysisResult.accepted same).symm.trans accepted)
 
 end Silver.ScalarFunctions.Initializers.SourceEndpoints
 
