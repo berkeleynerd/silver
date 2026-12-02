@@ -8,7 +8,7 @@ public import Silver.ApplicationPackageNames
 namespace Silver.ScalarFunctions.Occurrence.Mixed.ArrayWriteNative
 open Compose Predicate PackageBindings ScalarReadEffects ScalarExpression.Native SourceBridge
 
-structure ComponentInput where
+structure ComponentInput (Cells : Type := ArrayBindings.Initials) where
   text : Source
   ctx : ParseContext
   position : Nat
@@ -17,30 +17,35 @@ structure ComponentInput where
   facts : ActiveFlow
   catalog : Visibility.Catalog
   policy : NativeInput.Policy
-  initials : ArrayBindings.Initials
+  initials : Cells
 
-def ComponentInput.opened (i : ComponentInput) : Nat := fixedAfter i.text i.name.after "(" false
+def ComponentInput.opened {Cells : Type} (i : ComponentInput Cells) : Nat := fixedAfter i.text i.name.after "(" false
 
-def ComponentInput.item (i : ComponentInput) : ArrayBindings.Binding := ArrayBindings.binding i.ctx.arrayNames i.target
+def ComponentInput.item {Cells : Type} (i : ComponentInput Cells) : ArrayBindings.Binding := ArrayBindings.binding i.ctx.arrayNames i.target
 
-def ComponentInput.blocked (i : ComponentInput) : Prop :=
+def ComponentInput.blocked {Cells : Type} (i : ComponentInput Cells) : Prop :=
   i.opened ≤ i.position ∨ i.item.isBoolean = false ∨
     sameName (ApplicationPackageNames.metadataText i.text) ⟨i.name.first, i.name.after⟩ i.policy.mask = true ∨
     sameName (ApplicationPackageNames.metadataText i.text) ⟨i.name.first, i.name.after⟩ ⟨i.ctx.maskFirst, i.ctx.maskAfter⟩ = true ∨
     ScalarExpression.lookup i.text i.ctx.scalarNames i.name.first i.name.after ≠ 0 ∨
     i.policy.mode = .noElements ∨ (i.policy.mode = .mutableElements ∧ i.item.mutable = false)
 
-instance (i : ComponentInput) : Decidable i.blocked := inferInstanceAs (Decidable (_ ∨ _))
+instance {Cells : Type} (i : ComponentInput Cells) : Decidable i.blocked := inferInstanceAs (Decidable (_ ∨ _))
 
-def ComponentInput.subscript (i : ComponentInput) (r : Readers i.text) : FullResult :=
-  r.integer i.ctx i.opened i.facts i.catalog {i.policy with mode := .noElements} i.initials
+abbrev ComponentInteger (Cells : Type) :=
+  ParseContext → Nat → ActiveFlow → Visibility.Catalog → NativeInput.Policy → Cells → FullResult
 
-def ComponentInput.closed (i : ComponentInput) (subscript : FullResult) : Nat := fixedAfter i.text subscript.after ")" false
+def ComponentInput.readIndex {Cells : Type} (i : ComponentInput Cells) (integer : ComponentInteger Cells) : FullResult :=
+  integer i.ctx i.opened i.facts i.catalog {i.policy with mode := .noElements} i.initials
 
-def ComponentInput.invalidIndex (i : ComponentInput) (subscript : FullResult) : Prop :=
+def ComponentInput.subscript (i : ComponentInput) (r : Readers i.text) : FullResult := i.readIndex r.integer
+
+def ComponentInput.closed {Cells : Type} (i : ComponentInput Cells) (subscript : FullResult) : Nat := fixedAfter i.text subscript.after ")" false
+
+def ComponentInput.invalidIndex {Cells : Type} (i : ComponentInput Cells) (subscript : FullResult) : Prop :=
   i.closed subscript ≤ i.position ∨ subscript.operands = ScalarExpression.maxOperands ∨ ArrayBindings.contains i.item subscript.bounds = false
 
-instance (i : ComponentInput) (s : FullResult) : Decidable (i.invalidIndex s) := inferInstanceAs (Decidable (_ ∨ _))
+instance {Cells : Type} (i : ComponentInput Cells) (s : FullResult) : Decidable (i.invalidIndex s) := inferInstanceAs (Decidable (_ ∨ _))
 
 inductive ComponentTree | enter (body : ComponentTree) | readIndex
 
@@ -70,11 +75,17 @@ def ComponentTree.render : ComponentTree → List String
       expectedTokens "end;" ++
       expectedTokens "end Boolean_Component;"
 
-def ComponentTree.eval (i : ComponentInput) (r : Readers i.text) : ComponentTree → NativeInput.Result
-  | .enter body => if i.blocked then NativeInput.invalid else body.eval i r
+/-- The selected subscript receives this invocation's entire cell pool.
+The assignment reader and the condition reader instantiate its storage separately. -/
+def ComponentTree.evalWith {Cells : Type} (i : ComponentInput Cells) (integer : ComponentInteger Cells) :
+    ComponentTree → NativeInput.Result
+  | .enter body => if i.blocked then NativeInput.invalid else body.evalWith i integer
   | .readIndex =>
-    let subscript := i.subscript r
+    let subscript := i.readIndex integer
     if i.invalidIndex subscript then NativeInput.invalid else ⟨i.closed subscript, subscript.reads⟩
+
+def ComponentTree.eval (i : ComponentInput) (r : Readers i.text) : ComponentTree → NativeInput.Result :=
+  ComponentTree.evalWith i r.integer
 
 def componentTree : ComponentTree := .enter .readIndex
 
@@ -161,7 +172,10 @@ theorem component_observations {i : Input} {r : Readers i.text} (success : (bool
           rw [last]; rfl
         · change ArrayBindings.binding i.ctx.arrayNames i.referenceTarget = _
           rw [same]; rfl
-        · simp only [booleanTargetComponent, targetTree, TargetTree.eval, componentTree, ComponentTree.eval, bad, blocked, invalid, ↓reduceIte]
+        · change (if i.badReference then NativeInput.invalid else if i.componentArgs.blocked then NativeInput.invalid
+            else if i.componentArgs.invalidIndex (i.componentArgs.subscript r) then NativeInput.invalid else _) = _
+          simp only [bad, blocked, invalid, ↓reduceIte]
+          rfl
 
 def componentSignature : List String := expectedTokens "(Text : String; Context : Body_Context; Position : Literal_Position; Name : Scalar_Expressions.Name_Reference;" ++
       expectedTokens "Target : Array_Bindings.Binding_Index; Facts : Scalar_Flow; Catalog : Function_Catalog;" ++
