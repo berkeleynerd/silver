@@ -1,5 +1,21 @@
 # Session memory
 
+## 2026-12-02 — Diagnose solver limits and repair contracts first
+
+The owner requested a summary of native solver timeout/memory failures and
+agreed to **repair missing contract facts first**. The owner noted that a
+4 GB per-solver allowance is reasonable with the host's eight-CPU, 64 GB
+allocation. Retain the existing limits for the first repaired-helper comparison;
+then evaluate a focused 4,000 MB comparison if a complete helper still hits
+its memory cap. This records the agreed order and resource preference, not a
+completed experiment or a global/application proof-policy change.
+
+The [diagnosis and focused results](evidence/scalar-expression-calls-444-20261130/resources-20261202/README.md)
+distinguish per-solver limits, unknown results and unrecorded historical host
+memory. Continue #444 / PR #466, preserving all admitted domains and required
+obligations. The eight-CPU allocation, stop-Worca instruction and separate
+feature merge decision remain. CLI memory was not updated.
+
 ## 2026-11-30 — Resume scalar-expression delivery after the service restart
 
 The owner instructed **“Please proceed.”** after the saved restart checkpoint.

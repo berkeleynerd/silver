@@ -1956,3 +1956,59 @@ assembly CPU 6, and package seed/no-call CPU 7. The worker sessions retain
 GPT-6.2 Astra / Max selections; the lead's live model/effort was not independently
 confirmed. All results above are focused Linux checks; complete assurance,
 regression closure, Rosetta delivery and final review are still outstanding.
+
+## Resumed contract repair and source construction — December 2 through 01:15 UTC
+
+The owner requested resource-failure diagnosis, accepted repair of missing
+contract facts before budget changes, and noted the host has room to consider
+4 GB per solver. The [retained diagnosis](resources-20261202/README.md) records
+the failed containing-unit run's actual 18 unresolved sites, first successful
+whole-helper repairs and current affinity/memory samples. Six original sites
+now pass at unchanged limits. Native signature/completion and loop-model checks
+remain in progress in a separate writable workspace; their changed Ada bytes
+have not yet been integrated into the feature branch.
+
+The source-construction workers resumed their previously recorded Astra Max
+roles. The ordinary function definition and return are constructed from native
+declaration success at `ebd81ca860`, with worker run
+`20261202T005124-dd42ea9026b1` (979 modules / 83,449 declarations). The ordinary
+procedure's actual initialized outputs, selected body reader and earlier calls
+integrate as `cad86dfdcc`, checked by `20261202T005531-ad302bdce2b9`
+(982 / 83,481). `85a223be27` supplies the concrete reached Main function and
+procedure callbacks, including the ordinary/expression-body choice; the
+reached invariant is derived in the native declaration walk, while the old
+reader API retains its default domain. Its worker check is
+`20261202T005656-4e221358db5a` (986 / 83,493).
+
+The original condition grammar now derives both physical branch ranges on
+hidden package rows (`f5bdd5671b`), and each real guard visit recovers the
+positive and negative reader frames (`cf238d400b`). The conditional accumulator,
+optional else and all elsif arms compose at `8c6297bfbf`. Worker runs
+`20261202T005610-22faae764ae2`, `20261202T005826-e6821a42d561` and
+`20261202T010058-7fef07f4a0ab` respectively pass 768 / 58,913,
+769 / 58,951 and 771 / 58,981 modules/declarations.
+
+Delivery reconciliation `20261202T010315-cfb6df810156` passed the combined
+`ScalarInitializerMainSourceReaders` and `ScalarControlApplicationConditional`
+targets: **1,063 modules, 86,391 declarations**, with only `propext`,
+`Classical.choice` and `Quot.sound`. It took 310.97 seconds on CPUs 6–7 with two
+automatic Lake workers and two threads per Lean process, reusing the existing
+delivery workspace. Its input digest is
+`987f3d5b17b47c3959363276730ce655a64e4f702e8c687cae6729d04027e9ff`.
+This is a focused check and fresh axiom audit, not a complete feature checkpoint.
+
+After that stable-input run finished, `7caba66982`, `3f415c6019` and
+`d0e2cbb098` integrate copied package loop layouts, finite-depth statement/tail
+composition and their original ranked source endpoint. Their separate worker
+checks are `20261202T010519-c7acaf88b10c` (774 / 59,054),
+`20261202T010658-6d7e7d43e9e5` (774 / 59,009) and
+`20261202T010838-1fc9832444d0` (775 / 59,076). The worker retains exact input
+hashes; these later commits were not in the earlier delivery reconciliation.
+
+The registry's older repeated `ScalarInitializerPackagePhysicalRows` failure
+remains a failed historical run. Its repair already passed in the two-target
+`20261201T051648-e677730372d6` run at `ddfeb09f94`, documented above; it is not
+a new unresolved obligation. Fresh current failures and source snapshots remain
+in the managed ledger. Final Main/package invocation joins, footprint-to-mask
+coverage, native contract repair, complete native/Lean assurance, regression and
+Rosetta closure, and independent delivery review remain outstanding.
