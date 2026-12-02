@@ -97,7 +97,8 @@ theorem ordinaryProcedure {p : MainWalk.Program} {s : MainWalk.Cursor} (file : p
   let d : Ordinary.LocalProcedure := ⟨p.file, rows, raw.bound, raw.ready, outputs, code⟩
   refine ⟨d, initializerLengths text inputCtx, after, rfl,
     ⟨file, parsed, header.valid, outer, first, header.firstPositive, read, bindings, inputFrame.valid, inputFrame.first, outSource,
-      inputs, original, silent, lookups.block calls, readers, ?_⟩, Ordinary.ProcedureReadings.ext sameLocals rfl rfl (selected.symm.trans observed)⟩
+      inputs, original, silent, lookups.block calls, readers, ?_, rfl⟩,
+    Ordinary.ProcedureReadings.ext sameLocals rfl rfl (selected.symm.trans observed)⟩
   change ∀ formal ∈ procedureFormals rows.control, formal.mode = .input ∨ formal.domain.IsScalar
   rw [formals]
   exact ClosedPhysical.procedureModes table.known header

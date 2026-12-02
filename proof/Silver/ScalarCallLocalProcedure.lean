@@ -108,6 +108,8 @@ structure ProcedureAt (d : LocalProcedure) (outer : ParserState) (arguments : Bo
   bodyReaders : Statements.ReaderFacts d.file d.context (ProcedureBodyNative.closedCatalog header)
     ((closedPrefix prior).bodies emptyFrame) lengths
   modes : ∀ formal ∈ d.signature.formals, formal.mode = .input ∨ formal.domain.IsScalar
+  canonicalLengths : lengths = initializerLengths d.file.prefixBytes
+    (procedurePrefixContext d.inputStart d.locals.control.scalarNames.length)
 
 theorem ProcedureAt.contextPure {d outer arguments prior earlier header lengths after}
     (source : ProcedureAt d outer arguments prior earlier header lengths after) : d.context.pure = true := by

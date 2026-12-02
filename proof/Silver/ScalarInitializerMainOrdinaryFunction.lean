@@ -61,7 +61,7 @@ theorem ordinaryFunction {p : MainWalk.Program} {s : MainWalk.Cursor} (file : p.
   let d : Ordinary.LocalFunction := ⟨p.file, rows, bound, mark, ⟨code, input⟩⟩
   refine ⟨d, initializerLengths text c, after, rfl,
     ⟨file, parsed, header.valid, outer, first, header.firstPositive, rfl, read, bindings,
-      ⟨original, value, start, last, compatible, within⟩, ⟨silent, noProcedures rfl⟩, readers, arrays⟩, ?_⟩
+      ⟨original, value, start, last, compatible, within⟩, ⟨silent, noProcedures rfl⟩, readers, arrays, rfl⟩, ?_⟩
   refine ⟨ordinary, localEq, rfl, ?_, ?_⟩
   · rw [bodyRead]
     exact observed
