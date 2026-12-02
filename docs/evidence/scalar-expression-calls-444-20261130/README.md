@@ -3780,3 +3780,29 @@ be paired with current source checks as if it described the current compiler.
 The ordinary loop/application statement source bridges and the reached native
 Body_Tail contract connection remain explicit pending work. No complete
 assurance or delivery claim is made by these focused results.
+
+### Concrete declaration replay — December 2, 21:50 UTC
+
+Delivery `602ee61dda` integrates worker `9a98250ae8`: both single-file
+headers and the reached packed Main declaration path now replay through the
+same physical scalar workers. The underlying scanner compares complete
+returned state, including rejected declarations; its public adapters project
+the native parser observation. Run `20261202T214040-04b0d835a3ec` passed the
+two adapters and their 1,439-module closure: 14.761 seconds build, 12.010 seconds
+fresh audit, 105,822 declarations, one worker/thread on guest CPU 5. This was
+a warm Linux check with no independent kernel replay. The preceding failed
+`213610` declaration and `213935` package-completion attempts remain failed
+in the retained packet.
+
+Of the audited closure, 1,425 captured proof files match delivery and 13 are
+regenerated certificates. The remaining file,
+`ScalarInitializerPackageMainAccepted.lean`, differs only because delivery
+exports `declared_eq` and `entered_eq` (private-to-public); statements and
+proofs are identical. The pending public-endpoint check includes that exact
+visibility change, so this is not described as a byte-identical final closure.
+Independent static review by the existing Astra Max domain subthread found
+no blocking domain or circularity error: positive headers and the original
+package history establish the declaration domains, without assuming Main
+acceptance or the physical result being proved. This was a code review, not
+an additional proof run. The packed Unit callback, public endpoints, current
+source migration and complete combined audit remain outstanding.
