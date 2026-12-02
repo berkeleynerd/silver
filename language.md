@@ -305,6 +305,17 @@ body guards; later path facts cannot justify an earlier initializer.
 Initialization fixes each object's bounds. An initializer using only static-length
 values has a known fixed length and singleton inferred first and last bounds.
 Copies and slices retain their actual bounds, including inverted null ranges.
+During declaration elaboration, each String operand in source order must also
+leave nonempty inferred first- and last-index intervals for the accumulated
+prefix, until the first dynamic-input operand. This includes String comparisons
+inside Boolean initializers and operands inside parentheses. A definitely empty
+prefix takes the next operand's bounds. Otherwise, a definitely nonempty prefix
+keeps its first-index interval; a possibly empty prefix joins that interval with
+the next operand's. The extreme last indices, computed from that first-index
+interval and the accumulated minimum and maximum lengths, must both fit Integer.
+If the result can be null, its last-index interval also includes the right
+operand's last-index interval. This conservative elaboration rule keeps inferred
+String bounds representable; it is a Silver restriction, not an Ada grouping rule.
 A dynamic initializer must have exactly one dynamic
 occurrence and no nonempty non-input contribution, since it executes before guards
 and must fit for every `d <= 4096`. Such an object and `D` share the symbolic
