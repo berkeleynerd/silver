@@ -27,18 +27,21 @@ def CharacterBody.render (body : CharacterBody) : List String :=
   expectedTokens "); begin (if Left.After = 0 or else Operator.After = 0 or else Right.After <= Position or else not (Left.Nonliteral_Seen or else Right.Nonliteral_Seen) then (Count => Facts.Count, After => 0, Reads => Scalar_Expressions.No_Reads, When_True => (Facts with delta Path => Paths.Empty_Context), When_False => (Facts with delta Path => Paths.Empty_Context)) else (Count => Facts.Count, After => Right.After, Reads =>" ++
   dottedReads body.reads ++ expectedTokens ", When_True => Facts, When_False => Facts))"
 
+def CharacterBody.fromReader (body : CharacterBody) (text : Source) (reader : Nat → NativeText.Atom)
+    (p : Nat) (facts : ActiveFlow) : Result :=
+  let left := reader (body.left.eval p 0 0)
+  let operator := comparisonAt text left.after
+  let right := if operator.after = 0 then NativeText.ImageAtom.invalidAtom
+    else reader (body.right.eval p 0 operator.after)
+  if left.after = 0 ∨ operator.after = 0 ∨ right.after ≤ p ∨ !(left.nonliteralSeen || right.nonliteralSeen) then
+    invalid facts
+  else ⟨facts.count, ⟨right.after, facts, facts⟩, body.reads.eval left.reads right.reads⟩
+
 /-- Character_At sees the original execution context and the integer reader
 for this invocation, including its array cells, catalogue, mask and watch. -/
 def CharacterBody.eval (body : CharacterBody) (integer : Frame → ActiveFlow → Nat → FullResult) : Relation :=
-  fun frame p facts =>
-    let reader := NativeText.CharacterAtom.read frame.text frame.context (integer frame facts)
-    let left := reader (body.left.eval p 0 0)
-    let operator := comparisonAt frame.text left.after
-    let right := if operator.after = 0 then NativeText.ImageAtom.invalidAtom
-      else reader (body.right.eval p 0 operator.after)
-    if left.after = 0 ∨ operator.after = 0 ∨ right.after ≤ p ∨ !(left.nonliteralSeen || right.nonliteralSeen) then
-      invalid facts
-    else ⟨facts.count, ⟨right.after, facts, facts⟩, body.reads.eval left.reads right.reads⟩
+  fun frame p facts => body.fromReader frame.text
+    (NativeText.CharacterAtom.read frame.text frame.context (integer frame facts)) p facts
 
 def characterHeader := expectedTokens
   "(Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow; Initials : Array_Bindings.Element_Array := Array_Bindings.Empty_Values; Catalog : Function_Catalog := No_Functions; Policy : Input_Policy := Ordinary_Input) return Condition_Result"
@@ -63,7 +66,7 @@ theorem character_selection (integer : Frame → ActiveFlow → Nat → FullResu
       if left.after = 0 ∨ op.after = 0 ∨ right.after ≤ p ∨ !(left.nonliteralSeen || right.nonliteralSeen) then
         invalid facts
       else ⟨facts.count, ⟨right.after, facts, facts⟩, unionReads left.reads right.reads⟩ := by
-  simp only [CharacterBody.eval, characterBody, ModelPosition.eval, model_union_reads]
+  simp only [CharacterBody.eval, CharacterBody.fromReader, characterBody, ModelPosition.eval, model_union_reads]
   split <;> rename_i guard <;> simp only [guard, ↓reduceIte]
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative
