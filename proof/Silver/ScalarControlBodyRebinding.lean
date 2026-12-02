@@ -10,7 +10,7 @@ open Compose Predicate ApplicationPackages
 /-- A counted bound reads the same physical cursor, effects and interval
 under catalogues with the same first formals and signatures. Every other
 loop-header branch reads only the physical context and source. -/
-private theorem loop_read {file : OriginalFile} (s : Loop.Site file) (scanner : Loop.Scanner) {bodies}
+theorem Loop.read_declarations {file : OriginalFile} (s : Loop.Site file) (scanner : Loop.Scanner) {bodies}
     (same : SameDeclarations s.bodies bodies) :
     Loop.read scanner s = Loop.read scanner {s with bodies} := by
   have bound : Counted.read file s.ctx s.catalog s.binder none s.before.scan.facts s.bodies s.lengths =
@@ -32,18 +32,20 @@ namespace Ordinary
 def OriginalBody.rebind {file} (p : OriginalBody file) (bodies : Visibility.Catalog → Bodies) : OriginalBody file :=
   {p with sources := BodyDeclarations.replace p.sources bodies}
 
+theorem OriginalBody.condition_declarations {file} {p : OriginalBody file} {bodies}
+    (same : BodyDeclarations.Agree p.sources bodies) : p.condition = (p.rebind bodies).condition := by
+  funext scope pos facts
+  exact congrArg (fun (calls : NativeInput.Calls) => calls.boolean pos)
+    (NativeInput.callsAt_declarations file scope.ctx scope.catalog NativeInput.ordinary facts _ _ (same scope.catalog))
+
 private theorem readers_rebind {file} {p : OriginalBody file} {bodies} (same : BodyDeclarations.Agree p.sources bodies) (run : BodyReader) :
     p.recursive run = (p.rebind bodies).recursive run := by
-  have guard : p.condition = (p.rebind bodies).condition := by
-    funext scope pos facts
-    exact congrArg (fun (calls : NativeInput.Calls) => calls.boolean pos)
-      (NativeInput.callsAt_declarations file scope.ctx scope.catalog NativeInput.ordinary facts _ _ (same scope.catalog))
   have basic : (fun scope before => (p.site scope before).read) =
       (fun scope before => ((p.rebind bodies).site scope before).read) := by
     funext scope before
     exact BodyDeclarations.basic same _ _ _ _
   unfold OriginalBody.recursive
-  rw [guard, basic]
+  rw [OriginalBody.condition_declarations same, basic]
 
 private theorem transition_rebind {file} (p : OriginalBody file) {bodies}
     (same : BodyDeclarations.Agree p.sources bodies) (run : BodyReader) (routine scope before) :
@@ -54,7 +56,7 @@ private theorem transition_rebind {file} (p : OriginalBody file) {bodies}
   | tail => rfl
   | loopBody =>
     let s := p.loopSite scope before
-    have found := loop_read s .ordinary (same scope.catalog)
+    have found := Loop.read_declarations s .ordinary (same scope.catalog)
     change Loop.statement .ordinary s _ = Loop.statement .ordinary {s with bodies := bodies scope.catalog} _
     simp only [Loop.statement, found]
     cases opened : Loop.read .ordinary {s with bodies := bodies scope.catalog} <;> rfl
@@ -92,18 +94,22 @@ theorem atCatalog_selected (prior selected semantic) : atCatalog prior selected 
   unfold atCatalog
   exact ite_eq_left rfl
 
-theorem OriginalBody.scan_at_catalog {file} (p : OriginalBody file) (scope : Scope) {semantic}
-    (same : SameDeclarations (p.sources.bodies scope.catalog) semantic) (before stop required) :
-    p.ordinary_scan scope before stop required =
-      (p.rebind (atCatalog p.sources.bodies scope.catalog semantic)).ordinary_scan scope before stop required := by
-  apply p.ordinary_scan_declarations
-  intro catalog id
+theorem atCatalog_agrees {file} {sources : ArrayWriteNative.Sources file} {catalog semantic}
+    (same : SameDeclarations (sources.bodies catalog) semantic) :
+    BodyDeclarations.Agree sources (atCatalog sources.bodies catalog semantic) := by
+  intro reached id
   classical
-  by_cases selected : catalog = scope.catalog
-  · subst catalog
+  by_cases selected : reached = catalog
+  · subst reached
     rw [atCatalog_selected]
     exact same id
   · rw [atCatalog, ite_eq_right selected]
+
+theorem OriginalBody.scan_at_catalog {file} (p : OriginalBody file) (scope : Scope) {semantic}
+    (same : SameDeclarations (p.sources.bodies scope.catalog) semantic) (before stop required) :
+    p.ordinary_scan scope before stop required =
+      (p.rebind (atCatalog p.sources.bodies scope.catalog semantic)).ordinary_scan scope before stop required :=
+  p.ordinary_scan_declarations (atCatalog_agrees same) scope before stop required
 
 end Ordinary
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative
