@@ -3354,3 +3354,22 @@ and full final source assurance remain in progress. Complete native refresh
 and the original regression are still active. The 16:12 point observation
 reported 62 GiB total RAM and 48 GiB available, without swap; it is not a peak
 measurement. No solver-limit change or feature completion is claimed.
+
+## Package output readers — December 2, 16:27 UTC
+
+Run `20261202T161534-f874eafee876` passed the focused package output-reader
+target and a fresh audit of 120,593 declarations. Worker commit `a01d615af0`
+is integrated as `3a1b39499d`. Each output-prefix row now derives the physical
+input read at the actual formal and assignment cursor, with ordinary input
+mode and empty initializer values. The completion-reader proof establishes
+the native context with its reset declaration count. These are local reader
+facts; the ordinary and application recursive execution joins and final
+complete-source validation remain in progress.
+
+At 16:27 UTC, every observed thread of the active Lean, GNATprove, build and
+solver processes had affinity within guest CPUs 0–7. The native audit used
+CPUs 0–3, regression CPU 5 and the frozen source batch CPU 6; the focused
+proof workers coordinate CPUs 4 and 7 through managed reservations. No affinity
+exception was observed. The native refresh and full regression have not yet
+reported terminal outcomes. The earlier native run remains failed despite
+discharging its checks, because its redundant-variant warning failed policy.
