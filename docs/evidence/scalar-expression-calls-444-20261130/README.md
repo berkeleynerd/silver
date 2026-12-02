@@ -3169,3 +3169,79 @@ its final Output_Profile report and terminal audit are still pending. The full
 regression and independent remaining targets of the frozen source batch continue.
 All failed source comparisons and earlier focused attempts retain their status.
 No feature completion or merge is claimed.
+
+
+## Type-domain and declaration-part repair checks — December 2, 14:39 UTC
+
+The [review response checkpoint](../../reviews/review-scalar-physical-library-20261202/README.md#focused-repair-checkpoint--1439-utc)
+records passing F1 domain/typed-return lemmas and F3 direct-callee gates, plus
+the new initializer-array containment/capture leaf. Consumer propagation,
+the concrete admission test and complete source/endpoint assembly remain open.
+
+Root `6f01222f83` replaces the old Boolean source facade with the existing
+current catalogue-aware signature/body, keeping typed-tree precedence/scope and
+`NativeBoolean.run_eq`'s explicit argument/cell interpretation. It checks Boolean,
+Character and guarded declarations first on existing reviewed source parts, then
+requires unique complete-file extraction equalities before the authoritative
+source transport. Focused run `20261202T143303-fa37d1651e2c` passed and audited
+65,361 declarations. The preceding `20261202T142858-82e1f493ec42` failed only
+because extra simplifier arguments were unused; those arguments were removed.
+The original multi-hour full-source attempt remains separate and unsuccessful
+for its helper target. No whole-source success is inferred from the part check.
+
+An independent read-only review confirmed the current Boolean body passes
+`Catalog => Catalog`, its native contract requires catalogue validity, both
+closed/current object interpreters consume `run_eq`, and no old conditional
+Boolean model is promoted by the new syntax field. Character and guarded
+statements retain their typed right-hand sides. Candidate/source separation
+remains intact. Final full-file and complete assurance are still required.
+
+
+## Native terminal and focused warning repair — December 2, 15:10 UTC
+
+Complete native attempt `20261202T034213-27109db2e7a1` ended at 14:46:11 UTC
+after 39,831.89 seconds with exit 1. Its 81 unit reports cover all 78 source
+units and three generated units; all 22,326 checks (2,131 flow and 20,195 proof)
+are discharged, with no unproved or justified check. This is still a **failed
+run**, and the complete canonical audit did not execute: warnings-as-errors
+rejected `variant-no-recursion` on the nonrecursive `Read_Counted_Bound`.
+
+Worker `4a3f7fe82b` (integration `76137a5596`) removes only that redundant
+Subprogram_Variant, preserving the existing runtime/Static postconditions,
+No_Inline pragma and subsequent source line positions. The matching current
+Counted source specification and reviewed tokens changed together; the generator
+changed three output certificate files. No obligation or warning suppression,
+runtime behavior change, domain narrowing or solver-budget increase is involved.
+The final native source also includes the previously checked catalogue wording.
+
+The first focused attempt `20261202T145727-bfa5f140860f` proved ten checks but
+failed managed coverage selection: the body line 4657 is not the reported entity
+location. The native `.spark` inventory locates the complete helper at its
+forward declaration, line 4638, column 13; its existing No_Inline remains intact.
+Corrected canonical focus `20261202T145928-d6f24d499822` passed in 33.14 seconds,
+with precisely one fully analyzed helper and 2 flow + 8 proof checks. These
+attempts retain their original outcomes and scope; other unit reports captured
+with the focus are retained workspace context, not additional focused results.
+Warm complete validation `20261202T150232-bff294c5404c` now runs on CPUs 0–3
+at the unchanged 60-second/1,000 MiB policy. Final complete native success and
+the fresh compiler build remain pending.
+
+Array-argument containment propagation `90146c510a` (integration `072bed5596`)
+passed `20261202T143947-6cbe4a9325ef`, auditing 75,280 declarations. Package
+catalogue/local-initializer typing and the repaired physical-source consumer
+passed `20261202T145703-de698e28e4fe`, 203,719 declarations. The subsequent
+package installation and reader-declaration batch
+`20261202T150250-2becd852ae91` passed 1,753 modules / 203,989 declarations;
+its checked worker commits `64ab0ffe6d` and `2b7e2a3716` await integration.
+These are focused results, not a complete final-token audit.
+
+The continuing proof agents retain their recorded Astra Max selections; live
+lead settings and total team cost are unavailable. The source facade review
+also identified the need to preserve the existing explicit No_Inline token
+check when replacing the obsolete counted-bound wrapper specification. That
+review correction is required before final source validation. The old frozen
+source batch and full regression still run independently; neither is a passing
+complete assurance claim. The [15:06 resource sample](resources-1507-dec2.json)
+finds eight detected CPUs, all observed proof/tool thread affinities inside 0–7,
+no exceptions and about 46.26 GiB available RAM. This is a point observation,
+not a peak-memory measurement.

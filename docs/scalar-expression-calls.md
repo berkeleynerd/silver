@@ -675,3 +675,16 @@ assembly continue. Claude Fable 5.2 Max's physical-library review is still runni
 Existing proof-agent selection remains Astra Max; live lead settings and total
 cost remain unavailable. Final complete assurance, regression/Rosetta reconciliation
 and delivery review are still required. No capability completion or merge is claimed.
+
+
+### Native warning repair and reviewed physical domains — December 2, 15:10 UTC
+
+The [current evidence](evidence/scalar-expression-calls-444-20261130/README.md#native-terminal-and-focused-warning-repair--december-2-1510-utc)
+records the failed complete native run despite all 22,326 discharged checks,
+the minimal redundant-variant removal and successful whole-helper check,
+and the active warm complete refresh. Focused F1/F3 type-domain and callee
+checks passed; physical single/packed endpoint assembly and final source
+validation remain unfinished. Native solver limits are unchanged. Existing
+proof subthreads retain Astra Max; live lead settings and whole-team cost are
+unavailable. The failed source/regression attempts retain their outcomes;
+no complete capability or merge readiness is claimed.
