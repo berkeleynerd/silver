@@ -54,6 +54,9 @@ structure ScannedDeclarations (p : MainWalk.Program) (start final : MainWalk.Cur
   path : Walk p (OperandInputs (PhysicalText.objectReaders p.file) p) start final rows checks
   physical : Cursor.state final = declarations p (Cursor.state start)
   frame : SourceFrame p final
+  ready : Ready p start
+  first : p.file.first ≤ start.parser.position
+  bounded : start.parser.position ≤ p.file.prefixBytes.length + 1
 
 theorem ScannedDeclarations.elaboration {p start final rows checks} {args : Inputs} {stores : Stores}
     (scanned : ScannedDeclarations p start final rows checks) (valid : p.file.Valid)
@@ -79,7 +82,7 @@ theorem sourceScan {file : OriginalFile} {schema globals bits option library} (v
     (sourceMainInputs_fit schemaValid globals bits option raw) read
     (fun step before after advance bound prior => prior.next step before after advance bound)
     (remainingAt file.prefixBytes s.parser.position + 1) frame.first frame.valid.1 ready fit frame success
-  exact ⟨final, rows, checks, path, physical, finished⟩
+  exact ⟨final, rows, checks, path, physical, finished, ready, frame.first, frame.valid.1⟩
 
 theorem sourceElaboration {file : OriginalFile} {schema globals bits option library} (valid : file.Valid)
     (schemaValid : schema.Valid) (raw : Arguments.Runtime.Arguments) {s : MainWalk.Cursor} {stores : Stores}
