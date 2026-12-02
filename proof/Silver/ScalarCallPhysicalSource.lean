@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarCallPhysicalTypes
+public import Silver.ScalarCallPhysicalFlowWrapper
 public import Silver.ScalarCallConditionNativeModelContracts
 public import Silver.ScalarCallInputTailSource
 public import Silver.ScalarCallRoutineCatalogNative
@@ -35,6 +36,7 @@ structure RelationSources (tokens : List String) : Prop where
   text : NativeText.Contracts.Checked tokens
   literal : LiteralSource.Checked tokens
   scalars : Predicate.Native.ScalarHelpers.Checked tokens
+  wrappers : FlowWrappers.Checked tokens
 
 structure IntegerContracts (tokens : List String) : Prop where
   forward : OutputReader.Contracts.Checked tokens
@@ -81,10 +83,14 @@ structure ConditionExecution (tokens : List String) (w : PhysicalWorkers) : Prop
     PrimaryBody.render primaryBody (fun tree => ∀ (a : Workers.Inputs) p (f : ActiveFlow), a.outputDomain p f f.count →
       w.models.read .primary a.frame p f =
         tree.eval (booleanLeaf.eval (physicalLeaves w.integer w.user)) (w.models.read .condition) a.frame p f)
-  relation : RelationSources tokens → Selected (Silver.Source.expressionBody "relation_model" tokens) RelationBody.render relationBody
-    (fun tree => ∀ (file : OriginalFile) (a : Workers.Inputs) p (f : ActiveFlow), a.text = file.prefixBytes →
-      a.outputDomain p f f.count → w.models.read .relation a.frame p f =
-        tree.eval (w.relationCalls file a) (w.models.read .booleanRelation) a.frame p f)
+  relation : RelationSources tokens →
+    functionHeader "read_integer_expression" "is" tokens = some (OutputReader.Helper.header .expression) →
+    Selected (Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "read_scalar_in_flow" tokens)
+      ScalarForward.Call.body ScalarForward.call (fun wrapper =>
+        Selected (Silver.Source.expressionBody "relation_model" tokens) RelationBody.render relationBody
+          (fun tree => ∀ (file : OriginalFile) (a : Workers.Inputs) p (f : ActiveFlow), a.text = file.prefixBytes →
+            a.outputDomain p f f.count → w.models.read .relation a.frame p f =
+              tree.eval (wrapper.relationCalls w file a) (w.models.read .booleanRelation) a.frame p f))
 
 /-- The string step/tail source has its own complete checked tree and its
 executable entry has a functional native postcondition. They share the
@@ -154,7 +160,10 @@ theorem bodyEquations (s : Sources tokens) (exec : Execution tokens w) (native :
   boolean := exec.condition.boolean s.models.booleanRelation
   factor := exec.condition.factor s.models.factor
   primary := exec.condition.primary s.leaf s.arguments.effects s.models.primary
-  relation := exec.condition.relation s.relations s.models.relation
+  relation file a p f bytes domain := by
+    have result := exec.condition.relation s.relations (s.arithmetic.header .expression)
+      (ScalarForward.checked_body s.relations.wrappers) s.models.relation file a p f bytes domain
+    simpa only [ScalarForward.call_relations] using result
   text a f valid flow := ⟨exec.text.step s.relations.text s.relations.literal s.strings.workers.step a f valid flow,
     exec.text.tail s.strings.workers.tail a f valid flow, native.textEntry s.strings.expressionDeclaration a f valid flow⟩
   scalar := exec.scalar s.relations.scalars
