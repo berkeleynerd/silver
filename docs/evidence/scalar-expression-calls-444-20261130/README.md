@@ -2468,3 +2468,42 @@ complete Lean/source checkpoint or independent kernel replay. Current source
 facades, ordered program initialization, final native and Lean assurance,
 regression/Rosetta reconciliation and independent delivery review remain open.
 PR #466 remains draft and the feature is incomplete.
+
+
+## Static-bound and reader integration — December 2, 06:50 UTC
+
+The [terminal-run index](resumed-0650-dec2-run-index.json) retains 39 attempts
+started after 06:03 and terminal at this cutoff: 14 successes and 25 failures.
+The original events, logs and available audit records are compressed and hashed
+in the existing artifact manifest. Failed attempts remain failed. These are
+focused cached Linux builds with fresh scoped axiom audits, not a complete Lean
+checkpoint or independent kernel replay.
+
+| Scope | Successful focused run | Result and remaining boundary |
+| --- | --- | --- |
+| Full-source condition tail and workers | `20261202T060944-01b0c19e1e79` | 127,291 declarations. Checks the current condition source against the complete certified output-profile body. Broader scalar/String/Boolean semantic joins and final facade integration remain separate. |
+| Complete text-atom contracts | `20261202T061335-932f4844f612` | 46,349 declarations. The frozen-input recovery passed the original source excerpt and fresh audit. This replaces neither the failed inventory-changing attempt nor the pending complete String-source check. |
+| Current array contracts and executable loops | `20261202T061540-66ade502101e` | 65,037 declarations, six fragment targets. Worker `889253bbea` checks complete contracts and relates both aggregate loops to their ghost recurrences; the shared Compose candidates still need full-file validation. |
+| Call formals and argument tail | `20261202T062102-453ea2bd291f` | 46,753 declarations. Both original source fragments pass; complete source selectors are running separately. |
+| Boolean array component | `20261202T064043-e4e01af9a023` | 52,021 declarations. Worker `062b2aab83` covers success, rejection, both operand budgets, closing cursor and complete reads under the recursive Integer reader result. |
+| Static-bound atom | `20261202T064433-b6db8003a957` | 32,530 declarations. Delivery `43fc48a41d` proves that default-catalogue static observations ignore arbitrary physical cell stores and child readers. Calls are excluded by the actual catalogue role; indexed components are nonstatic even with singleton values. |
+| Recursive bounds and declaration call sites | `20261202T064810-7e84505ddfc5` | 800 modules / 65,286 declarations. Worker `b51472dfec` composes the atom with every operator/group and both anonymous bounds, singleton choice and accepted/rejected array declarations. Delivery integration is pending at this cutoff. |
+| Original written call inputs | `20261202T064714-dfa4c48b90a0` | 35,796 declarations. Worker `569c49c652` derives named/positional input checking from original call and argument readings, including nested checks and formal-order permutation. The specialized consumer remains in progress. |
+
+Complete native run `20261202T034213-27109db2e7a1` remains active on CPUs 0–3.
+All 18 previously unresolved native sites passed complete-helper checks after
+contract-fact repairs at the unchanged 60-second / 1,000 MiB policy, before this
+full run began. No residual memory-cap failure has yet called for the proposed
+4,000 MiB comparison. The root's live observation confirmed eight detected CPUs,
+all observed proof process/thread affinities within guest CPUs 0–7, no affinity
+exception and about 55 GiB available memory. Lean streams use the remaining
+CPUs with distinct workspaces; their combined reservation stays within eight.
+
+A subsequent projection review found that the old Lean `invalidApplication`
+helper retained read/write masks whereas native `Invalid_Body` clears them.
+`Mixed.Basic.invalid` already models the native reset. The application helper
+and dependent failure-path proofs are being corrected; no Ada change is
+selected. This unresolved correspondence repair, current source facades,
+ordered initialization, complete native/Lean results, final regression/Rosetta
+coverage and independent delivery review still block completion. PR #466 remains
+draft and merge requires the owner's separate instruction.
