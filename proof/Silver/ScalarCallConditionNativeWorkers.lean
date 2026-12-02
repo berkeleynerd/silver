@@ -71,7 +71,7 @@ structure Checked (tokens : List String) : Prop where
 structure Inputs where
   text : Source
   context : Predicate.Native.Context
-  initials : ArrayBindings.Initials
+  initials : ArrayBindings.InitializerCells.Storage
   catalog : Visibility.Catalog
   policy : NativeInput.Policy
 
@@ -84,7 +84,8 @@ def Inputs.valid (args : Inputs) : Prop :=
   Compose.Expressions.ValidText args.text ∧ Predicate.Native.ValidContext args.text args.context ∧
     FunctionBindings.ValidMetadata args.text args.catalog.locals ∧ IntegerSubtypes.ValidEnvironment args.text args.catalog.subtypes ∧
     args.catalog.library.completed ≤ args.catalog.library.routines.length ∧
-    (⟨args.policy.mask.first, args.policy.mask.after⟩ : Named.NameState).Valid args.text ∧ ArrayBindings.ValidInitials args.initials
+    (⟨args.policy.mask.first, args.policy.mask.after⟩ : Named.NameState).Valid args.text ∧
+    (∀ slot, 0 < slot → slot ≤ ArrayBindings.maxElements → (args.initials slot).Bounded)
 
 def Inputs.validReads (args : Inputs) (reads : ReadEffect) : Prop :=
   PackageBindings.within reads.stateReads args.catalog.library.states.length = true ∧

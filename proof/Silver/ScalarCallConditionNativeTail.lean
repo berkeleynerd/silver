@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarCallConditionNativeResult
 public import Silver.ScalarCallNativeInputMeaning
+public import Silver.ScalarInitializerCellIntervals
 
 @[expose] public section
 
@@ -12,7 +13,7 @@ open Predicate ScalarReadEffects SourceBridge
 structure Frame where
   text : Source
   context : ParseContext
-  initials : ArrayBindings.Initials
+  initials : ArrayBindings.InitializerCells.Storage
   catalog : Visibility.Catalog
   policy : NativeInput.Policy
 
