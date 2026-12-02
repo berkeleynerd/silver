@@ -63,7 +63,7 @@ theorem physical_atom_at (s : Site file) (tables : Tables s)
     have plain := IntegerNative.noncall_projection file s.context.model s.catalog s.policy.mask s.policy.watch s.bodies
       facts s.cells user (FlatReader.read user) (s.readers.integer .noElements facts) p s.policy.mode legal.2.1 legal.1.1
       legal.1.2.2.2.2.2.1 legal.1.2.1.mask legal.1.2.1.2.2.1 legal.1.2.1.arrays legal.2.2.1.2.compatible
-      legal.2.2.1.2.bounded legal.1.2.2.2.2.2.2 skipped (fun q later bound => (index q later bound).trans (by rw [native.model] <;> rfl))
+      legal.2.2.1.2.bounded legal.1.2.2.2.2.2.2.1 skipped (fun q later bound => (index q later bound).trans (by rw [native.model] <;> rfl))
     apply plain.trans
     simp only [IntegerNative.reachedAtom, primaries, ite_eq_right chosen]
     rw [native.model] <;> rfl

@@ -76,8 +76,8 @@ theorem IntegerBodies.equations {tokens w f text m} (exec : IntegerBodies tokens
 theorem frame_domain {args : Workers.Inputs} {f : ActiveFlow} (valid : args.valid)
     (flow : Predicate.Native.ValidFlow args.context f) :
     FrameDomain args.text args.context (callFrame args f) :=
-  ⟨rfl, valid.1, valid.2.1.2.2.1, valid.2.2.2.2.2.1, valid.2.1.arrays, valid.2.2.2.2.2.2,
+  ⟨rfl, valid.1, valid.2.1.2.2.1, valid.2.2.2.2.2.1, valid.2.1.arrays, valid.2.2.2.2.2.2.1,
     Nat.le_trans valid.2.1.base.count valid.2.1.2.2.1.1, valid.2.2.1, valid.2.2.2.1, valid.2.2.2.2.1,
-    fun _ => ⟨valid.2.1, flow, rfl, rfl, rfl, rfl⟩⟩
+    valid.2.2.2.2.2.2.2, flow.count_le valid.2.1, flow.2.bounded, fun _ => ⟨valid.2.1, flow, rfl, rfl, rfl, rfl⟩⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative.Reached.PhysicalSource
