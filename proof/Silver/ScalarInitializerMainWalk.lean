@@ -114,6 +114,10 @@ private theorem expressionGuards {file : OriginalFile} {grammars outer arguments
     · contradiction
   · contradiction
 
+theorem ExpressionAt.opened {p s body} (source : ExpressionAt p s body) :
+    fixedAfter p.file.prefixBytes (functionHeaderFrame p.file.prefixBytes s.parser p.arguments).position "(" false ≠ 0 :=
+  (expressionGuards source.read).2.1
+
 private theorem expressionRun (calls : FunctionBodyNative.Calls) (text : Source)
     (outer frame : ParserState) (first after : Nat) (mark : FunctionTypeResult) (arguments : Bool) (following : Nat)
     (opened : fixedAfter text frame.position "(" false ≠ 0) (locals : frame.position ≠ 0)

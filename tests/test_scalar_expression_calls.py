@@ -71,10 +71,11 @@ class ScalarExpressionCallTests(unittest.TestCase):
         for upper in (b'1', b'2147483647'):
             declarations = (b'subtype Index is Integer range 1..' + upper + b';'
                             b'function Id(X:in Index)return Index is begin return X;end Id;'
-                            b'S:String:="x";')
+                            b'S:String:="x";T:String:="xx";')
             wide = upper != b'1'
             for operand, initializer_status in (
                 (b'S(Id(1)..1)', 0),
+                (b'T(Id(1)..2)', 0),
                 (b'S(Id(1)..1)&"x"', 2 if wide else 0),
                 (b'S(Id(1)..1)&(""&"x")', 2 if wide else 0),
                 (b'S&(S(Id(1)..1)&"x")', 0),

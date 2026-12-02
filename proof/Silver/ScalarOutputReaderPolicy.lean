@@ -106,13 +106,15 @@ theorem Checked.frame_domain {tokens} (source : Checked tokens) (calls : Calls) 
       ValidEnvironment text f.names ∧ (⟨f.maskFirst, f.maskAfter⟩ : Named.NameState).Valid text ∧
       ArrayBindings.ValidTable text f.arrays ∧
       (∀ slot, 0 < slot → slot ≤ ArrayBindings.maxElements → (f.initials slot).Bounded) ∧
-      f.declarationCount ≤ Silver.ScalarExpression.maxBindings ∧ Helper.inputs.body.holds calls text c f v ∧
+      f.declarationCount ≤ Silver.ScalarExpression.maxBindings ∧ f.catalog.library.Typed ∧
+      f.facts.count ≤ Silver.ScalarExpression.maxBindings ∧ f.facts.model.scalars.Bounded ∧
+      Helper.inputs.body.holds calls text c f v ∧
       Helper.tables.body.holds calls text c f v) := by
   refine ⟨source.expression .inputs, source.expression .tables, ?_⟩
   simp only [Helper.body, Body.holds, Clause.holds] at catalog ⊢
   rw [catalog]
   unfold FrameDomain
-  by_cases disabled : f.catalog.role = .noUserCalls <;> simp [disabled, and_assoc]
+  by_cases disabled : f.catalog.role = .noUserCalls <;> simp [disabled, and_assoc, and_left_comm, and_comm]
 
 theorem effect_meaning (calls : Calls) (text : Source) (c : Predicate.Native.Context) (f : Frame)
     (v : FullResult) (mode : ArrayReadMode) :

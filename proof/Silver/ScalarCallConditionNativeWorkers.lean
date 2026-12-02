@@ -85,7 +85,7 @@ def Inputs.valid (args : Inputs) : Prop :=
     FunctionBindings.ValidMetadata args.text args.catalog.locals ∧ IntegerSubtypes.ValidEnvironment args.text args.catalog.subtypes ∧
     args.catalog.library.completed ≤ args.catalog.library.routines.length ∧
     (⟨args.policy.mask.first, args.policy.mask.after⟩ : Named.NameState).Valid args.text ∧
-    (∀ slot, 0 < slot → slot ≤ ArrayBindings.maxElements → (args.initials slot).Bounded)
+    (∀ slot, 0 < slot → slot ≤ ArrayBindings.maxElements → (args.initials slot).Bounded) ∧ args.catalog.library.Typed
 
 def Inputs.validReads (args : Inputs) (reads : ReadEffect) : Prop :=
   PackageBindings.within reads.stateReads args.catalog.library.states.length = true ∧

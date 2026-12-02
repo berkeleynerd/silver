@@ -8,7 +8,7 @@ public import Silver.ComposeContracts
 public import Silver.ComposeBooleanDeclarationSource
 public import Silver.ComposeBooleanArraySourceCandidate
 public import Silver.ReviewedOutputShape
-public import Silver.BooleanDeclarationExpectedTokens
+public import Silver.ComposeCurrentDeclarationSourceParts
 meta import Silver.CertificateWitness
 import all Init.Data.Repr
 
@@ -86,19 +86,16 @@ theorem candidate_boolean_array_helpers :
     BooleanArraySource.Checked Output.SourceShape.outputImplementation := by
   exact BooleanArraySource.candidate_checked
 
-/-- The complete ordinary declaration body, including scope, precedence and
-native contracts, independently matched against the reviewed complete source. -/
+/-- Current catalogue-aware declaration source, retaining the unchanged
+command tree's precedence and scope and its explicit callee interpretation. -/
 theorem candidate_boolean_declaration :
-    BooleanDeclarationNative.SourceChecks.Checked Output.SourceShape.outputImplementation := by
-  constructor
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · change functionHeader "boolean_declaration_at" ";" Output.SourceShape.outputImplementation =
-      some (BooleanDeclarationNative.SourceChecks.implHeader ++ expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_State (Text, State), Post => Valid_State (Text, Boolean_Declaration_At'Result) and then (Boolean_Declaration_At'Result.Position = 0 or else (Boolean_Declaration_At'Result.Position > State.Position and then Boolean_Declaration_At'Result.Functions = State.Functions and then Boolean_Declaration_At'Result.Procedures = State.Procedures and then Boolean_Declaration_At'Result.First_Procedure_Parameter = State.First_Procedure_Parameter and then Boolean_Declaration_At'Result.First_Parameter = State.First_Parameter and then Boolean_Declaration_At'Result.Pure = State.Pure))")
-    rw [BooleanDeclarationExpectedTokens.specAspects]
-    kernel_exact (Eq.refl (some ["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "arguments", ":", "boolean", ")", "return", "parser_state", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "state", ")", ",", "post", "=>", "valid_state", "(", "text", ",", "boolean_declaration_at", "'", "result", ")", "and", "then", "(", "boolean_declaration_at", "'", "result", ".", "position", "=", "0", "or", "else", "(", "boolean_declaration_at", "'", "result", ".", "position", ">", "state", ".", "position", "and", "then", "boolean_declaration_at", "'", "result", ".", "functions", "=", "state", ".", "functions", "and", "then", "boolean_declaration_at", "'", "result", ".", "procedures", "=", "state", ".", "procedures", "and", "then", "boolean_declaration_at", "'", "result", ".", "first_procedure_parameter", "=", "state", ".", "first_procedure_parameter", "and", "then", "boolean_declaration_at", "'", "result", ".", "first_parameter", "=", "state", ".", "first_parameter", "and", "then", "boolean_declaration_at", "'", "result", ".", "pure", "=", "state", ".", "pure", ")", ")"]))
-  · decide +kernel
+    BooleanDeclarationTranslationFor Output.SourceShape.outputImplementation where
+  precedence := by decide +kernel
+  scope := by decide +kernel
+  native := {
+    declaration := Eq.trans (by decide +kernel) CurrentDeclarationParts.boolean_spec
+    header := Eq.trans (by decide +kernel) CurrentDeclarationParts.boolean_header
+    body := Eq.trans (by decide +kernel) CurrentDeclarationParts.boolean_body }
 
 
 /-- Current atom readers include scalar-call context and full read effects.
@@ -162,27 +159,23 @@ private theorem string_helper_concatenated_last_ordinary :
 
 private theorem string_helper_character_declaration_at_ordinary :
     BooleanDeclarationNative.SourceChecks.ordinaryFunction "character_declaration_at"
-      Output.SourceShape.outputImplementation = some NativeTextObjects.characterBodyTokens := by
-  decide +kernel
-
+      Output.SourceShape.outputImplementation = some NativeTextObjects.characterBodyTokens :=
+  Eq.trans (by decide +kernel) CurrentDeclarationParts.character_body
 
 private theorem string_helper_guarded_at_ordinary :
     BooleanDeclarationNative.SourceChecks.ordinaryFunction "guarded_at"
-      Output.SourceShape.outputImplementation = some StringNative.guardedBody.render := by
-  simp only [StringNative.guardedBody,
-    StringNative.Body.render,
-    StringNative.Command.render]
-  rfl
+      Output.SourceShape.outputImplementation = some StringNative.guardedBody.render :=
+  Eq.trans (by decide +kernel) CurrentDeclarationParts.guarded_body
 
 private theorem string_helper_guarded_at_impl :
     functionHeader "guarded_at" "is" Output.SourceShape.outputImplementation =
-      some StringNative.SourceChecks.guardedHeader := by
-  decide +kernel
+      some StringNative.SourceChecks.guardedHeader :=
+  Eq.trans (by decide +kernel) CurrentDeclarationParts.guarded_header
 
 private theorem string_helper_guarded_at_spec :
     functionHeader "guarded_at" ";" Output.SourceShape.outputImplementation =
-      some StringNative.SourceChecks.guardedContract := by
-  decide +kernel
+      some StringNative.SourceChecks.guardedContract :=
+  Eq.trans (by decide +kernel) CurrentDeclarationParts.guarded_spec
 
 private theorem string_helper_ordinary_bodies :
     CurrentStringBodiesFor Output.SourceShape.outputImplementation := by

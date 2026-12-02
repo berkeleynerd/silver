@@ -1,6 +1,7 @@
 module
 
-public import Silver.ApplicationPackageDeclarationsSignatureNative
+public import Silver.ApplicationPackageCompletingSignature
+public import Silver.ApplicationPackageDeclarationsSignatureSimulation
 public import Silver.ApplicationPackageDeclarationsSpecificationNative
 public import Silver.ApplicationPackageDeclarationsObjectSourceRequirements
 public import Silver.ApplicationPackageBodiesSourceShape
@@ -17,14 +18,16 @@ def signatureHeader : List String :=
   expectedTokens "with Global => null," ++
   expectedTokens "Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length" ++
   expectedTokens "and then Valid_State (Text, Outer)," ++
-  expectedTokens "Post => Info.Units = Info.Units'Old and then Valid_State (Text, Header)" ++
+  expectedTokens "Post => (Runtime => Info.Units = Info.Units'Old and then Valid_State (Text, Header)" ++
   expectedTokens "and then (Header.Position = 0 or else Header.Position > Outer.Position)" ++
   expectedTokens "and then (if Header.Position /= 0 and then not Completing then" ++
   expectedTokens "Info.Routine_Count > 0" ++
   expectedTokens "and then Info.Routines (Info.Routine_Count).Spec_Name.First > 0" ++
   expectedTokens "and then Valid_Name_State (Text," ++
   expectedTokens "Info.Routines (Info.Routine_Count).Spec_Name.First," ++
-  expectedTokens "Info.Routines (Info.Routine_Count).Spec_Name.After))"
+  expectedTokens "Info.Routines (Info.Routine_Count).Spec_Name.After))," ++
+  expectedTokens "Static => Info.Completed = Info.Completed'Old" ++
+  expectedTokens "and then (if Completing then Info.Routine_Count = Info.Routine_Count'Old))"
 
 def specificationHeader : List String := expectedTokens "(Text : String; Info : in out Packages.Metadata; Exports : out Parser_State) with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length, Post => Info.Units = Info.Units'Old and then Valid_State (Text, Exports)"
 
@@ -81,6 +84,22 @@ structure SignatureChecked (profile packages : List String) : Prop where
   routineType : Silver.Lexical.SourceBridge.recordDeclaration "routine" packages = some routineRecord
   formalType : Silver.Lexical.SourceBridge.recordDeclaration "formal" packages = some formalRecord
   appendSource : procedureHeader "append_package_formal" "is" profile = some appendHeader
+
+/-- Every execution of the selected signature body preserves Completed. In
+completion mode the routine table retains its length through partial failures. -/
+theorem SignatureChecked.execution_counts {profile packages} (source : SignatureChecked profile packages)
+    (calls : SignatureNative.Calls) (procedures : ApplicationPackageProcedure.ProcedureCalls)
+    (backing : Control.Backing) (prior : ApplicationNative.Locals) (text : Source) (outer : Compose.ParserState)
+    (info : PackageBindings.Metadata) (completing : Bool) (result : SignatureResult)
+    (ran : SignatureNative.body.Exec calls.get procedures backing
+      (SignatureNative.inputLocals prior text outer info completing) (fun store => result = SignatureNative.projectResult store)) :
+    ordinaryProcedure "package_signature_at" profile = some (SignatureNative.body.render SignatureNative.functionNames) ∧
+      result.info.completed = info.completed ∧ (completing = true → result.info.routines.length = info.routines.length) := by
+  have execution := (SignatureNative.exec_iff calls procedures backing prior text outer info completing result).mp ran
+  have completed := congrArg PackageBindings.Metadata.completed execution.retains_fields
+  refine ⟨source.bodySource, completed, ?_⟩
+  rintro rfl
+  exact execution.completing_tables.lengths.2
 
 structure SpecificationChecked (profile packages : List String) : Prop where
   tree : SpecificationNative.CheckedTree

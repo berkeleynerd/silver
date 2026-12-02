@@ -7,6 +7,7 @@ public import Silver.ScalarCallConditionNativeModelContracts
 public import Silver.ScalarCallConditionNativeRelationModel
 public import Silver.ScalarCallNativeInput
 public import Silver.PredicateFlowReaders
+public import Silver.ScalarFlowWrapperSource
 public import Silver.PredicateNativeScalarHelpers
 public import Silver.SourceDeclarations
 
@@ -144,7 +145,7 @@ structure Checked (tokens : List String) : Prop where
     some ["constant", "string", ":=", "\"input_is_valid\""]
   chain_kind_declaration : typeDeclaration "chain_kind" tokens = some chain_kind_declaration
   flow : FlowSourceBridge.Checked tokens
-  readers : FlowReaders.Checked tokens
+  readers : ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.Checked tokens
   scalarHelpers : Native.ScalarHelpers.Checked tokens
   modelContracts : ScalarFunctions.Occurrence.Mixed.ConditionNative.ModelContracts.Checked tokens
   workers : ScalarFunctions.Occurrence.Mixed.ConditionNative.Workers.Checked tokens

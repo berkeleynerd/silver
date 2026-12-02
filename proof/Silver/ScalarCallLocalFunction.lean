@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarCallRoutineExecution
+public import Silver.ScalarControlClosedSourceTrace
 public import Silver.ScalarInitializerParameterFrames
 public import Silver.ScalarInitializerReachedReaders
 
@@ -80,6 +81,9 @@ structure LocalAt (d : LocalFunction) (outer : ParserState) (arguments : Bool) (
   bodyReaders : Statements.ReaderFacts d.file d.context (ExpressionFunctions.localCatalog header)
     ((closedPrefix prior).bodies emptyFrame) lengths
   arrays : d.context.ArraysReady d.file.prefixBytes
+  canonicalLengths : lengths = initializerLengths d.file.prefixBytes d.context
+  anchored : ClosedPhysical.SourceTrace d.file d.context (ExpressionFunctions.localCatalog header) {}
+    ((closedPrefix prior).bodies emptyFrame) d.start .returnOnly false d.tail.statements
 
 theorem header_pure {text outer arguments proc header}
     (source : ClosedHeaderAt text outer arguments proc header) : header.pure = true := by

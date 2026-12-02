@@ -79,6 +79,42 @@ private theorem scanned_eq (other : ApplicationPackageMain.Calls) (sources : App
 
 attribute [local irreducible] physicalPackageCalls PackageMain.entered PackageMain.scanned bodyHelpers
 
+/-- The native header, declaration scanner and footer depend only on
+the packed unit and the incoming native locals. -/
+theorem acceptedPackageFrame (other : ApplicationPackageMain.Calls) {sources : ApplicationUnits.Bundle}
+    (valid : sources.Valid) (body : Tail) (exports : ParserState) (info : PackageBindings.Metadata)
+    (ambient : ApplicationNative.Locals)
+    (accepted : (PackageMain.invoke (physicalPackageCalls (bodyHelpers other) sources body) ambient sources exports info).accepted = true) :
+    let f := OriginalFile.packed sources .mainBody
+    let read := packageDeclarations (bodyHelpers other) sources exports info
+    let start := packageBody sources read
+    let calls := physicalPackageCalls (bodyHelpers other) sources body
+    let out := body f.prefixBytes (contextOf start) (applicationOf (bodyOf start)) .endOnly true (mainCatalog start.state info) start.state.procedures
+    PackageMain.entered calls sources exports info = start.state ∧
+      PackageMain.scanned calls (textOf sources) info (PackageMain.entered calls sources exports info) = out ∧
+      PackageMain.Completed calls f.prefixBytes info start.state (packageArguments (bodyHelpers other) sources info) out
+        (PackageMain.invoke calls ambient sources exports info) ∧
+      read.control.position ≠ 0 := by
+  rw [PackageMain.invoke_result] at accepted
+  obtain ⟨arg, started⟩ := PackageMain.entry_of_acceptance accepted
+  have entry := entered_eq (bodyHelpers other) valid body exports info arg
+  have bytes := packedText valid
+  let read := packageDeclarations (bodyHelpers other) sources exports info
+  have positive : read.control.position ≠ 0 := by
+    rw [entry] at started
+    exact fixedAfter_nonzero started
+  let start := packageBody sources read
+  let calls := physicalPackageCalls (bodyHelpers other) sources body
+  have scan : PackageMain.scanned calls (textOf sources) info (PackageMain.entered calls sources exports info) =
+      body (OriginalFile.packed sources .mainBody).prefixBytes (contextOf start) (applicationOf (bodyOf start))
+        .endOnly true (mainCatalog start.state info) start.state.procedures := by
+    unfold calls
+    rw [entry, bytes, scanned_eq]
+    rfl
+  refine ⟨entry, scan, ?_, positive⟩
+  rw [PackageMain.invoke_result, ← scan, ← entry, ← arguments_eq (bodyHelpers other) sources body, bytes]
+  exact PackageMain.completion accepted
+
 /-- Instantiating the parsed Package_Main_At on its actual sources establishes
 the declaration entry, the physical begin frame and the exact body-reader
 call. The tail remains arbitrary here, including calls that return rejection. -/
@@ -105,24 +141,7 @@ theorem acceptedPackage (other : ApplicationPackageMain.Calls) {sources : Applic
         AtBegin (originalMain f info.stateSchema .empty {} option info) (sourceMainInputs info.stateSchema option raw)
           (importedFacts h) (freshStores (publicValues specification.exports)) read final rows checks prior.routines ∧
         PackageNative.PrefixFacts info final.functions library := by
-  rw [PackageMain.invoke_result] at accepted
-  obtain ⟨arg, started⟩ := PackageMain.entry_of_acceptance accepted
-  have entry := entered_eq (bodyHelpers other) valid body specification.exports info arg
-  have bytes := packedText valid
-  let read := packageDeclarations (bodyHelpers other) sources specification.exports info
-  have positive : read.control.position ≠ 0 := by
-    rw [entry] at started
-    exact fixedAfter_nonzero started
-  let start := packageBody sources read
-  let calls := physicalPackageCalls (bodyHelpers other) sources body
-  have scan : PackageMain.scanned calls (textOf sources) info (PackageMain.entered calls sources specification.exports info) =
-      body (OriginalFile.packed sources .mainBody).prefixBytes (contextOf start) (applicationOf (bodyOf start))
-        .endOnly true (mainCatalog start.state info) start.state.procedures := by
-    unfold calls
-    rw [entry, bytes, scanned_eq]
-    rfl
-  refine ⟨entry, scan, ?_, sourcePackage (bodyHelpers other) valid specified framed typed complete locals previous raw positive⟩
-  rw [PackageMain.invoke_result, ← scan, ← entry, ← arguments_eq (bodyHelpers other) sources body, bytes]
-  exact PackageMain.completion accepted
+  obtain ⟨entry, scan, finished, positive⟩ := acceptedPackageFrame other valid body specification.exports info ambient accepted
+  exact ⟨entry, scan, finished, sourcePackage (bodyHelpers other) valid specified framed typed complete locals previous raw positive⟩
 
 end Silver.ScalarFunctions.Initializers.MainPhysical

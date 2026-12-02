@@ -40,7 +40,9 @@ theorem ordinary_code {file : OriginalFile} {length reader cells base globals in
     let seeds := specificationSeeds specRows
     let ctx := PackageSeed.context h.signature.info specText.length specEnd.exports h.frame
     let first := PackageSeed.facts h.signature.info specText.length specEnd.exports h.frame (routineInputs h.signature.info h.item) seeds
-    ∃ code : RoutineCode, code.Source file h s ready seeds env info.stateSchema arm effects ∧
+    ∃ code : RoutineCode,
+      code.init.Original file (ordinaryCalls file length reader cells base) h locals ready specText specEnd seeds env.functions info.stateSchema ∧
+      code.Source file h s ready seeds env info.stateSchema arm effects ∧
       Formed ctx first code.init.declarations ∧
       discharged (initializerChecks ctx first code.init.declarations ++
         OutputPrefix.schemas s.frame 0 (env.functions.bodies (initialState info.stateSchema)) code.init.outputs) = true := by
@@ -50,7 +52,7 @@ theorem ordinary_code {file : OriginalFile} {length reader cells base globals in
   let out := arm.install h globals
   let effects := (out.info.routineAt out.info.completed).effects out.info
   let static := env.functions.bodies (initialState info.stateSchema)
-  obtain ⟨init, formed, dischargedInit, declarationShapes, initReads, outputRows, outputReads, ⟨_, sequence, _⟩, start⟩ :=
+  obtain ⟨init, prelude, formed, dischargedInit, declarationShapes, initReads, outputRows, outputReads, ⟨_, sequence, _⟩, start⟩ :=
     invocation_start specified specValid specFrame specOrder specEmpty valid size history prior noLocals schemaValid started room
       signed present decls outputs checked
   have frame := reached_frame size history started signed present decls outputs checked
@@ -72,7 +74,7 @@ theorem ordinary_code {file : OriginalFile} {length reader cells base globals in
       exact ⟨none, .procedure kind rows names, fun _ eqn => by cases eqn⟩
   obtain ⟨value, result, reads⟩ := terminal
   let code : RoutineCode := ⟨init, block, value⟩
-  refine ⟨code, ⟨original, result, footprint, reads, frame.closed.arrayNames, fit, start, ?_⟩, formed, dischargedInit⟩
+  refine ⟨code, prelude, ⟨original, result, footprint, reads, frame.closed.arrayNames, fit, start, ?_⟩, formed, dischargedInit⟩
   intro left right args l r lf rf same enteredLeft enteredRight
   exact Initialization.agrees prior.valid declarationShapes (fun c m => captured c (initReads c m)) outputRows
     sequence.row_context (fun c m => captured c (outputReads c m)) lf rf same enteredLeft enteredRight

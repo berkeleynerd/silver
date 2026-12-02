@@ -7,23 +7,26 @@ public import Silver.ApplicationPackageDeclarationsReaderSourceRequirements
 namespace Silver.ApplicationPackageDeclarations.ReaderSourceChecks
 namespace SignatureTokens
 
-/- Original procedure updated for the unit-preservation contract in 1013fedd26.
-The appended helper header is unchanged. Actual-source binding is checked separately. -/
+/- The complete Signature header and loop carry the current Static metadata
+requirements. The body uses the same executable operations on every path. -/
 def header : List String := [
   "procedure", "package_signature_at", "(", "text", ":", "string", ";", "outer", ":", "parser_state", ";", "info",
   ":", "in", "out", "packages", ".", "metadata", ";", "completing", ":", "boolean", ";", "header",
   ":", "out", "parser_state", ")", "with", "global", "=>", "null", ",", "pre", "=>", "text",
   "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..",
   "max_source_length", "and", "then", "valid_state", "(", "text", ",", "outer", ")", ",", "post", "=>",
-  "info", ".", "units", "=", "info", ".", "units", "'", "old", "and", "then",
-  "valid_state", "(", "text", ",", "header", ")", "and", "then", "(", "header", ".", "position",
-  "=", "0", "or", "else", "header", ".", "position", ">", "outer", ".", "position", ")",
-  "and", "then", "(", "if", "header", ".", "position", "/=", "0", "and", "then", "not",
-  "completing", "then", "info", ".", "routine_count", ">", "0", "and", "then", "info", ".", "routines",
-  "(", "info", ".", "routine_count", ")", ".", "spec_name", ".", "first", ">", "0", "and",
-  "then", "valid_name_state", "(", "text", ",", "info", ".", "routines", "(", "info", ".", "routine_count",
-  ")", ".", "spec_name", ".", "first", ",", "info", ".", "routines", "(", "info", ".",
-  "routine_count", ")", ".", "spec_name", ".", "after", ")", ")", "is"
+  "(", "runtime", "=>", "info", ".", "units", "=", "info", ".", "units", "'", "old",
+  "and", "then", "valid_state", "(", "text", ",", "header", ")", "and", "then", "(", "header",
+  ".", "position", "=", "0", "or", "else", "header", ".", "position", ">", "outer", ".",
+  "position", ")", "and", "then", "(", "if", "header", ".", "position", "/=", "0", "and",
+  "then", "not", "completing", "then", "info", ".", "routine_count", ">", "0", "and", "then", "info",
+  ".", "routines", "(", "info", ".", "routine_count", ")", ".", "spec_name", ".", "first", ">",
+  "0", "and", "then", "valid_name_state", "(", "text", ",", "info", ".", "routines", "(", "info",
+  ".", "routine_count", ")", ".", "spec_name", ".", "first", ",", "info", ".", "routines", "(",
+  "info", ".", "routine_count", ")", ".", "spec_name", ".", "after", ")", ")", ",", "static",
+  "=>", "info", ".", "completed", "=", "info", ".", "completed", "'", "old", "and", "then",
+  "(", "if", "completing", "then", "info", ".", "routine_count", "=", "info", ".", "routine_count", "'",
+  "old", ")", ")", "is"
 ]
 
 def declarations : List String := [
@@ -80,16 +83,18 @@ def openLoop : List String := [
 ]
 
 def invariants : List String := [
-  "pragma", "loop_invariant", "(", "info", ".", "units", "=", "info", "'", "loop_entry", ".", "units", ")", ";",
-  "pragma", "loop_invariant", "(", "valid_state", "(", "text", ",", "header", ")", ")", ";", "pragma",
-  "loop_invariant", "(", "header", ".", "position", ">", "0", ")", ";", "pragma", "loop_invariant", "(",
-  "formal_count", "<=", "info", ".", "parameter_count", ")", ";", "pragma", "loop_invariant", "(", "if", "formal_count",
-  ">", "0", "then", "formal_start", ">", "0", "and", "then", "formal_start", "<=", "info", ".",
-  "parameter_count", "and", "then", "formal_count", "<=", "info", ".", "parameter_count", "-", "formal_start", "+", "1",
-  ")", ";", "pragma", "loop_invariant", "(", "if", "completing", "then", "formal_start", "=", "item", ".",
-  "formal_first", "and", "then", "formal_count", "<=", "item", ".", "count", "and", "then", "info", ".",
-  "parameter_count", "=", "info", "'", "loop_entry", ".", "parameter_count", ")", ";", "pragma", "loop_variant", "(",
-  "increases", "=>", "header", ".", "position", ")", ";"
+  "pragma", "loop_invariant", "(", "info", ".", "units", "=", "info", "'", "loop_entry", ".", "units",
+  ")", ";", "pragma", "loop_invariant", "(", "static", "=>", "info", ".", "completed", "=", "info",
+  "'", "loop_entry", ".", "completed", "and", "then", "info", ".", "routine_count", "=", "info", "'",
+  "loop_entry", ".", "routine_count", ")", ";", "pragma", "loop_invariant", "(", "valid_state", "(", "text", ",",
+  "header", ")", ")", ";", "pragma", "loop_invariant", "(", "header", ".", "position", ">", "0",
+  ")", ";", "pragma", "loop_invariant", "(", "formal_count", "<=", "info", ".", "parameter_count", ")", ";",
+  "pragma", "loop_invariant", "(", "if", "formal_count", ">", "0", "then", "formal_start", ">", "0", "and",
+  "then", "formal_start", "<=", "info", ".", "parameter_count", "and", "then", "formal_count", "<=", "info", ".",
+  "parameter_count", "-", "formal_start", "+", "1", ")", ";", "pragma", "loop_invariant", "(", "if", "completing",
+  "then", "formal_start", "=", "item", ".", "formal_first", "and", "then", "formal_count", "<=", "item", ".",
+  "count", "and", "then", "info", ".", "parameter_count", "=", "info", "'", "loop_entry", ".", "parameter_count",
+  ")", ";", "pragma", "loop_variant", "(", "increases", "=>", "header", ".", "position", ")", ";"
 ]
 
 def readName : List String := [

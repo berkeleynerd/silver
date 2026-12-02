@@ -24,8 +24,7 @@ def aspects : List String :=
   expectedTokens "and then Position <= Text'Last + 1 and then Valid_Name_State (Text, Mask_First, Mask_After)," ++
   expectedTokens "Post => (Runtime => Read_Counted_Bound'Result.After = 0 or else (Read_Counted_Bound'Result.After in Position + 1 .. Text'Last + 1 and then Read_Counted_Bound'Result.Operands > 0)," ++
   expectedTokens "Static => Read_Counted_Bound'Result =" ++ callTokens mode ++
-  expectedTokens "and then Valid_Result_Reads (Catalog, Watch, Read_Counted_Bound'Result.After, Read_Counted_Bound'Result.Reads))," ++
-  expectedTokens "Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 22)"
+  expectedTokens "and then Valid_Result_Reads (Catalog, Watch, Read_Counted_Bound'Result.After, Read_Counted_Bound'Result.Reads))"
 
 structure Checked (tokens : List String) : Prop where
   declaration : functionHeader "read_counted_bound" ";" tokens = some (header ++ aspects)

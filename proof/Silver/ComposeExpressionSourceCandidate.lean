@@ -1,7 +1,7 @@
 module
 
 public import Silver.ScalarOutputTextWorkerFragment
-public import Silver.ComposeBoundIntegerReader
+public import Silver.ComposeBoundIntegerReaderSource
 public import Silver.ScalarInitializerMainDispatch
 public import Silver.ScalarInitializerNativeInteger
 public import Silver.ScalarInitializerNativeTextObjects

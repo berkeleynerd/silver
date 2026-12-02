@@ -47,20 +47,45 @@ private theorem physicalReaders {q : MainWalk.Program} (valid : q.file.Valid)
       (MainCatalog.At.matched (p := q) (s := s) prior.functions) start last,
     routines s start last ready prior.toNativeFrame⟩
 
-private theorem atBeginOfScan {p : MainWalk.Program} {args : Inputs} {s : MainWalk.Cursor} {stores : Stores}
-    (valid : p.file.Valid) (entry : args.Fits p.context)
-    (read : ∀ k, p.file.first ≤ k.parser.position → k.parser.position ≤ p.file.prefixBytes.length + 1 →
-      Ready p k → SourceFrame p k → OperandInputs (PhysicalText.objectReaders p.file) p k ∧ Callables p k)
-    (ready : Ready p s) (fit : s.facts.Fits args stores) (frame : SourceFrame p s)
-    (success : (declarations p (Cursor.state s)).control.position ≠ 0) :
-    ∃ final rows checks, AtBegin p args s.facts stores (declarations p (Cursor.state s)) final rows checks s.functions.routines ∧
-      ∀ d ∈ rows, d.site.unit = p.file.kind ∧ s.parser.position - (p.file.first - 1) ≤ d.site.span.first := by
+/-- The successful physical declaration scanner retains its source walk,
+native output and final parser frame independently of the process arguments. -/
+structure ScannedDeclarations (p : MainWalk.Program) (start final : MainWalk.Cursor)
+    (rows : List Declaration) (checks : Option (List Predicate.Check)) : Prop where
+  path : Walk p (OperandInputs (PhysicalText.objectReaders p.file) p) start final rows checks
+  physical : Cursor.state final = declarations p (Cursor.state start)
+  frame : SourceFrame p final
+  ready : Ready p start
+  first : p.file.first ≤ start.parser.position
+  bounded : start.parser.position ≤ p.file.prefixBytes.length + 1
+  initialFrame : SourceFrame p start
+  initialStores : ∃ args stores, args.Fits p.context ∧ start.facts.Fits args stores
+
+theorem ScannedDeclarations.elaboration {p start final rows checks} {args : Inputs} {stores : Stores}
+    (scanned : ScannedDeclarations p start final rows checks) (valid : p.file.Valid)
+    (entry : args.Fits p.context) (ready : Ready p start) (fit : start.facts.Fits args stores)
+    (frame : SourceFrame p start) :
+    AtBegin p args start.facts stores (declarations p (Cursor.state start)) final rows checks start.functions.routines ∧
+      ∀ d ∈ rows, d.site.unit = p.file.kind ∧ start.parser.position - (p.file.first - 1) ≤ d.site.span.first := by
+  obtain ⟨done, objects, positions⟩ := scanned.path.elaboration valid frame.first frame.valid.1 ready entry fit
+  exact ⟨⟨scanned.physical, scanned.frame, done, packageRoutines scanned.path, objects⟩, positions⟩
+
+theorem sourceScan {file : OriginalFile} {schema globals bits option library} (valid : file.Valid)
+    (schemaValid : schema.Valid) (raw : Arguments.Runtime.Arguments) {s : MainWalk.Cursor} {stores : Stores}
+    (ready : Ready (originalMain file schema globals bits option library) s)
+    (frame : SourceFrame (originalMain file schema globals bits option library) s)
+    (fit : s.facts.Fits (sourceMainInputs schema option raw) stores)
+    (success : (declarations (originalMain file schema globals bits option library) (Cursor.state s)).control.position ≠ 0) :
+    ∃ final rows checks, ScannedDeclarations (originalMain file schema globals bits option library) s final rows checks := by
+  let p := originalMain file schema globals bits option library
+  have read := physicalReaders (q := sourceProgram file schema globals bits option library) valid
+    (sourceReaders valid schema globals bits option library)
   obtain ⟨final, rows, checks, path, physical, finished⟩ := recoverWithProgress (p := p) (s := s)
-    (r := PhysicalText.objectReaders p.file) (invariant := SourceFrame p) valid entry read
+    (r := PhysicalText.objectReaders file) (invariant := SourceFrame p) valid
+    (sourceMainInputs_fit schemaValid globals bits option raw) read
     (fun step before after advance bound prior => prior.next step before after advance bound)
-    (remainingAt p.file.prefixBytes s.parser.position + 1) frame.first frame.valid.1 ready fit frame success
-  obtain ⟨done, objects, positions⟩ := path.elaboration valid frame.first frame.valid.1 ready entry fit
-  exact ⟨final, rows, checks, ⟨physical, finished, done, packageRoutines path, objects⟩, positions⟩
+    (remainingAt file.prefixBytes s.parser.position + 1) frame.first frame.valid.1 ready fit frame success
+  exact ⟨final, rows, checks, path, physical, finished, ready, frame.first, frame.valid.1, frame,
+    _, _, sourceMainInputs_fit schemaValid globals bits option raw, fit⟩
 
 theorem sourceElaboration {file : OriginalFile} {schema globals bits option library} (valid : file.Valid)
     (schemaValid : schema.Valid) (raw : Arguments.Runtime.Arguments) {s : MainWalk.Cursor} {stores : Stores}
@@ -70,11 +95,10 @@ theorem sourceElaboration {file : OriginalFile} {schema globals bits option libr
     (success : (declarations (originalMain file schema globals bits option library) (Cursor.state s)).control.position ≠ 0) :
     let p := originalMain file schema globals bits option library
     ∃ final rows checks, AtBegin p (sourceMainInputs schema option raw) s.facts stores (declarations p (Cursor.state s)) final rows checks s.functions.routines ∧
-      ∀ d ∈ rows, d.site.unit = file.kind ∧ s.parser.position - (file.first - 1) ≤ d.site.span.first :=
-  atBeginOfScan (p := originalMain file schema globals bits option library) valid
-    (sourceMainInputs_fit schemaValid globals bits option raw)
-    (physicalReaders (q := sourceProgram file schema globals bits option library) valid
-      (sourceReaders valid schema globals bits option library)) ready fit frame success
+      ∀ d ∈ rows, d.site.unit = file.kind ∧ s.parser.position - (file.first - 1) ≤ d.site.span.first := by
+  obtain ⟨final, rows, checks, scanned⟩ := sourceScan valid schemaValid raw ready frame fit success
+  exact ⟨final, rows, checks, scanned.elaboration valid (sourceMainInputs_fit schemaValid globals bits option raw)
+    ready fit frame⟩
 
 theorem AtBegin.execution {file schema globals bits option library initial start result final rows checks inherited}
     {raw : Arguments.Runtime.Arguments} (valid : schema.Valid)
@@ -85,7 +109,7 @@ theorem AtBegin.execution {file schema globals bits option library initial start
         ((contextOf ⟨final.parser, false, false⟩).flow (bodyOf ⟨final.parser, false, false⟩).facts) :=
   ⟨atBegin.objects.obligations, atBegin.objects.mainInvocation valid⟩
 
-private theorem afterArgumentFrame {p : MainWalk.Program} {s : MainWalk.Cursor} {cursor fallback nextFacts}
+theorem afterArgumentFrame {p : MainWalk.Program} {s : MainWalk.Cursor} {cursor fallback nextFacts}
     (textValid : Expressions.ValidText p.file.prefixBytes) (prior : SourceFrame p s)
     (source : ArgumentAt p.file.prefixBytes s.parser fallback cursor) :
     SourceFrame p {s with parser := cursor, facts := nextFacts} := by

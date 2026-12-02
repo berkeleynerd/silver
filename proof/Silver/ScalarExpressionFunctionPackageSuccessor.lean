@@ -93,7 +93,7 @@ private theorem function_effects_covered (h : PackageHeader) (file : OriginalFil
 /-- Install one original expression declaration in the private callable prefix
 and the ordinary shared library. All views use the same returned body and its
 specification constants, including when nobody calls the declaration. -/
-theorem matched_package_entry {file : OriginalFile} {globals : ParserState} {info : PackageBindings.Metadata}
+theorem matched_package_entry_read {file : OriginalFile} {globals : ParserState} {info : PackageBindings.Metadata}
     {reader : BooleanElaboration.Native.Reader} {specText : Source} {specStart specEnd : SpecificationState}
     {specRows : List SpecificationItem}
     (specified : SpecificationInventories reader specText specStart specRows (.ready specEnd))
@@ -109,7 +109,8 @@ theorem matched_package_entry {file : OriginalFile} {globals : ParserState} {inf
     (completed : readMatchedPackageCompletion file globals info prior valid history.framed history.typed = some out) :
     let h := packageHeader file.prefixBytes globals info
     let readers := h.sourceReaders file prior valid (packageHeader_frame valid history.framed history.typed)
-    ∃ body start close, BodyAt readers (callerAt h.context) h.frame.position body start close ∧
+    ∃ body start close, readPackage file (fun _ _ => readers) globals info prior = some body ∧
+      BodyAt readers (callerAt h.context) h.frame.position body start close ∧
       out = h.finish globals body.after (h.bodyReads body).stateReads ∧
       (∀ check ∈ body.result.checks (callerAt h.context) (prior.bodies (initialState h.signature.info.stateSchema))
         (initialFlow h.context) h.item.resultDomain, check.InFragment) ∧
@@ -156,11 +157,49 @@ theorem matched_package_entry {file : OriginalFile} {globals : ParserState} {inf
       state_schema_equal (readSignature_states file.prefixBytes globals info true)
     rw [← headerSchema]
     exact function_effects_covered h file prior body inputs seeds
-  refine ⟨body, start, close, spelling, result, checks, signature, safeNext, countNext, storedNext, slotsNext,
+  refine ⟨body, start, close, parsed, spelling, result, checks, signature, safeNext, countNext, storedNext, slotsNext,
     effects, ?_, routine.extend_localOn info.stateSchema localLibrary, lookup, ?_⟩
   · rw [schema]
     exact PackageFunction.extend_typed typedLibrary schemaValid covered locality sound
   · intro frame fit values permitted
     exact PackageFunction.extend_reached library schemaValid covered locality sound fit permitted
+
+/-- The callable and effect projections of the original matched entry. -/
+theorem matched_package_entry {file : OriginalFile} {globals : ParserState} {info : PackageBindings.Metadata}
+    {reader : BooleanElaboration.Native.Reader} {specText : Source} {specStart specEnd : SpecificationState}
+    {specRows : List SpecificationItem}
+    (specified : SpecificationInventories reader specText specStart specRows (.ready specEnd))
+    (specValid : ValidText specText) (specFrame : ReaderFrame specText specStart.exports)
+    (specOrder : FrameOrder specStart.exports) (specEmpty : specStart.exports.scalarNames = [])
+    (original : file.Valid) (valid : ValidText file.prefixBytes)
+    (history : RoutineFrameFacts specText specEnd.exports.scalarNames file.prefixBytes globals info)
+    (schemaValid : info.stateSchema.Valid) {prior : Prefix} (safe : prior.Valid info.stateSchema)
+    (count : prior.routines.length = info.completed) (stored : prior.StoredReads info) (slots : prior.PackageSlots info)
+    {library : RoutineLibrary} (members : library.effects = ApplicationPackageCalls.completedEnvironment info)
+    (typedLibrary : library.environment.Typed info.stateSchema) (localLibrary : library.environment.LocalOn library.effects)
+    (started : file.first ≤ globals.position) {out : CompletionResult}
+    (completed : readMatchedPackageCompletion file globals info prior valid history.framed history.typed = some out) :
+    let h := packageHeader file.prefixBytes globals info
+    let readers := h.sourceReaders file prior valid (packageHeader_frame valid history.framed history.typed)
+    ∃ body start close, BodyAt readers (callerAt h.context) h.frame.position body start close ∧
+      out = h.finish globals body.after (h.bodyReads body).stateReads ∧
+      (∀ check ∈ body.result.checks (callerAt h.context) (prior.bodies (initialState h.signature.info.stateSchema))
+        (initialFlow h.context) h.item.resultDomain, check.InFragment) ∧
+      let routine := h.function file prior body (routineInputs h.signature.info h.item)
+        ((specificationSeeds specRows).map ConstantSeed.initializer)
+      let next := prior.appendRoutine (some routine)
+      let ordinary := routine.extend info.stateSchema library
+      routine.signature.Valid ∧ next.Valid out.info.stateSchema ∧ next.routines.length = out.info.completed ∧
+      next.StoredReads out.info ∧ next.PackageSlots out.info ∧
+      ordinary.effects = ApplicationPackageCalls.completedEnvironment out.info ∧
+      ordinary.environment.Typed out.info.stateSchema ∧ ordinary.environment.LocalOn ordinary.effects ∧
+      (∀ frame, next.bodies frame (.packageFunction out.info.completed) = some (routine.atFrame frame)) ∧
+      ∀ frame, info.stateSchema.Fits frame → ∀ values, ScalarFunctions.ArgumentsFit routine.signature.formals values →
+        let result := ordinary.environment.functions (library.environment.signatures.length + 1) frame values
+        routine.run frame values = some result ∧ routine.signature.result.Contains result := by
+  obtain ⟨body, start, close, _, facts⟩ :=
+    matched_package_entry_read specified specValid specFrame specOrder specEmpty original valid history
+      schemaValid safe count stored slots members typedLibrary localLibrary started completed
+  exact ⟨body, start, close, facts⟩
 
 end Silver.ApplicationPackageRoutineSources

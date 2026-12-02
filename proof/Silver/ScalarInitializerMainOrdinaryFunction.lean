@@ -53,7 +53,7 @@ theorem ordinaryFunction {p : MainWalk.Program} {s : MainWalk.Cursor} (file : p.
   change (p.function.body text c scan .returnOnly cat {}).position ≠ 0 at scanPos
   change (p.function.returned text c (p.function.body text c scan .returnOnly cat {}) mark cat).after ≠ 0 at retPos
   rw [bodyRead] at scanPos retPos
-  obtain ⟨after, code, observed, original, silent, noProcedures, _, readers, arrays, start, last, compatible, within⟩ :=
+  obtain ⟨after, code, observed, anchored, original, silent, noProcedures, _, readers, arrays, start, last, compatible, within⟩ :=
     ClosedPhysical.statements frame file pure (catalog := cat) rfl rfl (ProcedureBindings.valid_empty text) same false .returnOnly false scanPos
   change ClosedPhysical.body p.file false text c scan .returnOnly cat {} = after.scan at observed
   rw [observed, returnRead] at retPos
@@ -61,7 +61,7 @@ theorem ordinaryFunction {p : MainWalk.Program} {s : MainWalk.Cursor} (file : p.
   let d : Ordinary.LocalFunction := ⟨p.file, rows, bound, mark, ⟨code, input⟩⟩
   refine ⟨d, initializerLengths text c, after, rfl,
     ⟨file, parsed, header.valid, outer, first, header.firstPositive, rfl, read, bindings,
-      ⟨original, value, start, last, compatible, within⟩, ⟨silent, noProcedures rfl⟩, readers, arrays⟩, ?_⟩
+      ⟨original, value, start, last, compatible, within⟩, ⟨silent, noProcedures rfl⟩, readers, arrays, rfl, anchored⟩, ?_⟩
   refine ⟨ordinary, localEq, rfl, ?_, ?_⟩
   · rw [bodyRead]
     exact observed

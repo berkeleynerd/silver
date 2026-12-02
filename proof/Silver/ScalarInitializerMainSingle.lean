@@ -1,6 +1,6 @@
 module
 
-public import Silver.ScalarInitializerMainFromHeader
+public import Silver.ScalarInitializerMainDeclarationPath
 public import Silver.PredicateOuterReadiness
 
 @[expose] public section
@@ -35,21 +35,29 @@ noncomputable def singleDeclarations (text : Source) (form : Predicate.Form) : S
 
 attribute [local irreducible] fromHeader singleHeader
 
+theorem selectSingleDeclarations {text : Source} (textValid : Expressions.ValidText text) (form : Predicate.Form)
+    (accepted : (singleDeclarations text form).control.position ≠ 0) :
+    let position := singleHeader text form.hasArguments
+    ∃ option final rows checks, SelectedDeclarations (.single text) [] .empty {} {}
+      (singleStart position 1) form.hasArguments option final rows checks := by
+  unfold singleDeclarations at accepted
+  let position := singleHeader text form.hasArguments
+  let s := singleStart position 1
+  have positive : position ≠ 0 := headerPresent (file := .single text) (schema := []) (globals := .empty)
+    (bits := {}) (library := {}) (arguments := form.hasArguments) (s := Cursor.state s) accepted
+  have schema : Packages.StateSchema.Valid [] := ⟨List.Pairwise.nil, fun _ member => by cases member⟩
+  exact selectHeader (file := .single text) (schema := []) (globals := .empty) (bits := {}) (library := {})
+    (s := s) True.intro textValid schema form.hasArguments (singleMainStoredPrefix text position 1 [] .empty {})
+    (Prefix.empty_valid []) ScalarProcedures.Environment.empty_valid (fun _ => singleFrame positive (singleHeader_bound text _))
+    (fun _ => emptyFacts_fits _) accepted
+
 theorem sourceSingle {text : Source} (textValid : Expressions.ValidText text) (form : Predicate.Form)
     (raw : Arguments.Runtime.Arguments) (accepted : (singleDeclarations text form).control.position ≠ 0) :
     let position := singleHeader text form.hasArguments
     ∃ option final rows checks, ChosenArgument text (singleStart position 1).parser form.hasArguments option ∧
       AtBegin (originalMain (.single text) [] .empty {} option {}) (sourceMainInputs [] option raw)
         emptyFacts (freshStores emptyFrame) (singleDeclarations text form) final rows checks [] := by
-  unfold singleDeclarations at accepted ⊢
-  let position := singleHeader text form.hasArguments
-  let s := singleStart position 1
-  have positive : position ≠ 0 := headerPresent (file := .single text) (schema := []) (globals := .empty)
-    (bits := {}) (library := {}) (arguments := form.hasArguments) (s := Cursor.state s) accepted
-  have schema : Packages.StateSchema.Valid [] := ⟨List.Pairwise.nil, fun _ member => by cases member⟩
-  exact sourceHeader (file := .single text) (schema := []) (globals := .empty) (bits := {}) (library := {})
-    (s := s) True.intro textValid schema raw form.hasArguments (singleMainStoredPrefix text position 1 [] .empty {})
-    (Prefix.empty_valid []) ScalarProcedures.Environment.empty_valid (fun _ => singleFrame positive (singleHeader_bound text _))
-    (fun _ => emptyFacts_fits _) accepted
+  obtain ⟨option, final, rows, checks, selected⟩ := selectSingleDeclarations textValid form accepted
+  exact ⟨option, final, rows, checks, selected.path.chosen, selected.replay raw (emptyFacts_fits _)⟩
 
 end Silver.ScalarFunctions.Initializers.MainPhysical

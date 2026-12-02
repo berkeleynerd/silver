@@ -44,7 +44,8 @@ structure Checked (tokens : List String) : Prop where
   implementation : ∀ w : Worker, functionHeader w.name "is" tokens = some w.header
 
 /-- Only the two catalogue-dependent clauses constrain the execution context,
-flow and table identities. The no-user-calls case accepts their native types. -/
+flow compatibility and table identities. Every role retains the Ada types of
+the package metadata and each physical flow interval. -/
 def FrameDomain (text : Source) (c : Predicate.Native.Context) (f : AtomSource.Frame) : Prop :=
   f.execContext = c.model ∧ Compose.Expressions.ValidText text ∧
     ValidEnvironment text f.names ∧ (⟨f.maskFirst, f.maskAfter⟩ : Named.NameState).Valid text ∧
@@ -52,7 +53,8 @@ def FrameDomain (text : Source) (c : Predicate.Native.Context) (f : AtomSource.F
     (∀ slot, 0 < slot → slot ≤ ArrayBindings.maxElements → (f.initials slot).Bounded) ∧
     f.declarationCount ≤ Silver.ScalarExpression.maxBindings ∧
     FunctionBindings.ValidMetadata text f.catalog.locals ∧ IntegerSubtypes.ValidEnvironment text f.catalog.subtypes ∧
-    f.catalog.library.completed ≤ f.catalog.library.routines.length ∧
+    f.catalog.library.completed ≤ f.catalog.library.routines.length ∧ f.catalog.library.Typed ∧
+    f.facts.count ≤ Silver.ScalarExpression.maxBindings ∧ f.facts.model.scalars.Bounded ∧
     (f.catalog.role ≠ .noUserCalls → Predicate.Native.ValidContext text c ∧ Predicate.Native.ValidFlow c f.facts ∧
       f.names = c.scalarNames ∧ f.arrays = c.arrayTable ∧ f.elaborating = c.elaborating ∧ f.declarationCount = c.declarationCount)
 

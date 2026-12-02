@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarControlPackageEntry
 public import Silver.ScalarControlPackageBlockShape
+public import Silver.ScalarControlApplicationSourceBody
 
 @[expose] public section
 
@@ -51,10 +52,19 @@ theorem header_tables {file : OriginalFile} {globals : ParserState} {info : Meta
       rw [before.localOn.footprints.1]
       simpa only [Packages.lookupRoutine, Nat.ne_of_gt positive, ↓reduceIte, List.getElem?_map, Option.map_some] using signature
 
+/-- The source decoder uses the declarations in scope at the ordinary routine's
+body. All other catalogues retain their native lookup. -/
+noncomputable def bodyMachine (file : OriginalFile) (h : PackageHeader) (s : InitializationFrame) (static : Bodies) :
+    ControlNative.Ordinary.OriginalBody file :=
+  let c := context s
+  let raw := machine file c h.catalog (fun cat => CatalogDeclarations.lookup cat c.arrayTypes)
+  machine file c h.catalog (ControlNative.Ordinary.atCatalog raw.sources.bodies h.catalog static)
+
 structure BlockAt (file : OriginalFile) (h : PackageHeader) (s : InitializationFrame)
     (static : Bodies) (env : Statements.Environment) (after : ApplicationScan) (code : Block) : Prop where
   source : Composition file (context s) h.catalog static (layout file.prefixBytes.length h.signature.info (context s))
     (initializerLengths file.prefixBytes (context s)) (input h s) code after
+  anchored : Application.SourceTrace (bodyMachine file h s static) (scope file h s) (input h s) after code
   shape : code.PackageShape
   silent : code.Silent
   binders : code.LocalBinders (layout file.prefixBytes.length h.signature.info (context s))
@@ -101,17 +111,21 @@ theorem block_at {file : OriginalFile} {globals info s} {env : Statements.Enviro
   have success : out.scan.position ≠ 0 := physical ▸ accepted
   have lookup : tables h.catalog = static := ControlNative.Ordinary.atCatalog_selected ..
   have inputs := frame.entry valid tables
-  obtain ⟨⟨code, source, traits, calls, covered, trace⟩, incoming, _, result, stopped, _, advanced⟩ :=
-    Application.body_footprint p (frame.family tables) inputs frame.prior rfl frame.closed_context procs stored success
+  obtain ⟨code, anchored, recovered⟩ := Application.body_source p (frame.family tables) inputs frame.prior success
+  obtain ⟨source, traits, trace⟩ := recovered
+  have covered := trace.coverage (Application.footprint_frame inputs rfl frame.closed_context stored)
+  have calls := procs.block traits.2.2.2
+  obtain ⟨scan, stopped, advanced⟩ := Application.body_reading p (frame.family tables) inputs frame.prior success
+  have result := scan.entry
   change Composition file c h.catalog (tables h.catalog) (layout file.prefixBytes.length h.signature.info c)
     (initializerLengths file.prefixBytes c) first code out at source
   have readers : Statements.ReaderFacts file c h.catalog (tables h.catalog) (initializerLengths file.prefixBytes c) := inputs.readers
   rw [lookup] at source readers
   change (∃ code, BlockAt file h s static env _ code) ∧ _
   rw [physical]
-  refine ⟨⟨code, source, trace.package_shape frame.closed_context (fun c => PackageReaderShapes.lengths file.prefixBytes c),
+  refine ⟨⟨code, source, anchored, trace.package_shape frame.closed_context (fun c => PackageReaderShapes.lengths file.prefixBytes c),
     source.silent frame.closed_context.pure frame.closed_context.noArguments traits.1,
-    traits.2.1, ?_, calls, covered, incoming, readers, inputs.arrays, result.started, result.bounded,
+    traits.2.1, ?_, calls, covered.block, covered.prior, readers, inputs.arrays, result.started, result.bounded,
     result.compatible, result.path⟩, stopped, advanced⟩
   intro kind
   apply traits.2.2.1

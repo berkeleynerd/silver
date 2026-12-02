@@ -7,7 +7,7 @@ public import Silver.OutputSourceBridge
 
 namespace Silver.ProcedureDeclarationHighSourceChecks
 
-theorem checked_source : Compose.ProcedureDeclarationNative.HighSourceChecks.Checked Source.outputBodyTokens := by
+theorem checked_source : Compose.ProcedureDeclarationNative.HighSourceChecks.CurrentChecked Source.outputBodyTokens := by
   rw [Output.SourceBridge.actual_complete_shape.2.1]
   exact ProcedureDeclarationHighSourceCandidate.checked
 

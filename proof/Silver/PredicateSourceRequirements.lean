@@ -9,6 +9,7 @@ public import Silver.PredicateXorSourceBridge
 public import Silver.PredicateScalarBodySource
 public import Silver.PredicateArrayBodySource
 public import Silver.PredicateCountedBoundSource
+public import Silver.ScalarControlCounted
 public import Silver.PredicateBodyWrappers
 public import Silver.PredicateBodyCandidates
 public import Silver.PredicateLoopCandidate
@@ -323,7 +324,8 @@ structure Checked (specTokens bodyTokens : List String) : Prop where
   booleanArrayBodies : BooleanArrayBodyNative.SourceChecks.Checked bodyTokens
   scalarBodies : ScalarBodyNative.SourceChecks.Checked bodyTokens
   array_helpers : ArrayBodyNative.SourceChecks.Checked bodyTokens
-  counted_bound : CountedBoundNative.Checked bodyTokens
+  counted_bound : ScalarFunctions.Occurrence.Mixed.ControlNative.Counted.Checked bodyTokens
+  counted_noInline : CountedBoundNative.noInline bodyTokens = true
   bodyWrappers : BodyWrappers.Checked bodyTokens
   adapterWrappers : Adapter.Wrappers.Checked bodyTokens
   lemma_joined_flow_spec : procedureHeader "lemma_joined_flow" ";" bodyTokens = some lemma_joined_flow_spec

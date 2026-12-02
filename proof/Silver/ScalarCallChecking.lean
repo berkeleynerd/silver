@@ -1,5 +1,6 @@
 module
 
+public import Silver.NamedArrayActualIntervals
 public import Silver.ScalarCallSyntax
 public import Silver.PredicateChecking
 
@@ -19,7 +20,7 @@ def Actual.check (shape : Bindings.Shape) (analysis : Integer.Analysis)
       | none => false
   | .boolean, .boolean condition => condition.checkBounds shape analysis flow booleans
   | .array domain, .array typeId source =>
-      decide (domain.Matches typeId source) && source.componentRanges flow.scalars
+      decide (domain.Matches typeId source) && NamedArrayParameters.componentIntervalsFit source flow.scalars
   | _, _ => false
 
 /-- Every actual uses precisely the same flow, including after a Boolean
