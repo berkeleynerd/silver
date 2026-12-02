@@ -44,6 +44,8 @@ def TailSound {file} (p : OriginalBody file) (child : Tail) (scope : Scope) :=
 
 structure GuardFrames {file} (p : OriginalBody file) (scope : Scope) (state : Statement.Arms)
     (item : Statement.ReadArm) (guard : Control.Arm) : Prop where
+  parsed : ((reachedSource file scope.ctx scope.catalog ⟨0, 0⟩ scope.ctx.flow (p.sources.bodies scope.catalog)
+    (p.sources.lengths [] scope.ctx)).condition .allElements).At state.value.scan.facts state.value.scan.position guard.condition
   source : Control.Original file scope.ctx scope.catalog scope.ctx.flow (p.sources.bodies scope.catalog) state.value guard
   positive : guard.thenInput = positiveScan p scope state
   entered : p.Entry scope (positiveScan p scope state)
@@ -74,7 +76,7 @@ theorem Visit.guard {file p child scope state item} (visit : Visit (file := file
     have ranges (role : scope.catalog.role = .packageRoutine) (truth : Bool) :
         Hidden file.prefixBytes scope.ctx p.layout (scope.ctx.flow (outcome r.result truth)) :=
       condition_hidden entry family.bounds role (family.lengthSource role scope.ctx.scalarNames) source typed truth
-    refine ⟨arm, ⟨typed, ?_, visit.advances⟩, rfl, ?_, no, ?_⟩
+    refine ⟨arm, source, ⟨typed, ?_, visit.advances⟩, rfl, ?_, no, ?_⟩
     · simp only [arm, positiveScan, Guard.branch, raw, Control.thenInput, ConditionReading.result, entry.text]
     · apply entry_with_facts entry _ (Nat.le_trans entry.started (Nat.le_of_lt visit.advances))
       · rw [positiveScan, entry.text]

@@ -96,7 +96,7 @@ theorem choice_reading {file p scope state item guard rest} (frame : GuardFrames
     rw [guarded] at yesTrace
     rw [otherMasks] at noTrace
     rw [final]
-    exact .conditional yesTrace noTrace .empty
+    exact .conditional ⟨_, _, frame.parsed⟩ yesTrace noTrace .empty
 
 /-- Only the suffix of the original Ada arm accumulator becomes the
 false subtree of an enclosing elsif. The caller adds its completed true arms. -/

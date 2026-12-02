@@ -34,9 +34,10 @@ structure Reading where
 def Reading.header (r : Reading) (reverse : Bool) : Loops.Header := .counted reverse r.lower r.upper
 
 structure Reading.At (file : OriginalFile) (ctx : ParseContext) (catalog : Visibility.Catalog)
-    (facts : ActiveFlow) (bodies : Bodies) (p : Nat) (pair : Bounds) (r : Reading) : Prop where
-  low : Counted.At file ctx catalog none facts bodies p r.lower pair.low
-  high : Counted.At file ctx catalog none facts bodies
+    (binder : NameSpan) (facts : ActiveFlow) (bodies : Bodies) (lengths : ConditionGrammar file.prefixBytes)
+    (p : Nat) (pair : Bounds) (r : Reading) : Prop where
+  low : Counted.At file ctx catalog binder none facts bodies lengths p r.lower pair.low
+  high : Counted.At file ctx catalog binder none facts bodies lengths
     (upperStart file.prefixBytes pair.low.after) r.upper pair.high
 
 theorem read_zero (file : OriginalFile) (ctx catalog binder watch facts bodies lengths) :
@@ -53,7 +54,7 @@ theorem readBounds_original {file : OriginalFile} {ctx catalog binder facts bodi
     (compatible : ScalarMetadata.OverlayCompatible ctx.scalarNames ctx.declarationCount facts)
     (within : facts.path.Bounded) (started : file.first ≤ p) (bounded : p ≤ file.prefixBytes.length + 1)
     (opened : (readBounds file ctx catalog binder facts bodies lengths p).opening file.prefixBytes ≠ 0) :
-    ∃ r, Reading.At file ctx catalog facts bodies p (readBounds file ctx catalog binder facts bodies lengths p) r := by
+    ∃ r, Reading.At file ctx catalog binder facts bodies lengths p (readBounds file ctx catalog binder facts bodies lengths p) r := by
   let bound := read file ctx catalog binder none facts bodies lengths
   let low := bound p
   let q := upperStart file.prefixBytes low.after
@@ -78,8 +79,8 @@ theorem readBounds_original {file : OriginalFile} {ctx catalog binder facts bodi
 
 /-- The semantic loop header uses exactly these two source operands. Its
 opening scan retains both nested state-read sets and all incoming writes. -/
-theorem Reading.At.header_facts {file : OriginalFile} {ctx catalog facts bodies p pair r}
-    (source : Reading.At file ctx catalog facts bodies p pair r) (reverse : Bool) (index : Nat)
+theorem Reading.At.header_facts {file : OriginalFile} {ctx catalog binder facts bodies lengths p pair r}
+    (source : Reading.At file ctx catalog binder facts bodies lengths p pair r) (reverse : Bool) (index : Nat)
     (before : ApplicationScan) :
     (r.header reverse).Operands file ctx ∧
     (r.header reverse).check ctx bodies (ctx.flow facts) index = true ∧

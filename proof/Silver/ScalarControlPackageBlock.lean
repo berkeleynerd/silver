@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarControlPackageEntry
+public import Silver.ScalarControlPackageBlockShape
 
 @[expose] public section
 
@@ -54,6 +55,7 @@ structure BlockAt (file : OriginalFile) (h : PackageHeader) (s : InitializationF
     (static : Bodies) (env : Statements.Environment) (after : ApplicationScan) (code : Block) : Prop where
   source : Composition file (context s) h.catalog static (layout file.prefixBytes.length h.signature.info (context s))
     (initializerLengths file.prefixBytes (context s)) (input h s) code after
+  shape : code.PackageShape
   silent : code.Silent
   binders : code.LocalBinders (layout file.prefixBytes.length h.signature.info (context s))
   noProcedures : h.item.kind = .function → code.NoProcedures
@@ -99,7 +101,7 @@ theorem block_at {file : OriginalFile} {globals info s} {env : Statements.Enviro
   have success : out.scan.position ≠ 0 := physical ▸ accepted
   have lookup : tables h.catalog = static := ControlNative.Ordinary.atCatalog_selected ..
   have inputs := frame.entry valid tables
-  obtain ⟨⟨code, source, traits, calls, covered⟩, incoming, _, result, stopped, _, advanced⟩ :=
+  obtain ⟨⟨code, source, traits, calls, covered, trace⟩, incoming, _, result, stopped, _, advanced⟩ :=
     Application.body_footprint p (frame.family tables) inputs frame.prior rfl frame.closed_context procs stored success
   change Composition file c h.catalog (tables h.catalog) (layout file.prefixBytes.length h.signature.info c)
     (initializerLengths file.prefixBytes c) first code out at source
@@ -107,7 +109,8 @@ theorem block_at {file : OriginalFile} {globals info s} {env : Statements.Enviro
   rw [lookup] at source readers
   change (∃ code, BlockAt file h s static env _ code) ∧ _
   rw [physical]
-  refine ⟨⟨code, source, source.silent frame.closed_context.pure frame.closed_context.noArguments traits.1,
+  refine ⟨⟨code, source, trace.package_shape frame.closed_context (fun c => PackageReaderShapes.lengths file.prefixBytes c),
+    source.silent frame.closed_context.pure frame.closed_context.noArguments traits.1,
     traits.2.1, ?_, calls, covered, incoming, readers, inputs.arrays, result.started, result.bounded,
     result.compatible, result.path⟩, stopped, advanced⟩
   intro kind

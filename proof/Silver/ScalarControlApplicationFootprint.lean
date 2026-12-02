@@ -22,9 +22,9 @@ theorem MaskTrace.coverage {file ctx catalog bodies lengths initial code final f
   | empty => exact MaskCoverage.empty _ _
   | basic source _ _ tail => exact (basic_coverage env source).sequence (tail env)
   | procedure source context _ tail => exact (procedure_coverage env context source).sequence (tail env)
-  | conditional _ _ _ yes no tail =>
+  | conditional _ _ _ _ yes no tail =>
     exact (env.guard _ _).sequence (((yes env).sequence (no env)).sequence (tail env))
-  | iteration source selected fresh _ _ inside tail =>
+  | iteration source selected _ fresh _ _ inside tail =>
     exact (loop_coverage env source selected).sequence ((inside (env.inner _ (fresh env.role))).sequence (tail env))
 
 private theorem footprint_frame {file p scope before prior} (entry : OriginalBody.Entry (file := file) p scope before)
@@ -46,14 +46,15 @@ theorem body_footprint {file} (p : OriginalBody file) {scope before stop require
     let out := body p scope before stop required
     (∃ code, Composition file scope.ctx scope.catalog (p.sources.bodies scope.catalog) p.layout
       (p.sources.lengths [] scope.ctx) before code out ∧ p.Traits scope before.allowProcedureCalls code ∧ code.CallsMatch env ∧
-      Included (code.footprint p.layout env.functions) (scanEffects scope.catalog.library out)) ∧
+      Included (code.footprint p.layout env.functions) (scanEffects scope.catalog.library out) ∧
+      MaskTrace file scope.ctx scope.catalog (p.sources.bodies scope.catalog) (p.sources.lengths []) (masks before) code (masks out)) ∧
     Included (scanEffects scope.catalog.library before) (scanEffects scope.catalog.library out) ∧
     out.allowProcedureCalls = before.allowProcedureCalls ∧ p.Entry scope out ∧ atBodyStop file.prefixBytes out.scan.position stop = true ∧
     before.scan.position ≤ out.scan.position ∧ (required = true → before.scan.position < out.scan.position) := by
   obtain ⟨result, stopped, advanced⟩ := body_reading p family entry states accepted
   obtain ⟨code, source, traits, trace⟩ := result.trace.decoded
   have effects := trace.coverage (footprint_frame entry role closed stored)
-  exact ⟨⟨code, source, traits, tables.block traits.2.2.2, effects.block⟩, effects.prior,
+  exact ⟨⟨code, source, traits, tables.block traits.2.2.2, effects.block, trace⟩, effects.prior,
     result.flag, result.entry, stopped, result.forward, advanced⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Application

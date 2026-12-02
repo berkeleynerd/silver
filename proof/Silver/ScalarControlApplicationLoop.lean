@@ -78,9 +78,9 @@ theorem loop_result {file p child scope before} (family : Family (file := file) 
     change Masks.mk out.reads out.writes = Masks.mk inside.reads inside.writes
     rw [show out.reads = inside.reads from source.exit_fields.2.1,
       show out.writes = inside.writes from source.exit_fields.2.2.1]
-  have trace : MaskTrace file scope.ctx scope.catalog s.bodies s.lengths (masks before) block (masks out) := by
+  have trace : MaskTrace file scope.ctx scope.catalog s.bodies (p.sources.lengths []) (masks before) block (masks out) := by
     rw [endMasks]
-    exact .iteration copy.checked copy.selected copy.fresh childTrace .empty
+    exact .iteration copy.checked copy.selected rfl copy.fresh childTrace .empty
   exact ⟨⟨⟨block, original, ⟨⟨⟨s.row r.bounds, rfl⟩, traits.1, trivial⟩, binders, disabled, traits.2.2.2, trivial⟩, trace⟩,
     entry_with_facts entry out (Nat.le_trans entry.started (Nat.le_of_lt source.advanced)) bound ready.reader ready.hidden,
     kept, Nat.le_of_lt source.advanced⟩, source.advanced⟩

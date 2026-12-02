@@ -41,8 +41,9 @@ noncomputable def read (file : OriginalFile) (ctx : ParseContext) (catalog : Vis
     (fun f => ctx.flow f) bodies lengths).integer p
 
 structure At (file : OriginalFile) (ctx : ParseContext) (catalog : Visibility.Catalog)
-    (watch : WatchedObject) (facts : ActiveFlow) (bodies : Bodies) (p : Nat)
-    (value : CheckedInteger) (result : FullResult) : Prop where
+    (binder : NameSpan) (watch : WatchedObject) (facts : ActiveFlow) (bodies : Bodies)
+    (lengths : ConditionGrammar file.prefixBytes) (p : Nat) (value : CheckedInteger) (result : FullResult) : Prop where
+  parsed : ((reachedSource file ctx catalog binder ctx.flow bodies lengths).integer mode facts).At p value.original
   source : Facts file (callerAt ctx) ExpressionActual.integer p value.original
   inferred : Loops.infer ctx bodies (ctx.flow facts) value = some value.bounds
   advance : p < value.original.after
@@ -58,14 +59,14 @@ theorem read_original {file : OriginalFile} {ctx catalog binder watch facts bodi
     (compatible : ScalarMetadata.OverlayCompatible ctx.scalarNames ctx.declarationCount facts)
     (within : facts.path.Bounded) (started : file.first ≤ p) (bounded : p ≤ file.prefixBytes.length + 1)
     (present : (read file ctx catalog binder watch facts bodies lengths p).after ≠ 0) :
-    ∃ value, At file ctx catalog watch facts bodies p value (read file ctx catalog binder watch facts bodies lengths p) := by
+    ∃ value, At file ctx catalog binder watch facts bodies lengths p value (read file ctx catalog binder watch facts bodies lengths p) := by
   let g := (reachedSource file ctx catalog binder (fun f => ctx.flow f) bodies lengths).integer mode facts
   let e : ReadEffects.Context := ⟨ctx, catalog, watch⟩
   change (integerResult e bodies (ctx.flow facts) (g.read p)).after ≠ 0 at present
   obtain ⟨value, checked, raw, count, result⟩ := ArrayWriteNative.original_integer g e bodies (ctx.flow facts) p present
   have parsed := (g.recognizes bounded).mp raw
   have span := g.bounds bounded parsed
-  refine ⟨value, readers.integer mode facts compatible within started bounded parsed, ?_, span.1, span.2, count, result⟩
+  refine ⟨value, parsed, readers.integer mode facts compatible within started bounded parsed, ?_, span.1, span.2, count, result⟩
   obtain ⟨original, _, rest⟩ := Option.bind_eq_some_iff.mp checked
   obtain ⟨bounds, inferred, done⟩ := Option.bind_eq_some_iff.mp rest
   cases done

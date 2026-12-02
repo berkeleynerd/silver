@@ -58,9 +58,9 @@ theorem MaskTrace.width {file ctx catalog bodies lengths initial code final}
   | empty => exact before
   | basic step _ _ ih => exact ih closed (basic_width closed step before)
   | procedure original _ _ ih => exact ih closed (procedure_width original)
-  | conditional _ _ _ yes no tail =>
+  | conditional _ _ _ _ yes no tail =>
     exact tail closed (no closed (yes closed ⟨length_union .., before.2⟩))
-  | @iteration site r header _ _ _ _ _ checks _ _ _ _ inside tail =>
+  | @iteration site r header _ _ _ _ _ checks _ _ _ _ _ inside tail =>
     have next : masks (site.enter r) = ⟨Loop.reads site header, site.before.writes⟩ := congrArg masks checks.input
     have ready : (masks (site.enter r)).Width := by
       rw [next]

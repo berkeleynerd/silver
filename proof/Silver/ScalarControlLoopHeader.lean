@@ -85,7 +85,7 @@ inductive Selected {file} (s : Site file) : Loops.Header → Result → Prop
       Selected s (.range (loopReverse file.prefixBytes s.before.scan) parsed.shape) s.rangeResult
   | counted {r : Counted.Reading} (form : loopIsArray file.prefixBytes s.before.scan = false)
       (noRange : (loopRange file.prefixBytes s.ctx s.before.scan).after = 0)
-      (original : r.At file s.ctx s.catalog s.before.scan.facts s.bodies
+      (original : r.At file s.ctx s.catalog s.binder s.before.scan.facts s.bodies s.lengths
         (loopLowerPosition file.prefixBytes s.before.scan) s.pair) :
       Selected s (r.header (loopReverse file.prefixBytes s.before.scan)) s.countedResult
 
