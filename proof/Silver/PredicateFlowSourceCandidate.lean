@@ -5,6 +5,7 @@ public import Silver.PredicateXorSourceBridge
 public import Silver.PredicateCountedBoundSource
 public import Silver.PredicateCountedBoundSourcePart
 public import Silver.PredicateFlowReaders
+public import Silver.ScalarFlowWrapperSourceParts
 public import Silver.PredicateCharacterSourceCandidate
 public import Silver.PredicateFlowExpectedTokens
 meta import Silver.CertificateWitness
@@ -26,7 +27,7 @@ structure Checked : Prop where
   counted_bound : ScalarFunctions.Occurrence.Mixed.ControlNative.Counted.Checked SourceShape.bodyTokens
   counted_noInline : CountedBoundNative.noInline SourceShape.bodyTokens = true
   flow : FlowSourceBridge.Checked SourceShape.bodyTokens
-  readers : FlowReaders.Checked SourceShape.bodyTokens
+  readers : ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.Checked SourceShape.bodyTokens
 
 private theorem boolean_bindings_checked : BooleanBindings.SourceChecks.Checked SourceShape.bodyTokens := by
   exact BooleanBindings.SourceCandidate.checked
@@ -62,25 +63,21 @@ private theorem reader_integer_type_word :
       some (FlowReaders.expectedTokens "constant String := \"integer\"") := by
   decide +kernel
 
-private theorem reader_scalar_spec :
-    functionHeader "read_scalar_in_flow" ";" SourceShape.bodyTokens = some FlowReaders.scalarSpec := by
-  decide +kernel
-
-private theorem reader_scalar_body :
-    functionHeader "read_scalar_in_flow" "is" SourceShape.bodyTokens = some FlowReaders.scalarHeader := by
-  decide +kernel
-
-private theorem reader_string_spec :
-    functionHeader "read_string_in_flow" ";" SourceShape.bodyTokens = some FlowReaders.stringSpec := by
-  decide +kernel
-
-private theorem reader_string_body :
-    functionHeader "read_string_in_flow" "is" SourceShape.bodyTokens = some FlowReaders.stringHeader := by
-  decide +kernel
-
-private theorem native_readers_checked : FlowReaders.Checked SourceShape.bodyTokens := by
-  exact ⟨reader_integer_type_word, reader_scalar_spec, reader_scalar_body,
-    reader_string_spec, reader_string_body⟩
+private theorem native_readers_checked :
+    ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.Checked SourceShape.bodyTokens where
+  integerTypeWord := reader_integer_type_word
+  scalarDeclaration := Eq.trans (by decide +kernel)
+    ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.part_checked.scalarDeclaration
+  scalarImplementation := Eq.trans (by decide +kernel)
+    ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.part_checked.scalarImplementation
+  scalarBody := Eq.trans (by decide +kernel)
+    ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.part_checked.scalarBody
+  stringDeclaration := Eq.trans (by decide +kernel)
+    ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.part_checked.stringDeclaration
+  stringImplementation := Eq.trans (by decide +kernel)
+    ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.part_checked.stringImplementation
+  stringBody := Eq.trans (by decide +kernel)
+    ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.part_checked.stringBody
 
 /-- Assemble the independently checked private source proofs. -/
 theorem checked : Checked where
