@@ -481,3 +481,10 @@ All originally failing native helpers and affected callers have passed; the
 complete native audit and final output certificate remain active. Complete
 Lean/source and program-endpoint integration, final regression/Rosetta coverage
 and independent delivery review remain required before a completion claim.
+
+### December 2, 05:30 UTC continuation
+
+| Work and selected settings | Result and remaining work |
+| --- | --- |
+| Existing proof threads continue under their previously recorded Astra Max selection; live runtime model/effort and whole-team cost remain unreported. | The original mixed package prefix, packed application program, physical Character/scalar condition records and complete current model headers pass focused checks. The package object proof now retains both its full scalar forward contract and its default/global versus catalogue-aware local return. The [05:30 packet](evidence/scalar-expression-calls-444-20261130/README.md#package-program-and-current-physical-contracts--december-2-0530-utc) retains all 17 terminal attempts, including nine failures. Ordered initialization and current source aggregates remain in progress. |
+| Routine evidence and resource observations; no new model selection recorded in this continuation. | All eighteen original native failures and affected callers remain covered by focused successes at the original policy. Complete native verification and the single output certificate continue unchanged. No larger solver-memory experiment has been needed; complete assurance, final regression/Rosetta reconciliation and independent review remain required. |

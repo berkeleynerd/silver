@@ -2386,3 +2386,46 @@ the changed package object ABI and old public source aggregates still require
 integration, followed by program endpoints, complete assurance, applicable
 regression/Rosetta coverage and independent implementation review. The feature
 remains incomplete and PR #466 remains draft.
+
+## Package program and current physical contracts — December 2, 05:30 UTC
+
+The [terminal-run index](resumed-0530-dec2-run-index.json) retains 17 attempts
+started from 04:53 through this cutoff: eight successes and nine failures.
+This also retains the three previously active fragment/prefix attempts omitted
+from the 04:55 packet. Every failed attempt remains failed. These are focused
+cached Linux builds with fresh axiom audits, without independent kernel replay
+or a complete assurance claim.
+
+| Integration | Focused evidence | Result and boundary |
+| --- | --- | --- |
+| `6527267314`, original mixed package prefix | `20261202T050522-1d12044ba227` | 1,265 modules / 96,057 declarations. Constructs the callable environment from original ordinary and expression completions. The preceding combined attempt failed on type inference and remains retained. |
+| `ce3003efb2`, scalar condition and structural guard | `20261202T051037-7e070ae86455` | 34,551 declarations. Retains the physical discriminant, both flows and both operand read effects; checks every `readsBounds` argument. Full-file source checking remains pending. |
+| `35966eb85d`, Character condition | `20261202T051730-f593f74df3f3` | 51,875 declarations. The original source fragment matches the typed current Character comparison, including both read effects, catalogue and policy. |
+| `7499cd659e`, full condition-model contracts | `20261202T052136-f1e230e68c31` | 59,429 declarations. Checks all five model declaration/implementation headers and the tail contract against the original contiguous excerpt, and compiles the migrated native source requirements. The final full-file selectors remain pending. |
+| `aa0ce7ba3e` / `e868ec115b`, package global/local object | `20261202T045357-0084e2e305c2`, `20261202T052116-2b6131c01a2a` | The latter audits 91,003 declarations. Keeps the complete physical scalar forward contract, all default arguments, empty global read effect and catalogue-aware local result. A prior attempt selected the wrong `Environment` type; qualification repaired it without changing the domain. The separate authoritative object source target is prepared but has not passed. |
+| `9b51b72430`, application program construction | `20261202T052651-e86141cff791` | 1,353 modules / 99,418 declarations. `Analyze_Application` acceptance supplies the original mixed package history and one callable library before quantifying over all raw process arguments. The separate ordered-initialization endpoint and current source bindings remain required. |
+
+The original condition-model fragment check
+`20261202T045310-d2a9003428ca` also passed, auditing 50,640 declarations. The
+application endpoint's first combined attempt reached stale source imports and
+an omitted direct object-library import; its core program theorem is now
+checked separately while the ordered-elaboration/source consumers are repaired.
+The Boolean leaf and original scalar comparison joins are still in focused
+iteration. No failure in this table was resolved by narrowing a declared domain
+or raising solver limits.
+
+Complete native `20261202T034213-27109db2e7a1` is still active on CPUs 0–3,
+with no terminal outcome. Output certificate `20261202T034418-1fcce333c3e7`
+continues on CPU 6; six of its eight chunks have reported success. The lead's
+point observation of 99 live proof-related threads found no affinity outside
+guest CPUs 0–7. This is a point observation, not a peak-memory or continuous
+monitoring claim. The host detects eight CPUs. No 4,000 MiB experiment or global
+solver-policy change has been needed after the focused native contract repairs.
+
+The complete output source pin and the old predicate source aggregates are
+being migrated together with their current semantic counterparts. A declaration
+removed from Ada cannot remain an actual-source assertion merely because its
+old mathematical model is still useful. These edits remain unvalidated at this
+cutoff. The complete Lean/source audit, final regression and Rosetta
+reconciliation, and independent delivery review remain outstanding. PR #466
+is draft; no merge or supported-capability claim is made.
