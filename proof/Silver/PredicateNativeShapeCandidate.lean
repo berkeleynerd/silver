@@ -2,6 +2,9 @@ module
 
 public import Silver.PredicateNativeSourceChecks
 public import Silver.PredicateCharacterSourceCandidate
+import Silver.OutputSourceBridge
+import Silver.ScalarCallConditionNativeLowerSourceChecks
+import Silver.ScalarCallConditionNativeSourceChecks
 import all Init.Data.Repr
 
 @[expose] public section
@@ -210,12 +213,14 @@ private theorem native_boolean_atom_after_impl_header : functionHeader "boolean_
 private theorem native_chain_kind_declaration : typeDeclaration "chain_kind" SourceShape.bodyTokens = some chain_kind_declaration := by
   decide +kernel
 
-/-- Assemble the independently checked private source proofs. -/
-private theorem native_conditionModels : ScalarFunctions.Occurrence.Mixed.ConditionNative.RelationModelsChecked SourceShape.bodyTokens := by
-  constructor <;> first | (constructor <;> decide +kernel) | decide +kernel
+private theorem reviewed_body : Source.outputBodyTokens = SourceShape.bodyTokens :=
+  Output.SourceBridge.actual_complete_shape.2.1
 
-private theorem native_conditionTail : ScalarFunctions.Occurrence.Mixed.ConditionNative.TailChecked SourceShape.bodyTokens := by
-  constructor <;> first | (constructor <;> decide +kernel) | decide +kernel
+private theorem native_conditionModels : ScalarFunctions.Occurrence.Mixed.ConditionNative.RelationModelsChecked SourceShape.bodyTokens :=
+  reviewed_body ▸ ScalarFunctions.Occurrence.Mixed.ConditionNative.actual_relation_models
+
+private theorem native_conditionTail : ScalarFunctions.Occurrence.Mixed.ConditionNative.TailChecked SourceShape.bodyTokens :=
+  reviewed_body ▸ ScalarFunctions.Occurrence.Mixed.ConditionNative.actual_tail
 
 
 private theorem native_same_state_set_header : functionHeader "same_state_set" "is" SourceShape.bodyTokens = some same_state_set_header := by
@@ -230,8 +235,8 @@ private theorem native_same_read_effect_header : functionHeader "same_read_effec
 private theorem native_same_read_effect_body : expressionDeclaration "same_read_effect" SourceShape.bodyTokens = some (same_read_effect_expression, logical_equality_aspects) := by
   decide +kernel
 
-private theorem native_character : ScalarFunctions.Occurrence.Mixed.ConditionNative.CharacterChecked SourceShape.bodyTokens := by
-  constructor <;> decide +kernel
+private theorem native_character : ScalarFunctions.Occurrence.Mixed.ConditionNative.CharacterChecked SourceShape.bodyTokens :=
+  reviewed_body ▸ ScalarFunctions.Occurrence.Mixed.ConditionNative.actual_character
 
 theorem checked : Checked where
   character := native_character
