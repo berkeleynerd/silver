@@ -483,9 +483,10 @@ complete-shape checks to authoritative output tokens through
 the scalar-only subscript reader, array-aware RHS reader, flow overlay and
 indexed-assignment helpers; `ScalarExpressionSourceBridge` includes the indexed
 read helper bridge. `PredicateSourceChecks` requires authoritative complete
-source shapes, and `PredicateSourceBridge` combines those checks with executable
-refinements. The parsed meaning and retained obligations feed `Current` through
-the existing correspondence chain. A matching source pin or focused model proof
+source shapes. Current catalogue-aware assignments and scanners are connected
+through `ScalarExpressionCurrentSourceEndpoints`; the older equations retained
+in `PredicateSourceBridge` are conditional model lemmas. The parsed meaning and
+retained obligations feed `Current` through the current physical source reading. A matching source pin or focused model proof
 alone does not establish these actual-source conclusions; the frontend and
 interpretation premises described below still apply.
 
@@ -865,11 +866,15 @@ behind the interpreted-source premises without removing those premises or
 changing the endpoint statements. Exact token/source checks, applicable semantic
 equations and ordinary correspondence review remain required.
 [PredicateSourceBridge.lean](../proof/Silver/PredicateSourceBridge.lean)'s
-`checked_source` and `actual_source_correspondence` retain explicit
-`InterpretedSource` dependencies. `executable_correspondence` additionally
-requires `ExecutableRefinement`, whose public wrapper equalities require native
-verification. Neither matching pins nor inhabited model equations establish
-those executable facts.
+`checked_source` carries the current token checks. Its retained
+`interpreted_correspondence` and `executable_correspondence` theorems concern
+the older predicate model and require that model's explicit `InterpretedSource`
+equations; the latter also requires `ExecutableRefinement`. Current token
+checks do not establish those older equations. The admitted scalar-call
+language instead uses the single and packed physical-worker endpoints in
+`ScalarExpressionCurrentSourceEndpoints`, with the current assignment and
+scanner source checks and the applicable native contracts. Neither matching
+pins nor inhabited model equations establish executable correspondence.
 
 Obligation generation follows admission's exact intermediate flow:
 `Condition.obligations_exact`, `simple_obligations_exact` and
@@ -1183,10 +1188,12 @@ required correspondence. The checked chain has these distinct parts:
    `IntegerLiteralSourceBridge` and `PathFactsSourceBridge` interpret the checked
    integer parser and path algebra. Predicate native/basic/body/outer equation
    modules connect actual recursive scanners, tables and selectors to the
-   mathematical parser. `PredicateSourceChecks` checks their source definitions;
-   `PredicateSourceBridge` combines those checks and executable refinements;
-   `PredicateCorrespondence` supplies arbitrary-callee recognition and selector
-   conclusions. Concrete models independently inhabit the equation and native
+   mathematical parser. `PredicateSourceChecks` checks current source definitions.
+   `PredicateSourceBridge` and `PredicateCorrespondence` retain conditional
+   recognition and selector conclusions for their stated older model equations.
+   The current catalogue-aware scanner and selector path is
+   `ScalarExpressionCurrentSourceEndpoints`, whose physical workers are shared
+   by declaration, assignment, ordinary-control and packed-package callers. Concrete models independently inhabit the equation and native
    range/progress interfaces. `Form_Result` uses identity normalization and the
    specified source-length/allowed-character checks at that call site; their
    denotations remain part of the Ada/frontend interpretation premise.

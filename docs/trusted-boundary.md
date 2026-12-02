@@ -1551,9 +1551,12 @@ the composed witness missing at `9b72d36`. Its helper equations remain reusable;
 the obsolete fixed-shell equations are separate from the new scanner. The current
 predicate interpretation combines independent concrete models for the integer,
 path, condition, basic statement, recursive body and outer-shell equations.
-`PredicateSourceChecks`, `PredicateSourceBridge` and `PredicateCorrespondence`
-join their checked source definitions and executable refinements to recognition
-and report-selector conclusions. The native models inhabit their range/progress
+`PredicateSourceChecks` carries the current source gates.
+`PredicateSourceBridge` and `PredicateCorrespondence` retain conditional
+recognition and report-selector conclusions for their stated older model
+equations; current source gates do not supply those equations. The admitted
+scalar-call language uses `ScalarExpressionCurrentSourceEndpoints` and its
+physical single-file and packed-package scanner connections. The native models inhabit their range/progress
 contracts as well as the raw equations. This establishes interface consistency;
 arbitrary-callee correspondence still has the Ada/frontend interpretation premise
 below. These equations are semantic interfaces, not project axioms or an

@@ -26,7 +26,8 @@ structure CheckedSource : Prop where
   procedureCalls : Silver.PredicateProcedureCallSourceChecks.CheckedSource Source.outputBodyTokens
   procedureMetadata : ProcedureMetadataNative.SourceChecks.Checked Source.outputSpecTokens Source.outputBodyTokens
   precedence : Native.WellFormedTrees
-  scalarBodyPrecedence : ScalarBodyNative.WellFormedTrees
+  /-- Retained conditional-model tree inventory, independent of current assignments. -/
+  legacyScalarBodyPrecedence : ScalarBodyNative.WellFormedTrees
   scalarHelperPrecedence : Native.ScalarHelpers.WellFormedTrees
   adapterPrecedence : Adapter.WellFormedTrees
   scopes : Native.WellScopedTrees
@@ -40,7 +41,7 @@ theorem actualSource : CheckedSource where
   procedureCalls := Silver.PredicateProcedureCallSourceChecks.checked_source
   procedureMetadata := Silver.ProcedureMetadataSourceChecks.checked_source
   precedence := Native.checked_precedence
-  scalarBodyPrecedence := ScalarBodyNative.checked_precedence
+  legacyScalarBodyPrecedence := ScalarBodyNative.checked_precedence
   scalarHelperPrecedence := Native.ScalarHelpers.checked_precedence
   adapterPrecedence := Adapter.checked_precedence
   scopes := Native.checked_scopes

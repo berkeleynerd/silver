@@ -4,6 +4,10 @@ public import Silver.PredicateContextSourcePart
 public import Silver.PredicateLoopSourcePart
 public import Silver.PredicateSourceRequirements
 public import Silver.PredicateBodyExpectedTokens
+public import Silver.ScalarOutputConsumerSourceChecks
+public import Silver.ScalarInitializerSingleSourceChecks
+public import Silver.ScalarControlOrdinarySourceChecks
+public import Silver.OutputSourceBridge
 meta import Silver.CertificateWitness
 import all Init.Data.Repr
 
@@ -22,19 +26,19 @@ structure Checked : Prop where
   adapterWrappers : Adapter.Wrappers.Checked SourceShape.bodyTokens
   lemma_joined_flow_spec : procedureHeader "lemma_joined_flow" ";" SourceShape.bodyTokens = some lemma_joined_flow_spec
   lemma_joined_flow_impl : procedureHeader "lemma_joined_flow" "is" SourceShape.bodyTokens = some lemma_joined_flow_header
-  basic_body_body : ordinaryFunction "basic_body" SourceShape.bodyTokens = some (BasicNative.basicRender)
+  basic_body_body : ordinaryFunction "basic_body" SourceShape.bodyTokens = some ScalarFunctions.Occurrence.Mixed.Basic.basicBodyTokens
   statement_body_body : Source.expressionBody "statement_body" SourceShape.bodyTokens = some (BodyNative.statementRender)
   loop_body_body : ordinaryFunction "loop_body" SourceShape.bodyTokens = some LoopNative.render
-  conditional_body_body : ordinaryFunction "conditional_body" SourceShape.bodyTokens = some (BodyNative.conditionalFunction.render "conditional_body")
-  alternative_body_body : ordinaryFunction "alternative_body" SourceShape.bodyTokens = some (BodyNative.alternativeFunction.render "alternative_body")
+  conditional_body_body : ordinaryFunction "conditional_body" SourceShape.bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.conditionalFunction "conditional_body")
+  alternative_body_body : ordinaryFunction "alternative_body" SourceShape.bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.alternativeFunction "alternative_body")
   body_tail_model_body : Source.expressionBody "body_tail_model" SourceShape.bodyTokens = some BodyNative.tailModelBody.render
   body_tail_model_spec : functionHeader "body_tail_model" ";" SourceShape.bodyTokens = some body_body_tail_model_spec_header
   body_tail_model_impl : functionHeader "body_tail_model" "is" SourceShape.bodyTokens = some body_body_tail_impl_header
-  read_body_body : ordinaryFunction "read_body" SourceShape.bodyTokens = some (BodyNative.readFunction.render "read_body")
+  read_body_body : ordinaryFunction "read_body" SourceShape.bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.readFunction "read_body")
   context_of_body : Source.expressionBody "context_of" SourceShape.bodyTokens = some ((Adapter.contextExpr.render).drop 1).dropLast
   expand_body_body : Source.expressionBody "expand_body" SourceShape.bodyTokens = some ((Adapter.expandExpr.render).drop 1).dropLast
   at_body_stop_body : Source.expressionBody "at_body_stop" SourceShape.bodyTokens = some ((Adapter.atStopExpr.render).drop 1).dropLast
-  read_statements_body : ordinaryFunction "read_statements" SourceShape.bodyTokens = some (Adapter.adapterFunction.render)
+  read_statements_body : ordinaryFunction "read_statements" SourceShape.bodyTokens = some ScalarFunctions.Initializers.MainPhysical.Single.renderReadStatements
   tokens_body : Source.expressionBody "tokens" SourceShape.bodyTokens = some (Outer.tokensBody)
   scan_step_body : Source.expressionBody "scan_step" SourceShape.bodyTokens = some (Outer.scanStepBody.render)
   scan_suffix_body : Source.expressionBody "scan_suffix" SourceShape.bodyTokens = some (Outer.suffixBody.render)
@@ -139,9 +143,9 @@ private theorem candidate_lemma_joined_flow_spec : procedureHeader "lemma_joined
 private theorem candidate_lemma_joined_flow_impl : procedureHeader "lemma_joined_flow" "is" SourceShape.bodyTokens = some lemma_joined_flow_header := by
   decide +kernel
 
-private theorem candidate_basic_body_body : ordinaryFunction "basic_body" SourceShape.bodyTokens = some (BasicNative.basicRender) := by
-  rw [BasicNative.rendered_candidate]
-  decide +kernel
+private theorem candidate_basic_body_body : ordinaryFunction "basic_body" SourceShape.bodyTokens = some ScalarFunctions.Occurrence.Mixed.Basic.basicBodyTokens := by
+  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  exact ScalarFunctions.Occurrence.Mixed.Basic.actual_checked.basic_body
 
 private theorem candidate_statement_body_body : Source.expressionBody "statement_body" SourceShape.bodyTokens = some (BodyNative.statementRender) := by
   rw [BodyNative.rendered_statement_body]
@@ -150,30 +154,29 @@ private theorem candidate_statement_body_body : Source.expressionBody "statement
 private theorem candidate_loop_body_body : ordinaryFunction "loop_body" SourceShape.bodyTokens = some LoopNative.render :=
   LoopSourceParts.loop_body
 
-private theorem candidate_conditional_body_body : ordinaryFunction "conditional_body" SourceShape.bodyTokens = some (BodyNative.conditionalFunction.render "conditional_body") := by
-  rw [BodyNative.rendered_conditional_body]
-  decide +kernel
+private theorem candidate_conditional_body_body : ordinaryFunction "conditional_body" SourceShape.bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.conditionalFunction "conditional_body") := by
+  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.conditional
 
-private theorem candidate_alternative_body_body : ordinaryFunction "alternative_body" SourceShape.bodyTokens = some (BodyNative.alternativeFunction.render "alternative_body") := by
-  rw [BodyNative.rendered_alternative_body]
-  decide +kernel
+private theorem candidate_alternative_body_body : ordinaryFunction "alternative_body" SourceShape.bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.alternativeFunction "alternative_body") := by
+  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.alternative
 
 private theorem candidate_body_tail_model_body : Source.expressionBody "body_tail_model" SourceShape.bodyTokens = some BodyNative.tailModelBody.render := by
   rw [BodyNative.rendered_body_tail_model]
   decide +kernel
 
 private theorem candidate_body_tail_model_spec : functionHeader "body_tail_model" ";" SourceShape.bodyTokens = some body_body_tail_model_spec_header := by
-  change functionHeader "body_tail_model" ";" SourceShape.bodyTokens =
-    some (Silver.SourceBridge.expectedTokens "(Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan with Ghost => Static, Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Functions.Valid_Metadata (Text, Catalog) and then Procedures.Valid_Metadata (Text, Procedure_Catalog) and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan), Post => Valid_Body (Text, Context, Body_Tail_Model'Result) and then (Body_Tail_Model'Result.Position = 0 or else Body_Tail_Model'Result.Position >= Scan.Position), Subprogram_Variant => (Decreases => (Text'Last + 1) - Scan.Position, Decreases => 3)")
-  rw [BodyExpectedTokens.tailModelSpec]
-  kernel_exact (Eq.refl (some ["(", "text", ":", "string", ";", "context", ":", "body_context", ";", "scan", ":", "body_scan", ";", "stop", ":", "body_stop", ";", "catalog", ":", "functions", ".", "metadata", ";", "procedure_catalog", ":", "procedures", ".", "metadata", ")", "return", "body_scan", "with", "ghost", "=>", "static", ",", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "functions", ".", "valid_metadata", "(", "text", ",", "catalog", ")", "and", "then", "procedures", ".", "valid_metadata", "(", "text", ",", "procedure_catalog", ")", "and", "then", "valid_context", "(", "text", ",", "context", ")", "and", "then", "valid_body", "(", "text", ",", "context", ",", "scan", ")", ",", "post", "=>", "valid_body", "(", "text", ",", "context", ",", "body_tail_model", "'", "result", ")", "and", "then", "(", "body_tail_model", "'", "result", ".", "position", "=", "0", "or", "else", "body_tail_model", "'", "result", ".", "position", ">=", "scan", ".", "position", ")", ",", "subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'", "last", "+", "1", ")", "-", "scan", ".", "position", ",", "decreases", "=>", "3", ")"]))
+  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.modelContract
 
 private theorem candidate_body_tail_model_impl : functionHeader "body_tail_model" "is" SourceShape.bodyTokens = some body_body_tail_impl_header := by
-  decide +kernel
+  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.modelSignature
 
-private theorem candidate_read_body_body : ordinaryFunction "read_body" SourceShape.bodyTokens = some (BodyNative.readFunction.render "read_body") := by
-  rw [BodyNative.rendered_read_body]
-  decide +kernel
+private theorem candidate_read_body_body : ordinaryFunction "read_body" SourceShape.bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.readFunction "read_body") := by
+  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.readBody
 
 private theorem candidate_context_of_body : Source.expressionBody "context_of" SourceShape.bodyTokens = some ((Adapter.contextExpr.render).drop 1).dropLast := by
   exact ContextSourceParts.context_of
@@ -186,9 +189,9 @@ private theorem candidate_at_body_stop_body : Source.expressionBody "at_body_sto
   rw [Adapter.at_body_stop_candidate]
   decide +kernel
 
-private theorem candidate_read_statements_body : ordinaryFunction "read_statements" SourceShape.bodyTokens = some (Adapter.adapterFunction.render) := by
-  rw [Adapter.read_statements_candidate]
-  decide +kernel
+private theorem candidate_read_statements_body : ordinaryFunction "read_statements" SourceShape.bodyTokens = some ScalarFunctions.Initializers.MainPhysical.Single.renderReadStatements := by
+  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  exact ScalarFunctions.Initializers.MainPhysical.Single.actual_checked.statements
 
 private theorem candidate_tokens_body : Source.expressionBody "tokens" SourceShape.bodyTokens = some (Outer.tokensBody) := by
   rw [Outer.rendered_tokens]
@@ -289,29 +292,20 @@ private theorem candidate_body_alternative_body_impl_header : functionHeader "al
   decide +kernel
 
 private theorem candidate_body_body_tail_spec_header : functionHeader "body_tail" ";" SourceShape.bodyTokens = some body_body_tail_spec_header := by
-  unfold body_body_tail_spec_header
-  change functionHeader "body_tail" ";" SourceShape.bodyTokens =
-    some (Silver.SourceBridge.expectedTokens "(Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Functions.Valid_Metadata (Text, Catalog) and then Procedures.Valid_Metadata (Text, Procedure_Catalog) and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan), Post => (Runtime => Valid_Body (Text, Context, Body_Tail'Result) and then (Body_Tail'Result.Position = 0 or else Body_Tail'Result.Position >= Scan.Position), Static => Body_Tail'Result =" ++
-      (BodyNative.ScanExpr.tailModel .current .input).render ++ (Source.lexLine ") , Subprogram_Variant => (Decreases => (Text'Last + 1) - Scan.Position, Decreases => 4)").getD [])
-  rw [BodyExpectedTokens.bodyTailPrefix]
-  decide +kernel
+  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.tailContract
 
 private theorem candidate_body_body_tail_impl_header : functionHeader "body_tail" "is" SourceShape.bodyTokens = some body_body_tail_impl_header := by
-  decide +kernel
+  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.tailSignature
 
 private theorem candidate_body_read_body_spec_header : functionHeader "read_body" ";" SourceShape.bodyTokens = some body_read_body_spec_header := by
-  unfold body_read_body_spec_header
-  change functionHeader "read_body" ";" SourceShape.bodyTokens =
-    some (Silver.SourceBridge.expectedTokens "(Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Functions.Valid_Metadata (Text, Catalog) and then Procedures.Valid_Metadata (Text, Procedure_Catalog) and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan), Post => (Runtime => Valid_Body (Text, Context, Read_Body'Result) and then (Read_Body'Result.Position = 0 or else Read_Body'Result.Position > Scan.Position), Static => Read_Body'Result =" ++
-      BodyNative.readContractBody.render ++ (Source.lexLine ") , Subprogram_Variant => (Decreases => (Text'Last + 1) - Scan.Position, Decreases => 3)").getD [])
-  rw [BodyExpectedTokens.readBodyPrefix]
-  simp only [BodyNative.readContractBody, BodyNative.ModelExpr.render.eq_def,
-    BodyNative.ModelExpr.renderElse.eq_def, BodyNative.ScanExpr.render,
-    BodyNative.Test.render, BodyNative.StopRef.render]
-  decide +kernel
+  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.readContract
 
 private theorem candidate_body_read_body_impl_header : functionHeader "read_body" "is" SourceShape.bodyTokens = some body_read_body_impl_header := by
-  decide +kernel
+  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.readSignature
 
 private theorem candidate_body_context_of_impl_header : functionHeader "context_of" "is" SourceShape.bodyTokens = some body_context_of_impl_header := by
   decide +kernel
