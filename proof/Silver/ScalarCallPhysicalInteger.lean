@@ -71,6 +71,28 @@ theorem physical_atom_at (s : Site file) (tables : Tables s)
 /-- The Integer half of one original-source induction step. The source
 floor applies to all atoms of the precedence parser. Only strictly later
 user-call payloads require the two physical readers. -/
+theorem physical_expression_step (s : Site file) (tables : Tables s)
+    (a : FlatReader.Physical) (out : Workers.Outputs) (user : FlatReader.UserCall)
+    (facts : ActiveFlow) (native : IntegerFrame s a user facts) (sign : Bool) {p : Nat}
+    (start : file.first ≤ p) (legal : s.inputs.outputDomain p facts facts.count)
+    (bodies : ∀ q m, p ≤ q → q ≤ file.prefixBytes.length + 1 → (s.inMode m).CallBody a out user facts q .integer)
+    (children : ∀ q m, p < q → q ≤ file.prefixBytes.length + 1 →
+      (s.inMode m).IntegerAt a facts q ∧ (s.inMode m).ConditionAt out facts q) :
+    a.expressionAt (s.integerFrame facts) file.prefixBytes p sign s.policy.mode =
+      integerResult s.inputs.effects s.bodies (s.model facts)
+        ((integers (IntegerNative.reachedPrimary file s.context.model s.catalog s.policy.mask s.model
+          s.bodies s.lengths s.policy.mode facts) sign).read p) := by
+  have physical := FlatReader.physical_read a user legal.1.1 legal.1.2.1.arrays native.users
+    native.bodies native.returns native.workers legal.2.1 sign s.policy.mode
+  apply physical.trans
+  apply IntegerNative.flat_expression tables.ready s.policy.watch facts legal.2.2.1.2.compatible legal.2.2.1.1
+    user (s.integerFrame facts) native.users legal.1.2.1.arrays p start _ p sign s.policy.mode (Nat.le_refl _) legal.2.1
+  intro q mode after bound index
+  exact physical_atom_at (s.inMode mode) (tables.inMode mode) a out user facts (native.inMode mode) (Nat.le_trans start after)
+    ⟨legal.1, bound, legal.2.2⟩ (bodies q mode after bound)
+    (fun i later b => children i mode (Nat.lt_of_le_of_lt after later) b) index
+
+/-- The scalar callbacks enable leading signs and use the saturated reached reader. -/
 theorem physical_integer_step (s : Site file) (tables : Tables s)
     (a : FlatReader.Physical) (out : Workers.Outputs) (user : FlatReader.UserCall)
     (facts : ActiveFlow) (native : IntegerFrame s a user facts) {p : Nat}
@@ -79,17 +101,7 @@ theorem physical_integer_step (s : Site file) (tables : Tables s)
     (children : ∀ q m, p < q → q ≤ file.prefixBytes.length + 1 →
       (s.inMode m).IntegerAt a facts q ∧ (s.inMode m).ConditionAt out facts q) :
     s.IntegerAt a facts p := by
-  have physical := FlatReader.physical_read a user legal.1.1 legal.1.2.1.arrays native.users
-    native.bodies native.returns native.workers legal.2.1 true s.policy.mode
-  apply physical.trans
-  apply Eq.trans _ (IntegerNative.reached_result_unfold (file := file) (ctx := s.context.model) (catalog := s.catalog)
-    (mask := s.policy.mask) (model := s.model) (bodies := s.bodies) (lengths := s.lengths)
-    s.policy.watch s.policy.mode facts legal.2.1).symm
-  apply IntegerNative.flat_expression tables.ready s.policy.watch facts legal.2.2.1.2.compatible legal.2.2.1.1
-    user (s.integerFrame facts) native.users legal.1.2.1.arrays p start _ p true s.policy.mode (Nat.le_refl _) legal.2.1
-  intro q mode after bound index
-  exact physical_atom_at (s.inMode mode) (tables.inMode mode) a out user facts (native.inMode mode) (Nat.le_trans start after)
-    ⟨legal.1, bound, legal.2.2⟩ (bodies q mode after bound)
-    (fun i later b => children i mode (Nat.lt_of_le_of_lt after later) b) index
+  exact (physical_expression_step s tables a out user facts native true start legal bodies children).trans
+    (IntegerNative.reached_result_unfold s.policy.watch s.policy.mode facts legal.2.1).symm
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative.Reached
