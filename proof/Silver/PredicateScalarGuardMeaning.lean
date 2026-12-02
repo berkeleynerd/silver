@@ -83,18 +83,18 @@ open ScalarExpression ScalarExpression.Precedence
 /-- A source operand can refine a bare name only at its own end. A later
 operator extends that end, so even a name at the start of a chain is no
 longer a bare target. A primary cannot begin with a qualification dot. -/
-private structure GuardReading (text : Source) (ctx : ParseContext) (p : Nat) (v : ScalarExpression.Parsed) : Prop where
+structure GuardReading (text : Source) (ctx : ParseContext) (p : Nat) (v : ScalarExpression.Parsed) : Prop where
   target : bareTarget text ctx p v.after = guardTarget ctx v.expression
   later : ∀ after, v.after < after → bareTarget text ctx p after = 0
   notDot : Cursor.byteAt text (skip text p) ≠ 46
 
-private theorem GuardReading.nonletter {text ctx p} {v : ScalarExpression.Parsed} (zero : guardTarget ctx v.expression = 0)
+theorem GuardReading.nonletter {text ctx p} {v : ScalarExpression.Parsed} (zero : guardTarget ctx v.expression = 0)
     (letter : Named.letter (Cursor.byteAt text (skip text p)) = false)
     (notDot : Cursor.byteAt text (skip text p) ≠ 46) : GuardReading text ctx p v :=
   ⟨zero ▸ bareTarget_nonletter text ctx p _ letter,
     fun _ _ => bareTarget_nonletter text ctx p _ letter, notDot⟩
 
-private theorem GuardReading.of_skipped {text ctx p v} (source : GuardReading text ctx (skip text p) v) :
+theorem GuardReading.of_skipped {text ctx p v} (source : GuardReading text ctx (skip text p) v) :
     GuardReading text ctx p v := by
   obtain ⟨target, later, dot⟩ := source
   have same : ∀ after, bareTarget text ctx (skip text p) after = bareTarget text ctx p after := by
@@ -117,9 +117,11 @@ private theorem target_after_reference {text ctx p after} (beyond : (QualifiedNa
     bareTarget text ctx p after = 0 :=
   ite_eq_right fun found => (Nat.ne_of_lt beyond) found.2.1
 
-private theorem guard_atom {text : Source} {ctx : ParseContext} {facts : ActiveFlow}
+theorem GuardReading.atom {text : Source} {ctx : ParseContext} {names : Environment}
     {maskFirst maskAfter p v} (size : ctx.scalarNames.length ≤ ArrayBindings.scalarLimit)
-    (source : AtomAt text (ctx.readingNames facts) maskFirst maskAfter false p v) : GuardReading text ctx p v := by
+    (same : ∀ first after qFirst qAfter, lookup text names first after qFirst qAfter =
+      lookup text ctx.scalarNames first after qFirst qAfter)
+    (source : AtomAt text names maskFirst maskAfter false p v) : GuardReading text ctx p v := by
   cases source with
   | unsigned _ _ _ number =>
     have digit := integer_first_digit number
@@ -132,7 +134,7 @@ private theorem guard_atom {text : Source} {ctx : ParseContext} {facts : ActiveF
       (QualifiedNames.read_skipped text p).symm.trans (QualifiedNames.read_complete original)
     have lookup : ScalarExpression.lookup text ctx.scalarNames reference.first reference.after
         reference.qualifierFirst reference.qualifierAfter = index := by
-      simpa only [ParseContext.readingNames, ScalarMetadata.readingNames_lookup] using found
+      exact (same ..).symm.trans found
     have bounded : index ≤ ctx.scalarNames.length :=
       lookup ▸ ScalarExpression.lookup_bound text ctx.scalarNames reference.first reference.after
         reference.qualifierFirst reference.qualifierAfter
@@ -147,22 +149,61 @@ private theorem guard_atom {text : Source} {ctx : ParseContext} {facts : ActiveF
         simpa only [show QualifiedNames.skip text (skip text p) = skip text p from skip_idempotent ..] using
           identifier_not_dot name
 
-private theorem guard_delimited {text : Source} {ctx : ParseContext} {facts : ActiveFlow}
+private theorem guard_atom {text : Source} {ctx : ParseContext} {facts : ActiveFlow}
+    {maskFirst maskAfter p v} (size : ctx.scalarNames.length ≤ ArrayBindings.scalarLimit)
+    (source : AtomAt text (ctx.readingNames facts) maskFirst maskAfter false p v) : GuardReading text ctx p v :=
+  GuardReading.atom size (fun first after qFirst qAfter =>
+    ScalarMetadata.readingNames_lookup text ctx.scalarNames ctx.declarationCount facts first after qFirst qAfter) source
+
+theorem GuardReading.delimited {text : Source} {ctx : ParseContext}
     {p firstAfter byte delimiter} {v : ScalarExpression.Parsed} {bytes : Source} (positive : skip text p ≠ 0)
     (name : Named.IdentifierAt text (skip text p) bytes firstAfter)
-    (hiddenName : ScalarExpression.lookup text (ctx.readingNames facts) (skip text p) firstAfter = 0)
+    (hiddenName : ScalarExpression.lookup text ctx.scalarNames (skip text p) firstAfter = 0)
     (symbol : SymbolAt text firstAfter byte delimiter) (apart : byte ≠ 46) (zero : guardTarget ctx v.expression = 0) :
     GuardReading text ctx p v := by
   have ref : readReference text p = ⟨skip text p, firstAfter, 0, 0⟩ := by
     have equation := reference_before_symbol positive name symbol apart
     change QualifiedNames.read text (QualifiedNames.skip text p) = _ at equation
     simpa only [readReference, QualifiedNames.read_skipped] using equation
-  have absent : ScalarExpression.lookup text ctx.scalarNames (skip text p) firstAfter = 0 := by
-    simpa only [ParseContext.readingNames, ScalarMetadata.readingNames_lookup] using hiddenName
   have never (after : Nat) : bareTarget text ctx p after = 0 := by
     simp only [bareTarget, ref]
-    simp only [absent, ne_eq, not_true_eq_false, false_and, ↓reduceIte]
+    simp only [hiddenName, ne_eq, not_true_eq_false, false_and, ↓reduceIte]
   exact ⟨(never _).trans zero.symm, fun _ _ => never _, identifier_not_dot name⟩
+
+private theorem guard_delimited {text : Source} {ctx : ParseContext} {facts : ActiveFlow}
+    {p firstAfter byte delimiter} {v : ScalarExpression.Parsed} {bytes : Source} (positive : skip text p ≠ 0)
+    (name : Named.IdentifierAt text (skip text p) bytes firstAfter)
+    (hiddenName : ScalarExpression.lookup text (ctx.readingNames facts) (skip text p) firstAfter = 0)
+    (symbol : SymbolAt text firstAfter byte delimiter) (apart : byte ≠ 46) (zero : guardTarget ctx v.expression = 0) :
+    GuardReading text ctx p v :=
+  GuardReading.delimited positive name (by simpa only [ParseContext.readingNames, ScalarMetadata.readingNames_lookup] using hiddenName) symbol apart zero
+
+/-- A syntactic reference which did not select a scalar binding cannot
+refine one, even if the remainder of its operand is a call or a subscript. -/
+theorem GuardReading.unbound {text : Source} {ctx : ParseContext}
+    {p : Nat} {ref : QualifiedNames.Reference} {v : ScalarExpression.Parsed}
+    (source : QualifiedNames.At text p ref)
+    (missing : ScalarExpression.lookup text ctx.scalarNames ref.first ref.after ref.qualifierFirst ref.qualifierAfter = 0)
+    (zero : guardTarget ctx v.expression = 0) : GuardReading text ctx p v := by
+  have read := QualifiedNames.read_complete source
+  have never (finish : Nat) : bareTarget text ctx p finish = 0 := by
+    simp only [bareTarget, readReference, read, missing, ne_eq, not_true_eq_false, false_and, ↓reduceIte]
+  refine ⟨(never _).trans zero.symm, fun after _ => never after, ?_⟩
+  cases source with
+  | bare _ name _ | qualified _ name _ _ _ => exact identifier_not_dot name
+
+/-- After an absolute-value keyword the primary starts without a qualification
+dot. Its end is strictly beyond the keyword's own original reference. -/
+theorem GuardReading.after_abs {text : Source} {ctx : ParseContext} {p after : Nat} {v : ScalarExpression.Parsed}
+    (word : WordAt text (skip text p) ("abs".toList.map Char.toNat) after) (advance : after < v.after)
+    (notDot : Cursor.byteAt text (skip text after) ≠ 46) (zero : guardTarget ctx v.expression = 0) :
+    GuardReading text ctx p v := by
+  obtain ⟨bytes, name⟩ := word.identifier
+  have simple : QualifiedNames.At text p ⟨skip text p, after, 0, 0⟩ :=
+    .bare word.positive name (fun dot => notDot dot.2.2.1)
+  have last := congrArg QualifiedNames.Reference.after (QualifiedNames.read_complete simple)
+  exact ⟨(target_after_reference (last ▸ advance)).trans zero.symm,
+    fun finish later => target_after_reference (last ▸ Nat.lt_trans advance later), identifier_not_dot name⟩
 
 private theorem guard_tail {text : Source} {ctx : ParseContext} {p level Operand left result}
     (operand : SourceBounds text Operand) (source : TailAt text level Operand left result)
@@ -178,7 +219,7 @@ private theorem guard_tail {text : Source} {ctx : ParseContext} {p level Operand
     exact ih (by omega) ⟨(head.later _ advanced).trans (guardTarget_binary joined).symm,
       fun after beyond => head.later after (by omega), head.notDot⟩
 
-private theorem guard_signed {text : Source} {ctx : ParseContext} {p} {v : ScalarExpression.Parsed}
+theorem guard_signed {text : Source} {ctx : ParseContext} {p} {v : ScalarExpression.Parsed}
     (sign : AtLevel text (skip text p) .adding) (zero : guardTarget ctx v.expression = 0) : GuardReading text ctx p v := by
   rcases sign with plus | minus
   · exact GuardReading.nonletter zero (by rw [plus]; decide) (by rw [plus]; decide)
@@ -195,12 +236,7 @@ private theorem guard_expression {text : Source} {ctx : ParseContext} {Primary :
       have key := word.bounds
       have operand := primary _ _ child
       have advances := (bounds _ _ key.2 child).1
-      obtain ⟨bytes, name⟩ := word.identifier
-      have simple : QualifiedNames.At text p ⟨skip text p, after, 0, 0⟩ :=
-        .bare word.positive name (fun dot => operand.notDot dot.2.2.1)
-      have endName := congrArg QualifiedNames.Reference.after (QualifiedNames.read_complete simple)
-      exact ⟨target_after_reference (endName ▸ advances), fun finish later =>
-        target_after_reference (endName ▸ Nat.lt_trans advances later), identifier_not_dot name⟩
+      exact GuardReading.after_abs word advances operand.notDot rfl
   have term : ∀ p v, p ≤ text.length + 1 → TermAt text Primary p v → GuardReading text ctx p v := by
     rintro p v limit ⟨head, tail⟩
     exact guard_tail (FactorAt.bounds bounds) tail ((FactorAt.bounds bounds) _ _ limit head).2 (factor _ _ head)

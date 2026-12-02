@@ -34,7 +34,7 @@ private theorem existing_static (names : ScalarExpression.Environment) (e : Inte
     obtain ⟨_, l, _, r, _⟩ := (by simpa only [Integer.Expr.infer, Option.bind_eq_some_iff] using found)
     simp only [ScalarExpression.isStatic, Integer.Expr.isStatic, ihl l, ihr r]
 
-private theorem mixed_static (names : ScalarExpression.Environment) (v : IntegerOperand)
+theorem mixed_static (names : ScalarExpression.Environment) (v : IntegerOperand)
     {checker : Checker} {flow : Flow} (zero : flow.scalars 0 = none) {bounds} (read : v.infer checker flow = some bounds) :
     v.sourceStatic names = v.isStatic (ScalarMetadata.staticness names) := by
   induction v generalizing bounds with

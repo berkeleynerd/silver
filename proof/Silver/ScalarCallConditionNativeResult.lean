@@ -51,6 +51,15 @@ theorem effects_comparison (ctx : ReadEffects.Context) (left right : ConditionRe
     ReadEffects.boolean, List.map_append, ReadEffects.collect, collectReads_append]
   apply regroup
 
+theorem effects_scalar (ctx : ReadEffects.Context) (op : Integer.Comparison) (left right : Parsed IntegerOperand)
+    (yes no : ActiveFlow) :
+    effects ctx ⟨left.binary (.scalarCompare op) right, yes, no⟩ =
+      unionReads (ReadEffects.complete ctx (.integer left.value.term) left.value.entries)
+        (ReadEffects.complete ctx (.integer right.value.term) right.value.entries) := by
+  simp only [effects, Parsed.binary, ReadEffects.complete, ReadEffects.actual, ReadEffects.boolean,
+    List.map_append, ReadEffects.collect, collectReads_append]
+  apply regroup
+
 theorem effects_negated (ctx : ReadEffects.Context) (r : ConditionReading) : effects ctx r.negated = effects ctx r := rfl
 
 theorem effects_grouped (ctx : ReadEffects.Context) (r : ConditionReading) (close : Nat) :
