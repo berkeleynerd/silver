@@ -1470,17 +1470,17 @@ these contracts do not constitute verification of libc or GNAT itself.
 
 ## Source correspondence and semantic assumptions
 
-For bounded packages, `ApplicationPackageOriginalSourceAssurance` is the
-three-original-unit endpoint. The reviewed version was conditional on a joint
+For the delivered bounded-package checkpoint, `ApplicationPackageOriginalSourceAssurance`
+is the three-original-unit endpoint. The reviewed version was conditional on a joint
 `Actual.Imports` interpretation and used model slots for several Silver-owned
 wrapper callees. The [external-review repair](reviews/review-f6b7e22223/README.md)
 adds the shared reader consistency construction and explicit native callee
 composition, and binds source-only tool operations to original source readings.
-These are project-owned correspondence obligations, not new frontend trust
-premises. The owner has withheld proof execution at this checkpoint; edited
-theorem source does not establish that those repairs have passed Lean. The
-existing frontend, generator, solver and executable-preservation premises remain
-separate from the obligations to be checked.
+These project-owned correspondence obligations passed the
+[November 30 complete source and Lean checkpoint](evidence/bounded-library-packages-416-20261129/external-review-validation/lean-source-complete/README.md).
+The earlier pause on proof execution was superseded by the owner's validation
+instruction. The existing frontend, generator, solver and executable-preservation
+premises remain separate from those checked obligations.
 
 For scalar calls in expressions, the packed compilation context carries one
 family of physical Integer, condition and user-call workers. Its constructor
@@ -1490,6 +1490,14 @@ metadata. `CurrentTools.model_tool_contract` constructs the modeled tool
 operations for each context supplied to it. The existence of the reader
 interpretation over the full native domain is a separate frontend and
 verified-contract premise. [Physical reader review and response](reviews/review-scalar-physical-library-20261202/README.md)
+
+The #444 branch assembles its single-file and packed endpoints in
+`ScalarExpressionSourceEndpoints`, with `ScalarExpressionCurrentSourceEndpoints`
+specializing the source gates to the actual compiler. These are the intended
+endpoints for the expanded expression language. Their
+[scanner-composition repair and combined validation](reviews/review-scalar-endpoints-20261202/README.md)
+remain unfinished. The retained bounded-package endpoint and its historical
+success do not establish correspondence for the changed expression callbacks.
 
 Handwritten modules fix the source bindings for the actual recognizer
 specifications/bodies, lexical and context/name helpers, bounded and scalar

@@ -163,3 +163,14 @@ closed, Single and packed consumers remain pending. Finding 1's statement,
 array/text/loop and procedure-row caller batch is running, with declaration
 replay implemented separately. No final acceptance or capability success is
 claimed.
+
+### Endpoint status clarification — 18:49 UTC
+
+The boundary document now distinguishes the previously delivered
+`ApplicationPackageOriginalSourceAssurance` checkpoint from the intended #444
+`ScalarExpressionCurrentSourceEndpoints` specialization. The latter still needs
+the scanner-composition repair and combined validation; retaining the older
+root import does not supply correspondence for the changed callbacks. A stale
+sentence saying package proof execution was withheld is corrected to cite its
+successful November 30 checkpoint. This addresses the report's endpoint-status
+ambiguity without extending any proof claim.
