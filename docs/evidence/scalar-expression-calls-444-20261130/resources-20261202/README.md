@@ -93,6 +93,9 @@ original policy and all runtime, flow, contract and termination obligations.
 | `Condition_Model` | `20261202T014130-c1a0460139cb` | 16 |
 | `Read_Primary_Into` | `20261202T015532-4f7627fea615` | 113 |
 | `Read_Chain_Into` | `20261202T020420-c09a401c0ae7` | 252 |
+| `Read_Condition_Into` | `20261202T024340-3bf73cfed36f` | 100 |
+| `Package_Spec_At` | `20261202T025651-992319b7c212` | 45 |
+| `Read_Boolean_Factor_Into` | `20261202T030231-4b6fee2e8fab` | 92 |
 
 These clear all eighteen original failing sites at unchanged solver limits. The first eleven were
 2509, 2556, 4868, 4874, 4925, 4945, 10624, 10644, 10665, 10703 and 10709;
@@ -102,7 +105,11 @@ operand-count range check timed out in all three solvers. Both now pass without
 raising either limit. The first repair is committed on the native worker branch at `9530750b59`.
 The primary-reader check covers original lines 5715, 5825 and 5845;
 `Read_Chain_Into` (5753) passed at 02:43:40 UTC after 2,354.718 s,
-with 4 flow and 248 proof checks. Affected-caller checks continue on CPUs 0–3.
+with 4 flow and 248 proof checks. The three affected-caller checks then passed
+on CPUs 0–3: 2 flow / 98 proof in 786.392 s, 9 / 36 in 335.657 s, and
+4 / 88 in 412.757 s respectively. Their source is the final repaired
+`silver_output_profile.adb`, SHA-256
+`34dad57ba1969d4fcea502d394ed77b4b0b674829877c204c4c858d11c394230`.
 These successes do not
 turn the failed containing-unit run into a passing result or establish complete
 native assurance.
@@ -122,8 +129,9 @@ Two unsuccessful repair attempts remain retained as failures:
   validity-call path already clears `Result.Reads` before its cursor/path
   updates; no missing runtime initialization or changed precondition was found.
 
-The native repairs are staged in the separate worker checkout. Final delivery
-integration must reconcile the changed ghost model equations with their actual
+The native repairs are integrated in delivery commits `0edb8c6ecb` and
+`e2d1afb8d5`, with the final source hash matched to the worker. Final delivery
+integration must still reconcile the changed ghost model equations with their actual
 source correspondence, including `Model_Union_Reads`; these focused results do
 not justify updating source pins alone.
 
@@ -151,12 +159,24 @@ observed thread of GNATprove, Why3, GPRbuild, gnat2why and the solvers used the
 six-CPU mask, and the active Main Lean/Lake threads used CPU 4. Detection reports
 eight CPUs. This is a point observation, not continuous peak telemetry.
 
+`focused-resource-samples.jsonl.gz` retains 1,477 agent-collected observations
+at approximately five-second intervals from 01:01:34 to 03:09:25 UTC, with
+the producer `sample-focused-resources.py.gz`. The minimum sampled
+MemAvailable was 48.756 GiB; at most six CVC5/Z3/Alt-Ergo process IDs were
+observed simultaneously. The sampled solver process affinity masks were 0–3
+and 0–3,6–7. These process samples are not continuous all-thread measurements
+or a proven peak. The observer exited after the native queue completed.
+`native-repair-coverage-20261202.json.gz` is the agent-produced mapping of
+helper selections, original reports, hashes, counts and terminal outcomes.
+
 At `--memlimit=4000`, eight solver slots permit 31.25 GiB of solver address
 space; four slots permit 15.625 GiB and six slots 23.4375 GiB. These are caps,
 not reservations or predictions of use. GNATprove's frontend, Why3, concurrent
 Lean jobs and the OS need their own headroom. A higher cap is plausible on this
-host and will be evaluated on any residual memory-limited complete helper after
-the fact repairs. The existing shared worker budget and affinity remain in force;
+host and remains available for a residual memory-limited complete helper after
+the fact repairs. All eighteen original sites and the affected caller checks
+passed without such a residual, so no larger-budget comparison was needed.
+The existing shared worker budget and affinity remain in force;
 no new scheduler is proposed.
 
 The parent artifact manifest records the uncompressed hashes and producer paths

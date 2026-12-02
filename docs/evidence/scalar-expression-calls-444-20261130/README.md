@@ -2084,3 +2084,71 @@ package-prefix invariant and preservation of unit/export metadata through
 mixed routine histories, as well as the Main and control-flow joins above.
 It used two workers and two threads per Lean process on CPUs 6–7; build and
 audit phases took 111.035 s and 6.344 s. This remains partial validation.
+
+## Original Main execution and package domains — December 2, 03:26 UTC
+
+All eighteen original native failure sites and the affected caller queue passed
+complete-helper checks at the unchanged policy; the final caller completed at
+03:09 UTC. The [resource record](resources-20261202/README.md) records the
+three callers, final source identity, 1,477 resource observations and the
+remaining complete-native checkpoint. The failed containing-unit run remains
+failed. No solver memory/timeout increase or application-policy change occurred.
+
+The reviewed Main work now recovers one original statement block from either
+physical body reader, discharges its checks, and executes it on the stores
+constructed by the original declarations. The packed Main theorem also retains
+the selected argument, invalid-input rejection, ending/EOF checks and actual
+native call equations. Worker commits `734f5a8056`, `5d67ec3c84` and
+`a3e3a8f0a8` integrate as `302170ddd9`, `334b8d0107` and `e4f64ad588`.
+Their corresponding focused runs are `20261202T025950-0949b308a7bc`,
+`20261202T031018-76ff5a4005fe` and `20261202T031619-1fe17e063fa0`.
+
+Package output initialization now derives the original ordered RHS rows,
+retained explicit/nested read masks, source terms, discharged checks and values
+in the fitting preappend invocation frame. Worker `1036669f03` /
+`20261202T031251-801b6b012721` and `7cc93ef0b3` /
+`20261202T031544-bdada07ac073` integrate as `6faa6c56af` and `80c822c89b`.
+The separate native effect-mask width proof, `d169d53d9a` /
+`20261202T031809-81bba3dca139`, integrates as `bbe8073bea`; it does not assume
+a safe semantic routine or completed interface proof.
+
+The lead aligned the package expression callback with the canonical
+`initializerLengths` grammar and proved its equality at the current header
+from declaration agreement. The original unit/specification/object histories
+now derive the initial callable prefix, original unit identity and native
+representation domains. Existing specification inventory proofs were moved
+unchanged to a smaller dependency module; source-specific imports remain in
+their correspondence modules. This does not remove the outstanding requirement
+to repair the obsolete scalar source bridge.
+
+| Delivery focused run | Selected closure | Result |
+| --- | --- | --- |
+| `20261202T031424-5af4a4436807` | Package initial frame/invocation, output frame, Main statements | 94,080 declarations; build 9.837 s, audit 4.664 s |
+| `20261202T031855-280ba8065b39` | Original object domains, output execution, packed Main execution | 1,269 modules / 95,866 declarations; build 14.111 s, audit 4.452 s |
+| `20261202T032058-e382151b12a9` | Shared original specification inventory and metadata types | 55,584 declarations |
+| `20261202T032441-47dd0a9eb122` | Specification-derived domains/inventory for the mixed unit history | 877 modules / 75,347 declarations; build 6.177 s, audit 4.311 s |
+
+These cached focused checks performed fresh axiom audits with only `propext`,
+`Classical.choice` and `Quot.sound`. They are not complete assurance or kernel
+replay. Original failed attempts are retained alongside the successes. A
+missed old reader definition and overexpansion of lexical helpers caused
+deterministic Lean heartbeat failures; matching the actual definition and
+using existing lexical equations fixed them without raising resource limits.
+Other failures were ordinary elaboration errors. The broader legacy
+`ScalarExpressionNativeEquations`/`ScalarExpressionSourceChecks` failures remain
+an unfinished actual-source integration task, not a resource-budget diagnosis.
+
+At 03:24 UTC, the lead launched a separate read-only Fable 5.2 Max design
+assessment of that legacy scalar-reader integration, on frozen `d0a103de04`.
+Managed run `20261202T032431-778ca461a787` verified the applied model/effort
+before submitting the prompt; no verdict is yet claimed. Its local packet is
+`tmp/claude-reader-correspondence-444-20261202/` in the root checkout. The
+shared allocation is condition-source work on CPUs 0–3, Main on 4, package
+control on 5, Claude on 6 and lead checks on 7. All use managed allocations and
+inherited affinity. No Worca workflow is used.
+
+Remaining: the ordinary/expression package routine fold and final source
+endpoints, legacy scalar/condition source correspondence, complete native and
+Lean assurance, final applicable regression/Rosetta work and independent
+readiness review. PR #466 stays draft. The owner has not authorized the feature
+merge.
