@@ -262,3 +262,34 @@ errors. Its 200,000-heartbeat failure is a Lean reduction-budget result, not
 a native solver timeout or memory failure. Eager declaration-call coverage and
 these consumers remain under repair; no successful checkpoint is inferred from
 their individual compiled dependencies.
+
+### Eager scalar call and scanner consumers — 19:46 UTC
+
+The eager Integer initializer correction is integrated at `3a3919dd7a`
+(worker `8991e99d56`). Managed run `20261202T194015-e83eb7c6ae96`
+passed the complete operand leaf: 11.790 seconds building and 14.205 seconds
+for a fresh 960-module / 77,027-declaration audit. All 958 captured proof
+sources in its scope match delivery; two modules are regenerated certificates.
+The independent Astra Max reviewer confirmed that it resolves the earlier
+all-attempt call-site finding: the actual positive assignment cursor is derived
+without the allowed-name guard, and zero/positive cases compare the entire
+physical result before projecting the declaration return. The failed
+`20261202T193611-69d61c05750c` remains retained as failed.
+
+The scanner consumer batch `20261202T194519-acb3a0cd5753` subsequently
+passed BasicStatements, BodyFrame, SingleSelectors and PackedReplay. Its
+16.345-second build and fresh 6.948-second audit cover 1,304 modules /
+101,924 declarations. All 1,291 captured proof sources match integration
+`544ab49ca4` (worker `ab0d6ac368`); the other 13 modules are regenerated
+certificates. The earlier `20261202T193724-8b8fd218b946` failed on the
+package replay footer equality and remains failed. Both successes used the
+shared CPU 5, with the automatic one worker/thread allocation.
+
+These are generic full-result substitutions, not yet a complete physical
+acceptance endpoint. Main/local declaration replay and Character/String eager
+calls, ranked statement scanners, the concrete public callbacks and package
+completion/unit substitution remain required. The lead owns the outer typed
+Analyze_Application composition and final endpoint transport; the three Astra
+Max subthreads own statement scanners, declaration scanners and package-unit
+completion respectively. Existing source and native jobs retain their frozen
+inputs and CPU allocations.

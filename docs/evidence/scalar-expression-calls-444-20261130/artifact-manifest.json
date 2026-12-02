@@ -25899,6 +25899,56 @@
     "sha256_uncompressed": "76a99204ab994c931f6909d2f2d08ef6edf47a938a0c4fc8b909353ac36d30ab",
     "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T193311-6e92ce718903/lean-focused.log"
   },
+  "runs/20261202T193611-69d61c05750c/events.jsonl.gz": {
+    "bytes": 306043,
+    "sha256_uncompressed": "252428a128c056b086b5ccbb99cc17af43fa22587cbb043326f76d0086a5e166",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T193611-69d61c05750c/events.jsonl"
+  },
+  "runs/20261202T193611-69d61c05750c/reports/0/lean-focused.log.gz": {
+    "bytes": 7604,
+    "sha256_uncompressed": "2b4a67af9c0a9ffb0e961a6e4679742badcb46ac31254ab4098dc3425a697fcd",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T193611-69d61c05750c/reports/0/lean-focused.log"
+  },
+  "runs/20261202T193724-8b8fd218b946/events.jsonl.gz": {
+    "bytes": 307671,
+    "sha256_uncompressed": "9b67d8fd4bb459b6e39a731250bf8872695fe18245dee54cf134b2b5cbd7ec27",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T193724-8b8fd218b946/events.jsonl"
+  },
+  "runs/20261202T193724-8b8fd218b946/reports/0/lean-focused.log.gz": {
+    "bytes": 6102,
+    "sha256_uncompressed": "8afcf2a790a5966ebcb62a5816c97f1efb83fc84e335305c3ae9537ea22f701d",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T193724-8b8fd218b946/reports/0/lean-focused.log"
+  },
+  "runs/20261202T194015-e83eb7c6ae96/events.jsonl.gz": {
+    "bytes": 306554,
+    "sha256_uncompressed": "0db622af61c70124c20281c3893fd7ba54077cd82c7bc6cb65410e97d830f6b0",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T194015-e83eb7c6ae96/events.jsonl"
+  },
+  "runs/20261202T194015-e83eb7c6ae96/lean-focused-evidence.json.gz": {
+    "bytes": 41063,
+    "sha256_uncompressed": "31b6bf353dd4f1fbf4d7be9b1eb10f723b8387c095dcda884fa8d19944e1f51d",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T194015-e83eb7c6ae96/lean-focused-evidence.json"
+  },
+  "runs/20261202T194015-e83eb7c6ae96/lean-focused.log.gz": {
+    "bytes": 47491,
+    "sha256_uncompressed": "e041bd08fd1e73d2b27b50c51f81eff2fe6142c4b761f3adae62395d94005876",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T194015-e83eb7c6ae96/lean-focused.log"
+  },
+  "runs/20261202T194519-acb3a0cd5753/events.jsonl.gz": {
+    "bytes": 308416,
+    "sha256_uncompressed": "45b169d758d46d66b36a4ff13bdf7300b967fb55aac480eb0dadbd50bd68f7a2",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T194519-acb3a0cd5753/events.jsonl"
+  },
+  "runs/20261202T194519-acb3a0cd5753/lean-focused-evidence.json.gz": {
+    "bytes": 57163,
+    "sha256_uncompressed": "22a03145b2ccec747426622b06c4038dbf21fbf007cf36785ab4d0d5f09be1cf",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T194519-acb3a0cd5753/lean-focused-evidence.json"
+  },
+  "runs/20261202T194519-acb3a0cd5753/lean-focused.log.gz": {
+    "bytes": 65989,
+    "sha256_uncompressed": "03cf8f9916cb33cec48bbeeabb03ae6e84d79a54034f33334032c4a7f663786d",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T194519-acb3a0cd5753/lean-focused.log"
+  },
   "source-interface-integration-20261202/control-donor-manifest.json.gz": {
     "bytes": 441139,
     "sha256_uncompressed": "d6b59e321ee333e7b82719758b5d63b3ae6aabb204c418fa3ad7c54900c137e5",

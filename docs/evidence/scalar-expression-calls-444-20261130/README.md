@@ -3684,3 +3684,20 @@ correcting the positional assembly after the bounds field was added. Source
 tokens, expected bodies and semantic statements are unchanged. These two
 assembly repairs still require Lean validation after the productive source
 batch releases its workspace; its earlier failures remain failures.
+
+### Eager-call and consumer audits — December 2, 19:46 UTC
+
+The [next response checkpoint](../../reviews/review-scalar-endpoints-20261202/README.md#eager-scalar-call-and-scanner-consumers--1946-utc)
+records the eager initializer and four scanner-consumer successes, their
+captured-input comparisons and remaining concrete callbacks. This packet
+retains `20261202T194015-e83eb7c6ae96` and
+`20261202T194519-acb3a0cd5753` with their successful audits, and their failed
+predecessors `20261202T193611-69d61c05750c` and
+`20261202T193724-8b8fd218b946` without relabeling.
+
+Independent static review of source-assembly repair `81f84956cd` confirmed
+the exact NativeHelpers blob `ce412d5b541f4586a036efd9d428d1f322683f5e`
+and Flow blob `90bf6fea1792790d7917f484306fecb414f3a1c4`. It checks the
+Reads_Flow_Bounds header/body pair and all nine Flow fields; the Joined token
+witness is byte-identical. The reviewer ran no proof or test. Validation of
+these two repairs remains pending while the existing source batch completes.
