@@ -11,6 +11,18 @@ open PackageObjectNative
 
 attribute [local irreducible] scalarValue booleanValue checkInteger checkBoolean integerResult reachedSource
 
+noncomputable def integerOperand (file : OriginalFile) (ctx : EntryContext) (before : Facts)
+    (scope : Scope) (s : PackageObjectNative.Frame) : Option CheckedInteger :=
+  let native := initializationContext s.result.object.frame s.first s.last
+  let g := (readers file native ctx scope before ⟨s.first, s.last⟩).integer .allElements (PackageStored.initial ctx native)
+  checkInteger g (scope.caller ctx before) (scope.earlier (initialState ctx.schema)) s.result.object.initFirst (scope.flow ctx before)
+
+noncomputable def booleanOperand (file : OriginalFile) (ctx : EntryContext) (before : Facts)
+    (scope : Scope) (s : PackageObjectNative.Frame) : Option CheckedBoolean :=
+  let native := initializationContext s.result.object.frame s.first s.last
+  let g := conditionOperand ((readers file native ctx scope before ⟨0, 0⟩).condition .allElements) (PackageStored.initial ctx native)
+  checkBoolean g (scope.caller ctx before) (scope.earlier (initialState ctx.schema)) s.result.object.initFirst (scope.flow ctx before)
+
 /-- A successful physical Integer branch constructs one original checked row,
 preserves the stored initializer state, and covers its complete read footprint.
 The callback, semantic term and effect table all use this same parsing result. -/
@@ -39,7 +51,7 @@ theorem scalar_row {file : OriginalFile} {bound info ctx before}
     (freshRow : ∀ old ∈ s.result.object.frame.scalarNames, old.first ≠ s.first)
     (address : ApplicationPackageFrameLayout.rowAddress info .integer ⟨s.first, s.last, 0, 0⟩ = .local s.first)
     (read : scalarStep (calls file reader cells) s = some out) :
-    ∃ value : CheckedInteger,
+    ∃ value : CheckedInteger, integerOperand file ctx before scope s = some value ∧
       let d := originalInteger file span scope s.first (decide (s.constantEnd = 0)) s.constraint.bounds value
       d.Form ctx before ∧ d.admit ctx before = some value.bounds ∧ d.PackageShape prior ∧
         Stored bound info ctx (initializationContext out.result.object.frame s.first s.last) (d.next ctx before value.bounds) ∧
@@ -70,7 +82,7 @@ theorem scalar_row {file : OriginalFile} {bound info ctx before}
   have exactReads : out.result.reads = (ReadEffects.complete ⟨c, scope.catalog, none⟩
       (.integer value.original.value.term) value.original.value.entries).stateReads := by
     rw [scalar_reads read, full, effects]
-  refine ⟨value, form, admitted, shaped, next, ?_⟩
+  refine ⟨value, checked, form, admitted, shaped, next, ?_⟩
   rw [← library]
   exact integer_covered (library.symm ▸ layout) role (library.symm ▸ capacity) (library.symm ▸ summaries) exactReads
 
@@ -101,7 +113,7 @@ theorem boolean_row {file : OriginalFile} {bound info ctx before}
     (freshRow : ∀ old ∈ s.result.object.frame.booleanNames, old.first ≠ s.first)
     (address : ApplicationPackageFrameLayout.rowAddress info .boolean ⟨s.first, s.last, 0, 0⟩ = .local s.first)
     (read : booleanStep (calls file reader cells) s = some out) :
-    ∃ value : CheckedBoolean,
+    ∃ value : CheckedBoolean, booleanOperand file ctx before scope s = some value ∧
       let d := originalBoolean file span scope s.first (decide (s.constantEnd = 0)) value
       d.Form ctx before ∧ d.admit ctx before = some () ∧ d.PackageShape prior ∧
         Stored bound info ctx (initializationContext out.result.object.frame s.first s.last) (d.next ctx before ()) ∧
@@ -132,7 +144,7 @@ theorem boolean_row {file : OriginalFile} {bound info ctx before}
       (.boolean value.original.value.term) value.original.value.entries).stateReads := by
     rw [boolean_reads read, raw, full]
     exact congrArg ScalarReadEffects.ReadEffect.stateReads effects
-  refine ⟨value, form, admitted, shaped, next, ?_⟩
+  refine ⟨value, checked, form, admitted, shaped, next, ?_⟩
   rw [← library]
   exact boolean_covered (library.symm ▸ layout) role (library.symm ▸ capacity) (library.symm ▸ summaries) exactReads
 

@@ -13,6 +13,49 @@ open PackageObjectNative ApplicationPackageRoutineClosedFrames PackageNative App
 
 attribute [local irreducible] PackageBindings.stateUnion PackageBindings.Metadata.effectCells
 
+def nextLocalFrame (c : OrdinaryCalls) (file : OriginalFile) (h : PackageHeader)
+    (catalog : Visibility.Catalog) (state : InitializationFrame) : InitializationFrame :=
+  let object := c.object file.prefixBytes state.frame h.signature.info true catalog
+  {state with frame := object.result.frame, reads := PackageBindings.stateUnion state.reads object.reads}
+
+/-- Each positive local iteration retains its actual declaration and the
+abstract state used to interpret the next RHS, ending at the original begin. -/
+inductive LocalDeclarations (file : OriginalFile) (bound : Nat) (c : OrdinaryCalls) (h : PackageHeader)
+    (catalog : Visibility.Catalog) (prior : Prefix) (ctx : EntryContext) :
+    InitializationFrame → Facts → List Declaration → InitializationFrame → Prop
+  | done {s before} (opening : c.primitives.takeToken file.prefixBytes s.frame.position (.word "begin") ≠ 0) :
+      LocalDeclarations file bound c h catalog prior ctx s before [] s
+  | step {s before d} {a : d.target.Abstract} {rest final}
+      (unopened : c.primitives.takeToken file.prefixBytes s.frame.position (.word "begin") = 0)
+      (parsed : ∃ reader cells, readLocalDeclaration file reader cells bound h.signature.info ctx before catalog prior s.frame
+        (nextLocalFrame c file h catalog s).frame.position = some d)
+      (admitted : d.admit ctx before = some a)
+      (later : LocalDeclarations file bound c h catalog prior ctx (nextLocalFrame c file h catalog s)
+        (d.next ctx before a) rest final) :
+      LocalDeclarations file bound c h catalog prior ctx s before (d :: rest) final
+
+theorem LocalDeclarations.unique {file bound c h catalog prior ctx s before rows final rows' final'}
+    (one : LocalDeclarations file bound c h catalog prior ctx s before rows final)
+    (two : LocalDeclarations file bound c h catalog prior ctx s before rows' final') :
+    rows = rows' ∧ final = final' := by
+  induction one generalizing rows' final' with
+  | done opening =>
+    cases two with
+    | done => exact ⟨rfl, rfl⟩
+    | step unopened => exact False.elim (opening unopened)
+  | step unopened parsed admitted _ ih =>
+    cases two with
+    | done opening => exact False.elim (opening unopened)
+    | step _ other otherAdmitted rest =>
+      obtain ⟨r, pool, read⟩ := parsed
+      obtain ⟨r', pool', otherRead⟩ := other
+      have same := Option.some.inj (read.symm.trans ((readLocalDeclaration_callbacks
+        (reader := r) (cells := pool) (other := r') (otherCells := pool')).trans otherRead))
+      cases same
+      cases Option.some.inj (admitted.symm.trans otherAdmitted)
+      obtain ⟨rowsEqual, finalEqual⟩ := ih rest
+      exact ⟨congrArg (List.cons _) rowsEqual, finalEqual⟩
+
 /-- The original local loop supplies an ordered, checked declaration list.
 Every row and nested actual uses the same completed prefix, and every read
 is included in the final native read mask. -/
@@ -34,6 +77,7 @@ theorem locals_sequence {file : OriginalFile} {bound ctx catalog prior c h state
     (globals : ∀ i, 0 < i → i ≤ h.signature.info.states.length →
       (h.signature.info.stateAt i).name.first < state.frame.position) :
     ∃ rows after,
+      LocalDeclarations file bound c h catalog prior ctx state before rows final ∧
       Formed ctx before rows ∧ checkDeclarations ctx before rows = some after ∧
       LocalState bound h.signature.info ctx final.frame after ∧
       final.frame.position ≤ file.prefixBytes.length + 1 ∧
@@ -43,7 +87,7 @@ theorem locals_sequence {file : OriginalFile} {bound ctx catalog prior c h state
       (∀ cell ∈ h.signature.info.effectCells state.reads, cell ∈ h.signature.info.effectCells final.reads) := by
   induction source generalizing before with
   | done state opening =>
-    exact ⟨[], before, trivial, rfl, stored, position, by simp, by simp,
+    exact ⟨[], before, .done opening, trivial, rfl, stored, position, by simp, by simp,
       by simp [packageInitializerReads], fun _ member => member⟩
   | step state final opening fresh advances tail ih =>
     let object := c.object file.prefixBytes state.frame h.signature.info true catalog
@@ -57,9 +101,9 @@ theorem locals_sequence {file : OriginalFile} {bound ctx catalog prior c h state
     have live : (run (calls file reader cells) file.prefixBytes state.frame h.signature.info true catalog).object.frame.position ≠ 0 := by
       rw [← objectResult]
       exact Nat.ne_of_gt (Nat.lt_of_le_of_lt (Nat.zero_le _) advances)
-    obtain ⟨_, bounded, d, a, site, form, admitted, shape, kept, effects⟩ :=
+    obtain ⟨_, bounded, d, a, parsed, site, form, admitted, shape, kept, effects⟩ :=
       local_step reader cells valid start position extent stored path library role known safe summaries capacity globals live
-    rw [← objectResult] at bounded site kept
+    rw [← objectResult] at bounded parsed site kept
     rw [← objectReads] at effects
     have arrays := local_run_arrays reader rfl live
     rw [← objectResult] at arrays
@@ -68,13 +112,13 @@ theorem locals_sequence {file : OriginalFile} {bound ctx catalog prior c h state
       change SameDeclarations (CatalogDeclarations.lookup catalog object.result.frame.arrayNames.types) _
       rw [arrays]
       exact known
-    obtain ⟨rows, after, formed, checked, finalStored, finalBound, ordered, shapes, covered, accumulated⟩ :=
+    obtain ⟨rows, after, originals, formed, checked, finalStored, finalBound, ordered, shapes, covered, accumulated⟩ :=
       ih (d.next ctx before a) (Nat.le_trans start (Nat.le_of_lt advances)) bounded kept knownNext
         (fun i positive active => Nat.lt_trans (globals i positive active) advances)
     have firstUnit : d.site.unit = file.kind := by rw [site]; rfl
     have firstStart : d.site.span.first = state.frame.position - (file.first - 1) := by rw [site]; rfl
     have firstEnd : d.site.span.after = next.frame.position - (file.first - 1) := by rw [site]; rfl
-    refine ⟨d :: rows, after, ?_, ?_, finalStored, finalBound, ?_, ?_, ?_, ?_⟩
+    refine ⟨d :: rows, after, .step opening ⟨reader, cells, parsed⟩ admitted originals, ?_, ?_, finalStored, finalBound, ?_, ?_, ?_, ?_⟩
     · refine ⟨form, ?_, ?_⟩
       · intro other member
         have orderedRow := ordered other member
