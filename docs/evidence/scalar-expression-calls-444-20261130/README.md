@@ -3806,3 +3806,38 @@ package history establish the declaration domains, without assuming Main
 acceptance or the physical result being proved. This was a code review, not
 an additional proof run. The packed Unit callback, public endpoints, current
 source migration and complete combined audit remain outstanding.
+
+### Public caller repair and resource handoff — December 2, 22:07 UTC
+
+Package-completion retries `20261202T215227-ee26320762a0` and
+`20261202T220307-e4c7354b50e9` remain failures. In the latter the complete
+`ScalarWorkerPackageCompletion` module compiled at the original heartbeat
+settings in 28 seconds; its enclosing Unit module reached its first elaboration
+and still needs callback/record-reduction repairs. This is not a successful
+combined focused audit.
+
+Public run `20261202T215338-b22b70cd01eb` was interrupted at 22:02:46 UTC
+after reporting two caller wiring errors. It also began an unexpected duplicate
+source-certificate build: the estimate had counted existing objects without
+checking their Lake dependency hashes. After confirming matching source, tool
+and script inputs against successful idle delivery run
+`20261202T175937-705196a642a4`, the scanner retained an immutable three-family
+packet for OutputBodyLines3, OutputBodyLines6 and OutputBodyCertificate. Its
+manifest SHA-256 is
+`f18ff5ace6f2bd09e710d9d8efc434701fb0a3ae49d03962dcb47a2e84a72880`;
+the 16 source dependencies match, and all 48 products (570,230,938 bytes) were
+installed only after the recipient lease was free. The interrupted run is
+retained as interrupted, and a repaired public check is separately pending in
+`20261202T220523-22ea8d7df742`. No active workspace was used as a cache donor.
+
+Root source run `20261202T211431-6dbba039d9de` was temporarily suspended
+21:51:02–22:01:49 UTC while these dependent checks used CPU 5. Its 646.65-second
+second suspension preserved process memory and proof progress; elapsed build
+time therefore includes suspension. It resumed on CPU 3. At 22:01:22, the
+existing native run was constrained in place to CPUs 0–2 and three effective
+reserved workers, with every observed descendant/thread verified. Its original
+`-j4` flag remains unchanged; affinity enforces the temporary three-CPU share.
+The existing three-worker source batch remains on CPUs 4, 6 and 7, and the
+public check has CPU 5. This uses the host's eight-CPU allocation without
+restarting a native or assignment proof. The original launch records and
+resource-adjustment events preserve both settings.
