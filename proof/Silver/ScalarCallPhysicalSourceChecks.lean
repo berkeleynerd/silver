@@ -12,6 +12,7 @@ public import Silver.FunctionSourceParts.CallsArrayActual
 public import Silver.PredicateNativeHelpersCandidate
 public import Silver.OutputSourceBridge
 public import Silver.ScalarFlowWrapperReviewedSource
+public import Silver.ComposeContractSourceCandidate
 
 @[expose] public section
 
@@ -43,6 +44,9 @@ theorem actualSources : Sources Silver.Source.outputBodyTokens := by
       character := ConditionNative.actual_character, text := NativeText.Contracts.actual_checked,
       literal := NativeText.LiteralSource.actual_checked
       scalars := by rw [shape]; exact helpers.scalarHelpers
+      primitiveAdapters := by
+        rw [shape]
+        exact ⟨Compose.SourceBridge.candidate_adapters.1, Compose.SourceBridge.candidate_adapters.2.1⟩
       wrappers := by rw [shape]; exact FlowWrappers.reviewed_checked }
     models := ConditionNative.actual_relation_models, tail := ConditionNative.actual_tail,
     modelContracts := by rw [shape]; exact helpers.modelContracts

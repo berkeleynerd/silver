@@ -10,6 +10,7 @@ public import Silver.ScalarOutputLiteralSource
 public import Silver.ScalarOutputReaderPolicy
 public import Silver.ScalarFlowBindingSource
 public import Silver.PredicateFunctionCallNative
+public import Silver.ScalarCallPhysicalPrimitiveImports
 
 @[expose] public section
 
@@ -36,6 +37,7 @@ structure RelationSources (tokens : List String) : Prop where
   text : NativeText.Contracts.Checked tokens
   literal : LiteralSource.Checked tokens
   scalars : Predicate.Native.ScalarHelpers.Checked tokens
+  primitiveAdapters : ScalarPrimitives.Checked tokens
   wrappers : FlowWrappers.Checked tokens
 
 structure IntegerContracts (tokens : List String) : Prop where
@@ -122,9 +124,9 @@ structure Execution (tokens : List String) (w : PhysicalWorkers) : Prop where
   condition : ConditionExecution tokens w
   text : StringExecution tokens w
   scalar : Predicate.Native.ScalarHelpers.Checked tokens → Predicate.Native.ScalarHelpers.DefinitionEquations w.helpers
-  /-- The lexical and interval primitives interpret the imports of the selected
-  scalar helper bodies. Their library meaning is independent of the caller. -/
-  primitive : Predicate.Native.ScalarHelpers.PrimitiveMeaning w.helpers
+  /-- The selected scalar helpers call the interpreted lexical, interval and
+  scalar-expression libraries on the same worker slots for every caller. -/
+  primitiveImports : ScalarPrimitives.Checked tokens → ScalarPrimitives.Imports w.helpers
 
 /-- Native postcondition interpretations are separate from execution of the
 selected expressions. Each one concerns the native result and its direct
@@ -183,7 +185,7 @@ theorem returnContracts (s : Sources tokens) (exec : Execution tokens w) (native
   text a f valid flow := {
     step := fun state legal => (native.textStep s.strings.stepDeclaration a f valid flow state legal).1
     progress := fun state legal => (native.textStep s.strings.stepDeclaration a f valid flow state legal).2 }
-  scalar := exec.primitive
+  scalar := (exec.primitiveImports s.relations.primitiveAdapters).meaning
 
 def library (s : Sources tokens) (exec : Execution tokens w) (native : NativeContracts tokens w) : PhysicalLibrary :=
   ⟨w, bodyEquations s exec native, returnContracts s exec native⟩
