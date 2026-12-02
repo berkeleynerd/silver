@@ -10,7 +10,7 @@ open Predicate Compose Packages PackageBindings ApplicationPackages
 open ExpressionFunctions ExpressionFunctions.PackageNative Initializers ApplicationPackageBodies
 open ReadEffects.Locality
 
-private theorem OutputAt.start {file catalog static formal s out v} (source : OutputAt file catalog static formal s out v)
+theorem OutputAt.start {file catalog static formal s out v} (source : OutputAt file catalog static formal s out v)
     (bounded : s.frame.position ≤ file.prefixBytes.length + 1) :
     s.frame.position < outputStart file.prefixBytes s := by
   let text := file.prefixBytes
