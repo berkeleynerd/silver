@@ -54,7 +54,7 @@ def FrameDomain (text : Source) (c : Predicate.Native.Context) (f : AtomSource.F
     f.declarationCount ≤ Silver.ScalarExpression.maxBindings ∧
     FunctionBindings.ValidMetadata text f.catalog.locals ∧ IntegerSubtypes.ValidEnvironment text f.catalog.subtypes ∧
     f.catalog.library.completed ≤ f.catalog.library.routines.length ∧ f.catalog.library.Typed ∧
-    f.facts.count ≤ Silver.ScalarExpression.maxBindings ∧ f.facts.model.scalars.Bounded ∧
+    f.facts.count ≤ Silver.ScalarExpression.maxBindings ∧ f.facts.model.scalars.Bounded ∧ f.facts.path.Bounded ∧
     c.Typed ∧
     ScalarFunctions.Visibility.FormalNamesTyped f.catalog.formals ∧ ScalarReadEffects.WatchedObject.Typed f.watch ∧
     (f.catalog.role ≠ .noUserCalls → Predicate.Native.ValidContext text c ∧ Predicate.Native.ValidFlow c f.facts ∧
