@@ -225,7 +225,7 @@ theorem boolean_component_projection {file : OriginalFile} (ctx : ParseContext) 
     (bound : p ≤ file.prefixBytes.length + 1) (valid : ScalarExpression.Native.ValidText file.prefixBytes)
     (mask : ScalarExpression.ValidMask file.prefixBytes policy.mask.first policy.mask.after)
     (contextMask : ScalarExpression.ValidMask file.prefixBytes ctx.maskFirst ctx.maskAfter) (arrays : ctx.ArraysReady file.prefixBytes)
-    (integer : ∀ q, q ≤ file.prefixBytes.length + 1 →
+    (integer : ∀ q, p < q → q ≤ file.prefixBytes.length + 1 →
       calls.integer file.prefixBytes ctx q facts catalog {policy with mode := .noElements} cells =
         integerResult ⟨ctx, catalog, policy.watch⟩ bodies (model facts) (indices.read q)) :
     let f : Frame := ⟨file.prefixBytes, ctx, cells, catalog, policy⟩
@@ -260,7 +260,8 @@ theorem boolean_component_projection {file : OriginalFile} (ctx : ParseContext) 
     have member : i.item ∈ ctx.arrayNames := ArrayBindings.binding_mem (Nat.pos_of_ne_zero present) (ArrayBindings.lookup_bound ..)
     have itemValid := (arrays.member_valid member).2.1.1
     rw [index_grammar indices model bodies facts head member kind itemValid]
-    have index : i.readIndex (calls.integer i.text) = integerResult origin bodies (model facts) (indices.read i.opened) := integer i.opened extent.2
+    have index : i.readIndex (calls.integer i.text) = integerResult origin bodies (model facts) (indices.read i.opened) :=
+      integer i.opened extent.1 extent.2
     rw [index]
     exact physical_index i origin model bodies indices rfl extent.1 extent.2
 

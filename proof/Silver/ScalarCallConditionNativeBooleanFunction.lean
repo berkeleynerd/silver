@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarCallConditionNativeBooleanLeaf
+public import Silver.ScalarCallWrittenInputChecks
 
 @[expose] public section
 
@@ -51,5 +52,39 @@ theorem boolean_function_checked {file : OriginalFile} {ctx : ParseContext} {cat
     (fun pair => some (⟨flagCallResult file p call, pair.1, pair.2⟩ : ConditionReading)) =
     some ⟨flagCallResult file p call, facts, facts⟩ ↔ check = some .boolean
   by_cases ok : check = some .boolean <;> simp [ok, WrittenCall.entry]
+
+/-- The selected physical function and the checked Boolean grammar return
+the same cursor and effects. The declared signature and each reached input
+supply the domain checks at the actual call, including nested associations. -/
+theorem boolean_function_projection {file : OriginalFile} {ctx : ParseContext}
+    (catalog : Visibility.Catalog) (policy : NativeInput.Policy) (facts : ActiveFlow)
+    (model : ActiveFlow → Flow) {defs packages} (capture : ScalarFunctions.Frame)
+    (locals : catalogSignatures catalog.locals ctx.arrayTypes = defs.map Definition.signature)
+    (summaries : packages.map Packages.SummaryRoutineEntry.summary = ApplicationPackageCalls.completedEnvironment catalog.library)
+    (completed : catalog.library.completed ≤ catalog.library.routines.length)
+    (g : InputGrammar file.prefixBytes ReadExpression) (read : FunctionBindings.Formal → Nat → NativeInput.Result)
+    (children : ∀ formal q, q ≤ file.prefixBytes.length + 1 →
+      read formal q = NativeInput.projected ⟨ctx, catalog, policy.watch⟩ (g.read formal q))
+    {p : Nat} (start : file.first ≤ p) (bound : p ≤ file.prefixBytes.length + 1) (valid : file.Valid)
+    (inputs : ∀ f q v, p < q → q ≤ file.prefixBytes.length + 1 → g.At f q v →
+      PayloadFacts file (callerAt ctx) q v ∧ v.value.term.check (callerAt ctx)
+        (checkAt (expressionActualOps (callerAt ctx)) v.value.nested (selectedBodies catalog defs packages capture))
+        (model facts) (formalType f ctx.arrayTypes) = true) :
+    let value := UserCall.implementation.eval file ctx catalog policy.mask policy.watch p .boolean read
+    (if value.after = 0 then NativeInput.invalid else ⟨value.after, value.reads⟩) =
+      leafProjection ⟨ctx, catalog, policy.watch⟩
+        ((checkedRelations (fun _ => flagFunction file ctx catalog policy.mask g)
+          (opaqueOutcomes ctx model (selectedBodies catalog defs packages capture))).read facts p) := by
+  dsimp only
+  rw [boolean_function_fields file ctx catalog policy facts g read children bound]
+  cases parsed : readWrittenCall file.text ctx catalog policy.mask g.read p .boolean with
+  | none => simp [checkedRelations, flagFunction, parsed]
+  | some call =>
+    have source : WrittenCallAt file.text ctx catalog policy.mask g p .boolean call := (readWrittenCall_iff bound).mp parsed
+    have checked := source.check_selected_body start bound valid locals summaries completed capture (model facts) inputs
+    rw [source.header.result_type] at checked
+    have found := (boolean_function_checked model (selectedBodies catalog defs packages capture) facts parsed).mpr checked
+    rw [found]
+    simp only [flagFunction, parsed, Option.map_some]
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative
