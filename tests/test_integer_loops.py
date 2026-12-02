@@ -5,13 +5,14 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tests.test_shared_bindings import SharedBindingsTests, output, program
+from tests import test_shared_bindings as shared
+from tests.test_shared_bindings import output, program
 
 
 class IntegerLoopsTests(unittest.TestCase):
-    check = SharedBindingsTests.check
-    compile = SharedBindingsTests.compile
-    run_program = SharedBindingsTests.run_program
+    check = shared.SharedBindingsTests.check
+    compile = shared.SharedBindingsTests.compile
+    run_program = shared.SharedBindingsTests.run_program
 
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory(prefix='silver integer loops-')

@@ -309,13 +309,15 @@ During declaration elaboration, each String operand in source order must also
 leave nonempty inferred first- and last-index intervals for the accumulated
 prefix, until the first dynamic-input operand. This includes String comparisons
 inside Boolean initializers and operands inside parentheses. A definitely empty
-prefix takes the next operand's bounds. Otherwise, a definitely nonempty prefix
-keeps its first-index interval; a possibly empty prefix joins that interval with
-the next operand's. The extreme last indices, computed from that first-index
-interval and the accumulated minimum and maximum lengths, must both fit Integer.
-If the result can be null, its last-index interval also includes the right
-operand's last-index interval. This conservative elaboration rule keeps inferred
-String bounds representable; it is a Silver restriction, not an Ada grouping rule.
+prefix takes both the next operand's first- and last-index intervals directly.
+Otherwise, a definitely nonempty prefix keeps its first-index interval; a possibly
+empty prefix joins that interval with the next operand's. In these latter two
+cases, the extreme last indices are the resulting first-index extremes plus the
+accumulated minimum and maximum lengths respectively, minus one; both must fit
+Integer. If the accumulated minimum length is zero, this computed last-index
+interval also includes the right operand's last-index interval. This conservative
+elaboration rule keeps inferred String bounds representable; it is a Silver
+restriction, not an Ada grouping rule.
 A dynamic initializer must have exactly one dynamic
 occurrence and no nonempty non-input contribution, since it executes before guards
 and must fit for every `d <= 4096`. Such an object and `D` share the symbolic
