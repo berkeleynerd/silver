@@ -27,7 +27,7 @@ theorem MaskTrace.coverage {file ctx catalog bodies lengths initial code final f
   | iteration source selected _ fresh _ _ inside tail =>
     exact (loop_coverage env source selected).sequence ((inside (env.inner _ (fresh env.role))).sequence (tail env))
 
-private theorem footprint_frame {file p scope before prior} (entry : OriginalBody.Entry (file := file) p scope before)
+theorem footprint_frame {file p scope before prior} (entry : OriginalBody.Entry (file := file) p scope before)
     (role : scope.catalog.role = .packageRoutine) (closed : ClosedFunctionContext scope.ctx)
     (stored : prior.StoredReads scope.catalog.library) : FootprintFrame scope.ctx scope.catalog p.layout prior := by
   obtain ⟨bound, equal, _⟩ := package_frame (caller_at entry) role

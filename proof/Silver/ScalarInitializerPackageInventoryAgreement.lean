@@ -73,4 +73,8 @@ theorem Program.unique_of_bodies {imports reader sources represented ambient ans
   obtain ⟨rfl, rfl, rfl⟩ := sameSpecification began began' read read'
   rfl
 
+theorem Program.unique {imports reader sources represented ambient answer}
+    (one two : Program imports reader sources represented ambient answer) : one = two :=
+  one.unique_of_bodies (body_agreement _) two
+
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application

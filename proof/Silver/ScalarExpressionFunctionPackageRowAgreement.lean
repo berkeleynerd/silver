@@ -16,6 +16,12 @@ abbrev BodyAgreement (file : OriginalFile) : Prop :=
   ∀ {h ready static env after code other}, BlockAt file h ready static env after code →
     BlockAt file h ready static env after other → code = other
 
+/-- Both readings unfold the same original scanner from the fixed post-output
+cursor to the native body exit, with the same catalogue and operand readers. -/
+theorem body_agreement (file : OriginalFile) : BodyAgreement file := by
+  intro h ready static env after code other one two
+  exact one.anchored.unique two.anchored
+
 theorem RoutineRow.agree_of_bodies {s row p library p₁ l₁ checks₁ p₂ l₂ checks₂}
     (bodies : BodyAgreement s.file)
     (one : RoutineRow s row p library p₁ l₁ checks₁) (two : RoutineRow s row p library p₂ l₂ checks₂) :
