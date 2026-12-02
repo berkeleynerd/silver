@@ -28,7 +28,7 @@ theorem default_frame_contracts {text : Source} {names : Environment} {first aft
       (defaultFrame names first after arrays
         (ArrayBindings.InitializerCells.ofList (values.map Integer.Interval.singleton)) elaborating) := by
   refine ⟨rfl, valid, named, mask, metadata, ?_, Nat.zero_le _, FunctionBindings.valid_empty text,
-    IntegerSubtypes.valid_empty text, Nat.zero_le _, ?_, Nat.zero_le _, ?_, ⟨Nat.zero_le _, Nat.zero_le _⟩,
+    IntegerSubtypes.valid_empty text, Nat.zero_le _, ?_, Nat.zero_le _, ?_, Predicate.Native.Context.Typed.empty,
     ScalarFunctions.Visibility.FormalNamesTyped.empty, True.intro, fun allowed => False.elim (allowed rfl)⟩
   · intro slot _ _
     change (ArrayBindings.InitializerCells.ofList (values.map Integer.Interval.singleton) slot).Bounded
