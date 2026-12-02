@@ -53,7 +53,7 @@ theorem loop_result {file p child scope before} (family : Family (file := file) 
   let inner := p.innerScope scope before r
   let inside := (loopCalls child scope).run s r
   have next := tails r frame copy.entered (states.forward (Nat.le_of_lt copy.advanced)) source.exit_fields.2.2.2.2
-  obtain ⟨code, read, traits⟩ := next.reading.decoded
+  obtain ⟨code, read, traits, childTrace⟩ := next.trace.decoded
   let block := Block.iteration (s.inner r) (scope.ctx.scalarNames.length + 1) header code .empty
   have original : Composition file scope.ctx scope.catalog s.bodies p.layout s.lengths before block out :=
     source.composed copy.checked entry.ready.scalars.count copy.space entry.mode (entry.ready.scalars.body entry.mode)
@@ -74,7 +74,14 @@ theorem loop_result {file p child scope before} (family : Family (file := file) 
     rw [source.ended]
     exact fixedAfter_result_bound _ _ ";" false (by decide)
   have kept := source.exit_fields.2.2.2.1.trans (congrArg ApplicationScan.allowProcedureCalls copy.checked.input)
-  exact ⟨⟨⟨block, original, ⟨⟨s.row r.bounds, rfl⟩, traits.1, trivial⟩, binders, disabled, traits.2.2.2, trivial⟩,
+  have endMasks : masks out = masks inside := by
+    change Masks.mk out.reads out.writes = Masks.mk inside.reads inside.writes
+    rw [show out.reads = inside.reads from source.exit_fields.2.1,
+      show out.writes = inside.writes from source.exit_fields.2.2.1]
+  have trace : MaskTrace file scope.ctx scope.catalog s.bodies s.lengths (masks before) block (masks out) := by
+    rw [endMasks]
+    exact .iteration copy.checked copy.selected copy.fresh childTrace .empty
+  exact ⟨⟨⟨block, original, ⟨⟨⟨s.row r.bounds, rfl⟩, traits.1, trivial⟩, binders, disabled, traits.2.2.2, trivial⟩, trace⟩,
     entry_with_facts entry out (Nat.le_trans entry.started (Nat.le_of_lt source.advanced)) bound ready.reader ready.hidden,
     kept, Nat.le_of_lt source.advanced⟩, source.advanced⟩
 

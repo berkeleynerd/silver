@@ -14,6 +14,9 @@ theorem Family.inner {file p scope} (family : Family (file := file) p scope) (be
 
 structure LoopFrame {file} (p : OriginalBody file) (scope : Scope) (before : ApplicationScan)
     (r : Loop.Result) (h : Loops.Header) (frame : FrameLayout) : Prop where
+  selected : Loop.Selected (p.loopSite scope before) h r
+  fresh : scope.catalog.role = .packageRoutine → ∀ state ∈ scope.catalog.library.states,
+    (p.loopSite scope before).binder.first ≠ state.name.first
   checked : Loop.Checks (p.loopSite scope before) h r
   advanced : before.scan.position < ((p.loopSite scope before).enter r).scan.position
   space : scope.ctx.scalarNames.length + 1 ≤ ArrayBindings.scalarLimit
@@ -30,7 +33,7 @@ theorem loop_frame {file p scope before r} (family : Family (file := file) p sco
     ∃ h frame, LoopFrame p scope before r h frame := by
   let s := p.loopSite scope before
   let inner := p.innerScope scope before r
-  obtain ⟨h, checked, allowed, advanced, space, next⟩ := entry.loopEntryFrame opened (family.flow _) (family.lengths _)
+  obtain ⟨h, selected, checked, allowed, advanced, space, next⟩ := entry.loopEntryFrame opened (family.flow _) (family.lengths _)
   by_cases role : scope.catalog.role = .packageRoutine
   · obtain ⟨bound, same, declarations, fields, _⟩ := package_frame (caller_at entry) role
     let frame := layout bound scope.catalog.library (s.inner r)
@@ -41,13 +44,13 @@ theorem loop_frame {file p scope before r} (family : Family (file := file) p sco
       rw [show (p.native inner).model = s.inner r from p.loop_model entry.model _]
       exact .packageBody bound role declarations (s.packageFields r fields fresh) (fun _ _ global _ =>
         checked.packageRange fresh fields entry.mode (entry.mode ▸ entry.ready.scalars).toBaseReady entry.compatible.count space global)
-    refine ⟨h, frame, checked, advanced, space, next frame copied, ?_, ?_⟩
+    refine ⟨h, frame, selected, fun _ => fresh, checked, advanced, space, next frame copied, ?_, ?_⟩
     · rw [same]
       exact s.packageAgreement r bound fresh
     · rw [same]
       exact s.packageBinder bound
   · have copied := entry.loopCaller (r := r) role family.mainStates (s.binder_after allowed entry.bounded)
-    refine ⟨h, p.layout, checked, advanced, space, next p.layout copied, ⟨fun _ => rfl, fun _ => rfl⟩, ?_⟩
+    refine ⟨h, p.layout, selected, fun packageRole => False.elim (role packageRole), checked, advanced, space, next p.layout copied, ⟨fun _ => rfl, fun _ => rfl⟩, ?_⟩
     generalize frameEq : p.layout = frame
     have caller : ProcedureCallNative.CallerFrame (SiteAt file scope before) frame := frameEq ▸ caller_at entry
     cases caller with

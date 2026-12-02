@@ -23,26 +23,25 @@ theorem tail_result {file p step scope before stop required} (statements : State
   have same : tailFrame scope = frame := by simp only [tailFrame, frame, ApplicationTail.fileFrame, entry.text]
   have original : frame.run (reader step) before stop required = out := same ▸ (tail_success positive).symm
   let legal := fun scan : ApplicationScan =>
-    p.Entry scope scan ∧ PriorStates scope scan ∧ scan.allowProcedureCalls = before.allowProcedureCalls
+    p.Entry scope scan ∧ PriorStates scope scan ∧ scan.allowProcedureCalls = before.allowProcedureCalls ∧
+      TracedReading p scope before.allowProcedureCalls before scan
   have leaf (input result : ApplicationScan) (valid : legal input) (_ : input.scan.position ≠ 0)
       (_ : atBodyStop file.prefixBytes input.scan.position stop = false)
-      (scanned : reader step file.prefixBytes scope.ctx input scope.catalog scope.procedures = result)
-      (advanced : input.scan.position < result.scan.position) :
-      ∃ piece, Composition file scope.ctx scope.catalog (p.sources.bodies scope.catalog) p.layout (p.sources.lengths [] scope.ctx)
-        input piece result ∧ p.Traits scope before.allowProcedureCalls piece ∧ legal result := by
+      (scanned : frame.statement (reader step) input = result)
+      (advanced : input.scan.position < result.scan.position) : legal result := by
     have called : step scope input = result := by
       change step ⟨file.prefixBytes, scope.ctx, scope.catalog, scope.procedures⟩ input = result at scanned
       rwa [← entry.text] at scanned
     clear scanned
     subst result
     obtain ⟨checked, _⟩ := statements valid.1 valid.2.1 (Nat.ne_of_gt (Nat.zero_lt_of_lt advanced))
-    obtain ⟨piece, source, properties⟩ := checked.reading.decoded
-    rw [valid.2.2] at properties
-    exact ⟨piece, source, properties, checked.entry, valid.2.1.forward checked.forward, checked.flag.trans valid.2.2⟩
-  obtain ⟨⟨code, body, properties, final⟩, stopped, forward, nonempty⟩ :=
-    ApplicationTail.original_composition (valid := legal) (property := p.Traits scope before.allowProcedureCalls)
-      original positive ⟨entry, prior, rfl⟩ (p.empty_traits ..) (p.append_traits (scope := scope)) leaf
-  exact ⟨⟨⟨code, body, properties⟩, final.1, final.2.2, forward⟩, stopped, nonempty⟩
+    have piece := checked.trace
+    rw [valid.2.2.1] at piece
+    exact ⟨checked.entry, valid.2.1.forward checked.forward, checked.flag.trans valid.2.2.1,
+      valid.2.2.2.append piece⟩
+  obtain ⟨⟨_, steps, _⟩, stopped, forward, nonempty⟩ := frame.original (reader step) before stop required original positive
+  have final := ApplicationTail.reading_preserves steps (valid := legal) ⟨entry, prior, rfl, TracedReading.empty ..⟩ leaf
+  exact ⟨⟨final.2.2.2, final.1, final.2.2.1, forward⟩, stopped, nonempty⟩
 
 def ChildTails {file} (p : OriginalBody file) (child : Tail) :=
   ∀ frame scope, Family (p.withLayout frame) scope → TailSound (p.withLayout frame) child scope
@@ -64,8 +63,8 @@ theorem statement_result {file p child scope} (family : Family (file := file) p 
     exact loop_result family entry states
       (fun r frame => recursion frame (p.innerScope scope before r) (family.inner before r frame)) accepted
   · rw [ite_eq_right loop] at accepted ⊢
-    obtain ⟨original, next, flag, forward⟩ := basic_result entry accepted
-    exact ⟨⟨original, next, flag, Nat.le_of_lt forward⟩, forward⟩
+    obtain ⟨_, next, flag, forward⟩ := basic_result entry accepted
+    exact ⟨⟨basic_traced entry accepted, next, flag, Nat.le_of_lt forward⟩, forward⟩
 
 def ReachedStatements {file} (p : OriginalBody file) (step : Reader) :=
   ∀ frame scope, Family (p.withLayout frame) scope → StatementSound (p.withLayout frame) step scope

@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarControlApplicationGuardFlow
+public import Silver.ScalarControlApplicationBasicMasks
 
 @[expose] public section
 
@@ -28,10 +29,13 @@ theorem PriorStates.forward {scope before after} (prior : PriorStates scope befo
   fun role state mem => Nat.lt_of_lt_of_le (prior role state mem) advanced
 
 structure Success {file} (p : OriginalBody file) (scope : Scope) (before after : ApplicationScan) : Prop where
-  reading : p.Reading scope before.allowProcedureCalls before after
+  trace : TracedReading p scope before.allowProcedureCalls before after
   entry : p.Entry scope after
   flag : after.allowProcedureCalls = before.allowProcedureCalls
   forward : before.scan.position ≤ after.scan.position
+
+theorem Success.reading {file p scope before after} (value : Success (file := file) p scope before after) :
+    p.Reading scope before.allowProcedureCalls before after := value.trace.reading
 
 def TailSound {file} (p : OriginalBody file) (child : Tail) (scope : Scope) :=
   ∀ {before stop required}, p.Entry scope before → PriorStates scope before →

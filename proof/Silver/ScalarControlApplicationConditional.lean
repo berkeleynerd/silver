@@ -25,8 +25,8 @@ theorem ArmWalk.decoded {file p child scope state finish} (walk : ArmWalk (file 
     have reached := Nat.le_trans (Nat.le_of_lt visit.advances) yes.forward
     have noStates := states.forward (after := finish.value) (position ▸ reached)
     let other := elseBranch child scope finish
-    obtain ⟨start, equal, no, returned, flag⟩ := else_reading tails noEntry noStates closing.branch
-    have noRead : p.Reading scope state.value.allowProcedureCalls start other := permission ▸ no
+    obtain ⟨start, equal, noMasks, no, returned, flag⟩ := else_reading tails noEntry noStates closing.branch
+    have noRead : TracedReading p scope state.value.allowProcedureCalls start other := permission ▸ no
     have afterFlow : after.scan.facts = other.scan.facts.join (accumulated item) := by
       rw [closing.closing]
       change other.scan.facts.join finish.yes = _
@@ -34,8 +34,10 @@ theorem ArmWalk.decoded {file p child scope state finish} (walk : ArmWalk (file 
     have permitted : after.allowProcedureCalls = other.allowProcedureCalls := by rw [closing.closing]; rfl
     refine ⟨item.branch.scan.facts.join other.scan.facts, FlowDomain.join entry family (flow_domain yes.entry)
       (flow_domain returned), permitted.trans (flag.trans permission), afterFlow.trans (finish_join visit _), ?_⟩
-    intro before out initial final
-    exact choice_reading frame yes (equal.trans negative) noRead rfl initial final
+    intro before out initial final initialMasks finalMasks
+    have inputMasks : masks start = masks item.branch := noMasks.trans (by rw [restored]; rfl)
+    have resultMasks : masks after = masks other := by rw [closing.closing]; rfl
+    exact choice_reading frame yes (equal.trans negative) inputMasks noRead rfl initial final initialMasks (finalMasks.trans resultMasks)
   | @more state item next finish visit again _ ih =>
     intro after closing entry states
     obtain ⟨guard, frame, yes⟩ := visit.positive_body family entry states tails
@@ -53,12 +55,13 @@ theorem ArmWalk.decoded {file p child scope state finish} (walk : ArmWalk (file 
     have nextFlag : next.value.allowProcedureCalls = state.value.allowProcedureCalls := by rw [selected]; exact yes.flag
     have falseFacts : next.value.scan.facts = item.whenFalse := by rw [selected]; rfl
     let remaining := Ordinary.withFacts after rest
-    have no := arms.reading next.value remaining rfl rfl
+    have no := arms.reading next.value remaining rfl rfl rfl rfl
     rw [nextFlag] at no
     refine ⟨item.branch.scan.facts.join rest, FlowDomain.join entry family (flow_domain yes.entry) arms.domain,
       arms.flag.trans nextFlag, arms.joined.trans (continue_join visit again rest), ?_⟩
-    intro before out initial final
-    exact choice_reading frame yes falseFacts no rfl initial final
+    intro before out initial final initialMasks finalMasks
+    have inputMasks : masks next.value = masks item.branch := by rw [selected]; rfl
+    exact choice_reading frame yes falseFacts inputMasks no rfl initial final initialMasks finalMasks
 
 /-- All of the clauses are real physical visits. The initial empty
 accumulator and the semicolon close give the same flow as the nested choices. -/
@@ -79,7 +82,7 @@ theorem conditional_result {file p child scope before} (family : Family (file :=
     rw [show output = conditional p child scope before from rfl, closing.closing, ← entry.text]
     exact fixedAfter_result_bound _ _ ";" false (by decide)
   have outFacts : FlowDomain p scope output.scan.facts := returned ▸ result.domain
-  exact ⟨⟨result.reading before output rfl returned, entry_with_facts entry output
+  exact ⟨⟨result.reading before output rfl returned rfl rfl, entry_with_facts entry output
     (Nat.le_trans entry.started (Nat.le_of_lt closing.advanced)) limit outFacts.reader outFacts.hidden,
     result.flag, Nat.le_of_lt closing.advanced⟩, closing.advanced⟩
 

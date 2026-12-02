@@ -111,7 +111,7 @@ theorem OriginalBody.Entry.loopEntryFrame {file p scope before} (entry : Origina
       (p.sources.lengths [] c).Valid c c.flow (p.sources.bodies scope.catalog)) :
     let s := p.loopSite scope before
     let inner := p.innerScope scope before r
-    ∃ h, Loop.Checks s h r ∧ s.allowed scanner = true ∧ before.scan.position < (s.enter r).scan.position ∧
+    ∃ h, Loop.Selected s h r ∧ Loop.Checks s h r ∧ s.allowed scanner = true ∧ before.scan.position < (s.enter r).scan.position ∧
       s.ctx.scalarNames.length + 1 ≤ ArrayBindings.scalarLimit ∧
       ∀ frame, ProcedureCallNative.CallerFrame (p.site inner (s.enter r)).procedure frame →
         (p.withLayout frame).Entry inner (s.enter r) := by
@@ -130,7 +130,7 @@ theorem OriginalBody.Entry.loopEntryFrame {file p scope before} (entry : Origina
     ⟨entry.ready.original, entry.ready.names, scalarReady, fun a b => c.flow_join a b,
       modelsRefinement_flow c [] scalarReady.size, fun _ => rfl, fun _ _ => rfl, length⟩
   have entered := (checked.entered entry.compatible.count).1
-  refine ⟨h, checked, permitted, advanced, space, ?_⟩
+  refine ⟨h, selected, checked, permitted, advanced, space, ?_⟩
   intro frame caller
   refine ⟨entry.text, p.loop_model entry.model _, entry.mode,
     innerReady, flow, entry.arrays, Nat.le_trans entry.started (Nat.le_of_lt advanced),
@@ -158,7 +158,7 @@ theorem OriginalBody.Entry.loopEntry {file p scope before} (entry : OriginalBody
     ∃ h, Loop.Checks s h r ∧ before.scan.position < (s.enter r).scan.position ∧
       s.ctx.scalarNames.length + 1 ≤ ArrayBindings.scalarLimit ∧ p.Entry inner (s.enter r) := by
   let s := p.loopSite scope before
-  obtain ⟨h, checked, allowed, advanced, space, next⟩ := entry.loopEntryFrame opened flow length
+  obtain ⟨h, _, checked, allowed, advanced, space, next⟩ := entry.loopEntryFrame opened flow length
   exact ⟨h, checked, advanced, space,
     next p.layout (entry.loopCaller localRole priorStates (s.binder_after allowed entry.bounded))⟩
 
