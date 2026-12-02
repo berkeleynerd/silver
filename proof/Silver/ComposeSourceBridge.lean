@@ -40,7 +40,7 @@ structure CheckedSource : Prop where
   arrayMetadata : ArrayBindings.SourceChecks.CheckedSource
   procedureMetadata : ProcedureBindings.SourceChecks.CheckedSource
   procedureDeclarations : ProcedureDeclarationNative.HighSourceChecks.CurrentChecked Source.outputBodyTokens
-  procedureDeclarationHelpers : ProcedureDeclarationNative.HelperSourceChecks.Checked Source.outputBodyTokens
+  procedureDeclarationHelpers : ProcedureDeclarationNative.HelperSourceChecks.CurrentChecked Source.outputBodyTokens
   imageLengths : Integer.Image.NativeSource.CheckedSource
   scalarExpressions : ScalarExpression.SourceChecks.CheckedSource
   names : Names.SourceBridge.CheckedSource
