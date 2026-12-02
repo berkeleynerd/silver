@@ -396,3 +396,53 @@ audit. The concrete public endpoints remain pending. Native-domain packed
 consumers are now checking in an isolated workspace with matching artifacts
 from the idle `171250` audit; its final outcome and transfer identity will be
 recorded separately. No live proof workspace was used as a cache seed.
+
+
+### Current-source migration and packed caller evidence — 21:18 UTC
+
+The packed-domain and Main-callback focused checks passed (`204323` and
+`211315`), with exact closure comparison to delivery. The
+[evidence record](../../evidence/scalar-expression-calls-444-20261130/README.md)
+retains their successful audits and the failed intermediate attempts.
+
+The frozen source aggregate failed 18 comparisons in
+`PredicateScalarBodyCandidate`: the old assignment signatures and bodies do
+not describe the current Function_Catalog/effect-carrying runtime. The response
+must migrate the checks to the existing current semantic ASTs, retain the
+unchanged target/helper contracts, and connect the same runtime ASTs to the
+physical scanner used by the public endpoints. Inspection additionally found
+stale ordinary-scanner/Read_Statements expectations and the missing actual-source
+witness for Boolean_Target_Component. The source repair is part of #470;
+these are not resource-limit failures or deferred hardening.
+
+Independent Astra Max inspection confirmed the current assignment guard/order,
+read/write masks, complete runtime/ghost headers and exact ghost spelling. The
+runtime AST is authoritative; the ghost bodies are retained as native contract
+checks rather than introducing a second independent evaluator. Legacy assignment
+precedence/scope lemmas must be identified as model-only, not advertised as the
+current runtime tree guards. Current source witnesses pair the selected AST
+with the actual worker callback and retain rejection outcomes. The ordinary
+loop and application dispatch need explicit rendered/executed bridges. The
+ordinary tail's definitional dispatch to its ghost routine is not itself a
+proof of Ada's executable return: that link must use its selected, native-proved
+Static contract on reached legal frames. These connections remain under repair,
+with focused run `211431` started on the unchanged eight-CPU shared allocation.
+
+### Public worker endpoints and executable source trees — 22:29 UTC
+
+The single-file selector/endpoint, packed Main callback and complete package
+Unit replay now have successful focused audits. The ordinary tail, ordinary
+loop and application statement/tail executable source trees have also passed
+separate runtime audits and are integrated. The
+[evidence record](../../evidence/scalar-expression-calls-444-20261130/README.md#public-endpoints-and-source-shaped-runtimes--december-2-2229-utc)
+identifies their exact inputs, regenerated-certificate scope, visibility-only
+closure differences and retained failures. The combined package-wrapper check
+and the current authoritative source leaves remain active or queued.
+
+A further independent Astra Max inspection of the final source-facade drafts
+found the ordinary-tail equality applied to the same physical worker family,
+source frame, full scan, stop and arbitrary saved state as the audited loop.
+The source-bound endpoints construct this witness; they do not require program
+authors to assert scanner agreement or successful Main execution. This is a
+static review of an unfinished integration, not a final acceptance. #470
+remains open until the facade and complete source/endpoint checks pass.

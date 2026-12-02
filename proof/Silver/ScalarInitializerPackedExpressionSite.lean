@@ -3,6 +3,7 @@ module
 public import Silver.ScalarInitializerPackedOperands
 public import Silver.ScalarInitializerPackedReaderDeclarations
 public import Silver.ScalarInitializerPhysicalBodySite
+public import Silver.ScalarCallRoutineCatalogRepresentation
 
 @[expose] public section
 
@@ -81,7 +82,8 @@ theorem physicalExpression {file : OriginalFile} (r : PackedReaders) (h : Packag
   intro p f opened
   have step := model_fixed_advances file.prefixBytes h.frame.position "(" false framed.cursor (by decide) opened
   refine ⟨Nat.le_trans start (Nat.le_of_lt step), ⟨size, nativeContext framed, FunctionBindings.valid_empty _,
-    framed.native.base.2.2.2.2.2.2.2.1, within, Or.inl ⟨rfl, rfl⟩, ?_, typed⟩,
+    framed.native.base.2.2.2.2.2.2.2.1, within, Or.inl ⟨rfl, rfl⟩, ?_, typed,
+    RoutineCatalogNative.header_formals_typed h typed, True.intro⟩,
     fixedAfter_result_bound _ _ _ _ (by decide), initial framed, rfl⟩
   intro _ _ _
   change (Integer.Interval.singleton 0).Bounded

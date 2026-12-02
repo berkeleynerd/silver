@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarControlApplicationPhysicalBody
 public import Silver.ScalarInitializerPackedMainHeaders
+public import Silver.ScalarWorkerPackedBodyFamily
 
 @[expose] public section
 
@@ -17,18 +18,11 @@ theorem packedBodyWorkerFamily (physical : PhysicalLibrary) {file : OriginalFile
     (locals : FunctionBindings.ValidMetadata file.prefixBytes catalog.locals)
     (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes catalog.subtypes)
     (within : catalog.library.completed ≤ catalog.library.routines.length) (typed : catalog.library.Typed)
+    (formals : Visibility.FormalNamesTyped catalog.formals)
     (writes : ApplicationPackageDeclarations.CompletedFunctionWrites catalog.library) {bodies}
     (same : SameDeclarations (CatalogDeclarations.lookup catalog root.arrayTypes) bodies) :
-    BodyWorkerFamily physical.toPhysicalWorkers file root catalog bodies := by
-  intro names f
-  dsimp only
-  intro valid flow
-  let c := {root with scalarNames := names}
-  let entries := CatalogDeclarations.packageRows (ApplicationPackageCalls.completedEnvironment catalog.library)
-  have reads := bodyReaders physical (file := file) c catalog (signatureRows catalog c.arrayTypes) entries emptyFrame
-    original legal valid body sizes locals subtypes within typed (signatureRows_match ..)
-    (CatalogDeclarations.packageRows_summaries _) (CatalogDeclarations.physicalDeclarations catalog _ within writes) f flow
-  exact bodyWorkerFrame reads (bodyDomain (file := file) (catalog := catalog) legal valid locals subtypes within typed flow) same
+    BodyWorkerFamily physical.toPhysicalWorkers file root catalog bodies :=
+  WorkerScanner.packedBodyWorkerFamily physical root catalog original legal body sizes locals subtypes within typed formals writes same
 
 noncomputable def packedMainMachine (file : OriginalFile) (start : ScanResult) (info : PackageBindings.Metadata)
     (functions : Prefix) : ControlNative.Ordinary.OriginalBody file :=
@@ -81,7 +75,8 @@ theorem Program.Reading.mainStatementWorkers {imports reader sources represented
     exact ControlNative.Application.body_at_catalog raw scope same first .endOnly true
   have workers := packedBodyWorkerFamily r.physical (file := file) root scope.catalog p.valid
     (ApplicationPackageDeclarations.specification_prefix_valid sources p.valid .mainBody) rfl framed.sizes
-    framed.valid.base.functions framed.valid.base.2.2.2.2.2.2.2.1 (Nat.le_of_eq full) typed (public_function_writes p).1 matched
+    framed.valid.base.functions framed.valid.base.2.2.2.2.2.2.2.1 (Nat.le_of_eq full) typed Visibility.FormalNamesTyped.empty
+    (public_function_writes p).1 matched
   have entry : ControlNative.Application.PhysicalEntry r.physical.toPhysicalWorkers machine scope first :=
     ⟨framed.family tables, framed.entry p.valid tables, statement_prior file start info, workers,
       Adapter.context_valid _ start framed.valid, Adapter.initial_flow_valid _ start framed.valid⟩

@@ -1,0 +1,21 @@
+{
+  "observed_utc": "2026-12-02T21:49:52.700475+00:00",
+  "run_id": "20261202T174031-61e5399f074e",
+  "failed_module": "Silver.PredicateNativeShapeCandidate",
+  "reported_build_seconds": 3491,
+  "exit_code": 137,
+  "kernel_log": "not accessible: Operation not permitted",
+  "attribution": "SIGKILL plus a host OOM event and memory peak near capacity strongly suggest combined memory pressure; kernel victim/timestamp unavailable; not a GNATprove per-solver memory failure",
+  "memory": {
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 1\noom_group_kill 0\nsock_throttled 683\n",
+    "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 1\noom_group_kill 0\nsock_throttled 683\n",
+    "memory.peak": "66983751680\n",
+    "memory.current": "34376396800\n",
+    "memory.max": "max\n"
+  },
+  "meminfo": "MemTotal:       65921240 kB\nMemFree:        31964976 kB\nMemAvailable:   44592152 kB\nBuffers:           12204 kB\nCached:         11425148 kB\nSwapCached:            0 kB\nActive:          6284924 kB\nInactive:       24902052 kB\nActive(anon):       1084 kB\nInactive(anon): 19748632 kB\nActive(file):    6283840 kB\nInactive(file):  5153420 kB\nUnevictable:           0 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:             40460 kB\nWriteback:             0 kB\nAnonPages:      19750012 kB\nMapped:           995948 kB\nShmem:                96 kB\nKReclaimable:    2004656 kB\nSlab:            2301652 kB\nSReclaimable:    2004656 kB\nSUnreclaim:       296996 kB\nKernelStack:        6672 kB\nPageTables:       211604 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    32960620 kB\nCommitted_AS:   53350404 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        9488 kB\nVmallocChunk:          0 kB\nPercpu:             2304 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       20476 kB\nDirectMap2M:     3125248 kB\nDirectMap1G:    65011712 kB\n",
+  "vmstat_oom": [
+    "oom_kill 1"
+  ],
+  "pressure": "some avg10=0.00 avg60=0.00 avg300=3.43 total=130723628\nfull avg10=0.00 avg60=0.00 avg300=3.25 total=123906575\n"
+}

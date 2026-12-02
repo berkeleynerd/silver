@@ -3735,3 +3735,163 @@ The [20:44 single Main checkpoint](../../reviews/review-scalar-endpoints-2026120
 adds the successful `20261202T203952-0b5fbb921fab` audit and the failed
 `203122` / `204039` declaration attempts to this packet. Passing individual
 modules in those failed batches is not reported as a successful focused audit.
+
+
+### Packed physical domains and complete Main callbacks — December 2, 21:18 UTC
+
+Delivery `6d9ae0f489` integrates worker `a5485a2115`: the packed object,
+expression-header and routine callers derive formal-name representation facts
+from the reached catalogue. Main uses the empty formal environment; routine
+headers derive the facts from their actual metadata. The helper domains were
+not narrowed. Run `20261202T204323-b8bb016905ac` passed 1,765 modules and the
+203,481-declaration axiom audit on Linux, with one automatic worker/thread on
+CPU 5: 1,440.786 seconds of build and 11.132 seconds of audit. All 1,742 captured
+proof modules in the audited closure match delivery, with 23 regenerated
+certificate modules outside that input-map comparison. This was a warm focused
+check, without kernel replay. Its cache basis is the private idle donor copy
+and the 67 source-matched audited families from `20261202T171250-508022056434`;
+the manifest SHA-256 is
+`7fcdaa4083d912ade3cd2e10b6f397252474ad64746aac35d27bf559bf2ff94b`.
+
+Delivery `b92e208eaa` integrates worker `3f420612de`: both reached package Main
+callbacks and the footer return now use the physical scanner. The equality
+covers rejected body/footer outcomes after the original declaration guards;
+it does not assume Main acceptance. Run `20261202T211315-aa6762a3ac1a` passed
+1,402 modules and 105,298 declarations, with 11.726 seconds of build and 7.510
+seconds of fresh audit, again one automatic worker/thread on CPU 5. All 1,389
+captured audited proof modules match delivery; 13 modules are regenerated
+certificates. The two exposed pre-existing header lemmas changed visibility
+only. Failed intermediate declaration, package-completion and Main runs
+`210758`, `210844`, `210959`, `211104` and `211219` are retained as failures.
+Concrete declaration, PackageUnit and final endpoint integration remain open.
+
+The frozen source run `20261202T174031-61e5399f074e` exposed 18 obsolete
+assignment-source comparisons. Integer/Boolean scalar and array assignments
+now pass Function_Catalog and carry effects, while that aggregate still
+expected their older signatures or bodies. The repair uses the existing
+current runtime ASTs and keeps target, ghost-model and complete native
+contract checks; updating pins alone would be insufficient. Inspection also
+found stale ordinary scanner signatures/bodies and an unconsumed
+Boolean_Target_Component source check. Their current-source migration and
+per-routine runtime witnesses are being focused in
+`20261202T211431-6dbba039d9de`, in a separate frozen worktree. The retained older
+predicate-model interpretation will be labelled as conditional and will not
+be paired with current source checks as if it described the current compiler.
+The ordinary loop/application statement source bridges and the reached native
+Body_Tail contract connection remain explicit pending work. No complete
+assurance or delivery claim is made by these focused results.
+
+### Concrete declaration replay — December 2, 21:50 UTC
+
+Delivery `602ee61dda` integrates worker `9a98250ae8`: both single-file
+headers and the reached packed Main declaration path now replay through the
+same physical scalar workers. The underlying scanner compares complete
+returned state, including rejected declarations; its public adapters project
+the native parser observation. Run `20261202T214040-04b0d835a3ec` passed the
+two adapters and their 1,439-module closure: 14.761 seconds build, 12.010 seconds
+fresh audit, 105,822 declarations, one worker/thread on guest CPU 5. This was
+a warm Linux check with no independent kernel replay. The preceding failed
+`213610` declaration and `213935` package-completion attempts remain failed
+in the retained packet.
+
+Of the audited closure, 1,425 captured proof files match delivery and 13 are
+regenerated certificates. The remaining file,
+`ScalarInitializerPackageMainAccepted.lean`, differs only because delivery
+exports `declared_eq` and `entered_eq` (private-to-public); statements and
+proofs are identical. The pending public-endpoint check includes that exact
+visibility change, so this is not described as a byte-identical final closure.
+Independent static review by the existing Astra Max domain subthread found
+no blocking domain or circularity error: positive headers and the original
+package history establish the declaration domains, without assuming Main
+acceptance or the physical result being proved. This was a code review, not
+an additional proof run. The packed Unit callback, public endpoints, current
+source migration and complete combined audit remain outstanding.
+
+### Public caller repair and resource handoff — December 2, 22:07 UTC
+
+Package-completion retries `20261202T215227-ee26320762a0` and
+`20261202T220307-e4c7354b50e9` remain failures. In the latter the complete
+`ScalarWorkerPackageCompletion` module compiled at the original heartbeat
+settings in 28 seconds; its enclosing Unit module reached its first elaboration
+and still needs callback/record-reduction repairs. This is not a successful
+combined focused audit.
+
+Public run `20261202T215338-b22b70cd01eb` was interrupted at 22:02:46 UTC
+after reporting two caller wiring errors. It also began an unexpected duplicate
+source-certificate build: the estimate had counted existing objects without
+checking their Lake dependency hashes. After confirming matching source, tool
+and script inputs against successful idle delivery run
+`20261202T175937-705196a642a4`, the scanner retained an immutable three-family
+packet for OutputBodyLines3, OutputBodyLines6 and OutputBodyCertificate. Its
+manifest SHA-256 is
+`f18ff5ace6f2bd09e710d9d8efc434701fb0a3ae49d03962dcb47a2e84a72880`;
+the 16 source dependencies match, and all 48 products (570,230,938 bytes) were
+installed only after the recipient lease was free. The interrupted run is
+retained as interrupted, and a repaired public check is separately pending in
+`20261202T220523-22ea8d7df742`. No active workspace was used as a cache donor.
+
+Root source run `20261202T211431-6dbba039d9de` was temporarily suspended
+21:51:02–22:01:49 UTC while these dependent checks used CPU 5. Its 646.65-second
+second suspension preserved process memory and proof progress; elapsed build
+time therefore includes suspension. It resumed on CPU 3. At 22:01:22, the
+existing native run was constrained in place to CPUs 0–2 and three effective
+reserved workers, with every observed descendant/thread verified. Its original
+`-j4` flag remains unchanged; affinity enforces the temporary three-CPU share.
+The existing three-worker source batch remains on CPUs 4, 6 and 7, and the
+public check has CPU 5. This uses the host's eight-CPU allocation without
+restarting a native or assignment proof. The original launch records and
+resource-adjustment events preserve both settings.
+
+### Public endpoints and source-shaped runtimes — December 2, 22:29 UTC
+
+The public single-file selector/endpoint and packed Main callback passed
+`20261202T220523-22ea8d7df742`: 1,498 modules and 190,311 declarations.
+Delivery `ff9d6821db` integrates worker `36a366d781`. All 1,474 captured
+proof modules in that audit's closure match delivery; the other 24 are
+regenerated certificates. This includes the declaration adapter's earlier
+private-to-public exports. It remains a focused audit, without kernel replay.
+
+Package completion and full Unit replay passed
+`20261202T221224-df85760f807b`: 1,777 modules and 203,768 declarations,
+16.236 seconds build and 10.444 seconds fresh audit. Delivery `8e8ac183da`
+integrates worker `c1fed0ba1b`. The closure has 1,749 byte-matching captured
+modules, 23 regenerated certificates, and five modules whose only subsequent
+changes export existing private theorems: `ScalarInitializerClosedRoutineFrames`,
+`ScalarInitializerMainPackage`, `ScalarInitializerMainPhysicalScan`,
+`ScalarInitializerMainSingle` and `ScalarInitializerPackageMainAccepted`.
+Statements and proof bodies are unchanged. The combined wrapper focus is now
+checking those current inputs; this earlier result is not described as an
+exact final closure.
+
+The executable ordinary `Body_Tail` loop passed
+`20261202T222224-d7389f581957` (1,304 modules / 101,979 declarations),
+integrated as `2dd3ec5733` from `5571682883`. Its loop equality includes
+rejection and non-exhaustion, with the complete original scan and saved
+`Before` value. The three modules `ClosedRoutineFrames`, `MainPhysicalScan`
+and `MainSingle` have the visibility-only differences above: 1,288 captured
+modules match and 13 are regenerated. Its separate full-body source check is
+queued on current delivery dependencies.
+
+The ordinary-loop, application-statement and application-tail runtime chain
+passed `20261202T222357-27de5b03bfba` (1,313 modules / 102,262 declarations;
+34.10 seconds overall). Delivery `4f7fd17dae` integrates worker `4f36cadcdb`.
+All 1,300 captured proof modules match; 13 are regenerated. The five runtime
+families were exported from the idle audited workspace in a checked packet
+with manifest SHA-256
+`c3e026b83f6d338a238a4b9a9e305d0f7d3cc0399e8c33f09a2cba07d49bf653`.
+Their authoritative source checks remain separate and active. The first three
+runs used automatic one-worker/one-thread grants on CPU 5; the last used
+CPUs 4, 6 and 7, automatic three workers/threads, within the shared host ceiling.
+
+Independent Astra Max inspection of the pending source facade confirmed that
+its ordinary-tail witness uses the same worker family, original source frame,
+complete scan, stop and saved state as the audited executable loop. It found
+no domain or parameter mismatch. This is a static review of the draft; the
+source facade, combined endpoints and complete audit are still pending.
+
+The older frozen source batch `20261202T174031-61e5399f074e` finished failed
+at 22:15:41 UTC, after 16,494.645 seconds build and without an audit. Useful
+completed objects remain retained; the diagnosed failures and killed candidate
+are not counted as a successful combined source check. Native full validation,
+final Lean/source assurance, regression applicability, Rosetta reconciliation
+and closing delivery review remain outstanding.

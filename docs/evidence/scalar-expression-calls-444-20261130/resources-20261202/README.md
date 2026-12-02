@@ -202,3 +202,23 @@ or comparison is claimed.
 The parent artifact manifest records the uncompressed hashes and producer paths
 for both compressed JSON files. Selected original managed logs/reports are retained in the parent `runs/`
 directory; the complete local records remain in `.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/<run-id>/`.
+
+### Later Lean source-process kill — December 2, 21:50 UTC
+
+The frozen source batch `20261202T174031-61e5399f074e` reported
+`PredicateNativeShapeCandidate` killed with exit code 137 after 3,491 seconds.
+The [host observation](lean-source-oom-observation-2150.json) records one
+OOM kill in both `/proc/vmstat` and the container's memory events, plus a
+66,983,751,680-byte memory peak (about 62.4 GiB). Kernel logs were inaccessible,
+so the victim and event timestamp cannot be independently identified here.
+The combination strongly suggests total-memory pressure; it is not evidence
+of GNATprove's 1,000 MiB per-solver cap. Current memory was well below that
+peak when observed. The surviving checks and completed objects are preserved.
+
+Before repeating this dense source candidate, check for a successful donor
+with matching source and dependency inputs. If a rebuild is necessary, run
+it with enough memory headroom and reduced concurrent dense Lean work, then
+perform the fresh required audit. Do not infer that eight reserved CPU workers
+also bounds their combined memory, or raise native solver limits to address
+this separate Lean event. The complete batch already has other diagnosed
+source-assembly failures and remains unsuccessful.

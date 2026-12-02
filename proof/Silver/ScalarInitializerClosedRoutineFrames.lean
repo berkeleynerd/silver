@@ -9,7 +9,7 @@ public import Silver.ProcedureDeclarationTraversalModel
 namespace Silver.ScalarFunctions.Initializers.ClosedPhysical
 open Predicate Compose Occurrence Occurrence.Mixed ExpressionFunctions MainWalk
 
-private theorem procedureHeaderAdvances {text : Source} {outer : ParserState} {arguments : Bool}
+theorem procedureHeaderAdvances {text : Source} {outer : ParserState} {arguments : Bool}
     (allowed : ¬procedureHeaderRejected text outer arguments)
     (parameters : (procedureHeaderParameters text outer arguments).position ≠ 0)
     (bodyStart : (procedureHeaderFrame text outer arguments).position ≠ 0) :

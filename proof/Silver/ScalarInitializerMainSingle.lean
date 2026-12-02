@@ -14,10 +14,10 @@ def singleHeader (text : Source) (arguments : Bool) : Nat :=
   let context := Names.contextAfter text arguments
   ApplicationPackageNames.sparkPragmaAfter text (fixedAfter text (fixedAfter text (fixedAfter text context "procedure" true) "main" true) "is" true)
 
-private theorem singleHeader_bound (text : Source) (arguments : Bool) : singleHeader text arguments ≤ text.length + 1 :=
+theorem singleHeader_bound (text : Source) (arguments : Bool) : singleHeader text arguments ≤ text.length + 1 :=
   fixedAfter_result_bound text _ ";" false (by decide)
 
-private theorem singleFrame {bytes : Source} {option : Option Source} {position : Nat}
+theorem singleFrame {bytes : Source} {option : Option Source} {position : Nat}
     (positive : position ≠ 0) (bound : position ≤ bytes.length + 1) :
     SourceFrame (originalMain (.single bytes) [] .empty {} option {}) (singleStart position 1) := by
   let s := singleStart position 1

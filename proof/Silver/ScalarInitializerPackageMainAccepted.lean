@@ -36,7 +36,7 @@ private theorem arguments_eq (other : ApplicationPackageMain.Calls) (sources : A
 
 attribute [local irreducible] packageHeader packageArguments
 
-private theorem declared_eq (other : ApplicationPackageMain.Calls) {sources : ApplicationUnits.Bundle} (valid : sources.Valid)
+theorem declared_eq (other : ApplicationPackageMain.Calls) {sources : ApplicationUnits.Bundle} (valid : sources.Valid)
     (body : Tail) (exports : ParserState) (info : PackageBindings.Metadata)
     (present : (argumentFrame (physicalPackageCalls other sources body).helpers sources exports info).position ≠ 0) :
     PackageMain.declared (physicalPackageCalls other sources body) sources exports info = (packageDeclarations other sources exports info).control := by
@@ -60,7 +60,7 @@ def packageBody (sources : ApplicationUnits.Bundle) (read : State) : ScanResult 
 
 attribute [local irreducible] packageDeclarations PackageMain.declared
 
-private theorem entered_eq (other : ApplicationPackageMain.Calls) {sources : ApplicationUnits.Bundle} (valid : sources.Valid)
+theorem entered_eq (other : ApplicationPackageMain.Calls) {sources : ApplicationUnits.Bundle} (valid : sources.Valid)
     (body : Tail) (exports : ParserState) (info : PackageBindings.Metadata)
     (present : (argumentFrame (physicalPackageCalls other sources body).helpers sources exports info).position ≠ 0) :
     PackageMain.entered (physicalPackageCalls other sources body) sources exports info = (packageBody sources (packageDeclarations other sources exports info)).state := by
