@@ -1,0 +1,1086 @@
+[
+  {
+    "run_id": "20261202T063025-44d668351bf7",
+    "scope": [
+      "Silver.ProcedureNameSourceChecks",
+      "Silver.ScalarCallFunctionInputSourceChecks"
+    ],
+    "finished": {
+      "duration_seconds": 1389.489853733,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T063025-44d668351bf7/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T063025-44d668351bf7/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T063025-44d668351bf7/previous-evidence/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T063025-44d668351bf7/previous-evidence/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T063025-44d668351bf7/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T063025-44d668351bf7/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T063025-44d668351bf7/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T063025-44d668351bf7/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 34011233588189,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261202T063025-44d668351bf7",
+      "utc": "2026-12-02T06:53:40.756259+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T064542-371ea9ddb782",
+    "scope": [
+      "Silver.ScalarOutputTextSourceChecks",
+      "Silver.ScalarOutputTextWorkerFragment"
+    ],
+    "finished": {
+      "duration_seconds": 2104.051675325,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T064542-371ea9ddb782/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T064542-371ea9ddb782/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T064542-371ea9ddb782/previous-evidence/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T064542-371ea9ddb782/previous-evidence/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T064542-371ea9ddb782/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T064542-371ea9ddb782/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T064542-371ea9ddb782/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T064542-371ea9ddb782/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 35642713189144,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261202T064542-371ea9ddb782",
+      "utc": "2026-12-02T07:20:52.286832+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T065043-e7f7235906e6",
+    "scope": [
+      "Silver.ScalarCallConditionNativeBooleanArray",
+      "Silver.ScalarCallConditionNativeBooleanFunction"
+    ],
+    "finished": {
+      "duration_seconds": 76.849396721,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065043-e7f7235906e6/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065043-e7f7235906e6/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065043-e7f7235906e6/previous-evidence/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065043-e7f7235906e6/previous-evidence/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallConditionNativeBooleanFunction.lean:78:6:Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      ],
+      "monotonic_ns": 33917063708352,
+      "outcome": "failure",
+      "retained_reports": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log",
+          "retained": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065043-e7f7235906e6/reports/0/lean-focused.log"
+        }
+      ],
+      "returncode": 1,
+      "run_id": "20261202T065043-e7f7235906e6",
+      "utc": "2026-12-02T06:52:06.586377+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T065054-48dd08f0a8fd",
+    "scope": [
+      "Silver.PredicateProcedureCallGhostFragmentTrial",
+      "Silver.PredicateProcedureCallGhostSource"
+    ],
+    "finished": {
+      "duration_seconds": 29.639947386,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065054-48dd08f0a8fd/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065054-48dd08f0a8fd/previous-evidence/lean-focused.log"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [
+        "lean:build:Silver/ApplicationPackageTypes.lean:33:55:unexpected identifier; expected '}'",
+        "lean:build:Silver/ApplicationPackageTypes.lean:60:0:Not a definitional equality: the left-hand side",
+        "lean:build:Silver/ApplicationPackageTypes.lean:61:72:Type mismatch",
+        "lean:build:Silver/ApplicationPackageTypes.lean:63:0:Not a definitional equality: the left-hand side",
+        "lean:build:Silver/ApplicationPackageTypes.lean:64:73:Type mismatch"
+      ],
+      "monotonic_ns": 33881184343184,
+      "outcome": "failure",
+      "retained_reports": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused.log",
+          "retained": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065054-48dd08f0a8fd/reports/0/lean-focused.log"
+        }
+      ],
+      "returncode": 1,
+      "run_id": "20261202T065054-48dd08f0a8fd",
+      "utc": "2026-12-02T06:51:30.707010+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T065244-80e7934c1dd5",
+    "scope": [
+      "Silver.ScalarCallConditionNativeBooleanReading"
+    ],
+    "finished": {
+      "duration_seconds": 29.745533402,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065244-80e7934c1dd5/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065244-80e7934c1dd5/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065244-80e7934c1dd5/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065244-80e7934c1dd5/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065244-80e7934c1dd5/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065244-80e7934c1dd5/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 33989893600952,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261202T065244-80e7934c1dd5",
+      "utc": "2026-12-02T06:53:19.416271+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T065431-6f0c22766774",
+    "scope": [
+      "Silver.ScalarCallConditionNativeLowerSourceChecks"
+    ],
+    "finished": {
+      "duration_seconds": 973.203012147,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065431-6f0c22766774/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065431-6f0c22766774/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065431-6f0c22766774/previous-evidence/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065431-6f0c22766774/previous-evidence/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065431-6f0c22766774/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065431-6f0c22766774/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065431-6f0c22766774/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065431-6f0c22766774/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 35041187117915,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261202T065431-6f0c22766774",
+      "utc": "2026-12-02T07:10:50.760766+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T065526-2595a87a122c",
+    "scope": [
+      "Silver.PredicateProcedureCallGhostFragmentTrial",
+      "Silver.PredicateProcedureCallGhostSource"
+    ],
+    "finished": {
+      "duration_seconds": 13.608465777,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065526-2595a87a122c/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065526-2595a87a122c/previous-evidence/lean-focused.log"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [
+        "lean:build:Silver/PredicateProcedureCallGhostSource.lean:61:4:Type mismatch",
+        "lean:build:Silver/PredicateProcedureCallGhostSource.lean:63:4:Tactic `rfl` failed: The left-hand side",
+        "lean:build:Silver/PredicateProcedureCallGhostSource.lean:67:49:try 'simp' instead of 'simpa'"
+      ],
+      "monotonic_ns": 34136358310036,
+      "outcome": "failure",
+      "retained_reports": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused.log",
+          "retained": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065526-2595a87a122c/reports/0/lean-focused.log"
+        }
+      ],
+      "returncode": 1,
+      "run_id": "20261202T065526-2595a87a122c",
+      "utc": "2026-12-02T06:55:45.880978+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T065729-78421618813e",
+    "scope": [
+      "Silver.PredicateProcedureCallGhostFragmentTrial",
+      "Silver.PredicateProcedureCallGhostSource"
+    ],
+    "finished": {
+      "duration_seconds": 42.649528589,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065729-78421618813e/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065729-78421618813e/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065729-78421618813e/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065729-78421618813e/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065729-78421618813e/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T065729-78421618813e/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 34291260956592,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261202T065729-78421618813e",
+      "utc": "2026-12-02T06:58:20.783628+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T070045-a03ca5f56f14",
+    "scope": [
+      "Silver.ApplicationPackageRecursiveEffects",
+      "Silver.ApplicationPackageRecursiveMasks",
+      "Silver.ApplicationPackageSourceEffects"
+    ],
+    "finished": {
+      "duration_seconds": 323.419454295,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070045-a03ca5f56f14/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070045-a03ca5f56f14/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070045-a03ca5f56f14/previous-evidence/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070045-a03ca5f56f14/previous-evidence/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [
+        "lean:build:Silver/ApplicationPackageSourceEffects.lean:1073:6:Type mismatch",
+        "lean:build:Silver/ApplicationPackageSourceEffects.lean:995:14:Unknown identifier `Predicate.BasicNative.bodyToken_invalid`"
+      ],
+      "monotonic_ns": 34767072073874,
+      "outcome": "failure",
+      "retained_reports": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused.log",
+          "retained": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070045-a03ca5f56f14/reports/0/lean-focused.log"
+        }
+      ],
+      "returncode": 1,
+      "run_id": "20261202T070045-a03ca5f56f14",
+      "utc": "2026-12-02T07:06:16.594744+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T070530-cd547464c13d",
+    "scope": [
+      "Silver.ScalarOutputBinaryAfter"
+    ],
+    "finished": {
+      "duration_seconds": 30.41633219,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070530-cd547464c13d/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070530-cd547464c13d/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070530-cd547464c13d/previous-evidence/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070530-cd547464c13d/previous-evidence/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070530-cd547464c13d/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070530-cd547464c13d/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070530-cd547464c13d/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070530-cd547464c13d/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 34759907989854,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261202T070530-cd547464c13d",
+      "utc": "2026-12-02T07:06:09.430659+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T070807-8a6a9dbc56dd",
+    "scope": [
+      "Silver.ScalarOutputReaderContracts"
+    ],
+    "finished": {
+      "duration_seconds": 61.45579513,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070807-8a6a9dbc56dd/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070807-8a6a9dbc56dd/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070807-8a6a9dbc56dd/previous-evidence/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070807-8a6a9dbc56dd/previous-evidence/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070807-8a6a9dbc56dd/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070807-8a6a9dbc56dd/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070807-8a6a9dbc56dd/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070807-8a6a9dbc56dd/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 34945659298603,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261202T070807-8a6a9dbc56dd",
+      "utc": "2026-12-02T07:09:15.181957+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T070815-e1b6bd07a51e",
+    "scope": [
+      "Silver.ApplicationPackageRecursiveEffects",
+      "Silver.ApplicationPackageRecursiveMasks",
+      "Silver.ApplicationPackageSourceEffects"
+    ],
+    "finished": {
+      "duration_seconds": 129.217891759,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070815-e1b6bd07a51e/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070815-e1b6bd07a51e/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070815-e1b6bd07a51e/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070815-e1b6bd07a51e/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070815-e1b6bd07a51e/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070815-e1b6bd07a51e/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 35022042461721,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261202T070815-e1b6bd07a51e",
+      "utc": "2026-12-02T07:10:31.616110+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T070958-67a8e25e7ec5",
+    "scope": [
+      "Silver.ScalarOutputReaderBinaryFragmentTrial",
+      "Silver.ScalarOutputReaderPositionsFragmentTrial",
+      "Silver.ScalarOutputReaderTailsFragmentTrial"
+    ],
+    "finished": {
+      "duration_seconds": 434.17291444,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070958-67a8e25e7ec5/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070958-67a8e25e7ec5/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070958-67a8e25e7ec5/previous-evidence/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070958-67a8e25e7ec5/previous-evidence/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [
+        "lean:build:Silver/ScalarOutputReaderBinaryFragmentTrial.lean:48:112:Tactic `decide` failed for proposition"
+      ],
+      "monotonic_ns": 35442320463641,
+      "outcome": "failure",
+      "retained_reports": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log",
+          "retained": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T070958-67a8e25e7ec5/reports/0/lean-focused.log"
+        }
+      ],
+      "returncode": 1,
+      "run_id": "20261202T070958-67a8e25e7ec5",
+      "utc": "2026-12-02T07:17:31.894106+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T071245-e92d836c376c",
+    "scope": [
+      "Silver.ScalarCallConditionNativeClassifier",
+      "Silver.ScalarCallConditionNativeScalarReading"
+    ],
+    "finished": {
+      "duration_seconds": 192.818111065,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T071245-e92d836c376c/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T071245-e92d836c376c/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T071245-e92d836c376c/previous-evidence/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T071245-e92d836c376c/previous-evidence/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallConditionNativeScalarReading.lean:63:64:Ambiguous term",
+        "lean:build:Silver/ScalarCallConditionNativeScalarReading.lean:86:72:unsolved goals"
+      ],
+      "monotonic_ns": 35355480467966,
+      "outcome": "failure",
+      "retained_reports": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log",
+          "retained": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T071245-e92d836c376c/reports/0/lean-focused.log"
+        }
+      ],
+      "returncode": 1,
+      "run_id": "20261202T071245-e92d836c376c",
+      "utc": "2026-12-02T07:16:05.054120+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T071709-4a2cd44e5dd1",
+    "scope": [
+      "Silver.ScalarCallConditionNativeClassifierFragmentTrial",
+      "Silver.ScalarCallConditionNativeScalarReading"
+    ],
+    "finished": {
+      "duration_seconds": 150.7619097,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T071709-4a2cd44e5dd1/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T071709-4a2cd44e5dd1/previous-evidence/lean-focused.log"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallConditionNativeScalarReading.lean:105:8:Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "lean:build:Silver/ScalarCallConditionNativeScalarReading.lean:94:53:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallConditionNativeScalarReading.lean:94:61:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallConditionNativeScalarReading.lean:94:76:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallConditionNativeScalarReading.lean:94:95:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallConditionNativeScalarReading.lean:95:18:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallConditionNativeScalarReading.lean:95:29:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallConditionNativeScalarReading.lean:95:4:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallConditionNativeScalarReading.lean:95:71:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallConditionNativeScalarReading.lean:98:8:Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      ],
+      "monotonic_ns": 35576327268423,
+      "outcome": "failure",
+      "retained_reports": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log",
+          "retained": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T071709-4a2cd44e5dd1/reports/0/lean-focused.log"
+        }
+      ],
+      "returncode": 1,
+      "run_id": "20261202T071709-4a2cd44e5dd1",
+      "utc": "2026-12-02T07:19:45.900919+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T071855-342a90d3360a",
+    "scope": [
+      "Silver.ScalarOutputReaderBinaryFragmentTrial",
+      "Silver.ScalarOutputReaderPositionsFragmentTrial",
+      "Silver.ScalarOutputReaderTailsFragmentTrial"
+    ],
+    "finished": {
+      "duration_seconds": 40.288941125,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T071855-342a90d3360a/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T071855-342a90d3360a/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T071855-342a90d3360a/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T071855-342a90d3360a/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T071855-342a90d3360a/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T071855-342a90d3360a/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 35572427089426,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261202T071855-342a90d3360a",
+      "utc": "2026-12-02T07:19:42.000739+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T072010-b6e348acda2f",
+    "scope": [
+      "Silver.ScalarOutputReaderContractMeaning"
+    ],
+    "finished": {
+      "duration_seconds": 40.623021763,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072010-b6e348acda2f/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072010-b6e348acda2f/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072010-b6e348acda2f/previous-evidence/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072010-b6e348acda2f/previous-evidence/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072010-b6e348acda2f/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072010-b6e348acda2f/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072010-b6e348acda2f/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072010-b6e348acda2f/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 35647336114657,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261202T072010-b6e348acda2f",
+      "utc": "2026-12-02T07:20:56.909765+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T072023-78e4372390b7",
+    "scope": [
+      "Silver.ScalarCallConditionNativeClassifierFragmentTrial",
+      "Silver.ScalarCallConditionNativeScalarReading",
+      "Silver.ScalarCallConditionNativeTextPairs"
+    ],
+    "finished": {
+      "duration_seconds": 19.457603041,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072023-78e4372390b7/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072023-78e4372390b7/previous-evidence/lean-focused.log"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallConditionNativeScalarReading.lean:100:8:Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "lean:build:Silver/ScalarCallConditionNativeScalarReading.lean:107:8:Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      ],
+      "monotonic_ns": 35640052633156,
+      "outcome": "failure",
+      "retained_reports": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log",
+          "retained": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072023-78e4372390b7/reports/0/lean-focused.log"
+        }
+      ],
+      "returncode": 1,
+      "run_id": "20261202T072023-78e4372390b7",
+      "utc": "2026-12-02T07:20:49.626284+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T072243-e3a50a5f9eb1",
+    "scope": [
+      "Silver.ScalarCallConditionNativeClassifierFragmentTrial",
+      "Silver.ScalarCallConditionNativeScalarReading",
+      "Silver.ScalarCallConditionNativeTextPairs"
+    ],
+    "finished": {
+      "duration_seconds": 33.565151327,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072243-e3a50a5f9eb1/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072243-e3a50a5f9eb1/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072243-e3a50a5f9eb1/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072243-e3a50a5f9eb1/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072243-e3a50a5f9eb1/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072243-e3a50a5f9eb1/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 35793166086564,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261202T072243-e3a50a5f9eb1",
+      "utc": "2026-12-02T07:23:22.739737+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T072307-4dc9770a5bdb",
+    "scope": [
+      "Silver.PredicateNativeSourceChecks",
+      "Silver.ScalarCallConditionNativeBooleanReading",
+      "Silver.ScalarCallFunctionFormalsNative",
+      "Silver.ScalarCallInputTailSource",
+      "Silver.ScalarInitializerArrayBoundCalls"
+    ],
+    "finished": {
+      "duration_seconds": 366.947349962,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072307-4dc9770a5bdb/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072307-4dc9770a5bdb/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072307-4dc9770a5bdb/previous-evidence/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072307-4dc9770a5bdb/previous-evidence/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072307-4dc9770a5bdb/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072307-4dc9770a5bdb/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072307-4dc9770a5bdb/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072307-4dc9770a5bdb/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 36151260373851,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261202T072307-4dc9770a5bdb",
+      "utc": "2026-12-02T07:29:20.834024+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T072310-ace3fe0820af",
+    "scope": [
+      "Silver.ScalarInitializerContextSource",
+      "Silver.ScalarOutputGroupMarkContracts"
+    ],
+    "finished": {
+      "duration_seconds": 15.269059298,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072310-ace3fe0820af/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072310-ace3fe0820af/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072310-ace3fe0820af/previous-evidence/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072310-ace3fe0820af/previous-evidence/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [
+        "lean:build:Silver/ScalarInitializerContextSource.lean:25:20:Unknown identifier `Compose.ScanResult`",
+        "lean:build:Silver/ScalarInitializerContextSource.lean:35:73:Unknown identifier `Compose.ScanResult`",
+        "lean:build:Silver/ScalarInitializerContextSource.lean:40:13:declaration uses `sorry`",
+        "lean:build:Silver/ScalarOutputGroupMarkContracts.lean:103:0:unused termination hints, function is not recursive",
+        "lean:build:Silver/ScalarOutputGroupMarkContracts.lean:107:94:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarOutputGroupMarkContracts.lean:96:2:Tactic `generalize` failed: result is not type correct"
+      ],
+      "monotonic_ns": 35805365143317,
+      "outcome": "failure",
+      "retained_reports": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log",
+          "retained": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072310-ace3fe0820af/reports/0/lean-focused.log"
+        }
+      ],
+      "returncode": 1,
+      "run_id": "20261202T072310-ace3fe0820af",
+      "utc": "2026-12-02T07:23:34.938795+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T072438-3d73e33b132d",
+    "scope": [
+      "Silver.ScalarInitializerContextSource",
+      "Silver.ScalarOutputGroupMarkContracts"
+    ],
+    "finished": {
+      "duration_seconds": 27.444178261,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072438-3d73e33b132d/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072438-3d73e33b132d/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072438-3d73e33b132d/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072438-3d73e33b132d/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072438-3d73e33b132d/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072438-3d73e33b132d/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 35902427588234,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261202T072438-3d73e33b132d",
+      "utc": "2026-12-02T07:25:12.001237+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T072450-9ae50e1e246a",
+    "scope": [
+      "Silver.ScalarCallConditionNativeClassifierSourceChecks"
+    ],
+    "finished": {
+      "duration_seconds": 152.022161806,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072450-9ae50e1e246a/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072450-9ae50e1e246a/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072450-9ae50e1e246a/previous-evidence/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072450-9ae50e1e246a/previous-evidence/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072450-9ae50e1e246a/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072450-9ae50e1e246a/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072450-9ae50e1e246a/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T072450-9ae50e1e246a/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 36039150050134,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261202T072450-9ae50e1e246a",
+      "utc": "2026-12-02T07:27:28.723700+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T073318-ee80aac02019",
+    "scope": [
+      "-p",
+      "test_scalar_expression_calls.py",
+      "-k",
+      "test_text_comparisons_count_prefixes_and_keep_call_actuals_independent"
+    ],
+    "finished": {
+      "duration_seconds": 9.010556687,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T073318-ee80aac02019/native.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T073318-ee80aac02019/native.log"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [],
+      "monotonic_ns": 36403923806137,
+      "outcome": "success",
+      "retained_reports": [],
+      "returncode": null,
+      "run_id": "20261202T073318-ee80aac02019",
+      "utc": "2026-12-02T07:33:33.497453+00:00"
+    }
+  },
+  {
+    "run_id": "20261202T073334-8f9745576674",
+    "scope": [
+      "Silver.ScalarCallReachedDepth",
+      "Silver.ScalarCallReachedRelations",
+      "Silver.ScalarCallReachedTextReader"
+    ],
+    "finished": {
+      "duration_seconds": 16.562757349,
+      "event": "finished",
+      "evidence": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused-evidence.json"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T073334-8f9745576674/previous-evidence/lean-focused.log",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T073334-8f9745576674/previous-evidence/lean-focused.log"
+        },
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T073334-8f9745576674/previous-evidence/lean-focused-evidence.json",
+          "resolved": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T073334-8f9745576674/previous-evidence/lean-focused-evidence.json"
+        }
+      ],
+      "failure_identities": {},
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallReachedTextReader.lean:78:83:Unknown constant `Bool.and_eq_true.mp`"
+      ],
+      "monotonic_ns": 36427745222387,
+      "outcome": "failure",
+      "retained_reports": [
+        {
+          "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/.silver/linux-x86_64/lean-focused.log",
+          "retained": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T073334-8f9745576674/reports/0/lean-focused.log"
+        }
+      ],
+      "returncode": 1,
+      "run_id": "20261202T073334-8f9745576674",
+      "utc": "2026-12-02T07:33:57.318873+00:00"
+    }
+  }
+]

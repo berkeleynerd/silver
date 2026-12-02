@@ -500,3 +500,32 @@ compiled but failed the input-stability guard before audit; it remains failed.
 The next check freezes the complete proof inventory. Source interface migration,
 ordered program initialization and the complete delivery gates remain pending.
 No native source or solver policy changed in this round.
+
+### December 2, 06:03–07:05 UTC continuation
+
+| Work and settings | Result and remaining work |
+| --- | --- |
+| Continuing proof subthreads under the recorded Astra Max selection; the declaration/source-review subthread reports runtime `gpt-6.2-astra` at Max. Lead runtime model/effort and total team cost are not exposed. | The [06:50 checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#static-bound-and-reader-integration--december-2-0650-utc) retains complete-file condition worker checks, complete text-atom contracts, original call-input checks and static-bound/array declaration proofs. The frozen String worker fragment subsequently compiled; its complete managed source/audit batch is still running. No source-selector success alone completes the semantic interface. |
+| Independent source-interface review by the declaration subthread, with the runtime settings above. | Found missing current bindings for `Binary_After`, several scalar forward contracts, the group-mark helpers and `Initialization_Context`, plus the old predicate interface's incompatible initials-only interpretation. Existing dynamic formals/input selectors account for several apparent inventory omissions. Repairs reuse the established reader/contract models and construct the complete current condition result; they remain in progress. |
+| Failure-path correspondence repair by the control subthread. | Native `Invalid_Body` resets read/write masks, while an older application helper retained them. Correct the complete raw projection, the invalid helper and its callers; preserve full source/domain checks and distinguish failed states from accepted endpoint behavior. Native implementation and the full native run remain unchanged. |
+
+The complete native audit continues after focused success for all eighteen
+previously unresolved sites and their affected callers. The solver policy
+remains 60 seconds / 1,000 MiB; no residual cap failure has required the proposed
+4,000 MiB comparison. Complete combined Lean/source assurance, final applicable
+regressions, Rosetta delivery reconciliation and independent final review
+remain outstanding. The feature is not complete and PR #466 remains draft.
+
+
+### December 2, 07:40 UTC continuation
+
+The [source and semantic integration checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#source-and-semantic-integration--december-2-0740-utc)
+retains 25 additional terminal attempts and the passing current String-source,
+classifier, bounds and failed-body effect/mask checks. The existing proof
+subthreads continue under their recorded Astra Max selection. The group-tail
+contract review also identified its declared native `Natural` parameter bound;
+the interpretation is being aligned to that physical parameter domain.
+The shared source-candidate validation freezes all delivery proof inputs.
+Current condition interpretation and raw-body integration, complete native and
+Lean audits, final regression/Rosetta reconciliation and delivery review remain
+open. No new native source or solver policy change was needed in this round.

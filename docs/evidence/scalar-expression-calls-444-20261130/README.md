@@ -2507,3 +2507,63 @@ selected. This unresolved correspondence repair, current source facades,
 ordered initialization, complete native/Lean results, final regression/Rosetta
 coverage and independent delivery review still block completion. PR #466 remains
 draft and merge requires the owner's separate instruction.
+
+### Current source-interface review — December 2, 07:25 UTC
+
+A read-only comparison of the delivery's pending source-interface migration
+with its earlier checked requirements found omissions requiring repair within
+#444. The declaration subthread reports runtime `gpt-6.2-astra` at Max for this
+review. A separate lead inventory of 75 changed/new Output_Profile helper
+declarations was used only as a search aid: literal-name searches miss dynamic
+selectors and do not establish a gap by themselves.
+
+| Interface | Disposition at this checkpoint |
+| --- | --- |
+| String atoms, step/tail, literal and argument acquisition | Complete-file run `20261202T064542-371ea9ddb782` passed its fresh audit at 07:20:49, covering 132,702 declarations; delivery `fc16329898` commits the corrected worker fragment and full-source transport. The worker and contract fragment builds took 763 and 786 seconds respectively. |
+| `Binary_After` and twelve scalar forward specifications | Worker `bb582f2f1f` / delivery `c868d617cc` adds the current two-level operator interpretation and all previously omitted specifications. Focus `20261202T071855-342a90d3360a` passed 32,741 declarations on original excerpts. Full-file transport and the interpreted postconditions remain in progress. |
+| Group cursor/mark helpers and `Initialization_Context` | Existing loop/initialization semantics are retained. Their own current source selections, group contracts and connection to caller domains are being added; references to a helper's name alone are insufficient. |
+| Function signature/formal getters, limit, package/input associations | Covered by `FunctionHeadNative.actual_formals_checked` in full-source run `20261202T063025-44d668351bf7`: 653 modules / 136,867 declarations. Delivery `618020af6a` also replaces retired name-scanner claims with the current checked actual/sibling-identity interface. No duplicate proofs selected. |
+| Lower condition models, Character and Boolean component/leaf | Full-source run `20261202T065431-6f0c22766774` passed 610 modules / 132,726 declarations, integrated at `e3c2e82086`. The current semantic relation-to-worker join remains separate. |
+| Current predicate source interpretation | The old `Native.DefinitionEquations` over value-only initializers cannot serve as the interpretation of the new catalogue/policy/interval-cell/read-effect interface. Construct the current relation premise from original readings and the full worker contracts; retain old lemmas only on their justified subdomains. No arbitrary successful-result premise is selected. |
+| Failed/default body records | Origin/main `91bc7c0074` stored masks on outer `Application_Scan`; retaining them in its invalid helper agreed with that representation. Feature commit `77f09d525d` moved masks into `Body_Scan`, whose invalid constructor clears them. Repair the raw records and old helper accordingly, including `Body_Of_Model`. The accepted effect endpoint has a nonzero-result premise; no accepted-program behavior change has been found. Generic failed/successful calls need the actual invalid-result-or-inclusion statement. |
+| Character/String operand budget | The two-sided text relation proof exposed missing restrictions in `TextHead.read` / `readTextCondition`: native accounting reserves the string prefix for an indexed Character and accumulates operands across the String expression. Restore that existing accounting in the model, preserving the independent budgets of nested call actuals. Native code and the language limits are unchanged. |
+
+`Refine_Slot_Into` is covered by native complete-helper verification and the
+verified whole `Read_Relation_Into = Relation_Model` contract. The source path
+interprets the checked `Scalar_Condition` and `Refined_Flow` bodies through that
+contract; it does not add the imperative helper as an unconstrained semantic
+premise. The complete native run remains active. The table records required
+work and focused successes, not a completed source-correspondence or capability
+claim.
+
+
+### Source and semantic integration — December 2, 07:40 UTC
+
+The [additional terminal-run index](resumed-0735-dec2-run-index.json) retains
+25 further terminal attempts: 15 successes and 10 failures. This includes
+runs that started before the earlier cutoff but finished afterward. All 64
+new/updated compressed artifacts were checked against their uncompressed
+manifest lengths/digests and retained producer bytes. Failed runs remain failed.
+
+- Combined bound/call/input/native-interface model integration passed
+  `20261202T072307-4dc9770a5bdb`, with 75,453 audited declarations. It predates
+  the failed-body mask repair and is not validation of every current proof byte.
+- Complete failed-body effects/masks passed
+  `20261202T070815-e1b6bd07a51e`, with 573 modules / 58,001 declarations;
+  worker `9964e79b7a` is integrated as `a67896f935`. The general statement now
+  allows exactly the native invalid result or incoming-effect inclusion;
+  the successful public endpoint retains its nonzero-result premise.
+- Current classifier/scalar/text-pair interpretations passed
+  `20261202T072243-e3a50a5f9eb1` (831 modules / 73,576 declarations), and the
+  complete-source classifier passed `20261202T072450-9ae50e1e246a`
+  (570 modules / 127,583 declarations), integrated as `eb53d1b683` and
+  `44ce4d98f5` respectively.
+
+Root-owned unused trial modules were preserved under
+`tmp/444-obsolete-trials/`, outside the final proof inventory. The shared
+source-candidate batch began at 07:39 UTC on CPU 6 with its complete proof
+inventory frozen. The current predicate interpretation, raw/default-body
+source projections and twelve reader forward-contract bindings remain in
+progress in separate workspaces. Complete native verification continues on
+CPUs 0–3; the remaining proof lanes use CPUs 4, 5 and 7. No new native cap
+failure has been reported, and no solver-budget change is selected.
