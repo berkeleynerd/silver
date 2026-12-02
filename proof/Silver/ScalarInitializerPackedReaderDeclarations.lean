@@ -3,6 +3,7 @@ module
 public import Silver.ScalarInitializerPackedFunctionWrites
 public import Silver.ScalarCallCatalogDeclarations
 public import Silver.ScalarCallSelectedBodies
+public import Silver.ScalarInitializerHeaderPhysicalSite
 
 @[expose] public section
 
@@ -68,5 +69,17 @@ theorem package_lookup_selected (catalog : Visibility.Catalog) (types : ArrayBin
       have absent : Packages.lookupRoutine entries (index + 1) = none := by
         simp [Packages.lookupRoutine, List.getElem?_eq_none (by omega : entries.length ≤ index)]
       simp [lookup, selectedBodies, summaryBody, active, info, absent]
+
+/-- Match the local and completed package declarations read by a physical scalar operand. -/
+theorem physicalDeclarations (catalog : Visibility.Catalog) (types : ArrayBindings.TypeEnvironment)
+    (within : catalog.library.completed ≤ catalog.library.routines.length) (writes : CompletedFunctionWrites catalog.library) :
+    let rows := CatalogDeclarations.packageRows (ApplicationPackageCalls.completedEnvironment catalog.library)
+    SameDeclarations (CatalogDeclarations.lookup catalog types) (selectedBodies catalog (Initializers.MainPhysical.signatureRows catalog types) rows emptyFrame) := by
+  intro rows id
+  cases id with
+  | localFunction i => exact Initializers.MainPhysical.localDeclaration _ _ _ _ _ (Initializers.MainPhysical.signatureRows_match ..) i
+  | packageFunction i =>
+    exact CatalogDeclarations.package_lookup_selected catalog types _ rows emptyFrame
+      (CatalogDeclarations.packageRows_summaries _) within writes i
 
 end Silver.ScalarFunctions.Occurrence.CatalogDeclarations
