@@ -69,6 +69,19 @@ theorem sourceAssurance (reading : Reading text) : reading.SourceAssurance := by
   | nullMain => trivial
   | output _ _ program => exact program.sourceAssurance
 
+/-- A null-profile reading has no scalar calls. In the output branch the
+same worker interpretation is used by the selected physical form and its callees. -/
+def WorkerReads (reading : Reading text) (w : Occurrence.Mixed.ConditionNative.Reached.PhysicalWorkers) : Prop :=
+  match reading with
+  | .nullMain _ => True
+  | .output _ _ program => program.WorkerReads w
+
+theorem workerReads (reading : Reading text) (physical : Occurrence.Mixed.ConditionNative.Reached.PhysicalLibrary) :
+    reading.WorkerReads physical.toPhysicalWorkers := by
+  cases reading with
+  | nullMain => trivial
+  | output _ _ program => exact program.workerReads physical
+
 theorem fragment (reading : Reading text) : ∀ check ∈ reading.checks, check.InFragment := by
   cases reading with
   | nullMain => intro _ none; cases none
