@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarInitializerSingleObservations
 public import Silver.ScalarInitializerSelectedHeaderBounds
+public import Silver.ScalarExecutableMainBounds
 public import Silver.ScalarInitializerSingleCompileSourceChecks
 public import Silver.ApplicationStringBoundsPaths
 
@@ -31,7 +32,7 @@ theorem PublicContracts.physical {text result} (publicCalls :
 
 /-- The selected reading fixes Main's declaration and body checks once.
 Its header bound trace retains the actual stores and includes nested call
-arguments. Its body path certificates account for generated String checks. -/
+arguments. Each executed statement retains actual and modeled operand bounds. -/
 structure SelectedCompilation.SourceAssurance {budget text result}
     (reading : SelectedCompilation budget text result) : Prop where
   only : ∀ other : SelectedCompilation budget text result, other = reading
@@ -41,6 +42,7 @@ structure SelectedCompilation.SourceAssurance {budget text result}
       Semantics.DischargeSteps (reading.main.checks.map Predicate.Check.toObligation) true steps
   headerBounds : HeaderBoundsAt (.single text) [] .empty {} (MainWalk.singleStart (singleHeader text reading.form.hasArguments) 1)
     reading.main.option reading.main.final reading.main.rows
+  bodyBounds : reading.main.BodyBounds
   stringPaths : Applications.StringPathBounds reading.main.checks reading.main.final.parser.names reading.main.body
   execution : ∀ raw : Arguments.Runtime.Arguments, ∃ stores,
     Executed (.single text) (start text reading.form) {} (sourceMainInputs [] reading.main.option raw) (freshStores emptyFrame)
@@ -57,7 +59,7 @@ theorem SelectedCompilation.sourceAssurance {budget text result} (reading : Sele
       Predicate.Check.path check ∈ reading.main.checks :=
     List.mem_append_right _ (List.mem_map.mpr ⟨check, member, rfl⟩)
   have beginning := reading.main.declarations.replay [] (reading.main.initialFit [])
-  refine ⟨fun other => other.unique reading, reading.main.fragment, reading.discharge, reading.main.headerBounds,
+  refine ⟨fun other => other.unique reading, reading.main.fragment, reading.discharge, reading.main.headerBounds, reading.main.bodyBounds,
     Applications.StringPathBounds.of_checks beginning.objects.prefixAtBegin.texts.count inventory
       (fun check member => reading.main.fragment _ (inventory check member)), ?_, ?_⟩
   · intro raw
