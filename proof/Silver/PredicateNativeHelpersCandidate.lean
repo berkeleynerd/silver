@@ -25,7 +25,11 @@ structure Checked : Prop where
   workers : ScalarFunctions.Occurrence.Mixed.ConditionNative.Workers.Checked SourceShape.bodyTokens
 
 private theorem native_scalarHelpers_checked : Native.ScalarHelpers.Checked SourceShape.bodyTokens := by
-  constructor <;> decide +kernel
+  constructor
+  case boundsGuard =>
+    unfold FlowSourceBridge.CheckedBoundsGuard
+    constructor <;> decide +kernel
+  all_goals decide +kernel
 
 private theorem native_workers_checked : ScalarFunctions.Occurrence.Mixed.ConditionNative.Workers.Checked SourceShape.bodyTokens := by
   constructor

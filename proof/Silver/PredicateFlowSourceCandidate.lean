@@ -45,18 +45,21 @@ private theorem counted_bound_checked :
   implementation := Eq.trans (by decide +kernel) counted_bound_part.implementation
   body := Eq.trans (by decide +kernel) counted_bound_part.body
 
-private theorem native_flow_checked : FlowSourceBridge.Checked SourceShape.bodyTokens := by
-  constructor
-  · decide +kernel
-  · unfold FlowSourceBridge.joinedHeader
+private theorem native_flow_checked : FlowSourceBridge.Checked SourceShape.bodyTokens where
+  bounds := by
+    unfold FlowSourceBridge.CheckedBoundsGuard
+    constructor <;> decide +kernel
+  initial := by decide +kernel
+  joined := by
+    unfold FlowSourceBridge.joinedHeader
     rw [FlowExpectedTokens.joinedSuffix]
     kernel_exact (Eq.refl (some (Silver.SourceBridge.expectedTokens "(Left, Right : Scalar_Flow) return Scalar_Flow with Ghost => Static, Global => null, Pre => Left.Count = Right.Count, Post => Joined'Result.Count =" ++   FlowSourceBridge.joinedCount.render ++ Silver.SourceBridge.expectedTokens "and then Joined'Result.Path =" ++ FlowSourceBridge.joinedPath.render ++   Silver.SourceBridge.expectedTokens "and then (for all Index in Joined'Result.Values'Range => Joined'Result.Values (Index) =" ++   FlowSourceBridge.joinedValue.render ++   ["and", "then", "(", "if", "scalars", ".", "is_empty", "(", "left", ".", "values", "(", "index", ")", ")", "then", "(", "if", "scalars", ".", "is_empty", "(", "right", ".", "values", "(", "index", ")", ")", "then", "scalars", ".", "is_empty", "(", "joined", "'", "result", ".", "values", "(", "index", ")", ")", "else", "joined", "'", "result", ".", "values", "(", "index", ")", "=", "right", ".", "values", "(", "index", ")", ")", "elsif", "scalars", ".", "is_empty", "(", "right", ".", "values", "(", "index", ")", ")", "then", "joined", "'", "result", ".", "values", "(", "index", ")", "=", "left", ".", "values", "(", "index", ")", "else", "not", "scalars", ".", "is_empty", "(", "joined", "'", "result", ".", "values", "(", "index", ")", ")", "and", "then", "joined", "'", "result", ".", "values", "(", "index", ")", ".", "lower", "=", "scalars", ".", "value", "'", "min", "(", "left", ".", "values", "(", "index", ")", ".", "lower", ",", "right", ".", "values", "(", "index", ")", ".", "lower", ")", "and", "then", "joined", "'", "result", ".", "values", "(", "index", ")", ".", "upper", "=", "scalars", ".", "value", "'", "max", "(", "left", ".", "values", "(", "index", ")", ".", "upper", ",", "right", ".", "values", "(", "index", ")", ".", "upper", ")", ")", "and", "then", "(", "if", "not", "scalars", ".", "is_empty", "(", "left", ".", "values", "(", "index", ")", ")", "and", "then", "left", ".", "values", "(", "index", ")", "=", "right", ".", "values", "(", "index", ")", "then", "joined", "'", "result", ".", "values", "(", "index", ")", "=", "left", ".", "values", "(", "index", ")", ")"] ++ [")"])))
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
+  joinInto := by decide +kernel
+  lemmaJoinIdentity := by decide +kernel
+  widened := by decide +kernel
+  reading := by decide +kernel
+  vector := by decide +kernel
+  flow := by decide +kernel
 
 /-- Assemble the independently checked private source proofs. -/
 theorem checked : Checked where
