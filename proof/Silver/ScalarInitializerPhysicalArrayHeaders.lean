@@ -73,23 +73,30 @@ private theorem pair (t : Source) (s : ParserState) (reader : Reader) :
     simp only [StaticBounds.observed, first, last, Bool.false_and, Bool.true_and, Bool.false_eq_true, ↓reduceIte,
       Option.bind_some, Option.bind_none, show (upper t s reader lo) = hi from rfl]
 
-theorem headers {text : Source} {s : ParserState} (cells : Storage) (count : s.scalarNames.length ≤ ArrayBindings.scalarLimit) :
-    staticParts (parts text s (physical text s cells)) = staticParts (arrayDeclarationParts text s) := by
+def ReadsStatic (text : Source) (s : ParserState) (reader : Reader) : Prop :=
+  ∀ p, p ≤ text.length + 1 → StaticBounds.observed (reader p) = StaticBounds.observed (legacy text s p)
+
+theorem headers_of_read {text : Source} {s : ParserState} {reader : Reader} (read : ReadsStatic text s reader) :
+    staticParts (parts text s reader) = staticParts (arrayDeclarationParts text s) := by
   rw [← original, pair, pair]
-  have low : StaticBounds.observed (lower text s (physical text s cells)) = StaticBounds.observed (lower text s (legacy text s)) := by
+  have low : StaticBounds.observed (lower text s reader) = StaticBounds.observed (lower text s (legacy text s)) := by
     unfold lower
     split
     · rfl
-    · exact readStatic (fixedAfter_result_bound _ _ "(" false (by decide)) count
+    · exact read _ (fixedAfter_result_bound _ _ "(" false (by decide))
   rw [low]
   apply congrArg (Option.bind (StaticBounds.observed (lower text s (legacy text s))))
   funext lo
-  have high : StaticBounds.observed (upper text s (physical text s cells) lo) = StaticBounds.observed (upper text s (legacy text s) lo) := by
+  have high : StaticBounds.observed (upper text s reader lo) = StaticBounds.observed (upper text s (legacy text s) lo) := by
     unfold upper
     split
     · rfl
-    · exact readStatic (fixedAfter_result_bound _ _ ".." false (by decide)) count
+    · exact read _ (fixedAfter_result_bound _ _ ".." false (by decide))
   rw [high]
+
+theorem headers {text : Source} {s : ParserState} (cells : Storage) (count : s.scalarNames.length ≤ ArrayBindings.scalarLimit) :
+    staticParts (parts text s (physical text s cells)) = staticParts (arrayDeclarationParts text s) :=
+  headers_of_read fun _ within => readStatic within count
 
 def choice (t : Source) (p : ArrayDeclarationParts) (reader : Reader) : Nat :=
   if p.length = 1 then
@@ -112,11 +119,16 @@ theorem choice_original (t : Source) (s : ParserState) (p : ArrayDeclarationPart
     cases fixed : index.isStatic <;> simp [StaticBounds.observed, fixed]
   · rfl
 
-theorem choices {t : Source} (s : ParserState) (cells : Storage) (p : ArrayDeclarationParts)
-    (bound : p.position ≤ t.length + 1) (count : s.scalarNames.length ≤ ArrayBindings.scalarLimit) :
-    choice t p (physical t s cells) = arrayComponentsFirst t s p := by
+theorem choices_of_read {t : Source} {s : ParserState} {reader : Reader} (read : ReadsStatic t s reader)
+    (p : ArrayDeclarationParts) (bound : p.position ≤ t.length + 1) :
+    choice t p reader = arrayComponentsFirst t s p := by
   rw [← choice_original]
   unfold choice
-  rw [readStatic bound count]
+  rw [read _ bound]
+
+theorem choices {t : Source} (s : ParserState) (cells : Storage) (p : ArrayDeclarationParts)
+    (bound : p.position ≤ t.length + 1) (count : s.scalarNames.length ≤ ArrayBindings.scalarLimit) :
+    choice t p (physical t s cells) = arrayComponentsFirst t s p :=
+  choices_of_read (fun _ within => readStatic within count) p bound
 
 end Silver.ScalarFunctions.Initializers.PhysicalArrayHeaders
