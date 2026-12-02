@@ -217,3 +217,23 @@ exhaustion. A controlled-reduction repair is prepared at the same limit, along
 with the array/procedure and single-form proof-expression corrections. The
 failed run is retained; final acceptance proofs remain unfinished. The static
 review supplies no new machine-checked result.
+
+### Declaration operand result and eager-call review — 19:23 UTC
+
+Run `20261202T191416-3a056afa75bc` passed the current-domain
+`ScalarWorkerDeclarationOperands` leaf: 97.214 seconds building, 6.252 seconds
+for a fresh audit of 960 modules / 77,021 declarations, on CPU 5. It is
+integrated at `4d08321a19`, with scanner prerequisite `9edce3e738`.
+Captured proof sources in the audited closure match the integrated files.
+
+The independent review's new declaration section confirms the outer-result
+equalities and identifies a narrower missing call-site fact. Ada evaluates the
+Integer initializer eagerly before rejecting a duplicate or reserved header
+name. The proof compared that call only after `head.allowed`, while its rejected
+header proof correctly returned the same invalid state independently of the
+operand. Derive the actual initializer cursor independently of that guard,
+compare the eager call on every attempt, and correct the misleading comment.
+The declaration owner is making that repair within #470. The existing leaf
+success remains valid for its stated result; the stronger call-site coverage
+and enclosing declaration replay remain pending. Boolean declaration source
+really does reject its header before invoking the Condition worker.
