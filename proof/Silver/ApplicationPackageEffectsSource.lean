@@ -21,6 +21,24 @@ def targetHeader : List String := expectedTokens
 def readsHeader : List String := expectedTokens
   "(Text : String; Context : Body_Context; Info : Packages.Metadata; First, After : Literal_Position) return Packages.State_Set with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Context (Text, Context) and then First <= Text'Last + 1 and then After <= Text'Last + 1, Post => Packages.Within (State_Reads'Result, Info.State_Count)"
 
+/-- The current implementation retains Visible_State. The former text-span
+State_Target/State_Reads walkers below remain conditional legacy definitions;
+current expression effects use the typed read-effect collectors instead. -/
+structure VisibleChecked (tokens : List String) : Prop where
+  tree : Native.visibleBody.wellFormed functionNames = true
+  scope : Native.visibleBody.scoped ((.number,"index") :: commonScope) = true
+  header : functionHeader "visible_state" "is" tokens = some visibleHeader
+  body : Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction
+    "visible_state" tokens = some (Native.visibleBody.render functionNames)
+
+theorem VisibleChecked.meaning {tokens : List String} (checked : VisibleChecked tokens)
+    (calls : ApplicationPackageEffects.Calls) (locals : Locals) :
+    VisibleChecked tokens ∧
+    Native.visibleBody.eval (callsOf calls) locals =
+      visibleState calls (locals .source "text") (locals .parseContext "context")
+        (locals .metadata "info") (locals .number "index") :=
+  ⟨checked, visible_denotation calls locals⟩
+
 structure Checked (tokens : List String) : Prop where
   trees : Native.visibleBody.wellFormed functionNames = true ∧
     Native.targetBody.wellFormed functionNames = true ∧ Native.readsBody.wellFormed functionNames = true

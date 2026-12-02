@@ -2,6 +2,8 @@ module
 
 public import Silver.ApplicationPackageFramesCandidate
 public import Silver.ApplicationPackageEffectsCandidate
+public import Silver.ScalarOutputReaderSourceChecks
+public import Silver.ScalarReadEffectsSource
 public import Silver.ApplicationStateValidityCandidate
 public import Silver.ApplicationStateValidityTablesCandidate
 public import Silver.ApplicationStateValidityPrimitiveCandidate
@@ -40,33 +42,29 @@ theorem actual_frames : ApplicationPackageFrames.Native.Source.Checked Silver.So
       Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "hide_outer" ApplicationPackageFrames.Native.Source.candidateTokens by decide +kernel]
     exact ApplicationPackageFrames.Native.Source.candidate_checked.hideBody
 
-theorem actual_effects : ApplicationPackageEffects.Native.Source.Checked Silver.Source.outputBodyTokens where
-  trees := ApplicationPackageEffects.Native.Source.candidate_checked.trees
-  scopes := ApplicationPackageEffects.Native.Source.candidate_checked.scopes
-  visibleHeader := by
-    rw [show functionHeader "visible_state" "is" Silver.Source.outputBodyTokens =
-      functionHeader "visible_state" "is" ApplicationPackageEffects.Native.Source.candidateTokens by decide +kernel]
-    exact ApplicationPackageEffects.Native.Source.candidate_checked.visibleHeader
-  visibleBody := by
-    rw [show Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "visible_state" Silver.Source.outputBodyTokens =
-      Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "visible_state" ApplicationPackageEffects.Native.Source.candidateTokens by decide +kernel]
-    exact ApplicationPackageEffects.Native.Source.candidate_checked.visibleBody
-  targetHeader := by
-    rw [show functionHeader "state_target" "is" Silver.Source.outputBodyTokens =
-      functionHeader "state_target" "is" ApplicationPackageEffects.Native.Source.candidateTokens by decide +kernel]
-    exact ApplicationPackageEffects.Native.Source.candidate_checked.targetHeader
-  targetBody := by
-    rw [show Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "state_target" Silver.Source.outputBodyTokens =
-      Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "state_target" ApplicationPackageEffects.Native.Source.candidateTokens by decide +kernel]
-    exact ApplicationPackageEffects.Native.Source.candidate_checked.targetBody
-  readsHeader := by
-    rw [show functionHeader "state_reads" "is" Silver.Source.outputBodyTokens =
-      functionHeader "state_reads" "is" ApplicationPackageEffects.Native.Source.candidateTokens by decide +kernel]
-    exact ApplicationPackageEffects.Native.Source.candidate_checked.readsHeader
-  readsBody := by
-    rw [show Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "state_reads" Silver.Source.outputBodyTokens =
-      Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "state_reads" ApplicationPackageEffects.Native.Source.candidateTokens by decide +kernel]
-    exact ApplicationPackageEffects.Native.Source.candidate_checked.readsBody
+/-- Current effects come from typed object/callee reads and their complete
+state/watch masks. Visible_State remains the native copy-back visibility test.
+The removed span scanners are not attributed to the current source. -/
+structure CurrentEffects : Prop where
+  visible : ApplicationPackageEffects.Native.Source.VisibleChecked Silver.Source.outputBodyTokens
+  readers : ScalarExpression.Native.OutputReadEffects.Checked Silver.Source.outputBodyTokens
+  masks : ScalarReadEffects.SourceBridge.Checked Silver.Source.scalarExpressionSpecTokens
+    Silver.Source.scalarExpressionBodyTokens
+
+theorem actual_effects : CurrentEffects where
+  visible := {
+    tree := ApplicationPackageEffects.Native.Source.candidate_checked.trees.1
+    scope := ApplicationPackageEffects.Native.Source.candidate_checked.scopes.1
+    header := by
+      rw [show functionHeader "visible_state" "is" Silver.Source.outputBodyTokens =
+        functionHeader "visible_state" "is" ApplicationPackageEffects.Native.Source.candidateTokens by decide +kernel]
+      exact ApplicationPackageEffects.Native.Source.candidate_checked.visibleHeader
+    body := by
+      rw [show Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "visible_state" Silver.Source.outputBodyTokens =
+        Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "visible_state" ApplicationPackageEffects.Native.Source.candidateTokens by decide +kernel]
+      exact ApplicationPackageEffects.Native.Source.candidate_checked.visibleBody }
+  readers := ScalarExpression.Native.OutputReadEffects.actual_checked
+  masks := ScalarReadEffects.SourceBridge.actual_checked
 
 theorem actual_validity : ApplicationPackageFrames.ValidityNative.Source.Checked Silver.Source.outputBodyTokens where
   trees := ApplicationPackageFrames.ValidityNative.Source.candidate_checked.trees
@@ -144,7 +142,7 @@ structure CheckedSource : Prop where
   intervals : Integer.NativeSourceChecks.CheckedSource
   tables : ApplicationPackageFrames.ValidityTables.Source.Checked Silver.Source.outputBodyTokens Silver.Source.scalarExpressionSpecTokens
   frames : ApplicationPackageFrames.Native.Source.Checked Silver.Source.outputBodyTokens
-  effects : ApplicationPackageEffects.Native.Source.Checked Silver.Source.outputBodyTokens
+  effects : CurrentEffects
   validity : ApplicationPackageFrames.ValidityNative.Source.Checked Silver.Source.outputBodyTokens
 
 theorem checked_source : CheckedSource :=
