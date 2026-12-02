@@ -12,14 +12,20 @@ its initial cursor even when a caller supplied only the grammar relation. -/
 theorem sourceGrammar_unique {text names arrays maskFirst maskAfter allowSign position left right}
     (one : sourceSyntaxAt text names arrays maskFirst maskAfter allowSign position left)
     (two : sourceSyntaxAt text names arrays maskFirst maskAfter allowSign position right) : left = right := by
+  have startsInside {Mode : Type} {atom : Precedence.AtomGrammar Mode} {depth mode}
+      (reading : Precedence.nestedDepth text atom depth mode allowSign position left) :
+      skip text position ≤ text.length := by
+    cases depth with
+    | zero => cases reading
+    | succ _ => exact (Precedence.ExpressionAt.start reading).2
   have inside : skip text position ≤ text.length := by
     cases arrays with
     | nil =>
-      change SyntaxAt text names maskFirst maskAfter allowSign position left at one
-      cases one <;> first | assumption | exact ‹Opens text _›.2.1
+      obtain ⟨_, reading⟩ := one
+      exact startsInside reading
     | cons head tail =>
-      change ArraysSyntaxAt text names (head :: tail) maskFirst maskAfter allowSign position left at one
-      cases one <;> first | assumption | exact ‹Opens text _›.2.1
+      obtain ⟨_, reading⟩ := one
+      exact startsInside reading
   have within : position ≤ text.length + 1 := by
     apply Nat.le_of_not_gt
     intro beyond
