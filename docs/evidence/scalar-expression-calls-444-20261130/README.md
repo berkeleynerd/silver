@@ -2956,3 +2956,70 @@ Existing proof subthreads retain their recorded Astra Max selection. Live lead
 settings and total team cost are unavailable. Complete assurance, regression
 and Rosetta reconciliation, and independent delivery review remain required.
 PR #466 stays draft; merge requires the owner's separate instruction.
+
+
+## Physical reader composition and current tool endpoints — December 2, 12:57 UTC
+
+The [continuation index](resumed-1256-dec2-run-index.json) retains 31 terminal
+attempts after 12:20: 13 successes (12 Lean audits and one workspace preparation),
+17 failed development checks and one deliberately interrupted integration check.
+All 77 indexed run and cache-transfer artifacts match their recorded hashes and
+the producer bytes. Active audits are excluded; failed and interrupted runs
+remain labelled as such.
+
+| Focused result | Run | Audited declarations |
+| --- | --- | --- |
+| Localized Condition step and strictly later Integer-call actuals | `20261202T122530-131f54e0369f` | 77,833 |
+| Packed ordered inventory, reading agreement and relational tools | `20261202T122705-d64008329391` | 117,817 |
+| Original single-file selection, checks and process observations | `20261202T123131-ad627f358aa3` | 181,059 |
+| Plain-source null/output tool contract and its mathematical model | `20261202T123851-fad161298217` | 183,594 |
+| Physical Integer step with actual scalar/Boolean callbacks | `20261202T123915-7709cf400306` | 78,191 |
+| Physical Condition step | `20261202T124106-e47212fcf0c3` | 78,106 |
+| Joint Integer/Boolean recursion from the remaining relation adapter | `20261202T124356-4ae925ff0354` | 78,213 |
+| Original packed specification and selected source/tool context | `20261202T124748-1748eb428335` | 198,876 |
+| Both native leading-sign settings in the physical Integer reader | `20261202T124935-7ca47924e9d3` | 78,214 |
+| Actual executable String operand bounds and nested calls | `20261202T125155-94275d203e2b` | 96,122 |
+| Scalar/Character/String physical branch connections | `20261202T125301-48ad215b1c85` | 77,974 |
+| Executable String assignment bounds | `20261202T125531-b410db10b4d8` | 96,132 |
+
+The physical reader induction covers all array-read modes and valid active
+flows, including arbitrary bounded initializer intervals. Integer at the current
+cursor uses actual arguments strictly later in the source; Condition can then
+use Integer at the same cursor. Its remaining adapter is being assembled from
+the checked scalar and text branch lemmas. Those lemmas retain complete result
+records and read effects, derive reference cursor bounds from the original
+grammar, and use the native String step/return contracts over their full domain.
+No equality of the desired complete reader answer is added as a trusted premise.
+The root's early helper attempts failed on Lean keyword, let-normalization,
+simplifier and lint issues; the repaired helpers passed at default limits.
+These were not native solver timeout or memory-limit failures.
+
+The single-file tool interface uses the original plain source, with separate
+null and selected Output_Profile routes; it does not fabricate a package Bundle.
+The packed source theorem still uses the interpreted wrapper callees. Direct
+native wrapper-call/alias equality, executable control-site String bounds, and
+the final authoritative facade/root migration are still in progress. These
+focused successes therefore do not establish the final combined endpoint yet.
+
+The isolated integration workspace retains two independently copied cache seeds
+under [integration-cache-20261202](integration-cache-20261202/): the packed-tool
+run's 1,557 eligible module families (24,904 files) and the single-source/tool
+run's 1,306 eligible families (20,888 files). These counts overlap. Each installer
+checked the tool and transitive source identities and preserved object sidecars
+and Lake metadata; normal dependency checks and fresh audits remain required.
+The first broad integration run `20261202T123551-0a4e217c3849` was interrupted
+when it began recomputing expensive source certificates absent from the packed
+seed. Its completed work remains cached. An initial Main-seed install was
+rejected by the existing live-workspace guard before publishing any artifacts;
+the later installation succeeded with the target idle. A new combined audit
+runs on integration commit `1b3e37eec6`; no terminal success is claimed here.
+
+The frozen delivery source run has passed `ComposeContractSourceCandidate`
+(3,329 seconds) and `ComposeArrayTypeSourceCandidate` (355 seconds) and continues
+through its downstream targets. The complete native run is still active; its
+80 finalized reports contain 14,562 proof and 1,366 flow entries, all `info`.
+The final Output_Profile report remains outstanding. CPU allocation stays within
+0–7 and native solver limits remain 60 seconds / 1,000 MiB. No 4,000 MiB trial
+or limit increase has been performed. Proof subthreads retain Astra Max selection;
+live lead settings and total cost are unavailable. Complete assurance, final
+regression/Rosetta reconciliation and independent delivery review remain open.
