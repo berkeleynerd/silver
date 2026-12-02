@@ -13,7 +13,7 @@ private theorem local_layout {site layout} (caller : ProcedureCallNative.CallerF
   | main | closed => rfl
   | packageBody _ packageRole _ _ _ => exact False.elim (role packageRole)
 
-private theorem loop_domain {ctx before inside bounds definite}
+theorem loop_domain {ctx before inside bounds definite}
     (incoming : ReaderDomain ctx before) (path : inside.path.Bounded) :
     ReaderDomain ctx (Loop.exitFacts ctx before inside bounds definite) := by
   let widened : ReaderDomain ctx (before.widen ctx.scalarNames) := ⟨Loop.widenedCompatible incoming.cells, incoming.path⟩

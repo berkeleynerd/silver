@@ -98,6 +98,50 @@ theorem OriginalBody.Entry.loopCaller {file p scope before} (entry : OriginalBod
   | closed role => exact .closed role
   | packageBody _ role _ _ _ => exact False.elim (localRole role)
 
+def OriginalBody.withLayout {file} (p : OriginalBody file) (frame : FrameLayout) : OriginalBody file :=
+  {p with layout := frame}
+
+/-- The copied source context and reader domain are independent of how its
+slots are addressed. The physical caller supplies the layout for this frame. -/
+theorem OriginalBody.Entry.loopEntryFrame {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
+    {scanner : Loop.Scanner} {r : Loop.Result}
+    (opened : Loop.read scanner (p.loopSite scope before) = some r)
+    (flow : let c := (p.loopSite scope before).inner r; p.sources.model [] c = c.flow)
+    (length : let c := (p.loopSite scope before).inner r
+      (p.sources.lengths [] c).Valid c c.flow (p.sources.bodies scope.catalog)) :
+    let s := p.loopSite scope before
+    let inner := p.innerScope scope before r
+    ∃ h, Loop.Checks s h r ∧ s.allowed scanner = true ∧ before.scan.position < (s.enter r).scan.position ∧
+      s.ctx.scalarNames.length + 1 ≤ ArrayBindings.scalarLimit ∧
+      ∀ frame, ProcedureCallNative.CallerFrame (p.site inner (s.enter r)).procedure frame →
+        (p.withLayout frame).Entry inner (s.enter r) := by
+  let s := p.loopSite scope before
+  let c := s.inner r
+  let inner := p.innerScope scope before r
+  have readers : (reachedSource file s.ctx s.catalog s.binder s.ctx.flow s.bodies s.lengths).Valid s.ctx s.ctx.flow s.bodies := by
+    unfold reachedSource
+    exact reachedDepth_valid entry.ready _
+  obtain ⟨permitted, advanced, h, selected⟩ := Loop.read_selected readers entry.compatible entry.path entry.started entry.bounded opened
+  have space := s.space permitted entry.ready.scalars.size
+  have checked := selected.checks entry.mode entry.arrays space
+  have scalarReady : ScalarMetadata.ContextReady c.scalarNames c.declarationCount c.elaborating :=
+    entry.ready.scalars.append_immutable (s.row r.bounds) rfl space
+  have innerReady : ReachedContext (file := file) c c.flow s.bodies (p.sources.lengths [] c) :=
+    ⟨entry.ready.original, entry.ready.names, scalarReady, fun a b => c.flow_join a b,
+      modelsRefinement_flow c [] scalarReady.size, fun _ => rfl, fun _ _ => rfl, length⟩
+  have entered := (checked.entered entry.compatible.count).1
+  refine ⟨h, checked, permitted, advanced, space, ?_⟩
+  intro frame caller
+  refine ⟨entry.text, p.loop_model entry.model _, entry.mode,
+    innerReady, flow, entry.arrays, Nat.le_trans entry.started (Nat.le_of_lt advanced),
+    selected.bounded, ?_, ?_, entry.flags, entry.locals, entry.library, caller⟩
+  · change ScalarMetadata.OverlayCompatible c.scalarNames c.declarationCount (s.enter r).scan.facts
+    rw [entered]
+    exact copiedCompatible (s.row r.bounds) entry.ready.scalars.count entry.compatible _
+  · change (s.enter r).scan.facts.path.Bounded
+    rw [entered]
+    exact loopContext_bounded entry.path _
+
 /-- The mutable body frame, immutable loop binder, cursor and branch facts
 are reconstructed from the selected header. The scalar and length reader
 parameters are evaluated in that copied frame. -/
@@ -114,30 +158,9 @@ theorem OriginalBody.Entry.loopEntry {file p scope before} (entry : OriginalBody
     ∃ h, Loop.Checks s h r ∧ before.scan.position < (s.enter r).scan.position ∧
       s.ctx.scalarNames.length + 1 ≤ ArrayBindings.scalarLimit ∧ p.Entry inner (s.enter r) := by
   let s := p.loopSite scope before
-  let c := s.inner r
-  let inner := p.innerScope scope before r
-  have readers : (reachedSource file s.ctx s.catalog s.binder s.ctx.flow s.bodies s.lengths).Valid s.ctx s.ctx.flow s.bodies := by
-    unfold reachedSource
-    exact reachedDepth_valid entry.ready _
-  obtain ⟨permitted, advanced, h, selected⟩ := Loop.read_selected readers entry.compatible entry.path entry.started entry.bounded opened
-  have space := s.space permitted entry.ready.scalars.size
-  have checked := selected.checks entry.mode entry.arrays space
-  have scalarReady : ScalarMetadata.ContextReady c.scalarNames c.declarationCount c.elaborating :=
-    entry.ready.scalars.append_immutable (s.row r.bounds) rfl space
-  have innerReady : ReachedContext (file := file) c c.flow s.bodies (p.sources.lengths [] c) :=
-    ⟨entry.ready.original, entry.ready.names, scalarReady, fun a b => c.flow_join a b,
-      modelsRefinement_flow c [] scalarReady.size, fun _ => rfl, fun _ _ => rfl, length⟩
-  have entered := (checked.entered entry.compatible.count).1
-  refine ⟨h, checked, advanced, space, entry.text, p.loop_model entry.model _, entry.mode,
-    innerReady, flow, entry.arrays, Nat.le_trans entry.started (Nat.le_of_lt advanced),
-    selected.bounded, ?_, ?_, entry.flags, entry.locals, entry.library,
-    entry.loopCaller localRole priorStates (s.binder_after permitted entry.bounded)⟩
-  · change ScalarMetadata.OverlayCompatible c.scalarNames c.declarationCount (s.enter r).scan.facts
-    rw [entered]
-    exact copiedCompatible (s.row r.bounds) entry.ready.scalars.count entry.compatible _
-  · change (s.enter r).scan.facts.path.Bounded
-    rw [entered]
-    exact loopContext_bounded entry.path _
+  obtain ⟨h, checked, allowed, advanced, space, next⟩ := entry.loopEntryFrame opened flow length
+  exact ⟨h, checked, advanced, space,
+    next p.layout (entry.loopCaller localRole priorStates (s.binder_after allowed entry.bounded))⟩
 
 end Ordinary
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative
