@@ -20,10 +20,10 @@ theorem Context.Bounded.endpoints {context : Context} (bounded : context.Bounded
     span.lower ≤ maxSourceLength ∧ span.upper ≤ maxSourceLength := by
   simpa only [Context.Bounded, present, Region.Bounded, Nat.max_le] using bounded
 
-example : ¬ (some ⟨maxSourceLength + 1, 0⟩ : Region).Bounded := by
+example : ¬ Region.Bounded (some ⟨maxSourceLength + 1, 0⟩) := by
   simp [Region.Bounded]
 
-example : (some ⟨maxSourceLength, 0⟩ : Region).Bounded := by
+example : Region.Bounded (some ⟨maxSourceLength, 0⟩) := by
   simp [Region.Bounded]
 
 theorem Region.intersect_bounded {region : Region} (bounded : region.Bounded) (interval : Interval) :
