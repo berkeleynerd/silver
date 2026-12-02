@@ -116,7 +116,8 @@ theorem ReachedInputAt.checked {file ctx mask facts model bodies ints conds f p 
     (conditions : conds.Valid ctx model bodies)
     (compatible : ScalarMetadata.OverlayCompatible ctx.scalarNames ctx.declarationCount facts)
     (within : facts.path.Bounded) (arrays : ctx.ArraysReady file.prefixBytes)
-    (cells : ∀ item ∈ ctx.arrayNames, item.typeId ≠ 0 → item.viewDescriptor.componentRanges (model facts).scalars = true) :
+    (cells : ∀ item ∈ ctx.arrayNames, item.typeId ≠ 0 →
+      NamedArrayParameters.componentIntervalsFit item.viewDescriptor (model facts).scalars = true) :
     PayloadFacts file (callerAt ctx) p v ∧ v.value.term.check (callerAt ctx)
       (checkAt (expressionActualOps (callerAt ctx)) v.value.nested bodies) (model facts) (formalType f ctx.arrayTypes) = true := by
   cases source with
@@ -127,7 +128,7 @@ theorem ReachedInputAt.checked {file ctx mask facts model bodies ints conds f p 
     refine ⟨PayloadFacts.atom rfl trivial, ?_⟩
     rw [formalType, ite_eq_left named]
     change (decide (((ArrayBindings.arrayType ctx.arrayTypes f.typeId).domain f.typeId).Matches f.typeId item.viewDescriptor) &&
-      item.viewDescriptor.componentRanges (model facts).scalars) = true
+      NamedArrayParameters.componentIntervalsFit item.viewDescriptor (model facts).scalars) = true
     simp [fits, components]
   | boolean _ scalar kind original =>
     have read := conditions start bound compatible within original
@@ -149,7 +150,7 @@ theorem readReachedInput_body {file ctx mask facts bodies ints conds f p v}
     PayloadFacts file (callerAt ctx) p v ∧ v.value.term.check (callerAt ctx)
       (checkAt (expressionActualOps (callerAt ctx)) v.value.nested bodies) (ctx.flow facts) (formalType f ctx.arrayTypes) = true :=
   ((readReachedInput_iff bound).mp read).checked start bound integers conditions compatible within arrays
-    (fun _ member named => arrays.componentRanges body member named facts)
+    (fun _ member named => NamedArrayParameters.componentIntervalsFit_of_full (arrays.componentRanges body member named facts))
 
 /-- Materialize one actual local or package call from the reached reader at
 each original payload. A nested Boolean chain enters the resulting table

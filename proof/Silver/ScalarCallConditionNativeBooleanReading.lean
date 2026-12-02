@@ -31,7 +31,8 @@ theorem boolean_leaf_projection {file : OriginalFile} (ctx : ParseContext)
     (textValid : ValidText file.prefixBytes) (mask : ScalarExpression.ValidMask file.prefixBytes policy.mask.first policy.mask.after)
     (contextMask : ScalarExpression.ValidMask file.prefixBytes ctx.maskFirst ctx.maskAfter) (arrays : ctx.ArraysReady file.prefixBytes)
     (compatible : ScalarMetadata.OverlayCompatible ctx.scalarNames ctx.declarationCount facts) (path : facts.path.Bounded)
-    (ranges : ∀ item ∈ ctx.arrayNames, item.typeId ≠ 0 → item.viewDescriptor.componentRanges (model facts).scalars = true)
+    (ranges : ∀ item ∈ ctx.arrayNames, item.typeId ≠ 0 →
+      NamedArrayParameters.componentIntervalsFit item.viewDescriptor (model facts).scalars = true)
     (calls : BooleanLeafCalls) (read : FunctionBindings.Formal → Nat → NativeInput.Result)
     (integer : ∀ q, p < q → q ≤ file.prefixBytes.length + 1 →
       calls.integer file.prefixBytes ctx q facts catalog {policy with mode := .noElements} cells =

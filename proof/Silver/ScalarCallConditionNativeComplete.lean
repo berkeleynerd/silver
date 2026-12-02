@@ -31,7 +31,7 @@ structure Tables (s : Site file) : Prop where
   arrays : s.context.model.ArraysReady file.prefixBytes
   zero : ∀ f, Native.ValidFlow s.context f → (s.model f).scalars 0 = none
   ranges : ∀ f, Native.ValidFlow s.context f → ∀ item ∈ s.context.model.arrayNames,
-    item.typeId ≠ 0 → item.viewDescriptor.componentRanges (s.model f).scalars = true
+    item.typeId ≠ 0 → NamedArrayParameters.componentIntervalsFit item.viewDescriptor (s.model f).scalars = true
 
 /-- Literal body interpretations at a legal invocation. Each recursive call
 uses its own native model or executable worker and the original incoming flow. -/

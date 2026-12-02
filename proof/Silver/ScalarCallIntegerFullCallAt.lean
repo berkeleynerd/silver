@@ -22,7 +22,8 @@ theorem reached_call {file : OriginalFile} {ctx : ParseContext}
     (facts : ActiveFlow)
     (compatible : ScalarMetadata.OverlayCompatible ctx.scalarNames ctx.declarationCount facts)
     (path : facts.path.Bounded) (arrays : ctx.ArraysReady file.prefixBytes)
-    (ranges : ∀ item ∈ ctx.arrayNames, item.typeId ≠ 0 → item.viewDescriptor.componentRanges (model facts).scalars = true)
+    (ranges : ∀ item ∈ ctx.arrayNames, item.typeId ≠ 0 →
+      NamedArrayParameters.componentIntervalsFit item.viewDescriptor (model facts).scalars = true)
     (read : FunctionBindings.Formal → Nat → NativeInput.Result) {p : Nat}
     (children : ∀ formal q, p < q → q ≤ file.prefixBytes.length + 1 →
       read formal q = NativeInput.projected ⟨ctx, catalog, policy.watch⟩
