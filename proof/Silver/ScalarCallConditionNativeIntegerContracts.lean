@@ -2,8 +2,7 @@ module
 
 public import Silver.ScalarOutputGroupSource
 public import Silver.ScalarOutputAtomSource
-public import Silver.PredicateNativeState
-public import Silver.ScalarCallNativeRepresentation
+public import Silver.ScalarCallPhysicalContextTypes
 
 @[expose] public section
 
@@ -44,10 +43,9 @@ structure Checked (tokens : List String) : Prop where
   declaration : ∀ w : Worker, functionHeader w.name ";" tokens = some w.specification
   implementation : ∀ w : Worker, functionHeader w.name "is" tokens = some w.header
 
-/-- The catalogue role controls context and flow validity and table equality.
-Every role retains the Ada types of
-the execution-context mask, catalogue formals, watch, package metadata and
-each physical flow interval. -/
+/-- The execution context retains its Ada field types for every catalogue role.
+The role controls context and flow validity and agreement with the separately
+supplied reader tables and declaration count. -/
 def FrameDomain (text : Source) (c : Predicate.Native.Context) (f : AtomSource.Frame) : Prop :=
   f.execContext = c.model ∧ Compose.Expressions.ValidText text ∧
     ValidEnvironment text f.names ∧ (⟨f.maskFirst, f.maskAfter⟩ : Named.NameState).Valid text ∧
@@ -57,7 +55,7 @@ def FrameDomain (text : Source) (c : Predicate.Native.Context) (f : AtomSource.F
     FunctionBindings.ValidMetadata text f.catalog.locals ∧ IntegerSubtypes.ValidEnvironment text f.catalog.subtypes ∧
     f.catalog.library.completed ≤ f.catalog.library.routines.length ∧ f.catalog.library.Typed ∧
     f.facts.count ≤ Silver.ScalarExpression.maxBindings ∧ f.facts.model.scalars.Bounded ∧
-    (⟨f.execContext.maskFirst, f.execContext.maskAfter⟩ : PackageBindings.NameSpan).Typed ∧
+    c.Typed ∧
     ScalarFunctions.Visibility.FormalNamesTyped f.catalog.formals ∧ ScalarReadEffects.WatchedObject.Typed f.watch ∧
     (f.catalog.role ≠ .noUserCalls → Predicate.Native.ValidContext text c ∧ Predicate.Native.ValidFlow c f.facts ∧
       f.names = c.scalarNames ∧ f.arrays = c.arrayTable ∧ f.elaborating = c.elaborating ∧ f.declarationCount = c.declarationCount)
