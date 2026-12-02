@@ -72,15 +72,15 @@ theorem integers_include {text : Source} {a b : Grammar text IntegerOperand} {lo
   exact chain_includes (tokens := integerOperators text .adding) (applyOp := IntegerOperand.binary)
     (signed_include (sign := sign) term) term started bounded original
 
-theorem primaries_include {file : OriginalFile} {ctx catalog mask a b kind lower}
+theorem primaries_include {file : OriginalFile} {ctx catalog mask selectCall a b kind lower}
     {x y : Grammar file.prefixBytes (ScalarTerm kind)} (calls : InputsIncludeFrom a b (lower + 1))
     (leaf : x.IncludesFrom y lower) :
-    (primaries file ctx catalog mask a kind x).IncludesFrom (primaries file ctx catalog mask b kind y) lower := by
+    (primaries file ctx catalog mask selectCall a kind x).IncludesFrom (primaries file ctx catalog mask selectCall b kind y) lower := by
   intro p value start bound source
   cases source with
   | leaf hidden ordinary => exact .leaf hidden (leaf start bound ordinary)
-  | call original =>
-    apply PrimaryAt.call
+  | call selected original =>
+    apply PrimaryAt.call selected
     apply original.with_payloads
     intro arg member
     have extent := original.payload_range bound member

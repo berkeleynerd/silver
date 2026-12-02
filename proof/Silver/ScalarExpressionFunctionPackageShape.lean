@@ -110,14 +110,14 @@ theorem elements_shape {text : Source} {component : Component α} {ns tab mask c
       rfl
     exact (allowed.2.2.2.2.2.1 absent).elim
 
-theorem primaries_shape {file : OriginalFile} {ctx catalog mask kind} {child : InputGrammar file.prefixBytes ReadExpression}
+theorem primaries_shape {file : OriginalFile} {ctx catalog mask selectCall kind} {child : InputGrammar file.prefixBytes ReadExpression}
     {leaf : Grammar file.prefixBytes (ScalarTerm kind)}
     (base : GrammarShape leaf (fun term => actualScalar (embedScalar kind term))) (args : InputShape child) :
-    GrammarShape (primaries file ctx catalog mask child kind leaf) (fun term => actualScalar (embedScalar kind term)) := by
+    GrammarShape (primaries file ctx catalog mask selectCall child kind leaf) (fun term => actualScalar (embedScalar kind term)) := by
   intro p v source
   cases source with
   | leaf _ parsed => exact base parsed
-  | call written =>
+  | call _ written =>
     refine ⟨?_, call_entries written args⟩
     cases kind <;> trivial
 

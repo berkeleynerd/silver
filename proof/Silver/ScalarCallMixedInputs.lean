@@ -67,7 +67,8 @@ def integerLevel (file : OriginalFile) (ctx : Predicate.ParseContext) (catalog :
   let contextMask : NameSpan := ⟨ctx.maskFirst, ctx.maskAfter⟩
   let plain := unmasked contextMask (objects file.prefixBytes names ctx.arrayTable mask)
   let indexed := elements names ctx.arrayTable mask contextMask mode plain (previous.integer .noElements)
-  let atom := primaries file ctx catalog mask (previous.input mode) .integer indexed
+  let selectCall := integerCallGuard file ctx catalog mask names
+  let atom := primaries file ctx catalog mask selectCall (previous.input mode) .integer indexed
   integers (groups atom (previous.integer mode) (IntegerOperand.unary .grouped)) true
 
 def readerLevel (file : OriginalFile) (ctx : Predicate.ParseContext) (catalog : Visibility.Catalog) (mask : NameSpan)
