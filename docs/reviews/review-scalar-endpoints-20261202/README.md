@@ -196,3 +196,23 @@ syntax/bound conversions. The 12-second retry cleared the storage and syntax
 issues but found deprecated conditional lemmas and two opaque cursor-bound
 definitions. Neither attempt reported a resource-limit failure. The repaired
 statement/scanner batch is now running; overall finding 1 remains open.
+
+### Independent caller inspection — 19:14 UTC
+
+The [independent caller review](../review-scalar-worker-callers-20261202.md)
+is retained verbatim from the `444_native_domains` subthread, selected
+GPT-6.2 Astra / Max. Runtime-confirmed settings, inspection elapsed time and
+token/cost totals were not recorded. It inspected the two committed operand/
+statement modules and the array, text, loop and single-form drafts at
+`52741498b986`, against their Ada callers. It found no semantic discrepancy
+within that scope. The generic shell equality includes failed outcomes and
+does not assume whole-form acceptance; its concrete worker callbacks and
+public endpoint still need to be supplied and checked.
+
+The running scanner batch has compiled the text substitutions and pre-child
+application guard facts. Its loop-header reduction hit the 200,000-heartbeat
+Lean elaboration limit; this is distinct from native solver timeout or memory
+exhaustion. A controlled-reduction repair is prepared at the same limit, along
+with the array/procedure proof-expression corrections. The run and final
+acceptance proofs remain unfinished; the static review supplies no new
+machine-checked result.
