@@ -63,6 +63,10 @@ in language.md; this plan claims no implementation or validation result.
 
 The dependency order is #461 → #462 → #463/#464 → #465, with one shared final
 checkpoint after focused complete-contract and relevant full-domain Lean checks.
+The current endpoint review follow-through [#470](https://github.com/berkeleynerd/silver/issues/470)
+is required within #465: retain canonical source readings and complete ordered
+check inventories before connecting the new program model to the tool pipeline.
+It adds no language scope or deferred successor task.
 The [first producer round](docs/scalar-expression-calls.md#first-producer-round-and-association-decision--2026-11-30)
 selects checked left-associated same-level chains under the existing pinned
 GNAT/SPARK premise, with a narrowly classified application advisory extension

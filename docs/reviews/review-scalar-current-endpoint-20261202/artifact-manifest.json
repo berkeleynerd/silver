@@ -1,0 +1,47 @@
+{
+  "evidence/activation.json.gz": {
+    "bytes": 846,
+    "sha256_uncompressed": "322532d3001bc1336762a9ab232779a939296fd5dbca68f9c7bb4e50fba68398",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-current-endpoint-444-20261202/run/activation.json"
+  },
+  "evidence/events.jsonl.gz": {
+    "bytes": 2185,
+    "sha256_uncompressed": "b122a1b57bed2c98e8d241c7262394f3ebb869f666d53ff53846ca5124aa35e4",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261202T100136-f25a39e146e0/events.jsonl"
+  },
+  "evidence/exit.json.gz": {
+    "bytes": 17059,
+    "sha256_uncompressed": "e978816b1f77da996458d082030e15e23e1f7b31b8fdf2529206038bc8ccfe22",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-current-endpoint-444-20261202/run/exit.json"
+  },
+  "evidence/launch.json.gz": {
+    "bytes": 937,
+    "sha256_uncompressed": "dd74a6eaf6ab6ff07bc4db6ac7f90a0d72c050f0c560129b0ef4647b413ba6d6",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-current-endpoint-444-20261202/run/launch.json"
+  },
+  "evidence/launch.py.gz": {
+    "bytes": 3955,
+    "sha256_uncompressed": "51441bee73f34ab67934279d826831c52db2573f6a558af7db9a888a639eb9fe",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-current-endpoint-444-20261202/launch.py"
+  },
+  "evidence/managed.py.gz": {
+    "bytes": 869,
+    "sha256_uncompressed": "fdbae3a79c5cf9e51070a29229f0eab0190c8f05f98cac9532dbb14b041c5fce",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-current-endpoint-444-20261202/managed.py"
+  },
+  "evidence/manager.log.gz": {
+    "bytes": 1329,
+    "sha256_uncompressed": "8043f158ae0e626fb09ccb882414e571e2a8029c8e1c3409dba02d4c6ee0f201",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-current-endpoint-444-20261202/manager.log"
+  },
+  "evidence/stderr.log.gz": {
+    "bytes": 0,
+    "sha256_uncompressed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-current-endpoint-444-20261202/run/stderr.log"
+  },
+  "evidence/stream.jsonl.gz": {
+    "bytes": 1792199,
+    "sha256_uncompressed": "a27f403056ac13626e0110ba4fa9d689343251cf7148f6318e28aa1d1bd26f1e",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-current-endpoint-444-20261202/run/stream.jsonl"
+  }
+}
