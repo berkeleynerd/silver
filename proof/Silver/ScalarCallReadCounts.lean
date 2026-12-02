@@ -34,11 +34,14 @@ theorem IntegerOperand.readCount_positive (value : IntegerOperand) : 0 < value.r
 
 namespace Mixed
 
-def countedInteger {text : Source} (g : Grammar text IntegerOperand) : Grammar text IntegerOperand where
+/-- A Boolean component reserves one operand for the indexed read itself.
+An independent Integer expression starts with the full operand budget. -/
+def countedInteger {text : Source} (g : Grammar text IntegerOperand) (reserved : Nat := 0) :
+    Grammar text IntegerOperand where
   read := fun p => do
     let v ← g.read p
-    if v.value.term.readCount ≤ ScalarExpression.maxOperands then some v else none
-  At := fun p v => g.At p v ∧ v.value.term.readCount ≤ ScalarExpression.maxOperands
+    if v.value.term.readCount + reserved ≤ ScalarExpression.maxOperands then some v else none
+  At := fun p v => g.At p v ∧ v.value.term.readCount + reserved ≤ ScalarExpression.maxOperands
   recognizes := by
     intro p v b
     constructor
@@ -52,11 +55,13 @@ def countedInteger {text : Source} (g : Grammar text IntegerOperand) : Grammar t
   bounds := fun bound source => g.bounds bound source.1
 
 theorem countedInteger_original {file : OriginalFile} {caller} {g : Grammar file.prefixBytes IntegerOperand}
-    (source : g.Original caller ExpressionActual.integer) : (countedInteger g).Original caller ExpressionActual.integer :=
+    (source : g.Original caller ExpressionActual.integer) (reserved : Nat := 0) :
+    (countedInteger g reserved).Original caller ExpressionActual.integer :=
   fun start bound read => source start bound read.1
 
 theorem countedInteger_include {text : Source} {a b : Grammar text IntegerOperand} {lower}
-    (children : a.IncludesFrom b lower) : (countedInteger a).IncludesFrom (countedInteger b) lower :=
+    (children : a.IncludesFrom b lower) (reserved : Nat := 0) :
+    (countedInteger a reserved).IncludesFrom (countedInteger b reserved) lower :=
   fun start bound read => ⟨children start bound read.1, read.2⟩
 
 open ScalarExpression.Native

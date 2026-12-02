@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarCallReachedScalar
+public import Silver.ScalarCallReadCounts
 
 @[expose] public section
 
@@ -53,14 +54,47 @@ def flagKind (file : OriginalFile) (ctx : ParseContext) (catalog : Visibility.Ca
 def flagElement (file : OriginalFile) (ctx : ParseContext) (facts : ActiveFlow) (mask : NameSpan)
     (mode : ScalarExpression.ArrayReadMode) (indices : Grammar file.prefixBytes IntegerOperand) : Grammar file.prefixBytes BooleanOperand :=
   elementsOf booleanComponent (ctx.readingNames facts) ctx.arrayTable mask ⟨ctx.maskFirst, ctx.maskAfter⟩ mode
-    (emptyGrammar file.prefixBytes) indices
+    (emptyGrammar file.prefixBytes) (countedInteger indices 1)
+
+/-- Once the original head and closing parenthesis match, the remaining syntax
+test reserves the array prefix's operand. The integer retains its call table. -/
+theorem flagElement_index_result {file : OriginalFile} {ctx : ParseContext} {facts mask mode}
+    {indices : Grammar file.prefixBytes IntegerOperand} {p close : Nat} {h : ArrayHead} {v : Parsed IntegerOperand}
+    (head : readArrayHead file.prefixBytes (ctx.readingNames facts) ctx.arrayTable mask
+      ⟨ctx.maskFirst, ctx.maskAfter⟩ mode p true = some h)
+    (index : indices.read h.opened = some v) (closed : ScalarExpression.symbol file.prefixBytes v.after 41 = close)
+    (present : close ≠ 0) :
+    (flagElement file ctx facts mask mode indices).read p =
+      if v.value.term.readCount + 1 ≤ ScalarExpression.maxOperands then
+        some (v.unary (.indexed h.item.booleanDescriptor) close) else none := by
+  simp only [flagElement, elementsOf, emptyGrammar, booleanComponent, head, countedInteger,
+    index, Option.bind_eq_bind, Option.bind_some]
+  split <;> simp_all
+
+/-- Sixty-three subscript operands fill the sixty-fourth slot with the indexed
+read. Sixty-four subscript operands exhaust the budget before that prefix. -/
+theorem flagElement_operand_boundary {file : OriginalFile} {ctx : ParseContext} {facts mask mode}
+    {indices : Grammar file.prefixBytes IntegerOperand} {p close : Nat} {h : ArrayHead} {v : Parsed IntegerOperand}
+    (head : readArrayHead file.prefixBytes (ctx.readingNames facts) ctx.arrayTable mask
+      ⟨ctx.maskFirst, ctx.maskAfter⟩ mode p true = some h)
+    (index : indices.read h.opened = some v) (closed : ScalarExpression.symbol file.prefixBytes v.after 41 = close)
+    (present : close ≠ 0) :
+    (v.value.term.readCount = 63 → (flagElement file ctx facts mask mode indices).read p =
+      some (v.unary (.indexed h.item.booleanDescriptor) close)) ∧
+    (v.value.term.readCount = 64 → (flagElement file ctx facts mask mode indices).read p = none) := by
+  rw [flagElement_index_result head index closed present]
+  constructor
+  · intro count
+    rw [count, ite_eq_left (by decide +kernel)]
+  · intro count
+    rw [count, ite_eq_right (by decide +kernel)]
 
 theorem flagElement_original {file : OriginalFile} {ctx : ParseContext} {mask facts mode indices}
     (index : indices.Original (callerAt ctx) ExpressionActual.integer) :
     (flagElement file ctx facts mask mode indices).Original (callerAt ctx) ExpressionActual.boolean := by
   intro p result start bounded source
   refine elementsOf_original (component := booleanComponent) (embed := ExpressionActual.boolean)
-    (leaf := emptyGrammar file.prefixBytes) (fun _ _ h => False.elim h) index ?_ (fun _ _ _ h => h)
+    (leaf := emptyGrammar file.prefixBytes) (fun _ _ h => False.elim h) (countedInteger_original index 1) ?_ (fun _ _ _ h => h)
     start bounded source
   rintro p head ⟨ref, _, allowed, _, item⟩ idx
   rcases allowed with ⟨_, _, _, _, _, found, kind, _, _⟩

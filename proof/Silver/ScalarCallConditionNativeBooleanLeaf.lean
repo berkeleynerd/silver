@@ -44,6 +44,17 @@ def booleanComponentResult (calls : BooleanLeafCalls) (frame : Frame) (p : Nat) 
     ⟨frame.text, frame.context, p, name, target, facts, frame.catalog, frame.policy, frame.initials⟩
     (calls.integer frame.text)
 
+/-- The physical operand subtype bounds the recursive result. With a valid
+close and contained interval, its equality guard and the grammar's reserved
+prefix slot decide the same cases. -/
+theorem component_index_budget {cells : Type} (i : ArrayWriteNative.ComponentInput cells) (subscript : FullResult)
+    (bounded : subscript.operands ≤ ScalarExpression.maxOperands)
+    (closed : i.position < i.closed subscript) (fits : ArrayBindings.contains i.item subscript.bounds = true) :
+    ¬ i.invalidIndex subscript ↔ subscript.operands + 1 ≤ ScalarExpression.maxOperands := by
+  simp only [ArrayWriteNative.ComponentInput.invalidIndex, Nat.not_le.mpr closed, false_or, fits,
+    Bool.true_eq_false, or_false]
+  omega
+
 def booleanUserResult (calls : BooleanLeafCalls) (frame : Frame) (p : Nat) (facts : ActiveFlow) : NativeInput.Result :=
   let value := calls.user frame p facts .boolean
   if value.after = 0 then NativeInput.invalid else ⟨value.after, value.reads⟩

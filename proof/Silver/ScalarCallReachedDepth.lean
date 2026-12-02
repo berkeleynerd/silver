@@ -37,7 +37,7 @@ private theorem flags_include {file : OriginalFile} {ctx catalog mask mode facts
   cases selected : flagKind file ctx catalog mask p <;> rw [selected] at source
   · exact source
   · exact source
-  · exact elementsOf_include (component := booleanComponent) subs first bounded source
+  · exact elementsOf_include (component := booleanComponent) (countedInteger_include subs 1) first bounded source
   · obtain ⟨call, original, rfl⟩ := source
     refine ⟨call, original.with_payloads ?_, rfl⟩
     intro arg member
