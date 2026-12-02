@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarExpressionFunctionPackageUnitHistory
 public import Silver.ApplicationPackageRoutineResults
+public import Silver.ScalarExpressionFunctionPackageInterface
 
 @[expose] public section
 
@@ -19,7 +20,7 @@ theorem UnitHistory.initial_frame {reader expression routines sources specificat
     (specified : readSpecification reader (sources.prefix .packageSpecification) {units := sources.units} = specification)
     (specAccepted : specification.exports.position ≠ 0)
     (framed : ReaderFrame (sources.prefix .packageBody) history.routinesStart.globals)
-    (typed : history.routinesStart.info.Typed) (finalTyped : result.info.Typed)
+    (typed : history.routinesStart.info.Typed)
     (complete : PackageBindings.completeMetadata ⟨1, sources.pool.take sources.used⟩ result.info = true) :
     RoutineFrameFacts (sources.prefix .packageSpecification) specification.exports.scalarNames
       (sources.prefix .packageBody) history.routinesStart.globals history.routinesStart.info := by
@@ -53,8 +54,8 @@ theorem UnitHistory.initial_frame {reader expression routines sources specificat
     readSpecification_formal_modes reader (sources.prefix .packageSpecification) _ initialModes
   have declared := modes.of_declarations (congrArg (List.map formalDeclaration) routineTables.2)
     (congrArg (List.map routineDeclaration) routineTables.1)
-  have interfaces := (InterfaceDomains.of_metadata finalTyped (Bool.and_eq_true_iff.mp complete).1).of_declarations
-    source.formals.symm source.routines.symm
+  have interfaces := InterfaceDomains.from_completed_declarations typed (Bool.and_eq_true_iff.mp complete).1
+    source.formals source.routines
   have routineOuter := source_outer_metadata (base := mixedUnitCalls reader expression routines) history.completions
   have units : result.info.units = sources.units := routineOuter.1.trans history.initial_units
   have exports := metadata_exports_before_body (Bool.and_eq_true_iff.mp complete).1
