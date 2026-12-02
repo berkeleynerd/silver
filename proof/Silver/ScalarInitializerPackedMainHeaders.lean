@@ -32,7 +32,7 @@ theorem Program.Reading.physicalHeaders {imports reader sources represented ambi
     (state := cursor.parser) (before := cursor.facts) (args := args) (stores := stores)
     p.valid valid frame.valid ready.objects fit typed catalog
     (signatureRows catalog cursor.parser.arrayNames.types) rows emptyFrame frame.valid.functions ready.objects.subtypes
-    (Nat.le_of_eq full) libraryTyped (signatureRows_match ..) (CatalogDeclarations.packageRows_summaries _)
+    (Nat.le_of_eq full) libraryTyped Visibility.FormalNamesTyped.empty (signatureRows_match ..) (CatalogDeclarations.packageRows_summaries _)
     (CatalogDeclarations.physicalDeclarations catalog _ (Nat.le_of_eq full) writes)
 
 /-- The same declaration reading supplies the packed Main body entry and its
@@ -60,7 +60,7 @@ theorem Program.Reading.bodyEntryReaders {imports reader sources represented amb
   exact bodyReaders r.physical (file := file) ctx catalog (signatureRows catalog ctx.arrayTypes) entries emptyFrame
     p.valid (ApplicationPackageDeclarations.specification_prefix_valid sources p.valid .mainBody) (Adapter.context_valid _ start framed.valid) rfl framed.sizes
     framed.valid.base.functions framed.valid.base.2.2.2.2.2.2.2.1 (Nat.le_of_eq full) libraryTyped
-    (signatureRows_match ..) (CatalogDeclarations.packageRows_summaries _)
+    Visibility.FormalNamesTyped.empty (signatureRows_match ..) (CatalogDeclarations.packageRows_summaries _)
     (CatalogDeclarations.physicalDeclarations catalog _ (Nat.le_of_eq full) (public_function_writes p).1) _ (Adapter.initial_flow_valid _ start framed.valid)
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application

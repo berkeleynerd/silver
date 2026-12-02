@@ -19,6 +19,7 @@ theorem packedObjectReaders (physical : PhysicalLibrary) {file : OriginalFile} (
     (localValid : FunctionBindings.ValidMetadata file.prefixBytes catalog.locals)
     (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes catalog.subtypes)
     (within : catalog.library.completed ≤ catalog.library.routines.length) (libraryType : catalog.library.Typed)
+    (formals : Visibility.FormalNamesTyped catalog.formals)
     (writes : CompletedFunctionWrites catalog.library) : HeaderReaders physical.toPhysicalWorkers file state cells catalog := by
   intro first after c selfMask policy policyValid pos start bounded
   let types := state.arrayNames.types
@@ -28,7 +29,7 @@ theorem packedObjectReaders (physical : PhysicalLibrary) {file : OriginalFile} (
   let f := booleanDeclarationFacts state
   have cv := initializerContext_valid (state := state) (first := first) (after := after)
     ⟨framed.native.base, framed.native.ready, framed.native.bounds⟩ selfMask
-  have allowed : s.inputs.valid := ⟨size, cv, localValid, subtypes, within, policyValid, typedCells, libraryType⟩
+  have allowed : s.inputs.valid := ⟨size, cv, localValid, subtypes, within, policyValid, typedCells, libraryType, formals, True.intro⟩
   have flowValid : Predicate.Native.ValidFlow s.context f :=
     ⟨boolean_declaration_facts_bounded state, framed.native.ready.initial framed.native.base.2.2.2.2.2.1 _⟩
   have sizes := fun name member => (framed.typed.names name member).1

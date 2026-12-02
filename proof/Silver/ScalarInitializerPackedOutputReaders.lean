@@ -4,6 +4,7 @@ public import Silver.ScalarInitializerPackedReaderDeclarations
 public import Silver.ScalarInitializerPhysicalBodySite
 public import Silver.ScalarControlPackageOutputExecution
 public import Silver.ScalarControlPackageReachedFrame
+public import Silver.ScalarCallRoutineCatalogRepresentation
 
 @[expose] public section
 
@@ -26,7 +27,7 @@ theorem completionContextReaders {file : OriginalFile} (physical : PhysicalLibra
   exact bodyReaders physical (file := file) c h.catalog (signatureRows h.catalog c.arrayTypes) rows emptyFrame
     original size valid body names
     (FunctionBindings.valid_empty _) header.native.base.2.2.2.2.2.2.2.1 within typed
-    (signatureRows_match ..) (CatalogDeclarations.packageRows_summaries _)
+    (RoutineCatalogNative.header_formals_typed h typed) (signatureRows_match ..) (CatalogDeclarations.packageRows_summaries _)
     (CatalogDeclarations.physicalDeclarations h.catalog _ within writes) f flow
 
 /-- Package_Completion_At preserves the header catalogue and resets the
@@ -77,7 +78,7 @@ theorem packedOutputReads {file : OriginalFile} (physical : PhysicalLibrary) (h 
     let p := outputStart file.prefixBytes s
     have reads := completionReaders physical h s original size header framed within typed writes f
       (ApplicationPackageCompletion.initial_flow_valid s framed)
-    have after := reads NativeInput.ordinary (Or.inl ⟨rfl, rfl⟩) p (Nat.le_trans start (Nat.le_of_lt (actual.start framed.cursor)))
+    have after := reads NativeInput.ordinary (Or.inl ⟨rfl, rfl⟩) True.intro p (Nat.le_trans start (Nat.le_of_lt (actual.start framed.cursor)))
       (fixedAfter_result_bound _ _ _ _ (by decide))
     unfold PackageOutputRead outputInput
     rw [show CatalogOperands.fileAt file file.prefixBytes = file from ite_eq_left rfl]

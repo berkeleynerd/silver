@@ -44,7 +44,7 @@ private theorem packageReturnRead {file h s out w}
   by_cases absent : q = 0
   · simp only [RoutineReturn.implementation, RoutineReturn.Tree.eval, show fixedAfter file.prefixBytes out.scan.position "return" true = 0 from absent, ↓reduceIte]
   · have started := model_fixed_advances file.prefixBytes out.scan.position "return" true limit (by decide) absent
-    have actual := reads NativeInput.ordinary (Or.inl ⟨rfl, rfl⟩) q (Nat.le_trans first (Nat.le_of_lt started))
+    have actual := reads NativeInput.ordinary (Or.inl ⟨rfl, rfl⟩) True.intro q (Nat.le_trans first (Nat.le_of_lt started))
       (fixedAfter_result_bound _ _ _ _ (by decide))
     have model : (ApplicationPackageCompletion.nativeContext s).model = context s := rfl
     simp only [RoutineReturn.implementation, RoutineReturn.Tree.eval, show fixedAfter file.prefixBytes out.scan.position "return" true ≠ 0 from absent, ↓reduceIte]
@@ -100,7 +100,7 @@ theorem installationBodyWorkers {file : OriginalFile} {length reader cells base 
     change ∀ name ∈ i.ready.frame.names, name.staticLength ≤ maxSourceLength
     rw [reached.closed.names]; exact fun _ absent => False.elim (List.not_mem_nil absent)
   have workers := packedBodyWorkerFamily physical (file := file) root h.catalog original size rfl sizes (FunctionBindings.valid_empty _)
-    header.native.base.2.2.2.2.2.2.2.1 within typed writes rebound
+    header.native.base.2.2.2.2.2.2.2.1 within typed (RoutineCatalogNative.header_formals_typed h typed) writes rebound
   have entry : ControlNative.Application.PhysicalEntry physical.toPhysicalWorkers m sc (input h s) :=
     ⟨reached.family tables, reached.entry original tables, reached.prior, native ▸ workers,
       ctx ▸ installed.contextValid, ctx ▸ installed.initialFlow⟩

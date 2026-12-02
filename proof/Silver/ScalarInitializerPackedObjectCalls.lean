@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarInitializerPackedObjectSite
 public import Silver.ScalarInitializerPackedContext
+public import Silver.ScalarCallRoutineCatalogRepresentation
 
 @[expose] public section
 
@@ -58,6 +59,10 @@ theorem packageLocalStage {file : OriginalFile} (physical : PhysicalLibrary)
   have library : cat.library = h.catalog.library := by
     change typed.catalog.library = h.catalog.library
     exact congrArg Visibility.Catalog.library catalog
+  have formals : Visibility.FormalNamesTyped cat.formals := by
+    change Visibility.FormalNamesTyped typed.catalog.formals
+    rw [catalog]
+    exact RoutineCatalogNative.header_formals_typed h libraryType
   have localValid : FunctionBindings.ValidMetadata file.prefixBytes cat.locals := locals ▸ FunctionBindings.valid_empty _
   have name := skipAt_advances file.prefixBytes state.position prior.reader.cursor
     (atName ▸ Nat.ne_of_gt window.1)
@@ -69,7 +74,7 @@ theorem packageLocalStage {file : OriginalFile} (physical : PhysicalLibrary)
       And.intro window.1 (And.intro window.2.1 (Nat.le_trans (Nat.le_of_lt window.2.2.1) window.2.2.2))
   intro raw rawType
   have inputs := packedObjectReaders physical state' raw original size fr arrays rawType cat localValid
-    fr.native.base.2.2.2.2.2.2.2.1 (by rw [library]; exact within) (by rw [library]; exact libraryType) (by rw [library]; exact writes)
+    fr.native.base.2.2.2.2.2.2.2.1 (by rw [library]; exact within) (by rw [library]; exact libraryType) formals (by rw [library]; exact writes)
   have ints := (inputs typed.first typed.last mask ⟨c.maskFirst,c.maskAfter⟩ mask _ start window.2.2.2).1
   have flags := (inputs typed.first typed.last mask ⟨0,0⟩ (.inl ⟨rfl,rfl⟩) _ start window.2.2.2).2.1
   have same (m : PackageBindings.NameSpan) := PackagePhysical.calls_cells (file := file) (native := c) (catalog := cat)
