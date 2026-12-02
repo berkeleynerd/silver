@@ -11,8 +11,7 @@ open Compose Compose.Expressions Predicate Packages ApplicationPackageDeclaratio
 /-- The Boolean load has the original static initializer's value under every
 scalar-fitting and known-Boolean-fitting store. The reader library and source
 checks are the actual original evaluator, including all its recursive calls. -/
-theorem object_boolean_constant_seed {objects : ObjectLibraries}
-    (library : BooleanElaboration.Native.SourceImports.Library objects)
+theorem object_boolean_constant_seed (library : BooleanElaboration.Native.SourceImports.CheckedReaders)
     {tokens : List String} (checked : BooleanElaboration.Native.SourceChecks.Checked tokens)
     (text : Source) (textValid : ValidText text) (frame : ParserState)
     (framed : ReaderFrame text frame) (info : PackageBindings.Metadata)

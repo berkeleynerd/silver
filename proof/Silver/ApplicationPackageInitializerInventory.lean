@@ -14,8 +14,7 @@ set_option backward.dsimp.instances true
 /-- The immutable Boolean seed is the value of an expression reconstructed
 from the original static-reader bodies and imports. The conclusion ranges over
 every scalar-fitting and known-Boolean-fitting elaboration store. -/
-theorem object_global_boolean_exact {objects : ObjectLibraries}
-    (library : BooleanElaboration.Native.SourceImports.Library objects)
+theorem object_global_boolean_exact (library : BooleanElaboration.Native.SourceImports.CheckedReaders)
     {tokens : List String} (checked : BooleanElaboration.Native.SourceChecks.Checked tokens)
     (text : Source) (textValid : ValidText text) (frame : ParserState)
     (framed : ReaderFrame text frame) (info : PackageBindings.Metadata)

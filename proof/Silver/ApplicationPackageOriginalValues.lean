@@ -42,8 +42,7 @@ inductive OriginalValueAt (text : Source) (frame : ParserState) (info : PackageB
           expression.evaluate values input inputValid integers flags = out.booleanValue) :
       OriginalValueAt text frame info out (.boolean expression)
 
-theorem object_original_value {objects : ObjectLibraries}
-    (library : BooleanElaboration.Native.SourceImports.Library objects)
+theorem object_original_value (library : BooleanElaboration.Native.SourceImports.CheckedReaders)
     {tokens : List String} (checked : BooleanElaboration.Native.SourceChecks.Checked tokens)
     (text : Source) (textValid : ValidText text) (frame : ParserState)
     (framed : ReaderFrame text frame) (info : PackageBindings.Metadata) {out : ObjectResult}
@@ -102,8 +101,7 @@ theorem OriginalValueAt.constant_load {text frame info out expression}
     (place := .local (objectConstantSeed out).initializer.target) typed loaded).trans
     (source.evaluate state fitting).symm
 
-theorem SpecificationInventories.object_values {objects : ObjectLibraries}
-    (library : BooleanElaboration.Native.SourceImports.Library objects)
+theorem SpecificationInventories.object_values (library : BooleanElaboration.Native.SourceImports.CheckedReaders)
     {tokens : List String} (checked : BooleanElaboration.Native.SourceChecks.Checked tokens)
     {text : Source} (textValid : ValidText text) {before : SpecificationState}
     {rows : List SpecificationItem} {exit : SpecificationExit}
@@ -127,8 +125,7 @@ theorem SpecificationInventories.object_values {objects : ObjectLibraries}
 
 /-- Every source-ordered immutable load is connected to the exact declaration
 row and raw expression which produced it. No accepted semantic library is input. -/
-theorem SpecificationInventories.constant_values {objects : ObjectLibraries}
-    (library : BooleanElaboration.Native.SourceImports.Library objects)
+theorem SpecificationInventories.constant_values (library : BooleanElaboration.Native.SourceImports.CheckedReaders)
     {tokens : List String} (checked : BooleanElaboration.Native.SourceChecks.Checked tokens)
     {text : Source} (textValid : ValidText text) {before : SpecificationState}
     {rows : List SpecificationItem} {exit : SpecificationExit}
@@ -212,8 +209,7 @@ theorem loadOriginalConstants_eq {text : Source} (readings : List (OriginalConst
     rw [item.source.evaluate (stores item) (fitting item List.mem_cons_self), layout, ConstantSeed.evaluate]
     exact ih (fun next member => fitting next (List.mem_cons_of_mem _ member)) _
 
-theorem SpecificationInventories.constant_loading {objects : ObjectLibraries}
-    (library : BooleanElaboration.Native.SourceImports.Library objects)
+theorem SpecificationInventories.constant_loading (library : BooleanElaboration.Native.SourceImports.CheckedReaders)
     {tokens : List String} (checked : BooleanElaboration.Native.SourceChecks.Checked tokens)
     {text : Source} (textValid : ValidText text) {before : SpecificationState}
     {rows : List SpecificationItem} {exit : SpecificationExit}
@@ -232,8 +228,7 @@ theorem SpecificationInventories.constant_loading {objects : ObjectLibraries}
   rw [← ordered]
   exact loadOriginalConstants_eq readings stores fitting backing
 
-theorem StateObjects.original_values {objects : ObjectLibraries}
-    (library : BooleanElaboration.Native.SourceImports.Library objects)
+theorem StateObjects.original_values (library : BooleanElaboration.Native.SourceImports.CheckedReaders)
     {tokens : List String} (checked : BooleanElaboration.Native.SourceChecks.Checked tokens)
     {calls : UnitCalls} {text : Source} {before after : UnitState} {rows : List StateObject}
     (textValid : ValidText text) (framed : ReaderFrame text before.globals)

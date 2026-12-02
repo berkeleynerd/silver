@@ -13,7 +13,7 @@ namespace Silver.BooleanElaboration.Native.SourceChecks
 set_option maxRecDepth 100000
 set_option maxHeartbeats 10000000
 
-/- Fragment SHA256: ed6cc0a794d74067bf694c2f9338d765d3124867897f2a18fd012d8922e799a3 -/
+/- Ada source fragment SHA256: 1263ecdb902adffc87ec770bf67bf195ac0ca4861f99191d976614f8463d3578 -/
 def candidateTokens : List String := [
   "type", "static_boolean_result", "is", "record", "after", ":", "literal_position", ":=", "0", ";", "value", ":",
   "boolean", ":=", "false", ";", "end", "record", ";", "invalid_static_boolean", ":", "constant", "static_boolean_result", ":=",
@@ -78,13 +78,13 @@ def candidateTokens : List String := [
   "0", "or", "else", "static_boolean_relation", "'", "result", ".", "after", "in", "position", "+", "1",
   "..", "text", "'", "last", "+", "1", ",", "subprogram_variant", "=>", "(", "decreases", "=>",
   "(", "text", "'", "last", "+", "1", ")", "-", "position", ",", "decreases", "=>",
-  "3", ")", "is", "left", ":", "constant", "scalar_expressions", ".", "expression_result", ":=", "scalar_expressions", ".",
-  "read_expression", "(", "text", ",", "position", ",", "frame", ".", "scalar_names", ",", "elaborating", "=>",
+  "3", ")", "is", "left", ":", "constant", "scalar_expressions", ".", "expression_result", ":=",
+  "read_integer_expression", "(", "text", ",", "position", ",", "frame", ".", "scalar_names", ",", "elaborating", "=>",
   "true", ")", ";", "compare", ":", "constant", "comparison_result", ":=", "scalar_comparison_at", "(", "text", ",",
   "left", ".", "after", ")", ";", "right", ":", "scalar_expressions", ".", "expression_result", ";", "flag_left",
   ",", "flag_right", ":", "static_boolean_result", ";", "boolean_compare", ":", "comparison_result", ";", "begin", "if", "left",
   ".", "after", "/=", "0", "and", "then", "compare", ".", "after", "/=", "0", "then",
-  "right", ":=", "scalar_expressions", ".", "read_expression", "(", "text", ",", "compare", ".", "after", ",",
+  "right", ":=", "read_integer_expression", "(", "text", ",", "compare", ".", "after", ",",
   "frame", ".", "scalar_names", ",", "elaborating", "=>", "true", ")", ";", "if", "right", ".",
   "after", "=", "0", "or", "else", "scalars", ".", "is_empty", "(", "left", ".", "bounds",
   ")", "or", "else", "scalars", ".", "is_empty", "(", "right", ".", "bounds", ")", "or",

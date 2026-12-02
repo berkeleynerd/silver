@@ -131,4 +131,75 @@ theorem Library.scalar_empty (library : Library) (comparison : Integer.Native.Ca
   rw [Integer.NativeSourceBridge.interpreted_functions comparison source .isEmpty]
   rfl
 
+private theorem restore_tail {calls : Imports} (meaning : Meaning calls) {text : Source}
+    (valid : Expressions.ValidText text) {frame : ParserState} {relation : Reader}
+    (bounds : BoundedReader relation text frame) {selected input output}
+    (run : TailExec modelImports relation text frame selected input output) (within : input.after ≤ text.length + 1) :
+    TailExec calls relation text frame selected input output := by
+  induction run with
+  | finished step => exact .finished ((meaning.tail_step valid frame relation _ _ within).trans step)
+  | @next input middle output step _ ih =>
+    obtain ⟨operator, _, _, _, update⟩ := tail_next_source step
+    have limit : middle.after ≤ text.length + 1 := by
+      rw [update]
+      exact (bounds _ (Predicate.chainAfter_bound text _ operator within)).limit
+    exact .next ((meaning.tail_step valid frame relation _ _ within).trans step) (ih limit)
+
+/-- The unique bounded recursive family executes all four original bodies
+with their physical imported calls, including each condition-loop iteration. -/
+theorem original_bodies {calls : Imports} (meaning : Meaning calls) {tokens : List String}
+    (checked : SourceChecks.Checked tokens) : OriginalBodies calls closedReader where
+  primary text frame position domain := by
+    rw [(closed_body_reads tokens checked).primary text frame position domain, primary_body_denotation,
+      primary_body_denotation]
+    exact (meaning.primary domain _ (closedReader_bounds text frame .condition)).symm
+  factor text frame position domain := by
+    rw [(closed_body_reads tokens checked).factor text frame position domain, factor_body_denotation,
+      factor_body_denotation]
+    exact (meaning.factor domain _).symm
+  relation initial domain := by
+    rw [(closed_body_reads tokens checked).relation initial domain, Relation.denotation, Relation.denotation]
+    exact (meaning.relation domain _ (closedReader_bounds initial.text initial.state .factor)).symm
+  condition initial domain := by
+    have run := (Condition.body_denotation modelImports (closedReader .relation) initial _).mp
+      ((closed_body_reads tokens checked).condition initial domain)
+    apply (Condition.body_denotation calls (closedReader .relation) initial _).mpr
+    unfold ConditionExec at run ⊢
+    dsimp only at run ⊢
+    have bounds : BoundedReader (closedReader .relation) initial.text initial.state :=
+      closedReader_bounds initial.text initial.state .relation
+    have within := (bounds initial.position domain.cursor).limit
+    split at run
+    · rename_i failed
+      simpa only [failed, ↓reduceIte] using run
+    · rename_i present
+      simp only [present, ↓reduceIte]
+      rw [meaning.chain initial.text domain.textValid
+        (closedReader .relation initial.text initial.state initial.position).after within]
+      exact restore_tail meaning domain.textValid bounds run within
+
+/-- Install the selected predicate source bodies with the original name and
+token primitives. The Boolean recursion and all of its return contracts are
+constructed; the caller supplies only the physical Integer and primitive imports. -/
+def Library.fromSource {tokens : List String} (checked : SourceChecks.Checked tokens)
+    (primitive : Predicate.Native.Calls) (names : Predicate.Native.StaticLeafPrimitives primitive)
+    (integer : IntegerReader) : Library where
+  predicate := Predicate.Native.StaticLeafBodies.interpret primitive
+  primitives := Predicate.Native.StaticLeafBodies.interpreted_primitives primitive names
+  predicates := Predicate.Native.StaticLeafBodies.interpreted primitive
+  integer := integer
+  readers := closedReader
+  original := original_bodies (imports_meaning (Predicate.Native.StaticLeafBodies.interpreted_primitives primitive names)
+    (Predicate.Native.StaticLeafBodies.interpreted primitive) integer) checked
+  contracts stage text frame position domain := by
+    by_cases missing : (closedReader stage text frame position).after = 0
+    · exact .inl missing
+    · exact .inr (closedReader_bounds text frame stage position domain.cursor missing)
+
+/-- With the default catalogue no user call can be reached. The source reader
+therefore realizes the same closed Boolean family for every user callback. -/
+def Library.canonical {tokens : List String} (checked : SourceChecks.Checked tokens)
+    (user : FlatReader.UserCall) : Library :=
+  Library.fromSource checked Predicate.Native.modelCalls (by constructor <;> intros <;> rfl) (.canonical user)
+
 end Silver.BooleanElaboration.Native.SourceImports.Current
