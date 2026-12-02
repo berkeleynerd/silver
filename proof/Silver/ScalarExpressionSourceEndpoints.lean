@@ -28,9 +28,9 @@ variable (source : PhysicalSource.Sources Silver.Source.outputBodyTokens) (worke
     (execution : PhysicalSource.Execution Silver.Source.outputBodyTokens workers)
     (contracts : PhysicalSource.NativeContracts Silver.Source.outputBodyTokens workers)
 
+include source execution contracts in
 /-- The physical public selector's native contracts produce the original
 compilation witness. Worker evidence is derived for that same witness. -/
-include source execution contracts in
 theorem selected {text result}
     (wrappers : Single.PublicContracts ((Single.physicalForms withinWorkBudget).bind withinWorkBudget) text result)
     (accepted : result.accepts = true) :
@@ -39,9 +39,9 @@ theorem selected {text result}
   obtain ⟨reading, assured⟩ := Single.actual_selected_compile.2.2.2 text result wrappers accepted
   exact ⟨reading, assured, reading.workerReads (readers source workers execution contracts).physical⟩
 
+include source execution contracts in
 /-- The same source reading supplies the generated checks, physical worker
 sites and observable behavior, including failed external output operations. -/
-include source execution contracts in
 theorem single {Artifact : Type} {tools : OriginalSourceTools.Operations Source Artifact}
     (toolContract : Single.SourceTools.Contract tools) {text : Source}
     (accepted : Single.SourceTools.accepts text = true) :
