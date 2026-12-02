@@ -1,6 +1,6 @@
 module
 
-public import Silver.ComposeBoundIntegerReader
+public import Silver.ComposeBoundIntegerReaderSource
 import all Init.Data.Repr
 
 @[expose] public section

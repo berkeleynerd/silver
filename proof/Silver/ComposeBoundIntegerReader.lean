@@ -2,6 +2,7 @@ module
 
 public import Silver.ComposeArrayImportMeaning
 public import Silver.ComposeArrayTypeDenotations
+public import Silver.ComposeBoundIntegerReaderSource
 public import Silver.ScalarInitializerPackageNoCallsPhases
 public import Silver.SourceDeclarations
 
@@ -11,27 +12,6 @@ namespace Silver.Compose.BoundIntegerReader
 open Silver.Compose.Expressions
 open ScalarExpression.Native (valueFrame absentUserCall FullResult)
 open ScalarExpression.Native.OutputReader.FlatReader (Physical physical_default_table)
-
-/-- Only the existing scalar-table call constructor occurs in the two bound
-declarations. Its four positional/named actuals remain intact; the callee now
-resolves in Output_Profile. Count the replacements in each complete body. -/
-def bindTableCalls : List String → Nat × List String
-  | "scalar_expressions" :: "." :: "read_expression" :: "(" :: ts =>
-    let (n, body) := bindTableCalls ts
-    (n + 1, "read_integer_expression" :: "(" :: body)
-  | t :: ts =>
-    let (n, body) := bindTableCalls ts
-    (n, t :: body)
-  | [] => (0, [])
-
-def constraint := bindTableCalls scalarConstraintBody.render
-def arrayType := bindTableCalls arrayTypeDeclarationBody.render
-
-structure Checked (tokens : List String) : Prop where
-  constraintCalls : constraint.1 = 2
-  constraintBody : Source.expressionBody "scalar_constraint_at" tokens = some constraint.2
-  arrayCalls : arrayType.1 = 2
-  arrayBody : BooleanDeclarationNative.SourceChecks.ordinaryFunction "array_type_declaration_at" tokens = some arrayType.2
 
 /-- All four calls omit both masks, the physical value table and Elaborating,
 and pass the supplied array metadata. Their complete return has the callback's

@@ -202,14 +202,18 @@ class CompilerSourcePolicyTests(unittest.TestCase):
                 self.assertNotIn("Silver." + unrelated, closure)
 
     def test_procedure_name_checks_join_candidates_to_authoritative_source(self):
-        candidate = self.project_import_closure("Silver.ProcedureNameSourceCandidate")
-        self.assertIn("Silver.ReviewedOutputShape", candidate)
-        self.assertIn("Silver.ProcedureNameSource", candidate)
-        self.assertFalse(any(module.endswith("Certificate") for module in candidate))
-        self.assertNotIn("Silver.OutputSourceBridge", candidate)
+        # The aliasing repair replaced the old name-only candidate with checks
+        # for writable identity and complete sibling read effects. Keep those
+        # checks attached to the actual compiler body and physical reader.
         actual = self.project_import_closure("Silver.ProcedureNameSourceChecks")
-        self.assertLessEqual(candidate, actual)
-        self.assertLessEqual(self.project_import_closure("Silver.OutputSourceBridge"), actual)
+        for required in ("OutputBodyCertificate", "OutputProfileBodySource",
+                         "ScalarProcedureCallNativePayload", "ScalarCallNativeInputMeaning"):
+            with self.subTest(required=required):
+                self.assertIn("Silver." + required, actual)
+        source = (ROOT / "proof/Silver/ProcedureNameSourceChecks.lean").read_text()
+        self.assertIn("theorem checked_source : CheckedSource Source.outputBodyTokens", source)
+        self.assertIn("identity : IdentityChecked tokens", source)
+        self.assertIn("sibling : SiblingChecked tokens", source)
 
     def test_all_bytes_have_the_explicit_compiler_alphabet(self):
         allowed = {9, 10, 13, *range(32, 127)}

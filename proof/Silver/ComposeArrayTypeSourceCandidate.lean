@@ -1,6 +1,6 @@
 module
 
-public import Silver.ComposeBoundIntegerReader
+public import Silver.ComposeBoundIntegerReaderSource
 public import Silver.ComposeArrayTypeNative
 public import Silver.SourceDeclarations
 public import Silver.NativeTypeSpanSourceParts
