@@ -237,3 +237,28 @@ The declaration owner is making that repair within #470. The existing leaf
 success remains valid for its stated result; the stronger call-site coverage
 and enclosing declaration replay remain pending. Boolean declaration source
 really does reject its header before invoking the Condition worker.
+
+### Statement returns and form replay — 19:35 UTC
+
+Managed run `20261202T193311-6e92ce718903` passed the array, text, procedure,
+loop and single-form replay targets on Linux x86-64: 86.919 seconds building
+and a fresh 7.103-second audit of 1,278 modules / 101,170 declarations. It used
+the automatic remaining one worker/thread on CPU 5. Worker commit `c4a4526d56`
+is integrated at `b81d80add4`, with the scalar-assignment/output prerequisite
+at `cab8413b14`. All 1,265 captured proof sources in the audited closure match
+delivery; the other 13 audited modules are regenerated certificates.
+
+The preceding `20261202T191649-b6155fad0ab1` remains failed. Its full-return
+proofs were repaired through explicit option/conditional congruence and bounded
+reduction, without increasing the Lean heartbeat limit. This success includes
+the extracted pre-child guard facts and previously compiled operand/assignment
+modules. It does not yet connect the concrete declaration and body callbacks
+through the whole single/packed scanner. Those callers and final source/endpoint
+validation remain required for finding 1.
+
+The separate declaration-consumer run `20261202T192057-cf5405c47aa2` failed
+before audit, with array implicit-let, text-context and closed-scan reduction
+errors. Its 200,000-heartbeat failure is a Lean reduction-budget result, not
+a native solver timeout or memory failure. Eager declaration-call coverage and
+these consumers remain under repair; no successful checkpoint is inferred from
+their individual compiled dependencies.

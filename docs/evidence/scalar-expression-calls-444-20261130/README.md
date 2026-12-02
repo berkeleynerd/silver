@@ -3664,3 +3664,23 @@ fresh 103,531-declaration audit, and still-pending packed consumers. Its run
 `20261202T184125-6bcd5e2f54ac` / `20261202T190517-cfb89084b9b6` are retained
 below the ordinary `runs/` directory with original outcomes. Native refresh
 and current-source validation continue on their existing frozen inputs.
+
+### Statement caller checkpoint — December 2, 19:35 UTC
+
+The [review response](../../reviews/review-scalar-endpoints-20261202/README.md#statement-returns-and-form-replay--1935-utc)
+records the successful five-target scanner leaf check
+`20261202T193311-6e92ce718903`, its fresh 101,170-declaration audit and exact
+delivery-input comparison. Both preceding failed attempts
+`20261202T191649-b6155fad0ab1` and `20261202T192057-cf5405c47aa2` retain
+their original logs and outcomes in this packet. The whole declaration/body
+scanner and public single/packed connections remain unfinished.
+
+In the frozen source batch `20261202T174031-61e5399f074e`,
+`PredicateNativeHelpersCandidate` reported that its nested
+`CheckedBoundsGuard` proposition had no synthesized decidable instance. Repair
+`81f84956cd` explicitly proves that guard's header/body conjunction. It also
+names all nine `FlowSourceBridge.Checked` fields in the related flow candidate,
+correcting the positional assembly after the bounds field was added. Source
+tokens, expected bodies and semantic statements are unchanged. These two
+assembly repairs still require Lean validation after the productive source
+batch releases its workspace; its earlier failures remain failures.
