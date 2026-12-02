@@ -1,7 +1,8 @@
 module
 
 public import Silver.ApplicationPackageSignatureSpecificationTypes
-public import Silver.ApplicationPackageDeclarationsSpecificationLoopImports
+public import Silver.ApplicationPackageDeclarationsSpecificationStepDomains
+public import Silver.ApplicationPackageDeclarationsExecution
 public import Silver.ApplicationPackageRoutineFrameContract
 
 @[expose] public section
@@ -227,5 +228,20 @@ theorem readSpecification_typed (reader : BooleanElaboration.Native.Reader) {tex
     | ready finalState =>
       rw [returned] at ended
       exact SpecificationMetadataTypes.finish reader text finalState ended
+
+/-- Native storage alone types the original empty metadata after its Units
+assignment. Layout, lexical acceptance and parsed declarations are unnecessary. -/
+theorem specification_seed_typed (sources : ApplicationUnits.Bundle) (represented : sources.Representable) :
+    ({units := sources.units} : Metadata).Typed := by
+  simpa [Metadata.Typed, NameSpan.Typed] using represented.2.2
+
+theorem specification_prefix_valid (sources : ApplicationUnits.Bundle) (valid : sources.Valid)
+    (kind : ApplicationUnits.UnitKind) : ValidText (sources.prefix kind) := by
+  have extent := sources.prefix_length valid kind
+  have bounds := sources.span_bounds valid kind
+  have capacity := valid.1.2.1
+  unfold ValidText
+  rw [extent]
+  constructor <;> omega
 
 end Silver.ApplicationPackageDeclarations
