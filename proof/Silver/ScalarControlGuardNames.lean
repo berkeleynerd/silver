@@ -48,12 +48,12 @@ private theorem name_at_head {text : Source} {g : Grammar text IntegerOperand} {
     | primary _ atom => exact ⟨_, _, atom, start⟩
     | absolute => contradiction
 
-private theorem primary_leaf {file : OriginalFile} {ctx catalog mask args kind leaf p v}
-    (read : PrimaryAt file ctx catalog mask args kind leaf p v)
+private theorem primary_leaf {file : OriginalFile} {ctx catalog mask selectCall args kind leaf p v}
+    (read : PrimaryAt file ctx catalog mask selectCall args kind leaf p v)
     (absent : ∀ call, v ≠ callResult file p kind call) : leaf.At p v := by
   cases read with
   | leaf _ parsed => exact parsed
-  | call source => exact False.elim (absent _ rfl)
+  | call _ _ => exact False.elim (absent _ rfl)
 
 /-- The integer grammar's original source spelling resolves to the same row
 when that row is referred to by its own spelling. This includes arbitrary
