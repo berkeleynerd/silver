@@ -174,3 +174,25 @@ root import does not supply correspondence for the changed callbacks. A stale
 sentence saying package proof execution was withheld is corrected to cite its
 successful November 30 checkpoint. This addresses the report's endpoint-status
 ambiguity without extending any proof claim.
+
+### Native-domain caller checkpoint — 19:08 UTC
+
+The raw and single-file representation repair is integrated at `e088dd1133`
+(worker `58706036b5`). Run `20261202T185431-7c0a3be5494c` passed
+`ScalarInitializerClosedFunctionWorkers`, `ScalarInitializerClosedProcedureWorkers`,
+`ScalarInitializerExpressionWorker` and `ScalarInitializerSingleWorkerBody`,
+with 1,356 audited modules and 103,531 declarations. Building took 593.115 seconds
+and the fresh audit 12.378 seconds on CPU 5, automatic one worker/thread.
+Every captured proof input in that audited closure matches the integrated
+version; the seven pending packed consumers and two primitive-source changes
+are outside this focused scope. They still require validation. Native mask,
+formal-name and watch bounds are derived at these callers; no new Silver
+admission restriction is introduced.
+
+Declaration attempts `20261202T184125-6bcd5e2f54ac` and
+`20261202T190517-cfb89084b9b6` remain failed. The first built its ordinary
+dependencies, then exposed a storage type-name collision and local proof
+syntax/bound conversions. The 12-second retry cleared the storage and syntax
+issues but found deprecated conditional lemmas and two opaque cursor-bound
+definitions. Neither attempt reported a resource-limit failure. The repaired
+statement/scanner batch is now running; overall finding 1 remains open.

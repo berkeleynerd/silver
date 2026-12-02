@@ -715,3 +715,15 @@ Astra Max subthreads are implementing these without changing language membership
 or solver budgets. The [evidence checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#current-source-reuse-and-endpoint-review--december-2-1758-utc)
 records actual cache transfer, run outcomes and unfinished gates. Native refresh
 and final source validation remain active; PR #466 is not ready to merge.
+
+### December 2, 19:08 UTC continuation
+
+The narrowed primitive-source leaf passed its fresh audit, and four native-domain
+caller targets passed with 103,531 audited declarations. The
+[checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#native-domain-callers--december-2-1908-utc)
+retains these scopes and the failed declaration attempts. Statement/control,
+declaration and packed-caller work continue under the existing Astra Max proof
+subthreads; live lead settings and whole-team cost remain unavailable. The
+complete native refresh and source checks remain active within eight CPUs.
+Final scanner composition, complete assurance, affected regressions/Rosetta
+reconciliation and independent delivery review are still required.

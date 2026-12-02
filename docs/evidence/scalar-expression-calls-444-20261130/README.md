@@ -3654,3 +3654,13 @@ is a point observation, not a continuous peak measurement. Solver limits are
 unchanged. Complete native/Lean assurance, scanner acceptance composition,
 final affected tests/Rosetta reconciliation and independent delivery review
 remain outstanding. PR #466 is still draft.
+
+### Native-domain callers — December 2, 19:08 UTC
+
+The [caller checkpoint](../../reviews/review-scalar-endpoints-20261202/README.md#native-domain-caller-checkpoint--1908-utc)
+records the four passing nonpacked targets, their integrated source identity,
+fresh 103,531-declaration audit, and still-pending packed consumers. Its run
+`20261202T185431-7c0a3be5494c` and the two failed declaration attempts
+`20261202T184125-6bcd5e2f54ac` / `20261202T190517-cfb89084b9b6` are retained
+below the ordinary `runs/` directory with original outcomes. Native refresh
+and current-source validation continue on their existing frozen inputs.
