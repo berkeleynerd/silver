@@ -45,6 +45,15 @@ class ScalarCallInitializerTests(unittest.TestCase):
         self.check(program(FUNCTIONS + b'A:array(1..2)of Integer:=(Id(2),3);'
                            b'C:Integer range 3..3:=A(2);', b'A(2):=4;'))
 
+    def test_admission_named_array_initializer_actual_with_singleton_cells(self) -> None:
+        declarations = (b'type One is array(1..1)of Integer;'
+                        b'type Other is array(1..1)of Integer;'
+                        b'function First(X:in One)return Integer is(X(1));')
+        for actual_type, expected in ((b'One', 0), (b'Other', 2)):
+            with self.subTest(actual_type=actual_type):
+                self.check(program(declarations + b'A:' + actual_type + b':=(1=>1);'
+                                   b'R:Integer:=First(A);', b'null;'), expected)
+
     def test_admission_call_staticness_and_fixed_string_shape(self) -> None:
         self.check(program(FUNCTIONS + b'K:constant Integer:=Exact(1);'
                            b'S:String:=Integer\'Image(K);C:Character:=S(K);', b'null;'))

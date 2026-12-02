@@ -77,7 +77,7 @@ theorem Actual.check_sound {shape : Bindings.Shape} {analysis : Integer.Analysis
       | integer _ | boolean _ => simp [Actual.check] at checked
       | array typeId source =>
           have checks := Bool.and_eq_true_iff.mp checked
-          exact ⟨trivial, NamedArrayParameters.capture_of_checked_ranges
+          exact ⟨trivial, NamedArrayParameters.capture_of_component_intervals
             (of_decide_eq_true checks.1) checks.2 allowed.2⟩
 
 def evaluateActuals (state : State) (actuals : List Actual) : List Value :=
