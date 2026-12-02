@@ -1,7 +1,8 @@
 module
 
 public import Silver.ComposeModelCalls
-public import Silver.ScalarExpressionSourceBridge
+public import Silver.ArrayBindingsSourceBridge
+public import Silver.ScalarExpressionImportMeaning
 
 @[expose] public section
 

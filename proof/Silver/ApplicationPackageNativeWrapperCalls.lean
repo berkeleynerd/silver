@@ -98,7 +98,7 @@ private theorem specification_step (reader : BooleanElaboration.Native.Reader) (
   · exact source.signature_result storage valid state.exports framed state.info
   · exact interpreted_subtypeDeclaration _ objects.names.shared.inherited text valid state.exports false
       (objects.names.composed_state framed)
-  · exact objects.object_meaning reader valid state.exports framed state.info false storage.specification
+  · exact objects.specification_object_value reader storage.specification valid state.exports framed state.info
 
 private theorem specification_loop (reader : BooleanElaboration.Native.Reader) (storage : WrapperStorage)
     {text : Source} (valid : ValidText text) {state : SpecificationState} {exit : SpecificationExit}

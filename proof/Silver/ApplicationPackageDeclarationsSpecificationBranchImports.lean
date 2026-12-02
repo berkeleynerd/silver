@@ -1,5 +1,7 @@
 module
 
+public import Silver.ApplicationPackageDeclarationsObjectMeaning
+public import Silver.ScalarInitializerPackageGlobalBridge
 public import Silver.ApplicationPackageDeclarationsSpecificationImports
 public import Silver.ApplicationPackageDeclarationsSpecificationSignatureDomains
 public import Silver.ApplicationPackageDeclarationsSpecificationStepDomains
@@ -101,14 +103,33 @@ end NameLibraries
 
 namespace ObjectLibraries
 
-/-- Actual inherited subtype and complete typed Object calls. Signature is
-the total result justified by signature_imported_reader_exec. -/
+/-- Specification uses the original global Object value at both outcomes of
+the call. The callback interface keeps the arbitrary incoming locals of the
+enclosing procedure. -/
 def specificationBranches (library : ObjectLibraries) (reader : BooleanElaboration.Native.Reader)
-    (prior : ApplicationNative.Locals) : SpecificationCalls :=
+    (_prior : ApplicationNative.Locals) : SpecificationCalls :=
   {modelSpecificationCalls reader with
     subtype := library.names.shared.composed.function .subtypeDeclaration
-    object := fun text frame info localObject => ObjectNative.body.eval (library.object reader).get
-      (ObjectNative.inputLocals prior text frame info localObject)}
+    object := fun text frame info localObject => objectStep (library.object reader).raw text frame info localObject}
+
+/-- Package_Spec_At omits Local and Catalog. For every interpretation of the
+unused local readers, its callback receives the global declaration value and
+the full physical Object returns the empty state mask. -/
+theorem specification_global_object (library : ObjectLibraries) (reader : BooleanElaboration.Native.Reader)
+    (prior : ApplicationNative.Locals) (other : ScalarFunctions.Initializers.PackageObjectNative.Calls)
+    (text : Source) (frame : ParserState) (info : PackageBindings.Metadata) :
+    ScalarFunctions.Initializers.PackageObjectNative.run {other with base := (library.object reader).raw}
+      text frame info false ScalarFunctions.Initializers.PackageNoCalls.noFunctions =
+        ⟨(library.specificationBranches reader prior).object text frame info false, PackageBindings.emptyStateSet⟩ :=
+  ScalarFunctions.Initializers.PackageObjectNative.global_projection _ _ _ _ _
+
+theorem specification_object_value (library : ObjectLibraries) (reader : BooleanElaboration.Native.Reader)
+    (prior : ApplicationNative.Locals) {text : Source} (valid : ValidText text)
+    (frame : ParserState) (framed : ReaderFrame text frame) (info : PackageBindings.Metadata) :
+    (library.specificationBranches reader prior).object text frame info false =
+      objectStep (modelObjectCalls reader) text frame info false :=
+  (ObjectNative.denotation (library.object reader) text frame info false prior).symm.trans
+    (library.object_meaning reader valid frame framed info false prior)
 
 def specification (library : ObjectLibraries) (reader : BooleanElaboration.Native.Reader)
     (prior : ApplicationNative.Locals) : SpecificationCalls :=
@@ -123,7 +144,7 @@ theorem specification_step (library : ObjectLibraries) (reader : BooleanElaborat
   · rfl
   · exact interpreted_subtypeDeclaration _ library.names.shared.inherited text valid state.exports false
       (library.names.composed_state framed)
-  · exact library.object_meaning reader valid state.exports framed state.info false prior
+  · exact library.specification_object_value reader prior valid state.exports framed state.info
 
 end ObjectLibraries
 end Silver.ApplicationPackageDeclarations

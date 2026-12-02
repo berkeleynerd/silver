@@ -5,7 +5,7 @@ public import Silver.PredicateFlowReaderLibraries
 public import Silver.PredicateNativeScalarHelpers
 public import Silver.PredicateXorSourceBridge
 public import Silver.BooleanBindingsSourceBridge
-public import Silver.ScalarExpressionSourceBridge
+public import Silver.ScalarExpressionImportMeaning
 public import Silver.ArrayBindingsSourceBridge
 public import Silver.ComposeLexical
 public import Silver.ComposeModelCalls

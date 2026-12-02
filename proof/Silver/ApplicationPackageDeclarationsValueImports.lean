@@ -4,7 +4,7 @@ public import Silver.ApplicationPackageDeclarationsNameImports
 public import Silver.ApplicationPackageDeclarationsObjectEquations
 public import Silver.ApplicationPackageCallsValidityNative
 public import Silver.ApplicationPackageBooleanInitializer
-public import Silver.ScalarExpressionSourceBridge
+public import Silver.ScalarExpressionImportMeaning
 
 @[expose] public section
 namespace Silver.ApplicationPackageDeclarations
