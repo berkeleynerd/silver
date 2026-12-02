@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarCallOriginalTextRelations
+public import Silver.ScalarCallTextOperandCounts
 
 @[expose] public section
 
@@ -28,7 +29,7 @@ def readTextCondition (ctx : ParseContext) (integers : Grammar text IntegerOpera
       let checker := checkAt (expressionActualOps (callerAt ctx)) parsed.value.entries bodies
       let left ← relation.left.inferLength relation.names (callerAt ctx) checker (model facts)
       let right ← relation.right.inferLength relation.names (callerAt ctx) checker (model facts)
-      if relation.op.accepts facts.path left right then
+      if relation.operandsFit && relation.op.accepts facts.path left right then
         some ⟨parsed, textBranch facts relation.op left right true, textBranch facts relation.op left right false⟩
       else none
     | _ => none
@@ -74,7 +75,8 @@ theorem readTextCondition_sound {file : OriginalFile} {ctx : ParseContext} {inte
     refine ⟨original, originalTextRelations_original kind names source started bounded original, ?_⟩
     change ActiveBranches ctx model facts _ parsed.value.term (textResult facts relation.op left right parsed.after)
     rw [term]
-    exact text_active_branches model path update compatible within leftOk rightOk fits
+    simp only [Bool.and_eq_true] at fits
+    exact text_active_branches model path update compatible within leftOk rightOk fits.2
   · contradiction
 
 /-- Rebind the selected calls to the reached body environment, keeping the

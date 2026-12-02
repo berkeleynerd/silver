@@ -57,6 +57,22 @@ class ScalarExpressionCallTests(unittest.TestCase):
         self.check(program(declarations, b'if True then ' + statement + b'end if;'), 2)
         self.check(program(declarations, statement, arguments=True), 2)
 
+    def test_text_comparisons_count_prefixes_and_keep_call_actuals_independent(self) -> None:
+        declarations = (b'subtype One is Integer range 1..1;'
+                        b'function F(X:in One)return One is begin return X;end F;'
+                        b'S:String:="x";')
+        index = b'1'
+        for _ in range(62):
+            index = b'(' + index + b'+0)'
+        full = b'(' + index + b'+0)'
+        for subscript, status in ((index, 0), (full, 2), (b'F(' + full + b')', 0)):
+            with self.subTest(subscript=subscript):
+                self.check(program(declarations, b"if S(" + subscript + b")='x' then null;end if;"), status)
+        for padding, status in ((61, 0), (62, 2)):
+            expression = b'&'.join([b'""'] * padding + [b'S(1..1)'])
+            with self.subTest(padding=padding):
+                self.check(program(declarations, b'if ' + expression + b'=S then null;end if;'), status)
+
     def test_local_return_guard_bound_and_output_prefix_calls(self) -> None:
         declarations = SCALARS + (
             b'function Wrap(X:in Small)return Small is begin return Id(Id(X));end Wrap;'
