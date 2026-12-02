@@ -107,7 +107,7 @@ private theorem executionFuel {step : UnitState → UnitStep} {s result}
     obtain ⟨fuel, rest⟩ := ih
     exact ⟨fuel + 1, by simpa only [unitFuel, next] using rest⟩
 
-private theorem unit_history_input (imports : Imports) (reader : BooleanElaboration.Native.Reader)
+theorem unit_history_input (imports : Imports) (reader : BooleanElaboration.Native.Reader)
     (file : OriginalFile) (length : file.prefixBytes.length ≤ maxSourceLength) (ambient : ApplicationNative.Locals)
     (text : Source) (exports : ParserState) (info : PackageBindings.Metadata) :
     ∃ fuel, packageBodyFuel (imports.unit reader file length) fuel text exports info =
