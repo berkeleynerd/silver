@@ -50,7 +50,7 @@ structure CheckedSource : Prop where
   stringHelpers : StringHelperTranslation
   arrayHelpers : ArrayHelperTranslation
   arrayTypeHelpers : ArrayTypeHelperTranslation
-  booleanDeclaration : BooleanDeclarationNative.SourceChecks.Checked Source.outputBodyTokens
+  booleanDeclaration : BooleanDeclarationTranslationFor Source.outputBodyTokens
   booleanArrayHelpers : BooleanArraySource.Checked Source.outputBodyTokens
   catalogue : HelperCatalogueTranslation
   tokens : TokenMapping
