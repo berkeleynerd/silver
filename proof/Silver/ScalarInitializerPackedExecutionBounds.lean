@@ -2,13 +2,17 @@ module
 
 public import Silver.ScalarInitializerPackedImportModel
 public import Silver.ScalarExecutableMainBounds
-public import Silver.ScalarInitializerPackedCallees
+public import Silver.ScalarInitializerPackedExpressionRows
+public import Silver.ScalarInitializerPackedMainHeaders
+public import Silver.ScalarInitializerPackedObjectWalk
 
 @[expose] public section
 
 namespace Silver.ScalarFunctions.Initializers.MainPhysical.Application
 open Compose Predicate Occurrence Occurrence.Mixed
 open Silver.ApplicationPackageOriginal.OriginalTools (Tools)
+
+attribute [local irreducible] fromHeader MainPhysical.packageHeader packageArguments mainScan
 
 theorem CurrentTools.Reading.mainBounds {ctx : CurrentTools.Context} {sources : ApplicationUnits.Bundle}
     (reading : CurrentTools.Reading ctx sources) : reading.original.main.BodyBounds := by
@@ -18,15 +22,35 @@ theorem CurrentTools.Reading.mainBounds {ctx : CurrentTools.Context} {sources : 
   have schema := program.packageResult.info.stateSchema_valid typed (Bool.and_eq_true_iff.mp program.complete).1
   exact reading.original.main.bodyBounds schema program.checked
 
+/-- A single accepted reading fixes the package rows, the Main declaration
+path and the original body entry at which these workers are invoked. -/
+structure Program.Reading.PhysicalReads {imports reader sources represented ambient answer}
+    {program : Program imports reader sources represented ambient answer} (reading : program.Reading)
+    (r : PackedReaders) : Prop where
+  packageExpressions : program.PackageExpressionCalls r
+  ordinaryLocals : program.OrdinaryLocalReaders r.physical.toPhysicalWorkers
+  mainHeaders : SelectedHeaderCalls r.physical.toPhysicalWorkers reading.main.declarations.path
+  mainBodyEntry : let file := OriginalFile.packed sources .mainBody
+    let read := packageDeclarations (bodyHelpers imports.main) sources program.specification.exports program.packageResult.info
+    let start := packageBody sources read
+    BodyReaders r.physical.toPhysicalWorkers file (Adapter.contextOf start)
+      (mainCatalog start.state program.packageResult.info) (bodyOf start).facts
+
+theorem Program.Reading.physicalReads {imports reader sources represented ambient answer}
+    {program : Program imports reader sources represented ambient answer} (reading : program.Reading)
+    (r : PackedReaders) : reading.PhysicalReads r :=
+  ⟨program.packageExpressionCalls r, program.ordinaryLocalReaders r.physical, reading.physicalHeaders r, reading.bodyEntryReaders r⟩
+
 /-- Each independent reading chooses its declarations, routines and Main
 before execution. All reached operators use the stored String bounds and
 every argument list reaches the process result covered by the tool contract. -/
 structure CurrentTools.CheckedExecution {ctx : CurrentTools.Context} {sources : ApplicationUnits.Bundle}
     {Artifact : Type} (tools : Tools Artifact) (reading : CurrentTools.Reading ctx sources)
-    (artifact : Artifact) (steps : Nat) : Prop extends CurrentTools.Execution tools reading artifact steps where
+    (artifact : Artifact) (steps : Nat) (readers : PackedReaders) : Prop extends CurrentTools.Execution tools reading artifact steps where
   mainBounds : ∀ original : CurrentTools.Reading ctx sources, original.original.main.BodyBounds
   localCallees : ∀ original : CurrentTools.Reading ctx sources, original.original.main.declarations.ClosedCallees
   packageCallees : ∀ original : CurrentTools.Reading ctx sources, original.program.PackageCalleeBounds
+  physicalReads : ∀ original : CurrentTools.Reading ctx sources, original.original.PhysicalReads readers
 
 theorem SourceLibraries.execution (lib : SourceLibraries) (ambient : ApplicationNative.Locals)
     (storage : ApplicationPackageSourceBridge.WrapperStorage) {sources : ApplicationUnits.Bundle}
@@ -36,12 +60,13 @@ theorem SourceLibraries.execution (lib : SourceLibraries) (ambient : Application
     let actual := PackedNative.callees lib.outer lib.base lib.units lib.readers.static.condition sources represented storage
     (ApplicationAdmission.Native.analyzeBody.eval actual (ctx.locals sources)).accepted = true →
       ∃ reading : CurrentTools.Reading ctx sources, ∃ artifact steps,
-        CurrentTools.CheckedExecution tools reading artifact steps := by
+        CurrentTools.CheckedExecution tools reading artifact steps lib.readers := by
   dsimp only
   intro accepted
   have admitted := lib.readers.admitted lib.outer lib.base lib.units lib.unitSource storage ambient sources represented accepted
   obtain ⟨reading, artifact, steps, execution⟩ := CurrentTools.admitted_execution contract admitted
   exact ⟨reading, artifact, steps, execution, fun original => original.mainBounds,
-    fun original => original.original.main.declarations.closedCallees, fun original => original.program.packageCalleeBounds⟩
+    fun original => original.original.main.declarations.closedCallees, fun original => original.program.packageCalleeBounds,
+    fun original => original.original.physicalReads lib.readers⟩
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application
