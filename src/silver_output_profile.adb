@@ -2296,7 +2296,8 @@ is
          and then Image_At'Result.Reference = 0
          and then (Image_At'Result.After = 0
            or else Image_At'Result.After in Position + 1 .. Text'Last + 1),
-         Static => Valid_Result_Reads (Catalog, Policy.Watch, Image_At'Result.After, Image_At'Result.Reads)),
+         Static => (if Image_At'Result.After /= 0 then Image_At'Result.Operands = 1)
+           and then Valid_Result_Reads (Catalog, Policy.Watch, Image_At'Result.After, Image_At'Result.Reads)),
        Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 22);
    function Image_At
      (Text : String; Position : Literal_Position; Names : Binding_Environment;
@@ -2366,7 +2367,8 @@ is
          and then Value_At'Result.Reference <= Names.Count
          and then (Value_At'Result.After = 0
            or else Value_At'Result.After in Position + 1 .. Text'Last + 1),
-         Static => Valid_Result_Reads (Catalog, Policy.Watch, Value_At'Result.After, Value_At'Result.Reads)),
+         Static => (if Value_At'Result.After /= 0 then Value_At'Result.Operands > 0)
+           and then Valid_Result_Reads (Catalog, Policy.Watch, Value_At'Result.After, Value_At'Result.Reads)),
        Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 24);
    function Value_At
      (Text : String; Position : Literal_Position; Names : Binding_Environment;
@@ -4858,16 +4860,27 @@ is
       and then Same_Values (Left.Values, Right.Values))
      with Ghost => Static, Global => null,
        Annotate => (GNATprove, Logical_Equal);
+   function Same_State_Set (Left, Right : Packages.State_Set) return Boolean is
+     (for all Index in Packages.State_Index => Left (Index) = Right (Index))
+     with Ghost => Static, Global => null,
+       Annotate => (GNATprove, Logical_Equal);
+   function Same_Read_Effect (Left, Right : Scalar_Expressions.Read_Effect) return Boolean is
+     (Left.Watched_Object = Right.Watched_Object
+      and then Same_State_Set (Left.State_Reads, Right.State_Reads))
+     with Ghost => Static, Global => null,
+       Annotate => (GNATprove, Logical_Equal);
    function Same_Body (Left, Right : Body_Scan) return Boolean is
      (Left.Count = Right.Count and then Same_Flow (Left.Facts, Right.Facts)
       and then Left.Position = Right.Position and then Left.Target = Right.Target
       and then Left.Capacity = Right.Capacity
       and then Left.Assigned = Right.Assigned and then Left.Output = Right.Output
-      and then Left.Reads = Right.Reads and then Left.Writes = Right.Writes)
+      and then Same_State_Set (Left.Reads, Right.Reads)
+      and then Same_State_Set (Left.Writes, Right.Writes))
      with Ghost => Static, Global => null,
        Annotate => (GNATprove, Logical_Equal);
    function Same_Condition (Left, Right : Condition_Result) return Boolean is
-     (Left.Count = Right.Count and then Left.After = Right.After and then Left.Reads = Right.Reads
+     (Left.Count = Right.Count and then Left.After = Right.After
+      and then Same_Read_Effect (Left.Reads, Right.Reads)
       and then Same_Flow (Left.When_True, Right.When_True)
       and then Same_Flow (Left.When_False, Right.When_False))
      with Ghost => Static, Global => null,
@@ -4883,6 +4896,8 @@ is
       pragma Assert (Static => Left.Count = Right.Count);
       pragma Assert (Static => Left.After = Right.After);
       pragma Assert (Static => Left.Reads = Right.Reads);
+      pragma Assert (Static => Same_State_Set (Left.Reads.State_Reads, Right.Reads.State_Reads));
+      pragma Assert (Static => Same_Read_Effect (Left.Reads, Right.Reads));
       pragma Assert (Static => Left.When_True.Count = Left.Count);
       pragma Assert (Static => Left.When_False.Count = Left.Count);
       pragma Assert (Static => Right.When_True.Count = Right.Count);
@@ -4946,6 +4961,8 @@ is
    is
    begin
       Lemma_Flow_Equality (Left.Facts, Right.Facts);
+      pragma Assert (Static => Same_State_Set (Left.Reads, Right.Reads));
+      pragma Assert (Static => Same_State_Set (Left.Writes, Right.Writes));
    end Lemma_Body_Equality;
 
 
@@ -9999,7 +10016,7 @@ is
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Valid_State (Text, Outer),
-       Post => Info.Units = Info.Units'Old
+       Post => (Runtime => Info.Units = Info.Units'Old
          and then Valid_State (Text, Header)
          and then (Header.Position = 0 or else Header.Position > Outer.Position)
          and then (if Header.Position /= 0 and then not Completing then
@@ -10007,7 +10024,9 @@ is
              and then Info.Routines (Info.Routine_Count).Spec_Name.First > 0
              and then Valid_Name_State (Text,
                Info.Routines (Info.Routine_Count).Spec_Name.First,
-               Info.Routines (Info.Routine_Count).Spec_Name.After))
+               Info.Routines (Info.Routine_Count).Spec_Name.After)),
+         Static => Info.Completed = Info.Completed'Old
+           and then (if Completing then Info.Routine_Count = Info.Routine_Count'Old))
    is
       Original : constant Literal_Position := Skip_At (Text, Outer.Position);
       Function_End : constant Literal_Position := Take_Token (Text, Outer.Position, Function_Keyword);
@@ -10061,6 +10080,8 @@ is
          Header.Position := Open;
          loop
             pragma Loop_Invariant (Info.Units = Info'Loop_Entry.Units);
+            pragma Loop_Invariant (Static => Info.Completed = Info'Loop_Entry.Completed
+              and then Info.Routine_Count = Info'Loop_Entry.Routine_Count);
             pragma Loop_Invariant (Valid_State (Text, Header));
             pragma Loop_Invariant (Header.Position > 0);
             pragma Loop_Invariant (Formal_Count <= Info.Parameter_Count);
