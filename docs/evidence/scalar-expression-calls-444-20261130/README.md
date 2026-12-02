@@ -3400,3 +3400,45 @@ on that combined source snapshot. Its governed files were already in their
 final merged state at launch; only the documentation conflict resolution and
 merge commit followed. This is a focused actual-source check, not the remaining
 complete Lean checkpoint or a feature-completion claim.
+
+## Closed routine and recursive worker domains — December 2, 16:42 UTC
+
+The physical routine packet `4402ba8ef1` (integration `d41ce5ba86`) passed
+`20261202T162736-90c2d9dd6cd3`, with 103,395 audited declarations. It derives
+the actual counted-loop operand bounds, explicit writable-argument updates,
+package reset flow, expression-function result workers and marked source-trace
+erasure. The ordinary recursive traversal `60611010c5` (integration
+`7d23763ffe`) then passed `20261202T163837-ba3cdfd083b1`, with 103,424
+declarations. Its sequence, guard and loop cases retain the selected source
+nodes and return native flow validity. The preceding focused attempt
+`163702-a707b13c3e8e` remains failed.
+
+Integration `2507bc309c` derives both closed-function and closed-procedure
+statement frames from their existing source carriers. It retains local rows,
+the complete formal window, the actual begin token and all initialized output
+rows, then establishes all native context and initial-flow conditions. The
+public results add no native-validity premise to `LocalAt` or `ProcedureAt`.
+The first attempt `20261202T163348-d3da374cba5f` failed on a missing helper name
+and three projection/normalization proof steps; the repaired
+`20261202T164025-2e5bc0d36c12` passed 86,482 declarations. An independent Astra
+Max static review found no narrowed domain or omitted source field. These
+failures were elaboration diagnostics, not native solver exhaustion.
+
+Package installation commit `9a0c359cf0` (integration `71e535c4bc`) passed
+`20261202T163233-d3d5a045f787`, auditing 1,767 modules / 204,109 declarations.
+The selected packed readings retain each output initializer's physical input
+before append and the valid body context after append. Application recursive
+flow/worker propagation and final tool attachment remain unfinished.
+
+The procedure-prefix model now distinguishes the fixed read frame from the
+evolving output frame even when their procedure metadata differs. Run
+`20261202T162917-249e31736d7a` passed the current helper interface and four
+source selections on the checked source part, auditing 47,548 declarations.
+The implementation is `09d1d8d09f` (integration `dd1c647c9f`). Earlier attempts
+`160942-4b2da89f1127`, `161822-039eb61cb313` and `162308-1375e2c00ac5`
+retain their failed proof/elaboration diagnostics. The complete-file facade
+`006d9b4396` (integration `957b83e40e`), physical source assembly `daa9ea99af`
+(integration `a7c569f59b`) and aggregate type update `6e7a6c8875` still require
+their shared current-source validation. The actual physical execution and
+native-contract interpretation boundary is being checked separately; source
+token equality alone is not claimed to establish those premises.
