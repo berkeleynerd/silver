@@ -49,4 +49,27 @@ theorem UnitHistory.physical_frames {sources : ApplicationUnits.Bundle}
     valid (specification_prefix_valid sources valid .packageBody)
     history.completions initial (history.routines_start valid specified accepted)
 
+/-- The state schema supplied to the first callable constructor follows from
+the final executable metadata guard and the source-preserved state table. -/
+theorem UnitHistory.physical_schema {sources : ApplicationUnits.Bundle}
+    {length : (OriginalFile.packed sources .packageBody).prefixBytes.length ≤ maxSourceLength}
+    {reader cells primitives specification result}
+    (history : UnitHistory reader (Initializers.MainPhysical.expression (.packed sources .packageBody))
+      (Mixed.ControlNative.PackageBody.ordinaryCalls (.packed sources .packageBody) length reader cells primitives)
+      sources specification result)
+    (valid : sources.Valid)
+    (specified : readSpecification reader (sources.prefix .packageSpecification) {units := sources.units} = specification)
+    (accepted : specification.exports.position ≠ 0)
+    (guard : ApplicationPackageFrames.stateValid (sources.prefix .packageBody) specification.exports = true)
+    (complete : PackageBindings.completeMetadata ⟨1, sources.pool.take sources.used⟩ result.info = true) :
+    history.routinesStart.info.stateSchema.Valid := by
+  have typed := (history.physical_frames valid specified accepted guard complete).1
+  have schema := result.info.stateSchema_valid typed (Bool.and_eq_true_iff.mp complete).1
+  have tables := (source_history
+    (base := mixedUnitCalls reader (Initializers.MainPhysical.expression (.packed sources .packageBody))
+      (Mixed.ControlNative.PackageBody.ordinaryCalls (.packed sources .packageBody) length reader cells primitives))
+    history.completions).1.states
+  rw [state_schema_equal tables] at schema
+  exact schema
+
 end Silver.ScalarFunctions.ExpressionFunctions.PackageNative
