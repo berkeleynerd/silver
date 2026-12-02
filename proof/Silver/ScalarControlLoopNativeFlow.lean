@@ -10,6 +10,22 @@ public import Silver.PredicateNativeState
 namespace Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Loop
 open Compose Predicate ApplicationPackages
 
+/-- Array and Range headers inherit native bounds from their metadata. Only
+the counted branch needs the two physical operand-return facts. -/
+theorem Selected.bounds_bounded {file : OriginalFile} {s : Site file} {h r}
+    (selected : Selected s h r) (arrays : s.ctx.ArraysReady file.prefixBytes)
+    (counted : loopIsArray file.prefixBytes s.before.scan = false →
+      (loopRange file.prefixBytes s.ctx s.before.scan).after = 0 →
+      s.pair.low.bounds.Bounded ∧ s.pair.high.bounds.Bounded) : r.bounds.Bounded := by
+  cases selected with
+  | array _ _ =>
+    exact (ArrayBindings.binding_components_valid
+      (fun entry found => (arrays.member_valid found).2.1.1)
+      (loopArrayTarget file.prefixBytes s.ctx s.before.scan)).1
+  | range _ present _ => exact (loopRange_safe arrays present).1
+  | counted form noRange _ =>
+    exact Integer.loopBounds_bounded (counted form noRange).1 (counted form noRange).2
+
 /-- A loop copies every native context field and adds its immutable binder. -/
 def Site.nativeInner {file} (s : Site file) (c : Predicate.Native.Context) (r : Result) :
     Predicate.Native.Context := {c with scalarNames := s.ctx.scalarNames ++ [s.row r.bounds]}
@@ -20,7 +36,7 @@ theorem Site.nativeInner_model {file} (s : Site file) (c : Predicate.Native.Cont
   rw [same]
   rfl
 
-private theorem binder_valid {file : OriginalFile} {s : Site file} {scanner}
+theorem binder_valid {file : OriginalFile} {s : Site file} {scanner}
     (allowed : s.allowed scanner = true) :
     0 < s.binder.first ∧ s.binder.first < s.binder.after ∧ s.binder.after ≤ file.prefixBytes.length + 1 := by
   have named : s.binder.first ≠ 0 ∧ s.binder.first < s.binder.after :=
