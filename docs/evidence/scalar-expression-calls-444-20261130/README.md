@@ -3112,7 +3112,10 @@ consumers and freshly audited 72,130 declarations. The affected expensive source
 candidates still require final validation. Two preceding custom-tool attempts
 (`20261202T140515-d90e528f80ec`, `20261202T140553-b7ec59e7c39f`) failed in preflight
 because the integration checkout deliberately has only Lean installed; no test
-or solver ran in either. The successful check used the managed test entry point.
+or solver ran in either. Their automatic workspace snapshots copied historical
+repository reports; the redundant copies are omitted from this delivery packet.
+The original ledger snapshots and earlier evidence packets are unchanged. The
+successful check used the managed test entry point.
 
 The 09:40 frozen source batch has since reported failed Boolean/Character source
 comparisons and a recursion-depth failure in ComposeHelperSourceCandidate.
