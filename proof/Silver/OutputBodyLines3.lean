@@ -1743,6 +1743,12 @@ def outputBodyTokens_line_4be8824f4ed549bea57d4aa6ffca2479f27ea49b96b088ee466ba1
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_4be917ee64ccf0a0b5f2b491de71f875f556d02daa50646d3787d213ab820494 : LineCertificate where
+  text := "           and then Valid_Result_Reads (Catalog, Watch,"
+  tokens := ["and", "then", "valid_result_reads", "(", "catalog", ",", "watch", ","]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_4bf5138bffdc3007d143e2d326560703cdccbd356f4ac3b32f86a07e2decbff5 : LineCertificate where
   text := "      if Scan.Position = 0 then return Invalid_Body (Scan); end if;"
   tokens := ["if", "scan", ".", "position", "=", "0", "then", "return", "invalid_body", "(", "scan", ")", ";", "end", "if", ";"]
@@ -3156,6 +3162,12 @@ def outputBodyTokens_line_8bf38ec4b022b354534800d7b009336577ce5022696f7f729e8b31
 def outputBodyTokens_line_8bfb59392e6e410956aca38988bcc4db89654e4587e00f13573c809ca5210e86 : LineCertificate where
   text := "         when Reverse_Keyword => \"reverse\","
   tokens := ["when", "reverse_keyword", "=>", "\"reverse\"", ","]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_931651a1087a8e3d7892f8c639842bc626a10b5facdbfad17ce7f50cd1dcd338 : LineCertificate where
+  text := "             Read_Counted_Bound'Result.After, Read_Counted_Bound'Result.Reads));"
+  tokens := ["read_counted_bound", "'", "result", ".", "after", ",", "read_counted_bound", "'", "result", ".", "reads", ")", ")", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

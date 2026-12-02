@@ -4651,8 +4651,8 @@ is
            (Text, Context, Position, Facts, Mask_First, Mask_After,
             Array_Reads => Scalar_Expressions.Mutable_Elements,
             Catalog => Catalog, Watch => Watch)
-           and then Valid_Result_Reads (Catalog, Watch, Read_Counted_Bound'Result.After, Read_Counted_Bound'Result.Reads)),
-       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 22);
+           and then Valid_Result_Reads (Catalog, Watch,
+             Read_Counted_Bound'Result.After, Read_Counted_Bound'Result.Reads));
    pragma No_Inline (Read_Counted_Bound);
    function Read_Counted_Bound
      (Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow;

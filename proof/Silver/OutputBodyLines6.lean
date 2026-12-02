@@ -2031,12 +2031,6 @@ def outputBodyTokens_line_5edeb3e1cede61c9f960731151a2c53b6841be4c44d7da5471ed96
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_5ee2d45250e8c5913cceea918ea7d571e611ff6be5fcd906f080b6f8b0f67f6f : LineCertificate where
-  text := "           and then Valid_Result_Reads (Catalog, Watch, Read_Counted_Bound'Result.After, Read_Counted_Bound'Result.Reads)),"
-  tokens := ["and", "then", "valid_result_reads", "(", "catalog", ",", "watch", ",", "read_counted_bound", "'", "result", ".", "after", ",", "read_counted_bound", "'", "result", ".", "reads", ")", ")", ","]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_5ee815b30ec5779cc8be8d6fa4cef1da233282671b6db36765b5aca56cf17a41 : LineCertificate where
   text := "         and then Valid_Name_State (Text, Policy.Mask.First, Policy.Mask.After) and then Valid_Flow (Context, Facts)"
   tokens := ["and", "then", "valid_name_state", "(", "text", ",", "policy", ".", "mask", ".", "first", ",", "policy", ".", "mask", ".", "after", ")", "and", "then", "valid_flow", "(", "context", ",", "facts", ")"]
