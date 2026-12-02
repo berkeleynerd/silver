@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarInitializerOriginalComponents
 public import Silver.ScalarCallMixedGroupMarks
+public import Silver.ScalarCallReadCounts
 public import Silver.ComposeCharacterReading
 
 @[expose] public section
@@ -56,10 +57,15 @@ theorem ImagePrefixAt.bounded {text ctx p start} (head : ImagePrefixAt text ctx 
   rw [← head.attributeName.2.2.2]
   exact Compose.fixedAfter_result_bound _ _ _ _ (by decide)
 
-/-- These productions recover only the typed source tree and operands. The
-destination, range, lexical-work and per-expression admission checks can
-therefore be applied to exactly the written tree. Parentheses retain their
-source extents and concatenations retain their grouping. -/
+/-- Indexed_At permits nonstatic endpoints only outside the guarded region
+of this particular slice. A call stays nonstatic even with literal actuals. -/
+def sliceEndpointsAllowed (text : Source) (ctx : Predicate.ParseContext) (p : Nat) (low high : IntegerOperand) : Bool :=
+  !((!low.sourceStatic ctx.scalarNames || !high.sourceStatic ctx.scalarNames) &&
+    Compose.guardedAt text ctx.contextFirst p 0 false false)
+
+/-- The typed source tree records each slice's conditional-position check
+and the extents of its operands. Parentheses and concatenations retain
+their grouping for the subsequent range and work checks. -/
 inductive TextSyntax (text : Source) (ctx : Predicate.ParseContext) (integers : Mixed.Grammar text IntegerOperand) :
     TextKind → Nat → Nat → TextReading → Prop
   | stringLiteral {p after bytes} : Compose.skipAt text p ≠ 0 → Cursor.byteAt text (Compose.skipAt text p) = 34 →
@@ -81,6 +87,7 @@ inductive TextSyntax (text : Source) (ctx : Predicate.ParseContext) (integers : 
     info.isCharacter = false → info.dynamic = false → SymbolAt text nameAfter 40 start →
     Mixed.GroupScan.contains text start .indexRange = true → integers.At start low →
     PunctuationAt text low.after ".." separator → integers.At separator high → SymbolAt text high.after 41 after →
+    sliceEndpointsAllowed text ctx p low.value.term high.value.term = true →
     TextSyntax text ctx integers .string p after (.slice target ⟨start, low⟩ ⟨separator, high⟩)
   | grouped {kind p opened innerAfter after reading} : SymbolAt text p 40 opened →
     TextSyntax text ctx integers kind opened innerAfter reading → SymbolAt text innerAfter 41 after →

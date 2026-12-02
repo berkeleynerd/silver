@@ -122,7 +122,7 @@ theorem slice_original {text : Source} (origin : ReadEffects.Context) (g : Gramm
     (exactLength : Exact (IndexedAtom.read text origin.names p false (integer origin g bodies flow)).toValueResult.lengthSummary) :
     ∃ shape, Leaf origin.names.names caller checker flow v.value.term.term
       (IndexedAtom.read text origin.names p false (integer origin g bodies flow)).toValueResult shape := by
-  obtain ⟨a, left, sep, mid, b, right, after, _, rfl⟩ := reading
+  obtain ⟨a, left, sep, mid, b, right, after, _, _, rfl⟩ := reading
   let input := integer origin g bodies flow
   have advance := (name.source.extent bound).1
   have startBound := symbol_extent (name.source.extent bound).2 opened

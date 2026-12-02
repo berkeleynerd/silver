@@ -56,6 +56,16 @@ class ScalarExpressionCallTests(unittest.TestCase):
         self.check(program(declarations, statement))
         self.check(program(declarations, b'if True then ' + statement + b'end if;'), 2)
         self.check(program(declarations, statement, arguments=True), 2)
+        declarations += b'B:Boolean:=False;'
+        for relation, status in (
+            (b'S(Index_Of(1)..2)=S and then True', 0),
+            (b'True and then S(Index_Of(1)..2)=S', 2),
+            (b'False or else S(1..Index_Of(2))=S', 2),
+            (b'True and then S(1..2)=S', 0),
+        ):
+            with self.subTest(relation=relation):
+                self.check(program(declarations, b'B:=' + relation + b';'), status)
+        self.check(program(declarations, b'B:=True and then False;B:=S(1..Index_Of(2))=S;'))
 
     def test_text_comparisons_count_prefixes_and_keep_call_actuals_independent(self) -> None:
         declarations = (b'subtype One is Integer range 1..1;'

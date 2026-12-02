@@ -58,6 +58,31 @@ private theorem slice_bounds {text ctx p following info lo hi}
   simp only [BindingInfo.objectBounds, StringObjectBounds.Bounds.length]
   omega
 
+theorem integer_source_fields {text : Source} (g : Grammar text IntegerOperand) (origin : ReadEffects.Context)
+    (bodies : Bodies) (flow : Flow) {p v} (bound : p ≤ text.length + 1)
+    (positive : (integerResult origin bodies flow (g.read p)).after ≠ 0)
+    (seen : IntegerAt g origin bodies flow p v (integerResult origin bodies flow (g.read p))) :
+    let raw := integerResult origin bodies flow (g.read p)
+    raw.isStatic = v.value.term.sourceStatic origin.names.scalarNames ∧ raw.operands = v.value.term.readCount := by
+  have found := (g.recognizes bound).mpr seen.source
+  by_cases bad : v.after = 0 ∨ v.value.term.readCount > ScalarExpression.maxOperands
+  · exact False.elim (positive (by rw [found, integerResult, ite_eq_left bad]; rfl))
+  have raw := integerResult_read origin bodies flow v _ (fun h => bad (Or.inl h))
+    (Nat.le_of_not_gt (fun h => bad (Or.inr h))) seen.inferred
+  dsimp only
+  rw [found, raw]
+  exact ⟨rfl, rfl⟩
+
+/-- A disallowed written endpoint rejects its physical slice for every
+cursor, interval and operand count, including a dynamic singleton. -/
+theorem rejects_slice_endpoints {text : Source} {ctx : ParseContext} {p : Nat} {lo hi : FullResult}
+    {a b : IntegerOperand} (after : Nat) (info : BindingInfo)
+    (lower : lo.isStatic = a.sourceStatic ctx.scalarNames) (upper : hi.isStatic = b.sourceStatic ctx.scalarNames)
+    (bad : sliceEndpointsAllowed text ctx p a b = false) : rejectsSlice text ctx p after info lo hi = true := by
+  have guarded : ((!lo.isStatic || !hi.isStatic) && guardedAt text ctx.contextFirst p 0 false false) = true := by
+    simpa only [sliceEndpointsAllowed, Bool.not_eq_false', ← lower, ← upper] using bad
+  exact decide_eq_true (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl guarded)))))
+
 private theorem element_bounds {p following info lo}
     (low : lo.bounds.isEmpty = false) (valid : rejectsElement p following info lo = false) :
     StringIndexing.indexCheck info.firstIndex (BindingInfo.objectBounds info).length lo.bounds = true := by
@@ -123,6 +148,14 @@ theorem slice_leaf {text : Source} (origin : ReadEffects.Context) (g : Grammar t
     ⟨by change fixedAfter text l.after ".." false = fixedAfter text lo.after ".." false; rw [lowAt.cursor], delimiter⟩
   have midBound := (rangeAfter_extent (g.bounds startBound lowAt.source).2 range).2
   obtain ⟨u, highAt⟩ := integer_at g origin bodies flow midBound hiPos
+  have allowed : sliceEndpointsAllowed text ctx p l.value.term u.value.term = true := by
+    cases valid : sliceEndpointsAllowed text ctx p l.value.term u.value.term with
+    | true => rfl
+    | false =>
+      have a := (integer_source_fields g origin bodies flow startBound present lowAt).1
+      have b := (integer_source_fields g origin bodies flow midBound hiPos highAt).1
+      have impossible := (rejects_slice_endpoints stop name.info a b valid).symm.trans accepted
+      contradiction
   have close : SymbolAt text u.after 41 stop := symbol_of_fixed (word := ")") (by decide) (by decide)
     (g.bounds midBound highAt.source).2 (by change fixedAfter text u.after ")" false = fixedAfter text hi.after ")" false; rw [highAt.cursor]) finish
   have mark : GroupScan.contains text h.start .indexRange = true  := by
@@ -148,7 +181,7 @@ theorem slice_leaf {text : Source} (origin : ReadEffects.Context) (g : Grammar t
     rw [stringHead, dite_eq_right (missing_literal noQuote)]
     simp only [headRead.found, dite_eq_left headRead.string, dite_eq_right opened, opening,
       dite_eq_left valid]
-    exact ⟨_, rfl, l, lowAt.source, mid, range, u, highAt.source, stop, close, rfl⟩
+    exact ⟨_, rfl, l, lowAt.source, mid, range, u, highAt.source, stop, close, allowed, rfl⟩
   · rw [slice_reads]
     change unionReads lo.reads hi.reads = _
     rw [lowAt.mask, highAt.mask]

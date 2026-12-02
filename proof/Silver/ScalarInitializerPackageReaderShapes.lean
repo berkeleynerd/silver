@@ -49,7 +49,7 @@ theorem text_atoms {text ctx g kind} (integers : GrammarShape g integerScalar) :
     simpa only [TextReading.parsed, TextReading.image, TextReading.element, componentEntries,
       List.flatMap_cons, List.flatMap_nil, List.append_nil, Component.term, ParsedShape, textScalar] using integers parsed
   | slice name start _ _ _ _ =>
-    obtain ⟨lo, low, mid, _, hi, high, after, _, rfl⟩ := source
+    obtain ⟨lo, low, mid, _, hi, high, after, _, _, rfl⟩ := source
     exact ⟨⟨(integers low).1, (integers high).1⟩, by
       simpa only [TextReading.parsed, TextReading.slice, componentEntries, List.flatMap_cons,
         List.flatMap_nil, List.append_nil] using entries_append (integers low).2 (integers high).2⟩

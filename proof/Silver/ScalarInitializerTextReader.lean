@@ -151,7 +151,9 @@ def TextHead.read (g : Mixed.Grammar text IntegerOperand) : TextHead text ctx p 
     let separator ← rangeAfter text low.after
     let high ← g.read separator
     let after ← closeAfter text high.after
-    some ((TextReading.slice name.target ⟨start, low⟩ ⟨separator, high⟩).parsed after)
+    if sliceEndpointsAllowed text ctx p low.value.term high.value.term then
+      some ((TextReading.slice name.target ⟨start, low⟩ ⟨separator, high⟩).parsed after)
+    else none
 
 structure ParsedTextAt {text : Source} (ctx : Predicate.ParseContext) (g : Mixed.Grammar text IntegerOperand)
     (k : TextKind) (p : Nat) (r : Mixed.Parsed TextReading) : Prop where
@@ -179,12 +181,15 @@ theorem TextHead.read_original {text ctx p k g r} (head : TextHead text ctx p k)
     obtain ⟨sep, mid, next⟩ := Option.bind_eq_some_iff.mp next
     obtain ⟨hi, high, next⟩ := Option.bind_eq_some_iff.mp next
     obtain ⟨after, closed, done⟩ := Option.bind_eq_some_iff.mp next
-    cases done
-    have lower := (g.recognizes bounded).mp low
-    have sepBound : sep ≤ text.length + 1 := by
-      rw [← ((punctuation_iff (by decide)).mp (rangeAfter_iff.mp mid)).1]
-      exact Compose.fixedAfter_result_bound _ _ _ _ (by decide)
-    exact ⟨.slice name.source str fixed openAt marked lower (rangeAfter_iff.mp mid) ((g.recognizes sepBound).mp high)
-      (closeAfter_iff.mp closed), rfl⟩
+    split at done
+    · rename_i allowed
+      cases done
+      have lower := (g.recognizes bounded).mp low
+      have sepBound : sep ≤ text.length + 1 := by
+        rw [← ((punctuation_iff (by decide)).mp (rangeAfter_iff.mp mid)).1]
+        exact Compose.fixedAfter_result_bound _ _ _ _ (by decide)
+      exact ⟨.slice name.source str fixed openAt marked lower (rangeAfter_iff.mp mid) ((g.recognizes sepBound).mp high)
+        (closeAfter_iff.mp closed) allowed, rfl⟩
+    · contradiction
 
 end Silver.ScalarFunctions.Initializers

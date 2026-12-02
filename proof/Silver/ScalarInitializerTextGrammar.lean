@@ -18,6 +18,7 @@ def TextHead.At (g : Mixed.Grammar text IntegerOperand) : TextHead text ctx p k 
       (TextReading.element name.target ⟨start, v⟩).parsed after = r
   | .slice name start .., r => ∃ lo, g.At start lo ∧ ∃ mid, PunctuationAt text lo.after ".." mid ∧
       ∃ hi, g.At mid hi ∧ ∃ after, SymbolAt text hi.after 41 after ∧
+      sliceEndpointsAllowed text ctx p lo.value.term hi.value.term = true ∧
       (TextReading.slice name.target ⟨start, lo⟩ ⟨mid, hi⟩).parsed after = r
 
 theorem rangeAfter_extent {text p after} (bound : p ≤ List.length text + 1) (token : PunctuationAt text p ".." after) :
@@ -49,12 +50,15 @@ theorem TextHead.read_iff {text ctx p k g r} (head : TextHead text ctx p k) (bou
       have source := (g.recognizes bounded).mp low
       have token := rangeAfter_iff.mp separator
       have later := (rangeAfter_extent (g.bounds bounded source).2 token).2
-      exact ⟨lo, source, mid, token, hi, (g.recognizes later).mp high, after, closeAfter_iff.mp last, Option.some.inj result⟩
-    · rintro ⟨lo, low, mid, token, hi, high, after, last, rfl⟩
+      split at result
+      · exact ⟨lo, source, mid, token, hi, (g.recognizes later).mp high, after, closeAfter_iff.mp last,
+          by assumption, Option.some.inj result⟩
+      · contradiction
+    · rintro ⟨lo, low, mid, token, hi, high, after, last, allowed, rfl⟩
       have later := (rangeAfter_extent (g.bounds bounded low).2 token).2
       exact Option.bind_eq_some_iff.mpr ⟨lo, (g.recognizes bounded).mpr low, Option.bind_eq_some_iff.mpr
         ⟨mid, rangeAfter_iff.mpr token, Option.bind_eq_some_iff.mpr ⟨hi, (g.recognizes later).mpr high,
-          Option.bind_eq_some_iff.mpr ⟨after, closeAfter_iff.mpr last, rfl⟩⟩⟩⟩
+          Option.bind_eq_some_iff.mpr ⟨after, closeAfter_iff.mpr last, ite_eq_left allowed⟩⟩⟩⟩
 
 theorem TextHead.replace {text ctx p k r} {g h : Mixed.Grammar text IntegerOperand} {lower : Nat}
     (head : TextHead text ctx p k) (start : lower ≤ p) (bound : p ≤ text.length + 1)
