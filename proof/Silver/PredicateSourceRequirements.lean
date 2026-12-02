@@ -14,7 +14,7 @@ public import Silver.ScalarControlOrdinarySource
 public import Silver.ScalarInitializerSingleSyntax
 public import Silver.PredicateBodyWrappers
 public import Silver.PredicateBodyCandidates
-public import Silver.PredicateLoopCandidate
+public import Silver.ScalarWorkerOrdinaryLoopSource
 public import Silver.PredicateAdapterSourceCandidate
 public import Silver.PredicateAdapterEnvironment
 public import Silver.PredicateOuterCandidates
@@ -30,33 +30,11 @@ executed calls when domain-bounded helpers are mathematically totalized. -/
 namespace Silver.Predicate.SourceChecks
 open Silver.SourceBridge
 
-/-- Read a complete implementation through its named terminator. -/
-def throughEnd (name : String) : List String → Option (List String)
-  | [] => none
-  | "end" :: actual :: ";" :: rest =>
-      if actual == name then some ["end", actual, ";"]
-      else (throughEnd name (actual :: ";" :: rest)).map ("end" :: ·)
-  | token :: rest => (throughEnd name rest).map (token :: ·)
-
-def ordinaryFunctions (name : String) : List String → List (List String)
-  | [] => []
-  | "function" :: actual :: tokens =>
-      let later := ordinaryFunctions name (actual :: tokens)
-      if actual == name then
-        match headerEnd 0 tokens with
-        | some (header, "is") =>
-            match throughEnd name (tokens.drop (header.length + 1)) with
-            | some body => body :: later
-            | none => later
-        | _ => later
-      else later
-  | _ :: tokens => ordinaryFunctions name tokens
-
-/-- Unique complete function body; forward declarations are excluded. -/
-def ordinaryFunction (name : String) (tokens : List String) : Option (List String) :=
-  match ordinaryFunctions name tokens with
-  | [body] => some body
-  | _ => none
+/-- Shared exact extractor: forward declarations are excluded and the
+function must have a unique complete body with its named terminator. -/
+abbrev throughEnd := Compose.BooleanDeclarationNative.SourceChecks.throughEnd
+abbrev ordinaryFunctions := Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunctions
+abbrev ordinaryFunction := Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction
 
 
 def spec_tokens_spec_header : List String :=
@@ -334,7 +312,7 @@ structure Checked (specTokens bodyTokens : List String) : Prop where
   lemma_joined_flow_impl : procedureHeader "lemma_joined_flow" "is" bodyTokens = some lemma_joined_flow_header
   basic_body_body : ordinaryFunction "basic_body" bodyTokens = some ScalarFunctions.Occurrence.Mixed.Basic.basicBodyTokens
   statement_body_body : Source.expressionBody "statement_body" bodyTokens = some (BodyNative.statementRender)
-  loop_body_body : ordinaryFunction "loop_body" bodyTokens = some LoopNative.render
+  loop_body_body : ordinaryFunction "loop_body" bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.LoopSource.render ScalarFunctions.Occurrence.Mixed.ControlNative.Loop.Program.body)
   conditional_body_body : ordinaryFunction "conditional_body" bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.conditionalFunction "conditional_body")
   alternative_body_body : ordinaryFunction "alternative_body" bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.alternativeFunction "alternative_body")
   body_tail_model_body : Source.expressionBody "body_tail_model" bodyTokens = some BodyNative.tailModelBody.render

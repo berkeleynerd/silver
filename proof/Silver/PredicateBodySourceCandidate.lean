@@ -28,7 +28,7 @@ structure Checked : Prop where
   lemma_joined_flow_impl : procedureHeader "lemma_joined_flow" "is" SourceShape.bodyTokens = some lemma_joined_flow_header
   basic_body_body : ordinaryFunction "basic_body" SourceShape.bodyTokens = some ScalarFunctions.Occurrence.Mixed.Basic.basicBodyTokens
   statement_body_body : Source.expressionBody "statement_body" SourceShape.bodyTokens = some (BodyNative.statementRender)
-  loop_body_body : ordinaryFunction "loop_body" SourceShape.bodyTokens = some LoopNative.render
+  loop_body_body : ordinaryFunction "loop_body" SourceShape.bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.LoopSource.render ScalarFunctions.Occurrence.Mixed.ControlNative.Loop.Program.body)
   conditional_body_body : ordinaryFunction "conditional_body" SourceShape.bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.conditionalFunction "conditional_body")
   alternative_body_body : ordinaryFunction "alternative_body" SourceShape.bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.alternativeFunction "alternative_body")
   body_tail_model_body : Source.expressionBody "body_tail_model" SourceShape.bodyTokens = some BodyNative.tailModelBody.render
@@ -151,7 +151,7 @@ private theorem candidate_statement_body_body : Source.expressionBody "statement
   rw [BodyNative.rendered_statement_body]
   decide +kernel
 
-private theorem candidate_loop_body_body : ordinaryFunction "loop_body" SourceShape.bodyTokens = some LoopNative.render :=
+private theorem candidate_loop_body_body : ordinaryFunction "loop_body" SourceShape.bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.LoopSource.render ScalarFunctions.Occurrence.Mixed.ControlNative.Loop.Program.body) :=
   LoopSourceParts.loop_body
 
 private theorem candidate_conditional_body_body : ordinaryFunction "conditional_body" SourceShape.bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.conditionalFunction "conditional_body") := by

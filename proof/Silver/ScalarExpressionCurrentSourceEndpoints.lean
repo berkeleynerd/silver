@@ -1,23 +1,78 @@
 module
 
 public import Silver.ScalarExpressionSourceEndpoints
-public import Silver.ScalarCallPhysicalSourceChecks
+public import Silver.ScalarWorkerSourceChecks
 
 @[expose] public section
 noncomputable section
 
 namespace Silver.ScalarFunctions.Initializers.CurrentSource
-open Occurrence.Mixed.ConditionNative.Reached
+open Compose Occurrence.Mixed ConditionNative ConditionNative.Reached MainPhysical
 
-/-- Specialize the shared single/package endpoint to the authoritative
-compiler source. Source-independent assembly is checked separately so a
-routine composition change need not rebuild the source selectors. -/
 abbrev readers := SourceEndpoints.readers PhysicalSource.actualSources
 abbrev physical := SourceEndpoints.physical PhysicalSource.actualSources
-abbrev selected := SourceEndpoints.selected PhysicalSource.actualSources
-abbrev single := SourceEndpoints.single PhysicalSource.actualSources
 abbrev libraries := SourceEndpoints.libraries PhysicalSource.actualSources
-abbrev packed := SourceEndpoints.packed PhysicalSource.actualSources
+
+/-- Complete current source gates and the constructed scanner interpretation
+for the same physical library used by the public program selector. -/
+structure Correspondence (lib : PhysicalLibrary) : Prop where
+  complete : Predicate.SourceChecks.CheckedSource
+  scanners : WorkerSource.Interpreted Silver.Source.outputBodyTokens lib
+
+theorem actual_correspondence (lib : PhysicalLibrary) : Correspondence lib :=
+  ⟨Predicate.SourceChecks.actualSource, WorkerSource.actual_interpreted lib⟩
+
+variable (workers : PhysicalWorkers)
+    (execution : PhysicalSource.Execution Silver.Source.outputBodyTokens workers)
+    (contracts : PhysicalSource.NativeContracts Silver.Source.outputBodyTokens workers)
+
+/-- The source-bound public selector retains its original compilation and
+the worker-backed declaration/body readings for that very compilation. -/
+theorem selected {text result}
+    (wrappers : Single.PublicContracts ((WorkerScanner.singleFormCalls workers).outer withinWorkBudget) text result)
+    (accepted : result.accepts = true) :
+    Correspondence (readers workers execution contracts).physical ∧
+    ∃ reading : Single.SelectedCompilation withinWorkBudget text result,
+      reading.SourceAssurance ∧ reading.WorkerReads workers :=
+  ⟨actual_correspondence _, SourceEndpoints.selected PhysicalSource.actualSources workers execution contracts wrappers accepted⟩
+
+/-- The constructed source interpretation accompanies the complete single-file
+pipeline and observable outcomes; it is not a user-supplied agreement premise. -/
+theorem single {Artifact : Type} {tools : OriginalSourceTools.Operations Source Artifact}
+    (toolContract : Single.SourceTools.Contract tools) {text : Source}
+    (accepted : WorkerScanner.singleAccepts workers text = true) :
+    Correspondence (readers workers execution contracts).physical ∧
+    ∃ (reading : Single.SourceTools.Reading text) (artifact : Artifact) (steps : Nat),
+      reading.SourceAssurance ∧ reading.WorkerReads workers ∧
+      Single.SourceTools.Pipeline tools text artifact steps ∧
+      ∀ env, tools.execute artifact env (reading.observe env) ∧
+        (∀ result, tools.execute artifact env result → result = reading.observe env ∧
+          Sequence.TraceOutcome env.output 0 (reading.effects env.arguments) result) ∧
+        (env.Healthy → tools.execute artifact env
+          ⟨Sequence.expectedEffectStatus (reading.effects env.arguments), Sequence.intendedEffectBytes (reading.effects env.arguments)⟩) :=
+  ⟨actual_correspondence _, SourceEndpoints.single PhysicalSource.actualSources workers execution contracts toolContract accepted⟩
+
+/-- Package Unit and Main callbacks retain the original source bundle and
+concrete backing storage, with correspondence for their shared worker family. -/
+theorem packed (outer : Application.OuterReaders) (units : ApplicationUnits.Native.Calls)
+    (unitSource : ApplicationUnits.InterpretedSource units) (cells : ArrayBindings.InitializerCells.Storage)
+    (ambient : ApplicationNative.Locals) (storage : ApplicationPackageSourceBridge.WrapperStorage)
+    (backing : WorkerScanner.PackageCompletion.ObjectStorage)
+    {sources : ApplicationUnits.Bundle} (represented : sources.Representable)
+    {Artifact : Type} {tools : Silver.ApplicationPackageOriginal.OriginalTools.Tools Artifact}
+    (toolContract : Application.CurrentTools.ToolContract
+      ((libraries workers execution contracts outer units unitSource cells).context ambient) tools) :
+    let lib := libraries workers execution contracts outer units unitSource cells
+    let ctx := lib.context ambient
+    let actual := WorkerScanner.PackedApplication.callees lib sources represented storage backing
+    (ApplicationAdmission.Native.analyzeBody.eval actual (ctx.locals sources)).accepted = true →
+      Correspondence (readers workers execution contracts).physical ∧
+      ∃ reading : Application.CurrentTools.Reading ctx sources, ∃ artifact steps,
+        Application.CurrentTools.CheckedExecution tools reading artifact steps (readers workers execution contracts) := by
+  dsimp only
+  intro accepted
+  exact ⟨actual_correspondence _, SourceEndpoints.packed PhysicalSource.actualSources workers execution contracts
+    outer units unitSource cells ambient storage backing represented toolContract accepted⟩
 
 end Silver.ScalarFunctions.Initializers.CurrentSource
 

@@ -1,7 +1,8 @@
 module
 
 public import Silver.OutputBodyCertificate
-public import Silver.ScalarControlOrdinarySource
+public import Silver.ScalarControlOrdinarySourceRendering
+public import Silver.PredicateBodyCandidates
 import all Init.Data.Repr
 
 @[expose] public section
@@ -23,26 +24,20 @@ theorem actual_checked : Checked Silver.Source.outputBodyTokens where
   loopSignature := by decide +kernel
   conditionalSpec := by decide +kernel
   conditionalSignature := by decide +kernel
-  conditional := by
-    simp only [functionTokens, render, renderElse, conditionalFunction, Command.list,
-      List.foldr_cons, List.foldr_nil]
-    decide +kernel
+  conditional := by rw [Rendering.conditional_render]; decide +kernel
   alternativeSpec := by decide +kernel
   alternativeSignature := by decide +kernel
-  alternative := by
-    simp only [functionTokens, render, renderElse, alternativeFunction, Command.list,
-      List.foldr_cons, List.foldr_nil]
-    decide +kernel
+  alternative := by rw [Rendering.alternative_render]; decide +kernel
   modelContract := by decide +kernel
   modelSignature := by decide +kernel
   modelBody := by rw [rendered_body_tail_model]; decide +kernel
   tailContract := by decide +kernel
   tailSignature := by decide +kernel
-  readContract := by decide +kernel
-  readSignature := by decide +kernel
-  readBody := by
-    simp only [functionTokens, render, renderElse, readFunction, Command.list,
-      List.foldr_cons, List.foldr_nil]
+  readContract := by
+    simp only [readSpec, readContractBody, ModelExpr.render, ModelExpr.renderElse,
+      ScanExpr.render, Test.render, StopRef.render]
     decide +kernel
+  readSignature := by decide +kernel
+  readBody := by rw [Rendering.read_render]; decide +kernel
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary
