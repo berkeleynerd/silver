@@ -2567,3 +2567,101 @@ source projections and twelve reader forward-contract bindings remain in
 progress in separate workspaces. Complete native verification continues on
 CPUs 0–3; the remaining proof lanes use CPUs 4, 5 and 7. No new native cap
 failure has been reported, and no solver-budget change is selected.
+
+### Reader domains and String interpretation — December 2, 08:20 UTC
+
+The [additional retained run index](resumed-0815-dec2-run-index.json) contains
+116 terminal attempts not previously in the artifact manifest: 31 successes
+and 85 failures. Of these, 94 are earlier December 2 attempts backfilled from
+the original managed records, and 22 started after 07:30. This is an artifact
+inventory, not 116 new proof runs or a count of unresolved obligations.
+
+- Group/context full-source checks and the twelve reader contracts' meaning
+  passed `20261202T075358-068b5f7255e2`, 576 modules / 127,546 declarations.
+- The corrected physical cursor, group-count and interval-cell domains,
+  affected package/array-bound callers and five read-policy predicate excerpts
+  passed `20261202T075904-221154fdc303`, 1,064 modules / 92,247 declarations.
+  The separate complete-file reader/policy transport subsequently passed
+  `20261202T080155-d5006741b6e8`: 579 modules / 127,781 declarations.
+- Every checked original Character operand now supplies the physical reader's
+  cursor, count, nonliteral flag and full read effect. Focused run
+  `20261202T080225-4a2b3e6c28f3` passed 594 modules / 51,852 declarations.
+- The lead's new String-worker interpretation derives the independent native
+  tail and executable expression from the checked step/body equations and
+  functional postcondition. Declaration-thread review required the native
+  fixed-size read-mask constraint in addition to `NativeScan`; that constraint
+  and successor preservation were added. Managed direct Lean check
+  `20261202T081140-d2d1b76906f9` passed. This is an experimental draft check,
+  not a focused module/axiom audit or a completed caller integration. Four
+  preceding elaboration/termination-tactic failures remain failed.
+
+The source-candidate run on CPU 6 has a stale `Expression_At` header assertion;
+its replacement uses the current complete functional contract. The run continues
+useful independent work with its proof inventory frozen. Its two expensive
+String excerpts built in 706 and 734 seconds. These object builds do not make
+the enclosing failed batch successful.
+
+The current source interfaces and ordered single-unit/packed-package entry
+connections still require integration. In particular, the old value-only
+Compose equations cannot be attributed to current catalogue-aware readers
+merely by checking the new source tokens. The current full-result interpretation
+is being connected explicitly. Complete native/Lean audits, final applicable
+regressions, Rosetta reconciliation and independent delivery review remain open.
+
+The [08:20 native subattempt observation](resources-20261202/README.md#partial-complete-run-observation--0820-utc)
+records three Z3 memory-limited attempts whose corresponding goals Alt-Ergo
+proved. The full native audit remains active. No solver policy changed.
+
+At 08:24 UTC, the lead interrupted the source-candidate batch after its reusable
+String fragments had completed, to combine the stale-header fix with the
+validated physical-domain changes before repeating affected source checks.
+The managed outcome of `20261202T073918-5e03811456da` is **interrupted**;
+its earlier header failure remains in its retained log. Native verification
+was untouched. The scoped worker commits through `a9a8b9d285`, `4811a152c1`
+and `144839b981` are integrated in delivery `dcd7bd62e3`.
+
+The [cache-transfer records](source-interface-integration-20261202/)
+identify both donors, exact source closures and copied artifacts. Only seven
+of fourteen Control families and one of seven reader families matched the
+combined recipient: 128 files in total. Newer recipient failure-mask and
+reached-reader imports excluded the others; no stale closure was promoted.
+The next managed run must freshly audit every reused object it depends on.
+The lead started a frozen focused batch for the new String interpretation,
+the corrected header, Character reading and reader-contract meaning on CPU 6.
+Other source/entry work continues in isolated worktrees.
+
+### Current String interpretation and conditional slices — December 2, 08:44 UTC
+
+The combined focused run `20261202T083123-9f78908b99a2` passed its fresh
+module/axiom audit: 609 modules and 52,739 declarations. It covers the current
+String worker interpretation, corrected `Expression_At` contract selector,
+Character reading and reader-contract meaning. Its build took 182.596 seconds
+and audit 4.933 seconds on CPU 6. Delivery commit `6e571cb4ac` records the
+String proof and header repair. Native step domains retain canonical read
+effects and include failed and already-complete states; complete fixed-call
+preconditions remain the caller's responsibility.
+
+Character comparison and joined text-operand interpretation passed worker run
+`20261202T083118-84d5f2411f18` (51,893 declarations) and integrated as
+`788988a4a6`. The comparison proof preserves both operand failures, joined
+effects and returned flows. The subsequent conditional-slice repair integrates
+as `396b3f015f`: the Lean grammar now carries the existing Ada requirement
+for static endpoints at each guarded slice position. It does not change
+native admission or the language rules. Managed run
+`20261202T083736-ddad6f1fbaf4` passed five targets, 606 modules and 51,374
+declarations; regression run `20261202T083653-5f53de19c284` passed the eight
+left/right/reset/static slice cases under one unittest identity.
+
+The earlier 116-run backfill and subsequent focused outcomes are retained
+with their original statuses. Added compressed artifacts were checked against
+their uncompressed lengths/digests and producer bytes; the partial native
+report's producer is itself compressed and was compared after decompression.
+The snapshot does not assert that the full native audit has finished.
+
+At the 08:40 observation, full native run `20261202T034213-27109db2e7a1`
+remained active on CPUs 0–3. Its 79 emitted reports contained 14,505 proved
+records and no undischarged proof record; the output-profile report remained
+pending. The three recorded Z3 memory-limited attempts were still discharged
+by Alt-Ergo. Source facades, complete single-unit/packed entry connections,
+final native and Lean assurance, applicable regression/Rosetta reconciliation
+and independent delivery review remain open. PR #466 remains draft.

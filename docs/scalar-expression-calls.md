@@ -529,3 +529,28 @@ The shared source-candidate validation freezes all delivery proof inputs.
 Current condition interpretation and raw-body integration, complete native and
 Lean audits, final regression/Rosetta reconciliation and delivery review remain
 open. No new native source or solver policy change was needed in this round.
+
+### December 2, 08:20 UTC continuation
+
+Existing proof threads retain their recorded Astra Max selection; live lead
+settings and whole-team cost remain unreported. The
+[reader-domain checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#reader-domains-and-string-interpretation--december-2-0820-utc)
+records full-source group/context success, full native-domain corrections,
+affected callers, read-policy excerpts and original Character operands. A new
+String worker interpretation passed a preliminary managed type-check after
+review added the fixed-size read-mask domain. Its fresh module/axiom audit and
+entry-point integration remain pending. All previous failed attempts keep their
+failed outcomes. Complete native verification continues, with three individual
+Z3 memory failures discharged by Alt-Ergo on the same goals. No budget changed;
+this does not complete the full native audit. PR #466 remains draft.
+
+### December 2, 08:44 UTC continuation
+
+The [current String/slice checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#current-string-interpretation-and-conditional-slices--december-2-0844-utc)
+records the successful fresh audit of the String worker interpretation and
+repaired header, complete Character comparison, and the Lean conditional-slice
+restriction with its eight native regression cases. Existing proof threads
+continue under the recorded Astra Max selection; live lead settings and total
+team cost remain unreported. Complete source/entry integration and final
+delivery validation remain required. No native behavior or solver policy
+changed; the complete native audit continues and PR #466 remains draft.

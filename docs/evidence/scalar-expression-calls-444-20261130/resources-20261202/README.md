@@ -179,6 +179,26 @@ passed without such a residual, so no larger-budget comparison was needed.
 The existing shared worker budget and affinity remain in force;
 no new scheduler is proposed.
 
+### Partial complete-run observation — 08:20 UTC
+
+The continuing full run `20261202T034213-27109db2e7a1` has three individual
+Z3 out-of-memory results in the emitted `silver_library_reports.spark`:
+two split goals at `silver_library_reports.adb:4384:22` and one at
+`:4409:22`. Alt-Ergo proved each of those same goals; both enclosing assertions
+have severity `info` and message `assertion proved`. CVC5 records a signaled
+failure on those attempts, which this observation does not classify as a
+memory failure. These are discharged checks, not three unresolved obligations
+or evidence of whole-host memory exhaustion.
+
+The [agent extraction](complete-native-partial/observation.json.gz) records
+the exact split indices, per-prover results, source/report identities and
+observation time. The adjacent compressed report preserves the bytes observed
+while the full audit was still active. It is partial-run evidence, not a
+completed native checkpoint. Earlier observations of no failure markers referred
+to buffered managed stdout; they did not inspect every raw solver subattempt.
+The productive run continues at its original policy. No memory-budget change
+or comparison is claimed.
+
 The parent artifact manifest records the uncompressed hashes and producer paths
 for both compressed JSON files. Selected original managed logs/reports are retained in the parent `runs/`
 directory; the complete local records remain in `.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/<run-id>/`.
