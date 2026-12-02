@@ -87,4 +87,52 @@ theorem memberForm {budget text} (accepted : (calls budget).member text = true) 
   obtain ⟨form, member, present⟩ := List.any_eq_true.mp accepted
   exact ⟨form, member, of_decide_eq_true present⟩
 
+/-- Context_Clauses compares the form to the original Silver_Arguments import.
+Consequently every public selector observes the same accepted form. -/
+theorem acceptedContext {budget text form} (accepted : (formResult budget text form).state.position ≠ 0) :
+    (Names.readContext text).argumentsWith = form.hasArguments := by
+  have route := (acceptedForm accepted).2.2.2
+  have positive := route ▸ accepted
+  rw [tokens] at positive
+  have first := origin ((consume positive) ▸ positive)
+  have entered := congrArg (update initialScan) (context budget text form)
+  change (update initialScan (parserStep budget text form .contextClauses initialState)).state.position ≠ 0 at first
+  rw [entered] at first
+  change Names.contextAfter text form.hasArguments ≠ 0 at first
+  unfold Names.contextAfter at first
+  dsimp only at first
+  split at first
+  · rename_i enabled
+    exact beq_iff_eq.mp (Bool.and_eq_true_iff.mp enabled).2
+  · exact False.elim (first rfl)
+
+theorem uniqueForm {budget text left right}
+    (first : (formResult budget text left).state.position ≠ 0)
+    (second : (formResult budget text right).state.position ≠ 0) : left = right := by
+  have equal := (acceptedContext first).symm.trans (acceptedContext second)
+  cases left <;> cases right <;> first | rfl | contradiction
+
+theorem selectedFlags {budget text form} (accepted : (formResult budget text form).state.position ≠ 0) :
+    let answer := formResult budget text form
+    let publicCalls := calls budget
+    publicCalls.member text = true ∧ publicCalls.arguments text = form.hasArguments ∧
+      publicCalls.assignment text = answer.assigned ∧ publicCalls.output text = answer.output := by
+  cases form with
+  | direct =>
+    have other : (formResult budget text .argument).state.position = 0 := by
+      apply Classical.byContradiction
+      intro present
+      cases uniqueForm accepted present
+    simp only [calls, Predicate.allForms, List.any_cons, List.any_nil, accepted, other, ne_eq,
+      not_false_eq_true, not_true_eq_false, decide_true, decide_false,
+      Bool.or_false, Bool.true_and, Bool.false_and, Predicate.Form.hasArguments, and_self]
+  | argument =>
+    have other : (formResult budget text .direct).state.position = 0 := by
+      apply Classical.byContradiction
+      intro present
+      cases uniqueForm accepted present
+    simp only [calls, Predicate.allForms, List.any_cons, List.any_nil, accepted, other, ne_eq,
+      not_false_eq_true, not_true_eq_false, decide_true, decide_false, Bool.false_or,
+      Bool.or_false, Bool.true_and, Bool.false_and, Predicate.Form.hasArguments, and_self]
+
 end Silver.ScalarFunctions.Initializers.MainPhysical.Single

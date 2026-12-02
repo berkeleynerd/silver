@@ -23,7 +23,7 @@ def frame (names : ScalarExpression.Environment) (first after : Nat) : AtomSourc
 def head (r : QualifiedNames.Reference) : NameSpan :=
   if r.qualifierFirst = 0 then ⟨r.first, r.after⟩ else ⟨r.qualifierFirst, r.qualifierAfter⟩
 
-private theorem head_valid {text : Source} (valid : ScalarExpression.Native.ValidText text) {p : Nat}
+theorem head_valid {text : Source} (valid : ScalarExpression.Native.ValidText text) {p : Nat}
     (present : (QualifiedNames.read text p).after ≠ 0) :
     validName ⟨1, text⟩ (head (QualifiedNames.read text p)) = true := by
   have read := QualifiedNames.read_sound text p present
