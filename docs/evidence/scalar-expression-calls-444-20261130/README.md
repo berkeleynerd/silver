@@ -2906,3 +2906,53 @@ Existing proof subthreads retain their recorded Astra Max selection; live lead
 settings and total team cost remain unavailable. Final integration, complete
 assurance, regressions/Rosetta reconciliation and independent delivery review
 are outstanding. PR #466 remains draft and requires separate merge permission.
+
+
+## Non-call Integer atoms and nested actual bounds — December 2, 12:27 UTC
+
+The [continuation index](resumed-1230-dec2-run-index.json) retains 23 terminal
+attempts after the previous snapshot: seven successes and 16 failed development
+attempts. All 53 indexed artifacts match their retained hashes and producer
+bytes. Active audits are excluded. These are focused checks, not a completed
+combined or whole-project checkpoint.
+
+| Focused result | Run | Audited declarations |
+| --- | --- | --- |
+| Full Integer flat expressions and strict-suffix actual substitution | `20261202T120030-142ff838113c` | 51,167 |
+| Original nested call payload readings | `20261202T120034-1d178bef97f8` | 43,941 |
+| Header payload source/table recovery | `20261202T120321-d9e3add702fc` | 43,953 |
+| Scalar and interval-valued indexed atom equations | `20261202T121049-18300c48586a` | 35,197 |
+| Both operand bounds in reached initializer call arguments | `20261202T121432-1145bdf484e0` | 93,950 |
+| Actual nested arguments before each selected Main declaration write | `20261202T121653-6800b14bae8a` | 99,052 |
+| Complete non-call Integer atom dispatch at the original active frame | `20261202T121935-7a4d61cef375` | 35,221 |
+
+`IntegerNative.noncall_projection` covers literals, scalars, attributes and
+interval-valued array cells with their complete read effects. The Integer flat
+expression theorem still requires the atom correspondence premise to be joined
+with calls and the paired physical Integer/Boolean recursion. The selected
+header-bound theorem now includes nested actuals for both Main forms; executable
+body String bounds and final single/packed source/tool endpoints remain open.
+The packed endpoint attempt `20261202T121347-15dc1a9ca3d1` built the localized
+Condition step but failed before its audit on a theorem-binder syntax error.
+It remains failed and is not counted as a passing Step audit.
+
+Validated worker changes through `234a3ebaf8` and `c52ff15cde` are integrated in
+an isolated checkout at `372963fa7b`, with combined checking still pending.
+The delivery source-facade batch continues on frozen inputs. Its contract source
+candidate was actively computing at the 12:27 observation; the complete native
+run was advancing through `Function_Locals`. Neither has a terminal success.
+The native policy remains 60 seconds / 1,000 MiB; no 4,000 MiB experiment was
+needed or performed. The [affinity observation](resources-1230-dec2.json) found
+all 72 observed native/Lean threads within guest CPUs 0–7, without exceptions.
+The memory figures are instantaneous observations, not a measured peak.
+
+A setup-help query unexpectedly invoked the native bootstrap, whose resolved
+versions remained GNAT/GNATprove 16.1 and GPRbuild 26.0. The following Lean
+bootstrap download was stopped before installation; the running Lean tool was
+not replaced. No governed source/proof/tooling input changed. Final managed
+input/tool checks still apply; this maintenance action supplies no validation.
+
+Existing proof subthreads retain their recorded Astra Max selection. Live lead
+settings and total team cost are unavailable. Complete assurance, regression
+and Rosetta reconciliation, and independent delivery review remain required.
+PR #466 stays draft; merge requires the owner's separate instruction.

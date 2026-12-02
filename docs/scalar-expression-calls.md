@@ -617,3 +617,16 @@ recorded Astra Max selection; live lead settings and team cost remain unknown.
 Both long-running audits continue under the unchanged eight-CPU ceiling and
 solver policy. These focused results do not complete #444 or make #466 ready
 to merge.
+
+
+### December 2, 12:27 UTC continuation
+
+The [non-call atom and nested-actual checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#non-call-integer-atoms-and-nested-actual-bounds--december-2-1227-utc)
+retains the complete non-call Integer atom proof and actual String bounds for
+nested initializer arguments in both selected Main forms. Their worker commits
+are integrated separately while the delivery source audit remains frozen.
+The physical Integer/Boolean recursion, executable String bounds and current
+single/packed source/tool endpoints are still being completed. Both long-running
+audits remain active under the eight-CPU allocation and unchanged solver policy.
+Proof agents retain Astra Max selection; live lead settings and team cost remain
+unavailable. These focused successes do not complete #444 or authorize a merge.
