@@ -3302,3 +3302,55 @@ refresh and the original regression remain active; the regression is compiling
 the existing 64-part dynamic-expression boundary under its three-hour timeout.
 The final test census has 874 distinct identities, including the still-pending
 nominal-array initializer regression. No complete delivery or merge is claimed.
+
+## Loop and packed-execution follow-through — December 2, 16:14 UTC
+
+The physical scalar forwarding proof now passes: worker `59eb44e953`
+(integration `ded4826498`) binds every scalar-flow wrapper argument, the
+complete returned result and both relation operand positions. The omitted
+Allow_Sign actual is tied to its checked native default. Run
+`20261202T160046-bd84b9df151c` audited 84,289 declarations. The preceding
+`153402-a6b8aedfd851` and `155638-6886419bfc89` attempts retain their failed
+type/universe diagnostics; neither failure was a resource-limit outcome.
+
+The current high-level procedure source interface passed
+`20261202T155918-6ad3b4243826`, 44,989 declarations. Integration
+`5b971937be` connects the authoritative aggregate to the existing current
+catalogue-aware executable body, preserves the outer declaration's scope and
+precedence checks and the metadata-append contract, and leaves legacy model
+statements conditional. The changed complete-file selector and final aggregate
+still require validation; interface success does not establish that transport.
+
+Loop context and flow preservation passed `20261202T160602-4411132fb801`
+(50,401 declarations), followed by its bounds/binder extension in
+`20261202T161154-e0cc91dc535a` (50,402). Integration commits `f18bcc2355`
+and `8658bff8f7` derive the appended immutable binder from actual name/capacity
+guards and typed endpoints, retain empty-range coverage, and prove the native
+flow through entry and exit. Array/Range bounds come from metadata; counted
+operand-return facts are required only on the selected counted branch. Main's
+physical-reader integration must still discharge those facts. An independent
+Astra Max static review found no dropped domain or field. The first attempt
+`160502-d4120b22245d` failed for a missing imported abbreviation and an implicit
+context index, both repaired before the successful checks.
+
+Package expression/object sites passed `20261202T155610-9f93ccd91fc5`
+(202,255 declarations), integrated as `ea9b775c33`. Packed Main header/body
+entry, package expression rows and ordinary local declaration dispatch passed
+`20261202T160310-70cae2f4ce59` (202,422), integrated as `c6a56af9ec`.
+The package ObjectCalls draft had hit the 200,000-heartbeat elaboration limit
+while normalizing unresolved record casts. Explicit frame and catalogue-field
+equalities, keeping the recursive call record opaque, removed the problem;
+that module compiled in 2.3 seconds at the unchanged limit. This was a Lean
+elaboration issue, not native solver memory exhaustion.
+
+The same reader properties are now indexed by the selected physical library
+and returned from the public packed `SourceLibraries.execution` theorem
+(integration `d46a0c4f8f`). Its focused run
+`20261202T160608-9e8b9a598b62` audited 1,765 modules / 204,091 declarations.
+Every accepted candidate keeps its own reading; these properties are
+conclusions rather than added program premises. Ordinary and application
+recursive flow propagation, output/return sites, current prefix-source checks
+and full final source assurance remain in progress. Complete native refresh
+and the original regression are still active. The 16:12 point observation
+reported 62 GiB total RAM and 48 GiB available, without swap; it is not a peak
+measurement. No solver-limit change or feature completion is claimed.
