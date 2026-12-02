@@ -3964,3 +3964,20 @@ test: 874 distinct identities. Four queued counted-bound reruns replace four
 of the 837 rather than adding identities. Native build/test followers remain
 queued; complete native/Lean assurance and independent delivery review remain
 outstanding. No completed-feature or merge claim is made.
+
+The rendering repair then passed `20261202T230834-565507ebedc5`: 556 modules,
+50,545 audited declarations, 19.275 seconds build (the repaired module took
+11 seconds) and 8.289 seconds fresh audit. Commit `0b7849eb50` replaces the
+recursive literal-lexing comparison with exact flat token lists and the existing
+constructor equations. The complete conditional, alternative and read-body
+equalities remain. This is not yet their final authoritative-token comparison;
+the ordinary source checker and body source candidate are running separately.
+
+The source migration is integrated into delivery, including the actual scanner
+source inventory and constructed current-source endpoint witnesses. Independent
+Astra Max inspection found no new admission premise or import cycle: all 119
+predicate-profile field names, 108 body-candidate field names and 12 umbrella
+fields remain. These are inventory counts, not a claim that their propositions
+are unchanged: current assignment trees replace the old readings, while the
+older scope/precedence lemmas are explicitly labelled as conditional model
+facts. Final combined elaboration and assurance remain outstanding.

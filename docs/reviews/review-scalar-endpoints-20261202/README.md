@@ -446,3 +446,17 @@ The source-bound endpoints construct this witness; they do not require program
 authors to assert scanner agreement or successful Main execution. This is a
 static review of an unfinished integration, not a final acceptance. #470
 remains open until the facade and complete source/endpoint checks pass.
+
+### Source migration and complete packed callbacks — 23:15 UTC
+
+The packed outer callbacks/public endpoints and the ordinary tail, loop and
+application-statement source checks passed focused audits. The current-source
+facade and assignment migration are now integrated, including explicit retained
+legacy-model scope. Independent Astra Max inspection found no dropped inventory,
+new acceptance premise or dependency cycle. The ordinary-rendering repair also
+passed its focused audit after an earlier high-memory attempt was interrupted;
+it preserves all three complete equalities using flat tokens and constructor
+equations. The [evidence record](../../evidence/scalar-expression-calls-444-20261130/README.md#complete-scanner-leaves-and-packed-endpoints--december-2-2310-utc)
+records exact runs, reuse, failures and resource intervention. The authoritative
+ordinary/body checks and shape repair are still running; the combined current
+source endpoints and complete delivery audit remain required before closure.

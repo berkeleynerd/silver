@@ -741,3 +741,16 @@ lead settings and whole-team cost are unavailable. Productive native/source
 checks retain their frozen inputs and the shared eight-CPU allocation. Complete
 assurance, affected regressions/Rosetta reconciliation and independent delivery
 review remain required; no capability completion or merge readiness is claimed.
+
+### December 2, 20:44–23:15 UTC continuation
+
+Existing Astra Max proof roles completed the worker-backed single/packed
+endpoints and executable scanner source leaves. The current-source migration
+is integrated, with independent static inventory/domain review and focused
+flat-token rendering success; its combined source assurance is still pending.
+The [evidence checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#complete-scanner-leaves-and-packed-endpoints--december-2-2310-utc)
+retains the audits and the interrupted 44.7 GiB rendering attempt. Native and
+shape runs continued under the shared eight-CPU allocation. Live lead settings
+and whole-team cost remain unavailable. Prepared Rosetta metadata is integrated
+unchanged; final proof-dependent regressions and independent delivery review
+remain required before capability completion.
