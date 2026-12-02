@@ -209,10 +209,11 @@ within that scope. The generic shell equality includes failed outcomes and
 does not assume whole-form acceptance; its concrete worker callbacks and
 public endpoint still need to be supplied and checked.
 
-The running scanner batch has compiled the text substitutions and pre-child
-application guard facts. Its loop-header reduction hit the 200,000-heartbeat
+Scanner batch `20261202T190652-70935aadf98e` compiled the text substitutions
+and pre-child application guard facts, then failed at 19:13:56 UTC before a
+fresh audit. Its loop-header reduction hit the 200,000-heartbeat
 Lean elaboration limit; this is distinct from native solver timeout or memory
 exhaustion. A controlled-reduction repair is prepared at the same limit, along
-with the array/procedure proof-expression corrections. The run and final
-acceptance proofs remain unfinished; the static review supplies no new
-machine-checked result.
+with the array/procedure and single-form proof-expression corrections. The
+failed run is retained; final acceptance proofs remain unfinished. The static
+review supplies no new machine-checked result.
