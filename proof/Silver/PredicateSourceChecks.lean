@@ -20,7 +20,7 @@ namespace Silver.Predicate.SourceChecks
 structure CheckedSource : Prop where
   helpers : Compose.SourceBridge.CheckedSource
   functions : FunctionSourceChecks.CheckedSource
-  procedureNameScanner : ProcedureNameNative.SourceChecks.Checked Source.outputBodyTokens
+  procedureAliases : Silver.ProcedureNameSourceChecks.CheckedSource Source.outputBodyTokens
   procedureCalls : ProcedureCallNative.SourceChecks.Checked Source.outputBodyTokens
   procedureMetadata : ProcedureMetadataNative.SourceChecks.Checked Source.outputSpecTokens Source.outputBodyTokens
   precedence : Native.WellFormedTrees
@@ -33,7 +33,7 @@ structure CheckedSource : Prop where
 theorem actualSource : CheckedSource where
   helpers := Compose.SourceBridge.checked_source
   functions := FunctionSourceChecks.checked_source
-  procedureNameScanner := Silver.ProcedureNameSourceChecks.checked_source
+  procedureAliases := Silver.ProcedureNameSourceChecks.checked_source
   procedureCalls := Silver.PredicateProcedureCallSourceChecks.checked_source
   procedureMetadata := Silver.ProcedureMetadataSourceChecks.checked_source
   precedence := Native.checked_precedence
