@@ -90,25 +90,88 @@ theorem booleanAt {lib file state cells catalog} (h : Operands lib file state ce
   simp only [CatalogOperands.condition, ownFile]
   exact (h.readers first after self ⟨0, 0⟩ empty p start bound).2.1
 
-/-- A rejected scalar header gives the same invalid state before inspecting
-the operand. A missing assignment cursor reaches the physical zero reader. -/
+/-- Every positive assignment cursor follows the written name, type and optional
+range, even when an independent declaration guard rejects the object. -/
+private theorem valuePositionAdvances {text : Source} {state : ParserState}
+    (bound : state.position ≤ text.length + 1) (present : scalarDeclarationValuePosition text state ≠ 0) :
+    state.position < scalarDeclarationValuePosition text state := by
+  let typeFirst := scalarDeclarationTypeFirst text state
+  let mark := scalarTypeAt text state typeFirst
+  let constraint := scalarConstraintAt text mark.after state.scalarNames mark.bounds state.arrayNames.table
+  change fixedAfter text constraint.after ":=" false ≠ 0 at present
+  have constrained : constraint.after ≠ 0 := fixedAfter_nonzero present
+  have typed : mark.after ≠ 0 := by
+    intro zero
+    apply constrained
+    change (scalarConstraintAt text mark.after state.scalarNames mark.bounds state.arrayNames.table).after = 0
+    rw [zero]
+    simp only [scalarConstraintAt, show fixedAfter text 0 "range" true = 0 from rfl, ↓reduceIte]
+  have reference := (scalarTypeAt_after text state typeFirst).resolve_left typed
+  have found : (QualifiedNames.read text typeFirst).after ≠ 0 := fun zero => typed (reference.trans zero)
+  have typePositive : typeFirst ≠ 0 := by
+    intro zero
+    rw [zero] at found
+    exact found rfl
+  have named : declarationAfter text state ≠ 0 := by
+    intro zero
+    apply typePositive
+    have colon : declarationColonAfter text state = 0 :=
+      (congrArg (fun p => fixedAfter text p ":" false) zero).trans rfl
+    have constant : declarationConstantAfter text state = 0 :=
+      (congrArg (fun p => fixedAfter text p "constant" true) colon).trans rfl
+    simp [typeFirst, scalarDeclarationTypeFirst, constant, colon, skipAt]
+  have name := Expressions.model_name_advances text (declarationFirst text state) named
+  have start := declarationType_extent bound name.2 typePositive
+  have typeEnd : typeFirst < mark.after := by
+    rw [show mark.after = _ from reference]
+    exact (QualifiedNames.read_success text typeFirst start.2 found).2.2.1
+  have typeBound := scalarTypeAt_position_valid text state typeFirst
+  have scan := scalarConstraintAt_sound text mark.after state.scalarNames (baseBounds := mark.bounds)
+    (arrays := state.arrayNames.table) typeBound constrained
+  have span {p result} {names : ScalarExpression.Environment} {base : Integer.Interval} {arrays : ArrayBindings.Table}
+      (parsed : ScalarConstraintAt (arrays := arrays) text names p base result) : p ≤ result.after := by
+    cases parsed with
+    | absent => exact Nat.le_refl _
+    | present range low delimiter high _ _ _ _ _ _ _ =>
+      have rangeToken := ApplicationPackageObjectRows.fixed_window (by decide) range
+      have middle := ApplicationPackageObjectRows.fixed_window (by decide) delimiter
+      exact Nat.le_of_lt (Nat.lt_trans rangeToken.1 (Nat.lt_trans low.cursorBounds.2.1 (Nat.lt_trans middle.1 high.cursorBounds.2.1)))
+  have constraintBound := scalarConstraintAt_position_valid text mark.after state.scalarNames
+    (baseBounds := mark.bounds) (arrays := state.arrayNames.table) typeBound
+  have finish := Expressions.model_fixed_advances text constraint.after ":=" false constraintBound (by decide) present
+  exact Nat.lt_trans start.1 (Nat.lt_trans typeEnd (Nat.lt_of_le_of_lt (span scan) finish))
+
+/-- Scalar_Declaration_At evaluates Integer_Initializer at the header's actual
+cursor before testing its guards. Preserve the full return on every attempt. -/
+theorem integerInitializer {lib file state cells catalog} (h : Operands lib file state cells catalog)
+    (entered : file.first ≤ state.position) (bound : state.position ≤ file.prefixBytes.length + 1) :
+    let head := integerHeader file.prefixBytes state
+    NativeInteger.initializer (integer lib.toPhysicalWorkers state) file.prefixBytes state cells
+        head.valueFirst head.name.first head.name.after catalog =
+      NativeInteger.initializer (CatalogOperands.integer file) file.prefixBytes state cells
+        head.valueFirst head.name.first head.name.after catalog := by
+  let head := integerHeader file.prefixBytes state
+  have nameBound : head.name.after ≤ file.prefixBytes.length + 1 := by
+    simpa only [head, integerHeader, declarationAfter, Expressions.ValidCursor] using
+      Expressions.model_name_valid file.prefixBytes (declarationFirst file.prefixBytes state)
+  have cursor : head.valueFirst = scalarDeclarationValuePosition file.prefixBytes state := by
+    simp only [head, integerHeader, scalarDeclarationValuePosition, scalarDeclarationTypeAfter]
+  apply integerAt h head.name.first head.name.after head.valueFirst nameBound
+  · rw [cursor]
+    by_cases zero : scalarDeclarationValuePosition file.prefixBytes state = 0
+    · exact Or.inl zero
+    · exact Or.inr (Nat.le_trans entered (Nat.le_of_lt (valuePositionAdvances bound zero)))
+  · rw [cursor]
+    exact scalarDeclarationValuePosition_valid file.prefixBytes state
+
 theorem integerDeclaration {lib file state cells catalog} (h : Operands lib file state cells catalog)
     (entered : file.first ≤ state.position) (bound : state.position ≤ file.prefixBytes.length + 1) (arguments : Bool) :
     NativeInteger.declaration (integer lib.toPhysicalWorkers state) file.prefixBytes state cells arguments catalog =
       NativeInteger.declaration (CatalogOperands.integer file) file.prefixBytes state cells arguments catalog := by
-  let head := integerHeader file.prefixBytes state
-  apply NativeInteger.Frame.run_congr
-  intro allowed
-  have nameBound : head.name.after ≤ file.prefixBytes.length + 1 := by
-    simpa only [head, integerHeader, declarationAfter, Expressions.ValidCursor] using
-      Expressions.model_name_valid file.prefixBytes (declarationFirst file.prefixBytes state)
-  have whereAt : (head.valueFirst = 0 ∨ file.first ≤ head.valueFirst) ∧ head.valueFirst ≤ file.prefixBytes.length + 1 := by
-    by_cases zero : head.valueFirst = 0
-    · exact ⟨Or.inl zero, zero ▸ Nat.zero_le _⟩
-    · have extent := IntegerHeader.value_extent bound allowed zero
-      exact ⟨Or.inr (Nat.le_trans entered (Nat.le_of_lt extent.1)), extent.2⟩
-  exact congrArg (fun v : ScalarExpression.Native.FullResult => (⟨v.after, v.bounds, v.isStatic⟩ : NativeInteger.Operand))
-    (integerAt h head.name.first head.name.after head.valueFirst nameBound whereAt.1 whereAt.2)
+  exact congrArg (fun v : ScalarExpression.Native.FullResult =>
+    (NativeInteger.Frame.mk file.prefixBytes state arguments (integerHeader file.prefixBytes state)
+      ⟨v.after, v.bounds, v.isStatic⟩).run) (integerInitializer h entered bound)
+
 
 /-- The Boolean command observes the returned cursor after its complete
 header guard. Its result discriminant is the pre-declaration scalar count. -/
