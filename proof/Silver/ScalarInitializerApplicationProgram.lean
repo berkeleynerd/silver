@@ -1,6 +1,6 @@
 module
 
-public import Silver.ScalarInitializerPackedExecution
+public import Silver.ScalarInitializerPackedSelectedExecution
 public import Silver.ScalarExpressionFunctionPackageUnitPrefix
 public import Silver.ApplicationPackageUnitTotal
 public import Silver.ApplicationAdmissionEquations
@@ -161,6 +161,42 @@ def Invocation (other : ApplicationPackageMain.Calls) (sources : ApplicationUnit
       Executed file start info (sourceMainInputs info.stateSchema option raw) (freshStores (publicValues specification.exports))
         rows checks ⟨final.functions, final.procedures, library⟩ out code stores result
 
+/-- The native wrapper selects one declaration path, body and check inventory
+from the installed package prefix before any process arguments are supplied. -/
+def SelectedInvocation (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle)
+    (specification : ApplicationAdmission.SpecificationResult) (info : PackageBindings.Metadata) (prior : Prefix)
+    (library : RoutineLibrary) (answer : AnalysisResult) : Prop :=
+  let file := OriginalFile.packed sources .mainBody
+  let read := packageDeclarations (bodyHelpers other) sources specification.exports info
+  let start := packageBody sources read
+  let calls := packedCalls other sources specification.exports info
+  let out := mainScan file .application start info
+  let args := packageArguments (bodyHelpers other) sources info
+  PackageMain.entered calls sources specification.exports info = start.state ∧
+    PackageMain.scanned calls (textOf sources) info (PackageMain.entered calls sources specification.exports info) = out ∧
+    PackageMain.Completed calls file.prefixBytes info start.state args out answer ∧
+    ∃ main : PackedReading other sources specification.exports info prior library,
+      PackageNative.PrefixFacts info main.final.functions library
+
+theorem SelectedInvocation.reading {other sources specification info prior library answer}
+    (selected : SelectedInvocation other sources specification info prior library answer) :
+    ∃ main : PackedReading other sources specification.exports info prior library,
+      PackageNative.PrefixFacts info main.final.functions library := selected.2.2.2
+
+section
+attribute [local irreducible] fromHeader packageArguments packageHeader mainScan PackageMain.invoke
+
+theorem SelectedInvocation.execute {other sources specification info prior library answer}
+    (selected : SelectedInvocation other sources specification info prior library answer) (raw : Arguments.Runtime.Arguments) :
+    Invocation other sources specification info prior library answer raw := by
+  obtain ⟨entry, scanned, doneBody, main, earlier⟩ := selected
+  obtain ⟨stores, result, executed⟩ := main.execute raw
+  have replay := main.declarations.replay raw (main.initialFit raw)
+  refine ⟨entry, scanned, doneBody, main.option, main.final, main.rows, some main.initial, main.code, stores, result,
+    main.declarations.path.chosen, earlier, ?_, executed⟩
+  simpa only [packedHeaderCursor, packageDeclarations, Cursor.state] using replay
+end
+
 structure Program (imports : Imports) (reader : BooleanElaboration.Native.Reader) (sources : ApplicationUnits.Bundle)
     (represented : sources.Representable) (ambient : ApplicationNative.Locals) (answer : AnalysisResult) where
   specification : ApplicationAdmission.SpecificationResult
@@ -183,7 +219,12 @@ structure Program (imports : Imports) (reader : BooleanElaboration.Native.Reader
   routineSource : history.RoutineInventory routines library routineChecks
   checked : PackageNative.PrefixFacts packageResult.info routines library
   emptyLocals : routines.locals = []
-  execute : ∀ raw, Invocation imports.main sources specification packageResult.info routines library answer raw
+  selected : SelectedInvocation imports.main sources specification packageResult.info routines library answer
+
+theorem Program.execute {imports reader sources represented ambient answer}
+    (program : Program imports reader sources represented ambient answer) (raw : Arguments.Runtime.Arguments) :
+    Invocation imports.main sources program.specification program.packageResult.info program.routines program.library answer raw :=
+  program.selected.execute raw
 
 theorem accepted_program (imports : Imports) (reader : BooleanElaboration.Native.Reader)
     (ambient : ApplicationNative.Locals) (represented : (ambient .bundle "sources").Representable) :
@@ -221,10 +262,9 @@ theorem accepted_program (imports : Imports) (reader : BooleanElaboration.Native
       specification.exports body.info).accepted = true := mainRead.symm ▸ accepted
   refine ⟨⟨specification, body, specified, specAccepted, guard, complete, valid, bodyRead, mainRead,
     history, routines, library, checks, routineSource, previous, empty, ?_⟩⟩
-  intro raw
-  change Invocation imports.main sources specification body.info routines library answer raw
+  change SelectedInvocation imports.main sources specification body.info routines library answer
   rw [← mainRead]
-  exact packedExecution imports.main valid specified framed history.final_units typed complete
-    empty previous raw ambient mainAccepted
+  exact packedSelectedExecution imports.main valid specified framed history.final_units typed complete
+    empty previous ambient mainAccepted
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application
