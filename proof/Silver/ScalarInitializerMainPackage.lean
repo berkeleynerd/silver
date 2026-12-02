@@ -34,7 +34,7 @@ theorem packedText {sources : ApplicationUnits.Bundle} (valid : sources.Valid) :
   rw [valid.2.2.2.2.2.2.2]
   rfl
 
-private theorem headerCopy {other sources exports info}
+theorem headerCopy {other sources exports info}
     (present : (packageHeader other sources exports info).position ≠ 0) :
     packageHeader other sources exports info = importedFrameRaw exports info (mainStart (DeclarationLibraries.model other) sources info) := by
   unfold packageHeader ApplicationPackageFrames.importedFrame at present ⊢
@@ -60,7 +60,7 @@ theorem AtBegin.packagePrefix {sources info option raw initial stores result fin
 private theorem copiedPosition {h exports info position} (copied : h = importedFrameRaw exports info position) :
     h.position = position := congrArg ParserState.position copied
 
-private theorem headerStart (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle)
+theorem headerStart (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle)
     (exports : ParserState) (info : PackageBindings.Metadata)
     (present : (packageHeader other sources exports info).position ≠ 0) :
     (sources.units .mainBody).first ≤ (packageHeader other sources exports info).position := by
@@ -69,7 +69,7 @@ private theorem headerStart (other : ApplicationPackageMain.Calls) (sources : Ap
   rw [pos] at present ⊢
   exact Nat.le_of_lt (main_start_after other sources info present)
 
-private theorem headerOrigins (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle)
+theorem headerOrigins (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle)
     (exports : ParserState) (info : PackageBindings.Metadata)
     (complete : PackageBindings.completeMetadata (ApplicationPackageNames.metadataText (textOf sources)) info = true) :
     ScalarsFrom (sources.units .mainBody).first (packageHeader other sources exports info).scalarNames := by
@@ -77,7 +77,7 @@ private theorem headerOrigins (other : ApplicationPackageMain.Calls) (sources : 
     PackageBindings.Native.model_primitives PackageBindings.Native.model_equations _ _ (Bool.and_eq_true_iff.mp complete).1
   exact imported_scalars_checked (Nat.ne_of_gt (ApplicationPackageNames.Native.validName_domain name.1).2.1)
 
-private theorem headerDomain (other : ApplicationPackageMain.Calls) {sources : ApplicationUnits.Bundle} (valid : sources.Valid)
+theorem headerDomain (other : ApplicationPackageMain.Calls) {sources : ApplicationUnits.Bundle} (valid : sources.Valid)
     {reader : BooleanElaboration.Native.Reader} {specification : SpecificationResult}
     (spec : SpecificationExec (modelSpecificationCalls reader) (sources.prefix .packageSpecification) {units := sources.units} specification)
     (framed : ReaderFrame (textOf sources) specification.exports)
@@ -88,7 +88,7 @@ private theorem headerDomain (other : ApplicationPackageMain.Calls) {sources : A
   exact imported_entry framed (imported_header_domain typed complete).2.1 (ExportFacts.specification_values spec)
     (specification_tables rfl rfl spec) _
 
-private theorem headerStored {file : OriginalFile} {info : PackageBindings.Metadata} {exports h : ParserState} {position : Nat}
+theorem headerStored {file : OriginalFile} {info : PackageBindings.Metadata} {exports h : ParserState} {position : Nat}
     (copied : h = importedFrameRaw exports info position)
     (domain : DeclarationEntry file.prefixBytes h) (tables : Tables exports) (noArrays : exports.arrayNames = {}) :
     StoredPrefix file (mainContext info.stateSchema .empty {} false) h (importedFacts h) ∧
