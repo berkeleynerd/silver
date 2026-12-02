@@ -3373,3 +3373,30 @@ proof workers coordinate CPUs 4 and 7 through managed reservations. No affinity
 exception was observed. The native refresh and full regression have not yet
 reported terminal outcomes. The earlier native run remains failed despite
 discharging its checks, because its redundant-variant warning failed policy.
+
+## Current-source validation replaces obsolete batch — December 2, 16:30 UTC
+
+The lead interrupted `20261202T094017-fcd635900b77` at 16:28:34 UTC after
+24,487.35 seconds. It had already reported five source-module failures. An
+independent Astra Max dependency review established that all six requested
+targets differed from current integration `3a1b39499d` in their transitive
+source inputs. The active `PredicateScalarBodyCandidate` also depended on
+the older complete Output_Profile token sequence, before the redundant native
+variant was removed. Continuing could warm some unchanged dependency objects,
+but could not yield a current-target audit. The managed terminal is
+**interrupted**; neither the partial builds nor this resource decision changes
+the reported source failures into successes.
+
+The isolated process group received SIGINT; the runner, Lake and current Lean
+child all exited. Completed objects and the original managed diagnostics remain
+available, and the terminal event/log are retained in this packet. The native
+audit and regression were left running. Delivery merge `db9400f811` combines
+the checked integration repairs with the independently accumulated evidence;
+the three documentation conflicts were resolved by retaining the newer appended
+records and taking the union of artifact entries, whose shared keys agreed.
+
+The current `Silver.ProcedureDeclarationHighSourceChecks` target now uses CPU 6
+on that combined source snapshot. Its governed files were already in their
+final merged state at launch; only the documentation conflict resolution and
+merge commit followed. This is a focused actual-source check, not the remaining
+complete Lean checkpoint or a feature-completion claim.
