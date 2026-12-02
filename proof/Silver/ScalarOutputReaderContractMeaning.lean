@@ -59,6 +59,7 @@ structure Verified (a : Physical) (c : Predicate.Native.Context) (f : Frame) (te
     let out := h.result a f text mode p target sign
     out.Typed ∧ positionPost text p out ∧ effectResult (effectInputs c f text mode) out
   value : ∀ h : ValueHelper, ∀ v level outer n, ValueDomain text v →
+    (h = .groupTail → n ≤ Silver.Integer.maxValue.toNat) →
     let out := h.result a f text mode v level outer n
     out.Typed ∧ h.post text v out ∧ ((effectInputs c f text mode).validReads v.reads → effectResult (effectInputs c f text mode) out)
 
@@ -99,11 +100,11 @@ theorem Verified.returns {a : Physical} {c : Predicate.Native.Context} {f : Fram
     exact position_domain post.1 post.2.1
   operators value level before := by
     rw [workers.operators value level before]
-    have post := v.value .tail value level false 0 before
+    have post := v.value .tail value level false 0 before (by simp)
     exact value_domain (h := .tail) before post.1 post.2.1
-  fold value level before := (v.value .fold value level false 0 before).1
+  fold value level before := (v.value .fold value level false 0 before (by simp)).1
   step value outer before := by
-    have post := v.value .groupStep value .adding outer 0 before
+    have post := v.value .groupStep value .adding outer 0 before (by simp)
     exact value_domain (h := .groupStep) before post.1 post.2.1
 
 /-- The surrounding interpreter supplies only the public read domain and
