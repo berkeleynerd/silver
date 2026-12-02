@@ -67,6 +67,51 @@ theorem matched_of_native {file : OriginalFile} {globals : ParserState} {info : 
 /-- Execute one expression completion selected by the original procedure.
 The declaration history, every recorded check and both callable environments
 follow from its positive original result at the package loop cursor. -/
+theorem expression_successor_read {file : OriginalFile} {globals : ParserState} {info : PackageBindings.Metadata}
+    {reader : BooleanElaboration.Native.Reader} {specText : Source} {specStart specEnd : SpecificationState}
+    {specRows : List SpecificationItem} (specified : SpecificationInventories reader specText specStart specRows (.ready specEnd))
+    (specValid : ValidText specText) (specFrame : ReaderFrame specText specStart.exports)
+    (specOrder : FrameOrder specStart.exports) (specEmpty : specStart.exports.scalarNames = [])
+    (original : file.Valid) (valid : ValidText file.prefixBytes)
+    (history : RoutineFrameFacts specText specEnd.exports.scalarNames file.prefixBytes globals info)
+    (schemaValid : info.stateSchema.Valid) {p : Prefix} {library : RoutineLibrary} (before : PrefixFacts info p library)
+    (calls : OrdinaryCalls) (started : file.first ≤ globals.position)
+    (chosen : selected file.prefixBytes (packageHeader file.prefixBytes globals info))
+    (present : (readAt file globals info p calls valid history.framed history.typed).globals.position ≠ 0) :
+    let h := packageHeader file.prefixBytes globals info
+    let out := readAt file globals info p calls valid history.framed history.typed
+    let readers := h.sourceReaders file p valid (packageHeader_frame valid history.framed history.typed)
+    RoutineFrameFacts specText specEnd.exports.scalarNames file.prefixBytes out.globals out.info ∧
+      ∃ body start close, readPackage file (fun _ _ => readers) globals info p = some body ∧
+        BodyAt readers (callerAt h.context) h.frame.position body start close ∧
+        out = h.finish globals body.after (h.bodyReads body).stateReads ∧
+        (∀ check ∈ body.result.checks (callerAt h.context) (p.bodies (initialState h.signature.info.stateSchema))
+          (initialFlow h.context) h.item.resultDomain, check.InFragment) ∧
+        let f := h.function file p body (routineInputs h.signature.info h.item) ((specificationSeeds specRows).map ConstantSeed.initializer)
+        let ordinary := f.extend info.stateSchema library
+        f.signature.Valid ∧ PrefixFacts out.info (p.appendRoutine (some f)) ordinary ∧
+        ∀ frame, info.stateSchema.Fits frame → ∀ args, ArgumentsFit f.signature.formals args →
+          let value := ordinary.environment.functions (library.environment.signatures.length + 1) frame args
+          f.run frame args = some value ∧ f.signature.result.Contains value := by
+  let h := packageHeader file.prefixBytes globals info
+  let out := readAt file globals info p calls valid history.framed history.typed
+  have room := (selected_eligible chosen present).1
+  have matched := matched_of_native calls original valid history.framed history.typed started chosen present
+  obtain ⟨body, start, close, parsed, source, output, checks, signature, safe, count, reads, slots, members, typed, localOn, _, values⟩ :=
+    matched_package_entry_read specified specValid specFrame specOrder specEmpty original valid history schemaValid
+      before.valid before.length before.reads before.slots before.members before.typed before.localOn started matched
+  let f := h.function file p body (routineInputs h.signature.info h.item) ((specificationSeeds specRows).map ConstantSeed.initializer)
+  have retained := congrArg (fun (result : CompletionResult) => result.info.states) output
+  have states : out.info.states = info.states := retained.trans (readSignature_states file.prefixBytes globals info true)
+  have schema : out.info.stateSchema = info.stateSchema := state_schema_equal states
+  have size := signatures_length before.localOn before.members (Nat.le_of_lt room) before.length
+  have agree := before.agrees.expression (f := f) size (fun frame fit args allowed => (values frame fit args allowed).1)
+  refine ⟨expression_history_next original valid history started matched, body, start, close, parsed, source,
+    output, checks, signature, ⟨safe, count, reads, slots, members, typed, localOn, ?_⟩, values⟩
+  rw [schema]
+  exact agree
+
+/-- Recover the existing prefix facts and all fitting invocations. -/
 theorem expression_successor {file : OriginalFile} {globals : ParserState} {info : PackageBindings.Metadata}
     {reader : BooleanElaboration.Native.Reader} {specText : Source} {specStart specEnd : SpecificationState}
     {specRows : List SpecificationItem} (specified : SpecificationInventories reader specText specStart specRows (.ready specEnd))
@@ -92,22 +137,9 @@ theorem expression_successor {file : OriginalFile} {globals : ParserState} {info
         ∀ frame, info.stateSchema.Fits frame → ∀ args, ArgumentsFit f.signature.formals args →
           let value := ordinary.environment.functions (library.environment.signatures.length + 1) frame args
           f.run frame args = some value ∧ f.signature.result.Contains value := by
-  let h := packageHeader file.prefixBytes globals info
-  let out := readAt file globals info p calls valid history.framed history.typed
-  have room := (selected_eligible chosen present).1
-  have matched := matched_of_native calls original valid history.framed history.typed started chosen present
-  obtain ⟨body, start, close, source, output, checks, signature, safe, count, reads, slots, members, typed, localOn, _, values⟩ :=
-    matched_package_entry specified specValid specFrame specOrder specEmpty original valid history schemaValid
-      before.valid before.length before.reads before.slots before.members before.typed before.localOn started matched
-  let f := h.function file p body (routineInputs h.signature.info h.item) ((specificationSeeds specRows).map ConstantSeed.initializer)
-  have retained := congrArg (fun (result : CompletionResult) => result.info.states) output
-  have states : out.info.states = info.states := retained.trans (readSignature_states file.prefixBytes globals info true)
-  have schema : out.info.stateSchema = info.stateSchema := state_schema_equal states
-  have size := signatures_length before.localOn before.members (Nat.le_of_lt room) before.length
-  have agree := before.agrees.expression (f := f) size (fun frame fit args allowed => (values frame fit args allowed).1)
-  refine ⟨expression_history_next original valid history started matched, body, start, close, source,
-    output, checks, signature, ⟨safe, count, reads, slots, members, typed, localOn, ?_⟩, values⟩
-  rw [schema]
-  exact agree
+  obtain ⟨frame, body, start, close, _, facts⟩ :=
+    expression_successor_read specified specValid specFrame specOrder specEmpty original valid history
+      schemaValid before calls started chosen present
+  exact ⟨frame, body, start, close, facts⟩
 
 end Silver.ScalarFunctions.ExpressionFunctions.PackageNative
