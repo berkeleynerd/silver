@@ -2012,3 +2012,43 @@ a new unresolved obligation. Fresh current failures and source snapshots remain
 in the managed ledger. Final Main/package invocation joins, footprint-to-mask
 coverage, native contract repair, complete native/Lean assurance, regression and
 Rosetta closure, and independent delivery review remain outstanding.
+
+
+## Continued contract repair and source joins — December 2, 02:10 UTC
+
+The [resource record](resources-20261202/README.md) now retains successful
+whole-helper checks covering seventeen of the original eighteen native failing
+sites at the unchanged limits. `Read_Primary_Into` passed 113 checks in
+`20261202T015532-4f7627fea615`; `Read_Chain_Into` and affected caller coverage
+remain outstanding. Both unsuccessful intermediate repairs remain failed.
+The record corrects the configured-timeout interpretation using the pinned
+Why3/cache-wrapper source and live process limits: 60 is the policy timeout;
+the observed CPU guard is 241 seconds, and memory is 1,000 MiB of address space.
+
+`d6d91098cd` recovers both single-file Main forms and the packed declaration
+entry from source scanning, with worker run `20261202T014036-d0ad6d5670f8`
+(1,170 modules / 94,012 declarations). Delivery reconciliation
+`20261202T014052-8ace67e9d53d` separately passed MainFromHeader, MainBodyEntry,
+MainImported and ApplicationStatementEquation: 1,150 modules / 93,380
+declarations. The managed duration was 222.03 seconds, with a 226.812-second
+outer invocation. This reconciliation precedes the MainSingle/MainPackage
+commit and does not validate those later modules.
+
+Control commits `16a009342b`, `15bf140032` and `8c335a5dce` connect package
+block footprints to the same source-decoded block and its returned native
+read/write masks, including guards, loops, assignments and procedure actuals.
+Worker run `20261202T015510-0e319bbc4240` passes 793 modules / 59,388
+declarations. Its `ScalarExpressionFunctionSource` dependency predates the
+already-integrated `localHeader_advances` factoring; the next delivery batch
+must reconcile this dependency. `6d3f0bb76b` preserves every accepted or rejected
+application scan when replacing function bodies with bodies having the same
+declarations. Worker run `20261202T020329-351a097daf98` passes 783 modules /
+59,306 declarations. These are focused Linux checks with fresh axiom audits,
+not the complete capability checkpoint.
+
+Main wrapper/body-entry connections and the ordinary package completion
+callback remain active worker tasks. The root assembly still must derive the
+completed mixed callable prefix from the actual specification/body fold and
+join Main with the whole program obligations and actual-source endpoint.
+Final native/Lean assurance, regression and Rosetta closure, and independent
+review remain required. No feature completion or merge readiness is claimed.
