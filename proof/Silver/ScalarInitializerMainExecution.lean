@@ -10,9 +10,10 @@ open Occurrence Occurrence.Mixed Predicate Compose MainWalk
 
 /-- The remaining callable readers are invoked only at reached declarations
 with their actual stored objects and completed catalogue. -/
-abbrev RoutineReaders (p : MainWalk.Program) := ∀ s : MainWalk.Cursor,
-  p.file.first ≤ s.parser.position → s.parser.position ≤ p.file.prefixBytes.length + 1 →
-  Ready (PhysicalText.mainProgram p) s → MainCatalog.At p.file.prefixBytes p.library s.parser s.functions →
+abbrev RoutineReaders (p : MainWalk.Program)
+    (atCursor : MainWalk.Cursor → Prop := fun s => MainCatalog.At p.file.prefixBytes p.library s.parser s.functions) :=
+  ∀ s : MainWalk.Cursor, p.file.first ≤ s.parser.position → s.parser.position ≤ p.file.prefixBytes.length + 1 →
+  Ready (PhysicalText.mainProgram p) s → atCursor s →
   Callables (PhysicalText.mainProgram p) s
 
 /-- A successful physical declaration scanner recovers the original rows,

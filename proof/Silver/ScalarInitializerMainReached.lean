@@ -25,8 +25,7 @@ theorem NativeFrame.next {p : MainWalk.Program} {s next row checks} (prior : Nat
 /-- Recover all source and obligation rows using only the entry parser and
 its earlier declarations. The same native frame reaches the executable body. -/
 theorem reachedElaboration {p : MainWalk.Program} {args : Inputs} (file : p.file.Valid) (entry : args.Fits p.context)
-    (routines : ∀ s : MainWalk.Cursor, p.file.first ≤ s.parser.position → s.parser.position ≤ p.file.prefixBytes.length + 1 →
-      Ready (PhysicalText.mainProgram p) s → NativeFrame (PhysicalText.mainProgram p) s → Callables (PhysicalText.mainProgram p) s)
+    (routines : RoutineReaders p (NativeFrame (PhysicalText.mainProgram p)))
     (fuel : Nat) {s : MainWalk.Cursor} {stores : Stores} (first : p.file.first ≤ s.parser.position)
     (bound : s.parser.position ≤ p.file.prefixBytes.length + 1) (ready : Ready (PhysicalText.mainProgram p) s)
     (fit : s.facts.Fits args stores) (frame : NativeFrame (PhysicalText.mainProgram p) s)
