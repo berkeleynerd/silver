@@ -1,0 +1,1237 @@
+{
+  "baseline": {
+    "run": "20261130T211729-e7b57117a8fc",
+    "source_sha256": "ec82bcd6863ef0b9c7d4e69635520d0415266f7149b0a6e02cc9b6f73962515a",
+    "spark_sha256": "c9686c7150c6319fddd1879693ef03248459a0b88f6242b46f879098acac194f"
+  },
+  "site_mapping": [
+    {
+      "base_lines": [
+        2509,
+        2556
+      ],
+      "obligation_owner": "Expression_Step",
+      "repair_hypothesis": "Export successful operand cost and apply the existing state and operand budget bounds.",
+      "covering_helpers": [
+        "Image_At",
+        "Value_At",
+        "Expression_Step"
+      ]
+    },
+    {
+      "base_lines": [
+        2657,
+        2693
+      ],
+      "obligation_owner": "Expression_At",
+      "repair_hypothesis": "Expose both terminal equations and carry the recursive equality across the mutable loop step.",
+      "covering_helpers": [
+        "Expression_Tail",
+        "Expression_At"
+      ]
+    },
+    {
+      "base_lines": [
+        4868
+      ],
+      "obligation_owner": "Same_Body",
+      "repair_hypothesis": "Factor logical equality of fixed, packed read and write sets.",
+      "covering_helpers": [
+        "Same_State_Set",
+        "Same_Body"
+      ]
+    },
+    {
+      "base_lines": [
+        4874
+      ],
+      "obligation_owner": "Same_Condition",
+      "repair_hypothesis": "Factor logical equality of read effects and their fixed state sets.",
+      "covering_helpers": [
+        "Same_State_Set",
+        "Same_Read_Effect",
+        "Same_Condition"
+      ]
+    },
+    {
+      "base_lines": [
+        4925
+      ],
+      "obligation_owner": "Lemma_Condition_Equality",
+      "repair_hypothesis": "Transport Ada read-effect equality through the checked state-set predicate.",
+      "covering_helpers": [
+        "Lemma_Condition_Equality"
+      ]
+    },
+    {
+      "base_lines": [
+        4945
+      ],
+      "obligation_owner": "Lemma_Body_Equality",
+      "repair_hypothesis": "Transport read and write set equality through the checked state-set predicate.",
+      "covering_helpers": [
+        "Lemma_Body_Equality"
+      ]
+    },
+    {
+      "base_lines": [
+        5640
+      ],
+      "obligation_owner": "Condition_Tail",
+      "repair_hypothesis": "Expose read-effect validity under pointwise union for the recursive call.",
+      "covering_helpers": [
+        "Model_Union_Reads",
+        "Condition_Tail"
+      ]
+    },
+    {
+      "base_lines": [
+        5715,
+        5825,
+        5845
+      ],
+      "obligation_owner": "Read_Primary_Into",
+      "repair_hypothesis": "Compare each selected primary-model branch with the result using logical equality.",
+      "covering_helpers": [
+        "Read_Primary_Into"
+      ]
+    },
+    {
+      "base_lines": [
+        5753
+      ],
+      "obligation_owner": "Read_Chain_Into",
+      "repair_hypothesis": "Carry conditional read-effect validity across each advancing chain step.",
+      "covering_helpers": [
+        "Model_Union_Reads",
+        "Read_Chain_Into"
+      ]
+    },
+    {
+      "base_lines": [
+        10624,
+        10644,
+        10665,
+        10703,
+        10709
+      ],
+      "obligation_owner": "Package_Completion_At",
+      "repair_hypothesis": "Export count preservation during completion so the existing entry guard reaches the constructed catalogue.",
+      "covering_helpers": [
+        "Package_Signature_At",
+        "Package_Completion_At"
+      ]
+    }
+  ],
+  "focused_runs": {
+    "Same_State_Set": [
+      {
+        "run_id": "20261202T005504-f5b542f96a3e",
+        "outcome": "success",
+        "duration_seconds": 28.094984502,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:4863"
+        ],
+        "source_sha256": "96bee5ce4977aa598d3f74159fdaed959ae2ce54ed46cdf08cbdd56bbec4bbe3",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 2,
+          "proof_checks": 1,
+          "subprograms": [
+            "Silver_Output_Profile.Same_State_Set"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T005504-f5b542f96a3e/events.jsonl": "1668b3e817078ea63599e43130a26cb8fc886f729d89767c03f9b381a6d36054",
+          "20261202T005504-f5b542f96a3e/native.log": "31455dc02d3628beb4103153ec06f99fc713ac9d0dd88e519249944b71d76235",
+          "20261202T005504-f5b542f96a3e/focused-evidence/0/silver_output_profile.spark": "b54166bd8b503b3c456e7a5ec5dd44ef7ae2d2e081d0e330fbd2999a5c249961",
+          "20261202T005504-f5b542f96a3e/focused-evidence/0/gnatprove.out": "ac62f13e9c135fc667f403b875d5ea87ce40d755b14b7af413156f2c045a7b9a",
+          "20261202T005504-f5b542f96a3e/focused-evidence/0/gnatprove.sarif": "3303c8d936fe03a118f5e83cd3f3b6858f1fd15578ec159bfa98496d2881375f"
+        }
+      }
+    ],
+    "Expression_Step": [
+      {
+        "run_id": "20261202T010245-dbe82e9ab639",
+        "outcome": "success",
+        "duration_seconds": 76.600011329,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:2489"
+        ],
+        "source_sha256": "96bee5ce4977aa598d3f74159fdaed959ae2ce54ed46cdf08cbdd56bbec4bbe3",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 2,
+          "proof_checks": 23,
+          "subprograms": [
+            "Silver_Output_Profile.Expression_Step"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T010245-dbe82e9ab639/events.jsonl": "d9f4d48dcf35a2272b37c73646cd910b7ca872e91a7b13d9c1c06c3f7fe1dbea",
+          "20261202T010245-dbe82e9ab639/native.log": "966da9b205c7dff7050097aa3b8cdb3793dc407fcb3f2c440c5bb8fe85df16c1",
+          "20261202T010245-dbe82e9ab639/focused-evidence/0/silver_output_profile.spark": "e61a46ed07465a724c17891a78a916a367bbf242aafcf9252e4a06db354da997",
+          "20261202T010245-dbe82e9ab639/focused-evidence/0/gnatprove.out": "cdea827d446d8532880e9e849164890d552bc7958bf8e2faa9dfb342cfc49aed",
+          "20261202T010245-dbe82e9ab639/focused-evidence/0/gnatprove.sarif": "7d4dd3255845c2e7de0ef5d9817e6be46d874fd85ec1d7571abaf918da55b018"
+        }
+      }
+    ],
+    "Image_At": [
+      {
+        "run_id": "20261202T005915-2cfeaa1d5b3a",
+        "outcome": "success",
+        "duration_seconds": 104.266905264,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:2277"
+        ],
+        "source_sha256": "96bee5ce4977aa598d3f74159fdaed959ae2ce54ed46cdf08cbdd56bbec4bbe3",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 2,
+          "proof_checks": 26,
+          "subprograms": [
+            "Silver_Output_Profile.Image_At"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T005915-2cfeaa1d5b3a/events.jsonl": "7aa9fb74d8cd92157d5a2fa1c13e36400ee8beb68c539d387f87a54cb0be8343",
+          "20261202T005915-2cfeaa1d5b3a/native.log": "741a570cc2c3c50421f238e90ef6329d766bf15edb3209e0e977465d3eb5f70f",
+          "20261202T005915-2cfeaa1d5b3a/focused-evidence/0/silver_output_profile.spark": "1a53d63fbcfbef8de61ce6feeff1c3f414b759dc6ee4c2c13150a035f565a88f",
+          "20261202T005915-2cfeaa1d5b3a/focused-evidence/0/gnatprove.out": "e575a7b7abf94ad06fefc3bdcda7fa1e459f2bddab6a633b12e693175241aadc",
+          "20261202T005915-2cfeaa1d5b3a/focused-evidence/0/gnatprove.sarif": "788043b10311af7c41cd08166ab39dc56212ff4fb48728c0cc00007096bf9de1"
+        }
+      }
+    ],
+    "Lemma_Body_Equality": [
+      {
+        "run_id": "20261202T005842-3711f272a1a1",
+        "outcome": "success",
+        "duration_seconds": 28.72848227,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:4957"
+        ],
+        "source_sha256": "96bee5ce4977aa598d3f74159fdaed959ae2ce54ed46cdf08cbdd56bbec4bbe3",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 1,
+          "proof_checks": 6,
+          "subprograms": [
+            "Silver_Output_Profile.Lemma_Body_Equality"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T005842-3711f272a1a1/events.jsonl": "6bd4e2685a76921c288209eddd3e4488075841a2bad10ce27fa7514a751b9570",
+          "20261202T005842-3711f272a1a1/native.log": "cf60dea96e917415415fb12cdbd3c2fd3816b4dcf271cccab50bc68e16d59859",
+          "20261202T005842-3711f272a1a1/focused-evidence/0/silver_output_profile.spark": "0b8a4293f1bacf23ed73922fe58422687b80649e4666debf6ef9703c06926eaa",
+          "20261202T005842-3711f272a1a1/focused-evidence/0/gnatprove.out": "4a3e2baac278978fe3c20497915c33e40f0cff0b901a9db41ba7760e212472b2",
+          "20261202T005842-3711f272a1a1/focused-evidence/0/gnatprove.sarif": "66af8b4ae74c3763ad1f14f65ea4b59755306a23ba5038ed6f5adf4d52df74ae"
+        }
+      }
+    ],
+    "Lemma_Condition_Equality": [
+      {
+        "run_id": "20261202T005746-f37f84211610",
+        "outcome": "success",
+        "duration_seconds": 50.934216404,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:4889"
+        ],
+        "source_sha256": "96bee5ce4977aa598d3f74159fdaed959ae2ce54ed46cdf08cbdd56bbec4bbe3",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 1,
+          "proof_checks": 69,
+          "subprograms": [
+            "Silver_Output_Profile.Lemma_Condition_Equality"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T005746-f37f84211610/events.jsonl": "88db309546843aa52e03f81a051d0242288a9323311c34e088393a05683abdad",
+          "20261202T005746-f37f84211610/native.log": "a046f02bcb37bdaae8cb216f68626aa9991980eae57e4574b27252471a469111",
+          "20261202T005746-f37f84211610/focused-evidence/0/silver_output_profile.spark": "48b3219d456afd6bc2299765dbf1da10f68b1be905603708117cd379798b8711",
+          "20261202T005746-f37f84211610/focused-evidence/0/gnatprove.out": "069ebaeae86d6c9cabac321328fafd6309b5d9e2a253c8d272d42e51c344a640",
+          "20261202T005746-f37f84211610/focused-evidence/0/gnatprove.sarif": "be24c8f73c6840a2eb27e7c26ae0cd060fadd1f7b69566e43e3e6c28a1f93d61"
+        }
+      }
+    ],
+    "Package_Completion_At": [
+      {
+        "run_id": "20261202T011548-2603c5f1334b",
+        "outcome": "success",
+        "duration_seconds": 527.391570738,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:10606"
+        ],
+        "source_sha256": "96bee5ce4977aa598d3f74159fdaed959ae2ce54ed46cdf08cbdd56bbec4bbe3",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 15,
+          "proof_checks": 44,
+          "subprograms": [
+            "Silver_Output_Profile.Package_Completion_At"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T011548-2603c5f1334b/events.jsonl": "e157f7e692ed03baed21830f14d0c6285b9b1f5265ad4d5b7ef641bbce511934",
+          "20261202T011548-2603c5f1334b/native.log": "fc8db41a0cf534768b9882081cef8b2c93049d5eb68436b700a45a4b396f92e8",
+          "20261202T011548-2603c5f1334b/focused-evidence/0/silver_output_profile.spark": "95ffc26b648cb83de7b6e267de28c620da6bf953c91283641088822c8e690387",
+          "20261202T011548-2603c5f1334b/focused-evidence/0/gnatprove.out": "b68312425ca9ae79afde899132ef29abef11289f4a9b0d95bce13163ccb5e3a8",
+          "20261202T011548-2603c5f1334b/focused-evidence/0/gnatprove.sarif": "b67de3fb6c3a6106e59454db0d5d9018b02d761930ed84ba293f54488f898394"
+        }
+      }
+    ],
+    "Package_Signature_At": [
+      {
+        "run_id": "20261202T010406-4bac4aaae137",
+        "outcome": "success",
+        "duration_seconds": 696.644854057,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:10013"
+        ],
+        "source_sha256": "96bee5ce4977aa598d3f74159fdaed959ae2ce54ed46cdf08cbdd56bbec4bbe3",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 14,
+          "proof_checks": 67,
+          "subprograms": [
+            "Silver_Output_Profile.Package_Signature_At"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T010406-4bac4aaae137/events.jsonl": "77f2b53c2b30c597beb5a88a90c28e79269836cbe2afa5ee92e54129a2686df6",
+          "20261202T010406-4bac4aaae137/native.log": "26c92843680b9bb3a4bf0955e0e02e0dee82e969b324d1a1a5426b969b03d546",
+          "20261202T010406-4bac4aaae137/focused-evidence/0/silver_output_profile.spark": "ba50e83ee639906c7da20412022b33c35e511ed2ba1071b722f4196962306901",
+          "20261202T010406-4bac4aaae137/focused-evidence/0/gnatprove.out": "2bf042e265fccf30335d642b22bc04db33c4708c5127f957e9cde10bcdf53bdb",
+          "20261202T010406-4bac4aaae137/focused-evidence/0/gnatprove.sarif": "9474c1eaaac72571ae2e05be51bced5ee12ac43566bb4bc461b41f9a73d13561"
+        }
+      }
+    ],
+    "Same_Body": [
+      {
+        "run_id": "20261202T005642-6796e05cc4d0",
+        "outcome": "success",
+        "duration_seconds": 27.9644851,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:4872"
+        ],
+        "source_sha256": "96bee5ce4977aa598d3f74159fdaed959ae2ce54ed46cdf08cbdd56bbec4bbe3",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 2,
+          "proof_checks": 1,
+          "subprograms": [
+            "Silver_Output_Profile.Same_Body"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T005642-6796e05cc4d0/events.jsonl": "dfd210164306fde2ecd38dc005453185817360a83111761bf98b963d82841668",
+          "20261202T005642-6796e05cc4d0/native.log": "7bbb893cea6ab5f95158610884fe5337585c4f2a9254e12e7059cdb30a4d4f3d",
+          "20261202T005642-6796e05cc4d0/focused-evidence/0/silver_output_profile.spark": "a8804e2e5880c55e47ca2fd2512c66bde7896a30e5f9312c530bb0ddf767ed45",
+          "20261202T005642-6796e05cc4d0/focused-evidence/0/gnatprove.out": "afcdce25ecc3a2fecec1f8dd96f3a42f7fd813f682cb2a6ff93e4c6c9f0daaaa",
+          "20261202T005642-6796e05cc4d0/focused-evidence/0/gnatprove.sarif": "0b532194ad984a86dc89bd2ea5800f7aa2599a6e2365f0b5f41cad6346884704"
+        }
+      }
+    ],
+    "Same_Condition": [
+      {
+        "run_id": "20261202T005714-f3b0184fe19d",
+        "outcome": "success",
+        "duration_seconds": 27.911534518,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:4881"
+        ],
+        "source_sha256": "96bee5ce4977aa598d3f74159fdaed959ae2ce54ed46cdf08cbdd56bbec4bbe3",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 2,
+          "proof_checks": 1,
+          "subprograms": [
+            "Silver_Output_Profile.Same_Condition"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T005714-f3b0184fe19d/events.jsonl": "cc42988ebf07b38b1c5afeba3db8a206ea6729a7eecf432038b75209a65289a8",
+          "20261202T005714-f3b0184fe19d/native.log": "fcd50dc8d415c75aba5aca5784f8e651abd84836d62c70909c8c45c469ac6b2f",
+          "20261202T005714-f3b0184fe19d/focused-evidence/0/silver_output_profile.spark": "0dfb44818f146577e4863fe0b7fd9effae2c69a3ecc680f23a1e6a38354c02f3",
+          "20261202T005714-f3b0184fe19d/focused-evidence/0/gnatprove.out": "1c15f77931d27f4ee9a862545a10069e80d4e19b1300bc459c20b5c19539791c",
+          "20261202T005714-f3b0184fe19d/focused-evidence/0/gnatprove.sarif": "ad8932ca561b1b48de5f451ae7cde49b73ebbea778874641145c8ed16dda02ff"
+        }
+      }
+    ],
+    "Same_Read_Effect": [
+      {
+        "run_id": "20261202T005601-0e1de58b1cfc",
+        "outcome": "success",
+        "duration_seconds": 31.835632338,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:4867"
+        ],
+        "source_sha256": "96bee5ce4977aa598d3f74159fdaed959ae2ce54ed46cdf08cbdd56bbec4bbe3",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 2,
+          "proof_checks": 1,
+          "subprograms": [
+            "Silver_Output_Profile.Same_Read_Effect"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T005601-0e1de58b1cfc/events.jsonl": "bf64a9fe7fb12d4beb22d7d90f7724efe7318776a50b1c3fff28a81ca824346d",
+          "20261202T005601-0e1de58b1cfc/native.log": "f5671635d8e4f07a81bd301763418444ff7b6e7068f6c9cc9fcacf3b073d9c36",
+          "20261202T005601-0e1de58b1cfc/focused-evidence/0/silver_output_profile.spark": "ae4d82c0fad16cdf88ef58ee2e8c2f804745dfe4d51272d90fbea95f14bb23cc",
+          "20261202T005601-0e1de58b1cfc/focused-evidence/0/gnatprove.out": "5d03743a12e72b3a6e1337afa14f859a8e651a31e2a550e89d31e3d792395bd4",
+          "20261202T005601-0e1de58b1cfc/focused-evidence/0/gnatprove.sarif": "c77f55914074d6860a6c9b9527415c611722c9097a299793b1e8ceac595c36c5"
+        }
+      }
+    ],
+    "Value_At": [
+      {
+        "run_id": "20261202T010103-ae1e1036fb6e",
+        "outcome": "success",
+        "duration_seconds": 97.538166477,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:2345"
+        ],
+        "source_sha256": "96bee5ce4977aa598d3f74159fdaed959ae2ce54ed46cdf08cbdd56bbec4bbe3",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 2,
+          "proof_checks": 31,
+          "subprograms": [
+            "Silver_Output_Profile.Value_At"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T010103-ae1e1036fb6e/events.jsonl": "315f9633327e76089ce00295c344375fd71f79aa2b9f783f0f54dbf70146103f",
+          "20261202T010103-ae1e1036fb6e/native.log": "3eb2837150ab34dd8a0e69bb408c766e666b45e561be541faa42a9b47adc861f",
+          "20261202T010103-ae1e1036fb6e/focused-evidence/0/silver_output_profile.spark": "8e105b978266bf6ec33596f82a5a2f763565960d63aae4b37e08200df096eab6",
+          "20261202T010103-ae1e1036fb6e/focused-evidence/0/gnatprove.out": "7f9175c5f03aa682a4f3f270f1eb8b564334833399dab5bc72438e8fac8dccbe",
+          "20261202T010103-ae1e1036fb6e/focused-evidence/0/gnatprove.sarif": "4af3388be6ad2263ddb939816448f9264fcc99ef3147948eb76871bdedb00d89"
+        }
+      }
+    ],
+    "Condition_Tail": [
+      {
+        "run_id": "20261202T013546-0911768bcef7",
+        "outcome": "success",
+        "duration_seconds": 135.995428578,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:5664"
+        ],
+        "source_sha256": "9701eead3b38810ef9c981f0ba9c368fa7ad05d60f254ff70978156a28f8deb8",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 2,
+          "proof_checks": 26,
+          "subprograms": [
+            "Silver_Output_Profile.Condition_Tail"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T013546-0911768bcef7/events.jsonl": "defc0276807d900bc00885a0b0a30b40420e7b1a232e688f175496f24bd3ee52",
+          "20261202T013546-0911768bcef7/native.log": "78e733d307670f8252678e29a9da8a01e96f686b9f45f62131971bee23df478f",
+          "20261202T013546-0911768bcef7/focused-evidence/0/silver_output_profile.spark": "88817bc5563d669c4af2a23c3dac93930893df1ca881a080084821ff1e0f0333",
+          "20261202T013546-0911768bcef7/focused-evidence/0/gnatprove.out": "8a7d33875dc5fd6280fb6f8207567cdf12463c989b62dca69f2a432fd0eb7fa5",
+          "20261202T013546-0911768bcef7/focused-evidence/0/gnatprove.sarif": "044ae6e50762a1d619362950b07cb97d10bfbfc3a909d588c33ea07fa97981a4"
+        }
+      }
+    ],
+    "Expression_At": [
+      {
+        "run_id": "20261202T012809-2ff0288a7c0f",
+        "outcome": "failure",
+        "duration_seconds": 452.65160801,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:2649"
+        ],
+        "source_sha256": "9701eead3b38810ef9c981f0ba9c368fa7ad05d60f254ff70978156a28f8deb8",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {},
+        "failure_keys": [
+          "silver_output_profile.adb:2730:38:VC_ASSERT",
+          "silver_output_profile.adb:2730:45:VC_SUBPROGRAM_VARIANT"
+        ],
+        "retained_failed_report": {
+          "sha256": "60cb05dc2846ff9c4d1693b3907902417f087eb9ea623ad5f047909b66378466",
+          "flow_records": 2,
+          "proof_records": 41,
+          "failed_proof": [
+            {
+              "line": 2730,
+              "column": 45,
+              "rule": "VC_SUBPROGRAM_VARIANT",
+              "message": "subprogram variant might fail",
+              "status": {
+                "memory": false,
+                "status": "limit",
+                "steps": false,
+                "time": true
+              },
+              "unproved_root_attempts": [
+                {
+                  "CVC5": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 60
+                  },
+                  "Z3": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 60
+                  },
+                  "altergo": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 60
+                  }
+                }
+              ]
+            },
+            {
+              "line": 2730,
+              "column": 38,
+              "rule": "VC_ASSERT",
+              "message": "assertion might fail",
+              "status": {
+                "memory": false,
+                "status": "limit",
+                "steps": false,
+                "time": true
+              },
+              "unproved_root_attempts": [
+                {
+                  "CVC5": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 60
+                  },
+                  "Z3": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 60
+                  },
+                  "altergo": {
+                    "result": "High failure (unrecognized prover answer)",
+                    "steps": 1,
+                    "time": 43.8074
+                  }
+                }
+              ]
+            }
+          ],
+          "proved_postcondition_and_loop_preservation_lines": [
+            2670,
+            2704,
+            2705,
+            2707,
+            2709,
+            2710
+          ]
+        }
+      },
+      {
+        "run_id": "20261202T013855-4721ff51d529",
+        "outcome": "success",
+        "duration_seconds": 148.903324542,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:2649"
+        ],
+        "source_sha256": "c68218cb2e801e760514d7f73fbc0d1427c90fdf8ac5719974837776d5093404",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 2,
+          "proof_checks": 39,
+          "subprograms": [
+            "Silver_Output_Profile.Expression_At"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T013855-4721ff51d529/events.jsonl": "92e2a4850cae3e29ecc4fad44906babd0a264d1ce8fd9f39a2bd04fd0598a7c0",
+          "20261202T013855-4721ff51d529/native.log": "ace4a3a08168ccd7e6c9b357ac52c70ab4dc9df1e8b5f364e825bb312848a96d",
+          "20261202T013855-4721ff51d529/focused-evidence/0/silver_output_profile.spark": "bd47d01c8f6b8c4cc41466fea0df9f6a9943739714302d2c77b21fcd4510f19e",
+          "20261202T013855-4721ff51d529/focused-evidence/0/gnatprove.out": "66a082d8e581c562936fc0cb27105f2f9fd59ade83513e581edd6afa63f17a6a",
+          "20261202T013855-4721ff51d529/focused-evidence/0/gnatprove.sarif": "690dc61e52273d1af315a2724f36d53996d0b434a32556653e161493333bf64e"
+        }
+      }
+    ],
+    "Expression_Tail": [
+      {
+        "run_id": "20261202T012701-10ea07068a24",
+        "outcome": "success",
+        "duration_seconds": 63.609538394,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:2583"
+        ],
+        "source_sha256": "9701eead3b38810ef9c981f0ba9c368fa7ad05d60f254ff70978156a28f8deb8",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 2,
+          "proof_checks": 15,
+          "subprograms": [
+            "Silver_Output_Profile.Expression_Tail"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T012701-10ea07068a24/events.jsonl": "b11c64887090a40f675c5307e7f3fb810430578e20368ba801ae622181375014",
+          "20261202T012701-10ea07068a24/native.log": "08dc8880431872b1dcc635b745faaeaaebb392e655133420206b639bfbd434a9",
+          "20261202T012701-10ea07068a24/focused-evidence/0/silver_output_profile.spark": "97582080b78f7bc88366fc7a67af6be503a2989e7161ac3ec3742e46ecbda017",
+          "20261202T012701-10ea07068a24/focused-evidence/0/gnatprove.out": "1e8e0615cea02bdc8ce7d2e3468f70e4d1499a594b9521f9a629de81209a23dc",
+          "20261202T012701-10ea07068a24/focused-evidence/0/gnatprove.sarif": "c664bb04bfa0e30f6ed5dd45f1452594850843a463f02978884c14fc172a50ef"
+        }
+      }
+    ],
+    "Model_Union_Reads": [
+      {
+        "run_id": "20261202T012618-b996377c1a46",
+        "outcome": "success",
+        "duration_seconds": 34.302018658,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:1144"
+        ],
+        "source_sha256": "9701eead3b38810ef9c981f0ba9c368fa7ad05d60f254ff70978156a28f8deb8",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 2,
+          "proof_checks": 1,
+          "subprograms": [
+            "Silver_Output_Profile.Model_Union_Reads"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T012618-b996377c1a46/events.jsonl": "7d7f817d924b9f5aae3a93c7938020b810173269ac548b5881ec11c8cc3f2a01",
+          "20261202T012618-b996377c1a46/native.log": "8dd5a76734a6729b0b26e6c411a59c394234ac8c574b9c705d786fb211906258",
+          "20261202T012618-b996377c1a46/focused-evidence/0/silver_output_profile.spark": "c76d6c650180cdd702c49424340603dfd07f5e2c903ab57164e968cab4686d0d",
+          "20261202T012618-b996377c1a46/focused-evidence/0/gnatprove.out": "33e672d49741ff282045a95da4cac478df513fd9c87cb1c570f8a17ab4b25c5b",
+          "20261202T012618-b996377c1a46/focused-evidence/0/gnatprove.sarif": "63c644fb47d0a78fdfd32374a67a04029c3d05b314cd1dec6bb343472417cc14"
+        }
+      }
+    ],
+    "Condition_Model": [
+      {
+        "run_id": "20261202T014130-c1a0460139cb",
+        "outcome": "success",
+        "duration_seconds": 86.845634772,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:5324"
+        ],
+        "source_sha256": "c68218cb2e801e760514d7f73fbc0d1427c90fdf8ac5719974837776d5093404",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 2,
+          "proof_checks": 14,
+          "subprograms": [
+            "Silver_Output_Profile.Condition_Model"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T014130-c1a0460139cb/events.jsonl": "388faac70f9d9effbba46e7fe3cac3397e0beb5ec6e9db5ee1cfc0c900714097",
+          "20261202T014130-c1a0460139cb/native.log": "a7dc797f7d88a8cd84993cbbca0d81467622c7df3bb8267bd44e91a427621c28",
+          "20261202T014130-c1a0460139cb/focused-evidence/0/silver_output_profile.spark": "5a9d2ceccfe80d47a196edb425fab471a7460bb0821c12309569d4ad8063dfbb",
+          "20261202T014130-c1a0460139cb/focused-evidence/0/gnatprove.out": "75baf630ddb533ce1648a45f9fbf6d0beb09bcd1e97955c2ba60b0717bcbf61c",
+          "20261202T014130-c1a0460139cb/focused-evidence/0/gnatprove.sarif": "c04b9e9e37a4a794c4acb2a0fd5147486a9daaeebfb57e4523922d811c88c6ed"
+        }
+      }
+    ],
+    "Read_Primary_Into": [
+      {
+        "run_id": "20261202T014301-0268005aadf4",
+        "outcome": "failure",
+        "duration_seconds": 614.557361907,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:5743"
+        ],
+        "source_sha256": "c68218cb2e801e760514d7f73fbc0d1427c90fdf8ac5719974837776d5093404",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {},
+        "failure_keys": [
+          "silver_output_profile.adb:5896:35:VC_ASSERT"
+        ],
+        "retained_failed_report": {
+          "sha256": "e2caefba06d774c39ebea48ec60d320841cf16b3b1189e624a9b4098f9a9db94",
+          "flow_records": 2,
+          "proof_records": 103,
+          "failed_proof": [
+            {
+              "line": 5896,
+              "column": 35,
+              "rule": "VC_ASSERT",
+              "message": "assertion might fail",
+              "status": {
+                "memory": false,
+                "status": "limit",
+                "steps": false,
+                "time": true
+              },
+              "unproved_root_attempts": [
+                {
+                  "CVC5": {
+                    "result": "Unknown\n(unknown + incomplete)",
+                    "steps": 3251,
+                    "time": 1.4367
+                  },
+                  "Z3": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 60
+                  },
+                  "altergo": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 60
+                  }
+                }
+              ]
+            }
+          ],
+          "proved_postcondition_and_loop_preservation_lines": [
+            5753
+          ]
+        }
+      },
+      {
+        "run_id": "20261202T015532-4f7627fea615",
+        "outcome": "success",
+        "duration_seconds": 522.209087958,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:5743"
+        ],
+        "source_sha256": "34dad57ba1969d4fcea502d394ed77b4b0b674829877c204c4c858d11c394230",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 6,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          7
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 2,
+          "proof_checks": 111,
+          "subprograms": [
+            "Silver_Output_Profile.Read_Primary_Into"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T015532-4f7627fea615/events.jsonl": "57a03d19aca0fc909ff398dd8e6b2d4693ed96a48372a93946f7197fa69b9262",
+          "20261202T015532-4f7627fea615/native.log": "0c06c027c3e9f1e62855b5ccee11874d111959fd8f0b2413b20ad3490745ac69",
+          "20261202T015532-4f7627fea615/focused-evidence/0/silver_output_profile.spark": "7f8bf5d5708eafef9a487da948b79f22514f6527da9d5115e5de3d91c46190d1",
+          "20261202T015532-4f7627fea615/focused-evidence/0/gnatprove.out": "68761acbcaac5a966384aba52da64534dc747ffdaf822f62b0dc15a31f02fd71",
+          "20261202T015532-4f7627fea615/focused-evidence/0/gnatprove.sarif": "2902411a377417e9fc6a38cf5771abd6dfba3ed7d9aff7b7d497ae225ef18d56"
+        }
+      }
+    ],
+    "Package_Spec_At": [
+      {
+        "run_id": "20261202T025651-992319b7c212",
+        "outcome": "success",
+        "duration_seconds": 335.65736807,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:10250"
+        ],
+        "source_sha256": "34dad57ba1969d4fcea502d394ed77b4b0b674829877c204c4c858d11c394230",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 9,
+          "proof_checks": 36,
+          "subprograms": [
+            "Silver_Output_Profile.Package_Spec_At"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T025651-992319b7c212/events.jsonl": "20ab3f0b04e1a6f9de2318891dc82fce205540fc6c9af6f7c5666cc8b26e4e19",
+          "20261202T025651-992319b7c212/native.log": "5945ef9b699e45296ff35224b3e8b6875379a5be8305008d7a573fc39d639d7c",
+          "20261202T025651-992319b7c212/focused-evidence/0/silver_output_profile.spark": "f407176fff9766060f53ba811bfa727cfefe5ad83f50ef4d92626e5c3b58abc3",
+          "20261202T025651-992319b7c212/focused-evidence/0/gnatprove.out": "ebf787138ff54dd4eb378f907a3d8967adde77d85c5c33897442feec71f9b054",
+          "20261202T025651-992319b7c212/focused-evidence/0/gnatprove.sarif": "da5463aa3ea4d4cb5ae54595c05f31c9f8994f2f93ace19bf1ae2a36003a7470"
+        }
+      }
+    ],
+    "Read_Boolean_Factor_Into": [
+      {
+        "run_id": "20261202T030231-4b6fee2e8fab",
+        "outcome": "success",
+        "duration_seconds": 412.757348191,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:5911"
+        ],
+        "source_sha256": "34dad57ba1969d4fcea502d394ed77b4b0b674829877c204c4c858d11c394230",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 4,
+          "proof_checks": 88,
+          "subprograms": [
+            "Silver_Output_Profile.Read_Boolean_Factor_Into"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T030231-4b6fee2e8fab/events.jsonl": "f151d8873dab5680d611828bbb2d3070e1742ec1cec31bf064218d11a0ae85c9",
+          "20261202T030231-4b6fee2e8fab/native.log": "df880a121dfdde92ed94340393d4f6510cfd59d1b1b13c36b047ec45b832d2ec",
+          "20261202T030231-4b6fee2e8fab/focused-evidence/0/silver_output_profile.spark": "632224c7f56338f55b531bdc6a015b580bb5cef50b98bb0a30f54af976094511",
+          "20261202T030231-4b6fee2e8fab/focused-evidence/0/gnatprove.out": "bef619790c2d90f6934fe1006e29a957197e8bb0c4cc40a8adf4e95177fead5b",
+          "20261202T030231-4b6fee2e8fab/focused-evidence/0/gnatprove.sarif": "570201f63e9ab14286fe2cfc5a2c24e3bce0b1d0834a6d0d45e4aec331d345e5"
+        }
+      }
+    ],
+    "Read_Chain_Into": [
+      {
+        "run_id": "20261202T020420-c09a401c0ae7",
+        "outcome": "success",
+        "duration_seconds": 2354.717916132,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:5775"
+        ],
+        "source_sha256": "34dad57ba1969d4fcea502d394ed77b4b0b674829877c204c4c858d11c394230",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 6,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          7
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 4,
+          "proof_checks": 248,
+          "subprograms": [
+            "Silver_Output_Profile.Read_Chain_Into"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T020420-c09a401c0ae7/events.jsonl": "fb03c4a1ec4ebb9535168414f88a838c6e2f4aa083520d7ed7d528c44a01040a",
+          "20261202T020420-c09a401c0ae7/native.log": "d4480a1f0a24fe1bd24997a4a0bb7010e90fc60e30da4505bf8a2609740edc7b",
+          "20261202T020420-c09a401c0ae7/focused-evidence/0/silver_output_profile.spark": "505c9073016932ce0802b22818a44a288acca58d8c681c8283d1d95ae88a6442",
+          "20261202T020420-c09a401c0ae7/focused-evidence/0/gnatprove.out": "38638789d0e564fec2d4f55c553a32d94454db0d098f272f66faf09f995ee97a",
+          "20261202T020420-c09a401c0ae7/focused-evidence/0/gnatprove.sarif": "d2ee39a10e13cde218e79d00ed29b1ec438fd37b1aa105c184c658ad83c97bdc"
+        }
+      }
+    ],
+    "Read_Condition_Into": [
+      {
+        "run_id": "20261202T024340-3bf73cfed36f",
+        "outcome": "success",
+        "duration_seconds": 786.391888118,
+        "scope": [
+          "compiler",
+          "--limit-subp=silver_output_profile.adb:5727"
+        ],
+        "source_sha256": "34dad57ba1969d4fcea502d394ed77b4b0b674829877c204c4c858d11c394230",
+        "focus_settings": [
+          "-U",
+          "--mode=all",
+          "--report=all",
+          "--warnings=error",
+          "--checks-as-errors=on",
+          "--level=2",
+          "--prover=cvc5,z3,altergo",
+          "--timeout=60"
+        ],
+        "worker_count": 4,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "report": {
+          "entity_count": 1,
+          "flow_checks": 2,
+          "proof_checks": 98,
+          "subprograms": [
+            "Silver_Output_Profile.Read_Condition_Into"
+          ]
+        },
+        "verified_retained_files": {
+          "20261202T024340-3bf73cfed36f/events.jsonl": "bf708e1dbb30203007fa899a090d1b9a9e2e325bf3c9f976f0725e863cf1b4f9",
+          "20261202T024340-3bf73cfed36f/native.log": "0e39e1d02dae5d5ff416a55cef93ea77d739bb44665dfd11b79fea07e5695dcf",
+          "20261202T024340-3bf73cfed36f/focused-evidence/0/silver_output_profile.spark": "70213840d826d9bae2c7de1c9613b6070d5c92b83f6d74795783a9b432f06a9c",
+          "20261202T024340-3bf73cfed36f/focused-evidence/0/gnatprove.out": "d032529bbe1f166a31b9742f8c32e58910050c5d91ccf5cb39d3d0211ba53d1f",
+          "20261202T024340-3bf73cfed36f/focused-evidence/0/gnatprove.sarif": "866e9cc5fa516837cebfbdf271aa50ba76cc0fcb52df509ac1ab2617ed4dd1cd"
+        }
+      }
+    ]
+  }
+}

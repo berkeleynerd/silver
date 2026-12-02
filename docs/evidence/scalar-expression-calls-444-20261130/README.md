@@ -2152,3 +2152,118 @@ endpoints, legacy scalar/condition source correspondence, complete native and
 Lean assurance, final applicable regression/Rosetta work and independent
 readiness review. PR #466 stays draft. The owner has not authorized the feature
 merge.
+
+## Mixed package frames and complete native audit — December 2, 03:48 UTC
+
+The original single-file Main execution proof is integrated as `2c21a28825`
+from worker `78cf0a4111` / run `20261202T032758-baa07287a458` (1,209 audited
+modules / 95,316 declarations). Both output shells reach the final `end Main;`
+and exact EOF, with selected process-argument effects and invalid-input rejection.
+Full-token correspondence is still being assembled; this is not a complete
+source or capability checkpoint.
+
+Ordinary package frame recovery (`ca7845594c`, integrated `849f884a5e`) passes
+`20261202T033649-6d8ed79d9ceb`: 1,189 modules / 92,901 declarations. The original
+local and output-initialization traversals supply the post-output frame.
+The source-order mixed frame fold, `8321f28f1c`, passes combined run
+`20261202T034020-4d77ae04170e`: 93,791 declarations, including the condition-worker
+slot proofs. The initial interface proof now derives immutable declaration
+domains from the initial typed metadata, unchanged declaration projections and
+the final executable metadata check. It does not assume final metadata typing
+(`980506089e`, integrated `de45e37e5b`; run `20261202T034236-677ceb00f26c`,
+871 modules / 75,260 declarations). The enclosing actual package-history theorem
+at `d96d85b0e7` derives that final typing and every routine frame;
+`20261202T034528-a737f425f814` passes 93,172 declarations. Each focused check
+used CPU 5 or 7, one managed worker/thread, and only the three permitted
+foundations. These are cached focused checks, without kernel replay.
+
+The [terminal-run index](resumed-0348-run-index.json) and artifact manifest retain
+the successful and failed attempts separately. The initial frame-fold failures
+were missing namespace/import declarations and a dependent parameter's binder
+order; their corrected checks passed. The retained-helper bridge now being
+factored is not yet validated. Earlier failed complete checks remain failed.
+
+The [native helper coverage](resources-20261202/native-repair-coverage-20261202.json)
+maps all 18 original failure sites, strengthened callees and affected callers
+to successful complete-helper checks. With the native sources frozen at output
+profile SHA-256 `34dad57ba1969d4fcea502d394ed77b4b0b674829877c204c4c858d11c394230`,
+the complete native audit started as `20261202T034213-27109db2e7a1` on CPUs 0–3
+with four automatic workers. It has reached flow analysis/proof; **no terminal
+outcome is claimed**. The [cache transfer](resources-20261202/complete-native-cache-transfer-20261202.json)
+names the compatible repaired focused and prior-full cache seeds, matching
+tools/policy/lock, copied key counts, input differences and private destination.
+Original seeds remain unchanged. The preparation's first attempt stopped on
+unclassified temporary cache files before copying; the repaired preparation
+excluded those temporary files and completed. Solver limits are unchanged.
+The private native tree differs in generated absolute paths and Alire registry
+settings; native source, scripts, project and locked tool identities agree.
+
+The [read-only Claude design review and implementing response](../../reviews/review-scalar-reader-correspondence-20261202/README.md)
+confirm that the obsolete expression-source equations cannot be fixed by
+refreshing pins. Retained helpers are being separated from the new physical
+reader; interval cells, second masks, flow contexts and call catalogues remain
+required domains. Full-source run `20261202T034418-1fcce333c3e7` is rebuilding
+the final output-body certificate on CPU 6, followed by the prepared condition
+source checks. Neither has a claimed terminal result here.
+
+Remaining delivery work includes the actual mixed package routine library,
+complete physical reader and consumer source bindings, final program endpoint
+assembly, the complete Lean audit, regression/Rosetta reconciliation and
+independent implementation review. The native audit runs concurrently with
+this Lean work within the host's eight-CPU allocation. PR #466 remains draft;
+feature merge requires the owner's separate instruction.
+
+## Retained helper and physical callable prefix — December 2, 04:00 UTC
+
+Commit `43544e7542` separates the six retained lexical/name helper equations
+from the obsolete expression-reader bundle. `ScalarExpressionHelperSourceBridge`
+binds them to the current `PackageSource.Checked` source and provides a concrete
+witness without reader equations. Its attribute theorem interprets the actual
+five-field `fullArrayAttributeBody`: both the value projection and `No_Reads`
+follow over the complete native precondition, including failed shape queries.
+The effect/callee helper consumers now use that smaller bundle. The two later
+call-chain consumers and model-library constructor have matching wiring edits;
+their complete dependent validation still awaits the legacy reader repair.
+
+Commit `f38ef062fc` constructs an expression callable successor from the actual
+physical completion result, using the earlier declaration-catalogue equivalence.
+The ordinary package local invocation (`eb90edb67f`, integrated `d59d9e2520`)
+executes specification constants, bound formals and local declarations over
+every actual input permitted by the routine signature. Its original worker
+run `20261202T035314-9c7101bc58aa` passed 1,193 modules / 92,912 declarations.
+The combined delivery check `20261202T035829-06c643c71d08` passes **1,222 modules /
+96,971 declarations**, including both helper consumers and both callable steps,
+with the three permitted foundations. This is a cached focused build and fresh
+imported-declaration audit on CPU 7, not a complete capability audit or replay.
+
+The [terminal-run index](resumed-0400-run-index.json) retains 17 successful and
+failed attempts completing between 03:48 and 04:00 UTC. The helper's first
+attempt had duplicate-docstring/structure syntax errors; it still completed the
+independent authoritative scalar-package source check in 234 seconds. Later
+short failures were a missing namespace qualification/import. One build and
+axiom audit passed but the runner rejected the attempt because the lead added
+an unrelated proof file during verification. That attempt remains failed; the
+stable combined run above passed the final input comparison. No solver-limit
+change was involved.
+
+Prepared commit `17b25cfcd2`, integrated `acb2af6694`, adds authoritative Main
+(single-file and packed), declaration-dispatch and initializer source targets.
+Their nine field groups and six public spec checks passed worker checks over
+frozen helper fragments/the complete spec. The two official full-body targets,
+`Silver.ScalarInitializerMainSourceChecks` and
+`Silver.ScalarInitializerObjectSourceChecks`, still await the shared final
+output-body certificate; fragment success does not establish full-source
+extraction uniqueness. The general physical reader/mask adapter remains in
+progress in the Main worker.
+
+The complete native audit `20261202T034213-27109db2e7a1` and output-body
+certificate `20261202T034418-1fcce333c3e7` remain active. At 03:52 UTC the native
+worker verified every thread of its 93 live descendants on CPUs 0–3, retaining
+canonical solver limits. Its launcher inherited an 8 MiB soft stack, unlike
+the focused native checks' 16 MiB; this proof-only run is preserved and later
+compiler/regression execution must use the documented 16 MiB. Root CPU 7 is
+now temporarily assigned to a separate condition-model check while CPU 6
+continues the certificate, with no overlapping reservation. Final mixed
+ordinary callable construction, physical reader/source joins, program endpoint
+assembly, complete Lean/native outcomes, regressions/Rosetta and independent
+implementation review remain required. PR #466 remains draft.
