@@ -67,6 +67,25 @@ class ScalarExpressionCallTests(unittest.TestCase):
                 self.check(program(declarations, b'B:=' + relation + b';'), status)
         self.check(program(declarations, b'B:=True and then False;B:=S(1..Index_Of(2))=S;'))
 
+    def test_string_comparisons_check_elaborating_concatenation_prefixes(self) -> None:
+        for upper in (b'1', b'2147483647'):
+            declarations = (b'subtype Index is Integer range 1..' + upper + b';'
+                            b'function Id(X:in Index)return Index is begin return X;end Id;'
+                            b'S:String:="x";')
+            wide = upper != b'1'
+            for operand, initializer_status in (
+                (b'S(Id(1)..1)', 0),
+                (b'S(Id(1)..1)&"x"', 2 if wide else 0),
+                (b'S(Id(1)..1)&(""&"x")', 2 if wide else 0),
+                (b'S&(S(Id(1)..1)&"x")', 0),
+                (b'S(Id(1)..0)&"x"', 0),
+            ):
+                relation = operand + b'=S;'
+                with self.subTest(upper=upper, operand=operand, elaborating=True):
+                    self.check(program(declarations + b'B:Boolean:=' + relation, b'null;'), initializer_status)
+                with self.subTest(upper=upper, operand=operand, elaborating=False):
+                    self.check(program(declarations + b'B:Boolean:=False;', b'B:=' + relation))
+
     def test_text_comparisons_count_prefixes_and_keep_call_actuals_independent(self) -> None:
         declarations = (b'subtype One is Integer range 1..1;'
                         b'function F(X:in One)return One is begin return X;end F;'

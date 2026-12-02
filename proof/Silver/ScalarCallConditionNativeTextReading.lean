@@ -25,6 +25,9 @@ inductive TextPairAt (ctx : ParseContext) (g : Grammar text IntegerOperand) (kin
     TextOperandAt ctx g kind bodies flow next right b →
     (left.value.term.term.nonliteral || right.value.term.term.nonliteral) = true →
     selected.accepts facts.path a b = true →
+    StringPrefixes.pair ctx.elaborating kind
+      ⟨selected, TextNames.ofBindings ctx.names, left.value.term.term, right.value.term.term⟩ (callerAt ctx)
+      (checkAt (expressionActualOps (callerAt ctx)) (left.value.entries ++ right.value.entries) bodies) flow = true →
     TextPairAt ctx g kind bodies flow facts p
       ⟨left.binary (textComparison (TextNames.ofBindings ctx.names) selected) right,
         textBranch facts selected a b true, textBranch facts selected a b false⟩
@@ -43,7 +46,8 @@ theorem text_pair_at_iff {file : OriginalFile} (ctx : ParseContext) (g : Grammar
     | @compared left next op selected right lhs token pick rhs named =>
       change BooleanOperand.textCompare _ = .textCompare rel at term
       cases term
-      obtain ⟨counts, fits⟩ := Bool.and_eq_true_iff.mp allowed
+      obtain ⟨base, prefixes⟩ := Bool.and_eq_true_iff.mp allowed
+      obtain ⟨counts, fits⟩ := Bool.and_eq_true_iff.mp base
       obtain ⟨lc, rc⟩ := of_decide_eq_true counts
       have span := (textGrammar ctx g kind).bounds bound lhs
       have step := (comparisons file.prefixBytes).bounds span.2 token
@@ -52,14 +56,14 @@ theorem text_pair_at_iff {file : OriginalFile} (ctx : ParseContext) (g : Grammar
       dsimp only at t f
       subst yes
       subst no
-      exact .compared ⟨lhs, lc, aTables.trans l⟩ token pick ⟨rhs, rc, bTables.trans r⟩ named fits
-  · rintro ⟨lhs, token, pick, rhs, named, fits⟩
+      exact .compared ⟨lhs, lc, aTables.trans l⟩ token pick ⟨rhs, rc, bTables.trans r⟩ named fits prefixes
+  · rintro ⟨lhs, token, pick, rhs, named, fits, prefixes⟩
     have span := (textGrammar ctx g kind).bounds bound lhs.source
     have step := (comparisons file.prefixBytes).bounds span.2 token
     obtain ⟨aTables, bTables⟩ := text_pair_lengths ctx g bodies (model facts) start bound step.2
       (Nat.le_of_lt step.1) source lhs.source rhs.source
     refine ⟨ordinary, .compared lhs.source token pick rhs.source named, _, _, _, rfl,
       aTables.symm.trans lhs.inferred, bTables.symm.trans rhs.inferred, ?_, rfl, rfl⟩
-    exact Bool.and_eq_true_iff.mpr ⟨decide_eq_true ⟨lhs.count, rhs.count⟩, fits⟩
+    exact Bool.and_eq_true_iff.mpr ⟨Bool.and_eq_true_iff.mpr ⟨decide_eq_true ⟨lhs.count, rhs.count⟩, fits⟩, prefixes⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative

@@ -28,7 +28,7 @@ private theorem character_pair_result {file : OriginalFile} (origin : ReadEffect
     (pair : TextPairAt origin.names g .character bodies flow facts p reading) :
     characterBody.fromReader file.prefixBytes (characters origin g bodies flow) p facts = accepted origin facts.count reading := by
   cases pair with
-  | @compared left next op selected right a b lhs mark pick rhs named fits =>
+  | @compared left next op selected right a b lhs mark pick rhs named fits _ =>
     change some (.character op : TextOperator) = some selected at pick
     cases Option.some.inj pick
     let grammar := textGrammar origin.names g .character
@@ -73,7 +73,7 @@ private theorem native_character_pair {file : OriginalFile} (origin : ReadEffect
   have oneLeft := original_character_length bound lhs.source names _ _ _ lhs.inferred
   have oneRight := original_character_length second.2 rhs.source names _ _ _ rhs.inferred
   refine ⟨_, .compared ⟨lhs.source, leftCount, lhs.inferred⟩ mark (selected := .character op.operator) rfl
-    ⟨rhs.source, rightCount, rhs.inferred⟩ ?_ (decide_eq_true ⟨oneLeft, oneRight⟩)⟩
+    ⟨rhs.source, rightCount, rhs.inferred⟩ ?_ (decide_eq_true ⟨oneLeft, oneRight⟩) rfl⟩
   rw [← l.nonliteral, ← r.nonliteral]
   exact named
 

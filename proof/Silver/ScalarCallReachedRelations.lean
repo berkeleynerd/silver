@@ -17,7 +17,8 @@ def TextConditionAt (ctx : ParseContext) (g : Grammar text IntegerOperand) (kind
     ∃ rel left right, r.original.value.term = .textCompare rel ∧
       rel.left.inferLength rel.names (callerAt ctx) check (model facts) = some left ∧
       rel.right.inferLength rel.names (callerAt ctx) check (model facts) = some right ∧
-      (rel.operandsFit && rel.op.accepts facts.path left right) = true ∧
+      (rel.operandsFit && rel.op.accepts facts.path left right &&
+        StringPrefixes.pair ctx.elaborating kind rel (callerAt ctx) check (model facts)) = true ∧
       r.whenTrue = textBranch facts rel.op left right true ∧ r.whenFalse = textBranch facts rel.op left right false
 
 theorem readTextCondition_iff {ctx : ParseContext} {g : Grammar text IntegerOperand} {kind model bodies facts p r}

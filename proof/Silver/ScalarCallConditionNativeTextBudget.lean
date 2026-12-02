@@ -45,10 +45,12 @@ theorem reached_text_budget {text : Source} (ctx : ParseContext) (g : Grammar te
     (first : rel.left.inferLength rel.names (callerAt ctx) (checkAt (expressionActualOps (callerAt ctx)) v.value.entries bodies)
       (model facts) = some left)
     (last : rel.right.inferLength rel.names (callerAt ctx) (checkAt (expressionActualOps (callerAt ctx)) v.value.entries bodies)
-      (model facts) = some right) (fits : rel.op.accepts facts.path left right = true) :
+      (model facts) = some right) (fits : rel.op.accepts facts.path left right = true)
+    (prefixes : StringPrefixes.pair ctx.elaborating kind rel (callerAt ctx)
+      (checkAt (expressionActualOps (callerAt ctx)) v.value.entries bodies) (model facts) = true) :
     readTextCondition ctx g kind p facts model bodies =
       if textOperandCount rel.left ≤ maxExpressionOperands ∧ textOperandCount rel.right ≤ maxExpressionOperands then
         some ⟨v, textBranch facts rel.op left right true, textBranch facts rel.op left right false⟩ else none := by
-  simp [readTextCondition, ordinary, source, shape, first, last, fits, TextRelation.operandsFit]
+  simp [readTextCondition, ordinary, source, shape, first, last, fits, prefixes, TextRelation.operandsFit]
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative
