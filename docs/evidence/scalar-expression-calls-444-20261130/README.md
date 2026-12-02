@@ -2267,3 +2267,55 @@ continues the certificate, with no overlapping reservation. Final mixed
 ordinary callable construction, physical reader/source joins, program endpoint
 assembly, complete Lean/native outcomes, regressions/Rosetta and independent
 implementation review remain required. PR #466 remains draft.
+
+## Physical defaults and ordinary invocation — December 2, 04:30 UTC
+
+The ordinary invocation now runs original local declarations and output RHSs,
+installs the resulting values at their original defining addresses, and reaches
+a fitting body runtime for every permitted input. The output expressions are
+checked even in uncalled bodies. The returned writable rows are recovered in
+signature order and retain their declared output domains. These are the focused
+successes `20261202T041301-a9921e9ed346`, `20261202T041714-66d383e0a936`,
+`20261202T042029-3080989e7fbe` and `20261202T042737-11bd1fe4d242`; the last audits
+1,202 modules / 93,084 declarations. The corresponding delivery commits are
+`8352a534db`, `67087c86a9`, `0a8c6fabe6` and `922746f83d`. Body execution,
+locality and the constructed ordinary callable-library successor remain open.
+
+Commit `24f535832a` derives initial state-schema validity from the final
+executable metadata check and the original preserved state table. It also proves
+that the current complete package-object tree's nonlocal branch has the existing
+value semantics and an empty read mask, over arbitrary callback values.
+`20261202T042042-a27cdd0fc108` passes 93,188 declarations. The proof splits the
+name, type and value continuations; earlier whole-expression simplification
+attempts remain failed in the run index.
+
+Main-worker `fc7e375d10`, integrated as `0fa5c6bc8e`, constructs the recursive
+physical scalar reader using the current atom, group and subscript trees. Its
+`default_table` and `default_scalar` theorems recover all four value fields and
+an empty read effect for the actual default frame, retaining every sign and
+array-read mode. The more general quiet-result theorem permits arbitrary
+physical interval cells and independent masks under no-user-call/no-watch.
+Run `20261202T042722-6d96f2a6bfbf` passes 32,491 declarations. This is not yet
+the full independent-callback source-induction theorem: that connection and
+its native worker transport are still being constructed. The public scalar
+source facade and its consumers are being migrated; no completed source
+correspondence is claimed by the default projection alone.
+
+The [terminal-run index](resumed-0430-run-index.json) and artifact manifest retain
+50 successes and failures ending between 04:00 and 04:30, including the earlier
+interval-valued condition-tail success `20261202T040545-cedaf127bc10`
+(535 modules / 45,952 declarations). Focused successes use cached builds and
+fresh declaration/axiom audits with the three approved foundations; none is
+kernel replay or complete capability assurance. Failed attempts remain failed.
+
+The complete native run `20261202T034213-27109db2e7a1` remains active on CPUs
+0–3. A live lead check found 115 processes / 116 threads, all confined to that
+mask, with no exception. No new solver-limit failure has been reported; the
+canonical 60-second / 1,000 MB policy is unchanged. Certificate run
+`20261202T034418-1fcce333c3e7` remains on CPU 6; changed `OutputBodyLines2` and
+`OutputBodyLines1` have completed in 997 and 904 seconds. Neither long run has
+a terminal outcome here. Main uses CPU 4, ordinary package construction CPU 5,
+and condition-focused checks CPU 7. Full reader/condition/source integration,
+program endpoints, complete Lean/native outcomes, regressions/Rosetta and final
+independent review remain required. PR #466 is still draft; merge requires the
+owner's separate instruction.
