@@ -72,7 +72,7 @@ theorem ordinaryProcedure {p : MainWalk.Program} {s : MainWalk.Cursor} (file : p
     Ordinary.ProcedureReadings.ext sameLocals rfl rfl rfl
   have selected := ClosedPhysical.procedureBody (file := p.file) uses tailRead wholeRead
   change ClosedPhysical.body p.file (!assigned) text ctx (bodyOf ⟨raw.ready, assigned, false⟩) .endOnly cat h.procedures = raw.result at selected
-  obtain ⟨after, code, observed, original, silent, _, calls, readers, _, _, _, _, _⟩ :=
+  obtain ⟨after, code, observed, anchored, original, silent, _, calls, readers, _, _, _, _, _⟩ :=
     ClosedPhysical.statements frame file pure (catalog := cat) rfl rfl header.valid.procedures bodySame assigned .endOnly (!assigned) (selected ▸ bodyPos)
   let scope : ControlNative.Ordinary.Scope := ⟨text, ctx, cat, h.procedures⟩
   have signatures : MainCatalog.ProcedureTable h s.procedures := earlier.trans header.catalogPrefix.symm
@@ -97,7 +97,7 @@ theorem ordinaryProcedure {p : MainWalk.Program} {s : MainWalk.Cursor} (file : p
   let d : Ordinary.LocalProcedure := ⟨p.file, rows, raw.bound, raw.ready, outputs, code⟩
   refine ⟨d, initializerLengths text inputCtx, after, rfl,
     ⟨file, parsed, header.valid, outer, first, header.firstPositive, read, bindings, inputFrame.valid, inputFrame.first, outSource,
-      inputs, original, silent, lookups.block calls, readers, ?_, rfl⟩,
+      inputs, original, silent, lookups.block calls, readers, ?_, rfl, anchored⟩,
     Ordinary.ProcedureReadings.ext sameLocals rfl rfl (selected.symm.trans observed)⟩
   change ∀ formal ∈ procedureFormals rows.control, formal.mode = .input ∨ formal.domain.IsScalar
   rw [formals]

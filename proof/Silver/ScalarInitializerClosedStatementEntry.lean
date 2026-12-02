@@ -1,6 +1,6 @@
 module
 
-public import Silver.ScalarControlBodyRebinding
+public import Silver.ScalarControlClosedSourceTrace
 public import Silver.ScalarInitializerClosedRoutineFrames
 public import Silver.ScalarInitializerMainExpression
 
@@ -8,23 +8,6 @@ public import Silver.ScalarInitializerMainExpression
 
 namespace Silver.ScalarFunctions.Initializers.ClosedPhysical
 open Predicate Compose Occurrence Occurrence.Mixed ExpressionFunctions ApplicationPackages
-
-/-- A closed routine has no dynamic command-line name. The two native source
-offsets are both zero and every other field is the physical body context. -/
-def nativeContext (c : ParseContext) : Predicate.Native.Context :=
-  ⟨c.names, 0, 0, c.scalarNames, c.declarationCount, c.arrayNames, c.subtypeHiding,
-    c.booleanNames, c.trueHidden, c.falseHidden, c.elaborating, c.maskFirst, c.maskAfter,
-    c.pure, c.outerIntegerHidden, c.arrayTypes, c.contextFirst, c.packageFirst, c.packageAfter⟩
-
-theorem nativeContext_model (c : ParseContext) (closed : c.hasArguments = false) : (nativeContext c).model = c := by
-  cases c
-  cases closed
-  rfl
-
-noncomputable def machine (file : OriginalFile) (ctx : ParseContext) (tables : Visibility.Catalog → Bodies) :
-    ControlNative.Ordinary.OriginalBody file :=
-  ⟨nativeContext ctx, ⟨tables, fun initials c facts => c.flow facts initials, fun _ c => initializerLengths file.prefixBytes c⟩,
-    localLayout⟩
 
 /-- The two original routine wrappers select Body_Tail or Read_Body at
 the current scan and keep the procedure metadata supplied by the header. -/

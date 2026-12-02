@@ -47,6 +47,12 @@ structure LocalBodyAgreement (file : OriginalFile) : Prop where
       (procedureHeaderFrame file.prefixBytes outer arguments) lengths out →
     left = right
 
+/-- Both ordinary routine wrappers retain their own native dispatcher,
+post-formal starting state, stop, and required-statement selector. -/
+theorem localBodyAgreement (file : OriginalFile) : LocalBodyAgreement file where
+  function := fun one two => ClosedPhysical.SourceTrace.unique one.anchored two.anchored
+  procedure := fun one two => ClosedPhysical.SourceTrace.unique one.anchored two.anchored
+
 /-- The physical local declaration, binding and return read agree once the
 anchored statement body has been identified. The projected native return
 fields alone would lose its expression tree. -/

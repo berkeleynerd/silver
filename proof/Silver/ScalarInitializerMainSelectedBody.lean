@@ -12,7 +12,8 @@ open Compose Predicate Packages Occurrence Occurrence.Mixed MainWalk ExpressionF
 check lists are chosen once at their original source cursors. Each argument
 vector executes those same declarations and statements. -/
 structure SelectedBody (file : OriginalFile) (info : PackageBindings.Metadata) (header : MainWalk.Cursor)
-    (arguments : Bool) (before : Stores) (library : RoutineLibrary) (start : ScanResult) (after : ApplicationScan) where
+    (arguments : Bool) (before : Stores) (library : RoutineLibrary) (start : ScanResult) (after : ApplicationScan)
+    (kind : BodyKind := .ofFile file) where
   option : Option Source
   final : MainWalk.Cursor
   rows : List Declaration
@@ -20,32 +21,32 @@ structure SelectedBody (file : OriginalFile) (info : PackageBindings.Metadata) (
   body : List Predicate.Obligation
   code : Block
   declarations : SelectedDeclarations file info.stateSchema .empty {} info header arguments option final rows (some initial)
-  original : BlockAt file start info ⟨final.functions, final.procedures, library⟩ after code
+  original : BlockAt file start info ⟨final.functions, final.procedures, library⟩ after code kind
   checked : code.check (contextOf start) localLayout (final.functions.bodies (initialState info.stateSchema))
     ((contextOf start).flow (bodyOf start).facts) = some ⟨(contextOf start).flow after.scan.facts, body⟩
   fragment : ∀ check ∈ initial ++ body.map Predicate.Check.path, check.InFragment
   initialFit : ∀ raw, header.facts.Fits (sourceMainInputs info.stateSchema option raw) before
   execute : ∀ raw, ∃ stores result, Executed file start info (sourceMainInputs info.stateSchema option raw)
-    before rows (some initial) ⟨final.functions, final.procedures, library⟩ after code stores result
+    before rows (some initial) ⟨final.functions, final.procedures, library⟩ after code stores result kind
 
-def SelectedBody.checks {file info header arguments before library start after}
-    (selected : SelectedBody file info header arguments before library start after) : List Predicate.Check :=
+def SelectedBody.checks {file info header arguments before library start after kind}
+    (selected : SelectedBody file info header arguments before library start after kind) : List Predicate.Check :=
   selected.initial ++ selected.body.map Predicate.Check.path
 
 /-- Evaluate this reading by running its declaration rows, then its block.
 The result carries the ordered effects for the enclosing process runtime. -/
-noncomputable def SelectedBody.run {file info header arguments before library start after}
-    (selected : SelectedBody file info header arguments before library start after) (raw : Arguments.Runtime.Arguments) :
+noncomputable def SelectedBody.run {file info header arguments before library start after kind}
+    (selected : SelectedBody file info header arguments before library start after kind) (raw : Arguments.Runtime.Arguments) :
     Option Statements.Runtime := do
   let args := sourceMainInputs info.stateSchema selected.option raw
   let stores ← executeDeclarations args before selected.rows
   selected.code.run (contextOf start) ⟨selected.final.functions, selected.final.procedures, library⟩ localLayout (mainRuntime args stores)
 
-theorem SelectedBody.execution {file info header arguments before library start after}
-    (selected : SelectedBody file info header arguments before library start after) (raw : Arguments.Runtime.Arguments) :
+theorem SelectedBody.execution {file info header arguments before library start after kind}
+    (selected : SelectedBody file info header arguments before library start after kind) (raw : Arguments.Runtime.Arguments) :
     ∃ stores result, selected.run raw = some result ∧
       Executed file start info (sourceMainInputs info.stateSchema selected.option raw) before selected.rows
-        (some selected.initial) ⟨selected.final.functions, selected.final.procedures, library⟩ after selected.code stores result := by
+        (some selected.initial) ⟨selected.final.functions, selected.final.procedures, library⟩ after selected.code stores result kind := by
   obtain ⟨stores, result, execution⟩ := selected.execute raw
   refine ⟨stores, result, ?_, execution⟩
   rw [SelectedBody.run, execution.elaborated]
@@ -63,7 +64,7 @@ theorem selectBody {file : OriginalFile} {info : PackageBindings.Metadata} {head
     let start := bodyEntry file read assigned output
     let after := mainScan file kind start info
     after.scan.position ≠ 0 → completed after.scan.facts.path = true →
-    ∃ source : SelectedBody file info header arguments before library start after,
+    ∃ source : SelectedBody file info header arguments before library start after kind,
       source.option = option ∧ source.final = final ∧ source.rows = rows ∧ checks = some source.initial := by
   dsimp only
   intro accepted complete

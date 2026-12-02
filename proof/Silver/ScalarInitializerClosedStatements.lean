@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarInitializerClosedParameterEntry
+public import Silver.ScalarControlOrdinarySourceBody
 
 @[expose] public section
 
@@ -21,6 +22,7 @@ theorem statements {file : OriginalFile} {state : ParserState} {count : Nat} (so
     let scope : ControlNative.Ordinary.Scope := ⟨file.prefixBytes, ctx, catalog, procedures⟩
     ∃ (after : ApplicationScan) (code : ControlBlocks.Block),
       body file required file.prefixBytes ctx (bodyOf ⟨state, assigned, false⟩) stop catalog procedures = after.scan ∧
+      SourceTrace file ctx catalog procedures semantic (applicationOf (bodyOf ⟨state, assigned, false⟩)) stop required code ∧
       ControlBlocks.Composition file ctx catalog semantic localLayout (initializerLengths file.prefixBytes ctx)
         (applicationOf (bodyOf ⟨state, assigned, false⟩)) code after ∧
       code.Silent ∧ (procedures.items = [] → code.NoProcedures) ∧ scope.tables.selectedBlock code ∧
@@ -41,13 +43,15 @@ theorem statements {file : OriginalFile} {state : ParserState} {count : Nat} (so
   have success : after.scan.position ≠ 0 := physical ▸ accepted
   have table : tables catalog = semantic := ControlNative.Ordinary.atCatalog_selected ..
   have entry := source.entry valid tables role library earlier assigned
-  obtain ⟨read, returned, _⟩ := p.ordinary_scan_reading (source.local tables role procedures) entry rfl success
-  obtain ⟨code, original, loops, _, noProcedures, selected⟩ := read.decoded
+  have place := source.local tables role procedures
+  have returned := (p.ordinary_scan_reading place entry rfl success).2.1
+  obtain ⟨code, anchored, original, loops, _, noProcedures, selected⟩ :=
+    ControlNative.Ordinary.body_source p place entry success
   change ControlBlocks.Composition file c catalog (tables catalog) localLayout (initializerLengths file.prefixBytes c) start code after at original
   have readers : Statements.ReaderFacts file c catalog (tables catalog) (initializerLengths file.prefixBytes c) := entry.readers
   rw [table] at original readers
   have closed : c.hasArguments = false := by change decide (state.dynamicFirst ≠ 0) = false; simp [source.noArgument]
-  exact ⟨after, code, physical, original, original.silent pure closed loops, fun empty => noProcedures (.inr ⟨role, empty⟩), selected,
+  exact ⟨after, code, physical, anchored, original, original.silent pure closed loops, fun empty => noProcedures (.inr ⟨role, empty⟩), selected,
     readers, entry.arrays, returned.started, returned.bounded, returned.compatible, returned.path⟩
 
 end Silver.ScalarFunctions.Initializers.ClosedPhysical

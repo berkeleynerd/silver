@@ -1,6 +1,8 @@
 module
 
 public import Silver.ScalarInitializerMainStatementTables
+public import Silver.ScalarControlOrdinarySourceBody
+public import Silver.ScalarControlApplicationSourceBody
 
 @[expose] public section
 
@@ -11,6 +13,12 @@ open ControlNative.Ordinary (OriginalBody)
 /-- Read_Statements selects Read_Body; the packed Package_Main_At calls
 Application_Tail directly on the same physical Main context. -/
 inductive BodyKind | ordinary | application
+
+/-- Compile invokes the ordinary dispatcher on a single source file.
+Application_Analyze invokes the package-aware dispatcher on the packed Main. -/
+def BodyKind.ofFile : OriginalFile → BodyKind
+  | .single _ => .ordinary
+  | .packed _ _ => .application
 
 noncomputable def BodyKind.invoke (kind : BodyKind) {file} (p : OriginalBody file) (scope : ControlNative.Ordinary.Scope)
     (start : ApplicationScan) (stop : BodyStop) (required : Bool) : ApplicationScan :=
@@ -29,14 +37,34 @@ noncomputable def mainScan (file : OriginalFile) (kind : BodyKind) (start : Scan
   statementTail kind file (Adapter.contextOf start) file.prefixBytes (contextOf start) (applicationOf (bodyOf start))
     .endOnly true (mainCatalog start.state info) start.state.procedures
 
+def BodyKind.Trace {file} (kind : BodyKind) (p : OriginalBody file) (scope : ControlNative.Ordinary.Scope)
+    (before after : ApplicationScan) (code : Block) : Prop :=
+  match kind with
+  | .ordinary => ControlNative.Ordinary.SourceTrace p scope before .endOnly true code
+  | .application => ControlNative.Application.SourceTrace p scope before after code
+
+theorem BodyKind.Trace.unique {file kind p scope before after a b}
+    (one : BodyKind.Trace (file := file) kind p scope before after a) (two : kind.Trace p scope before after b) : a = b := by
+  cases kind with
+  | ordinary => exact ControlNative.Ordinary.SourceTrace.unique one two
+  | application => exact ControlNative.Application.SourceTrace.unique one two
+
 structure BlockAt (file : OriginalFile) (start : ScanResult) (info : PackageBindings.Metadata)
-    (env : Statements.Environment) (after : ApplicationScan) (code : Block) : Prop where
+    (env : Statements.Environment) (after : ApplicationScan) (code : Block) (kind : BodyKind := .ofFile file) : Prop where
+  anchored : let scope := statementScope file start info
+    let tables := ControlNative.Ordinary.atCatalog (fun cat => CatalogDeclarations.lookup cat scope.ctx.arrayTypes)
+      scope.catalog (env.functions.bodies (initialState info.stateSchema))
+    kind.Trace (statementMachine file (Adapter.contextOf start) tables) scope (applicationOf (bodyOf start)) after code
   source : Composition file (contextOf start) (mainCatalog start.state info) (env.functions.bodies (initialState info.stateSchema))
     localLayout (initializerLengths file.prefixBytes (contextOf start)) (applicationOf (bodyOf start)) code after
   binders : code.LocalBinders localLayout
   calls : code.CallsMatch env
   readers : Statements.ReaderFacts file (contextOf start) (mainCatalog start.state info) (env.functions.bodies (initialState info.stateSchema))
     (initializerLengths file.prefixBytes (contextOf start))
+
+theorem BlockAt.unique {file start info env after kind a b}
+    (one : BlockAt file start info env after a kind) (two : BlockAt file start info env after b kind) : a = b :=
+  BodyKind.Trace.unique one.anchored two.anchored
 
 private theorem BodyKind.rebind (k : BodyKind) {file} (p : OriginalBody file) (scope : ControlNative.Ordinary.Scope) {semantic}
     (same : SameDeclarations (p.sources.bodies scope.catalog) semantic) (before stop required) :
@@ -53,12 +81,16 @@ private theorem statement_reading {file start info} (frame : StatementFrame file
     let p := statementMachine file (Adapter.contextOf start) tables
     let scope := statementScope file start info
     let initial := applicationOf (bodyOf start)
-    p.Reading scope initial.allowProcedureCalls initial (k.invoke p scope initial .endOnly true) := by
+    let after := k.invoke p scope initial .endOnly true
+    ∃ code, k.Trace p scope initial after code ∧ ControlNative.Ordinary.SourceBlock p scope initial.allowProcedureCalls initial after code := by
   let p := statementMachine file (Adapter.contextOf start) tables
   have entry := frame.entry valid tables
   cases k with
-  | ordinary => exact (p.ordinary_scan_reading (frame.local tables) entry rfl accepted).1
-  | application => exact (ControlNative.Application.body_reading p (frame.family tables) entry (statement_prior file start info) accepted).1.reading
+  | ordinary => exact ControlNative.Ordinary.body_source p (frame.local tables) entry accepted
+  | application =>
+    obtain ⟨code, anchored, original⟩ := ControlNative.Application.body_source p (frame.family tables) entry
+      (statement_prior file start info) accepted
+    exact ⟨code, anchored, original.source, original.traits⟩
 
 /-- A positive result of either original Main body reader supplies its own
 statement block. All recursive function and procedure calls use the reached
@@ -71,7 +103,7 @@ theorem AtBegin.blockAt {p args initial stores read final rows checks inherited}
     (accepted : (mainScan p.file kind (bodyEntry p.file read assigned output) p.library).scan.position ≠ 0) :
     let start := bodyEntry p.file read assigned output
     let env : Statements.Environment := ⟨final.functions, final.procedures, library⟩
-    ∃ code, BlockAt p.file start p.library env (mainScan p.file kind start p.library) code := by
+    ∃ code, BlockAt p.file start p.library env (mainScan p.file kind start p.library) code kind := by
   let start := bodyEntry p.file read assigned output
   let scope := statementScope p.file start p.library
   let input := applicationOf (bodyOf start)
@@ -87,15 +119,15 @@ theorem AtBegin.blockAt {p args initial stores read final rows checks inherited}
     exact kind.rebind raw scope same input .endOnly true
   have positive : after.scan.position ≠ 0 := equal ▸ accepted
   have frame := source.statementFrame typed earlier assigned output
-  have reading := statement_reading frame valid tables kind positive
-  obtain ⟨code, original, _, binders, _, calls⟩ := reading.calls matched
+  obtain ⟨code, anchored, original, _, binders, _, selectedCalls⟩ := statement_reading frame valid tables kind positive
+  have calls := matched.block selectedCalls
   have selected : tables scope.catalog = static := ControlNative.Ordinary.atCatalog_selected ..
   change Composition p.file scope.ctx scope.catalog (tables scope.catalog) localLayout
     (initializerLengths p.file.prefixBytes scope.ctx) input code after at original
   have readers : Statements.ReaderFacts p.file scope.ctx scope.catalog (tables scope.catalog)
     (initializerLengths p.file.prefixBytes scope.ctx) := (frame.entry valid tables).readers
   rw [selected] at original readers
-  exact ⟨code, equal.symm ▸ (show BlockAt p.file start p.library _ after code from ⟨original, binders, calls, readers⟩)⟩
+  exact ⟨code, equal.symm ▸ (show BlockAt p.file start p.library _ after code kind from ⟨anchored, original, binders, calls, readers⟩)⟩
 
 theorem mainLayout (schema : StateSchema) (analysis : Integer.Analysis) : localLayout.Context schema analysis := by
   constructor
@@ -106,7 +138,7 @@ theorem mainLayout (schema : StateSchema) (analysis : Integer.Analysis) : localL
 
 /-- The one recovered block discharges its obligations on every syntactic
 branch and executes on the actual initialized Main store and process input. -/
-theorem BlockAt.execute {file start info env after code} (block : BlockAt file start info env after code)
+theorem BlockAt.execute {file start info env after code kind} (block : BlockAt file start info env after code kind)
     (prefixValid : env.functions.Valid info.stateSchema) (callable : ProcedureCall.Callable env info.stateSchema)
     (valid : info.stateSchema.Valid) {runtime : Statements.Runtime}
     (fit : runtime.Fits (contextOf start) localLayout info.stateSchema ((contextOf start).flow (bodyOf start).facts)) :
