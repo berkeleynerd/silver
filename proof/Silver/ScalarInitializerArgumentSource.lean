@@ -30,7 +30,7 @@ binding computations. Only its Value_Result aggregate gains the explicit empty
 effect, whose projection is exactly the established argument interpretation. -/
 def bodyTokens : List String :=
   Expressions.argumentBody.render.takeWhile (· != "first_index") ++
-  expectedTokens "First_Index => Scalars.Singleton (1), Last_Index => (0, Max_Source_Length), Reads => Scalar_Expressions.No_Reads), False, Following) with delta Dynamic_First => First, Dynamic_After => After)"
+  expectedTokens "First_Index => Scalars.Singleton (1), Last_Index => (0, Max_Source_Length), Reads => Scalar_Expressions.No_Reads), False, Following) with delta Dynamic_First => First, Dynamic_After => After))"
 
 def header : List String := expectedTokens "(Text : String; State : Parser_State) return Parser_State"
 
