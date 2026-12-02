@@ -3140,3 +3140,32 @@ The complete regression, native audit, final combined Lean/module/source audit,
 Rosetta reconciliation and independent delivery review remain outstanding.
 The active regression's failures are not relabelled as success by the focused
 repair checks. No solver-memory experiment, feature completion or merge is claimed.
+
+
+## Physical-library review and callee checkpoint — December 2, 14:24 UTC
+
+The [Fable 5.2 Max physical-library review](../../reviews/review-scalar-physical-library-20261202/README.md)
+finished successfully after 1,862.8 seconds. It confirms the shared-worker
+induction is a derivation, but finds omitted Ada type facts in two premise
+domains, making the source/typed-result requirements inconsistent on values
+that Ada cannot represent. F1 is accepted as a delivery blocker: restore native
+flow/count bounds even on default frames and require actual library metadata
+typing. Prove the two affected return facts and carry the native facts through
+single/packed consumers. The response retains every finding and distinguishes
+the required domain/claim corrections from the optional corroborating witness.
+This does not alter admitted Silver inputs, runtime code or solver limits.
+
+Local-callee work `d61ba7040b` and `207b40d991` is integrated as `9195ff9f62`
+and `e28273d844`. Run `20261202T141504-53af8fe30a76` passed 1,351 build jobs
+and audited 1,335 modules / 183,865 declarations. It covers the concrete local
+declaration order and all callee operands/branches/loops/returns, with the single
+tool observation tied to precisely the same initialized stores and runtime.
+Package-default adapter `4b606f2788` (integration `6524fab53d`) passed
+`20261202T141139-09bed8d47d6b`, 203,135 declarations. These checks predate F1's
+central validity changes; affected consumers must be rechecked after the repair.
+
+The native run has progressed from Application_Statement to Application_Tail;
+its final Output_Profile report and terminal audit are still pending. The full
+regression and independent remaining targets of the frozen source batch continue.
+All failed source comparisons and earlier focused attempts retain their status.
+No feature completion or merge is claimed.

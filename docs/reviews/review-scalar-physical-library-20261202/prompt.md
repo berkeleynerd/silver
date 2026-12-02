@@ -1,0 +1,29 @@
+Review the new physical scalar-reader source/contract connection for Silver #444/#470 at 7baa9fd2add44c6ad1f976be92de867e7ba4b5c9. Use Claude Fable 5.2 Max. This is a bounded independent proof-design review of an unfinished delivery, not final capability acceptance. Use Read, Glob and Grep only; no edits, proofs, builds, tests, experiments, GitHub actions, further agents or Worca. Return the report as your final response; the launcher retains it.
+
+Read AGENTS.md, oracle.md, the relevant source-correspondence/tool-boundary paragraphs of docs/assurance.md and docs/trusted-boundary.md, and the earlier docs/reviews/review-scalar-current-endpoint-20261202/report.md. The current batch requires canonical source readings and complete check inventories, selected before runtime arguments, with automatic discharge and original-source execution under the existing documented Ada/frontend/native-tool assumptions. Do not demand a new general verified Ada parser, another compiler implementation, kernel replay or adversarial-artifact defenses. Recommend the smallest necessary repair for this local single-developer project.
+
+The concrete question: do the new PhysicalSource body interpretations and native forward-contract interpretations soundly supply the one PhysicalLibrary used at all original call sites, or do they hide an additional desired-result assumption, inconsistent domain, omitted actual callee or unproved semantic join? Distinguish the ordinary documented restricted-Ada/frontend interpretation and verified native contracts from a new assumption about the semantic source-program answer. If consistency needs further work, identify the exact minimal missing witness or conflicting clauses; do not request an unconditional complete native execution model merely because the provider is a structure parameter.
+
+Prioritize these modules, following dependencies only where needed:
+- proof/Silver/ScalarCallPhysicalSourceInteger.lean
+- proof/Silver/ScalarCallPhysicalSource.lean
+- ../inputs/source-facade-draft.lean (unvalidated draft of ScalarCallPhysicalSourceChecks; deliberately outside the frozen code snapshot)
+- proof/Silver/ScalarCallPhysicalLibrary.lean
+- proof/Silver/ScalarCallPhysicalReading.lean
+- proof/Silver/ScalarInitializerPackedContext.lean
+- proof/Silver/ScalarOutputReaderContractMeaning.lean
+- proof/Silver/ScalarCallConditionNativeModelContracts.lean
+- the checked scalar/condition/String source bodies and native src/silver_output_profile.adb declarations those files select.
+
+Check specifically:
+1. The selected typed body and forward contract really come from the same complete source tokens as their exact actual native callees. Token equality alongside an unrelated already-assumed complete reading is insufficient. If a Selected interpretation is stronger than needed (e.g. unrestricted alternative rendering trees), give a concrete consequence or smallest bounded correction.
+2. Body equations and returned facts cover their full actual Ada precondition domains, including rejected/empty values, all array-read policies, both Allow_Sign settings, arbitrary valid active flows and initializer interval cells, default frames and original cursor bounds. Do not conflate the smaller reached application domain with a native helper's complete contract.
+3. Shared recursive Integer/Condition/String/user calls use the same physical workers and actual incoming arguments. The reached-grammar equality must be derived by the current induction, not supplied by a renamed equivalence premise. Preserve nested actual read effects and nominal array selection.
+4. Explain what actualSources/library establishes and what its explicit Execution/NativeContracts parameters still mean. Compare with the repository's existing restricted-Ada source correspondence and native verification assumptions. Check whether a separate joint inhabitant is required here for a specific claimed result, or would merely duplicate existing justified interpretation.
+5. Identify any precise requirement the two Main consumers must satisfy when instantiating this family. Their final assembly and complete callee String-bound export are still in progress and already tracked; do not report their known unfinished state as a newly discovered shipped-main defect.
+
+The source-file facade in the auxiliary input is an unvalidated draft, not a passing source check. Inspect its intended selection and distinguish it from the checked constructor. Current packed upper interpretation has an inhabited relational ToolContract model for each context; an unconditional joint raw PhysicalLibrary provider has not been constructed. Assess whether that distinction is a concrete required assurance gap rather than assuming either answer. Pay particular attention to the String context, flow and initializer cells, packed source floor, caller count and complete returned record storage.
+
+Evidence scope: focused physical-reader/library and constructor checks have passed (latest constructor run 20261202T134220-fc6aac58bf09, 85,703 audited declarations); the complete native and delivery source audits remain running. The combined seven-target endpoint checkpoint passed at 1b3e37eec6 (206,734 declarations) before the latest family additions. A full 873-test regression is active on a separate frozen checkout. None constitutes final validation of this target. This review must inspect statements and bindings rather than infer correctness from those totals.
+
+Report concrete findings first, with severity, file/line, smallest affected theorem or claim, reason and proportionate repair. Then state what is established, what remains a documented assumption, and the minimal consumer/validation work still required. Clearly label inference and unverified claims. If no consequential defect is found, name the paths checked and limits of the review. Do not invent timings, rerun obligations or broaden this into an unrestricted repository audit.
