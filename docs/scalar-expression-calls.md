@@ -488,3 +488,15 @@ and independent delivery review remain required before a completion claim.
 | --- | --- |
 | Existing proof threads continue under their previously recorded Astra Max selection; live runtime model/effort and whole-team cost remain unreported. | The original mixed package prefix, packed application program, physical Character/scalar condition records and complete current model headers pass focused checks. The package object proof now retains both its full scalar forward contract and its default/global versus catalogue-aware local return. The [05:30 packet](evidence/scalar-expression-calls-444-20261130/README.md#package-program-and-current-physical-contracts--december-2-0530-utc) retains all 17 terminal attempts, including nine failures. Ordered initialization and current source aggregates remain in progress. |
 | Routine evidence and resource observations; no new model selection recorded in this continuation. | All eighteen original native failures and affected callers remain covered by focused successes at the original policy. Complete native verification and the single output certificate continue unchanged. No larger solver-memory experiment has been needed; complete assurance, final regression/Rosetta reconciliation and independent review remain required. |
+
+### December 2, 06:03 UTC continuation
+
+The existing proof threads retain their previously recorded Astra Max
+selection; live runtime settings and whole-team cost remain unreported.
+The [current reader/caller checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#current-reader-and-caller-integration--december-2-0603-utc)
+records four further integrated focused proofs, a separate Boolean-object
+worker success, and all sixteen terminal attempts. A text-contract excerpt
+compiled but failed the input-stability guard before audit; it remains failed.
+The next check freezes the complete proof inventory. Source interface migration,
+ordered program initialization and the complete delivery gates remain pending.
+No native source or solver policy changed in this round.

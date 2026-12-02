@@ -2429,3 +2429,42 @@ old mathematical model is still useful. These edits remain unvalidated at this
 cutoff. The complete Lean/source audit, final regression and Rosetta
 reconciliation, and independent delivery review remain outstanding. PR #466
 is draft; no merge or supported-capability claim is made.
+
+## Current reader and caller integration — December 2, 06:03 UTC
+
+The [terminal-run index](resumed-0603-dec2-run-index.json) retains sixteen
+attempts started after 05:30 and completed by this cutoff: five successes and
+eleven failures. The artifact manifest includes their original events, logs
+and available focused audit records. Failed attempts remain failed.
+
+| Delivery integration | Worker evidence | Scope and remaining boundary |
+| --- | --- | --- |
+| `12064a7cd3` (worker `66cfa89914`) | `20261202T053015-e977926e8e73`, 133 modules / 15,454 declarations | Both hiding masks and source-selected local/package function heads, checked on an exact excerpt. Full-source consumer integration remains pending. |
+| `04202f3092` (worker `93973d546c`) | `20261202T054537-7c2fb318f4bf`, 830 modules / 73,380 declarations | Both scalar condition targets, flows and read effects from reached operands. The old wrapper is retained without narrowing its input domain. |
+| `cd9b9120cf` (worker `e0b183eae4`) | `20261202T054746-7399b4c9a763`, 572 modules / 50,868 declarations | Boolean leaf and interval-valued Boolean component, including the exact 91-line excerpt. Authoritative full-file binding remains pending. |
+| `5324dc3c5d` (worker `d16569c695`) | `20261202T054903-7e60d763c001`, 107,643 declarations | Current global/local package object calls, complete Compose result records and default scalar/array bound readers. Public scalar interpretation lemmas moved into `ScalarExpressionImportMeaning`; they were not removed. |
+| Worker-only `b931a48c3f` at this cutoff | `20261202T055616-bde5b691e578`, 573 modules / 50,654 declarations | Original Boolean literal/object read masks and watched-object flag for all catalogue roles. Delivery integration and the array/function arms remain pending. |
+
+Run `20261202T054054-9c4727bbb969` compiled the text-contract module and its
+4,043-token exact source fragment (686 seconds), then failed the shared proof
+inventory check before the fresh audit because the lead added independent draft
+modules during the run. It is not a successful validation. The runner diagnostic
+records the cause and the next frozen-input check. The lead's process sample
+observed `VmHWM` 27,287,704 kB (about 26 GiB); no OOM or configured memory-limit
+failure was observed. Subsequent worker excerpts use separate per-helper checks.
+The follow-up batch is frozen, but has new String worker tactic errors; its
+productive fragment recompilation is being preserved while an isolated worker
+repairs those proofs. This is not a solver-resource diagnosis.
+
+At this cutoff all eight chunks of the unchanged output source certificate
+had built; the join and fresh audit were still running on CPU 6. Complete
+native verification continued on CPUs 0–3 with no terminal result. The host
+detects eight CPUs, and the observed proof threads remained within guest
+CPUs 0–7. The source and contract repairs preserve the existing 60-second /
+1,000 MB native solver policy; no 4,000 MiB comparison has been needed.
+
+These remain focused cached builds and fresh scoped axiom audits, not a
+complete Lean/source checkpoint or independent kernel replay. Current source
+facades, ordered program initialization, final native and Lean assurance,
+regression/Rosetta reconciliation and independent delivery review remain open.
+PR #466 remains draft and the feature is incomplete.
