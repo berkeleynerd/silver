@@ -20,6 +20,24 @@ def profileCandidate : List String := [
   ".", "element_array", ":=", "silver_array_bindings", ".", "empty_values", ";", "elaborating", ":", "boolean", ":=", "false", ";", "array_reads", ":", "scalar_expressions",
   ".", "array_read_mode", ":=", "scalar_expressions", ".", "all_elements", ";", "facts", ":", "scalar_flow", ":=", "no_scalar_flow", ";", "declaration_count", ":", "scalar_expressions",
   ".", "binding_count", ":=", "0", ";", "exec_context", ":", "body_context", ":=", "no_body_context", ";", "catalog", ":", "function_catalog", ":=", "no_functions",
+  ";", "watch", ":", "watched_object", ":=", "no_watched_object", ")", "return", "scalar_expressions", ".", "expression_result", "with", "global", "=>", "null", ",",
+  "pre", "=>", "(", "runtime", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in",
+  "1", "..", "max_source_length", "and", "then", "position", "<=", "text", "'", "last", "+", "1", "and", "then", "valid_read_inputs", "(",
+  "text", ",", "exec_context", ",", "facts", ",", "catalog", ")", "and", "then", "scalar_expressions", ".", "valid_environment", "(", "text", ",",
+  "names", ")", "and", "then", "valid_name_state", "(", "text", ",", "mask_first", ",", "mask_after", ")", "and", "then", "silver_array_bindings", ".",
+  "valid_metadata", "(", "text", ",", "arrays", ")", ",", "static", "=>", "same_read_tables", "(", "exec_context", ",", "catalog", ",", "names",
+  ",", "arrays", ",", "elaborating", ",", "declaration_count", ")", ")", ",", "post", "=>", "(", "runtime", "=>", "read_integer_expression", "'",
+  "result", ".", "after", "=", "0", "or", "else", "(", "read_integer_expression", "'", "result", ".", "after", "in", "position", "+",
+  "1", "..", "text", "'", "last", "+", "1", "and", "then", "read_integer_expression", "'", "result", ".", "operands", ">", "0",
+  ")", ",", "static", "=>", "valid_result_reads", "(", "catalog", ",", "watch", ",", "read_integer_expression", "'", "result", ".", "after", ",",
+  "read_integer_expression", "'", "result", ".", "reads", ")", ")", ",", "subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'",
+  "last", "+", "1", ")", "-", "position", ",", "decreases", "=>", "20", ")", ";",
+  "function", "read_integer_expression", "(", "text", ":", "string", ";", "position", ":", "literal_position", ";", "names", ":", "scalar_expressions", ".", "environment",
+  ";", "mask_first", ":", "literal_position", ":=", "0", ";", "mask_after", ":", "literal_position", ":=", "0", ";", "allow_sign", ":", "boolean",
+  ":=", "true", ";", "arrays", ":", "silver_array_bindings", ".", "metadata", ":=", "silver_array_bindings", ".", "empty_metadata", ";", "initials", ":", "silver_array_bindings",
+  ".", "element_array", ":=", "silver_array_bindings", ".", "empty_values", ";", "elaborating", ":", "boolean", ":=", "false", ";", "array_reads", ":", "scalar_expressions",
+  ".", "array_read_mode", ":=", "scalar_expressions", ".", "all_elements", ";", "facts", ":", "scalar_flow", ":=", "no_scalar_flow", ";", "declaration_count", ":", "scalar_expressions",
+  ".", "binding_count", ":=", "0", ";", "exec_context", ":", "body_context", ":=", "no_body_context", ";", "catalog", ":", "function_catalog", ":=", "no_functions",
   ";", "watch", ":", "watched_object", ":=", "no_watched_object", ")", "return", "scalar_expressions", ".", "expression_result", "is", "(", "declare", "head", ":",
   "constant", "scalar_expressions", ".", "expression_result", ":=", "read_signed_term", "(", "text", ",", "position", ",", "names", ",", "mask_first", ",", "mask_after",
   ",", "allow_sign", ",", "arrays", ",", "initials", ",", "elaborating", ",", "array_reads", ",", "facts", ",", "declaration_count", ",", "exec_context",
@@ -114,6 +132,7 @@ theorem candidate_checked : Checked profileCandidate scalarCandidate where
   constraintType := by decide +kernel
   staticType := by decide +kernel
   scalarType := scalar_record_source
+  scalarDeclaration := by decide +kernel
   scalarSpecialization := by decide +kernel
 
 end Silver.ApplicationPackageDeclarations.ObjectSourceChecks

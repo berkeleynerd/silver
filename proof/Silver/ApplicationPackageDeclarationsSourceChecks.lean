@@ -1,6 +1,6 @@
 module
 
-public import Silver.ApplicationPackageDeclarationsObjectSourceCandidate
+public import Silver.ScalarInitializerPackageGlobalSourceChecks
 public import Silver.ApplicationPackageDeclarationsSignatureSourceCandidate
 public import Silver.ApplicationPackageDeclarationsSpecificationSourceCandidate
 public import Silver.ApplicationPackageBooleanInitializerCandidate
@@ -33,39 +33,6 @@ theorem actual_checked : Checked Source.outputBodyTokens where
     decide +kernel
 
 end BooleanInitializer
-
-namespace ObjectSourceChecks
-
-theorem actual_checked : Checked Source.outputBodyTokens Source.scalarExpressionSpecTokens where
-  wellFormed := candidate_checked.wellFormed
-  bodyScopes := candidate_checked.bodyScopes
-  named := candidate_checked.named
-  bodySource := by
-    refine Eq.trans ?_ candidate_checked.bodySource
-    decide +kernel
-  headerSource := by
-    refine Eq.trans ?_ candidate_checked.headerSource
-    decide +kernel
-  objectType := by
-    refine Eq.trans ?_ candidate_checked.objectType
-    decide +kernel
-  invalidObject := by
-    refine Eq.trans ?_ candidate_checked.invalidObject
-    decide +kernel
-  constraintType := by
-    refine Eq.trans ?_ candidate_checked.constraintType
-    decide +kernel
-  staticType := by
-    refine Eq.trans ?_ candidate_checked.staticType
-    decide +kernel
-  scalarType := by
-    refine Eq.trans ?_ candidate_checked.scalarType
-    decide +kernel
-  scalarSpecialization := by
-    refine Eq.trans ?_ candidate_checked.scalarSpecialization
-    decide +kernel
-
-end ObjectSourceChecks
 
 namespace ReaderSourceChecks
 
