@@ -64,7 +64,7 @@ private theorem actual_at (s : Site file) (out : Workers.Outputs) {facts q} (for
     | some r => (r.result, effects s.inputs.effects r)
   cases h : (s.readers.condition s.policy.mode).read facts q <;> rfl
 
-private theorem leaf_at (s : Site file) (tables : Tables s) (out : Workers.Outputs) {facts p}
+theorem leaf_at (s : Site file) (tables : Tables s) (out : Workers.Outputs) {facts p}
     (start : file.first ≤ p) (legal : s.inputs.outputDomain p facts facts.count)
     (child : ∀ q, p < q → q ≤ file.prefixBytes.length + 1 → out.read .condition s.inputs q facts facts.count =
       project s.inputs.effects facts ((s.readers.condition s.policy.mode).read facts q)) :
