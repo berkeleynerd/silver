@@ -43,7 +43,7 @@ The read workers' contract equalities are supplied separately. -/
 structure BodyEquations (a : Physical) (user : UserCall) (f : Frame) (text : Source) (m : ArrayReadMode) : Prop where
   atom : ∀ p, p ≤ text.length + 1 → (a.readers m).read f text .atom p =
     AtomSource.evaluate (AtomSource.modelCalls user (indexAt a.expressionAt)) f text p m
-  group : ∀ p, p ≤ text.length + 1 → (a.readers m).read f text .group p =
+  group : ∀ p, 0 < p → p ≤ text.length + 1 → (a.readers m).read f text .group p =
     GroupSource.groupBody.eval (a.groups m) f text (groupEntry p)
   primary : ∀ p, p ≤ text.length + 1 → (a.readers m).read f text .primary p =
     primaryBody.eval modelPrimitives (a.readers m) f text (positionLocals p false)
@@ -61,7 +61,7 @@ structure BodyEquations (a : Physical) (user : UserCall) (f : Frame) (text : Sou
     tailModelBody.eval modelPrimitives (a.readers m) f text (operatorLocals v level)
   step : ∀ v outer, ValueDomain text v → a.groupStepAt m f text v outer =
     GroupSource.stepBody.eval (a.groups m) f text {groupState v 0 with hasOuter := outer}
-  groupModel : ∀ v n, ValueDomain text v → a.groupTailAt m f text v n =
+  groupModel : ∀ v n, ValueDomain text v → NaturalArgument n → a.groupTailAt m f text v n =
     GroupSource.tailBody.eval (a.groups m) f text (groupState v n)
 
 /-- Widths of the native result fields and upper cursor bounds used when

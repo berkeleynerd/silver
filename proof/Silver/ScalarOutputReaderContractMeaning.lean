@@ -59,7 +59,7 @@ structure Verified (a : Physical) (c : Predicate.Native.Context) (f : Frame) (te
     let out := h.result a f text mode p target sign
     out.Typed ∧ positionPost text p out ∧ effectResult (effectInputs c f text mode) out
   value : ∀ h : ValueHelper, ∀ v level outer n, ValueDomain text v →
-    (h = .groupTail → n ≤ Silver.Integer.maxValue.toNat) →
+    (h = .groupTail → NaturalArgument n) →
     let out := h.result a f text mode v level outer n
     out.Typed ∧ h.post text v out ∧ ((effectInputs c f text mode).validReads v.reads → effectResult (effectInputs c f text mode) out)
 

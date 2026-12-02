@@ -106,6 +106,6 @@ theorem canonical_refines (user : UserCall) {f : Frame} {text : Source} (users :
     (metadata : ArrayBindings.ValidTable text f.arrays) (m : ArrayReadMode) :
     Refines ((canonical user).readers m) ((canonical user).groups m) f text where
   operators v level dv := operatorWorker_eq level _ (operandBound user users metadata m level) v dv.2
-  closedGroups v n _ := groupLoop_eq _ _ n v
+  closedGroups v n _ _ := groupLoop_eq _ _ n v
 
 end Silver.ScalarExpression.Native.OutputReader.FlatReader

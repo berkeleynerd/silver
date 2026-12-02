@@ -44,6 +44,9 @@ structure Record extends CursorState where
 def Valid (text : Source) (s : CursorState) : Prop :=
   s.position ≤ text.length + 1 ∧ (s.position = 0 ∨ s.leading + s.nested < s.position)
 
+def Record.Typed (s : Record) : Prop :=
+  s.position ≤ maxSourceLength + 1 ∧ s.leading ≤ maxSourceLength ∧ s.nested ≤ maxSourceLength
+
 def terminal (found : Bool) : Record := ⟨⟨0, 0, 0, false⟩, found⟩
 
 def nextRecord (s : Record) : Step → Record
@@ -87,10 +90,11 @@ def modelBody (recurse : Record → Bool) (text : Source) (s : Record) (m : Mark
 
 /-- Any interpretation of the ghost declaration's own body agrees with the
 executable loop. The proof also works with Found set on entry. -/
-theorem model_eq (text : Source) (m : Mark) (model : Record → Bool)
-    (equation : ∀ s, Valid text s.toCursorState → model s = Contracts.modelBody model text s m)
-    (s : Record) (valid : Valid text s.toCursorState) : model s = loop text m s.toCursorState valid.1 := by
-  rw [equation s valid]
+theorem model_eq (text : Source) (size : text.length ≤ maxSourceLength) (m : Mark) (model : Record → Bool)
+    (equation : ∀ s, Valid text s.toCursorState → s.Typed → model s = Contracts.modelBody model text s m)
+    (s : Record) (valid : Valid text s.toCursorState) (typed : s.Typed) :
+    model s = loop text m s.toCursorState valid.1 := by
+  rw [equation s valid typed]
   cases chosen : Native.step text s.toCursorState m with
   | finished yes =>
     have done : loop text m s.toCursorState valid.1 = yes := by rw [loop]; split <;> grind
@@ -107,20 +111,28 @@ theorem model_eq (text : Source) (m : Mark) (model : Record → Bool)
         have same := Step.next.inj (taken.symm.trans chosen)
         subst other
         rfl
+    have nextTyped : (⟨row, s.found⟩ : Record).Typed := by
+      change row.position ≤ maxSourceLength + 1 ∧ row.leading ≤ maxSourceLength ∧ row.nested ≤ maxSourceLength
+      have depth := h.1.2.resolve_left nz
+      have upper := h.1.1
+      omega
     rw [more]
     simpa only [modelBody, physicalStep, chosen, nextRecord, ite_eq_right nz] using
-      model_eq text m model equation ⟨row, s.found⟩ h.1
+      model_eq text size m model equation ⟨row, s.found⟩ h.1 nextTyped
 termination_by text.length + 1 - s.position
 decreasing_by have within := valid.1; have upper := h.1.1; change text.length + 1 - row.position < _; omega
 
-theorem Checked.loop_model {tokens} (checked : Checked tokens) (text : Source) (m : Mark) (p : Nat) (within : p ≤ text.length + 1)
-    (model : Record → Bool) (equation : ∀ s, Valid text s.toCursorState → model s = Contracts.modelBody model text s m) :
+theorem Checked.loop_model {tokens} (checked : Checked tokens) (text : Source)
+    (size : text.length ≤ maxSourceLength) (m : Mark) (p : Nat) (within : p ≤ text.length + 1)
+    (model : Record → Bool) (equation : ∀ s, Valid text s.toCursorState → s.Typed →
+      model s = Contracts.modelBody model text s m) :
     Source.expressionBody "group_mark_model" tokens = some modelTokens ∧
     model ⟨⟨p, 0, 0, decide (m = .booleanOperator)⟩, false⟩ = contains text p m := by
   let s : Record := ⟨⟨p, 0, 0, decide (m = .booleanOperator)⟩, false⟩
   have valid : Valid text s.toCursorState := ⟨within, by change p = 0 ∨ 0 + 0 < p; omega⟩
+  have typed : s.Typed := ⟨Nat.le_trans within (Nat.succ_le_succ size), Nat.zero_le _, Nat.zero_le _⟩
   refine ⟨checked.modelBody, ?_⟩
-  exact (model_eq text m model equation s valid).trans ((loop_eq text m s.toCursorState within).trans
+  exact (model_eq text size m model equation s valid typed).trans ((loop_eq text m s.toCursorState within).trans
     (by simp only [contains, dite_eq_left within]; rfl))
 
 end Silver.ScalarFunctions.Occurrence.Mixed.GroupScan.Native.Contracts

@@ -17,6 +17,29 @@ private theorem rightDomain {text : Source} {heads : Nat → FullResult} (base :
   · exact termDomain base
   · exact factorDomain base
 
+/-- All value-only call sites embed their initializer values into physical
+interval slots. Inactive slots receive the native singleton zero. -/
+theorem default_frame_contracts {text : Source} {names : Environment} {first after : Nat}
+    {arrays : ArrayBindings.Table} {values : ArrayBindings.Initials} (valid : ValidText text)
+    (named : ValidEnvironment text names) (mask : ValidMask text first after)
+    (metadata : ArrayBindings.ValidTable text arrays) (initials : ArrayBindings.ValidInitials values)
+    (elaborating : Bool) :
+    FrameDomain text { names := [], dynamicFirst := 0, dynamicAfter := 0 }
+      (defaultFrame names first after arrays
+        (ArrayBindings.InitializerCells.ofList (values.map Integer.Interval.singleton)) elaborating) := by
+  refine ⟨rfl, valid, named, mask, metadata, ?_, Nat.zero_le _, FunctionBindings.valid_empty text,
+    IntegerSubtypes.valid_empty text, Nat.zero_le _, fun allowed => False.elim (allowed rfl)⟩
+  intro slot _ _
+  change (ArrayBindings.InitializerCells.ofList (values.map Integer.Interval.singleton) slot).Bounded
+  have cell : ArrayBindings.InitializerCells.ofList (values.map Integer.Interval.singleton) slot =
+      Integer.Interval.singleton (ArrayBindings.initialValue values slot) := by
+    simp only [ArrayBindings.InitializerCells.ofList, ArrayBindings.initialValue,
+      List.getD_eq_getElem?_getD, List.getElem?_map]
+    cases values[slot - 1]? <;> rfl
+  rw [cell]
+  have endpoints := ArrayBindings.initialValue_inRange initials slot
+  exact ⟨endpoints, endpoints⟩
+
 theorem canonical_returns (user : UserCall) {f : Frame} {text : Source} (valid : ValidText text)
     (users : UserCursor user f text) (metadata : ArrayBindings.ValidTable text f.arrays)
     (m : ArrayReadMode) (base : ReaderDomain text (primary user f text m)) : Returns (canonical user) f text m where
@@ -33,7 +56,7 @@ theorem canonical_bodies (user : UserCall) {f : Frame} {text : Source} (valid : 
     (users : UserCursor user f text) (metadata : ArrayBindings.ValidTable text f.arrays)
     (m : ArrayReadMode) (base : ReaderDomain text (primary user f text m)) : BodyEquations (canonical user) user f text m where
   atom _ _ := rfl
-  group p within := by
+  group p _ within := by
     simp only [canonical, groupAt, GroupSource.group_denotation, Physical.groups, groupEntry, groupCallbacks, groupLoop_eq]
     rfl
   primary p within := by
@@ -64,7 +87,7 @@ theorem canonical_bodies (user : UserCall) {f : Frame} {text : Source} (valid : 
     simp only [canonical, Physical.groups, groupState, groupStep, ↓reduceIte, reduceCtorEq]
     rw [operatorWorker_eq .multiplying _ (fun q h => (factorDomain base q h).2) _ closed.2,
       operatorWorker_eq .adding _ (fun q h => (termDomain base q h).2) _ prod.2]
-  groupModel v n _ := by
+  groupModel v n _ _ := by
     symm
     exact GroupSource.tail_model _ _ _ _ _ _ (fun _ => rfl) (fun _ _ _ => rfl)
 

@@ -45,20 +45,28 @@ theorem groupStep_eq (valid : ValidText text) (v : FullResult) (outer : Bool) (d
       · exact b.add_eq rt workers _ productDomain
 
 include b rt workers in
-theorem closed_eq (valid : ValidText text) (v : FullResult) (n : Nat) (dv : ValueDomain text v) :
+theorem closed_eq (valid : ValidText text) (v : FullResult) (n : Nat) (dv : ValueDomain text v)
+    (allowed : NaturalArgument n) :
     a.closedGroups m f text v n = groupTail text
       (OutputReader.factor text (a.primaries f text m)) (OutputReader.term text (a.primaries f text m)) n v :=
   TailContracts.read_closed_groups workers _ _ (fun v outer domain => b.groupStep_eq rt workers valid v outer domain)
-    (fun v outer domain => rt.step v outer domain) (fun v n domain => b.groupModel v n domain) n v dv
+    (fun v outer domain => rt.step v outer domain) b.groupModel n v dv allowed
 
 include b rt workers in
-theorem physicalGroup_eq (valid : ValidText text) {p : Nat} (within : p ≤ text.length + 1) :
+theorem physicalGroup_eq (valid : ValidText text) {p : Nat} (positive : 0 < p) (within : p ≤ text.length + 1) :
     (a.readers m).read f text .group p = groupAt a.primaries f text m p := by
-  have origin := (openings_bounds text p 0 within).2.1
+  have bounds := openings_bounds text p 0 within
+  have origin := bounds.2.1
+  have count := bounds.2.2.2
+  have cap : text.length + 1 ≤ Silver.Integer.maxValue.toNat :=
+    Nat.le_trans (Nat.succ_le_succ valid.2) (by decide)
+  have allowed : NaturalArgument (openings text p 0 within).additional := by
+    change _ ≤ Silver.Integer.maxValue.toNat
+    omega
   have dv := rt.integer _ true origin
-  rw [b.group p within, GroupSource.group_denotation, groupAt_eq _ _ _ _ within]
+  rw [b.group p positive within, GroupSource.group_denotation, groupAt_eq _ _ _ _ within]
   simp only [Physical.groups, groupEntry, dite_eq_left within]
-  rw [b.closed_eq rt workers valid _ _ dv, b.integer_eq rt workers origin true]
+  rw [b.closed_eq rt workers valid _ _ dv allowed, b.integer_eq rt workers origin true]
   rfl
 
 private theorem physicalIndexAt (q target : Nat)
@@ -95,7 +103,7 @@ theorem physicalPrimary_eq (valid : ValidText text) {p : Nat} (within : p ≤ te
   · simp only [primaryStep, opened, ↓reduceIte]
     exact (b.atom p within).trans (physicalAtomAt m indices)
   · simp only [primaryStep, opened, ↓reduceIte]
-    exact b.physicalGroup_eq rt workers valid (symbol_bounds within opened).2
+    exact b.physicalGroup_eq rt workers valid (Nat.pos_of_ne_zero opened) (symbol_bounds within opened).2
 
 end BodyEquations
 

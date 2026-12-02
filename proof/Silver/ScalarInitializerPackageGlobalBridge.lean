@@ -18,8 +18,9 @@ theorem global_inputs {text : Source} {names : ScalarExpression.Environment} {fi
     (valid : ValidText text) (named : ValidEnvironment text names) (mask : ValidMask text first after) :
     OutputReader.TailContracts.FrameDomain text { names := [], dynamicFirst := 0, dynamicAfter := 0 }
       (valueFrame names first after {} [] true) :=
-  ⟨rfl, valid, named, mask, ArrayBindings.ValidTable.emptyItems (ArrayBindings.valid_empty_types text),
-    FunctionBindings.valid_empty text, IntegerSubtypes.valid_empty text, Nat.zero_le _, fun allowed => False.elim (allowed rfl)⟩
+  OutputReader.FlatReader.default_frame_contracts valid named mask
+    (ArrayBindings.ValidTable.emptyItems (ArrayBindings.valid_empty_types text))
+    (by simp [ArrayBindings.ValidInitials]) true
 
 /-- The global Integer branch passes the declaration's two masks, omits the
 array table and supplies Elaborating => True. Read_Integer_Expression returns
