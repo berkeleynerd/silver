@@ -3701,3 +3701,22 @@ and Flow blob `90bf6fea1792790d7917f484306fecb414f3a1c4`. It checks the
 Reads_Flow_Bounds header/body pair and all nine Flow fields; the Joined token
 witness is byte-identical. The reviewer ran no proof or test. Validation of
 these two repairs remains pending while the existing source batch completes.
+
+### Outer and declaration checkpoint — December 2, 20:22 UTC
+
+The [response checkpoint](../../reviews/review-scalar-endpoints-20261202/README.md#outer-wrapper-and-declaration-replay--2022-utc)
+records the next three successful audits and their exact input applicability,
+including the one changed import in the declaration run. Original failed
+attempts remain failed in the retained ledger/log artifacts.
+
+The root outer-helper workspace copied the **idle** delivery proof workspace
+before `195038-ae2af82ba47a`, preserving Lake metadata and private/server
+sidecars; it reused the sibling's pinned tools. That seed had last been used
+by `183715-77e70faa257e`, after the earlier `175937` source checkpoint. It
+contained less of the now-current package closure than the scanner workspace,
+so the root focus rebuilt ordinary dependencies. A read-only cache comparison
+found only 1,056 of the 1,255 composition imports covered by the scanner's
+retained `194519` audit; no additional transfer or interruption followed.
+The first root failure, subsequent unchanged-limit repair and fresh successful
+`201709` audit are recorded separately. This is disclosed cache reuse, not
+independent kernel replay or a successful first attempt.

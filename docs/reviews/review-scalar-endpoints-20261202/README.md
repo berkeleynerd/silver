@@ -293,3 +293,52 @@ Analyze_Application composition and final endpoint transport; the three Astra
 Max subthreads own statement scanners, declaration scanners and package-unit
 completion respectively. Existing source and native jobs retain their frozen
 inputs and CPU allocations.
+
+### Outer wrapper and declaration replay — 20:22 UTC
+
+Three more focused Linux checkpoints passed on the shared CPU 5 (automatic
+one worker/thread). They are still partial validation:
+
+| Run | Scope and integration | Build / fresh audit | Audited scope |
+| --- | --- | --- | --- |
+| `20261202T201709-dfb0277099c9` | Guarded outer package callback composition; `6cd68d3b5f` (worker `5bce6d62e5`) | 10.915 s / 6.650 s | 1,257 modules, 108,700 declarations |
+| `20261202T201805-e8ffec472170` | Seven ordinary scanner variants, closed routine body and application conditional arms; `697f2758f5` (worker `463bd3e9b2`) | 14.772 s / 9.954 s | 1,310 modules, 101,842 declarations |
+| `20261202T201857-03f297c2ed3a` | Array, eager Character/String and closed-local declarations; `a808f2fdf2` (worker `ea8c098e6c`) | 10.528 s / 5.821 s | 1,344 modules, 103,463 declarations |
+
+The first two audited closures match all 1,243 and 1,297 captured proof inputs
+respectively; their other 14 and 13 modules are regenerated certificates.
+The three declaration files match their captured bytes. Its wider closure has
+1,330 matching captured inputs, 13 regenerated certificates and one changed
+import, `ScalarControlApplicationGuardEntry.lean`, whose independently checked
+pre-child guard extraction is already in delivery. The declaration owner is
+bringing that import into the next caller audit; exact combined closure parity
+is not claimed for this declaration run.
+
+The outer helper was independently inspected by `444_native_domains` (selected
+Astra Max; actual runtime settings not exposed). It retains the original source,
+charge, specification, Unit, Main and final guards and the full returned records.
+The Unit callback equality needs no successful Unit outcome; the Main callback
+is substituted only after its actual preceding guards. Concrete worker callback
+laws still need to be supplied. This is not a new application-admission premise
+or completion of finding 1.
+
+The first outer attempt `20261202T195038-ae2af82ba47a` failed after
+1,380.141 seconds of building, mostly rebuilding dependencies from the older
+idle delivery cache. Its new target took 2.3 seconds and exposed four local
+let/conditional reduction goals. Two zeta-only normalization steps repaired
+them, without changed statements or limits. The warm follow-up took 40.634
+seconds end to end (33.595 seconds after managed acquisition), including its
+fresh audit. All completed dependencies were retained.
+
+The preceding scanner attempts `20261202T194740-a3735abd5e88` and
+`20261202T201552-8a5c69e09aa2` remain failed. Declaration attempt
+`20261202T201444-9f4dbb34947a` hit the 200,000-heartbeat Lean reduction limit
+in the Character cursor helper; its later unknown-constant message was a
+consequence of that failed declaration. The successful repair uses the existing
+advance theorem with explicit inputs and controlled unfolding, at unchanged
+limits. It is distinct from native solver timeout or memory exhaustion.
+
+The application scanner's recursive caller, concrete declaration/public
+connections, package-unit completion and final source specialization remain
+under implementation or validation. Complete native/Lean assurance, applicable
+regression/Rosetta accounting and independent closing review remain required.
