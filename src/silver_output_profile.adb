@@ -1141,6 +1141,14 @@ is
       and then (if After = 0 then Reads = Scalar_Expressions.No_Reads))
      with Ghost => Static, Global => null;
 
+   function Model_Union_Reads
+     (Catalog : Function_Catalog; Watch : Watched_Object; Left, Right : Scalar_Expressions.Read_Effect)
+      return Scalar_Expressions.Read_Effect is (Scalar_Expressions.Union_Reads (Left, Right))
+     with Ghost => Static, Global => null,
+       Post => Model_Union_Reads'Result = Scalar_Expressions.Union_Reads (Left, Right)
+         and then (if Valid_Read_Effect (Catalog, Watch, Left) and then Valid_Read_Effect (Catalog, Watch, Right)
+                   then Valid_Read_Effect (Catalog, Watch, Model_Union_Reads'Result));
+
    function Binding_Read
      (Catalog : Function_Catalog; Watch : Watched_Object; Definition : Packages.Name_Span;
       Kind : Functions.Scalar_Kind; Qualified : Boolean) return Scalar_Expressions.Read_Effect is
@@ -2596,8 +2604,13 @@ is
            and then (if Catalog.Role /= No_User_Calls then Names = Exec_Context.Names)),
        Post => (Runtime => Expression_Tail'Result.After = 0
          or else Expression_Tail'Result.After in State.Position .. Text'Last + 1,
-         Static => (if Valid_Read_Effect (Catalog, Policy.Watch, State.Reads) then
-           Valid_Result_Reads (Catalog, Policy.Watch, Expression_Tail'Result.After, Expression_Tail'Result.Reads))),
+         Static => (if State.Position = 0 then Expression_Tail'Result = Invalid_Expression
+           elsif State.Complete then Expression_Tail'Result =
+             (After => State.Position, Minimum_Length => State.Minimum_Length, Static_Length => State.Static_Length,
+              Dynamic_Count => State.Dynamic_Count, Named_Seen => State.Named_Seen, Empty_Value => State.Empty_Value,
+              Reads => State.Reads, First_Index => State.First_Index, Last_Index => State.Last_Index))
+           and then (if Valid_Read_Effect (Catalog, Policy.Watch, State.Reads) then
+             Valid_Result_Reads (Catalog, Policy.Watch, Expression_Tail'Result.After, Expression_Tail'Result.Reads))),
        Subprogram_Variant => (Decreases => (Text'Last + 1) - State.Position, Decreases => 26);
    function Expression_Tail
      (Text : String; Names : Binding_Environment; State : Expression_State;
@@ -2683,6 +2696,9 @@ is
          Need_Operand => True, Complete => False, Empty_Value => False,
             Reads => Scalar_Expressions.No_Reads,
             First_Index => Scalars.Singleton (1), Last_Index => Scalars.Singleton (0));
+      Expected : constant Expression_Result := Expression_Tail
+        (Text, Names, State, Scalar_Names, Integer_Hidden, Arrays, Initials, Elaborating,
+         Context_First, Facts, Declaration_Count, Exec_Context, Catalog, Policy) with Ghost => Static;
    begin
       while State.Position /= 0 and then not State.Complete loop
          pragma Loop_Invariant (Valid_Expression_State (Text, State));
@@ -2691,24 +2707,31 @@ is
            (if not State.Need_Operand then State.Position > Position);
          pragma Loop_Invariant
            (if State.Complete then not State.Need_Operand);
-         pragma Loop_Invariant (Static =>
-           Expression_Tail (Text, Names,
-             (Position => Position, Minimum_Length => 0, Static_Length => 0, Dynamic_Count => 0,
-              Operands => 0, Depth => 0, Named_Seen => False,
-            Need_Operand => True, Complete => False, Empty_Value => False,
-            Reads => Scalar_Expressions.No_Reads,
-            First_Index => Scalars.Singleton (1), Last_Index => Scalars.Singleton (0)), Scalar_Names, Integer_Hidden, Arrays, Initials, Elaborating, Context_First,
-             Facts, Declaration_Count,
-            Exec_Context => Exec_Context, Catalog => Catalog, Policy => Policy)
-             = Expression_Tail (Text, Names, State, Scalar_Names, Integer_Hidden,
-              Arrays, Initials, Elaborating, Context_First,
-                                Facts, Declaration_Count,
-            Exec_Context => Exec_Context, Catalog => Catalog, Policy => Policy));
+         pragma Loop_Invariant (Static => Expected = Expression_Tail
+           (Text, Names, State, Scalar_Names, Integer_Hidden, Arrays, Initials, Elaborating,
+            Context_First, Facts, Declaration_Count, Exec_Context, Catalog, Policy));
          pragma Loop_Variant (Increases => State.Position);
-         State := Expression_Step (Text, Names, State, Scalar_Names, Integer_Hidden,
-          Arrays, Initials, Elaborating, Context_First,
-                                   Facts, Declaration_Count,
-            Exec_Context => Exec_Context, Catalog => Catalog, Policy => Policy);
+         declare
+            Tail : constant Expression_Result := Expression_Tail
+              (Text, Names, State, Scalar_Names, Integer_Hidden, Arrays, Initials, Elaborating,
+               Context_First, Facts, Declaration_Count, Exec_Context, Catalog, Policy) with Ghost => Static;
+            Next : constant Expression_State := Expression_Step
+              (Text, Names, State, Scalar_Names, Integer_Hidden, Arrays, Initials, Elaborating,
+               Context_First, Facts, Declaration_Count, Exec_Context, Catalog, Policy) with Ghost => Static;
+         begin
+            pragma Assert (Static => Expected = Tail);
+            pragma Assert (Static => (if Next.Position = 0 then Tail = Invalid_Expression
+              elsif Next.Complete then Tail =
+                (After => Next.Position, Minimum_Length => Next.Minimum_Length, Static_Length => Next.Static_Length,
+                 Dynamic_Count => Next.Dynamic_Count, Named_Seen => Next.Named_Seen, Empty_Value => Next.Empty_Value,
+                 Reads => Next.Reads, First_Index => Next.First_Index, Last_Index => Next.Last_Index)
+              else Tail = Expression_Tail
+                (Text, Names, Next, Scalar_Names, Integer_Hidden, Arrays, Initials, Elaborating,
+                 Context_First, Facts, Declaration_Count, Exec_Context, Catalog, Policy)));
+            State := Expression_Step (Text, Names, State, Scalar_Names, Integer_Hidden,
+              Arrays, Initials, Elaborating, Context_First, Facts, Declaration_Count,
+              Exec_Context => Exec_Context, Catalog => Catalog, Policy => Policy);
+         end;
       end loop;
       if State.Position = 0 then return Invalid_Expression; end if;
       return (After => State.Position, Minimum_Length => State.Minimum_Length, Static_Length => State.Static_Length,
@@ -5683,10 +5706,10 @@ is
                          and then not Xor_Free (Text, After, Right.After)) then Invalid_Condition (Result.When_True) else
                           Condition_Tail (Text, Context,
                             (if Selected = Short_And then
-                               (Result.Count, Right.After, Right.When_True, Joined (Result.When_False, Right.When_False), Scalar_Expressions.Union_Reads (Result.Reads, Right.Reads))
+                               (Result.Count, Right.After, Right.When_True, Joined (Result.When_False, Right.When_False), Model_Union_Reads (Catalog, Policy.Watch, Result.Reads, Right.Reads))
                              elsif Selected = Short_Or then
-                               (Result.Count, Right.After, Joined (Result.When_True, Right.When_True), Right.When_False, Scalar_Expressions.Union_Reads (Result.Reads, Right.Reads))
-                             else (Result.Count, Right.After, Incoming, Incoming, Scalar_Expressions.Union_Reads (Result.Reads, Right.Reads))),
+                               (Result.Count, Right.After, Joined (Result.When_True, Right.When_True), Right.When_False, Model_Union_Reads (Catalog, Policy.Watch, Result.Reads, Right.Reads))
+                             else (Result.Count, Right.After, Incoming, Incoming, Model_Union_Reads (Catalog, Policy.Watch, Result.Reads, Right.Reads))),
                             Selected, True, Initials => Initials, Incoming => Incoming, Original_Start => Original_Start,
               Catalog => Catalog, Policy => Policy))))))));
    function Condition_Model
@@ -5777,9 +5800,14 @@ is
       After : constant Literal_Position := Take_Token (Text, Position, Left_Parenthesis);
       Atom : constant Input_Result := (if Position = 0 or else After /= 0 then Invalid_Input else
         Read_Boolean_Leaf (Text, Context, Position, Facts, Catalog, Policy, Initials));
+      Expected : constant Condition_Result (Facts.Count) := Primary_Model
+        (Text, Context, Position, Facts, Initials => Initials, Catalog => Catalog, Policy => Policy)
+        with Ghost => Static;
    begin
       if Position = 0 then
          Invalidate_Condition (Facts, Result);
+         pragma Assert (Static => Same_Condition (Expected, Invalid_Condition (Facts)));
+         Lemma_Condition_Equality (Result, Invalid_Condition (Facts));
          --  Invalid input.
          pragma Assert (Static => Valid_Flow (Context, Result.When_True));
          pragma Assert (Static => Valid_Flow (Context, Result.When_False));
@@ -5792,9 +5820,6 @@ is
               Catalog => Catalog, Policy => Policy) with Ghost => Static;
             Close : constant Literal_Position :=
               Take_Token (Text, Inner.After, Right_Parenthesis) with Ghost => Static;
-            Expected : constant Condition_Result (Facts.Count) :=
-              Primary_Model (Text, Context, Position, Facts, Initials => Initials,
-              Catalog => Catalog, Policy => Policy) with Ghost => Static;
          begin
             --  Discharge the selected model branch before the runtime call.
             --  Logical equality retains nested array bounds as well as values.
@@ -5835,14 +5860,18 @@ is
          pragma Assert (Static => Valid_Flow (Context, Result.When_True));
          pragma Assert (Static => Valid_Flow (Context, Result.When_False));
       elsif Atom.After /= 0 then
+         pragma Assert (Static => Same_Condition (Expected, (Facts.Count, Atom.After, Facts, Facts, Atom.Reads)));
          Result.After := Atom.After;
          Result.When_True := Facts;
          Result.When_False := Facts;
          Result.Reads := Atom.Reads;
+         pragma Assert (Static => Same_Condition (Result, (Facts.Count, Atom.After, Facts, Facts, Atom.Reads)));
          pragma Assert (Static => Result = Primary_Model (Text, Context, Position, Facts, Initials => Initials,
               Catalog => Catalog, Policy => Policy));
       elsif Context.Dynamic_First = 0 then
          Invalidate_Condition (Facts, Result);
+         pragma Assert (Static => Same_Condition (Expected, Invalid_Condition (Facts)));
+         Lemma_Condition_Equality (Result, Invalid_Condition (Facts));
          --  No dynamic argument context.
          pragma Assert (Static => Valid_Flow (Context, Result.When_True));
          pragma Assert (Static => Valid_Flow (Context, Result.When_False));
@@ -5851,14 +5880,27 @@ is
          Result.After := Call_After (Text, Context.Names, Position, Names.Validity_Call, Context.Scalar_Names, Context.Array_Names, (Context.Subtype_Hiding (Names.Validity_Call)
                    or else (Context.Mask_First /= 0 and then Name_Is
                      (Text, Context.Mask_First, Context.Mask_After, Validity_Call_Word))), Context.Boolean_Names, Context.Context_First, Context.Package_First, Context.Package_After);
+         pragma Assert (Static => Same_Condition (Expected,
+           (if Result.After = 0 then Invalid_Condition (Facts) else
+              (Count => Facts.Count, After => Result.After, Reads => Scalar_Expressions.No_Reads,
+               When_True => (Facts with delta Path => Paths.Assume_Valid (Facts.Path)),
+               When_False => (Facts with delta Path => Paths.Assume_Invalid (Facts.Path))))));
          Result.When_True := Facts;
          Result.When_False := Facts;
          if Result.After = 0 then
             Invalidate_Condition (Facts, Result);
+            Lemma_Condition_Equality (Result, Invalid_Condition (Facts));
          else
             Result.When_True.Path := Paths.Assume_Valid (Facts.Path);
             Result.When_False.Path := Paths.Assume_Invalid (Facts.Path);
+            Lemma_Flow_Equality (Result.When_True, (Facts with delta Path => Paths.Assume_Valid (Facts.Path)));
+            Lemma_Flow_Equality (Result.When_False, (Facts with delta Path => Paths.Assume_Invalid (Facts.Path)));
+            pragma Assert (Static => Same_Condition (Result,
+              (Count => Facts.Count, After => Result.After, Reads => Scalar_Expressions.No_Reads,
+               When_True => (Facts with delta Path => Paths.Assume_Valid (Facts.Path)),
+               When_False => (Facts with delta Path => Paths.Assume_Invalid (Facts.Path)))));
          end if;
+         pragma Assert (Static => Same_Condition (Result, Expected));
          pragma Assert (Static => Result = Primary_Model (Text, Context, Position, Facts, Initials => Initials,
               Catalog => Catalog, Policy => Policy));
          --  Input validity predicate.
@@ -6276,6 +6318,8 @@ is
          pragma Loop_Invariant (Result.After in 1 .. Text'Last + 1);
          pragma Loop_Invariant (Valid_Condition (Context, Result));
          pragma Loop_Invariant (Operator /= No_Chain);
+         pragma Loop_Invariant (Static => (if Valid_Read_Effect (Catalog, Policy.Watch, Result'Loop_Entry.Reads)
+           then Valid_Read_Effect (Catalog, Policy.Watch, Result.Reads)));
          pragma Loop_Invariant (Result.After >= Result'Loop_Entry.After);
          pragma Loop_Invariant (Static =>
            Condition_Tail (Text, Context, Result'Loop_Entry, Short_And, False, Initials => Initials, Incoming => Incoming, Original_Start => Original_Start,
@@ -6399,22 +6443,24 @@ is
                   return;
                end if;
                declare
+                  Reads : constant Scalar_Expressions.Read_Effect := Model_Union_Reads
+                    (Catalog, Policy.Watch, Before.Reads, Right.Reads) with Ghost => Static;
                   Combined : constant Condition_Result (Active_Count) :=
                     (if Selected = Short_And then
-                       (Active_Count, Right.After, Right.When_True, Joined (Before.When_False, Right.When_False), Scalar_Expressions.Union_Reads (Before.Reads, Right.Reads))
+                       (Active_Count, Right.After, Right.When_True, Joined (Before.When_False, Right.When_False), Reads)
                      elsif Selected = Short_Or then
-                       (Active_Count, Right.After, Joined (Before.When_True, Right.When_True), Right.When_False, Scalar_Expressions.Union_Reads (Before.Reads, Right.Reads))
-                     else (Active_Count, Right.After, Incoming, Incoming, Scalar_Expressions.Union_Reads (Before.Reads, Right.Reads)))
+                       (Active_Count, Right.After, Joined (Before.When_True, Right.When_True), Right.When_False, Reads)
+                     else (Active_Count, Right.After, Incoming, Incoming, Reads))
                     with Ghost => Static;
                begin
                   --  Preserve logical identity of the aggregate's joined flows.
                   Lemma_Condition_Equality
                     (Combined,
                      (if Selected = Short_And then
-                        (Active_Count, Right.After, Right.When_True, Joined (Before.When_False, Right.When_False), Scalar_Expressions.Union_Reads (Before.Reads, Right.Reads))
+                        (Active_Count, Right.After, Right.When_True, Joined (Before.When_False, Right.When_False), Reads)
                       elsif Selected = Short_Or then
-                        (Active_Count, Right.After, Joined (Before.When_True, Right.When_True), Right.When_False, Scalar_Expressions.Union_Reads (Before.Reads, Right.Reads))
-                      else (Active_Count, Right.After, Incoming, Incoming, Scalar_Expressions.Union_Reads (Before.Reads, Right.Reads))));
+                        (Active_Count, Right.After, Joined (Before.When_True, Right.When_True), Right.When_False, Reads)
+                      else (Active_Count, Right.After, Incoming, Incoming, Reads)));
                   if Selected = Short_And then
                      pragma Assert (Static => Same_Flow (Result.When_False, Before.When_False));
                      pragma Assert (Static => Same_Flow (Combined.When_True, Right.When_True));
@@ -6476,16 +6522,17 @@ is
                   pragma Assert (Static => Same_Flow (Result.When_True, Combined.When_True));
                   pragma Assert (Static => Same_Flow (Result.When_False, Combined.When_False));
                   Result.Reads := Scalar_Expressions.Union_Reads (Result.Reads, Right.Reads);
+                  pragma Assert (Static => Result.Reads = Reads);
                   Result.After := Right.After;
                   pragma Assert (Static => Result = Combined);
                   pragma Assert (Static => Same_Condition (Result, Combined));
                   pragma Assert (Static => Valid_Condition (Context, Result));
                   pragma Assert (Static => Result =
                     (if Selected = Short_And then
-                       (Active_Count, Right.After, Right.When_True, Joined (Before.When_False, Right.When_False), Scalar_Expressions.Union_Reads (Before.Reads, Right.Reads))
+                       (Active_Count, Right.After, Right.When_True, Joined (Before.When_False, Right.When_False), Reads)
                      elsif Selected = Short_Or then
-                       (Active_Count, Right.After, Joined (Before.When_True, Right.When_True), Right.When_False, Scalar_Expressions.Union_Reads (Before.Reads, Right.Reads))
-                     else (Active_Count, Right.After, Incoming, Incoming, Scalar_Expressions.Union_Reads (Before.Reads, Right.Reads))));
+                       (Active_Count, Right.After, Joined (Before.When_True, Right.When_True), Right.When_False, Reads)
+                     else (Active_Count, Right.After, Incoming, Incoming, Reads)));
                   pragma Assert (Static => Tail =
                     Condition_Tail (Text, Context, Combined, Selected, True, Initials => Initials, Incoming => Incoming, Original_Start => Original_Start,
               Catalog => Catalog, Policy => Policy));
