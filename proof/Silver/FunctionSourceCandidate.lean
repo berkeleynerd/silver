@@ -5,6 +5,8 @@ public import Silver.FunctionVisibilitySource
 public import Silver.PredicateFunctionCallSource
 public import Silver.PredicateAssociationWholeSourceCandidate
 public import Silver.ReviewedOutputShape
+import Silver.FunctionSourceParts.FunctionRemainingExpectedTokens
+meta import Silver.CertificateWitness
 import all Init.Data.Repr
 
 public import Silver.FunctionSourceParts.DeclarationHeaderFunctionTypeAtSpec
@@ -112,7 +114,11 @@ theorem declarations :
     Compose.FunctionDeclarationNative.SourceChecks.Retained
       Output.SourceShape.outputImplementation where
   trees := Compose.FunctionDeclarationNative.checked_trees
-  metadataAppend := Parts.declaration_metadata_append_header
+  metadataAppend := by
+    unfold Compose.FunctionDeclarationNative.SourceChecks.metadataAppendHeader
+    rw [Parts.FunctionRemainingExpectedTokens.metadataAppend]
+    kernel_exact (Eq.refl (Silver.SourceBridge.procedureHeader
+      "lemma_function_metadata_append" "is" Output.SourceShape.outputImplementation))
   headers := by
     intro item present kept
     simp only [Silver.Compose.FunctionDeclarationNative.SourceChecks.headers, List.mem_cons, List.mem_nil_iff, or_false] at present
