@@ -27267,7 +27267,7 @@
     "model": "gpt-6.1-sol",
     "effort": "high",
     "setting_evidence": "Lead-selected GPT-6.1 Sol / High for the December 2 metadata preparation; live runtime settings and token/cost telemetry are not independently exposed.",
-    "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Complete capability assurance, final regression applicability, rendering and independent delivery review remain pending; this isolated preparation is not published support."
+    "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Isolated rendering and focused Rosetta fixture checks are recorded separately in the linked record; complete capability assurance, final regression applicability and independent delivery review remain pending, and this preparation is not published support."
    }
   },
   "Function frequency": {
@@ -44002,7 +44002,7 @@
     "model": "gpt-6.1-sol",
     "effort": "high",
     "setting_evidence": "Lead-selected GPT-6.1 Sol / High for the December 2 metadata preparation; live runtime settings and token/cost telemetry are not independently exposed.",
-    "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Complete capability assurance, final regression applicability, rendering and independent delivery review remain pending; this isolated preparation is not published support.",
+    "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Isolated rendering and focused Rosetta fixture checks are recorded separately in the linked record; complete capability assurance, final regression applicability and independent delivery review remain pending, and this preparation is not published support.",
     "previous": {
      "date": "2026-11-17",
      "record": "assessment-named-scalar-arguments-20261117.md",
@@ -71332,7 +71332,7 @@
     "model": "gpt-6.1-sol",
     "effort": "high",
     "setting_evidence": "Lead-selected GPT-6.1 Sol / High for the December 2 metadata preparation; live runtime settings and token/cost telemetry are not independently exposed.",
-    "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Complete capability assurance, final regression applicability, rendering and independent delivery review remain pending; this isolated preparation is not published support.",
+    "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Isolated rendering and focused Rosetta fixture checks are recorded separately in the linked record; complete capability assurance, final regression applicability and independent delivery review remain pending, and this preparation is not published support.",
     "previous": {
      "date": "2026-11-08",
      "record": "assessment-scalar-function-batch-20261108.md",

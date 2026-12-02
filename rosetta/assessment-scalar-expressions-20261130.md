@@ -115,7 +115,7 @@ telemetry unavailable; it does not reattribute the November 30 task/source
 review. The previous Tau and Named parameters review objects are retained
 verbatim in `review.previous`, alongside their linked historical records.
 
-No source, sample or manifest bytes change. This preparation runs no native or
+No source, sample or manifest bytes change. The initial input preparation ran no native or
 Lean proof, build, application execution, regression test or render. The focused
 November 30 application run above remains evidence for its actual inputs, not
 a fresh final run. The lead must reconcile it and the complete regression/sample
@@ -128,3 +128,37 @@ the integrated final metadata. Update the affected stage issue positions after
 rendering under [the planning workflow](../docs/planning.md#rosetta-progression).
 No generated page should be hand-edited. Record those actual results and the
 final assurance/review disposition before promoting the prepared support state.
+
+### Isolated render and fixture validation
+
+The lead loaned CPU 4 for one managed Python worker after the control proof
+worker completed. Initial render `20261202T171859-18af9f2b3f4e` passed against
+the prepared metadata; source inputs stayed fixed, and comparison with the
+captured input manifest confirmed that cached task/source metadata was
+preserved apart from the generated Silver verdict/rank/stage fields. Its input
+manifest and render log remain in the managed record. The review-method wording
+was then updated to distinguish these isolated checks from the still-pending
+complete capability and delivery reviews, requiring a final render of those
+updated metadata bytes. Final render and fixture results are recorded below.
+
+Final render `20261202T172040-4bfa287b9893` passed on the updated inputs in
+1.402 managed seconds. The generated patch changes 272 task pages, the root
+`rosetta.md` listing and `rosetta/progression.md`. Of the task pages, 269 change
+only their generated position line, and the three reviewed tasks contain the
+intended assessment changes. Function definition moves from stage 8 to stage 1;
+no other task changes stage and all remaining construct-stage numbers stay
+unchanged. The prepared first stage grows from 93 to 94 mappings. The cached
+manifest, task texts and sample sources remain unchanged.
+
+Managed fixture run `20261202T172052-bfe5555f330f` passed all 12
+`test_rosetta.py` methods in 5.244 unittest seconds (12.871 managed seconds),
+including real-CLI rendering of all current assessments under two hash seeds.
+Both final commands used exactly one managed worker pinned to CPU 4 on Linux
+x86-64, without native tool installation, bootstrap, compiler build or proof.
+Source identities stayed fixed throughout each run. The managed records retain
+the input identities, captured input manifest and actual logs; these isolated
+Python checks establish metadata/render behavior only. Complete native and
+Lean/source assurance, the final 874-test applicability reconciliation and
+independent delivery review still gate promotion of this prepared support state.
+The unchanged remaining stage numbers require no stage renumbering; the lead
+still owns the #465 stage-status reconciliation at delivery.

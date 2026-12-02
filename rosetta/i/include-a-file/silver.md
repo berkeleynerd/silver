@@ -2,7 +2,7 @@
 
 **Candidate: proofs likely to discharge automatically.** The original specification/body/Main sample faithfully demonstrates calling source from other files and prints exactly a leading space, 8 and LF. Its precise bounded-library-packages mapping and [delivery assessment](../../assessment-bounded-packages-20261122.md#delivery-checkpoint) retain task/source fidelity, complete native/Lean assurance and accepted regression coverage; the fresh manifest checks preserve all original unit bytes through proof/build and verify the exact output.
 
-Position 41 in the [progression](../../progression.md#stage-1), in stage 1.
+Position 42 in the [progression](../../progression.md#stage-1), in stage 1.
 
 ## Approach
 
