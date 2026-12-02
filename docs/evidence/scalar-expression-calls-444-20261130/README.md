@@ -2052,3 +2052,35 @@ completed mixed callable prefix from the actual specification/body fold and
 join Main with the whole program obligations and actual-source endpoint.
 Final native/Lean assurance, regression and Rosetta closure, and independent
 review remain required. No feature completion or merge readiness is claimed.
+
+## Recovered Main entry and package return joins — 2026-12-02
+
+The package return/ending join (`22f6902eba`, integrated as `4e3ae49f5f`)
+passed focused run `20261202T023502-4a9ef47d9348`: 1,141 modules and 89,022
+declarations, with the three permitted foundations, in 37.517 managed seconds.
+The frame premise now asks only for the scalar fields and preceding state slots
+used by the proof: output formals are appended after locals and need not be
+source-sorted. No admitted input domain was narrowed.
+
+The Main wrapper join (`a5505a8ec4`, integrated as `aafeec4910`) passed
+`20261202T023557-3b0305676ffd`: 1,177 modules and 94,278 declarations, with the
+three permitted foundations, in 30.706 managed seconds. It recovers the actual
+four-argument declaration call and catalogue-bearing body call from package Main
+acceptance for arbitrary incoming local values. Whole-file source binding and
+the enclosing specification/body construction remain outstanding. Both runs
+used one managed worker and one Lean thread, on CPU 5 and CPU 4 respectively.
+These are focused cached checks, not a complete delivery audit or kernel replay.
+
+The daemon restart near 02:43 UTC preserved the running native queue, source
+changes and proof caches. The final originally failing helper completed
+successfully during recovery; the [resource record](resources-20261202/README.md)
+records its exact scope. Agent sessions were restored with the existing isolated
+worktrees and CPU allocation. No proof-policy limit changed.
+
+The combined delivery check `20261202T024610-a806473cac8c` then passed all
+six selected targets, auditing 95,129 declarations in the selected dependency
+closure with only the three permitted foundations. It includes the empty
+package-prefix invariant and preservation of unit/export metadata through
+mixed routine histories, as well as the Main and control-flow joins above.
+It used two workers and two threads per Lean process on CPUs 6–7; build and
+audit phases took 111.035 s and 6.344 s. This remains partial validation.

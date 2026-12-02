@@ -22,6 +22,17 @@ structure PrefixFacts (info : PackageBindings.Metadata) (p : Prefix) (library : 
   localOn : library.environment.LocalOn library.effects
   agrees : p.RunsIn info.stateSchema library
 
+/-- Before the first original routine completion, neither callable view has
+an installed routine. Specification signatures may already be present; only
+the source-derived completed count must be zero. -/
+theorem PrefixFacts.initial (info : PackageBindings.Metadata) (empty : info.completed = 0) :
+    PrefixFacts info {} .empty := by
+  refine ⟨Prefix.empty_valid _, ?_, Prefix.empty_storedReads _, Prefix.empty_packageSlots _,
+    ?_, SharedEnvironment.empty_typed _, SharedEnvironment.empty_localOn, Prefix.empty_runsIn _ _⟩
+  · exact empty.symm
+  · simp only [RoutineLibrary.empty, ApplicationPackageCalls.completedEnvironment, empty,
+      List.take_zero, List.map_nil]
+
 noncomputable def readAt (file : OriginalFile) (globals : ParserState) (info : PackageBindings.Metadata)
     (p : Prefix) (calls : OrdinaryCalls) (valid : ValidText file.prefixBytes)
     (framed : ReaderFrame file.prefixBytes globals) (typed : info.Typed) : CompletionResult :=

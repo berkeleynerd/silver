@@ -6,7 +6,7 @@ The owner requested a summary of native solver timeout/memory failures and
 agreed to **repair missing contract facts first**. The owner noted that a
 4 GB per-solver allowance is reasonable with the host's eight-CPU, 64 GB
 allocation. Retain the existing limits for the first repaired-helper comparison;
-then evaluate a focused 4,000 MB comparison if a complete helper still hits
+then evaluate a focused 4,000 MiB (`--memlimit=4000`) comparison if a complete helper still hits
 its memory cap. This records the agreed order and resource preference, not a
 completed experiment or a global/application proof-policy change.
 

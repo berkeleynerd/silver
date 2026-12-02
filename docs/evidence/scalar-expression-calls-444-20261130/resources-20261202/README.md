@@ -92,15 +92,18 @@ original policy and all runtime, flow, contract and termination obligations.
 | `Expression_At` | `20261202T013855-4721ff51d529` | 41 |
 | `Condition_Model` | `20261202T014130-c1a0460139cb` | 16 |
 | `Read_Primary_Into` | `20261202T015532-4f7627fea615` | 113 |
+| `Read_Chain_Into` | `20261202T020420-c09a401c0ae7` | 252 |
 
-These clear seventeen of the eighteen original sites. The first eleven were
+These clear all eighteen original failing sites at unchanged solver limits. The first eleven were
 2509, 2556, 4868, 4874, 4925, 4945, 10624, 10644, 10665, 10703 and 10709;
 the later checks cover the expression and condition model/loop repairs.
 The expression-state postcondition previously exhausted Z3's memory; the
 operand-count range check timed out in all three solvers. Both now pass without
 raising either limit. The first repair is committed on the native worker branch at `9530750b59`.
 The primary-reader check covers original lines 5715, 5825 and 5845;
-`Read_Chain_Into` (5753) remains in progress. These successes do not
+`Read_Chain_Into` (5753) passed at 02:43:40 UTC after 2,354.718 s,
+with 4 flow and 248 proof checks. Affected-caller checks continue on CPUs 0–3.
+These successes do not
 turn the failed containing-unit run into a passing result or establish complete
 native assurance.
 
