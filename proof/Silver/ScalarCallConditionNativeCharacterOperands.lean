@@ -60,6 +60,21 @@ private theorem character_name_fields {text : Source} {ctx : ParseContext} (inte
   rw [ite_eq_right (show ¬ characterLiteralAfter text h.first ≠ 0 from fun positive => positive unquoted), ite_eq_left selected]
   exact ⟨endName, rfl, rfl⟩
 
+theorem character_element_route {text : Source} {ctx : ParseContext} (integer : Nat → FullResult)
+    {p after target info} (bound : p ≤ text.length + 1) (name : TextNameAt text ctx p after target info)
+    (string : info.isCharacter = false) :
+    NativeText.CharacterAtom.read text ctx integer p = NativeText.IndexedAtom.read text ctx p true integer := by
+  let h := NativeText.IndexedAtom.headAt text ctx p
+  obtain ⟨_, _, row⟩ := OutputStatement.resolved_fields (⟨after, target, info, name⟩ : ResolvedTextName text ctx p)
+  obtain ⟨closed, unquoted⟩ := name_tokens bound name
+  have noName : ¬(h.target ≠ 0 ∧ h.info.isCharacter = true ∧ ScalarExpression.lookup text ctx.scalarNames h.first h.after = 0) := by
+    intro selected
+    have impossible := (congrArg Bindings.BindingInfo.isCharacter (show info = h.info from row)).trans selected.2.1
+    simp only [string, Bool.false_eq_true] at impossible
+  rw [NativeText.CharacterAtom.read_step _ _ _ _ bound, ite_eq_right (by simp [closed])]
+  change (if characterLiteralAfter text h.first ≠ 0 then _ else if _ then _ else _) = _
+  rw [ite_eq_right (show ¬ characterLiteralAfter text h.first ≠ 0 from fun positive => positive unquoted), ite_eq_right noName]
+
 private theorem element_fields {text : Source} (origin : ReadEffects.Context) (g : Grammar text IntegerOperand)
     (bodies : Bodies) (flow : Flow) (checker : Checker) {p nameAfter start after target info}
     {v : Parsed IntegerOperand} (bound : p ≤ text.length + 1)
@@ -75,9 +90,7 @@ private theorem element_fields {text : Source} (origin : ReadEffects.Context) (g
     let integer := fun q => integerResult origin bodies flow (g.read q)
     CharacterFields after (.characterAt target v.value.term) (NativeText.CharacterAtom.read text origin.names integer p) := by
   let integer := fun q => integerResult origin bodies flow (g.read q)
-  let h := NativeText.IndexedAtom.headAt text origin.names p
   change CharacterFields after (.characterAt target v.value.term) (NativeText.CharacterAtom.read text origin.names integer p)
-  obtain ⟨closed, unquoted⟩ := name_tokens bound name
   have nameEnd := name.extent bound
   have opened := symbol_extent nameEnd.2 opening
   have sub := g.bounds opened.2 source
@@ -112,16 +125,7 @@ private theorem element_fields {text : Source} (origin : ReadEffects.Context) (g
       omega
     have indexed := NativeText.IndexedAtom.element_at integer name fixed string opening (by omega) mark
       (show (integer start).after ≠ 0 by rw [done]; omega) (cell ▸ nonempty) (done ▸ closing) limit
-    obtain ⟨_, row, _, _⟩ := NativeText.IndexedAtom.head_selected name fixed string opening
-      (show p < start by omega) (element := true) (by simp [mark])
-    rw [NativeText.CharacterAtom.read_step _ _ _ _ bound, ite_eq_right (by simp [closed])]
-    change CharacterFields after _ (if characterLiteralAfter text h.first ≠ 0 then _ else if _ then _ else _)
-    have noName : ¬(h.target ≠ 0 ∧ h.info.isCharacter = true ∧ ScalarExpression.lookup text origin.names.scalarNames h.first h.after = 0) := by
-      intro selected
-      have impossible : info.isCharacter = true := row ▸ selected.2.1
-      simp only [string, Bool.false_eq_true] at impossible
-    rw [ite_eq_right (show ¬ characterLiteralAfter text h.first ≠ 0 from fun positive => positive unquoted),
-      ite_eq_right noName, indexed]
+    rw [character_element_route integer bound name string, indexed]
     exact ⟨rfl, rfl, congrArg (· + 1) leaves⟩
   · contradiction
 
