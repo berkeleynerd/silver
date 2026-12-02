@@ -380,7 +380,8 @@ ADMISSION = {
     "bounded-string-building": "Existing fully initialized fixed-bound Strings, bounded logical lengths, guarded Character stores and counted copy/shift loops compose with filled-prefix output after conditionals. A whole literal is copied only when it fits; full refusal leaves both buffer and length unchanged. This identifier adds no admission rule, resizing, String parameters or arbitrary Image/prefix/slice bulk append.",
     "named-scalar-arguments": "How do case-insensitive selectors, unique complete formal coverage and source-order to formal-order correspondence preserve payload checking in the incoming state, alias exclusion, copy-back and automatic discharge for reordered and mixed scalar calls?",
     "scalar-procedures": "How do closed scalar procedures, source-written ordered out initialization, full formal-domain body checks, earlier-only calls, finite loops and same-state actual checks establish initialization, disjoint copy-back, preservation of unrelated caller state, exact-source correspondence, termination and complete automatic discharge?",
-    "scalar-functions": "How do closed Integer/Boolean local functions, full formal-domain body checks, immutable formals, earlier-only calls, finite loops, terminal typed returns and whole scalar assignment calls preserve scope, source correspondence, universal safety, termination and complete automatic discharge without caller-visible mutation?",
+    "scalar-expression-calls": "How do typed Integer/Boolean calls in executable expressions, nested actuals, ordered Main and permitted routine-local initializers, and actual expression-function bodies compose with declared result domains, same-incoming-state actual checks, transitive reads and aliases, concrete snapshot/abstract-interval agreement, nonstatic calls, ordinary Integer precedence, checked left-associated intermediates, signs and abs to establish full-domain safety, termination, complete automatic discharge and original-source correspondence within the existing frames and capacities?",
+    "scalar-functions": "How do closed Integer/Boolean local functions, full formal-domain body checks, immutable formals, earlier-only calls, finite loops, terminal typed returns or actual scalar expression bodies and typed expression calls preserve scope, source correspondence, universal safety, termination and complete automatic discharge without caller-visible mutation?",
     "fixed-string-replacement": "Which argument forms and source bounds guarantee valid Low/High positions, a bounded result and complete automatic discharge for the selected Replace_Slice operation, with corresponding library verification and compilation?",
     "unicode-identifiers": "Which Unicode identifier repertoire and source encoding are admitted, and how do lexer identity, Ada case folding, byte limits and frontend source correspondence agree?",
     "scalar-guard-refinement": "Which comparisons refine scalar intervals on each branch, and how do assignments, joins and loops preserve soundness and automatic discharge?",
@@ -391,7 +392,7 @@ ADMISSION = {
     "bounded-mutable-integers": "Which initialized Integer objects and static object-local ranges "
                                 "keep every assignment within its declared range without scalar guard "
                                 "or update refinement, including through branches and counted loops?",
-    "immutable-integers": "Which immutable Integer declarations and fully grouped signed arithmetic expressions "
+    "immutable-integers": "Which immutable Integer declarations and signed arithmetic expressions with ordinary Ada precedence and checked left association "
                           "have signed 32-bit interval bounds that discharge every check?",
     "integer-for-loops": "Which ascending, reverse and nested Integer range loops preserve scoped immutable "
                          "indexes, interval-safe bounds and automatic discharge throughout the body?",
@@ -399,7 +400,7 @@ ADMISSION = {
                      "with bounded String expressions and every length check?",
     "integers": "Which integer types, literals and operators are admitted, and which range or guard rule makes "
                 "every +, - and * provably free of overflow?",
-    "interval-integer-division": "Which fully grouped Integer /, mod and rem expressions exclude zero from each nonempty divisor interval before empty propagation, reject minimum/-1 quotient overflow while permitting mod/rem, and how do operator-specific Ada-sign interval bounds, exact singleton initialization, shared operator budgets and complete producer/source-correspondence arguments establish automatic discharge without scalar guard or update refinement?",
+    "interval-integer-division": "Which Integer /, mod and rem expressions under ordinary Ada precedence and checked left association exclude zero from each nonempty divisor interval before empty propagation, reject minimum/-1 quotient overflow while permitting mod/rem, and how do operator-specific Ada-sign interval bounds, exact singleton initialization, shared operator budgets and complete producer/source-correspondence arguments establish automatic discharge without scalar guard or update refinement?",
     "integer-division": "What must precede every /, mod and rem so that division by zero and the overflow of "
                         "the most negative value divided by -1 are provably excluded?",
     "exponentiation": "Which base and exponent bounds make every ** provably free of overflow?",

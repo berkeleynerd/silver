@@ -2,7 +2,7 @@
 
 **Candidate: proofs likely to discharge automatically.** The repeat-five example builds hahahahaha in initialized storage and prints its used prefix. The declared count domain remains 0 .. 10; the planning boundary run executed all eleven counts, including empty and exact-capacity output. Existing String/Character stores, Integer bounds, counted loops and prefix output provide this bounded composition without a new language rule. Final-input application and boundary evidence is separate in the linked capability record.
 
-Position 39 in the [progression](../../progression.md#stage-1), in stage 1.
+Position 40 in the [progression](../../progression.md#stage-1), in stage 1.
 
 ## Approach
 

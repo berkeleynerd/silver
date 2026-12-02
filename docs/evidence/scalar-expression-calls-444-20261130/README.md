@@ -3895,3 +3895,72 @@ completed objects remain retained; the diagnosed failures and killed candidate
 are not counted as a successful combined source check. Native full validation,
 final Lean/source assurance, regression applicability, Rosetta reconciliation
 and closing delivery review remain outstanding.
+
+### Complete scanner leaves and packed endpoints — December 2, 23:10 UTC
+
+Four further focused Linux audits passed, with unchanged admitted domains and
+complete returned-state/source comparisons:
+
+| Scope | Run | Audited modules / declarations |
+| --- | --- | --- |
+| Function metadata append header | `20261202T223228-49a63f13a4a8` | 242 / 26,222 |
+| Complete executable ordinary tail and its Static header | `20261202T223840-9431061691be` | 1,316 / 182,291 |
+| Physical packed Unit/Main callbacks and public endpoints | `20261202T224406-dff6c045d9c9` | 1,880 / 209,931 |
+| Ordinary loop and application statement source checks | `20261202T225107-c20c96552109` | 1,330 / 183,138 |
+
+These are warm focused checks with fresh axiom audits, without kernel replay.
+The first three used automatic one-worker/one-thread allocations; the last
+used two workers/threads. Delivery commits `8613ef8fba`, `499412b43d`,
+`6686eb3b68` / `b17a0fa045`, and `802585896b` integrate the respective repairs.
+The application renderer uses an explicit equality witness through the existing
+kernel-checked `CertificateWitness.kernel_exact` helper, with retained native
+command lists abstracted during append reassociation. Neither its whole-body
+equality nor its source tokens changed, and no numerical budget was raised.
+
+The packed endpoint packet was exported from its idle successful workspace and
+installed into idle delivery. Manifest SHA-256
+`d37540d52e5e02b587495e3d2eff9f2e39df5c2205715eb096e9728c34455bf4`
+binds 1,095 selected families and 17,520 artifacts. The existing installer checks
+tools, source/dependency closures and every artifact before installation. The
+new assignment candidate was deliberately excluded so its separately completed
+object remains available. Source-gate integration and a fresh combined audit
+remain required; this transfer is not itself validation of the final tree.
+
+Current-source run `20261202T224344-b8114d49c5c7` passed the generic
+`ScalarWorkerSource` facade and the repaired assignment candidate, auditing
+106,246 declarations. It reused the assignment candidate successfully built
+in 4,080 seconds during failed run `20261202T211431-6dbba039d9de`; that duration
+includes the recorded suspensions. The facade constructs complete scanner
+interpretations for the same physical worker family. Its authoritative source
+assembly and public current-source endpoints are not yet validated together.
+
+Ordinary source run `20261202T224632-52a55908893a` failed on three rendering
+fields. Isolated run `20261202T225418-3120416c8513` also failed. The next
+attempt, `20261202T225604-1febf3130024`, was interrupted after 563.818 seconds
+without an audit: recursive whole-body lexing and tree reduction reached an
+observed 44.7 GiB resident footprint. At the intervention, available host
+memory had fallen to about 7 GiB. The lead interrupted the managed runner and
+terminated its remaining reparented Lean child; available memory recovered to
+about 52 GiB and the host OOM counter did not increment. The native audit and
+separate shape candidate continued uninterrupted. The diagnostic directs a
+smaller proof using the same flat tokens and constructor equations, preserving
+the original complete equality. No solver allowance or Lean limit was raised.
+
+At 22:49 UTC the ongoing native run's actual affinity and effective reservation
+returned to four CPUs, guest IDs **0, 1, 2, 5**, matching its original `-j4`.
+The rendering lane uses **3, 6, 7** and the shape lane **4**. Every observed
+native descendant/thread, including the queued build/test followers, matched
+the native mask. Completed native reports still contained only successful
+records; three Z3 out-of-memory subattempts had successful Alt-Ergo alternatives.
+They are not unresolved obligations and did not trigger a solver-limit change.
+
+The latest regression reconciliation additionally identifies eight platform
+fixture identities that copy all production Lean sources. After the final
+proof snapshot is frozen, those eight and all 16 source-policy identities need
+fresh checks. The original full regression remains failed. Conditional final
+coverage is 837 retained original results, 12 prepared Rosetta results, 16
+source-policy results, eight platform fixtures and one new nominal initializer
+test: 874 distinct identities. Four queued counted-bound reruns replace four
+of the 837 rather than adding identities. Native build/test followers remain
+queued; complete native/Lean assurance and independent delivery review remain
+outstanding. No completed-feature or merge claim is made.
