@@ -3442,3 +3442,51 @@ retain their failed proof/elaboration diagnostics. The complete-file facade
 their shared current-source validation. The actual physical execution and
 native-contract interpretation boundary is being checked separately; source
 token equality alone is not claimed to establish those premises.
+
+## Selected worker traces and continued validation — December 2, 17:10 UTC
+
+Integration `e3c3cf29f2` includes the single-file selected worker readings and
+the ranked application scanner. `20261202T164906-4f5b45b0dfba` passed 1,447
+modules / 187,298 declarations; its header-routine follow-up
+`20261202T165617-421198621014` passed 1,454 modules / 189,792 declarations.
+The source reading retains the actual declaration cursors, local callees,
+statement trace and terminal readers. The earlier failed attempts are retained
+with their actual outcomes.
+
+The application range/arm/body batch `20261202T165404-fd977bd01bac` passed
+1,291 modules / 101,596 declarations, including loop entry and returned flow.
+Its integration is `226837b38d`. The packed Main and installed-routine consumers
+are still being checked. The first consumer attempt
+`20261202T165610-d6bbcccabf91` failed on type/name/projection elaboration after
+building a changed source dependency; its successors `170601-51ce3261d4c3` and
+`170659-fb81791ba526` also remain recorded as failures. These are Lean proof
+repairs, not native solver memory exhaustion.
+
+An independent Astra Max static review confirmed that the single-file and
+packed wrapper drafts preserve their selected reading, worker family and
+existing tool contracts. It requires the name-shadowing/binder repair in the
+final wrapper and the pending recursive packed statement/return aggregation
+before endpoint acceptance. The compiler-wide physical execution and native
+contract interpretation remain explicit; no unconditional raw-worker inhabitant
+is claimed. This review is narrower than final delivery review.
+
+The current complete native refresh `20261202T150232-bff294c5404c` remains
+active. Its preceding full run discharged all checks but failed the redundant
+variant warning; that failure is not promoted to a pass. A bounded inspection
+of updated Why3 session files found failed individual attempts paired with a
+valid solver result for the same goal, and no explicit timeout/out-of-memory
+result in that inspected set. Warm sessions retain old attempts, so their
+counts do not measure new failures. No unresolved native memory-limited goal
+has justified the proposed 4,000 MiB comparison. Limits remain unchanged.
+
+At 17:06:51 UTC the host detected eight CPUs and every one of 109 observed
+proof/tool threads was within guest CPUs 0–7. Native used 0–3, regression 5,
+current-source checking 6 and endpoint assembly 7; the package consumer lane
+uses 4 when running. About 55 GiB was available out of 63 GiB, with no swap;
+this is a point observation, not a peak measurement. The original regression
+is past the maximum-expression case and continues through its final test
+modules. Its known failed identities still need complete final reconciliation.
+
+Current complete-file source validation, final endpoint specialization, complete
+Lean/native outcomes, regression/Rosetta reconciliation and final independent
+review remain required. PR #466 is draft and no merge readiness is claimed.
