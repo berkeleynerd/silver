@@ -78,6 +78,17 @@ theorem projected_empty {f : Frame} (empty : f.facts.count = 0) : AtomSource.pro
       List.getD_eq_getElem?_getD, List.getElem?_eq_getElem leftBound, List.getElem?_eq_getElem rightBound,
       Option.getD_some] using selected
 
+theorem defaultFrame_domain {text : Source} {names : Environment} {first after : Nat}
+    (valid : ValidText text) (table : ValidEnvironment text names) (mask : ValidMask text first after)
+    {arrays : ArrayBindings.Table} (metadata : ArrayBindings.ValidTable text arrays)
+    {values : ArrayBindings.Initials} (initials : ArrayBindings.ValidInitials values) (elaborating : Bool) :
+    TableFrame (defaultFrame names first after arrays
+      (ArrayBindings.InitializerCells.ofList (values.map Integer.Interval.singleton)) elaborating) text values := by
+  let f := defaultFrame names first after arrays (ArrayBindings.InitializerCells.ofList (values.map Integer.Interval.singleton)) elaborating
+  have empty : f.facts.count = 0 := rfl
+  have projected : ValidEnvironment text (AtomSource.projectedNames f) := by rw [projected_empty empty]; exact table
+  exact ⟨valid, mask, Or.inl rfl, rfl, projected, metadata, initials, rfl⟩
+
 /-- The existing table reader is recovered when a default-frame caller supplies
 ordinary initializer values. All array modes and sign choices are retained. -/
 theorem default_table (user : UserCall) {text : Source} {names : Environment} {first after p : Nat}
@@ -88,12 +99,8 @@ theorem default_table (user : UserCall) {text : Source} {names : Environment} {f
     read user (defaultFrame names first after arrays (ArrayBindings.InitializerCells.ofList (values.map Integer.Interval.singleton))
         elaborating) text p sign mode = unobserved
       (ArrayGrammar.read text p names arrays first after sign values elaborating mode) := by
-  let f := defaultFrame names first after arrays (ArrayBindings.InitializerCells.ofList (values.map Integer.Interval.singleton)) elaborating
-  have empty : f.facts.count = 0 := rfl
-  have projected : ValidEnvironment text (AtomSource.projectedNames f) := by rw [projected_empty empty]; exact table
-  have domain : TableFrame f text values :=
-    ⟨valid, mask, Or.inl rfl, rfl, projected, metadata, initials, rfl⟩
-  rw [read_unobserved user domain rfl within sign mode, FlowReader.read_no_flow empty]
+  have domain := defaultFrame_domain valid table mask metadata initials elaborating
+  rw [read_unobserved user domain rfl within sign mode, FlowReader.read_no_flow (by rfl)]
   rfl
 
 theorem default_scalar (user : UserCall) {text : Source} {names : Environment} {first after p : Nat}
