@@ -14,6 +14,7 @@ open Silver.Compose.ProcedureDeclarationNative
 
 /-- Each independently checked fragment uses the same reviewed native tokens.
 The authoritative adapter joins this candidate to the source certificate. -/
+set_option maxRecDepth 100000 in
 theorem checked : HighSourceChecks.CurrentChecked Output.SourceShape.outputImplementation where
   body := ⟨Parts.header_0, Parts.header_1, Parts.ordinary_0⟩
   declaration := ⟨Parts.header_2, Parts.header_3, Parts.ordinary_1⟩
