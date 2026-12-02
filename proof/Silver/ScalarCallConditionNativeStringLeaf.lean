@@ -159,4 +159,107 @@ theorem image {text : Source} (origin : ReadEffects.Context) (g : Grammar text I
   · intro before
     simp [StringPrefixes.scan,StringPrefixes.leaf,childOk,estimate,sz]
 
+
+private theorem capture_read {term : IntegerOperand} {check : Checker} {flow : Flow} {b : Interval}
+    (captured : captureInteger check flow .full term = some b) : term.infer check flow = some b ∧ b.isEmpty = false := by
+  obtain ⟨a,inferred,finish⟩ := Option.bind_eq_some_iff.mp captured
+  split at finish
+  · rename_i good
+    cases finish
+    exact ⟨inferred,by simpa only [Bool.not_eq_true'] using (Bool.and_eq_true_iff.mp good).1⟩
+  · contradiction
+
+private theorem checked_integer {text : Source} (origin : ReadEffects.Context) (g : Grammar text IntegerOperand)
+    (bodies : Bodies) (flow : Flow) {p v bounds} (bounded : p ≤ text.length + 1) (source : g.At p v)
+    (count : v.value.term.readCount ≤ ScalarExpression.maxOperands)
+    (inferred : v.value.term.infer (checkAt (expressionActualOps (callerAt origin.names)) v.value.entries bodies) flow = some bounds) :
+    let raw := integerResult origin bodies flow (g.read p)
+    raw.after = v.after ∧ raw.bounds = bounds ∧ raw.operands = v.value.term.readCount ∧
+      raw.isStatic = v.value.term.sourceStatic origin.names.scalarNames := by
+  have extent := (g.bounds bounded source).1
+  rw [(g.recognizes bounded).mpr source, integerResult_read origin bodies flow _ _ (by omega) count inferred]
+  exact ⟨rfl,rfl,rfl,rfl⟩
+
+theorem slice {text : Source} (origin : ReadEffects.Context) (g : Grammar text IntegerOperand) (bodies : Bodies)
+    (flow : Flow) (checker : Checker) {p nameEnd start sep after target info} {a b : Parsed IntegerOperand} {size : LengthSummary}
+    (bounded : p ≤ text.length + 1) (name : TextNameAt text origin.names p nameEnd target info)
+    (string : info.isCharacter = false) (fixed : info.dynamic = false) (opening : SymbolAt text nameEnd 40 start)
+    (mark : GroupScan.contains text start .indexRange = true) (left : g.At start a) (range : PunctuationAt text a.after ".." sep)
+    (right : g.At sep b) (closing : SymbolAt text b.after 41 after)
+    (endpoints : sliceEndpointsAllowed text origin.names p a.value.term b.value.term = true)
+    (count : textOperandCount (.slice target a.value.term b.value.term) ≤ maxExpressionOperands)
+    (lowerTable : a.value.term.infer (checkAt (expressionActualOps (callerAt origin.names)) a.value.entries bodies) flow = a.value.term.infer checker flow)
+    (upperTable : b.value.term.infer (checkAt (expressionActualOps (callerAt origin.names)) b.value.entries bodies) flow = b.value.term.infer checker flow)
+    (length : (TextTerm.slice target a.value.term b.value.term).inferLength (TextNames.ofBindings origin.names.names)
+      (callerAt origin.names) checker flow = some size) (capacity : size.staticLength ≤ maxSourceLength) :
+    let integer := fun n => integerResult origin bodies flow (g.read n)
+    ∃ estimate, Reading text (TextNames.ofBindings origin.names.names) (callerAt origin.names) checker flow p after
+      (.slice target a.value.term b.value.term) (ValueAtom.read text origin.names p integer) estimate := by
+  let integer := fun n => integerResult origin bodies flow (g.read n)
+  have span := name.extent bounded
+  have opened := symbol_extent span.2 opening
+  have loSpan := g.bounds opened.2 left
+  have mid := rangeAfter_extent loSpan.2 range
+  have hiSpan := g.bounds mid.2 right
+  have last := symbol_extent hiSpan.2 closing
+  have base : (TextNames.ofBindings origin.names.names).fixed target = some (BindingInfo.objectBounds info) := by
+    simp [TextNames.fixed,TextNames.ofBindings,name.typed,fixed]
+  obtain ⟨estimate,checked,rfl⟩ := Option.map_eq_some_iff.mp length
+  have selected := checked
+  simp only [TextTerm.check,base,Option.bind_eq_bind,Option.bind_some] at selected
+  obtain ⟨lo,capLo,rest⟩ := Option.bind_eq_some_iff.mp selected
+  obtain ⟨hi,capHi,finish⟩ := Option.bind_eq_some_iff.mp rest
+  split at finish
+  · rename_i inside
+    cases finish
+    obtain ⟨lower,nonemptyLo⟩ := capture_read capLo
+    obtain ⟨upper,nonemptyHi⟩ := capture_read capHi
+    change a.value.term.readCount + b.value.term.readCount + 1 ≤ maxExpressionOperands at count
+    obtain ⟨lc,lb,ln,ls⟩ := checked_integer origin g bodies flow opened.2 left (by change _ ≤ maxExpressionOperands; omega) (lowerTable.trans lower)
+    obtain ⟨hc,hb,hn,hs⟩ := checked_integer origin g bodies flow mid.2 right (by change _ ≤ maxExpressionOperands; omega) (upperTable.trans upper)
+    change (integer start).after = a.after at lc
+    change (integer sep).after = b.after at hc
+    change (integer start).bounds = lo at lb
+    change (integer sep).bounds = hi at hb
+    obtain ⟨_, spelling⟩ := name.spelling
+    obtain ⟨closed,absent⟩ := name_tokens bounded spelling
+    let h := IndexedAtom.headAt text origin.names p
+    obtain ⟨id,_,cursor,_⟩ := IndexedAtom.head_selected name fixed string opening (by omega)
+      (element := false) (by simp [mark])
+    have ready : h.target ≠ 0 ∧ h.info.isCharacter = false ∧ h.start ≠ 0 := by
+      obtain ⟨_,row,_,_⟩ := IndexedAtom.head_selected name fixed string opening (by omega)
+        (element := false) (by simp [mark])
+      exact ⟨id ▸ name.positive,row ▸ string,cursor ▸ (by omega)⟩
+    have route : ValueAtom.read text origin.names p integer = IndexedAtom.read text origin.names p false integer := by
+      simp only [ValueAtom.read,ValueAtom.choose,ValueAtom.branches,ValueAtom.Branches.select,ValueAtom.Guard.test,
+        ← show h = IndexedAtom.headAt text origin.names p from rfl, decide_eq_true_eq]
+      have missing : (literalAt text h.first).after = 0 := absent
+      simp [missing,ready]
+    have safe : StringIndexing.sliceCheck info.firstIndex (BindingInfo.objectBounds info).length lo hi = true := inside
+    have bounds := of_decide_eq_true safe
+    have condition : ((!a.value.term.sourceStatic origin.names.scalarNames || !b.value.term.sourceStatic origin.names.scalarNames) &&
+      guardedAt text origin.names.contextFirst p 0 false false) = false := by simpa only [sliceEndpointsAllowed, Bool.not_eq_true'] using endpoints
+    have accepted : IndexedAtom.rejectsSlice text origin.names p after info (integer start) (integer sep) = false := by
+      apply decide_eq_false
+      change ¬(_ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _)
+      rw [lb,hb,ln,hn,ls,hs,condition]
+      simp only [BindingInfo.objectBounds,StringObjectBounds.Bounds.length] at bounds
+      simp only [nonemptyHi,Bool.false_eq_true,false_or]
+      omega
+    have data := IndexedAtom.slice_at integer name fixed string opening (by omega) mark (by rw [lc]; omega)
+      (lb ▸ nonemptyLo) (lc ▸ range) (hc ▸ closing) accepted (by rw [lb,hb]; exact capacity)
+    change ∃ _, Reading _ _ _ _ _ _ _ _ (ValueAtom.read text origin.names p integer) _
+    rw [route,data]
+    refine ⟨_,closed,rfl,?_,?_,congrArg (Option.map TextEstimate.length) checked,?_⟩
+    · change (integer start).operands + (integer sep).operands + 1 = _
+      rw [ln,hn]
+      rfl
+    · rw [show (IndexedAtom.sliceResult target after (integer start) (integer sep)).toValueResult =
+        ⟨after,0,StringIndexing.sliceMinimum lo hi,StringIndexing.sliceMaximum lo hi,false,true,false,target,
+          (integer start).operands + (integer sep).operands + 1,lo,hi⟩ by simp [IndexedAtom.sliceResult,lb,hb]]
+      exact ⟨rfl,fun _ => ⟨rfl,rfl⟩⟩
+    · intro before
+      simp [StringPrefixes.scan,StringPrefixes.leaf,checked]
+  · contradiction
+
 end Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative.StringLeaf
