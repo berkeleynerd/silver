@@ -64,7 +64,7 @@ theorem call_meaning (library : Libraries) (prior : ApplicationNative.Locals)
       packageCallee modelCalls text native.model info position kind :=
     LexicalImports.callee library.payload.effects library.other text valid native.model contextDomain info position bounded kind
   have reference : library.calls.reference text position = QualifiedNames.read text position :=
-    ScalarExpression.SourceBridge.interpreted_readReference library.payload.effects.scalars
+    ScalarExpression.HelperSourceBridge.interpreted_readReference library.payload.effects.scalars
       library.payload.effects.scalarSource text valid position bounded
   have afterName := QualifiedNames.read_after_bound text position bounded
   have stages : callStages library.calls text native.model input info position kind =

@@ -32,7 +32,7 @@ theorem meaning (imports : ApplicationPackageEffects.Imports) (other : Applicati
     packageCallee (calls imports other) text context info position kind =
       packageCallee modelCalls text context info position kind := by
   have reference : imports.scalars.readReference text position = QualifiedNames.read text position :=
-    ScalarExpression.SourceBridge.interpreted_readReference
+    ScalarExpression.HelperSourceBridge.interpreted_readReference
       imports.scalars imports.scalarSource text valid position bounded
   have span := (QualifiedNames.read_bounds text position bounded).1
   have firstBound : (QualifiedNames.read text position).first ≤ text.length + 1 := by
@@ -40,7 +40,7 @@ theorem meaning (imports : ApplicationPackageEffects.Imports) (other : Applicati
     · omega
     · omega
   have afterBound := QualifiedNames.read_after_bound text position bounded
-  have scalar := ScalarExpression.SourceBridge.interpreted_lookup imports.scalars imports.scalarSource
+  have scalar := ScalarExpression.HelperSourceBridge.interpreted_lookup imports.scalars imports.scalarSource
     text valid context.scalarNames domain.scalars _ _ firstBound afterBound
   have boolean := imports.booleans.lookup_meaning text valid context.booleanNames domain.booleans
     _ _ firstBound afterBound

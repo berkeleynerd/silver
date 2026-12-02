@@ -284,25 +284,6 @@ theorem interpreted_readExpression (calls : Calls) (primitives : Primitives call
     (by simp [ArrayBindings.ValidInitials, ArrayBindings.maxElements])]
   exact table_read_empty text position names maskFirst maskAfter allowSign [] false .allElements
 
-/-- The equation premises admit the independent reader as a concrete witness. -/
-theorem model_primitives : Primitives modelCalls where
-  arrayPrimitives := ArrayBindings.Native.model_primitives
-  arrayEquations := ArrayBindings.Native.model_equations
-  trivia _ _ _ _ _ := rfl
-  identifier _ _ _ _ _ := rfl
-  equalName _ _ _ _ _ _ _ _ := rfl
-  nameIs _ _ _ _ _ _ _ _ := rfl
-  lowercase _ _ := rfl
-  integerLiteral _ _ _ _ := rfl
-  checked _ _ _ _ := rfl
-  negate _ _ := rfl
-  add _ _ _ _ := rfl
-  subtract _ _ _ _ := rfl
-  multiply _ _ _ _ := rfl
-  divide _ _ _ _ := rfl
-  modulo _ _ _ _ := rfl
-  remainder _ _ _ _ := rfl
-  normalize _ _ := rfl
 
 theorem model_equations : Equations modelCalls where
   lookupModel text _ names _ first after index qualifierFirst qualifierAfter _ _ _ _ := by

@@ -57,15 +57,14 @@ theorem interpreted_arrayAttributeResult (calls : Calls) (primitives : Primitive
         (ArrayAttributes.Query.bounds_bounded .length shapeValid).1)]
   rfl
 
-theorem interpreted_arrayAttribute (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
+theorem arrayAttribute_equation (calls : Calls) (primitives : Primitives calls) (equations : HelperEquations calls)
     (text : Source) (valid : ValidText text) (position : Nat) (names : Environment)
     (arrays : ArrayBindings.Table) (maskFirst maskAfter : Nat) (rangeQuery : Bool)
     (bound : position ≤ text.length + 1) (environment : ValidEnvironment text names)
     (mask : ValidMask text maskFirst maskAfter) (metadata : ArrayBindings.ValidTable text arrays) :
-    calls.readArrayAttribute text position names arrays maskFirst maskAfter rangeQuery =
+    arrayAttributeEquation calls text position names arrays maskFirst maskAfter rangeQuery =
       ArrayAttributes.read text position names arrays maskFirst maskAfter rangeQuery := by
-  rw [equations.arrayAttribute text valid position names arrays maskFirst maskAfter rangeQuery bound environment mask metadata,
-    arrayAttribute_denotation, ← arrayAttribute_model_equation]
+  rw [← arrayAttribute_model_equation]
   have firstBounds := skip_bounds text position bound
   have afterBound := nameAfter_bounds text (skip text position)
   have tickBound : symbol text (nameAfter text (skip text position)) 39 ≤ text.length + 1 := by
@@ -130,5 +129,19 @@ theorem interpreted_arrayAttribute (calls : Calls) (primitives : Primitives call
           exact interpreted_arrayAttributeResult calls primitives text valid _ _ attrNamed _
             ⟨item.2.1, item.2.2.1, item.2.length_bound⟩ rangeQuery
         · rfl
+
+/-- The legacy value-only wrapper follows from the retained attribute equation;
+it needs none of the reader equations in the older bundle. -/
+theorem interpreted_arrayAttribute (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
+    (text : Source) (valid : ValidText text) (position : Nat) (names : Environment)
+    (arrays : ArrayBindings.Table) (maskFirst maskAfter : Nat) (rangeQuery : Bool)
+    (bound : position ≤ text.length + 1) (environment : ValidEnvironment text names)
+    (mask : ValidMask text maskFirst maskAfter) (metadata : ArrayBindings.ValidTable text arrays) :
+    calls.readArrayAttribute text position names arrays maskFirst maskAfter rangeQuery =
+      ArrayAttributes.read text position names arrays maskFirst maskAfter rangeQuery := by
+  rw [equations.arrayAttribute text valid position names arrays maskFirst maskAfter rangeQuery bound environment mask metadata,
+    arrayAttribute_denotation]
+  exact arrayAttribute_equation calls primitives equations text valid position names arrays maskFirst maskAfter rangeQuery
+    bound environment mask metadata
 
 end Silver.ScalarExpression.Native
