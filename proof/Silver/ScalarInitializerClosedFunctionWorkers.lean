@@ -46,7 +46,8 @@ theorem functionWorkers {d outer arguments prior lengths after} (physical : Phys
     rw [types, show static = prior.closed from Ordinary.closedPrefix_bodies ..]
     exact closedMatched h false prior (functionHeader_matches matched header)
   have seen := workerBody (state := frame) source.statementFrame physical source.fileValid legal (cat := cat) rfl rfl
-    header.valid.functions header.valid.2.2.2.2.2.2.2.1 (ProcedureBindings.valid_empty _) same false
+    header.valid.functions header.valid.2.2.2.2.2.2.2.1 (RoutineCatalogNative.function_formals_typed legal header.valid)
+    (ProcedureBindings.valid_empty _) same false
     observed.body (Nat.ne_of_gt (Nat.lt_of_lt_of_le (OriginalFile.first_pos source.fileValid) source.body.start)) source.anchored
   refine ⟨Single.closedLocalWorkers physical source.fileValid legal source.headerRead source.outerValid source.headerValid
     source.first safe source.declarations, seen.1, ?_⟩
@@ -57,7 +58,7 @@ theorem functionWorkers {d outer arguments prior lengths after} (physical : Phys
   next missing => contradiction
   next positive =>
     have window := ApplicationPackageObjectRows.fixed_window (by decide : 0 < "return".toList.length) positive
-    have readers := (seen.2 NativeInput.ordinary (Or.inl ⟨rfl, rfl⟩) pos
+    have readers := (seen.2 NativeInput.ordinary (Or.inl ⟨rfl, rfl⟩) True.intro pos
       (Nat.le_trans source.body.start (Nat.le_of_lt window.1)) window.2).2.2.2 (RoutineReturn.formal d.resultType)
     have closed : d.context.hasArguments = false := by
       change decide (d.bound.dynamicFirst ≠ 0) = false

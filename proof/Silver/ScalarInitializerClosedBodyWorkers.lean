@@ -24,6 +24,7 @@ theorem workerBody {file : OriginalFile} {state : ParserState} {count}
     {cat : Visibility.Catalog} (role : cat.role = .closedLocal) (library : cat.library = {})
     (locals : FunctionBindings.ValidMetadata file.prefixBytes cat.locals)
     (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes cat.subtypes)
+    (formals : Visibility.FormalNamesTyped cat.formals)
     {procedures : ProcedureBindings.Metadata} (earlier : ProcedureBindings.ValidMetadata file.prefixBytes procedures)
     {static : Bodies} (same : SameDeclarations (CatalogDeclarations.lookup cat state.arrayNames.types) static)
     (assigned : Bool) {stop required code after}
@@ -53,7 +54,8 @@ theorem workerBody {file : OriginalFile} {state : ParserState} {count}
     rw [show CatalogOperands.fileAt file file.prefixBytes = file from ite_eq_left rfl] at observed
     exact (congrArg ApplicationScan.scan (raw.scan_at_catalog scope same before stop required)).symm.trans observed
   have native := frame.native assigned
-  have family := Single.emptyBodyWorkerFamily physical (file := file) (nativeContext c) cat library original legal rfl sizes locals subtypes same'
+  have family := Single.emptyBodyWorkerFamily physical (file := file) (nativeContext c) cat library original legal rfl
+    sizes locals subtypes formals same'
   have entry : ControlNative.Ordinary.PhysicalEntry physical.toPhysicalWorkers p scope before :=
     ⟨frame.local tables role procedures, frame.entry original tables role library earlier assigned, family, native.1, native.2⟩
   obtain ⟨flow, trace⟩ := ControlNative.Ordinary.body_workers p physical (fun _ => rfl) entry (seen ▸ present) anchored

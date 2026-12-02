@@ -16,10 +16,11 @@ theorem emptyLibraryBody (physical : PhysicalLibrary) {file : OriginalFile} (c :
     (sizes : ∀ name ∈ c.names, name.staticLength ≤ maxSourceLength)
     (valid : FunctionBindings.ValidMetadata file.prefixBytes catalog.locals)
     (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes catalog.subtypes)
-    (f : ActiveFlow) (flowValid : Predicate.Native.ValidFlow c f) : BodyReaders physical.toPhysicalWorkers file c catalog f := by
+    (formals : Visibility.FormalNamesTyped catalog.formals) (f : ActiveFlow) (flowValid : Predicate.Native.ValidFlow c f) :
+    BodyReaders physical.toPhysicalWorkers file c catalog f := by
   have typed : catalog.library.Typed := by rw [empty]; simp [PackageBindings.Metadata.Typed, PackageBindings.NameSpan.Typed]
   exact bodyReaders physical c catalog (signatureRows catalog c.arrayTypes) [] emptyFrame original legal contextValid body sizes
-    valid subtypes (empty ▸ Nat.zero_le _) typed (signatureRows_match ..) (by rw [empty]; rfl)
+    valid subtypes (empty ▸ Nat.zero_le _) typed formals (signatureRows_match ..) (by rw [empty]; rfl)
     (singleDeclarations_match _ _ empty) f flowValid
 
 attribute [local irreducible] fromHeader mainScan formResult singleHeader chosenScan
@@ -36,6 +37,6 @@ theorem SelectedCompilation.bodyEntryReaders {budget text result} (selected : Se
   have fr : StatementFrame (.single text) entry {} := beginning.statementFrame typed (fun _ h => by cases h) assigned false
   exact emptyLibraryBody physical (file := .single text) (Adapter.contextOf entry) (mainCatalog entry.state {}) rfl True.intro (acceptedForm selected.selection.accepted).1
     (Adapter.context_valid _ entry fr.valid) rfl fr.sizes fr.valid.base.functions fr.valid.base.2.2.2.2.2.2.2.1
-    _ (Adapter.initial_flow_valid _ entry fr.valid)
+    Visibility.FormalNamesTyped.empty _ (Adapter.initial_flow_valid _ entry fr.valid)
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Single

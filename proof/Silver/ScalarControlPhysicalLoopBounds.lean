@@ -55,7 +55,7 @@ theorem Loop.Selected.workerBounds {file : OriginalFile} {s : Loop.Site file} {h
         (Counted.read file s.ctx s.catalog s.binder none s.before.scan.facts s.bodies s.lengths cursor).bounds.Bounded := by
       unfold Counted.read
       rw [canonical, ← same]
-      exact (frame.returns ⟨s.binder, Counted.mode, none⟩ (Or.inr (Loop.binder_valid permitted)) cursor started within).1
+      exact (frame.returns ⟨s.binder, Counted.mode, none⟩ (Or.inr (Loop.binder_valid permitted)) True.intro cursor started within).1
     exact ⟨typed p starts (loopLowerPosition_bound ..), typed q next (fixedAfter_result_bound _ _ ".." false (by decide))⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative

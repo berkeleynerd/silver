@@ -30,12 +30,12 @@ theorem BodyReaders.returned {file : OriginalFile} {c catalog f bodies}
     (lib : PhysicalLibrary) (reads : BodyReaders lib.toPhysicalWorkers file c catalog f)
     (domain : BodyDomain file c catalog f) (declared : SameDeclarations (CatalogDeclarations.lookup catalog c.model.arrayTypes) bodies)
     (policy : NativeInput.Policy) (mask : (⟨policy.mask.first, policy.mask.after⟩ : Named.NameState).Valid file.prefixBytes)
-    (p : Nat) (first : file.first ≤ p) (bound : p ≤ file.prefixBytes.length + 1) :
+    (watch : ScalarReadEffects.WatchedObject.Typed policy.watch) (p : Nat) (first : file.first ≤ p) (bound : p ≤ file.prefixBytes.length + 1) :
     let source := NativeInput.callsAt file c.model catalog policy f c.model.flow bodies (initializerLengths file.prefixBytes c.model)
     (source.integer p).bounds.Bounded ∧ Predicate.Native.ValidFlow c (source.boolean p).1.whenTrue ∧
       Predicate.Native.ValidFlow c (source.boolean p).1.whenFalse := by
   dsimp only
   rw [← NativeInput.callsAt_declarations file c.model catalog policy f c.model.flow (initializerLengths file.prefixBytes c.model) declared]
-  exact ReaderCallsAt.validReturns lib (reads policy mask p first bound) (domain policy mask p bound)
+  exact ReaderCallsAt.validReturns lib (reads policy mask watch p first bound) (domain policy mask watch p bound)
 
 end Silver.ScalarFunctions.Initializers.MainPhysical

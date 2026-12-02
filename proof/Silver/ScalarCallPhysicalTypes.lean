@@ -24,7 +24,7 @@ private theorem signature_bounds {a : Workers.Inputs} (valid : a.valid) (callee 
     rw [List.getD_eq_getElem?_getD]
     by_cases inside : slot - 1 < a.catalog.library.routines.length
     · rw [List.getElem?_eq_getElem inside, Option.getD_some]
-      obtain ⟨_, _, _, _, _, _, _, _, _, _, routines, _⟩ := valid.2.2.2.2.2.2.2
+      obtain ⟨_, _, _, _, _, _, _, _, _, _, routines, _⟩ := valid.2.2.2.2.2.2.2.1
       obtain ⟨_, _, _, _, _, _, _, _, _, _, bounds, _⟩ := routines _ (List.getElem_mem inside)
       exact bounds
     · rw [List.getElem?_eq_none (by omega), Option.getD_none]

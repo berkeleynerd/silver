@@ -34,7 +34,7 @@ theorem outputWorkers {file : OriginalFile} {readFrame count cat bodies lengths 
     let p := OutputPrefix.inputStart file.prefixBytes frame
     have start := Nat.le_trans first (Nat.le_of_lt (step.input_started bound))
     have limit : p ≤ file.prefixBytes.length + 1 := fixedAfter_result_bound _ _ ":=" false (by decide)
-    have returned := (workers NativeInput.ordinary (Or.inl ⟨rfl, rfl⟩) p start limit).2.2.2 (procedurePrefixFormal formal)
+    have returned := (workers NativeInput.ordinary (Or.inl ⟨rfl, rfl⟩) True.intro p start limit).2.2.2 (procedurePrefixFormal formal)
     rw [nativeContext_model _ closed, ← canonical] at returned
     have read := step.read
     dsimp only [OutputPrefix.readInput] at read

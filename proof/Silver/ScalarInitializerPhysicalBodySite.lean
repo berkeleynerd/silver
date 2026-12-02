@@ -39,14 +39,14 @@ theorem bodyInvocationFacts {file : OriginalFile} (ctx : Predicate.Native.Contex
 def BodyReaders (w : PhysicalWorkers) (file : OriginalFile) (ctx : Predicate.Native.Context)
     (catalog : Visibility.Catalog) (f : ActiveFlow) : Prop :=
   ∀ (policy : NativeInput.Policy), (⟨policy.mask.first, policy.mask.after⟩ : Named.NameState).Valid file.prefixBytes →
-    ∀ p, file.first ≤ p → p ≤ file.prefixBytes.length + 1 →
+    ScalarReadEffects.WatchedObject.Typed policy.watch → ∀ p, file.first ≤ p → p ≤ file.prefixBytes.length + 1 →
       ReaderCallsAt w file ⟨file.prefixBytes, ctx, ofList [], catalog, policy⟩ f p
         (NativeInput.callsAt file ctx.model catalog policy f ctx.model.flow
           (CatalogDeclarations.lookup catalog ctx.model.arrayTypes) (initializerLengths file.prefixBytes ctx.model))
 
 def BodyDomain (file : OriginalFile) (c : Predicate.Native.Context) (catalog : Visibility.Catalog) (f : ActiveFlow) : Prop :=
   ∀ (policy : NativeInput.Policy), (⟨policy.mask.first, policy.mask.after⟩ : Named.NameState).Valid file.prefixBytes →
-    ∀ p, p ≤ file.prefixBytes.length + 1 →
+    ScalarReadEffects.WatchedObject.Typed policy.watch → ∀ p, p ≤ file.prefixBytes.length + 1 →
       (⟨file.prefixBytes, c, ArrayBindings.InitializerCells.ofList [], catalog, policy⟩ : Workers.Inputs).outputDomain p f f.count
 
 theorem bodyDomain {file : OriginalFile} {c : Predicate.Native.Context} {catalog : Visibility.Catalog} {f : ActiveFlow}
@@ -54,13 +54,14 @@ theorem bodyDomain {file : OriginalFile} {c : Predicate.Native.Context} {catalog
     (localValid : FunctionBindings.ValidMetadata file.prefixBytes catalog.locals)
     (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes catalog.subtypes)
     (within : catalog.library.completed ≤ catalog.library.routines.length) (libraryTyped : catalog.library.Typed)
+    (formals : Visibility.FormalNamesTyped catalog.formals)
     (flow : Predicate.Native.ValidFlow c f) : BodyDomain file c catalog f := by
-  intro policy mask p bound
+  intro policy mask watch p bound
   have cells : ArrayBindings.Native.StorageType (ArrayBindings.InitializerCells.ofList []) := by
     intro slot _ _
     rw [ArrayBindings.InitializerCells.ofList_default [] slot (Nat.zero_le _)]
     decide
-  exact ⟨⟨legal, valid, localValid, subtypes, within, mask, cells, libraryTyped⟩, bound, flow, rfl⟩
+  exact ⟨⟨legal, valid, localValid, subtypes, within, mask, cells, libraryTyped, formals, watch⟩, bound, flow, rfl⟩
 
 theorem bodyReaders (physical : PhysicalLibrary) {file : OriginalFile} (c : Predicate.Native.Context)
     (catalog : Visibility.Catalog) (defs : List Definition) (packages : List Packages.SummaryRoutineEntry)
@@ -70,14 +71,16 @@ theorem bodyReaders (physical : PhysicalLibrary) {file : OriginalFile} (c : Pred
     (localValid : FunctionBindings.ValidMetadata file.prefixBytes catalog.locals)
     (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes catalog.subtypes)
     (within : catalog.library.completed ≤ catalog.library.routines.length) (libraryTyped : catalog.library.Typed)
+    (formals : Visibility.FormalNamesTyped catalog.formals)
     (locals : catalogSignatures catalog.locals c.arrayTypes = defs.map Definition.signature)
     (summaries : packages.map Packages.SummaryRoutineEntry.summary = ApplicationPackageCalls.completedEnvironment catalog.library)
     (declared : SameDeclarations (CatalogDeclarations.lookup catalog c.arrayTypes) (selectedBodies catalog defs packages capture))
     (f : ActiveFlow) (flowValid : Predicate.Native.ValidFlow c f) :
     BodyReaders physical.toPhysicalWorkers file c catalog f := by
-  intro policy mask p first bound
+  intro policy mask watch p first bound
   let s := bodySite file c catalog policy defs packages capture
-  have allowed := bodyDomain (file := file) (catalog := catalog) legal contextValid localValid subtypes within libraryTyped flowValid policy mask p bound
+  have allowed := bodyDomain (file := file) (catalog := catalog) legal contextValid localValid subtypes within libraryTyped
+    formals flowValid policy mask watch p bound
   have facts := bodyInvocationFacts c catalog policy defs packages capture original contextValid body sizes locals summaries
   exact readerCallsAt_catalogue physical s facts f p first allowed declared
 

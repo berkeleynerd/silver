@@ -27,7 +27,7 @@ theorem singleHeaderReaders (physical : PhysicalLibrary) {text : Source} {ctx st
   have libraryTyped : ({} : PackageBindings.Metadata).Typed := by
     simp [PackageBindings.Metadata.Typed, PackageBindings.NameSpan.Typed]
   exact headerReaders physical (file := .single text) True.intro legal parser stored fit typed catalog (signatureRows catalog state.arrayNames.types)
-    [] emptyFrame parser.functions stored.subtypes (Nat.zero_le _) libraryTyped (signatureRows_match ..)
+    [] emptyFrame parser.functions stored.subtypes (Nat.zero_le _) libraryTyped Visibility.FormalNamesTyped.empty (signatureRows_match ..)
     rfl (singleDeclarations_match _ _ rfl)
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Single

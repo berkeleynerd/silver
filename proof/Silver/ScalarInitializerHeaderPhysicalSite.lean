@@ -120,6 +120,7 @@ theorem headerReaders (physical : PhysicalLibrary) {file : OriginalFile} {ctx st
     (localValid : FunctionBindings.ValidMetadata file.prefixBytes catalog.locals)
     (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes catalog.subtypes)
     (within : catalog.library.completed ≤ catalog.library.routines.length) (libraryTyped : catalog.library.Typed)
+    (formals : Visibility.FormalNamesTyped catalog.formals)
     (localMatch : catalogSignatures catalog.locals state.arrayNames.types = defs.map Definition.signature)
     (packageMatch : packages.map Packages.SummaryRoutineEntry.summary = ApplicationPackageCalls.completedEnvironment catalog.library)
     (declared : SameDeclarations (CatalogDeclarations.lookup catalog state.arrayNames.types) (selectedBodies catalog defs packages capture)) :
@@ -129,7 +130,7 @@ theorem headerReaders (physical : PhysicalLibrary) {file : OriginalFile} {ctx st
   let f := booleanDeclarationFacts state
   let valid : OuterReadiness.ValidState file.prefixBytes state := ⟨parser, stored.reader.scalars, stored.texts.metadata⟩
   have allowed : s.inputs.valid :=
-    ⟨legal, initializerContext_valid valid mask, localValid, subtypes, within, policyValid, typed, libraryTyped⟩
+    ⟨legal, initializerContext_valid valid mask, localValid, subtypes, within, policyValid, typed, libraryTyped, formals, True.intro⟩
   have flowValid : Predicate.Native.ValidFlow s.context f :=
     ⟨boolean_declaration_facts_bounded state, stored.reader.scalars.initial parser.2.2.2.2.2.1 _⟩
   have domain : s.inputs.outputDomain p f f.count := ⟨allowed, bound, flowValid, rfl⟩

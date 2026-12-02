@@ -44,9 +44,10 @@ theorem procedureWorkers {d outer arguments prior earlier lengths after} (physic
     have kept := congrArg (fun q : ParserState => q.arrayNames.types) source.outputs.fields
     exact kept
   have bodyMatched : SameDeclarations (CatalogDeclarations.lookup cat d.ready.arrayNames.types) static := bodyTypes ▸ same
+  have formals := RoutineCatalogNative.procedure_formals_typed legal header.valid
   have body := procedureBody (file := d.file) observed rfl rfl
   have done := workerBody source.statementFrame physical source.fileValid legal (cat := cat) rfl rfl
-    header.valid.functions header.valid.2.2.2.2.2.2.2.1 header.valid.procedures bodyMatched assigned body
+    header.valid.functions header.valid.2.2.2.2.2.2.2.1 formals header.valid.procedures bodyMatched assigned body
     (observed.successfulEnding accepted).2.2.2.1 source.anchored
   refine ⟨Single.closedLocalWorkers physical source.fileValid legal source.headerRead source.outerValid source.headerValid source.first
     safe source.declarations, ?_, done.1⟩
@@ -56,7 +57,7 @@ theorem procedureWorkers {d outer arguments prior earlier lengths after} (physic
     intro _ absent
     cases absent
   have family := Single.emptyBodyWorkerFamily physical (file := d.file) (nativeContext cin) cat rfl source.fileValid legal rfl sizes
-    header.valid.functions header.valid.2.2.2.2.2.2.2.1 same
+    header.valid.functions header.valid.2.2.2.2.2.2.2.1 formals same
   have native := source.inputStatementFrame.native false
   have workers := family cin.scalarNames (procedurePrefixFacts d.inputStart count) native.1 native.2
   have closed : cin.hasArguments = false := by

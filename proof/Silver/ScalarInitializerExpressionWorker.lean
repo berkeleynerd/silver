@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarInitializerSingleBodyReaders
+public import Silver.ScalarCallRoutineCatalogRepresentation
 
 @[expose] public section
 
@@ -73,7 +74,7 @@ theorem expressionWorkers (physical : PhysicalLibrary) {p : MainWalk.Program} {s
         change ∀ name ∈ bound.names, _
         rw [names]; intro _ absent; cases absent
       have calls := emptyLibraryBody physical c catalog rfl original legal valid rfl sizes header.valid.functions
-        header.valid.2.2.2.2.2.2.2.1 facts flow
+        header.valid.2.2.2.2.2.2.2.1 (RoutineCatalogNative.function_formals_typed legal header.valid) facts flow
       refine ⟨calls, ?_⟩
       have hFirst : p.file.first ≤ h.position := Nat.le_trans first (Nat.le_of_lt (localHeader_advances source.valid passed))
       have position : bound.position = h.position := by rw [params.fields]
@@ -83,7 +84,7 @@ theorem expressionWorkers (physical : PhysicalLibrary) {p : MainWalk.Program} {s
         rw [position]
         exact source.opened
       have window := ApplicationPackageObjectRows.fixed_window (by decide : 0 < "(".toList.length) opened
-      have input := (calls NativeInput.ordinary (Or.inl ⟨rfl, rfl⟩) pos
+      have input := (calls NativeInput.ordinary (Or.inl ⟨rfl, rfl⟩) True.intro pos
         (Nat.le_trans (position ▸ hFirst) (Nat.le_of_lt window.1)) window.2).2.2 (RoutineReturn.formal (functionHeaderResult text s.parser p.arguments))
       have returned := expressionResult original s.functions header matched passed.2.2.2.2 hFirst
       change expression p.file text c.model bound.position (functionHeaderResult text s.parser p.arguments) catalog = _ at returned

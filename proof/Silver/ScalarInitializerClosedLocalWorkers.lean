@@ -3,6 +3,7 @@ module
 public import Silver.ScalarInitializerHeaderExpressionWorkers
 public import Silver.ScalarInitializerClosedRoutineCalls
 public import Silver.ScalarInitializerClosedFrameValidity
+public import Silver.ScalarCallRoutineCatalogRepresentation
 
 @[expose] public section
 
@@ -27,6 +28,7 @@ private theorem closedWalk {file : OriginalFile} {arguments s state before resul
     (layout : s.layout = localLayout) (earlier : EarlierBodiesReady closedContext.schema s.earlier)
     (library : s.catalog.library = {}) (validLocals : FunctionBindings.ValidMetadata file.prefixBytes s.catalog.locals)
     (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes s.catalog.subtypes)
+    (formals : Visibility.FormalNamesTyped s.catalog.formals)
     (parser : Expressions.ValidState file.prefixBytes state) (first : file.first ≤ state.position)
     (stored : StoredPrefix file closedContext state before) {stores} (fits : before.Fits closedInputs stores)
     (cells : ArrayBindings.Native.StorageType before.cells) : ClosedLocalCalls physical.toPhysicalWorkers read := by
@@ -36,7 +38,7 @@ private theorem closedWalk {file : OriginalFile} {arguments s state before resul
     let cat := s.catalog
     have typed : cat.library.Typed := by rw [show cat.library = {} from library]; simp [PackageBindings.Metadata.Typed, PackageBindings.NameSpan.Typed]
     have reads := headerReaders physical original legal parser stored fits cells cat (signatureRows cat state.arrayNames.types)
-      [] emptyFrame validLocals subtypes (library ▸ Nat.zero_le _) typed (signatureRows_match ..) (by rw [library]; rfl)
+      [] emptyFrame validLocals subtypes (library ▸ Nat.zero_le _) typed formals (signatureRows_match ..) (by rw [library]; rfl)
       (singleDeclarations_match _ _ library)
     have checked := selected.val.step selected.property first parser.1 stored layout
       (storedObject_original original layout stored selected.property) earlier
@@ -71,8 +73,12 @@ theorem closedLocalWorkers {file : OriginalFile} {outer arguments proc header pr
     rw [show emptyFacts.cells = ArrayBindings.InitializerCells.ofList [] from rfl,
       ArrayBindings.InitializerCells.ofList_default [] slot (Nat.zero_le _)]
     decide
+  have formals : Visibility.FormalNamesTyped s.catalog.formals := by
+    cases proc
+    · exact RoutineCatalogNative.function_formals_typed legal parser
+    · exact RoutineCatalogNative.procedure_formals_typed legal parser
   exact closedWalk physical original legal (readStoredObjects_source read) rfl earlier library
-    (locals ▸ parser.functions) (subtypes ▸ parser.2.2.2.2.2.2.2.1) parser first (start.entry outerValid).2
+    (locals ▸ parser.functions) (subtypes ▸ parser.2.2.2.2.2.2.2.1) formals parser first (start.entry outerValid).2
     (emptyFacts_fits closedInputs) cells
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Single

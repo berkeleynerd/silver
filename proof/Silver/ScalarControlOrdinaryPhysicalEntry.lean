@@ -61,7 +61,7 @@ theorem guardNativeFlows {file} {p : OriginalBody file} {scope before} {lib : Ph
     (q : Nat) (first : file.first ≤ q) (bound : q ≤ file.prefixBytes.length + 1) :
     let raw := p.condition scope q before.scan.facts
     Predicate.Native.ValidFlow (p.native scope) raw.1.whenTrue ∧ Predicate.Native.ValidFlow (p.native scope) raw.1.whenFalse := by
-  have ret := (frame.returns NativeInput.ordinary (Or.inl ⟨rfl, rfl⟩) q first bound).2
+  have ret := (frame.returns NativeInput.ordinary (Or.inl ⟨rfl, rfl⟩) True.intro q first bound).2
   unfold OriginalBody.condition
   rw [lengths scope.ctx]
   rw [entry.model] at ret

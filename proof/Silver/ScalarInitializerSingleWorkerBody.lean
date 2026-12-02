@@ -48,7 +48,8 @@ theorem SelectedCompilation.statementWorkers {budget text result} (selected : Se
     rw [show CatalogOperands.fileAt file file.prefixBytes = file from ite_eq_left rfl]
     exact raw.scan_at_catalog scope same first .endOnly true
   have family := emptyBodyWorkerFamily physical (file := file) (Adapter.contextOf entry) scope.catalog rfl True.intro
-    (acceptedForm selected.selection.accepted).1 rfl fr.sizes fr.valid.base.functions fr.valid.base.2.2.2.2.2.2.2.1 matched
+    (acceptedForm selected.selection.accepted).1 rfl fr.sizes fr.valid.base.functions fr.valid.base.2.2.2.2.2.2.2.1
+    Visibility.FormalNamesTyped.empty matched
   have legal : ControlNative.Ordinary.PhysicalEntry physical.toPhysicalWorkers machine scope first :=
     ⟨fr.local tables, fr.entry True.intro tables, family,
       Adapter.context_valid _ entry fr.valid, Adapter.initial_flow_valid _ entry fr.valid⟩
