@@ -78,7 +78,7 @@ private theorem indexedResult {text : Source} {names : Environment} {arrays : Ar
             rw [arrayReadRange_eq metadata cells member integer inside elaborating scalars bounded]
             simp [isStatic, Nat.add_comm]
 
-private theorem projectIf (p : Prop) [Decidable p] (yes no : FullResult) :
+theorem projectIf (p : Prop) [Decidable p] (yes no : FullResult) :
     (if p then yes else no).toResult = if p then yes.toResult else no.toResult := by split <;> rfl
 
 theorem valueDenotation {Flow Context Catalog Watch : Type}
