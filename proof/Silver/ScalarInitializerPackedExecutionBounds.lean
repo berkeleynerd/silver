@@ -28,7 +28,7 @@ structure Program.Reading.PhysicalReads {imports reader sources represented ambi
     {program : Program imports reader sources represented ambient answer} (reading : program.Reading)
     (r : PackedReaders) : Prop where
   packageExpressions : program.PackageExpressionCalls r
-  ordinaryLocals : program.OrdinaryLocalReaders r.physical.toPhysicalWorkers
+  ordinaryInstallations : program.OrdinaryInstallationReaders r.physical.toPhysicalWorkers
   mainHeaders : SelectedHeaderCalls r.physical.toPhysicalWorkers reading.main.declarations.path
   mainBodyEntry : let file := OriginalFile.packed sources .mainBody
     let read := packageDeclarations (bodyHelpers imports.main) sources program.specification.exports program.packageResult.info
@@ -39,7 +39,12 @@ structure Program.Reading.PhysicalReads {imports reader sources represented ambi
 theorem Program.Reading.physicalReads {imports reader sources represented ambient answer}
     {program : Program imports reader sources represented ambient answer} (reading : program.Reading)
     (r : PackedReaders) : reading.PhysicalReads r :=
-  ⟨program.packageExpressionCalls r, program.ordinaryLocalReaders r.physical, reading.physicalHeaders r, reading.bodyEntryReaders r⟩
+  ⟨program.packageExpressionCalls r, program.ordinaryInstallationReaders r.physical, reading.physicalHeaders r, reading.bodyEntryReaders r⟩
+
+theorem Program.Reading.PhysicalReads.ordinaryLocals {imports reader sources represented ambient answer}
+    {program : Program imports reader sources represented ambient answer} {reading : program.Reading} {r : PackedReaders}
+    (reads : reading.PhysicalReads r) : program.OrdinaryLocalReaders r.physical.toPhysicalWorkers :=
+  fun row member i env source => (reads.ordinaryInstallations row member i env source).1
 
 /-- Each independent reading chooses its declarations, routines and Main
 before execution. All reached operators use the stored String bounds and

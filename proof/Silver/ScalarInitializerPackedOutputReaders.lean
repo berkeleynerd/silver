@@ -12,6 +12,23 @@ open Compose Compose.Expressions Predicate Packages Occurrence Occurrence.Mixed 
 open PackageNative ConditionNative ConditionNative.Reached ControlNative.PackageBody
 open ApplicationPackageBodies ApplicationPackageDeclarations ApplicationPackageRoutineSources
 
+/-- Package statements retain the header's catalogue when entering nested
+scopes with additional scalar names. -/
+theorem completionContextReaders {file : OriginalFile} (physical : PhysicalLibrary) (h : PackageHeader)
+    (c : Predicate.Native.Context) (original : file.Valid) (size : ValidText file.prefixBytes)
+    (header : ReaderFrame file.prefixBytes h.frame) (valid : Predicate.Native.ValidContext file.prefixBytes c)
+    (body : c.elaborating = false) (names : ∀ name ∈ c.names, name.staticLength ≤ maxSourceLength)
+    (within : h.catalog.library.completed ≤ h.catalog.library.routines.length)
+    (typed : h.catalog.library.Typed) (writes : CompletedFunctionWrites h.catalog.library)
+    (f : ActiveFlow) (flow : Predicate.Native.ValidFlow c f) :
+    BodyReaders physical.toPhysicalWorkers file c h.catalog f := by
+  let rows := CatalogDeclarations.packageRows (ApplicationPackageCalls.completedEnvironment h.catalog.library)
+  exact bodyReaders physical (file := file) c h.catalog (signatureRows h.catalog c.arrayTypes) rows emptyFrame
+    original size valid body names
+    (FunctionBindings.valid_empty _) header.native.base.2.2.2.2.2.2.2.1 within typed
+    (signatureRows_match ..) (CatalogDeclarations.packageRows_summaries _)
+    (CatalogDeclarations.physicalDeclarations h.catalog _ within writes) f flow
+
 /-- Package_Completion_At preserves the header catalogue and resets the
 declaration count when it enters the output prefix and the routine body. -/
 theorem completionReaders {file : OriginalFile} (physical : PhysicalLibrary) (h : PackageHeader)
@@ -20,14 +37,9 @@ theorem completionReaders {file : OriginalFile} (physical : PhysicalLibrary) (h 
     (within : h.catalog.library.completed ≤ h.catalog.library.routines.length)
     (typed : h.catalog.library.Typed) (writes : CompletedFunctionWrites h.catalog.library)
     (f : ActiveFlow) (flow : Predicate.Native.ValidFlow (ApplicationPackageCompletion.nativeContext s) f) :
-    BodyReaders physical.toPhysicalWorkers file (ApplicationPackageCompletion.nativeContext s) h.catalog f := by
-  let c := ApplicationPackageCompletion.nativeContext s
-  let rows := CatalogDeclarations.packageRows (ApplicationPackageCalls.completedEnvironment h.catalog.library)
-  exact bodyReaders physical (file := file) c h.catalog (signatureRows h.catalog c.arrayTypes) rows emptyFrame
-    original size (ApplicationPackageCompletion.context_valid s framed) rfl (fun name member => (framed.typed.names name member).1)
-    (FunctionBindings.valid_empty _) header.native.base.2.2.2.2.2.2.2.1 within typed
-    (signatureRows_match ..) (CatalogDeclarations.packageRows_summaries _)
-    (CatalogDeclarations.physicalDeclarations h.catalog _ within writes) f flow
+    BodyReaders physical.toPhysicalWorkers file (ApplicationPackageCompletion.nativeContext s) h.catalog f :=
+  completionContextReaders physical h _ original size header (ApplicationPackageCompletion.context_valid s framed)
+    rfl (fun name member => (framed.typed.names name member).1) within typed writes f flow
 
 /-- The native output RHS uses the named formal, its assignment cursor,
 Ordinary_Input and Empty_Values before any writable output is appended. -/
