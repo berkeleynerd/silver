@@ -3720,3 +3720,13 @@ retained `194519` audit; no additional transfer or interruption followed.
 The first root failure, subsequent unchanged-limit repair and fresh successful
 `201709` audit are recorded separately. This is disclosed cache reuse, not
 independent kernel replay or a successful first attempt.
+
+### Complete scanner and declaration import checkpoint — December 2, 20:37 UTC
+
+The [response checkpoint](../../reviews/review-scalar-endpoints-20261202/README.md#complete-scanner-and-narrower-declaration-imports--2037-utc)
+records the successful `20261202T202851-e58073e2a630` and
+`20261202T202931-f425c391a2fd` audits, current-input comparisons and
+namespace-preserving catalogue extraction. Their seven success/failure run
+records are retained here with their original outcomes. The declaration
+scanner, concrete public callbacks, packed consumers and final combined
+source/endpoint assurance remain pending.

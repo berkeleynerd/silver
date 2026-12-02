@@ -342,3 +342,37 @@ The application scanner's recursive caller, concrete declaration/public
 connections, package-unit completion and final source specialization remain
 under implementation or validation. Complete native/Lean assurance, applicable
 regression/Rosetta accounting and independent closing review remain required.
+
+### Complete scanner and narrower declaration imports — 20:37 UTC
+
+The application statement/tail scanner and its Main callback constructor passed
+`20261202T202851-e58073e2a630`, with an 8.639-second build and fresh
+7.125-second audit of 1,308 modules / 101,842 declarations. Worker
+`ea99504fa6` is integrated as `ef719e7a9d`. The recursive argument compares
+the complete returned record on both positive and rejecting runs. All 1,295
+captured proof inputs in its audited closure match delivery; the other 13
+modules are regenerated certificates.
+
+Declaration callback construction and full return/expression/output equality
+passed `20261202T202931-f425c391a2fd`: 9.486 seconds building, 6.659 seconds
+for a fresh 1,348-module / 103,574-declaration audit. Worker `657ea7b722`
+is integrated as `65c862db32`. All 1,335 captured proof inputs match delivery;
+13 modules are regenerated certificates. This run also checks the current
+pre-child guard import, resolving the earlier declaration closure mismatch.
+
+The same audit includes the lightweight declaration catalogue at `610fb11f56`,
+integrated as `f0c1cd1cf9`. Its declaration section is extracted unchanged
+from `ScalarInitializerPackedReaderDeclarations` into
+`ScalarWorkerDeclarationCatalog`, retaining the namespace and original public
+facade. The extracted section's SHA-256 is
+`0ff0e91ee94d6c014e12ede2ea79251396191db144b0f91d0c327f22ba2c29e0`.
+This removes 702 unrelated imports from this focused path. It is a dependency
+reduction, not a changed argument; the original packed facade and its consumers
+still require their pending checks.
+
+Both runs used the automatic remaining worker/thread on CPU 5. The full
+declaration scanner and concrete single/packed endpoints remain unfinished.
+The preceding `202026`, `202146`, `202237`, `202349` and `203034` attempts
+remain failed in the retained packet. Their local name, reduction and attribute
+diagnostics are not native solver memory failures. The complete native and
+source jobs continue on their frozen inputs; no complete delivery is claimed.
