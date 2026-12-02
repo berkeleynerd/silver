@@ -62,7 +62,7 @@ theorem UnitHistory.physical_inventory {sources : ApplicationUnits.Bundle}
       expression_successor_read (file := file) inventory specValid frame order empty original size rowFrame rowSchema prior routines
         start chosen (equality ▸ positive)
     rw [rowResult] at finished next
-    refine ⟨_, _, _, next, noLocals, ⟨?_, obligations⟩⟩
+    refine ⟨_, _, _, next, noLocals, ⟨?_, obligations, prior, noLocals⟩⟩
     dsimp only [sourcesForRows, RoutineSources.file, RoutineSources.specText, RoutineSources.specEnd, RoutineSources.seeds]
     rw [ite_eq_left chosen]
     exact ⟨size, packageHeader_frame size rowFrame.framed rowFrame.typed, body, beginOperand, closeOperand,
@@ -72,7 +72,7 @@ theorem UnitHistory.physical_inventory {sources : ApplicationUnits.Bundle}
       prior noLocals start chosen positive
     rw [parsedRow] at installed next
     obtain ⟨checks, computed, discharged⟩ := installed.checks_complete
-    refine ⟨_, _, checks, next, noLocals, ⟨?_, discharged⟩⟩
+    refine ⟨_, _, checks, next, noLocals, ⟨?_, discharged, prior, noLocals⟩⟩
     dsimp only [sourcesForRows, RoutineSources.file, RoutineSources.calls, RoutineSources.specText, RoutineSources.specEnd, RoutineSources.seeds]
     rw [ite_eq_right chosen]
     exact ⟨i, installed, computed, rfl, rfl⟩

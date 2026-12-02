@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarControlBasicDomain
 public import Silver.ScalarProcedureCallNativeOriginal
+public import Silver.ScalarControlProcedureWritableFlow
 
 @[expose] public section
 
@@ -58,16 +59,17 @@ private theorem oneReset {site : ProcedureCallNative.Site} (visible : VisibleMut
     · exact domain.replace (visible i positive active pre.2.1 pre.2.2) _
   · exact domain
 
-private theorem foldResets {site : ProcedureCallNative.Site} (visible : VisibleMutable site) (mask : StateSet)
+private theorem foldResets {site : ProcedureCallNative.Site} {holds : ApplicationScan → Prop} (mask : StateSet)
+    (preserves : ∀ scan i, 0 < i → i ≤ site.catalog.library.states.length →
+      holds scan → holds (site.resetState mask scan i))
     (indices : List Nat) (active : ∀ i ∈ indices, 0 < i ∧ i ≤ site.catalog.library.states.length)
-    (scan : ApplicationScan) (domain : ReaderDomain site.ctx scan.scan.facts) :
-    ReaderDomain site.ctx (indices.foldl (site.resetState mask) scan).scan.facts := by
+    (scan : ApplicationScan) (domain : holds scan) : holds (indices.foldl (site.resetState mask) scan) := by
   induction indices generalizing scan with
   | nil => exact domain
   | cons i rest ih =>
     have first := active i List.mem_cons_self
     exact ih (fun j m => active j (List.mem_cons_of_mem _ m)) _
-      (oneReset visible mask scan i first.1 first.2 domain)
+      (preserves scan i first.1 first.2 domain)
 
 private theorem explicitDomain {file} {s : Sources file} {c : Invocation} {out}
     (context : ProcedureCallNative.Context s c.site) (t : Trace s c out) :
@@ -114,11 +116,68 @@ theorem procedure_domain {file} {s : Sources file} {site id p out layout}
         let base : ApplicationScan := {t.checked with
           reads := stateUnion t.checked.reads (c.id.hiddenReads c.site.catalog.library)
           writes := stateUnion t.checked.writes t.parsed.writes}
-        have done := foldResets all t.parsed.writes (List.range' 1 c.site.catalog.library.states.length)
+        have done := foldResets (holds := fun scan => ReaderDomain c.site.ctx scan.scan.facts)
+          t.parsed.writes (oneReset all t.parsed.writes) (List.range' 1 c.site.catalog.library.states.length)
           (fun j member => by
             obtain ⟨offset, bound, same⟩ := List.mem_range'.mp member
             simp only [Nat.one_mul] at same
             omega) base legal
         simpa only [Invocation.finish, id, base] using done
+
+private theorem oneResetFlow {site : ProcedureCallNative.Site} (visible : VisibleMutable site)
+    (base : ScalarMetadata.BaseReady site.ctx.scalarNames site.ctx.declarationCount)
+    (env : ScalarExpression.ValidEnvironment site.text.bytes site.ctx.scalarNames) (mask : StateSet)
+    (scan : ApplicationScan) (i : Nat) (positive : 0 < i) (active : i ≤ site.catalog.library.states.length)
+    (ready : scan.scan.FlowReady site.ctx) : (site.resetState mask scan i).scan.FlowReady site.ctx := by
+  unfold Site.resetState
+  dsimp only
+  split
+  · rename_i written
+    split
+    · exact ready
+    · rename_i found
+      let name := (site.catalog.library.stateAt i).name
+      let slot := ScalarExpression.lookup site.text.bytes site.ctx.scalarNames name.first name.after
+      have live : 0 < slot := Nat.pos_of_ne_zero found
+      have size : slot ≤ site.ctx.scalarNames.length := ScalarExpression.lookup_bound ..
+      have mutable := visible i positive active written.2.1 written.2.2
+      have declared := ScalarExpression.bodyReady_binding base.body live size mutable
+      have nonempty := base.mutableNonempty slot live size mutable
+      have typed := ScalarExpression.validEnvironment_declaredBoundsValid env _
+        (ScalarExpression.Native.binding_mem live size)
+      exact ScalarMetadata.FlowReady.replace ready slot _ live size mutable typed (declared ▸ nonempty)
+        (fun _ within => within)
+  · exact ready
+
+/-- The accepted explicit arguments and the actual visible package writes
+preserve all native flow clauses at the original continuation. -/
+theorem procedure_flowReady {file} {s : Sources file} {site id p out layout}
+    (source : ProcedureCall.Original s site id p out) (context : ProcedureCallNative.Context s site)
+    (caller : CallerFrame site layout) (env : ScalarExpression.ValidEnvironment site.text.bytes site.ctx.scalarNames)
+    (ready : site.before.scan.FlowReady site.ctx) : out.scan.FlowReady site.ctx := by
+  cases source with
+  | @statement c _ t =>
+    obtain ⟨args, _, _⟩ := checked_payload s context t.headStart t.headBound t.call
+    have atOpening {start : ProcedureCallNative.Frame} (opened : ProcedureCallNative.OpeningAt c start) : start.result.scan = c.site.before.scan := by
+      cases opened <;> rfl
+    have initial := t.call.traversal.scan.trans (atOpening t.call.opening)
+    have startReady : t.parsed.result.scan.FlowReady c.site.ctx := by rw [initial]; exact ready
+    have explicit := args.checkedFlow (fun _ member => context.bounds t.call.opening member) startReady t.call.guardFold
+    rw [t.semicolon]
+    change (run c (originalRead s)).scan.FlowReady c.site.ctx
+    rw [t.call.finished]
+    cases id : c.id with
+    | localProcedure => simpa only [BodyScan.FlowReady, Invocation.finish, id] using explicit
+    | libraryProcedure i =>
+      let start : ApplicationScan := {t.checked with
+        reads := stateUnion t.checked.reads (c.id.hiddenReads c.site.catalog.library)
+        writes := stateUnion t.checked.writes t.parsed.writes}
+      have done := foldResets (holds := fun scan => scan.scan.FlowReady c.site.ctx)
+        t.parsed.writes (oneResetFlow (finishedMutable t caller id) context.base env t.parsed.writes)
+        (List.range' 1 c.site.catalog.library.states.length) (fun j member => by
+          obtain ⟨offset, bound, same⟩ := List.mem_range'.mp member
+          simp only [Nat.one_mul] at same
+          omega) start explicit
+      simpa only [BodyScan.FlowReady, Invocation.finish, id, start] using done
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative

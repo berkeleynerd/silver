@@ -44,6 +44,24 @@ def BodyReaders (w : PhysicalWorkers) (file : OriginalFile) (ctx : Predicate.Nat
         (NativeInput.callsAt file ctx.model catalog policy f ctx.model.flow
           (CatalogDeclarations.lookup catalog ctx.model.arrayTypes) (initializerLengths file.prefixBytes ctx.model))
 
+def BodyDomain (file : OriginalFile) (c : Predicate.Native.Context) (catalog : Visibility.Catalog) (f : ActiveFlow) : Prop :=
+  ∀ (policy : NativeInput.Policy), (⟨policy.mask.first, policy.mask.after⟩ : Named.NameState).Valid file.prefixBytes →
+    ∀ p, p ≤ file.prefixBytes.length + 1 →
+      (⟨file.prefixBytes, c, ArrayBindings.InitializerCells.ofList [], catalog, policy⟩ : Workers.Inputs).outputDomain p f f.count
+
+theorem bodyDomain {file : OriginalFile} {c : Predicate.Native.Context} {catalog : Visibility.Catalog} {f : ActiveFlow}
+    (legal : Expressions.ValidText file.prefixBytes) (valid : Predicate.Native.ValidContext file.prefixBytes c)
+    (localValid : FunctionBindings.ValidMetadata file.prefixBytes catalog.locals)
+    (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes catalog.subtypes)
+    (within : catalog.library.completed ≤ catalog.library.routines.length) (libraryTyped : catalog.library.Typed)
+    (flow : Predicate.Native.ValidFlow c f) : BodyDomain file c catalog f := by
+  intro policy mask p bound
+  have cells : ArrayBindings.Native.StorageType (ArrayBindings.InitializerCells.ofList []) := by
+    intro slot _ _
+    rw [ArrayBindings.InitializerCells.ofList_default [] slot (Nat.zero_le _)]
+    decide
+  exact ⟨⟨legal, valid, localValid, subtypes, within, mask, cells, libraryTyped⟩, bound, flow, rfl⟩
+
 theorem bodyReaders (physical : PhysicalLibrary) {file : OriginalFile} (c : Predicate.Native.Context)
     (catalog : Visibility.Catalog) (defs : List Definition) (packages : List Packages.SummaryRoutineEntry)
     (capture : ScalarFunctions.Frame) (original : file.Valid) (legal : Expressions.ValidText file.prefixBytes)
@@ -59,12 +77,8 @@ theorem bodyReaders (physical : PhysicalLibrary) {file : OriginalFile} (c : Pred
     BodyReaders physical.toPhysicalWorkers file c catalog f := by
   intro policy mask p first bound
   let s := bodySite file c catalog policy defs packages capture
-  have cells : ArrayBindings.Native.StorageType (ofList []) := by
-    intro slot _ _
-    rw [ofList_default [] slot (Nat.zero_le _)]
-    decide
-  have allowed : s.inputs.valid := ⟨legal, contextValid, localValid, subtypes, within, mask, cells, libraryTyped⟩
+  have allowed := bodyDomain (file := file) (catalog := catalog) legal contextValid localValid subtypes within libraryTyped flowValid policy mask p bound
   have facts := bodyInvocationFacts c catalog policy defs packages capture original contextValid body sizes locals summaries
-  exact readerCallsAt_catalogue physical s facts f p first ⟨allowed, bound, flowValid, rfl⟩ declared
+  exact readerCallsAt_catalogue physical s facts f p first allowed declared
 
 end Silver.ScalarFunctions.Initializers.MainPhysical

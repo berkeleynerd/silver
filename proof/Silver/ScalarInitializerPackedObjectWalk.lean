@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarInitializerPackedObjectCalls
 public import Silver.ScalarInitializerPackedCallees
+public import Silver.ScalarInitializerPackedRoutineWorkers
 
 @[expose] public section
 
@@ -82,11 +83,33 @@ def Program.OrdinaryLocalReaders {imports reader sources represented ambient ans
       p.routineSource.specEnd (ApplicationPackageInitializers.specificationSeeds p.routineSource.specRows) env row.result),
     PackageObjectWalk w (enteredLocals_source source.localsRead)
 
-theorem Program.ordinaryLocalReaders {imports reader sources represented ambient answer}
-    (p : Program imports reader sources represented ambient answer) (physical : PhysicalLibrary) :
-    p.OrdinaryLocalReaders physical.toPhysicalWorkers := by
-  dsimp only [Program.OrdinaryLocalReaders]
-  intro row member i env source
+/-- The same installation that selected the locals also selects every output
+initializer and supplies the body context after the formals are stored. -/
+def Program.OrdinaryInstallationReaders {imports reader sources represented ambient answer}
+    (p : Program imports reader sources represented ambient answer) (w : PhysicalWorkers) : Prop :=
+  let file := OriginalFile.packed sources .packageBody
+  let c := ordinaryCalls file (bodyLength represented) reader imports.cells imports.ordinary
+  ∀ row ∈ p.history.rows, ∀ (i : Installation) (env : Statements.Environment)
+    (source : i.Original file c row.before.globals row.before.info (sources.prefix .packageSpecification)
+      p.routineSource.specEnd (ApplicationPackageInitializers.specificationSeeds p.routineSource.specRows) env row.result),
+    PackageObjectWalk w (enteredLocals_source source.localsRead) ∧
+      PackageCompletionReads w file (ExpressionFunctions.packageHeader file.prefixBytes row.before.globals row.before.info) i
+
+/-- Local and output initializers execute before the routine starts. At the
+body and return, the scanner sees the declarations preceding that installation. -/
+theorem Program.installationWorkers {imports reader sources represented ambient answer}
+    (p : Program imports reader sources represented ambient answer) (physical : PhysicalLibrary)
+    {row : RoutineRead} (member : row ∈ p.history.rows) {i : Installation} {env : Statements.Environment}
+    (source : i.Original (.packed sources .packageBody)
+      (ordinaryCalls (.packed sources .packageBody) (bodyLength represented) reader imports.cells imports.ordinary)
+      row.before.globals row.before.info (sources.prefix .packageSpecification) p.routineSource.specEnd
+      (ApplicationPackageInitializers.specificationSeeds p.routineSource.specRows) env row.result) :
+    let w := physical.toPhysicalWorkers
+    let file := OriginalFile.packed sources .packageBody
+    let h := ExpressionFunctions.packageHeader file.prefixBytes row.before.globals row.before.info
+    (PackageObjectWalk w (enteredLocals_source source.localsRead) ∧ PackageCompletionReads w file h i) ∧
+      (PrefixFacts row.before.info env.functions env.library → env.functions.locals = [] →
+        InstalledBodyWorkers w file h i (env.functions.bodies (Packages.initialState row.before.info.stateSchema))) := by
   let file := OriginalFile.packed sources .packageBody
   let h := ExpressionFunctions.packageHeader file.prefixBytes row.before.globals row.before.info
   let expression := MainPhysical.expression file
@@ -106,8 +129,23 @@ theorem Program.ordinaryLocalReaders {imports reader sources represented ambient
   have capacity : h.signature.info.completed ≤ h.signature.info.routines.length := by
     rw [count, width]
     exact Nat.le_of_lt room
-  exact installationObjectWalk (file := file) physical p.valid (specification_prefix_valid sources p.valid .packageBody)
-    before started signed entered capacity (p.packedCataloguesTyped.2 row member).2.1
-    ((public_function_writes p).2 row member) source
+  have size := specification_prefix_valid sources p.valid .packageBody
+  have typed := (p.packedCataloguesTyped.2 row member).2.1
+  have writes := (public_function_writes p).2 row member
+  have initialized := installationCompletionReads (file := file) physical p.valid size before started signed entered capacity typed writes source
+  refine ⟨⟨installationObjectWalk (file := file) physical p.valid size before started signed entered capacity typed writes source, initialized⟩, ?_⟩
+  intro prior locals
+  exact installationBodyWorkers (file := file) physical p.valid size before started room signed entered capacity
+    prior locals typed writes initialized source
+
+theorem Program.ordinaryInstallationReaders {imports reader sources represented ambient answer}
+    (p : Program imports reader sources represented ambient answer) (physical : PhysicalLibrary) :
+    p.OrdinaryInstallationReaders physical.toPhysicalWorkers :=
+  fun _ member _ _ source => (p.installationWorkers physical member source).1
+
+theorem Program.ordinaryLocalReaders {imports reader sources represented ambient answer}
+    (p : Program imports reader sources represented ambient answer) (physical : PhysicalLibrary) :
+    p.OrdinaryLocalReaders physical.toPhysicalWorkers :=
+  fun row member i env source => (p.ordinaryInstallationReaders physical row member i env source).1
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application

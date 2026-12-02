@@ -4,6 +4,7 @@ public import Silver.ScalarInitializerSingleObservations
 public import Silver.ScalarInitializerSelectedHeaderBounds
 public import Silver.ScalarExecutableMainBounds
 public import Silver.ScalarExecutableMainCallees
+public import Silver.ScalarInitializerSingleWorkerReads
 public import Silver.ScalarInitializerSingleCompileSourceChecks
 public import Silver.ApplicationStringBoundsPaths
 
@@ -43,6 +44,7 @@ structure SelectedCompilation.SourceAssurance {budget text result}
       Semantics.DischargeSteps (reading.main.checks.map Predicate.Check.toObligation) true steps
   headerBounds : HeaderBoundsAt (.single text) [] .empty {} (MainWalk.singleStart (singleHeader text reading.form.hasArguments) 1)
     reading.main.option reading.main.final reading.main.rows
+  workers : ∀ physical : Mixed.ConditionNative.Reached.PhysicalLibrary, reading.WorkerReads physical.toPhysicalWorkers
   localCallees : reading.main.declarations.ClosedCallees
   bodyBounds : reading.main.BodyBounds
   stringPaths : Applications.StringPathBounds reading.main.checks reading.main.final.parser.names reading.main.body
@@ -65,7 +67,7 @@ theorem SelectedCompilation.sourceAssurance {budget text result} (reading : Sele
     List.mem_append_right _ (List.mem_map.mpr ⟨check, member, rfl⟩)
   have beginning := reading.main.declarations.replay [] (reading.main.initialFit [])
   refine ⟨fun other => other.unique reading, reading.main.fragment, reading.discharge, reading.main.headerBounds,
-    reading.main.declarations.closedCallees, reading.main.bodyBounds,
+    reading.workerReads, reading.main.declarations.closedCallees, reading.main.bodyBounds,
     Applications.StringPathBounds.of_checks beginning.objects.prefixAtBegin.texts.count inventory
       (fun check member => reading.main.fragment _ (inventory check member)), ?_, ?_⟩
   · intro raw

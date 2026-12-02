@@ -47,6 +47,8 @@ structure RoutineRow (s : RoutineSources) (row : RoutineRead) (p : Prefix) (libr
         next = p.appendRoutine (ordinarySlot successor row.result.info row.result.info.completed) ∧
         nextLibrary = successor
   fragment : ∀ check ∈ checks, check.InFragment
+  prior : PrefixFacts row.before.info p library
+  noLocals : p.locals = []
 
 /-- Every row consumes the two tables produced by its predecessor. The
 ordered list includes all completion checks even when Main never calls a row. -/
