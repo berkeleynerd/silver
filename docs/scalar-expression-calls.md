@@ -466,3 +466,18 @@ and no-call package reader specialization remain in progress. A raw qualified
 Boolean self-mask difference is being checked against the actual nonlocal
 source domain; no reachable language defect or complete delivery is claimed.
 The containing-unit native proof remains active on the unchanged Ada sources.
+
+### December 2, 04:55 UTC continuation
+
+The [reader and ordinary-library checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#independent-reader-contracts-and-ordinary-library--december-2-0455-utc)
+records the independent physical-reader contracts, their public default-caller
+bridge, the raw scalar-before-call routing repair and the constructed ordinary
+package library entry. The restored proof threads retain their earlier recorded
+Astra Max selection; current lead and worker runtime settings remain unreported.
+The combined package-unit fold is being checked, and source interfaces that
+still describe the previous reader ABI are being replaced with current
+interpretations. This is partial assurance, with failures preserved separately.
+All originally failing native helpers and affected callers have passed; the
+complete native audit and final output certificate remain active. Complete
+Lean/source and program-endpoint integration, final regression/Rosetta coverage
+and independent delivery review remain required before a completion claim.

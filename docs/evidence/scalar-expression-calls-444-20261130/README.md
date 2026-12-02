@@ -2319,3 +2319,70 @@ and condition-focused checks CPU 7. Full reader/condition/source integration,
 program endpoints, complete Lean/native outcomes, regressions/Rosetta and final
 independent review remain required. PR #466 is still draft; merge requires the
 owner's separate instruction.
+
+## Independent reader contracts and ordinary library — December 2, 04:55 UTC
+
+The original ordinary invocation now has checked return values, source-derived
+block shapes, two-run locality and an executable library entry. Worker commits
+`3ae4b53e74`, `fc82c02577`, `ffaaca40bc` and `15db39eeae` integrate as
+`3ef45d3f71`, `b1cb1b8d1c`, `71669bc5cd` and `66fd4bc07c`. The final library focus
+`20261202T044952-6a4f9c7b6db7` passes 1,211 modules / 93,230 declarations. It
+constructs the original local/output/body/return execution for every fitting
+invocation, its write frame and locality, and preserves earlier function and
+procedure dispatches. This is an ordinary-successor result; the combined
+package-unit prefix and final application endpoint are still being assembled.
+
+The generic source-order fold `bf7774a685` passes
+`20261202T044301-98e8107c8657`, auditing 93,185 declarations. The subsequent
+combined ordinary/expression fold check `20261202T045343-52208a14e2db` is active
+at this cutoff; it is not included among the terminal results below.
+
+Worker `0b4460bae2`, integrated `dc05ae5167`, interprets the individual physical
+reader declarations with independent imported callbacks and separate executable
+worker/ghost-model functions. `physical_read` derives their public result from
+these bodies and verified worker contracts; `default_witness` constructs the
+premises, and `physical_default_table` recovers the value-only caller for every
+permitted position, sign and array-read mode. The worker's final focused run
+`20261202T044604-5040c13832e0` audits 33,005 declarations. The public scalar
+interface migration `e131c9e68c` then passes
+`20261202T045006-9daf949c3de5` (340 modules / 40,021 declarations). Its witness
+identifies the callback with the physical result projection; it no longer
+assumes equality of the whole reader with the desired grammar. Independent
+inspection by the physical-reader worker found no additional circularity or
+narrowed default-caller domain. Two earlier integration attempts failed on
+identifier/field syntax and an already-closed goal and remain failed.
+
+The raw mixed Integer grammar previously preferred a visible callable over a
+qualified scalar row. Ada selects the scalar first. Worker `5c5ff31e3e`,
+integrated `450f89731d`, follows the actual atom selector, proves no fallback
+after a selected call fails, and includes a kernel-checked `P.F` overlap control.
+Run `20261202T044823-9437206d1efc` audits 35,203 declarations. This is a Lean
+model/source-domain repair: no admitted-program counterexample was established,
+and no Ada bytes or language rule changed. The direct guard-name consumer has
+the matching constructor adaptation in the running combined check.
+
+Worker `efc5a23797`, integrated `84ae4cf76d`, adds original Boolean/primary/relation
+interpretations and localizes the two scalar operands' call tables before
+combining them. The routed-input focus `20261202T045223-ddc0f173916f` audits
+47,014 declarations. The earlier fragment check failed because its extractor
+expected a qualified return type while the four actual functions return plain
+`Condition_Result`; the corrected exact fragment remains a separate running
+check. Its eventual success will not replace authoritative full-file checks.
+
+The [terminal-run index](resumed-0455-dec2-run-index.json) retains the 38 attempts
+ending after 04:30 and through 04:55: 15 successes and 23 failures. The manifest
+adds 82 compressed primary artifacts; earlier individually archived results are
+preserved. These are focused cached builds with fresh axiom audits and only the
+three permitted foundations, not kernel replay or complete assurance.
+
+Complete native `20261202T034213-27109db2e7a1` remains active at the unchanged
+60-second / 1,000 MB solver policy. A live lead observation found all 71 threads
+of its 70 current processes confined to CPUs 0–3. The certificate process's 15
+threads were all on CPU 6; no affinity exception was observed. The host reports
+eight CPUs and allowed guest CPUs 0–7. Since the preceding checkpoint, output
+certificate chunks `Lines0` and `Lines3` built in 964 and 985 seconds. The
+certificate's complete result remains pending. Current condition/source bridges,
+the changed package object ABI and old public source aggregates still require
+integration, followed by program endpoints, complete assurance, applicable
+regression/Rosetta coverage and independent implementation review. The feature
+remains incomplete and PR #466 remains draft.

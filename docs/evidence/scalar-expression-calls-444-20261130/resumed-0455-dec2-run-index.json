@@ -1,0 +1,1005 @@
+[
+  {
+    "run_id": "20261202T042953-67253c9c0dec",
+    "task": "#463",
+    "scope": [
+      "Silver.ScalarInitializerFlatExecution"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "failure",
+    "duration_seconds": 109.274270747,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarInitializerFlatRecursion.lean:50:0:(deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached",
+      "lean:build:Silver/ScalarInitializerFlatRecursion.lean:91:16:(kernel) unknown constant '_private.Silver.ScalarInitializerFlatRecursion.0.Silver.ScalarExpression.Native.OutputReader.FlatReader.atomFromAll'"
+    ],
+    "finished_at": "2026-12-02T04:31:47.640304+00:00"
+  },
+  {
+    "run_id": "20261202T043007-39bb1bf9a3c3",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallConditionNativeModelFragmentTrial",
+      "Silver.ScalarCallConditionNativeScalarGuard"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-models-444-dec2",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-models-444-dec2"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "outcome": "failure",
+    "duration_seconds": 531.586560225,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarCallConditionNativeModelFragmentTrial.lean:304:15:Tactic `decide` proved that the proposition",
+      "lean:build:Silver/ScalarCallConditionNativeModelFragmentTrial.lean:305:24:Tactic `decide` proved that the proposition",
+      "lean:build:Silver/ScalarCallConditionNativeModelFragmentTrial.lean:307:16:Tactic `decide` proved that the proposition",
+      "lean:build:Silver/ScalarCallConditionNativeModelFragmentTrial.lean:308:17:Tactic `decide` proved that the proposition"
+    ],
+    "finished_at": "2026-12-02T04:39:04.185782+00:00"
+  },
+  {
+    "run_id": "20261202T043008-c540718f97cd",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarControlPackageStartLocality"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "outcome": "failure",
+    "duration_seconds": 18.354750664,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarControlPackageStartLocality.lean:22:81:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarControlPackageStartLocality.lean:39:21:unsolved goals",
+      "lean:build:Silver/ScalarControlPackageStartLocality.lean:56:44:This simp argument is unused:"
+    ],
+    "finished_at": "2026-12-02T04:30:35.410736+00:00"
+  },
+  {
+    "run_id": "20261202T043057-1fda83418139",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarControlPackageStartLocality"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "outcome": "success",
+    "duration_seconds": 26.109649833,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:31:28.640467+00:00",
+    "modules": 1201,
+    "axiom_audit": "passed",
+    "inputs_digest_sha256": "6d9e4d8a5ae04dcac649e23a95708838a9c032a569ddc7b66b4b8b3ee3c504f5"
+  },
+  {
+    "run_id": "20261202T043249-8956275af2eb",
+    "task": "#463",
+    "scope": [
+      "Silver.ScalarInitializerFlatExecution"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "failure",
+    "duration_seconds": 19.626686697,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarInitializerFlatSelection.lean:49:2:Tactic `split` failed: Could not split an `if` or `match` expression in the goal",
+      "lean:build:Silver/ScalarInitializerFlatSelection.lean:56:113:unsolved goals"
+    ],
+    "finished_at": "2026-12-02T04:33:14.106761+00:00"
+  },
+  {
+    "run_id": "20261202T043358-4a15404ab266",
+    "task": "#463",
+    "scope": [
+      "Silver.ScalarInitializerFlatExecution"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "failure",
+    "duration_seconds": 23.459480119,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:100:6:Unknown identifier `b.operator_eq`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:108:2:Unknown identifier `b.substituteTail`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:111:91:unsolved goals",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:112:6:Unknown identifier `b.term`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:121:2:Unknown identifier `b.substituteTail`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:124:90:unsolved goals",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:125:6:Unknown identifier `b.signed`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:141:87:unsolved goals",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:142:6:Unknown identifier `b.integer`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:81:95:unsolved goals",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:82:6:Unknown identifier `b.factor`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:87:105:unsolved goals",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:88:32:Unknown identifier `workers`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:88:62:Unknown identifier `rt.read`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:90:8:Unknown identifier `b.fold`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:92:30:Unknown identifier `rt.fold`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:93:30:Unknown identifier `b.operatorModel`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:99:69:unsolved goals"
+    ],
+    "finished_at": "2026-12-02T04:34:26.497963+00:00"
+  },
+  {
+    "run_id": "20261202T043403-441f177d711b",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarControlPackageTerminal"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "outcome": "failure",
+    "duration_seconds": 16.000955975,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarControlPackageTerminal.lean:24:91:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarControlPackageTerminal.lean:54:10:Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "lean:build:Silver/ScalarControlPackageTerminal.lean:56:13:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarControlPackageTerminal.lean:60:8:declaration uses `sorry`"
+    ],
+    "finished_at": "2026-12-02T04:34:24.851492+00:00"
+  },
+  {
+    "run_id": "20261202T043505-ee0276b8078f",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarControlPackageTerminal"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "outcome": "failure",
+    "duration_seconds": 19.499060861,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarControlPackageTerminal.lean:53:36:This simp argument is unused:",
+      "lean:build:Silver/ScalarControlPackageTerminal.lean:53:4:unsolved goals"
+    ],
+    "finished_at": "2026-12-02T04:35:31.042430+00:00"
+  },
+  {
+    "run_id": "20261202T043515-c29ee7ed06f4",
+    "task": "#463",
+    "scope": [
+      "Silver.ScalarInitializerFlatRecursion"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "success",
+    "duration_seconds": 22.628446199,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:35:43.478212+00:00",
+    "modules": 307,
+    "axiom_audit": "passed",
+    "inputs_digest_sha256": "c60a5e4cf5edcaddf513a905ff384e145ed101b6e6f46d0b5be0dacbf03fb829"
+  },
+  {
+    "run_id": "20261202T043607-044c22cd4379",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarControlPackageTerminal"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "outcome": "success",
+    "duration_seconds": 26.690291285,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:36:40.517058+00:00",
+    "modules": 1203,
+    "axiom_audit": "passed",
+    "inputs_digest_sha256": "cda3d91a827aae461d59117e41d6d86e79eab79d2d233db38c1105e4fa7f9a3a"
+  },
+  {
+    "run_id": "20261202T043655-90a801cd19a0",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarControlApplicationFootprint",
+      "Silver.ScalarControlPackageMaskWidth"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "outcome": "failure",
+    "duration_seconds": 102.69387533,
+    "returncode": null,
+    "error": "RuntimeError: proof inputs changed during verification (shared inventory or bytes)",
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:38:43.162739+00:00"
+  },
+  {
+    "run_id": "20261202T043658-af44e3791d3e",
+    "task": "#463",
+    "scope": [
+      "Silver.ScalarInitializerFlatDomains",
+      "Silver.ScalarInitializerFlatWorkers"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "failure",
+    "duration_seconds": 19.171384082,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:103:69:unsolved goals",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:104:6:Unknown identifier `b.operator_eq`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:112:2:Unknown identifier `b.substituteTail`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:115:91:unsolved goals",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:116:6:Unknown identifier `b.term`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:125:2:Unknown identifier `b.substituteTail`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:128:90:unsolved goals",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:129:6:Unknown identifier `b.signed`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:145:87:unsolved goals",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:146:6:Unknown identifier `b.integer`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:69:43:Invalid dotted identifier notation: The expected type of `.multiplying` could not be determined",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:79:51:Function expected at",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:83:95:unsolved goals",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:84:6:Unknown identifier `b.factor`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:91:105:unsolved goals",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:92:32:Unknown identifier `workers`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:92:62:Unknown identifier `rt.operand`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:94:8:Unknown identifier `b.fold`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:96:30:Unknown identifier `rt.fold`",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:97:30:Unknown identifier `b.operatorModel`"
+    ],
+    "finished_at": "2026-12-02T04:37:24.322276+00:00"
+  },
+  {
+    "run_id": "20261202T043731-dbb6ac5e2b05",
+    "task": "#463",
+    "scope": [
+      "Silver.ScalarInitializerFlatDomains",
+      "Silver.ScalarInitializerFlatWorkers"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "failure",
+    "duration_seconds": 31.948285985,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:120:4:Tactic `rfl` failed: The left-hand side",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:121:4:Type mismatch",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:131:2:`dsimp` made no progress",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:150:4:Tactic `rfl` failed: The left-hand side",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:151:4:Type mismatch"
+    ],
+    "finished_at": "2026-12-02T04:38:09.467165+00:00"
+  },
+  {
+    "run_id": "20261202T043817-2b81fc267e18",
+    "task": "#463",
+    "scope": [
+      "Silver.ScalarInitializerFlatWitness"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "failure",
+    "duration_seconds": 17.005180015,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:120:28:Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:131:4:Tactic `rfl` failed: The left-hand side",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:134:4:Tactic `split` failed: Could not split an `if` or `match` expression in the goal",
+      "lean:build:Silver/ScalarInitializerFlatPhysical.lean:143:87:unsolved goals"
+    ],
+    "finished_at": "2026-12-02T04:38:40.442497+00:00"
+  },
+  {
+    "run_id": "20261202T043859-47e6019341ed",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarControlPackageBlock",
+      "Silver.ScalarControlPackageMaskWidth"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "outcome": "failure",
+    "duration_seconds": 19.413177811,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarControlPackageBlockShape.lean:39:40:unsolved goals",
+      "lean:build:Silver/ScalarControlPackageBlockShape.lean:40:4:Alternative `boolean` has not been provided",
+      "lean:build:Silver/ScalarControlPackageBlockShape.lean:41:109:unexpected token '|'; expected identifier or stx",
+      "lean:build:Silver/ScalarControlPackageBlockShape.lean:41:22:unexpected token '_'; expected identifier or stx",
+      "lean:build:Silver/ScalarControlPackageBlockShape.lean:42:111:unexpected token 'private'; expected identifier or stx",
+      "lean:build:Silver/ScalarControlPackageBlockShape.lean:42:26:unexpected token '=>'; expected identifier or stx",
+      "lean:build:Silver/ScalarControlPackageBlockShape.lean:50:50:Application type mismatch: The argument"
+    ],
+    "finished_at": "2026-12-02T04:39:23.570984+00:00"
+  },
+  {
+    "run_id": "20261202T043918-7692914d231e",
+    "task": "#463",
+    "scope": [
+      "Silver.ScalarInitializerFlatWitness"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "failure",
+    "duration_seconds": 15.008968722,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarInitializerFlatExecution.lean:103:8:declaration uses `sorry`",
+      "lean:build:Silver/ScalarInitializerFlatExecution.lean:60:63:This simp argument is unused:",
+      "lean:build:Silver/ScalarInitializerFlatExecution.lean:65:90:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarInitializerFlatExecution.lean:66:62:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarInitializerFlatExecution.lean:70:2:unsolved goals",
+      "lean:build:Silver/ScalarInitializerFlatExecution.lean:75:90:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarInitializerFlatExecution.lean:77:72:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarInitializerFlatExecution.lean:79:63:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarInitializerFlatExecution.lean:89:93:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarInitializerFlatExecution.lean:96:4:Type mismatch",
+      "lean:build:Silver/ScalarInitializerFlatWorkers.lean:41:6:Tactic `rfl` failed: The left-hand side",
+      "lean:build:Silver/ScalarInitializerFlatWorkers.lean:42:6:Type mismatch"
+    ],
+    "finished_at": "2026-12-02T04:39:38.565984+00:00"
+  },
+  {
+    "run_id": "20261202T044002-e863b2245784",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarControlPackageBlock",
+      "Silver.ScalarControlPackageMaskWidth"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "outcome": "success",
+    "duration_seconds": 32.447071513,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:40:39.843791+00:00",
+    "modules": 1146,
+    "axiom_audit": "passed",
+    "inputs_digest_sha256": "8ddbc3fa85fd4be823f80e7391779b78af78c8ebcdb56f72764c64fb0905848f"
+  },
+  {
+    "run_id": "20261202T044004-d5ccb9d842e2",
+    "task": "#463",
+    "scope": [
+      "Silver.ScalarInitializerFlatWitness"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "failure",
+    "duration_seconds": 14.885628079,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarInitializerFlatDomains.lean:138:10:Tactic `split` failed: Specifying multiple targets (the goal and hypothesis`upper`) is not supported",
+      "lean:build:Silver/ScalarInitializerFlatDomains.lean:156:125:omega could not prove the goal:",
+      "lean:build:Silver/ScalarInitializerFlatDomains.lean:26:17:This simp argument is unused:",
+      "lean:build:Silver/ScalarInitializerFlatDomains.lean:26:25:This simp argument is unused:",
+      "lean:build:Silver/ScalarInitializerFlatDomains.lean:27:15:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarInitializerFlatDomains.lean:27:24:Application type mismatch: The argument"
+    ],
+    "finished_at": "2026-12-02T04:40:26.549742+00:00"
+  },
+  {
+    "run_id": "20261202T044125-a7963f6e3530",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarControlPackageTerminalLocality"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "outcome": "success",
+    "duration_seconds": 48.046425413,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:42:18.506839+00:00",
+    "modules": 1205,
+    "axiom_audit": "passed",
+    "inputs_digest_sha256": "61c31b39dd289256274e8140a4404310113f0762d01844792179999e873864ed"
+  },
+  {
+    "run_id": "20261202T044226-e513bbb2a626",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarControlPackageRoutine"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "outcome": "success",
+    "duration_seconds": 37.581749526,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:43:08.602002+00:00",
+    "modules": 1209,
+    "axiom_audit": "passed",
+    "inputs_digest_sha256": "aae84c514c13efb5f2d79d0cd5e9e2b23f1982a56282acd3f019a988fa1263b8"
+  },
+  {
+    "run_id": "20261202T044301-98e8107c8657",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarExpressionFunctionPackagePrefixFold"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "outcome": "success",
+    "duration_seconds": 112.19682294,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:44:58.138718+00:00",
+    "modules": 1209,
+    "axiom_audit": "passed",
+    "inputs_digest_sha256": "3fee658f8108ebf7ce652edc6b9eb4486a1bcd47f3ea0ed6a221d496ee16462b"
+  },
+  {
+    "run_id": "20261202T044309-b16e465cfd3d",
+    "task": "#463",
+    "scope": [
+      "Silver.ScalarInitializerFlatWitness"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "failure",
+    "duration_seconds": 13.679773276,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarInitializerFlatDomains.lean:145:19:`if_neg` has been deprecated: Use `ite_eq_right` instead",
+      "lean:build:Silver/ScalarInitializerFlatDomains.lean:26:17:`if_neg` has been deprecated: Use `ite_eq_right` instead",
+      "lean:build:Silver/ScalarInitializerFlatDomains.lean:27:17:`if_neg` has been deprecated: Use `ite_eq_right` instead"
+    ],
+    "finished_at": "2026-12-02T04:43:28.770435+00:00"
+  },
+  {
+    "run_id": "20261202T044334-8ed77cebc75d",
+    "task": "#463",
+    "scope": [
+      "Silver.ScalarInitializerFlatWitness"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "success",
+    "duration_seconds": 28.282639949,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:44:08.106352+00:00",
+    "modules": 318,
+    "axiom_audit": "passed",
+    "inputs_digest_sha256": "da0f5970d68a9f6f37a368a5a8d0ce063eb91581555ae992fa1894d98e7b3506"
+  },
+  {
+    "run_id": "20261202T044354-528d2fb15302",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarControlPackageRoutineSource"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "outcome": "success",
+    "duration_seconds": 25.921670861,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:44:25.734634+00:00",
+    "modules": 1210,
+    "axiom_audit": "passed",
+    "inputs_digest_sha256": "6c0534adae3bd2bcb0299b493a96c1401ad6dd4186f8a098437bdb3cab339e89"
+  },
+  {
+    "run_id": "20261202T044513-3c45cd75ad22",
+    "task": "#463",
+    "scope": [
+      "Silver.ScalarInitializerFlatWitness"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "failure",
+    "duration_seconds": 30.136541947,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarInitializerFlatWitness.lean:96:40:Function expected at"
+    ],
+    "finished_at": "2026-12-02T04:45:49.067526+00:00"
+  },
+  {
+    "run_id": "20261202T044517-db93649e0564",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallMixedPrimaries"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "outcome": "failure",
+    "duration_seconds": 61.42360019,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarCallMixedPrimaries.lean:145:33:This simp argument is unused:",
+      "lean:build:Silver/ScalarCallMixedPrimaries.lean:147:16:Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression"
+    ],
+    "finished_at": "2026-12-02T04:46:24.862352+00:00"
+  },
+  {
+    "run_id": "20261202T044604-5040c13832e0",
+    "task": "#463",
+    "scope": [
+      "Silver.ScalarInitializerFlatWitness"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "success",
+    "duration_seconds": 30.640327796,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:46:40.069419+00:00",
+    "modules": 318,
+    "axiom_audit": "passed",
+    "inputs_digest_sha256": "65623471cff5e8200386bfd03b55c74a1dbfeb3b2ca86ac58d2af47177bd9a7b"
+  },
+  {
+    "run_id": "20261202T044617-1be7867c3cc8",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarControlPackageLibrary"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "outcome": "failure",
+    "duration_seconds": 16.812703249,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarControlPackageLibrary.lean:123:89:unsolved goals"
+    ],
+    "finished_at": "2026-12-02T04:46:39.660534+00:00"
+  },
+  {
+    "run_id": "20261202T044659-0275647237ce",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallMixedDomains",
+      "Silver.ScalarCallMixedPrimaries"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "outcome": "failure",
+    "duration_seconds": 16.416348697,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarCallMixedPrimaries.lean:158:16:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarCallMixedPrimaries.lean:232:91:unexpected identifier; expected '}'"
+    ],
+    "finished_at": "2026-12-02T04:47:21.280927+00:00"
+  },
+  {
+    "run_id": "20261202T044708-0df66d002b24",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarExpressionNativeEquations"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "failure",
+    "duration_seconds": 94.596969505,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarExpressionNativeEquations.lean:123:88:unsolved goals",
+      "lean:build:Silver/ScalarExpressionNativeEquations.lean:124:16:Invalid field `attribute`: The environment does not contain `Silver.ScalarExpression.Native.Equations.attribute`, so it is not possible to project the field `attribute` from an expression",
+      "lean:build:Silver/ScalarExpressionNativeEquations.lean:132:8:declaration uses `sorry`",
+      "lean:build:Silver/ScalarExpressionNativeEquations.lean:147:11:unexpected token ':='; expected '['",
+      "lean:build:Silver/ScalarExpressionNativeEquations.lean:29:63:Unknown identifier `OutputReader.Frame`",
+      "lean:build:Silver/ScalarExpressionNativeEquations.lean:35:0:declaration uses `sorry`",
+      "lean:build:Silver/ScalarExpressionNativeEquations.lean:45:0:declaration uses `sorry`",
+      "lean:build:Silver/ScalarExpressionNativeEquations.lean:62:11:unexpected token ':'; expected '['",
+      "lean:build:Silver/ScalarExpressionNativeEquations.lean:82:8:declaration uses `sorry`"
+    ],
+    "finished_at": "2026-12-02T04:48:48.745363+00:00"
+  },
+  {
+    "run_id": "20261202T044741-4c79141126e7",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallMixedInputs",
+      "Silver.ScalarCallMixedPrimaries",
+      "Silver.ScalarExpressionFunctionPackageShape"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "outcome": "success",
+    "duration_seconds": 29.880395408,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:48:16.716282+00:00",
+    "modules": 345,
+    "axiom_audit": "passed",
+    "inputs_digest_sha256": "95620636b422b80aaf44e21cc2e376bfe5c9eddb184eee4eeb1a0870a6b680f2"
+  },
+  {
+    "run_id": "20261202T044823-9437206d1efc",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallMixedInputs",
+      "Silver.ScalarCallMixedPrimaries",
+      "Silver.ScalarExpressionFunctionPackageShape"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "outcome": "success",
+    "duration_seconds": 28.190740671,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:48:57.265791+00:00",
+    "modules": 345,
+    "axiom_audit": "passed",
+    "inputs_digest_sha256": "9fbcdc0598498e09dabc788295d9525afc75e5e6322fca3d39d3ecbb65c62127"
+  },
+  {
+    "run_id": "20261202T044923-9b4586bd2d08",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarExpressionNativeEquations"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "failure",
+    "duration_seconds": 15.738697187,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarExpressionNativeEquations.lean:146:6:No goals to be solved"
+    ],
+    "finished_at": "2026-12-02T04:49:44.918748+00:00"
+  },
+  {
+    "run_id": "20261202T044952-6a4f9c7b6db7",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarControlPackageLibrary"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "outcome": "success",
+    "duration_seconds": 33.418831786,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:50:31.330403+00:00",
+    "modules": 1211,
+    "axiom_audit": "passed",
+    "inputs_digest_sha256": "20ee615a04fa1afa01f9b50f1c8d35b5a3849d2ee65edcb2f53af7416810dc5f"
+  },
+  {
+    "run_id": "20261202T045006-9daf949c3de5",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarExpressionNativeEquations"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "outcome": "success",
+    "duration_seconds": 24.06441867,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:50:35.290082+00:00",
+    "modules": 340,
+    "axiom_audit": "passed",
+    "inputs_digest_sha256": "67b668f30c2bc5f799e9bd7f67a89a0afea36988dcdeaf0f8e8eed4f4a04417e"
+  },
+  {
+    "run_id": "20261202T045012-8555c1cea79c",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallConditionNativeRelationModel",
+      "Silver.ScalarCallConditionNativeScalarGuard",
+      "Silver.ScalarCallConditionNativeScalarRelation"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "outcome": "failure",
+    "duration_seconds": 62.692900431,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarCallConditionNativeScalarRelation.lean:25:64:unsolved goals",
+      "lean:build:Silver/ScalarCallConditionNativeScalarRelation.lean:26:39:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarCallConditionNativeScalarRelation.lean:27:39:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarCallConditionNativeScalarRelation.lean:28:77:Invalid field `start`: The environment does not contain `Silver.ScalarFunctions.Occurrence.Mixed.Component.start`, so it is not possible to project the field `start` from an expression",
+      "lean:build:Silver/ScalarCallConditionNativeScalarRelation.lean:28:85:Invalid field `parsed`: The environment does not contain `Silver.ScalarFunctions.Occurrence.Mixed.Component.parsed`, so it is not possible to project the field `parsed` from an expression",
+      "lean:build:Silver/ScalarCallConditionNativeScalarRelation.lean:34:45:Invalid field `parsed`: The environment does not contain `Silver.ScalarFunctions.Occurrence.Mixed.Component.parsed`, so it is not possible to project the field `parsed` from an expression",
+      "lean:build:Silver/ScalarCallConditionNativeScalarRelation.lean:34:62:Invalid field `start`: The environment does not contain `Silver.ScalarFunctions.Occurrence.Mixed.Component.start`, so it is not possible to project the field `start` from an expression",
+      "lean:build:Silver/ScalarCallConditionNativeScalarRelation.lean:87:14:Tactic `rfl` failed: The left-hand side",
+      "lean:build:Silver/ScalarCallConditionNativeScalarRelation.lean:92:16:Tactic `rfl` failed: The left-hand side",
+      "lean:build:Silver/ScalarCallConditionNativeScalarRelation.lean:95:8:Type mismatch"
+    ],
+    "finished_at": "2026-12-02T04:51:21.327027+00:00"
+  },
+  {
+    "run_id": "20261202T045145-2acb93171e52",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallConditionNativeRelationModel",
+      "Silver.ScalarCallConditionNativeScalarGuard",
+      "Silver.ScalarCallConditionNativeScalarRelation"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "outcome": "failure",
+    "duration_seconds": 14.616278011,
+    "returncode": 1,
+    "error": null,
+    "failure_keys": [
+      "lean:build:Silver/ScalarCallConditionNativeScalarRelation.lean:35:4:Type mismatch: After simplification, term",
+      "lean:build:Silver/ScalarCallConditionNativeScalarRelation.lean:36:6:Unknown constant `List.pairwise_nil`",
+      "lean:build:Silver/ScalarCallConditionNativeScalarRelation.lean:91:29:This simp argument is unused:"
+    ],
+    "finished_at": "2026-12-02T04:52:05.632959+00:00"
+  },
+  {
+    "run_id": "20261202T045223-ddc0f173916f",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallConditionNativeRelationModel",
+      "Silver.ScalarCallConditionNativeScalarGuard",
+      "Silver.ScalarCallConditionNativeScalarRelation"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2"
+    },
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "outcome": "success",
+    "duration_seconds": 21.820228344,
+    "returncode": null,
+    "error": null,
+    "failure_keys": [],
+    "finished_at": "2026-12-02T04:52:50.049568+00:00",
+    "modules": 557,
+    "axiom_audit": "passed",
+    "inputs_digest_sha256": "d52b8e5b70c2429a6aa36c4b14de89a1cce7191af961880d05495a1a175bfbde"
+  }
+]
