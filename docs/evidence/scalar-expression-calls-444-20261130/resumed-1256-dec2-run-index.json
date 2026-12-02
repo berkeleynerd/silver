@@ -1,0 +1,467 @@
+{
+  "snapshot_utc": "2026-12-02T12:56:36.559388+00:00",
+  "scope": "Terminal attempts since 12:20; active audits excluded",
+  "runs": [
+    {
+      "run_id": "20261202T122156-0a8bbe5b295b",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:27:47.530952+00:00",
+      "duration_seconds": 338.061169393,
+      "scope": [
+        "Silver.ScalarInitializerSingleObservations"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarInitializerSingleObservations.lean:45:4:Unknown identifier `Statements.Runtime`",
+        "lean:build:Silver/ScalarInitializerSingleObservations.lean:45:62:Invalid field `run_isSome`: The environment does not contain `Silver.ScalarFunctions.Initializers.MainPhysical.Single.SelectedCompilation.run_isSome`, so it is not possible to project the field `run_isSome` from an expression",
+        "lean:build:Silver/ScalarInitializerSingleObservations.lean:52:18:declaration uses `sorry`",
+        "lean:build:Silver/ScalarInitializerSingleObservations.lean:56:8:declaration uses `sorry`",
+        "lean:build:Silver/ScalarInitializerSingleObservations.lean:62:115:unsolved goals",
+        "lean:build:Silver/ScalarInitializerSingleObservations.lean:64:7:failed to infer `have` declaration type"
+      ],
+      "evidence": "runs/20261202T122156-0a8bbe5b295b/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T122530-131f54e0369f",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:26:05.429345+00:00",
+      "duration_seconds": 28.859970576,
+      "scope": [
+        "Silver.ScalarCallConditionNativeStep",
+        "Silver.ScalarCallIntegerFullCallAt"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T122530-131f54e0369f/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T122705-d64008329391",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:27:42.710343+00:00",
+      "duration_seconds": 30.688616172,
+      "scope": [
+        "Silver.ScalarInitializerPackedToolAssurance"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T122705-d64008329391/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T122948-cd0de86ae379",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:30:39.737292+00:00",
+      "duration_seconds": 44.128508705,
+      "scope": [
+        "Silver.ScalarInitializerSingleSourceAssurance"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarInitializerSingleObservations.lean:45:54:Unknown identifier `run_isSome`",
+        "lean:build:Silver/ScalarInitializerSingleObservations.lean:47:8:declaration uses `sorry`"
+      ],
+      "evidence": "runs/20261202T122948-cd0de86ae379/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T123131-ad627f358aa3",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:32:15.578505+00:00",
+      "duration_seconds": 37.712688868,
+      "scope": [
+        "Silver.ScalarInitializerSingleSourceAssurance"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T123131-ad627f358aa3/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T123348-4a6501b92139",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:34:01.233056+00:00",
+      "duration_seconds": 7.229026089,
+      "scope": "tool",
+      "failure_keys": [],
+      "evidence": "runs/20261202T123348-4a6501b92139/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T123443-a3b172764530",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:36:31.794525+00:00",
+      "duration_seconds": 102.543323799,
+      "scope": [
+        "Silver.ScalarCallPhysicalInputs"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallPhysicalInputs.lean:20:46:Unknown identifier `FlatReader.Physical`",
+        "lean:build:Silver/ScalarCallPhysicalInputs.lean:23:57:Unknown identifier `FlatReader.Physical`",
+        "lean:build:Silver/ScalarCallPhysicalInputs.lean:34:45:Unknown identifier `FlatReader.Physical`",
+        "lean:build:Silver/ScalarCallPhysicalInputs.lean:47:39:Unknown identifier `FlatReader.Physical`",
+        "lean:build:Silver/ScalarCallPhysicalInputs.lean:52:24:Unknown identifier `FlatReader.Physical`",
+        "lean:build:Silver/ScalarCallPhysicalInputs.lean:67:2:(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "lean:build:Silver/ScalarCallPhysicalInputs.lean:82:9:Unknown identifier `FlatReader.Physical`",
+        "lean:build:Silver/ScalarCallPhysicalInputs.lean:94:62:Application type mismatch: The argument"
+      ],
+      "evidence": "runs/20261202T123443-a3b172764530/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T123512-7439079ee790",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:38:02.429936+00:00",
+      "duration_seconds": 164.141803824,
+      "scope": [
+        "Silver.ScalarInitializerSingleToolAssurance"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarInitializerSingleToolAssurance.lean:112:32:unexpected identifier; expected ','"
+      ],
+      "evidence": "runs/20261202T123512-7439079ee790/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T123551-0a4e217c3849",
+      "outcome": "interrupted",
+      "finished_at": "2026-12-02T12:41:18.607486+00:00",
+      "duration_seconds": 321.067793044,
+      "scope": [
+        "Silver.ScalarCallConditionNativePhysicalRelations",
+        "Silver.ScalarCallConditionNativeStep",
+        "Silver.ScalarCallIntegerFullAtoms",
+        "Silver.ScalarCallIntegerFullCallAt",
+        "Silver.ScalarCallIntegerFullFlat",
+        "Silver.ScalarInitializerPackedToolAssurance",
+        "Silver.ScalarInitializerSelectedHeaderBounds",
+        "Silver.ScalarInitializerSingleSourceAssurance",
+        "Silver.ScalarOutputTextSuffix"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T123551-0a4e217c3849/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T123703-03c4ac4a2363",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:37:48.540941+00:00",
+      "duration_seconds": 37.507944023,
+      "scope": [
+        "Silver.ScalarCallPhysicalInputs",
+        "Silver.ScalarCallPhysicalInteger"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallPhysicalInteger.lean:59:102:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallPhysicalInteger.lean:59:110:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallPhysicalInteger.lean:59:123:Tactic `rfl` failed: The left-hand side",
+        "lean:build:Silver/ScalarCallPhysicalInteger.lean:60:2:unsolved goals",
+        "lean:build:Silver/ScalarCallPhysicalInteger.lean:64:107:unsolved goals",
+        "lean:build:Silver/ScalarCallPhysicalInteger.lean:66:53:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallPhysicalInteger.lean:66:62:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallPhysicalInteger.lean:66:82:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallPhysicalInteger.lean:89:41:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarCallPhysicalInteger.lean:89:79:Invalid field `trans`: The environment does not contain `Nat.le.trans`, so it is not possible to project the field `trans` from an expression"
+      ],
+      "evidence": "runs/20261202T123703-03c4ac4a2363/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T123851-fad161298217",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:39:36.840843+00:00",
+      "duration_seconds": 38.768909714,
+      "scope": [
+        "Silver.ScalarInitializerSingleToolAssurance"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T123851-fad161298217/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T123915-7709cf400306",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:39:55.643076+00:00",
+      "duration_seconds": 33.57748327,
+      "scope": [
+        "Silver.ScalarCallPhysicalInteger"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T123915-7709cf400306/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T124106-e47212fcf0c3",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:41:38.633778+00:00",
+      "duration_seconds": 25.352410601,
+      "scope": [
+        "Silver.ScalarCallPhysicalCondition"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T124106-e47212fcf0c3/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T124151-1139912ca3f6",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:46:20.191786+00:00",
+      "duration_seconds": 262.935437464,
+      "scope": [
+        "Silver.ScalarInitializerPackedSourceExecution"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarInitializerPackedSourceExecution.lean:23:73:Unknown identifier `Control.Backing`"
+      ],
+      "evidence": "runs/20261202T124151-1139912ca3f6/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T124232-2910c6ab1f13",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:42:54.943431+00:00",
+      "duration_seconds": 16.466468258,
+      "scope": [
+        "Silver.ScalarCallPhysicalReaders"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallPhysicalReaders.lean:32:40:Variable name `bound` is not explicitly referenced."
+      ],
+      "evidence": "runs/20261202T124232-2910c6ab1f13/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T124356-4ae925ff0354",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:44:50.754563+00:00",
+      "duration_seconds": 47.728488323,
+      "scope": [
+        "Silver.ScalarCallPhysicalReaders"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T124356-4ae925ff0354/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T124427-db257e5c572a",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:46:18.932281+00:00",
+      "duration_seconds": 100.752783067,
+      "scope": [
+        "Silver.ScalarCallConditionNativePhysicalRelations",
+        "Silver.ScalarCallConditionNativePhysicalText"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallConditionNativePhysicalRelations.lean:40:2:unsolved goals",
+        "lean:build:Silver/ScalarCallConditionNativePhysicalRelations.lean:42:17:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallConditionNativePhysicalRelations.lean:42:6:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallConditionNativePhysicalRelations.lean:46:72:Type mismatch",
+        "lean:build:Silver/ScalarCallConditionNativePhysicalRelations.lean:64:12:unsolved goals",
+        "lean:build:Silver/ScalarCallConditionNativePhysicalRelations.lean:67:24:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallConditionNativePhysicalRelations.lean:71:24:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallConditionNativePhysicalRelations.lean:74:6:Type mismatch",
+        "lean:build:Silver/ScalarCallConditionNativePhysicalRelations.lean:78:24:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallConditionNativePhysicalRelations.lean:81:6:Type mismatch",
+        "lean:build:Silver/ScalarOutputTextSuffix.lean:32:15:unexpected token ':='; expected ':'",
+        "lean:build:Silver/ScalarOutputTextSuffix.lean:32:9:unexpected token 'prefix'; expected '(', ':=', '|' or term",
+        "lean:build:Silver/ScalarOutputTextSuffix.lean:43:4:Tactic `rfl` failed: The left-hand side",
+        "lean:build:Silver/ScalarOutputTextSuffix.lean:46:28:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarOutputTextSuffix.lean:54:8:Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "lean:build:Silver/ScalarOutputTextSuffix.lean:75:2:Tactic `split` failed: Could not split an `if` or `match` expression in the goal"
+      ],
+      "evidence": "runs/20261202T124427-db257e5c572a/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T124715-bcd054fa1039",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:47:39.776232+00:00",
+      "duration_seconds": 18.179800564,
+      "scope": [
+        "Silver.ScalarCallConditionNativePhysicalRelations",
+        "Silver.ScalarCallConditionNativePhysicalText"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallConditionNativePhysicalRelations.lean:42:43:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallConditionNativePhysicalRelations.lean:76:43:This simp argument is unused:",
+        "lean:build:Silver/ScalarOutputCharacterSuffix.lean:22:4:Tactic `split` failed: Could not split an `if` or `match` expression in the goal"
+      ],
+      "evidence": "runs/20261202T124715-bcd054fa1039/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T124748-1748eb428335",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:48:31.165618+00:00",
+      "duration_seconds": 37.193163142,
+      "scope": [
+        "Silver.ScalarInitializerPackedSourceExecution"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T124748-1748eb428335/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T124812-38c0dea242c7",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:48:36.769437+00:00",
+      "duration_seconds": 18.491965969,
+      "scope": [
+        "Silver.ScalarCallConditionNativePhysicalRelations",
+        "Silver.ScalarCallConditionNativePhysicalText"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallConditionNativeTextSuffix.lean:29:4:Tactic `rfl` failed: The left-hand side",
+        "lean:build:Silver/ScalarCallConditionNativeTextSuffix.lean:33:6:Tactic `rfl` failed: The left-hand side",
+        "lean:build:Silver/ScalarCallConditionNativeTextSuffix.lean:34:4:unsolved goals",
+        "lean:build:Silver/ScalarCallConditionNativeTextSuffix.lean:57:4:unsolved goals"
+      ],
+      "evidence": "runs/20261202T124812-38c0dea242c7/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T124932-45537312caca",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:50:01.249143+00:00",
+      "duration_seconds": 23.075949443,
+      "scope": [
+        "Silver.ScalarCallConditionNativePhysicalRelations",
+        "Silver.ScalarCallConditionNativePhysicalText"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallConditionNativeTextSuffix.lean:36:4:unsolved goals",
+        "lean:build:Silver/ScalarCallConditionNativeTextSuffix.lean:59:4:unsolved goals"
+      ],
+      "evidence": "runs/20261202T124932-45537312caca/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T124935-7ca47924e9d3",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:50:14.788221+00:00",
+      "duration_seconds": 31.279223324,
+      "scope": [
+        "Silver.ScalarCallPhysicalReaders"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T124935-7ca47924e9d3/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T125056-6191a0b41b92",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:51:22.734434+00:00",
+      "duration_seconds": 19.789536545,
+      "scope": [
+        "Silver.ScalarExecutableTextFrame",
+        "Silver.ScalarInitializerHeaderPayloadBounds"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarExecutableTextFrame.lean:39:17:Type mismatch: After simplification, term",
+        "lean:build:Silver/ScalarExecutableTextFrame.lean:40:18:Type mismatch: After simplification, term"
+      ],
+      "evidence": "runs/20261202T125056-6191a0b41b92/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T125138-65379255da70",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:52:02.171376+00:00",
+      "duration_seconds": 17.037099146,
+      "scope": [
+        "Silver.ScalarCallConditionNativePhysicalRelations",
+        "Silver.ScalarCallConditionNativePhysicalText"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallConditionNativeTextSuffix.lean:36:4:unsolved goals"
+      ],
+      "evidence": "runs/20261202T125138-65379255da70/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T125155-94275d203e2b",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:52:31.954821+00:00",
+      "duration_seconds": 30.052889077,
+      "scope": [
+        "Silver.ScalarExecutableTextOperands",
+        "Silver.ScalarInitializerHeaderPayloadBounds"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T125155-94275d203e2b/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T125301-48ad215b1c85",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:53:38.548594+00:00",
+      "duration_seconds": 31.295960105,
+      "scope": [
+        "Silver.ScalarCallConditionNativePhysicalRelations",
+        "Silver.ScalarCallConditionNativePhysicalText"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T125301-48ad215b1c85/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T125400-6d6eeffab49a",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:54:30.618773+00:00",
+      "duration_seconds": 24.087937251,
+      "scope": [
+        "Silver.ScalarExecutableTextAssignments"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarExecutableTextAssignments.lean:37:4:Ambiguous term",
+        "lean:build:Silver/ScalarExecutableTextAssignments.lean:43:57:Function expected at",
+        "lean:build:Silver/ScalarExecutableTextAssignments.lean:48:25:Tactic `assumption` failed",
+        "lean:build:Silver/ScalarExecutableTextAssignments.lean:68:52:Function expected at",
+        "lean:build:Silver/ScalarExecutableTextAssignments.lean:75:77:unsolved goals"
+      ],
+      "evidence": "runs/20261202T125400-6d6eeffab49a/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T125401-401235500277",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:54:37.489960+00:00",
+      "duration_seconds": 25.363796918,
+      "scope": [
+        "Silver.ScalarInitializerPackedNativeCalls"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarInitializerPackedNativeCalls.lean:108:80:unsolved goals",
+        "lean:build:Silver/ScalarInitializerPackedNativeCalls.lean:112:13:unexpected token '('; expected ':'",
+        "lean:build:Silver/ScalarInitializerPackedNativeCalls.lean:112:7:Missing cases:",
+        "lean:build:Silver/ScalarInitializerPackedNativeCalls.lean:112:7:unexpected token 'prefix'; expected '(', ':=', '|' or term",
+        "lean:build:Silver/ScalarInitializerPackedNativeCalls.lean:113:31:unexpected identifier; expected ':'",
+        "lean:build:Silver/ScalarInitializerPackedNativeCalls.lean:113:73:unexpected identifier; expected ':'",
+        "lean:build:Silver/ScalarInitializerPackedNativeCalls.lean:129:85:unexpected token ','; expected ':'",
+        "lean:build:Silver/ScalarInitializerPackedNativeCalls.lean:232:4:`dif_pos` has been deprecated: Use `dite_eq_left` instead",
+        "lean:build:Silver/ScalarInitializerPackedNativeCalls.lean:65:6:Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "lean:build:Silver/ScalarInitializerPackedNativeCalls.lean:86:22:Unknown identifier `validState`"
+      ],
+      "evidence": "runs/20261202T125401-401235500277/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T125439-b81159313505",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:55:07.032511+00:00",
+      "duration_seconds": 20.680424783,
+      "scope": [
+        "Silver.ScalarExecutableTextAssignments"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarExecutableTextAssignments.lean:63:41:Type mismatch",
+        "lean:build:Silver/ScalarExecutableTextAssignments.lean:88:37:Application type mismatch: The argument"
+      ],
+      "evidence": "runs/20261202T125439-b81159313505/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T125531-b410db10b4d8",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:56:13.937590+00:00",
+      "duration_seconds": 36.194449339,
+      "scope": [
+        "Silver.ScalarExecutableTextAssignments"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T125531-b410db10b4d8/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T125534-e9a71081e2d8",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:56:28.632848+00:00",
+      "duration_seconds": 45.566767936,
+      "scope": [
+        "Silver.ScalarCallPhysicalReading"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallPhysicalReading.lean:62:10:(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+      ],
+      "evidence": "runs/20261202T125534-e9a71081e2d8/events.jsonl.gz"
+    }
+  ],
+  "outcomes": {
+    "failure": 17,
+    "success": 13,
+    "interrupted": 1
+  },
+  "artifacts_verified_against_producer": 77,
+  "cache_records": [
+    "control-manifest.json.gz",
+    "control-installed.json.gz",
+    "main-manifest.json.gz",
+    "main-installed.json.gz"
+  ]
+}

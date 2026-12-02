@@ -630,3 +630,17 @@ single/packed source/tool endpoints are still being completed. Both long-running
 audits remain active under the eight-CPU allocation and unchanged solver policy.
 Proof agents retain Astra Max selection; live lead settings and team cost remain
 unavailable. These focused successes do not complete #444 or authorize a merge.
+
+
+### December 2, 12:57 UTC continuation
+
+The [physical-reader and current-tool checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#physical-reader-composition-and-current-tool-endpoints--december-2-1257-utc)
+retains the joint physical Integer/Boolean induction, both native sign settings,
+checked scalar/text branch connections, original single/packed tool endpoints,
+and initial executable String-bound results. The final relation adapter, direct
+packed wrapper calls, executable control sites and authoritative facade migration
+remain in progress. A combined audit runs in the isolated integration checkout;
+the frozen delivery source and complete native audits also continue. Existing
+proof subthreads retain Astra Max selection, the eight-CPU allocation and unchanged
+solver policy. Live lead settings and team cost remain unavailable. PR #466 is
+still incomplete and requires separate merge authorization.
