@@ -460,3 +460,24 @@ equations. The [evidence record](../../evidence/scalar-expression-calls-444-2026
 records exact runs, reuse, failures and resource intervention. The authoritative
 ordinary/body checks and shape repair are still running; the combined current
 source endpoints and complete delivery audit remain required before closure.
+
+### Further assembled review — 23:31 UTC
+
+The [independent follow-up](followup-175e57e90b.md) accepts the primitive-source
+repair and the complete worker-backed public, Unit and Main slots that it
+inspected. It still finds two missing same-family connections: global package
+initializers and default/static declaration-header reads. It also identifies
+a remaining raw-context representation excess under `noUserCalls`, distinct
+from the already repaired mask/formal/watch fields. A second Astra Max
+inspection corroborated the global callback and raw-context cases. No incorrect
+admitted program result was demonstrated.
+
+These are accepted remaining #470 repairs, not reasons to narrow admission or
+weaken the source claim. Separate Astra Max implementation threads own global
+callbacks and native context representation; the lead owns static-header
+connections and integration. They will reuse the existing general default-frame
+reader theorem, establish reached native arguments and compare full results
+including rejection. Productive native/source checks retain their frozen inputs.
+New helper contracts must pass focused checks before the final integrated run.
+This follow-up is a bounded code review, not completed validation or delivery
+approval; the feature remains incomplete and draft.
