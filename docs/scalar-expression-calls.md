@@ -701,3 +701,17 @@ accounts for the 873 original and 874 final test identities. Native and current
 source checks remain active. Final packed consumer/tool aggregation, complete
 assurance, final affected tests/Rosetta metadata and independent delivery review
 remain outstanding; this is not feature completion.
+
+
+### December 2, 17:58 UTC continuation
+
+The output certificate and bridge have passed their current-source builds;
+their successful objects were freshly audited and reused by the continuing
+source-facade check. That check retains a known procedure-source assembly failure,
+with its option-placement repair awaiting validation. The [endpoint review and
+response](reviews/review-scalar-endpoints-20261202/README.md) identify required
+scanner callback composition plus two smaller native-premise repairs. Three
+Astra Max subthreads are implementing these without changing language membership
+or solver budgets. The [evidence checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#current-source-reuse-and-endpoint-review--december-2-1758-utc)
+records actual cache transfer, run outcomes and unfinished gates. Native refresh
+and final source validation remain active; PR #466 is not ready to merge.

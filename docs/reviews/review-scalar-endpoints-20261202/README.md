@@ -1,0 +1,108 @@
+# Assembled scalar-endpoint review — 2026-12-02
+
+Claude Fable 5.2 Max independently reviewed the unfinished #444/#470 proof chain
+at `6d588e1e80b63d30bd536dd8c8ff02bcff791082`. This packet supports the current
+#444/#465 delivery; it does not claim feature completion or merge readiness.
+The [report](report.md) is retained verbatim, with its original finding wording,
+inferences, read-only limits and disclosed validation tasks. The lead's assessment
+below accepts three proof repairs; their implementation and validation remain
+pending.
+
+Managed run `20261202T172548-96db0d071f81` launched the reviewer at
+17:25:54.868450 UTC and finished at 17:45:55.164602 UTC on 2026-12-02
+(1,200.245753 seconds elapsed). The selected settings were
+`claude-fable-5-2` / `max`; the [activation response](activation.json) confirms
+both settings, and the [terminal metadata](result.json) reports only that model.
+The launcher reserved one worker and pinned the reviewer to guest CPU 5. The
+review used 107 Read, 11 Glob and 45 Grep calls, returned successfully, and
+spawned no agents. No build, proof, test, experiment or publication was performed
+by the reviewer.
+
+The terminal result reports $15.945033 USD (list-cost basis). Its `modelUsage`
+counters report 12,382 input, 122,507 output, 12,619,365 cache-read and 526,601
+cache-creation tokens, including 66,236 thinking tokens. The separately reported
+`usage` counters differ and are also retained in `result.json`; this packet does
+not infer a reconciliation or compare reviewer quality from token counts.
+
+## Assessment and repair plan — 17:55 UTC
+
+These headings reproduce the report's wording. Two independent Astra Max
+subthreads checked the consequential claims against the source and earlier
+physical-library review. The dispositions below are the implementing team's
+assessment, separate from the unchanged external report.
+
+| Report finding | State |
+| --- | --- |
+| 1. Medium — acceptance and reading are model-table evaluations; workers attach only site-wise and only on accepted sources | Confirmed. Required before delivery: propagate physical callback agreement through the source-selected scanners and public acceptance/reading endpoints. |
+| 2. Low–Medium — `Execution.primitive` is an ungated direct model equality | Confirmed boundary omission. Derive the primitive structure from existing interpreted-source premises and callee wiring. |
+| 3. Low — residual over-quantification in the F1 domains *[partly inference]* | Confirmed representation-domain excess; no new inconsistent contract or false theorem demonstrated. Constrain native premises to represented masks/formals/watches and derive those facts at callers. |
+| 4. Low — linked review evidence is absent | Confirmed review-snapshot omission; the packet already exists in delivery. Preserve both packets together and supply that context to follow-up review. |
+
+The report's proposed claim-scoping and boundary-document alternatives are
+reviewer recommendations, not adopted changes. The Oracle guarantees and the
+requirement for actual source correspondence remain in force; a model-only
+result or weaker wording does not replace required proof.
+
+For finding 1, `CheckedTrace` currently follows the canonical machine and its
+site predicate proves actual worker return agreement, including failed operands.
+That alone does not rewrite the enclosing caller evaluator or its selected
+return. The repair must use the source-tree evaluators with physical callbacks,
+cover dispatch alternatives and connect their actual acceptance to the same
+reading. Merely weakening the documentation would leave required correspondence
+unfinished. Existing traces, declaration histories and callback seams are the
+intended proof inputs; no new per-program answer premise is authorized.
+
+For finding 2, the earlier review explicitly allowed moving the primitive
+equality under `Execution`, which explains the current form. It is compiler-wide,
+not a hidden per-program desired answer. The existing theorem is
+`Predicate.Native.Libraries.scalar_primitives` (including `Libraries`); the
+repair supplies its source interpretations and callee links for the same worker
+family instead of assuming its conclusion directly.
+
+For finding 3, an execution mask such as `(1, 0)` is representable by Ada even
+when it is not a valid name. The repair therefore uses subtype bounds, not
+unconditional `ValidContext` or name validity. Formal names and watched spans
+are compared rather than returned as scalar bounds/cursors; no contradiction
+was found, but native interpretation alone does not justify behavior on their
+impossible mathematical extensions. Pure model algebra can retain its larger
+domain. Actual native call sites must establish the representation bounds
+without adding a Silver source restriction.
+
+These repairs stay within #470/#465. The existing source-validation run keeps
+its frozen inputs while the repairs are developed separately. Focused checks,
+current source facades, the complete Lean audit and final independent delivery
+review remain required. No additional native solver run is selected solely for
+these Lean changes. The live lead settings and total team cost are unavailable;
+proof subthreads are selected Astra Max and archive collection used Sol High.
+
+## Earlier review packet and snapshot context
+
+Finding 4 accurately describes the reviewed integration snapshot: its tree at
+`6d588e1e80` contains no
+`docs/reviews/review-scalar-physical-library-20261202/` directory. The earlier
+[physical-library packet](../review-scalar-physical-library-20261202/README.md)
+does exist in the delivery worktree and is retained in delivery history at
+`65ec3f6eeb10e5f3201dc52aa79d5a4c9a1e9cfe`. It was omitted from the reviewer's
+integration snapshot. The reviewer therefore assessed F1/F3 from the prompt,
+as stated in the report. This evidence limitation does not dismiss findings
+1–3 or establish that the earlier findings were fully repaired.
+
+## Retained evidence
+
+- [Prompt](prompt.md): exact requested scope and disclosed validation status.
+- [Launch](launch.json) and [activation](activation.json): selected and applied
+  model/effort, tool restrictions and CPU affinity.
+- [Result metadata](result.json): completion, tool counts, timing, usage and
+  cost, extracted without duplicating the report or per-iteration usage.
+- [Manifest](manifest.json): reviewed commit, managed run ID, file sizes and
+  SHA-256 identities for retained files and original source artifacts.
+
+The original `stream.jsonl` is 2,825,261 bytes and remains in the launch scratch
+directory; its hash is retained rather than copying the full transcript. The
+original `exit.json` hash is also retained. Its duplicated report text,
+per-iteration usage and credential-expiry metadata are omitted from the compact
+result record. The report was checked against the terminal result text, and
+the copied report, prompt, launch and activation files retain their source
+bytes. No proofs or tests were run to create this archive. Validation listed in
+the review remains tied to its actual target; this archive makes no claim about
+subsequent proof or native runs.

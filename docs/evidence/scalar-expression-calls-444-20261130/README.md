@@ -3540,3 +3540,45 @@ It covers the original four failing identities on current certificate/source
 assembly bytes. The one new nominal-array admission control remains queued
 with final compiler checks. Later proof changes still require applicability
 review of the source-policy scan.
+
+
+## Current-source reuse and endpoint review — December 2, 17:58 UTC
+
+The delivery source run `20261202T162907-d164ba1693fd` finished failed on the
+procedure-source assembly's option placement and consequent default heartbeat
+limit. Its successful output-body certificate (705 seconds), source bridge
+(151 seconds), Lines3/Lines6 and six procedure-source parts remain retained.
+The corrected assembly directive is committed at `164d1964d7`, awaiting a
+focused check. Fresh donor audit `20261202T173751-fc7a8fd3a6ee` passed
+530 modules / 136,725 declarations in 26.7 seconds using three workers/threads.
+
+The integration workspace imported 21 matching module families / 336 artifacts
+from that audited delivery workspace, with zero unmatched modules. The transfer
+manifest is `tmp/control-cache-aya023hw/manifest.json` relative to integration,
+SHA-256 `fcc1b8d1f8a07d080b5cc623fe1320b92632fafd5f9e63a9e3b3784623869364`.
+This is actual manual cache reuse; it is not a fresh certificate replay. Combined
+source run `20261202T174031-61e5399f074e` uses integration `3ed8768f09`, three
+workers/threads on CPUs 4, 6 and 7. It has the known assembly failure, but
+independent current-source parts and the scalar flow wrapper have passed. Its
+inputs remain frozen while useful independent work finishes.
+
+Claude Fable 5.2 Max's assembled-endpoint review completed in
+`20261202T172548-96db0d071f81`. The [verbatim report and separate response](../../reviews/review-scalar-endpoints-20261202/README.md)
+retain its exact target, applied settings, limits and findings. It confirms that
+the selected readings now retain complete control traces and callable inventories.
+Its further callback-composition finding is required delivery work: sitewise
+worker agreement has not yet been propagated through the enclosing acceptance
+scanners. Two other repairs replace a direct primitive equality with the existing
+source-derived theorem and restrict native interpretation premises to represented
+mask/formal/watch values, deriving these facts at real callers. No claim-scoping
+alternative or additional language restriction is adopted. The omitted earlier
+review packet was already in delivery and is now linked beside this review.
+
+Astra Max subthreads own scanner congruence, native primitive linking and native
+representation-domain repairs, in separate worktrees. Sol High retained the
+review packet. The live lead model/effort and whole-team cost are unavailable.
+The native warm refresh continues on CPUs 0–3, with the final build queued;
+no residual unresolved solver exhaustion has justified changing the 60-second /
+1,000-MiB policy. Source-policy tests passed, and the final nominal-array test
+remains pending. Complete native/Lean assurance, final regression/Rosetta
+reconciliation and independent delivery review still gate completion.
