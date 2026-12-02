@@ -2840,3 +2840,69 @@ The proof subthreads retain their recorded Astra Max selection. Root runtime
 settings and total team cost remain unavailable. Final integration, complete
 assurance, regression/Rosetta reconciliation and independent delivery review
 are required before claiming completion. PR #466 remains draft.
+
+## Anchored bodies and complete Integer groups — December 2, 12:00 UTC
+
+The [continuation index](resumed-1158-dec2-run-index.json), collected at
+11:59:24 UTC, retains 46 additional terminal attempts: 18 successes, 27 failed
+development attempts and one interrupted attempt. All 110 indexed compressed
+artifacts were checked against their manifest hashes and the original producer
+bytes. Active runs are excluded, and failed/interrupted outcomes remain so. The
+Main/local success `20261202T114421-32b56b229c61` finished just after this
+snapshot and is retained separately in the same artifact manifest. The
+interrupted `20261202T113525-c2c0cc3c97ef` was stopped to correct the ordinary
+sequence copy and remove the duplicate package-consumer scope already verified
+by Control; its replacement ordinary and Main/local checks passed.
+
+| Focused result | Run | Audited declarations |
+| --- | --- | --- |
+| Relational current package/Main external-tool contract, conditional model | `20261202T112803-6b62c67a4687` | 117,470 |
+| Complete Integer operator/expression fusion and source-reading agreement reduction | `20261202T113402-e00f1fca55b9` | 117,754 |
+| Anchored application body producer, including masks and nested control flow | `20261202T113412-73046146d1bd` | 62,525 |
+| Actual Integer group closing, including failure and read effects | `20261202T113457-4dcaea07134a` | 37,196 |
+| Package body agreement without a body-agreement premise | `20261202T113637-3b9adaf707ad` | 117,585 |
+| Complete declaration/charge and actual package wrapper source selections | `20261202T114259-aa377ce5f7e4` | 182,357 |
+| Anchored ordinary body producer for all ranked control readers | `20261202T114317-faa25108a000` | 63,892 |
+| Original local/Main body agreement and complete selected-body agreement | `20261202T114421-32b56b229c61` | 99,222 |
+| Fixed Main header-site inventory and actual pre-write bounds | `20261202T115223-c58908aad446` | 99,031 |
+| Single/packed header String-bound endpoint conveniences | `20261202T115400-3e5362e21f4c` | 99,016 |
+| Integer calls, complete compressed groups, mixed grouping and reached-reader unfolding | `20261202T115517-2184599ba8c0` | 50,910 |
+
+These are focused worker results queued for delivery integration. The actual
+header-site inventory fixes the parser state, following cursor and declaration
+row before runtime arguments, and replays every row against its pre-write actual
+and modeled store. It retains dynamic String origins and shifted null bounds.
+Nested call payload sites and body String bounds still require their explicit
+connections. Package, local and Main body agreement are now proved in their worker
+branches; their combined integration and the authoritative single/packed
+current-tool endpoints are still being joined.
+The relational external-tool model's remaining reading-agreement condition is
+a proof obligation, not a new trusted external assumption.
+
+The full Integer group proof preserves failure, cursor, bounds, operand count,
+staticness and read effects. A first call-proof attempt hit Lean's deterministic
+200,000-heartbeat elaboration limit during implicit argument synthesis. Naming
+the context, selected bodies, parsed result, count and inferred bound made the
+same theorem pass at the default limit; no memory or heartbeat setting changed.
+The remaining physical Integer join covers non-call atoms with interval-valued
+cells, recursive indices and the joint Integer/Boolean actual-reader recursion.
+It is not supplied by the old singleton-only atom theorem.
+
+The delivery source-facade batch `20261202T094017-fcd635900b77` remains frozen
+on its original proof inputs. It has now built the declaration candidate in
+2,820 seconds and is checking the contract candidate; its terminal audit is
+pending. The complete native run `20261202T034213-27109db2e7a1` also continues
+on the unchanged sources, four workers, 60-second / 1,000 MiB policy. At 11:55,
+its 80 finalized reports contained 14,562 proof and 1,366 flow entries, all
+severity `info`, with no unresolved resource-limit site in those reports.
+Output_Profile's final report and terminal accounting remain pending. The
+owner's authorized 4,000 MiB comparison has not been needed or performed.
+
+The [12:00 affinity observation](resources-1200-dec2.json) found every one of
+62 observed native/Lean threads inside guest CPUs 0–7, with no exception.
+The host's effective affinity reports exactly eight CPUs. About 52 GiB was
+available at the nearby memory observation; these are snapshots, not peaks.
+Existing proof subthreads retain their recorded Astra Max selection; live lead
+settings and total team cost remain unavailable. Final integration, complete
+assurance, regressions/Rosetta reconciliation and independent delivery review
+are outstanding. PR #466 remains draft and requires separate merge permission.

@@ -603,3 +603,17 @@ Existing proof workers retain their recorded Astra Max selection; live lead
 settings and team cost remain unavailable. Both long-running audits continue
 unchanged within the eight-CPU allocation. These intermediate results do not
 complete #444 or make PR #466 ready to merge.
+
+### December 2, 12:00 UTC continuation
+
+The [anchored-body and Integer-group checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#anchored-bodies-and-complete-integer-groups--december-2-1200-utc)
+retains package/local/Main body agreement, both anchored body producers,
+actual package wrapper source checks, fixed Main header-site bounds, and full
+Integer calls/groups/reached-reader unfolding. The work is queued while the
+delivery source batch stays frozen. Physical atom and mutual Integer/Boolean
+reader correspondence, Main/local endpoint integration and the remaining
+String-bound sites still need closure. Existing proof subthreads retain their
+recorded Astra Max selection; live lead settings and team cost remain unknown.
+Both long-running audits continue under the unchanged eight-CPU ceiling and
+solver policy. These focused results do not complete #444 or make #466 ready
+to merge.
