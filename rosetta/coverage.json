@@ -31,7 +31,8 @@
   "named-scalar-arguments",
   "bounded-string-building",
   "named-integer-array-parameters",
-  "bounded-library-packages"
+  "bounded-library-packages",
+  "scalar-expression-calls"
  ],
  "tasks": {
   "100 doors": {
@@ -27244,24 +27245,30 @@
     }
    ],
    "surface": [
-    "integers",
-    "ranged-subtypes",
-    "functions",
-    "procedures",
-    "scalar-image",
-    "put"
+    "named-integer-subtypes",
+    "scalar-functions",
+    "scalar-expression-calls",
+    "integer-image"
    ],
    "outlook": "likely",
    "risks": [
     {
      "obligation": "overflow",
-     "explanation": "The Multiply function takes arguments of a small ranged subtype (for example -1000 .. 1000) and returns a wider ranged type, so the product provably fits without any guard."
+     "explanation": "The full product of Factor intervals [-1000,1000] lies within the declared Product interval [-1000000,1000000], including both signed endpoints."
     }
    ],
-   "size": 22,
-   "approach": "Declare a small input subtype and a wider result range type, define a function Multiply (A, B : Input) return Result as A * B using a conversion, and call it from Main on embedded constants. Main prints the result through Silver_IO.Put_Line using integer 'Image. No loops or recursion are involved, and the type bounds make the overflow check static.",
-   "summary": "A single non-recursive function over bounded ranged types has a product check that follows from declared ranges alone, so proof is routine; the only new surface is functions, ranged types and integer image output.",
-   "confidence": "high"
+   "size": 17,
+   "approach": "Use samples/rosetta_function_definition.adb: define separate Left and Right explicit in Factor formals, with Factor ranging from -1000 through 1000, and Product from -1000000 through 1000000. The actual Ada expression-function body is is (Left * Right); no conversion, grouped formal declaration or hidden block body is needed. Main prints Multiply calls directly with Integer Image for positive, negative, zero and endpoint examples.",
+   "summary": "Every product of two Factor inputs fits Product and Standard.Integer, independently of the selected examples. The sample outputs are 42, -42, 42, 0 and -1000000, with ordinary Integer Image formatting. This prepares a faithful sample mapping for an algorithm already expressible with a block body and temporary. The [assessment](../../../rosetta/assessment-scalar-expressions-20261130.md) records task fidelity, unchanged-source application evidence and the pending complete assurance checkpoint; it makes no claim about higher-order Function composition.",
+   "confidence": "high",
+   "review": {
+    "date": "2026-12-02",
+    "record": "assessment-scalar-expressions-20261130.md",
+    "model": "gpt-6.1-sol",
+    "effort": "high",
+    "setting_evidence": "Lead-selected GPT-6.1 Sol / High for the December 2 metadata preparation; live runtime settings and token/cost telemetry are not independently exposed.",
+    "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Complete capability assurance, final regression applicability, rendering and independent delivery review remain pending; this isolated preparation is not published support."
+   }
   },
   "Function frequency": {
    "revision": 415002,
@@ -43968,15 +43975,15 @@
    "effects": [
     {
      "effect": "console-output",
-     "explanation": "Main prints the Subtract result for positional, reordered named, mixed, and swapped-value calls."
+     "explanation": "Main prints four Subtract association/order cases, followed by a nested named call through Keep."
     }
    ],
    "surface": [
     "scalar-functions",
     "named-scalar-arguments",
     "named-integer-subtypes",
-    "bounded-mutable-integers",
-    "integer-image"
+    "integer-image",
+    "scalar-expression-calls"
    ],
    "outlook": "likely",
    "risks": [
@@ -43985,17 +43992,25 @@
      "explanation": "Small inputs span -100 .. 100; their difference spans exactly -200 .. 200 over all 40,401 input pairs and fits Standard.Integer and the declared Difference result subtype."
     }
    ],
-   "size": 30,
-   "approach": "samples/rosetta_named_parameters.adb defines a Main-local Subtract function with explicit in Small formals Left and Right and a Difference result. Main calls it positionally, with reversed named order, with a positional prefix and named suffix, and with the two values exchanged. It prints the independently derived results 2, 2, 2 and -2 with Integer Image. Every formal is supplied; optional default arguments are outside the selected capability.",
-   "summary": "The cached task requires a function whose arguments can visibly bind by formal name irrespective of order. The noncommutative Subtract driver meets that interface and distinguishes an incorrect permutation. Defaults and omission are optional. Focused run 20261117T030042-d612d38a0399 compiled the unchanged source, audited its complete five-unit report and checked all four predicted output lines. Complete native run 20261117T034048-8c22c1e6a33d and complete Lean/source/module/axiom run 20261117T064945-d458c99ae977 passed on matching implementation inputs; the precise construct is now included in the supported mapping. Final delivery evidence is tracked separately in docs/named-scalar-arguments.md.",
+   "size": 32,
+   "approach": "samples/rosetta_named_parameters.adb defines Subtract with explicit in Small formals Left and Right and a Difference result. Main calls it directly inside Integer Image positionally, in reversed named order, with a positional prefix and named suffix, and with the two values exchanged. A fifth line passes a nested named Subtract call to Keep. The exact labelled results are 2, 2, 2, -2 and Nested: 2. Every formal is supplied; optional defaults remain outside the capability.",
+   "summary": "The noncommutative subtraction driver visibly binds actuals by formal name and distinguishes a wrong permutation. Keep accepts the entire declared Difference range, so nesting uses the callee signature rather than specializing the result from its body or actual values. Defaults and omission are optional in the task. The [current assessment](../../../rosetta/assessment-scalar-expressions-20261130.md) preserves the earlier review and separates its four-line evidence from the changed five-line sample and final validation.",
    "confidence": "high",
    "review": {
-    "date": "2026-11-17",
-    "record": "assessment-named-scalar-arguments-20261117.md",
-    "model": "gpt-6-astra",
-    "effort": "xhigh",
-    "setting_evidence": "Project-selected lead setting; independent runtime model/effort confirmation and whole-team cost telemetry are unavailable.",
-    "method": "Static comparison with cached task revision 411871, scalar source and manifest, exhaustive independent subtraction bounds over 40,401 input pairs and exact Image formatting. Focused native sample proof/build/audit/output passed in run 20261117T030042-d612d38a0399; complete native and Lean/source/module/axiom checkpoints passed in runs 20261117T034048-8c22c1e6a33d and 20261117T064945-d458c99ae977. Final delivery evidence is tracked separately in docs/named-scalar-arguments.md."
+    "date": "2026-12-02",
+    "record": "assessment-scalar-expressions-20261130.md",
+    "model": "gpt-6.1-sol",
+    "effort": "high",
+    "setting_evidence": "Lead-selected GPT-6.1 Sol / High for the December 2 metadata preparation; live runtime settings and token/cost telemetry are not independently exposed.",
+    "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Complete capability assurance, final regression applicability, rendering and independent delivery review remain pending; this isolated preparation is not published support.",
+    "previous": {
+     "date": "2026-11-17",
+     "record": "assessment-named-scalar-arguments-20261117.md",
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "setting_evidence": "Project-selected lead setting; independent runtime model/effort confirmation and whole-team cost telemetry are unavailable.",
+     "method": "Static comparison with cached task revision 411871, scalar source and manifest, exhaustive independent subtraction bounds over 40,401 input pairs and exact Image formatting. Focused native sample proof/build/audit/output passed in run 20261117T030042-d612d38a0399; complete native and Lean/source/module/axiom checkpoints passed in runs 20261117T034048-8c22c1e6a33d and 20261117T064945-d458c99ae977. Final delivery evidence is tracked separately in docs/named-scalar-arguments.md."
+    }
    }
   },
   "Names to numbers": {
@@ -71293,7 +71308,8 @@
     "integer-for-loops",
     "interval-integer-division",
     "scalar-guard-refinement",
-    "integer-image"
+    "integer-image",
+    "scalar-expression-calls"
    ],
    "outlook": "likely",
    "risks": [
@@ -71307,16 +71323,24 @@
     }
    ],
    "size": 25,
-   "approach": "Use samples/rosetta_tau_function.adb: Tau(N : in Positive_Input), N in 1..100, returns Divisor_Count in 0..100. Scan Divisor in 1..N, count exact divisors under Count < 100 and return once. Main assigns each call result before printing all one hundred inputs with Integer Image.",
-   "summary": "Before candidate d there are at most d-1 <= 99 earlier contributions, so the increment guard is always true when needed. The resulting count includes both one and N and is exact for every required input, including primes and perfect squares. The task requires the first hundred results and no ten-column layout. The [reconciliation](../../../rosetta/assessment-scalar-function-batch-20261108.md) preserves the original assessment attribution and links the separately reviewed Linux application evidence; final combined integration and independent delivery status remain in the batch delivery record.",
+   "approach": "Use samples/rosetta_tau_function.adb: Tau(N : in Positive_Input), N in 1..100, returns Divisor_Count in 0..100. Scan Divisor in 1..N, count exact divisors under Count < 100 and return once. Main places Tau(N) directly inside Integer Image and prints all one hundred required inputs.",
+   "summary": "Before candidate d there are at most d-1 <= 99 earlier contributions, so the increment guard is always true when needed. The count includes both one and N and is exact for primes and perfect squares. The task requires the first hundred results and no ten-column layout. The [current assessment](../../../rosetta/assessment-scalar-expressions-20261130.md) preserves the original assessment and earlier review provenance, and distinguishes task fidelity, focused application evidence and final capability validation.",
    "confidence": "high",
    "review": {
-    "date": "2026-11-08",
-    "record": "assessment-scalar-function-batch-20261108.md",
+    "date": "2026-12-02",
+    "record": "assessment-scalar-expressions-20261130.md",
     "model": "gpt-6.1-sol",
-    "effort": "xhigh",
-    "setting_evidence": "Lead-selected GPT-6.1 Sol / Extra High through bounded subthread controls; live runtime settings and token/cost telemetry not independently exposed",
-    "method": "Targeted comparison of all twelve captured primary tasks, merged source bytes and manifest cases with delivered language rules and the three retained independent task/domain/application-evidence reviews; original assessment provenance preserved in the linked record. Metadata reconciliation and ordinary render only; no native/Lean/application proof, build or execution rerun, and no claim of final combined tests or independent delivery acceptance."
+    "effort": "high",
+    "setting_evidence": "Lead-selected GPT-6.1 Sol / High for the December 2 metadata preparation; live runtime settings and token/cost telemetry are not independently exposed.",
+    "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Complete capability assurance, final regression applicability, rendering and independent delivery review remain pending; this isolated preparation is not published support.",
+    "previous": {
+     "date": "2026-11-08",
+     "record": "assessment-scalar-function-batch-20261108.md",
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "setting_evidence": "Lead-selected GPT-6.1 Sol / Extra High through bounded subthread controls; live runtime settings and token/cost telemetry not independently exposed",
+     "method": "Targeted comparison of all twelve captured primary tasks, merged source bytes and manifest cases with delivered language rules and the three retained independent task/domain/application-evidence reviews; original assessment provenance preserved in the linked record. Metadata reconciliation and ordinary render only; no native/Lean/application proof, build or execution rerun, and no claim of final combined tests or independent delivery acceptance."
+    }
    }
   },
   "Tau number": {

@@ -5,8 +5,9 @@ samples have been compared with the cached task texts and their expected
 outputs. Their focused application proof, build, audit and execution passed in
 run `20261130T194105-08623043886e`; combined capability assurance and independent
 final review remain pending. This record makes no new supported-task claim.
-At delivery, update the task metadata, supported construct,
-assessor description and generated pages together with the actual evidence.
+The December 2 isolated preparation below drafts the task metadata, supported
+construct and assessor description; generated pages and final integration still
+require their recorded checks.
 
 The implementing lead performed this bounded task/source review under the
 project-selected Astra Extra High setting. Runtime-confirmed model/effort and
@@ -74,3 +75,56 @@ checking, and cited sample run `20261117T030042-d612d38a0399` and the complete
 native/Lean checkpoints. Function definition has no later review object at the
 preparation baseline. These records retain their original evidence scope; none
 validates the changed samples in this delivery.
+
+## Isolated delivery metadata preparation — 2026-12-02
+
+Branch `prepare/scalar-rosetta-final-444-dec2`, based on feature commit
+`46755cde99`, prepares the final Rosetta inputs for #444 / #465. It is not current
+support until reviewed integration after the capability checkpoint. The
+`scalar-expression-calls` supported entry in this isolated draft is the proposed
+delivery state; it does not assert that complete validation has passed. Complete
+native and Lean/source assurance, final regression applicability and independent
+delivery review remain pending. No feature merge or support publication is
+authorized by this preparation.
+
+The prepared assessor describes ordinary Ada Integer precedence, checked
+left-associated intermediates, unary signs and `abs`; typed Integer/Boolean
+calls in their permitted executable positions, nested actuals and declaration
+snapshots; and actual Main-local and matching package-body expression-function
+definitions. Calls contribute their full declared result domains and remain
+nonstatic. Closed Main-local initializers retain their existing readable frame,
+package routine locals retain their bound formal/state frame, and package object
+elaboration remains call-free. Result types, writable actuals, alias checks,
+static constraints and the 4096-byte / 64-operand / 63-operator limits remain as
+specified in [the capability record](../docs/scalar-expression-calls.md).
+
+Only Tau function, Named parameters and Function definition task assessments
+change. Tau retains every input 1 through 100 while placing its call directly
+inside Image. Named parameters retains the four association/order cases and
+adds the safe nested named call. Function definition receives the faithful
+two-argument Multiply mapping with the actual expression body and independently
+predicted positive, negative, zero and endpoint results. The first two mappings
+already existed; the prepared state adds one mapping. Broad functions and
+higher-order Function composition remain outside this delivery.
+
+Preparation reuses the earlier isolated assessor/coverage draft, with the
+current source and task review above, and preserves all original assessment
+fields. Each revised `review` object attributes this metadata work to the
+lead-selected GPT-6.1 Sol / High setting, with runtime settings and token/cost
+telemetry unavailable; it does not reattribute the November 30 task/source
+review. The previous Tau and Named parameters review objects are retained
+verbatim in `review.previous`, alongside their linked historical records.
+
+No source, sample or manifest bytes change. This preparation runs no native or
+Lean proof, build, application execution, regression test or render. The focused
+November 30 application run above remains evidence for its actual inputs, not
+a fresh final run. The lead must reconcile it and the complete regression/sample
+coverage with final inputs under the ordinary applicability policy.
+
+Before integration, render the prepared source records with
+`python3 rosetta/refresh.py --render`, inspect the generated task/stage changes,
+and run `python3 scripts/dev.py test --task '#465' -- -p test_rosetta.py` on
+the integrated final metadata. Update the affected stage issue positions after
+rendering under [the planning workflow](../docs/planning.md#rosetta-progression).
+No generated page should be hand-edited. Record those actual results and the
+final assurance/review disposition before promoting the prepared support state.
