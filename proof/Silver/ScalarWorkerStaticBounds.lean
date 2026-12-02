@@ -1,7 +1,6 @@
 module
 
 public import Silver.ScalarCallPhysicalLibrary
-public import Silver.ComposeBoundIntegerReader
 public import Silver.ComposeScalarDenotations
 public import Silver.ComposeArrayTypeDenotations
 public import Silver.ScalarInitializerNativeInteger

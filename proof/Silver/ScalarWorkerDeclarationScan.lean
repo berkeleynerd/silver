@@ -25,6 +25,7 @@ theorem read_eq {lib : PhysicalLibrary} {body : ClosedBody} {p : MainWalk.Progra
     (stored : StoredPrefix p.file p.context s.parser s.facts)
     (source : OperandInputs (PhysicalText.objectReaders p.file) p s)
     (routines : RoutineResults lib.toPhysicalWorkers body p s)
+    (initials : ArrayBindings.ValidInitials s.parser.arrayNames.values)
     (first : p.file.first ≤ s.parser.position) (bound : s.parser.position ≤ p.file.prefixBytes.length + 1) :
     read lib.toPhysicalWorkers body p.file (Cursor.state s) p.arguments p.library =
       MainPhysical.declaration (PhysicalText.objectReaders p.file) p.function p.procedure
@@ -35,19 +36,23 @@ theorem read_eq {lib : PhysicalLibrary} {body : ClosedBody} {p : MainWalk.Progra
   let actual := MainPhysical.calls (objectReaders w s.parser) s.facts.cells
     (functions w body p.file) (procedures w body p.file)
   let original := MainPhysical.calls (PhysicalText.objectReaders p.file) s.facts.cells p.function p.procedure
-  have arrays : MainPhysical.array (objectReaders w s.parser) t (Cursor.state s) p.arguments cat =
+  obtain ⟨legal, named, metadata, typed⟩ := h.staticDomain
+  have arrays : staticArray w t (Cursor.state s) p.arguments cat =
       MainPhysical.array (PhysicalText.objectReaders p.file) t (Cursor.state s) p.arguments cat :=
-    arrayDeclaration h stored source first bound
-  have arms : MainDispatch.Arm.read actual t s.parser p.arguments cat =
+    (StaticHeaders.arrayObject_eq lib (integer w s.parser) (conditionModel w s.parser)
+      legal named metadata initials typed).trans (arrayDeclaration h stored source first bound)
+  have arms : Declaration.arm w actual t (Cursor.state s) p.arguments cat =
       MainDispatch.Arm.read original t s.parser p.arguments cat := by
-    funext arm
-    cases arm with
+    funext selected
+    cases selected with
     | function => exact routines.function
     | procedure => exact routines.procedure
-    | arrayType | subtype => rfl
+    | arrayType => exact StaticHeaders.arrayType_eq lib legal named metadata
+    | subtype => exact StaticHeaders.subtype_eq lib legal named metadata
     | integer =>
-      dsimp only [MainDispatch.Arm.read, actual, original, MainPhysical.calls, NativeObjects.Readers.calls,
+      dsimp only [Declaration.arm, MainDispatch.Arm.read, actual, original, MainPhysical.calls, NativeObjects.Readers.calls,
         objectReaders, PhysicalText.objectReaders, CatalogOperands.readers]
+      rw [StaticHeaders.integerDeclaration_eq lib _ legal named metadata]
       exact integerDeclaration h first bound p.arguments
     | array => exact congrArg NativeArrayObjects.State.control arrays
     | boolean => exact booleanDeclaration h first bound p.arguments
@@ -59,8 +64,8 @@ theorem read_eq {lib : PhysicalLibrary} {body : ClosedBody} {p : MainWalk.Progra
     let control := match chosen with | some arm => get arm | none => otherwise
     let cells := match chosen with | some .array => arrayCells | _ => s.facts.cells
     ⟨control, if control.position = 0 then NativeArrayObjects.invalid.cells else cells⟩
-  change result (MainDispatch.Arm.read actual t s.parser p.arguments cat) (actual.string t s.parser p.arguments cat)
-    (MainPhysical.array (objectReaders w s.parser) t (Cursor.state s) p.arguments cat).cells =
+  change result (Declaration.arm w actual t (Cursor.state s) p.arguments cat) (actual.string t s.parser p.arguments cat)
+    (staticArray w t (Cursor.state s) p.arguments cat).cells =
     result (MainDispatch.Arm.read original t s.parser p.arguments cat) (original.string t s.parser p.arguments cat)
       (MainPhysical.array (PhysicalText.objectReaders p.file) t (Cursor.state s) p.arguments cat).cells
   rw [arms, fallback, arrays]
@@ -92,7 +97,7 @@ theorem scan_eq {lib : PhysicalLibrary} {body : ClosedBody} {p : MainWalk.Progra
     · simp only [ite_eq_right pos, ite_eq_left done]
     simp only [ite_eq_right pos, ite_eq_right done]
     obtain ⟨operands, original, callables, routines⟩ := atCursor s frame ready fits typed
-    rw [read_eq operands ready.objects original routines frame.first frame.valid.1]
+    rw [read_eq operands ready.objects original routines frame.valid.arrays.2.2.1 frame.first frame.valid.1]
     let nextState := MainPhysical.declaration (PhysicalText.objectReaders p.file) p.function p.procedure
       p.file.prefixBytes (Cursor.state s) p.arguments p.library
     change (if nextState.control.position = 0 then NativeArrayObjects.invalid
