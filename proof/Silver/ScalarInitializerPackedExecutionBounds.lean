@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarInitializerPackedImportModel
 public import Silver.ScalarExecutableMainBounds
+public import Silver.ScalarInitializerPackedCallees
 
 @[expose] public section
 
@@ -24,6 +25,8 @@ structure CurrentTools.CheckedExecution {ctx : CurrentTools.Context} {sources : 
     {Artifact : Type} (tools : Tools Artifact) (reading : CurrentTools.Reading ctx sources)
     (artifact : Artifact) (steps : Nat) : Prop extends CurrentTools.Execution tools reading artifact steps where
   mainBounds : ∀ original : CurrentTools.Reading ctx sources, original.original.main.BodyBounds
+  localCallees : ∀ original : CurrentTools.Reading ctx sources, original.original.main.declarations.ClosedCallees
+  packageCallees : ∀ original : CurrentTools.Reading ctx sources, original.program.PackageCalleeBounds
 
 theorem SourceLibraries.execution (lib : SourceLibraries) (ambient : ApplicationNative.Locals)
     (storage : ApplicationPackageSourceBridge.WrapperStorage) {sources : ApplicationUnits.Bundle}
@@ -38,6 +41,7 @@ theorem SourceLibraries.execution (lib : SourceLibraries) (ambient : Application
   intro accepted
   have admitted := lib.readers.admitted lib.outer lib.base lib.units lib.unitSource storage ambient sources represented accepted
   obtain ⟨reading, artifact, steps, execution⟩ := CurrentTools.admitted_execution contract admitted
-  exact ⟨reading, artifact, steps, execution, fun original => original.mainBounds⟩
+  exact ⟨reading, artifact, steps, execution, fun original => original.mainBounds,
+    fun original => original.original.main.declarations.closedCallees, fun original => original.program.packageCalleeBounds⟩
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application
