@@ -644,3 +644,20 @@ the frozen delivery source and complete native audits also continue. Existing
 proof subthreads retain Astra Max selection, the eight-CPU allocation and unchanged
 solver policy. Live lead settings and team cost remain unavailable. PR #466 is
 still incomplete and requires separate merge authorization.
+
+### December 2, 13:21 UTC continuation
+
+The [combined endpoint checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#combined-endpoint-checkpoint-and-regression-launch--december-2-1321-utc)
+passed its seven-target build and fresh audit of 206,734 declarations. Further
+focused checks establish the complete physical Integer/Boolean reader relation,
+native packed-wrapper/tool connection and executable String-site/block bounds.
+The source-selected physical family, full callee-body/return coverage and final
+authoritative endpoint migration remain in progress. The corrected empty-prefix
+catalogue was regenerated from a freshly built compiler, and the full regression
+suite began on a frozen checkout with 873 distinct tests after removing nine
+duplicate shared-bindings executions. Complete native and delivery source audits
+continue. Existing proof subthreads retain Astra Max selection; live lead settings
+and total cost remain unavailable. The eight-CPU allocation and original solver
+limits remain unchanged. Final combined assurance, regression/Rosetta closeout
+and independent delivery review are still required; no completion or merge is
+claimed.

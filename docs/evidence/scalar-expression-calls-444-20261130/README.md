@@ -3023,3 +3023,60 @@ The final Output_Profile report remains outstanding. CPU allocation stays within
 or limit increase has been performed. Proof subthreads retain Astra Max selection;
 live lead settings and total cost are unavailable. Complete assurance, final
 regression/Rosetta reconciliation and independent delivery review remain open.
+
+## Combined endpoint checkpoint and regression launch — December 2, 13:21 UTC
+
+The [continuation index](resumed-1320-dec2-run-index.json) retains 19 terminal
+attempts: nine passing Lean audits, one successful native workspace preparation,
+and nine failed development checks. Its 46 indexed artifacts match their
+recorded hashes and producer files. Active runs are excluded. Failures remain
+failed; the successful checks do not relabel earlier attempts.
+
+Combined run `20261202T125544-73763f2be5a8` passed on integration `1b3e37eec6`
+with the two recorded, uncommitted language/catalogue wording corrections.
+Its seven targets built in 1,751 Lake jobs (1,205.561 seconds), followed by a
+fresh audit of 206,734 declarations (8.323 seconds). It reused the documented
+cache seeds and completed source objects; it was neither a clean build nor a
+kernel replay. The newer focused physical-reader, native packed-wrapper and
+executable String-site commits were integrated afterward, through `895137be08`.
+Those newer inputs still require their final combined checkpoint.
+
+`20261202T125912-12122ef60305` proves the physical Integer/Boolean readers and
+function-input reader from the native body equations and return contracts.
+The earlier remaining `RelationsFromIntegers` premise is now derived. Selecting
+that family from the authoritative source and consuming it at both Main forms
+remains work. `20261202T130401-d29b6314963f` connects native packed acceptance
+to the current tool endpoint, with its reader import boundary still explicit.
+The String assignment, guard, loop and procedure-input site checks pass;
+`20261202T131856-6b1d31e2156d` additionally passes executable block composition.
+Main endpoint exports, complete callee-body/return coverage, and facade migration
+remain required. No token-only source conjunction substitutes for those joins.
+
+An isolated regression checkout copied the native tool installation and reran
+bootstrap in `20261202T131540-9dff8307bc99`. The donor installation was not
+modified; generated installation paths were rebuilt for the recipient. The
+[setup log](regression-20261202/regression-preparation.log.gz) records GNAT and
+GNATprove 16.1 and GPRbuild package 26.0.1. Build
+`20261202T131644-8635f51cc682` passed. Managed emitter/discovery run
+`20261202T131828-c807befcf651` regenerated the catalogue from that binary and
+found [873 distinct test identities](regression-20261202/regression-test-identities.txt.gz),
+also distinct after normalizing the optional `tests.` prefix. The only discovery
+cleanup changes the shared-bindings class import to a module import, removing
+nine duplicate executions. All nine operator-advisory specializations remain.
+The corrected catalogue and test import are committed as `c83b6e99b4` in the
+regression checkout and `82c2977db9` in integration.
+
+The complete suite `20261202T131914-f4affa55c834` is active on CPU 5 against
+the frozen regression snapshot, with a 16 MiB Linux soft stack limit. Its
+proof-reading tests will need applicability review against the final proof
+assembly. The native audit on CPUs 0–3 and delivery source audit on CPU 6
+remain active. At the [13:12 observation](resources-1315-dec2.json), all 65
+observed proof/tool threads stayed within guest CPUs 0–7; approximately 48 GiB
+was available. This is an instantaneous memory observation, not a measured
+aggregate peak. Solver policy remains 60 seconds / 1,000 MiB; no larger-memory
+trial was needed.
+
+Existing proof subthreads retain their recorded Astra Max selection. Runtime
+lead settings and whole-team cost remain unavailable. Complete assurance,
+final regression/Rosetta reconciliation and independent delivery review remain
+outstanding; PR #466 remains draft and unmerged.
