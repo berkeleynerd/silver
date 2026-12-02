@@ -31,3 +31,14 @@ version only. The corrected leaf, generic physical library and authoritative
 source specialization still require their own managed validation. The separate
 scanner acceptance-composition and representation-domain consumer repairs remain
 outstanding; this review clears none of those scopes.
+
+## Subsequent validation
+
+The corrected leaf passed managed run `20261202T183715-77e70faa257e` on
+Linux x86-64, with one automatic worker/thread on guest CPU 5. Its build took
+11 seconds and its fresh axiom audit accepted 37,949 declarations in 6.691
+seconds. The captured source matches the corrected blob above. This closes
+the leaf validation item; generic physical-library and authoritative-source
+consumers remain pending. The [delivery evidence](../evidence/scalar-expression-calls-444-20261130/README.md#review-repair-continuation--december-2-1846-utc)
+retains the original managed record and log. This later proof result is distinct
+from the static review described above.

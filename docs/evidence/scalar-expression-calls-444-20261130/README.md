@@ -3622,3 +3622,35 @@ review repairs still need a current combined check. The three new proof
 workspaces copied the idle delivery cache after `175937-705196a642a4`, preserving
 sidecars and Lake metadata; subsequent cache selection and fresh audits retain
 their own inputs. Copying a cache alone establishes no new validation result.
+
+### Review repair continuation — December 2, 18:46 UTC
+
+The narrowed primitive-import leaf at `f9952e110e` passed managed run
+`20261202T183715-77e70faa257e`: 11 seconds building and 6.691 seconds for a
+fresh audit of 37,949 declarations, with one automatic worker/thread on CPU 5.
+Its [independent premise review](../../reviews/review-scalar-primitive-imports-20261202.md)
+and subsequent validation have distinct scopes. The physical-library and
+authoritative-source consumers still need the combined recheck.
+
+The scanner-operand module compiled in `20261202T181711-cdfe66d12204`, and
+the scalar-assignment/output caller module compiled in
+`20261202T183819-b383e691812e`. Both **managed runs failed** in downstream
+targets before their fresh audits; those individual builds are not successful
+focused checkpoints. The intervening `20261202T183131-c62debd13514` also
+failed. The retained logs identify interval-cell conversion, dependent result
+reductions and missing section/type arguments. These are Lean elaboration
+repairs, not observed memory exhaustion or solver timeout. Statement/control
+and declaration owners continue separately, sharing CPU 5 with the native
+representation consumer checks. The declaration check is still active.
+
+The frozen current-source batch `20261202T174031-61e5399f074e` continues on
+CPUs 4, 6 and 7; its earlier procedure-source failure remains recorded despite
+the separately validated repair. Native refresh
+`20261202T150232-bff294c5404c` remains active on CPUs 0–3. A live `/proc`
+inspection at 18:44:17 UTC examined 75 threads of Lean, Lake and native proof
+tools: every affinity mask was within its assigned CPUs, with no exception to
+0–7. Detection reported eight CPUs and MemAvailable was 53,196,648 KiB. This
+is a point observation, not a continuous peak measurement. Solver limits are
+unchanged. Complete native/Lean assurance, scanner acceptance composition,
+final affected tests/Rosetta reconciliation and independent delivery review
+remain outstanding. PR #466 is still draft.
