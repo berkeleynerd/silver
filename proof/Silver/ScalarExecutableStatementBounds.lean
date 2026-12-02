@@ -63,7 +63,7 @@ theorem statementBounds {file : OriginalFile} {ctx : ParseContext} {catalog stat
     cases original with
     | integer _ chosen _ =>
       have parsed := readers.readers.integer .allElements _ compatible within start bound chosen
-      exact ⟨trivial, runtime.table (file := file) parsed.readable sites.2⟩
+      exact ⟨trivial, runtime.table (file := file) parsed.readable sites.headers⟩
     | boolean _ _ _ chosen =>
       have parsed := readers.readers.condition .allElements start bound compatible within chosen
       exact runtime.booleanBounds sites parsed.source parsed.branches.checked allowed
@@ -82,7 +82,7 @@ def BlockSites (file : OriginalFile) (ctx : ParseContext) : ControlBlocks.Block 
   | .procedure call rest => ProcedureSites file ctx call ∧ BlockSites file ctx rest
   | .conditional arm yes no rest => ExpressionSites file ctx (arm.condition.original.input ExpressionActual.boolean).value ∧
       BlockSites file ctx yes ∧ BlockSites file ctx no ∧ BlockSites file ctx rest
-  | .iteration inner _ header body rest => inner.names = ctx.names ∧ LoopSites file ctx header ∧
+  | .iteration inner _ header body rest => (inner.names = ctx.names ∧ (ClosedTextContext ctx → ClosedTextContext inner)) ∧ LoopSites file ctx header ∧
       BlockSites file inner body ∧ BlockSites file ctx rest
 
 theorem BlockSites.append {file ctx a b} (one : BlockSites file ctx a) (two : BlockSites file ctx b) :

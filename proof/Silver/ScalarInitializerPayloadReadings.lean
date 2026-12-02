@@ -69,9 +69,9 @@ private theorem scalarEntries {P} {g : Grammar text IntegerOperand} (ints : Entr
     have gap := (comparisons text).bounds (g.bounds b lhs).2 mark
     exact (ints b lhs).append (ints gap.2 rhs)
 
-private theorem flagEntries {file : OriginalFile} {ctx : ParseContext} {catalog mask facts mode args idx}
-    (inputs : HeaderInput file.prefixBytes ctx.names args) (index : EntryGrammar (HeaderEntry file.prefixBytes ctx.names) idx) :
-    EntryGrammar (HeaderEntry file.prefixBytes ctx.names) (flagLeaves file ctx catalog mask facts mode args idx) := by
+private theorem flagEntries {P} {file : OriginalFile} {ctx : ParseContext} {catalog mask facts mode args idx}
+    (inputs : InputArguments P args) (index : EntryGrammar (WrittenArguments P) idx) :
+    EntryGrammar (WrittenArguments P) (flagLeaves file ctx catalog mask facts mode args idx) := by
   intro p r bound written
   change (flagGrammar file ctx catalog mask facts mode args idx (flagKind file ctx catalog mask p)).At p r at written
   cases kind : flagKind file ctx catalog mask p <;> rw [kind] at written
@@ -85,31 +85,33 @@ private theorem flagEntries {file : OriginalFile} {ctx : ParseContext} {catalog 
 /-- Every occurrence table in an initializer reader comes from its original
 arguments. This covers calls in indices, Images, slice endpoints and in
 both branches of nested Boolean expressions with distinct reached flows. -/
-private theorem depthEntries (file : OriginalFile) (ctx : ParseContext) (catalog mask model bodies) (depth : Nat) :
+theorem depthEntries {P : ExpressionActual → Prop} (file : OriginalFile) (ctx : ParseContext) (catalog mask model bodies) (depth : Nat)
+    (integers : ∀ t, P (.integer t)) (arrays : ∀ id d, P (.array id d))
+    (booleans : ∀ t, HeaderConditionSites file.prefixBytes ctx t → P (.boolean t)) :
     let readers := reachedDepth file ctx catalog mask model bodies (initializerLengths file.prefixBytes ctx) depth
-    (∀ mode f, EntryGrammar (HeaderEntry file.prefixBytes ctx.names) (readers.integer mode f)) ∧
-    (∀ mode, ConditionEntries (HeaderEntry file.prefixBytes ctx.names) (readers.condition mode)) := by
+    (∀ mode f, EntryGrammar (WrittenArguments P) (readers.integer mode f)) ∧
+    (∀ mode, ConditionEntries (WrittenArguments P) (readers.condition mode)) := by
   induction depth with
   | zero => exact ⟨fun _ _ {_ _} _ absent => False.elim absent, fun _ {_ _ _} _ absent => False.elim absent⟩
   | succ n prior =>
     let lengths := initializerLengths file.prefixBytes ctx
     let old := reachedDepth file ctx catalog mask model bodies lengths n
     let args := fun f => old.atFlow ctx mask model bodies f
-    have inputs f mode : HeaderInput file.prefixBytes ctx.names ((args f).input mode) := by
+    have inputs f mode : InputArguments P ((args f).input mode) := by
       intro formal p actual b reading
       cases reading with
-      | array => exact ⟨trivial, fun _ absent => by cases absent⟩
+      | array => exact ⟨arrays _ _, fun _ absent => by cases absent⟩
       | boolean _ _ _ found =>
-        exact ⟨⟨ctx, rfl, reachedDepthHeaderSites n mode found⟩, prior.2 mode b found⟩
-      | integer _ _ _ found _ _ _ => exact ⟨trivial, prior.1 mode f b found⟩
+        exact ⟨booleans _ (reachedDepthHeaderSites n mode found), prior.2 mode b found⟩
+      | integer _ _ _ found _ _ _ => exact ⟨integers _, prior.1 mode f b found⟩
     let ints := fun mode f => countedInteger (integerLevel file ctx catalog mask ctx.scalarNames (args f) mode)
-    have integer mode f : EntryGrammar (HeaderEntry file.prefixBytes ctx.names) (ints mode f) := by
+    have integer mode f : EntryGrammar (WrittenArguments P) (ints mode f) := by
       intro p r b h
       exact integerLevelEntries (inputs f) (fun mode => prior.1 mode f) mode b h.1
     refine ⟨integer, ?_⟩
     intro mode
     let leaf := reachedFlags file ctx catalog mask mode (fun f => (args f).input mode) (old.integer .noElements) model bodies
-    have prim : ConditionEntries (HeaderEntry file.prefixBytes ctx.names) (leaf.fallback (validityPrimary file.prefixBytes ctx)) := by
+    have prim : ConditionEntries (WrittenArguments P) (leaf.fallback (validityPrimary file.prefixBytes ctx)) := by
       intro f p r b written
       rcases written with selected | ⟨_, _, _, _, rfl⟩
       · exact flagEntries (inputs f mode) (prior.1 .noElements f) b selected.1
@@ -122,7 +124,7 @@ private theorem depthEntries (file : OriginalFile) (ctx : ParseContext) (catalog
       | .string => reachedText ctx (ints mode) .string model bodies
       | .character => reachedText ctx (ints mode) .character model bodies
       | .length => lengths
-    have branch (kind) : ConditionEntries (HeaderEntry file.prefixBytes ctx.names) (options kind) := by
+    have branch (kind) : ConditionEntries (WrittenArguments P) (options kind) := by
       cases kind with
       | boolean => exact booleanEntries prim (prior.2 mode)
       | integer => exact fun {f _ _} b h => scalarEntries (integer mode f) b h.1
@@ -133,11 +135,13 @@ private theorem depthEntries (file : OriginalFile) (ctx : ParseContext) (catalog
 theorem reachedIntegerEntries {file : OriginalFile} {ctx catalog mask model bodies} (mode f) :
     EntryGrammar (HeaderEntry file.prefixBytes ctx.names)
       ((reachedSource file ctx catalog mask model bodies (initializerLengths file.prefixBytes ctx)).integer mode f) :=
-  (depthEntries file ctx catalog mask model bodies (file.prefixBytes.length + 2)).1 mode f
+  (depthEntries file ctx catalog mask model bodies (file.prefixBytes.length + 2) (fun _ => trivial) (fun _ _ => trivial)
+    (fun _ sites => ⟨ctx, rfl, sites⟩)).1 mode f
 
 theorem reachedConditionEntries {file : OriginalFile} {ctx catalog mask model bodies} (mode) :
     ConditionEntries (HeaderEntry file.prefixBytes ctx.names)
       ((reachedSource file ctx catalog mask model bodies (initializerLengths file.prefixBytes ctx)).condition mode) :=
-  (depthEntries file ctx catalog mask model bodies (file.prefixBytes.length + 2)).2 mode
+  (depthEntries file ctx catalog mask model bodies (file.prefixBytes.length + 2) (fun _ => trivial) (fun _ _ => trivial)
+    (fun _ sites => ⟨ctx, rfl, sites⟩)).2 mode
 
 end Silver.ScalarFunctions.Occurrence.Mixed

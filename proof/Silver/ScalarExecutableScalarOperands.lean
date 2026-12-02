@@ -1,5 +1,6 @@
 module
 
+public import Silver.ScalarExecutableCalleeOperands
 public import Silver.ScalarExecutableTextOperands
 public import Silver.ScalarCallMixedStatements
 
@@ -7,10 +8,6 @@ public import Silver.ScalarCallMixedStatements
 
 namespace Silver.ScalarFunctions.Occurrence.Mixed.Executable
 open Compose Predicate Initializers Packages ApplicationPackages
-
-/-- The original operand and each nested actual in its occurrence table. -/
-def ExpressionSites (file : OriginalFile) (ctx : ParseContext) (value : ReadExpression) : Prop :=
-  HeaderArgument file.prefixBytes ctx.names value.term ∧ EntriesAt (HeaderEntry file.prefixBytes ctx.names) value.nested
 
 def ExpressionBounds (ctx : ParseContext) (static reached : Bodies) (store : TextStore) (state : State)
     (value : ReadExpression) : Prop :=
@@ -21,13 +18,13 @@ theorem conditionSites {file : OriginalFile} {ctx catalog mask model bodies fact
     (bounded : p ≤ file.prefixBytes.length + 1)
     (read : ((reachedSource file ctx catalog mask model bodies (initializerLengths file.prefixBytes ctx)).condition mode).At facts p r) :
     ExpressionSites file ctx (r.original.input ExpressionActual.boolean).value :=
-  ⟨⟨ctx, rfl, reachedHeaderSites mode read⟩, reachedConditionEntries mode bounded read⟩
+  ⟨reachedHeaderSites mode read, sourceArguments.2 mode bounded read⟩
 
 theorem integerSites {file : OriginalFile} {ctx catalog mask model bodies facts p r} (mode)
     (bounded : p ≤ file.prefixBytes.length + 1)
     (read : ((reachedSource file ctx catalog mask model bodies (initializerLengths file.prefixBytes ctx)).integer mode facts).At p r) :
     ExpressionSites file ctx (r.input ExpressionActual.integer).value :=
-  ⟨trivial, reachedIntegerEntries mode facts bounded read⟩
+  ⟨trivial, sourceArguments.1 mode facts bounded read⟩
 
 /-- Both scalar formals and nominal array formals come from the original input
 reader. Each Boolean formal retains its reached short-circuit structure. -/
@@ -48,18 +45,17 @@ theorem TextRuntime.booleanBounds {file : OriginalFile} {ctx static reached stor
     (original : Facts file (callerAt ctx) ExpressionActual.boolean p value)
     (checked : value.value.term.analyze (callerAt ctx) (checkAt (expressionActualOps (callerAt ctx)) value.value.entries static) flow = some branches)
     (allowed : (callerAt ctx).Allows flow state) : ExpressionBounds ctx static reached store state (value.input ExpressionActual.boolean).value := by
-  obtain ⟨parse, names, chosen⟩ := sites.1
   rw [checkAt_declarations _ _ runtime.declarations] at checked
   have calls := checked_execution (expressionActualOps_sound _) original.readable runtime.callees
-  exact ⟨names ▸ value.value.term.headerBounds (names.symm ▸ runtime.frame) calls allowed runtime.printable runtime.capacity
-    chosen original.term checked, runtime.table (file := file) original.readable sites.2⟩
+  exact ⟨value.value.term.headerBounds runtime.frame calls allowed runtime.printable runtime.capacity
+    sites.1 original.term checked, runtime.table (file := file) original.readable sites.headers⟩
 
 theorem TextRuntime.input {file : OriginalFile} {ctx static reached store state} (runtime : TextRuntime ctx static reached store state)
     {p : Nat} {value : ParsedInput ReadExpression} {flow domain}
     (sites : ExpressionSites file ctx value.value) (original : PayloadFacts file (callerAt ctx) p value)
     (checked : value.value.term.check (callerAt ctx) (checkAt (expressionActualOps (callerAt ctx)) value.value.nested static) flow domain = true)
     (allowed : (callerAt ctx).Allows flow state) : ExpressionBounds ctx static reached store state value.value := by
-  have table := runtime.table (file := file) original.readable sites.2
+  have table := runtime.table (file := file) original.readable sites.headers
   refine ⟨?_, table⟩
   have readable := original.term
   have written := sites.1
@@ -67,15 +63,14 @@ theorem TextRuntime.input {file : OriginalFile} {ctx static reached store state}
   | integer | array => trivial
   | boolean b =>
     rw [term] at written checked readable
-    obtain ⟨parse, names, chosen⟩ := written
     cases domain with
     | integer | array => contradiction
     | boolean =>
       obtain ⟨_, analyzed⟩ := Option.isSome_iff_exists.mp checked
       rw [checkAt_declarations _ _ runtime.declarations] at analyzed
-      exact names ▸ b.headerBounds (names.symm ▸ runtime.frame)
+      exact b.headerBounds runtime.frame
         (checked_execution (expressionActualOps_sound _) original.readable runtime.callees) allowed runtime.printable runtime.capacity
-        chosen readable analyzed
+        written readable analyzed
 
 /-- A scalar assignment's Boolean expression, scalar call results and nested
 actuals all use the incoming runtime state of the original statement. -/

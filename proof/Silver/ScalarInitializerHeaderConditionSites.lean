@@ -17,7 +17,9 @@ def TextSite (text : Source) (ctx : ParseContext) (rel : TextRelation) : Prop :=
 
 def HeaderConditionSites (text : Source) (ctx : ParseContext) : BooleanOperand → Prop
   | .existing c => match c with
-    | .inputValid | .booleanLiteral _ | .booleanName _ | .lengthCompare .. => True
+    | .inputValid => ctx.hasArguments = true
+    | .booleanLiteral _ | .booleanName _ => True
+    | .lengthCompare _ left _ => ∃ info, ctx.names.get left = some info
     | _ => False
   | .textCompare r => TextSite text ctx r
   | .grouped inner | .negated inner => HeaderConditionSites text ctx inner
@@ -82,11 +84,11 @@ private theorem levelSites {file : OriginalFile} {ctx catalog mask model bodies 
   let prim := conditionGroups (leaf.fallback (validityPrimary file.prefixBytes ctx)) (prior.condition mode)
   have heads : SitesAt ctx (leaf.fallback (validityPrimary file.prefixBytes ctx)) := by
     intro facts p r source
-    rcases source with ordinary | ⟨_, _, _, _, rfl⟩
+    rcases source with ordinary | ⟨_, _, arguments, _, rfl⟩
     · generalize termEq : r.original.value.term = term
       have shape := termEq ▸ flagLeaves_shape ordinary.1
       cases shape <;> trivial
-    · trivial
+    · exact arguments
   let alternatives := fun kind => match kind with
     | RelationKind.boolean => conditionComparisons (conditionFactors prim)
     | .integer => reachedScalar ctx ints model bodies
@@ -114,7 +116,10 @@ theorem reachedDepthHeaderSites {file : OriginalFile} {ctx catalog mask model bo
     HeaderConditionSites file.prefixBytes ctx r.original.value.term := by
   have lengthAt : SitesAt ctx (initializerLengths file.prefixBytes ctx) := by
     intro _ _ _ source
-    cases source <;> trivial
+    cases source with
+    | comparison _ _ left _ _ =>
+      cases left with
+      | binding _ _ found _ _ _ _ _ => exact ⟨_, found⟩
   have allDepths (n : Nat) : ∀ mode, SitesAt ctx ((reachedDepth file ctx catalog mask model bodies (initializerLengths file.prefixBytes ctx) n).condition mode) := by
     induction n with
     | zero => exact fun _ _ _ _ source => False.elim source

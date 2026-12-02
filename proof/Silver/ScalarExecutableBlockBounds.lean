@@ -101,7 +101,7 @@ theorem blockBounds {file ctx catalog lengths before code after}
     obtain ⟨identity, localIndex⟩ := locals.1
     have innerFrame : TextLayout inner layout schema allocated input :=
       ⟨analysis.symm ▸ frame.frame.withIndex localIndex header.bounds,
-        fun s h values => sites.1.symm ▸ frame.texts s h (sites.1 ▸ values)⟩
+        fun s h values => sites.1.1.symm ▸ frame.texts s h (sites.1.1 ▸ values)⟩
     let audited := fun current => run (env.functions.bodies reference) allocated inner env layout current body
     let step := fun current : Runtime => if current.input = input then audited current else body.run inner env layout current
     have executeBody (current : Runtime) (fitted : current.Fits inner layout schema (header.entry ctx (ctx.flow before.scan.facts) index)) :

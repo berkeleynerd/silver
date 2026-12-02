@@ -14,8 +14,10 @@ def HeaderArgument (text : Source) (names : Bindings.BindingEnvironment) : Expre
   | .boolean term => ∃ ctx : ParseContext, ctx.names = names ∧ HeaderConditionSites text ctx term
   | .integer _ | .array .. => True
 
-def HeaderEntry (text : Source) (names : Bindings.BindingEnvironment) (e : Entry ExpressionActual) : Prop :=
-  ∀ arg ∈ e.written, HeaderArgument text names arg.2.value
+def WrittenArguments (P : ExpressionActual → Prop) (e : Entry ExpressionActual) : Prop :=
+  ∀ arg ∈ e.written, P arg.2.value
+
+abbrev HeaderEntry (text : Source) (names : Bindings.BindingEnvironment) := WrittenArguments (HeaderArgument text names)
 
 abbrev EntriesAt (P : Entry ExpressionActual → Prop) (entries : List (Entry ExpressionActual)) := ∀ e ∈ entries, P e
 
@@ -25,14 +27,14 @@ theorem EntriesAt.append {P a b} (one : EntriesAt P a) (two : EntriesAt P b) : E
 abbrev EntryGrammar (P : Entry ExpressionActual → Prop) (g : Grammar text α) :=
   ∀ {p r}, p ≤ text.length + 1 → g.At p r → EntriesAt P r.value.entries
 
-abbrev HeaderInput (text : Source) (names : Bindings.BindingEnvironment) (g : InputGrammar text ReadExpression) :=
+abbrev InputArguments (P : ExpressionActual → Prop) (g : InputGrammar text ReadExpression) : Prop :=
   ∀ {f p r}, p ≤ text.length + 1 → g.At f p r →
-    HeaderArgument text names r.value.term ∧ EntriesAt (HeaderEntry text names) r.value.nested
+    P r.value.term ∧ EntriesAt (WrittenArguments P) r.value.nested
 
-theorem headerCallEntries {file : OriginalFile} {ctx catalog mask} {args : InputGrammar file.prefixBytes ReadExpression} {p kind call}
-    (inputs : HeaderInput file.prefixBytes ctx.names args) (bound : p ≤ file.prefixBytes.length + 1)
+theorem headerCallEntries {P} {file : OriginalFile} {ctx catalog mask} {args : InputGrammar file.prefixBytes ReadExpression} {p kind call}
+    (inputs : InputArguments P args) (bound : p ≤ file.prefixBytes.length + 1)
     (source : WrittenCallAt file.text ctx catalog mask args p kind call) :
-    EntriesAt (HeaderEntry file.prefixBytes ctx.names) (call.entry file p kind ReadExpression.term :: call.nested) := by
+    EntriesAt (WrittenArguments P) (call.entry file p kind ReadExpression.term :: call.nested) := by
   have arguments (arg) (listed : arg ∈ call.args.written) := inputs
     (by have h := source.payload_range bound listed; change arg.selection.payloadFirst ≤ file.text.bytes.length + 1; omega) (source.payloads arg listed)
   intro e member
@@ -82,19 +84,19 @@ theorem elementEntries {P} {component : Component α} {names arrays mask context
   | leaf read => exact heads b read
   | indexed _ head idx _ => exact subscripts (head.extent b).2 idx
 
-private theorem primaryEntries {file : OriginalFile} {ctx catalog mask selectCall} {args : InputGrammar file.prefixBytes ReadExpression}
-    {kind} {leaf : Grammar file.prefixBytes (ScalarTerm kind)} (inputs : HeaderInput file.prefixBytes ctx.names args)
-    (heads : EntryGrammar (HeaderEntry file.prefixBytes ctx.names) leaf) :
-    EntryGrammar (HeaderEntry file.prefixBytes ctx.names) (primaries file ctx catalog mask selectCall args kind leaf) := by
+private theorem primaryEntries {P} {file : OriginalFile} {ctx catalog mask selectCall} {args : InputGrammar file.prefixBytes ReadExpression}
+    {kind} {leaf : Grammar file.prefixBytes (ScalarTerm kind)} (inputs : InputArguments P args)
+    (heads : EntryGrammar (WrittenArguments P) leaf) :
+    EntryGrammar (WrittenArguments P) (primaries file ctx catalog mask selectCall args kind leaf) := by
   intro p r bound written
   cases written with
   | call _ reading => exact headerCallEntries inputs bound reading
   | leaf _ reading => exact heads bound reading
 
-theorem integerLevelEntries {file : OriginalFile} {ctx catalog mask prior}
-    (inputs : ∀ mode, HeaderInput file.prefixBytes ctx.names (prior.input mode))
-    (child : ∀ mode, EntryGrammar (HeaderEntry file.prefixBytes ctx.names) (prior.integer mode)) (mode) :
-    EntryGrammar (HeaderEntry file.prefixBytes ctx.names) (integerLevel file ctx catalog mask ctx.scalarNames prior mode) := by
+theorem integerLevelEntries {P} {file : OriginalFile} {ctx catalog mask prior}
+    (inputs : ∀ mode, InputArguments P (prior.input mode))
+    (child : ∀ mode, EntryGrammar (WrittenArguments P) (prior.integer mode)) (mode) :
+    EntryGrammar (WrittenArguments P) (integerLevel file ctx catalog mask ctx.scalarNames prior mode) := by
   apply integerEntries
   intro p r bound source
   cases source with

@@ -76,7 +76,7 @@ theorem loopBounds {file : OriginalFile} {ctx static reached store state header}
   | counted rev low high =>
     obtain ⟨_, lower⟩ := original.1
     obtain ⟨_, upper⟩ := original.2
-    exact ⟨runtime.table (file := file) lower.readable sites.1.2, runtime.table (file := file) upper.readable sites.2.2⟩
+    exact ⟨runtime.table (file := file) lower.readable sites.1.headers, runtime.table (file := file) upper.readable sites.2.headers⟩
 
 open ProcedureCallNative in
 /-- Each expression carries the original starting cursor used by the native
@@ -129,7 +129,7 @@ private theorem originalBounded {file : OriginalFile} {s : Sources file} {site i
     have slot := trace.call.original_slots _ context trace.headStart trace.headBound i active
     exact (slot.expression parsed).2.1 ▸ slot.bounded
 
-private theorem argumentBounded {file ctx catalog bodies layout before call after}
+theorem argumentBounded {file ctx catalog bodies layout before call after}
     (source : ProcedureCall.At file ctx catalog bodies layout before call after) {first arg}
     (member : ProcedureCall.Argument.expression first arg ∈ call.payload.inputs) : first ≤ file.prefixBytes.length + 1 := by
   cases source with
