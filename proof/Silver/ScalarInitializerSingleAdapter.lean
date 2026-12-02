@@ -3,29 +3,13 @@ module
 public import Silver.ScalarInitializerMainRun
 public import Silver.ScalarInitializerMainSingle
 public import Silver.ScalarInitializerMainHeaderCalls
-public import Silver.PredicateOuterExpressions
+public import Silver.ScalarInitializerSingleSyntax
 public import Silver.ComposeModelCalls
 
 @[expose] public section
 
 namespace Silver.ScalarFunctions.Initializers.MainPhysical.Single
 open Predicate Compose Occurrence Occurrence.Mixed ApplicationPackages
-
-/-- Read_Body's actual final arguments are Main_Catalog (Scan.State) and
-Scan.State.Procedures. The original Context_Of retains both argument offsets. -/
-structure BodyCall where
-  context : Adapter.Expr Native.Context
-  before : Adapter.Expr BodyScan
-  stop : Adapter.Expr BodyStop
-  catalogState : Adapter.Expr ParserState
-  procedures : Adapter.Expr ProcedureBindings.Metadata
-
-def bodyCall : BodyCall := ⟨.context, .bodyOf .scan, .choose (.tokenEqual (.word "else")) (.stopValue .elseOnly) (.stopValue .endOnly),
-  .field .scanState .scan, .field .stateProcedures (.field .scanState .scan)⟩
-
-def BodyCall.render (call : BodyCall) : List String :=
-  Compose.Expressions.call "read_body" [["text"], call.context.render, call.before.render, call.stop.render,
-    Compose.Expressions.call "main_catalog" [call.catalogState.render], call.procedures.render]
 
 noncomputable def BodyCall.eval (call : BodyCall) (frame : Adapter.Frame) : BodyScan :=
   let root := call.context.eval BodyNative.modelCalls frame
@@ -34,11 +18,6 @@ noncomputable def BodyCall.eval (call : BodyCall) (frame : Adapter.Frame) : Body
   let catalog := mainCatalog (call.catalogState.eval BodyNative.modelCalls frame) {}
   let procedures := call.procedures.eval BodyNative.modelCalls frame
   (statementTail .ordinary (.single frame.text) root frame.text root.model (applicationOf before) stop true catalog procedures).scan
-
-def renderReadStatements : List String :=
-  ["context", ":", "constant", "body_context", ":="] ++ Adapter.adapterFunction.context.render ++
-  [";", "result", ":", "constant", "body_scan", "(", "scan", ".", "state", ".", "scalar_names", ".", "count", ")", ":="] ++
-  bodyCall.render ++ [";", "begin", "return"] ++ Adapter.adapterFunction.returned.render ++ [";", "end", "read_statements", ";"]
 
 noncomputable def evalReadStatements (frame : Adapter.Frame) : ScanResult :=
   let entered := {frame with context := Adapter.adapterFunction.context.eval BodyNative.modelCalls frame}
