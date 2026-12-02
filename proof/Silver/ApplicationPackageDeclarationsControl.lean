@@ -53,6 +53,7 @@ inductive Annotation (Fn : Ty → Type)
   | assertion : Expr Fn .truth → Annotation Fn
   | increases : Expr Fn .number → Annotation Fn
   | stableUnits : Expr Fn .metadata → Annotation Fn
+  | stableRoutineCounts : Expr Fn .metadata → Annotation Fn
   | completingFormals : Expr Fn .truth → Expr Fn .number → Expr Fn .routine →
       Expr Fn .number → Expr Fn .metadata → Annotation Fn
 
@@ -62,6 +63,11 @@ def Annotation.render (names : FunctionNames Fn) : Annotation Fn → List String
   | .increases value => ["pragma","loop_variant","(","increases","=>"] ++ value.render names ++ [")",";"]
   | .stableUnits info => ["pragma","loop_invariant","("] ++ info.render names ++
       [".","units","="] ++ info.render names ++ ["'","loop_entry",".","units",")",";"]
+  | .stableRoutineCounts info =>
+      ["pragma", "loop_invariant", "(", "static", "=>"] ++ (Expr.field .infoCompleted info).render names ++
+      ["="] ++ info.render names ++ ["'", "loop_entry", ".", "completed", "and", "then"] ++
+      (Expr.field .routineCount info).render names ++ ["="] ++ info.render names ++
+      ["'", "loop_entry", ".", "routine_count", ")", ";"]
   | .completingFormals completing start item count info =>
       ["pragma","loop_invariant","(","if"] ++ completing.render names ++ ["then"] ++
         start.render names ++ ["="] ++ (Expr.field .routineFormalFirst item).render names ++ ["and","then"] ++
@@ -72,7 +78,7 @@ def Annotation.render (names : FunctionNames Fn) : Annotation Fn → List String
 def Annotation.wellFormed (names : FunctionNames Fn) : Annotation Fn → Bool
   | .invariant test | .assertion test => (test.logical || test.conditional || test.quantified) && test.wellFormed names
   | .increases value => value.simple && value.wellFormed names
-  | .stableUnits info => info.prefix && info.wellFormed names
+  | .stableUnits info | .stableRoutineCounts info => info.prefix && info.wellFormed names
   | .completingFormals completing start item count info =>
       completing.logical && start.simple && item.prefix && count.simple && info.prefix &&
       completing.wellFormed names && start.wellFormed names && item.wellFormed names &&
@@ -80,7 +86,7 @@ def Annotation.wellFormed (names : FunctionNames Fn) : Annotation Fn → Bool
 
 def Annotation.allExpressions (test : {ty : Ty} → Expr Fn ty → Bool) : Annotation Fn → Bool
   | .invariant value | .assertion value | .increases value => test value
-  | .stableUnits info => test info
+  | .stableUnits info | .stableRoutineCounts info => test info
   | .completingFormals completing start item count info => test completing && test start &&
       test item && test count && test info
 

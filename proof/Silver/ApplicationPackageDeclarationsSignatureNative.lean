@@ -130,6 +130,7 @@ def entry : S := .list [
 
 def invariants : S := .list [
   .annotate (.stableUnits info.expression),
+  .annotate (.stableRoutineCounts info.expression),
   .annotate (.invariant validState),
   .annotate (.invariant (.gt position.expression (.number 0))),
   .annotate (.invariant (.le formalCount.expression parameterCount)),

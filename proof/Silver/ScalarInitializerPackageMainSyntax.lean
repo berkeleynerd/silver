@@ -1,9 +1,18 @@
 module
 
-public import Silver.ApplicationPackageMainSourceShape
+public import Silver.ApplicationPackageMainEquations
+public import Silver.ComposeBooleanDeclarationSource
 public import Silver.ScalarCallSummaryExecution
 
 @[expose] public section
+
+namespace Silver.ApplicationPackageMain.Native.SourceChecks
+open SourceBridge
+
+def mainHeader : List String := expectedTokens
+  "(Sources : Units.Bundle; Exports : Parser_State; Info : Packages.Metadata) return Analysis_Result with Global => null, Pre => Units.Valid (Sources) and then Valid_State (Sources.Pool (1 .. Sources.Used), Exports) and then Packages.Complete_Metadata (Sources.Pool (1 .. Sources.Used), Info)"
+
+end Silver.ApplicationPackageMain.Native.SourceChecks
 
 namespace Silver.ScalarFunctions.Initializers.PackageMain
 open Compose Predicate ApplicationPackages ApplicationNative ApplicationPackageMain.Native

@@ -15,7 +15,7 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 10000000
 
 theorem actual_checked : Checked Silver.Source.outputBodyTokens where
-  tree := checked_tree
+  tree := ScalarFunctions.Initializers.PackageMain.checked_tree
   header := by
     rw [mainHeader_exact]
     decide +kernel
@@ -30,7 +30,7 @@ structure CheckedSource : Prop where
 theorem checked_source : CheckedSource :=
   ⟨Silver.Source.outputBodyTokens_correct, actual_checked⟩
 
-theorem actual_meaning (calls : ApplicationPackageMain.Calls) :
+theorem actual_meaning (calls : ScalarFunctions.Initializers.PackageMain.Calls) :
     Meaning Silver.Source.outputBodyTokens calls :=
   checked_meaning actual_checked calls
 
