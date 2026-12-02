@@ -688,3 +688,16 @@ validation remain unfinished. Native solver limits are unchanged. Existing
 proof subthreads retain Astra Max; live lead settings and whole-team cost are
 unavailable. The failed source/regression attempts retain their outcomes;
 no complete capability or merge readiness is claimed.
+
+### December 2, 17:10 UTC continuation
+
+The single-file reading now retains worker evidence for its exact declaration
+path, local callees, statements and terminal reads; the application scanner
+retains native flow through loop entry and exit. Their focused successes and
+failed attempts are retained in the [17:10 evidence checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#selected-worker-traces-and-continued-validation--december-2-1710-utc).
+The proof threads retain their selected Astra Max setting; a separate Sol High
+[regression applicability review](reviews/review-scalar-regression-applicability-20261202.md)
+accounts for the 873 original and 874 final test identities. Native and current
+source checks remain active. Final packed consumer/tool aggregation, complete
+assurance, final affected tests/Rosetta metadata and independent delivery review
+remain outstanding; this is not feature completion.
