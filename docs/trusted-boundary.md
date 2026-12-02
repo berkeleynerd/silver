@@ -1482,6 +1482,15 @@ theorem source does not establish that those repairs have passed Lean. The
 existing frontend, generator, solver and executable-preservation premises remain
 separate from the obligations to be checked.
 
+For scalar calls in expressions, the packed compilation context carries one
+family of physical Integer, condition and user-call workers. Its constructor
+interprets the selected Ada bodies and the return contracts on the native
+argument domain, including machine-bounded flow intervals and typed package
+metadata. `CurrentTools.model_tool_contract` constructs the modeled tool
+operations for each context supplied to it. The existence of the reader
+interpretation over the full native domain is a separate frontend and
+verified-contract premise. [Physical reader review and response](reviews/review-scalar-physical-library-20261202/README.md)
+
 Handwritten modules fix the source bindings for the actual recognizer
 specifications/bodies, lexical and context/name helpers, bounded and scalar
 integer literals, scalar expressions, length intervals, path facts, Image theory,

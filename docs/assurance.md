@@ -128,6 +128,15 @@ model verifies GNATprove or GNAT or removes the external-tool premises above.
 The package source endpoint and both models are imported by the whole-project
 root and covered by the [complete audit](evidence/bounded-library-packages-416-20261129/external-review-validation/lean-source-complete/README.md).
 
+For the scalar calls in expressions under development in #444, the package
+tool model has a separate consistency theorem. For each supplied compilation
+context, `CurrentTools.model_tool_contract` constructs operations satisfying
+its `ToolContract`. `PackedReaders.ofSource` takes the workers that interpret
+the selected scalar declarations and their native return contracts. The proof
+of the tool model assumes that reader interpretation for its context. A
+construction of a `PhysicalLibrary` for all raw worker arguments remains a
+separate claim. [Physical reader review and response](reviews/review-scalar-physical-library-20261202/README.md)
+
 ## Small nonrecursive scalar functions
 
 The [function increment](scalar-functions.md) extends ordered Main declarations
