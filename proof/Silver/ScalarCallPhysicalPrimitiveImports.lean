@@ -2,7 +2,7 @@ module
 
 public import Silver.ComposeLexical
 public import Silver.PredicateNativeScalarHelpers
-public import Silver.ScalarExpressionImportMeaning
+public import Silver.ScalarExpressionHelperSourceBridge
 public import Silver.SourceDeclarations
 
 @[expose] public section
@@ -27,7 +27,9 @@ structure Checked (tokens : List String) : Prop where
      "position", "+", "1", "..", "text", "'", "last", "+", "1", ")"] nameBody)
 
 /-- Both lexical result trees use the same interpreted primitives. Both
-lookup forms and Read_Reference use the same Scalar_Expressions instance. -/
+lookup forms and Read_Reference use the same Scalar_Expressions helper
+instance; no independent expression reader or array-attribute interpretation is
+required by these imports. -/
 structure Imports (helpers : Predicate.Native.ScalarHelpers.Calls) : Prop where
   scalars : Integer.NativeSourceBridge.InterpretedSource helpers.scalars
   lexical : ∃ (evaluator : Calls) (lex : Guarded.Expressions.Calls) (token : Source → Nat → String → Bool → Bool),
@@ -37,7 +39,7 @@ structure Imports (helpers : Predicate.Native.ScalarHelpers.Calls) : Prop where
     (∀ text, ValidText text → ∀ position, ValidCursor text position →
       helpers.nameAfter text position = nameBody.eval evaluator (Context.locals {text, position}))
   references : ∃ calls : ScalarExpression.Native.Calls,
-    ScalarExpression.SourceBridge.InterpretedSource calls ∧ helpers.readReference = calls.readReference ∧
+    ScalarExpression.HelperSourceBridge.InterpretedSource calls ∧ helpers.readReference = calls.readReference ∧
     helpers.lookup = (fun text names first after => calls.lookup text names first after) ∧
     helpers.qualifiedLookup = fun text names first after qFirst qAfter => calls.lookup text names first after qFirst qAfter
 
@@ -67,15 +69,15 @@ theorem Imports.meaning {helpers : Predicate.Native.ScalarHelpers.Calls} (import
     lookup := by
       intro text valid names first after nv fv av
       rw [lookup]
-      exact ScalarExpression.SourceBridge.interpreted_lookup calls source text valid names nv first after fv av
+      exact ScalarExpression.HelperSourceBridge.interpreted_lookup calls source text valid names nv first after fv av
     readReference := by
       intro text valid position bound
       rw [reference]
-      exact ScalarExpression.SourceBridge.interpreted_readReference calls source text valid position bound
+      exact ScalarExpression.HelperSourceBridge.interpreted_readReference calls source text valid position bound
     qualifiedLookup := by
       intro text valid names first after qFirst qAfter nv fv av query
       rw [qualified]
-      exact ScalarExpression.SourceBridge.interpreted_lookup_qualified calls source text valid names nv
+      exact ScalarExpression.HelperSourceBridge.interpreted_lookup_qualified calls source text valid names nv
         first after fv av qFirst qAfter query }
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative.Reached.PhysicalSource.ScalarPrimitives

@@ -143,3 +143,23 @@ claimed yet. The initial two-target attempt `181034-3676a377f425` was interrupte
 to reuse an inspected existing generic cache; its completed objects and actual
 outcome are retained. Current source-dependent families must still rebuild
 where their inputs differ.
+
+
+### Independent premise review and further narrowing — 18:31 UTC
+
+An [independent Astra Max source review](../review-scalar-primitive-imports-20261202.md)
+found one unnecessary requirement in the first primitive repair: the full scalar
+source bridge included an independent expression reader and array-attribute
+interpretation. The leaf now uses the existing helper-only bridge for its two
+lookups and reference reader. The reviewer accepts the corrected source with no
+remaining consequential finding in this bounded scope; the corrected leaf and
+its consumers still need validation. The earlier leaf success remains attributed
+to its earlier inputs.
+
+Finding 3's native frame connection and return-type facts also passed
+`20261202T182243-6b406ff8fc94` (76,486 declarations, 490.802 seconds managed,
+automatic one worker/thread on CPU 5). These are the raw-domain/Integer consumers;
+closed, Single and packed consumers remain pending. Finding 1's statement,
+array/text/loop and procedure-row caller batch is running, with declaration
+replay implemented separately. No final acceptance or capability success is
+claimed.
