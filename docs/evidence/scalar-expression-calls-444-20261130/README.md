@@ -3735,3 +3735,48 @@ The [20:44 single Main checkpoint](../../reviews/review-scalar-endpoints-2026120
 adds the successful `20261202T203952-0b5fbb921fab` audit and the failed
 `203122` / `204039` declaration attempts to this packet. Passing individual
 modules in those failed batches is not reported as a successful focused audit.
+
+
+### Packed physical domains and complete Main callbacks — December 2, 21:18 UTC
+
+Delivery `6d9ae0f489` integrates worker `a5485a2115`: the packed object,
+expression-header and routine callers derive formal-name representation facts
+from the reached catalogue. Main uses the empty formal environment; routine
+headers derive the facts from their actual metadata. The helper domains were
+not narrowed. Run `20261202T204323-b8bb016905ac` passed 1,765 modules and the
+203,481-declaration axiom audit on Linux, with one automatic worker/thread on
+CPU 5: 1,440.786 seconds of build and 11.132 seconds of audit. All 1,742 captured
+proof modules in the audited closure match delivery, with 23 regenerated
+certificate modules outside that input-map comparison. This was a warm focused
+check, without kernel replay. Its cache basis is the private idle donor copy
+and the 67 source-matched audited families from `20261202T171250-508022056434`;
+the manifest SHA-256 is
+`7fcdaa4083d912ade3cd2e10b6f397252474ad64746aac35d27bf559bf2ff94b`.
+
+Delivery `b92e208eaa` integrates worker `3f420612de`: both reached package Main
+callbacks and the footer return now use the physical scanner. The equality
+covers rejected body/footer outcomes after the original declaration guards;
+it does not assume Main acceptance. Run `20261202T211315-aa6762a3ac1a` passed
+1,402 modules and 105,298 declarations, with 11.726 seconds of build and 7.510
+seconds of fresh audit, again one automatic worker/thread on CPU 5. All 1,389
+captured audited proof modules match delivery; 13 modules are regenerated
+certificates. The two exposed pre-existing header lemmas changed visibility
+only. Failed intermediate declaration, package-completion and Main runs
+`210758`, `210844`, `210959`, `211104` and `211219` are retained as failures.
+Concrete declaration, PackageUnit and final endpoint integration remain open.
+
+The frozen source run `20261202T174031-61e5399f074e` exposed 18 obsolete
+assignment-source comparisons. Integer/Boolean scalar and array assignments
+now pass Function_Catalog and carry effects, while that aggregate still
+expected their older signatures or bodies. The repair uses the existing
+current runtime ASTs and keeps target, ghost-model and complete native
+contract checks; updating pins alone would be insufficient. Inspection also
+found stale ordinary scanner signatures/bodies and an unconsumed
+Boolean_Target_Component source check. Their current-source migration and
+per-routine runtime witnesses are being focused in
+`20261202T211431-6dbba039d9de`, in a separate frozen worktree. The retained older
+predicate-model interpretation will be labelled as conditional and will not
+be paired with current source checks as if it described the current compiler.
+The ordinary loop/application statement source bridges and the reached native
+Body_Tail contract connection remain explicit pending work. No complete
+assurance or delivery claim is made by these focused results.
