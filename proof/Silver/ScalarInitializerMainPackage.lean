@@ -1,6 +1,6 @@
 module
 
-public import Silver.ScalarInitializerMainFromHeader
+public import Silver.ScalarInitializerMainDeclarationPath
 public import Silver.ScalarInitializerMainImported
 public import Silver.ScalarExpressionFunctionPackageNativeSuccessor
 public import Silver.ApplicationPackageMainRuntimeInitialization
@@ -106,21 +106,22 @@ attribute [local irreducible] fromHeader packageHeader packageArguments Declarat
 Every Main-local declaration retains the completed package library at its
 original ordinals. Both process-argument branches return the same native
 parser and initializer-cell state that the executable section receives. -/
-theorem sourcePackage (other : ApplicationPackageMain.Calls) {sources : ApplicationUnits.Bundle} (valid : sources.Valid)
+theorem selectPackageDeclarations (other : ApplicationPackageMain.Calls) {sources : ApplicationUnits.Bundle} (valid : sources.Valid)
     {reader : BooleanElaboration.Native.Reader} {specification : SpecificationResult}
     (specified : readSpecification reader (sources.prefix .packageSpecification) {units := sources.units} = specification)
     (framed : ReaderFrame (textOf sources) specification.exports)
     {info : PackageBindings.Metadata} (typed : info.Typed)
     (complete : PackageBindings.completeMetadata (ApplicationPackageNames.metadataText (textOf sources)) info = true)
     {prior : Prefix} {library : Packages.RoutineLibrary} (locals : prior.locals = []) (prefixReady : PackageNative.PrefixFacts info prior library)
-    (raw : Arguments.Runtime.Arguments) (accepted : (packageDeclarations other sources specification.exports info).control.position ≠ 0) :
+    (accepted : (packageDeclarations other sources specification.exports info).control.position ≠ 0) :
     let f := OriginalFile.packed sources .mainBody
     let h := packageHeader other sources specification.exports info
-    ∃ option final rows checks, ChosenArgument f.prefixBytes h (packageArguments other sources info) option ∧
-      AtBegin (originalMain f info.stateSchema .empty {} option info) (sourceMainInputs info.stateSchema option raw)
-        (importedFacts h) (freshStores (publicValues specification.exports)) (packageDeclarations other sources specification.exports info)
-        final rows checks prior.routines ∧ PackageNative.PrefixFacts info final.functions library := by
-  unfold packageDeclarations at accepted ⊢
+    let header : MainWalk.Cursor := ⟨h, importedFacts h, prior, .empty⟩
+    ∃ option final rows checks,
+      SelectedDeclarations f info.stateSchema .empty {} info header (packageArguments other sources info) option final rows checks ∧
+      (∀ raw, (importedFacts h).Fits (sourceMainInputs info.stateSchema option raw) (freshStores (publicValues specification.exports))) ∧
+      PackageNative.PrefixFacts info final.functions library := by
+  unfold packageDeclarations at accepted
   let file := OriginalFile.packed sources .mainBody
   let h := packageHeader other sources specification.exports info
   let s : MainWalk.Cursor := ⟨h, importedFacts h, prior, .empty⟩
@@ -137,11 +138,31 @@ theorem sourcePackage (other : ApplicationPackageMain.Calls) {sources : Applicat
   have starts := headerStart other sources specification.exports info positive
   have origins := headerOrigins other sources specification.exports info complete
   have full : info.completed = info.routines.length := (of_decide_eq_true (Bool.and_eq_true_iff.mp complete).2).2
-  obtain ⟨option, final, rows, checks, chosen, atBegin⟩ := sourceHeader (file := file) (schema := info.stateSchema) (globals := .empty)
-    (bits := {}) (library := info) (s := s) valid (textEq ▸ textOf_valid valid) (info.stateSchema_valid typed validated) raw
+  obtain ⟨option, final, rows, checks, selected⟩ := selectHeader (file := file) (schema := info.stateSchema) (globals := .empty)
+    (bits := {}) (library := info) (s := s) valid (textEq ▸ textOf_valid valid) (info.stateSchema_valid typed validated)
     (packageArguments other sources info) seed.1 prefixReady.valid
     ScalarProcedures.Environment.empty_valid (fun _ => importedFrame domain locals prefixReady.slots prefixReady.length (Nat.le_of_eq full) starts origins)
     (fun _ => importedFits _ _ seed.2) accepted
-  exact ⟨option, final, rows, checks, chosen, atBegin, atBegin.packagePrefix prefixReady⟩
+  have fit (raw) : (importedFacts h).Fits (sourceMainInputs info.stateSchema option raw) (freshStores (publicValues specification.exports)) :=
+    importedFits _ _ seed.2
+  exact ⟨option, final, rows, checks, selected, fit, (selected.replay [] (fit [])).packagePrefix prefixReady⟩
+
+theorem sourcePackage (other : ApplicationPackageMain.Calls) {sources : ApplicationUnits.Bundle} (valid : sources.Valid)
+    {reader : BooleanElaboration.Native.Reader} {specification : SpecificationResult}
+    (specified : readSpecification reader (sources.prefix .packageSpecification) {units := sources.units} = specification)
+    (framed : ReaderFrame (textOf sources) specification.exports)
+    {info : PackageBindings.Metadata} (typed : info.Typed)
+    (complete : PackageBindings.completeMetadata (ApplicationPackageNames.metadataText (textOf sources)) info = true)
+    {prior : Prefix} {library : Packages.RoutineLibrary} (locals : prior.locals = []) (prefixReady : PackageNative.PrefixFacts info prior library)
+    (raw : Arguments.Runtime.Arguments) (accepted : (packageDeclarations other sources specification.exports info).control.position ≠ 0) :
+    let f := OriginalFile.packed sources .mainBody
+    let h := packageHeader other sources specification.exports info
+    ∃ option final rows checks, ChosenArgument f.prefixBytes h (packageArguments other sources info) option ∧
+      AtBegin (originalMain f info.stateSchema .empty {} option info) (sourceMainInputs info.stateSchema option raw)
+        (importedFacts h) (freshStores (publicValues specification.exports)) (packageDeclarations other sources specification.exports info)
+        final rows checks prior.routines ∧ PackageNative.PrefixFacts info final.functions library := by
+  obtain ⟨option, final, rows, checks, selected, fit, reached⟩ :=
+    selectPackageDeclarations other valid specified framed typed complete locals prefixReady accepted
+  exact ⟨option, final, rows, checks, selected.path.chosen, selected.replay raw (fit raw), reached⟩
 
 end Silver.ScalarFunctions.Initializers.MainPhysical
