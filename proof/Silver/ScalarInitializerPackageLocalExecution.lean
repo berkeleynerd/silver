@@ -74,6 +74,7 @@ theorem locals_elaboration {file : OriginalFile} {bound ctx catalog prior c h st
     (globals : ∀ i, 0 < i → i ≤ h.signature.info.states.length →
       (h.signature.info.stateAt i).name.first < state.frame.position) :
     ∃ rows after,
+      LocalDeclarations file bound (withObjects file length reader cells c) h catalog prior ctx state before rows final ∧
       fixedAfter file.prefixBytes final.frame.position "begin" true ≠ 0 ∧
       Formed ctx before rows ∧ checkDeclarations ctx before rows = some after ∧
       LocalState bound h.signature.info ctx final.frame after ∧
@@ -84,13 +85,13 @@ theorem locals_elaboration {file : OriginalFile} {bound ctx catalog prior c h st
         ∃ out, executeDeclarations args stores rows = some out ∧ after.Fits args out ∧
           Extends before stores after out ∧ Trace ctx args before stores rows after out) := by
   have original := enteredLocals_source accepted
-  obtain ⟨rows, after, formed, checked, kept, _, _, shapes, effects, _⟩ :=
+  obtain ⟨rows, after, sourceRows, formed, checked, kept, _, _, shapes, effects, _⟩ :=
     locals_sequence reader cells valid extent path library role safe summaries capacity
       (fun _ => rfl) original before start position stored known globals
   have begins := final_begin original
   change c.primitives.takeToken file.prefixBytes final.frame.position (.word "begin") ≠ 0 at begins
   rw [take] at begins
-  exact ⟨rows, after, begins, formed, checked, kept, initializerChecks_discharge formed checked,
+  exact ⟨rows, after, sourceRows, begins, formed, checked, kept, initializerChecks_discharge formed checked,
     shapes, effects, fun args stores entry fit => ordered_execution entry formed checked fit⟩
 
 end Silver.ScalarFunctions.Initializers.PackagePhysical

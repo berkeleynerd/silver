@@ -13,6 +13,31 @@ structure Initialization where
   declarations : List Declaration
   outputs : List OutputPrefix.Row
 
+/-- The initializer and output lists use their physical declaration and
+assignment cursors even when the package routine is never invoked. -/
+structure Initialization.Original (code : Initialization) (file : OriginalFile) (c : OrdinaryCalls) (h : PackageHeader)
+    (locals ready : InitializationFrame) (specText : Source) (specEnd : SpecificationState)
+    (seeds : List ConstantSeed) (p : Prefix) (schema : StateSchema) : Prop where
+  declarations : let ctx := PackageSeed.context h.signature.info specText.length specEnd.exports h.frame
+    let entry := PackageSeed.facts h.signature.info specText.length specEnd.exports h.frame (routineInputs h.signature.info h.item) seeds
+    PackagePhysical.LocalDeclarations file file.prefixBytes.length c h h.catalog p ctx {frame := h.frame} entry code.declarations locals
+  outputs : let s := begun c file.prefixBytes locals
+    ∃ evaluated, OutputsAt file h.signature.info h.catalog (p.bodies (initialState schema)) (formalIndices h.item) s code.outputs evaluated ∧
+      Stored evaluated.frame ready.frame (chosen true h.signature.info (formalIndices h.item))
+
+theorem Initialization.Original.unique {a b file c h locals ready text last seeds p schema}
+    (one : Original a file c h locals ready text last seeds p schema)
+    (two : Original b file c h locals ready text last seeds p schema) : a = b := by
+  have decls := (one.declarations.unique two.declarations).1
+  obtain ⟨_, first, _⟩ := one.outputs
+  obtain ⟨_, second, _⟩ := two.outputs
+  have outs := (first.unique second).1
+  cases a
+  cases b
+  cases decls
+  cases outs
+  rfl
+
 def Initialization.enter (code : Initialization) (file : OriginalFile) (h : PackageHeader)
     (s : InitializationFrame) (seeds : List ConstantSeed) (prior : Prefix) (globals : ScalarFunctions.Frame)
     (args : List ScalarFunctions.Value) : Option Statements.Runtime := do
@@ -55,7 +80,8 @@ theorem invocation_start {file : OriginalFile} {length reader cells base globals
     let ctx := PackageSeed.context h.signature.info specText.length specEnd.exports h.frame
     let first := PackageSeed.facts h.signature.info specText.length specEnd.exports h.frame (routineInputs h.signature.info h.item) seeds
     let static := env.functions.bodies (initialState info.stateSchema)
-    ∃ code : Initialization, Formed ctx first code.declarations ∧
+    ∃ code : Initialization, code.Original file (ordinaryCalls file length reader cells base) h locals ready specText specEnd seeds env.functions info.stateSchema ∧
+      Formed ctx first code.declarations ∧
       discharged (initializerChecks ctx first code.declarations ++ OutputPrefix.schemas s.frame 0 static code.outputs) = true ∧
       (∀ d ∈ code.declarations, d.PackageShape env.functions) ∧
       (∀ cell ∈ packageInitializerReads env.functions code.declarations, cell ∈ h.signature.info.effectCells ready.reads) ∧
@@ -68,7 +94,7 @@ theorem invocation_start {file : OriginalFile} {length reader cells base globals
           state.Fits (context ready) (layout file.prefixBytes.length h.signature.info (context ready)) info.stateSchema (initialFlow (context ready)) := by
   let h := packageHeader file.prefixBytes globals info
   let s := begun (ordinaryCalls file length reader cells base) file.prefixBytes locals
-  obtain ⟨decls', _, formed, _, dischargedLocals, shapes, localReads, localsRan⟩ :=
+  obtain ⟨decls', _, sourceRows, formed, _, dischargedLocals, shapes, localReads, localsRan⟩ :=
     invocation_locals specified specValid specFrame specOrder specEmpty valid size history prior noLocals schemaValid started room signed present decls
   obtain ⟨rows, evaluated, source, installed, checkedRows, carried, readRows, dischargedRows, evalRows⟩ :=
     invocation_outputs valid size history prior noLocals started room signed present decls outputs
@@ -83,7 +109,7 @@ theorem invocation_start {file : OriginalFile} {length reader cells base globals
   have closed : ApplicationPackageRoutineClosedFrames.Closed evaluated.frame := by
     rw [source.fields]
     exact ⟨⟨entry.closed.dynamicFirst, entry.closed.names, entry.closed.arrayNames⟩, entry.closed.pure⟩
-  refine ⟨code, formed, ?_, shapes, fun cell member => carried cell (localReads cell member), checkedRows, readRows,
+  refine ⟨code, ⟨sourceRows, ⟨evaluated, source, installed⟩⟩, formed, ?_, shapes, fun cell member => carried cell (localReads cell member), checkedRows, readRows,
     ⟨evaluated, source, installed⟩, ?_⟩
   · rw [discharged_append, dischargedLocals, dischargedRows]; rfl
   · intro captured fitting args allowed

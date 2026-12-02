@@ -35,6 +35,7 @@ structure Installation.Original (i : Installation) (file : OriginalFile) (c : Or
       (bodyScan c file.prefixBytes h h.catalog i.ready) = some i.returned
   closing : checkedEnding c file.prefixBytes globals (packageHeader file.prefixBytes globals info) i.returned = some i.arm
   installed : out = i.arm.install (packageHeader file.prefixBytes globals info) globals
+  prelude : i.code.init.Original file c (packageHeader file.prefixBytes globals info) i.locals i.ready specText specEnd seeds env.functions info.stateSchema
   source : let h := packageHeader file.prefixBytes globals info
     i.code.Source file h (begun c file.prefixBytes i.locals) i.ready seeds env info.stateSchema i.arm
       ((out.info.routineAt out.info.completed).effects out.info)
@@ -94,11 +95,11 @@ theorem physical_ordinary_library {file : OriginalFile} {length reader cells bas
   let out := run expression c file.prefixBytes globals info
   obtain ⟨room, signed, _, present, _⟩ := accepted_arm positive
   obtain ⟨arm, locals, ready, returned, decls, outputs, checked, ret, ending, installed⟩ := ordinary_completion ordinary positive
-  obtain ⟨code, source, formed, discharged⟩ := ordinary_code specified specValid specFrame specOrder specEmpty valid size history
+  obtain ⟨code, prelude, source, formed, discharged⟩ := ordinary_code specified specValid specFrame specOrder specEmpty valid size history
     (env := env) prior noLocals schemaValid started room signed present decls outputs checked ret ending
   let i : Installation := ⟨locals, ready, returned, arm, code⟩
   have original : i.Original file c globals info specText specEnd (specificationSeeds specRows) env out := by
-    refine ⟨decls, outputs, checked, ret, ending, installed, ?_, formed, discharged⟩
+    refine ⟨decls, outputs, checked, ret, ending, installed, prelude, ?_, formed, discharged⟩
     change code.Source file h (begun c file.prefixBytes locals) ready _ env info.stateSchema arm ((out.info.routineAt out.info.completed).effects out.info)
     rw [show out = arm.install h globals from installed]
     exact source

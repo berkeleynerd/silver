@@ -34,6 +34,8 @@ theorem invocation_locals {file : OriginalFile} {length reader cells base global
     let ctx := PackageSeed.context h.signature.info specText.length specEnd.exports h.frame
     let first := PackageSeed.facts h.signature.info specText.length specEnd.exports h.frame inputs seeds
     ∃ rows final,
+      PackagePhysical.LocalDeclarations file file.prefixBytes.length (ordinaryCalls file length reader cells base) h h.catalog env.functions ctx
+        {frame := h.frame} first rows locals ∧
       Formed ctx first rows ∧ checkDeclarations ctx first rows = some final ∧
       discharged (initializerChecks ctx first rows) = true ∧
       (∀ d ∈ rows, d.PackageShape env.functions) ∧
@@ -69,14 +71,14 @@ theorem invocation_locals {file : OriginalFile} {length reader cells base global
   obtain ⟨known, stored, _⟩ := header_tables (file := file) (globals := globals) prior noLocals room ⟨h.frame, [], false⟩
   rw [← schema] at known
   have capacity := (readSignature_completion_typed size globals history.framed info history.typed).2.2.2.2.1
-  obtain ⟨rows, final, _, formed, checked, localState, dischargedRows, shapes, reads, invoke⟩ :=
+  obtain ⟨rows, final, sourceRows, _, formed, checked, localState, dischargedRows, shapes, reads, invoke⟩ :=
     PackageSeed.invocation cells specified specOrder specEmpty specValid specFrame valid length
       (states ▸ history.initial) history.tables (states ▸ history.origin) window history.separated order.bounded written present
       header.typed (cursor ▸ Nat.le_trans started (Nat.le_of_lt order.progress)) header.cursor rfl rfl
       (schema ▸ prior.valid) stored capacity known (schema ▸ schemaValid) (interfaces.routine_inputs modes member)
       (c := ordinaryCalls file length reader cells base) rfl parsed
   obtain ⟨fields, _, _, _⟩ := local_fields size history started signed present parsed
-  refine ⟨rows, final, formed, checked, dischargedRows, shapes, reads, ?_⟩
+  refine ⟨rows, final, sourceRows, formed, checked, dischargedRows, shapes, reads, ?_⟩
   intro captured values fits args
   obtain ⟨seeded, _, stores, executed, fitted, trace⟩ :=
     invoke captured values (schema ▸ fits) ((routineInputs_interface modes member) ▸ args)

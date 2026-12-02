@@ -47,6 +47,8 @@ theorem invocation (cells : ArrayBindings.InitializerCells.Storage)
     let constants := specificationSeeds specRows
     let before := facts h.signature.info specText.length specEnd.exports h.frame inputs constants
     ∃ rows after,
+      LocalDeclarations file file.prefixBytes.length (withObjects file length reader cells c) h catalog prior ctx
+        {frame := h.frame} before rows final ∧
       fixedAfter file.prefixBytes final.frame.position "begin" true ≠ 0 ∧
       Formed ctx before rows ∧ checkDeclarations ctx before rows = some after ∧
       LocalState file.prefixBytes.length h.signature.info ctx final.frame after ∧
@@ -65,10 +67,10 @@ theorem invocation (cells : ArrayBindings.InitializerCells.Storage)
   dsimp only
   obtain ⟨stored, globalsBefore⟩ := local_state specified specOrder specEmpty rfl rfl rfl
     priorState tables origin window separate extent parsed present typed
-  obtain ⟨rows, after, begins, formed, checked, kept, discharged, shapes, reads, _⟩ :=
+  obtain ⟨rows, after, sourceRows, begins, formed, checked, kept, discharged, shapes, reads, _⟩ :=
     locals_elaboration reader cells valid length (Nat.le_refl _) rfl library role safe summaries capacity take
       accepted _ start position stored known globalsBefore
-  refine ⟨rows, after, begins, formed, checked, kept, discharged, shapes, reads, ?_⟩
+  refine ⟨rows, after, sourceRows, begins, formed, checked, kept, discharged, shapes, reads, ?_⟩
   intro captured values fits actuals
   obtain ⟨seeded, _, same, out, executed, fitted, traced⟩ :=
     source_execution specified specValid specFrame h.frame stateValid bindings fits actuals formed checked

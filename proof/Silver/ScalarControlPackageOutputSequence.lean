@@ -23,6 +23,39 @@ inductive OutputsAt (file : OriginalFile) (info : Metadata) (catalog : Visibilit
       OutputsAt file info catalog static (i :: rest) s
         (⟨s.frame, outputFormal (info.parameterAt i), v⟩ :: rows) out
 
+theorem OutputAt.unique {file catalog static formal before after value other otherValue}
+    (one : OutputAt file catalog static formal before after value)
+    (two : OutputAt file catalog static formal before other otherValue) : value = otherValue ∧ after = other := by
+  have values := Option.some.inj (one.read.symm.trans two.read)
+  cases values
+  have position := one.following.trans two.following.symm
+  have frame := one.fields.trans ((congrArg (fun p => {before.frame with position := p}) position).trans two.fields.symm)
+  have reads := one.reads.trans two.reads.symm
+  have initialized := one.initialized.trans two.initialized.symm
+  cases after
+  cases other
+  cases frame
+  cases reads
+  cases initialized
+  exact ⟨rfl, rfl⟩
+
+theorem OutputsAt.unique {file info catalog static indices start rows final rows' final'}
+    (one : OutputsAt file info catalog static indices start rows final)
+    (two : OutputsAt file info catalog static indices start rows' final') : rows = rows' ∧ final = final' := by
+  induction one generalizing rows' final' with
+  | nil => cases two; exact ⟨rfl, rfl⟩
+  | skip regular _ ih =>
+    cases two with
+    | skip _ rest => exact ih rest
+    | add source => exact False.elim (regular source.mode)
+  | add step _ ih =>
+    cases two with
+    | skip regular => exact False.elim (regular step.mode)
+    | add other rest =>
+      obtain ⟨rfl, rfl⟩ := step.unique other
+      obtain ⟨equal, finish⟩ := ih rest
+      exact ⟨congrArg (List.cons _) equal, finish⟩
+
 theorem OutputsAt.formals {file info catalog static indices s rows out}
     (source : OutputsAt file info catalog static indices s rows out) :
     rows.map OutputPrefix.Row.formal = (chosen true info indices).map outputFormal := by
