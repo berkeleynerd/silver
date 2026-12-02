@@ -2731,3 +2731,58 @@ A current `Program` execution theorem alone does not migrate the old
 `OriginalTools.Context` pipeline. Complete package source closure, full String
 correspondence, final combined native/Lean validation, regression applicability,
 Rosetta reconciliation and independent delivery review are still outstanding.
+
+## Retained source inventories and reading agreement — December 2, 10:55 UTC
+
+The [current endpoint design review](../../reviews/review-scalar-current-endpoint-20261202/README.md)
+and #470 response are published at `0dd6f6430c`. The review found unfinished
+source-selection requirements in this draft, not a shipped-main defect.
+The [new terminal index](resumed-1055-dec2-run-index.json) retains 56 focused
+Lean attempts: 21 successes and 35 failed proof-development/elaboration attempts.
+Their original outcomes and logs remain in the artifact manifest. The following
+fresh module/axiom audit totals were recounted from each retained log; all passed
+with only `propext`, `Classical.choice` and `Quot.sound`.
+
+| Result on worker inputs | Run | Modules / declarations |
+| --- | --- | --- |
+| Every original package routine row, ordered library successors and check inventory, including uncalled routines | `20261202T103329-3b028d0515d5` | 1,358 / 99,803 |
+| Whole-file package Main, declaration and signature source checks | `20261202T103430-4dd011c4c1c5` | 1,207 / 178,263 |
+| Complete interpreted condition-worker recursion, including Boolean actuals, and extracted context-free tool interfaces | `20261202T104255-cb836554ec97` | 864 / 74,347 |
+| Main declaration path and fixed selected body/checks, replayed over runtime arguments | `20261202T105116-27595790d8f7` | 1,238 / 97,681 |
+| Basic-statement source determinacy: identical syntax and complete successor scan at a fixed cursor and reader family | `20261202T105120-ab2100cfb04e` | 592 / 51,113 |
+| Package prelude/source inventory and row agreement, still conditional on the pending anchored body agreement | `20261202T105222-aebab1026d51` | 1,363 / 188,621 |
+
+These commits are queued for integration, not silently applied to the frozen
+source-facade run `20261202T094017-fcd635900b77`. The native audit
+`20261202T034213-27109db2e7a1` also continues unchanged. The expensive String
+worker and String contract fragments have built in the source-facade batch;
+its terminal audit is still pending. Neither active run has been restarted.
+
+A separate required Integer join has been identified precisely:
+`ScalarInitializerFlatExecution.physical_read` relates the original Integer
+worker to `FlatReader.read` on its full native domain, while the condition
+composition currently interprets its Integer callbacks with
+`Mixed.integerResult` on the independent mixed grammar. Their complete-result
+equality for calls and interval-valued cells remains to be proved. The existing
+no-user-call/singleton lemmas do not supply it. The next focused check is full
+unary/binary result fusion using the existing disjoint occurrence-table theorem
+and exact read-mask union, before lifting through operator parsing and original
+atom/group/index/call selection. This adds no desired-projection assumption,
+solver-budget change or language restriction.
+
+String-bound reconciliation also remains explicit. Actual declaration traces
+retain bounds, but fitting byte stores alone do not imply the old dynamic
+bounds-origin claim. Main is retaining the original declaration/argument path
+for that proof. The old body-bound inventory uses path schemas plus valid
+String-bound refinements; it does not require every refined String-bound check
+to appear literally in the inventory. Reached-body/source correspondence still
+needs to connect those schemas to the selected current program.
+
+The continuing proof workers retain their recorded Astra Max selection; root
+runtime settings and whole-team token/cost telemetry are unavailable. All
+listed checks used one automatic managed worker/thread on their allocated
+CPU. At 10:35, all 38 observed proof/solver threads were inside guest CPUs 0–7,
+with approximately 49 GiB available memory. These are an instantaneous
+observation, not a retained peak or evidence of a solver-policy change.
+Final complete assurance, regression/Rosetta reconciliation and independent
+review remain outstanding; the feature and draft PR #466 are not complete.

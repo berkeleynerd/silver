@@ -1,0 +1,887 @@
+{
+  "collected_at": "2026-12-02T10:54:49.018321+00:00",
+  "runs": [
+    {
+      "run_id": "20261202T094818-9595cbeb2f95",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarInitializerApplicationPackedSource"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T09:48:23.640888+00:00",
+      "finished_at": "2026-12-02T09:59:51.519321+00:00",
+      "duration_seconds": 687.878280541
+    },
+    {
+      "run_id": "20261202T095143-168041c02a2b",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringTables",
+        "Silver.ScalarCallConditionNativeStringWalk"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T09:51:49.436187+00:00",
+      "finished_at": "2026-12-02T09:52:08.327490+00:00",
+      "duration_seconds": 18.891250539
+    },
+    {
+      "run_id": "20261202T095321-3d2124c1d366",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringLeaf",
+        "Silver.ScalarCallConditionNativeStringTables",
+        "Silver.ScalarCallConditionNativeStringWalk"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T09:53:27.855990+00:00",
+      "finished_at": "2026-12-02T09:53:46.486203+00:00",
+      "duration_seconds": 18.62859079
+    },
+    {
+      "run_id": "20261202T095459-1b5f18c69815",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringLeaf",
+        "Silver.ScalarCallConditionNativeStringTables",
+        "Silver.ScalarCallConditionNativeStringWalk"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T09:55:05.122794+00:00",
+      "finished_at": "2026-12-02T09:55:24.229059+00:00",
+      "duration_seconds": 19.106297337
+    },
+    {
+      "run_id": "20261202T095603-6ca1fdc272bd",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringLeaf",
+        "Silver.ScalarCallConditionNativeStringTables",
+        "Silver.ScalarCallConditionNativeStringWalk"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T09:56:09.467762+00:00",
+      "finished_at": "2026-12-02T09:56:40.391843+00:00",
+      "duration_seconds": 30.92392644
+    },
+    {
+      "run_id": "20261202T095833-2aa8e8e28bba",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringLeaf"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T09:58:39.433368+00:00",
+      "finished_at": "2026-12-02T09:58:56.620341+00:00",
+      "duration_seconds": 17.186513338
+    },
+    {
+      "run_id": "20261202T095958-d57671643988",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringLeaf"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:00:04.949193+00:00",
+      "finished_at": "2026-12-02T10:00:31.687279+00:00",
+      "duration_seconds": 26.737894996
+    },
+    {
+      "run_id": "20261202T100056-b683667d8880",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringVisits"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:01:02.600775+00:00",
+      "finished_at": "2026-12-02T10:01:25.344183+00:00",
+      "duration_seconds": 22.743192671
+    },
+    {
+      "run_id": "20261202T100106-2971ac23076d",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarInitializerApplicationPackedSource"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:01:12.631207+00:00",
+      "finished_at": "2026-12-02T10:01:56.369851+00:00",
+      "duration_seconds": 43.738466994
+    },
+    {
+      "run_id": "20261202T100205-524d255b8cbb",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringVisits"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:02:11.437247+00:00",
+      "finished_at": "2026-12-02T10:02:35.854628+00:00",
+      "duration_seconds": 24.417185013
+    },
+    {
+      "run_id": "20261202T100242-a9685ad3234b",
+      "task": "#444",
+      "scope": [
+        "Silver.ApplicationPackageCurrentBodiesSource",
+        "Silver.ApplicationPackageCurrentStatementSource",
+        "Silver.ApplicationPackageValiditySourceChecks"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:02:47.991971+00:00",
+      "finished_at": "2026-12-02T10:19:33.068323+00:00",
+      "duration_seconds": 1005.076148935
+    },
+    {
+      "run_id": "20261202T100325-42706a1991cd",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringReplay"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:03:31.234399+00:00",
+      "finished_at": "2026-12-02T10:03:47.759668+00:00",
+      "duration_seconds": 16.525155816
+    },
+    {
+      "run_id": "20261202T100454-507eaad730b7",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringReplay"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:04:59.706906+00:00",
+      "finished_at": "2026-12-02T10:05:27.885973+00:00",
+      "duration_seconds": 28.178255701
+    },
+    {
+      "run_id": "20261202T100626-7cce04a76281",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringCursor"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:06:32.100917+00:00",
+      "finished_at": "2026-12-02T10:06:48.806406+00:00",
+      "duration_seconds": 16.704729088
+    },
+    {
+      "run_id": "20261202T100709-dec846cda6ec",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringCursor"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:07:16.160375+00:00",
+      "finished_at": "2026-12-02T10:07:42.580195+00:00",
+      "duration_seconds": 26.419637711
+    },
+    {
+      "run_id": "20261202T100908-53b71514f3f8",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringComparison"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:09:14.519796+00:00",
+      "finished_at": "2026-12-02T10:09:32.474628+00:00",
+      "duration_seconds": 17.954774525
+    },
+    {
+      "run_id": "20261202T101037-2ec7a29c5a5b",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringComparison"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:10:43.236700+00:00",
+      "finished_at": "2026-12-02T10:10:58.971240+00:00",
+      "duration_seconds": 15.734195808
+    },
+    {
+      "run_id": "20261202T101143-0c9a40cbb122",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringComparison"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:11:49.411529+00:00",
+      "finished_at": "2026-12-02T10:12:07.706465+00:00",
+      "duration_seconds": 18.294900198
+    },
+    {
+      "run_id": "20261202T101242-6f4d5cae3af2",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringComparison"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:12:49.116211+00:00",
+      "finished_at": "2026-12-02T10:13:07.475331+00:00",
+      "duration_seconds": 18.359051844
+    },
+    {
+      "run_id": "20261202T101503-88e9a50d724e",
+      "task": "#463",
+      "scope": [
+        "Silver.ApplicationPackageDeclarationsSignatureSourceCandidate",
+        "Silver.ApplicationPackageDeclarationsSpecificationSimulation",
+        "Silver.ApplicationPackageDeclarationsSpecificationSourceCandidate",
+        "Silver.ApplicationPackageMainSourceCandidate",
+        "Silver.ScalarInitializerMainObligations"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "cpu_affinity": [
+        4
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:15:09.280755+00:00",
+      "finished_at": "2026-12-02T10:24:32.668656+00:00",
+      "duration_seconds": 563.387809466
+    },
+    {
+      "run_id": "20261202T101739-7b9913672012",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeStringComparison"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:17:46.146647+00:00",
+      "finished_at": "2026-12-02T10:18:22.756659+00:00",
+      "duration_seconds": 36.609854292
+    },
+    {
+      "run_id": "20261202T102501-0d94e35b4553",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarControlPackageInventory"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:25:07.364566+00:00",
+      "finished_at": "2026-12-02T10:25:25.261763+00:00",
+      "duration_seconds": 17.846903902
+    },
+    {
+      "run_id": "20261202T102637-b497e2175cee",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarControlPackageInventory"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:26:43.028740+00:00",
+      "finished_at": "2026-12-02T10:27:02.007646+00:00",
+      "duration_seconds": 18.978831798
+    },
+    {
+      "run_id": "20261202T102740-796cf951931f",
+      "task": "#463",
+      "scope": [
+        "Silver.ApplicationPackageDeclarationsSignatureSourceCandidate",
+        "Silver.ApplicationPackageDeclarationsSpecificationSimulation",
+        "Silver.ApplicationPackageDeclarationsSpecificationSourceCandidate",
+        "Silver.ApplicationPackageMainSourceCandidate",
+        "Silver.ScalarInitializerMainObligations"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "cpu_affinity": [
+        4
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:27:46.068082+00:00",
+      "finished_at": "2026-12-02T10:31:29.309368+00:00",
+      "duration_seconds": 223.241101118
+    },
+    {
+      "run_id": "20261202T102803-fa81b5529204",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarControlPackageInventory"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:28:10.115159+00:00",
+      "finished_at": "2026-12-02T10:28:47.985969+00:00",
+      "duration_seconds": 37.870053288
+    },
+    {
+      "run_id": "20261202T102836-6209ca5bebbb",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeRouted"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:28:47.977430+00:00",
+      "finished_at": "2026-12-02T10:32:31.107692+00:00",
+      "duration_seconds": 223.130152434
+    },
+    {
+      "run_id": "20261202T102852-7dc8863bfd14",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarExpressionFunctionPackageNativeSuccessor"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:28:59.272432+00:00",
+      "finished_at": "2026-12-02T10:29:42.605756+00:00",
+      "duration_seconds": 43.333115464
+    },
+    {
+      "run_id": "20261202T103007-50eb8529ff27",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarExpressionFunctionPackageRowChain"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:30:13.973434+00:00",
+      "finished_at": "2026-12-02T10:32:08.705319+00:00",
+      "duration_seconds": 114.731724129
+    },
+    {
+      "run_id": "20261202T103238-b03bb4298a96",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarExpressionFunctionPackageUnitPrefix",
+        "Silver.ScalarInitializerApplicationProgram"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:32:44.252138+00:00",
+      "finished_at": "2026-12-02T10:33:09.330422+00:00",
+      "duration_seconds": 25.078141535
+    },
+    {
+      "run_id": "20261202T103329-3b028d0515d5",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarExpressionFunctionPackageUnitPrefix",
+        "Silver.ScalarInitializerApplicationProgram"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:33:35.755999+00:00",
+      "finished_at": "2026-12-02T10:34:26.015931+00:00",
+      "duration_seconds": 50.25977014
+    },
+    {
+      "run_id": "20261202T103332-d18847585506",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeRouted"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:33:47.423935+00:00",
+      "finished_at": "2026-12-02T10:34:12.332456+00:00",
+      "duration_seconds": 24.908485351
+    },
+    {
+      "run_id": "20261202T103430-4dd011c4c1c5",
+      "task": "#463",
+      "scope": [
+        "Silver.ApplicationPackageDeclarationsSourceChecks",
+        "Silver.ApplicationPackageMainSourceChecks",
+        "Silver.ScalarInitializerMainSourceChecks"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "cpu_affinity": [
+        4
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:34:36.486325+00:00",
+      "finished_at": "2026-12-02T10:43:48.004884+00:00",
+      "duration_seconds": 551.518371434
+    },
+    {
+      "run_id": "20261202T103505-d52d537c8ced",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeRouted"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:35:11.595022+00:00",
+      "finished_at": "2026-12-02T10:35:39.939302+00:00",
+      "duration_seconds": 28.344240821
+    },
+    {
+      "run_id": "20261202T103650-eac26f06489d",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeActuals",
+        "Silver.ScalarCallConditionNativeRouted",
+        "Silver.ScalarControlLeafAgreement"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:36:57.187821+00:00",
+      "finished_at": "2026-12-02T10:37:16.481833+00:00",
+      "duration_seconds": 19.293988365
+    },
+    {
+      "run_id": "20261202T103825-ac3b5e07bc33",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeActuals",
+        "Silver.ScalarCallConditionNativeRouted"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:38:31.217609+00:00",
+      "finished_at": "2026-12-02T10:38:50.423425+00:00",
+      "duration_seconds": 19.205769424
+    },
+    {
+      "run_id": "20261202T103900-45d9a2e60fd0",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarInitializerPackageLocalStep"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:39:06.388710+00:00",
+      "finished_at": "2026-12-02T10:39:39.344532+00:00",
+      "duration_seconds": 32.955610197
+    },
+    {
+      "run_id": "20261202T103918-78f9f42c285c",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeActuals",
+        "Silver.ScalarCallConditionNativeRouted",
+        "Silver.ScalarControlLeafAgreement"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:39:26.093173+00:00",
+      "finished_at": "2026-12-02T10:39:50.118585+00:00",
+      "duration_seconds": 24.025409096
+    },
+    {
+      "run_id": "20261202T104018-82ec5c3da3ff",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarInitializerPackageLocalStep"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:40:23.732336+00:00",
+      "finished_at": "2026-12-02T10:40:43.456510+00:00",
+      "duration_seconds": 19.724118593
+    },
+    {
+      "run_id": "20261202T104100-a7c8e24991de",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallConditionNativeComplete"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:41:06.262485+00:00",
+      "finished_at": "2026-12-02T10:41:29.415052+00:00",
+      "duration_seconds": 23.152475905
+    },
+    {
+      "run_id": "20261202T104104-4e799598562b",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarInitializerPackageLocalSequence"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:41:11.823267+00:00",
+      "finished_at": "2026-12-02T10:41:42.504927+00:00",
+      "duration_seconds": 30.681489124
+    },
+    {
+      "run_id": "20261202T104157-b4fab8b392d4",
+      "task": "#444",
+      "scope": [
+        "Silver.ApplicationToolInterfaces",
+        "Silver.ScalarCallConditionNativeComplete",
+        "Silver.ScalarControlLeafAgreement"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:42:03.509144+00:00",
+      "finished_at": "2026-12-02T10:42:22.010352+00:00",
+      "duration_seconds": 18.501176458
+    },
+    {
+      "run_id": "20261202T104255-cb836554ec97",
+      "task": "#444",
+      "scope": [
+        "Silver.ApplicationToolInterfaces",
+        "Silver.ScalarCallConditionNativeComplete"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:43:01.455903+00:00",
+      "finished_at": "2026-12-02T10:43:33.639732+00:00",
+      "duration_seconds": 32.18361096
+    },
+    {
+      "run_id": "20261202T104257-29949fc5aaaf",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarControlPackageLibrary"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:43:06.616194+00:00",
+      "finished_at": "2026-12-02T10:44:12.402275+00:00",
+      "duration_seconds": 65.785880983
+    },
+    {
+      "run_id": "20261202T104420-37e1e1317d35",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarControlPackageInstallationAgreement"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:44:26.010293+00:00",
+      "finished_at": "2026-12-02T10:44:53.841267+00:00",
+      "duration_seconds": 27.83072619
+    },
+    {
+      "run_id": "20261202T104535-7a2bbc50a14a",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarInitializerMainDeclarationPath",
+        "Silver.ScalarInitializerMainPackage",
+        "Silver.ScalarInitializerMainSelectedBody",
+        "Silver.ScalarInitializerMainSingle"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "cpu_affinity": [
+        4
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:45:42.174006+00:00",
+      "finished_at": "2026-12-02T10:49:07.800176+00:00",
+      "duration_seconds": 205.626024574
+    },
+    {
+      "run_id": "20261202T104553-727e932aecfd",
+      "task": "#444",
+      "scope": [
+        "Silver.ApplicationPackageCurrentValidity"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:45:59.417316+00:00",
+      "finished_at": "2026-12-02T10:46:15.352548+00:00",
+      "duration_seconds": 15.935108449
+    },
+    {
+      "run_id": "20261202T104730-549e189cedb3",
+      "task": "#470",
+      "scope": [
+        "Silver.ApplicationPackageCurrentValidity",
+        "Silver.ScalarExpressionFunctionPackageRowAgreement"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:47:36.453351+00:00",
+      "finished_at": "2026-12-02T10:48:24.350417+00:00",
+      "duration_seconds": 47.897041468
+    },
+    {
+      "run_id": "20261202T104833-b788b59f9fd8",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarControlLeafAgreement"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:48:39.494170+00:00",
+      "finished_at": "2026-12-02T10:48:56.403571+00:00",
+      "duration_seconds": 16.909298485
+    },
+    {
+      "run_id": "20261202T104950-a4dd3328af93",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarInitializerMainDeclarationPath",
+        "Silver.ScalarInitializerMainPackage",
+        "Silver.ScalarInitializerMainSelectedBody",
+        "Silver.ScalarInitializerMainSingle"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "cpu_affinity": [
+        4
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:49:56.026844+00:00",
+      "finished_at": "2026-12-02T10:50:19.396815+00:00",
+      "duration_seconds": 23.369887954
+    },
+    {
+      "run_id": "20261202T105032-026d654c824e",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarControlLeafAgreement"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:50:37.854479+00:00",
+      "finished_at": "2026-12-02T10:50:54.111034+00:00",
+      "duration_seconds": 16.256475158
+    },
+    {
+      "run_id": "20261202T105048-c4cac270368e",
+      "task": "#470",
+      "scope": [
+        "Silver.ApplicationPackageCurrentValidity",
+        "Silver.ScalarExpressionFunctionPackageRowAgreement"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:50:54.084279+00:00",
+      "finished_at": "2026-12-02T10:51:27.472869+00:00",
+      "duration_seconds": 33.388396765
+    },
+    {
+      "run_id": "20261202T105116-27595790d8f7",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarInitializerMainDeclarationPath",
+        "Silver.ScalarInitializerMainPackage",
+        "Silver.ScalarInitializerMainSelectedBody",
+        "Silver.ScalarInitializerMainSingle"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "cpu_affinity": [
+        4
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:51:22.465933+00:00",
+      "finished_at": "2026-12-02T10:51:53.398028+00:00",
+      "duration_seconds": 30.931911423
+    },
+    {
+      "run_id": "20261202T105120-ab2100cfb04e",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarControlLeafAgreement"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:51:27.468380+00:00",
+      "finished_at": "2026-12-02T10:51:52.109153+00:00",
+      "duration_seconds": 24.640545147
+    },
+    {
+      "run_id": "20261202T105222-aebab1026d51",
+      "task": "#470",
+      "scope": [
+        "Silver.ApplicationPackageCurrentValidity",
+        "Silver.ScalarExpressionFunctionPackageRowAgreement"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2",
+      "cpu_affinity": [
+        5
+      ],
+      "outcome": "success",
+      "started_at": "2026-12-02T10:52:28.070125+00:00",
+      "finished_at": "2026-12-02T10:53:03.472597+00:00",
+      "duration_seconds": 35.402308166
+    },
+    {
+      "run_id": "20261202T105235-a115536e11de",
+      "task": "#444",
+      "scope": [
+        "Silver.ScalarCallIntegerFullResult"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "cpu_affinity": [
+        7
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:52:41.325216+00:00",
+      "finished_at": "2026-12-02T10:52:59.098379+00:00",
+      "duration_seconds": 17.77306339
+    },
+    {
+      "run_id": "20261202T105322-75b969004ec3",
+      "task": "#470",
+      "scope": [
+        "Silver.ScalarInitializerPackedSelectedExecution",
+        "Silver.ScalarInitializerSingleSelectedExecution"
+      ],
+      "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "cpu_affinity": [
+        4
+      ],
+      "outcome": "failure",
+      "started_at": "2026-12-02T10:53:28.172900+00:00",
+      "finished_at": "2026-12-02T10:54:47.671567+00:00",
+      "duration_seconds": 79.498488393
+    }
+  ]
+}

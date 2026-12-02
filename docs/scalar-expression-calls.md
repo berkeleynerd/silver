@@ -570,3 +570,23 @@ original-source programs and their complete check inventories; the old package
 external-tool model cannot be reused merely by substituting new literal source
 checks. Full String correspondence, package-source closure, complete validation
 and delivery review remain required. PR #466 remains draft and is not merge-ready.
+
+### December 2, 10:55 UTC continuation
+
+The [inventory and agreement checkpoint](evidence/scalar-expression-calls-444-20261130/README.md#retained-source-inventories-and-reading-agreement--december-2-1055-utc)
+retains the fresh focused successes for ordered package routine checks, current
+whole-file package/Main source interfaces, Main syntax/check selection before
+runtime arguments, and basic-statement reading determinacy. Worker commits are
+queued while the delivery source batch remains frozen. Existing proof workers
+retain their recorded Astra Max selection; root runtime settings and total team
+cost remain unavailable.
+
+The accepted [current endpoint review](reviews/review-scalar-current-endpoint-20261202/README.md)
+is tracked by #470 within this delivery. Anchored control/local-routine agreement,
+actual String bounds and the final current source/tool composition remain open.
+The condition worker's interpreted Integer callbacks additionally require the
+complete mixed-result equality with the physical flat Integer reader; the
+checkpoint records its exact next focused check. These intermediate proofs do
+not yet establish full semantic preservation. Native/source audits continue
+unchanged under the eight-CPU allocation, with final validation and review still
+required. PR #466 remains draft.
