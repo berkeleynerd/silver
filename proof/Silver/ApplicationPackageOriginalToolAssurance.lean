@@ -3,7 +3,7 @@ module
 public import Silver.ApplicationPackageOriginalAssurance
 public import Silver.ApplicationPackageOriginalSelection
 public import Silver.ApplicationPackageMainStringBounds
-public import Silver.PredicateChecks
+public import Silver.ApplicationToolInterfaces
 
 @[expose] public section
 
@@ -194,9 +194,6 @@ theorem Program.healthy_execution (program : Program context sources)
     program.execute environment = ⟨program.expectedStatus environment, program.intendedBytes environment⟩ :=
   Sequence.healthy_effects _ healthy _ (program.effects_valid native checked semantic environment.arguments)
 
-def BoundedFragment (checks : List Predicate.Check) : Prop :=
-  ∀ check ∈ checks, check.InFragment
-
 /-- Every original reading supplies the same ordered checks and the same
 process result on every output environment and runtime argument list. -/
 theorem Program.observations (left right : Program context sources) :
@@ -210,14 +207,6 @@ theorem Program.Selected.observations {left right : Program context sources}
     left.source.checks = right.source.checks ∧
       ∀ environment, left.execute environment = right.execute environment :=
   left.observations right
-
-structure Tools (Artifact : Type) where
-  parse : ApplicationUnits.Bundle → Nat → Prop
-  generate : ApplicationUnits.Bundle → List Predicate.Check → Nat → Prop
-  prove : List Predicate.Check → Nat → Prop
-  verifyFixedLibrary : Nat → Prop
-  build : ApplicationUnits.Bundle → Artifact → Nat → Prop
-  execute : Artifact → Sequence.Environment → Output.Runtime.ProcessResult → Prop
 
 /-- Generation and build consume the original Bundle. Their semantic
 contracts refer to the reading constructed from its native unit histories.
@@ -301,16 +290,6 @@ theorem model_tool_contract (context : Context) : ToolContract context (modelToo
     intro sources admitted artifact steps built environment
     obtain ⟨rfl, _⟩ := built
     exact ⟨admitted, rfl⟩
-
-inductive Pipeline {Artifact : Type} (tools : Tools Artifact)
-    (sources : ApplicationUnits.Bundle) : Artifact → Nat → Prop
-  | complete {checks : List Predicate.Check} {artifact : Artifact}
-      {parseSteps generateSteps proofSteps librarySteps buildSteps : Nat} :
-      tools.parse sources parseSteps → tools.generate sources checks generateSteps →
-      tools.prove checks proofSteps → tools.verifyFixedLibrary librarySteps →
-      tools.build sources artifact buildSteps →
-      Pipeline tools sources artifact
-        (parseSteps + generateSteps + proofSteps + librarySteps + buildSteps)
 
 theorem generated_fragment {Artifact : Type} {tools : Tools Artifact}
     (contract : ToolContract context tools) (program : Program context sources)
