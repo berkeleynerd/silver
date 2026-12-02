@@ -57,6 +57,18 @@ noncomputable def effects (reading : Reading text) (raw : Arguments.Runtime.Argu
 noncomputable def observe (reading : Reading text) (environment : Sequence.Environment) : Output.Runtime.ProcessResult :=
   Sequence.executeEffects environment.output 0 (reading.effects environment.arguments)
 
+/-- The output selector's physical declaration and bounds-aware body belong
+to the same reading that supplies the process trace. The null grammar has only
+its single null statement. -/
+def SourceAssurance : Reading text → Prop
+  | .nullMain _ => True
+  | .output _ _ program => program.SourceAssurance
+
+theorem sourceAssurance (reading : Reading text) : reading.SourceAssurance := by
+  cases reading with
+  | nullMain => trivial
+  | output _ _ program => exact program.sourceAssurance
+
 theorem fragment (reading : Reading text) : ∀ check ∈ reading.checks, check.InFragment := by
   cases reading with
   | nullMain => intro _ none; cases none

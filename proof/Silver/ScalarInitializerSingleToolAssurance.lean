@@ -109,7 +109,7 @@ theorem actual_single_file_tools (contract : Contract tools) :
     Silver.SourceBridge.CheckedSource ∧ Checked Silver.Source.outputBodyTokens ∧ SpecChecked Silver.Source.outputSpecTokens ∧
     MetadataChecked Silver.Source.outputSpecTokens Silver.Source.outputBodyTokens ∧
     Contract modelTools ∧ ∀ text, accepts text = true →
-      ∃ (reading : Reading text) (artifact : Artifact) (steps : Nat), Pipeline tools text artifact steps ∧
+      ∃ (reading : Reading text) (artifact : Artifact) (steps : Nat), reading.SourceAssurance ∧ Pipeline tools text artifact steps ∧
         ∀ env, tools.execute artifact env (reading.observe env) ∧
           (∀ result, tools.execute artifact env result → result = reading.observe env ∧
             Sequence.TraceOutcome env.output 0 (reading.effects env.arguments) result) ∧
@@ -119,6 +119,6 @@ theorem actual_single_file_tools (contract : Contract tools) :
   intro text accepted
   obtain ⟨reading⟩ := read accepted
   obtain ⟨artifact, steps, pipeline⟩ := automatic_pipeline contract reading
-  exact ⟨reading, artifact, steps, pipeline, pipeline_execution contract reading pipeline⟩
+  exact ⟨reading, artifact, steps, reading.sourceAssurance, pipeline, pipeline_execution contract reading pipeline⟩
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Single.SourceTools
