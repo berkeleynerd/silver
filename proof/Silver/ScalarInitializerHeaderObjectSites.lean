@@ -22,7 +22,7 @@ private theorem storedConditionSites {file : OriginalFile} {ctx scope state befo
   obtain ⟨condition, reached, rfl⟩ := read
   exact reachedHeaderSites .allElements reached
 
-private theorem checkedBooleanRead {g : Grammar text BooleanOperand} {caller bodies p flow result}
+theorem checkedBooleanRead {g : Grammar text BooleanOperand} {caller bodies p flow result}
     (checked : checkBoolean g caller bodies p flow = some result) : g.read p = some result.original := by
   obtain ⟨parsed, found, rest⟩ := Option.bind_eq_some_iff.mp checked
   obtain ⟨branches, _, resultEq⟩ := Option.bind_eq_some_iff.mp rest
