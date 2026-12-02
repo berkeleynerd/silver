@@ -17,6 +17,9 @@ set_option maxHeartbeats 10000000
 namespace Silver.Predicate.SourceChecks.BodySourceCandidate
 open Silver.SourceBridge Native NativeSourceChecks
 
+private theorem reviewed_body : Silver.Source.outputBodyTokens = SourceShape.bodyTokens :=
+  Output.SourceBridge.actual_complete_shape.2.1
+
 /-! Exact recursive-body, wrapper, header, declaration and validity source checks.
 The final source bridge transports the reviewed shape to authoritative tokens. -/
 
@@ -144,7 +147,7 @@ private theorem candidate_lemma_joined_flow_impl : procedureHeader "lemma_joined
   decide +kernel
 
 private theorem candidate_basic_body_body : ordinaryFunction "basic_body" SourceShape.bodyTokens = some ScalarFunctions.Occurrence.Mixed.Basic.basicBodyTokens := by
-  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  rw [← reviewed_body]
   exact ScalarFunctions.Occurrence.Mixed.Basic.actual_checked.basic_body
 
 private theorem candidate_statement_body_body : Source.expressionBody "statement_body" SourceShape.bodyTokens = some (BodyNative.statementRender) := by
@@ -155,11 +158,11 @@ private theorem candidate_loop_body_body : ordinaryFunction "loop_body" SourceSh
   LoopSourceParts.loop_body
 
 private theorem candidate_conditional_body_body : ordinaryFunction "conditional_body" SourceShape.bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.conditionalFunction "conditional_body") := by
-  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  rw [← reviewed_body]
   exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.conditional
 
 private theorem candidate_alternative_body_body : ordinaryFunction "alternative_body" SourceShape.bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.alternativeFunction "alternative_body") := by
-  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  rw [← reviewed_body]
   exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.alternative
 
 private theorem candidate_body_tail_model_body : Source.expressionBody "body_tail_model" SourceShape.bodyTokens = some BodyNative.tailModelBody.render := by
@@ -167,15 +170,15 @@ private theorem candidate_body_tail_model_body : Source.expressionBody "body_tai
   decide +kernel
 
 private theorem candidate_body_tail_model_spec : functionHeader "body_tail_model" ";" SourceShape.bodyTokens = some body_body_tail_model_spec_header := by
-  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  rw [← reviewed_body]
   exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.modelContract
 
 private theorem candidate_body_tail_model_impl : functionHeader "body_tail_model" "is" SourceShape.bodyTokens = some body_body_tail_impl_header := by
-  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  rw [← reviewed_body]
   exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.modelSignature
 
 private theorem candidate_read_body_body : ordinaryFunction "read_body" SourceShape.bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.readFunction "read_body") := by
-  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  rw [← reviewed_body]
   exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.readBody
 
 private theorem candidate_context_of_body : Source.expressionBody "context_of" SourceShape.bodyTokens = some ((Adapter.contextExpr.render).drop 1).dropLast := by
@@ -190,7 +193,7 @@ private theorem candidate_at_body_stop_body : Source.expressionBody "at_body_sto
   decide +kernel
 
 private theorem candidate_read_statements_body : ordinaryFunction "read_statements" SourceShape.bodyTokens = some ScalarFunctions.Initializers.MainPhysical.Single.renderReadStatements := by
-  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  rw [← reviewed_body]
   exact ScalarFunctions.Initializers.MainPhysical.Single.actual_checked.statements
 
 private theorem candidate_tokens_body : Source.expressionBody "tokens" SourceShape.bodyTokens = some (Outer.tokensBody) := by
@@ -292,19 +295,19 @@ private theorem candidate_body_alternative_body_impl_header : functionHeader "al
   decide +kernel
 
 private theorem candidate_body_body_tail_spec_header : functionHeader "body_tail" ";" SourceShape.bodyTokens = some body_body_tail_spec_header := by
-  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  rw [← reviewed_body]
   exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.tailContract
 
 private theorem candidate_body_body_tail_impl_header : functionHeader "body_tail" "is" SourceShape.bodyTokens = some body_body_tail_impl_header := by
-  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  rw [← reviewed_body]
   exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.tailSignature
 
 private theorem candidate_body_read_body_spec_header : functionHeader "read_body" ";" SourceShape.bodyTokens = some body_read_body_spec_header := by
-  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  rw [← reviewed_body]
   exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.readContract
 
 private theorem candidate_body_read_body_impl_header : functionHeader "read_body" "is" SourceShape.bodyTokens = some body_read_body_impl_header := by
-  rw [← Output.SourceBridge.actual_complete_shape.2.1]
+  rw [← reviewed_body]
   exact ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.actual_checked.readSignature
 
 private theorem candidate_body_context_of_impl_header : functionHeader "context_of" "is" SourceShape.bodyTokens = some body_context_of_impl_header := by
