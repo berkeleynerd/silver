@@ -109,7 +109,7 @@ namespace PhysicalLibrary
 /-- A scalar or array declaration that passes values and omits the execution
 context uses the same Integer worker as its executable callers. Both sign
 choices, masks, all array modes and the rejecting cursor are covered. -/
-theorem default_table (w : PhysicalLibrary) {text : Source} {names : Environment} {first after p : Nat}
+theorem default_table (w : PhysicalLibrary) {text : Source} {names : ScalarExpression.Environment} {first after p : Nat}
     (valid : ValidText text) (named : ValidEnvironment text names) (mask : ValidMask text first after)
     {arrays : ArrayBindings.Table} (metadata : ArrayBindings.ValidTable text arrays)
     {values : ArrayBindings.Initials} (initials : ArrayBindings.ValidInitials values) (elaborating sign : Bool)
