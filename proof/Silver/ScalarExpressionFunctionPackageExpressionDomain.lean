@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarExpressionFunctionPackageInvocation
+public import Silver.ScalarControlPackageInstalled
 
 @[expose] public section
 
@@ -44,5 +45,32 @@ theorem expression_domain (file : OriginalFile) (ctx : ParseContext) (position :
     split
     · exact ⟨Nat.zero_le _, List.length_replicate⟩
     · exact ⟨fixedAfter_result_bound text _ ";" false (by decide), width⟩
+
+/-- Representation preservation for the selected expression arm precedes
+the semantic prefix fold. It does not assume a function's safe evaluation or
+the final metadata interface check. -/
+theorem expression_installed_domain {file : OriginalFile} {globals : ParserState} {info : Metadata}
+    (valid : Compose.Expressions.ValidText file.prefixBytes) (framed : ApplicationPackageDeclarations.ReaderFrame file.prefixBytes globals)
+    (typed : info.Typed) (calls : OrdinaryCalls)
+    (chosen : selected file.prefixBytes (packageHeader file.prefixBytes globals info))
+    (present : (run (MainPhysical.expression file) calls file.prefixBytes globals info).globals.position ≠ 0) :
+    let out := run (MainPhysical.expression file) calls file.prefixBytes globals info
+    ApplicationPackageDeclarations.ReaderFrame file.prefixBytes out.globals ∧ out.info.Typed := by
+  let h := packageHeader file.prefixBytes globals info
+  obtain ⟨room, _, _, _, arm, parsed, installed⟩ := accepted_arm present
+  have signed : h.signature.info.Typed := ApplicationPackageDeclarations.readSignature_completion_typed valid globals framed info typed
+  have index : h.index ≤ maxRoutines := Nat.le_trans (Nat.succ_le_of_lt room) typed.2.2.2.2.2.1
+  have native := expression_domain file h.context h.frame.position (mark h) h.catalog
+  change (if selected file.prefixBytes h then Arm.expression else .ordinary ordinaryTree).eval
+    (MainPhysical.expression file) calls file.prefixBytes globals h = some arm at parsed
+  rw [ite_eq_left chosen] at parsed
+  change expressionResult globals (MainPhysical.expression file file.prefixBytes h.context h.frame.position (mark h) h.catalog) = some arm at parsed
+  dsimp only [expressionResult] at parsed
+  split at parsed
+  · contradiction
+  · cases parsed
+    rw [installed]
+    exact ArmResult.installed_domain _ h globals valid framed signed
+      (ApplicationPackageDeclarations.MetadataTypes.routine_at signed h.index) index native.1 native.2 List.length_replicate
 
 end Silver.ScalarFunctions.ExpressionFunctions.PackageNative
