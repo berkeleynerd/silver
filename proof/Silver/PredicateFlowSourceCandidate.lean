@@ -5,7 +5,7 @@ public import Silver.PredicateXorSourceBridge
 public import Silver.PredicateCountedBoundSource
 public import Silver.PredicateCountedBoundSourcePart
 public import Silver.PredicateFlowReaders
-public import Silver.ScalarFlowWrapperSourceParts
+public import Silver.ScalarFlowWrapperReviewedSource
 public import Silver.PredicateCharacterSourceCandidate
 public import Silver.PredicateFlowExpectedTokens
 meta import Silver.CertificateWitness
@@ -58,27 +58,6 @@ private theorem native_flow_checked : FlowSourceBridge.Checked SourceShape.bodyT
   · decide +kernel
   · decide +kernel
 
-private theorem reader_integer_type_word :
-    Source.declaration "integer_type_word" SourceShape.bodyTokens =
-      some (FlowReaders.expectedTokens "constant String := \"integer\"") := by
-  decide +kernel
-
-private theorem native_readers_checked :
-    ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.Checked SourceShape.bodyTokens where
-  integerTypeWord := reader_integer_type_word
-  scalarDeclaration := Eq.trans (by decide +kernel)
-    ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.part_checked.scalarDeclaration
-  scalarImplementation := Eq.trans (by decide +kernel)
-    ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.part_checked.scalarImplementation
-  scalarBody := Eq.trans (by decide +kernel)
-    ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.part_checked.scalarBody
-  stringDeclaration := Eq.trans (by decide +kernel)
-    ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.part_checked.stringDeclaration
-  stringImplementation := Eq.trans (by decide +kernel)
-    ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.part_checked.stringImplementation
-  stringBody := Eq.trans (by decide +kernel)
-    ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.part_checked.stringBody
-
 /-- Assemble the independently checked private source proofs. -/
 theorem checked : Checked where
   booleanBindings := boolean_bindings_checked
@@ -86,6 +65,6 @@ theorem checked : Checked where
   counted_bound := counted_bound_checked
   counted_noInline := by decide +kernel
   flow := native_flow_checked
-  readers := native_readers_checked
+  readers := ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.reviewed_checked
 
 end Silver.Predicate.SourceChecks.FlowSourceCandidate
