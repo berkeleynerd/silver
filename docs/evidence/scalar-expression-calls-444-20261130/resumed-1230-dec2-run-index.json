@@ -1,0 +1,489 @@
+{
+  "snapshot_utc": "2026-12-02T12:25:53.438331+00:00",
+  "runs": [
+    {
+      "run_id": "20261202T115928-d487e899fc3a",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:00:00.649430+00:00",
+      "duration_seconds": 25.438872222,
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallIntegerFullFlat.lean:109:9:Unknown identifier `\u00abreaders\u00bb.integer`",
+        "lean:build:Silver/ScalarCallIntegerFullFlat.lean:44:66:unsolved goals",
+        "lean:build:Silver/ScalarCallIntegerFullFlat.lean:46:17:don't know how to synthesize implicit argument `catalog`",
+        "lean:build:Silver/ScalarCallIntegerFullFlat.lean:46:17:don't know how to synthesize implicit argument `mask`",
+        "lean:build:Silver/ScalarCallIntegerFullFlat.lean:46:7:failed to infer `have` declaration type",
+        "lean:build:Silver/ScalarCallIntegerFullFlat.lean:97:8:Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#462",
+        "--target",
+        "Silver.ScalarCallIntegerFullFlat",
+        "--target",
+        "Silver.ScalarCallIntegerFullActuals"
+      ],
+      "evidence": "runs/20261202T115928-d487e899fc3a/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T115934-cf8b14a354c4",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:00:00.127448+00:00",
+      "duration_seconds": 18.846842023,
+      "failure_keys": [
+        "lean:build:Silver/ScalarInitializerPayloadReadings.lean:80:79:Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression",
+        "lean:build:Silver/ScalarInitializerPayloadReadings.lean:93:39:Tactic `contradiction` failed"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/scripts/check_lean.py",
+        "--task",
+        "#470",
+        "--target",
+        "Silver.ScalarInitializerPayloadReadings"
+      ],
+      "evidence": "runs/20261202T115934-cf8b14a354c4/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T120028-69ef7262867d",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:01:03.085547+00:00",
+      "duration_seconds": 27.828877617,
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:101:69:Expected type must not contain free variables",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:102:10:maximum recursion depth has been reached",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:21:51:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:22:27:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:22:77:unsolved goals",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:34:83:maximum recursion depth has been reached",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:58:23:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:67:99:unsolved goals",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:69:45:Expected type must not contain free variables",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:73:8:Unknown constant `Silver.ScalarExpression.Native.FullResult.mk.injEq.mpr`",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:74:2:No goals to be solved",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:84:34:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:85:70:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:87:45:Application type mismatch: The argument"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#462",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtomsIndex"
+      ],
+      "evidence": "runs/20261202T120028-69ef7262867d/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T120030-142ff838113c",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:01:11.579326+00:00",
+      "duration_seconds": 30.651365285,
+      "failure_keys": [],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#462",
+        "--target",
+        "Silver.ScalarCallIntegerFullFlat",
+        "--target",
+        "Silver.ScalarCallIntegerFullActuals"
+      ],
+      "evidence": "runs/20261202T120030-142ff838113c/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T120034-1d178bef97f8",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:01:10.685785+00:00",
+      "duration_seconds": 24.086509328,
+      "failure_keys": [],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/scripts/check_lean.py",
+        "--task",
+        "#470",
+        "--target",
+        "Silver.ScalarInitializerPayloadReadings"
+      ],
+      "evidence": "runs/20261202T120034-1d178bef97f8/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T120321-d9e3add702fc",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:03:53.910160+00:00",
+      "duration_seconds": 26.364494505,
+      "failure_keys": [],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/scripts/check_lean.py",
+        "--task",
+        "#470",
+        "--target",
+        "Silver.ScalarInitializerHeaderPayloadRows"
+      ],
+      "evidence": "runs/20261202T120321-d9e3add702fc/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T120403-215d430f568f",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:04:22.497032+00:00",
+      "duration_seconds": 14.008968826,
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:106:66:Type mismatch",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:69:130:unsolved goals",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsValues.lean:75:42:Type mismatch"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#462",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtomsIndex"
+      ],
+      "evidence": "runs/20261202T120403-215d430f568f/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T120510-48e34789e5e8",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:05:42.101699+00:00",
+      "duration_seconds": 24.998062175,
+      "failure_keys": [
+        "lean:build:Silver/ScalarInitializerHeaderPayloadBounds.lean:59:62:unsolved goals",
+        "lean:build:Silver/ScalarInitializerHeaderPayloadBounds.lean:75:19:don't know how to synthesize implicit argument `bodies`",
+        "lean:build:Silver/ScalarInitializerHeaderPayloadBounds.lean:75:9:failed to infer `have` declaration type",
+        "lean:build:Silver/ScalarInitializerHeaderPayloadBounds.lean:76:15:Failed to infer type of binder `earlier`",
+        "lean:build:Silver/ScalarInitializerHeaderPayloadBounds.lean:76:28:don't know how to synthesize implicit argument `id`",
+        "lean:build:Silver/ScalarInitializerHeaderPayloadBounds.lean:77:30:unexpected token 'matches'; expected rcasesPat"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/scripts/check_lean.py",
+        "--task",
+        "#470",
+        "--target",
+        "Silver.ScalarInitializerHeaderPayloadBounds"
+      ],
+      "evidence": "runs/20261202T120510-48e34789e5e8/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T120524-96449dee6bcd",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:05:48.518634+00:00",
+      "duration_seconds": 17.22995279,
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallIntegerFullAtomsIndex.lean:115:4:Tactic `rfl` failed: The left-hand side",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsIndex.lean:119:8:Tactic `rewrite` failed: motive is not type correct:",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsIndex.lean:65:8:'change' tactic failed, pattern",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsIndex.lean:73:19:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsIndex.lean:76:40:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsIndex.lean:86:18:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsIndex.lean:91:23:This simp argument is unused:"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#462",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtomsIndex"
+      ],
+      "evidence": "runs/20261202T120524-96449dee6bcd/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T120739-a312f68e36b9",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:08:04.138643+00:00",
+      "duration_seconds": 18.086355406,
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallIntegerFullAtomsSource.lean:49:38:unsolved goals",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsSource.lean:52:2:unsolved goals",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsSource.lean:53:72:unsolved goals",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsSource.lean:54:7:unknown tactic",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsSource.lean:66:5:Function expected at",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsSource.lean:87:13:Invalid argument: Variable `unmasked` is not a proposition or let-declaration",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsSource.lean:87:23:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsSource.lean:87:32:Unknown identifier `extraMask`",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsSource.lean:87:43:This simp argument is unused:"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#462",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtomsIndex",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtomsSource"
+      ],
+      "evidence": "runs/20261202T120739-a312f68e36b9/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T120847-a0a5355bf431",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:09:08.777073+00:00",
+      "duration_seconds": 14.97034149,
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallIntegerFullAtomsSource.lean:89:43:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsSource.lean:91:2:'change' tactic failed, pattern"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#462",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtomsIndex",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtomsSource"
+      ],
+      "evidence": "runs/20261202T120847-a0a5355bf431/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T120950-1df3f58240b4",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:10:11.020304+00:00",
+      "duration_seconds": 14.555271999,
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallIntegerFullAtomsSource.lean:103:4:unsolved goals",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsSource.lean:104:26:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsSource.lean:109:23:Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#462",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtomsSource",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtomsIndex"
+      ],
+      "evidence": "runs/20261202T120950-1df3f58240b4/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T121049-18300c48586a",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:11:16.824504+00:00",
+      "duration_seconds": 21.779147381,
+      "failure_keys": [],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#462",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtomsSource",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtomsIndex"
+      ],
+      "evidence": "runs/20261202T121049-18300c48586a/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T121154-efa6b30b43c7",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:12:20.961855+00:00",
+      "duration_seconds": 20.029839134,
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallIntegerFullAtomsHead.lean:37:88:Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsHead.lean:40:16:Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsHead.lean:65:28:unsolved goals",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsHead.lean:67:16:This simp argument is unused:"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#462",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtomsHead"
+      ],
+      "evidence": "runs/20261202T121154-efa6b30b43c7/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T121215-b528a806e4c9",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:12:39.192949+00:00",
+      "duration_seconds": 18.251842795,
+      "failure_keys": [
+        "lean:build:Silver/ScalarInitializerHeaderPayloadBounds.lean:102:4:unsolved goals",
+        "lean:build:Silver/ScalarInitializerHeaderPayloadBounds.lean:104:27:This simp argument is unused:",
+        "lean:build:Silver/ScalarInitializerHeaderPayloadBounds.lean:104:37:This simp argument is unused:",
+        "lean:build:Silver/ScalarInitializerHeaderPayloadBounds.lean:104:55:This simp argument is unused:",
+        "lean:build:Silver/ScalarInitializerHeaderPayloadBounds.lean:104:66:This simp argument is unused:",
+        "lean:build:Silver/ScalarInitializerHeaderPayloadBounds.lean:104:77:This simp argument is unused:",
+        "lean:build:Silver/ScalarInitializerHeaderPayloadBounds.lean:104:89:This simp argument is unused:",
+        "lean:build:Silver/ScalarInitializerHeaderPayloadBounds.lean:104:94:This simp argument is unused:"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/scripts/check_lean.py",
+        "--task",
+        "#470",
+        "--target",
+        "Silver.ScalarInitializerHeaderPayloadBounds"
+      ],
+      "evidence": "runs/20261202T121215-b528a806e4c9/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T121333-3589e3c7fc9c",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:13:59.318175+00:00",
+      "duration_seconds": 20.014712548,
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallIntegerFullAtomsHead.lean:58:48:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsHead.lean:58:55:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallIntegerFullAtomsHead.lean:59:54:This simp argument is unused:"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#462",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtomsHead"
+      ],
+      "evidence": "runs/20261202T121333-3589e3c7fc9c/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T121347-15dc1a9ca3d1",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:21:43.353798+00:00",
+      "duration_seconds": 470.805315771,
+      "failure_keys": [
+        "lean:build:Silver/ScalarInitializerPackedToolAssurance.lean:46:41:unexpected identifier; expected ','"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/predicate-call-source-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#470",
+        "--target",
+        "Silver.ScalarInitializerPackedToolAssurance",
+        "--target",
+        "Silver.ScalarCallConditionNativeStep"
+      ],
+      "evidence": "runs/20261202T121347-15dc1a9ca3d1/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T121432-1145bdf484e0",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:15:06.467393+00:00",
+      "duration_seconds": 28.011232834,
+      "failure_keys": [],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/scripts/check_lean.py",
+        "--task",
+        "#470",
+        "--target",
+        "Silver.ScalarInitializerHeaderPayloadBounds"
+      ],
+      "evidence": "runs/20261202T121432-1145bdf484e0/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T121518-555eb5e37530",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:15:40.258971+00:00",
+      "duration_seconds": 15.816276096,
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallIntegerFullAtoms.lean:133:41:Type mismatch: After simplification, term",
+        "lean:build:Silver/ScalarCallIntegerFullAtoms.lean:140:125:unsolved goals",
+        "lean:build:Silver/ScalarCallIntegerFullAtoms.lean:152:37:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallIntegerFullAtoms.lean:18:70:Type mismatch",
+        "lean:build:Silver/ScalarCallIntegerFullAtoms.lean:96:29:This simp argument is unused:"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#462",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtoms"
+      ],
+      "evidence": "runs/20261202T121518-555eb5e37530/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T121653-6800b14bae8a",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:17:57.430265+00:00",
+      "duration_seconds": 58.057794904,
+      "failure_keys": [],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/scripts/check_lean.py",
+        "--task",
+        "#470",
+        "--target",
+        "Silver.ScalarInitializerSelectedHeaderBounds"
+      ],
+      "evidence": "runs/20261202T121653-6800b14bae8a/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T121718-101ca660e610",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:17:54.890411+00:00",
+      "duration_seconds": 28.83918316,
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallIntegerFullAtoms.lean:198:84:Type mismatch",
+        "lean:build:Silver/ScalarCallIntegerFullAtoms.lean:21:12:Tactic `rfl` failed: The left-hand side",
+        "lean:build:Silver/ScalarCallIntegerFullAtoms.lean:24:14:Tactic `rfl` failed: The left-hand side",
+        "lean:build:Silver/ScalarCallIntegerFullAtoms.lean:26:101:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallIntegerFullAtoms.lean:26:83:This simp argument is unused:",
+        "lean:build:Silver/ScalarCallIntegerFullAtoms.lean:27:56:Tactic `rfl` failed: The left-hand side"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#462",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtoms"
+      ],
+      "evidence": "runs/20261202T121718-101ca660e610/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T121844-961b4eca2375",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:19:12.601833+00:00",
+      "duration_seconds": 17.57422915,
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallIntegerFullAtoms.lean:26:54:This simp argument is unused:"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#462",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtoms"
+      ],
+      "evidence": "runs/20261202T121844-961b4eca2375/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T121935-7a4d61cef375",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:20:06.840133+00:00",
+      "duration_seconds": 24.719480295,
+      "failure_keys": [],
+      "command": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2/scripts/check_lean.py",
+        "--task",
+        "#462",
+        "--target",
+        "Silver.ScalarCallIntegerFullAtoms"
+      ],
+      "evidence": "runs/20261202T121935-7a4d61cef375/events.jsonl.gz"
+    }
+  ],
+  "outcomes": {
+    "failure": 16,
+    "success": 7
+  },
+  "retained_artifacts_verified_against_producer": 53,
+  "scope": "Terminal attempts since the 11:59 snapshot; active audits excluded"
+}

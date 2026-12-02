@@ -1,0 +1,609 @@
+{
+  "observed_at": "2026-12-02T12:26:52.476378+00:00",
+  "effective_cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "threads": [
+    {
+      "pid": 105296,
+      "tid": 105296,
+      "executable": "gnatprove",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 105712,
+      "tid": 105712,
+      "executable": "why3server",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 105713,
+      "tid": 105713,
+      "executable": "gprbuild",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 105713,
+      "tid": 105714,
+      "executable": "gprbuild",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 213430,
+      "tid": 213430,
+      "executable": "gnat2why",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 396164,
+      "executable": "lake",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 396165,
+      "executable": "lake",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 396166,
+      "executable": "lake",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 396167,
+      "executable": "lake",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 396239,
+      "executable": "lake",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 396270,
+      "executable": "lake",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 396271,
+      "executable": "lake",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 481042,
+      "executable": "lake",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481041,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481043,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481044,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481045,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481046,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481055,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481056,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481057,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481058,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481059,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481060,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481061,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481062,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481063,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481064,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481065,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481066,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481067,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481068,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481069,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481070,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481071,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481072,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481073,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481074,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481075,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481076,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481077,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481078,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481079,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481080,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481081,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481082,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481083,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481084,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481085,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481086,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481087,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481088,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481089,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481090,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481091,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481092,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481093,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481094,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 481041,
+      "tid": 481095,
+      "executable": "lean",
+      "cpu_affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 508155,
+      "tid": 508155,
+      "executable": "lake",
+      "cpu_affinity": [
+        4
+      ]
+    },
+    {
+      "pid": 508155,
+      "tid": 508156,
+      "executable": "lake",
+      "cpu_affinity": [
+        4
+      ]
+    },
+    {
+      "pid": 508155,
+      "tid": 508157,
+      "executable": "lake",
+      "cpu_affinity": [
+        4
+      ]
+    },
+    {
+      "pid": 508155,
+      "tid": 508158,
+      "executable": "lake",
+      "cpu_affinity": [
+        4
+      ]
+    },
+    {
+      "pid": 508155,
+      "tid": 508173,
+      "executable": "lake",
+      "cpu_affinity": [
+        4
+      ]
+    },
+    {
+      "pid": 508155,
+      "tid": 508224,
+      "executable": "lake",
+      "cpu_affinity": [
+        4
+      ]
+    },
+    {
+      "pid": 508155,
+      "tid": 508225,
+      "executable": "lake",
+      "cpu_affinity": [
+        4
+      ]
+    },
+    {
+      "pid": 508155,
+      "tid": 511535,
+      "executable": "lake",
+      "cpu_affinity": [
+        4
+      ]
+    },
+    {
+      "pid": 511533,
+      "tid": 511533,
+      "executable": "lean",
+      "cpu_affinity": [
+        4
+      ]
+    },
+    {
+      "pid": 511533,
+      "tid": 511537,
+      "executable": "lean",
+      "cpu_affinity": [
+        4
+      ]
+    },
+    {
+      "pid": 511533,
+      "tid": 511538,
+      "executable": "lean",
+      "cpu_affinity": [
+        4
+      ]
+    },
+    {
+      "pid": 511533,
+      "tid": 511539,
+      "executable": "lean",
+      "cpu_affinity": [
+        4
+      ]
+    },
+    {
+      "pid": 511533,
+      "tid": 511540,
+      "executable": "lean",
+      "cpu_affinity": [
+        4
+      ]
+    }
+  ],
+  "exceptions": [],
+  "memory_snapshot": "MemTotal:       65921240 kB\nMemFree:        43755548 kB\nMemAvailable:   56557004 kB\nBuffers:            9740 kB\nCached:         10658588 kB\nSwapCached:            0 kB\nActive:          8151644 kB\nInactive:       10307136 kB\nActive(anon):        812 kB\nInactive(anon):  7789848 kB\nActive(file):    8150832 kB\nInactive(file):  2517288 kB\nUnevictable:           0 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:             24072 kB\nWriteback:             0 kB\nAnonPages:       7791376 kB\nMapped:          2446836 kB\nShmem:                96 kB\nKReclaimable:    2751468 kB\nSlab:            3119840 kB\nSReclaimable:    2751468 kB\nSUnreclaim:       368372 kB\nKernelStack:        6660 kB\nPageTables:       167780 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    32960620 kB\nCommitted_AS:   70620396 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        9568 kB\nVmallocChunk:          0 kB\nPercpu:             2304 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       20476 kB\nDirectMap2M:     3125248 kB\nDirectMap1G:    65011712 kB\n",
+  "meaning": "Instantaneous process affinity and memory observation; not a peak"
+}
