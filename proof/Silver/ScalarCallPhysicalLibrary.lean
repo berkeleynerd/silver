@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarCallPhysicalReading
+public import Silver.ScalarInitializerFlatWitness
 
 @[expose] public section
 
@@ -86,6 +87,13 @@ structure PhysicalWorkers.ReturnContracts (w : PhysicalWorkers) : Prop where
 structure PhysicalLibrary extends PhysicalWorkers where
   equations : toPhysicalWorkers.BodyEquations
   contracts : toPhysicalWorkers.ReturnContracts
+  /-- The omitted execution context of a default call is independent of its
+  explicit name, mask and array arguments. Retain source and return evidence
+  on every representable native frame of these same physical workers. -/
+  rawInteger : ∀ c f text, TailContracts.FrameDomain text c f →
+    (∀ mode, FlatReader.BodyEquations integer user f text mode) ∧
+    (∀ mode, FlatReader.Returns integer f text mode) ∧
+    (∀ mode, TailContracts.Refines (integer.readers mode) (integer.groups mode) f text)
 
 variable {file : OriginalFile}
 
@@ -97,6 +105,22 @@ structure InvocationFacts (s : Site file) : Prop extends Tables s where
     s.model f = ArrayBindings.InitializerCells.flow s.context.model f s.cells
 
 namespace PhysicalLibrary
+
+/-- A scalar or array declaration that passes values and omits the execution
+context uses the same Integer worker as its executable callers. Both sign
+choices, masks, all array modes and the rejecting cursor are covered. -/
+theorem default_table (w : PhysicalLibrary) {text : Source} {names : Environment} {first after p : Nat}
+    (valid : ValidText text) (named : ValidEnvironment text names) (mask : ValidMask text first after)
+    {arrays : ArrayBindings.Table} (metadata : ArrayBindings.ValidTable text arrays)
+    {values : ArrayBindings.Initials} (initials : ArrayBindings.ValidInitials values) (elaborating sign : Bool)
+    (mode : ArrayReadMode) (within : p ≤ text.length + 1) :
+    w.integer.expressionAt (FlatReader.defaultFrame names first after arrays
+      (ArrayBindings.InitializerCells.ofList (values.map Integer.Interval.singleton)) elaborating) text p sign mode =
+      Initializers.PackageNoCalls.unobserved (ArrayGrammar.read text p names arrays first after sign values elaborating mode) := by
+  obtain ⟨bodies, returns, loops⟩ := w.rawInteger _ _ _
+    (FlatReader.default_frame_contracts valid named mask metadata initials elaborating)
+  exact FlatReader.physical_default_table w.integer w.user valid named mask metadata initials elaborating sign mode within
+    bodies returns loops
 
 attribute [local irreducible] reachedSource selectedBodies
 
