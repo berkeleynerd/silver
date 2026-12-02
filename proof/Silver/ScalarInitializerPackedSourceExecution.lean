@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarInitializerPackedToolAssurance
+public import Silver.ScalarInitializerPackedNativeCalls
 public import Silver.ScalarInitializerApplicationBoundary
 public import Silver.ScalarInitializerApplicationUnitSource
 public import Silver.ApplicationPackageDeclarationsReaderExecution
@@ -65,5 +66,38 @@ theorem packed_source_execution (outer : OuterReaders) (base : Imports)
   have original := ApplicationUnits.SourceBridge.original_units units source specification body main room
   exact ⟨original.2.1, original.2.2.1, original.2.2.2.1,
     CurrentTools.admitted_execution contract ⟨original.1.1, accepted⟩⟩
+
+/-- Acceptance by the native wrapper supplies this same execution on the
+three original files. Charge, specification, package body, Main and the final
+guards run with their own native stores before the pipeline is selected. -/
+theorem packed_native_execution (outer : OuterReaders) (base : Imports)
+    (user : ScalarExpression.Native.OutputReader.FlatReader.UserCall) (ambient : ApplicationNative.Locals)
+    (units : ApplicationUnits.Native.Calls) (source : ApplicationUnits.InterpretedSource units)
+    (storage : ApplicationPackageSourceBridge.WrapperStorage)
+    (specification body main : ApplicationUnits.Native.SourceValue) (fits : units.fits specification body main = true)
+    {Artifact : Type} {tools : Tools Artifact} (contract : CurrentTools.ToolContract (outer.toolContext base user ambient) tools) :
+    let context := outer.toolContext base user ambient
+    let sources := units.pack specification body main
+    let room := (ApplicationUnits.fits_iff ..).mp
+      ((ApplicationUnits.interpreted_fits units source specification body main).symm.trans fits)
+    let original := ApplicationUnits.SourceBridge.original_units units source specification body main room
+    let calls := PackedNative.callees outer base units context.booleans.condition sources original.1.1 storage
+    (ApplicationAdmission.Native.analyzeBody.eval calls (context.locals sources)).accepted = true →
+      (units.unitSource sources .packageSpecification).bytes = specification.bytes ∧
+      (units.unitSource sources .packageBody).bytes = body.bytes ∧
+      (units.unitSource sources .mainBody).bytes = main.bytes ∧
+      ∃ reading : CurrentTools.Reading context sources, ∃ artifact steps,
+        CurrentTools.Execution tools reading artifact steps := by
+  dsimp only
+  intro accepted
+  let context := outer.toolContext base user ambient
+  let sources := units.pack specification body main
+  have room := (ApplicationUnits.fits_iff ..).mp
+    ((ApplicationUnits.interpreted_fits units source specification body main).symm.trans fits)
+  have original := ApplicationUnits.SourceBridge.original_units units source specification body main room
+  have same := PackedNative.analyze outer base units source context.booleans.condition
+    (context.locals sources) original.1.1 storage
+  exact packed_source_execution outer base user ambient units source specification body main fits contract
+    ((congrArg ApplicationAdmission.AnalysisResult.accepted same).symm.trans accepted)
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application
