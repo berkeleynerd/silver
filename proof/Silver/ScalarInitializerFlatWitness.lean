@@ -17,8 +17,26 @@ private theorem rightDomain {text : Source} {heads : Nat → FullResult} (base :
   · exact termDomain base
   · exact factorDomain base
 
-/-- All value-only call sites embed their initializer values into physical
-interval slots. Inactive slots receive the native singleton zero. -/
+/-- A default reader can receive any native Element_Array, including interval
+cells at array headers and one-element associations. -/
+theorem default_cells_contracts {text : Source} {names : Environment} {first after : Nat}
+    {arrays : ArrayBindings.Table} {cells : ArrayBindings.InitializerCells.Storage} (valid : ValidText text)
+    (named : ValidEnvironment text names) (mask : ValidMask text first after)
+    (metadata : ArrayBindings.ValidTable text arrays) (typed : ArrayBindings.Native.StorageType cells)
+    (elaborating : Bool) :
+    FrameDomain text { names := [], dynamicFirst := 0, dynamicAfter := 0 }
+      (defaultFrame names first after arrays cells elaborating) := by
+  refine ⟨rfl, valid, named, mask, metadata, typed, Nat.zero_le _, FunctionBindings.valid_empty text,
+    IntegerSubtypes.valid_empty text, Nat.zero_le _, ?_, Nat.zero_le _, ?_, PathFacts.Context.empty_bounded,
+    Predicate.Native.Context.Typed.empty, ScalarFunctions.Visibility.FormalNamesTyped.empty, True.intro,
+    fun allowed => False.elim (allowed rfl)⟩
+  · change ({} : PackageBindings.Metadata).Typed
+    simp [PackageBindings.Metadata.Typed, PackageBindings.NameSpan.Typed]
+  · intro i b present
+    change (if i = 0 then none else ([] : List Integer.Interval)[i - 1]?) = some b at present
+    simp at present
+
+/-- Value-only call sites supply singleton intervals for their initializers. -/
 theorem default_frame_contracts {text : Source} {names : Environment} {first after : Nat}
     {arrays : ArrayBindings.Table} {values : ArrayBindings.Initials} (valid : ValidText text)
     (named : ValidEnvironment text names) (mask : ValidMask text first after)
@@ -26,25 +44,8 @@ theorem default_frame_contracts {text : Source} {names : Environment} {first aft
     (elaborating : Bool) :
     FrameDomain text { names := [], dynamicFirst := 0, dynamicAfter := 0 }
       (defaultFrame names first after arrays
-        (ArrayBindings.InitializerCells.ofList (values.map Integer.Interval.singleton)) elaborating) := by
-  refine ⟨rfl, valid, named, mask, metadata, ?_, Nat.zero_le _, FunctionBindings.valid_empty text,
-    IntegerSubtypes.valid_empty text, Nat.zero_le _, ?_, Nat.zero_le _, ?_, Predicate.Native.Context.Typed.empty,
-    ScalarFunctions.Visibility.FormalNamesTyped.empty, True.intro, fun allowed => False.elim (allowed rfl)⟩
-  · intro slot _ _
-    change (ArrayBindings.InitializerCells.ofList (values.map Integer.Interval.singleton) slot).Bounded
-    have cell : ArrayBindings.InitializerCells.ofList (values.map Integer.Interval.singleton) slot =
-        Integer.Interval.singleton (ArrayBindings.initialValue values slot) := by
-      simp only [ArrayBindings.InitializerCells.ofList, ArrayBindings.initialValue,
-        List.getD_eq_getElem?_getD, List.getElem?_map]
-      cases values[slot - 1]? <;> rfl
-    rw [cell]
-    have endpoints := ArrayBindings.initialValue_inRange initials slot
-    exact ⟨endpoints, endpoints⟩
-  · change ({} : PackageBindings.Metadata).Typed
-    simp [PackageBindings.Metadata.Typed, PackageBindings.NameSpan.Typed]
-  · intro i b present
-    change (if i = 0 then none else ([] : List Integer.Interval)[i - 1]?) = some b at present
-    simp at present
+        (ArrayBindings.InitializerCells.ofList (values.map Integer.Interval.singleton)) elaborating) :=
+  default_cells_contracts valid named mask metadata (ArrayBindings.Native.singletonStorage_typed initials) elaborating
 
 theorem canonical_returns (user : UserCall) {f : Frame} {text : Source} (valid : ValidText text)
     (users : UserCursor user f text) (metadata : ArrayBindings.ValidTable text f.arrays)

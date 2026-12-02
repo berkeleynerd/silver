@@ -7,11 +7,24 @@ public import Silver.PredicateChecking
 namespace Silver.PathFacts
 open Bindings
 
+/-- Both retained endpoints have the Ada Length_Value subtype. A reversed
+interval with two in-range endpoints is representable. -/
 def Region.Bounded : Region → Prop
   | none => True
-  | some interval => interval.upper ≤ maxSourceLength
+  | some interval => max interval.lower interval.upper ≤ maxSourceLength
 
 def Context.Bounded (context : Context) : Prop := context.validLengths.Bounded
+
+theorem Context.Bounded.endpoints {context : Context} (bounded : context.Bounded)
+    {span : Interval} (present : context.validLengths = some span) :
+    span.lower ≤ maxSourceLength ∧ span.upper ≤ maxSourceLength := by
+  simpa only [Context.Bounded, present, Region.Bounded, Nat.max_le] using bounded
+
+example : ¬ (some ⟨maxSourceLength + 1, 0⟩ : Region).Bounded := by
+  simp [Region.Bounded]
+
+example : (some ⟨maxSourceLength, 0⟩ : Region).Bounded := by
+  simp [Region.Bounded]
 
 theorem Region.intersect_bounded {region : Region} (bounded : region.Bounded) (interval : Interval) :
     (region.intersect interval).Bounded := by
@@ -20,15 +33,17 @@ theorem Region.intersect_bounded {region : Region} (bounded : region.Bounded) (i
   | some before =>
       simp only [intersect, Option.bind_some, Interval.intersect]
       split
-      · exact Nat.le_trans (Nat.min_le_left _ _) bounded
+      · rename_i overlap
+        have upper := Nat.le_trans (Nat.min_le_left before.upper interval.upper) (Nat.max_le.mp bounded).2
+        exact Nat.max_le.mpr ⟨Nat.le_trans overlap upper, upper⟩
       · trivial
 
 theorem Region.join_bounded {left right : Region} (a : left.Bounded) (b : right.Bounded) :
     (left.join right).Bounded := by
-  cases left <;> cases right <;> simp_all [join, Bounded, Interval.hull] <;> omega
+  cases left <;> cases right <;> simp_all [join, Bounded, Interval.hull, Nat.max_le] <;> omega
 
 theorem Context.initial_bounded {capacity : Nat} (bound : capacity ≤ maxSourceLength) :
-    (Context.initial capacity).Bounded := bound
+    (Context.initial capacity).Bounded := Nat.max_le.mpr ⟨Nat.zero_le _, bound⟩
 
 theorem Context.empty_bounded : Context.empty.Bounded := trivial
 
@@ -55,9 +70,8 @@ theorem Context.input_bound {context : Context} {valid rejected : Bool} {length 
       cases found : context.validLengths with
       | none => simp [Allows, found, Region.Contains] at allowed
       | some interval =>
-          have high : interval.upper ≤ maxSourceLength := by simpa [Bounded, found, Region.Bounded] using bounded
           have within : interval.Contains length := by simpa [Allows, found, Region.Contains] using allowed
-          exact Nat.le_trans within.2 high
+          exact Nat.le_trans within.2 (bounded.endpoints found).2
 
 end Silver.PathFacts
 
@@ -181,8 +195,7 @@ theorem fitsSummary_argument {context : Context} (bounded : context.Bounded) :
   cases found : context.validLengths with
   | none => simp [fitsSummary, found, Bound.summary, Summary.length]
   | some interval =>
-      have high : interval.upper ≤ maxSourceLength := by
-        simpa [Context.Bounded, found, Region.Bounded] using bounded
+      have high := (bounded.endpoints found).2
       simp [fitsSummary, found, Bound.summary, Summary.length, high]
 
 end Silver.Predicate
