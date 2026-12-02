@@ -76,7 +76,7 @@ private theorem within_window {file : OriginalFile} {c : Component α} {outer : 
 /-- Adding source-disjoint sibling tables preserves every nested argument
 lookup, including absent keys. This applies throughout the original call
 recursion and at each reached short-circuit flow. -/
-private theorem call_in_window {file : OriginalFile} {c : Component α} {a b : List (Occurrence.Entry β)}
+theorem call_in_window {file : OriginalFile} {c : Component α} {a b : List (Occurrence.Entry β)}
     (lookupEq : ∀ k, c.Covers file k.site → Occurrence.lookup a k = Occurrence.lookup b k)
     (ops : Operations β) (static reached : Bodies) (fuel : Nat) :
     (∀ k, c.Covers file k.site → ∀ flow, check ops a static fuel flow k = check ops b static fuel flow k) ∧
