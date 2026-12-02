@@ -427,3 +427,22 @@ ordinary tail's definitional dispatch to its ghost routine is not itself a
 proof of Ada's executable return: that link must use its selected, native-proved
 Static contract on reached legal frames. These connections remain under repair,
 with focused run `211431` started on the unchanged eight-CPU shared allocation.
+
+### Public worker endpoints and executable source trees — 22:29 UTC
+
+The single-file selector/endpoint, packed Main callback and complete package
+Unit replay now have successful focused audits. The ordinary tail, ordinary
+loop and application statement/tail executable source trees have also passed
+separate runtime audits and are integrated. The
+[evidence record](../../evidence/scalar-expression-calls-444-20261130/README.md#public-endpoints-and-source-shaped-runtimes--december-2-2229-utc)
+identifies their exact inputs, regenerated-certificate scope, visibility-only
+closure differences and retained failures. The combined package-wrapper check
+and the current authoritative source leaves remain active or queued.
+
+A further independent Astra Max inspection of the final source-facade drafts
+found the ordinary-tail equality applied to the same physical worker family,
+source frame, full scan, stop and arbitrary saved state as the audited loop.
+The source-bound endpoints construct this witness; they do not require program
+authors to assert scanner agreement or successful Main execution. This is a
+static review of an unfinished integration, not a final acceptance. #470
+remains open until the facade and complete source/endpoint checks pass.

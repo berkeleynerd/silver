@@ -3841,3 +3841,57 @@ The existing three-worker source batch remains on CPUs 4, 6 and 7, and the
 public check has CPU 5. This uses the host's eight-CPU allocation without
 restarting a native or assignment proof. The original launch records and
 resource-adjustment events preserve both settings.
+
+### Public endpoints and source-shaped runtimes — December 2, 22:29 UTC
+
+The public single-file selector/endpoint and packed Main callback passed
+`20261202T220523-22ea8d7df742`: 1,498 modules and 190,311 declarations.
+Delivery `ff9d6821db` integrates worker `36a366d781`. All 1,474 captured
+proof modules in that audit's closure match delivery; the other 24 are
+regenerated certificates. This includes the declaration adapter's earlier
+private-to-public exports. It remains a focused audit, without kernel replay.
+
+Package completion and full Unit replay passed
+`20261202T221224-df85760f807b`: 1,777 modules and 203,768 declarations,
+16.236 seconds build and 10.444 seconds fresh audit. Delivery `8e8ac183da`
+integrates worker `c1fed0ba1b`. The closure has 1,749 byte-matching captured
+modules, 23 regenerated certificates, and five modules whose only subsequent
+changes export existing private theorems: `ScalarInitializerClosedRoutineFrames`,
+`ScalarInitializerMainPackage`, `ScalarInitializerMainPhysicalScan`,
+`ScalarInitializerMainSingle` and `ScalarInitializerPackageMainAccepted`.
+Statements and proof bodies are unchanged. The combined wrapper focus is now
+checking those current inputs; this earlier result is not described as an
+exact final closure.
+
+The executable ordinary `Body_Tail` loop passed
+`20261202T222224-d7389f581957` (1,304 modules / 101,979 declarations),
+integrated as `2dd3ec5733` from `5571682883`. Its loop equality includes
+rejection and non-exhaustion, with the complete original scan and saved
+`Before` value. The three modules `ClosedRoutineFrames`, `MainPhysicalScan`
+and `MainSingle` have the visibility-only differences above: 1,288 captured
+modules match and 13 are regenerated. Its separate full-body source check is
+queued on current delivery dependencies.
+
+The ordinary-loop, application-statement and application-tail runtime chain
+passed `20261202T222357-27de5b03bfba` (1,313 modules / 102,262 declarations;
+34.10 seconds overall). Delivery `4f7fd17dae` integrates worker `4f36cadcdb`.
+All 1,300 captured proof modules match; 13 are regenerated. The five runtime
+families were exported from the idle audited workspace in a checked packet
+with manifest SHA-256
+`c3e026b83f6d338a238a4b9a9e305d0f7d3cc0399e8c33f09a2cba07d49bf653`.
+Their authoritative source checks remain separate and active. The first three
+runs used automatic one-worker/one-thread grants on CPU 5; the last used
+CPUs 4, 6 and 7, automatic three workers/threads, within the shared host ceiling.
+
+Independent Astra Max inspection of the pending source facade confirmed that
+its ordinary-tail witness uses the same worker family, original source frame,
+complete scan, stop and saved state as the audited executable loop. It found
+no domain or parameter mismatch. This is a static review of the draft; the
+source facade, combined endpoints and complete audit are still pending.
+
+The older frozen source batch `20261202T174031-61e5399f074e` finished failed
+at 22:15:41 UTC, after 16,494.645 seconds build and without an audit. Useful
+completed objects remain retained; the diagnosed failures and killed candidate
+are not counted as a successful combined source check. Native full validation,
+final Lean/source assurance, regression applicability, Rosetta reconciliation
+and closing delivery review remain outstanding.
