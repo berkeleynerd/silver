@@ -63,50 +63,87 @@ def RelationMeaning (args : Inputs) (models : Models) (g : ConditionGrammar args
   ∀ p facts, args.outputDomain p facts facts.count →
     models.read .relation args.frame p facts = project args.effects facts (g.read facts p)
 
+/-- Source-ordered visits strictly advance even when a later operand rejects. -/
+theorem visit_span {g : ConditionGrammar text} {p facts initial first chained} (bounded : p ≤ text.length + 1)
+    (read : g.read facts p = some initial) {op seen left} (visit : Visit g p facts initial first chained op seen left) :
+    p < left.original.after ∧ left.original.after ≤ text.length + 1 := by
+  induction visit with
+  | entry => exact g.bounds bounded ((g.recognizes bounded).mp read)
+  | next _ token _ right _ ih =>
+    have mark := (logical text).bounds ih.2 (((logical text).recognizes ih.2).mp token)
+    have child := g.bounds mark.2 ((g.recognizes mark.2).mp right)
+    exact ⟨Nat.lt_trans ih.1 (Nat.lt_trans mark.1 child.1), child.2⟩
+
+def RelationFrom (args : Inputs) (models : Models) (g : ConditionGrammar args.text) (start : Nat) : Prop :=
+  ∀ p facts, start ≤ p → args.outputDomain p facts facts.count →
+    models.read .relation args.frame p facts = project args.effects facts (g.read facts p)
+
 /-- Every physical Right declaration uses Result.Count, also when its reader
 rejects. The next aggregate is built only from a result fitting that slot. -/
-theorem visited_slots {models outputs} (verified : Refinement models outputs) {args : Inputs} {g : ConditionGrammar args.text}
-    (source : RelationMeaning args models g) {p facts} (legal : args.outputDomain p facts facts.count)
+theorem visited_slots_from {models outputs} (verified : Refinement models outputs) {args : Inputs} {g : ConditionGrammar args.text}
+    {p facts} (source : RelationFrom args models g p) (legal : args.outputDomain p facts facts.count)
     {initial} (read : g.read facts p = some initial) {op seen left}
     (visit : Visit g p facts initial .shortAnd false op seen left) :
     Slot args facts.count (accepted args.effects facts.count left) ∧ left.original.after ≤ args.text.length + 1 := by
   induction visit with
   | entry =>
     have entry := verified.model_slot .relation legal
-    rw [source _ _ legal, read] at entry
+    rw [source _ _ (Nat.le_refl _) legal, read] at entry
     exact ⟨entry, (g.bounds legal.2.1 ((g.recognizes legal.2.1).mp read)).2⟩
-  | @next _ _ before next selected right _ token _ readRight _ ih =>
+  | @next _ _ before next selected right prior token _ readRight _ ih =>
     have span := (logical args.text).bounds ih.2 (((logical args.text).recognizes ih.2).mp token)
     let flow := chainContext before.result selected facts
     have step := ih.1.selected selected legal.2.2.1 rfl
     have input : args.outputDomain next flow facts.count := ⟨legal.1, span.2, step.1, step.2.symm⟩
     have child := verified.model_slot .relation input
-    have nativeRight := source next flow ⟨legal.1, span.2, step.1, rfl⟩
+    have reached := visit_span legal.2.1 read prior
+    have nativeRight := source next flow (Nat.le_of_lt (Nat.lt_trans reached.1 span.1)) ⟨legal.1, span.2, step.1, rfl⟩
     rw [nativeRight, readRight] at child
     change Slot args facts.count (accepted args.effects flow.count right) at child
     have merged := ih.1.joined legal.1 child selected legal.2.2.1 rfl
     rw [tail_combined] at merged
     exact ⟨merged, (g.bounds span.2 ((g.recognizes span.2).mp readRight)).2⟩
 
-theorem visited_equations {models outputs} (verified : Refinement models outputs) {args : Inputs} {g : ConditionGrammar args.text}
-    (definitions : Definitions args models) (source : RelationMeaning args models g)
-    {p facts} (legal : args.outputDomain p facts facts.count) {initial} (read : g.read facts p = some initial) :
+theorem visited_equations_from {models outputs} (verified : Refinement models outputs) {args : Inputs} {g : ConditionGrammar args.text}
+    (definitions : Definitions args models) {p facts} (source : RelationFrom args models g p)
+    (legal : args.outputDomain p facts facts.count) {initial} (read : g.read facts p = some initial) :
     VisitedEquations args.frame args.effects g (models.read .relation) models.tail p facts facts.count initial .shortAnd false where
   step visit := by
-    obtain ⟨slot, bounded⟩ := visited_slots verified source legal read visit
+    obtain ⟨slot, bounded⟩ := visited_slots_from verified source legal read visit
     exact definitions.tail _ _ _ _ _ ⟨legal.1, slot, bounded, legal.2.2.1, rfl, legal.2.1⟩
   relation visit token _ := by
-    obtain ⟨slot, bounded⟩ := visited_slots verified source legal read visit
+    obtain ⟨slot, bounded⟩ := visited_slots_from verified source legal read visit
     have span := (logical args.text).bounds bounded (((logical args.text).recognizes bounded).mp token)
-    exact source _ _ ⟨legal.1, span.2, (slot.selected _ legal.2.2.1 rfl).1, rfl⟩
+    have reached := visit_span legal.2.1 read visit
+    exact source _ _ (Nat.le_of_lt (Nat.lt_trans reached.1 span.1)) ⟨legal.1, span.2, (slot.selected _ legal.2.2.1 rfl).1, rfl⟩
 
-theorem worker_condition {models outputs} (verified : Refinement models outputs) {args : Inputs} {g : ConditionGrammar args.text}
-    (definitions : Definitions args models) (relation : RelationMeaning args models g) {p facts count}
+theorem worker_condition_from {models outputs} (verified : Refinement models outputs) {args : Inputs} {g : ConditionGrammar args.text}
+    (definitions : Definitions args models) {p facts count} (relation : RelationFrom args models g p)
     (legal : args.outputDomain p facts count) :
     outputs.read .condition args p facts count = project args.effects facts ((conditionChain g).read facts p) := by
   have input : args.outputDomain p facts facts.count := ⟨legal.1, legal.2.1, legal.2.2.1, rfl⟩
   exact condition_projection verified args p facts count legal g (definitions.condition p facts input)
-    (relation p facts input) (fun _ read => visited_equations verified definitions relation input read)
+    (relation p facts (Nat.le_refl _) input) (fun _ read => visited_equations_from verified definitions relation input read)
+
+
+theorem visited_slots {models outputs} (verified : Refinement models outputs) {args : Inputs} {g : ConditionGrammar args.text}
+    (source : RelationMeaning args models g) {p facts} (legal : args.outputDomain p facts facts.count)
+    {initial} (read : g.read facts p = some initial) {op seen left}
+    (visit : Visit g p facts initial .shortAnd false op seen left) :
+    Slot args facts.count (accepted args.effects facts.count left) ∧ left.original.after ≤ args.text.length + 1 :=
+  visited_slots_from verified (fun q f _ => source q f) legal read visit
+
+theorem visited_equations {models outputs} (verified : Refinement models outputs) {args : Inputs} {g : ConditionGrammar args.text}
+    (definitions : Definitions args models) (source : RelationMeaning args models g)
+    {p facts} (legal : args.outputDomain p facts facts.count) {initial} (read : g.read facts p = some initial) :
+    VisitedEquations args.frame args.effects g (models.read .relation) models.tail p facts facts.count initial .shortAnd false :=
+  visited_equations_from verified definitions (fun q f _ => source q f) legal read
+
+theorem worker_condition {models outputs} (verified : Refinement models outputs) {args : Inputs} {g : ConditionGrammar args.text}
+    (definitions : Definitions args models) (relation : RelationMeaning args models g) {p facts count}
+    (legal : args.outputDomain p facts count) :
+    outputs.read .condition args p facts count = project args.effects facts ((conditionChain g).read facts p) :=
+  worker_condition_from verified definitions (fun q f _ => relation q f) legal
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative.Workers
 
