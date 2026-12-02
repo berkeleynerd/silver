@@ -179,6 +179,8 @@ structure Program (imports : Imports) (reader : BooleanElaboration.Native.Reader
     sources specification packageResult
   routines : Prefix
   library : RoutineLibrary
+  routineChecks : List Predicate.Check
+  routineSource : history.RoutineInventory routines library routineChecks
   checked : PackageNative.PrefixFacts packageResult.info routines library
   emptyLocals : routines.locals = []
   execute : ∀ raw, Invocation imports.main sources specification packageResult.info routines library answer raw
@@ -208,7 +210,7 @@ theorem accepted_program (imports : Imports) (reader : BooleanElaboration.Native
     (ControlNative.PackageBody.ordinaryCalls file (bodyLength represented) reader imports.cells imports.ordinary)
     sources valid specified specAccepted unit bodyAccepted
   have typed := (history.physical_frames valid specified specAccepted guard complete).1
-  obtain ⟨routines, library, previous, empty⟩ := history.physical_prefix valid specified specAccepted guard complete
+  obtain ⟨routines, library, checks, previous, empty, ⟨routineSource⟩⟩ := history.physical_inventory valid specified specAccepted guard complete
   have specTyped := readSpecification_typed reader (specification_prefix_valid sources valid .packageSpecification)
     {units := sources.units} (specification_seed_typed sources represented)
   rw [specified] at specTyped
@@ -218,7 +220,7 @@ theorem accepted_program (imports : Imports) (reader : BooleanElaboration.Native
   have mainAccepted : (PackageMain.invoke (packedCalls imports.main sources specification.exports body.info) ambient sources
       specification.exports body.info).accepted = true := mainRead.symm ▸ accepted
   refine ⟨⟨specification, body, specified, specAccepted, guard, complete, valid, bodyRead, mainRead,
-    history, routines, library, previous, empty, ?_⟩⟩
+    history, routines, library, checks, routineSource, previous, empty, ?_⟩⟩
   intro raw
   change Invocation imports.main sources specification body.info routines library answer raw
   rw [← mainRead]
