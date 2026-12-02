@@ -97,7 +97,7 @@ theorem AtBegin.blockAt {p args initial stores read final rows checks inherited}
   rw [selected] at original readers
   exact ⟨code, equal.symm ▸ (show BlockAt p.file start p.library _ after code from ⟨original, binders, calls, readers⟩)⟩
 
-private theorem mainLayout (schema : StateSchema) (analysis : Integer.Analysis) : localLayout.Context schema analysis := by
+theorem mainLayout (schema : StateSchema) (analysis : Integer.Analysis) : localLayout.Context schema analysis := by
   constructor
   · exact (localLayout_context analysis).unique
   · intro _ _ _ absent; cases absent
