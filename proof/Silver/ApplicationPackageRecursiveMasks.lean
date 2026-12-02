@@ -11,8 +11,9 @@ of whether the source reader succeeds. -/
 def ApplicationScan.MaskWidth (value : ApplicationScan) : Prop :=
   value.reads.length = PackageBindings.maxStates ∧ value.writes.length = PackageBindings.maxStates
 
-theorem ApplicationScan.MaskWidth.invalid {value : ApplicationScan} (width : value.MaskWidth) :
-    (invalidApplication value).MaskWidth := width
+theorem ApplicationScan.invalid_mask_width (value : ApplicationScan) :
+    (invalidApplication value).MaskWidth := by
+  simp [ApplicationScan.MaskWidth, PackageBindings.emptyStateSet]
 
 end Silver.ApplicationPackages
 
@@ -46,11 +47,11 @@ theorem finishCall_mask_width (calls : Calls) (text : Source) (context : ParseCo
 
 theorem packageCall_mask_width (calls : Calls) (text : Source) (context : ParseContext)
     (input : ApplicationScan) (info : PackageBindings.Metadata) (position : Nat)
-    (kind : PackageBindings.RoutineKind) (width : input.MaskWidth) :
+    (kind : PackageBindings.RoutineKind) (_width : input.MaskWidth) :
     (packageCallAt calls text context input info position kind).result.MaskWidth := by
   unfold packageCallAt
   cases stages : callStages calls text context input info position kind with
-  | none => exact width
+  | none => exact ApplicationScan.invalid_mask_width input
   | some stagesValue =>
     rcases stagesValue with ⟨callee, item, frame, result⟩
     obtain ⟨_, _, _, _, checked, _, _, same, _, _⟩ := callStages_success stages
@@ -99,9 +100,9 @@ theorem native_basic_mask_width (calls : BasicCalls) (source : Statement.Input)
       · exact width
   unfold applicationBasic
   split
-  · exact width
+  · exact ApplicationScan.invalid_mask_width _
   · dsimp only
-    split <;> first | exact width | exact result
+    split <;> first | exact ApplicationScan.invalid_mask_width _ | exact result
 
 theorem thenInput_mask_width (calls : Statement.Calls) (source : Statement.Input)
     (state : Statement.Arms) (condition : ConditionResult) (width : state.value.MaskWidth) :
@@ -244,7 +245,7 @@ private theorem statement_mask_width {readers : Readers}
   · have rejected : ((nativeReaders readers).statementResult source).scan.position = 0 := by simpa using present
     obtain ⟨_, evaluated⟩ := equations.statement_model legal
     rcases Statement.statementFuel_rejected evaluated rejected with invalid | basic
-    · rw [invalid]; exact width
+    · rw [invalid]; exact ApplicationScan.invalid_mask_width _
     · rw [basic, equations.basic_model legal]
       exact native_basic_mask_width readers.basic source width
 
@@ -263,12 +264,11 @@ private theorem tailExecution_mask_width {readers : Readers}
     intro legal lower width
     unfold Tail.reader tailStep at step
     split at step
-    · have first := decode state.value legal lower width
-      dsimp only at step
+    · dsimp only at step
       split at step
-      · cases step; exact first
+      · cases step; exact ApplicationScan.invalid_mask_width _
       · contradiction
-    · split at step <;> cases step <;> exact width
+    · split at step <;> cases step <;> first | exact ApplicationScan.invalid_mask_width _ | exact width
   | @continued state next result step _ ih =>
     intro legal lower width
     obtain ⟨advanced, _, nextEq⟩ := tailStep_progress step

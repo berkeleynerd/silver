@@ -87,8 +87,10 @@ theorem original_body_effects {readers : Readers} (imports : ReaderEffects reade
     have resultWidth := native_basic_mask_width (sourceReaders readers).basic source width
     rw [normal, returned] at resultWidth
     have capacity : source.info.states.length ≤ PackageBindings.maxStates := legal.typed.2.2.2.2.1
-    have incoming := NativeMasks.basic_incoming (sourceReaders readers).basic source capacity rfl
-    rw [returned] at incoming
+    have masks := NativeMasks.basic_incoming (sourceReaders readers).basic source capacity rfl rfl
+    dsimp only at masks
+    rw [returned] at masks
+    have incoming := masks.resolve_left (fun failed => accepted (failed ▸ rfl))
     refine ⟨legal.replaceInput native.1, resultWidth,
       Nat.le_of_lt (native.2.2.2.resolve_left accepted), incoming, ?_⟩
     intro effects inferred

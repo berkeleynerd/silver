@@ -3,6 +3,7 @@ module
 public import Silver.ApplicationPackageLayoutEffects
 public import Silver.ApplicationPackageVisibleStateLayout
 public import Silver.PredicateFunctionCallMeaning
+import Silver.PredicateBasicEquations
 public import Silver.PackageEffectSummaries
 public import Silver.ApplicationPackageCallsActualOrder
 public import Silver.ApplicationPackageRecursiveSyntax
@@ -890,18 +891,18 @@ open Packages.EffectSummaries
 attribute [local irreducible] PackageBindings.stateUnion
 attribute [local irreducible] packageCallAt
 
-/-- Raw calls retain incoming effects through actual parsing, alias checks,
-summary union and visible-state resets, including rejected calls. -/
+/-- The native failure result clears both masks. A completed call carries
+incoming effects through its actuals, alias checks, union and visible resets. -/
 theorem call_incoming (calls : ApplicationPackageCalls.Calls) (text : Source) (context : ParseContext)
     (input : ApplicationScan) (info : PackageBindings.Metadata) (position : Nat)
     (kind : PackageBindings.RoutineKind) (capacity : info.states.length ≤ PackageBindings.maxStates) :
-    Included (scanEffects info input)
-      (scanEffects info (packageCallAt calls text context input info position kind).result) := by
+    packageCallAt calls text context input info position kind = ApplicationPackageCalls.failure input ∨
+      Included (scanEffects info input)
+        (scanEffects info (packageCallAt calls text context input info position kind).result) := by
   cases stages : callStages calls text context input info position kind with
-  | none =>
-      simpa only [packageCallAt, stages, ApplicationPackageCalls.failure, invalidApplication, scanEffects] using
-        Included.refl (scanEffects info input)
+  | none => exact Or.inl (by simp only [packageCallAt, stages])
   | some stagesValue =>
+      right
       rcases stagesValue with ⟨callee, item, frame, result⟩
       obtain ⟨_, _, _, _, checked, read, aliases, finished, _, _⟩ := callStages_success stages
       have incoming := NativeReads.read_actuals_incoming capacity read
@@ -927,8 +928,9 @@ theorem mark_incoming (info : PackageBindings.Metadata) (value : ApplicationScan
 
 theorem assignment_incoming (calls : BasicCalls) (source : Statement.Input)
     (capacity : source.info.states.length ≤ PackageBindings.maxStates)
-    (called : ∀ position kind, Included (scanEffects source.info source.input)
-      (scanEffects source.info (calls.packageCallAt source.text source.context source.input source.info position kind).result)) :
+    (called : ∀ position kind, (calls.packageCallAt source.text source.context source.input source.info position kind).value.after ≠ 0 →
+      Included (scanEffects source.info source.input)
+        (scanEffects source.info (calls.packageCallAt source.text source.context source.input source.info position kind).result)) :
     Included (scanEffects source.info source.input)
       (scanEffects source.info (functionAssignment calls source.text source.context source.input source.info
         source.catalog source.procedures)) := by
@@ -948,7 +950,7 @@ theorem assignment_incoming (calls : BasicCalls) (source : Statement.Input)
   have initial : Included (scanEffects source.info source.input) (scanEffects source.info result) := by
     dsimp only [result]
     split
-    · exact called _ _
+    · exact called _ _ (by assumption)
     · exact ⟨union_left capacity _ _, fun _ member => member⟩
   have written := initial.trans
     (mark_incoming source.info result (calls.stateTarget source.text source.context source.info source.input.scan.position))
@@ -961,35 +963,47 @@ theorem assignment_incoming (calls : BasicCalls) (source : Statement.Input)
   · simpa only [zero, ne_eq, not_true_eq_false, ite_false] using initial
   · simpa only [zero, ne_eq, not_false_eq_true, ite_true, markState, ite_false] using written
 
-/-- The original Basic wrapper never discards an incoming mask bit. The
-effect/target callbacks can be arbitrary here; their semantic coverage is
-proved separately from source expressions and names. -/
+/-- Basic returns the native invalid scan on rejection. On a completed route
+the assignment, procedure and inherited branches retain incoming effects. -/
 theorem basic_incoming (calls : BasicCalls) (source : Statement.Input)
     (capacity : source.info.states.length ≤ PackageBindings.maxStates)
-    (native : calls.packageCallAt = packageCallAt modelCalls) :
-    Included (scanEffects source.info source.input)
-      (scanEffects source.info (applicationBasic calls source.text source.context source.input source.info
-        source.catalog source.procedures)) := by
+    (native : calls.packageCallAt = packageCallAt modelCalls)
+    (token : calls.bodyToken = fun text _ scan word => Predicate.bodyToken text scan word) :
+    let output := applicationBasic calls source.text source.context source.input source.info source.catalog source.procedures
+    output = invalidApplication source.input ∨ Included (scanEffects source.info source.input) (scanEffects source.info output) := by
   have called (position : Nat) (kind : PackageBindings.RoutineKind) :
-      Included (scanEffects source.info source.input)
-        (scanEffects source.info (calls.packageCallAt source.text source.context source.input source.info position kind).result) := by
+      let call := calls.packageCallAt source.text source.context source.input source.info position kind
+      call = ApplicationPackageCalls.failure source.input ∨ Included (scanEffects source.info source.input) (scanEffects source.info call.result) := by
     rw [native]
     exact call_incoming _ _ _ _ _ _ _ capacity
-  have result : Included (scanEffects source.info source.input)
-      (scanEffects source.info (basicResult calls source.text source.context source.input source.info
-        source.catalog source.procedures)) := by
+  have result :
+      let output := basicResult calls source.text source.context source.input source.info source.catalog source.procedures
+      output = invalidApplication source.input ∨ Included (scanEffects source.info source.input) (scanEffects source.info output) := by
+    dsimp only
     unfold basicResult
     split
-    · exact assignment_incoming calls source capacity called
+    · right
+      apply assignment_incoming calls source capacity
+      intro position kind present
+      exact (called position kind).resolve_left (fun failed => present (failed ▸ rfl))
     · split
-      · exact called _ _
-      · exact Included.refl _
+      · rcases called source.input.scan.position .procedure with failed | retained
+        · left
+          unfold procedureStatement
+          rw [failed, token]
+          change {invalidApplication source.input with
+            scan := Predicate.bodyToken source.text (invalidBody source.input.scan) (.symbol ";")} = _
+          rw [Predicate.BasicNative.bodyToken_invalid]
+          rfl
+        · exact Or.inr retained
+      · exact Or.inr (Included.refl _)
+  dsimp only
   unfold applicationBasic
   split
-  · exact Included.refl _
+  · exact Or.inl rfl
   · dsimp only
     split
-    · exact Included.refl _
+    · exact Or.inl rfl
     · exact result
 
 theorem then_incoming (calls : Statement.Calls) (source : Statement.Input)
@@ -1040,6 +1054,7 @@ semantic checker or effect-correspondence premise. -/
 theorem tail_incoming {readers : Recursive.Readers} {names source stop required seen result code}
     (original : SourceSyntax.TailCodeAt readers names source stop required seen result code)
     (native : readers.basic.packageCallAt = packageCallAt modelCalls)
+    (token : readers.basic.bodyToken = fun text _ scan word => Predicate.bodyToken text scan word)
     (capacity : source.info.states.length ≤ PackageBindings.maxStates) :
     Included (scanEffects source.info source.input) (scanEffects source.info result) := by
   apply SourceSyntax.TailCodeAt.rec
@@ -1053,11 +1068,13 @@ theorem tail_incoming {readers : Recursive.Readers} {names source stop required 
     (motive_4 := fun source _ _ _ result _ _ => source.info.states.length ≤ PackageBindings.maxStates →
       Included (scanEffects source.info source.input) (scanEffects source.info result))
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ original capacity
-  · intro source result item _ _ _ _ _ reading capacity
+  · intro source result item _ _ _ _ accepted reading capacity
     cases reading with
     | inherited _ returned _ | functionCall _ _ returned _ | procedureCall _ _ returned _ =>
-      rw [← returned]
-      exact basic_incoming readers.basic source capacity native
+      have masks := basic_incoming readers.basic source capacity native token
+      dsimp only at masks
+      rw [returned] at masks
+      exact masks.resolve_left (fun failed => accepted (failed ▸ rfl))
   · intro source state result codes alternative _ _ _ _ closing armsIH elseIH capacity
     rw [closing.resultEq]
     exact (armsIH capacity).trans (elseIH capacity)
