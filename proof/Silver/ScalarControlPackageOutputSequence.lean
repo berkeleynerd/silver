@@ -1,0 +1,124 @@
+module
+
+public import Silver.ScalarControlPackageOutputSource
+
+@[expose] public section
+
+namespace Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.PackageBody
+open Predicate Compose Packages PackageBindings ApplicationPackages ApplicationPackageBodies
+open ApplicationPackageDeclarations ApplicationPackageFrameLayout ApplicationPackageSourceEffects ApplicationPackageFormalStorage
+open ExpressionFunctions ExpressionFunctions.PackageNative Initializers
+
+/-- The output assignment rows in their exact source order. Non-output
+formals produce no expression and consume no bytes. -/
+inductive OutputsAt (file : OriginalFile) (info : Metadata) (catalog : Visibility.Catalog) (static : Bodies) :
+    List Nat → InitializationFrame → List OutputPrefix.Row → InitializationFrame → Prop
+  | nil {s} : OutputsAt file info catalog static [] s [] s
+  | skip {i rest s rows out} (regular : (info.parameterAt i).mode ≠ .output)
+      (tail : OutputsAt file info catalog static rest s rows out) :
+      OutputsAt file info catalog static (i :: rest) s rows out
+  | add {i rest s next rows out v}
+      (source : OutputAt file catalog static (info.parameterAt i) s next v)
+      (tail : OutputsAt file info catalog static rest next rows out) :
+      OutputsAt file info catalog static (i :: rest) s
+        (⟨s.frame, outputFormal (info.parameterAt i), v⟩ :: rows) out
+
+theorem OutputsAt.formals {file info catalog static indices s rows out}
+    (source : OutputsAt file info catalog static indices s rows out) :
+    rows.map OutputPrefix.Row.formal = (chosen true info indices).map outputFormal := by
+  induction source with
+  | nil => rfl
+  | skip regular _ ih =>
+    simpa only [chosen, List.flatMap_cons, ApplicationPackageFormalStorage.selected, decide_eq_false regular,
+      Bool.false_eq_true, ↓reduceIte, List.nil_append] using ih
+  | add step _ ih =>
+    simpa only [chosen, List.flatMap_cons, ApplicationPackageFormalStorage.selected, step.mode, decide_true, ↓reduceIte,
+      List.singleton_append, List.map_cons] using congrArg (List.cons _) ih
+
+theorem OutputsAt.preserves_context {file info catalog static indices s rows out}
+    (source : OutputsAt file info catalog static indices s rows out) :
+    context out = context s ∧ s.frame.position ≤ out.frame.position := by
+  induction source with
+  | nil => exact ⟨rfl, Nat.le_refl _⟩
+  | skip _ _ ih => exact ih
+  | add step _ ih =>
+    have fields := congrArg (fun q => procedurePrefixContext q 0) step.fields
+    exact ⟨ih.1.trans fields, Nat.le_trans (Nat.le_of_lt step.progress) ih.2⟩
+
+theorem output_sequence {file : OriginalFile} {length reader cells base info catalog static}
+    (indices : List Nat) {s out : InitializationFrame}
+    (same : SameDeclarations (CatalogDeclarations.lookup catalog (context s).arrayTypes) static)
+    (accepted : indices.foldlM (fun current i => outputState (ordinaryCalls file length reader cells base)
+      file.prefixBytes catalog (info.parameterAt i) current) s = some out) :
+    ∃ rows, OutputsAt file info catalog static indices s rows out := by
+  induction indices generalizing s with
+  | nil => cases accepted; exact ⟨[], .nil⟩
+  | cons head rest ih =>
+    obtain ⟨next, first, later⟩ := Option.bind_eq_some_iff.mp accepted
+    by_cases mode : (info.parameterAt head).mode = .output
+    · obtain ⟨v, seen⟩ := output_at same mode first
+      have changed := congrArg (fun q => procedurePrefixContext q 0) seen.fields
+      have ctx : context next = context s := changed
+      obtain ⟨rows, tail⟩ := ih (ctx ▸ same) later
+      exact ⟨_, .add seen tail⟩
+    · have skipped : s = next := Option.some.inj (by simpa only [outputState, ite_eq_left mode] using first)
+      subst next
+      obtain ⟨rows, tail⟩ := ih same later
+      exact ⟨_, .skip mode tail⟩
+
+/-- Both passes of the successful original completion, including the
+zero-formal return which performs neither pass. -/
+theorem installed_sequence {file : OriginalFile} {length reader cells base h static s out}
+    (same : SameDeclarations (CatalogDeclarations.lookup h.catalog (context s).arrayTypes) static)
+    (accepted : installOutputs (ordinaryCalls file length reader cells base) file.prefixBytes h h.catalog s = some out) :
+    ∃ rows evaluated,
+      OutputsAt file h.signature.info h.catalog static (formalIndices h.item) s rows evaluated ∧
+      Stored evaluated.frame out.frame (chosen true h.signature.info (formalIndices h.item)) ∧
+      out.reads = evaluated.reads ∧ out.initialized = evaluated.initialized := by
+  dsimp only [installOutputs] at accepted
+  split at accepted
+  · rename_i zero
+    cases accepted
+    have empty : formalIndices h.item = [] := by simp only [formalIndices, zero, List.range_zero, List.map_nil]
+    rw [empty]
+    exact ⟨[], s, .nil, Stored.nil _, rfl, rfl⟩
+  · simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at accepted
+    obtain ⟨evaluated, parsed, final, appended, installed⟩ := accepted
+    cases installed
+    obtain ⟨rows, original⟩ := output_sequence _ same parsed
+    exact ⟨rows, evaluated, original, outputs_stored rfl _ _ _ appended, rfl, rfl⟩
+
+def outputReads (bound : Nat) (info : Metadata) (prior : Prefix) (row : OutputPrefix.Row) : List Cell :=
+  ReadEffects.Footprint.complete (layout bound info (procedurePrefixContext row.frame 0)) prior.reads
+    row.input.value.term row.input.value.nested
+
+/-- Every explicit and nested read, as well as all earlier local initializer
+reads, survives the output RHS fold. -/
+theorem OutputsAt.coverage {file info catalog static indices s rows out}
+    (source : OutputsAt file info catalog static indices s rows out) (library : catalog.library = info)
+    (role : catalog.role = .packageRoutine) {prior : Prefix} (stored : prior.StoredReads info)
+    (capacity : info.states.length ≤ maxStates) :
+    (∀ cell ∈ info.effectCells s.reads, cell ∈ info.effectCells out.reads) ∧
+      ∀ cell ∈ rows.flatMap (outputReads file.prefixBytes.length info prior), cell ∈ info.effectCells out.reads := by
+  induction source with
+  | nil => exact ⟨fun _ h => h, by simp⟩
+  | skip _ _ ih => exact ih
+  | @add i rest s next rows out v source _ ih =>
+    let ctx := context s
+    let origin : ReadEffects.Context := ⟨ctx, catalog, none⟩
+    let bits := (ReadEffects.complete origin v.value.term v.value.nested).stateReads
+    have kept : ∀ cell ∈ info.effectCells s.reads, cell ∈ info.effectCells next.reads := by
+      rw [source.reads]
+      exact union_left capacity _ _
+    have nested := ReadEffects.complete_covered origin (Or.inr role) (library ▸ capacity) file.prefixBytes.length
+      prior.reads ((library ▸ stored).covered (ctx := origin)) v.value.term v.value.nested
+    rw [library] at nested
+    refine ⟨fun cell member => ih.1 cell (kept cell member), ?_⟩
+    intro cell used
+    rcases List.mem_append.mp used with head | rest
+    · apply ih.1
+      rw [source.reads]
+      exact union_right (info := info) capacity s.reads bits cell (nested cell head)
+    · exact ih.2 cell rest
+
+end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.PackageBody
