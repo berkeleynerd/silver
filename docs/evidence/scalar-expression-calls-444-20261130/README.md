@@ -3981,3 +3981,43 @@ fields remain. These are inventory counts, not a claim that their propositions
 are unchanged: current assignment trees replace the old readings, while the
 older scope/precedence lemmas are explicitly labelled as conditional model
 facts. Final combined elaboration and assurance remain outstanding.
+
+### Native representation and completed source leaves — December 2, 23:53 UTC
+
+The complete `Body_Context` representation repair `cbed25ff34` passed focused
+run `20261202T234229-607435ce6a2e`: the physical types, output-reader policy and
+default initializer witness audited 76,771 declarations. The build took 56.598
+seconds and its fresh audit 5.445 seconds, using one worker/thread on CPU 6.
+The same native field types now apply to the `noUserCalls` role; active callers
+derive them from their context validity, and default callers use the empty
+context witness. Independent inspection accepted that repair. A subsequent
+inspection found the separate path endpoint range omission, now under repair:
+both endpoints must fit Ada's `Length_Value`, without requiring their order.
+The earlier focused success does not validate that later change.
+
+The isolated shape repair passed `20261202T223515-49964494e447` at 23:49 UTC:
+664 modules and 154,671 declarations, with only the three standard foundations.
+Build time was 4,426.841 seconds including prerequisites; the shape module
+itself took 2,940 seconds and the fresh audit 10.765 seconds. Delivery
+`45c897248f` integrates worker `31a814975d`. All 663 captured source keys matched
+delivery at that integration. The retained `shape-terminal-223515.json.gz`
+records 448 memory samples, approximately 10.36 GiB shape high-water RSS and
+18.20 GiB for its preceding lower source leaf. The host OOM counter remained
+one. This is a successful focused check, not a full delivery checkpoint.
+
+Source batch `20261202T231125-a8ac5a4b66c7` finished failed at 23:46 UTC after
+2,092.707 seconds of build. It retained the known loop transport rewrite
+failure corrected separately in `175e57e90b`; no axiom audit ran. Its ordinary
+source checker and output-consumer source checker completed in 384 and 1,983
+seconds respectively. Their objects remain available for normal Lake input
+checks; the failed batch remains failed.
+
+The native audit continues on CPUs 0, 1, 2 and 5. The finished source and shape
+jobs released CPUs 3 and 4. Path representation, package-global defaults and
+static header/array-choice correspondence are the remaining focused repair
+streams. They use the existing physical readers, native domains and full
+result comparisons, including rejection. No native source or solver limit was
+changed. Existing proof subthreads retain their selected Astra Max setting;
+live lead settings and whole-team token/cost measurements are unavailable.
+Complete combined assurance, final regression/Rosetta reconciliation and
+independent delivery review remain required; PR #466 stays draft.
