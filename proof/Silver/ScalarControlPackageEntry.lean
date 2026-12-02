@@ -41,7 +41,8 @@ structure Frame (file : OriginalFile) (h : PackageHeader) (s : InitializationFra
   scalars : ScalarMetadata.HeaderReady s.frame.scalarNames
   closed : ApplicationPackageRoutineClosedFrames.Closed s.frame
   first : file.first ≤ s.frame.position
-  rows : StateFrame h.signature.info.states s.frame
+  fields : ScalarStateFields h.signature.info.states s.frame.scalarNames
+  earlier : ∀ state ∈ h.signature.info.states, state.name.first < s.frame.position
   declarations : StateDeclarations file.prefixBytes h.signature.info.states
   typed : h.signature.info.Typed
   bounds : ∀ state ∈ h.signature.info.states, state.declaredBounds.isEmpty = false
@@ -87,12 +88,12 @@ theorem Frame.entry {file h s} (frame : Frame file h s) (valid : file.Valid) (ta
       ⟨file.text, ((machine file c h.catalog tables).native (scope file h s)).model, h.catalog, {}, input h s⟩
       (layout file.prefixBytes.length h.signature.info c)
     rw [model]
-    apply ProcedureCallNative.CallerFrame.packageBody file.prefixBytes.length rfl frame.declarations frame.rows.scalarFields.bodyEnvironment
+    apply ProcedureCallNative.CallerFrame.packageBody file.prefixBytes.length rfl frame.declarations frame.fields.bodyEnvironment
     intro slot _ _ _
     change (ExpressionFunctions.initialFlow c).scalars slot = c.analysis.declared slot
     rw [ExpressionFunctions.initialFlow_declared c frame.closed_context.noArguments rfl]
 
 theorem Frame.prior {file h s} (frame : Frame file h s) : Application.PriorStates (scope file h s) (input h s) :=
-  fun _ => frame.rows.statesBefore
+  fun _ => frame.earlier
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.PackageBody
