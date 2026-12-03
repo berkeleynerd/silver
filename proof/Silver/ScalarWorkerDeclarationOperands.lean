@@ -42,6 +42,18 @@ structure Operands (lib : PhysicalLibrary) (file : OriginalFile) (state : Parser
       let f := booleanDeclarationFacts state
       a.outputDomain 0 f f.count
 
+/-- The default header calls use the same declared scalar/array tables as
+the masked initializer. Their representation facts hold before any guard. -/
+theorem Operands.staticDomain {lib file state cells catalog}
+    (h : Operands lib file state cells catalog) :
+    ScalarExpression.Native.ValidText file.prefixBytes ∧
+      ScalarExpression.ValidEnvironment file.prefixBytes state.scalarNames ∧
+      ArrayBindings.ValidTable file.prefixBytes state.arrayNames.table ∧
+      ArrayBindings.Native.StorageType cells := by
+  obtain ⟨legal, valid, _, _, _, _, typed, _, _, _⟩ :=
+    (h.domain 0 0 (Or.inl ⟨rfl, rfl⟩) ⟨0, 0⟩ (Or.inl ⟨rfl, rfl⟩)).1
+  exact ⟨legal, valid.2.2.1, valid.arrays, typed⟩
+
 theorem selfMask (text : Source) (state : ParserState) (first after : Nat)
     (bound : after ≤ text.length + 1) :
     let c := initializationContext state first after

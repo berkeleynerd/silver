@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarWorkerDeclarationOperands
 public import Silver.ScalarInitializerClosedLocalWorkers
+public import Silver.ScalarWorkerStaticBounds
 
 @[expose] public section
 
@@ -28,7 +29,7 @@ theorem operandsOfHeader {lib : PhysicalLibrary} {file state} {before : Facts} {
 then the Boolean header on the very same pre-declaration state. -/
 def closedDeclaration (w : PhysicalWorkers) (text : Source) (state : ParserState) (cells : ArrayBindings.InitializerCells.Storage)
     (arguments : Bool) (catalog : Visibility.Catalog) : ParserState :=
-  let scalar := NativeInteger.declaration (integer w state) text state cells arguments catalog
+  let scalar := StaticHeaders.integerDeclaration w (integer w state) text state cells arguments catalog
   if scalar.position ≠ 0 then scalar else NativeBoolean.run (condition w state) text state cells arguments catalog
 
 theorem closedDeclaration_eq {lib file state cells catalog} (h : Operands lib file state cells catalog)
@@ -36,6 +37,8 @@ theorem closedDeclaration_eq {lib file state cells catalog} (h : Operands lib fi
     closedDeclaration lib.toPhysicalWorkers file.prefixBytes state cells arguments catalog =
       ClosedPhysical.declaration file state cells arguments catalog := by
   unfold closedDeclaration ClosedPhysical.declaration
+  obtain ⟨legal, names, arrays, _⟩ := h.staticDomain
+  rw [StaticHeaders.integerDeclaration_eq lib _ legal names arrays]
   rw [integerDeclaration h entered bounded arguments, booleanDeclaration h entered bounded arguments]
 
 def closedScan (w : PhysicalWorkers) (file : OriginalFile) (arguments : Bool) (catalog : Visibility.Catalog)

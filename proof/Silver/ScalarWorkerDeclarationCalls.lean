@@ -5,6 +5,7 @@ public import Silver.ScalarWorkerDeclarationText
 public import Silver.ScalarWorkerDeclarationArrays
 public import Silver.ScalarWorkerStatementCalls
 public import Silver.ScalarInitializerMainSourceReaders
+public import Silver.ScalarWorkerStaticArrayHeaders
 
 @[expose] public section
 
@@ -63,10 +64,34 @@ def functions (w : PhysicalWorkers) (body : ClosedBody) (file : OriginalFile) : 
 def procedures (w : PhysicalWorkers) (body : ClosedBody) (file : OriginalFile) : ProcedureBodyNative.Calls :=
   ⟨closedLocals w file, outputs w file, body file false, body file true⟩
 
+def staticArray (w : PhysicalWorkers) (text : Source) (s : State)
+    (arguments : Bool) (catalog : Visibility.Catalog) : State :=
+  PhysicalArrayHeaders.objectWith (StaticHeaders.arrayRead w text s.control s.cells)
+    (integer w s.control) (conditionModel w s.control) text s.control s.cells arguments catalog
+
+/-- Header and aggregate-choice reads retain the fixed physical Integer
+worker before the original declaration selection observes their results. -/
+def arm (w : PhysicalWorkers) (calls : MainDispatch.Calls) (text : Source)
+    (s : State) (arguments : Bool) (catalog : Visibility.Catalog) : MainDispatch.Arm → ParserState
+  | .arrayType => StaticHeaders.arrayType w text s.control arguments
+  | .subtype => StaticHeaders.subtype w text s.control arguments
+  | .integer => StaticHeaders.integerDeclaration w (integer w s.control) text s.control s.cells arguments catalog
+  | .array => (staticArray w text s arguments catalog).control
+  | other => MainDispatch.Arm.read calls text s.control arguments catalog other
+
 def read (w : PhysicalWorkers) (body : ClosedBody) (file : OriginalFile) (s : State)
     (arguments : Bool) (library : PackageBindings.Metadata) : State :=
-  MainPhysical.declaration (objectReaders w s.control) (functions w body file) (procedures w body file)
-    file.prefixBytes s arguments library
+  let calls := MainPhysical.calls (objectReaders w s.control) s.cells (functions w body file) (procedures w body file)
+  let catalog := mainCatalog s.control library
+  let get := arm w calls file.prefixBytes s arguments catalog
+  let chosen := MainDispatch.select get MainDispatch.arms
+  let result := match chosen with
+    | some a => get a
+    | none => calls.string file.prefixBytes s.control arguments catalog
+  let cells := match chosen with
+    | some .array => (staticArray w file.prefixBytes s arguments catalog).cells
+    | _ => s.cells
+  ⟨result, if result.position = 0 then NativeArrayObjects.invalid.cells else cells⟩
 
 /-- Declarations_At carries the complete parser and physical initializer
 pool into the next iteration and checks the begin token before dispatch. -/
