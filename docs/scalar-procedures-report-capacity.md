@@ -4,8 +4,11 @@ The [#444 successor account](scalar-expression-calls-report-capacity.md) extends
 this historical combined bound to nested typed function calls and ordinary
 operator chains. It preserves the writable-actual and hidden-output charges;
 the five-byte procedure statement remains a valid bound for procedure sites,
-but no longer bounds all function occurrences. Complete #444 delivery remains
-pending.
+but no longer bounds all function occurrences. The
+[December 3 checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
+retains successful checks on its recorded inputs; the subsequent
+[external-review procedure-output proof repair](reviews/review-c266f90cd0-gemini-response.md)
+and repaired complete-assurance checkpoint remain pending.
 
 Feature-local account for [#370](https://github.com/berkeleynerd/silver/issues/370),
 prepared 2026-11-09 and retained for the validated delivery. The

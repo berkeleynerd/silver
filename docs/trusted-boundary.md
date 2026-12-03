@@ -324,15 +324,18 @@ local dependency policy are described in the
 [assurance argument](assurance.md#small-nonrecursive-scalar-functions).
 
 `--no-inlining` does not hide the defining equations of visible Ada expression
-functions. The [in-progress #464 producer account](reviews/review-expression-function-completion-boundary-20261130.md)
+functions. The [November 30 #464 producer account](reviews/review-expression-function-completion-boundary-20261130.md)
 records the original-expression return route, visible defining axioms and call
 post equalities, and the standard/refined package visibility distinction.
 Silver admission still uses complete declared result domains. Its Lean model
 does not model every Why hypothesis or prove a solver-search bound. The existing
 pinned-generation and portfolio-completion assumptions apply to each actual
-source occurrence and required check under the shipped limits; the source and
-producer coverage needed to instantiate them remains part of #464/#465.
-Matched exploratory expression/ordinary-body commands took 547.376/15.830
+source occurrence and required check under the shipped limits. The
+[December 3 checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
+retains the successful native and Lean/actual-source checks on its recorded
+inputs; the [external-review response](reviews/review-c266f90cd0-gemini-response.md)
+tracks the pending sequential-versus-common-pre-output procedure proof repair.
+The earlier matched exploratory expression/ordinary-body commands took 547.376/15.830
 seconds; one CVC5 attempt exhausted its allowance after 501.561 seconds before
 Z3 succeeded. These observations establish a possible search-cost increase,
 not a universal timing bound or a complete-capability validation result.
@@ -1328,7 +1331,9 @@ classifier and does not independently prove that its acceptance is narrow enough
 
 Package applications additionally audit the package root and all declared
 routines under a separate source-derived scope, with no runtime callee,
-package postcondition claim or nonempty warning list. Their formal,
+package postcondition claim. Their warning list permits only the exact
+`operator-reassociation` advisory at the selected package's lowercase `.adb`
+origin under the policy below, never at its `.ads` origin. Their formal,
 termination and `out` initialization records must originate in `package.ads`;
 ordinary body advisories in `package.adb`; safety records may use either original
 package file. Main's optional package imports must name declared routines at
@@ -1350,7 +1355,21 @@ handled imprecisely [array-initialization]`. Both require their exact producer
 state: warning severity, trivial provenance, `main.adb`, positive location,
 unknown status, no entity or justification, empty suppression string and empty
 proof tree, with the corresponding SARIF classification. These notes withhold
-information and waive no check. Other diagnostics remain rejected.
+information and waive no check; neither is accepted in package reports.
+
+Main and the selected package body additionally permit only the exact
+`operator-reassociation` message `possible reassociation due to missing
+parentheses [operator-reassociation]`. The origin is `main.adb` or the selected
+package's lowercase `.adb`, respectively; package `.ads` origins are excluded.
+It retains warning severity, trivial provenance, positive integer line and
+column, unknown status, no `entity`, `justification`, `justified`, `annot_kind`
+or `justif_msg` field, an empty suppression string and an empty proof tree.
+The native field/projection policy and the evidence
+auditor's exact producer field set, matching native/SARIF diagnostic multisets,
+SARIF open/warning classification and producer-generated external marker remain
+required as described [above](#audit-of-the-boundary).
+This pinned-association advisory contributes no discharged check and permits
+no authored suppression or justification. Other diagnostics remain rejected.
 
 No-output sequences and static elimination can produce Main alone with or
 without length/range/index/overflow/division checks or advisories. The checker retains
@@ -1501,8 +1520,12 @@ actual compiler in `Silver.ScalarFunctions.Initializers.CurrentSource`.
 scanner interpretation. The packed theorem additionally returns
 `ApplicationPackageSourceBridge.Actual.CheckedSource`, including the current
 package completion, Main, statement and call gates. The
-[delivery checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
-records the current combined validation. The
+[December 3 delivery checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
+retains the successful combined checks on its recorded inputs. The subsequent
+[external-review response](reviews/review-c266f90cd0-gemini-response.md) tracks
+the pending equivalence repair for sequential procedure-output updates and
+their common pre-output frame when output expressions contain calls; a repaired
+complete-assurance checkpoint remains pending. The
 [scanner-composition repair](reviews/review-scalar-endpoints-20261202/README.md)
 and [final review response](reviews/review-scalar-final-proof-20261203/README.md)
 retain the focused scopes and repairs.

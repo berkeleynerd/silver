@@ -4,7 +4,10 @@ The [#444 successor account](scalar-expression-calls-report-capacity.md) extends
 this historical ledger for nested typed calls, ordinary operator chains and
 expression-function bodies. It preserves the hidden-output product and existing
 allocation, and supplies the revised actual-conversion and warning counts.
-Complete delivery of that development capability remains pending.
+Its [December 3 checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
+retains successful checks on its recorded inputs; the subsequent
+[external-review procedure-output proof repair](reviews/review-c266f90cd0-gemini-response.md)
+and repaired complete-assurance checkpoint remain pending.
 
 2026-11-22, [#416](https://github.com/berkeleynerd/silver/issues/416).
 The package audit subthread derived this account; the integration lead checked

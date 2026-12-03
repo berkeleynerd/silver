@@ -1,11 +1,15 @@
 # Silver language specification
 
 The scalar expression-call, initializer and expression-function rules for
-[#444](https://github.com/berkeleynerd/silver/issues/444) are supported within the
-rules below. The [delivery checkpoint](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
-records complete Linux x86-64 native and Lean/actual-source assurance, applicable
-regression coverage and independent review on the final implementation inputs.
-Earlier checkpoints retain their original input scope.
+[#444](https://github.com/berkeleynerd/silver/issues/444) are implemented within the
+rules below. The [December 3 delivery checkpoint](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
+retains the successful Linux x86-64 native and Lean/actual-source checks,
+applicable regression coverage and independent review on its recorded inputs.
+The [subsequent external-review response](docs/reviews/review-c266f90cd0-gemini-response.md)
+tracks the pending proof repair connecting sequential procedure-output updates
+to their common pre-output frame when calls occur in output expressions. A
+repaired complete-assurance checkpoint remains pending. Earlier checkpoints
+retain their original input scope.
 
 The bounded-library-package fragment for [#416](https://github.com/berkeleynerd/silver/issues/416)
 is implemented within the rules below. The
@@ -1125,13 +1129,15 @@ integer_array_aggregate   ::= "(" scalar_expression "," scalar_expression
                               { "," scalar_expression } ")"
                             | "(" static_scalar_expression "=>" scalar_expression ")"
 indexed_integer_component ::= integer_array_name "(" scalar_index_expression ")"
-scalar_index_expression   ::= scalar_expression excluding indexed_integer_component
+scalar_index_expression   ::= scalar_expression excluding all Integer and Boolean
+                              array component reads recursively
 ```
 
 `scalar_index_expression` reuses `scalar_expression` and its recursive
-productions, excluding indexed component reads throughout the expression,
-including inside every nested function actual. This mode concerns actual
-expression reads, not component reads within an already checked callee body.
+productions, excluding Integer and Boolean array component reads throughout the
+expression, including Boolean conditions in every nested function actual. This
+mode concerns actual expression reads, not component reads within an already
+checked callee body.
 
 Both index bounds must be Ada-static, fit Integer and form a nonempty range.
 Each anonymous object declaration creates its own Ada array type. Components use the
@@ -1979,8 +1985,11 @@ Expression-function assurance must additionally cover the pinned producer's
 actual logical definitions, defining equalities, original-source context and
 every split primitive goal under the existing completion premise. Matching
 report counts or successful samples do not establish that correspondence or a
-universal solver/resource bound. This extension selects no additional report
-class or authored contract; its complete assurance remains unfinished.
+universal solver/resource bound. Expression functions select no additional
+safety-check class or authored contract. The [December 3 checkpoint](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
+retains the successful checks on its recorded inputs; the subsequent
+[external-review repair](docs/reviews/review-c266f90cd0-gemini-response.md) of
+sequential versus common-pre-output procedure updates remains pending.
 
 All output policies classify finite lists of the exact `INEFFECTIVE` initializer
 advisory. Assignment-bearing policies also classify the exact `unused assignment`
@@ -1994,7 +2003,7 @@ the four exact `INEFFECTIVE` messages naming the overwritten ghost outputs
 provenance and no suppression. Package reports use the corresponding original
 package file and source-owned package/routine identities; they cannot borrow Main
 locations or entities. Initializers still establish object bounds even when
-their bytes are unused. The warning list additionally permits the exact producer
+their bytes are unused. Main's warning list additionally permits the exact producer
 `imprecise-image` advisory, including its full message with exactly the producer's
 `Image`, `image` or `IMAGE` spelling and its producer state; it never
 discharges or removes a safety check. The [assurance policy](docs/assurance.md)
@@ -2002,8 +2011,19 @@ specifies its native/SARIF classification. It also permits the exact
 `array-initialization` message `initialization of an array in FOR loop is handled
 imprecisely [array-initialization]` with the same producer warning state. This
 withholds a flow initialization fact and replaces no initialization or safety
-obligation. Other warnings in the audited reports fail; naming conventions that
-make GNATprove omit an advisory do not change membership.
+obligation. Main and the selected package body also permit only the exact
+`operator-reassociation` message `possible reassociation due to missing
+parentheses [operator-reassociation]`. Its origin must be `main.adb` or that
+package's lowercase `.adb` filename, respectively, never a package `.ads`.
+It requires warning severity, trivial provenance, positive integer line and
+column, unknown status, no entity or justification fields, an empty suppression
+string and empty proof tree under the existing native field/projection policy
+and the evidence auditor's exact producer-field and matching SARIF diagnostic
+policy, detailed in the [trusted boundary](docs/trusted-boundary.md#audit-of-the-boundary).
+It contributes no discharged check and permits no authored suppression. Package
+reports exclude the Image and array-initialization notes. Other warnings in the
+audited reports fail; naming conventions that make GNATprove omit an advisory
+do not change membership.
 
 An identified local function or procedure may additionally carry the exact `UNUSED_VARIABLE`
 message `unused variable "NAME"` for an unused formal. It retains warning severity,
