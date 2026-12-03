@@ -1482,9 +1482,11 @@ The earlier pause on proof execution was superseded by the owner's validation
 instruction. The existing frontend, generator, solver and executable-preservation
 premises remain separate from those checked obligations.
 
-For scalar calls in expressions, the packed compilation context carries one
-family of physical Integer, condition and user-call workers. Its constructor
-interprets the selected Ada bodies and the return contracts on the native
+For scalar calls in expressions, `SourceLibraries` and the worker-backed outer
+callee construction retain one family of physical Integer, condition and
+user-call workers. The derived `CurrentTools.Context` holds `Imports` and the
+static Boolean library. The source-library constructor interprets the selected
+Ada bodies and the return contracts on the native
 argument domain, including machine-bounded flow intervals and typed package
 metadata. `CurrentTools.model_tool_contract` constructs the modeled tool
 operations for each context supplied to it. The existence of the reader
