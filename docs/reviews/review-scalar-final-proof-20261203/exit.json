@@ -1,0 +1,141 @@
+{
+  "started_at": "2026-12-03T01:40:46.781273+00:00",
+  "finished_at": "2026-12-03T02:09:13.347359+00:00",
+  "elapsed_seconds": 1706.515596540994,
+  "returncode": 0,
+  "activation": {
+    "model": "claude-fable-5-2",
+    "effort": "max"
+  },
+  "observed_models": [
+    "claude-fable-5-2"
+  ],
+  "tool_counts": {
+    "Read": 141,
+    "Grep": 55,
+    "Glob": 15
+  },
+  "successful_result": true,
+  "failure": null,
+  "result": {
+    "duration_api_ms": 1688896,
+    "stop_reason": "end_turn",
+    "session_id": "b9cb5537-b31c-4aa8-89fa-53ceb76b1c21",
+    "total_cost_usd": 24.849483999999997,
+    "usage": {
+      "input_tokens": 184,
+      "cache_creation_input_tokens": 851108,
+      "cache_read_input_tokens": 18094107,
+      "output_tokens": 133810,
+      "output_tokens_details": {
+        "thinking_tokens": 96742
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 851108,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 13751,
+          "cache_read_input_tokens": 129711,
+          "cache_creation_input_tokens": 8050,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 8050
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-2": {
+        "inputTokens": 13629,
+        "outputTokens": 183651,
+        "cacheReadInputTokens": 18811070,
+        "cacheCreationInputTokens": 852555,
+        "webSearchRequests": 0,
+        "costUSD": 24.849483999999997,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 96742,
+        "cacheCreationEphemeral5mInputTokens": 1447,
+        "cacheCreationEphemeral1hInputTokens": 851108,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 214,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "## Final review: Silver #444/#470 at `d8e5161c27`\n\nBy statement-level reading I found no new soundness defect in the four boundaries. I found one real gap in the source-gate inventory: the gate that pins `Main_Catalog` and the `Read_Declarations` body is outside the import closure of the root and both public endpoints. This is not an assurance verdict; nothing was built or run, and the limits are at the end.\n\n### Findings\n\n**N1 \u2014 Low\u2013Medium \u2014 the declaration-dispatch source gate is unreachable from the root and the endpoints**\n\n- **Where:** `MainDispatch.actual_checked` (`proof/Silver/ScalarInitializerMainSourceChecks.lean:28`) is the only proof of `MainDispatch.Checked Silver.Source.outputBodyTokens` (`proof/Silver/ScalarInitializerMainDispatch.lean:122\u2013134`). No file under `proof/` imports that module, and no theorem takes `MainDispatch.Checked` as a hypothesis. It is the only one of the 60 `*SourceChecks*` modules without an importer.\n- **Missing implication:** `CurrentSource.actual_correspondence` (`ScalarExpressionCurrentSourceEndpoints.lean:22\u201323`), and so `single` and `packed`, does not entail this gate. Six of its eleven fields have no other pin: `catalogHeader`, `catalogBody`, `readBody` and the three `is` headers. The other five are pinned inside the closure (`ComposeExpressionSourceCandidate.lean:53\u201358,123\u2013133`; `ComposeContractSourceCandidate.lean:42,46,54`).\n- **What is exposed:** `Main_Catalog` (`src/silver_output_profile.adb:989\u2013993`). Lean hard-codes it as `mainCatalog` (`ScalarCallSummaryExecution.lean:11\u201312`), which every worker-backed declaration read uses (`ScalarWorkerDeclarationCalls.lean:85`). The `Read_Declarations` body is less exposed, because its in-closure spec pin plus the GNATprove-verified postcondition `Read_Declarations'Result = Declarations_At (\u2026)` (`adb:4142\u20134143`) covers it.\n- **No mismatch today:** I compared `adb:989\u2013993` and `adb:4137\u20134157` against `catalogTokens`, `readTokens` and `readContract` (`ScalarInitializerMainDispatch.lean:103\u2013120`) and against `mainCatalog`. They agree.\n- **Affected claims:** \"source gates bind the declaration bodies to `Source.outputBodyTokens`\" (`docs/reviews/review-scalar-static-headers-20261203.md:9`), and the endpoint docstring \"Complete current source gates\" (`ScalarExpressionCurrentSourceEndpoints.lean:16\u201317`).\n- **Validation status:** the only recorded build of this module in the tree is run `20261202T103430-4dd011c4c1c5`, in another worktree and before this snapshot (`resumed-1055-dec2-run-index.json:488\u2013504`). *Unverified inference:* the final public gate did not compile it, since `proof/lakefile.lean:57\u201358` declares `lean_lib Silver` with default roots and the two named targets do not import it.\n- **Smallest repair:** import the module from `ScalarWorkerSourceChecks.lean` and carry it as a field of `WorkerSource.Sources` (for example `dispatch := MainDispatch.actual_checked`). At minimum, import it from `proof/Silver.lean`. This wires an existing gate; it adds none.\n\n**N2 \u2014 Low \u2014 `Correspondence` holds fewer gates than its docstring says**\n\n- **Where:** `ScalarExpressionCurrentSourceEndpoints.lean:16\u201320` bundles only `Predicate.SourceChecks.CheckedSource` and `WorkerSource.Interpreted`.\n- **Mismatch:** the package-level gates used by the packed scanner are closed theorems in the import closure, but not conjuncts: `ApplicationPackageBodies\u2026Current.actual_checked`, the declarations, admission and package-Main checks. `Single.SourceTools.actual_single_file_tools` returns four source-gate conjuncts that `WorkerScanner.single` discards.\n- **Consequence:** auditability only. The endpoint statement does not show that the packed trees are pinned.\n- **Repair:** correct the docstring, or add the conjuncts together with N1.\n\n**N3 \u2014 Info \u2014 one statement has a non-literal denotation**\n\n- **Where:** Ada assigns `Result.Reads := Value.Reads.State_Reads` on both branches (`adb:9950\u20139951,9958`). The Lean tree fixes `noReads` for non-local objects (`ScalarInitializerPackageObjectNative.lean:67\u201371`), and the worker callback drops reads through `.toResult`.\n- **Why it holds:** the verified postcondition at `adb:9904\u20139905` gives empty reads on the whole precondition domain, and `PackageGlobals.Operands.integer_result` gives it for the physical worker on reached states.\n- **Classification:** this leans on the documented GNATprove trust, not on the body alone. No repair needed.\n\n**N4 \u2014 Info \u2014 `PhysicalReads` has no site field for package-global initializers or package headers**\n\n- **Where:** `Program.Reading.PhysicalReads` (`ScalarInitializerPackedExecutionBounds.lean`).\n- **Coverage instead:** complete-result scanner equality at every reached declaration (`PackageSpecification.selected_equal`, `PackageUnit.selected_equal`, `PackageGlobals.read_equal`), consumed inside `PackedApplication.analyze`.\n- *Unverified inference:* I did not re-trace line by line how `Program.Reading.initialized` derives each initializer's obligations from that row metadata.\n\n**N5 \u2014 Info \u2014 stale wording**\n\n- `docs/trusted-boundary.md:1496\u20131502` still says the scanner-composition repair and combined validation \"remain unfinished\". That is accurate for validation and conservative for the repair.\n\n### Central question, by boundary\n\n**1. Native domains \u2014 no new defect found.**\n- `FrameDomain` (`ScalarCallConditionNativeIntegerContracts.lean`) types context, flow, path, catalogue, formals, watch and initials for every role, including inactive no-user-call fields.\n- Only context validity, flow validity and same-tables stay role-conditional, as in `Valid_Read_Inputs` and `Same_Read_Tables` (`adb:1170\u20131254`).\n- Reversed intervals stay in the domain: `Interval.Bounded` does not order endpoints, matching `Scalars.Interval` with `Empty = (1, 0)` (`src/silver_scalars.ads:9\u201315`).\n- Defaults derive the facts through `default_cells_contracts`; reached callers through `frame_domain`.\n- Equalities are full results including zero cursors (`default_table`; `scalarRead_eq`, `ScalarWorkerStaticBounds.lean:33\u201341`).\n- The primitive clause is gated by `ScalarPrimitives.Checked` (`ScalarCallPhysicalSource.lean:129,188`).\n- Not established, by design: no inhabitant of `PhysicalSource.Execution` or `NativeContracts` exists in `proof/Silver` (grep). All three endpoints quantify over them. `CurrentTools.model_tool_contract` shows per-context tool consistency only.\n- *Unverified inference:* Lean's optional path interval identifies Ada contexts that differ only in bounds while `Valid_Reachable = False` (`src/silver_path_facts.ads:32\u201335`). I saw no observable use of those bounds.\n\n**2. Static headers \u2014 no new defect found.**\n- Constraint, array-type, subtype and Integer-header reads use the same physical Integer worker at the actual cursors with `values := []`, `elaborating := false` and the caller's arrays (`ScalarWorkerStaticBounds.lean:47\u2013161`; Ada `adb:2796\u20132841,2904\u20133085`).\n- Array-object bounds and singleton choices pass the actual interval cells with elaboration on (`adb:3916\u20134105`).\n- `Declaration.arm` overrides all four static arms (`ScalarWorkerDeclarationCalls.lean:74\u201380`), and `read_eq` compares every arm before selection, failures included.\n- Hypotheses are validity facts of the reached state, not answers.\n- The package object site passes empty arrays (`adb:9941\u20139942`), matching `PackageCompletion.constraint`. The specification uses `StaticHeaders.subtype`.\n\n**3. Package globals \u2014 no new defect found.**\n- `ConditionAgreement` is acceptance equivalence under the actual static cursor and semicolon guard, which is exactly what `adb:9976\u20139993` observes.\n- Domain facts are re-derived at every reached declaration, including the last rejecting one (`equal_of_steps` and unit `replay`, both with `.returned` cases).\n- Name freshness is derived before any initializer read, in the Ada order (`adb:9927\u20139928`).\n- Mental tests, all consistent:\n  - `((I+1))=2` routes to the scalar relation on both readers.\n  - `((I+1)=2)` routes through the Boolean group.\n  - Shadowed literals: `literal_unshadowed`, with the masked `booleanAtomAfter` shared by both readers.\n  - Six comparisons: `fixed_comparison`.\n  - Nested XOR and static-success with condition-rejection: `tail_stage` shows shared guards.\n  - String and Character preemption: `string_excluded`, `character_excluded`.\n- `StageAgreement.accepted` keeps both flows.\n- `read_equal`, `equal_using` and `PackageCompletion.equal` preserve invalid objects and partial metadata.\n- Local completion keeps catalogue-aware reads with the declaring mask.\n- `PackedApplication.analyze` derives `observed_condition` internally.\n\n**4. Whole-program chain \u2014 no new defect beyond N1 and N2.**\n- Single-file: `Accepts` (`adb:9380\u20139489`) \u2194 `singleAccepts`; `single_accepts` holds for every text; then `SelectedCompilation`, `WorkerReads` and the pipeline.\n- Packed: `Analyze_Application` (`adb:10925\u201311054`) \u2194 `analyzeBody.eval (PackedApplication.callees \u2026)`; then `PackedOuter.analyze`, `PackedReaders.admitted` and `CheckedExecution`.\n- Syntax, rows, successor tables and ordered checks are structure data fixed before runtime arguments.\n- Uncalled local and package routines, initializers, output-prefix installations, bodies and returns have physical walks.\n- Tool contracts keep the same bytes, reading, checks, artifact and outcomes.\n- The legacy `Predicate*` bridges are imported only as retained conditional lemmas. The endpoint files do not reference them.\n\n### Classification\n\n- **Actual gaps:** N1; N2 (statement surface only).\n- **Documented trust assumptions:**\n  - GNATprove, GNAT and Alire.\n  - The restricted-Ada interpretation premises.\n  - `Execution`, `NativeContracts` and `ScalarPrimitives.Imports` as uninhabited premise bundles.\n  - Per-context `ToolContract`.\n  - `OuterReaders` and the unit interpretation.\n- **Unfinished validation (as disclosed, not defects):**\n  - The final combined Lean/source/axiom audit.\n  - 24 regression reruns.\n  - The failed original full regression stays failed.\n  - The 874 inventory needs independent applicability accounting.\n  - Linux only; no merge.\n  - The N1 module belongs in that audit's scope.\n- **Optional future work:** a default-frame Integer inhabitant (the earlier F2 recommendation); global-initializer sites in `PhysicalReads`; the N5 wording.\n\n### Prior findings\n\n| Prior finding | Status here |\n|---|---|\n| Physical-library F1a, F1b (High) | Closed by inspection: unconditional flow and metadata typing |\n| Physical-library F2 (no inhabitant) | Remains, as a documented premise (`docs/assurance.md:131\u2013138`, `docs/trusted-boundary.md:1491\u20131494`) |\n| Physical-library F3 | Primitive clause closed; `StringExecution.step` closed (`LiteralSource.Checked` antecedent, `ScalarCallPhysicalSource.lean:101`); `Execution.user` classification not re-examined |\n| Physical-library F4; endpoints 4 | Not re-examined |\n| Endpoints 1 (model-table acceptance) | Closed: worker-backed scanners with complete-result equality |\n| Endpoints 2, 3 | Closed by inspection |\n| Follow-up `175e57e90b`: package-global initializers | Closed: `read_equal`, `selected_object`, `observed_condition`, both `selected_equal` theorems |\n| Follow-up: default header reads | Closed: `StaticHeaders.*_eq`, per-arm `read_eq`, `PackageCompletion.constraint_eq` |\n| Follow-up: raw execution-context excess; doc wording | Closed (`c.Typed` unconditional; `trusted-boundary.md:1485\u20131494`) |\n| Current-endpoint design review | Closed: syntax as structure data, stored routine chain, `Reading.unique`, `readings_agree` |\n| Static-headers and observer reports (2026-12-03) | Agree with my reading, except the static-headers report cites `MainDispatch.actual_checked` without noting N1 |\n\n### Limits\n\n- Read, Glob and Grep only. I ran no Lean, GNATprove, build or test, and I accepted proof bodies on the gates you listed.\n- The review spanned a context compaction. Line numbers above were re-verified afterwards; theorem-name references without lines rest on my earlier reading.\n- *Unverified inference:* the Compose pins stated over `Output.SourceShape.outputImplementation` transfer to `Silver.Source.outputBodyTokens` inside `Compose.SourceBridge.CheckedSource`. I did not re-trace that step.\n- Not read: `docs/reviews/review-scalar-regression-applicability-20261203.md` and `docs/reviews/review-scalar-reader-correspondence-20261202/`.\n- Reviewer: Claude Fable 5.2, Max effort as requested. Effective effort, token use and cost are not observable to me.",
+    "ttft_ms": 1863,
+    "type": "result",
+    "duration_ms": 1704603,
+    "uuid": "7bf39339-8f52-424e-8a82-ce65a51e7a64",
+    "ttft_stream_ms": 990,
+    "time_to_request_ms": 363,
+    "first_content_frame_ms": 990,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "model_usage_since_last_result": {
+      "claude-fable-5-2": {
+        "inputTokens": 13629,
+        "outputTokens": 183651,
+        "cacheReadInputTokens": 18811070,
+        "cacheCreationInputTokens": 852555,
+        "webSearchRequests": 0,
+        "costUSD": 24.849483999999997,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 96742,
+        "cacheCreationEphemeral5mInputTokens": 1447,
+        "cacheCreationEphemeral1hInputTokens": 851108,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "credential_expires_at": "2026-12-09T03:05:29.622Z",
+    "written_at": "2026-12-03T02:09:12.734Z"
+  }
+}

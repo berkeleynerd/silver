@@ -787,3 +787,19 @@ team usage remain unavailable. The combined code is frozen for the authorized
 Fable 5.2 Max proof review; the final complete Lean/source audit, 24 affected
 regression checks and closing evidence review remain required. No capability
 completion or merge-readiness claim is made.
+
+### December 3, 02:38 UTC continuation
+
+The combined Lean attempt found stale package-source pins and an initializer
+proof matching the former grammar, then encountered severe host memory pressure
+during overlapping dense source checks. It was interrupted with completed
+objects preserved. The first repaired helper batch passed; current package
+and public caller checks now use two workers with a 24 GiB per-process threshold.
+The [resource and repair record](evidence/scalar-expression-calls-444-20261130/README.md#complete-attempt-source-repairs-and-memory-constraint--december-3-0238-utc)
+separates proof errors, exit-137 processes and sampled RAM from the already
+successful native audit. Fable 5.2 Max's scoped review is complete: its missing
+Main dispatch gate and correspondence wording findings are addressed in source,
+pending caller/complete validation. Independent Astra Max review covers the
+current package-source migration; Sol High monitors resources. Live lead
+settings and whole-team usage remain unavailable. Complete Lean/source/module
+assurance, affected regressions and final delivery records remain outstanding.

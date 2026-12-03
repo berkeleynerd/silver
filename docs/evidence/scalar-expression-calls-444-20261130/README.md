@@ -4291,3 +4291,49 @@ is pending. A separate read-only Claude Fable 5.2 Max implementation review
 started at 01:40:46 UTC on the same frozen commit; its applied settings were
 verified before submission. It may use Read, Glob and Grep only. Neither run
 is represented as a successful completion before its terminal evidence.
+
+## Complete attempt, source repairs and memory constraint — December 3, 02:38 UTC
+
+The complete run `20261203T014526-6ff4a50c1a64` ended **interrupted**, after
+2,252.832 seconds, without reaching its fresh axiom audit. It reported kernel
+source-equality errors in the old package bodies, statements and calls checks,
+and a local initializer lemma still matching the old grammar constructors.
+Three other modules exited with code 137 while available host RAM fell as low
+as 0.409 GiB in the retained samples. The resource samples establish overlapping
+dense Lean processes and severe host memory pressure, not a native solver
+failure or a proven per-module peak. Kernel OOM messages are unavailable to
+this sandbox. The later host `oom_kill` counter is four, but the sampler did
+not capture its initial value, so that counter alone cannot attribute kills.
+
+The lead first suspended several dense processes, then interrupted the already
+failed complete run at 02:23:06. Completed objects and all run evidence remain
+available. The compressed `lean-resource-20261203/` files are lead/monitor
+diagnostics from `/proc` and signal decisions, separately labelled from runner
+output in the artifact manifest. Every observed thread remained on CPUs 0–7.
+Suspension alone did not free the suspended processes' resident memory.
+
+The package repair replaces obsolete literal pins with existing current typed
+body checks and their full-domain interpretation. The older package pipeline
+is explicitly a conditional model theorem; the current packed endpoint carries
+the current package `Actual.CheckedSource`. No native source, admitted domain,
+solver budget or required source equality changed. `94d0b63f9f` also repairs
+the initializer proof to use the current grammar and carries the existing Main
+dispatch gate through the worker source structure.
+
+The repaired helper batch `20261203T022911-59747774204d` passed: build 209.496
+seconds, fresh audit 9.889 seconds and 190,982 declarations. It covers
+`ApplicationPackageLocalInitializerEffects` and `ScalarInitializerMainSourceChecks`.
+The affected package and public callers are now selected in managed run
+`20261203T023607-325a774cb4fe`, with two workers, two threads per process and a
+24,576 MiB per-process threshold. Its actual managed CPU mask is 0–1, within
+the host's eight-CPU allocation. This deliberate reduction responds to observed
+memory pressure on the 64 GB host; it does not change the general automatic
+CPU default or create a new scheduler. Its outcome remains pending.
+
+The [completed Fable review and response](../../reviews/review-scalar-final-proof-20261203/README.md)
+retains N1–N5 and the review's limits. An independent Astra Max review of the
+current source migration is underway. Complete Lean/module/source assurance,
+affected regression reruns and final delivery records remain required. The
+earlier 24-test success remains valid for its frozen snapshot, not a final
+result on these later proof bytes. The complete native 22,324-check success
+remains applicable because all native implementation inputs are unchanged.

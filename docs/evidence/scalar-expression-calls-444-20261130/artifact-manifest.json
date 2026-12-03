@@ -94,6 +94,30 @@
     "sha256_uncompressed": "d900b4d4551bd9b55b244d3914fd9b3bd16b14679880f8cbfecfbad518c562ba",
     "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/tmp/package-source-cache-fstyz9dr/manifest.json"
   },
+  "lean-resource-20261203/final-lean-full-pause-20261203.json.gz": {
+    "bytes": 8856,
+    "producer": "lead/monitor diagnostic; not managed runner output",
+    "sha256_uncompressed": "d156c76e51dff09ccd8b9a308f16b39681fc64187b6535b60e66f440976a20f7",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/final-lean-full-pause-20261203.json"
+  },
+  "lean-resource-20261203/final-lean-interrupt-20261203.json.gz": {
+    "bytes": 311,
+    "producer": "lead/monitor diagnostic; not managed runner output",
+    "sha256_uncompressed": "5f1a48e3d15bd2d884158e66305ac404357cf7e42b4f39667fa96aff10a07c7d",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/final-lean-interrupt-20261203.json"
+  },
+  "lean-resource-20261203/final-lean-memory-pause-20261203.json.gz": {
+    "bytes": 1139,
+    "producer": "lead/monitor diagnostic; not managed runner output",
+    "sha256_uncompressed": "86500804a348df4abeed6135d9b1936329b16ba9dbdecd57867af0b26e348bb7",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/final-lean-memory-pause-20261203.json"
+  },
+  "lean-resource-20261203/final-lean-monitor-20261203.jsonl.gz": {
+    "bytes": 114480,
+    "producer": "lead/monitor diagnostic; not managed runner output",
+    "sha256_uncompressed": "d831656b6483faeabac6d916ba1b30d3a30ee053561ebfa1da8c2aed4c09a9b6",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/final-lean-monitor-20261203.jsonl"
+  },
   "native-coverage-preflight/native-coverage.json.gz": {
     "bytes": 469523,
     "sha256_uncompressed": "70f8c217d34b464a04af71d8add97ab0d540bc8fbfc1416091c5be3b0acf3dec",
@@ -28108,6 +28132,31 @@
     "bytes": 4045,
     "sha256_uncompressed": "50ad266b29d3a4210216b4cd04782708301b353e15ec62ea1716a238bdbcf69e",
     "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T014039-9a58221d761b/native.log"
+  },
+  "runs/20261203T014526-6ff4a50c1a64/events.jsonl.gz": {
+    "bytes": 313364,
+    "sha256_uncompressed": "e48ae5d8d4a89efd10fe7c215258bce070109d7a94597528cce9cd84d1c1fb4c",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T014526-6ff4a50c1a64/events.jsonl"
+  },
+  "runs/20261203T014526-6ff4a50c1a64/reports/0/lean-proof.log.gz": {
+    "bytes": 67969,
+    "sha256_uncompressed": "d11ee8f83470d9d5aaca49e40f390bc887dbc814e344d5d13dc73361fdca6d79",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T014526-6ff4a50c1a64/reports/0/lean-proof.log"
+  },
+  "runs/20261203T022911-59747774204d/events.jsonl.gz": {
+    "bytes": 315106,
+    "sha256_uncompressed": "2c7596ce4788c8533b5820d78e5c73bc8cd0dd08799ea5ed0b51289f9517080f",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T022911-59747774204d/events.jsonl"
+  },
+  "runs/20261203T022911-59747774204d/lean-focused-evidence.json.gz": {
+    "bytes": 57780,
+    "sha256_uncompressed": "ce8946ebe1819e4906853e8bb7ab521aad1584735709c0a5c1e07abcb52780a6",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T022911-59747774204d/lean-focused-evidence.json"
+  },
+  "runs/20261203T022911-59747774204d/lean-focused.log.gz": {
+    "bytes": 67102,
+    "sha256_uncompressed": "76b64bf66c3de2b39cb3c0c84d90af5090e9c28f7d5d23c630976aafa4f76855",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T022911-59747774204d/lean-focused.log"
   },
   "shape-terminal-223515.json.gz": {
     "bytes": 2688,
