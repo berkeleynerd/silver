@@ -772,3 +772,18 @@ continue; live lead settings and whole-team cost remain unavailable. The final
 combined Lean/source audit, proof-dependent regression reconciliation and
 independent delivery review are still required. PR #466 remains draft, with no
 feature completion or merge authorization claimed.
+
+
+### December 3, 01:37 UTC continuation
+
+The package-global condition comparison, complete scalar constraint/subtype
+callbacks and their public single/packed callers passed focused audits. The
+public package path now installs the same physical readers and derives the
+condition comparison internally. The [closeout evidence](evidence/scalar-expression-calls-444-20261130/README.md#package-condition-and-header-closeout--december-3-0136-utc)
+records the exact scopes, failed attempts, eight-CPU allocations and cache
+reuse. Existing proof roles were selected Astra Max; the independent regression
+applicability role was selected GPT-6.1 Sol High. Live runtime settings and whole
+team usage remain unavailable. The combined code is frozen for the authorized
+Fable 5.2 Max proof review; the final complete Lean/source audit, 24 affected
+regression checks and closing evidence review remain required. No capability
+completion or merge-readiness claim is made.

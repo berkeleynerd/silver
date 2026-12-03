@@ -4196,3 +4196,77 @@ This earlier report is a design review of the inspected target, not independent
 acceptance of that later implementation. Final implementation/delivery review
 must use another reviewer. No proof, test, repository edit or GitHub write was
 performed during the design review itself.
+
+## Package condition and header closeout — December 3, 01:36 UTC
+
+The package-global Boolean observer now has a checked, unconditional theorem:
+`PackageGlobals.observed_condition (lib) : ConditionAgreement lib`. It compares
+the physical and original readers under the Object's actual static-cursor and
+semicolon observations. Reached name histories, fresh-mask spans, table
+separation and singleton flow facts establish the domain; the public conclusion
+does not ask for a semantic-agreement premise. Static success with condition
+rejection, including nested XOR, remains possible and is handled by shared
+rejection. This does not assert equality on arbitrary synthetic package states.
+
+The implementation is `fa8c87d713`, integrated at `fbdd30683f`. Focused Linux
+run `20261203T013039-c0eb8feac2cb` passed both the Boolean relation and complete
+observer, auditing 1,794 modules and 204,236 declarations with the three standard
+foundations. It used three workers/threads on CPUs 0–2. The earlier complete
+condition-chain check `20261203T012532-6d4ca2e1ef81` also passed. The independent
+observer *design* review predates its author's implementation of this theorem;
+it is not an independent implementation review. Final review remains required.
+
+The package Object's physical scalar-constraint callback now uses the actual
+empty default array table in both global and local modes, while specification
+subtypes use the reached state's array table. These full callbacks and their
+callers passed `20261203T013155-c5da40eca823` at `77750b184e`: 1,843 modules,
+205,119 declarations, four workers/threads on CPUs 3, 4, 6, 7. The final public
+installation of the Boolean observer is still being checked; this component
+success is not complete source assurance.
+
+The fourteen condition module families were copied into the idle delivery
+workspace from the successful observer run, after source/dependency and tool
+hash checks. The retained donor manifest and recipient receipt under
+`cache-transfers/20261203T013039-c0eb8feac2cb-*` record 224 compiled files and
+1,793 source dependencies. A fresh combined audit is still required. Terminal
+focused attempts, including failures and the superseded interrupted CPU-5
+build, remain retained as their actual outcomes.
+
+A separate lead AST/log census in `tmp/regression-reconciliation-20261203`
+reproduced the 874 distinct final test identities: 833 original successes
+subject to final applicability, 12 fresh Rosetta, four fresh counted-bound,
+one fresh initializer, and 24 pending proof-dependent reruns. The four failed
+original identities all lie in the pending source-policy class. The original
+873-test run remains failed. An independent GPT-6.1 Sol High applicability
+review is checking the retained dependencies before final acceptance. The
+existing proof roles remain selected Astra Max; runtime settings and complete
+team usage are unavailable.
+
+### Final public caller gate — 01:37 UTC
+
+`20261203T013628-bd5d68d1ce02` passed the complete generic public endpoint and
+packed-application targets at `3c807ed032`: 1,907 modules and 210,524 audited
+declarations, with build/audit phases of 15.644/7.451 seconds. The public
+package callees now select the physical Boolean reader directly, and their
+comparison theorem derives the observer internally. The public entry points
+have no caller-supplied condition-agreement premise or Boolean callback override.
+The result is integrated at `216f6dc8a4`; all 2,639 captured source inputs match
+the combined delivery bytes. The earlier `013317-d96075f44662` attempt remains
+failed because of a local implicit-file inference error; its successful source
+dependency build was preserved and reused. An explicit theorem type/application
+repaired the caller without changing its domain or result.
+
+The combined code is frozen for the authorized Claude Fable 5.2 Max proof review
+and the remaining 24 regression checks. The complete Lean/actual-source audit
+is still pending. The native audit remains applicable; no native source or
+solver-policy change was made in this proof closeout. PR #466 remains draft,
+and feature merge still needs the owner's separate instruction.
+
+The final public packet contributed 60 exact-matching module families / 960
+files from `013628-bd5d68d1ce02` into the idle delivery workspace. Its retained
+manifest and receipt name the 1,906 source dependencies and required fresh
+recipient audit. The [independent regression review](../../reviews/review-scalar-regression-applicability-20261203.md)
+confirms final-code applicability at `216f6dc8a4`, with no additional affected
+test beyond the 24 pending identities. The census and its reproduction script
+are retained under `regression-20261203`; their earlier HEAD describes their
+inventory snapshot, while the review's addendum checks the final code bytes.
