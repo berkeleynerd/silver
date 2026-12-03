@@ -1,13 +1,12 @@
 # Scalar expression sample review — 2026-11-30
 
-This is preparation for #444 / #465 and draft PR #466. The three candidate
-samples have been compared with the cached task texts and their expected
-outputs. Their focused application proof, build, audit and execution passed in
-run `20261130T194105-08623043886e`; combined capability assurance and independent
-final review remain pending. This record makes no new supported-task claim.
-The December 2 isolated preparation below drafts the task metadata, supported
-construct and assessor description; generated pages and final integration still
-require their recorded checks.
+The three sample mappings below are included in the validated #444 / #465
+capability. Their [final reconciliation](#final-delivery-reconciliation--2026-12-03)
+links applicable application evidence, complete assurance, regression coverage
+and independent review. Tau function and Named parameters improve existing
+mappings. Function definition adds one mapping. The dated November 30 and
+December 2 sections retain their original preparation and validation scopes.
+PR #466 remains separate from the owner's required feature-merge instruction.
 
 The implementing lead performed this bounded task/source review under the
 project-selected Astra Extra High setting. Runtime-confirmed model/effort and
@@ -162,3 +161,41 @@ Lean/source assurance, the final 874-test applicability reconciliation and
 independent delivery review still gate promotion of this prepared support state.
 The unchanged remaining stage numbers require no stage renumbering; the lead
 still owns the #465 stage-status reconciliation at delivery.
+
+
+## Final delivery reconciliation — 2026-12-03
+
+The final Linux evidence covers 22,324 native checks, 2,516 Lean project
+modules and 260,388 audited declarations. The independent regression review
+reconciles 832 retained and 42 fresh successful identities. The original
+873-test full run remains failed. The final 25 proof-dependent identities
+passed in `20261203T155436-cce31f307344`.
+[Capability checkpoint](../docs/scalar-expression-calls.md#delivery-assurance-and-validation)
+[Regression acceptance](../docs/reviews/review-scalar-regression-closure-20261203.md)
+
+Focused application run `20261130T194105-08623043886e` proved, built,
+audited and executed these unchanged samples with independently predicted
+outputs. The final renderer processed 1,782 cached tasks in
+`20261203T160049-e687acc47f95`. All twelve metadata fixtures passed in
+`20261203T160115-90e6b1ca9f27`. The final twelve replace the earlier results
+for those same identities.
+
+- **Function definition** (revision 415026) adds one faithful mapping. Its
+  two-input `Multiply` has body `is (Left * Right)`, inputs from -1000 to
+  1000 and products from -1000000 to 1000000. The sample prints 42, -42,
+  42, 0 and -1000000. [Sample](../samples/rosetta_function_definition.adb)
+- **Tau function** retains inputs 1 through 100 and the divisor-count line
+  with direct Image calls. [Sample](../samples/rosetta_tau_function.adb)
+- **Named parameters** retains the four association/order cases and the
+  safe nested call. It prints 2, 2, 2, -2, and `Nested: 2`.
+  [Sample](../samples/rosetta_named_parameters.adb)
+
+Compared with main, the one new mapping takes Stage 1 from 93 to 94. The
+other two mappings improve their sources and the remaining stage numbers
+stay the same. The precise supported identifier is `scalar-expression-calls`.
+Broader functions, packages, generics and higher-order Function composition
+remain outside this delivery. Roots of a function remains optional.
+
+The Sol High preparation and earlier task/source reviews remain in each
+record's prior-review chain. The delivery lead’s final evidence reconciliation
+used the harness-recorded `gpt-6.2-astra` model at `max` reasoning effort.

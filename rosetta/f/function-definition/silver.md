@@ -1,6 +1,6 @@
 # Function definition
 
-**Candidate: proofs likely to discharge automatically.** Every product of two Factor inputs fits Product and Standard.Integer, independently of the selected examples. The sample outputs are 42, -42, 42, 0 and -1000000, with ordinary Integer Image formatting. This prepares a faithful sample mapping for an algorithm already expressible with a block body and temporary. The [assessment](../../../rosetta/assessment-scalar-expressions-20261130.md) records task fidelity, unchanged-source application evidence and the pending complete assurance checkpoint; it makes no claim about higher-order Function composition.
+**Candidate: proofs likely to discharge automatically.** Every product of two Factor inputs fits Product and Standard.Integer, independently of the selected examples. The sample outputs are 42, -42, 42, 0 and -1000000, with ordinary Integer Image formatting. This delivers a faithful sample mapping for an algorithm already expressible with a block body and temporary. The [assessment](../../../rosetta/assessment-scalar-expressions-20261130.md) records task fidelity, unchanged-source application evidence and the complete assurance and regression applicability checkpoint; it makes no claim about higher-order Function composition.
 
 Position 35 in the [progression](../../progression.md#stage-1), in stage 1.
 
@@ -22,4 +22,4 @@ Named Integer subtypes, bounded components and scalar signatures, small nonrecur
 
 Initially assessed on 2026-10-15 against page revision 415026 of the [task](https://rosettacode.org/wiki/Function_definition) by claude-sonnet-5-5 at medium effort; current confidence high. The inclusion policy is in `rosetta/coverage.json`.
 
-Revised on 2026-12-02 by Codex through targeted source review; see the [review record](../../assessment-scalar-expressions-20261130.md).
+Revised on 2026-12-03 by Codex through targeted source review; see the [review record](../../assessment-scalar-expressions-20261130.md).

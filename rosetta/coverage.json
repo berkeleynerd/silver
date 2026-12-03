@@ -27259,15 +27259,23 @@
    ],
    "size": 17,
    "approach": "Use samples/rosetta_function_definition.adb: define separate Left and Right explicit in Factor formals, with Factor ranging from -1000 through 1000, and Product from -1000000 through 1000000. The actual Ada expression-function body is is (Left * Right); no conversion, grouped formal declaration or hidden block body is needed. Main prints Multiply calls directly with Integer Image for positive, negative, zero and endpoint examples.",
-   "summary": "Every product of two Factor inputs fits Product and Standard.Integer, independently of the selected examples. The sample outputs are 42, -42, 42, 0 and -1000000, with ordinary Integer Image formatting. This prepares a faithful sample mapping for an algorithm already expressible with a block body and temporary. The [assessment](../../../rosetta/assessment-scalar-expressions-20261130.md) records task fidelity, unchanged-source application evidence and the pending complete assurance checkpoint; it makes no claim about higher-order Function composition.",
+   "summary": "Every product of two Factor inputs fits Product and Standard.Integer, independently of the selected examples. The sample outputs are 42, -42, 42, 0 and -1000000, with ordinary Integer Image formatting. This delivers a faithful sample mapping for an algorithm already expressible with a block body and temporary. The [assessment](../../../rosetta/assessment-scalar-expressions-20261130.md) records task fidelity, unchanged-source application evidence and the complete assurance and regression applicability checkpoint; it makes no claim about higher-order Function composition.",
    "confidence": "high",
    "review": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "record": "assessment-scalar-expressions-20261130.md",
-    "model": "gpt-6.1-sol",
-    "effort": "high",
-    "setting_evidence": "Lead-selected GPT-6.1 Sol / High for the December 2 metadata preparation; live runtime settings and token/cost telemetry are not independently exposed.",
-    "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Isolated rendering and focused Rosetta fixture checks are recorded separately in the linked record; complete capability assurance, final regression applicability and independent delivery review remain pending, and this preparation is not published support."
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "setting_evidence": "The delivery lead’s recorded harness turn used gpt-6.2-astra with max reasoning effort for final evidence reconciliation. The Sol High preparation and earlier task/source reviews retain their own attribution.",
+    "method": "Final delivery metadata reconciliation against the cached task, unchanged sample and delivered capability specification. The linked record distinguishes the November 30 task/source review and focused application evidence, December 2 isolated rendering and twelve fixture checks, final complete assurance, accepted regression applicability and independent delivery review. Final metadata edits have their own render and twelve applicable fixture results. Original assessment provenance and earlier review objects are preserved.",
+    "previous": {
+     "date": "2026-12-02",
+     "record": "assessment-scalar-expressions-20261130.md",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "setting_evidence": "Lead-selected GPT-6.1 Sol / High for the December 2 metadata preparation; live runtime settings and token/cost telemetry are not independently exposed.",
+     "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Isolated rendering and focused Rosetta fixture checks are recorded separately in the linked record; complete capability assurance, final regression applicability and independent delivery review remain pending, and this preparation is not published support."
+    }
    }
   },
   "Function frequency": {
@@ -43997,19 +44005,27 @@
    "summary": "The noncommutative subtraction driver visibly binds actuals by formal name and distinguishes a wrong permutation. Keep accepts the entire declared Difference range, so nesting uses the callee signature rather than specializing the result from its body or actual values. Defaults and omission are optional in the task. The [current assessment](../../../rosetta/assessment-scalar-expressions-20261130.md) preserves the earlier review and separates its four-line evidence from the changed five-line sample and final validation.",
    "confidence": "high",
    "review": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "record": "assessment-scalar-expressions-20261130.md",
-    "model": "gpt-6.1-sol",
-    "effort": "high",
-    "setting_evidence": "Lead-selected GPT-6.1 Sol / High for the December 2 metadata preparation; live runtime settings and token/cost telemetry are not independently exposed.",
-    "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Isolated rendering and focused Rosetta fixture checks are recorded separately in the linked record; complete capability assurance, final regression applicability and independent delivery review remain pending, and this preparation is not published support.",
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "setting_evidence": "The delivery lead’s recorded harness turn used gpt-6.2-astra with max reasoning effort for final evidence reconciliation. The Sol High preparation and earlier task/source reviews retain their own attribution.",
+    "method": "Final delivery metadata reconciliation against the cached task, unchanged sample and delivered capability specification. The linked record distinguishes the November 30 task/source review and focused application evidence, December 2 isolated rendering and twelve fixture checks, final complete assurance, accepted regression applicability and independent delivery review. Final metadata edits have their own render and twelve applicable fixture results. Original assessment provenance and earlier review objects are preserved.",
     "previous": {
-     "date": "2026-11-17",
-     "record": "assessment-named-scalar-arguments-20261117.md",
-     "model": "gpt-6-astra",
-     "effort": "xhigh",
-     "setting_evidence": "Project-selected lead setting; independent runtime model/effort confirmation and whole-team cost telemetry are unavailable.",
-     "method": "Static comparison with cached task revision 411871, scalar source and manifest, exhaustive independent subtraction bounds over 40,401 input pairs and exact Image formatting. Focused native sample proof/build/audit/output passed in run 20261117T030042-d612d38a0399; complete native and Lean/source/module/axiom checkpoints passed in runs 20261117T034048-8c22c1e6a33d and 20261117T064945-d458c99ae977. Final delivery evidence is tracked separately in docs/named-scalar-arguments.md."
+     "date": "2026-12-02",
+     "record": "assessment-scalar-expressions-20261130.md",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "setting_evidence": "Lead-selected GPT-6.1 Sol / High for the December 2 metadata preparation; live runtime settings and token/cost telemetry are not independently exposed.",
+     "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Isolated rendering and focused Rosetta fixture checks are recorded separately in the linked record; complete capability assurance, final regression applicability and independent delivery review remain pending, and this preparation is not published support.",
+     "previous": {
+      "date": "2026-11-17",
+      "record": "assessment-named-scalar-arguments-20261117.md",
+      "model": "gpt-6-astra",
+      "effort": "xhigh",
+      "setting_evidence": "Project-selected lead setting; independent runtime model/effort confirmation and whole-team cost telemetry are unavailable.",
+      "method": "Static comparison with cached task revision 411871, scalar source and manifest, exhaustive independent subtraction bounds over 40,401 input pairs and exact Image formatting. Focused native sample proof/build/audit/output passed in run 20261117T030042-d612d38a0399; complete native and Lean/source/module/axiom checkpoints passed in runs 20261117T034048-8c22c1e6a33d and 20261117T064945-d458c99ae977. Final delivery evidence is tracked separately in docs/named-scalar-arguments.md."
+     }
     }
    }
   },
@@ -71327,19 +71343,27 @@
    "summary": "Before candidate d there are at most d-1 <= 99 earlier contributions, so the increment guard is always true when needed. The count includes both one and N and is exact for primes and perfect squares. The task requires the first hundred results and no ten-column layout. The [current assessment](../../../rosetta/assessment-scalar-expressions-20261130.md) preserves the original assessment and earlier review provenance, and distinguishes task fidelity, focused application evidence and final capability validation.",
    "confidence": "high",
    "review": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "record": "assessment-scalar-expressions-20261130.md",
-    "model": "gpt-6.1-sol",
-    "effort": "high",
-    "setting_evidence": "Lead-selected GPT-6.1 Sol / High for the December 2 metadata preparation; live runtime settings and token/cost telemetry are not independently exposed.",
-    "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Isolated rendering and focused Rosetta fixture checks are recorded separately in the linked record; complete capability assurance, final regression applicability and independent delivery review remain pending, and this preparation is not published support.",
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "setting_evidence": "The delivery lead’s recorded harness turn used gpt-6.2-astra with max reasoning effort for final evidence reconciliation. The Sol High preparation and earlier task/source reviews retain their own attribution.",
+    "method": "Final delivery metadata reconciliation against the cached task, unchanged sample and delivered capability specification. The linked record distinguishes the November 30 task/source review and focused application evidence, December 2 isolated rendering and twelve fixture checks, final complete assurance, accepted regression applicability and independent delivery review. Final metadata edits have their own render and twelve applicable fixture results. Original assessment provenance and earlier review objects are preserved.",
     "previous": {
-     "date": "2026-11-08",
-     "record": "assessment-scalar-function-batch-20261108.md",
+     "date": "2026-12-02",
+     "record": "assessment-scalar-expressions-20261130.md",
      "model": "gpt-6.1-sol",
-     "effort": "xhigh",
-     "setting_evidence": "Lead-selected GPT-6.1 Sol / Extra High through bounded subthread controls; live runtime settings and token/cost telemetry not independently exposed",
-     "method": "Targeted comparison of all twelve captured primary tasks, merged source bytes and manifest cases with delivered language rules and the three retained independent task/domain/application-evidence reviews; original assessment provenance preserved in the linked record. Metadata reconciliation and ordinary render only; no native/Lean/application proof, build or execution rerun, and no claim of final combined tests or independent delivery acceptance."
+     "effort": "high",
+     "setting_evidence": "Lead-selected GPT-6.1 Sol / High for the December 2 metadata preparation; live runtime settings and token/cost telemetry are not independently exposed.",
+     "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Isolated rendering and focused Rosetta fixture checks are recorded separately in the linked record; complete capability assurance, final regression applicability and independent delivery review remain pending, and this preparation is not published support.",
+     "previous": {
+      "date": "2026-11-08",
+      "record": "assessment-scalar-function-batch-20261108.md",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "setting_evidence": "Lead-selected GPT-6.1 Sol / Extra High through bounded subthread controls; live runtime settings and token/cost telemetry not independently exposed",
+      "method": "Targeted comparison of all twelve captured primary tasks, merged source bytes and manifest cases with delivered language rules and the three retained independent task/domain/application-evidence reviews; original assessment provenance preserved in the linked record. Metadata reconciliation and ordinary render only; no native/Lean/application proof, build or execution rerun, and no claim of final combined tests or independent delivery acceptance."
+     }
     }
    }
   },

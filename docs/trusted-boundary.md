@@ -1493,13 +1493,29 @@ operations for each context supplied to it. The existence of the reader
 interpretation over the full native domain is a separate frontend and
 verified-contract premise. [Physical reader review and response](reviews/review-scalar-physical-library-20261202/README.md)
 
-The #444 branch assembles its single-file and packed endpoints in
-`ScalarExpressionSourceEndpoints`, with `ScalarExpressionCurrentSourceEndpoints`
-specializing the source gates to the actual compiler. These are the intended
-endpoints for the expanded expression language. Their
-[scanner-composition repair and combined validation](reviews/review-scalar-endpoints-20261202/README.md)
-remain unfinished. The retained bounded-package endpoint and its historical
-success do not establish correspondence for the changed expression callbacks.
+The current expression-call language assembles its worker-backed single-file
+and packed endpoints in `ScalarExpressionSourceEndpoints`, with
+`ScalarExpressionCurrentSourceEndpoints` specializing the source gates to the
+actual compiler in `Silver.ScalarFunctions.Initializers.CurrentSource`.
+`CurrentSource.Correspondence` contains the predicate source checks and worker
+scanner interpretation. The packed theorem additionally returns
+`ApplicationPackageSourceBridge.Actual.CheckedSource`, including the current
+package completion, Main, statement and call gates. The
+[delivery checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
+records the current combined validation. The
+[scanner-composition repair](reviews/review-scalar-endpoints-20261202/README.md)
+and [final review response](reviews/review-scalar-final-proof-20261203/README.md)
+retain the focused scopes and repairs.
+
+The retained `ApplicationPackageOriginalSourceAssurance` and
+`ApplicationPackageModelImports` modules now expose their conditional pipeline
+in `ApplicationPackageOriginal.Model`. Supplied `Imports` provides the completion
+and Main libraries and reader identities used by that model. Its shared wrapper
+and declaration source checks do not identify those libraries with the current
+physical package scanner. The historical bounded-package checkpoint and this
+conditional model therefore supply no substitute for the current packed source
+and execution connection. Neither endpoint family removes the physical worker
+execution/native-contract or external-tool premises described above.
 
 Handwritten modules fix the source bindings for the actual recognizer
 specifications/bodies, lexical and context/name helpers, bounded and scalar

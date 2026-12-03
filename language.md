@@ -1,12 +1,11 @@
 # Silver language specification
 
-This development snapshot includes the intended scalar expression-call,
-initializer and expression-function rules for
-[#444](https://github.com/berkeleynerd/silver/issues/444). Implementation,
-complete assurance and delivery remain unfinished; the
-[capability record](docs/scalar-expression-calls.md) records that status and the
-remaining source-correspondence and producer-completion work. The rules below
-do not claim that the development compiler has passed those checkpoints.
+The scalar expression-call, initializer and expression-function rules for
+[#444](https://github.com/berkeleynerd/silver/issues/444) are supported within the
+rules below. The [delivery checkpoint](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
+records complete Linux x86-64 native and Lean/actual-source assurance, applicable
+regression coverage and independent review on the final implementation inputs.
+Earlier checkpoints retain their original input scope.
 
 The bounded-library-package fragment for [#416](https://github.com/berkeleynerd/silver/issues/416)
 is implemented within the rules below. The

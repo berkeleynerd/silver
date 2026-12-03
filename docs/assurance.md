@@ -82,18 +82,18 @@ native callees on successful and rejected paths, with their reached-state
 preconditions; the complete audit includes the concrete `Actual.modelImports`
 witness and `model_imports_nonempty` theorem.
 
-The [current capability checkpoint](bounded-library-packages.md#external-review-validation--2026-11-30)
+The [November 30 capability checkpoint](bounded-library-packages.md#external-review-validation--2026-11-30)
 separates complete proof evidence, regression applicability and readiness.
 The [earlier reconciliation](bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
 and its `bfe6f52743` closing verdict retain their original input scope. Examples
 exercise the universal/source argument below and do not replace it.
-`ApplicationPackageOriginalSourceAssurance` connects accepted native `Analyze`
-execution on the original specification/body/Main Bundle to source-derived
+On those recorded inputs, `ApplicationPackageOriginalSourceAssurance` connected
+accepted native `Analyze` execution on the original specification/body/Main Bundle to source-derived
 declaration and routine inventories, checked effects, initialization and runtime
-safety. It constructs the authoritative-source interpretation internally from
+safety. It constructed the authoritative-source interpretation internally from
 the native import meanings, preserving the same Bundle through parsing,
-generation, proof and build. The source witness carries syntax and reader
-relations; semantic checking and discharge are derived conclusions.
+generation, proof and build. The source witness carried syntax and reader
+relations. Semantic checking and discharge followed from those relations.
 
 The [assembled-chain review](reviews/review-packages-final-chain-43d569b217.md)
 identified two missing joins, repaired and independently reviewed in the
@@ -125,10 +125,29 @@ generation and build operations on the original Bundle, with one artifact whose
 execution agrees with every original reading. The separate closed import model
 establishes joint inhabitation of the package reader/library assumptions. Neither
 model verifies GNATprove or GNAT or removes the external-tool premises above.
-The package source endpoint and both models are imported by the whole-project
-root and covered by the [complete audit](evidence/bounded-library-packages-416-20261129/external-review-validation/lean-source-complete/README.md).
+That checkpoint's package source endpoint and both models were covered by its
+[complete audit](evidence/bounded-library-packages-416-20261129/external-review-validation/lean-source-complete/README.md).
+The current `ApplicationPackageOriginalSourceAssurance` and
+`ApplicationPackageModelImports` modules expose the retained pipeline in
+`ApplicationPackageOriginal.Model`. Its `Imports` supplies completion/Main
+libraries and reader identities. The physical package scanner is covered by
+the current source endpoint in the next paragraph.
 
-For the scalar calls in expressions under development in #444, the package
+For the current expression-call language, `ScalarExpressionSourceEndpoints`
+assembles the worker-backed single-file and packed pipelines, and
+`ScalarExpressionCurrentSourceEndpoints` specializes their source gates to the
+actual compiler. Its namespace is
+`Silver.ScalarFunctions.Initializers.CurrentSource`.
+`CurrentSource.Correspondence` contains the predicate source checks and worker
+scanner interpretation. `CurrentSource.packed` additionally returns
+`ApplicationPackageSourceBridge.Actual.CheckedSource`, pinning the current
+package declarations, completions, Main, statements and calls alongside the
+worker interpretation and checked execution on the same Bundle. The
+[delivery checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
+records validation of these current endpoints separately from the historical
+package checkpoint and retained model theorems.
+
+For the scalar calls in expressions delivered in [#444](scalar-expression-calls.md#delivery-assurance-and-validation), the package
 tool model has a separate consistency theorem. For each supplied compilation
 context, `CurrentTools.model_tool_contract` constructs operations satisfying
 its `ToolContract`. `PackedReaders.ofSource` takes the workers that interpret
@@ -192,7 +211,7 @@ report envelope within the existing allocation. Its
 [bounded review](reviews/review-scalar-function-capacity-20261107.md) does not
 replace complete compiler proof or the final Lean/source audit.
 
-The [in-progress expression-call batch](scalar-expression-calls.md) adds
+The [expression-call delivery](scalar-expression-calls.md) adds
 expression-function source forms under #464. The pinned producer can expose a
 visible expression body's defining equation and import earlier definitions
 transitively, even with `--no-inlining`. Those hypotheses are separate from
@@ -201,10 +220,11 @@ external Main calling a package-body completion uses its standard post and the
 producer's refinement mask; callers inside the package body may see the
 refinement. The [producer review and response](reviews/review-expression-function-producer-20261130.md)
 distinguish those source rules from the captured solver tasks and retain the
-observed search-cost increase. Original-source reading, full-domain body checks,
-complete producer/check coverage and the integrated endpoints remain required
-before this batch is supported. The existing explicit physical-tool completion
-premise below remains unchanged; matching normalized schemas do not permit
+observed search-cost increase. The [delivery checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
+records original-source reading, full-domain body checks, complete modeled
+producer/check coverage and integrated endpoint validation. The existing explicit
+physical-tool completion premise below still applies. Matching normalized
+schemas do not permit
 substituting one physical task's success for another's.
 
 ## Small nonrecursive scalar procedures

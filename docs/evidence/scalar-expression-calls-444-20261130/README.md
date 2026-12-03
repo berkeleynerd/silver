@@ -1,11 +1,11 @@
-# Scalar expression capability: planning and focused implementation evidence
+# Scalar expression capability evidence
 
-This packet supports #444 / milestone 29 and the first increment #461. It
-contains bounded source/design analyses, experimental producer evidence and
-canonical focused implementation checks.
-It is not a complete native or Lean assurance checkpoint and does not establish
-support for the planned language. The authorization is on main through PR #460;
-the capability plan is in `docs/scalar-expression-calls.md`.
+The December 3 delivery covers the compiler proof, the complete Lean source
+and axiom audit, and all 874 regression identities for milestone 29. The
+dated sections preserve the original observations, failed attempts and
+intermediate proof scopes. The owner authorized this batch through PR #460.
+[Capability and limits](../../scalar-expression-calls.md#delivery-assurance-and-validation)
+[Final regression and review records](#final-regressions-rosetta-and-independent-review)
 
 ## Inputs and observations
 
@@ -4596,3 +4596,61 @@ this final proof snapshot. All 154 native repository inputs matched in the
 working checkout and Git tree. All 12 selected tool binaries matched. The
 earlier comparison documents the three checkout-local differences and one
 additional unselected index file. [Final native comparison](native-terminal-20261203/final-delivery-input-comparison.json.gz)
+
+## Final regressions, Rosetta and independent review
+
+The original complete run `20261202T131914-f4affa55c834` reported 869
+passes, three failures and one error among 873 identities. The independent
+review resolved the final 874 distinct identities, checked the changed test
+fixture and its dependencies, and accepted 832 results from the original run.
+Every one of its four unsuccessful identities passed in the final 25.
+[Independent regression review](../../reviews/review-scalar-regression-closure-20261203.md)
+[Identity partitions and input hashes](regression-20261203/final-acceptance.json.gz)
+
+| Fresh evidence | Unique identities | Managed result |
+| --- | ---: | --- |
+| Nominal-array initializer | 1 | [20261203T003033-ab0362873591](runs/20261203T003033-ab0362873591/native.log.gz) |
+| Counted-bound controls | 4 | [20261203T003049-7272da2061bc](runs/20261203T003049-7272da2061bc/native.log.gz) |
+| Proof, source and platform fixtures | 25 | [20261203T155436-cce31f307344](runs/20261203T155436-cce31f307344/native.log.gz) |
+| Rosetta fixtures on final metadata | 12 | [20261203T160115-90e6b1ca9f27](runs/20261203T160115-90e6b1ca9f27/native.log.gz) |
+
+The 42 fresh results and 832 retained successes are disjoint. The additional
+25-test run at the host's 8 MiB soft stack passed and is excluded from that
+total. Its replacement ran at the documented 16 MiB setting on guest CPUs
+0–7. The reviewer observed that limit in the parent, unittest child and Lake
+fixture. The Rosetta parent had the same limit and its child inherited it.
+The two accepted invocations took 284.233 and 12.209 managed seconds.
+[Additional run](runs/20261203T154916-eeaa579bd0ae/events.jsonl.gz)
+[25-test launch](regression-20261203/final25-launch-settings.json.gz)
+[Rosetta launch](regression-20261203/rosetta12-launch-settings.json.gz)
+
+The final renderer processed 1,782 cached tasks. Function definition adds
+one faithful mapping, bringing Stage 1 from 93 to 94 relative to main.
+Tau function and Named parameters improve existing mappings. All three
+samples retain their application proof, build and execution evidence.
+[Render log](runs/20261203T160049-e687acc47f95/native.log.gz)
+[Mapped interfaces and outputs](../../../rosetta/assessment-scalar-expressions-20261130.md#final-delivery-reconciliation--2026-12-03)
+
+Independent closing review checked the final proof source at `d5ad252c38`,
+both complete assurance results and the 12 final public documentation and
+Rosetta files over `b0a484f79e`. It verified the corrections to the
+package-specification declaration wording and the reference to the current
+physical package endpoint. The final readback matched all 2,626 Lean source
+hashes, both tools, all 2,518 prepared proof inputs and all 65 Python test
+sources. Six prose files received editorial corrections after the regression
+review's byte observation. All 2,856 prepared Rosetta inputs still matched.
+The sole change among the final 25's 2,856 captured inputs was
+`rosetta/coverage.json`, which the 25 tests do not read and which the
+final twelve exercise. [Closing source and evidence review](../../reviews/review-scalar-closing-source-evidence-20261203.md)
+[Input and attribution readback](regression-20261203/final-input-and-review-readback.json.gz)
+
+| Closing role | Recorded harness model and effort | Turn elapsed | Input tokens (cached) | Output tokens |
+| --- | --- | ---: | ---: | ---: |
+| Independent source and assurance review | GPT-6.2 Astra, Max | 1,270.272 s | 8,831,333 (8,770,176) | 18,880 |
+| Independent regression applicability | GPT-6.1 Sol, High | 930.812 s | 5,826,349 (5,779,584) | 24,182 |
+
+The delivery lead ran at GPT-6.2 Astra, Max. The review intervals include
+waiting for inputs and overlap. Billing and whole-team cost were unavailable.
+The last managed test finished 73 h 35 min 54 s after authorization PR #460
+merged, including the service restart and overlapping implementation,
+validation and review work. Current validation was on Linux x86-64.

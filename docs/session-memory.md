@@ -1,5 +1,18 @@
 # Session memory
 
+## 2026-12-03 — Scalar expression delivery for owner review
+
+The owner instructed the team to proceed through validation and a reviewable
+PR for the scalar expression batch authorized on November 30. The delivery
+includes ordinary checked Integer operators, nested typed scalar calls,
+declaration initializers and bounded expression functions. The Linux
+assurance and regression reviews are complete. The implementation is on
+PR #466 for the owner's separate merge decision. The existing Ravenscar and
+Jorvik order remains recorded in the roadmap. CLI memory was disabled.
+[PR #466](https://github.com/berkeleynerd/silver/pull/466)
+[Delivery scope and evidence](scalar-expression-calls.md#delivery-assurance-and-validation)
+[Roadmap](../roadmap.md#near-term-feature-queue)
+
 ## 2026-12-02 — Diagnose solver limits and repair contracts first
 
 The owner requested a summary of native solver timeout/memory failures and

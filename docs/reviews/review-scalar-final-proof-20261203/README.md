@@ -31,3 +31,14 @@ Focused package and complete kernel validation are still pending.
 The reviewer did not re-execute any assurance checkpoint and disclosed several
 untraced details. Its findings do not establish complete native/Lean/regression
 coverage. The separate evidence packet retains those results and limitations.
+
+## December 3 final disposition
+
+All six package/public callers and the complete 2,516-module audit passed
+on the source carrying the N1 dispatch gate and the N2 current package
+correspondence. The delivery wording requested by N5 now identifies the
+current physical endpoint and the historical conditional model. Independent
+closing review verified the final wording against the proof source. N3 and
+N4 retain their reviewed native-contract and scanner-result arguments.
+[Closing review](../review-scalar-closing-source-evidence-20261203.md)
+[Complete assurance and regression evidence](../../scalar-expression-calls.md#delivery-assurance-and-validation)

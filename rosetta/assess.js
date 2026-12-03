@@ -1,6 +1,6 @@
-// Prepared #444/#465 delivery metadata on an isolated branch; complete assurance,
-// final regression applicability and independent delivery review remain pending.
-// These inputs do not publish support before their reviewed integration.
+// #444/#465 delivery metadata; complete assurance, regression applicability and
+// independent review are recorded in docs/scalar-expression-calls.md and the
+// linked sample assessment. Feature merge requires the owner's instruction.
 export const meta = {
   name: 'rosetta-silver-coverage',
   description: 'Assess Rosetta Code tasks for Silver: language surface, proof outlook and size, one agent per task',

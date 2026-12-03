@@ -1,6 +1,6 @@
 # Scalar expression calls and ordinary operators
 
-**Authorized capability plan, 2026-11-30; implementation underway, validation incomplete.**
+**Implemented and validated on Linux x86-64, 2026-12-03.** Feature merge awaits the owner’s separate instruction.
 The owner selected [#444](https://github.com/berkeleynerd/silver/issues/444)
 after the language-planning cleanup and instructed **“Proceed.”** The
 [dated authorization](session-memory.md#2026-11-30--scalar-expression-calls-and-ordinary-operators-selected)
@@ -10,9 +10,10 @@ merge `91bc7c0074`. [Milestone 29](https://github.com/berkeleynerd/silver/milest
 protected objects #417. The remaining Ravenscar order and immediate Jorvik
 reassessment #422 then resume. Feature merge remains a separate owner decision.
 
-This record plans a change to the current language; it establishes no new
-support or proof result. [language.md](../language.md) and the
-[catalogue](../catalogue/silver.json) remain authoritative for current support.
+This record describes the delivered bounded change to the current language and
+its [delivery evidence](#delivery-assurance-and-validation).
+[language.md](../language.md) and the [catalogue](../catalogue/silver.json) remain
+authoritative for current support.
 The [Oracle](../oracle.md) is unchanged: admission must be decidable, every
 admitted program must automatically discharge all required obligations over all
 permitted inputs and compositions, and the source admitted, proved and compiled
@@ -32,7 +33,7 @@ call ordering, effect summaries and actual-source proofs in one batch.
 | --- | --- | --- |
 | [Tau function](../rosetta/t/tau-function/task.wiki), existing [sample](../samples/rosetta_tau_function.adb) | Preserve all 100 inputs `1 .. 100` and their divisor-count output; call `Tau(N)` directly in `Integer'Image` and the output expression. Keep its declared result interval `0 .. 100`. | Improve an already supported mapping; no new task count. |
 | [Named parameters](../rosetta/n/named-parameters/task.wiki), existing [sample](../samples/rosetta_named_parameters.adb) | Preserve positional, reordered named, mixed and reversed-value calls and results `2, 2, 2, -2`; use direct Image calls and a safe nested named-call example. Inner declared result ranges must fit outer formal ranges. | Improve an already supported mapping; no new task count. |
-| [Function definition](../rosetta/f/function-definition/task.wiki) | Define `Multiply` with two arguments returning their product, using separate explicit `in` formals and named Integer subtypes, for example inputs `-1000 .. 1000` and result `-1000000 .. 1000000`. Demonstrate ordinary `A * B`, the selected expression-body syntax and direct Image calls, with independent positive, negative and zero expected results. | Target one new delivered sample/assessment mapping after proof/build/execution and task review. |
+| [Function definition](../rosetta/f/function-definition/task.wiki) | Define `Multiply` with two arguments returning their product, using separate explicit `in` formals and named Integer subtypes, for example inputs `-1000 .. 1000` and result `-1000000 .. 1000000`. Demonstrate ordinary `A * B`, the selected expression-body syntax and direct Image calls, with independent positive, negative and zero expected results. | One new delivered sample/assessment mapping with applicable proof/build/execution and task review recorded below. |
 
 Function definition is already expressible using a block-bodied function and
 temporary; its new mapping is a delivery/reassessment gain, not evidence that
@@ -63,7 +64,7 @@ Each issue includes implementation, focused verification, review and final
 evidence-applicability checks. A newly discovered semantic mechanism requires a
 recorded scope reassessment before another expensive integrated run.
 
-## Planned semantics and preserved boundaries
+## Semantics and preserved boundaries
 
 Functions retain current signatures, declared domains, visibility and effects.
 Integer results contribute exactly their complete declared result interval;
@@ -177,22 +178,23 @@ callable initialization and adds no executable elaboration statements or pragmas
 
 ## Position and residual-scope matrix
 
-This matrix is the planning checklist for identified positions and interactions.
-It is not a claim that they are implemented. At #465 closure, replace pending
-choices with delivered evidence, a scoped open successor, or a deliberate limit
-and rationale under [planning](planning.md#delivery-batches).
+This matrix records delivered coverage and retained limits for the identified
+positions and interactions. The [delivery checkpoint](#delivery-assurance-and-validation)
+links complete assurance, focused evidence and accepted regression coverage.
+Scoped successors and deliberate limits retain their reasons under
+[planning](planning.md#delivery-batches).
 
-| Position or interaction | Planned coverage or retained limit | Owner |
+| Position or interaction | Delivered coverage or retained limit | Issue or disposition |
 | --- | --- | --- |
 | Scalar Integer/Boolean assignment; arithmetic/grouping | Typed call results under ordinary operators and Boolean forms; retain destination ranges and incoming target reads. | #461/#462 |
 | `if`/`elsif`, relations, Boolean logic | Both relation operands; bare/grouped Boolean calls; `not`, eager and short-circuit forms in every existing enclosing scope; no exported call predicates. | #462 |
 | Ordinary function terminal return | Integer/Boolean expression calls, nested calls and operators; retain single terminal return, full result domains and nonempty Integer result rules. | #462 |
-| Image and String consumers | Calls in `Integer'Image` under existing output, concatenation, String assignment and comparison positions; initializer consumers additionally require the declaration model. No new String/Character results or conversion. | #462/#463 |
+| Image and String consumers | Calls in `Integer'Image` under existing output, concatenation, String assignment and comparison positions. Initializer consumers use the concrete-store/abstract-environment declaration model. No new String/Character results or conversion. | #462/#463 |
 | Integer/Boolean array-cell RHS | Typed call expressions/conditions with incoming-state index/RHS checking; preserve component semantics and enclosing-scope availability. | #462 |
-| Integer/Boolean array read/write subscript | Safe declared call-result intervals and ordinary spelling; propagate existing recursive array-read restrictions through actuals, including named-array interactions, without admitting otherwise excluded component reads. | #461/#462 |
+| Integer/Boolean array read/write subscript | Safe declared call-result intervals and ordinary spelling. Existing recursive array-read restrictions propagate through actuals, including named-array interactions, without admitting otherwise excluded component reads. | #461/#462 |
 | Character read and String element target index | Scalar calls in fixed-bound String indexes with existing bound/nonempty checks; dynamic-length indexing stays excluded. | #462 |
 | String slice endpoints | Calls wherever existing nonstatic endpoints are legal; retain static conditional-region endpoints and exact-bound requirements. | #462/#463 |
-| Counted-loop lower/upper bounds | Both bounds, reverse/null/nested loops; capture before mutable widening and retain binder hiding. Account for array reads inside call actuals under the current constant/read-only-component bound restriction. | #462 |
+| Counted-loop lower/upper bounds | Both bounds, reverse/null/nested loops. Capture before mutable widening and retain binder hiding. Array reads inside call actuals retain the constant/read-only-component bound restriction. | #462 |
 | Scalar input actuals and named-array inputs | Positional/named/mixed/reordered nested scalar calls; preserve same incoming state, exact named-array identity, bare array inputs, writable bare-name and transitive alias rules. | #462 |
 | Procedure ordered `out` prefix | Calls in Integer/Boolean RHSs using the same pre-output frame for every prefix expression; no direct or nested actual read of any `out`, including a previously initialized output. Preserve order and full declared writable ranges at ordinary body entry. | #462 |
 | Main scalar declaration initializer | Concrete ordered snapshots and sound abstract declared-result values, including qualified package calls, prior-value copies and Boolean results; retain self/forward/cycle exclusion. | #463 |
@@ -200,10 +202,10 @@ and rationale under [planning](planning.md#delivery-batches).
 | Main String/Character initializer | Nested Image arguments, slice endpoints and Character indexes; preserve exact String endpoint/length and fixed-bound index rules. | #463 |
 | Main-local routine scalar initializer | Earlier-call results over existing initializer-readable operands, with per-invocation snapshot semantics; formal/outer/package access remains outside this batch. | #463; broader frame #446 |
 | Package-routine scalar initializer | Earlier-completed calls in the existing formal/capture frame, including zero-formal calls and full declared state/formal domains. | #463 |
-| Expression-function declaration/body | Existing Main-local and package-body Integer/Boolean definitions, nested calls, ordinary operators, matching specs and exact author source; establish producer termination/report alternatives. Package-spec definitions remain excluded to retain explicit body completions. No hidden ordinary-body rewrite. | #464 |
-| Package constant/private-state object elaboration | Keep callable initialization excluded; package elaboration/dependency changes are not needed for expression composition. | Deliberate existing package limit |
+| Expression-function declaration/body | Existing Main-local and package-body Integer/Boolean definitions, nested calls, ordinary operators, matching specs and exact author source. Producer termination/report alternatives are covered by the final checkpoint. Package-spec definitions remain excluded to retain explicit body completions. No hidden ordinary-body rewrite. | #464 |
+| Package constant/private-state object elaboration | Package elaboration keeps its existing call-free dependency model. | Deliberate existing package limit |
 | Ada-static bounds, choices and guard thresholds | Ordinary operator spelling/`abs` subject to static legality; user calls remain nonstatic even for singleton result ranges. | #461/#463; retained Ada-static boundary |
-| Same-level operator chains | Checked left association selected from the first producer round; implement the narrow application advisory classification and complete semantic/source/discharge evidence. Preserve explicit grouping and all intermediate checks. | #461 |
+| Same-level operator chains | Checked left association selected from the first producer round. The narrow application advisory classification and complete semantic/source/discharge evidence are included in the final checkpoint. Preserve explicit grouping and all intermediate checks. | #461 |
 | Broader signatures, effects and routine frames | No new String/Character/array results, writable arrays, captures, nested declarations, I/O, early returns or general recursion; these are independent forms rather than prerequisites for this typed surface. | Deliberate bounded scope; #446 retains its frame remit |
 | Protected/time calls and operators | No such application construct is currently admitted; review composition when the subsequent Ravenscar increments select them. | #417/#420 and their shared assurance |
 
@@ -324,7 +326,7 @@ Record exact implementation/review targets, managed run IDs, evidence reuse,
 failed/interrupted attempts and repair causes on the issues with detailed
 evidence here. At delivery record elapsed time, overlapping runs/pauses,
 expensive checkpoint attempts and actual mapping gains separately from improved
-samples. No such implementation or validation result is claimed by this plan.
+samples. Actual final results are recorded in the delivery checkpoint below.
 
 ## Documentation and Rosetta closure
 
@@ -367,6 +369,107 @@ to this documentation subthread; do not infer them from selected labels or saved
 defaults. This plan was prepared by static document/issue inspection only: no
 build, test, native proof or Lean proof was run for it.
 
+## Delivery assurance and validation
+
+Linux x86-64 validation covers implementation snapshot
+`d5ad252c3851d2ce365a5aadc0e496d0b2e4a96f`. The owner authorized delivery
+through a reviewable [PR #466](https://github.com/berkeleynerd/silver/pull/466).
+
+- **Compiler and library proof.** Native run `20261202T150232-bff294c5404c`
+  discharged 22,324 checks across 81 units and 1,407 entities, with zero
+  justified or unproved checks. Every timeout or memory-limited solver attempt
+  had a Valid alternative on the same proof-tree node under the 60-second,
+  1,000 MiB policy. All 154 native repository files in the working tree and
+  committed snapshot, and all 12 selected tool binaries, matched the
+  successful run. [Native evidence](evidence/scalar-expression-calls-444-20261130/README.md#native-completion-and-static-header-callers--december-3-0041-utc)
+  [Final input comparison](evidence/scalar-expression-calls-444-20261130/native-terminal-20261203/final-delivery-input-comparison.json.gz)
+- **Complete Lean and source audit.** `20261203T154755-d65493df8f4c` checked
+  all 2,516 project modules and audited 260,388 declarations. The audit found
+  only `propext`, `Classical.choice` and `Quot.sound`. All 2,626 captured
+  sources, two tools and 2,518 prepared inputs matched. The incremental check
+  reused verified objects with two workers, two Lean threads per process and
+  a 24 GiB per-process ceiling. Its build took 16.269 seconds and its fresh
+  audit took 8.697 seconds. Separate kernel replay was outside this run.
+  [Complete record](evidence/scalar-expression-calls-444-20261130/README.md#complete-native-input-and-lean-assurance-december-3-at-1549-utc)
+- **Repair history.** Complete attempt `20261203T014526-6ff4a50c1a64` was
+  interrupted after stale package-source checks and an initializer grammar
+  mismatch surfaced and three processes exited 137 during severe host memory
+  pressure. The repaired helpers passed `20261203T022911-59747774204d`.
+  Two checks reached the 24 GiB kernel limit in `20261203T023607-325a774cb4fe`
+  and passed at the same ceiling in `20261203T122217-eea517b60cb8` after
+  splitting the 292-token flow contract into lexical clauses. All twelve
+  newly imported audit leaves passed `20261203T123331-2f4fbd1af155`.
+  The next package attempt, `20261203T123518-17aee2401af5`, hit the same
+  limit at the 333-token `Expression_Step` declaration. Its repaired complete
+  module passed `20261203T142211-e88fc58fb393` and all six package/public
+  callers passed `20261203T153748-0fbd869f8f8d`. The second complete attempt,
+  `20261203T153939-82d8e6363584`, stopped on adjacent declaration comments.
+  The corrected source bridge and both direct callers passed
+  `20261203T154626-cc1d64e6219b` before the successful complete audit.
+  [Kernel-limit evidence](evidence/scalar-expression-calls-444-20261130/README.md#expression_step-contract-recovery-and-package-callers-december-3-at-1539-utc)
+- **Regression coverage.** The original 873-identity full run
+  `20261202T131914-f4affa55c834` remains failed. The accepted final inventory
+  comprises **832 applicable retained successes and 42 fresh successes**,
+  covering 874 distinct identities. The replacements are four counted-bound
+  tests, one nominal-array initializer, 25 proof-dependent tests and 12
+  Rosetta tests. `20261203T155436-cce31f307344` passed all 25 final selectors
+  with the documented 16 MiB Linux stack, including the expanded audit-root
+  private-axiom fixture. The earlier 24-test run used pre-repair inputs and
+  the additional successful 25-test run used an 8 MiB stack. The final
+  Rosetta render `20261203T160049-e687acc47f95` and all 12 fixture identities
+  in `20261203T160115-90e6b1ca9f27` passed on the delivered metadata.
+  [Regression acceptance](reviews/review-scalar-regression-closure-20261203.md)
+- **Independent review.** Claude Fable 5.2 Max reviewed the four documented
+  proof boundaries at `d8e5161c27`. Its missing Main dispatch gate was added
+  to `WorkerSource.Sources`, and the source wording now identifies the
+  current package source aggregate. The Fable response retains the native
+  contract and scanner-result reasoning and the final wording disposition.
+  Subsequent Astra Max reviews checked the migrated source gates, audit-leaf
+  inventory, all 292 flow-contract tokens and seven wrapper fields, and the
+  complete `Expression_Step` selection against the authoritative Ada.
+  Closing review reconciled the final source delta, native input binding,
+  exact Lean module inventory and assumptions. [Fable review and response](reviews/review-scalar-final-proof-20261203/README.md)
+  [Source migration](reviews/review-scalar-source-repair-20261203.md)
+  [Flow contract](reviews/review-scalar-flow-contract-memory-20261203.md)
+  [Expression step](reviews/review-scalar-expression-step-transport-20261203.md)
+  [Closing source and evidence review](reviews/review-scalar-closing-source-evidence-20261203.md)
+
+The source chain uses `ScalarExpressionCurrentSourceEndpoints` in
+`Silver.ScalarFunctions.Initializers.CurrentSource`. Its `packed` theorem
+carries `ApplicationPackageSourceBridge.Actual.CheckedSource` with the
+worker-backed checked execution for the same workers. The retained
+`ApplicationPackageOriginal.Model` pipeline is conditional on the supplied
+libraries and reader identities. The trusted boundary records the native
+contracts, physical-reader and tool premises.
+[Assurance argument](assurance.md#bounded-library-packages)
+[Trusted boundary](trusted-boundary.md#source-correspondence-and-semantic-assumptions)
+
+The three sample sources, manifest cases and focused application evidence
+retain the exact task interfaces and outputs. Function definition adds one
+faithful mapping, taking Stage 1 from 93 to 94 compared with the target on
+main. Tau function and Named parameters improve existing mappings. The
+supported identifier is `scalar-expression-calls`. Broader functions,
+packages and higher-order Function composition have their own scope.
+[Sample assessment](../rosetta/assessment-scalar-expressions-20261130.md#final-delivery-reconciliation--2026-12-03)
+
+The matrix above records the positions delivered and their bounds. Main-local
+initializer frames beyond the bounded model remain with #446. Package
+specifications contain function declarations. A matching package-body
+completion may be an expression function. Package
+object elaboration stays call-free. Calls remain nonstatic in Ada-static
+positions. Wider signatures, writable arrays, captures, routine I/O, early
+returns and recursion remain independent capabilities. Protected/time
+interactions are tracked by #417/#420 and their shared assurance.
+
+The final required managed test ended 73 hours, 35 minutes and 54 seconds
+after authorization PR #460 merged. That wall interval includes the recorded
+service-restart pause and overlapping proof, regression and review work.
+The two full native attempts, failed original full regression, three complete
+Lean attempts, focused repairs and exact outcomes are retained separately.
+Earlier dated status records preserve what each checkpoint had established.
+[Implementation rounds](#implementation-rounds)
+[Evidence and attempt history](evidence/scalar-expression-calls-444-20261130/README.md)
+
 ## Implementation rounds
 
 Draft [PR #466](https://github.com/berkeleynerd/silver/pull/466) carries this
@@ -374,7 +477,8 @@ batch. The [first evidence packet](evidence/scalar-expression-calls-444-20261130
 retains the design reports, producer inputs, original outputs and failed attempts.
 The [independent association review](reviews/review-scalar-operators-association-20261130.md)
 accepts the existing pinned premise and records the remaining evidence limits.
-Current supported-language claims have not changed.
+The checkpoint above records final support and evidence. The dated rounds
+retain their original scopes and outcomes.
 
 | UTC, 2026-11-30 | Work and selected settings | Result and next check |
 | --- | --- | --- |

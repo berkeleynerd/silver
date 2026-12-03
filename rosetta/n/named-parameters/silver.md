@@ -22,4 +22,4 @@ Small nonrecursive scalar functions, named scalar arguments, named Integer subty
 
 Initially assessed on 2026-10-15 against page revision 411871 of the [task](https://rosettacode.org/wiki/Named_parameters) by claude-opus-5-5 at high effort; current confidence high. The inclusion policy is in `rosetta/coverage.json`.
 
-Revised on 2026-12-02 by Codex through targeted source review; see the [review record](../../assessment-scalar-expressions-20261130.md).
+Revised on 2026-12-03 by Codex through targeted source review; see the [review record](../../assessment-scalar-expressions-20261130.md).

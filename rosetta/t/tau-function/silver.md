@@ -23,4 +23,4 @@ Named Integer subtypes, bounded components and scalar signatures, small nonrecur
 
 Initially assessed on 2026-10-15 against page revision 413079 of the [task](https://rosettacode.org/wiki/Tau_function) by claude-sonnet-5-5 at medium effort; current confidence high. The inclusion policy is in `rosetta/coverage.json`.
 
-Revised on 2026-12-02 by Codex through targeted source review; see the [review record](../../assessment-scalar-expressions-20261130.md).
+Revised on 2026-12-03 by Codex through targeted source review; see the [review record](../../assessment-scalar-expressions-20261130.md).

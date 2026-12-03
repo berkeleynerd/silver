@@ -39,21 +39,23 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Selected next, 2026-11-30: scalar expression calls and ordinary operators
+**Implemented and validated, 2026-12-03: scalar expression calls and ordinary operators
 [#444](https://github.com/berkeleynerd/silver/issues/444).** The owner
 [authorized this batch](docs/session-memory.md#2026-11-30--scalar-expression-calls-and-ordinary-operators-selected)
 through [PR #460](https://github.com/berkeleynerd/silver/pull/460) after the planning
 cleanup. [Milestone 29](https://github.com/berkeleynerd/silver/milestone/29),
 **Scalar expression calls and ordinary operators**, contains the
-[bounded capability plan](docs/scalar-expression-calls.md) and all five increments
+[bounded capability record](docs/scalar-expression-calls.md) and all five increments
 below, recorded together before implementation. It covers typed executable
 expression calls and nested actuals, ordinary Integer spelling/signs/`abs`,
 Main/local initializer calls and expression-function bodies. Tau function and
-Named parameters improve existing Rosetta mappings; Function definition targets
-one new faithful sample/assessment mapping. Current support remains as specified
-in language.md; this plan claims no implementation or validation result.
+Named parameters improve existing Rosetta mappings. Function definition adds
+one faithful sample/assessment mapping, taking Stage 1 from 93 to 94 mappings.
+The [delivery checkpoint](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
+records complete assurance, applicable regressions and independent review.
+Feature merge still awaits the owner's separate instruction.
 
-| Order | Planned increment | Issue |
+| Order | Delivery increment | Issue |
 | --- | --- | --- |
 | 1 | Ordinary Integer operators, checked precedence and pinned producer behavior | [#461](https://github.com/berkeleynerd/silver/issues/461) |
 | 2 | Typed expression calls at every selected executable position, including output prefixes and transitive effects | [#462](https://github.com/berkeleynerd/silver/issues/462) |
@@ -63,24 +65,22 @@ in language.md; this plan claims no implementation or validation result.
 
 The dependency order is #461 → #462 → #463/#464 → #465, with one shared final
 checkpoint after focused complete-contract and relevant full-domain Lean checks.
-The current endpoint review follow-through [#470](https://github.com/berkeleynerd/silver/issues/470)
-is required within #465: retain canonical source readings and complete ordered
-check inventories before connecting the new program model to the tool pipeline.
-It adds no language scope or deferred successor task.
+The endpoint review follow-through [#470](https://github.com/berkeleynerd/silver/issues/470)
+is included in the final checkpoint. Canonical source readings and complete
+ordered check inventories feed the physical tool pipeline.
 The precise Rosetta mapping is tracked by [stage issue #471](https://github.com/berkeleynerd/silver/issues/471)
-for `scalar-expression-calls`: Function definition adds one mapping, while Tau
-function and Named parameters improve existing mappings. The draft render's
-Stage 1 placement remains conditional on this capability's final assurance and
-delivery; the broader function, package and array identifiers remain separate.
+for `scalar-expression-calls`. Function definition adds one mapping, and Tau
+function and Named parameters improve existing mappings. The final assurance
+and delivery checkpoint establishes this identifier's Stage 1 placement.
+Broader function, package and array identifiers have their own scope.
 The [first producer round](docs/scalar-expression-calls.md#first-producer-round-and-association-decision--2026-11-30)
-selects checked left-associated same-level chains under the existing pinned
-GNAT/SPARK premise, with a narrowly classified application advisory extension
-and complete semantic/source/discharge proof still required. It is experimental
-discovery, not capability validation. Establish the initializer
+selected checked left-associated same-level chains under the retained pinned
+GNAT/SPARK premise and narrow application advisory classification. The final
+checkpoint covers their semantic/source/discharge proofs and the initializer
 concrete-store/abstract-interval invariant, retaining legacy singleton precision,
-staticness, String shape requirements and body widening, before extending its
-consumers. The plan also names recursive array-read/operand-budget interactions
-and compatible package expression-body forms. Closed Main-local frame expansion
+staticness, String shape requirements and body widening. Recursive array-read
+and operand-budget restrictions and compatible package expression bodies remain
+explicit in the delivered rules. Closed Main-local frame expansion
 remains #446, package object elaboration restrictions remain, and the existing
 4096/64/63 source/expression/operator limits are unchanged.
 
