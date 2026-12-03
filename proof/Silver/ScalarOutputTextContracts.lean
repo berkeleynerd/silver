@@ -66,8 +66,21 @@ def AtomHelper.specification (h : AtomHelper) : List String :=
   expectedTokens "Valid_Result_Reads (Catalog, Policy.Watch," ++ result h ++ expectedTokens ".After," ++ result h ++
   expectedTokens ".Reads)), Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases =>" ++ [h.rank, ")"]
 
-def flowSpecification : List String := ValueAtom.flowHeader ++ expectedTokens
-  "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Context (Text, Context) and then Valid_Function_Catalog (Text, Catalog) and then Valid_Flow (Context, Facts) and then Valid_Name_State (Text, Policy.Mask.First, Policy.Mask.After) and then Position <= Text'Last + 1, Post => (Runtime => Read_String_In_Flow'Result.After = 0 or else Read_String_In_Flow'Result.After in Position + 1 .. Text'Last + 1, Static => Read_String_In_Flow'Result = Expression_At (Text, Position, Context.Names, Context.Scalar_Names, Integer_Hidden => Context.Integer_Hidden or else Boolean_Hides_Integer (Text, Context.Boolean_Names) or else (Context.Mask_First /= 0 and then Name_Is (Text, Context.Mask_First, Context.Mask_After, Integer_Type_Word)), Arrays => Context.Array_Names, Initials => Initials, Elaborating => Context.Elaborating, Context_First => Context.Context_First, Facts => Facts, Declaration_Count => Context.Declaration_Count, Exec_Context => Context, Catalog => Catalog, Policy => Policy) and then Valid_Result_Reads (Catalog, Policy.Watch, Read_String_In_Flow'Result.After, Read_String_In_Flow'Result.Reads)), Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 28)"
+def flowSpecification : List String :=
+  ValueAtom.flowHeader ++
+  expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length" ++
+  expectedTokens "and then Valid_Context (Text, Context) and then Valid_Function_Catalog (Text, Catalog)" ++
+  expectedTokens "and then Valid_Flow (Context, Facts) and then Valid_Name_State (Text, Policy.Mask.First, Policy.Mask.After)" ++
+  expectedTokens "and then Position <= Text'Last + 1, Post => (Runtime => Read_String_In_Flow'Result.After = 0" ++
+  expectedTokens "or else Read_String_In_Flow'Result.After in Position + 1 .. Text'Last + 1," ++
+  expectedTokens "Static => Read_String_In_Flow'Result = Expression_At (Text, Position, Context.Names, Context.Scalar_Names," ++
+  expectedTokens "Integer_Hidden => Context.Integer_Hidden or else Boolean_Hides_Integer (Text, Context.Boolean_Names)" ++
+  expectedTokens "or else (Context.Mask_First /= 0 and then Name_Is (Text, Context.Mask_First, Context.Mask_After, Integer_Type_Word))," ++
+  expectedTokens "Arrays => Context.Array_Names, Initials => Initials, Elaborating => Context.Elaborating," ++
+  expectedTokens "Context_First => Context.Context_First, Facts => Facts, Declaration_Count => Context.Declaration_Count," ++
+  expectedTokens "Exec_Context => Context, Catalog => Catalog, Policy => Policy)" ++
+  expectedTokens "and then Valid_Result_Reads (Catalog, Policy.Watch, Read_String_In_Flow'Result.After, Read_String_In_Flow'Result.Reads))," ++
+  expectedTokens "Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 28)"
 
 structure Checked (tokens : List String) : Prop where
   indexed : IndexedAtom.Checked tokens
