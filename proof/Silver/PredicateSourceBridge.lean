@@ -55,8 +55,9 @@ save/join annotations in the checked source are erased only under the native
 frontend and complete native verification premises, including Lemma_Joined_Flow
 and its call preconditions. Worker-only equality helpers have exact Static,
 purity and Logical_Equal source checks; their annotations and
-Lemma_Condition_Equality still require complete native verification. -/
-/-- Conditional interpretation of the retained predicate model. This record is
+Lemma_Condition_Equality still require complete native verification.
+
+Conditional interpretation of the retained predicate model. This record is
 not the source interpretation of the current catalogue-aware scanners. -/
 structure InterpretedSource (calls : Implementation.Calls) : Prop where
   helpers : Compose.SourceBridge.InterpretedSource calls.outer.helpers
