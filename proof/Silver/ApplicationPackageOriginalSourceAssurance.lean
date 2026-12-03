@@ -6,18 +6,14 @@ public import Silver.ApplicationPackageNativeWrapper
 
 @[expose] public section
 
-/-! Authoritative compiler-source interpretation, original Bundle semantics,
-complete automatic obligation discharge and the same-Bundle external-tool
-pipeline. The imported native libraries supply full-domain source equations;
-the literal compiler-source checks are constructed internally. No accepted
-program, semantic checker, obligation or runtime-safety certificate is assumed. -/
-namespace Silver.ApplicationPackageOriginal.Actual
+/-! Conditional semantics and tool pipeline for the package model whose
+completion library is supplied in Imports. The current packed executable uses
+ScalarExpressionCurrentSourceEndpoints. -/
+namespace Silver.ApplicationPackageOriginal.Model
 open Compose Compose.Expressions ApplicationPackageBodies.Recursive
 open OriginalTools ApplicationPackageSourceEffects
 
-/-- The already specified native imported-call boundary. These are library
-interpretations and reader identities, not facts about any accepted Bundle.
-Every authoritative extraction check is supplied by SourceActual below. -/
+/-- Libraries and reader identities used by the model for every represented bundle. -/
 structure Imports where
   completion : ApplicationPackageCompletion.Library
   main : ApplicationPackageMain.BodyLibraries
@@ -41,10 +37,22 @@ structure Imports where
 
 def Imports.native (imports : Imports) :
     ApplicationPackageSourceBridge.InterpretedSource Source.outputSpecTokens Source.outputBodyTokens
-      Source.scalarExpressionSpecTokens Source.packageBindingsSpecTokens :=
-  ApplicationPackageSourceBridge.Actual.interpreted imports.completion imports.main
-    imports.chargeCalls imports.chargeDomain imports.chargeImports imports.units imports.unitSource
-    imports.outputCalls imports.output imports.outputSource
+      Source.scalarExpressionSpecTokens Source.packageBindingsSpecTokens where
+  source := ApplicationPackageSourceBridge.Actual.shared_checked
+  completion := imports.completion
+  main := imports.main
+  budget := {
+    calls := imports.chargeCalls
+    domain := imports.chargeDomain
+    imports := imports.chargeImports
+    tokens := Source.outputBodyTokens
+    source := ApplicationAdmission.Charge.SourceChecks.actual_checked }
+  budgetSource := rfl
+  units := imports.units
+  unitSource := imports.unitSource
+  outputCalls := imports.outputCalls
+  output := imports.output
+  outputSource := imports.outputSource
 
 noncomputable def Imports.context (imports : Imports) : OriginalTools.Context :=
   ⟨imports.completion, imports.booleans.condition,
@@ -68,22 +76,21 @@ theorem Imports.admitted_of_native (imports : Imports) (storage : ApplicationPac
       imports.mainOther imports.other) (locals .bundle "sources") at same
   exact ⟨represented, (congrArg ApplicationAdmission.AnalysisResult.accepted same).trans accepted⟩
 
-/-- Native acceptance supplies an original program with its own argument's
+/-- Acceptance by the model's callees supplies an original program with its own argument's
 header traces and runtime soundness. Every independent source reading agrees
 on its complete ordered checks and process result. -/
 theorem Imports.accepted_assurance (imports : Imports) (storage : ApplicationPackageSourceBridge.WrapperStorage)
     (locals : ApplicationNative.Locals) (represented : (locals .bundle "sources").Representable)
     (accepted : (ApplicationAdmission.Native.analyzeBody.eval
       (imports.native.nativeCallees imports.booleans.condition imports.mainOther storage) locals).accepted = true) :
-    ApplicationPackageSourceBridge.Actual.CheckedSource ∧
-      ∃ program : OriginalTools.Program imports.context (locals .bundle "sources"),
-        program.Selected ∧ program.source.NativeFacts ∧ program.source.Checked ∧ program.source.Semantic ∧
-          program.source.InitialValues ∧ program.source.HeaderBoundsAt program.fallback ∧
-          program.source.RuntimeSoundAt program.fallback ∧ program.SourceInitialized ∧
-          program.source.BodyBounds program.source.checks ∧
-          ∀ original : OriginalTools.Program imports.context (locals .bundle "sources"),
-            program.source.checks = original.source.checks ∧
-              ∀ environment, program.execute environment = original.execute environment := by
+    ∃ program : OriginalTools.Program imports.context (locals .bundle "sources"),
+      program.Selected ∧ program.source.NativeFacts ∧ program.source.Checked ∧ program.source.Semantic ∧
+        program.source.InitialValues ∧ program.source.HeaderBoundsAt program.fallback ∧
+        program.source.RuntimeSoundAt program.fallback ∧ program.SourceInitialized ∧
+        program.source.BodyBounds program.source.checks ∧
+        ∀ original : OriginalTools.Program imports.context (locals .bundle "sources"),
+          program.source.checks = original.source.checks ∧
+            ∀ environment, program.execute environment = original.execute environment := by
   have admitted := imports.admitted_of_native storage locals represented accepted
   let reading := imports.context.read (locals .bundle "sources") admitted
   let program := reading.program
@@ -92,8 +99,8 @@ theorem Imports.accepted_assurance (imports : Imports) (storage : ApplicationPac
   have semantic := program.source.semantic native checked
     (ReaderEffectsImports.bound imports.recursive imports.completion.leaves.effects imports.packageOther)
   have values := program.source.initial_values imports.booleans
-    ApplicationPackageSourceBridge.Actual.checked_source.boolean native
-  exact ⟨ApplicationPackageSourceBridge.Actual.checked_source, program, ⟨admitted, rfl⟩, native, checked,
+    BooleanElaboration.Native.SourceChecks.actual_checked native
+  exact ⟨program, ⟨admitted, rfl⟩, native, checked,
     semantic, values, program.source.header_bounds_at native checked program.argument,
     program.source.runtime_sound_at native checked semantic program.argument,
     program.source_initialized values, program.body_bounds native checked semantic, program.observations⟩
@@ -107,35 +114,34 @@ theorem Imports.executable_pipeline (imports : Imports) {Artifact : Type}
     (represented : (locals .bundle "sources").Representable)
     (accepted : (ApplicationAdmission.Native.analyzeBody.eval
       (imports.native.nativeCallees imports.booleans.condition imports.mainOther storage) locals).accepted = true) :
-    ApplicationPackageSourceBridge.Actual.CheckedSource ∧
-      ∃ (program : OriginalTools.Program imports.context (locals .bundle "sources")) (artifact : Artifact) (steps : Nat),
-        program.Selected ∧ program.source.NativeFacts ∧ program.source.Checked ∧ program.source.Semantic ∧
-        program.source.InitialValues ∧ program.source.HeaderBoundsAt program.fallback ∧
-        program.source.RuntimeSoundAt program.fallback ∧ program.SourceInitialized ∧
-        program.source.BodyBounds program.source.checks ∧
-        program.source.checks.map Predicate.Check.toObligation = program.source.obligations ∧
-        BoundedFragment program.source.checks ∧ Semantics.discharge program.source.obligations = true ∧
-        (∃ dischargeSteps, dischargeSteps ≤ program.source.obligations.length + 1 ∧
-          Semantics.DischargeSteps program.source.obligations true dischargeSteps) ∧
-        Pipeline tools (locals .bundle "sources") artifact steps ∧
-        ∀ original : OriginalTools.Program imports.context (locals .bundle "sources"),
-          program.source.checks = original.source.checks ∧
-          (∀ checks generationSteps, tools.generate (locals .bundle "sources") checks generationSteps →
-            ∀ check ∈ checks, ∃ schema ∈ original.source.checks, check.Refines schema) ∧
-          ∀ environment,
-            program.execute environment = original.execute environment ∧
-            tools.execute artifact environment (original.execute environment) ∧
-            (∀ result, tools.execute artifact environment result →
-              result = original.execute environment ∧ original.SpecifiedOutcome environment result) ∧
-            (environment.Healthy → tools.execute artifact environment
-              ⟨original.expectedStatus environment, original.intendedBytes environment⟩) := by
-  obtain ⟨actual, program, selected, native, checked, semantic, values, bounds, runtime, initialized,
+    ∃ (program : OriginalTools.Program imports.context (locals .bundle "sources")) (artifact : Artifact) (steps : Nat),
+      program.Selected ∧ program.source.NativeFacts ∧ program.source.Checked ∧ program.source.Semantic ∧
+      program.source.InitialValues ∧ program.source.HeaderBoundsAt program.fallback ∧
+      program.source.RuntimeSoundAt program.fallback ∧ program.SourceInitialized ∧
+      program.source.BodyBounds program.source.checks ∧
+      program.source.checks.map Predicate.Check.toObligation = program.source.obligations ∧
+      BoundedFragment program.source.checks ∧ Semantics.discharge program.source.obligations = true ∧
+      (∃ dischargeSteps, dischargeSteps ≤ program.source.obligations.length + 1 ∧
+        Semantics.DischargeSteps program.source.obligations true dischargeSteps) ∧
+      Pipeline tools (locals .bundle "sources") artifact steps ∧
+      ∀ original : OriginalTools.Program imports.context (locals .bundle "sources"),
+        program.source.checks = original.source.checks ∧
+        (∀ checks generationSteps, tools.generate (locals .bundle "sources") checks generationSteps →
+          ∀ check ∈ checks, ∃ schema ∈ original.source.checks, check.Refines schema) ∧
+        ∀ environment,
+          program.execute environment = original.execute environment ∧
+          tools.execute artifact environment (original.execute environment) ∧
+          (∀ result, tools.execute artifact environment result →
+            result = original.execute environment ∧ original.SpecifiedOutcome environment result) ∧
+          (environment.Healthy → tools.execute artifact environment
+            ⟨original.expectedStatus environment, original.intendedBytes environment⟩) := by
+  obtain ⟨program, selected, native, checked, semantic, values, bounds, runtime, initialized,
     bodyBounds, agrees⟩ :=
     imports.accepted_assurance storage locals represented accepted
   obtain ⟨artifact, steps, pipeline⟩ := automatic_pipeline contract program native checked semantic
   have terminates := Semantics.discharge_terminates program.source.obligations
   rw [semantic.discharged] at terminates
-  refine ⟨actual, program, artifact, steps, selected, native, checked, semantic, values, bounds, runtime,
+  refine ⟨program, artifact, steps, selected, native, checked, semantic, values, bounds, runtime,
     initialized, bodyBounds, program.source.checks_exact, program.source.checks_fragment native checked semantic,
     semantic.discharged, terminates, pipeline, ?_⟩
   intro original
@@ -147,4 +153,4 @@ theorem Imports.executable_pipeline (imports : Imports) {Artifact : Type}
   intro environment
   exact ⟨behavior environment, pipeline_execution contract original facts.1 facts.2.1 facts.2.2 pipeline environment⟩
 
-end Silver.ApplicationPackageOriginal.Actual
+end Silver.ApplicationPackageOriginal.Model
