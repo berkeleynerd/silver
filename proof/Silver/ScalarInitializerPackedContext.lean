@@ -18,13 +18,19 @@ Exec_Context. It calls the same physical Integer implementation on its own
 default argument frame. -/
 structure PackedReaders where
   physical : PhysicalLibrary
-  defaults : ∀ text, Expressions.ValidText text → ∀ names, ScalarExpression.ValidEnvironment text names →
-    (∀ mode, ScalarExpression.Native.OutputReader.FlatReader.BodyEquations physical.integer physical.user
+
+theorem PackedReaders.defaults (r : PackedReaders) (text : Source) (valid : Expressions.ValidText text)
+    (names : ScalarExpression.Environment) (named : ScalarExpression.ValidEnvironment text names) :
+    (∀ mode, ScalarExpression.Native.OutputReader.FlatReader.BodyEquations r.physical.integer r.physical.user
       (Current.integerFrame names) text mode) ∧
-    (∀ mode, ScalarExpression.Native.OutputReader.FlatReader.Returns physical.integer
+    (∀ mode, ScalarExpression.Native.OutputReader.FlatReader.Returns r.physical.integer
       (Current.integerFrame names) text mode) ∧
     (∀ mode, ScalarExpression.Native.OutputReader.TailContracts.Refines
-      (physical.integer.readers mode) (physical.integer.groups mode) (Current.integerFrame names) text)
+      (r.physical.integer.readers mode) (r.physical.integer.groups mode) (Current.integerFrame names) text) :=
+  r.physical.rawInteger _ _ _ (ScalarExpression.Native.OutputReader.FlatReader.default_frame_contracts valid named
+    (first := 0) (after := 0) (Or.inl ⟨rfl, rfl⟩)
+    (ArrayBindings.ValidTable.emptyItems (ArrayBindings.valid_empty_types text))
+    (show ArrayBindings.ValidInitials [] by simp [ArrayBindings.ValidInitials]) true)
 
 def PackedReaders.static (r : PackedReaders) : Current.Library :=
   Current.Library.fromSource BooleanElaboration.Native.SourceChecks.actual_checked Predicate.Native.modelCalls

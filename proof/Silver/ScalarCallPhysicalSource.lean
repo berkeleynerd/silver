@@ -188,6 +188,11 @@ theorem returnContracts (s : Sources tokens) (exec : Execution tokens w) (native
   scalar := (exec.primitiveImports s.relations.primitiveAdapters).meaning
 
 def library (s : Sources tokens) (exec : Execution tokens w) (native : NativeContracts tokens w) : PhysicalLibrary :=
-  ⟨w, bodyEquations s exec native, returnContracts s exec native⟩
+  {toPhysicalWorkers := w, equations := bodyEquations s exec native, contracts := returnContracts s exec native
+   rawInteger := fun c f text domain =>
+     ⟨fun mode => exec.integer_bodies s (mode := mode) domain,
+      fun mode => (native.integer s.integerContracts c f text mode domain).returns
+        (native.loops s.integerLoops c f text mode domain),
+      fun mode => native.loops s.integerLoops c f text mode domain⟩}
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative.Reached.PhysicalSource
