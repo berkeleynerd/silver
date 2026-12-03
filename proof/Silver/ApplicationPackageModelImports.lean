@@ -6,9 +6,10 @@ public import Silver.ApplicationPackageRecursiveModelSource
 
 @[expose] public section
 
-namespace Silver.ApplicationPackageOriginal.Actual
+namespace Silver.ApplicationPackageOriginal.Model
 open ApplicationPackages ApplicationPackageBodies ApplicationPackageBodies.Recursive
 open Compose Predicate
+open Silver.ApplicationPackageOriginal.Actual
 
 def seedBasic : BasicCalls where
   skipAt := Compose.skipAt
@@ -109,9 +110,8 @@ noncomputable def admissionOther : ApplicationAdmission.Calls where
     (ApplicationPackageCompletion.LeafLibraries.model (modelCompletion.calls ModelLibraries.booleans.condition))
   packageMain := ApplicationPackageMain.packageMainAt (modelMain.calls mainOther)
 
-/-- A simultaneous, concrete interpretation of every import in the actual
-package endpoint. Completion and Main share the same native reader family.
-The original source equations hold on every native input. -/
+/-- A simultaneous instance of the retained model's imported equations.
+Completion and Main share the selected reader family on every model input. -/
 noncomputable def modelImports : Imports where
   completion := modelCompletion
   main := modelMain
@@ -134,4 +134,4 @@ noncomputable def modelImports : Imports where
 
 theorem model_imports_nonempty : Nonempty Imports := ⟨modelImports⟩
 
-end Silver.ApplicationPackageOriginal.Actual
+end Silver.ApplicationPackageOriginal.Model

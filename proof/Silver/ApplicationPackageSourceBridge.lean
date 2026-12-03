@@ -9,26 +9,24 @@ public import Silver.ApplicationPackageUnitNativeImports
 
 @[expose] public section
 
-/-! The original application wrapper and its complete procedure/function
-callees share one source interpretation. Source extraction remains parameterized
-here so focused interface checking does not rebuild the authoritative profile
-certificate. The actual-source companion supplies the exact certified tokens.
-The interpretation contains native equations/contracts and literal call
-libraries, never semantic acceptance, body validity or successful checking. -/
+/-! Package wrapper and declaration interfaces shared with the retained package
+model. The model's completion library supplies its own executable equations.
+The current packed source and physical calls are assembled separately. -/
 namespace Silver.ApplicationPackageSourceBridge
 open Compose Compose.Expressions ApplicationPackageDeclarations ApplicationPackageBodies
 
-structure Checked (specification implementation scalarSpec packageSpec : List String) : Prop where
+/-- Source gates shared by the wrapper and declaration readers. The actual package
+completion and statement gates live in ApplicationPackageSourceActual. -/
+structure SharedChecks (specification implementation scalarSpec packageSpec : List String) : Prop where
   admission : ApplicationAdmission.Native.SourceChecks.Checked specification implementation
   object : ObjectSourceChecks.Checked implementation scalarSpec
   signature : ReaderSourceChecks.SignatureChecked implementation packageSpec
   append : ReaderSourceChecks.AppendChecked implementation scalarSpec
   specification : ReaderSourceChecks.SpecificationChecked implementation packageSpec
-  bodies : ApplicationPackageBodies.SourceChecks.Checked implementation
   main : ApplicationPackageMain.Native.SourceChecks.Checked implementation
 
 structure InterpretedSource (specification implementation scalarSpec packageSpec : List String) where
-  source : Checked specification implementation scalarSpec packageSpec
+  source : SharedChecks specification implementation scalarSpec packageSpec
   completion : ApplicationPackageCompletion.Library
   main : ApplicationPackageMain.BodyLibraries
   budget : ApplicationAdmission.Charge.Library
@@ -156,6 +154,7 @@ theorem signature_call (source : InterpretedSource specification implementation 
       (fun store => source.completion.signature.call text outer info completing = SignatureNative.projectResult store) :=
   source.completion.signature.native assertions procedures backing prior valid outer framed info completing
 
+/-- Execution of the completion tree selected by this model library. -/
 theorem completion_call (source : InterpretedSource specification implementation scalarSpec packageSpec)
     (reader : BooleanElaboration.Native.Reader) (locals : ApplicationNative.Locals)
     (valid : ValidText (locals .source "text"))

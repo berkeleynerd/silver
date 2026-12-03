@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarExpressionSourceEndpoints
 public import Silver.ScalarWorkerSourceChecks
+public import Silver.ApplicationPackageSourceActual
 
 @[expose] public section
 noncomputable section
@@ -13,8 +14,8 @@ abbrev readers := SourceEndpoints.readers PhysicalSource.actualSources
 abbrev physical := SourceEndpoints.physical PhysicalSource.actualSources
 abbrev libraries := SourceEndpoints.libraries PhysicalSource.actualSources
 
-/-- Complete current source gates and the constructed scanner interpretation
-for the same physical library used by the public program selector. -/
+/-- The predicate source checks and the scanner interpretation constructed
+for the physical library used by the public program selector. -/
 structure Correspondence (lib : PhysicalLibrary) : Prop where
   complete : Predicate.SourceChecks.CheckedSource
   scanners : WorkerSource.Interpreted Silver.Source.outputBodyTokens lib
@@ -52,8 +53,8 @@ theorem single {Artifact : Type} {tools : OriginalSourceTools.Operations Source 
           ⟨Sequence.expectedEffectStatus (reading.effects env.arguments), Sequence.intendedEffectBytes (reading.effects env.arguments)⟩) :=
   ⟨actual_correspondence _, SourceEndpoints.single PhysicalSource.actualSources workers execution contracts toolContract accepted⟩
 
-/-- Package Unit and Main callbacks retain the original source bundle and
-concrete backing storage, with correspondence for their shared worker family. -/
+/-- The certified package declarations, completion arms and statement/call readers
+accompany the worker interpretation and execution on the original bundle. -/
 theorem packed (outer : Application.OuterReaders) (units : ApplicationUnits.Native.Calls)
     (unitSource : ApplicationUnits.InterpretedSource units) (cells : ArrayBindings.InitializerCells.Storage)
     (ambient : ApplicationNative.Locals) (storage : ApplicationPackageSourceBridge.WrapperStorage)
@@ -66,13 +67,15 @@ theorem packed (outer : Application.OuterReaders) (units : ApplicationUnits.Nati
     let ctx := lib.context ambient
     let actual := WorkerScanner.PackedApplication.callees lib sources represented storage backing
     (ApplicationAdmission.Native.analyzeBody.eval actual (ctx.locals sources)).accepted = true →
+      ApplicationPackageSourceBridge.Actual.CheckedSource ∧
       Correspondence (readers workers execution contracts).physical ∧
       ∃ reading : Application.CurrentTools.Reading ctx sources, ∃ artifact steps,
         Application.CurrentTools.CheckedExecution tools reading artifact steps (readers workers execution contracts) := by
   dsimp only
   intro accepted
-  exact ⟨actual_correspondence _, SourceEndpoints.packed PhysicalSource.actualSources workers execution contracts
-    outer units unitSource cells ambient storage backing represented toolContract accepted⟩
+  exact ⟨ApplicationPackageSourceBridge.Actual.checked_source, actual_correspondence _,
+    SourceEndpoints.packed PhysicalSource.actualSources workers execution contracts outer units unitSource
+      cells ambient storage backing represented toolContract accepted⟩
 
 end Silver.ScalarFunctions.Initializers.CurrentSource
 
