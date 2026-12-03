@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarWorkerPackedOuter
 public import Silver.ScalarWorkerPackageUnit
+public import Silver.ScalarWorkerPackageSpecification
 public import Silver.ScalarWorkerPackedPublic
 public import Silver.ScalarInitializerPackedImportModel
 
@@ -17,13 +18,16 @@ open MainPhysical.Application
 workers. The original wrapper still selects every source, guard and result. -/
 def callees (lib : SourceLibraries) (sources : Bundle) (represented : sources.Representable)
     (storage : WrapperStorage) (backing : PackageCompletion.ObjectStorage) : Native.Callees :=
-  PackedOuter.withReaders
+  let base := PackedOuter.withReaders
     (PackedNative.callees lib.outer lib.base lib.units lib.readers.static.condition sources represented storage)
     (PackageUnit.read lib.readers.physical.toPhysicalWorkers (lib.outer.install lib.base)
       lib.readers.static.condition sources represented storage backing)
     (fun bundle exports info => PackageMain.invoke
       (packedMainCalls lib.readers.physical.toPhysicalWorkers lib.base.main bundle exports info)
       storage.main bundle exports info)
+  let object := PackageSpecification.object lib.readers.physical.toPhysicalWorkers lib.readers.static.condition
+    backing booleanInitializerAfter
+  {base with packageSpecification := PackageSpecification.read lib.readers.static.condition object storage}
 
 private theorem state (storage : WrapperStorage) (text : Source) (frame : ParserState) :
     PackedNative.validState storage text frame = ApplicationPackageFrames.stateValid text frame :=
@@ -59,6 +63,18 @@ theorem analyze (lib : SourceLibraries) (locals : ApplicationNative.Locals)
     exact PackedNative.specification_eq reader storage _ _
   dsimp only
   unfold callees
+  refine (PackedOuter.replace_specification _ _ locals ?_).trans ?_
+  · dsimp only
+    intro checked
+    change lib.units.valid sources = true at checked
+    have valid := layout checked
+    change PackageSpecification.read reader _ storage (lib.units.unitPrefix sources .packageSpecification).bytes
+        {units := sources.units} = PackedNative.specification reader storage
+        (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}
+    rw [sourcePrefix valid .packageSpecification]
+    exact (PackageSpecification.integer_equal lib.readers.physical reader storage backing
+      (specification_prefix_valid sources valid .packageSpecification) _).trans
+        (PackedNative.specification_eq reader storage _ _).symm
   apply PackedOuter.analyze
   · dsimp only
     intro checked _ accepted guard

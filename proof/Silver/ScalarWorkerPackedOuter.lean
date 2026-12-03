@@ -10,6 +10,41 @@ open Compose ApplicationUnits ApplicationAdmission
 abbrev UnitReader := Source → ParserState → PackageBindings.Metadata → BodyResult
 abbrev MainReader := Bundle → ParserState → PackageBindings.Metadata → AnalysisResult
 
+/-- Change the specification callback at the point where Analyze_Application
+invokes it on a validated bundle. Its two output records are consumed whole. -/
+theorem replace_specification (base : Native.Callees) (spec : Source → PackageBindings.Metadata → SpecificationResult)
+    (locals : ApplicationNative.Locals)
+    (same : let sources := locals .bundle "sources"
+      base.function _ .sourcesValid sources = true →
+      spec (base.function _ .prefix sources .packageSpecification) {units := sources.units} =
+        base.packageSpecification (base.function _ .prefix sources .packageSpecification) {units := sources.units}) :
+    Native.analyzeBody.eval {base with packageSpecification := spec} locals = Native.analyzeBody.eval base locals := by
+  let sources := locals .bundle "sources"
+  let actual := {base with packageSpecification := spec}
+  rw [Native.analyzeBody_control, Native.analyzeBody_control]
+  change Native.wrapperControl actual sources = Native.wrapperControl base sources
+  unfold Native.wrapperControl
+  split
+  · rfl
+  · rename_i continuing
+    have guards := Bool.eq_false_iff.mpr continuing
+    simp only [Bool.or_eq_false_iff, Bool.not_eq_false'] at guards
+    have valid : base.function _ .sourcesValid sources = true := guards.1
+    have after : Native.afterCharges actual sources = Native.afterCharges base sources :=
+      congrArg (Native.afterSpecification base sources) (same valid)
+    have charges (kinds : List UnitKind) (remaining : Nat) :
+        Native.chargeThen actual sources (fun _ => Native.afterCharges actual sources) kinds remaining =
+          Native.chargeThen base sources (fun _ => Native.afterCharges base sources) kinds remaining := by
+      induction kinds generalizing remaining with
+      | nil => exact after
+      | cons kind rest ih =>
+        change (if !(base.chargeUnit _ remaining).accepted then invalidAnalysis else _) =
+          (if !(base.chargeUnit _ remaining).accepted then invalidAnalysis else _)
+        split
+        · rfl
+        · exact ih _
+    exact charges _ _
+
 /-- Replace just the two executable package callbacks. Source layout, charging,
 specification reading and all post-return validity checks keep their original
 callee interpretations. -/
