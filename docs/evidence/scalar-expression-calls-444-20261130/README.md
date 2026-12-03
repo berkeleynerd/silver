@@ -4062,3 +4062,24 @@ The recipient retains its transfer receipt at
 `tmp/scalar-static-headers-470-dec2/tmp/control-verified-cache-20261202T235139-9e024395faf2.json`.
 Its new static-bound and array-header check has started on CPU 6; this cache
 transfer is not a successful validation of those new helpers.
+
+### Physical static declaration headers — December 3, 00:22 UTC
+
+Candidate `b84341c8e8` passed focused run `20261203T002106-93c0660fcc54`:
+969 imported modules and 76,410 audited declarations, with only the three
+standard foundations. Build time was 9.379 seconds and the fresh audit took
+5.072 seconds on CPU 6, one worker/thread. The selected physical Integer
+reader now supplies scalar constraints, named subtype and array-type bounds,
+Integer declaration headers, anonymous array bounds and singleton choices.
+The equalities retain complete results, including rejection and zero cursors;
+array objects preserve the actual typed interval-cell store. The declaration
+caller checks are separate and remain pending at this checkpoint.
+
+The earlier attempts `20261203T001433-636beda51702`,
+`20261203T001807-f848c3157cff`, `20261203T001906-ba767b4d83bf` and
+`20261203T002020-a72ea44cc0c4` remain failed. Repairs qualified native types,
+corrected dependent matches and normalized the existing call-record instances
+and token spellings. No theorem premise, source domain, solver memory limit or
+Lean numerical budget was relaxed. The failed 001906 attempt also hit the
+elaborator heartbeat limit during that normalization; the final module builds
+in two seconds at the same limit. Final combined assurance is still required.
