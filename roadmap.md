@@ -39,7 +39,7 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Implemented and validated, 2026-12-03: scalar expression calls and ordinary operators
+**External-review repairs in progress, 2026-12-03: scalar expression calls and ordinary operators
 [#444](https://github.com/berkeleynerd/silver/issues/444).** The owner
 [authorized this batch](docs/session-memory.md#2026-11-30--scalar-expression-calls-and-ordinary-operators-selected)
 through [PR #460](https://github.com/berkeleynerd/silver/pull/460) after the planning
@@ -52,8 +52,13 @@ Main/local initializer calls and expression-function bodies. Tau function and
 Named parameters improve existing Rosetta mappings. Function definition adds
 one faithful sample/assessment mapping, taking Stage 1 from 93 to 94 mappings.
 The [delivery checkpoint](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
-records complete assurance, applicable regressions and independent review.
-Feature merge still awaits the owner's separate instruction.
+records the earlier successful assurance, regression and review inputs. The
+subsequent [Gemini response](docs/reviews/review-c266f90cd0-gemini-response.md)
+requires sequential procedure-output correspondence (#472), documentation
+corrections (#473/#474) and five targeted regression additions before a repaired
+checkpoint. PR #466 is draft during this response. The portfolio-latency
+follow-up #475 remains Backlog under #373. Feature merge still awaits the
+owner's separate instruction.
 
 | Order | Delivery increment | Issue |
 | --- | --- | --- |

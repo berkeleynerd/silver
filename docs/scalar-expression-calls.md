@@ -371,6 +371,16 @@ build, test, native proof or Lean proof was run for it.
 
 ## Delivery assurance and validation
 
+**External-review correction in progress, December 3.** The subsequent Gemini
+review found a missing source-derived equivalence between sequential procedure
+output assignments and the current frozen evaluation, on both local and package
+paths. [#472](https://github.com/berkeleynerd/silver/issues/472) is required before
+merge; documentation findings #473/#474 and five targeted regression gaps are
+included in the same [response](reviews/review-c266f90cd0-gemini-response.md).
+PR #466 is draft pending repair, independent review and a fresh complete Lean
+checkpoint. The prior results below remain valid for their recorded inputs;
+they do not close this newly identified proof gap.
+
 Linux x86-64 validation covers implementation snapshot
 `d5ad252c3851d2ce365a5aadc0e496d0b2e4a96f`. The owner authorized delivery
 through a reviewable [PR #466](https://github.com/berkeleynerd/silver/pull/466).

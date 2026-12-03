@@ -1,5 +1,29 @@
 # Session memory
 
+## 2026-12-03 — Repair Gemini's scalar-expression review findings
+
+After receiving the external review of PR #466 at `c266f90cd0` and the
+implementing assessment, the owner instructed **“Proceed.”** Repair the
+sequential-output correspondence gap in both Main-local and package procedure
+paths, reconcile specification/report-policy and current-status wording, add
+the five targeted regression controls and retain the single endpoint's existing
+source gates. Findings [#472](https://github.com/berkeleynerd/silver/issues/472),
+[#473](https://github.com/berkeleynerd/silver/issues/473) and
+[#474](https://github.com/berkeleynerd/silver/issues/474) remain part of the
+already-authorized #444 / #465 delivery. PR #466 returns to draft while these
+repairs and their validation are outstanding.
+
+The [response](reviews/review-c266f90cd0-gemini-response.md) records the proof
+scope, test batch and validation order. Establish focused full-domain success,
+independent proof review and complete incremental Lean/source/module/axiom
+assurance; reconcile affected tests and retain native evidence only when its
+inputs still match. No Oracle, admitted-domain or tool-contract weakening,
+unnecessary cold rebuild or solver-policy change is authorized. The broader
+premise-witness project stays deferred; the solver-portfolio observation is
+Backlog [#475](https://github.com/berkeleynerd/silver/issues/475) under #373.
+Feature merge remains a separate owner decision. The eight-CPU allocation and
+stop-Worca instruction remain; CLI memory was not updated.
+
 ## 2026-12-03 — Scalar expression delivery for owner review
 
 The owner instructed the team to proceed through validation and a reviewable
