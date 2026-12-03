@@ -4032,3 +4032,33 @@ condition result/effects against its independent current grammar. These
 definitions and shared default contracts are integrated. Their propagation
 through global object, specification and Unit results remains in progress;
 the later path-domain repair still requires matching validation.
+
+### Path endpoint domains and default interval cells — December 3, 00:14 UTC
+
+The path/default-cell repair `c2d27d0630` passed focused run
+`20261202T235139-9e024395faf2`: 969 audited modules, 76,837 declarations and
+only the standard three foundations. The run used one worker/thread on CPU 6,
+took 1,243.729 seconds overall and rebuilt 544 module families. Sampled maximum
+per-Lean high-water RSS was approximately 2,030 MiB. `Region.Bounded` now bounds
+both native endpoints while accepting reversed in-range intervals. Its
+constructors, text-condition predicate and frame producers retain that fact.
+`default_cells_contracts` covers arbitrary typed interval storage; the prior
+singleton-table witness is derived from it with its public signature unchanged.
+
+Runs `20261202T235037-d72a89b2bcdc` and the independent header attempt
+`20261202T235120-5f0a996031fd` remain failed. Both encountered the same two
+example-predicate qualification errors at `6438f8da57`, corrected in
+`c2d27d0630`. No numerical proof budget was raised. The successful repair is
+integrated; the final full audit has not run.
+
+The idle header workspace first received the existing audited
+`20261202T224406-dff6c045d9c9` workspace seed. After the path repair passed, the
+existing exporter and lease-aware installer transferred 541 matching families
+and 8,656 files from the new run, checking source/import/tool closures and
+artifact hashes. The source packet manifest SHA-256 is
+`e1e303e29cf7e5d4a9f48cf0219faf2af20a2d4c3d3f34147e00a12a6b645577`.
+Three families that depend on the changed root `PhysicalLibrary` were excluded.
+The recipient retains its transfer receipt at
+`tmp/scalar-static-headers-470-dec2/tmp/control-verified-cache-20261202T235139-9e024395faf2.json`.
+Its new static-bound and array-header check has started on CPU 6; this cache
+transfer is not a successful validation of those new helpers.
