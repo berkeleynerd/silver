@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarWorkerPackageCompletion
+public import Silver.ScalarWorkerPackageGlobalObjects
 public import Silver.ScalarInitializerPackedNativeCalls
 public import Silver.ScalarExpressionFunctionPackageSpecification
 
@@ -15,12 +16,13 @@ open ApplicationPackageInitializers ApplicationPackageNames ApplicationPackageEx
 open ApplicationPackageSourceBridge (WrapperStorage)
 open MainPhysical.Application
 
-/-- Package_Body_At uses its original global-object parser. The completion
-procedure invoked in its second loop reads through the physical workers. -/
+/-- The private-state object uses the selected masked Integer worker. The
+routine loop uses the same physical workers for its completions. -/
 def calls (w : PhysicalWorkers) (imports : Imports) (reader : BooleanElaboration.Native.Reader)
     (file : OriginalFile) (length : file.prefixBytes.length ≤ maxSourceLength) (backing : PackageCompletion.ObjectStorage) :
     UnitCalls :=
-  unitReaders reader (PackageCompletion.completion w file length reader imports.cells backing imports.ordinary)
+  {unitReaders reader (PackageCompletion.completion w file length reader imports.cells backing imports.ordinary) with
+    objectAt := fun text state info _ => (PackageGlobals.read w reader backing booleanInitializerAfter text state info).object}
 
 def read (w : PhysicalWorkers) (imports : Imports) (reader : BooleanElaboration.Native.Reader)
     (sources : Bundle) (represented : sources.Representable) (storage : WrapperStorage)
@@ -77,12 +79,7 @@ private theorem total (w : PhysicalWorkers) (imports : Imports) (reader : Boolea
     exact fixedAfter_result_bound _ _ ";" false (by decide)
   · intro frame info
     let text := locals .source "text"
-    let obj := objectStep (modelObjectCalls reader) text frame info false
-    change obj.frame.position ≤ text.length + 1
-    by_cases missing : obj.frame.position = 0
-    · rw [missing]
-      exact Nat.zero_le _
-    · exact (objectStep_positions reader text frame info false missing).2.2.2
+    exact PackageGlobals.read_bound w reader backing booleanInitializerAfter text frame info
   · exact completion_bound w imports reader file length backing _
 
 private theorem start_count {c : UnitCalls} {text exports info entry}
@@ -224,8 +221,14 @@ private abbrev Completion := Source → ParserState → PackageBindings.Metadata
 
 attribute [local irreducible] objectStep tokenAfter packageWord sparkPragmaAfter PackageBindings.sameName
 
-private theorem start_equal (reader : BooleanElaboration.Native.Reader) (actual model : Completion) (text exports info) :
-    startUnit (unitReaders reader actual) text exports info = startUnit (unitReaders reader model) text exports info := rfl
+private theorem object_step (base : UnitCalls) (object : Source → ParserState → PackageBindings.Metadata → ObjectResult)
+    (text : Source) (s : UnitState) (same : object text s.globals s.info = base.objectAt text s.globals s.info false) :
+    unitStep {base with objectAt := fun t f i _ => object t f i} text s = unitStep base text s := by
+  obtain ⟨globals, info, phase⟩ := s
+  cases phase with
+  | objects => exact congrArg (fun out => unitStep {base with objectAt := fun _ _ _ _ => out}
+      text ⟨globals, info, .objects⟩) same
+  | routines | footer => rfl
 
 private theorem unit_step {file : OriginalFile} (reader : BooleanElaboration.Native.Reader) (actual model : Completion)
     (size : ValidText file.prefixBytes) (s : UnitState)
@@ -317,8 +320,7 @@ theorem equal (r : PackedReaders) (imports : Imports) (reader : BooleanElaborati
   change (match startUnit model text spec.exports spec.info with
     | .returned v => ApplicationPackageUnit.Native.observed b.choose = v
     | .continued s => UnitExecution (unitStep model text) s (ApplicationPackageUnit.Native.observed b.choose)) at pb
-  rw [show startUnit actual text spec.exports spec.info = startUnit model text spec.exports spec.info from
-    start_equal reader aRead bRead text spec.exports spec.info] at pa
+  rw [show startUnit actual text spec.exports spec.info = startUnit model text spec.exports spec.info from rfl] at pa
   cases started : startUnit model text spec.exports spec.info with
   | returned v =>
     rw [started] at pa pb
@@ -330,11 +332,14 @@ theorem equal (r : PackedReaders) (imports : Imports) (reader : BooleanElaborati
       (initial (imports := imports) valid specified accepted guard started))
     intro state prior
     have size : ValidText file.prefixBytes := specification_prefix_valid sources valid .packageBody
-    exact unit_step (file := file) reader aRead bRead size state prior
+    have step := unit_step (file := file) reader aRead bRead size state prior
       (PackageCompletion.equal (file := file) (reader := reader) (cells := imports.cells) (length := len)
         r backing imports.ordinary valid size prior)
       (PackageCompletion.advance (file := file) (reader := reader) (cells := imports.cells) (length := len)
         r backing imports.ordinary valid size prior)
+    have object := congrArg PackageObjectNative.Result.object
+      (PackageGlobals.integer_object r.physical reader backing size state.globals prior.reader state.info)
+    exact ⟨(object_step (unitReaders reader aRead) _ text state object).trans step.1, step.2⟩
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.PackageUnit
 end
