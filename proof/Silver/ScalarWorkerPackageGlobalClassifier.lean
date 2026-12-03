@@ -36,7 +36,7 @@ private theorem resolved_row {text : Source} {names : ScalarExpression.Environme
         exact ⟨_, member, Bool.and_eq_true_iff.mp matchRow⟩
       · exact ih (by omega) found
 
-private theorem same_word {text word : Source} {a b c d : Nat}
+theorem nameIs_of_equalName {text word : Source} {a b c d : Nat}
     (same : Named.equalName text a b c d = true) (spells : Named.nameIs text c d word = true) :
     Named.nameIs text a b word = true := by
   simp only [Named.equalName, Named.nameIs, Bool.and_eq_true, decide_eq_true_eq] at same spells ⊢
@@ -62,7 +62,7 @@ theorem scalarNames_of_rows {text : Source} {names : ScalarExpression.Environmen
     simp only [List.mem_cons, List.not_mem_nil, or_false] at reserved
     rcases reserved with rfl | rfl | rfl | rfl <;> decide
   have used : Named.forbiddenName text row.first row.after = true :=
-    List.any_eq_true.mpr ⟨word.toList.map Char.toNat, List.mem_map.mpr ⟨word, forbidden, rfl⟩, same_word spelled matching⟩
+    List.any_eq_true.mpr ⟨word.toList.map Char.toNat, List.mem_map.mpr ⟨word, forbidden, rfl⟩, nameIs_of_equalName spelled matching⟩
   simp [allowed] at used
 
 /-- A balanced stretch of actual group-scanner tokens. A numeral may produce

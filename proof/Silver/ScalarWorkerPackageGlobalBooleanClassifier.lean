@@ -62,37 +62,42 @@ private theorem marked_opening {text : Source} {p q}
     simp [nextToken, op.1, Nat.not_lt.mpr op.2.1, op.2.2.1, op.2.2.2]
   exact .skipped token rfl child
 
-/-- When a Boolean head lies under another leading parenthesis, a mark
-already found under its own leading groups stays visible at the outer scan. -/
+/-- A leading group either selects Boolean through a visible mark or starts
+its operand classification at exactly the same byte as its inner expression. -/
+theorem group_routing {file : OriginalFile} {ctx cat mask p q}
+    (op : ScalarExpression.SymbolAt file.prefixBytes p 40 q) :
+    operandKind file ctx cat mask p = .boolean ∨
+      classificationStart file.prefixBytes p = classificationStart file.prefixBytes q := by
+  have tok := ScalarExpression.symbolAt_iff.mp op
+  have lim : q ≤ file.prefixBytes.length + 1 := by have := op.2.1; have := op.2.2.2; omega
+  by_cases outer : contains file.prefixBytes q .booleanOperator = true
+  · exact .inl (marked_group (tok.1 ▸ tok.2) (tok.1 ▸ outer) ctx cat mask)
+  · have clear := Bool.eq_false_iff.mpr outer
+    right
+    have first : classificationStart file.prefixBytes p =
+        some (Compose.skipAt file.prefixBytes (openings file.prefixBytes q 0 lim).position) := by
+      simp [classificationStart, tok.1, tok.2, clear, lim]
+    rw [first]
+    by_cases next : ScalarExpression.symbol file.prefixBytes q 40 = 0
+    · simp [classificationStart, next, openings]
+    · have extent := (ScalarExpression.symbol_bounds lim next).2
+      have child := (ScalarExpression.symbolAt_iff).mpr ⟨rfl, next⟩
+      have unmarked : contains file.prefixBytes (ScalarExpression.symbol file.prefixBytes q 40) .booleanOperator = false :=
+        Bool.eq_false_iff.mpr (fun seen => outer (marked_opening lim child seen))
+      simp only [classificationStart, next, unmarked, extent, ↓reduceIte]
+      rw [openings, dite_eq_left next]
+      exact congrArg (fun endPos => some (Compose.skipAt file.prefixBytes endPos)) (openings_position _ _ 1 0 extent)
+
 private theorem boolean_group {file : OriginalFile} {ctx cat mask p q}
     (op : ScalarExpression.SymbolAt file.prefixBytes p 40 q)
     (inner : operandKind file ctx cat mask q = .boolean ∨ contains file.prefixBytes q .booleanOperator = true) :
     operandKind file ctx cat mask p = .boolean := by
-  have tok := ScalarExpression.symbolAt_iff.mp op
-  have lim : q ≤ file.prefixBytes.length + 1 := by have := op.2.1; have := op.2.2.2; omega
-  have marked (yes : contains file.prefixBytes q .booleanOperator = true) :
-      operandKind file ctx cat mask p = .boolean :=
-    marked_group (tok.1 ▸ tok.2) (tok.1 ▸ yes) ctx cat mask
-  rcases inner with inner | yes
-  · by_cases outer : contains file.prefixBytes q .booleanOperator = true
-    · exact marked outer
-    have clear := Bool.eq_false_iff.mpr outer
-    have equal : classificationStart file.prefixBytes p = classificationStart file.prefixBytes q := by
-      have first : classificationStart file.prefixBytes p =
-          some (Compose.skipAt file.prefixBytes (openings file.prefixBytes q 0 lim).position) := by
-        simp [classificationStart, tok.1, tok.2, clear, lim]
-      rw [first]
-      by_cases next : ScalarExpression.symbol file.prefixBytes q 40 = 0
-      · simp [classificationStart, next, openings]
-      · have extent := (ScalarExpression.symbol_bounds lim next).2
-        have child := (ScalarExpression.symbolAt_iff).mpr ⟨rfl, next⟩
-        have unmarked : contains file.prefixBytes (ScalarExpression.symbol file.prefixBytes q 40) .booleanOperator = false :=
-          Bool.eq_false_iff.mpr (fun seen => outer (marked_opening lim child seen))
-        simp only [classificationStart, next, unmarked, extent, ↓reduceIte]
-        rw [openings, dite_eq_left next]
-        exact congrArg (fun endPos => some (Compose.skipAt file.prefixBytes endPos)) (openings_position _ _ 1 0 extent)
-    simpa only [operandKind, ← equal] using inner
-  · exact marked yes
+  rcases group_routing (ctx := ctx) (cat := cat) (mask := mask) op with marked | equal
+  · exact marked
+  · rcases inner with kind | hit
+    · simpa only [operandKind, ← equal] using kind
+    · have tok := ScalarExpression.symbolAt_iff.mp op
+      exact marked_group (tok.1 ▸ tok.2) (tok.1 ▸ hit) ctx cat mask
 
 private theorem fixed_comparison {text : Source} {p} (present : (Predicate.comparisonAt text p).after ≠ 0) :
     ∃ w ∈ ["/=", "<=", ">=", "=", "<", ">"], fixedAfter text p w false ≠ 0 ∧
@@ -323,7 +328,7 @@ private theorem actual_literal {file : OriginalFile} {ctx cat mask frame p ref}
     dom.strings, lookupName, lookupFrom, lookupList, ArrayBindings.lookup, ArrayBindings.lookupFrom,
     ArrayBindings.lookupType, ArrayBindings.lookupTypeFrom]
 
-private theorem not_operand {file : OriginalFile} {p : Nat} (ctx cat mask) (bound : p ≤ file.prefixBytes.length + 1)
+theorem not_operand {file : OriginalFile} {p : Nat} (ctx cat mask) (bound : p ≤ file.prefixBytes.length + 1)
     (word : fixedAfter file.prefixBytes p "not" true ≠ 0) : operandKind file ctx cat mask p = .boolean := by
   have fields := fixedAfter_fields bound word
   have matched := fields.2.2.1
