@@ -118,6 +118,18 @@
     "sha256_uncompressed": "d831656b6483faeabac6d916ba1b30d3a30ee053561ebfa1da8c2aed4c09a9b6",
     "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/final-lean-monitor-20261203.jsonl"
   },
+  "lean-resource-20261203/package-source-repair-monitor-20261203.jsonl.gz": {
+    "bytes": 3458454,
+    "producer": "lead/monitor diagnostic; not managed runner output",
+    "sha256_uncompressed": "9404348d51d4a8d07cf10153d41def6bbf7f6a64eaefca64c29262eb0348e89a",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/package-source-repair-monitor-20261203.jsonl"
+  },
+  "lean-resource-20261203/package-source-repair-terminal-20261203.json.gz": {
+    "bytes": 5654,
+    "producer": "lead/monitor diagnostic; not managed runner output",
+    "sha256_uncompressed": "6afc1503045ffe71c4f72738ab7039416effa1dccfb865a65556b56777889f20",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/package-source-repair-terminal-20261203.json"
+  },
   "native-coverage-preflight/native-coverage.json.gz": {
     "bytes": 469523,
     "sha256_uncompressed": "70f8c217d34b464a04af71d8add97ab0d540bc8fbfc1416091c5be3b0acf3dec",
@@ -28157,6 +28169,16 @@
     "bytes": 67102,
     "sha256_uncompressed": "76b64bf66c3de2b39cb3c0c84d90af5090e9c28f7d5d23c630976aafa4f76855",
     "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T022911-59747774204d/lean-focused.log"
+  },
+  "runs/20261203T023607-325a774cb4fe/events.jsonl.gz": {
+    "bytes": 314861,
+    "sha256_uncompressed": "b9abdcd09a53e984bb55cf85b2ca026beb06c9f5c6247343c63ba8d8ede44dca",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T023607-325a774cb4fe/events.jsonl"
+  },
+  "runs/20261203T023607-325a774cb4fe/reports/0/lean-focused.log.gz": {
+    "bytes": 26603,
+    "sha256_uncompressed": "27a8e09e9b84b2134d1e9695136f491b28ce506f7cb7279a6146f683357df4ca",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T023607-325a774cb4fe/reports/0/lean-focused.log"
   },
   "shape-terminal-223515.json.gz": {
     "bytes": 2688,

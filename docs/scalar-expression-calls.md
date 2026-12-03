@@ -803,3 +803,20 @@ pending caller/complete validation. Independent Astra Max review covers the
 current package-source migration; Sol High monitors resources. Live lead
 settings and whole-team usage remain unavailable. Complete Lean/source/module
 assurance, affected regressions and final delivery records remain outstanding.
+
+### December 3, 07:12 UTC continuation
+
+The six-target package/public source run ended in failure after 16,552.029
+seconds, before its fresh axiom audit. Two closed source/contract checks reached
+the configured 24 GiB kernel memory threshold; the other queued work was
+preserved and all captured source/tool inputs still match the delivery tree.
+The [terminal evidence](evidence/scalar-expression-calls-444-20261130/README.md#package-source-check-and-kernel-memory-limits--december-3-0712-utc)
+retains the exact failures, successful builds, source applicability and sampled
+resources. With two workers, the lowest sampled available RAM was 20.186 GiB;
+every observed thread remained within CPUs 0–7 and no new host OOM was observed.
+The routine monitor/retention role was selected GPT-6.1 Sol High; live runtime
+settings and token/cost evidence are unavailable. Lead/Astra Max diagnosis is required before
+repair or rerun of the same complete obligations. The reviewed audit delta and
+its focused/complete gates remain pending, as do final regressions, Rosetta
+promotion and delivery records. The native 22,324-check success is unchanged;
+PR #466 remains draft and no capability completion is claimed.

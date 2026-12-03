@@ -4337,3 +4337,79 @@ affected regression reruns and final delivery records remain required. The
 earlier 24-test success remains valid for its frozen snapshot, not a final
 result on these later proof bytes. The complete native 22,324-check success
 remains applicable because all native implementation inputs are unchanged.
+
+## Package source check and kernel memory limits — December 3, 07:12 UTC
+
+Focused Linux run `20261203T023607-325a774cb4fe` ended **failure**, exit 1,
+at 07:12:05.821831 UTC. It started at 02:36:13.487637 UTC and took
+16,552.029 seconds of managed elapsed time; its build took 16,542.755 seconds.
+The six selected targets were the package bodies, statements, calls, actual
+source aggregate, model imports and current scalar source endpoints. The fresh
+axiom audit was never reached, so this run supplies no audited module or
+declaration total. Its final `2301/2305` display counts build nodes, and its
+307 successful build messages are partial build evidence.
+
+Exactly two modules reported failures, both from the kernel's configured
+24,576 MiB memory threshold during `decide +kernel`:
+
+| Module and location | Complete obligation that remains unchecked | Reported build time |
+| --- | --- | ---: |
+| `ScalarOutputTextContractsFragment.lean:276:24` | `checked_fragment.flowDeclaration` | 712 s |
+| `ScalarFlowWrapperSourceParts.lean:18:18` | `part_checked : Checked (outputImplementationPart4 ++ outputImplementationPart5)` | 463 s |
+
+Both diagnostics say the elaborator reduced the `Decidable` instance but the
+kernel reported **excessive memory consumption**. The full contexts and next
+step are retained in the run log and managed diagnostic notes. These failures
+require lead/Astra Max diagnosis over the same complete contracts before a
+repair or rerun; no proof, domain or memory-limit change was attempted in this
+round. The reviewed audit delta `82fd144d1a`, its twelve-target focused batch
+and the final complete audit remain pending those prerequisite repairs.
+
+The remaining queued work was preserved to completion. Successful builds
+include both repaired package bodies/statements checks, current declaration
+and worker source gates, `ScalarOutputConsumerSourceChecks` (1,647 s),
+`ScalarCallFunctionInputSourceChecks` (951 s),
+`ScalarCallConditionNativeLowerSourceChecks` (757 s),
+`ScalarOutputTextWorkerFragment` (650 s),
+`PredicateNativeHelpersCandidate` (2,454 s),
+`ComposeBooleanArraySourceCandidate` (2,071 s),
+`ComposeDeclarationSourceCandidate` (2,423 s),
+`PredicateScalarBodyCandidate` (2,454 s),
+`PredicateNativeShapeCandidate` (2,383 s) and finally
+`PredicateBodySourceCandidate` (5,190 s). Completed objects remain in the warm
+workspace. The terminal applicability check found all **2,630 captured source
+identities and two tool hashes** matching delivery `4e1cacb22e`.
+
+The command used two Lake workers, two Lean threads per process and
+`-M24576`, with the recorded reason responding to the earlier host memory
+exhaustion. All sampled threads had the managed affinity mask 0–1, within the
+host ceiling 0–7. The 1,102 retained samples span 02:36:52–07:12:13 UTC at a
+requested 15-second interval. The lowest sampled `MemAvailable` was
+**20.186 GiB**, at 03:23:07.985246 UTC; the same point had the largest sampled
+process RSS sum, **41.722 GiB**. These are point samples, and summed RSS can
+include shared pages. The host `oom_kill` counter stayed at four, with no new
+OOM observed. The sampler's raw `affinity_exceptions` field records differences
+from the exact mask 0–7; its 0–1 entries are valid subsets. The terminal summary
+separately checks that no observed mask exceeds the CPU ceiling. The proof tree
+drained, worker reservations returned to zero, and the sampler exited cleanly.
+
+The [managed run](runs/20261203T023607-325a774cb4fe/events.jsonl.gz) and
+[full failure log](runs/20261203T023607-325a774cb4fe/reports/0/lean-focused.log.gz)
+are retained with their original outcome. The
+[resource samples](lean-resource-20261203/package-source-repair-monitor-20261203.jsonl.gz)
+and [terminal/applicability summary](lean-resource-20261203/package-source-repair-terminal-20261203.json.gz)
+are lead/monitor diagnostics, separately labelled from runner output in the
+artifact manifest. Captured-input matching preserves the scope of the partial
+build evidence; it does not establish the missing fresh audit.
+
+| Round | Selected settings | Intended and achieved result | Available timing and usage |
+| --- | --- | --- | --- |
+| Package source gate, resource monitoring and retention | GPT-6.1 Sol High; runtime model/effort telemetry unavailable | Validate six package/public targets while preserving productive work; build failed at two kernel memory thresholds, completed objects and exact diagnostics retained, dependent gates held | 16,552.029 s managed; 16,542.755 s build; token/cost measurements unavailable |
+
+The independent Astra Max source review is complete and found no consequential
+proof defect in its reviewed changes; its static review remains separate from
+kernel validation. Complete Lean/source/module assurance, the final affected
+24-test run, final Rosetta tests and delivery promotion remain outstanding.
+The existing native 22,324-check success is unchanged; native validation was
+not rerun in this round. PR #466 remains draft and the #471 Rosetta mapping
+remains provisional. No feature completion or merge readiness is claimed.
