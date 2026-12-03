@@ -4139,3 +4139,39 @@ Package-global Boolean and constraint/subtype callback integration, the final
 combined Lean/source audit, proof-dependent regression reconciliation and
 independent delivery review remain outstanding. Native success does not
 complete #444/#470 or authorize merging PR #466.
+
+### Integrated static headers and package Integer wrappers — December 3, 00:47 UTC
+
+Delivery `cd128d50f1` integrates static-header caller `5ac01b481e`;
+`dd4f0fbdad` integrates package candidate `1f3e66e90c`. The latter passed
+`20261203T004055-4870a1030d0d`, 1,826 modules and 204,706 declarations, with
+a fresh 8.311-second audit on CPUs 3, 4 and 7 (three workers/threads). Its
+public path carries the physical masked Integer callback through specification
+exports and private state. The Boolean callback on that path is still inherited;
+its replacement and the package constraint/subtype sites remain in progress.
+This focused result is not a completed physical-Boolean or final-source claim.
+Predecessor wrapper attempts `20261203T001508-17f6b1e682f6` and
+`20261203T003940-01a5f1499693` remain failed; the fixes address a Boolean guard
+projection and wrapper syntax/let normalization. Earlier successful object and
+specification audits `20261203T000341-b10ea672c4e9`,
+`20261203T000740-36f5a78ec1d9` and `20261203T001258-ab70dab0f555` are retained
+with their original narrower scopes.
+
+At an idle boundary, the existing transfer tools installed 721 matching audited
+wrapper families (11,536 files) and all six static-header/caller families
+(96 files) in the delivery workspace. Fifteen wrapper families were excluded
+because their transitive inputs differ after the header integration. The donor
+manifest hashes are
+`96094339ac3fcc3f10ac9210aa082d439dc34044313dfe047fc7f9c547cc3df3` and
+`c228d4b92e2e0ee22ccebd71d6047b3a9220c7212b97aac1f12a0425f9866db5`.
+The [wrapper receipt](cache-transfers/20261203T004055-4870a1030d0d-receipt.json.gz),
+[header receipt](cache-transfers/20261203T003929-0850b3b07734-receipt.json.gz)
+and their adjacent manifests record the actual transfer. This is cache reuse,
+not validation of the combined tree; normal Lake input checks and the fresh
+complete audit remain required.
+
+The idle failed source batch `20261202T231125-a8ac5a4b66c7` retains useful
+completed objects, but the ordinary and output source-check closures both
+include the subsequently changed PathBounds and ScalarCallTextComparisons.
+They were not imported as exact-input audited successes. Preserve the warm
+cache and let managed Lake determine rebuilds under the final inputs.

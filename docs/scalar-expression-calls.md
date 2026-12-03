@@ -754,3 +754,21 @@ shape runs continued under the shared eight-CPU allocation. Live lead settings
 and whole-team cost remain unavailable. Prepared Rosetta metadata is integrated
 unchanged; final proof-dependent regressions and independent delivery review
 remain required before capability completion.
+
+### December 3, 00:42–00:47 UTC continuation
+
+The preserved warm Linux native audit passed all 22,324 checks, and the matching
+compiler build plus five queued regression checks passed. Every solver memory
+or timeout subattempt has a successful alternative on its same proof-tree
+node; there is no unresolved native obligation at the original 60-second /
+1,000-MiB limits. Physical static declaration headers and their Main/closed-local
+callers passed focused Lean audits and are integrated. Package Integer callbacks
+and their public wrapper also passed and are integrated, while the package
+Boolean and constraint/subtype replacements remain under proof. The
+[evidence record](evidence/scalar-expression-calls-444-20261130/README.md#native-completion-and-static-header-callers--december-3-0041-utc)
+retains the complete native reports, applicability, failed attempts and later
+cache-transfer receipts. Existing Astra Max proof and independent-review roles
+continue; live lead settings and whole-team cost remain unavailable. The final
+combined Lean/source audit, proof-dependent regression reconciliation and
+independent delivery review are still required. PR #466 remains draft, with no
+feature completion or merge authorization claimed.
