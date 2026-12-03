@@ -8,6 +8,7 @@ public import Silver.ScalarControlOrdinarySourceChecks
 public import Silver.ScalarWorkerOrdinaryLoopSourceChecks
 public import Silver.ScalarWorkerOrdinaryTailSourceChecks
 public import Silver.ScalarWorkerApplicationStatementSourceChecks
+public import Silver.ScalarInitializerMainSourceChecks
 public import Silver.ScalarInitializerSingleSourceChecks
 
 @[expose] public section
@@ -18,6 +19,7 @@ open Occurrence.Mixed ConditionNative.Reached ControlNative
 /-- The authoritative token stream supplies all of the current scanner trees.
 The full predicate source aggregate remains a required imported gate. -/
 theorem actual_sources : Sources Silver.Source.outputBodyTokens where
+  dispatch := MainDispatch.actual_checked
   assignments := {
     integer := Predicate.SourceChecks.actualSource.profile.scalarBodies
     boolean := Predicate.SourceChecks.actualSource.profile.booleanBodies

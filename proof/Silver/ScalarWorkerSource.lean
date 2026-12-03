@@ -1,5 +1,6 @@
 module
 
+public import Silver.ScalarInitializerMainDispatch
 public import Silver.ScalarWorkerDispatchSource
 public import Silver.ScalarWorkerSingleAdapterSource
 public import Silver.ScalarWorkerOrdinaryLoopSource
@@ -18,6 +19,7 @@ open ApplicationPackages ApplicationPackageBodies ApplicationNative WorkerScanne
 scanners. The accompanying interpretation below uses the identical workers,
 contexts, catalogues, state records and rejecting branches. -/
 structure Sources (tokens : List String) : Prop where
+  dispatch : MainDispatch.Checked tokens
   assignments : AssignmentSources tokens
   basic : Basic.Checked tokens
   ordinary : Ordinary.Checked tokens
