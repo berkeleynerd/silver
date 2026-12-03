@@ -30,7 +30,6 @@ theorem shared_checked : SharedChecks Source.outputSpecTokens Source.outputBodyT
   signature := ReaderSourceChecks.signature_actual_checked
   append := ReaderSourceChecks.append_actual_checked
   specification := ReaderSourceChecks.specification_actual_checked
-  main := ApplicationPackageMain.Native.SourceChecks.actual_checked
 
 structure CheckedSource : Prop where
   specification : Source.lex Source.outputProfileSpec = some Source.outputSpecTokens
@@ -40,6 +39,7 @@ structure CheckedSource : Prop where
   core : SharedChecks Source.outputSpecTokens Source.outputBodyTokens
     Source.scalarExpressionSpecTokens Source.packageBindingsSpecTokens
   bodies : ApplicationPackageBodies.SourceChecks.CheckedSource
+  main : ApplicationPackageMain.Native.SourceChecks.Checked Source.outputBodyTokens
   charge : ApplicationAdmission.Charge.SourceChecks.Checked Source.outputBodyTokens
   units : ApplicationUnits.SourceBridge.CheckedSource
   output : Output.SourceBridge.CheckedSource
@@ -59,6 +59,7 @@ theorem checked_source : CheckedSource where
   packages := Source.packageBindingsSpecTokens_correct
   core := shared_checked
   bodies := ApplicationPackageBodies.SourceChecks.checked_source
+  main := ApplicationPackageMain.Native.SourceChecks.actual_checked
   charge := ApplicationAdmission.Charge.SourceChecks.actual_checked
   units := ApplicationUnits.SourceBridge.checked_source
   output := Output.SourceBridge.checked_source

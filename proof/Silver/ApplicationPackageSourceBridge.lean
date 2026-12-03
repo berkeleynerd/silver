@@ -10,20 +10,19 @@ public import Silver.ApplicationPackageUnitNativeImports
 @[expose] public section
 
 /-! Package wrapper and declaration interfaces shared with the retained package
-model. The model's completion library supplies its own executable equations.
+model. Its completion and Main libraries supply their own executable equations.
 The current packed source and physical calls are assembled separately. -/
 namespace Silver.ApplicationPackageSourceBridge
 open Compose Compose.Expressions ApplicationPackageDeclarations ApplicationPackageBodies
 
 /-- Source gates shared by the wrapper and declaration readers. The actual package
-completion and statement gates live in ApplicationPackageSourceActual. -/
+completion, Main and statement gates live in ApplicationPackageSourceActual. -/
 structure SharedChecks (specification implementation scalarSpec packageSpec : List String) : Prop where
   admission : ApplicationAdmission.Native.SourceChecks.Checked specification implementation
   object : ObjectSourceChecks.Checked implementation scalarSpec
   signature : ReaderSourceChecks.SignatureChecked implementation packageSpec
   append : ReaderSourceChecks.AppendChecked implementation scalarSpec
   specification : ReaderSourceChecks.SpecificationChecked implementation packageSpec
-  main : ApplicationPackageMain.Native.SourceChecks.Checked implementation
 
 structure InterpretedSource (specification implementation scalarSpec packageSpec : List String) where
   source : SharedChecks specification implementation scalarSpec packageSpec
