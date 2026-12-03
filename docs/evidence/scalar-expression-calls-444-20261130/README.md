@@ -4175,3 +4175,24 @@ completed objects, but the ordinary and output source-check closures both
 include the subsequently changed PathBounds and ScalarCallTextComparisons.
 They were not imported as exact-input audited successes. Preserve the warm
 cache and let managed Lake determine rebuilds under the final inputs.
+
+### Package-global observer design review — December 3
+
+The [read-only review at `ac8e4bae32`](../../reviews/review-scalar-package-global-observer-20261203.md)
+accepts bidirectional observed acceptance under the real static Boolean and
+semicolon checks as sufficient for complete nonlocal object equality. It
+requires the actual reached declaration histories, including the last failing
+prefix, to supply name freshness, reserved-word exclusions, lookup separation
+and table contents. Spec/private partial metadata and the separate local
+completion behavior must remain exact. No reachable mixed-group discrepancy
+was found by inspection; the universal comparison remains a proof obligation.
+
+The selected independent design-review role was GPT-6 Astra at Max effort;
+runtime settings and usage were unavailable. The original report is retained
+unchanged (SHA-256
+`91f72cc6aac607c7e15bee474c1012662e1366efdf543e6a6640b4f3634967ed`).
+The reviewer subsequently took ownership of the new condition-model aggregation.
+This earlier report is a design review of the inspected target, not independent
+acceptance of that later implementation. Final implementation/delivery review
+must use another reviewer. No proof, test, repository edit or GitHub write was
+performed during the design review itself.
