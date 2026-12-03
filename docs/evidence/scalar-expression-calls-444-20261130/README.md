@@ -4549,3 +4549,50 @@ The complete Linux source, module and axiom audit began at 15:39 UTC as
 `20261203T153939-82d8e6363584` on the integrated proof inputs. The
 native 22,324-check result applies to the same compiler inputs. This
 checkpoint precedes final proof, regression and Rosetta reconciliation.
+
+## Complete native-input and Lean assurance, December 3 at 15:49 UTC
+
+The complete attempt `20261203T153939-82d8e6363584` stopped after 335.966
+seconds. Lean found two adjacent declaration documentation comments before
+`Predicate.SourceBridge.InterpretedSource`. It rejected the second comment
+during parsing. The other 67 successful builds remained in the warm workspace.
+The build exited before the fresh axiom audit. All 2,626 captured source files
+and both tools matched the primary checkout before the correction. Of 20
+resource samples, the smallest available RAM was 50.642 GiB and the highest
+process-tree RSS sum was 12.065 GiB. The host OOM counter remained at four.
+[Failed complete run](runs/20261203T153939-82d8e6363584/reports/0/lean-proof.log.gz)
+[Terminal summary](lean-resource-20261203/scalar-complete-recovered-terminal-20261203.json.gz)
+
+Commit `d5ad252c3851d2ce365a5aadc0e496d0b2e4a96f` joins the two original
+paragraphs into one declaration comment. The non-comment token stream,
+imports, structure fields and proof terms match the previous source. The
+corrected module checked in isolated tool run `20261203T154359-09bfe723e1c6`.
+Managed run `20261203T154626-cc1d64e6219b` then built the complete
+`PredicateSourceBridge`, `PredicateCorrespondence` and
+`ProcedureMetadataSourceBridge` modules in the delivery workspace. Its fresh
+axiom audit passed for 1,726 modules and 221,549 declarations. The three module
+builds took 1.6, 1.6 and 1.7 seconds respectively. The first resource sample
+came after the run ended. [Exact edit](lean-resource-20261203/predicate-source-doc-delta-20261203.json.gz)
+[Three-target audit](runs/20261203T154626-cc1d64e6219b/lean-focused-evidence.json.gz)
+
+On that source snapshot, complete Linux x86-64 run
+`20261203T154755-d65493df8f4c` passed all 2,516 project modules and
+audited **260,388 declarations**. The audit reported only `propext`,
+`Classical.choice` and `Quot.sound`. The project source inventory, actual
+source certificates, prepared workspace and compiled artifacts were checked
+under the complete `Silver.Audit` root. All 2,626 source digests, two tool
+digests and 2,518 prepared inputs matched the final proof checkout. This was
+a warm incremental complete check on CPUs 0–1 with two Lake workers, two
+Lean threads per process and 24,576 MiB per process. It used the validated
+objects from the preceding focused runs. The build took 16.269 seconds, the
+fresh audit took 8.697 seconds, and the managed run took 49.171 seconds.
+A separate kernel replay was outside this invocation. Two late samples cover
+the running audit and termination. [Complete evidence](runs/20261203T154755-d65493df8f4c/lean-evidence.json.gz)
+[Complete log](runs/20261203T154755-d65493df8f4c/lean-proof.log.gz)
+[Resource summary](lean-resource-20261203/scalar-complete-final-terminal-20261203.json.gz)
+
+The native 22,324-check success in `20261202T150232-bff294c5404c` applies to
+this final proof snapshot. All 154 native repository inputs matched in the
+working checkout and Git tree. All 12 selected tool binaries matched. The
+earlier comparison documents the three checkout-local differences and one
+additional unselected index file. [Final native comparison](native-terminal-20261203/final-delivery-input-comparison.json.gz)
