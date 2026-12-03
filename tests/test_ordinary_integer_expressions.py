@@ -68,6 +68,16 @@ class OrdinaryIntegerExpressionTests(unittest.TestCase):
         self.check(program(b'R:Integer:=-2147483648;', b'null;'))
         self.check(program(b'R:Integer:=(-2147483648)*0;', b'null;'))
 
+    def test_admission_direct_minimum_must_complete_its_first_term(self) -> None:
+        for expression, status in (
+            (b'-2147483648 / 2', 2),
+            (b'-2147483648 * 0', 2),
+            (b'-2147483648 + 1', 0),
+            (b'(-2147483648) / 2', 0),
+        ):
+            with self.subTest(expression=expression):
+                self.check(program(b'R:Integer:=' + expression + b';', b'null;'), status)
+
     def test_admission_abs_tokens_staticness_and_budget(self) -> None:
         for expression in (b'AbS (-2)', b'abs-- comment\n(-2)', b'abs(2)'):
             self.check(program(b'K:constant Integer:=' + expression + b';'

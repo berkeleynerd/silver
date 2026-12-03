@@ -87,6 +87,29 @@ class ScalarExpressionCallTests(unittest.TestCase):
                 with self.subTest(upper=upper, operand=operand, elaborating=False):
                     self.check(program(declarations + b'B:Boolean:=False;', b'B:=' + relation))
 
+    def test_native_wide_slice_comparisons_preserve_concatenation_bounds(self) -> None:
+        declarations = (
+            b'subtype Index is Integer range 1..2147483647;'
+            b'function Id(X:in Index)return Index is begin return X;end Id;'
+            b'S:String:="x";B:Boolean:=S&(S(Id(1)..1)&"x")=S;'
+            b'Initial:Boolean:=B;Null_Result:Boolean:=False;')
+        # Evaluate the nonstatic slices outside conditional regions, then observe
+        # the initializer, nonnull assignment and Integer'Last null-slice results.
+        statements = (
+            b'B:=S(Id(1)..1)&"x"=S;'
+            b'Null_Result:=S(Id(2147483647)..1)&"x"=S;'
+            b'if Initial then ' + output(b'"bad initializer"') + b'else '
+            + output(b'"initializer"') + b'end if;'
+            b'if B then ' + output(b'"bad assignment"') + b'else '
+            + output(b'"assignment"') + b'end if;'
+            b'if Null_Result then ' + output(b'"null"') + b'else '
+            + output(b'"bad null"') + b'end if;')
+        source = program(declarations, statements)
+        self.check(source)
+        executable, _ = self.compile(source, 'assigned', functions=('Id',),
+                                     formals={'Id': (('X', 'in'),)})
+        self.run_program(executable, b'initializer\nassignment\nnull\n')
+
     def test_text_comparisons_count_prefixes_and_keep_call_actuals_independent(self) -> None:
         declarations = (b'subtype One is Integer range 1..1;'
                         b'function F(X:in One)return One is begin return X;end F;'
@@ -168,6 +191,52 @@ class ScalarExpressionCallTests(unittest.TestCase):
         self.check(program(declarations, b'for I in 1..Index_Of(A(1)) loop null;end loop;'), 2)
         mutable = declarations.replace(b'A:constant array', b'A:array')
         self.check(program(mutable, b'for I in 1..Index_Of(A(1)) loop null;end loop;'))
+
+    def test_boolean_components_in_nested_actuals_keep_subscript_and_bound_modes(self) -> None:
+        declarations = (
+            b'subtype Index is Integer range 1..2;'
+            b'function Choose(B:in Boolean)return Index is R:Index:=1;'
+            b'begin if B then R:=2;end if;return R;end Choose;'
+            b'IA:array(1..2)of Integer:=(1,2);'
+            b'BA:array(1..2)of Boolean:=(False,True);'
+            b'Const_BA:constant array(1..2)of Boolean:=(False,True);R:Integer:=0;')
+        for statements, status in (
+            (b'R:=IA(Choose(False));for I in 1..Choose(False) loop null;end loop;', 0),
+            (b'R:=IA(Choose(BA(1)));', 2),
+            (b'for I in 1..Choose(Const_BA(1)) loop null;end loop;', 2),
+            (b'for I in 1..Choose(BA(1)) loop null;end loop;', 0),
+        ):
+            with self.subTest(statements=statements):
+                self.check(program(declarations, statements), status)
+
+    def test_native_named_array_actuals_in_subscripts_and_bounds_keep_unused_body(self) -> None:
+        declarations = (
+            b'\nsubtype Index is Integer range 1..2;\n'
+            b'type Pair is array(1..2)of Index;\n'
+            b'function First(X:in Pair)return Index is(X(1));\n'
+            b'function Dormant(X:in Integer)return Integer is(0);\n'
+            b'A:Pair:=(2,1);Const_A:constant Pair:=(2,1);R:Integer:=0;\n')
+        statements = (b'R:=A(First(A));' + output(b"Integer'Image(R)")
+                      + b'for I in 1..First(Const_A) loop '
+                      + output(b"Integer'Image(I)") + b'end loop;')
+        source = program(declarations, statements)
+        self.check(source)
+        executable, report = self.compile(
+            source, 'assigned', functions=('First', 'Dormant'),
+            formals={'First': (('X', 'in'),), 'Dormant': (('X', 'in'),)})
+        self.run_program(executable, b' 1\n 1\n 2\n')
+        dormant = next(key for key, item in report['entities'].items()
+                       if item['name'] == 'Main.Dormant')
+        self.assertEqual(report['spark'][dormant], 'all')
+        termination = [item for item in report['flow']
+                       if item.get('entity') == int(dormant)
+                       and item.get('rule') == 'SUBPROGRAM_TERMINATION']
+        self.assertEqual([(item['file'], item['line'], item['col']) for item in termination],
+                         [('main.adb', 5, 10)])
+        unused = [item for item in report['flow'] if item.get('rule') == 'UNUSED_VARIABLE']
+        self.assertEqual([(item['entity'], item['file'], item['line'], item['col'],
+                           item['message']['text']) for item in unused],
+                         [(int(dormant), 'main.adb', 5, 18, 'unused variable "X"')])
 
     def test_nested_array_actuals_keep_nominal_type_identity(self) -> None:
         declarations = SCALARS + (

@@ -1,4 +1,5 @@
 """Actual Ada expression-function bodies retain existing signatures and domains."""
+import json
 import unittest
 
 from tests import test_library_packages as packages
@@ -99,6 +100,53 @@ class PackageExpressionFunctionTests(unittest.TestCase):
                         body.replace(b'return Small is(X)', b'return Integer is(X)'),
                         body.replace(b'is(Stored)', b'is(Id(Stored))')):
             self.check(packages.main(), 2, specification=specification, body=changed)
+
+    def test_native_package_operator_chains_and_unused_expression_body(self) -> None:
+        specification = (
+            b'package P is pragma SPARK_Mode(On);\n'
+            b'subtype Small is Integer range 0..9;\n'
+            b'C:constant Integer:=1+2+3;\n'
+            b'function Ordinary(X:in Small)return Integer;\n'
+            b'function Expression(X:in Small)return Integer;\n'
+            b'function Dormant(X:in Integer)return Integer;\n'
+            b'end P;')
+        body = (
+            b'package body P is pragma SPARK_Mode(On);\n'
+            b'function Ordinary(X:in Small)return Integer is\n'
+            b'begin return X+2-1;end Ordinary;\n'
+            b'function Expression(X:in Small)return Integer is(X+2-1);\n'
+            b'function Dormant(X:in Integer)return Integer is(0);\n'
+            b'end P;')
+        source = packages.main(statements=output(
+            b"Integer'Image(P.C)&Integer'Image(P.Ordinary(3))&Integer'Image(P.Expression(3))"))
+        package = {
+            'name': 'P', 'functions': ('Ordinary', 'Expression', 'Dormant'),
+            'procedures': {}, 'formals': {'Ordinary': (('X', 'in'),),
+                                         'Expression': (('X', 'in'),),
+                                         'Dormant': (('X', 'in'),)},
+            'states': (), 'writes': {}, 'assigned': False,
+        }
+        self.check(source, specification=specification, body=body)
+        workspace = self.compile(source, specification=specification, body=body,
+                                 expected=b' 6 4 4\n', kind='static', package=package)
+        report = json.loads((workspace / 'obj/gnatprove/p~1.spark').read_text())
+        reassociation = [item for item in report['warn_error']
+                         if item['rule'] == 'operator-reassociation']
+        # The static specification chain folds; only the two body chains warn.
+        self.assertEqual({(item['file'], item['line']) for item in reassociation},
+                         {('p.adb', 3), ('p.adb', 4)})
+        dormant = next(key for key, item in report['entities'].items()
+                       if item['name'] == 'P.Dormant')
+        self.assertEqual(report['spark'][dormant], 'all')
+        termination = [item for item in report['flow']
+                       if item.get('entity') == int(dormant)
+                       and item.get('rule') == 'SUBPROGRAM_TERMINATION']
+        self.assertEqual([(item['file'], item['line'], item['col']) for item in termination],
+                         [('p.ads', 6, 10)])
+        unused = [item for item in report['flow'] if item.get('rule') == 'UNUSED_VARIABLE']
+        self.assertEqual([(item['entity'], item['file'], item['line'], item['col'],
+                           item['message']['text']) for item in unused],
+                         [(int(dormant), 'p.ads', 6, 18, 'unused variable "X"')])
 
 
     def test_native_package_expression_reads_capture_the_state_at_each_call(self) -> None:
