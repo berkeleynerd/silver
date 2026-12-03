@@ -9,6 +9,7 @@ noncomputable section
 namespace Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.PackageGlobals
 open Compose Compose.Expressions Predicate Occurrence Occurrence.Mixed ConditionNative ConditionNative.Reached
 open ApplicationPackageDeclarations ApplicationPackageNames PackageObjectNative
+open ApplicationPackageObjectRows
 open ArrayBindings.InitializerCells
 
 abbrev BooleanReader := Source → ParserState → Nat → Nat → Nat → Nat
@@ -46,6 +47,36 @@ private def values (c : ObjectCalls) (text : Source) (original : ParserState)
 attribute [local irreducible] skipAt nameAfter fixedAfter packageTypeAt scalarConstraintAt
   packageNameFresh newNameAllowed PackageBindings.validName hideName ScalarExpression.read
 
+/-- The global Boolean branch uses the condition cursor only if the
+independent static reader agrees and the terminating semicolon advances. -/
+def acceptsCursor (text : Source) (position static after : Nat) : Prop :=
+  after ≠ 0 ∧ static = after ∧ position < fixedAfter text after ";" false
+
+private def booleanResult (reader : BooleanElaboration.Native.Reader) (text : Source)
+    (original : ParserState) (first last constant : Nat) (seed : ObjectResult) (after : Nat) :=
+  objectBoolean {modelObjectCalls reader with booleanInitializer := fun _ _ _ _ _ => after}
+    text original first last constant false seed
+
+private theorem rejected_cursor (reader : BooleanElaboration.Native.Reader) (text : Source)
+    (original : ParserState) (first last constant : Nat) (seed : ObjectResult) (after : Nat)
+    (reject : ¬ acceptsCursor text original.position (reader text seed.frame seed.initFirst).after after) :
+    booleanResult reader text original first last constant seed after = invalidObject := by
+  change (if decide (after = 0) || decide (seed.frame.booleanNames.length = BooleanBindings.maxBindings) then invalidObject
+    else if decide ((reader text seed.frame seed.initFirst).after ≠ after) then invalidObject
+    else objectBooleanFinish _ text original first last constant after false _) = invalidObject
+  split
+  · rfl
+  · rename_i hasRoom
+    split
+    · rfl
+    · rename_i matched
+      have nonzero : after ≠ 0 := fun zero => hasRoom (by simp [zero])
+      have equal : (reader text seed.frame seed.initFirst).after = after :=
+        Classical.byContradiction (fun apart => matched (decide_eq_true apart))
+      have short := Nat.le_of_not_gt (fun advanced => reject ⟨nonzero, equal, advanced⟩)
+      change (if decide (fixedAfter text after ";" false ≤ original.position) then invalidObject else _) = invalidObject
+      exact ite_eq_left (decide_eq_true short)
+
 /-- Equality of complete records preserves rejection at each value, capacity,
 static-Boolean and semicolon test. Only the scalar result and Boolean cursor
 at the actual successful name/type prefix need comparing. -/
@@ -55,7 +86,8 @@ private theorem value_eq (lib : PhysicalLibrary) (reader : BooleanElaboration.Na
     (first last constant : Nat) (seed : ObjectResult) (range : ScalarConstraintResult)
     (frame : ReaderFrame text seed.frame) (span : ValidName text first last)
     (bound : ValidCursor text seed.initFirst)
-    (same : actual text seed.frame seed.initFirst first last = model text seed.frame seed.initFirst first last) :
+    (same : let pass := acceptsCursor text original.position (reader text seed.frame seed.initFirst).after
+      pass (actual text seed.frame seed.initFirst first last) ↔ pass (model text seed.frame seed.initFirst first last)) :
     values (calls lib.toPhysicalWorkers reader storage actual).base text original first last constant seed range =
       values (modelBase reader model) text original first last constant seed range := by
   dsimp only [values]
@@ -65,17 +97,24 @@ private theorem value_eq (lib : PhysicalLibrary) (reader : BooleanElaboration.Na
     exact congrArg (fun value => objectScalar
       {modelObjectCalls reader with scalar := fun _ _ _ _ _ => value}
       text original first last constant false seed range) scalar
-  · exact congrArg (fun after => objectBoolean
-      {modelObjectCalls reader with booleanInitializer := fun _ _ _ _ _ => after}
-      text original first last constant false seed) same
+  · let run := booleanResult reader text original first last constant seed
+    let left := actual text seed.frame seed.initFirst first last
+    let right := model text seed.frame seed.initFirst first last
+    change run left = run right
+    by_cases pass : acceptsCursor text original.position (reader text seed.frame seed.initFirst).after left
+    · exact congrArg run (pass.2.1.symm.trans (same.mp pass).2.1)
+    · exact (rejected_cursor reader text original first last constant seed left pass).trans
+        (rejected_cursor reader text original first last constant seed right (fun h => pass (same.mpr h))).symm
 
 private theorem initialized (lib : PhysicalLibrary) (reader : BooleanElaboration.Native.Reader)
     (storage : PackageCompletion.ObjectStorage) (actual model : BooleanReader)
     {text : Source} (size : ValidText text) (original : ParserState)
     (first last constant : Nat) (seed : ObjectResult) (range : ScalarConstraintResult)
     (frame : ReaderFrame text seed.frame) (span : ValidName text first last)
-    (same : ∀ p, p ≠ 0 → p ≤ text.length + 1 → actual text seed.frame p first last =
-      model text seed.frame p first last) :
+    (prior : range.after ≠ 0 → last ≤ range.after)
+    (same : ∀ p, last < p → p ≤ text.length + 1 →
+      let pass := acceptsCursor text original.position (reader text seed.frame p).after
+      pass (actual text seed.frame p first last) ↔ pass (model text seed.frame p first last)) :
     objectInitialized (calls lib.toPhysicalWorkers reader storage actual).base text original first last constant false seed range =
       objectInitialized (modelBase reader model) text original first last constant false seed range := by
   let start := skipAt text (fixedAfter text range.after ":=" false)
@@ -85,18 +124,20 @@ private theorem initialized (lib : PhysicalLibrary) (reader : BooleanElaboration
   split
   · rfl
   · rename_i present
-    have limit : start ≤ text.length + 1 := model_skip_valid text _
-      (fixedAfter_result_bound text range.after ":=" false (by decide))
-    exact value_eq lib reader storage actual model size original first last constant value range frame span limit
-      (same start (by simpa using present) limit)
+    have window := initializer_start prior (show start ≠ 0 by simpa using present)
+    exact value_eq lib reader storage actual model size original first last constant value range frame span window.2
+      (same start window.1 window.2)
 
 private theorem typed (lib : PhysicalLibrary) (reader : BooleanElaboration.Native.Reader)
     (storage : PackageCompletion.ObjectStorage) (actual model : BooleanReader)
     {text : Source} (size : ValidText text) (original : ParserState) (info : PackageBindings.Metadata)
     (first last colon constant : Nat) (seed : ObjectResult)
     (frame : ReaderFrame text seed.frame) (span : ValidName text first last)
-    (same : ∀ p, p ≠ 0 → p ≤ text.length + 1 → actual text seed.frame p first last =
-      model text seed.frame p first last) :
+    (prior : let pos := if decide (constant = 0) then colon else constant
+      last ≤ pos ∧ pos ≤ text.length + 1)
+    (same : ∀ p, last < p → p ≤ text.length + 1 →
+      let pass := acceptsCursor text original.position (reader text seed.frame p).after
+      pass (actual text seed.frame p first last) ↔ pass (model text seed.frame p first last)) :
     objectTyped (calls lib.toPhysicalWorkers reader storage actual).base text original info first last colon constant false seed =
       objectTyped (modelBase reader model) text original info first last colon constant false seed := by
   let mark := packageTypeAt text seed.frame info (if decide (constant = 0) then colon else constant)
@@ -114,7 +155,14 @@ private theorem typed (lib : PhysicalLibrary) (reader : BooleanElaboration.Nativ
   · rfl
   · split
     · rfl
-    · split <;> exact initialized lib reader storage actual model size original first last constant marked _ frame span same
+    · rename_i present
+      have window := type_window prior.2 (show mark.after ≠ 0 by simpa using present)
+      have advanced := Nat.le_trans prior.1 (Nat.le_of_lt window.1)
+      split
+      · exact initialized lib reader storage actual model size original first last constant marked _ frame span
+          (fun nonzero => Nat.le_trans advanced (constraint_window window.2 nonzero).1) same
+      · exact initialized lib reader storage actual model size original first last constant marked _ frame span
+          (fun _ => advanced) same
 
 /-- The global name branch preserves all tables and changes only Hiding.
 Rejected names and types return their complete original error result. -/
@@ -122,8 +170,12 @@ theorem read_equal (lib : PhysicalLibrary) (reader : BooleanElaboration.Native.R
     (storage : PackageCompletion.ObjectStorage) (actual model : BooleanReader)
     {text : Source} (size : ValidText text) (state : ParserState) (frame : ReaderFrame text state)
     (info : PackageBindings.Metadata)
-    (same : ∀ first last, ValidName text first last → ∀ flags p, p ≠ 0 → p ≤ text.length + 1 →
-      actual text {state with «hiding» := flags} p first last = model text {state with «hiding» := flags} p first last) :
+    (same : ∀ first last, ValidName text first last → state.position ≤ first →
+      packageNameFresh text info ⟨first, last⟩ = true → newNameAllowed text state first last false = true →
+      let frame := {state with «hiding» := hideName text state.hiding first last}
+      ∀ p, last < p → p ≤ text.length + 1 →
+      let pass := acceptsCursor text state.position (reader text frame p).after
+      pass (actual text frame p first last) ↔ pass (model text frame p first last)) :
     read lib.toPhysicalWorkers reader storage actual text state info =
       ⟨objectStep (modelBase reader model) text state info false, PackageBindings.emptyStateSet⟩ := by
   let first := skipAt text state.position
@@ -146,11 +198,24 @@ theorem read_equal (lib : PhysicalLibrary) (reader : BooleanElaboration.Native.R
   · rfl
   · rename_i good
     split
-    · have ok : PackageBindings.validName (metadataText text) name = true :=
+    · rename_i allowed
+      have ok : PackageBindings.validName (metadataText text) name = true :=
         Bool.of_not_eq_false (fun missing => good (by simp [missing]))
       have span := (ApplicationPackageNames.Native.validName_domain ok).2
+      have skipped := skipAt_advances text state.position frame.cursor (Nat.ne_of_gt span.1)
+      have colonWindow := fixed_window (text := text) (spelling := ":") (word := false) (by decide)
+        (show colon ≠ 0 from fun missing => good (by simp [missing]))
+      have order : let pos := if decide (constant = 0) then colon else constant
+          last ≤ pos ∧ pos ≤ text.length + 1 := by
+        dsimp only
+        split
+        · exact ⟨Nat.le_of_lt colonWindow.1, colonWindow.2⟩
+        · rename_i hasConstant
+          have wordWindow := fixed_window (text := text) (spelling := "constant") (word := true) (by decide)
+            (show constant ≠ 0 by simpa using hasConstant)
+          exact ⟨Nat.le_of_lt (Nat.lt_trans colonWindow.1 wordWindow.1), wordWindow.2⟩
       exact typed lib reader storage actual model size state info first last colon constant seed (frame.hidden_name flags) span
-        (same _ _ span flags)
+        order (same _ _ span skipped (Bool.and_eq_true_iff.mp allowed).1 (Bool.and_eq_true_iff.mp allowed).2)
     · rfl
 
 /-- For the masked Integer change both supported program forms can reuse the
@@ -160,7 +225,29 @@ theorem integer_object (lib : PhysicalLibrary) (reader : BooleanElaboration.Nati
     (state : ParserState) (frame : ReaderFrame text state) (info : PackageBindings.Metadata) :
     read lib.toPhysicalWorkers reader storage booleanInitializerAfter text state info =
       ⟨objectStep (modelObjectCalls reader) text state info false, PackageBindings.emptyStateSet⟩ :=
-  read_equal lib reader storage _ _ size state frame info (fun _ _ _ _ _ _ _ => rfl)
+  read_equal lib reader storage _ _ size state frame info (fun _ _ _ _ _ _ _ _ _ => Iff.rfl)
+
+/-- Both actual value workers yield the complete current original-file
+object execution, on every prefix where the global loop calls the object. -/
+theorem physical_object (lib : PhysicalLibrary) (reader : BooleanElaboration.Native.Reader)
+    (storage : PackageCompletion.ObjectStorage) {file : OriginalFile} (original : file.Valid)
+    (size : ValidText file.prefixBytes) (state : ParserState) (frame : ReaderFrame file.prefixBytes state)
+    (start : file.first ≤ state.position) (empty : state.arrayNames.names = [])
+    (info : PackageBindings.Metadata) (cells : Storage) :
+    read lib.toPhysicalWorkers reader storage (flag lib.toPhysicalWorkers storage) file.prefixBytes state info =
+      ⟨objectStep (modelBase reader (originalFlag file cells)) file.prefixBytes state info false,
+        PackageBindings.emptyStateSet⟩ := by
+  apply read_equal lib reader storage _ _ size state frame info
+  intro first last span skipped _ _ s p advanced bounded
+  have mask : (⟨(initializationContext s first last).maskFirst, (initializationContext s first last).maskAfter⟩ :
+      Named.NameState).Valid file.prefixBytes := by
+    simp only [initializationContext, span.1, span.2.1, and_self, ↓reduceIte]
+    exact Or.inr span
+  have read := condition_result lib s original size (frame.hidden_name _) empty
+    (storage s).val (storage s).property cells p first last mask
+    (Nat.le_trans start (Nat.le_trans skipped (Nat.le_of_lt (Nat.lt_trans span.2.1 advanced)))) bounded
+  exact iff_of_eq (congrArg (fun value : ConditionResult × ScalarReadEffects.ReadEffect =>
+    acceptsCursor file.prefixBytes state.position (reader file.prefixBytes s p).after value.1.after) read)
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.PackageGlobals
 end
