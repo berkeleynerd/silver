@@ -17,15 +17,16 @@ attribute [local irreducible] ArrayGrammar.read scalarTypeAt
 helpers omit both name masks and the execution catalogue, and pass their
 original array metadata and value table. -/
 def scalarRead (w : PhysicalWorkers) (text : Source) (p : Nat)
-    (names : Environment) (arrays : ArrayBindings.Table)
+    (names : ScalarExpression.Environment) (arrays : ArrayBindings.Table)
     (values : ArrayBindings.Initials) (elaborating : Bool) : ScalarExpression.Result :=
-  (w.integer.expressionAt (valueFrame names 0 0 arrays values elaborating)
+  (w.integer.expressionAt (OutputReader.FlatReader.defaultFrame names 0 0 arrays
+    (ArrayBindings.InitializerCells.ofList (values.map Integer.Interval.singleton)) elaborating)
     text p true .allElements).toResult
 
 def calls (w : PhysicalWorkers) : Compose.Expressions.Calls :=
-  {modelCalls with function := fun f => match f with
+  {Compose.Expressions.modelCalls with function := fun f => match f with
     | .scalarRead => scalarRead w
-    | _ => modelCalls.function f}
+    | other => Compose.Expressions.modelCalls.function other}
 
 /-- This is the same worker used in executable expressions, specialized to
 the actual default arguments. The equality includes unsuccessful reads. -/
@@ -39,10 +40,12 @@ theorem scalarRead_eq (lib : PhysicalLibrary) {text p names arrays values elabor
     (lib.default_table valid named (Or.inl ⟨rfl, rfl⟩) metadata initials
       elaborating true .allElements within)
 
+attribute [local irreducible] scalarRead
+
 /-- The checked tree evaluates both reads before its final guard, including
 the zero-cursor path. Its complete result retains the original base bounds. -/
 def constraint (w : PhysicalWorkers) (text : Source) (p : Nat)
-    (names : Environment) (base : Integer.Interval) (arrays : ArrayBindings.Table) : ScalarConstraintResult :=
+    (names : ScalarExpression.Environment) (base : Integer.Interval) (arrays : ArrayBindings.Table) : ScalarConstraintResult :=
   scalarConstraintEquation (calls w) text p names base arrays
 
 theorem constraint_eq (lib : PhysicalLibrary) {text p names base arrays}
@@ -61,10 +64,13 @@ theorem constraint_eq (lib : PhysicalLibrary) {text p names base arrays}
     (fixedAfter_result_bound text low.after ".." false (by decide))
   change scalarRead lib.toPhysicalWorkers text start names arrays [] false = low at first
   change scalarRead lib.toPhysicalWorkers text next names arrays [] false = _ at second
-  dsimp only [constraint, scalarConstraintEquation, calls, modelCalls]
+  dsimp +instances only [constraint, scalarConstraintEquation, calls, Compose.Expressions.modelCalls,
+    spelling, isWord, ShellToken.word, ShellToken.symbol]
   rw [first, second]
-  simp only [scalarConstraintAt, start, low, next, Bool.or_eq_true, Bool.not_eq_true',
+  simp only [scalarConstraintAt, start, low, Bool.or_eq_true, Bool.not_eq_true',
     decide_eq_true_eq, or_assoc]
+
+attribute [local irreducible] constraint scalarConstraintAt
 
 /-- The type declaration retains its eager lower and upper reads and all
 rejection branches, using the fixed physical worker at both cursors. -/
@@ -85,18 +91,20 @@ theorem arrayType_eq (lib : PhysicalLibrary) {text state arguments}
   let low := ArrayGrammar.read text start state.scalarNames state.arrayNames.table
   have lower := scalarRead_eq lib valid named metadata (by simp [ArrayBindings.ValidInitials])
     (values := []) (elaborating := false)
-    (fixedAfter_result_bound text _ "(" false (by decide))
+    (fixedAfter_result_bound text (take (take after (.word "is")) (.word "array")) "(" false (by decide))
   have upper := scalarRead_eq lib valid named metadata (by simp [ArrayBindings.ValidInitials])
     (values := []) (elaborating := false)
     (fixedAfter_result_bound text low.after ".." false (by decide))
   change scalarRead lib.toPhysicalWorkers text start state.scalarNames state.arrayNames.table [] false = low at lower
-  dsimp only [arrayType, arrayTypeDeclarationEquation, calls, modelCalls]
+  dsimp +instances only [start, take, first, after, low, spelling, isWord, ShellToken.word, ShellToken.symbol] at lower upper
+  dsimp +instances only [arrayType, arrayTypeDeclarationEquation, calls, Compose.Expressions.modelCalls,
+    spelling, isWord, ShellToken.word, ShellToken.symbol]
   rw [lower, upper]
 
 def subtypeCalls (w : PhysicalWorkers) : Compose.Expressions.Calls :=
-  {modelCalls with function := fun f => match f with
+  {Compose.Expressions.modelCalls with function := fun f => match f with
     | .scalarConstraint => constraint w
-    | _ => modelCalls.function f}
+    | other => Compose.Expressions.modelCalls.function other}
 
 def subtype (w : PhysicalWorkers) (text : Source) (state : ParserState)
     (arguments : Bool) : ParserState :=
@@ -107,7 +115,8 @@ theorem subtype_eq (lib : PhysicalLibrary) {text state arguments}
     (named : ScalarExpression.ValidEnvironment text state.scalarNames)
     (metadata : ArrayBindings.ValidTable text state.arrayNames.table) :
     subtype lib.toPhysicalWorkers text state arguments = subtypeDeclarationAt text state arguments := by
-  dsimp only [subtype, subtypeDeclarationEquation, subtypeCalls, modelCalls]
+  dsimp +instances only [subtype, subtypeDeclarationEquation, subtypeCalls, Compose.Expressions.modelCalls,
+    spelling, isWord, ShellToken.word, ShellToken.symbol]
   rw [constraint_eq lib valid named metadata]
   dsimp +instances only [subtypeDeclarationAt, subtypeDeclarationParts, addSubtypeBinding,
     IntegerSubtypes.append, IntegerSubtypes.CallHiding.add, IntegerSubtypes.CallHiding.get,
@@ -131,7 +140,7 @@ theorem integerHeader_eq (lib : PhysicalLibrary) {text state}
     (named : ScalarExpression.ValidEnvironment text state.scalarNames)
     (metadata : ArrayBindings.ValidTable text state.arrayNames.table) :
     integerHeader lib.toPhysicalWorkers text state = Initializers.integerHeader text state := by
-  unfold integerHeader Initializers.integerHeader
+  dsimp only [integerHeader, Initializers.integerHeader]
   rw [constraint_eq lib valid named metadata]
 
 def integerDeclaration (w : PhysicalWorkers) (read : NativeInteger.Reader) (text : Source)
