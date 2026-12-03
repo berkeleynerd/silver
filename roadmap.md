@@ -230,6 +230,14 @@ Worca remains stopped. No other feature proposal is removed by this priority.
 
 ### Build and proof performance tracking — 2026-11-29
 
+**December 3 follow-up:** the owner-approved #466 review response records
+[#475](https://github.com/berkeleynerd/silver/issues/475) under #373 for the
+reported latency of a nested expression-function shape in the sequential
+application prover portfolio. It remains Backlog, alongside the five original
+workstreams below. No experiment, solver-policy change or additional feature
+merge gate is selected. The [observation and scope](docs/proof-iteration-efficiency.md#nested-expression-function-portfolio-observation--2026-12-03)
+distinguish this question from #432's worker-allocation work.
+
 The owner approved reopening [#373](https://github.com/berkeleynerd/silver/issues/373)
 as the ongoing performance umbrella. Its November 21 reduced delivery, closed
 children and milestone 24 remain complete. Current work organizes evidence and
