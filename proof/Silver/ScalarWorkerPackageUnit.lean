@@ -1,7 +1,8 @@
 module
 
 public import Silver.ScalarWorkerPackageCompletion
-public import Silver.ScalarWorkerPackageGlobalObjects
+public import Silver.ScalarWorkerPackageGlobalAgreement
+public import Silver.ScalarWorkerPackageGlobalUnits
 public import Silver.ScalarInitializerPackedNativeCalls
 public import Silver.ScalarExpressionFunctionPackageSpecification
 
@@ -16,18 +17,19 @@ open ApplicationPackageInitializers ApplicationPackageNames ApplicationPackageEx
 open ApplicationPackageSourceBridge (WrapperStorage)
 open MainPhysical.Application
 
-/-- The private-state object uses the selected masked Integer worker. The
-routine loop uses the same physical workers for its completions. -/
+/-- Both package object loops install the selected global condition reader.
+The routine loop uses the same physical workers for its completions. -/
 def calls (w : PhysicalWorkers) (imports : Imports) (reader : BooleanElaboration.Native.Reader)
-    (file : OriginalFile) (length : file.prefixBytes.length ≤ maxSourceLength) (backing : PackageCompletion.ObjectStorage) :
-    UnitCalls :=
+    (file : OriginalFile) (length : file.prefixBytes.length ≤ maxSourceLength) (backing : PackageCompletion.ObjectStorage)
+    (admit : PackageGlobals.BooleanReader := booleanInitializerAfter) : UnitCalls :=
   {unitReaders reader (PackageCompletion.completion w file length reader imports.cells backing imports.ordinary) with
-    objectAt := fun text state info _ => (PackageGlobals.read w reader backing booleanInitializerAfter text state info).object}
+    objectAt := fun text state info _ => (PackageGlobals.read w reader backing admit text state info).object}
 
 def read (w : PhysicalWorkers) (imports : Imports) (reader : BooleanElaboration.Native.Reader)
     (sources : Bundle) (represented : sources.Representable) (storage : WrapperStorage)
-    (backing : PackageCompletion.ObjectStorage) (text : Source) (exports : ParserState) (info : PackageBindings.Metadata) : BodyResult :=
-  let c := calls w imports reader (.packed sources .packageBody) (bodyLength represented) backing
+    (backing : PackageCompletion.ObjectStorage) (text : Source) (exports : ParserState) (info : PackageBindings.Metadata)
+    (admit : PackageGlobals.BooleanReader := booleanInitializerAfter) : BodyResult :=
+  let c := calls w imports reader (.packed sources .packageBody) (bodyLength represented) backing admit
   let locals := unitLocals storage.unit text exports info
   ((ApplicationPackageUnit.Native.body.eval (ApplicationPackageUnit.Native.modelFunctions c)
     (ApplicationPackageUnit.Native.modelProcedures c) ((locals .source "text").length + 2) locals).map
@@ -70,8 +72,8 @@ private theorem completion_bound (w : PhysicalWorkers) (imports : Imports) (read
 
 private theorem total (w : PhysicalWorkers) (imports : Imports) (reader : BooleanElaboration.Native.Reader)
     (file : OriginalFile) (length : file.prefixBytes.length ≤ maxSourceLength) (backing : PackageCompletion.ObjectStorage)
-    (locals : ApplicationNative.Locals) :
-    let c := calls w imports reader file length backing
+    (locals : ApplicationNative.Locals) (admit : PackageGlobals.BooleanReader := booleanInitializerAfter) :
+    let c := calls w imports reader file length backing admit
     ∃ after, ApplicationPackageUnit.Native.body.eval (ApplicationPackageUnit.Native.modelFunctions c)
       (ApplicationPackageUnit.Native.modelProcedures c) ((locals .source "text").length + 2) locals = some after := by
   apply ApplicationPackageUnit.Native.body_total
@@ -79,7 +81,7 @@ private theorem total (w : PhysicalWorkers) (imports : Imports) (reader : Boolea
     exact fixedAfter_result_bound _ _ ";" false (by decide)
   · intro frame info
     let text := locals .source "text"
-    exact PackageGlobals.read_bound w reader backing booleanInitializerAfter text frame info
+    exact PackageGlobals.read_bound w reader backing admit text frame info
   · exact completion_bound w imports reader file length backing _
 
 private theorem start_count {c : UnitCalls} {text exports info entry}
@@ -222,12 +224,13 @@ private abbrev Completion := Source → ParserState → PackageBindings.Metadata
 attribute [local irreducible] objectStep tokenAfter packageWord sparkPragmaAfter PackageBindings.sameName
 
 private theorem object_step (base : UnitCalls) (object : Source → ParserState → PackageBindings.Metadata → ObjectResult)
-    (text : Source) (s : UnitState) (same : object text s.globals s.info = base.objectAt text s.globals s.info false) :
+    (text : Source) (s : UnitState) (same : s.phase = .objects →
+      object text s.globals s.info = base.objectAt text s.globals s.info false) :
     unitStep {base with objectAt := fun t f i _ => object t f i} text s = unitStep base text s := by
   obtain ⟨globals, info, phase⟩ := s
   cases phase with
   | objects => exact congrArg (fun out => unitStep {base with objectAt := fun _ _ _ _ => out}
-      text ⟨globals, info, .objects⟩) same
+      text ⟨globals, info, .objects⟩) (same rfl)
   | routines | footer => rfl
 
 private theorem unit_step {file : OriginalFile} (reader : BooleanElaboration.Native.Reader) (actual model : Completion)
@@ -289,13 +292,18 @@ private theorem replay {actual model : UnitState → UnitStep} {domain : UnitSta
 /-- A native Package_Body_At call reached by Analyze_Application has the
 same returned flag and partial metadata at every exit, including early returns
 from either loop and an unsuccessful footer. -/
-theorem equal (r : PackedReaders) (imports : Imports) (reader : BooleanElaboration.Native.Reader)
+theorem equal_using (r : PackedReaders) (imports : Imports) (reader : BooleanElaboration.Native.Reader)
     (sources : Bundle) (valid : sources.Valid) (storage : WrapperStorage) (backing : PackageCompletion.ObjectStorage)
     {spec : ApplicationAdmission.SpecificationResult}
     (specified : readSpecification reader (sources.prefix .packageSpecification) {units := sources.units} = spec)
     (accepted : spec.exports.position ≠ 0)
-    (guard : ApplicationPackageFrames.stateValid (sources.prefix .packageBody) spec.exports = true) :
-    read r.physical.toPhysicalWorkers imports reader sources valid.1 storage backing (sources.prefix .packageBody) spec.exports spec.info =
+    (guard : ApplicationPackageFrames.stateValid (sources.prefix .packageBody) spec.exports = true)
+    (admit : PackageGlobals.BooleanReader)
+    (object : ∀ state, ReaderFrame (sources.prefix .packageBody) state → PackageNoCalls.GlobalScope (sources.prefix .packageBody) state →
+      (sources.units .packageBody).first ≤ state.position → ∀ info,
+        PackageGlobals.read r.physical.toPhysicalWorkers reader backing admit (sources.prefix .packageBody) state info =
+          ⟨objectStep (modelObjectCalls reader) (sources.prefix .packageBody) state info false, PackageBindings.emptyStateSet⟩) :
+    read r.physical.toPhysicalWorkers imports reader sources valid.1 storage backing (sources.prefix .packageBody) spec.exports spec.info admit =
       PackedNative.unit imports reader sources valid.1 storage (sources.prefix .packageBody) spec.exports spec.info := by
   let file := OriginalFile.packed sources .packageBody
   let text := file.prefixBytes
@@ -303,10 +311,10 @@ theorem equal (r : PackedReaders) (imports : Imports) (reader : BooleanElaborati
   let aRead := PackageCompletion.completion r.physical.toPhysicalWorkers file len reader imports.cells backing imports.ordinary
   let bRead := PackageNative.run (MainPhysical.expression file)
     (ControlNative.PackageBody.ordinaryCalls file len reader imports.cells imports.ordinary)
-  let actual := calls r.physical.toPhysicalWorkers imports reader file len backing
+  let actual := calls r.physical.toPhysicalWorkers imports reader file len backing admit
   let model := imports.unit reader file len
   let locals := unitLocals storage.unit text spec.exports spec.info
-  let a := total r.physical.toPhysicalWorkers imports reader file len backing locals
+  let a := total r.physical.toPhysicalWorkers imports reader file len backing locals admit
   let b := unit_total imports reader file len locals
   let observe := fun result : Option ApplicationNative.Locals =>
     (result.map ApplicationPackageUnit.Native.observed).getD ⟨spec.info, false⟩
@@ -327,19 +335,48 @@ theorem equal (r : PackedReaders) (imports : Imports) (reader : BooleanElaborati
     exact pa.trans pb.symm
   | continued s =>
     rw [started] at pa pb
-    let domain := fun state : UnitState => PackageCompletion.Prefix file state.globals state.info
+    let domain := fun state : UnitState => PackageCompletion.Prefix file state.globals state.info ∧
+      (state.phase = .objects → PackageNoCalls.GlobalScope text state.globals)
     refine pa.unique (replay (domain := domain) (actual := unitStep actual text) (model := unitStep model text) ?_ pb
-      (initial (imports := imports) valid specified accepted guard started))
+      ⟨initial (imports := imports) valid specified accepted guard started,
+        fun _ => (PackageNoCalls.body_globals valid specified accepted).unit_start started⟩)
     intro state prior
     have size : ValidText file.prefixBytes := specification_prefix_valid sources valid .packageBody
-    have step := unit_step (file := file) reader aRead bRead size state prior
+    have step := unit_step (file := file) reader aRead bRead size state prior.1
       (PackageCompletion.equal (file := file) (reader := reader) (cells := imports.cells) (length := len)
-        r backing imports.ordinary valid size prior)
+        r backing imports.ordinary valid size prior.1)
       (PackageCompletion.advance (file := file) (reader := reader) (cells := imports.cells) (length := len)
-        r backing imports.ordinary valid size prior)
-    have object := congrArg PackageObjectNative.Result.object
-      (PackageGlobals.integer_object r.physical reader backing size state.globals prior.reader state.info)
-    exact ⟨(object_step (unitReaders reader aRead) _ text state object).trans step.1, step.2⟩
+        r backing imports.ordinary valid size prior.1)
+    have bound (phase : state.phase = .objects) := congrArg PackageObjectNative.Result.object
+      (object state.globals prior.1.reader (prior.2 phase) prior.1.first state.info)
+    exact ⟨(object_step (unitReaders reader aRead) _ text state bound).trans step.1,
+      fun next advance => ⟨step.2 next advance, PackageNoCalls.body_next bRead prior.2 advance⟩⟩
+
+theorem equal (r : PackedReaders) (imports : Imports) (reader : BooleanElaboration.Native.Reader)
+    (sources : Bundle) (valid : sources.Valid) (storage : WrapperStorage) (backing : PackageCompletion.ObjectStorage)
+    {spec : ApplicationAdmission.SpecificationResult}
+    (specified : readSpecification reader (sources.prefix .packageSpecification) {units := sources.units} = spec)
+    (accepted : spec.exports.position ≠ 0)
+    (guard : ApplicationPackageFrames.stateValid (sources.prefix .packageBody) spec.exports = true) :
+    read r.physical.toPhysicalWorkers imports reader sources valid.1 storage backing (sources.prefix .packageBody) spec.exports spec.info =
+      PackedNative.unit imports reader sources valid.1 storage (sources.prefix .packageBody) spec.exports spec.info := by
+  apply equal_using r imports reader sources valid storage backing specified accepted guard booleanInitializerAfter
+  intro state framed _ _ info
+  exact PackageGlobals.integer_object r.physical reader backing (specification_prefix_valid sources valid .packageBody) state framed info
+
+theorem selected_equal (r : PackedReaders) (imports : Imports) (known : PackageGlobals.ConditionAgreement r.physical)
+    (sources : Bundle) (valid : sources.Valid) (storage : WrapperStorage) (backing : PackageCompletion.ObjectStorage)
+    {spec : ApplicationAdmission.SpecificationResult}
+    (specified : readSpecification r.static.condition (sources.prefix .packageSpecification) {units := sources.units} = spec)
+    (accepted : spec.exports.position ≠ 0)
+    (guard : ApplicationPackageFrames.stateValid (sources.prefix .packageBody) spec.exports = true) :
+    read r.physical.toPhysicalWorkers imports r.static.condition sources valid.1 storage backing (sources.prefix .packageBody)
+        spec.exports spec.info (PackageGlobals.flag r.physical.toPhysicalWorkers backing) =
+      PackedNative.unit imports r.static.condition sources valid.1 storage (sources.prefix .packageBody) spec.exports spec.info := by
+  apply equal_using r imports r.static.condition sources valid storage backing specified accepted guard
+  intro state framed scope first info
+  exact PackageGlobals.selected_object (file := .packed sources .packageBody) r.physical r.static known backing valid
+    (specification_prefix_valid sources valid .packageBody) state framed scope (Nat.le_trans first (Nat.le_max_right _ _)) info
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.PackageUnit
 end
