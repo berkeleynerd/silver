@@ -28,7 +28,7 @@ def callees (lib : SourceLibraries) (sources : Bundle) (represented : sources.Re
       storage.main bundle exports info)
   let object := PackageSpecification.object lib.readers.physical.toPhysicalWorkers lib.readers.static.condition
     backing admit
-  {base with packageSpecification := PackageSpecification.read lib.readers.static.condition object storage}
+  {base with packageSpecification := PackageSpecification.read lib.readers.physical.toPhysicalWorkers lib.readers.static.condition object storage}
 
 private theorem state (storage : WrapperStorage) (text : Source) (frame : ParserState) :
     PackedNative.validState storage text frame = ApplicationPackageFrames.stateValid text frame :=
@@ -44,7 +44,7 @@ private theorem analyze_with (lib : SourceLibraries) (locals : ApplicationNative
     (storage : WrapperStorage) (backing : PackageCompletion.ObjectStorage) (admit : PackageGlobals.BooleanReader)
     (specRead : let sources := locals .bundle "sources"
       let reader := lib.readers.static.condition
-      ∀ (_ : sources.Valid), PackageSpecification.read reader
+      ∀ (_ : sources.Valid), PackageSpecification.read lib.readers.physical.toPhysicalWorkers reader
           (PackageSpecification.object lib.readers.physical.toPhysicalWorkers reader backing admit) storage
           (sources.prefix .packageSpecification) {units := sources.units} =
         readSpecification reader (sources.prefix .packageSpecification) {units := sources.units})
@@ -84,7 +84,7 @@ private theorem analyze_with (lib : SourceLibraries) (locals : ApplicationNative
     intro checked
     change lib.units.valid sources = true at checked
     have valid := layout checked
-    change PackageSpecification.read reader _ storage (lib.units.unitPrefix sources .packageSpecification).bytes
+    change PackageSpecification.read lib.readers.physical.toPhysicalWorkers reader _ storage (lib.units.unitPrefix sources .packageSpecification).bytes
         {units := sources.units} = PackedNative.specification reader storage
         (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}
     rw [sourcePrefix valid .packageSpecification]

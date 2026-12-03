@@ -4,6 +4,7 @@ public import Silver.ScalarInitializerPackedExpressionSite
 public import Silver.ScalarInitializerPackedObjectCalls
 public import Silver.ScalarInitializerPackedRoutineWorkers
 public import Silver.ScalarWorkerApplicationScanner
+public import Silver.ScalarWorkerStaticBounds
 
 @[expose] public section
 noncomputable section
@@ -19,9 +20,20 @@ open ApplicationPackageFormalStorage ApplicationPackages ArrayBindings.Initializ
 Every choice of machine-representable inactive slots is allowed. -/
 abbrev ObjectStorage := ParserState → { raw : Storage // ArrayBindings.Native.StorageType raw }
 
+/-- Package_Object_At omits the array-table argument of Scalar_Constraint_At
+in both its global and local mode. -/
+def constraint (workers : PhysicalWorkers) (text : Source) (p : Nat)
+    (names : ScalarExpression.Environment) (base : Integer.Interval) : ScalarConstraintResult :=
+  StaticHeaders.constraint workers text p names base {}
+
+theorem constraint_eq (lib : PhysicalLibrary) {text p names base} (size : ValidText text)
+    (valid : ScalarExpression.ValidEnvironment text names) :
+    constraint lib.toPhysicalWorkers text p names base = scalarConstraintAt text p names base :=
+  StaticHeaders.constraint_eq lib size valid (ArrayBindings.ValidTable.emptyItems (ArrayBindings.valid_empty_types text))
+
 def objectCalls (workers : PhysicalWorkers) (reader : BooleanElaboration.Native.Reader)
     (storage : ObjectStorage) : PackageObjectNative.Calls where
-  base := modelObjectCalls reader
+  base := {modelObjectCalls reader with constraint := constraint workers}
   integer text state pos first last catalog :=
     let ctx := initializerContext state first last
     let args : Workers.Inputs := ⟨text, ctx, (storage state).val, catalog, {mask := ⟨ctx.maskFirst, ctx.maskAfter⟩}⟩
@@ -122,8 +134,25 @@ private theorem object_equal {file : OriginalFile} (lib : PhysicalLibrary) (read
     | none => rfl
     | some named =>
       simp only [Option.map_some, Option.getD_some]
-      change ((PackageObjectNative.typeStep model named).map _).getD _ =
+      change ((PackageObjectNative.typeStep exec named).map _).getD _ =
         ((PackageObjectNative.typeStep model named).map _).getD _
+      have hidden := PackageObjectNative.name_local_frame rfl name
+      have present := hidden.2.2.2
+      rw [hidden.2.2.1] at present
+      have framed : ReaderFrame file.prefixBytes named.result.object.frame := by
+        rw [hidden.2.2.1]
+        exact fields.reader.hide_outer _ _ present
+      have textEq : named.text = file.prefixBytes := congrArg PackageObjectNative.Frame.text (PackageObjectNative.name_header name)
+      let mark := model.base.typeAt named.text named.result.object.frame named.info
+        (if named.constantEnd = 0 then named.colonEnd else named.constantEnd)
+      have sameConstraint : constraint lib.toPhysicalWorkers named.text mark.after named.result.object.frame.scalarNames mark.bounds =
+          model.base.constraint named.text mark.after named.result.object.frame.scalarNames mark.bounds := by
+        rw [textEq]
+        exact constraint_eq lib size framed.native.base.2.2.2.2.2.1
+      have typeEq : PackageObjectNative.typeStep exec named = PackageObjectNative.typeStep model named :=
+        congrArg (fun result => PackageObjectNative.typeStep {model with
+          base := {model.base with constraint := fun _ _ _ _ => result}} named) sameConstraint
+      rw [typeEq]
       cases kind : PackageObjectNative.typeStep model named with
       | none => rfl
       | some t =>
@@ -154,6 +183,8 @@ private theorem object_equal {file : OriginalFile} (lib : PhysicalLibrary) (read
     cases reads
     rfl
   exact same (congrArg PackageObjectNative.Result.object equal) (congrArg PackageObjectNative.Result.reads equal)
+
+attribute [local irreducible] object constraint
 
 /-- These fields are available before a selected completion returns, including
 when a later signature, body or package metadata test rejects the program. -/
@@ -341,6 +372,8 @@ private theorem output_equal {file : OriginalFile} (lib : PhysicalLibrary) {read
               ⟨⟨fr.objects.closed.dynamicFirst, fr.objects.closed.names, fr.objects.closed.arrayNames⟩, fr.objects.closed.pure⟩,
               fr.objects.fields⟩, Nat.le_trans fr.first (Nat.le_of_lt advances),
               fun row mem => Nat.lt_trans (fr.earlier row mem) advances⟩
+
+attribute [local irreducible] outputState
 
 private theorem outputs_equal {file : OriginalFile} (lib : PhysicalLibrary) {reader cells length}
     (storage : ObjectStorage) (base : OrdinaryCalls) (valid : file.Valid) (size : ValidText file.prefixBytes)

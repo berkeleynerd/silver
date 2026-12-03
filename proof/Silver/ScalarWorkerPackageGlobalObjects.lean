@@ -19,7 +19,7 @@ uses its explicit mask and the independent no-functions condition wrapper. -/
 def calls (w : PhysicalWorkers) (reader : BooleanElaboration.Native.Reader)
     (backing : PackageCompletion.ObjectStorage) (flag : BooleanReader) : PackageObjectNative.Calls :=
   {PackageCompletion.objectCalls w reader backing with
-    base := {modelObjectCalls reader with
+    base := {(PackageCompletion.objectCalls w reader backing).base with
       scalar := fun text p names first after => (integer w text p names first after).toResult
       booleanInitializer := flag}}
 
@@ -44,38 +44,9 @@ raw input frame or an intermediate reader fails its caller's precondition. -/
 theorem read_bound (w : PhysicalWorkers) (reader : BooleanElaboration.Native.Reader)
     (storage : PackageCompletion.ObjectStorage) (admit : BooleanReader)
     (text : Source) (state : ParserState) (info : PackageBindings.Metadata) :
-    (read w reader storage admit text state info).object.frame.position ≤ text.length + 1 := by
-  rw [read, global_projection]
-  let c := (calls w reader storage admit).base
-  let bounded (out : ObjectResult) := out.frame.position ≤ text.length + 1
-  have invalid : bounded invalidObject := Nat.zero_le _
-  have finish (seed : ObjectResult) : bounded (finishObject c text state seed) := by
-    dsimp only [finishObject]
-    split
-    · exact invalid
-    · exact fixedAfter_result_bound _ _ ";" false (by decide)
-  have boolean (first last constant : Nat) (seed : ObjectResult) :
-      bounded (objectBoolean c text state first last constant false seed) := by
-    dsimp only [objectBoolean, objectBooleanFinish, Bool.not_false, ↓reduceIte]
-    repeat' first | exact invalid | apply finish | split
-  have scalar (first last constant : Nat) (seed : ObjectResult) (range : ScalarConstraintResult) :
-      bounded (objectScalar c text state first last constant false seed range) := by
-    dsimp only [objectScalar]
-    split
-    · exact invalid
-    · apply finish
-  have initialized (first last constant : Nat) (seed : ObjectResult) (range : ScalarConstraintResult) :
-      bounded (objectInitialized c text state first last constant false seed range) := by
-    dsimp only [objectInitialized]
-    repeat' first | exact invalid | apply scalar | apply boolean | split
-  have typed (first last colon constant : Nat) (seed : ObjectResult) :
-      bounded (objectTyped c text state info first last colon constant false seed) := by
-    dsimp only [objectTyped]
-    repeat' first | exact invalid | apply initialized | split
-  change bounded (objectStep c text state info false)
-  unfold objectStep objectNameStep
-  simp only [Bool.false_eq_true, ↓reduceIte]
-  repeat' first | exact invalid | apply typed | split
+    (read w reader storage admit text state info).object.frame.position ≤ text.length + 1 :=
+  PackageCompletion.object_cursor (calls := calls w reader storage admit) rfl
+    text state info false PackageNoCalls.noFunctions
 
 private def values (c : ObjectCalls) (text : Source) (original : ParserState)
     (first last constant : Nat) (seed : ObjectResult) (range : ScalarConstraintResult) : ObjectResult :=
@@ -185,7 +156,7 @@ private theorem typed (lib : PhysicalLibrary) (reader : BooleanElaboration.Nativ
     if decide (mark.after = 0) then invalidObject else
     if decide (mark.kind = .integer) then
       objectInitialized c text original first last constant false marked
-        (scalarConstraintAt text mark.after seed.frame.scalarNames mark.bounds)
+        (c.constraint text mark.after seed.frame.scalarNames mark.bounds)
     else objectInitialized c text original first last constant false marked ⟨mark.after, mark.bounds⟩
   change continuation _ = continuation _
   dsimp only [continuation]
@@ -197,7 +168,12 @@ private theorem typed (lib : PhysicalLibrary) (reader : BooleanElaboration.Nativ
       have window := type_window prior.2 (show mark.after ≠ 0 by simpa using present)
       have advanced := Nat.le_trans prior.1 (Nat.le_of_lt window.1)
       split
-      · exact initialized lib reader storage actual model size original first last constant marked _ frame span
+      · have bounds := PackageCompletion.constraint_eq (p := mark.after) (base := mark.bounds) lib size frame.native.base.2.2.2.2.2.1
+        change objectInitialized _ text original first last constant false marked
+            (PackageCompletion.constraint _ text mark.after seed.frame.scalarNames mark.bounds) =
+          objectInitialized _ text original first last constant false marked (scalarConstraintAt text mark.after seed.frame.scalarNames mark.bounds)
+        rw [bounds]
+        exact initialized lib reader storage actual model size original first last constant marked _ frame span
           (fun nonzero => Nat.le_trans advanced (constraint_window window.2 nonzero).1) same
       · exact initialized lib reader storage actual model size original first last constant marked _ frame span
           (fun _ => advanced) same
