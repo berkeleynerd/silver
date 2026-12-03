@@ -33,7 +33,7 @@ def TextOperator.outcome (op : TextOperator) (flow : Flow) (a b : LengthSummary)
 domain test executable for the abstract interpreter on arbitrary raw flows. -/
 def textPathBounded (path : PathFacts.Context) : Bool := match path.validLengths with
   | none => true
-  | some span => decide (span.upper ≤ maxSourceLength)
+  | some span => decide (max span.lower span.upper ≤ maxSourceLength)
 
 theorem textPathBounded_iff (path : PathFacts.Context) :
     textPathBounded path = true ↔ path.Bounded := by

@@ -107,7 +107,7 @@ theorem Checked.frame_domain {tokens} (source : Checked tokens) (calls : Calls) 
       ArrayBindings.ValidTable text f.arrays ∧
       (∀ slot, 0 < slot → slot ≤ ArrayBindings.maxElements → (f.initials slot).Bounded) ∧
       f.declarationCount ≤ Silver.ScalarExpression.maxBindings ∧ f.catalog.library.Typed ∧
-      f.facts.count ≤ Silver.ScalarExpression.maxBindings ∧ f.facts.model.scalars.Bounded ∧
+      f.facts.count ≤ Silver.ScalarExpression.maxBindings ∧ f.facts.model.scalars.Bounded ∧ f.facts.path.Bounded ∧
       c.Typed ∧
       ScalarFunctions.Visibility.FormalNamesTyped f.catalog.formals ∧ WatchedObject.Typed f.watch ∧
       Helper.inputs.body.holds calls text c f v ∧
