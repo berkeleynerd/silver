@@ -67,6 +67,11 @@ The current endpoint review follow-through [#470](https://github.com/berkeleyner
 is required within #465: retain canonical source readings and complete ordered
 check inventories before connecting the new program model to the tool pipeline.
 It adds no language scope or deferred successor task.
+The precise Rosetta mapping is tracked by [stage issue #471](https://github.com/berkeleynerd/silver/issues/471)
+for `scalar-expression-calls`: Function definition adds one mapping, while Tau
+function and Named parameters improve existing mappings. The draft render's
+Stage 1 placement remains conditional on this capability's final assurance and
+delivery; the broader function, package and array identifiers remain separate.
 The [first producer round](docs/scalar-expression-calls.md#first-producer-round-and-association-decision--2026-11-30)
 selects checked left-associated same-level chains under the existing pinned
 GNAT/SPARK premise, with a narrowly classified application advisory extension
