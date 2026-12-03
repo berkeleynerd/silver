@@ -61,18 +61,21 @@ private theorem output_evaluation_agrees {file : OriginalFile} {info : Metadata}
 /-- Binding the same inputs and specification constants, running the local
 declarations, then evaluating and installing the output initializers yields
 equal invocation locals on the stored footprint. -/
-theorem Initialization.agrees {file : OriginalFile} {h : PackageHeader} {s : InitializationFrame}
+theorem Initialization.agrees {file : OriginalFile} {c : OrdinaryCalls} {h : PackageHeader} {locals ready : InitializationFrame}
     {code : Initialization} {seeds : List ConstantSeed} {p : Prefix} {schema : StateSchema} {cells : List Cell}
-    {static : Bodies} (valid : p.Valid schema)
+    {static : Bodies} {text last}
+    (original : code.Original file c h locals ready text last seeds p schema)
+    (valid : p.Valid schema)
     (declared : ∀ d ∈ code.declarations, d.PackageShape p)
     (localReads : ∀ cell ∈ packageInitializerReads p code.declarations, cell ∈ cells)
-    (checked : ∀ row ∈ code.outputs, CheckedOutput file (context s) static row)
-    (contexts : ∀ row ∈ code.outputs, procedurePrefixContext row.frame 0 = context s)
+    (checked : ∀ row ∈ code.outputs, CheckedOutput file (context (begun c file.prefixBytes locals)) static row)
+    (contexts : ∀ row ∈ code.outputs, procedurePrefixContext row.frame 0 = context (begun c file.prefixBytes locals))
     (outputCells : ∀ cell ∈ code.outputs.flatMap (outputReads file.prefixBytes.length h.signature.info p), cell ∈ cells)
     {left right : ScalarFunctions.Frame} (leftFit : schema.Fits left) (rightFit : schema.Fits right)
     {args first second} (same : EqualOn cells left right)
-    (a : code.enter file h s seeds p left args = some first)
-    (b : code.enter file h s seeds p right args = some second) : first.Agrees cells second := by
+    (a : code.enter file h (begun c file.prefixBytes locals) seeds p left args = some first)
+    (b : code.enter file h (begun c file.prefixBytes locals) seeds p right args = some second) : first.Agrees cells second := by
+  rw [original.enter_eq_frozen] at a b
   let bound := bindInputs Initializers.emptyFrame (routineInputs h.signature.info h.item) args
   have seeded := constantSeeds_agree (left := ⟨left, bound⟩) (right := ⟨right, bound⟩) ⟨same, rfl⟩ seeds
   let start (g : ScalarFunctions.Frame) := invocationFrame g (routineInputs h.signature.info h.item) args (seeds.map ConstantSeed.initializer)

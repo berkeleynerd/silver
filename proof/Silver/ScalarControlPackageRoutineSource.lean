@@ -76,7 +76,7 @@ theorem ordinary_code {file : OriginalFile} {length reader cells base globals in
   let code : RoutineCode := ⟨init, block, value⟩
   refine ⟨code, prelude, ⟨original, result, footprint, reads, frame.closed.arrayNames, fit, start, ?_⟩, formed, dischargedInit⟩
   intro left right args l r lf rf same enteredLeft enteredRight
-  exact Initialization.agrees prior.valid declarationShapes (fun c m => captured c (initReads c m)) outputRows
+  exact Initialization.agrees prelude prior.valid declarationShapes (fun c m => captured c (initReads c m)) outputRows
     sequence.row_context (fun c m => captured c (outputReads c m)) lf rf same enteredLeft enteredRight
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.PackageBody

@@ -1,6 +1,6 @@
 module
 
-public import Silver.ScalarControlPackageOutputStorage
+public import Silver.ScalarControlPackageOutputAssignments
 
 @[expose] public section
 
@@ -24,6 +24,9 @@ structure Initialization.Original (code : Initialization) (file : OriginalFile) 
   outputs : let s := begun c file.prefixBytes locals
     ∃ evaluated, OutputsAt file h.signature.info h.catalog (p.bodies (initialState schema)) (formalIndices h.item) s code.outputs evaluated ∧
       Stored evaluated.frame ready.frame (chosen true h.signature.info (formalIndices h.item))
+  visible : LocalFrame h.signature.info.states (chosen true h.signature.info (formalIndices h.item))
+    (begun c file.prefixBytes locals).frame
+  bounded : (begun c file.prefixBytes locals).frame.position ≤ file.prefixBytes.length + 1
 
 theorem Initialization.Original.unique {a b file c h locals ready text last seeds p schema}
     (one : Original a file c h locals ready text last seeds p schema)
@@ -38,7 +41,9 @@ theorem Initialization.Original.unique {a b file c h locals ready text last seed
   cases outs
   rfl
 
-def Initialization.enter (code : Initialization) (file : OriginalFile) (h : PackageHeader)
+/-- The frozen normal form used by the existing range and read-footprint
+proofs. Original source entry is related to this form below. -/
+def Initialization.frozenEnter (code : Initialization) (file : OriginalFile) (h : PackageHeader)
     (s : InitializationFrame) (seeds : List ConstantSeed) (prior : Prefix) (globals : ScalarFunctions.Frame)
     (args : List ScalarFunctions.Value) : Option Statements.Runtime := do
   let first := invocationFrame globals (routineInputs h.signature.info h.item) args (seeds.map ConstantSeed.initializer)
@@ -48,12 +53,43 @@ def Initialization.enter (code : Initialization) (file : OriginalFile) (h : Pack
     (pre.state (layout file.prefixBytes.length h.signature.info (context s))) code.outputs
   return bindOutputs (chosen true h.signature.info (formalIndices h.item)) values pre
 
+/-- Execute the actual leading assignments in order, with each right-hand
+side observing the runtime left by the preceding assignment. -/
+def Initialization.enter (code : Initialization) (file : OriginalFile) (h : PackageHeader)
+    (s : InitializationFrame) (seeds : List ConstantSeed) (prior : Prefix) (globals : ScalarFunctions.Frame)
+    (args : List ScalarFunctions.Value) : Option Statements.Runtime := do
+  let first := invocationFrame globals (routineInputs h.signature.info h.item) args (seeds.map ConstantSeed.initializer)
+  let stores ← executeDeclarations (packageInputs globals) (freshStores first.locals) code.declarations
+  OutputPrefix.execute s.frame 0 (prior.bodies globals)
+    (layout file.prefixBytes.length h.signature.info (context s)) outputCell code.outputs (PackagePhysical.runtime globals stores)
+
+/-- The physical source and reached layout establish agreement for every
+invocation, including uncalled routines and arbitrary captured private state. -/
+theorem Initialization.Original.enter_eq_frozen {code file c h locals ready text last seeds p schema}
+    (original : Original code file c h locals ready text last seeds p schema)
+    (globals : ScalarFunctions.Frame) (args : List ScalarFunctions.Value) :
+    code.enter file h (begun c file.prefixBytes locals) seeds p globals args =
+      code.frozenEnter file h (begun c file.prefixBytes locals) seeds p globals args := by
+  obtain ⟨evaluated, source, _⟩ := original.outputs
+  dsimp only [Initialization.enter, Initialization.frozenEnter]
+  congr 1
+  funext stores
+  simpa only [Option.map_eq_bind, Option.bind_eq_bind, Option.pure_def, Function.comp_def] using
+    source.sequential_eq original.visible original.bounded (p.bodies globals) (PackagePhysical.runtime globals stores)
+
+private theorem execute_globals {frame count bodies layout target rows before after}
+    (ran : OutputPrefix.execute frame count bodies layout target rows before = some after) :
+    after.shared.globals = before.shared.globals := by
+  induction rows generalizing before with
+  | nil => cases ran; rfl
+  | cons row rows ih =>
+    obtain ⟨value, _, rest⟩ := Option.bind_eq_some_iff.mp ran
+    exact ih (before := OutputPrefix.writeLocal before (target row) value) rest
+
 theorem Initialization.globals {code file h s seeds p globals args state}
     (ran : Initialization.enter code file h s seeds p globals args = some state) : state.shared.globals = globals := by
   obtain ⟨stores, _, later⟩ := Option.bind_eq_some_iff.mp ran
-  obtain ⟨values, _, final⟩ := Option.bind_eq_some_iff.mp later
-  cases final
-  rfl
+  exact execute_globals later
 
 /-- One physical completion constructs the invocation prelude. Its checks
 cover uncalled routines as well as every legal argument and private frame. -/
@@ -109,7 +145,9 @@ theorem invocation_start {file : OriginalFile} {length reader cells base globals
   have closed : ApplicationPackageRoutineClosedFrames.Closed evaluated.frame := by
     rw [source.fields]
     exact ⟨⟨entry.closed.dynamicFirst, entry.closed.names, entry.closed.arrayNames⟩, entry.closed.pure⟩
-  refine ⟨code, ⟨sourceRows, ⟨evaluated, source, installed⟩⟩, formed, ?_, shapes, fun cell member => carried cell (localReads cell member), checkedRows, readRows,
+  have original : code.Original file (ordinaryCalls file length reader cells base) h locals ready specText specEnd (specificationSeeds specRows) env.functions info.stateSchema :=
+    ⟨sourceRows, ⟨evaluated, source, installed⟩, boundRows, entry.valid.1⟩
+  refine ⟨code, original, formed, ?_, shapes, fun cell member => carried cell (localReads cell member), checkedRows, readRows,
     ⟨evaluated, source, installed⟩, ?_⟩
   · rw [discharged_append, dischargedLocals, dischargedRows]; rfl
   · intro captured fitting args allowed
@@ -119,6 +157,7 @@ theorem invocation_start {file : OriginalFile} {length reader cells base globals
     obtain ⟨values, read, typed⟩ := evalRows pre atInput
     have installedFit := bindOutputs_fits before installed closed final.closed (s := pre) (by rwa [source.preserves_context.1]) typed
     refine ⟨_, ?_, installedFit⟩
+    rw [original.enter_eq_frozen]
     exact Option.bind_eq_some_iff.mpr ⟨stores, executed, Option.bind_eq_some_iff.mpr ⟨values, read, rfl⟩⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.PackageBody
