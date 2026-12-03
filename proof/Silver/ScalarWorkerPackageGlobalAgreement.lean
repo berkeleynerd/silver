@@ -17,7 +17,8 @@ def ConditionAgreement (lib : PhysicalLibrary) : Prop :=
   ∀ {file : OriginalFile} (s : ParserState), file.Valid → ValidText file.prefixBytes →
     ReaderFrame file.prefixBytes s → PackageNoCalls.GlobalScope file.prefixBytes s →
     ∀ (cells : Storage), ArrayBindings.Native.StorageType cells → ∀ (p first last prior : Nat),
-      newNameAllowed file.prefixBytes s first last false = true → file.first ≤ p → p ≤ file.prefixBytes.length + 1 →
+      newNameAllowed file.prefixBytes s first last false = true → last ≤ file.prefixBytes.length + 1 →
+      file.first ≤ p → p ≤ file.prefixBytes.length + 1 →
       let text := file.prefixBytes
       let pass := acceptsCursor text prior (BooleanElaboration.Native.closedReader .condition text s p).after
       pass (condition lib.toPhysicalWorkers text s cells p first last).value.after ↔
@@ -46,7 +47,7 @@ theorem selected_object (lib : PhysicalLibrary) (static : Current.Library)
     acceptsCursor _ _ (static.condition file.prefixBytes frame p).after _
   rw [checked]
   exact known frame original size retained framed (backing frame).val (backing frame).property p first last s.position
-    fresh afterStart upper
+    fresh span.2.2 afterStart upper
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.PackageGlobals
 end
