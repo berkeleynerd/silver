@@ -4446,3 +4446,29 @@ describe the monitoring window. The delivery diagnosis and independent review
 were assigned Astra Max. Actual runtime model/effort and token/cost telemetry
 were unavailable. [Resource samples](lean-resource-20261203/flow-contract-clauses-monitor-20261203.jsonl.gz)
 [Terminal comparison](lean-resource-20261203/flow-contract-clauses-terminal-20261203.json.gz)
+
+## Twelve audit imports, December 3 at 12:34 UTC
+
+`f7750347b7` applies the previously reviewed `82fd144d1a` delta. It adds
+twelve explicit leaves to the complete audit root and retires four obsolete
+modules. The independent review traced their replacements through the
+current-source endpoint. [Source and audit review](../../reviews/review-scalar-source-repair-20261203.md)
+
+Focused run `20261203T123331-2f4fbd1af155` passed in 53.850 seconds on
+Linux x86-64. All twelve selected leaves built. The 21.981-second build
+was followed by a 7.079-second fresh axiom audit covering 1,610 modules and
+198,572 declarations. The managed allocation was two workers, two threads
+per Lean process, CPUs 0–1 and 24,576 MiB per process. The first resource
+sample landed after the run had finished, so no running memory measurements
+are available for this batch. The terminal comparison matched all 2,626
+source inputs, two tool hashes and 2,518 workspace inputs. [Managed run](runs/20261203T123331-2f4fbd1af155/events.jsonl.gz)
+[Terminal comparison](lean-resource-20261203/scalar-audit-leaves-terminal-20261203.json.gz)
+
+The audit-root change also affects the isolated private-axiom test. The
+test imports the actual production `Audit.lean` and `AxiomAudit.lean` into
+a fixture carrying `OutsideSilver.hidden`. `c72edbc9e8` prepares its new
+independent imports and keeps the original hidden-axiom rejection checks
+for both drivers.
+Its identity joins the 24 previously selected proof-dependent regressions.
+The six affected package/public targets are running as
+`20261203T123518-17aee2401af5`.
