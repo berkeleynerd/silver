@@ -4472,3 +4472,80 @@ for both drivers.
 Its identity joins the 24 previously selected proof-dependent regressions.
 The six affected package/public targets are running as
 `20261203T123518-17aee2401af5`.
+
+## Expression_Step contract recovery and package callers, December 3 at 15:39 UTC
+
+Linux x86-64 package/public run `20261203T123518-17aee2401af5` ended in
+failure at 15:36:26 UTC after 10,861.970 seconds. The sole failed module,
+`ComposeContractSourceCandidate`, reported excessive kernel memory at the
+closed `refinement_fact_17` declaration after 2,878 seconds. It used two
+Lake workers, two Lean threads per process and a 24,576 MiB ceiling. All
+137 successful module builds remained in the workspace, including
+`PredicateBodySourceCandidate` at 5,167 seconds. The build stopped before
+the fresh axiom audit. All 2,626 source and two tool digests matched the
+working tree before integration. Across 721 point samples the lowest
+available RAM was 29.378 GiB and the highest process-tree RSS sum was
+33.328 GiB. The sampler had one 45.414-second gap. All sampled threads
+were on CPUs 0–1 and the host OOM-kill counter stayed at four.
+[Failed build](runs/20261203T123518-17aee2401af5/reports/0/lean-focused.log.gz)
+[Resource samples and terminal summary](lean-resource-20261203/scalar-package-public-terminal-20261203.json.gz)
+
+Commit `dc4f3435ee` changes the proof of this one private equality. It proves
+the complete reviewed file and the existing fragment select the same unique
+`Expression_Step` forward declaration, then applies the checked fragment
+theorem. An independent scanner found one 333-token semicolon declaration
+and a distinct 95-token implementation header in the fragment, the 118,698
+reviewed tokens, and the complete Ada source. All 94 formal tokens, six
+return/global tokens, 128 precondition tokens and 105 postcondition/variant
+tokens match. The existing full-file source bridge and theorem types are
+unchanged. The reviewer’s recorded harness setting was GPT-6.2 Astra Max.
+[Independent review and attribution](../../reviews/review-scalar-expression-step-transport-20261203.md)
+[Exact reviewed patch](expression-step-kernel-20261203/expression-step.patch.gz)
+
+Two supplementary single-field experiments ran on CPU 2 alongside the original
+package run. At the deliberately reduced 4,096 MiB cap
+`20261203T140918-2eae4c5e365a` reached the kernel limit. The identical proof
+passed with a 10,240 MiB cap in `20261203T141344-bbc22268ac69`. Its outer
+process took 71.424 seconds and recorded 8,441,712 KiB maximum child RSS.
+[4 GiB experiment](expression-step-kernel-20261203/field-probe-rusage.json.gz)
+[10 GiB experiment](expression-step-kernel-20261203/field-probe-10g-rusage.json.gz)
+
+Canonical focused run `20261203T142211-e88fc58fb393` checked the complete
+repaired module in a separate worktree. One worker and one Lean thread on
+CPU 2 kept the 24,576 MiB production ceiling while the remaining original
+predicate module ran on CPUs 0–1. `ComposeContractSourceCandidate` built
+in 2,666 seconds. The entire build took 3,605.262 seconds and its fresh
+axiom audit passed in 7.594 seconds over 859 modules and 71,667 declarations,
+with `propext`, `Classical.choice` and `Quot.sound`. All 2,626 captured
+sources, both tools and 2,518 prepared inputs matched the repair worktree.
+Compared with the original caller batch, only the reviewed proof file differed.
+The 229 monitoring points had a maximum process-tree RSS sum of 25.064 GiB
+and minimum host available RAM of 29.358 GiB. The isolated sampler started
+partway through the build. RSS sums can include shared pages.
+[Focused audit](runs/20261203T142211-e88fc58fb393/lean-focused-evidence.json.gz)
+[Input comparison](expression-step-kernel-20261203/pre-integration-inputs.json.gz)
+[Resource summary](lean-resource-20261203/expression-step-contract-terminal-20261203.json.gz)
+
+The repair workspace started with the idle, audited `013628` donor and
+two matching transfer families from the successful `122217` check. After
+the old caller run ended, delivery fast-forwarded to the exact repair commit
+and installed the single focused `ComposeContractSourceCandidate` family.
+All 16 packet files and six published compiled-object digests were verified.
+The packet covers 858 source modules in the candidate’s import closure.
+[Manifest](cache-transfers/20261203T142211-e88fc58fb393-manifest.json.gz)
+[Install receipt](cache-transfers/20261203T142211-e88fc58fb393-receipt.json.gz)
+
+All six package/public targets then passed in
+`20261203T153748-0fbd869f8f8d` at two workers, two threads per process
+and the 24,576 MiB cap on CPUs 0–1. The managed command took 57.053 seconds,
+including 22.397 seconds of warm build and 8.078 seconds of fresh axiom audit.
+It audited 2,276 modules and 231,278 declarations with the same three
+foundations. The sampler’s first opportunity came after exit, so resource
+and affinity observations for this short run are limited to its terminal
+point and recorded managed allocation.
+[Six-caller audit](runs/20261203T153748-0fbd869f8f8d/lean-focused-evidence.json.gz)
+
+The complete Linux source, module and axiom audit began at 15:39 UTC as
+`20261203T153939-82d8e6363584` on the integrated proof inputs. The
+native 22,324-check result applies to the same compiler inputs. This
+checkpoint precedes final proof, regression and Rosetta reconciliation.

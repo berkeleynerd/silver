@@ -820,3 +820,17 @@ repair or rerun of the same complete obligations. The reviewed audit delta and
 its focused/complete gates remain pending, as do final regressions, Rosetta
 promotion and delivery records. The native 22,324-check success is unchanged;
 PR #466 remains draft and no capability completion is claimed.
+
+### December 3, 15:39 UTC continuation
+
+The complete `Expression_Step` forward contract is now checked through its
+existing fragment theorem and the unique selection from the complete
+reviewed file. The original package run reached its kernel memory limit
+on the direct proof. Commit `dc4f3435ee` passed the complete repaired
+module in `20261203T142211-e88fc58fb393` at the same 24 GiB ceiling,
+followed by all six package/public callers in `20261203T153748-0fbd869f8f8d`
+with 2,276 audited modules and 231,278 declarations. The complete audit
+started as `20261203T153939-82d8e6363584`. PR #466 remains draft pending
+the final audit, regressions and delivery records.
+[Repair review](reviews/review-scalar-expression-step-transport-20261203.md)
+[Linux evidence](evidence/scalar-expression-calls-444-20261130/README.md#expression_step-contract-recovery-and-package-callers-december-3-at-1539-utc)

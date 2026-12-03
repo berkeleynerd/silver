@@ -29,6 +29,12 @@
     "sha256_uncompressed": "b4d6a4daf8452ea335e123907a409d6c90f51f6421a627414104239db93e665e",
     "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/control-verified-cache-20261203T013039-c0eb8feac2cb.json"
   },
+  "cache-transfers/20261203T013628-bd5d68d1ce02-expression-step-workspace-seed.json.gz": {
+    "bytes": 844,
+    "producer": "warm proof workspace seed receipt",
+    "sha256_uncompressed": "a1a25b3520844f5e9dff86c0de17e1347d2035756cb772b4ae42526e7d41e310",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-step-repair-470-dec3/tmp/seed-013628.json"
+  },
   "cache-transfers/20261203T013628-bd5d68d1ce02-manifest.json.gz": {
     "bytes": 3999202,
     "sha256_uncompressed": "12cb631f775ee7a200e5171dcd6726e2ca7dcbd4c76e1cc6d557b580b2e607a4",
@@ -39,6 +45,30 @@
     "sha256_uncompressed": "468eb09119947038c05283b9c8aca9cbb7fb0de587ed7dfde308e89ac63350b9",
     "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/control-verified-cache-20261203T013628-bd5d68d1ce02.json"
   },
+  "cache-transfers/20261203T122217-eea517b60cb8-manifest.json.gz": {
+    "bytes": 225083,
+    "producer": "audited cache transfer manifest",
+    "sha256_uncompressed": "9dae7fac8e7463bec367b290ea0900085d841c41181a34b4bea8ed494767c077",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-step-repair-470-dec3/tmp/control-cache-4bs3g9kk/manifest.json"
+  },
+  "cache-transfers/20261203T122217-eea517b60cb8-receipt.json.gz": {
+    "bytes": 707,
+    "producer": "verified cache install receipt",
+    "sha256_uncompressed": "0d0697cf949a0928abea7f4e52898dbf501ff6f0349b462162daa2089f3c4715",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-step-repair-470-dec3/tmp/control-verified-cache-20261203T122217-eea517b60cb8.json"
+  },
+  "cache-transfers/20261203T142211-e88fc58fb393-manifest.json.gz": {
+    "bytes": 308982,
+    "producer": "audited cache transfer manifest",
+    "sha256_uncompressed": "f0671abacdde4f3a49be2bac5aff6cab9c9a27f2a6dadabba03dd7b4677570fc",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-step-repair-470-dec3/tmp/control-cache-gnr_75nb/manifest.json"
+  },
+  "cache-transfers/20261203T142211-e88fc58fb393-receipt.json.gz": {
+    "bytes": 659,
+    "producer": "verified cache install receipt",
+    "sha256_uncompressed": "4a170942814f51642f15102753a168aef4a881184cfa98acbba03b2460b58303",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/control-verified-cache-20261203T142211-e88fc58fb393.json"
+  },
   "call-free-dispatch/run_admission.py.gz": {
     "bytes": 1311,
     "sha256_uncompressed": "c42238d0af3a68de939bbc061fd010125b5015180d7199b19a8b240d7a73fa4d",
@@ -48,6 +78,60 @@
     "bytes": 7971,
     "sha256_uncompressed": "52cd418d608d111a06c58a5663c9259af4c643e5e2edbcfaf77c3fb9149e33d2",
     "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/call-free-dispatch-467/selected-tests.json"
+  },
+  "expression-step-kernel-20261203/StepTransport.lean.gz": {
+    "bytes": 553,
+    "producer": "delivery lead experiment or input comparison",
+    "sha256_uncompressed": "e86291d1f9ce4a97925944143e6ae534655a6a92ff6bbcade1a7d6d94cd3f671",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-expression-step-kernel-20261203/StepTransport.lean"
+  },
+  "expression-step-kernel-20261203/expression-step.patch.gz": {
+    "bytes": 1267,
+    "producer": "delivery lead experiment or input comparison",
+    "sha256_uncompressed": "dd77d810c3b002b5c6794394ba953b0e14071d020170c83c659bda42b0d9e632",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-expression-step-kernel-20261203/expression-step.patch"
+  },
+  "expression-step-kernel-20261203/field-probe-10g-rusage.json.gz": {
+    "bytes": 2604,
+    "producer": "delivery lead experiment or input comparison",
+    "sha256_uncompressed": "0e8eea20e1ce5d62417ef799f2302ffdd4fc168a9f69f3a2b19ff300760efcc8",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-expression-step-kernel-20261203/field-probe-10g-rusage.json"
+  },
+  "expression-step-kernel-20261203/field-probe-10g.log.gz": {
+    "bytes": 431,
+    "producer": "delivery lead experiment or input comparison",
+    "sha256_uncompressed": "ab1943a9e1426e5dbe4ef154ed2af56c20dca63b0cbd11eb47a86e9e910362b4",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-expression-step-kernel-20261203/field-probe-10g.log"
+  },
+  "expression-step-kernel-20261203/field-probe-rusage.json.gz": {
+    "bytes": 2602,
+    "producer": "delivery lead experiment or input comparison",
+    "sha256_uncompressed": "65a1703ef01b74a339fc09fbb0572cf804fd6d83a5c43a9fcd745169064d317d",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-expression-step-kernel-20261203/field-probe-rusage.json"
+  },
+  "expression-step-kernel-20261203/field-probe.log.gz": {
+    "bytes": 1829,
+    "producer": "delivery lead experiment or input comparison",
+    "sha256_uncompressed": "215199a7c26b43121e44c031121f56c119ddb04801f702821ea6d8dddc628463",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-expression-step-kernel-20261203/field-probe.log"
+  },
+  "expression-step-kernel-20261203/independent-review-original.md.gz": {
+    "bytes": 3429,
+    "producer": "independent source review as delivered",
+    "sha256_uncompressed": "486d4ef5121ea1844d9292abe52a755dc1ebd948a01e65ad5858b8ede8954b81",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/444-expression-step-transport-review-20261203.md"
+  },
+  "expression-step-kernel-20261203/pre-integration-inputs.json.gz": {
+    "bytes": 1492,
+    "producer": "delivery lead experiment or input comparison",
+    "sha256_uncompressed": "41b7e0d0b12a631dca925ba38e864e235085042d16627acae9da4b261eacccdb",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-expression-step-kernel-20261203/pre-integration-inputs.json"
+  },
+  "expression-step-kernel-20261203/review-attribution.json.gz": {
+    "bytes": 1169,
+    "producer": "delivery lead experiment or input comparison",
+    "sha256_uncompressed": "8b8535b2d38ef94e2c0bcdc972e4265acfcf2ec777c2ec0d4b1c38eab99e7c6d",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-expression-step-kernel-20261203/review-attribution.json"
   },
   "external-call-effects-review/run/stderr.log.gz": {
     "bytes": 0,
@@ -93,6 +177,18 @@
     "bytes": 19371660,
     "sha256_uncompressed": "d900b4d4551bd9b55b244d3914fd9b3bd16b14679880f8cbfecfbad518c562ba",
     "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463/tmp/package-source-cache-fstyz9dr/manifest.json"
+  },
+  "lean-resource-20261203/expression-step-contract-monitor-20261203.jsonl.gz": {
+    "bytes": 549699,
+    "producer": "lead/monitor diagnostic; not managed runner output",
+    "sha256_uncompressed": "065e40ab4fac46d737e3aa529224ccda35f6267f28a104c5e9bb5e5ac6360f49",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/expression-step-contract-monitor-20261203.jsonl"
+  },
+  "lean-resource-20261203/expression-step-contract-terminal-20261203.json.gz": {
+    "bytes": 8187,
+    "producer": "lead/monitor diagnostic; not managed runner output",
+    "sha256_uncompressed": "1b1e57c6feb0d8526214cc5eb7d9e70fa04fb2a49724c581cbd6be78355d9278",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/expression-step-contract-terminal-20261203.json"
   },
   "lean-resource-20261203/final-lean-full-pause-20261203.json.gz": {
     "bytes": 8856,
@@ -153,6 +249,30 @@
     "producer": "lead/monitor diagnostic; not managed runner output",
     "sha256_uncompressed": "3e4b4192aa5a0c5eee0e801d31bc85a50455d80ff296c7847e5ec216e9f36d19",
     "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-audit-leaves-terminal-20261203.json"
+  },
+  "lean-resource-20261203/scalar-package-public-monitor-20261203.jsonl.gz": {
+    "bytes": 2462026,
+    "producer": "lead/monitor diagnostic; not managed runner output",
+    "sha256_uncompressed": "7b8dc12413b9ea61df9e9b4aa2f25e46cf7f32078bad4ea994933f3b0d1a10bd",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-package-public-monitor-20261203.jsonl"
+  },
+  "lean-resource-20261203/scalar-package-public-recovered-monitor-20261203.jsonl.gz": {
+    "bytes": 269,
+    "producer": "lead/monitor diagnostic; not managed runner output",
+    "sha256_uncompressed": "9a88e4260d6604291acbaa0d3db17fe6e69f821d8e7cd5a1fb4f76431351f86b",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-package-public-recovered-monitor-20261203.jsonl"
+  },
+  "lean-resource-20261203/scalar-package-public-recovered-terminal-20261203.json.gz": {
+    "bytes": 7193,
+    "producer": "lead/monitor diagnostic; not managed runner output",
+    "sha256_uncompressed": "5200fdaba422ba95a3d0be9d03c3f2c29f1d5b56ddcfd5dc6664e8a6ba352288",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-package-public-recovered-terminal-20261203.json"
+  },
+  "lean-resource-20261203/scalar-package-public-terminal-20261203.json.gz": {
+    "bytes": 42781,
+    "producer": "lead/monitor diagnostic; not managed runner output",
+    "sha256_uncompressed": "6073013b07fae4af7fef36c8647cad03735208c3179fc701820c2d20de344675",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/scalar-package-public-terminal-20261203.json"
   },
   "native-coverage-preflight/native-coverage.json.gz": {
     "bytes": 469523,
@@ -28233,6 +28353,66 @@
     "bytes": 84189,
     "sha256_uncompressed": "8368c0a195ddbbde7298e4d23c69cec2746e8ccdbc5fbecee0fa815a2afe8091",
     "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T123331-2f4fbd1af155/lean-focused.log"
+  },
+  "runs/20261203T123518-17aee2401af5/events.jsonl.gz": {
+    "bytes": 314327,
+    "sha256_uncompressed": "9a4169c751f42a68f477275f3f864d0898123d8aab5b4d346f4fef7634f5dfb5",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T123518-17aee2401af5/events.jsonl"
+  },
+  "runs/20261203T123518-17aee2401af5/reports/0/lean-focused.log.gz": {
+    "bytes": 11478,
+    "sha256_uncompressed": "b906f4b95045dbec8cd36faa9de4b9987d28a14b8f971a9499941d912709618d",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T123518-17aee2401af5/reports/0/lean-focused.log"
+  },
+  "runs/20261203T140918-2eae4c5e365a/events.jsonl.gz": {
+    "bytes": 16587,
+    "sha256_uncompressed": "acd331fc9773e2ea35095a04fe10c03b5b36d074c72d7c16c43c4c3bae57355f",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T140918-2eae4c5e365a/events.jsonl"
+  },
+  "runs/20261203T140918-2eae4c5e365a/native.log.gz": {
+    "bytes": 649,
+    "sha256_uncompressed": "0f99f53367d732335edfb1152365bbccf975904eed1fb2fd9508e3f67e42d612",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T140918-2eae4c5e365a/native.log"
+  },
+  "runs/20261203T141344-bbc22268ac69/events.jsonl.gz": {
+    "bytes": 16008,
+    "sha256_uncompressed": "a826b6658c0c4e7314ce2f3a2a257c1b7fe95d23161af7bce0d245cbd93e08ff",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T141344-bbc22268ac69/events.jsonl"
+  },
+  "runs/20261203T141344-bbc22268ac69/native.log.gz": {
+    "bytes": 0,
+    "sha256_uncompressed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T141344-bbc22268ac69/native.log"
+  },
+  "runs/20261203T142211-e88fc58fb393/events.jsonl.gz": {
+    "bytes": 314021,
+    "sha256_uncompressed": "2af2bd94045a5f5a75a68a3f86b0e8bd80e3075638badeb91df1b89014df27f6",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T142211-e88fc58fb393/events.jsonl"
+  },
+  "runs/20261203T142211-e88fc58fb393/lean-focused-evidence.json.gz": {
+    "bytes": 2731092,
+    "sha256_uncompressed": "785fa68ae8e5964551a14faadbf2cb516ea1397b84acbf1189e05f0775fa0051",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T142211-e88fc58fb393/lean-focused-evidence.json"
+  },
+  "runs/20261203T142211-e88fc58fb393/lean-focused.log.gz": {
+    "bytes": 42316,
+    "sha256_uncompressed": "92909a708d17b30696b4761a17f0e1f67049e2da88432deabe40fba418df536f",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T142211-e88fc58fb393/lean-focused.log"
+  },
+  "runs/20261203T153748-0fbd869f8f8d/events.jsonl.gz": {
+    "bytes": 315134,
+    "sha256_uncompressed": "650b5976febbba6ff56a405f3dda9668d630c1f90ca6536e51a193ed32953c07",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T153748-0fbd869f8f8d/events.jsonl"
+  },
+  "runs/20261203T153748-0fbd869f8f8d/lean-focused-evidence.json.gz": {
+    "bytes": 2938064,
+    "sha256_uncompressed": "d4432c5f8a88f3a374fa053fd0196dfdb19ae4c77bf08944cfbbeaece466db09",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T153748-0fbd869f8f8d/lean-focused-evidence.json"
+  },
+  "runs/20261203T153748-0fbd869f8f8d/lean-focused.log.gz": {
+    "bytes": 121236,
+    "sha256_uncompressed": "ee2c551c043c372695a7309a37fe049ae8cc8e3626b4039261809268a168fce1",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261203T153748-0fbd869f8f8d/lean-focused.log"
   },
   "shape-terminal-223515.json.gz": {
     "bytes": 2688,
