@@ -84,30 +84,30 @@ private theorem advance_rebase (state : CursorState) (p after : Nat) (token : Gr
     advance {state with position := p} .booleanOperator after token =
       advance state .booleanOperator after token := by cases state; cases token <;> rfl
 
-private theorem reading_rebase {text : Source} {state : CursorState} {p : Nat}
+private theorem reading_rebase {result : Bool} {text : Source} {state : CursorState} {p : Nat}
     (same : skip text state.position = skip text p)
-    (found : Reading text .booleanOperator {state with position := p} false) :
-    Reading text .booleanOperator state false := by
+    (found : Reading text .booleanOperator {state with position := p} result) :
+    Reading text .booleanOperator state result := by
   cases found with
   | endOfSource stopped => exact .endOfSource ((next_rebase same).trans stopped)
   | matched emitted done => exact .matched ((next_rebase same).trans emitted) (by simpa only [advance_rebase] using done)
   | skipped emitted moved tail => exact .skipped ((next_rebase same).trans emitted) (by simpa only [advance_rebase] using moved) tail
 
-private theorem close_nested {text : Source} {r s : Nat} {st : CursorState}
+private theorem close_nested {result : Bool} {text : Source} {r s : Nat} {st : CursorState}
     (closed : nextToken text r = some (s, .closing)) (pos : st.position = r)
     (height : 0 < st.leading + st.nested)
     (next : ∀ last : CursorState, last.position = s → last.leading + last.nested + 1 = st.leading + st.nested →
-      Reading text .booleanOperator last false) : Reading text .booleanOperator st false := by
+      Reading text .booleanOperator last result) : Reading text .booleanOperator st result := by
   rw [← pos] at closed
   by_cases inner : st.nested > 0
   · refine .skipped closed (by simp only [advance, inner, ↓reduceIte]; rfl) (next _ rfl (by dsimp; omega))
   · have leading : 0 < st.leading := by omega
     refine .skipped closed (by simp only [advance, inner, leading, ↓reduceIte]; rfl) (next _ rfl (by dsimp; omega))
 
-private theorem Span.reading {text : Source} {p q : Nat} (span : Span text p q) (st : CursorState)
+private theorem Span.reading {result : Bool} {text : Source} {p q : Nat} (span : Span text p q) (st : CursorState)
     (pos : st.position = p)
     (next : ∀ last : CursorState, last.position = q → last.leading + last.nested = st.leading + st.nested →
-      Reading text .booleanOperator last false) : Reading text .booleanOperator st false := by
+      Reading text .booleanOperator last result) : Reading text .booleanOperator st result := by
   induction span generalizing st with
   | empty => exact next st pos rfl
   | @usual p q token =>
@@ -121,7 +121,7 @@ private theorem Span.reading {text : Source} {p q : Nat} (span : Span text p q) 
   | @group p q r s opened inner closed ih =>
     have child (first : CursorState) (start : first.position = q)
         (higher : first.leading + first.nested = st.leading + st.nested + 1) :
-        Reading text .booleanOperator first false := by
+        Reading text .booleanOperator first result := by
       apply ih first start
       intro middle atMiddle eqDepth
       exact close_nested closed atMiddle (by omega) fun last atLast depth => next last atLast (by omega)
@@ -379,12 +379,13 @@ private theorem tail_span {text : Source} {operand : Nat → ScalarExpression.Pa
     have same := binary_result combined
     exact .append (operator_span operator) (.append (pieces component) (same ▸ ih))
 
-private theorem opening_count (text : Source) (p n m : Nat) (bound : p ≤ text.length + 1) :
+/-- Skipping consecutive leading parentheses ends at the same cursor for any initial count. -/
+theorem openings_position (text : Source) (p n m : Nat) (bound : p ≤ text.length + 1) :
     (openings text p n bound).position = (openings text p m bound).position := by
   rw [openings, openings]
   split
   · rename_i opened
-    exact opening_count text _ _ _ (symbol_bounds bound opened).2
+    exact openings_position text _ _ _ (symbol_bounds bound opened).2
   · rfl
 termination_by text.length + 1 - p
 decreasing_by have extent := symbol_bounds bound (show symbol text p 40 ≠ 0 by assumption); omega
@@ -416,7 +417,7 @@ private theorem group_operand {file : OriginalFile} {ctx cat mask p q r s}
         exact RelationKind.noConfusion ((marked_group next marked ctx cat mask).symm.trans child)
       simp only [classificationStart, next, unmarked, within, ↓reduceIte]
       rw [openings, dite_eq_left next]
-      exact congrArg (fun run => some (Compose.skipAt file.prefixBytes run)) (opening_count file.prefixBytes _ 1 0 within)
+      exact congrArg (fun run => some (Compose.skipAt file.prefixBytes run)) (openings_position file.prefixBytes _ 1 0 within)
   simpa only [operandKind, ← eq] using child
 
 private theorem no_not {text bytes : Source} {first after : Nat} (positive : 0 < first)
@@ -440,15 +441,16 @@ private structure Classified (file : OriginalFile) (ctx : Predicate.ParseContext
     (mask : PackageBindings.NameSpan) (p q : Nat) : Prop where
   span : Span file.prefixBytes p q
   kind : operandKind file ctx cat mask p = .integer
-  notDot : Cursor.byteAt file.prefixBytes (skip file.prefixBytes p) ≠ 46
+  startBytes : Cursor.byteAt file.prefixBytes (skip file.prefixBytes p) ≠ 46 ∧
+    Cursor.byteAt file.prefixBytes (skip file.prefixBytes p) ≠ 62
 
 private theorem Classified.append {file ctx cat mask p q r}
     (head : Classified file ctx cat mask p q) (tail : Span file.prefixBytes q r) : Classified file ctx cat mask p r :=
-  ⟨.append head.span tail, head.kind, head.notDot⟩
+  ⟨.append head.span tail, head.kind, head.startBytes⟩
 
 private theorem Classified.rebase {file ctx cat mask p q r} (same : skip file.prefixBytes p = skip file.prefixBytes q)
     (head : Classified file ctx cat mask q r) : Classified file ctx cat mask p r :=
-  ⟨.rebase same head.span, (operand_rebase file ctx cat mask same).trans head.kind, same ▸ head.notDot⟩
+  ⟨.rebase same head.span, (operand_rebase file ctx cat mask same).trans head.kind, same ▸ head.startBytes⟩
 
 private theorem direct_number {file : OriginalFile} {p q : Nat} (ctx cat mask)
     (span : Span file.prefixBytes p q) (positive : skip file.prefixBytes p ≠ 0)
@@ -458,7 +460,7 @@ private theorem direct_number {file : OriginalFile} {p q : Nat} (ctx cat mask)
   dsimp only at first
   have noOpen : symbol file.prefixBytes p 40 = 0 := by
     simp [symbol, show Cursor.byteAt file.prefixBytes (skip file.prefixBytes p) ≠ 40 by omega]
-  refine ⟨span, ?_, by omega⟩
+  refine ⟨span, ?_, by constructor <;> omega⟩
   change Compose.skipAt file.prefixBytes p ≠ 0 at positive
   change Compose.skipAt file.prefixBytes p ≤ file.prefixBytes.length at within
   change (48 ≤ Cursor.byteAt file.prefixBytes (Compose.skipAt file.prefixBytes p) ∧
@@ -485,7 +487,7 @@ private theorem identifier_operand {file : OriginalFile} {ctx cat mask p q after
         Cursor.byteAt file.prefixBytes first = 43 ∨ Cursor.byteAt file.prefixBytes first = 45) := by
       simp only [Named.letter, decide_eq_true_eq] at letter
       dsimp only [first]; omega
-    refine ⟨span, ?_, low _ (by decide)⟩
+    refine ⟨span, ?_, low _ (by decide), low _ (by decide)⟩
     rw [operandKind, show classificationStart file.prefixBytes p = some first by simp [classificationStart, noOpen, first]; rfl]
     change first ≠ 0 at pos
     change first ≤ file.prefixBytes.length at within
@@ -501,7 +503,7 @@ private theorem abs_operand {file : OriginalFile} {ctx cat mask p q v}
   have clear := clear_word word.positive id word.spelling (by decide)
   have pos := Nat.ne_of_gt word.positive
   have ref : QualifiedNames.At file.prefixBytes p ⟨skip file.prefixBytes p, q, 0, 0⟩ :=
-    .bare word.positive id (fun dot => child.notDot dot.2.2.1)
+    .bare word.positive id (fun dot => child.startBytes.1 dot.2.2.1)
   have named : QualifiedNames.read file.prefixBytes (skip file.prefixBytes p) = ⟨skip file.prefixBytes p, q, 0, 0⟩ :=
     (QualifiedNames.read_skipped file.prefixBytes p).trans (QualifiedNames.read_complete ref)
   have extent := Named.identifier_bounds id
@@ -605,6 +607,39 @@ theorem scalar_operand {file : OriginalFile} {ctx : Predicate.ParseContext} {cat
     operandKind file ctx cat mask p = .integer := by
   obtain ⟨depth, parsed⟩ := read.grammar
   exact (scalar_depth (mask := mask) names inactive depth parsed).kind
+
+/-- The complete balanced scalar span carries a following comparison back to
+the start of the group scanner, across every internal pair of parentheses. -/
+theorem scalar_before_mark {file : OriginalFile} {ctx : Predicate.ParseContext} {cat : Visibility.Catalog}
+    (inactive : cat.role = .noUserCalls) (mask : PackageBindings.NameSpan)
+    (names : ScalarNames file.prefixBytes ctx.scalarNames) {p value result}
+    (bounded : p ≤ file.prefixBytes.length + 1)
+    (read : ScalarExpression.At file.prefixBytes ctx.scalarNames p value result (elaborating := true))
+    (following : ∀ st : CursorState, st.position = result.after → st.nested = 0 →
+      Reading file.prefixBytes .booleanOperator st true) : contains file.prefixBytes p .booleanOperator = true := by
+  obtain ⟨depth, parsed⟩ := read.grammar
+  rw [contains, dite_eq_left bounded]
+  apply (run_iff bounded true).mpr
+  apply (scalar_depth (mask := mask) names inactive depth parsed).span.reading _ rfl
+  intro st pos height
+  exact following st pos (by dsimp at height; omega)
+
+/-- A successful scalar operand after the equality sign cannot supply the
+second byte of an association arrow to the group scanner. -/
+theorem scalar_after_equal {file : OriginalFile} {ctx : Predicate.ParseContext} {cat : Visibility.Catalog}
+    (inactive : cat.role = .noUserCalls) (mask : PackageBindings.NameSpan)
+    (names : ScalarNames file.prefixBytes ctx.scalarNames) {p value result}
+    (bounded : p ≤ file.prefixBytes.length + 1)
+    (read : ScalarExpression.At file.prefixBytes ctx.scalarNames p value result (elaborating := true)) :
+    Cursor.byteAt file.prefixBytes p ≠ 62 := by
+  intro arrow
+  have extent := ScalarExpression.sourceSyntax_bounds bounded read.grammar
+  have fixed : skip file.prefixBytes p = p := by
+    rw [skip, ite_eq_right (Nat.ne_of_gt extent.1), Cursor.triviaPosition_equation _ _ extent.1 bounded]
+    have inside : p ≤ file.prefixBytes.length := by omega
+    simp [Nat.not_lt.mpr inside, arrow, whitespace]
+  obtain ⟨depth, parsed⟩ := read.grammar
+  exact (scalar_depth (mask := mask) names inactive depth parsed).startBytes.2 (by simpa only [fixed] using arrow)
 
 /-- On a package-global frame the leading length test is absent. The selected
 relation grammar therefore reads the same scalar head at its original cursor. -/
