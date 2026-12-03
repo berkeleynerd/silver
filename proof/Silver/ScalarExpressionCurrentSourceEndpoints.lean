@@ -14,8 +14,8 @@ abbrev readers := SourceEndpoints.readers PhysicalSource.actualSources
 abbrev physical := SourceEndpoints.physical PhysicalSource.actualSources
 abbrev libraries := SourceEndpoints.libraries PhysicalSource.actualSources
 
-/-- Complete current source gates and the constructed scanner interpretation
-for the same physical library used by the public program selector. -/
+/-- The predicate source checks and the scanner interpretation constructed
+for the physical library used by the public program selector. -/
 structure Correspondence (lib : PhysicalLibrary) : Prop where
   complete : Predicate.SourceChecks.CheckedSource
   scanners : WorkerSource.Interpreted Silver.Source.outputBodyTokens lib
