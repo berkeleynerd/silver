@@ -1,0 +1,107 @@
+module
+
+public import Silver.ScalarWorkerPackageGlobalObjects
+public import Silver.ScalarInitializerPackedNativeCalls
+
+@[expose] public section
+noncomputable section
+
+namespace Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.PackageSpecification
+open Compose Compose.Expressions Occurrence Occurrence.Mixed ConditionNative.Reached ApplicationAdmission ApplicationPackageDeclarations
+open ApplicationPackageSourceBridge ApplicationPackageSourceBridge.InterpretedSource
+
+abbrev ObjectReader := Source → ParserState → PackageBindings.Metadata → ObjectResult
+
+def calls (reader : BooleanElaboration.Native.Reader) (object : ObjectReader) : SpecificationCalls :=
+  {modelSpecificationCalls reader with object := fun text frame info _ => object text frame info}
+
+/-- Run the specification's actual out-parameter procedure with the chosen
+global Object call at its only object declaration branch. -/
+def read (reader : BooleanElaboration.Native.Reader) (object : ObjectReader) (storage : WrapperStorage)
+    (text : Source) (info : PackageBindings.Metadata) : ApplicationAdmission.SpecificationResult :=
+  returnedValue (fun result => SpecificationNative.body.Exec (SpecificationNative.functions (calls reader object))
+    {storage.procedures with signature := readSignature} storage.specificationBacking
+    (SpecificationNative.inputLocals storage.specification text info)
+    (fun after => result = SpecificationNative.projectResult after)) ⟨info, invalidState⟩
+
+attribute [local irreducible] objectStep tokenAfter readSignature subtypeDeclarationAt
+
+private theorem step (reader : BooleanElaboration.Native.Reader) (object : ObjectReader)
+    (text : Source) (state : SpecificationState)
+    (same : object text state.exports state.info = objectStep (modelObjectCalls reader) text state.exports state.info false) :
+    specificationStep (calls reader object) text state = specificationStep (modelSpecificationCalls reader) text state := by
+  let original := modelSpecificationCalls reader
+  have objectStepEq : specificationObject (calls reader object) text state = specificationObject original text state :=
+    congrArg (fun out => specificationObject {original with object := fun _ _ _ _ => out} text state) same
+  let selected (value : SpecificationStep) :=
+    if tokenAfter text state.exports.position (.word "end") ≠ 0 then .ready state else
+    if tokenAfter text state.exports.position (.word "function") ≠ 0 ∨
+        tokenAfter text state.exports.position (.word "procedure") ≠ 0 then specificationRoutine original text state
+    else if state.info.exports.length = PackageBindings.maxExports then .returned (rejectedSpecification state.info)
+    else if tokenAfter text state.exports.position (.word "subtype") ≠ 0 then specificationSubtype original text state
+    else value
+  exact congrArg selected objectStepEq
+
+/-- Replay also the last failing iteration. The domain is carried through
+every original prefix, before the existence of any successful program. -/
+theorem equal_of_steps (reader : BooleanElaboration.Native.Reader) (object : ObjectReader)
+    (storage : WrapperStorage) (text : Source) (info : PackageBindings.Metadata) (domain : SpecificationState → Prop)
+    (entry : ∀ state, specificationStart (modelSpecificationCalls reader) text info = .loop state → domain state)
+    (next : ∀ state, domain state → ∀ following,
+      specificationStep (modelSpecificationCalls reader) text state = .next following → domain following)
+    (same : ∀ state, domain state →
+      object text state.exports state.info = objectStep (modelObjectCalls reader) text state.exports state.info false) :
+    read reader object storage text info = readSpecification reader text info := by
+  have loop {state exit} (run : SpecificationLoop (modelSpecificationCalls reader) text state exit)
+      (known : domain state) : SpecificationLoop (calls reader object) text state exit := by
+    induction run with
+    | returned original => exact .returned ((step reader object text _ (same _ known)).trans original)
+    | ready original => exact .ready ((step reader object text _ (same _ known)).trans original)
+    | next original _ ih =>
+      exact .next ((step reader object text _ (same _ known)).trans original) (ih (next _ known _ original))
+  let actual := calls reader object
+  let original := modelSpecificationCalls reader
+  have exec : SpecificationExec actual text info (readSpecification reader text info) := by
+    have standard : SpecificationExec original text info (readSpecification reader text info) :=
+      readSpecification_exec reader text info
+    unfold SpecificationExec at standard ⊢
+    rw [show specificationStart actual text info = specificationStart original text info from rfl]
+    cases start : specificationStart original text info with
+    | returned value =>
+      rw [start] at standard
+      exact standard
+    | loop state =>
+      rw [start] at standard
+      obtain ⟨exit, steps, ending⟩ := standard
+      refine ⟨exit, loop steps (entry state start), ?_⟩
+      cases exit <;> exact ending
+  apply returnedValue_eq
+  intro result
+  rw [SpecificationNative.exec_iff]
+  change SpecificationExec actual text info result ↔ _
+  exact ⟨fun observed => observed.unique exec, fun eq => eq ▸ exec⟩
+
+def object (workers : PhysicalWorkers) (reader : BooleanElaboration.Native.Reader)
+    (backing : PackageCompletion.ObjectStorage) (admit : PackageGlobals.BooleanReader) : ObjectReader :=
+  fun text state info => (PackageGlobals.read workers reader backing admit text state info).object
+
+theorem integer_equal (lib : PhysicalLibrary) (reader : BooleanElaboration.Native.Reader) (storage : WrapperStorage)
+    (backing : PackageCompletion.ObjectStorage) {text : Source} (size : ValidText text) (info : PackageBindings.Metadata) :
+    read reader (object lib.toPhysicalWorkers reader backing booleanInitializerAfter) storage text info =
+      readSpecification reader text info := by
+  apply equal_of_steps reader (object lib.toPhysicalWorkers reader backing booleanInitializerAfter) storage text info
+    (fun state => ReaderFrame text state.exports)
+  · intro state entered
+    have framed := specification_start_framed reader text info
+    rw [entered] at framed
+    exact framed
+  · intro state framed following advanced
+    have kept := specification_step_framed reader size state framed
+    rw [advanced] at kept
+    exact kept
+  · intro state framed
+    exact congrArg PackageObjectNative.Result.object
+      (PackageGlobals.integer_object lib reader backing size state.exports framed state.info)
+
+end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.PackageSpecification
+end

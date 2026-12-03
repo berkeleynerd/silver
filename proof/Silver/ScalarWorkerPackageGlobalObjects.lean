@@ -39,6 +39,44 @@ def read (w : PhysicalWorkers) (reader : BooleanElaboration.Native.Reader) (back
 def modelBase (reader : BooleanElaboration.Native.Reader) (flag : BooleanReader) : ObjectCalls :=
   {modelObjectCalls reader with booleanInitializer := flag}
 
+/-- The terminating semicolon bounds every global Object result even if a
+raw input frame or an intermediate reader fails its caller's precondition. -/
+theorem read_bound (w : PhysicalWorkers) (reader : BooleanElaboration.Native.Reader)
+    (storage : PackageCompletion.ObjectStorage) (admit : BooleanReader)
+    (text : Source) (state : ParserState) (info : PackageBindings.Metadata) :
+    (read w reader storage admit text state info).object.frame.position ≤ text.length + 1 := by
+  rw [read, global_projection]
+  let c := (calls w reader storage admit).base
+  let bounded (out : ObjectResult) := out.frame.position ≤ text.length + 1
+  have invalid : bounded invalidObject := Nat.zero_le _
+  have finish (seed : ObjectResult) : bounded (finishObject c text state seed) := by
+    dsimp only [finishObject]
+    split
+    · exact invalid
+    · exact fixedAfter_result_bound _ _ ";" false (by decide)
+  have boolean (first last constant : Nat) (seed : ObjectResult) :
+      bounded (objectBoolean c text state first last constant false seed) := by
+    dsimp only [objectBoolean, objectBooleanFinish, Bool.not_false, ↓reduceIte]
+    repeat' first | exact invalid | apply finish | split
+  have scalar (first last constant : Nat) (seed : ObjectResult) (range : ScalarConstraintResult) :
+      bounded (objectScalar c text state first last constant false seed range) := by
+    dsimp only [objectScalar]
+    split
+    · exact invalid
+    · apply finish
+  have initialized (first last constant : Nat) (seed : ObjectResult) (range : ScalarConstraintResult) :
+      bounded (objectInitialized c text state first last constant false seed range) := by
+    dsimp only [objectInitialized]
+    repeat' first | exact invalid | apply scalar | apply boolean | split
+  have typed (first last colon constant : Nat) (seed : ObjectResult) :
+      bounded (objectTyped c text state info first last colon constant false seed) := by
+    dsimp only [objectTyped]
+    repeat' first | exact invalid | apply initialized | split
+  change bounded (objectStep c text state info false)
+  unfold objectStep objectNameStep
+  simp only [Bool.false_eq_true, ↓reduceIte]
+  repeat' first | exact invalid | apply typed | split
+
 private def values (c : ObjectCalls) (text : Source) (original : ParserState)
     (first last constant : Nat) (seed : ObjectResult) (range : ScalarConstraintResult) : ObjectResult :=
   if decide (seed.mark.kind = .integer) then objectScalar c text original first last constant false seed range
