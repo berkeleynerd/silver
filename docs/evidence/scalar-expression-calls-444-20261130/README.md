@@ -4083,3 +4083,59 @@ and token spellings. No theorem premise, source domain, solver memory limit or
 Lean numerical budget was relaxed. The failed 001906 attempt also hit the
 elaborator heartbeat limit during that normalization; the final module builds
 in two seconds at the same limit. Final combined assurance is still required.
+
+### Native completion and static-header callers — December 3, 00:41 UTC
+
+The preserved **warm Linux x86-64 complete native audit**
+`20261202T150232-bff294c5404c` passed after 34,050.98 seconds: 81 units,
+1,407 entities, 2,131 flow checks and 20,193 proof checks, or **22,324 total**.
+There are zero justified and zero unproved checks. All 154 repository inputs
+(141 Ada files, two GPR files, alire.toml and ten Python scripts) match delivery
+`243076c35b` in both working bytes and Git objects; all 12 selected tool
+executables match. The full 2,691-entry input comparison finds three
+checkout-dependent differences: two generated Ada paths and the Alire settings
+paths/index timestamp. A delivery-only index entry names an unselected package
+and does not change the identical toolchain lock. The retained
+[native comparison](native-terminal-20261203/input-comparison.json.gz) documents
+these differences rather than claiming every environmental byte is identical.
+
+The same-workspace build `20261203T003010-bdaecea7864d` passed in 14.05 seconds.
+Binary SHA-256 is
+`34779852376dc16b8c30422bffbf3958bf7ff656cb34115c9b5f235b46af89b5`.
+The new nominal-array initializer test `20261203T003033-ab0362873591` passed
+1/1; counted-bound regressions `20261203T003049-7272da2061bc` passed 4/4.
+Their managed journals bind this binary, and their test bytes match delivery.
+The four reruns replace retained identities; they do not enlarge the 874-test
+final inventory. Final proof-dependent regression checks remain required.
+
+The native policy remained 60 seconds / 1,000 MiB. The reports contain 14 Z3
+and two cvc5 out-of-memory subattempts plus eight Alt-Ergo timeouts on 23
+proof-tree nodes. Every node has a Valid alternative solver on that same node.
+These are recovered subattempts, not unresolved obligations. At 00:23:31 UTC,
+Package_Main_At's Why3 process had used 373 CPU seconds in 374 elapsed seconds
+with no external solver process; later samples observed two cvc5 processes,
+then Charge_Unit without an external solver. That describes particular phases,
+not the fraction of the complete run attributable to each activity.
+The [terminal summary](native-terminal-20261203/terminal-summary.json.gz) and
+[resource diagnostics](native-terminal-20261203/diagnostics/native-resource-attempts-150232.json.gz)
+retain the observations. All 81 unit reports, two aggregate reports and both
+manifests are retained under the managed run's `proof-evidence` directory.
+The archived SHA256SUMS describes the original reviewer-local packet; the
+artifact manifest binds the retained compressed files here.
+
+Static-header caller candidate `5ac01b481e` passed
+`20261203T003929-0850b3b07734`: 1,359 modules and 103,769 declarations with
+only the standard three foundations. It checks closed routine locals and the
+Main declaration scan through the full physical header and array-object results.
+The [independent static review](../../reviews/review-scalar-static-headers-20261203.md)
+checked the source gates and direct worker wiring at `11519c7eee`; later
+normalization and equality-composition repairs were kernel-checked by these
+focused runs. Initial caller attempt `20261203T002154-09c94d06466a` remains
+failed after 982.418 seconds of dependency rebuild: only the new Integer-arm
+rewrite failed. The repair composes the same two established equalities
+directly; it changes no domain, scanner result or numerical proof budget.
+
+Package-global Boolean and constraint/subtype callback integration, the final
+combined Lean/source audit, proof-dependent regression reconciliation and
+independent delivery review remain outstanding. Native success does not
+complete #444/#470 or authorize merging PR #466.
