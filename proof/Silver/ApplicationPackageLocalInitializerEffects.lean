@@ -1,6 +1,7 @@
 module
 
 public import Silver.ApplicationPackageRoutineFooterEffects
+import Silver.ScalarExpressionNativeTableStep
 
 @[expose] public section
 
@@ -246,16 +247,13 @@ theorem object_read_masks {reader : BooleanElaboration.Native.Reader} {text : So
     ⟨read.1, object_visible parsed present read.2.1, read.2.2⟩
 
 private theorem scalar_syntax_source {text names maskFirst maskAfter allowSign position value}
-    (source : ScalarExpression.SyntaxAt text names maskFirst maskAfter allowSign position value) :
+    (source : ScalarExpression.SyntaxAt text names maskFirst maskAfter allowSign position value)
+    (positionBound : position ≤ text.length + 1) :
     ScalarExpression.ArrayGrammar.SourceAt text names {} maskFirst maskAfter .allElements
       allowSign position value := by
-  induction source with
-  | atom positive bound notGroup atom => exact .ordinary positive bound notGroup atom
-  | signed opened sign number closing => exact .signed opened sign number closing
-  | unary opened sign absent _ closing ih => exact .unary opened sign absent ih closing
-  | grouped opened sign _ closing ih => exact .grouped opened sign ih closing
-  | binary opened sign _ positive bound operator _ combined closing left right =>
-      exact .binary opened sign left positive bound operator right combined closing
+  apply ScalarExpression.ArrayGrammar.parseFuel_source (fuel := text.length + 2) positionBound
+  rw [ScalarExpression.Native.table_parse_empty]
+  exact ScalarExpression.parseFuel_complete source _ positionBound (by omega)
 
 private theorem scalar_syntax_reads {text : Source} {context : ParseContext} {info : Metadata}
     {bound position maskFirst maskAfter : Nat} {allowSign : Bool} {value : ScalarExpression.Parsed}
@@ -281,7 +279,7 @@ private theorem scalar_syntax_reads {text : Source} {context : ParseContext} {in
           dsimp only at same
           have name := declarations.name same.1 same.2.1
           have domain := (ApplicationPackageNames.Native.validName_domain name).2
-          have found := scalar_source_original_lookup (scalar_syntax_source source) same.2.2.1
+          have found := scalar_source_original_lookup (scalar_syntax_source source positionBound) same.2.2.1
             (by rw [← same.2.2.2.2.1]; exact Nat.ne_of_gt domain.1)
             (by rw [← same.2.2.2.2.1, ← same.2.2.2.2.2]; exact domain.2.1) read
           rw [← same.2.2.2.2.1, ← same.2.2.2.2.2] at found
