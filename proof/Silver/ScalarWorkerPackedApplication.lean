@@ -3,6 +3,7 @@ module
 public import Silver.ScalarWorkerPackedOuter
 public import Silver.ScalarWorkerPackageUnit
 public import Silver.ScalarWorkerPackageSpecification
+public import Silver.ScalarWorkerPackageGlobalCondition
 public import Silver.ScalarWorkerPackedPublic
 public import Silver.ScalarInitializerPackedImportModel
 
@@ -17,8 +18,8 @@ open MainPhysical.Application
 /-- Execute the package-unit and Main callbacks through the physical scalar
 workers. The original wrapper still selects every source, guard and result. -/
 def callees (lib : SourceLibraries) (sources : Bundle) (represented : sources.Representable)
-    (storage : WrapperStorage) (backing : PackageCompletion.ObjectStorage)
-    (admit : PackageGlobals.BooleanReader := booleanInitializerAfter) : Native.Callees :=
+    (storage : WrapperStorage) (backing : PackageCompletion.ObjectStorage) : Native.Callees :=
+  let admit := PackageGlobals.flag lib.readers.physical.toPhysicalWorkers backing
   let base := PackedOuter.withReaders
     (PackedNative.callees lib.outer lib.base lib.units lib.readers.static.condition sources represented storage)
     (fun text exports info => PackageUnit.read lib.readers.physical.toPhysicalWorkers (lib.outer.install lib.base)
@@ -28,7 +29,7 @@ def callees (lib : SourceLibraries) (sources : Bundle) (represented : sources.Re
       storage.main bundle exports info)
   let object := PackageSpecification.object lib.readers.physical.toPhysicalWorkers lib.readers.static.condition
     backing admit
-  {base with packageSpecification := PackageSpecification.read lib.readers.static.condition object storage}
+  {base with packageSpecification := PackageSpecification.read lib.readers.physical.toPhysicalWorkers lib.readers.static.condition object storage}
 
 private theorem state (storage : WrapperStorage) (text : Source) (frame : ParserState) :
     PackedNative.validState storage text frame = ApplicationPackageFrames.stateValid text frame :=
@@ -41,11 +42,11 @@ compares the complete outer result even when Unit, Main or a footer rejects;
 no successful Main or whole-application outcome is an input premise. -/
 private theorem analyze_with (lib : SourceLibraries) (locals : ApplicationNative.Locals)
     (represented : (locals .bundle "sources").Representable)
-    (storage : WrapperStorage) (backing : PackageCompletion.ObjectStorage) (admit : PackageGlobals.BooleanReader)
+    (storage : WrapperStorage) (backing : PackageCompletion.ObjectStorage)
     (specRead : let sources := locals .bundle "sources"
       let reader := lib.readers.static.condition
-      ∀ (_ : sources.Valid), PackageSpecification.read reader
-          (PackageSpecification.object lib.readers.physical.toPhysicalWorkers reader backing admit) storage
+      ∀ (_ : sources.Valid), PackageSpecification.read lib.readers.physical.toPhysicalWorkers reader
+          (PackageSpecification.object lib.readers.physical.toPhysicalWorkers reader backing (PackageGlobals.flag lib.readers.physical.toPhysicalWorkers backing)) storage
           (sources.prefix .packageSpecification) {units := sources.units} =
         readSpecification reader (sources.prefix .packageSpecification) {units := sources.units})
     (unitRead : let sources := locals .bundle "sources"
@@ -55,12 +56,13 @@ private theorem analyze_with (lib : SourceLibraries) (locals : ApplicationNative
       ∀ (valid : sources.Valid), spec.exports.position ≠ 0 →
         ApplicationPackageFrames.stateValid (sources.prefix .packageBody) spec.exports = true →
         PackageUnit.read lib.readers.physical.toPhysicalWorkers imports reader sources valid.1 storage backing
-          (sources.prefix .packageBody) spec.exports spec.info admit =
+          (sources.prefix .packageBody) spec.exports spec.info (PackageGlobals.flag lib.readers.physical.toPhysicalWorkers backing) =
           PackedNative.unit imports reader sources valid.1 storage (sources.prefix .packageBody) spec.exports spec.info) :
     let sources := locals .bundle "sources"
-    Native.analyzeBody.eval (callees lib sources represented storage backing admit) locals =
+    Native.analyzeBody.eval (callees lib sources represented storage backing) locals =
       Native.analyzeBody.eval
         (PackedNative.callees lib.outer lib.base lib.units lib.readers.static.condition sources represented storage) locals := by
+  let admit := PackageGlobals.flag lib.readers.physical.toPhysicalWorkers backing
   let sources := locals .bundle "sources"
   let reader := lib.readers.static.condition
   let imports := lib.outer.install lib.base
@@ -84,7 +86,7 @@ private theorem analyze_with (lib : SourceLibraries) (locals : ApplicationNative
     intro checked
     change lib.units.valid sources = true at checked
     have valid := layout checked
-    change PackageSpecification.read reader _ storage (lib.units.unitPrefix sources .packageSpecification).bytes
+    change PackageSpecification.read lib.readers.physical.toPhysicalWorkers reader _ storage (lib.units.unitPrefix sources .packageSpecification).bytes
         {units := sources.units} = PackedNative.specification reader storage
         (lib.units.unitPrefix sources .packageSpecification).bytes {units := sources.units}
     rw [sourcePrefix valid .packageSpecification]
@@ -187,32 +189,18 @@ private theorem analyze_with (lib : SourceLibraries) (locals : ApplicationNative
       (info := body.info) (prior := prior) (library := library) lib.readers.physical lib.base.main valid rfl framed
       history.final_units typed complete empty ready storage.main
 
-theorem analyze (lib : SourceLibraries) (locals : ApplicationNative.Locals)
-    (represented : (locals .bundle "sources").Representable)
+/-- The same fixed worker services package-global conditions in the public
+specification and the private-state body. This comparison observes complete
+application results at the original wrapper's reached guards. -/
+theorem analyze (lib : SourceLibraries)
+    (locals : ApplicationNative.Locals) (represented : (locals .bundle "sources").Representable)
     (storage : WrapperStorage) (backing : PackageCompletion.ObjectStorage) :
     let sources := locals .bundle "sources"
     Native.analyzeBody.eval (callees lib sources represented storage backing) locals =
       Native.analyzeBody.eval
         (PackedNative.callees lib.outer lib.base lib.units lib.readers.static.condition sources represented storage) locals := by
-  apply analyze_with lib locals represented storage backing booleanInitializerAfter
-  · dsimp only
-    intro valid
-    exact PackageSpecification.integer_equal lib.readers.physical lib.readers.static.condition storage backing
-      (specification_prefix_valid _ valid .packageSpecification) _
-  · dsimp only
-    intro valid accepted guard
-    exact PackageUnit.equal lib.readers (lib.outer.install lib.base) lib.readers.static.condition _ valid storage backing rfl accepted guard
-
-/-- The same fixed worker services package-global conditions in the public
-specification and the private-state body. This comparison observes complete
-application results at the original wrapper's reached guards. -/
-theorem selected_analyze (lib : SourceLibraries) (known : PackageGlobals.ConditionAgreement lib.readers.physical)
-    (locals : ApplicationNative.Locals) (represented : (locals .bundle "sources").Representable)
-    (storage : WrapperStorage) (backing : PackageCompletion.ObjectStorage) :
-    let sources := locals .bundle "sources"
-    Native.analyzeBody.eval (callees lib sources represented storage backing (PackageGlobals.flag lib.readers.physical.toPhysicalWorkers backing)) locals =
-      Native.analyzeBody.eval
-        (PackedNative.callees lib.outer lib.base lib.units lib.readers.static.condition sources represented storage) locals := by
+  have known : PackageGlobals.ConditionAgreement lib.readers.physical :=
+    @PackageGlobals.observed_condition lib.readers.physical
   apply analyze_with lib locals represented storage backing
   · dsimp only
     intro valid
