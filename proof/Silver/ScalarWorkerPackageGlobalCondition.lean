@@ -1,8 +1,8 @@
 module
 
-public import Silver.ScalarWorkerPackageGlobalRelations
-public import Silver.ScalarWorkerPackageGlobalObjects
-public import Silver.ScalarWorkerPackageGlobalScope
+public import Silver.ScalarWorkerPackageGlobalAgreement
+public import Silver.ScalarWorkerPackageGlobalBooleanRelation
+public import Silver.ScalarWorkerPackageGlobalConditionChain
 
 @[expose] public section
 
@@ -166,24 +166,29 @@ private theorem factor_reads {file s first last cells} (h : ConditionFrame file 
       exact .accepted (congrArg (fun v : ConditionResult => (⟨v.after, v.whenFalse, v.whenTrue⟩ : ConditionResult)) same) (cursor.trans eq.symm) no yes
 
 
-private theorem close_stages {file s first last cells} (h : ConditionFrame file s first last cells) (lib : PhysicalLibrary)
-    (atRelation : ∀ p, file.first ≤ p → 0 < p → p ≤ file.prefixBytes.length + 1 →
-      ChildReads lib file s first last cells .relation p → ReadsAt lib file s first last cells .relation p)
-    (atCondition : ∀ p, file.first ≤ p → 0 < p → p ≤ file.prefixBytes.length + 1 →
-      ChildReads lib file s first last cells .condition p → ReadsAt lib file s first last cells .condition p)
+private theorem agreement_at {file s first last cells} (h : ConditionFrame file s first last cells) (lib : PhysicalLibrary)
     (stage : ReaderStage) (p : Nat) (start : file.first ≤ p) (pos : 0 < p) (bound : p ≤ file.prefixBytes.length + 1) :
     ReadsAt lib file s first last cells stage p := by
   have child : ChildReads lib file s first last cells stage p := by
     intro smaller q inside positive bounded decreases
-    exact close_stages h lib atRelation atCondition smaller q inside positive bounded
+    exact agreement_at h lib smaller q inside positive bounded
   cases stage with
   | primary => exact primary_reads h lib p start pos bound child
   | factor => exact factor_reads h lib p start pos bound child
-  | relation => exact atRelation p start pos bound child
-  | condition => exact atCondition p start pos bound child
+  | relation =>
+    intro f flow stored present
+    apply h.relation_stage lib p f pos bound flow stored present
+    intro q later limit parsed
+    exact child .factor q (Nat.le_trans start later) (Nat.lt_of_lt_of_le pos later) limit
+      (BooleanElaboration.Native.stage_lower (by decide) later) f flow stored parsed
+  | condition =>
+    intro f flow stored present
+    apply h.condition_stage lib p f pos bound flow stored present
+    intro q later limit g checked values parsed
+    exact child .relation q (Nat.le_trans start later) (Nat.lt_of_lt_of_le pos later) limit
+      (BooleanElaboration.Native.stage_lower (by decide) later) g checked values parsed
 termination_by stage.measure file.prefixBytes p
 decreasing_by assumption
-
 
 /-- The source frame, the declared mask and the backing cells form exactly
 the native input domain at this object declaration. -/
@@ -209,16 +214,8 @@ private theorem declaration_frame {file : OriginalFile} (s : ParserState)
 
 /-- The physical package-global Boolean initializer and the original condition
 reader pass precisely the same static cursor and terminating semicolon check. -/
-private theorem observed_from_condition (lib : PhysicalLibrary) {file : OriginalFile} (s : ParserState) (original : file.Valid)
-    (size : ValidText file.prefixBytes) (framed : ApplicationPackageDeclarations.ReaderFrame file.prefixBytes s)
-    (scope : PackageNoCalls.GlobalScope file.prefixBytes s) (cells : Storage) (typed : ArrayBindings.Native.StorageType cells)
-    (p first last prior : Nat) (fresh : newNameAllowed file.prefixBytes s first last false = true)
-    (endBound : last ≤ file.prefixBytes.length + 1) (bound : p ≤ file.prefixBytes.length + 1)
-    (verified : ConditionFrame file s first last cells → ReadsAt lib file s first last cells .condition p) :
-    let text := file.prefixBytes
-    let pass := acceptsCursor text prior (closedReader .condition text s p).after
-    pass (condition lib.toPhysicalWorkers text s cells p first last).value.after ↔
-      pass (booleanInitializerAfter text s p first last) := by
+theorem observed_condition (lib : PhysicalLibrary) : ConditionAgreement lib := by
+  intro file s original size framed scope cells typed p first last prior fresh endBound start bound
   let t := file.prefixBytes
   let f := booleanDeclarationFacts s
   let a := conditionInputs file s first last cells
@@ -228,7 +225,8 @@ private theorem observed_from_condition (lib : PhysicalLibrary) {file : Original
       fun h => h.1 (h.2.1.symm.trans none)
     exact iff_of_false (rejected _) (rejected _)
   obtain ⟨h, flow⟩ := declaration_frame s original size framed scope cells typed fresh endBound
-  have same := (verified h f flow (show InitialValues s f from rfl) none).cursor_eq
+  have same := (agreement_at h lib .condition p start (Nat.lt_of_lt_of_le (OriginalFile.first_pos original) start)
+    bound f flow (show InitialValues s f from rfl) none).cursor_eq
   change (lib.models.read .condition a.frame p f).value.after = (readCondition t a.context.model p f).after at same
   have count : s.scalarNames.length = f.count := (ActiveFlow.initial_count _ _).symm
   have output := (lib.contracts.condition.read .condition a p f s.scalarNames.length ⟨h.ready, bound, flow, count⟩).2.2.2.1
