@@ -4413,3 +4413,36 @@ kernel validation. Complete Lean/source/module assurance, the final affected
 The existing native 22,324-check success is unchanged; native validation was
 not rerun in this round. PR #466 remains draft and the #471 Rosetta mapping
 remains provisional. No feature completion or merge readiness is claimed.
+
+## Text and flow contract kernel checks recovered, December 3 at 12:30 UTC
+
+Commit `be3d1156e1` changes the expected text of the forward
+`Read_String_In_Flow` contract to 13 lexer inputs. Their maximum length is 121
+bytes. Joining them with the original spaces exactly reconstructs the earlier
+1,237-byte string. The expectation retains the 41 formal tokens and all 251
+aspect tokens. The complete source extractor still requires exactly one
+forward declaration. An independent Astra Max review compared both
+representations with all 118,698 tokens of the authoritative Ada body, the
+4,043-token text fragment and the seven flow-wrapper selections. It found
+no source-level defect. [Independent review](../../reviews/review-scalar-flow-contract-memory-20261203.md)
+
+Focused Linux x86-64 run `20261203T122217-eea517b60cb8` passed in 480.046
+seconds on this commit. The text contract fragment built in 444 seconds and
+the flow wrapper parts in 192 seconds. Their original failed run remains
+recorded above. This check reused valid warm objects, used two Lake workers
+and two Lean threads per process on CPUs 0–1, and kept the original 24,576 MiB
+per-process ceiling. The build took 449.713 seconds. Its fresh 4.298-second
+axiom audit covered 560 modules and 46,435 declarations. All 2,630 captured
+source inputs, two tool hashes and 2,522 workspace inputs matched at the
+terminal check. The package/public callers and complete audit are subsequent
+gates. [Managed run](runs/20261203T122217-eea517b60cb8/events.jsonl.gz)
+
+The Sol High monitor sampled 28 points from 12:23:42 to 12:30:27 UTC.
+Available host memory stayed at or above 41.715 GiB in those samples.
+The largest sampled process RSS sum was 20.955 GiB. Every sampled thread
+had affinity 0–1, and the host OOM-kill counter stayed at four. Sampling
+started about 79 seconds after the managed run began. These observations
+describe the monitoring window. The delivery diagnosis and independent review
+were assigned Astra Max. Actual runtime model/effort and token/cost telemetry
+were unavailable. [Resource samples](lean-resource-20261203/flow-contract-clauses-monitor-20261203.jsonl.gz)
+[Terminal comparison](lean-resource-20261203/flow-contract-clauses-terminal-20261203.json.gz)
