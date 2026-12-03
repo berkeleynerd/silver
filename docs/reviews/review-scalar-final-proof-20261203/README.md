@@ -21,8 +21,12 @@ a local initializer proof still matching the former grammar constructors.
 The repairs bind the current typed package trees to the actual Ada and label
 the retained older pipeline as conditional model semantics. They do not weaken
 source equality, alter native code or supply an old model as the current
-implementation. An independent Astra Max delta review and the focused package
-check are underway; neither has a final verdict recorded here yet.
+implementation. The [independent Astra Max delta review](../review-scalar-source-repair-20261203.md)
+found no consequential proof defect at `b5ca92eb4f` plus audit delta
+`82fd144d1a`. It independently traced all 2,516 retained modules, confirmed N1/N2
+and the current/model separation, and requested one historical-scope correction
+in docs/assurance.md. The final documentation preparation includes that correction.
+Focused package and complete kernel validation are still pending.
 
 The reviewer did not re-execute any assurance checkpoint and disclosed several
 untraced details. Its findings do not establish complete native/Lean/regression
