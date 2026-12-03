@@ -52,8 +52,8 @@ theorem read_eq {lib : PhysicalLibrary} {body : ClosedBody} {p : MainWalk.Progra
     | integer =>
       dsimp only [Declaration.arm, MainDispatch.Arm.read, actual, original, MainPhysical.calls, NativeObjects.Readers.calls,
         objectReaders, PhysicalText.objectReaders, CatalogOperands.readers]
-      rw [StaticHeaders.integerDeclaration_eq lib _ legal named metadata]
-      exact integerDeclaration h first bound p.arguments
+      exact (StaticHeaders.integerDeclaration_eq lib (integer w s.parser) legal named metadata).trans
+        (integerDeclaration h first bound p.arguments)
     | array => exact congrArg NativeArrayObjects.State.control arrays
     | boolean => exact booleanDeclaration h first bound p.arguments
     | character => exact characterDeclaration h first bound p.arguments
