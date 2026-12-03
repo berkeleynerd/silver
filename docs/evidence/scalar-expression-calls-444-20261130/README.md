@@ -4021,3 +4021,14 @@ changed. Existing proof subthreads retain their selected Astra Max setting;
 live lead settings and whole-team token/cost measurements are unavailable.
 Complete combined assurance, final regression/Rosetta reconciliation and
 independent delivery review remain required; PR #466 stays draft.
+
+The package-default reader round passed `20261202T235617-6f3f479408ed`
+(1,758 modules / 203,951 declarations, automatic three workers/threads on
+CPUs 3, 4 and 7). The selected physical library now retains its existing
+source-body and return contracts on native default frames, and the separate
+packed default premise is derived from that same library. Worker `ab08eca641`
+proves the complete masked Integer return and the complete current Boolean
+condition result/effects against its independent current grammar. These
+definitions and shared default contracts are integrated. Their propagation
+through global object, specification and Unit results remains in progress;
+the later path-domain repair still requires matching validation.
