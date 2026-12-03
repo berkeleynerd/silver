@@ -81,6 +81,33 @@ private theorem global_read (user) {f : FlatReader.Frame} {text : Source} (ordin
   exact ⟨global_primary user ordinary empty role fresh q limit mode,
     (primary_cursor user cleared arrays q mode limit).lower (Nat.zero_le _)⟩
 
+private theorem original_names (names : ScalarExpression.Environment) (declarations : Nat) (facts : ActiveFlow)
+    (stored : facts.values = names.map (·.bounds)) : ScalarMetadata.readingNames names declarations facts = names := by
+  apply List.ext_getElem
+  · exact ScalarMetadata.readingNames_length ..
+  · intro i _ within
+    have value : facts.values.getD i Integer.Interval.empty = names[i].bounds := by
+      simp [stored, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem within]
+    simp only [ScalarMetadata.readingNames, List.getElem_ofFn, value, ScalarMetadata.readingBinding]
+    split <;> rfl
+
+/-- The inherited scalar reads the original declaration table throughout
+a global condition whenever refinement retains its scalar bounds. The path
+may change, for example after a short-circuit join. -/
+theorem initial_scalar (text : Source) (s : ParserState) (p first last : Nat) (empty : s.arrayNames = {})
+    (facts : ActiveFlow) (stored : facts.values = s.scalarNames.map (·.bounds)) :
+    readScalarInFlow text (initializationContext s first last) p facts =
+      ScalarExpression.read text p s.scalarNames (elaborating := true) := by
+  have table : (initializationContext s first last).arrayTable = {} := by
+    change s.arrayNames.table = {}
+    rw [empty]
+    rfl
+  have names : (initializationContext s first last).readingNames facts = s.scalarNames :=
+    original_names s.scalarNames _ facts stored
+  unfold readScalarInFlow
+  rw [table, names]
+  exact table_read_empty text p s.scalarNames 0 0 true [] true .allElements
+
 /-- On any valid flow reached inside a fresh global object's Boolean initializer,
 Read_Scalar_In_Flow recovers the old four scalar fields, while using the current
 worker, both native masks and the caller's real backing. This covers failure. -/
