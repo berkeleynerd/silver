@@ -109,9 +109,11 @@ theorem subtype_eq (lib : PhysicalLibrary) {text state arguments}
     subtype lib.toPhysicalWorkers text state arguments = subtypeDeclarationAt text state arguments := by
   dsimp only [subtype, subtypeDeclarationEquation, subtypeCalls, modelCalls]
   rw [constraint_eq lib valid named metadata]
-  dsimp only [subtypeDeclarationAt, IntegerSubtypes.CallHiding.add, spelling, isWord, ShellToken.word, ShellToken.symbol]
-  simp only [Bool.or_eq_true, decide_eq_true_eq, Bool.not_eq_true', or_assoc]
-  rfl
+  dsimp +instances only [subtypeDeclarationAt, subtypeDeclarationParts, addSubtypeBinding,
+    IntegerSubtypes.append, IntegerSubtypes.CallHiding.add, IntegerSubtypes.CallHiding.get,
+    spelling, isWord, ShellToken.word, ShellToken.symbol]
+  simp only [Bool.decide_coe, Bool.decide_or, Bool.or_assoc]
+  all_goals rfl
 
 /-- The same source constraint supplies the complete Integer declaration
 header; the initializer cursor is computed from its actual returned cursor. -/
