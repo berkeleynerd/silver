@@ -143,4 +143,83 @@ theorem ConditionFrame.classification {file s first last cells} (_h : ConditionF
     cases x <;> cases y <;> cases eq <;> rfl
   exact unique choice op kind
 
+private theorem singleton_relation {s : ParserState} {f : ActiveFlow} (stored : InitialValues s f)
+    (fixed : ScalarExpression.ElaboratedEnvironment s.scalarNames) (text c p q l r op) :
+    Predicate.scalarCondition text c p q f l r op = ⟨r.after, f, f⟩ := by
+  simp only [Predicate.scalarCondition, stored.refine fixed]
+
+/-- On the Integer comparison arm selected by the original static parser,
+both scalar calls consume their original spans and both outcome flows
+preserve every global singleton. -/
+theorem ConditionFrame.integer_relation {file s first last cells} (h : ConditionFrame file s first last cells)
+    (lib : PhysicalLibrary) (p : Nat) (f : ActiveFlow) (positive : p ≠ 0) (within : p ≤ file.prefixBytes.length + 1)
+    (flow : Predicate.Native.ValidFlow (initializerContext s first last) f) (stored : InitialValues s f)
+    (plain : fixedAfter file.prefixBytes p "not" true = 0)
+    (left : (ScalarExpression.read file.prefixBytes p s.scalarNames (elaborating := true)).after ≠ 0)
+    (compared : (comparisonAt file.prefixBytes (ScalarExpression.read file.prefixBytes p s.scalarNames (elaborating := true)).after).after ≠ 0)
+    (right : (ScalarExpression.read file.prefixBytes (comparisonAt file.prefixBytes
+      (ScalarExpression.read file.prefixBytes p s.scalarNames (elaborating := true)).after).after s.scalarNames (elaborating := true)).after ≠ 0) :
+    let a := conditionInputs file s first last cells
+    let l := ScalarExpression.read file.prefixBytes p s.scalarNames (elaborating := true)
+    let q := (comparisonAt file.prefixBytes l.after).after
+    let r := ScalarExpression.read file.prefixBytes q s.scalarNames (elaborating := true)
+    StageAgreement s r.after (lib.models.read .relation a.frame p f).value
+      (readRelation file.prefixBytes a.context.model p f) := by
+  let t := file.prefixBytes
+  let c := initializationContext s first last
+  let a := conditionInputs file s first last cells
+  let scalar := fun i => ScalarExpression.read t i s.scalarNames (elaborating := true)
+  let op := comparisonAt t (scalar p).after
+  change fixedAfter t p "not" true = 0 at plain
+  change (scalar p).after ≠ 0 at left
+  change op.after ≠ 0 at compared
+  change (scalar op.after).after ≠ 0 at right
+  obtain ⟨leftTerm, parsedLeft⟩ := ScalarExpression.read_sound within left
+  have lspan := ScalarExpression.sourceSyntax_bounds within parsedLeft.grammar
+  have lbound : (scalar p).after ≤ t.length + 1 := lspan.2.2
+  have qbound : op.after ≤ t.length + 1 := comparison_bound _ _ lbound
+  have qafter : (scalar p).after < op.after := Predicate.Native.comparison_progress _ _ lbound compared
+  obtain ⟨rightTerm, parsedRight⟩ := ScalarExpression.read_sound qbound right
+  have rspan := ScalarExpression.sourceSyntax_bounds qbound parsedRight.grammar
+  have grows : ¬ (scalar op.after).after ≤ p := Nat.not_le.mpr (Nat.lt_trans lspan.2.1 (Nat.lt_trans qafter rspan.2.1))
+  have dispatch : (lib.relationCalls file a).classify a.frame p = .integer :=
+    h.classification lib within .integer (PackageNoCalls.Classifier.scalar_operand rfl _ h.classified.scalarRows parsedLeft)
+  have empty : s.arrayNames.table = {} := by rw [h.arrays]; rfl
+  have legacy (i : Nat) : readScalarInFlow t c i f = scalar i := initial_scalar t s i first last h.arrays f stored
+  have integer (i : Nat) (limit : i ≤ t.length + 1) : (lib.integerAt a f i).toResult = scalar i :=
+    (condition_scalar lib s first last h.names.scalar h.fresh empty cells f i limit h.ready flow).trans (legacy i)
+  have lread := integer p within
+  have rread := integer op.after qbound
+  have la : (lib.integerAt a f p).after = (scalar p).after := congrArg ScalarExpression.Result.after lread
+  have ra : (lib.integerAt a f op.after).after = (scalar op.after).after := congrArg ScalarExpression.Result.after rread
+  have length : (lengthAt t c p false).after = 0 := by
+    simp [lengthAt, h.classified.strings, lookupName, lookupFrom, lookupList, c, t]
+  have denom := (lib.contracts.integer a f h.ready flow a.policy.mode).integer
+  have lv := denom p true within
+  have rv := denom op.after true qbound
+  have helper := Predicate.Native.ScalarHelpers.full_scalar_meaning lib.contracts.scalar lib.equations.scalar
+    t h.ready.1 a.context h.ready.2.1 p op.after within qbound f flow (lib.integerAt a f p) (lib.integerAt a f op.after) lv.2 rv.2 op.operator lv.1.1.2.1 rv.1.1.2.1
+  have physical := lib.equations.relation file a p f rfl ⟨h.ready, within, flow, rfl⟩
+  have sameNew : (lib.models.read .relation a.frame p f).value = ⟨(scalar op.after).after, f, f⟩ := by
+    rw [physical]
+    dsimp only [RelationBody.eval, relationBody, ModelPosition.eval]
+    simp only [positive, ↓reduceIte, dispatch, show a.frame.text = t from rfl, show a.frame.context = c from rfl,
+      length, ne_eq, not_true_eq_false, or_self, ↓reduceIte, reduceCtorEq, false_and]
+    change (if (lib.integerAt a f p).after ≠ 0 then _ else _ : ConditionNative.Result).value = _
+    rw [ite_eq_left (la ▸ left)]
+    simp only [PhysicalWorkers.relationCalls, la, show comparisonAt t (scalar p).after = op from rfl, compared, ↓reduceIte]
+    change (if (lib.integerAt a f op.after).after ≤ p then _ else _ : ConditionNative.Result).value = _
+    rw [ite_eq_right (ra ▸ grows)]
+    change (fromScalarCondition (Predicate.Native.ScalarHelpers.fullScalarCondition lib.helpers t a.context
+      p op.after f (lib.integerAt a f p) (lib.integerAt a f op.after) op.operator)).value = _
+    rw [helper]
+    change Predicate.scalarCondition t c p op.after f _ _ _ = _
+    rw [lread, rread, singleton_relation stored h.elaborated]
+  have sameOld : readRelation t c p f = ⟨(scalar op.after).after, f, f⟩ := by
+    rw [readRelation]
+    simp only [positive, plain, length, legacy, left, show comparisonAt t (scalar p).after = op from rfl,
+      grows, ne_eq, not_true_eq_false, not_false_eq_true, ↓reduceIte, singleton_relation stored h.elaborated]
+  exact .accepted (sameNew.trans sameOld.symm) (congrArg ConditionResult.after sameNew)
+    (sameNew ▸ stored) (sameNew ▸ stored)
+
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.PackageGlobals
