@@ -1,6 +1,6 @@
 module
 
-public import Silver.ScalarWorkerPackageGlobalObjects
+public import Silver.ScalarWorkerPackageGlobalAgreement
 public import Silver.ScalarInitializerPackedNativeCalls
 
 @[expose] public section
@@ -102,6 +102,36 @@ theorem integer_equal (lib : PhysicalLibrary) (reader : BooleanElaboration.Nativ
   · intro state framed
     exact congrArg PackageObjectNative.Result.object
       (PackageGlobals.integer_object lib reader backing size state.exports framed state.info)
+
+/-- The physical specification interpreter executes both value workers on
+each original prefix. A later rejecting declaration is included by the loop. -/
+theorem selected_equal (lib : PhysicalLibrary) (static : BooleanElaboration.Native.SourceImports.Current.Library)
+    (known : PackageGlobals.ConditionAgreement lib) (sources : ApplicationUnits.Bundle) (valid : sources.Valid)
+    (storage : WrapperStorage) (backing : PackageCompletion.ObjectStorage) (info : PackageBindings.Metadata) :
+    read static.condition (object lib.toPhysicalWorkers static.condition backing (PackageGlobals.flag lib.toPhysicalWorkers backing))
+        storage (sources.prefix .packageSpecification) info =
+      readSpecification static.condition (sources.prefix .packageSpecification) info := by
+  let file := OriginalFile.packed sources .packageSpecification
+  have size : ValidText file.prefixBytes := specification_prefix_valid sources valid .packageSpecification
+  apply equal_of_steps _ _ _ _ _ (fun state => ReaderFrame file.prefixBytes state.exports ∧
+    PackageNoCalls.GlobalScope file.prefixBytes state.exports)
+  · intro state entered
+    change specificationStart (modelSpecificationCalls static.condition) file.prefixBytes info = .loop state at entered
+    have framed := specification_start_framed static.condition file.prefixBytes info
+    rw [entered] at framed
+    exact ⟨framed, PackageNoCalls.specification_scope_start entered⟩
+  · intro state prior following advanced
+    change specificationStep (modelSpecificationCalls static.condition) file.prefixBytes state = .next following at advanced
+    have framed := specification_step_framed static.condition size state prior.1
+    rw [advanced] at framed
+    exact ⟨framed, prior.2.specification_next size prior.1 advanced⟩
+  · intro state prior
+    have start : file.first ≤ max 1 state.exports.position := by
+      change (sources.units .packageSpecification).first ≤ _
+      rw [valid.2.1]
+      exact Nat.le_max_left _ _
+    exact congrArg PackageObjectNative.Result.object (PackageGlobals.selected_object lib static known backing
+      (file := file) valid size state.exports prior.1 prior.2 start state.info)
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.PackageSpecification
 end
