@@ -115,7 +115,8 @@ private theorem refinement_fact_16 :
   functionHeader "value_at" ";" Output.SourceShape.outputImplementation = some (NativeText.Contracts.AtomHelper.specification .value) := by decide +kernel
 
 private theorem refinement_fact_17 :
-  functionHeader "expression_step" ";" Output.SourceShape.outputImplementation = some (NativeText.WorkerSource.stepSpecification) := by decide +kernel
+  functionHeader "expression_step" ";" Output.SourceShape.outputImplementation = some (NativeText.WorkerSource.stepSpecification) :=
+    Eq.trans (by decide +kernel) NativeText.WorkerSource.step_declaration
 
 private theorem refinement_fact_18 :
   functionHeader "target_at" ";" Output.SourceShape.outputImplementation = some (["(", "text", ":", "string", ";", "state", ":", "parser_state", ";", "same_target", ":", "boolean", ")", "return", "parser_state", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "state", ")", ",", "post", "=>", "valid_state", "(", "text", ",", "target_at", "'", "result", ")"]) := by decide +kernel
