@@ -4270,3 +4270,24 @@ confirms final-code applicability at `216f6dc8a4`, with no additional affected
 test beyond the 24 pending identities. The census and its reproduction script
 are retained under `regression-20261203`; their earlier HEAD describes their
 inventory snapshot, while the review's addendum checks the final code bytes.
+
+## Final affected regressions and complete audit launch — December 3, 01:48 UTC
+
+Managed Linux run `20261203T014039-9a58221d761b` passed exactly the 24 selected
+identities in 261.102 unittest seconds: all 16 source-policy methods and all
+eight production-proof-dependent platform fixtures. The independent review's
+acceptance addendum matches the command, log and expected identity sets, with
+no duplicate, skipped or failed identity. All 2,869 captured inputs still match.
+Current composed coverage is **833 retained plus 41 fresh = 874 distinct
+identities**. The original full regression remains failed. Planned final Rosetta
+record wording will require a replacement twelve-test render/fixture result;
+it does not add test identities or justify another native/Lean proof run.
+
+The complete Lean/source/module/axiom audit `20261203T014526-6ff4a50c1a64`
+started against frozen `d8e5161c27`, with automatic eight workers/eight threads
+per process and actual guest affinity 0–7. It uses applicable warm objects and
+requests detailed provenance, not an independent kernel replay. Final outcome
+is pending. A separate read-only Claude Fable 5.2 Max implementation review
+started at 01:40:46 UTC on the same frozen commit; its applied settings were
+verified before submission. It may use Read, Glob and Grep only. Neither run
+is represented as a successful completion before its terminal evidence.

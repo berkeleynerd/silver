@@ -1,10 +1,10 @@
 # Independent regression applicability review — 2026-12-03
 
-Verdict: the proposed reuse partition is supported for final code snapshot
-`216f6dc8a41a052baf64275c3037b15b9498fd17`, conditional on successful
-final-input reruns of the 24 pending identities below. The final-byte check is
-recorded in the addendum.
-The regression requirement is not yet discharged by the evidence reviewed here.
+Verdict: the composed Linux regression requirement is satisfied on inspected
+delivery `d8e5161c27e04cc511fd4ca6ff4af3ec802f2cc4`, with governed code unchanged
+from `216f6dc8a41a052baf64275c3037b15b9498fd17`: 833 retained successes plus
+41 fresh successes cover all 874 final identities. The final acceptance
+addendum records successful closure of the formerly pending 24 identities.
 No additional affected identity was found. The failed full run remains failed.
 
 This bounded read-only review concerns owner-authorized #444/#470 and draft
@@ -180,3 +180,52 @@ requirement is discharged. Documentation/evidence retention may continue;
 changes to proof/source inputs after this snapshot require refreshed review.
 This addendum completes the final code-byte applicability check and supersedes
 the earlier future-tense request to recheck the notified integration.
+
+## Final regression acceptance addendum
+
+Managed run `20261203T014039-9a58221d761b` finished successfully at
+2026-12-03 01:45:14 UTC. Its native-tool phase returned 0; the terminal event
+has no failure identities or failure keys. The unittest footer reports
+24 tests in 261.102 seconds, OK (managed duration 269.067 seconds).
+The recorded command selected exactly 24 distinct fully qualified identities.
+I independently parsed the terminal log and compared both the selected command
+identities and logged identities with the exact pending set in summary.json:
+all three sets agree, with no omissions, extras, duplicates, skipped tests,
+failures or errors. All 16 source-policy methods and all eight platform methods
+passed, including the four identities that failed/errored in the original run.
+
+I independently rehashed all 2,869 captured prepared inputs of this run against
+current delivery: zero differing bytes and zero missing inputs. All 65
+discovered test-module file hashes also still match the complete census.
+Current HEAD is `d8e5161c27e04cc511fd4ca6ff4af3ec802f2cc4`; a scoped diff from
+the governed final code snapshot confirms no change in proof/, src/, scripts/,
+tests/, samples/, catalogue/ or rosetta/. The run records automatic allocation
+of eight workers and affinity to CPUs 0–7. This review launched no validation.
+
+The native.log SHA-256 is
+`50ad266b29d3a4210216b4cd04782708301b353e15ec62ea1716a238bdbcf69e`;
+the events.jsonl SHA-256 is
+`5c0fd1d612955d98c0dfa6e5816806759d10e5657325cb7c15e0577f7b358d00`.
+
+The accepted current partition is:
+
+| Result basis | Unique final identities |
+| --- | ---: |
+| Applicable original successes retained | 833 |
+| Fresh Rosetta successes | 12 |
+| Fresh new initializer success | 1 |
+| Fresh counted-bound successes | 4 |
+| Fresh final source-policy/platform successes | 24 |
+| Total | 874 |
+
+Thus all formerly pending tests are covered and the regression/sample-test
+composition requirement is discharged on the reviewed inputs. This addendum
+supersedes the earlier pending conditions; the original full-suite managed run
+still has outcome failure and is not relabeled as a fresh complete-suite pass.
+
+The lead reports further Rosetta wording/metadata changes are planned. Those
+changes will invalidate the current 12 Rosetta successes and require an
+applicable fresh 12-test rerun, replacing those same 12 identities rather than
+adding to the 874-identity census. Recheck their dependencies and current bytes
+when that change lands. Complete Lean/source proof and audit, and independent
+delivery review, remain separate and are not accepted by this test review.
