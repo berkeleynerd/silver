@@ -23,6 +23,15 @@ structure Correspondence (lib : PhysicalLibrary) : Prop where
 theorem actual_correspondence (lib : PhysicalLibrary) : Correspondence lib :=
   ⟨Predicate.SourceChecks.actualSource, WorkerSource.actual_interpreted lib⟩
 
+/-- The physical single-file selector, its specification, and both routine
+metadata selectors refer to these original Output_Profile compilation units. -/
+def SingleSourceChecks : Prop :=
+  Single.Checked Silver.Source.outputBodyTokens ∧ Single.SpecChecked Silver.Source.outputSpecTokens ∧
+  Single.MetadataChecked Silver.Source.outputSpecTokens Silver.Source.outputBodyTokens
+
+theorem single_source_checks : SingleSourceChecks :=
+  ⟨Single.actual_checked, Single.actual_spec_checked, Single.actual_metadata_checked⟩
+
 variable (workers : PhysicalWorkers)
     (execution : PhysicalSource.Execution Silver.Source.outputBodyTokens workers)
     (contracts : PhysicalSource.NativeContracts Silver.Source.outputBodyTokens workers)
@@ -32,17 +41,17 @@ the worker-backed declaration/body readings for that very compilation. -/
 theorem selected {text result}
     (wrappers : Single.PublicContracts ((WorkerScanner.singleFormCalls workers).outer withinWorkBudget) text result)
     (accepted : result.accepts = true) :
-    Correspondence (readers workers execution contracts).physical ∧
+    SingleSourceChecks ∧ Correspondence (readers workers execution contracts).physical ∧
     ∃ reading : Single.SelectedCompilation withinWorkBudget text result,
       reading.SourceAssurance ∧ reading.WorkerReads workers :=
-  ⟨actual_correspondence _, SourceEndpoints.selected PhysicalSource.actualSources workers execution contracts wrappers accepted⟩
+  ⟨single_source_checks, actual_correspondence _, SourceEndpoints.selected PhysicalSource.actualSources workers execution contracts wrappers accepted⟩
 
 /-- The constructed source interpretation accompanies the complete single-file
 pipeline and observable outcomes; it is not a user-supplied agreement premise. -/
 theorem single {Artifact : Type} {tools : OriginalSourceTools.Operations Source Artifact}
     (toolContract : Single.SourceTools.Contract tools) {text : Source}
     (accepted : WorkerScanner.singleAccepts workers text = true) :
-    Correspondence (readers workers execution contracts).physical ∧
+    SingleSourceChecks ∧ Correspondence (readers workers execution contracts).physical ∧
     ∃ (reading : Single.SourceTools.Reading text) (artifact : Artifact) (steps : Nat),
       reading.SourceAssurance ∧ reading.WorkerReads workers ∧
       Single.SourceTools.Pipeline tools text artifact steps ∧
@@ -51,7 +60,7 @@ theorem single {Artifact : Type} {tools : OriginalSourceTools.Operations Source 
           Sequence.TraceOutcome env.output 0 (reading.effects env.arguments) result) ∧
         (env.Healthy → tools.execute artifact env
           ⟨Sequence.expectedEffectStatus (reading.effects env.arguments), Sequence.intendedEffectBytes (reading.effects env.arguments)⟩) :=
-  ⟨actual_correspondence _, SourceEndpoints.single PhysicalSource.actualSources workers execution contracts toolContract accepted⟩
+  ⟨single_source_checks, actual_correspondence _, SourceEndpoints.single PhysicalSource.actualSources workers execution contracts toolContract accepted⟩
 
 /-- The certified package declarations, completion arms and statement/call readers
 accompany the worker interpretation and execution on the original bundle. -/

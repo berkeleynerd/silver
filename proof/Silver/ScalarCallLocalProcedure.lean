@@ -2,7 +2,7 @@ module
 
 public import Silver.ScalarCallLocalFunction
 public import Silver.ScalarCallProcedureBodyNative
-public import Silver.ScalarInitializerOutputBindings
+public import Silver.ScalarOutputPrefixClosedAssignments
 
 @[expose] public section
 
@@ -64,8 +64,8 @@ noncomputable def LocalProcedure.run (d : LocalProcedure) (prior : Prefix)
   let stores ← executeDeclarations closedInputs (freshStores emptyFrame) d.locals.rows
   let initial := closedRuntime
     (installInputs d.locals.control stores.frame (ScalarProcedures.inputTypes d.signature.formals) values) stores
-  let initialized ← OutputPrefix.runOutputs d.inputStart d.locals.control.scalarNames.length
-    ((closedPrefix prior).bodies emptyFrame) d.outputs initial
+  let initialized ← OutputPrefix.execute d.inputStart d.locals.control.scalarNames.length
+    ((closedPrefix prior).bodies emptyFrame) localLayout OutputPrefix.Row.closedCell d.outputs initial
   let final ← ControlBlocks.Block.run d.context (procedureEnvironment prior earlier) localLayout initialized d.statements
   return d.targets.map (outputValue final.shared.locals)
 
@@ -159,9 +159,46 @@ theorem ProcedureAt.outputLayout {d outer arguments prior earlier header lengths
   | integer identity bounds =>
     exact OutputPrefix.SourceAt.outputTargetRange source.parameters source.outputs valid.1 positive member
 
-/-- An invocation uses actual initializer values, evaluates every out RHS in
-one input frame, executes the written body, and reads its written formal cells.
-The returned checks are exactly the initializer, prefix and body checks. -/
+/-- Every fitting invocation of this source procedure has the same complete
+body-entry runtime under ordered assignment and the checked vector installation.
+The source grammar and earlier closed declarations supply read preservation. -/
+theorem ProcedureAt.outputAssignments {d outer arguments prior earlier header lengths after}
+    (source : ProcedureAt d outer arguments prior earlier header lengths after) {schema : StateSchema} (safe : prior.Valid schema)
+    {initial : Statements.Runtime} (inputFit : let frame := d.inputStart; let count := d.locals.control.scalarNames.length
+      initial.Fits (procedurePrefixContext frame count) localLayout []
+        ((procedurePrefixContext frame count).flow (procedurePrefixFacts frame count))) :
+    let frame := d.inputStart
+    let count := d.locals.control.scalarNames.length
+    let bodies := (closedPrefix prior).bodies emptyFrame
+    discharged (OutputPrefix.schemas frame count bodies d.outputs) = true ∧ ∃ values,
+      OutputPrefix.execute frame count bodies localLayout OutputPrefix.Row.closedCell d.outputs initial =
+        OutputPrefix.runOutputs frame count bodies d.outputs initial ∧
+      OutputPrefix.runOutputs frame count bodies d.outputs initial =
+        some (OutputPrefix.installOutputs frame (d.outputs.map (OutputPrefix.Row.domain frame count)) values initial) ∧
+      (OutputPrefix.installOutputs frame (d.outputs.map (OutputPrefix.Row.domain frame count)) values initial).Fits
+        d.context localLayout [] (d.context.flow d.start.scan.facts) := by
+  obtain ⟨checked, values, read, typed, frozen, installed⟩ := source.outputs.installed
+    (reached := (closedPrefix prior).bodies emptyFrame) source.outputReaders
+    source.inputFirst source.inputValid.1 source.inputValid (by intro _; rfl)
+    (fun id body selected _ => ExpressionFunctions.Prefix.closed_sound safe (id := id)
+      (by simpa only [closedPrefix_bodies] using selected) _) inputFit
+  have pureFrame : d.inputStart.pure = true :=
+    (congrArg ParserState.pure source.outputs.fields).symm.trans source.contextPure
+  have independent (id : Callee) (b : Body) (selected : (closedPrefix prior).bodies emptyFrame id = some b) :
+      CallerIndependent b := by
+    rw [closedPrefix_bodies] at selected
+    cases id with
+    | packageFunction => cases selected
+    | localFunction i =>
+      cases i with
+      | zero => cases selected
+      | succ i =>
+        exact safe.localIndependent b (List.mem_of_getElem? (show prior.locals[i]? = some b from selected))
+  exact ⟨checked, values, source.outputs.sequential_eq source.inputValid pureFrame source.canonicalLengths
+    independent read (source.outputs.outputDomains.symm ▸ typed), frozen, installed⟩
+
+/-- An invocation initializes the locals, executes the written output assignments
+and statement body in order, and reads the resulting formal cells. -/
 theorem ProcedureAt.invocation {d outer arguments prior earlier header lengths after}
     (source : ProcedureAt d outer arguments prior earlier header lengths after) {schema : StateSchema}
     (safe : prior.Valid schema) (earlierValid : earlier.Valid)
@@ -182,11 +219,7 @@ theorem ProcedureAt.invocation {d outer arguments prior earlier header lengths a
       ((procedurePrefixContext d.inputStart d.locals.control.scalarNames.length).flow
         (procedurePrefixFacts d.inputStart d.locals.control.scalarNames.length)) := fit
   have priorValid := closedPrefix_valid safe
-  obtain ⟨outputsChecked, outputs, _, _, outputsRan, outputsFit⟩ := source.outputs.installed
-    (reached := (closedPrefix prior).bodies emptyFrame) source.outputReaders
-    source.inputFirst source.inputValid.1 source.inputValid (by intro _; rfl)
-    (fun id body selected _ => ExpressionFunctions.Prefix.closed_sound safe (id := id)
-      (by simpa only [closedPrefix_bodies] using selected) _) inputFit
+  obtain ⟨outputsChecked, outputs, sequential, outputsRan, outputsFit⟩ := source.outputAssignments safe inputFit
   have bodyFit : (OutputPrefix.installOutputs d.inputStart
       (d.outputs.map (OutputPrefix.Row.domain d.inputStart d.locals.control.scalarNames.length)) outputs initial).Fits
       d.context localLayout [] (d.context.flow d.start.scan.facts) := outputsFit
@@ -201,11 +234,11 @@ theorem ProcedureAt.invocation {d outer arguments prior earlier header lengths a
   · rw [discharged_append, outputsChecked, bodyDischarged]; rfl
   · rw [LocalProcedure.run, initialized]
     change (do
-      let entered ← OutputPrefix.runOutputs d.inputStart d.locals.control.scalarNames.length
-        ((closedPrefix prior).bodies emptyFrame) d.outputs initial
+      let entered ← OutputPrefix.execute d.inputStart d.locals.control.scalarNames.length
+        ((closedPrefix prior).bodies emptyFrame) localLayout OutputPrefix.Row.closedCell d.outputs initial
       let final ← ControlBlocks.Block.run d.context (procedureEnvironment prior earlier) localLayout entered d.statements
       pure (d.targets.map (outputValue final.shared.locals))) = _
-    rw [outputsRan]
+    rw [sequential, outputsRan]
     change (do
       let final ← ControlBlocks.Block.run d.context (procedureEnvironment prior earlier) localLayout _ d.statements
       pure (d.targets.map (outputValue final.shared.locals))) = _
