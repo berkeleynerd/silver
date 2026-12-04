@@ -59,7 +59,7 @@ def queries (term : ExpressionActual) (entries : List (Entry ExpressionActual)) 
 
 @[simp] theorem callee_queries (ctx : Context) (key : Key) :
     (calleeRead ctx key).queriesValidity = false := by
-  cases key.callee <;> rfl
+  cases kind : key.callee <;> simp [calleeRead, kind, calleeReads, noReads]
 
 @[simp] theorem integerExisting_queries (ctx : Context) (term : Integer.Expr) :
     (integerExisting ctx term).queriesValidity = false := by
@@ -96,11 +96,11 @@ def queries (term : ExpressionActual) (entries : List (Entry ExpressionActual)) 
 
 @[simp] theorem arguments_queries (ctx : Context) (entry : Entry ExpressionActual) :
     (arguments ctx entry).queriesValidity = argumentQueries entry := by
-  simp [arguments, argumentQueries, List.any_map]
+  simp [arguments, argumentQueries, List.any_map, Function.comp_def]
 
 theorem complete_queries (ctx : Context) (term : ExpressionActual) (entries : List (Entry ExpressionActual)) :
     (complete ctx term entries).queriesValidity = queries term entries := by
-  simp [complete, queries, unionReads, List.any_map]
+  simp [complete, queries, unionReads, List.any_map, Function.comp_def]
 
 /-- This comparison includes query-true operands and makes no hypothesis
 about either native context, catalogue or incoming watched target. -/
