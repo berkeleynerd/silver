@@ -94,55 +94,50 @@ theorem Payload.local_agrees {p : Payload} {identity : Nat} {ctx : ParseContext}
     (rrun : p.runLocal identity ctx env layout right = some second) : first.Agrees cells second := by
   obtain ⟨inputs, evaluated, firstRest⟩ := Option.bind_eq_some_iff.mp lrun
   have inputSame := p.inputs_agree same ctx layout valid leftFits rightFits shape covered
-  change (do
-    let inputs ← p.evaluateInputs (callerAt ctx) (env.functions.bodies right.shared.globals) (right.state layout)
-    let shared ← checkedSharedOutputs layout p.outputs (env.procedures.values identity inputs) right.shared
-    pure {right with shared}) = some second at rrun
-  rw [inputSame, evaluated] at rrun
-  obtain ⟨a, copiedA, doneA⟩ := Option.bind_eq_some_iff.mp firstRest
-  change (checkedSharedOutputs layout p.outputs (env.procedures.values identity inputs) right.shared).bind
-    (fun shared => some {right with shared}) = some second at rrun
+  rw [Payload.runLocal, inputSame, evaluated, same.world] at rrun
+  obtain ⟨result, invoked, firstCopy⟩ := Option.bind_eq_some_iff.mp firstRest
+  simp only [Option.bind_eq_bind, Option.bind_some, invoked] at rrun
+  obtain ⟨a, copiedA, doneA⟩ := Option.bind_eq_some_iff.mp firstCopy
   obtain ⟨b, copiedB, doneB⟩ := Option.bind_eq_some_iff.mp rrun
   cases doneA
   cases doneB
   rw [outputs_exact copiedA, outputs_exact copiedB]
-  exact ⟨copySharedOutputs_agreement same.shared layout _ _, same.values, same.input, same.inputValid, same.effects⟩
+  exact ⟨copySharedOutputs_agreement same.shared layout _ _, same.values, same.input, same.inputValid,
+    congrArg (· ++ result.events) same.effects⟩
 
-/-- The library's earlier-definition locality theorem supplies equal outputs
-and agreement on its footprint. Its write theorem preserves all other observed
-globals; the explicit output copies then use identical target/value pairs. -/
+/-- Captured package cells, formal results and the entire ordered event suffix
+all agree for the same input world. Other visible globals retain their frame. -/
 theorem Payload.package_agrees {p : Payload} {identity : Nat} {ctx : ParseContext}
     {env : Statements.Environment} {layout : FrameLayout} {cells : List Cell}
     {left right first second : Runtime} {schema : StateSchema} {routine : RoutineEffects}
     (same : Runtime.Agrees cells left right) (valid : env.functions.Valid schema)
     (leftFits : schema.Fits left.shared.globals) (rightFits : schema.Fits right.shared.globals)
     (shape : p.PackageShape) (covered : ∀ cell ∈ p.reads layout env.functions, cell ∈ cells)
-    (library : env.library.environment.LocalOn env.library.effects)
-    (known : lookupRoutine env.library.effects identity = some routine)
+    (library : env.library.ValidProcedures schema) (matched : p.PackageMatch env.library identity routine)
     (captured : routine.effects.CapturedIn cells)
     (lrun : p.runPackage identity ctx env layout left = some first)
     (rrun : p.runPackage identity ctx env layout right = some second) : first.Agrees cells second := by
-  obtain ⟨inputs, evaluated, firstRest⟩ := Option.bind_eq_some_iff.mp lrun
+  obtain ⟨entry, known, _, _, footprint⟩ := matched
+  have original := library identity entry known
   have inputSame := p.inputs_agree same ctx layout valid leftFits rightFits shape covered
-  rw [Payload.runPackage, inputSame, evaluated] at rrun
-  let a := env.library.environment.procedures identity left.shared.globals inputs
-  let b := env.library.environment.procedures identity right.shared.globals inputs
-  have result := library.procedures identity routine known left.shared.globals right.shared.globals inputs
-    (same.shared.captures captured)
-  have changedLeft := library.footprints.2 identity routine known left.shared.globals inputs
-  have changedRight := library.footprints.2 identity routine known right.shared.globals inputs
-  have middle : SharedAgreement cells {left.shared with globals := a.1} {right.shared with globals := b.1} :=
-    ⟨EqualOn.after_call same.shared.globals result.2 changedLeft changedRight, same.shared.locals⟩
-  change (checkedSharedOutputs layout p.outputs b.2 {right.shared with globals := b.1}).bind
-    (fun shared => some {right with shared}) = some second at rrun
-  obtain ⟨sa, copiedA, doneA⟩ := Option.bind_eq_some_iff.mp firstRest
-  obtain ⟨sb, copiedB, doneB⟩ := Option.bind_eq_some_iff.mp rrun
+  obtain ⟨inputs, evaluated, firstRest⟩ := Option.bind_eq_some_iff.mp lrun
+  rw [Payload.runPackage, inputSame, evaluated, same.world] at rrun
+  simp only [known, Option.bind_eq_bind, Option.bind_some] at firstRest rrun
+  obtain ⟨⟨a, av⟩, al, aCopy⟩ := Option.bind_eq_some_iff.mp firstRest
+  obtain ⟨⟨b, bv⟩, bl, bCopy⟩ := Option.bind_eq_some_iff.mp rrun
+  have observed : entry.effects.CapturedIn cells := footprint.symm ▸ captured
+  obtain ⟨eventsAndOutputs, state⟩ := original.localOn left.world left.shared.globals right.shared.globals inputs
+    (same.shared.captures observed) a av b bv al bl
+  have middle : SharedAgreement cells {left.shared with globals := a} {right.shared with globals := b} :=
+    ⟨EqualOn.after_call same.shared.globals state (original.writes _ _ _ _ _ al)
+      (original.writes _ _ _ _ _ bl), same.shared.locals⟩
+  subst bv
+  obtain ⟨sa, copiedA, doneA⟩ := Option.bind_eq_some_iff.mp aCopy
+  obtain ⟨sb, copiedB, doneB⟩ := Option.bind_eq_some_iff.mp bCopy
   cases doneA
   cases doneB
   rw [outputs_exact copiedA, outputs_exact copiedB]
-  have copied := copySharedOutputs_agreement middle layout p.outputs a.2
-  have values : b.2 = a.2 := result.1
-  rw [values]
-  exact ⟨copied, same.values, same.input, same.inputValid, same.effects⟩
+  exact ⟨copySharedOutputs_agreement middle layout p.outputs av.outputs, same.values, same.input,
+    same.inputValid, congrArg (· ++ av.events) same.effects⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ProcedureCall
