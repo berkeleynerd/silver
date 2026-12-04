@@ -296,16 +296,16 @@ theorem FormalPresent.result {frame : ParserState} {formal : PackageBindings.For
           split <;> rfl
         exact List.mem_map.mpr ⟨row, member, fixed⟩
       obtain ⟨index, inside, atRow⟩ := List.mem_iff_getElem.mp widened
-      refine ⟨.integer (.name (index + 1)), .integer kind (by omega) (by simpa only [Predicate.contextOf] using Nat.succ_le_of_lt inside) ?_⟩
-      simpa only [Predicate.contextOf, ScalarExpression.binding, Nat.add_one_sub_one,
+      refine ⟨.integer (.name (index + 1)), .integer kind (by omega) (by simpa only [Predicate.contextOf, Predicate.contextFor] using Nat.succ_le_of_lt inside) ?_⟩
+      simpa only [Predicate.contextOf, Predicate.contextFor, ScalarExpression.binding, Nat.add_one_sub_one,
         List.getD_eq_getElem?_getD, List.getElem?_eq_getElem inside, Option.getD_some] using atRow
   | boolean =>
       let row : BooleanBindings.Binding :=
         ⟨formal.bodyName.first, formal.bodyName.after, decide (formal.mode ≠ .input), 0, 0, false, false⟩
       have member : row ∈ scan.state.booleanNames := present.2 row (by simp only [flag, kind, ↓reduceIte, row])
       obtain ⟨index, inside, atRow⟩ := List.mem_iff_getElem.mp member
-      refine ⟨.boolean (.booleanName (index + 1)), .boolean kind (by omega) (by simpa only [Predicate.contextOf] using Nat.succ_le_of_lt inside) ?_⟩
-      simpa only [Predicate.contextOf, BooleanBindings.binding, Nat.add_one_sub_one,
+      refine ⟨.boolean (.booleanName (index + 1)), .boolean kind (by omega) (by simpa only [Predicate.contextOf, Predicate.contextFor] using Nat.succ_le_of_lt inside) ?_⟩
+      simpa only [Predicate.contextOf, Predicate.contextFor, BooleanBindings.binding, Nat.add_one_sub_one,
         List.getD_eq_getElem?_getD, List.getElem?_eq_getElem inside, Option.getD_some] using atRow
 
 theorem FormalResultAt.checked {context : ParseContext} {formal : PackageBindings.Formal}
