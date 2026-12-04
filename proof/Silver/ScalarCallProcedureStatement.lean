@@ -20,8 +20,8 @@ def Statement.payload : Statement → Payload
 
 def Statement.after (call : Statement) (ctx : ParseContext) (layout : FrameLayout) (flow : Flow) : Flow :=
   match call with
-  | .localCall _ p => p.afterLocal flow
-  | .libraryCall _ p routine => p.afterPackage ctx layout routine.effects.writes flow
+  | .localCall _ p => p.afterCall (p.afterLocal flow)
+  | .libraryCall _ p routine => p.afterCall (p.afterPackage ctx layout routine.effects.writes flow)
 
 def Statement.run (call : Statement) (ctx : ParseContext) (env : Statements.Environment)
     (layout : FrameLayout) (state : Runtime) : Option Runtime :=
@@ -33,15 +33,16 @@ def Statement.run (call : Statement) (ctx : ParseContext) (env : Statements.Envi
 It is established by declaration-prefix construction, not by executing a call. -/
 def Statement.Matches (call : Statement) (env : Statements.Environment) : Prop :=
   match call with
-  | .localCall identity p => ScalarProcedures.lookup env.procedures.signatures identity = some p.signature
+  | .localCall identity p => p.LocalMatch env.procedures identity
   | .libraryCall identity p routine =>
     lookupRoutine env.library.environment.signatures identity = some (.procedure p.signature) ∧
-      lookupRoutine env.library.effects identity = some routine
+      lookupRoutine env.library.effects identity = some routine ∧ p.PackageMatch env.library identity routine
 
 structure Callable (env : Statements.Environment) (schema : StateSchema) : Prop where
   locals : env.procedures.Valid
   library : env.library.environment.Typed schema
   effects : env.library.environment.RespectsEffects env.library.effects
+  packageProcedures : env.library.ValidProcedures schema
 
 def originalStatement (site : ProcedureCallNative.Site) (p : Payload) : Identity → Statement
   | .localProcedure identity => .localCall identity p
@@ -81,16 +82,18 @@ theorem Statement.executed {call : Statement} {file : OriginalFile} {ctx : Parse
     (checked : call.payload.check (callerAt ctx) (env.functions.bodies reference) flow = some checks)
     (functions : env.functions.Valid schema) (callable : Callable env schema)
     (matched : call.Matches env) (valid : schema.Valid) (frame : layout.Context schema ctx.analysis)
+    (bounded : flow.path.Bounded)
     {state : Runtime} (fits : state.Fits ctx layout schema flow) :
     ∃ out, call.run ctx env layout state = some out ∧
-      out.Fits ctx layout schema (call.after ctx layout flow) ∧ out.effects = state.effects := by
+      out.Fits ctx layout schema (call.after ctx layout flow) ∧
+      ProcedureEffects.Extension state.inputValid (call.payload.summary.outputAt flow.path) state.effects out.effects := by
   cases call with
   | localCall identity p =>
-    obtain ⟨out, ran, fit, effects, _⟩ := p.local_execution original checked functions callable.locals matched valid frame fits
+    obtain ⟨out, ran, fit, effects, _⟩ := p.local_execution original checked functions callable.locals matched valid frame bounded fits
     exact ⟨out, ran, fit, effects⟩
   | libraryCall identity p routine =>
-    obtain ⟨out, ran, fit, effects, _⟩ := p.package_execution original checked functions callable.library callable.effects
-      matched.1 matched.2 valid frame fits
+    obtain ⟨out, ran, fit, effects, _⟩ := p.package_execution original checked functions callable.packageProcedures
+      matched.2.2 valid frame bounded fits
     exact ⟨out, ran, fit, effects⟩
 
 private theorem checked_outputs_exact {layout targets values state out}
@@ -131,15 +134,18 @@ theorem Statement.progress {call : Statement} {ctx : ParseContext} {env : Statem
   cases call with
   | localCall identity p =>
     obtain ⟨inputs, _, rest⟩ := Option.bind_eq_some_iff.mp ran
-    obtain ⟨shared, copied, done⟩ := Option.bind_eq_some_iff.mp rest
+    obtain ⟨returned, _, copy⟩ := Option.bind_eq_some_iff.mp rest
+    obtain ⟨shared, copied, done⟩ := Option.bind_eq_some_iff.mp copy
     cases done
-    exact ⟨rfl, rfl, ⟨[], (List.append_nil _).symm⟩,
+    exact ⟨rfl, rfl, ⟨returned.events, rfl⟩,
       fun _ fixed => outputs_readonly frame.unique targets copied fixed⟩
   | libraryCall identity p routine =>
     obtain ⟨inputs, _, rest⟩ := Option.bind_eq_some_iff.mp ran
-    obtain ⟨shared, copied, done⟩ := Option.bind_eq_some_iff.mp rest
+    obtain ⟨entry, _, invoke⟩ := Option.bind_eq_some_iff.mp rest
+    obtain ⟨⟨globals, returned⟩, _, copy⟩ := Option.bind_eq_some_iff.mp invoke
+    obtain ⟨shared, copied, done⟩ := Option.bind_eq_some_iff.mp copy
     cases done
-    refine ⟨rfl, rfl, ⟨[], (List.append_nil _).symm⟩, ?_⟩
+    refine ⟨rfl, rfl, ⟨returned.events, rfl⟩, ?_⟩
     intro index fixed
     exact (outputs_readonly frame.unique targets copied fixed).trans
       (replaceGlobals_readonly frame state.shared _ fixed)
