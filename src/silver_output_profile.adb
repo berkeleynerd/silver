@@ -4422,7 +4422,14 @@ is
         Names.With_Validity_Query (Scan.Direct_Uses, Scan.Reads.Queries_Validity);
       begin (Direct_Uses => Direct, Transitive_Uses => Names.Union (Direct, Scan.Called_Uses),
              Output_On_Invalid => Scan.Output_On_Invalid, Rejects_Invalid => Paths.Completed (Scan.Facts.Path)))
-     with Global => null;
+     with Global => null,
+       Post => (Static => Completed_Effects'Result.Output_On_Invalid = Scan.Output_On_Invalid
+         and then Completed_Effects'Result.Rejects_Invalid = Paths.Completed (Scan.Facts.Path)
+         and then (for all Op in Names.Operation_Kind =>
+           Completed_Effects'Result.Direct_Uses (Op) =
+             (Scan.Direct_Uses (Op) or (Op = Names.Validity_Call and Scan.Reads.Queries_Validity))
+           and then Completed_Effects'Result.Transitive_Uses (Op) =
+             (Completed_Effects'Result.Direct_Uses (Op) or Scan.Called_Uses (Op))));
 
    function Expand_Body
      (Context : Body_Context; Scan : Body_Scan; Original : Parser_State) return Scan_Result is
@@ -7768,8 +7775,17 @@ is
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Input)
          and then Valid_Function_Catalog (Text, Catalog) and then Procedures.Valid_Metadata (Text, Locals)
          and then Valid_Procedure_Head (Catalog, Locals, Head) and then Head.After in Input.Position + 1 .. Text'Last + 1,
-       Post => Procedure_Call'Result.Count = Input.Count and then Valid_Body (Text, Context, Procedure_Call'Result)
-         and then (Procedure_Call'Result.Position = 0 or else Procedure_Call'Result.Position > Input.Position);
+       Post => (Runtime => Procedure_Call'Result.Count = Input.Count and then Valid_Body (Text, Context, Procedure_Call'Result)
+         and then (Procedure_Call'Result.Position = 0 or else Procedure_Call'Result.Position > Input.Position),
+         Static => (if Procedure_Call'Result.Position /= 0 then
+           (declare Effects : constant Procedures.Effect_Summary := Procedure_Signature (Catalog, Locals, Head).Effects;
+            begin Procedure_Call'Result.Facts.Path = (Input.Facts.Path with delta
+                    Invalid_Rejected => Input.Facts.Path.Invalid_Rejected or Effects.Rejects_Invalid)
+              and then Procedure_Call'Result.Output_On_Invalid =
+                (Input.Output_On_Invalid or (Input.Facts.Path.Invalid_Reachable and Effects.Output_On_Invalid))
+              and then Procedure_Call'Result.Direct_Uses = Input.Direct_Uses
+              and then Procedure_Call'Result.Called_Uses = Names.Union (Input.Called_Uses, Effects.Transitive_Uses)
+              and then Procedure_Call'Result.Output = (Input.Output or Names.May_Output (Effects.Transitive_Uses)))));
    function Procedure_Call
      (Text : String; Context : Body_Context; Input : Body_Scan; Catalog : Function_Catalog;
       Locals : Procedures.Metadata; Head : Procedure_Head) return Body_Scan is

@@ -75,6 +75,8 @@ is
      with Global => null,
        Post => (Static => Local_Procedures'Result = Procedure_Model (Source));
 
+   --  The physical Main unit includes even uncalled local procedures. An
+   --  owner-specific report check can select Main's own declarations and statements.
    function Direct_Uses_Model (Source : String; Include_Local_Procedures : Boolean := True) return Silver_Names.Operation_Set
      with Ghost => Static, Global => null;
    function Direct_Uses (Source : String; Include_Local_Procedures : Boolean := True) return Silver_Names.Operation_Set
