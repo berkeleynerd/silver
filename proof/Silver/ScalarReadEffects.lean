@@ -71,16 +71,27 @@ theorem privateStateOf_same {info : Metadata} {left right : WatchedObject}
 structure ReadEffect where
   stateReads : StateSet
   watchedObject : Bool
+  queriesValidity : Bool
   deriving DecidableEq, Repr
 
-def noReads : ReadEffect := ⟨emptyStateSet, false⟩
+def noReads : ReadEffect := ⟨emptyStateSet, false, false⟩
+
+def validityRead : ReadEffect := {noReads with queriesValidity := true}
 
 def unionReads (left right : ReadEffect) : ReadEffect :=
-  ⟨stateUnion left.stateReads right.stateReads, left.watchedObject || right.watchedObject⟩
+  ⟨stateUnion left.stateReads right.stateReads, left.watchedObject || right.watchedObject,
+    left.queriesValidity || right.queriesValidity⟩
+
+def ReadEffect.withoutWatch (reads : ReadEffect) : ReadEffect :=
+  {reads with watchedObject := false}
+
+set_option maxRecDepth 4096 in
+theorem withoutWatch_union (left right : ReadEffect) :
+    (unionReads left right).withoutWatch = unionReads left.withoutWatch right.withoutWatch := rfl
 
 def calleeReads (info : Metadata) (watch : WatchedObject) (mayRead : StateSet) : ReadEffect :=
   let slot := privateStateOf info watch
-  ⟨mayRead, decide (slot ≠ 0) && mayRead.get slot⟩
+  ⟨mayRead, decide (slot ≠ 0) && mayRead.get slot, false⟩
 
 def objectRead (info : Metadata) (watch : WatchedObject) (definition : NameSpan)
     (kind : ScalarKind) (qualified : Bool) : ReadEffect :=
@@ -88,7 +99,12 @@ def objectRead (info : Metadata) (watch : WatchedObject) (definition : NameSpan)
     let object : WatchedObject := some (definition, kind)
     let slot := privateStateOf info object
     ⟨if slot = 0 then emptyStateSet else emptyStateSet.set (slot - 1) true,
-      decide (watch = object)⟩
+      decide (watch = object), false⟩
+
+@[simp] theorem objectRead_queriesValidity (info : Metadata) (watch : WatchedObject)
+    (definition : NameSpan) (kind : ScalarKind) (qualified : Bool) :
+    (objectRead info watch definition kind qualified).queriesValidity = false := by
+  cases qualified <;> rfl
 
 theorem objectRead_watch_independent (info : Metadata) (left right : WatchedObject)
     (definition : NameSpan) (kind : ScalarKind) (qualified : Bool) :
