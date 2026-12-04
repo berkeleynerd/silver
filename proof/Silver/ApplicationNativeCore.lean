@@ -85,9 +85,9 @@ def Ty.default : (ty : Ty) → ty.meaning
   | .bundle => ⟨[], 0, fun _ => ⟨1,1⟩⟩ | .unitMap => fun _ => ⟨1,1⟩
   | .analysis => ApplicationAdmission.invalidAnalysis | .charge => ⟨0,false⟩
   | .specification => ⟨{}, invalidState⟩ | .bodyResult => ⟨{},false⟩
-  | .bodyScan => ⟨0,0,0,⟨PathFacts.Context.empty,[]⟩,false,false⟩
-  | .appScan => {scan := ⟨0,0,0,⟨PathFacts.Context.empty,[]⟩,false,false⟩}
-  | .appCall => {result := {scan := ⟨0,0,0,⟨PathFacts.Context.empty,[]⟩,false,false⟩}}
+  | .bodyScan => ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩
+  | .appScan => {scan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩}
+  | .appCall => {result := {scan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩}}
   | .callResult => Predicate.invalidCall | .packageActual => {} | .procedureActual => Predicate.invalidProcedureActual
   | .stateSet => PackageBindings.emptyStateSet | .activeFlow => ⟨PathFacts.Context.empty,[]⟩
   | .parseContext => {names := [], hasArguments := false}

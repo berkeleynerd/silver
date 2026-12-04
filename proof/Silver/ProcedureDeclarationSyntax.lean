@@ -84,7 +84,7 @@ def Ty.default : (ty : Ty) → ty.meaning
   | .arrayEnvironment => {}
   | .context => {names := [], dynamicFirst := 0, dynamicAfter := 0}
   | .scan => ⟨invalidState, false, false⟩
-  | .bodyScan => ⟨0,0,0,⟨PathFacts.Context.empty, []⟩,false,false⟩
+  | .bodyScan => ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩
   | .flow => ⟨PathFacts.Context.empty, []⟩
   | .stop => .returnOnly
   | .arrow _ b => fun _ => b.default
