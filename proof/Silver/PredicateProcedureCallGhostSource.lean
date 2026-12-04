@@ -197,9 +197,13 @@ theorem application_preserved (left right : RawBody) (allowProcedureCalls : Bool
 
 /-- Regression for the exact noninjective path projection: both native Count=0
 records project identically, but their dormant native bounds remain unequal. -/
-theorem dormant_bounds_distinguished (reads writes : StateCells) :
-    let left : RawBody := ⟨0, 0, 0, ⟨⟨0, 0, false, false, true⟩, []⟩, false, false, reads, writes⟩
-    let right : RawBody := ⟨0, 0, 0, ⟨⟨1, 1, false, false, true⟩, []⟩, false, false, reads, writes⟩
+theorem dormant_bounds_distinguished (reads writes : StateCells) (watchedObject queriesValidity : Bool)
+    (directUses calledUses : Names.OperationSet) (outputOnInvalid : Bool) :
+    let left : RawBody :=
+      { position := 0, target := 0, capacity := 0, facts := ⟨⟨0, 0, false, false, true⟩, []⟩,
+        assigned := false, output := false, reads, writes, watchedObject, queriesValidity,
+        directUses, calledUses, outputOnInvalid }
+    let right := {left with facts := ⟨⟨1, 1, false, false, true⟩, []⟩}
     left.project = right.project ∧ eval modelSameFlow left right = false := ⟨rfl, rfl⟩
 
 /-- The native vector has exactly 1 .. Count cells. This storage view retains
