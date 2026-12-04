@@ -54,6 +54,34 @@ def signature (procedures : Metadata) (index : Nat) : Signature :=
 def parameter (procedures : Metadata) (index : Nat) : Formal :=
   procedures.parameters.getD (index - 1) emptyFormal
 
+/-- The owning unit stages direct runtime references in every completed
+declaration, including an unused declaration. Calls reachable from Main are
+handled separately when selecting its argument shell. -/
+def unitUses (owner : Names.OperationSet) (procedures : Metadata) : Names.OperationSet :=
+  Names.OperationSet.ofFunction fun op => owner.get op ||
+    (List.range procedures.items.length).any fun index =>
+      (signature procedures (index + 1)).effects.directUses.get op
+
+theorem unitUses_member (owner : Names.OperationSet) (procedures : Metadata) (op : Names.Operation) :
+    (unitUses owner procedures).get op = true ↔ owner.get op = true ∨
+      ∃ item ∈ procedures.items, item.effects.directUses.get op = true := by
+  have bit : (unitUses owner procedures).get op = (owner.get op ||
+      (List.range procedures.items.length).any fun i => (signature procedures (i + 1)).effects.directUses.get op) := by
+    cases op <;> rfl
+  rw [bit, Bool.or_eq_true, List.any_eq_true]
+  apply or_congr_right
+  constructor
+  · rintro ⟨i, inside, used⟩
+    have bound := List.mem_range.mp inside
+    exact ⟨procedures.items[i], List.getElem_mem bound, by
+      simpa only [signature, Nat.add_sub_cancel, List.getD_eq_getElem?_getD,
+        List.getElem?_eq_getElem bound, Option.getD_some] using used⟩
+  · rintro ⟨item, member, used⟩
+    obtain ⟨i, bound, rfl⟩ := List.mem_iff_getElem.mp member
+    exact ⟨i, List.mem_range.mpr bound, by
+      simpa only [signature, Nat.add_sub_cancel, List.getD_eq_getElem?_getD,
+        List.getElem?_eq_getElem bound, Option.getD_some] using used⟩
+
 def NameSpan (text : Source) (first after : Nat) : Prop :=
   0 < first ∧ first < after ∧ after ≤ text.length + 1
 

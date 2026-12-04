@@ -64,10 +64,10 @@ structure InterpretedSource (calls : Calls) : Prop where
     contextBody.eval calls ({text,arguments} : Native.Context).locals
   name : ∀ operation, calls.operationName operation =
     nameBody.eval calls ({operation} : Native.Context).locals
-  operation : ∀ text, ValidText text → ∀ position operation hidden contextFirst packageFirst packageAfter,
+  operation : ∀ text, ValidText text → ∀ position operation hidden contextFirst packageFirst packageAfter prefixHidden,
     position ≤ text.length + 1 → ValidContext text contextFirst packageFirst packageAfter →
-    calls.operationAfter text position operation hidden contextFirst packageFirst packageAfter =
-      operationBody.eval calls ({text, position, operation, hidden, contextFirst, packageFirst, packageAfter} : Native.Context).locals
+    calls.operationAfter text position operation hidden contextFirst packageFirst packageAfter prefixHidden =
+      operationBody.eval calls ({text, position, operation, hidden, contextFirst, packageFirst, packageAfter, prefixHidden} : Native.Context).locals
   association : ∀ text, ValidText text → ∀ position default, position ≤ text.length + 1 →
     calls.associationAfter text position default =
       associationBody.eval calls ({text,position,default} : Native.Context).locals
@@ -204,9 +204,9 @@ theorem interpreted_operation (calls : Calls) (source : InterpretedSource calls)
     (text : Source) (valid : ValidText text) (position : Nat) (operation : Operation) (hidden : Bool)
     (contextFirst packageFirst packageAfter : Nat)
     (bound : position ≤ text.length + 1)
-    (contextValid : ValidContext text contextFirst packageFirst packageAfter) :
-    calls.operationAfter text position operation hidden contextFirst packageFirst packageAfter = operationAfter text position operation hidden contextFirst packageFirst packageAfter := by
-  rw [source.operation text valid position operation hidden contextFirst packageFirst packageAfter bound contextValid]
+    (contextValid : ValidContext text contextFirst packageFirst packageAfter) (prefixHidden : Bool := false) :
+    calls.operationAfter text position operation hidden contextFirst packageFirst packageAfter prefixHidden = operationAfter text position operation hidden contextFirst packageFirst packageAfter prefixHidden := by
+  rw [source.operation text valid position operation hidden contextFirst packageFirst packageAfter prefixHidden bound contextValid]
   simp +instances only [operationBody, Expr.eval, Native.Context.locals, Calls.get, Field.get, Locals.set, reduceCtorEq, ↓reduceDIte, ↓reduceIte, String.reduceEq]
   simp only [decide_eq_true_eq, Bool.or_eq_true]
   rw [interpreted_read calls source text valid contextFirst packageFirst packageAfter contextValid, interpreted_name calls source operation]
@@ -267,8 +267,8 @@ def modelCalls : Calls where
     readContext text contextFirst packageFirst packageAfter
   contextAfter := contextAfter
   operationName := Operation.name
-  operationAfter := fun text position operation hidden contextFirst packageFirst packageAfter =>
-    operationAfter text position operation hidden contextFirst packageFirst packageAfter
+  operationAfter := fun text position operation hidden contextFirst packageFirst packageAfter prefixHidden =>
+    operationAfter text position operation hidden contextFirst packageFirst packageAfter prefixHidden
   associationAfter := associationAfter
 
 theorem model_interpreted : InterpretedSource modelCalls where
@@ -320,7 +320,7 @@ theorem model_interpreted : InterpretedSource modelCalls where
     simp [contextAfter, Bool.and_eq_true]
   name operation := by cases operation <;> rfl
   operation := by
-    intro text _ position operation hidden contextFirst packageFirst packageAfter _ _
+    intro text _ position operation hidden contextFirst packageFirst packageAfter prefixHidden _ _
     simp +instances only [operationBody, Expr.eval, Native.Context.locals, Calls.get, Field.get, Locals.set, modelCalls, reduceCtorEq, ↓reduceDIte, ↓reduceIte, String.reduceEq]
     simp [operationAfter, Named.modelIdentifierCalls, Bool.and_eq_true]
   association := by

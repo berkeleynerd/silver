@@ -9,22 +9,25 @@ remain arbitrary until their exact-domain equations are supplied. Explicit
 precedence classes reject ambiguous ungrouped renderings. -/
 namespace Silver.ProcedureBindings.Native
 
-inductive Ty | kind | number | truth | mode | source | interval | formal | signature | metadata
+inductive Ty | kind | number | truth | mode | source | interval | formal | signature | metadata | operation | operationSet | effects
   | arrow (domain codomain : Ty)
   deriving DecidableEq
 @[reducible] def Ty.meaning : Ty → Type
   | .kind => ScalarKind
   | .number => Nat | .truth => Bool | .mode => Mode | .source => Source | .interval => Integer.Interval
+  | .operation => Names.Operation | .operationSet => Names.OperationSet | .effects => EffectSummary
   | .formal => Formal | .signature => Signature | .metadata => Metadata
   | .arrow a b => a.meaning → b.meaning
 
 def Ty.default : (ty : Ty) → ty.meaning
   | .kind => .integer
   | .number => 0 | .truth => false | .mode => .input | .source => [] | .interval => .empty
+  | .operation => .output | .operationSet => {} | .effects => {}
   | .formal => emptyFormal | .signature => emptySignature | .metadata => {}
   | .arrow _ b => fun _ => b.default
 
 structure Calls where
+  unitUses : Names.OperationSet → Metadata → Names.OperationSet
   lookupModel : Source → Metadata → Nat → Nat → Nat → Nat
   lookup : Source → Metadata → Nat → Nat → Nat
   equalName : Source → Nat → Nat → Nat → Nat → Bool
@@ -57,15 +60,18 @@ inductive Field : Ty → Ty → Type
   | parameterKind : Field .formal .kind
   | parameterBounds : Field .formal .interval
   | parameterTypeId : Field .formal .number | parameterMode : Field .formal .mode
+  | effects : Field .signature .effects | directUses : Field .effects .operationSet
   | count : Field .metadata .number | parameterCount : Field .metadata .number
 
 def Field.name : Field a b → String
+  | .effects => "effects" | .directUses => "direct_uses"
   | .parameterKind => "kind"
   | .first | .parameterFirst => "first" | .after | .parameterAfter => "after"
   | .formalFirst => "formal_first" | .formalCount | .count => "count"
   | .parameterTypeId => "type_id" | .parameterMode => "mode"
   | .parameterBounds => "bounds" | .parameterCount => "parameter_count"
 def Field.get : Field a b → a.meaning → b.meaning
+  | .effects, value => value.effects | .directUses, value => value.directUses
   | .parameterKind, value => value.kind
   | .first, value => value.first | .after, value => value.after
   | .formalFirst, value => value.formalFirst | .formalCount, value => value.count
@@ -100,6 +106,9 @@ inductive Expr : Ty → Type
   | group : Expr a → Expr a
   | ite : Expr .truth → Expr a → Expr a → Expr a
   | elsif : Expr .truth → Expr a → Expr a → Expr a
+  | operationBit : Expr .operationSet → Expr .operation → Expr .truth
+  | operationSet (name : String) : Expr .truth → Expr .operationSet
+  | forSomeSignatures (name : String) : Expr .metadata → Expr .truth → Expr .truth
   | forAllSignatures (name : String) : Expr .metadata → Expr .truth → Expr .truth
   | forAllParameters (name : String) : Expr .metadata → Expr .truth → Expr .truth
   | extendFormal : Expr .metadata → Expr .formal → Expr .metadata
@@ -109,6 +118,10 @@ abbrev Locals := (ty : Ty) → String → ty.meaning
 
 def Locals.withIndex (locals : Locals) (name : String) (index : Nat) : Locals
   | .number, other => if other = name then index else locals .number other
+  | ty, other => locals ty other
+
+def Locals.withOperation (locals : Locals) (name : String) (op : Names.Operation) : Locals
+  | .operation, other => if other = name then op else locals .operation other
   | ty, other => locals ty other
 
 def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
@@ -133,6 +146,11 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .orElse a b => a.eval calls locals || b.eval calls locals
   | .not a => !a.eval calls locals | .group a => a.eval calls locals
   | .ite c a b | .elsif c a b => if c.eval calls locals then a.eval calls locals else b.eval calls locals
+  | .operationBit uses op => (uses.eval calls locals).get (op.eval calls locals)
+  | .operationSet name body => Names.OperationSet.ofFunction fun op => body.eval calls (locals.withOperation name op)
+  | .forSomeSignatures name procedures body =>
+      (List.range (procedures.eval calls locals).items.length).any fun index =>
+        body.eval calls (locals.withIndex name (index + 1))
   | .forAllSignatures name procedures body =>
       (List.range (procedures.eval calls locals).items.length).all fun index =>
         body.eval calls (locals.withIndex name (index + 1))
@@ -166,6 +184,10 @@ def Expr.render : Expr ty → List String
       (match b with | .elsif _ _ _ => b.render | _ => ["else"] ++ b.render)
   | .elsif c a b => ["elsif"] ++ c.render ++ ["then"] ++ a.render ++
       (match b with | .elsif _ _ _ => b.render | _ => ["else"] ++ b.render)
+  | .operationBit uses op => uses.render ++ ["("] ++ op.render ++ [")"]
+  | .operationSet name body => ["for", name, "in", "silver_names", ".", "operation_kind", "=>"] ++ body.render
+  | .forSomeSignatures name procedures body => ["for", "some", name, "in", "1", ".."] ++
+      procedures.render ++ [".", "count", "=>"] ++ body.render
   | .forAllSignatures name procedures body => ["for", "all", name, "in", "1", ".."] ++
       procedures.render ++ [".", "count", "=>"] ++ body.render
   | .forAllParameters name procedures body => ["for", "all", name, "in", "1", ".."] ++
@@ -196,6 +218,13 @@ def lookupBody : Expr .number :=
       (.field .after (.signature procedures index)) first after) index
       (apply5 (.function .lookupModel) text procedures first after (.natSub index (.number 1))))
 
+def unitUsesBody : Expr .operationSet :=
+  let op : Expr .operation := .variable "op"
+  let procedures : Expr .metadata := .variable "procedures"
+  let item := Expr.signature procedures (.variable "i")
+  .operationSet "op" <| .orElse (.operationBit (.variable "owner") op)
+    (.group <| .forSomeSignatures "i" procedures (.operationBit (.field .directUses (.field .effects item)) op))
+
 def validMetadataBody : Expr .truth :=
   let text : Expr .source := .variable "text"
   let procedures : Expr .metadata := .variable "procedures"
@@ -224,6 +253,7 @@ def appendBody : Expr .metadata := .extendSignature (.variable "procedures") (.v
 structure Context where
   text : Source := []
   procedures : Metadata := {}
+  owner : Names.OperationSet := {}
   item : Signature := emptySignature
   parameter : Formal := emptyFormal
   first : Nat := 0
@@ -232,6 +262,7 @@ structure Context where
 
 def Context.locals (context : Context) : Locals
   | .source, "text" => context.text | .metadata, "procedures" => context.procedures
+  | .operationSet, "owner" => context.owner
   | .signature, "item" => context.item | .formal, "item" => context.parameter
   | .number, "first" => context.first | .number, "after" => context.after
   | .number, "index" => context.index
@@ -246,20 +277,22 @@ def Expr.scoped (locals : List (String × Ty)) : Expr ty → Bool
   | .kindEq a b | .ne a b | .modeEq a b | .guarded a b | .eq a b | .le a b | .gt a b | .andThen a b | .orElse a b
   | .extendFormal a b | .extendSignature a b => a.scoped locals && b.scoped locals
   | .ite c a b | .elsif c a b | .inRange c a b => c.scoped locals && a.scoped locals && b.scoped locals
-  | .forAllSignatures name procedures body | .forAllParameters name procedures body =>
+  | .operationBit uses op => uses.scoped locals && op.scoped locals
+  | .operationSet name body => body.scoped ((name, .operation) :: locals)
+  | .forSomeSignatures name procedures body | .forAllSignatures name procedures body | .forAllParameters name procedures body =>
       procedures.scoped locals && body.scoped ((name, .number) :: locals)
 
 /-- Selection and indexing require a name; grouping an expression does not
 turn it into a name. The aggregate constructors also select their base fields. -/
 def Expr.prefix : Expr ty → Bool
-  | .variable _ | .function _ | .app _ _ | .field _ _ | .signature _ _ | .parameter _ _ => true
+  | .variable _ | .function _ | .app _ _ | .field _ _ | .signature _ _ | .parameter _ _ | .operationBit _ _ => true
   | .integerKind | .kindEq _ _ | .input | .guarded _ _ | .ne _ _ | .modeEq _ _ | .number _ | .natSub _ _ | .natAdd _ _ | .eq _ _ | .le _ _ | .gt _ _ | .inRange _ _ _ |
     .andThen _ _ | .orElse _ _ | .not _ | .group _ | .ite _ _ _ | .elsif _ _ _ |
-    .forAllSignatures _ _ _ | .forAllParameters _ _ _ | .extendFormal _ _ | .extendSignature _ _ => false
+    .operationSet _ _ | .forSomeSignatures _ _ _ | .forAllSignatures _ _ _ | .forAllParameters _ _ _ | .extendFormal _ _ | .extendSignature _ _ => false
 
 def Expr.primary : Expr ty → Bool
   | .integerKind | .input | .number _ | .variable _ | .function _ | .app _ _ | .field _ _
-  | .signature _ _ | .parameter _ _ | .group _ => true
+  | .signature _ _ | .parameter _ _ | .operationBit _ _ | .group _ => true
   | _ => false
 
 def Expr.simple : Expr ty → Bool
@@ -283,10 +316,10 @@ def Expr.orLeft : Expr .truth → Bool
 def Expr.isConditional : Expr ty → Bool | .ite _ _ _ | .guarded _ _ => true | _ => false
 
 def Expr.isQuantified : Expr ty → Bool
-  | .forAllSignatures _ _ _ | .forAllParameters _ _ _ => true | _ => false
+  | .forSomeSignatures _ _ _ | .forAllSignatures _ _ _ | .forAllParameters _ _ _ => true | _ => false
 
 def Expr.isAggregate : Expr ty → Bool
-  | .extendFormal _ _ | .extendSignature _ _ => true | _ => false
+  | .operationSet _ _ | .extendFormal _ _ | .extendSignature _ _ => true | _ => false
 
 def Expr.isElsif : Expr ty → Bool | .elsif _ _ _ => true | _ => false
 
@@ -309,19 +342,22 @@ def Expr.wellFormed : Expr ty → Bool
   | .guarded c a => c.expression && c.wellFormed && a.expression && a.wellFormed
   | .ite c a b | .elsif c a b => c.expression && a.expression && (b.expression || b.isElsif) &&
       c.wellFormed && a.wellFormed && b.wellFormed
-  | .forAllSignatures _ procedures body | .forAllParameters _ procedures body =>
+  | .operationBit uses op => uses.prefix && uses.wellFormed && op.expression && op.wellFormed
+  | .operationSet _ body => body.expression && body.wellFormed
+  | .forSomeSignatures _ procedures body | .forAllSignatures _ procedures body | .forAllParameters _ procedures body =>
       procedures.prefix && procedures.wellFormed && body.expression && body.wellFormed
   | .extendFormal procedures item | .extendSignature procedures item =>
       procedures.prefix && procedures.wellFormed && item.expression && item.wellFormed
 
 def WellFormedTrees : Prop :=
+  (unitUsesBody.wellFormed && unitUsesBody.scoped [("owner", .operationSet), ("procedures", .metadata)]) = true ∧
   (lookupBody.wellFormed && lookupBody.scoped [("text", .source), ("procedures", .metadata),
     ("first", .number), ("after", .number), ("index", .number)]) = true ∧
   (validMetadataBody.wellFormed && validMetadataBody.scoped [("text", .source), ("procedures", .metadata)]) = true ∧
   (appendFormalBody.wellFormed && appendFormalBody.scoped [("procedures", .metadata), ("item", .formal)]) = true ∧
   (appendBody.wellFormed && appendBody.scoped [("procedures", .metadata), ("item", .signature)]) = true
 
-instance : Decidable WellFormedTrees := inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
+instance : Decidable WellFormedTrees := inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _ ∧ _))
 theorem trees_wellFormed : WellFormedTrees := by decide +kernel
 
 namespace PrecedenceChecks

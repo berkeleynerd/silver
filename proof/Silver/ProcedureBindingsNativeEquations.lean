@@ -38,6 +38,8 @@ structure Primitives (calls : Calls) : Prop where
 /-- Lookup's equation is its verified static postcondition. The other equations
 interpret the checked expression bodies, on the actual native input domains. -/
 structure Equations (calls : Calls) : Prop where
+  unitUses : ∀ owner procedures, MetadataType procedures → calls.unitUses owner procedures =
+    unitUsesBody.eval calls ({owner, procedures} : Context).locals
   lookupModel : ∀ text, ValidText text → ∀ procedures, ValidMetadata text procedures → ∀ first after index,
     first ≤ text.length + 1 → after ≤ text.length + 1 → index ≤ procedures.items.length →
     calls.lookupModel text procedures first after index =
@@ -53,6 +55,9 @@ structure Equations (calls : Calls) : Prop where
   append : ∀ procedures, MetadataType procedures → ∀ item, SignatureType item →
     procedures.items.length < maxProcedures →
     calls.append procedures item = appendBody.eval calls ({procedures,item} : Context).locals
+
+theorem unitUses_denotation (calls : Calls) (owner : Names.OperationSet) (procedures : Metadata) :
+    unitUsesBody.eval calls ({owner, procedures} : Context).locals = ProcedureBindings.unitUses owner procedures := rfl
 
 def lookupEquation (calls : Calls) (text : Source) (procedures : Metadata) (first after index : Nat) : Nat :=
   if first = 0 ∨ after ≤ first ∨ index = 0 then 0
@@ -212,6 +217,7 @@ theorem interpreted_validMetadata (calls : Calls) (primitives : Primitives calls
   exact validMetadata_meaning calls primitives text textValid procedures typed
 
 def modelCalls : Calls where
+  unitUses := ProcedureBindings.unitUses
   lookupModel := lookupFrom
   lookup := lookup
   equalName := Named.equalName
@@ -227,6 +233,7 @@ theorem model_primitives : Primitives modelCalls where
   isEmpty _ _ := rfl
 
 theorem model_equations : Equations modelCalls where
+  unitUses _ _ _ := rfl
   lookupModel text _ procedures _ first after index _ _ _ := by
     rw [lookup_denotation]
     cases index <;> simp [lookupEquation, modelCalls, lookupFrom]

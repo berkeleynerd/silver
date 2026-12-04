@@ -2,6 +2,7 @@ module
 
 public import Silver.NamesEquations
 public import Silver.NamesSourceShape
+public import Silver.NamesOperationSetSource
 public import Silver.SourceDeclarations
 public import Silver.NamesSpecCertificate
 public import Silver.NamesBodyCertificate
@@ -19,6 +20,7 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 10000000
 
 structure CheckedOperation : Prop where
+  operationSets : OperationSetSource.Checked
   specification : Source.lex Source.namesSpec = some Source.namesSpecTokens
   implementation : Source.lex Source.namesBody = some Source.namesBodyTokens
   reviewedShape : Source.namesSpecTokens = SourceShape.spec ∧ Source.namesBodyTokens = SourceShape.body
@@ -27,11 +29,12 @@ structure CheckedOperation : Prop where
   operation : Source.expressionBody "operation_after" Source.namesBodyTokens = some Native.operationBody.render
   operationName : Source.expressionBody "operation_name" Source.namesBodyTokens = some Native.nameBody.render
   specificationHeader : functionHeader "operation_after" ";" Source.namesSpecTokens = some (expectedTokens
-    "(Text : String; Position : Literal_Position; Operation : Operation_Kind; Hidden : Boolean; Context_First : Cursor := 1; Package_First, Package_After : Literal_Position := 0) return Literal_Position with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Position <= Text'Last + 1 and then Context_First <= Text'Last + 1 and then Valid_Name_State (Text, Package_First, Package_After), Post => Operation_After'Result = 0 or else Operation_After'Result in Position + 1 .. Text'Last + 1")
+    "(Text : String; Position : Literal_Position; Operation : Operation_Kind; Hidden : Boolean; Context_First : Cursor := 1; Package_First, Package_After : Literal_Position := 0; Prefix_Hidden : Boolean := False) return Literal_Position with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Position <= Text'Last + 1 and then Context_First <= Text'Last + 1 and then Valid_Name_State (Text, Package_First, Package_After), Post => Operation_After'Result = 0 or else Operation_After'Result in Position + 1 .. Text'Last + 1")
   implementationHeader : functionHeader "operation_after" "is" Source.namesBodyTokens = some (expectedTokens
-    "(Text : String; Position : Literal_Position; Operation : Operation_Kind; Hidden : Boolean; Context_First : Cursor := 1; Package_First, Package_After : Literal_Position := 0) return Literal_Position")
+    "(Text : String; Position : Literal_Position; Operation : Operation_Kind; Hidden : Boolean; Context_First : Cursor := 1; Package_First, Package_After : Literal_Position := 0; Prefix_Hidden : Boolean := False) return Literal_Position")
 
 theorem checked_operation : CheckedOperation where
+  operationSets := OperationSetSource.checked
   specification := Source.namesSpecTokens_correct
   implementation := Source.namesBodyTokens_correct
   reviewedShape := by decide +kernel
@@ -49,11 +52,11 @@ theorem checked_operation_meaning (calls : Calls) (source : InterpretedSource ca
     (text : Source) (valid : ValidText text) (position : Nat) (operation : Operation)
     (hidden : Bool) (contextFirst packageFirst packageAfter : Nat)
     (bound : position ≤ text.length + 1)
-    (contextValid : ValidContext text contextFirst packageFirst packageAfter) :
+    (contextValid : ValidContext text contextFirst packageFirst packageAfter) (prefixHidden : Bool := false) :
     CheckedOperation ∧
-      calls.operationAfter text position operation hidden contextFirst packageFirst packageAfter =
-        operationAfter text position operation hidden contextFirst packageFirst packageAfter :=
+      calls.operationAfter text position operation hidden contextFirst packageFirst packageAfter prefixHidden =
+        operationAfter text position operation hidden contextFirst packageFirst packageAfter prefixHidden :=
   ⟨checked_operation, interpreted_operation calls source text valid position operation hidden
-    contextFirst packageFirst packageAfter bound contextValid⟩
+    contextFirst packageFirst packageAfter bound contextValid prefixHidden⟩
 
 end Silver.Names.OperationSourceChecks
