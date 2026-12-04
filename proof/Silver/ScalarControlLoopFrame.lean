@@ -29,10 +29,9 @@ def exitFacts (ctx : ParseContext) (before inside : ActiveFlow) (bounds : Intege
 both static effect masks, even when the interval is empty. Its scalar values
 come from the outer entry or widened outer flow. -/
 def Site.afterBody {file} (s : Site file) (r : Result) (inside : ApplicationScan) : ApplicationScan :=
-  {r.input with
+  {inside with
     scan := {inside.scan with facts := exitFacts s.ctx s.before.scan.facts inside.scan.facts r.bounds r.definite}
-    reads := inside.reads
-    writes := inside.writes}
+    allowProcedureCalls := r.input.allowProcedureCalls}
 
 theorem inner_analysis {file} (s : Site file) (r : Result)
     (declarations : s.ctx.declarationCount ≤ s.ctx.scalarNames.length)

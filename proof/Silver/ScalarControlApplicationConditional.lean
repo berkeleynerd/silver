@@ -35,8 +35,8 @@ theorem ArmWalk.decoded {file p child scope state finish} (walk : ArmWalk (file 
     refine ⟨item.branch.scan.facts.join other.scan.facts, FlowDomain.join entry family (flow_domain yes.entry)
       (flow_domain returned), permitted.trans (flag.trans permission), afterFlow.trans (finish_join visit _), ?_⟩
     intro before out initial final initialMasks finalMasks
-    have inputMasks : masks start = masks item.branch := noMasks.trans (by rw [restored]; rfl)
-    have resultMasks : masks after = masks other := by rw [closing.closing]; rfl
+    have inputMasks : armEffects start = armEffects item.branch := noMasks.trans (by rw [restored]; rfl)
+    have resultMasks : armEffects after = armEffects other := by rw [closing.closing]; rfl
     exact choice_reading frame yes (equal.trans negative) inputMasks noRead rfl initial final initialMasks (finalMasks.trans resultMasks)
   | @more state item next finish visit again _ ih =>
     intro after closing entry states
@@ -60,7 +60,7 @@ theorem ArmWalk.decoded {file p child scope state finish} (walk : ArmWalk (file 
     refine ⟨item.branch.scan.facts.join rest, FlowDomain.join entry family (flow_domain yes.entry) arms.domain,
       arms.flag.trans nextFlag, arms.joined.trans (continue_join visit again rest), ?_⟩
     intro before out initial final initialMasks finalMasks
-    have inputMasks : masks next.value = masks item.branch := by rw [selected]; rfl
+    have inputMasks : armEffects next.value = armEffects item.branch := by rw [selected]; rfl
     exact choice_reading frame yes falseFacts inputMasks no rfl initial final initialMasks finalMasks
 
 /-- All of the clauses are real physical visits. The initial empty
