@@ -811,8 +811,9 @@ required repairs, all accepted for this delivery:
 - [#496](https://github.com/berkeleynerd/silver/issues/496): Effects assumptions
   must refer to callee Effects for owned and imported application procedures as
   well as the runtime targets already covered by #491. Native/Python repair
-  `a3a06a4276` and paired controls await applicable verification and follow-up
-  acceptance. The unchanged Output_Profile containing-unit run continues.
+  `a3a06a4276` and paired controls have [independent source acceptance](reviews/review-procedure-effects-496-a3a06a4276.md)
+  and await applicable executable/proof verification. The unchanged
+  Output_Profile containing-unit run continues.
 
 The review did not run proofs, solvers, builds or tests, and it did not claim
 complete validation. These findings remain open through delivery. No current
