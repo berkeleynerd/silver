@@ -59,19 +59,20 @@ theorem selectBody {file : OriginalFile} {info : PackageBindings.Metadata} {head
     (earlier : ∀ state ∈ info.states, state.name.first < file.first)
     (library : RoutineLibrary) (members : library.effects = ApplicationPackageCalls.completedEnvironment info)
     (libraryTyped : library.environment.Typed info.stateSchema) (localOn : library.environment.LocalOn library.effects)
+    (procedures : library.ValidProcedures info.stateSchema) (slots : ExpressionFunctions.PackageNative.ProcedureSlots info library)
     (kind : BodyKind) (assigned output : Bool) :
     let read := fromHeader file info.stateSchema .empty {} info arguments (Cursor.state header)
     let start := bodyEntry file read assigned output
     let after := mainScan file kind start info
-    after.scan.position ≠ 0 → completed after.scan.facts.path = true →
+    after.scan.position ≠ 0 → completed after.scan.facts.path = true → after.scan.outputOnInvalid = false →
     ∃ source : SelectedBody file info header arguments before library start after kind,
       source.option = option ∧ source.final = final ∧ source.rows = rows ∧ checks = some source.initial := by
   dsimp only
-  intro accepted complete
+  intro accepted complete quiet
   have first := selected.replay [] (fits [])
   obtain ⟨initial, eq, initialBounded⟩ := first.objects.obligations
   subst checks
-  obtain ⟨code, block⟩ := first.blockAt valid typed earlier library members localOn kind assigned output accepted
+  obtain ⟨code, block⟩ := first.blockAt valid typed earlier library members localOn slots kind assigned output accepted
   obtain ⟨body, checked, discharged⟩ := block.source.checked block.readers
   have bounded : ∀ check ∈ initial ++ body.map Predicate.Check.path, check.InFragment := by
     intro check member
@@ -81,6 +82,6 @@ theorem selectBody {file : OriginalFile} {info : PackageBindings.Metadata} {head
       exact List.all_eq_true.mp discharged obligation found
   refine ⟨⟨option, final, rows, initial, body, code, selected, block, checked, bounded, fits, ?_⟩, rfl, rfl, rfl, rfl⟩
   intro raw
-  exact (selected.replay raw (fits raw)).runBlock schema library libraryTyped localOn assigned output block complete
+  exact (selected.replay raw (fits raw)).runBlock schema library libraryTyped localOn procedures assigned output block complete quiet
 
 end Silver.ScalarFunctions.Initializers.MainPhysical
