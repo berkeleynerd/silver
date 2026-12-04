@@ -39,7 +39,7 @@ def flagsFrame (f : LoopFrame) : LoopFrame :=
   {f with inside := {f.inside with scan := {f.inside.scan with assigned := value.assigned, output := value.output}}}
 
 def effectsFrame (f : LoopFrame) : LoopFrame :=
-  {f with inside := {f.current.value with scan := f.inside.scan}}
+  {f with inside := ScanEffectField.copyAll f.current.value {f.inside with allowProcedureCalls := f.current.value.allowProcedureCalls}}
 
 def valuesFrame (f : LoopFrame) : LoopFrame :=
   let it := f.current
@@ -78,7 +78,8 @@ theorem copyEffects_meaning (calls : Statement.Calls) (valid : ValidFlow) (fuel 
     (next : LoopFrame → Option ApplicationScan) (leave : Continuation) :
     copyEffects.eval (functions calls valid) (procedures calls) fuel locals (fun current => next (frame current)) leave =
       next (effectsFrame (frame locals)) := by
-  unfold copyEffects effectsFrame
+  unfold copyEffects effectsFrame copyScanEffects ScanEffectField.copyAll ScanEffectField.all
+  dsimp only [List.map_cons, List.map_nil]
   reduce_frame_update
 
 theorem prepareValues_meaning (calls : Statement.Calls) (valid : ValidFlow) (fuel : Nat) (locals : Locals)
