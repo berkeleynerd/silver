@@ -1031,3 +1031,40 @@ objects, and the checked donor is now idle for its verified cache transfer.
 Public caller checks, the #498 source repair and the complete combined audit
 still remain. The one-line delta from the regression proof snapshot is
 recorded for final test applicability review.
+
+## Physical caller and original-source checks accepted — 2026-12-04
+
+The [joined focused check](evidence/procedure-runtime-effects-445-20261204/physical-callers-source-498.json)
+`20261204T202659-6a147a8ca4b7` passed at 20:28 UTC: 1,585 modules and
+211,386 declarations, with only `propext`, `Classical.choice` and `Quot.sound`.
+It covers the physical package caller, procedure metadata/signature source gates,
+the complete package-declaration source checks and the initializer Main process.
+The #498 repair and the previously omitted header witness are included. The
+run used two workers and two Lean threads on guest CPUs 6–7; build and fresh
+audit took 20.900 and 12.205 seconds respectively.
+
+Two preceding failed attempts remain in the same record. The first compiled
+the original-source gates but failed in the package caller's argument-flag and
+declaration proofs. A short retry left one closed Boolean decision unresolved.
+Commit `cc540561ca` supplies that decision explicitly and exposes the let-bound
+argument frame before rewriting. It changes two proof terms in one file; theorem
+statements, native source and declared domains are unchanged. This later delta
+requires explicit regression applicability review against the running suite.
+Public selected/single/packed endpoint checks and the complete combined audit
+remain outstanding.
+
+## Full regression environment repair — 2026-12-04
+
+The [retained interruption and recovery](https://github.com/berkeleynerd/silver/blob/d5e47d46de/docs/evidence/procedure-runtime-effects-445-20261204/README.md#interrupted-full-regression-on-december-4)
+records `20261204T200010-e77078485edb` as interrupted, with 108 explicit passes,
+five error-bearing identities and one identity active when stopped. Its temporary
+projects were under the real checkout, so Git discovery selected the shared live
+run registry. The native and Lean proofs kept their original leases and continued.
+
+The two representative runner fixtures passed in
+`20261204T202311-e6d27e23e8cf` after moving temporary projects to a private,
+host-backed `/tmp` mount outside Git discovery. The complete 919-identity suite
+restarted as `20261204T202354-e9f5ec42573c`, with a 16 MiB stack and guest CPUs
+0, 1, 4 and 5. Its snapshot `6ac52eef78` has exactly the `d0e42408c6` proof tree,
+the current #496 native/auditor/test inputs and the same 1,784 rendered Rosetta
+hashes. It remains a running check, not final regression coverage.
