@@ -30,7 +30,7 @@ theorem Alternatives.composed {file calls scope static layout lengths domain pro
     (source : Alternatives calls scope before after)
     (children : Children file calls scope static layout lengths domain property) (legal : domain before)
     (empty : property .empty) (choice : ∀ g y n, property y → property n → property (.conditional g y n .empty)) :
-    ∃ start, start.scan.facts = before.scan.facts ∧ BlockReading file scope static layout lengths property start after := by
+    ∃ start, branchState start = branchState before ∧ BlockReading file scope static layout lengths property start after := by
   induction source with
   | done => exact ⟨_, rfl, .mk ⟨.empty, .empty, empty⟩⟩
   | @otherwise before _ _ advanced accepted =>
@@ -38,7 +38,7 @@ theorem Alternatives.composed {file calls scope static layout lengths domain pro
   | @elsif before _ found opening yes _ ih =>
     obtain ⟨guard, body, next⟩ := children.tested before "elsif" (.inr rfl) legal found opening yes
     obtain ⟨start, falsePath, rest⟩ := ih next
-    exact ⟨before, rfl, Arm.composed guard rfl body ⟨start, falsePath, rest⟩ rfl choice⟩
+    exact ⟨before, rfl, Arm.composed guard rfl rfl body ⟨start, falsePath, rest⟩ rfl choice⟩
 
 theorem conditional_composed {file calls scope static layout lengths domain property before}
     (children : Children file calls scope static layout lengths domain property) (legal : domain before)
@@ -51,6 +51,6 @@ theorem conditional_composed {file calls scope static layout lengths domain prop
   have original := alternatives.trace (arm calls scope before "if").negative validNo negative
   have no := original.composed children validNo empty choice
   rw [finished]
-  exact Arm.composed guard rfl body no rfl choice
+  exact Arm.composed guard rfl rfl body no rfl choice
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary
