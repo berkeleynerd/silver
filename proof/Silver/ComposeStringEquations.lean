@@ -138,7 +138,7 @@ def characterDeclarationEquation (calls : Calls) (text : Source) (state : Parser
   let constantAfter := take colonAfter (.word "constant")
   let typeFirst := calls.function .skip text (if decide (constantAfter ≠ 0) then constantAfter else colonAfter)
   let typeAfter := take typeFirst (.word "character")
-  let value := calls.function .characterValue text (take typeAfter (.symbol ":=")) state.names state.scalarNames
+  let value := calls.function .characterOperand text (take typeAfter (.symbol ":=")) state.names state.scalarNames
     state.arrayNames.table state.arrayNames.values true
   let following := take value.after (.symbol ";")
   if !calls.function .newName text state first after arguments ||

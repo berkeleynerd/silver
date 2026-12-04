@@ -49,8 +49,9 @@ theorem model_add_binding_valid (text : Source) (state : ParserState)
     (first after : Nat) (value : ValueResult) (mutable : Bool) (following : Nat)
     (stateValid : ValidState text state) (nameValid : ValidName text first after)
     (valueValid : ValidValue text value) (followingValid : ValidCursor text following)
-    (room : state.names.length < maxBindings) (characterObject : Bool := false) :
-    ValidState text (addBinding state first after value mutable following characterObject) := by
+    (room : state.names.length < maxBindings) (characterObject : Bool := false)
+    (reads : ScalarReadEffects.ReadEffect := ScalarReadEffects.noReads) :
+    ValidState text (addBinding state first after (value.withReads reads) mutable following characterObject) := by
   refine ⟨followingValid, ⟨?_, ?_⟩, stateValid.2.2.1, ?_, stateValid.2.2.2.2⟩
   · simp only [addBinding, List.length_append, List.length_singleton]
     omega

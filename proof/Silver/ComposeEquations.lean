@@ -98,7 +98,7 @@ set_option backward.dsimp.instances true in
   rw [equations.argument text valid state stateValid]
   change (if !calls.function .newName text state first after true || decide (following = 0) ||
     decide (state.names.length ≠ 0) then invalidState
-    else {calls.function .addBinding state first after ⟨following, 0, 0, 0, true, true, false, 0, 1, .singleton 1, ⟨0, maxSourceLength⟩⟩ false following with
+    else {calls.function .addBinding state first after ⟨⟨following, 0, 0, 0, true, true, false, 0, 1, .singleton 1, ⟨0, maxSourceLength⟩⟩, ScalarReadEffects.noReads⟩ false following with
       dynamicFirst := first, dynamicAfter := after, directUses := state.directUses.set .argument true}) = _
   by_cases empty : state.names.length = 0
   · have room : state.names.length < maxBindings := by simp [empty, maxBindings, maxSourceLength]
