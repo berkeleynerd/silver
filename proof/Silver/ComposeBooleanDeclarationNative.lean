@@ -66,7 +66,8 @@ def contextOf (scan : Scan) : Context :=
 
 def initialFlow (context : Context) : ActiveFlow :=
   ActiveFlow.initial context.scalarNames
-    (if context.dynamicFirst ≠ 0 then PathFacts.Context.initial maxSourceLength
+    (if context.procedureEffects then PathFacts.Context.initial maxSourceLength
+      else if context.dynamicFirst ≠ 0 then PathFacts.Context.initial maxSourceLength
       else ⟨some ⟨0, 0⟩, false, false⟩)
 
 inductive Token | colon | constantKeyword | booleanName | assignment | semicolon
