@@ -374,3 +374,20 @@ Adapter callers passed `20261204T112932-f9d6ba400003`: structural guards, flow
 readers and body libraries, with a fresh 83,279-declaration audit. Commit
 `0add32220f` also retains the source-requirement corrections. Authoritative
 source extraction and physical/public endpoint completion are still required.
+
+The package metadata source check passed in `20261204T113926-cac9ec15ed04`,
+with a fresh 22,184-declaration audit. Commit `808a7b0e7c` checks the current
+`Routine.Effects`, `Metadata.Direct_Uses` and `IO_Loaded` declarations and their
+defaults. The admission projection already retains the effect summary and direct
+uses; `IO_Loaded` is a separate report-policy input unused by these validators
+and lookups. This focused result does not establish the pending package-body
+installation or public source endpoints.
+
+At 11:47 UTC the active lanes were native report policy on CPUs 0–3,
+main/local proof integration on 4 and 7, package runtime proofs on 6, and a
+temporary root source check on 5. The actual host reports eight CPUs, and
+inspection of existing proof/solver threads found only their assigned masks.
+Native processes retain the 16 MiB stack. All runs use host-backed temporary
+storage because the overlay containing `/tmp` is full; the repository filesystem
+has sufficient space. These allocations are temporary shares of the existing
+eight-CPU ceiling, not changes to future automatic worker defaults.
