@@ -10,10 +10,11 @@ import subprocess
 import tempfile
 import unittest
 
-from scripts.check_evidence import audit_reports
+from scripts.check_evidence import EvidenceError, audit_reports
 from tests import test_library_packages as packages
 from tests import test_partial_output as partial
 from tests import test_shared_bindings as shared
+from tests.test_procedure_runtime_reports import RUNTIME_UNITS, reassigned_advisory
 from tests.test_silver import HOST, ROOT, invoke
 
 
@@ -401,16 +402,19 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
 
     def test_native_writable_copy_back_names_match_real_scalar_destinations(self) -> None:
         declarations = (b'Written_Count:Integer:=0;Succeeded:Boolean:=False;'
+                        b'function Identity(N:in Integer)return Integer is begin return N;end Identity;'
+                        b'procedure Earlier is begin null;end Earlier;'
                         b'procedure Fill(Count:out Integer;Ready:out Boolean)is '
                         b'begin Count:=7;Ready:=True;end Fill;')
         statements = (b'Fill(Written_Count,Succeeded);Fill(Written_Count,Succeeded);'
                       b'if Succeeded then Silver_IO.Put_Line(Integer\'Image(Written_Count));end if;')
-        executable = self.compile_original(
-            main(declarations, statements), kind='assigned',
-            procedures={'Fill': ('Count', 'Ready')},
-            formals={'Fill': (('Count', 'out'), ('Ready', 'out'))},
-            runtime={'owner': ('Put_Line',), 'procedures': {'Fill': ()},
-                     'may_output': (), 'io_loaded': True})
+        procedures = {'Earlier': (), 'Fill': ('Count', 'Ready')}
+        formals = {'Identity': (('N', 'in'),), 'Earlier': (),
+                   'Fill': (('Count', 'out'), ('Ready', 'out'))}
+        runtime = {'owner': ('Put_Line',), 'procedures': {'Earlier': (), 'Fill': ()},
+                   'may_output': (), 'io_loaded': True}
+        executable = self.compile_original(main(declarations, statements), kind='assigned',
+            functions=('Identity',), procedures=procedures, formals=formals, runtime=runtime)
         self.run_program(executable, b' 7\n')
         report, = (executable.parent.parent / 'obj' / 'gnatprove').glob('main*.spark')
         data = json.loads(report.read_bytes())
@@ -421,6 +425,15 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
         for name in ('Written_Count', 'Succeeded'):
             with self.subTest(destination=name):
                 self.assertIn(f'"{name}" is set by "Fill" but not used after the call', messages)
+
+        message = '"Written_Count" is set by "Fill" but not used after the call'
+        for owner in ('Main.Identity', 'Main.Earlier', 'Main.Fill'):
+            with self.subTest(owner=owner), reassigned_advisory(report.parent, 'main', message, owner) as (path, _):
+                with self.assertRaisesRegex(EvidenceError, 'unexpected flow diagnostic'):
+                    audit_reports(path, RUNTIME_UNITS | {'main'}, {'silver_output_libc', 'silver_runtime'},
+                        application_kind='assigned', application_functions=('Identity',),
+                        application_procedures=procedures, application_formals=formals,
+                        application_runtime=runtime, indexed_main=True)
 
     def test_native_zero_output_calls_and_repeated_output_keep_event_order(self) -> None:
         declarations = (b'procedure Empty is begin null;end Empty;'

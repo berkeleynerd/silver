@@ -1135,7 +1135,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         Name in Put_Line | Put | First_Or_Default | Input_Is_Valid | Reject then Scope.Uses (Runtime_Operation (Name)))
       and then (if Is_Post then
         Name <= (if Application_Metadata.Owns_Package (Context) then Main_Entity - 1 else Main_Entity)
-        and then (Scope.Origin = Library_Reference or else Name not in Input_Is_Valid | Reject)));
+        and then (Scope.Origin = Library_Reference or else Name not in Input_Is_Valid | Reject | Main_Entity)));
 
    function Entity_File (Name : Entity_Kind; Source : String; Context : Application_Context) return String is
      (case Name is

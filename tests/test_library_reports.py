@@ -17,18 +17,20 @@ ROOT = Path(__file__).resolve().parents[1]
 ACCEPTED_REPORTS = ROOT / "docs/evidence/advisory-policy-391-20261116/auditors"
 PACKAGE_REPORTS = (ROOT / "docs/evidence/bounded-library-packages-416-20261122/report-policy"
                    / "package-selected-policy-probe")
+PACKAGE_LOCAL_REPORTS = PACKAGE_REPORTS.with_name("package-selected-local-policy-probe")
 
 
-def package_report_fixture():
+def package_report_fixture(*, local_warnings: bool = False):
     """Retained producer reports; expected metadata is read from the source declarations.
 
     The native probe derives its own inventory from these three original sources.
     The Python auditor gets the independently written inventory below, never one
     inferred from the reports under test.
     """
-    sources = tuple((PACKAGE_REPORTS / "src" / name).read_text() for name in
+    directory = PACKAGE_LOCAL_REPORTS if local_warnings else PACKAGE_REPORTS
+    sources = tuple((directory / "src" / name).read_text() for name in
                     ("audit_state.ads", "audit_state.adb", "main.adb"))
-    reports = {unit: json.loads((PACKAGE_REPORTS / "reports" / (unit + "~1.spark")).read_text())
+    reports = {unit: json.loads((directory / "reports" / (unit + "~1.spark")).read_text())
                for unit in ("main", "audit_state")}
     inventory = dict(
         name="Audit_State", assigned=True, functions=("Read", "Ignore"),
@@ -40,6 +42,10 @@ def package_report_fixture():
         writes={"Produce": (), "Depend": (), "Reset": ("Stored", "Flag"),
                 "Replace": ("Stored",)},
     )
+    if local_warnings:
+        inventory["procedures"]["Local_Warnings"] = ()
+        inventory["formals"]["Local_Warnings"] = ()
+        inventory["writes"]["Local_Warnings"] = ("Stored", "Flag")
     return sources, reports, inventory
 
 
@@ -620,7 +626,8 @@ end Probe;
                     reference = reference[0]
                 reference["predicate"] = predicate
                 self.assertEqual(self.accepts(data, kind="assignment"),
-                                 predicate in ("CLAIM_AORTE", "CLAIM_POST", "CLAIM_EFFECTS"))
+                                 predicate in ("CLAIM_AORTE", "CLAIM_EFFECTS")
+                                 or (predicate == "CLAIM_POST" and where == "assumptions"))
         for where in ("claim", "assumptions"):
             for arg in (0, 3, -1, "1", True):
                 data = assignment_call_report()

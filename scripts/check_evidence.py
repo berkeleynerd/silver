@@ -509,7 +509,7 @@ def procedure_writes_formal(inventory: dict, owner: str) -> bool:
 def application_postcondition_available(name: str, callables: set[str], package_root: str | None) -> bool:
     if name in APPLICATION_OPERATIONS.values():
         return name in CONTRACTED_RUNTIME_OPERATIONS
-    return name.lower() not in callables and name.lower() != package_root
+    return name.lower() not in ("main", package_root) and name.lower() not in callables
 
 
 def eligible_procedure_call(owner: str, callee: str, inventory: dict, *, package: bool,

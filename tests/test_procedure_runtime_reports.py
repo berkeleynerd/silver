@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 import copy
 import gzip
 import json
 from pathlib import Path
 import re
+import shutil
 import tempfile
 import unittest
 
@@ -59,8 +61,61 @@ def read_report(case: str, unit: str) -> dict:
     return json.loads(gzip.decompress(path.read_bytes()))
 
 
+@contextmanager
+def reassigned_advisory(directory: Path, unit: str, message: str, owner: str):
+    """Copy original reports and move one warning to the same owner in all three formats."""
+    report_name = unit + "~1.spark"
+    report = json.loads((directory / report_name).read_bytes())
+    warning, = (r for r in report["flow"] if r["message"]["text"] == message)
+    names = {int(key): e["name"] for key, e in report["entities"].items()}
+    previous = names[warning["entity"]]
+    warning["entity"] = next(key for key, name in names.items() if name == owner)
+
+    sarif = json.loads((directory / "gnatprove.sarif").read_bytes())
+    location, = (location for result in sarif["runs"][0]["results"]
+                 if result["ruleId"] == warning["rule"] and result["message"]["text"] == message
+                 for location in result["locations"]
+                 if location["physicalLocation"]["artifactLocation"]["uri"] == warning["file"]
+                 and location["physicalLocation"]["region"] ==
+                 {"startLine": warning["line"], "startColumn": warning["col"]})
+    if location["logicalLocations"] != [{"name": previous}]:
+        raise AssertionError("original SARIF warning owner disagrees with the SPARK record")
+    location["logicalLocations"] = [{"name": owner}]
+
+    summary = (directory / "gnatprove.out").read_text()
+    for name, delta in ((previous, -1), (owner, 1)):
+        warning_count = (rf"(?m)^(  {re.escape(name)} at [^\n]+?flow analyzed "
+                         r"\(\d+ errors, \d+ checks, )(\d+)(?= warnings)")
+        summary, count = re.subn(warning_count, lambda m: m[1] + str(int(m[2]) + delta), summary)
+        if count != 1:
+            raise AssertionError(f"expected one warning count for {name}")
+
+    with tempfile.TemporaryDirectory() as temporary:
+        target = Path(temporary)
+        for other in directory.glob("*.spark"):
+            if other.name != report_name:
+                shutil.copyfile(other, target / other.name)
+        (target / report_name).write_text(json.dumps(report))
+        (target / "gnatprove.sarif").write_text(json.dumps(sarif))
+        (target / "gnatprove.out").write_text(summary)
+        yield target, report
+
+
 def mutations():
     """Each mutation has a required policy failure independent of SARIF or totals."""
+    single = read_report("single", "main")
+    identities = {entity["name"]: int(key) for key, entity in single["entities"].items()}
+    aorte = {entry["claim"]["arg"]: i for i, entry in enumerate(single["assumptions"])
+             if entry["claim"]["predicate"] == "CLAIM_AORTE"}
+    value = copy.deepcopy(single)
+    value["assumptions"][aorte[identities["Main"]]]["claim"]["predicate"] = "CLAIM_POST"
+    yield "single", "main", "Main postcondition claim", value, "unapproved claim"
+    for target in ("Main", "Silver_Arguments.Input_Is_Valid", "Silver_Arguments.Reject"):
+        value = copy.deepcopy(single)
+        gate = value["assumptions"][aorte[identities["Main.Gate"]]]
+        gate["assumptions"].append({"arg": identities[target], "predicate": "CLAIM_POST"})
+        yield "single", "main", target + " postcondition assumption", value, "unapproved claim"
+
     for case, unit in (("single", "main"), ("import_only", "device")):
         original = read_report(case, unit)
         index = next(i for i, r in enumerate(original["flow"]) if r["message"]["text"].startswith("subprogram"))
@@ -267,7 +322,6 @@ class ProcedureRuntimeEvidenceTests(unittest.TestCase):
                 report = json.loads(originals[report_file])
                 witness = next(r for r in report["proof"] if r["rule"] == "VC_POSTCONDITION"
                                and report["entities"][f" {r['entity']}"]["name"] == callee)
-                report["proof"].remove(witness)
                 sarif = json.loads(originals[sarif_file])
                 results = sarif["runs"][0]["results"]
                 matches = [r for r in results if r["ruleId"] == witness["rule"] and
@@ -275,11 +329,19 @@ class ProcedureRuntimeEvidenceTests(unittest.TestCase):
                            and r["locations"][0]["physicalLocation"]["region"] ==
                            {"startLine": witness["line"], "startColumn": witness["col"]}]
                 self.assertEqual(len(matches), 1)
-                results.remove(matches[0])
                 summary = re.sub(r"(?m)^Functional Contracts .*$", "Functional Contracts 4 . 4 . .",
                                  originals[summary_file].decode())
                 summary = re.sub(r"(?m)^Total .*$", "Total 65 19 46 . .", summary)
                 try:
+                    witness["file"] = witness["check_file"] = unit + ".adb"
+                    matches[0]["locations"][0]["physicalLocation"]["artifactLocation"]["uri"] = witness["file"]
+                    report_file.write_text(json.dumps(report))
+                    sarif_file.write_text(json.dumps(sarif))
+                    with self.assertRaisesRegex(EvidenceError, "missing required runtime postcondition"):
+                        self.audit("import_only")
+
+                    report["proof"].remove(witness)
+                    results.remove(matches[0])
                     report_file.write_text(json.dumps(report))
                     sarif_file.write_text(json.dumps(sarif))
                     summary_file.write_text(summary)
@@ -373,3 +435,19 @@ class ProcedureRuntimeNativeReportTests(unittest.TestCase):
                 report["flow"][-1]["entity"] = next(int(k) for k, item in report["entities"].items()
                                                      if item["name"] == owner)
                 self.assertEqual(self.accepts(report, kind="procedures"), permitted)
+
+    def test_private_state_advisory_requires_a_legal_package_caller(self):
+        sources, reports, inventory = native.package_report_fixture(local_warnings=True)
+        directory = native.PACKAGE_LOCAL_REPORTS / "reports"
+        units = {"main", "audit_state"}
+        options = dict(application_kind="assigned", application_package=inventory,
+                       indexed_main=True, indexed_packages=True)
+        self.assertEqual(audit_reports(directory, units, **options)["units"], 2)
+        self.assertTrue(self.accepts(reports["audit_state"], kind="package-body", package_sources=sources))
+        message = '"Stored" is set by "Reset" but not used after the call'
+        for owner in ("Audit_State", "Audit_State.Read", "Audit_State.Reset", "Audit_State.Depend"):
+            with self.subTest(owner=owner), reassigned_advisory(directory, "audit_state", message, owner) as changed:
+                path, report = changed
+                with self.assertRaisesRegex(EvidenceError, "unexpected flow diagnostic"):
+                    audit_reports(path, units, **options)
+                self.assertFalse(self.accepts(report, kind="package-body", package_sources=sources))
