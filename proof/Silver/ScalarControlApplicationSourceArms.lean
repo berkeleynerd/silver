@@ -41,7 +41,7 @@ private theorem source_else {file p scope state parent} (family : Family (file :
     (entry : p.Entry scope state.value) (states : PriorStates scope state.value)
     (positive : (elseBranch (tailOf (scan p)) scope state).scan.position ≠ 0) :
     let out := elseBranch (tailOf (scan p)) scope state
-    ∃ start code, start.scan.facts = state.value.scan.facts ∧ masks start = masks state.value ∧
+    ∃ start code, start.scan.facts = state.value.scan.facts ∧ armEffects start = armEffects state.value ∧
       SourceTree.Trace (sourceStep p) (.alternative scope state) code ∧
       SourceBlock p scope state.value.allowProcedureCalls start out code ∧ p.Entry scope out ∧
       out.allowProcedureCalls = state.value.allowProcedureCalls := by
@@ -68,7 +68,7 @@ structure CapturedArms {file} (p : OriginalBody file) (scope : Scope) (state : S
   flag : after.allowProcedureCalls = state.value.allowProcedureCalls
   joined : after.scan.facts = prefixJoin state suffix
   reading : ∀ before out : ApplicationScan, state.value.scan.facts = before.scan.facts → out.scan.facts = suffix →
-    masks before = masks state.value → masks out = masks after →
+    armEffects before = armEffects state.value → armEffects out = armEffects after →
     SourceBlock p scope state.value.allowProcedureCalls before out code
 
 theorem ArmWalk.source_blocks {file p scope state finish} (walk : ArmWalk (file := file) p (tailOf (scan p)) scope state finish)
@@ -107,8 +107,8 @@ theorem ArmWalk.source_blocks {file p scope state finish} (walk : ArmWalk (file 
     refine ⟨_, _, SourceTree.Trace.conditional node left right, FlowDomain.join entry family (flow_domain yes.entry)
       (flow_domain returned), permitted.trans (flag.trans permission), afterFlow.trans (finish_join visit _), ?_⟩
     intro before out initial final initialMasks finalMasks
-    have inputMasks : masks start = masks item.branch := noMasks.trans (by rw [restored]; rfl)
-    have resultMasks : masks after = masks other := by rw [closing.closing]; rfl
+    have inputMasks : armEffects start = armEffects item.branch := noMasks.trans (by rw [restored]; rfl)
+    have resultMasks : armEffects after = armEffects other := by rw [closing.closing]; rfl
     exact source_choice frame yesCode (equal.trans negative) inputMasks noRead rfl initial final initialMasks (finalMasks.trans resultMasks)
   | @more state item next finish visit again _ ih =>
     intro after closing forward entry states
@@ -138,7 +138,7 @@ theorem ArmWalk.source_blocks {file p scope state finish} (walk : ArmWalk (file 
     refine ⟨_, _, SourceTree.Trace.conditional node left right, FlowDomain.join entry family (flow_domain yes.entry) arms.domain,
       arms.flag.trans nextFlag, arms.joined.trans (continue_join visit again rest), ?_⟩
     intro before out initial final initialMasks finalMasks
-    have inputMasks : masks next.value = masks item.branch := by rw [selected]; rfl
+    have inputMasks : armEffects next.value = armEffects item.branch := by rw [selected]; rfl
     exact source_choice frame yesCode falseFacts inputMasks no rfl initial final initialMasks finalMasks
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Application

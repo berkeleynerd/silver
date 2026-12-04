@@ -66,7 +66,10 @@ theorem basic_coverage {file ctx catalog static lengths before item after frame 
     MaskCoverage catalog.library (masks before) (item.footprint frame prior) (masks after) := by
   cases source with
   | null => exact MaskCoverage.empty _ _
-  | reject source => exact False.elim (Bool.false_ne_true (env.closed.noArguments.symm.trans source.arguments))
+  | reject source =>
+    change MaskCoverage _ _ _ ⟨after.reads, after.writes⟩
+    rw [source.stateMasks.1, source.stateMasks.2]
+    exact MaskCoverage.empty _ _
   | arrayAssignment _ _ original _ _ _ =>
     have named := original.present
     simp [arrayTarget, env.closed.noArrays, ArrayBindings.lookup, ArrayBindings.lookupFrom] at named
@@ -74,7 +77,10 @@ theorem basic_coverage {file ctx catalog static lengths before item after frame 
     obtain ⟨_, checked, _⟩ := original.checked
     obtain ⟨_, _, _, _, impure, _⟩ := TextAssignment.Payload.checked checked
     exact False.elim (Bool.false_ne_true (impure.symm.trans env.closed.pure))
-  | output original _ _ _ => exact False.elim (Bool.false_ne_true (original.impure.symm.trans env.closed.pure))
+  | output original _ _ _ =>
+    change MaskCoverage _ _ _ ⟨after.reads, after.writes⟩
+    rw [original.checked.2.2.1, original.checked.2.2.2.1]
+    exact Masks.addReads env.capacity _ _ _ (env.projection.output_projection _ _)
   | @assignment rhs _ _ original _ _ _ _ accepted progress =>
     let text := file.prefixBytes
     let raw := rhs.finish text ctx catalog before
