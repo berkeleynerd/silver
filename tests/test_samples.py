@@ -306,7 +306,8 @@ class SupportedSampleTests(unittest.TestCase):
                                                name: tuple(tuple(formal) for formal in formals)
                                                for name, formals in sample['application_formals'].items()}}
                                               if 'application_formals' in sample else {}),
-                                           application_runtime=_manifest_runtime(sample['application_runtime']),
+                                           application_runtime=(_manifest_runtime(sample['application_runtime'])
+                                                                if output else None),
                                            **({'application_package': package, 'indexed_packages': True}
                                               if package is not None else {}))
                 self.assertEqual(statistics["units"], len(units))
