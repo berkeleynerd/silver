@@ -35,6 +35,11 @@ theorem At.effects {file ctx before after} (source : At file ctx before after) :
   rw [source.result, Basic.finish, ite_eq_right (Nat.not_le.mpr source.progress)]
   exact ⟨rfl, rfl, rfl⟩
 
+theorem At.stateMasks {file ctx before after} (source : At file ctx before after) :
+    after.reads = before.reads ∧ after.writes = before.writes := by
+  rw [source.result, Basic.finish, ite_eq_right (Nat.not_le.mpr source.progress)]
+  exact ⟨rfl, rfl⟩
+
 theorem At.flow {file ctx before after} (source : At file ctx before after) :
     ctx.flow after.scan.facts = {ctx.flow before.scan.facts with path := (ctx.flow before.scan.facts).path.reject} := by
   rw [source.result]

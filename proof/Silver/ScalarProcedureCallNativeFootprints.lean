@@ -148,5 +148,13 @@ theorem complete_projection (term : ExpressionActual) (entries : List (Entry Exp
   rules.union (actual_projection rules term)
     (collect rules entries (fun entry _ => arguments_projection rules entry))
 
+/-- An output expression reads its original text operands and the actuals of
+every nested call, using the same read projection as a scalar assignment. -/
+theorem output_projection (term : TextTerm) (entries : List (Entry ExpressionActual)) :
+    P (Footprint.text frame callees term ++ Footprint.collect (entries.map (Footprint.arguments frame callees)))
+      (unionReads (ReadEffects.text ctx term) (ReadEffects.collect (entries.map (ReadEffects.arguments ctx)))) :=
+  rules.union (text_projection rules term)
+    (collect rules entries (fun entry _ => arguments_projection rules entry))
+
 end ReadProjection
 end Silver.ScalarFunctions.Occurrence.Mixed.ProcedureCallNative
