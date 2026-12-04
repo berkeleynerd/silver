@@ -1,5 +1,6 @@
 module
 
+public import Silver.ScalarControlPackageContext
 public import Silver.ScalarControlApplicationFootprint
 public import Silver.ScalarControlApplicationRebinding
 public import Silver.ScalarInitializerClosedStatementEntry
@@ -14,13 +15,8 @@ open ApplicationPackageObjectRows ApplicationPackageEffects ApplicationPackageFr
 open ExpressionFunctions ExpressionFunctions.PackageNative Initializers
 open Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary (OriginalBody)
 
-def context (s : InitializationFrame) : ParseContext := procedurePrefixContext s.frame 0
-
 def scope (file : OriginalFile) (h : PackageHeader) (s : InitializationFrame) : Ordinary.Scope :=
-  ⟨file.prefixBytes, context s, h.catalog, {}⟩
-
-def input (h : PackageHeader) (s : InitializationFrame) : ApplicationScan :=
-  {scan := bodyOf ⟨s.frame, s.initialized, false⟩, allowProcedureCalls := decide (h.item.kind = .procedure), reads := s.reads}
+  ⟨file.prefixBytes, bodyContext h s, h.catalog, {}⟩
 
 noncomputable def machine (file : OriginalFile) (ctx : ParseContext) (catalog : Visibility.Catalog)
     (tables : Visibility.Catalog → Bodies) : OriginalBody file :=
