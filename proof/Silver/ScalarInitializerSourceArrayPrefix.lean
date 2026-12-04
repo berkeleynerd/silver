@@ -22,7 +22,8 @@ table. Physical initializer storage is the separate interval-valued field
 of the native environment. -/
 def ArrayReading.nextControl (file : OriginalFile) (state : Compose.ParserState) (read : ArrayReading) : Compose.ParserState :=
   let parts := Compose.arrayDeclarationParts file.prefixBytes state
-  {state with position := read.following file.prefixBytes, arrayNames := {state.arrayNames with
+  {state with position := read.following file.prefixBytes,
+    directUses := Compose.bindingUses state.directUses read.queriesValidity, arrayNames := {state.arrayNames with
     names := state.arrayNames.names ++ [parts.binding state], used := state.arrayNames.used + parts.length}}
 
 def ArrayReading.cellsAfter (file : OriginalFile) (state : Compose.ParserState) (before : Storage) : ArrayReading → Storage
