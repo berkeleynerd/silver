@@ -158,9 +158,10 @@ procedure Silver with SPARK_Mode => On is
          Main_Own_Uses : constant Silver_Names.Operation_Set :=
            (if Package_Mode then Analysis.Main_Own_Direct_Uses
             else Silver_Output_Profile.Direct_Uses (Source, Include_Local_Procedures => False));
+         Base_Main_Context : constant Package_Reports.Context :=
+           (if Package_Mode then Package_Reports.For_Main (Analysis.Package_Info) else Package_Reports.Empty_Context);
          Main_Context : constant Package_Reports.Context :=
-           ((if Package_Mode then Package_Reports.For_Main (Analysis.Package_Info) else Package_Reports.Empty_Context)
-            with delta Owner_Direct_Uses => Main_Own_Uses,
+           (Base_Main_Context with delta Owner_Direct_Uses => Main_Own_Uses,
               Direct_Uses => (if Package_Mode then Analysis.Main_Direct_Uses
                 else Package_Reports.Procedures.Unit_Uses (Main_Own_Uses, Procedures)),
               IO_Loaded => (if Package_Mode then Analysis.Main_IO_Loaded else Output_Mode));
