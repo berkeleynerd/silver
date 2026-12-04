@@ -17,7 +17,7 @@ section
 open NativeArrayModels
 
 private theorem models_putHeader :
-    functionHeader "put_array_value" "is" Output.SourceShape.outputImplementation = some (expectedTokens "(State : Parser_State; Value : Scalars.Interval) return Parser_State") := by
+    functionHeader "put_array_value" "is" Output.SourceShape.outputImplementation = some (expectedTokens "(State : Parser_State; Value : Scalars.Interval; Queries_Validity : Boolean) return Parser_State") := by
   decide +kernel
 
 private theorem models_putExpression :
@@ -161,32 +161,32 @@ private theorem initializer_modelHeader :
 
 private theorem initializer_modelBody :
     expressionDeclaration "boolean_initializer_model" Output.SourceShape.outputImplementation =
-    some (["declare"] ++ booleanContext ++ expectedTokens "begin Condition_Model (Text, Context, Position, Initial_Flow (Context), State.Array_Names.Values, Catalog => Catalog).After", []) := by
+    some (["declare"] ++ booleanContext ++ expectedTokens "Value : constant Condition_Result := Condition_Model (Text, Context, Position, Initial_Flow (Context), State.Array_Names.Values, Catalog => Catalog); begin (Value.After, Value.Reads)", []) := by
   decide +kernel
 
-private theorem initializer_afterSpec :
-    functionHeader "boolean_initializer_after" ";" Output.SourceShape.outputImplementation =
-    some (booleanSignature ++ expectedTokens "with Global => null," ++ booleanPre ++ expectedTokens "Post => (Runtime =>" ++ booleanBound "boolean_initializer_after" ++
-      expectedTokens ", Static => Boolean_Initializer_After'Result = Boolean_Initializer_Model (Text, State, Position, Mask_First, Mask_After, Catalog))") := by
+private theorem initializer_resultSpec :
+    functionHeader "boolean_initializer" ";" Output.SourceShape.outputImplementation =
+    some (booleanSignature ++ expectedTokens "with Global => null," ++ booleanPre ++ expectedTokens "Post => (Runtime =>" ++ booleanBound "boolean_initializer" ++
+      expectedTokens ", Static => Boolean_Initializer'Result = Boolean_Initializer_Model (Text, State, Position, Mask_First, Mask_After, Catalog))") := by
   decide +kernel
 
-private theorem initializer_afterHeader :
-    functionHeader "boolean_initializer_after" "is" Output.SourceShape.outputImplementation = some booleanSignature := by
+private theorem initializer_resultHeader :
+    functionHeader "boolean_initializer" "is" Output.SourceShape.outputImplementation = some booleanSignature := by
   decide +kernel
 
-private theorem initializer_afterBody :
-    BooleanDeclarationNative.SourceChecks.ordinaryFunction "boolean_initializer_after" Output.SourceShape.outputImplementation =
+private theorem initializer_resultBody :
+    BooleanDeclarationNative.SourceChecks.ordinaryFunction "boolean_initializer" Output.SourceShape.outputImplementation =
     some (booleanContext ++ expectedTokens "Value : Condition_Result (State.Scalar_Names.Count); begin Read_Condition_Into" ++
-      expectedTokens "(Text, Context, Position, Initial_Flow (Context), Value, State.Array_Names.Values, Catalog => Catalog); return Value.After; end Boolean_Initializer_After;") := by
+      expectedTokens "(Text, Context, Position, Initial_Flow (Context), Value, State.Array_Names.Values, Catalog => Catalog); return (Value.After, Value.Reads); end Boolean_Initializer;") := by
   decide +kernel
 
 theorem candidate_initializer : NativeArrayReads.Checked Output.SourceShape.outputImplementation where
   modelSpec := initializer_modelSpec
   modelHeader := initializer_modelHeader
   modelBody := initializer_modelBody
-  afterSpec := initializer_afterSpec
-  afterHeader := initializer_afterHeader
-  afterBody := initializer_afterBody
+  initializerSpec := initializer_resultSpec
+  initializerHeader := initializer_resultHeader
+  initializerBody := initializer_resultBody
 
 end
 
