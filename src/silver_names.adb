@@ -188,12 +188,9 @@ package body Silver_Names with SPARK_Mode => On is
 
    function Context_After (Text : String; Arguments : Boolean) return Literal_Position is
      (declare Context : constant Context_Result := Read_Context (Text);
-      begin (if Context.IO_With and then Context.Arguments_With = Arguments
+      begin (if Context.IO_With and then (not Arguments or else Context.Arguments_With)
         then Context.After else 0));
 
-   function Operation_Name (Operation : Operation_Kind) return String
-     with Global => null,
-       Post => Operation_Name'Result'First = 1 and then Operation_Name'Result'Length in 1 .. 16;
    function Operation_Name (Operation : Operation_Kind) return String is
      (case Operation is
        when Output_Call => "put_line",
@@ -205,7 +202,7 @@ package body Silver_Names with SPARK_Mode => On is
    function Operation_After
      (Text : String; Position : Literal_Position; Operation : Operation_Kind;
       Hidden : Boolean; Context_First : Cursor := 1;
-      Package_First, Package_After : Literal_Position := 0) return Literal_Position is
+      Package_First, Package_After : Literal_Position := 0; Prefix_Hidden : Boolean := False) return Literal_Position is
      (declare Context : constant Context_Result :=
         Read_Context (Text, Context_First, Package_First, Package_After);
               Visible : constant Boolean :=
@@ -218,7 +215,7 @@ package body Silver_Names with SPARK_Mode => On is
                 Take (Text, Position,
                   (if Operation = Output_Call or else Operation = Partial_Output_Call then "silver_io" else "silver_arguments"), True), ".", False);
       begin (if Context.After = 0 or else not Visible then 0
-        elsif Qualified /= 0 then Take (Text, Qualified, Operation_Name (Operation), True)
+        elsif Qualified /= 0 then (if Prefix_Hidden then 0 else Take (Text, Qualified, Operation_Name (Operation), True))
         elsif Used and then not Hidden and then not Package_Hides
         then Take (Text, Position, Operation_Name (Operation), True)
         else 0));

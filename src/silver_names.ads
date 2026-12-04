@@ -10,6 +10,8 @@ package Silver_Names with SPARK_Mode => On is
    No_Operations : constant Operation_Set := (others => False);
    function Union (Left, Right : Operation_Set) return Operation_Set is
      (Left or Right) with Global => null;
+   function With_Validity_Query (Uses : Operation_Set; Queried : Boolean) return Operation_Set is
+     (Uses with delta Validity_Call => Uses (Validity_Call) or Queried) with Global => null;
    function May_Output (Uses : Operation_Set) return Boolean is
      (Uses (Output_Call) or Uses (Partial_Output_Call)) with Global => null;
    function Requires_Arguments (Uses : Operation_Set) return Boolean is
@@ -49,13 +51,15 @@ package Silver_Names with SPARK_Mode => On is
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length,
        Post => Context_After'Result <= Text'Last + 1;
 
-   --  Hidden records a declaration of the operation name in the local scope.
-   --  Such a declaration and the selected application package identity hide a
-   --  use-visible operation, never a qualified call.
+   function Operation_Name (Operation : Operation_Kind) return String
+     with Global => null,
+       Post => Operation_Name'Result'First = 1 and then Operation_Name'Result'Length in 1 .. 16;
+
+   --  An operation and its package prefix can be hidden independently.
    function Operation_After
      (Text : String; Position : Literal_Position; Operation : Operation_Kind;
       Hidden : Boolean; Context_First : Cursor := 1;
-      Package_First, Package_After : Literal_Position := 0) return Literal_Position
+      Package_First, Package_After : Literal_Position := 0; Prefix_Hidden : Boolean := False) return Literal_Position
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Position <= Text'Last + 1

@@ -122,14 +122,16 @@ package Silver_Scalar_Expressions with SPARK_Mode => On is
 
    type Read_Effect is record
       State_Reads : Packages.State_Set;
-      Watched_Object : Boolean;
+      Watched_Object, Queries_Validity : Boolean;
    end record;
-   No_Reads : constant Read_Effect := (Packages.Empty_State_Set, False);
+   No_Reads : constant Read_Effect := (Packages.Empty_State_Set, False, False);
+   Validity_Read : constant Read_Effect := (No_Reads with delta Queries_Validity => True);
    function Union_Reads (Left, Right : Read_Effect) return Read_Effect is
      ((Packages.Union (Left.State_Reads, Right.State_Reads),
-       Left.Watched_Object or Right.Watched_Object))
+       Left.Watched_Object or Right.Watched_Object, Left.Queries_Validity or Right.Queries_Validity))
      with Global => null,
        Post => (Static => Union_Reads'Result.Watched_Object = (Left.Watched_Object or Right.Watched_Object)
+         and then Union_Reads'Result.Queries_Validity = (Left.Queries_Validity or Right.Queries_Validity)
          and then (for all State in Packages.State_Index =>
            Union_Reads'Result.State_Reads (State) =
              (Left.State_Reads (State) or Right.State_Reads (State))));
@@ -138,9 +140,10 @@ package Silver_Scalar_Expressions with SPARK_Mode => On is
      (Info : Packages.Metadata; Watch : Watched_Object; May_Read : Packages.State_Set)
       return Read_Effect is
      (declare State : constant Packages.State_Id := Private_State_Of (Info, Watch);
-      begin (May_Read, State /= 0 and then May_Read (State)))
+      begin (May_Read, State /= 0 and then May_Read (State), False))
      with Global => null,
-       Post => (Static => Callee_Reads'Result.State_Reads = May_Read
+       Post => (Static => not Callee_Reads'Result.Queries_Validity
+         and then Callee_Reads'Result.State_Reads = May_Read
          and then Callee_Reads'Result.Watched_Object =
            (declare State : constant Packages.State_Id := Private_State_Of (Info, Watch);
             begin State /= 0 and then May_Read (State)));
@@ -149,7 +152,8 @@ package Silver_Scalar_Expressions with SPARK_Mode => On is
      (Info : Packages.Metadata; Watch : Watched_Object; Definition : Packages.Name_Span;
       Kind : Functions.Scalar_Kind; Qualified : Boolean) return Read_Effect
      with Global => null,
-       Post => (Static => Packages.Within (Object_Read'Result.State_Reads, Info.State_Count)
+       Post => (Static => not Object_Read'Result.Queries_Validity
+         and then Packages.Within (Object_Read'Result.State_Reads, Info.State_Count)
          and then (for all State in Packages.State_Index =>
            Object_Read'Result.State_Reads (State) =
              (not Qualified and then State = Private_State_Of (Info, (True, Definition, Kind))))
