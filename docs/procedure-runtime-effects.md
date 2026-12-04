@@ -856,3 +856,28 @@ The source-record constructors and public aggregation still need their Main
 checks. This focused success and the independent source acceptance do not close
 #494, #495 or #480. Guest CPUs 4–5 were released after the terminal result for
 the native report repair's rebuild, executable controls and focused contracts.
+
+## Packed package-body source gap — 2026-12-04, 18:46 UTC
+
+The public integration run `20261204T182106-2d34c6df17f2` failed, retaining
+its successful dependency builds. One failure exposed a substantive package-body
+entry mismatch in the selected source proof. The
+[independent follow-up](reviews/review-package-body-context-11821764cf.md)
+traces it to the packed endpoint and accepts
+[#497](https://github.com/berkeleynerd/silver/issues/497) as a required blocker
+for original-source correspondence. The original review missed this fourth
+finding; its three-finding report remains historical and is not silently revised.
+
+Native `Package_Body_At` consumes the body's context clauses, starts the package
+header after them, changes the globals' context anchor, and records `IO_Loaded`
+after the package name matches. The old typed tree and operational unit entry
+omit these steps. A retained original package beginning with a `with` clause
+distinguishes the behaviors. No native execution defect was shown.
+
+A dedicated Astra Max subthread owns the package-unit model, typed source and
+supporting import/simulation/domain proofs; Main retains the physical/public
+callers. The repair must preserve every partial metadata result, model the I/O
+observation consumed by package reporting, and pass focused full-domain and
+source checks plus independent review. Neither a token-only change nor a new
+assumption completes this requirement. Native verification continues on its
+unchanged implementation while this proof repair proceeds.
