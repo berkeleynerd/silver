@@ -977,3 +977,38 @@ preflight covers 34 active token selections across 16 adjacent helpers. The
 three-file repair reuses the current body signature/aspects and links the
 metadata helper to `append_valid` over both formal-window cases and arbitrary
 effect summaries. Its focused Lean and independent repair checks remain pending.
+
+## Interpreted package success and metadata repair review — 2026-12-04
+
+The [interpreted package audit](evidence/procedure-runtime-effects-445-20261204/package-context-imported-497.json)
+`20261204T191811-3e843959d308` passed at 19:52 UTC: 1,251 modules and
+110,293 declarations, with the standard three foundations. Its build took
+2,005.4 seconds and its fresh audit 6.357 seconds. The retained captured and
+workspace hashes for all 14 affected imported modules match the independently
+reviewed snapshot. The check covers imported unit execution, totality, frame
+domains and accepted metadata. The original package-body source gate is a
+separate subsequent run; public callers and complete assurance remain pending.
+
+The [independent #498 repair review](reviews/review-metadata-append-498-33d32aac1d.md)
+accepts candidate `33d32aac1d` on static inspection. Both repaired complete
+headers match native Ada. The helper argument covers the zero sentinel with
+an existing parameter pool and arbitrary bounded positive windows, preserving
+every effect summary. The physical caller uses the signature from the completed
+scan and returns that same append. No new premise or defect was found. Its
+focused source and complete audit checks remain pending.
+
+Preflight also found an omitted audit import for the existing
+`ProcedureDeclarationHeaderSource` witness. Commit `6ea8b39ff1` adds only that
+import; the static graph now reaches all 2,555 project modules. The witness's
+earlier focused success does not settle its changed transitive inputs, so it
+joins the current source cohort before the complete audit. The regression
+proof snapshot `b4c32456a8` combines these two commits with the 16 unchanged
+reviewed caller drafts. Native validation retains its newer compiler, auditor,
+test and sample bytes when using that proof snapshot.
+
+The [repaired Report containing-unit record](https://github.com/berkeleynerd/silver/blob/400aad9d3f/docs/evidence/procedure-runtime-effects-445-20261204/report-repair-496/README.md)
+records 288 entities, 393 proved flow checks and 3,726 proof checks. This closes
+that focused unit, not the complete native checkpoint. Output_Profile remains
+active; the released CPU share is available for the final executable and
+regression work. The privately prepared Rosetta render and 12 fixtures passed;
+its proposed one-mapping gain remains unpromoted pending complete assurance.

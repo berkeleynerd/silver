@@ -1,0 +1,100 @@
+{
+  "run_id": "20261204T191811-3e843959d308",
+  "outcome": "success",
+  "finished_at": "2026-12-04T19:52:19.139505+00:00",
+  "scope": [
+    "Silver.ApplicationPackageUnitMetadata",
+    "Silver.ApplicationPackageUnitNativeImports"
+  ],
+  "workers": 2,
+  "cpu_affinity": [
+    6,
+    7
+  ],
+  "audited_modules": 1251,
+  "audited_declarations": 110293,
+  "foundations": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "phases": [
+    {
+      "phase": "build",
+      "started_at": "2026-12-04T19:18:30.515005+00:00",
+      "finished_at": "2026-12-04T19:51:55.965409+00:00",
+      "elapsed_seconds": 2005.4,
+      "exit_code": 0
+    },
+    {
+      "phase": "audit",
+      "started_at": "2026-12-04T19:52:02.935828+00:00",
+      "finished_at": "2026-12-04T19:52:09.292395+00:00",
+      "elapsed_seconds": 6.357,
+      "exit_code": 0
+    }
+  ],
+  "inputs_digest_sha256": "8b647af788ee1348656f81b1fece872d6ac95360e81abda8b4f223288686415e",
+  "reviewed_snapshot": "b021da8761bcadff1b80390f8a8a42c51136bbc5",
+  "affected_imported_source_sha256": {
+    "proof/Silver/ApplicationNativeCommands.lean": "f69dbb99589c57ddcf92510033c0f959371b748dc64f53e83278cff0e7c61481",
+    "proof/Silver/ApplicationNativeCore.lean": "bf56374b868ba20d7edc72f4ac0ab4afd4df52bf97308fad6413b56a389c8eff",
+    "proof/Silver/ApplicationPackageBodiesUnit.lean": "564f008d86eb3062a6a677a97d3e19408e724bbbaf7f8bd0203ff8ff9137af29",
+    "proof/Silver/ApplicationPackageBodyEntry.lean": "47403f5156969e5d0e11f5ca0e9209954e9aebb73338ada4b4400b4bfb245ae9",
+    "proof/Silver/ApplicationPackageUnitContext.lean": "c42284634099461e71270d567b3b612d8578ce4a50b0dc26701258299312de66",
+    "proof/Silver/ApplicationPackageUnitInterpretation.lean": "96b62860973d2716f24952f8ef4e5f0f5bd006060d653f31291f5094c35e9b32",
+    "proof/Silver/ApplicationPackageUnitNative.lean": "c9ff863409b62e3d28f0819e082667346bccdfc6ee707eca1a29ef867956860a",
+    "proof/Silver/ApplicationPackageUnitSimulation.lean": "bb1627ee6ec0317029239822e0b9b3387d3ceac70f8deed3b42dd4680b5cba72",
+    "proof/Silver/PackageBindings.lean": "1d18ac34c3c9aac652bce6d4f015614382612f57741e401760f1fbadd0079a6e",
+    "proof/Silver/ApplicationPackageUnitComposition.lean": "fb913ffdf7f210fe35c42b71becf4c0ca3b11b767d5dcccc65afbfe4543880e6",
+    "proof/Silver/ApplicationPackageUnitDomains.lean": "219e8bd17437ff5d6dccfed9065436567a9fbab7acb677a8236707aed801ace6",
+    "proof/Silver/ApplicationPackageUnitImports.lean": "8d5add94d16d1bfb519813c506381d09dd68f091ba36813dfd9defc7fe5801ef",
+    "proof/Silver/ApplicationPackageUnitNativeImports.lean": "3bd3eb33d787195805c60de6d665188ec63e3ac10154097aa230d56455b0547d",
+    "proof/Silver/ApplicationPackageUnitNativeTotal.lean": "f0e164375f5be1d800996a91c29fcf0466110f781a6ea4054be039c46eeb966b"
+  },
+  "limitation": "Focused interpreted-unit and metadata-domain audit. Original-source gate, public callers and complete audit remain separate.",
+  "retention": [
+    {
+      "file": "runs/20261204T191811-3e843959d308/affinity.json.gz",
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T191811-3e843959d308/affinity.json",
+      "source_sha256": "d9a9624a527832ed1d583b809687cb35ebe81ee77f4d4251428bf7af5be084e4",
+      "compressed_sha256": "00731bf7f0433b6b8c775cd3dbbe3f9837f87a10823c8a4e6989a425a8b42734",
+      "source_bytes": 530
+    },
+    {
+      "file": "runs/20261204T191811-3e843959d308/events.jsonl.gz",
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T191811-3e843959d308/events.jsonl",
+      "source_sha256": "b9b6363556710ee576da44605db000e853e7c50cdc6b373ab81cdbb8153ea847",
+      "compressed_sha256": "c95d041ccb73670d775b3ee08681c75bbe6c5eb6a219b950054a7172c4ef7a07",
+      "source_bytes": 318490
+    },
+    {
+      "file": "runs/20261204T191811-3e843959d308/lean-focused-evidence.json.gz",
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T191811-3e843959d308/lean-focused-evidence.json",
+      "source_sha256": "c86b53c904874464c7ef3f0ade4ab8003681cc16fa7f726949679b3918f2c3d2",
+      "compressed_sha256": "3e09fa335ab52afe35236d9b3a4a594d136a08fb712e7e5854303e01260f370f",
+      "source_bytes": 2926522
+    },
+    {
+      "file": "runs/20261204T191811-3e843959d308/lean-focused.log.gz",
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T191811-3e843959d308/lean-focused.log",
+      "source_sha256": "e711039303832d8f0b10eee5228a64a3abf83e954157f5ea9074510505833021",
+      "compressed_sha256": "55aada682d5a19f5151c4b1477e60f0a1e123aa435a640484933fb69f2fd7a7f",
+      "source_bytes": 115061
+    },
+    {
+      "file": "runs/20261204T191811-3e843959d308/source-mirror-identity.json.gz",
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T191811-3e843959d308/source-mirror-identity.json",
+      "source_sha256": "561ef2a8e489472fcbb787f30c81eb7fe5be3958483792375dfaa281cfbc09d8",
+      "compressed_sha256": "740304848ad2a86570fcd3463142a26d6cc789325b19cf0bebf1d82a537131cd",
+      "source_bytes": 3070
+    },
+    {
+      "file": "runs/20261204T191811-3e843959d308/receipt.json.gz",
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T191811-3e843959d308/receipt.json",
+      "source_sha256": "480aedf87e51e3150a644c5627acacbe12f327aa493a17fc5e53d68c06d4eeae",
+      "compressed_sha256": "2daaef5914c0443216188af7fabaa4949af76a855bf96dd3c512292bb65282c7",
+      "source_bytes": 732
+    }
+  ]
+}
