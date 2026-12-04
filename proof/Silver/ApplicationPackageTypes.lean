@@ -33,13 +33,15 @@ def ApplicationScan.completedEffects (value : ApplicationScan) : ProcedureBindin
 
 def ApplicationScan.count (value : ApplicationScan) : Nat := value.scan.count
 
-/-- Application_Of copies the complete incoming Body_Scan, including its masks. -/
-def applicationOfWithEffects (scan : Predicate.BodyScan) (reads writes : PackageBindings.StateSet) : ApplicationScan :=
-  {scan, reads, writes}
+/-- Application_Of copies the native body's read flags and masks and initializes
+the enclosing Allow_Procedure_Calls component to its declared default. -/
+def applicationOfWithEffects (scan : Predicate.BodyScan) (reads writes : PackageBindings.StateSet)
+    (watchedObject queriesValidity : Bool) : ApplicationScan :=
+  {scan, reads, writes, watchedObject, queriesValidity}
 
-/-- The initial Body_Of scan uses its two default empty state sets. -/
+/-- Body_Of supplies empty state sets and false read flags at entry. -/
 def applicationOf (scan : Predicate.BodyScan) : ApplicationScan :=
-  applicationOfWithEffects scan PackageBindings.emptyStateSet PackageBindings.emptyStateSet
+  applicationOfWithEffects scan PackageBindings.emptyStateSet PackageBindings.emptyStateSet false false
 
 def invalidApplication (value : ApplicationScan) : ApplicationScan :=
   {value with

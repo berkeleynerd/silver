@@ -50,8 +50,8 @@ def RawBody.project (body : RawBody) : BodyScan :=
     body.directUses, body.calledUses, body.outputOnInvalid⟩
 
 def RawBody.application (body : RawBody) (allowProcedureCalls : Bool) : ApplicationPackages.ApplicationScan :=
-  {ApplicationPackages.applicationOfWithEffects body.project body.reads.toList body.writes.toList with
-    allowProcedureCalls, watchedObject := body.watchedObject, queriesValidity := body.queriesValidity}
+  { scan := body.project, allowProcedureCalls, reads := body.reads.toList, writes := body.writes.toList,
+    watchedObject := body.watchedObject, queriesValidity := body.queriesValidity }
 
 theorem application_bits (body : RawBody) (allowProcedureCalls : Bool) (i : Fin PackageBindings.maxStates) :
     PackageBindings.StateSet.get (body.application allowProcedureCalls).reads (i.val + 1) = body.reads.get i ∧

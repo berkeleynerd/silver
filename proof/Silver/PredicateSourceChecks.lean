@@ -59,17 +59,18 @@ theorem actualSource : CheckedSource where
     rw [spec, body]
     exact candidate_checked
 
-/-- The original predicate checker supplies the pointwise mask comparison. The
-procedure source supplies both mask fields of Same_Body and the assertions that
-Lemma_Body_Equality must discharge for arbitrary equal native records. -/
+/-- The checked source compares every operation bit, read flag and state cell.
+The native lemma's ordered assertions hold for arbitrary equal body records. -/
 theorem authoritative_body_equality :
     ProcedureCallNative.BodyEquality.Checked Source.outputBodyTokens ∧
-    SourceBridge.expressionDeclaration "same_state_set" Source.outputBodyTokens =
-      some (ProcedureCallNative.BodyEquality.stateComparison.render, ProcedureCallNative.BodyEquality.sameBodyAspects) ∧
+    (∀ left right : ProcedureCallNative.BodyEquality.RawBody,
+      ProcedureCallNative.BodyEquality.eval ProcedureCallNative.BodyEquality.modelSameFlow left right =
+        decide (left = right)) ∧
     ∀ left right : ProcedureCallNative.BodyEquality.RawBody, left = right →
       (∀ step ∈ ProcedureCallNative.BodyEquality.lemmaSteps, step.obligation left right) ∧
-      ProcedureCallNative.BodyEquality.eval ProcedureCallNative.BodyEquality.modelSameFlow left right = true ∧ left = right := by
-  refine ⟨actualSource.procedureCalls.bodyEquality, ?_, ProcedureCallNative.BodyEquality.lemma_contract⟩
-  exact actualSource.profile.native.same_state_set_body.trans (by decide +kernel)
+      ProcedureCallNative.BodyEquality.eval ProcedureCallNative.BodyEquality.modelSameFlow left right = true ∧ left = right :=
+  ⟨actualSource.procedureCalls.bodyEquality,
+    ProcedureCallNative.BodyEquality.meaning _ ProcedureCallNative.BodyEquality.modelSameFlow_meaning,
+    ProcedureCallNative.BodyEquality.lemma_contract⟩
 
 end Silver.Predicate.SourceChecks
