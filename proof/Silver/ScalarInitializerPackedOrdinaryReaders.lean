@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarInitializerPackedOutputReaders
 public import Silver.ScalarControlPackageLibrary
+public import Silver.ScalarClosedRoutineNativeFrame
 
 @[expose] public section
 
@@ -10,14 +11,32 @@ open Compose Compose.Expressions Predicate Occurrence Occurrence.Mixed Expressio
 open PackageNative ConditionNative.Reached ControlNative.PackageBody ApplicationPackageBodies
 open ApplicationPackageDeclarations ApplicationPackageRoutineSources
 
+/-- The physical decoder recovers every field of the native body context,
+including the effective routine kind and both original dynamic-name offsets. -/
+theorem packageNativeContext {file h s} (reached : ControlNative.PackageBody.Frame file h s) :
+    ClosedPhysical.nativeContext (bodyContext h s) = ApplicationPackageCompletion.routineContext h.item s := by
+  have first := reached.closed.dynamicFirst
+  have after : s.frame.dynamicAfter = 0 := by
+    rcases reached.valid.2.2.1 with empty | written
+    · exact empty.2
+    · exact False.elim ((Nat.ne_of_gt written.1) first)
+  simp only [ClosedPhysical.nativeContext, bodyContext, context, procedurePrefixContext, Predicate.contextOf,
+    ApplicationPackageCompletion.routineContext, ApplicationPackageCompletion.nativeContext, Adapter.contextFor, first, after]
+
+theorem packageBodyNativeDomain {file h s} (reached : ControlNative.PackageBody.Frame file h s) :
+    Predicate.Native.ValidContext file.prefixBytes (ApplicationPackageCompletion.routineContext h.item s) ∧
+      Predicate.Native.ValidFlow (ApplicationPackageCompletion.routineContext h.item s) (input h s).scan.facts := by
+  rw [← packageNativeContext reached]
+  exact reached.statementFrame.native s.initialized (decide (h.item.kind = .procedure))
+
 /-- Readers at the preappend output assignments and in the postappend
 body. Nested loop scopes replace just the native scalar-name environment. -/
 structure PackageCompletionReads (w : PhysicalWorkers) (file : OriginalFile) (h : PackageHeader)
     (i : Installation) : Prop where
   outputs : ∀ row ∈ i.code.init.outputs, PackageOutputRead w file h.catalog row
-  contextValid : Predicate.Native.ValidContext file.prefixBytes (ApplicationPackageCompletion.nativeContext i.ready)
-  initialFlow : Predicate.Native.ValidFlow (ApplicationPackageCompletion.nativeContext i.ready) (input h i.ready).scan.facts
-  bodyReaders : ∀ names f, let c := {ApplicationPackageCompletion.nativeContext i.ready with scalarNames := names}
+  contextValid : Predicate.Native.ValidContext file.prefixBytes (ApplicationPackageCompletion.routineContext h.item i.ready)
+  initialFlow : Predicate.Native.ValidFlow (ApplicationPackageCompletion.routineContext h.item i.ready) (input h i.ready).scan.facts
+  bodyReaders : ∀ names f, let c := {ApplicationPackageCompletion.routineContext h.item i.ready with scalarNames := names}
     Predicate.Native.ValidContext file.prefixBytes c → Predicate.Native.ValidFlow c f → BodyReaders w file c h.catalog f
 
 theorem installationCompletionReads {file : OriginalFile} {length reader cells base globals info env out specText specEnd seeds i constants}
@@ -39,12 +58,9 @@ theorem installationCompletionReads {file : OriginalFile} {length reader cells b
   have entry : ReaderFrame file.prefixBytes (begun c file.prefixBytes i.locals).frame := localFields.reader.at_position cursor.2
   obtain ⟨_, rows, _⟩ := source.prelude.outputs
   have ready := reached_frame size before started signed present source.localsRead source.outputsRead source.valid
-  have native : FunctionDeclarationNative.NativeValidState file.prefixBytes i.ready.frame :=
-    ⟨ready.valid, ready.scalars, ready.closed.names ▸ namesBoundsValid_empty⟩
+  have domain := packageBodyNativeDomain ready
   refine ⟨packedOutputReads physical h original size header within typed writes rows entry
-    (Nat.le_trans first (Nat.le_of_lt cursor.1)),
-    FunctionDeclarationNative.body_context_valid _ _ 0 native (Nat.zero_le _),
-    (FunctionDeclarationNative.body_initial_valid _ _ 0 native).2.2, ?_⟩
+    (Nat.le_trans first (Nat.le_of_lt cursor.1)), domain.1, domain.2, ?_⟩
   intro names f
   dsimp only
   intro valid flow

@@ -444,13 +444,13 @@ private theorem scan_and_return {file : OriginalFile} (lib : PhysicalLibrary) {h
     let stop := if h.item.kind = .function then BodyStop.returnOnly else .endOnly
     let required := decide (h.item.kind = .procedure) && !s.initialized
     let out := scanned file h s
-    body lib.toPhysicalWorkers file file.prefixBytes (context s) (input h s) stop required h.catalog {} = out ∧
-      (out.scan.position ≠ 0 → returned lib.toPhysicalWorkers file file.prefixBytes (context s) out.scan (mark h) h.catalog =
-        ClosedPhysical.returned file file.prefixBytes (context s) out.scan (mark h) h.catalog) := by
-  let root := ApplicationPackageCompletion.nativeContext s
+    body lib.toPhysicalWorkers file file.prefixBytes (bodyContext h s) (input h s) stop required h.catalog {} = out ∧
+      (out.scan.position ≠ 0 → returned lib.toPhysicalWorkers file file.prefixBytes (bodyContext h s) out.scan (mark h) h.catalog =
+        ClosedPhysical.returned file file.prefixBytes (bodyContext h s) out.scan (mark h) h.catalog) := by
+  let root := ApplicationPackageCompletion.routineContext h.item s
   let sc := scope file h s
-  let tables := fun cat => CatalogDeclarations.lookup cat (context s).arrayTypes
-  let m := ControlNative.PackageBody.machine file (context s) h.catalog tables
+  let tables := fun cat => CatalogDeclarations.lookup cat (bodyContext h s).arrayTypes
+  let m := ControlNative.PackageBody.machine file (bodyContext h s) h.catalog tables
   let stop := if h.item.kind = .function then BodyStop.returnOnly else .endOnly
   let required := decide (h.item.kind = .procedure) && !s.initialized
   let site : ControlNative.Application.Invocation := ⟨.tail stop required, sc, input h s⟩
@@ -461,15 +461,13 @@ private theorem scan_and_return {file : OriginalFile} (lib : PhysicalLibrary) {h
     change ∀ name ∈ s.frame.names, name.staticLength ≤ maxSourceLength
     rw [reached.closed.names]
     exact fun _ member => False.elim (List.not_mem_nil member)
-  have native : FunctionDeclarationNative.NativeValidState file.prefixBytes s.frame :=
-    ⟨reached.valid, reached.scalars, reached.closed.names ▸ namesBoundsValid_empty⟩
-  have contextValid := FunctionDeclarationNative.body_context_valid file.prefixBytes s.frame 0 native (Nat.zero_le _)
+  have domain := Application.packageBodyNativeDomain reached
   have workers := Application.packedBodyWorkerFamily lib (file := file) root h.catalog valid size rfl sizes
     (FunctionBindings.valid_empty _) dom.localFrame.objects.reader.native.base.2.2.2.2.2.2.2.1 dom.within dom.typed
     (RoutineCatalogNative.header_formals_typed h dom.typed) dom.writes (bodies := tables h.catalog) (fun _ => rfl)
   have entry : ControlNative.Application.PhysicalEntry lib.toPhysicalWorkers m sc (input h s) :=
     ⟨reached.family tables, reached.entry valid tables, reached.prior, rootEq ▸ workers,
-      ctxEq ▸ contextValid, ctxEq ▸ (FunctionDeclarationNative.body_initial_valid _ _ 0 native).2.2⟩
+      ctxEq ▸ domain.1, ctxEq ▸ domain.2⟩
   have observed : scanned file h s = out := by
     unfold scanned tail
     rw [show CatalogOperands.fileAt file file.prefixBytes = file from ite_eq_left rfl]
@@ -483,7 +481,7 @@ private theorem scan_and_return {file : OriginalFile} (lib : PhysicalLibrary) {h
     have scannedFrame := (ControlNative.Application.scan_result m site m.layout entry.place entry.entry entry.states live).1.entry
     have result := ControlNative.Application.scan_workers lib m site (fun _ => rfl) entry live
     have flow : Predicate.Native.ValidFlow root out.scan.facts := ctxEq ▸ result.1
-    have reads := Application.completionContextReaders lib h root valid size dom.localFrame.objects.reader contextValid
+    have reads := Application.completionContextReaders lib h root valid size dom.localFrame.objects.reader domain.1
       rfl sizes dom.within dom.typed dom.writes out.scan.facts flow
     let p := fixedAfter file.prefixBytes out.scan.position "return" true
     unfold returned ClosedPhysical.returned
