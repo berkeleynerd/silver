@@ -710,3 +710,10 @@ from parsed operands and nested actuals, handle both component orders and
 failing aggregate suffixes, and reach the active public source endpoints.
 Focused checks, independent acceptance and the complete applicable delivery
 checks remain required; the draft is not yet supported.
+
+The subsequent [array repair peer review](reviews/review-array-initializer-observations-137267f8b6.md)
+accepts the inspected accumulation and full Boolean-result design, including
+arbitrary incoming operation sets and failing suffixes. It also identified the
+stale candidate header/selector corrected with the model. Focused kernel and
+complete public/source validation remain pending; this is not final delivery
+acceptance.
