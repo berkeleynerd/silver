@@ -1133,3 +1133,45 @@ rewrite under let bindings and a deterministic 200,000-heartbeat conversion
 in the returned argument flag. Neither produced a fresh audit. These are Lean
 elaboration limits and proof-term repairs, separate from the native solver
 outcomes and the substantive context/source-dependency findings above.
+
+## Checked public repair and final source join — 2026-12-04
+
+The [final #499 repair review](reviews/review-procedure-context-499-ab89452d4b.md)
+accepts the closed preappend flow proof and function-return projection, retaining
+every original source fact and public premise. The
+[retained focused/public evidence](evidence/procedure-runtime-effects-445-20261204/checked-public-and-source-boundary.json)
+records these successful Linux checks and their preceding failed attempts:
+
+| Check | Run | Audited modules / declarations |
+| --- | --- | --- |
+| Complete physical package worker targets | `20261204T210804-06e5b1e2f0c2` | 1,836 / 220,401 |
+| Five public consumer targets | `20261204T211059-a71ab18ebf88` | 1,921 / 222,020 |
+| Source-free completed effects and actual Names operation check | `20261204T211230-24d5f18a59de` | 192 / 24,849 |
+| Five public targets without Output_Profile source/pin dependencies | `20261204T211423-bb9da5cf6c81` | 1,800 / 125,587 |
+
+The worker check used a captured mixed snapshot: all four repaired files match
+`ab89452d4b`, but one other imported module contains the later argument-flag
+proof. Against `db3e1ecf61`, its sole captured difference is outside its audited
+imports. All 2,665 captured source hashes of the subsequent public check match
+`db3e1ecf61`; the #500 check matches `8de1e88129`. The receipts retain those
+comparisons rather than attributing the first check to an untested full commit.
+These focused checks used the earlier native output body and are not the final
+joined source audit.
+
+The [native source-refresh review](reviews/review-procedure-equality-source-4b565f0623.md)
+matches all 210 added tokens to the two checked ghost edits. It independently
+reproduces all nine generated OutputBody modules and verifies the unchanged
+append-wrapper source gates. The
+[five complete native helper/caller checks](https://github.com/berkeleynerd/silver/blob/2f0b2b4174/docs/evidence/procedure-runtime-effects-445-20261204/parser-effect-equality/README.md)
+passed under the unchanged canonical limits. The earlier append body-line
+selection remains recorded as a failed managed audit; the corrected declaration
+selection passed all 11 checks.
+
+Immutable joined donor `ec337d9df7` contains those final native, reviewed pin and
+certificate bytes together with #499, #500 and the public term repairs. Its proof
+tree is `b90f1eaca8c7087aeaf68412df5fdd69dc34b3fa`. The final original-source
+endpoint and separate procedure-header witness are now checking on that donor;
+the complete all-module audit follows. Regression and original-application
+reconciliation use the same proof tree with the reviewed test corrections and
+prepared Rosetta data. Complete native and Lean assurance and final coverage
+are still outstanding.

@@ -1,0 +1,25 @@
+# Final independent review of the packed procedure worker repair
+
+Reviewer launch selected `gpt-6.2-astra` at Max for this independent, read-only review. Runtime model/effort, tokens and cost were not independently exposed. [Immutable candidate](https://github.com/berkeleynerd/silver/tree/ab89452d4b2e51c7d6dc3f742c97aa46a8d31d5b).
+
+**I accept the four-file #499 repair in `ab89452d4b2e51c7d6dc3f742c97aa46a8d31d5b`.** I compared the effective files with `21b7ccbb17f6d959b4e8c52b1f6d7b352be7ebc7` on 2026-12-04. Their different parents carry other work. The first candidate’s [source witness and public consumer inventory](review-procedure-context-499-21b7ccbb17.md) remain applicable.
+
+## Proof changes
+
+- `completionPrefixFlow` proves the validity of the actual preappend RHS facts for every `InitializationFrame` with its existing `ReaderFrame`. The context uses the default false procedure-effect bit and declaration count zero. The path proof covers either argument flag, and scalar readiness follows from the frame’s existing validity and readiness. Both `packedOutputReads` and the physical `output_input` use this proof for the formal, source position, catalogue and ordinary-input policy selected by the native assignment. After all output formals, the body uses the routine kind for both the native context and initial facts. The two context-equality proofs now unfold the model and native constructors explicitly and still derive the original dynamic offsets from their reached frames. `proof/Silver/ScalarInitializerPackedOutputReaders.lean:47` · `proof/Silver/ScalarInitializerPackedOrdinaryReaders.lean:16` · `proof/Silver/ScalarWorkerPackageCompletion.lean:312` · `src/silver_output_profile.adb:10827` · `src/silver_output_profile.adb:10861`
+- The private `packageReturnValue` uses the same `bodyContext h s`, catalogue, actual scan facts, initializer lengths and result mark throughout the physical-to-parsed projection. Its three premises are discharged at the installation. The actual worker read comes from the existing reached-body readers, declaration agreement comes from `header_tables` on the preceding installation prefix, and the original parsed read comes from `chosen.original.returned`. The latter is reached by matching `TerminalAt` after the selected result is known to be `some v`. Only its function constructor can have that result. The procedure constructor still supplies writable formals and a `none` result. No new caller precondition, source-equation assumption or trusted primitive enters the public worker record. `proof/Silver/ScalarInitializerPackedRoutineWorkers.lean:44` · `proof/Silver/ScalarInitializerPackedRoutineWorkers.lean:130` · `proof/Silver/ScalarControlPackageTerminal.lean:21` · `proof/Silver/ScalarCallRoutineExecution.lean:34`
+
+## Checked inputs and remaining validation
+
+Managed Linux run `20261204T210804-06e5b1e2f0c2` passed the complete target modules `Silver.ScalarInitializerPackedRoutineWorkers` and `Silver.ScalarWorkerPackageCompletion`. I checked the managed source map, selected targets, audited module inventory, terminal outcome and audit log. All four repaired files are in the audited imports. Their captured SHA-256 values match these Git blobs.
+
+| File under `proof/Silver/` | SHA-256 |
+| --- | --- |
+| `ScalarInitializerPackedOrdinaryReaders.lean` | `c6296a3e273cfe4925033812a78171210375dc73eca5d7aaea7023a75879d28e` |
+| `ScalarInitializerPackedOutputReaders.lean` | `be4fd821e9b3f9dbf3ee26acef5dfdec10fa91cd79dc89351c1589ed99cfa7ef` |
+| `ScalarInitializerPackedRoutineWorkers.lean` | `cbe0d97dbfb69125357cd4f86649e51e4a0308f62c366825e40b3cd1af143a07` |
+| `ScalarWorkerPackageCompletion.lean` | `cb97677bfcc72e1e89c88efede330a2e892f3b21a11c19c4a5e733da9a8faaa3` |
+
+The focused audit covered 1,836 modules and 220,401 declarations, with `propext`, `Classical.choice` and `Quot.sound`. Eight of the 2,665 captured project source hashes differ from the standalone four-file commit. One is in the audited modules. The captured `ScalarInitializerApplicationReading.lean` SHA-256 is `4b3934394a0d46a68ac71fc5a8b1557ac44c8e4b2564d499636d21e50ca14547`. That exact file is tracked in `db3e1ecf61ee627fbc2eddb8003f54cd8670842a`. Its change rewrites the proof of Main’s `argumentFlag` with local reducibility controls and preserves its statement. Against `db3e1ecf61`, the earlier receipt has just one different captured source, `ScalarInitializerPackedCallees.lean`, outside both audited target closures.
+
+The later five-target public caller run `20261204T211059-a71ab18ebf88` passed on 1,921 modules and 222,020 declarations. All 2,665 captured project source hashes match `db3e1ecf61`. That cohort covers the installation-worker side. The earlier two-target run covers `ScalarWorkerPackageCompletion`. Both receipts use Output_Profile SHA-256 `1d937ec24517f79819e9b51f429d9d1edb07caeb8abc04bcb7ade658fcd52e8d`. The final `ScalarExpressionCurrentSourceEndpoints` check and complete actual-source, native and whole-Lean audits on the joined repaired inputs remain pending. I ran no build, proof or test.
