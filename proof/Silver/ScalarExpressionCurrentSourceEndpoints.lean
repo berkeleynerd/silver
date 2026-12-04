@@ -23,14 +23,17 @@ structure Correspondence (lib : PhysicalLibrary) : Prop where
 theorem actual_correspondence (lib : PhysicalLibrary) : Correspondence lib :=
   ⟨Predicate.SourceChecks.actualSource, WorkerSource.actual_interpreted lib⟩
 
-/-- The physical single-file selector, its specification, and both routine
-metadata selectors refer to these original Output_Profile compilation units. -/
+/-- The single-file endpoints expose the physical Output_Profile selector
+body, specification, and routine metadata checks alongside the checked source
+of the profile recognizer and the native Integer scalar specification. -/
 def SingleSourceChecks : Prop :=
   Single.Checked Silver.Source.outputBodyTokens ∧ Single.SpecChecked Silver.Source.outputSpecTokens ∧
-  Single.MetadataChecked Silver.Source.outputSpecTokens Silver.Source.outputBodyTokens
+  Single.MetadataChecked Silver.Source.outputSpecTokens Silver.Source.outputBodyTokens ∧
+  Silver.SourceBridge.CheckedSource ∧ Silver.Integer.NativeSourceChecks.CheckedSource
 
 theorem single_source_checks : SingleSourceChecks :=
-  ⟨Single.actual_checked, Single.actual_spec_checked, Single.actual_metadata_checked⟩
+  ⟨Single.actual_checked, Single.actual_spec_checked, Single.actual_metadata_checked,
+    Silver.SourceBridge.checked_source, Silver.Integer.NativeSourceChecks.checked_source⟩
 
 variable (workers : PhysicalWorkers)
     (execution : PhysicalSource.Execution Silver.Source.outputBodyTokens workers)
