@@ -54,6 +54,19 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
         self.source = self.directory / 'effects.adb'
         self.specification = self.directory / 'p.ads'
         self.body = self.directory / 'p.adb'
+        retained = os.environ.get('SILVER_PROCEDURE_EFFECTS_EVIDENCE')
+        self.retained_evidence = Path(retained).resolve() if retained else None
+        if self.retained_evidence is not None and not self.retained_evidence.is_dir():
+            raise RuntimeError('SILVER_PROCEDURE_EFFECTS_EVIDENCE must name an existing directory')
+
+    def retain_or_remove_workspace(self, workspace: Path) -> None:
+        if self.retained_evidence is not None:
+            destination = self.retained_evidence / workspace.name
+            # Copy after execution. A retention failure leaves the original intact.
+            shutil.copytree(workspace, destination)
+            (destination / 'test-identity.txt').write_text(self.id() + '\n')
+            print(f'Procedure effects retained workspace: {destination}', flush=True)
+        shutil.rmtree(workspace)
 
     def compile_original(self, source: bytes, *, kind: str = 'static',
                          functions: tuple[str, ...] = (),
@@ -82,7 +95,8 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
             executable = ROOT / executable
         workspace = executable.parent.parent
         self.assertEqual(workspace.parent, HOST.artifacts)
-        self.addCleanup(shutil.rmtree, workspace)
+        print(f'Procedure effects compile workspace: {workspace}', flush=True)
+        self.addCleanup(self.retain_or_remove_workspace, workspace)
         for name, data in originals.items():
             self.assertEqual((workspace / name).read_bytes(), data)
         reports = list(workspace.rglob('gnatprove.sarif'))
