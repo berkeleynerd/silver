@@ -968,3 +968,12 @@ original-source checking, independent repair acceptance and the complete
 audit remain required. The earlier scoped review did not inspect this header
 and its acceptance is not widened retroactively. Native and package checks
 continue on their unchanged inputs.
+
+The adjacent `Procedure_Body_At` forward-header witness also retained an
+unconditional positive first-formal restriction. Its native contract permits
+zero, matching the current typed contract and semantic proof. This second
+mismatch is included in #498 and the same retained comparison. Main's bounded
+preflight covers 34 active token selections across 16 adjacent helpers. The
+three-file repair reuses the current body signature/aspects and links the
+metadata helper to `append_valid` over both formal-window cases and arbitrary
+effect summaries. Its focused Lean and independent repair checks remain pending.
