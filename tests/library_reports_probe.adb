@@ -7,6 +7,7 @@ with Silver_Library_Reports;
 with Silver_Output_Profile;
 with Silver_Application_Units;
 with Silver_Application_Report_Metadata;
+with Silver_Names;
 procedure Library_Reports_Probe is
    Procedure_Source : constant String :=
      "with Silver_IO;procedure Main is pragma SPARK_Mode(On);" &
@@ -83,7 +84,10 @@ begin
               (if Package_Report then Metadata.Owned_Procedures (Analysis.Package_Info)
                else Analysis.Main_Procedures),
               (if Package_Report then Metadata.For_Package (Analysis.Package_Info)
-               else Metadata.For_Main (Analysis.Package_Info)))
+               else (Metadata.For_Main (Analysis.Package_Info) with delta
+                 Direct_Uses => Analysis.Main_Direct_Uses,
+                 Owner_Direct_Uses => Analysis.Main_Own_Direct_Uses,
+                 IO_Loaded => Analysis.Main_IO_Loaded)))
             then "accepted" else "rejected");
       end;
       return;
@@ -107,7 +111,15 @@ begin
            (if Silver_Library_Reports.Complete_Application_Proof
               (Report, Policy, Source => Source,
                Functions => Silver_Output_Profile.Local_Functions (Source),
-               Procedures => Silver_Output_Profile.Local_Procedures (Source))
+               Procedures => Silver_Output_Profile.Local_Procedures (Source),
+               Context => (if Ada.Command_Line.Argument_Count = 2 then
+                 (Silver_Application_Report_Metadata.Empty_Context with delta
+                   Direct_Uses => Silver_Output_Profile.Direct_Uses (Source),
+                   Owner_Direct_Uses => Silver_Output_Profile.Direct_Uses
+                     (Source, Include_Local_Procedures => False),
+                   IO_Loaded => Silver_Names.Read_Context (Source).IO_With
+                     or Silver_Names.Read_Context (Source).Arguments_With)
+                 else Silver_Application_Report_Metadata.Empty_Context))
             then "accepted" else "rejected");
       end;
       return;
