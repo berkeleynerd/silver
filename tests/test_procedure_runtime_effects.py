@@ -263,6 +263,20 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
         self.check(main(b'Input_Is_Valid:Boolean:=False;' + qualified, b'P;',
                         arguments=True, use=True))
 
+    def test_nested_validity_query_remains_a_source_dependency(self) -> None:
+        functions = (b'subtype Small is Integer range 0..1;'
+                     b'function Choose(Flag:in Boolean)return Small is Result:Small:=0;begin '
+                     b'if Flag then Result:=1;end if;return Result;end Choose;')
+        for statement in (b'N:=Choose(' + VALID + b');',
+                          b'for I in 1..Choose(' + VALID + b') loop null;end loop;',
+                          b'Silver_IO.Put(Integer\'Image(Choose(' + VALID + b')));'):
+            declaration = functions + b'procedure Probe is N:Small:=0;begin ' + statement + b'end Probe;'
+            with self.subTest(statement=statement):
+                self.check(main(declaration, b'null;', arguments=True, acquire=False))
+                self.check(main(declaration, b'Probe;', arguments=True, acquire=False), 2)
+                self.check(main(declaration, b'if ' + VALID + b' then Probe;else '
+                                + REJECT + b'end if;', arguments=True))
+
     def test_new_signatures_preserve_earlier_only_topology(self) -> None:
         earlier = b'procedure Earlier is begin null;end Earlier;'
         later = b'procedure Later is begin Earlier;end Later;'
@@ -282,17 +296,19 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
         names += [bytes([letter]) + str(digit).encode()
                   for letter in range(ord('A'), ord('Z') + 1) for digit in range(10)]
         declarations = b''
-        previous = b'null'
         count = 0
+        last = b'A'
         for name in names:
-            declaration = b'procedure ' + name + b' is begin ' + previous + b';end ' + name + b';'
+            called = b'null' if count == 0 else b'A'
+            declaration = b'procedure ' + name + b' is begin ' + called + b';end ' + name + b';'
             if len(main(declarations + declaration, name + b';')) > 4096:
                 break
             declarations += declaration
-            previous = name
+            last = name
             count += 1
-        self.assertGreater(count, 120)
-        source = main(declarations, previous + b';')
+        # Exceed the former 4096/32 = 128-slot table before reaching source size.
+        self.assertGreater(count, 128)
+        source = main(declarations, last + b';')
         source += b' ' * (4096 - len(source))
         self.check(source)
         self.check(source + b' ', 2)
@@ -336,6 +352,19 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
             self.check_package(main(b'', b'null;', package=True), 2, specification=spec,
                                body=b'with Silver_IO;package body P is pragma SPARK_Mode(On);'
                                + hiding + b'end P;')
+
+    def test_shadowed_argument_package_cannot_resolve_a_qualified_query(self) -> None:
+        for shadow, prefix in (
+                (b'Silver_Arguments:in Integer', b''),
+                (b'', b'Silver_Arguments:Integer:=0;')):
+            parameters = b'(' + shadow + b')' if shadow else b''
+            specification = (b'package P is pragma SPARK_Mode(On);procedure Probe'
+                             + parameters + b';end P;')
+            body = (b'with Silver_Arguments;package body P is pragma SPARK_Mode(On);'
+                    b'procedure Probe' + parameters + b' is ' + prefix
+                    + b'begin if Silver_Arguments.Input_Is_Valid then null;end if;end Probe;end P;')
+            self.check_package(main(b'', b'null;', package=True), 2,
+                               specification=specification, body=body)
 
     def test_package_query_dependency_is_transitive_and_main_rooted(self) -> None:
         specification = (b'package P is pragma SPARK_Mode(On);'
