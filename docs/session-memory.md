@@ -18,8 +18,14 @@ feature or amend the Oracle.
 The outstanding-work check found the historical PR #121 closure record in
 [PR #389](https://github.com/berkeleynerd/silver/pull/389), restored below with its
 November 12 scope, and the tutorial in
-[PR #376](https://github.com/berkeleynerd/silver/pull/376), which needs current
-language and stack wording before promotion. The superseded planning draft
+[PR #376](https://github.com/berkeleynerd/silver/pull/376). This reconciliation
+restores the tutorial, updates current language and stack guidance, and retains
+the November 5 macOS evidence with its historical limits. December 4 Linux
+admission checks passed for both original exercises and rejected the deliberately
+unguarded variant. The [integration record](evidence/tutorial-macos-20261105/integration-20261204.json)
+identifies the compared sources and observed results. The November 7
+[available-guide audit](rosetta-sample-expansion.md#tutorial-located-and-updated--2026-12-04)
+now links this later discovery. The superseded planning draft
 [PR #385](https://github.com/berkeleynerd/silver/pull/385) remains held; its accepted
 implementation already reached main through #406, with #381/#382 deferred.
 The assurance-modes draft
@@ -1999,6 +2005,25 @@ evidence were preserved. Replacement `20261105T133612-ecc276b25c57` uses automat
 allocation on the updated configuration. The
 [restart record](evidence/interim-review-response-20261105/lean-cpu-restart/README.md)
 holds actual settings, observations and remaining checks.
+
+## 2026-11-05 — Step-by-step tutorial authorized
+
+The owner requested a new working branch and a step-by-step language tutorial,
+including CLI setup and convenience configuration for this specific host.
+`codex/step-by-step-tutorial` starts from the current String development branch
+at `e587e7be`. The [tutorial](tutorial.md) follows the existing specification,
+with the String/Character repair status kept explicit. Host setup and example
+verification are within this documentation task; no language expansion is selected.
+
+The owner will consider adding tutorial maintenance to the Oracle's remit after
+reviewing the document. No Oracle amendment or standing tutorial-maintenance
+requirement is authorized now. At that checkpoint this request was retained on the requested working
+branch, without publication or merge selected. The owner subsequently requested
+PR #376 on November 11 and authorized promotion on
+[December 4](#2026-12-04--merge-scalar-expressions-and-promote-completed-outstanding-work).
+No harness goal existed, and CLI memory was unavailable and was not updated. The
+[host verification record](evidence/tutorial-macos-20261105/README.md) retains
+the native setup, example results and independent documentation review.
 
 ## 2026-11-05 — Main audit fixture and Boolean coverage record repaired
 
