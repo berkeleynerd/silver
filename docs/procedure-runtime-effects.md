@@ -757,3 +757,35 @@ The full array model/reader/worker source chain, remaining Main/package callers,
 combined physical/public endpoints, independent repair acceptance and complete
 #480 checks remain outstanding. #492 and #493 remain open through delivery;
 none of these focused results makes the draft feature supported.
+
+## Joined initializer checkpoint — 2026-12-04, 18:18 UTC
+
+The initializer [run summary](evidence/procedure-runtime-effects-445-20261204/initializer-observations-focus.json)
+and [retained packets](evidence/procedure-runtime-effects-445-20261204/initializer-observations-retention.json)
+now include the full Character/String installations, array reader/worker chain
+and combined physical callers. These focused checks use matching retained
+objects and a fresh imported-declaration audit; they do not establish complete
+feature assurance.
+
+| Run | Checked scope and result |
+| --- | --- |
+| `20261204T173956-eab95d0e13fe` | Character installation, Main operands and condition routing: 951 modules / 77,476 declarations. |
+| `20261204T174319-f7a5da080297` | Complete text declaration worker: 1,003 modules / 79,611 declarations. |
+| `20261204T175436-52788002a2eb` | Primitive source gates and retained routine callers: 1,146 modules / 186,509 declarations. |
+| `20261204T175630-39b37bc84e19` | Array models, full readers, workers and physical object: 854 modules / 67,868 declarations. |
+| `20261204T181719-edf61d6a5524` | Eight joined object/operand/package/worker targets: 1,112 modules / 97,984 declarations. |
+
+The array reader proof uses the existing cursor/query pair equality directly
+(`6628bbc995`), and the joined physical correction exposes the original cursor
+and recovered operand projections (`e824eb481d`). Neither changes a native
+contract, admitted domain or operation-preservation claim. The prior array
+dependency attempt `20261204T172919-4f4d14fc4c7a` was interrupted after exposing
+a stale text dependency. Array attempt `20261204T173902-c0b8e427f6b9` and joined
+attempt `20261204T180057-ffb40730e901` failed on proof-expression rewrites. All
+three logs and outcomes remain retained separately from the passing reruns.
+
+The original array source gate, public selected/single/packed consumers,
+independent combined proof review and complete native/Lean/regression checkpoints
+remain pending at this checkpoint. #492 and #493 remain open. The native report,
+caller, catalogue and original-application results are recorded separately in
+the [native replay packet](evidence/procedure-runtime-effects-445-20261204/README.md#report-callers-catalogue-and-original-application-replay-on-december-4).
