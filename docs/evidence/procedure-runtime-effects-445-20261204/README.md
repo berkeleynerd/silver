@@ -209,3 +209,32 @@ sample and tutorial outputs, and managed logs. All 1,034 archive members
 were read back and checked against their hashes. The manifest also hashes
 the retained host binaries. The complete regression and project assurance
 checkpoints are still pending. [Build and application manifest](executable-496/manifest.json.gz) · [Original evidence archive](executable-496/application-evidence.tar.gz)
+
+## Interrupted full regression on December 4
+
+Linux run `20261204T200010-e77078485edb` started the full 919-method
+inventory on `9077a0a0d1` with the #496 compiler, the prepared Rosetta render
+and the `b4c32456a8` proof tree. Four workers used CPUs 0, 1, 4 and 5 with
+a 16 MiB stack. Its host-backed temporary directory was beneath the checkout.
+Git discovery from synthetic `test_dev_runs` projects consequently selected
+Silver’s live run registry. The operator interrupted unittest at 20:18 UTC.
+The managed journal records `interrupted` with return code `-2`.
+
+The original log has 108 explicit passes, five method identities with errors
+and one identity running at interruption. The remaining 805 identities had
+yet to start. The Output_Profile and Lean processes continued with their
+original leases. In a subsequent environment probe, an empty project under
+a private, host-backed `/tmp` had no enclosing Git repository. A project
+initialized there selected its own registry, and the Silver checkout still
+resolved its shared registry. The archive retains the original inputs,
+method inventory, logs, observed identities and isolation probes.
+[Run and member hashes](regression-interrupted/run.json) · [Original evidence](regression-interrupted/originals.tar.gz)
+
+The automatic-worker and build-flag fixtures both passed in the isolated
+environment in run `20261204T202311-e6d27e23e8cf`. The nested build recorded
+its own temporary registry. The managed run used the 16 MiB stack and the
+original CPU share. Snapshot `6ac52eef78` includes the checked context
+reader type index from `d0e42408c6`. All 1,784 rendered files matched their
+hashes, and discovery reproduced all 919 method identities. The full suite
+restarted on those inputs as `20261204T202354-e9f5ec42573c`.
+[Fixture receipt](regression-interrupted/fixture-retry.json) · [Isolation and test logs](regression-interrupted/fixture-retry.tar.gz)
