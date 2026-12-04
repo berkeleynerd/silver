@@ -67,6 +67,17 @@ theorem procedureParametersAt_fields {text state arguments}
     ProcedureParameterFields state (procedureParametersAt text state arguments) :=
   (procedureParametersModel_fields_or_rejected text state arguments).resolve_left accepted
 
+theorem procedureHeaderParameters_fields {text state arguments}
+    (accepted : (procedureHeaderParameters text state arguments).position ≠ 0) :
+    ProcedureParameterFields (procedureHeaderInitial text state) (procedureHeaderParameters text state arguments) := by
+  by_cases bare : procedureHeaderOpen text state = 0
+  · rw [procedureHeaderParameters, ite_eq_left bare]
+    rfl
+  · have selected : procedureHeaderParameters text state arguments =
+        procedureParametersAt text (procedureHeaderInitial text state) arguments := ite_eq_right bare
+    rw [selected] at accepted ⊢
+    exact procedureParametersAt_fields accepted
+
 theorem procedureParameterStep_cursor (text : Source) (state : ParserState) (arguments : Bool) :
     ValidCursor text (procedureParameterStep text state arguments).state.position := by
   dsimp only [procedureParameterStep]
@@ -201,11 +212,7 @@ theorem procedureHeader_ready_from_checks {text state arguments}
     · exact procedureParametersModel_state_valid initialValid
   have frameValid : ValidState text frame := model_state_position_valid text header headerValid _
     (fixedAfter_result_bound text _ "is" true (by decide))
-  have fields : ProcedureParameterFields initial header := by
-    by_cases bare : procedureHeaderOpen text state = 0
-    · simp only [header, procedureHeaderParameters, ite_eq_left bare]; rfl
-    · have h : header = procedureParametersAt text initial arguments := ite_eq_right bare
-      rw [h]; exact procedureParametersAt_fields (h ▸ parameters)
+  have fields : ProcedureParameterFields initial header := procedureHeaderParameters_fields parameters
   have pool := procedureHeader_pool valid.procedures valid.2.2.2.2.2.2.2.1 valid.arrayTypes parameters
   have closed : ClosedFunctionState frame := by
     change ClosedFunctionState {header with position := frame.position}

@@ -24,9 +24,9 @@ theorem ClosedHeaderAt.emptyObjects {text outer arguments proc state}
     rw [parametersAt_fields parsed]
     exact ⟨rfl, rfl, rfl, rfl⟩
   | procedure parsed =>
-    change (procedureParametersAt _ _ _).scalarNames = _ ∧ (procedureParametersAt _ _ _).arrayNames.names = _ ∧
-      (procedureParametersAt _ _ _).names = _ ∧ (procedureParametersAt _ _ _).dynamicFirst = _
-    rw [procedureParametersAt_fields parsed]
+    change (procedureHeaderParameters _ _ _).scalarNames = _ ∧ (procedureHeaderParameters _ _ _).arrayNames.names = _ ∧
+      (procedureHeaderParameters _ _ _).names = _ ∧ (procedureHeaderParameters _ _ _).dynamicFirst = _
+    rw [procedureHeaderParameters_fields parsed]
     exact ⟨rfl, rfl, rfl, rfl⟩
 
 theorem closedReadKind {file arguments state before ctx s readers selected}
