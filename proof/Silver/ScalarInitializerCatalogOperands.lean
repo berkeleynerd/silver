@@ -123,11 +123,11 @@ theorem observed {file : OriginalFile} {ctx state before} {s : Scope} (original 
     (start : file.first ≤ state.position) (bound : state.position ≤ file.prefixBytes.length + 1)
     (arguments : Bool) (text : NativeTextObjects.Readers) (accepted : TextKind → Bool)
     (character : NativeObjects.CharacterInstallation file.prefixBytes state arguments
-      (NativeTextObjects.characterResult text file.prefixBytes state before.cells s.catalog).toValueResult
-      (if accepted .character then NativeTextObjects.characterValueOf (NativeTextObjects.operand file state before ctx s .character (storedReaders file ctx s state before)) else invalidValue))
+      (NativeTextObjects.characterResult text file.prefixBytes state before.cells s.catalog)
+      (if accepted .character then NativeTextObjects.characterValueOf (NativeTextObjects.operand file state before ctx s .character (storedReaders file ctx s state before)) else invalidValue.withNoReads))
     (string : NativeObjects.StringInstallation file.prefixBytes state arguments
-      (NativeTextObjects.stringResult text file.prefixBytes state before.cells s.catalog).toExpressionResult
-      (if accepted .string then NativeTextObjects.stringValueOf (NativeTextObjects.operand file state before ctx s .string (storedReaders file ctx s state before)) else invalidExpression)) :
+      (NativeTextObjects.stringResult text file.prefixBytes state before.cells s.catalog)
+      (if accepted .string then NativeTextObjects.stringValueOf (NativeTextObjects.operand file state before ctx s .string (storedReaders file ctx s state before)) else NativeText.invalid)) :
     NativeObjects.At (readers file text) file state before ctx s (storedReaders file ctx s state before) s.catalog arguments accepted := by
   let p := arrayDeclarationParts file.prefixBytes state
   refine ⟨scalarObserved stored layout same bound, booleanObserved original stored layout same start bound, ?_, ?_, character, string⟩
