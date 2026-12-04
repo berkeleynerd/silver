@@ -1012,3 +1012,22 @@ that focused unit, not the complete native checkpoint. Output_Profile remains
 active; the released CPU share is available for the final executable and
 regression work. The privately prepared Rosetta render and 12 fixtures passed;
 its proposed one-mapping gain remains unpromoted pending complete assurance.
+
+## Original package-body source accepted — 2026-12-04
+
+The [original-source gate](evidence/procedure-runtime-effects-445-20261204/package-context-source-497.json)
+passed as `20261204T200224-b719ddef8b52`: 821 modules and 172,847 declarations,
+with only the standard three foundations. It checks the complete 626-token
+native `Package_Body_At` fragment, the typed renderer, the selected original
+context-reader call, both loops and the early returns. The checked source bytes
+match `e9908c4ca5`, joined into Main as `8514c38aac`.
+
+The preceding attempt `20261204T195435-4f7eda26c2fa` is retained as failed.
+It compiled its dependencies but lacked the explicit object-language type
+argument before `.readContext` in the source record's callback equality. The
+one-line correction supplies that type index; source tokens, domains and
+semantic premises are unchanged. Main reused the successful dependency
+objects, and the checked donor is now idle for its verified cache transfer.
+Public caller checks, the #498 source repair and the complete combined audit
+still remain. The one-line delta from the regression proof snapshot is
+recorded for final test applicability review.
