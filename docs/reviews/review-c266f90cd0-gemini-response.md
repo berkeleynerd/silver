@@ -15,8 +15,9 @@ a verbatim transcript or a new independent external review.
 The owner approved the repair on December 3. The Linux x86-64 checkpoint on
 December 4, 2026, covers implementation `b8d8e04727`. Independent reviewers accepted the
 source argument for sequential assignments and the 864 retained and
-15 freshly exercised regression identities. PR #466 is ready for the
-owner's separate merge decision.
+15 freshly exercised regression identities. The owner authorized the merge on
+December 4; PR #466 merged as `a3951631f2`, whose tree equals the reviewed
+publication `d09b4ef706`. All three material findings closed with that merge.
 [Validation packet](../evidence/scalar-expression-calls-444-20261130/gemini-response/README.md)
 [Proof review](review-c266f90cd0-sequential-outputs.md)
 [Regression review](review-c266f90cd0-regressions.md)

@@ -50,6 +50,19 @@ and documentation selected GPT-6.1 Sol / High. The lead inspected their results
 and the correction. Independent runtime-setting confirmation, elapsed effort
 and token/cost measurements were unavailable.
 
+## Tutorial located and updated — 2026-12-04
+
+The earlier audit above accurately records the sources available on November 7.
+The missing tutorial branch was published later as
+[PR #376](https://github.com/berkeleynerd/silver/pull/376), on November 11.
+The owner's December 4 instruction to promote completed outstanding work now
+brings the [tutorial](tutorial.md) onto the current language, correcting its
+String-feature status, operator explanation and resource guidance. The dated
+[macOS observations](evidence/tutorial-macos-20261105/README.md) retain their
+November 5 inputs and do not establish current macOS validation. This follow-up
+resolves the audit's request to revisit a supplied pointer; it does not change
+#300's delivered sample scope or its earlier evidence.
+
 ## Ten programs, eleven task mappings
 
 Retain #300's original acceptance scope. Read each primary task before choosing
