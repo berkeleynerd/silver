@@ -1104,3 +1104,32 @@ outcomes; retained Alt-Ergo responses report out of memory even where Why3
 classified the attempt as timeout. These are different views of the same
 attempts. Host RAM was not exhausted. No budget increase, assumption, domain
 restriction or successful native checkpoint is claimed by this diagnostic.
+
+## Context and dependency repair review — 2026-12-04
+
+The [independent #499 follow-up](reviews/review-procedure-context-499-21b7ccbb17.md)
+accepts the three-file candidate `21b7ccbb17` on static inspection. The source
+scanner and public physical-worker inventory now use the original routine
+kind for post-prefix execution. Closed output initialization and function-only
+return retain their native modes. The `P.Show` witness now agrees in both
+readings. Focused elaboration and joined endpoint validation remain required.
+
+The full regression also found
+[#500](https://github.com/berkeleynerd/silver/issues/500): completed-effect
+source expectations imported a mathematical fact from a module containing
+authoritative Names source checks. This brought a certificate into the
+otherwise source-independent candidate. The one-file repair `2eeb08debc`
+uses the existing source-free set facts, retaining the complete postcondition,
+renderer and both authoritative Names joins. The unchanged candidate-isolation
+and authoritative-join tests passed locally. The
+[independent review](reviews/review-procedure-source-boundary-500-2eeb08debc.md)
+accepts the repair statically; its Lean check and the final combined audit remain
+pending. No false source equality was demonstrated by this dependency defect.
+
+The [preceding public attempts](evidence/procedure-runtime-effects-445-20261204/public-caller-failed-attempts.json)
+retain the failed `20261204T203013-0df7d04dcb9d` build and the narrow
+`20261204T204434-2873a1ce2724` retry. Their failures were a packed-declaration
+rewrite under let bindings and a deterministic 200,000-heartbeat conversion
+in the returned argument flag. Neither produced a fresh audit. These are Lean
+elaboration limits and proof-term repairs, separate from the native solver
+outcomes and the substantive context/source-dependency findings above.

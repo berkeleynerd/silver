@@ -1,0 +1,79 @@
+[
+  {
+    "run_id": "20261204T203013-0df7d04dcb9d",
+    "outcome": "failure",
+    "finished_at": "2026-12-04T20:43:50.348268+00:00",
+    "duration_seconds": 808.289004142,
+    "failure_keys": [
+      "lean:build:Silver/ScalarInitializerApplicationReading.lean:93:2:(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+      "lean:build:Silver/ScalarWorkerDeclarationPacked.lean:61:6:Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    ],
+    "phases": [
+      {
+        "elapsed_seconds": 798.444,
+        "event": "phase_finished",
+        "exit_code": 1,
+        "finished_at": "2026-12-04T20:43:50.332964+00:00",
+        "monotonic_ns": 256617117133424,
+        "phase": "build",
+        "run_id": "20261204T203013-0df7d04dcb9d",
+        "started_at": "2026-12-04T20:30:31.838143+00:00",
+        "utc": "2026-12-04T20:43:50.333506+00:00"
+      }
+    ],
+    "retention": [
+      {
+        "file": "runs/20261204T203013-0df7d04dcb9d/events.jsonl.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T203013-0df7d04dcb9d/events.jsonl",
+        "source_sha256": "ccad8dd5f6e96f001eadc50d037c66367094fa17516dd93b602b9398e270cd3a",
+        "compressed_sha256": "d518984769a42e94c6e08f20246d26e9cad80e23260f43e329dc9ec29aba59d4",
+        "source_bytes": 318565
+      },
+      {
+        "file": "runs/20261204T203013-0df7d04dcb9d/lean-focused.log.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T203013-0df7d04dcb9d/reports/0/lean-focused.log",
+        "source_sha256": "8b591ac50de85bad8b869f754dac80b37aec5025702ef7d27d3286f787d340a6",
+        "compressed_sha256": "e1120ed8e287c4d0203964819ecc7b7a999411a59350a30370bfa27ea48ecbdb",
+        "source_bytes": 29091
+      }
+    ]
+  },
+  {
+    "run_id": "20261204T204434-2873a1ce2724",
+    "outcome": "failure",
+    "finished_at": "2026-12-04T20:45:07.603918+00:00",
+    "duration_seconds": 25.955177591,
+    "failure_keys": [
+      "lean:build:Silver/ScalarInitializerApplicationReading.lean:98:24:(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+    ],
+    "phases": [
+      {
+        "elapsed_seconds": 16.38,
+        "event": "phase_finished",
+        "exit_code": 1,
+        "finished_at": "2026-12-04T20:45:07.595101+00:00",
+        "monotonic_ns": 256694379043914,
+        "phase": "build",
+        "run_id": "20261204T204434-2873a1ce2724",
+        "started_at": "2026-12-04T20:44:51.215129+00:00",
+        "utc": "2026-12-04T20:45:07.595420+00:00"
+      }
+    ],
+    "retention": [
+      {
+        "file": "runs/20261204T204434-2873a1ce2724/events.jsonl.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T204434-2873a1ce2724/events.jsonl",
+        "source_sha256": "6ee4be4601ca5485358834655456e630e815e6307836fdbecab42d50e7dd1e38",
+        "compressed_sha256": "4dfd316597ab407c878774ff3180c9e290312bee146b7043af9278e4cced9b99",
+        "source_bytes": 317410
+      },
+      {
+        "file": "runs/20261204T204434-2873a1ce2724/lean-focused.log.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T204434-2873a1ce2724/reports/0/lean-focused.log",
+        "source_sha256": "a6d1370c4d63a38d4c043b8ccd6d29fb74dcdaa27bd6f8149c331fe81825eddb",
+        "compressed_sha256": "01f315765ddf7549042935e6c8c94fb27bc33106be6d4eb9621cbb8248fd2f67",
+        "source_bytes": 2135
+      }
+    ]
+  }
+]
