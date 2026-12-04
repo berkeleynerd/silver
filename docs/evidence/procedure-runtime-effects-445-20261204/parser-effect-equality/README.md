@@ -60,8 +60,8 @@ proofs. [Implementation](https://github.com/berkeleynerd/silver/commit/247eff19b
 
 Both Linux x86-64 runs used the canonical full-contract policy, two
 workers on CPUs 6 and 7, and the 16 MiB stack. The retained raw reports
-give each requested owner SPARK status `all`; all skip and assumption
-arrays are empty. The current checker reproduced both complete selector
+give each requested owner SPARK status `all` and empty `skip_proof`,
+`skip_flow_proof` and `pragma_assume` arrays. The current checker reproduced both complete selector
 counts. Each Why3 session has a proved root. The source hash is
 `f5710848a4865476917a70941efe3f808ef7c99c45d345b20ca83edebde10540`.
 The verified archive contains the original reports, journals, source,
