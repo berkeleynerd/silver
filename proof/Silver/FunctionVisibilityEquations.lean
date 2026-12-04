@@ -157,6 +157,10 @@ theorem hiddenWord_meaning (implementation : Implementation) (primitives : Primi
 
 private theorem mark_word_valid (mark : Mark) : ValidWord mark.word := by unfold ValidWord; cases mark <;> decide
 
+private theorem operation_word_valid (operation : Names.Operation) : ValidWord operation.name := by
+  unfold ValidWord
+  cases operation <;> decide
+
 theorem hiddenOuter_meaning (implementation : Implementation) (primitives : Primitives implementation.calls)
     (equations : Equations implementation) (text : Source) (textValid : ValidText text)
     (state : ParserState) (valid : NativeValidState text state) :
@@ -168,7 +172,7 @@ theorem hiddenOuter_meaning (implementation : Implementation) (primitives : Prim
     rw [hiddenWord_meaning implementation primitives equations text textValid state valid mark.word (mark_word_valid mark)]
     rfl
   have each (op : Names.Operation) := hiddenWord_meaning implementation primitives equations text textValid state valid op.name
-    (by cases op <;> decide)
+    (operation_word_valid op)
   dsimp only [evalMarks, OperationMarks.eval]
   simp only [fields, each, modelCalls]
 
@@ -183,7 +187,7 @@ theorem hideName_meaning (implementation : Implementation) (primitives : Primiti
     rw [primitives.nameIs text textValid first after mark.word span (mark_word_valid mark)]
     rfl
   have each (op : Names.Operation) := primitives.nameIs text textValid first after op.name span
-    (by cases op <;> decide)
+    (operation_word_valid op)
   dsimp only [evalMarks, OperationMarks.eval]
   simp only [fields, each, modelCalls]
 

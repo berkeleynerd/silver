@@ -71,7 +71,7 @@ def PackageFunction.extend (f : PackageFunction) (schema : StateSchema) (library
       if id = next then f.total schema globals inputs else previous.functions id globals inputs
     procedures := fun id globals inputs =>
       if id = next then (globals, []) else previous.procedures id globals inputs }
-  ⟨environment, library.effects ++ [⟨.function f.signature, f.effects⟩]⟩
+  ⟨environment, library.effects ++ [⟨.function f.signature, f.effects⟩], library.nextProcedure none⟩
 
 theorem PackageFunction.extend_previous (f : PackageFunction) (schema : StateSchema) (library : RoutineLibrary)
     {id : Nat} (earlier : id ≤ library.environment.signatures.length) (globals : Frame) (inputs : List Value) :
