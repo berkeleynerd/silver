@@ -60,9 +60,9 @@ theorem Pool.put_observations (p : Pool) (uses : Names.OperationSet)
     (value : Integer.Interval) (queried : Bool) :
     bindingUses uses (p.put value queried).queriesValidity =
       bindingUses (bindingUses uses p.queriesValidity) queried := by
-  simp only [Pool.put, bindingUses_eq, Names.OperationSet.withValidityQuery,
+  simp [Pool.put, bindingUses_eq, Names.OperationSet.withValidityQuery,
     Names.OperationSet.set, Names.OperationSet.ofFunction, Names.OperationSet.get,
-    ↓reduceIte, Bool.or_assoc]
+    Bool.or_assoc]
 
 /-- All other incoming operation bits are retained exactly. -/
 theorem Pool.observations_pointwise (p : Pool) (uses : Names.OperationSet) (op : Names.Operation) :
