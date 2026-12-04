@@ -7,7 +7,7 @@ public import Silver.ScalarInitializerMainChoices
 @[expose] public section
 
 namespace Silver.ScalarFunctions.Initializers.NativeObjects
-open Occurrence Predicate Compose
+open Occurrence Occurrence.Mixed Predicate Compose
 
 structure Readers where
   integer : NativeInteger.Reader
@@ -38,13 +38,19 @@ def characterFields (v : ValueResult) : ValueResult :=
 
 def stringFields (v : ExpressionResult) : ExpressionResult := {v with namedSeen := false}
 
-theorem character_fields (text : Source) (s : ParserState) (arguments : Bool) (v : ValueResult) :
-    NativeTextObjects.finishCharacter text s arguments v =
-      NativeTextObjects.finishCharacter text s arguments (characterFields v) := rfl
+def characterStored (v : NativeText.Atom) : NativeText.Atom :=
+  (characterFields v.toValueResult).withReads v.reads
 
-theorem string_fields (text : Source) (s : ParserState) (arguments : Bool) (v : ExpressionResult) :
+def stringStored (v : NativeText.Result) : NativeText.Result :=
+  ⟨stringFields v.toExpressionResult, v.reads⟩
+
+theorem character_fields (text : Source) (s : ParserState) (arguments : Bool) (v : NativeText.Atom) :
+    NativeTextObjects.finishCharacter text s arguments v =
+      NativeTextObjects.finishCharacter text s arguments (characterStored v) := rfl
+
+theorem string_fields (text : Source) (s : ParserState) (arguments : Bool) (v : NativeText.Result) :
     NativeTextObjects.finishString text s arguments v =
-      NativeTextObjects.finishString text s arguments (stringFields v) := rfl
+      NativeTextObjects.finishString text s arguments (stringStored v) := rfl
 
 /-- Only accepted declarations install operand fields. A native reader can retain a
 partially read value when it returns a zero cursor. Both guards must still agree. -/
@@ -53,27 +59,27 @@ structure Installation {α : Type} (allowed : α → Prop) (fields : α → α) 
   stored : allowed native → fields native = fields source
 
 abbrev CharacterInstallation (text : Source) (s : ParserState) (args : Bool) :=
-  Installation (NativeTextObjects.characterAllowed text s args) characterFields
+  Installation (fun v : NativeText.Atom => NativeTextObjects.characterAllowed text s args v.toValueResult) characterStored
 
 abbrev StringInstallation (text : Source) (s : ParserState) (args : Bool) :=
-  Installation (NativeTextObjects.stringAllowed text s args) stringFields
+  Installation (fun v : NativeText.Result => NativeTextObjects.stringAllowed text s args v.toExpressionResult) stringStored
 
 theorem CharacterInstallation.result {text s args native source} (same : CharacterInstallation text s args native source) :
     NativeTextObjects.finishCharacter text s args native = NativeTextObjects.finishCharacter text s args source := by
-  by_cases ok : NativeTextObjects.characterAllowed text s args native
+  by_cases ok : NativeTextObjects.characterAllowed text s args native.toValueResult
   · exact (character_fields ..).trans ((congrArg (NativeTextObjects.finishCharacter text s args) (same.stored ok)).trans
       (character_fields ..).symm)
   · simp only [NativeTextObjects.finishCharacter, ite_eq_right ok, ite_eq_right (fun h => ok (same.accepted.mpr h))]
 
 theorem StringInstallation.result {text s args native source} (same : StringInstallation text s args native source) :
     NativeTextObjects.finishString text s args native = NativeTextObjects.finishString text s args source := by
-  by_cases ok : NativeTextObjects.stringAllowed text s args native
+  by_cases ok : NativeTextObjects.stringAllowed text s args native.toExpressionResult
   · exact (string_fields ..).trans ((congrArg (NativeTextObjects.finishString text s args) (same.stored ok)).trans
       (string_fields ..).symm)
   · simp only [NativeTextObjects.finishString, ite_eq_right ok, ite_eq_right (fun h => ok (same.accepted.mpr h))]
 
-theorem characterPosition {text : Source} {s : ParserState} {args : Bool} {v : ValueResult} :
-    (NativeTextObjects.finishCharacter text s args v).position ≠ 0 ↔ NativeTextObjects.characterAllowed text s args v := by
+theorem characterPosition {text : Source} {s : ParserState} {args : Bool} {v : NativeText.Atom} :
+    (NativeTextObjects.finishCharacter text s args v).position ≠ 0 ↔ NativeTextObjects.characterAllowed text s args v.toValueResult := by
   unfold NativeTextObjects.finishCharacter
   split
   · rename_i allowed
@@ -81,8 +87,8 @@ theorem characterPosition {text : Source} {s : ParserState} {args : Bool} {v : V
   · rename_i denied
     exact ⟨fun falseCursor => False.elim (falseCursor rfl), fun h => False.elim (denied h)⟩
 
-theorem stringPosition {text : Source} {s : ParserState} {args : Bool} {v : ExpressionResult} :
-    (NativeTextObjects.finishString text s args v).position ≠ 0 ↔ NativeTextObjects.stringAllowed text s args v := by
+theorem stringPosition {text : Source} {s : ParserState} {args : Bool} {v : NativeText.Result} :
+    (NativeTextObjects.finishString text s args v).position ≠ 0 ↔ NativeTextObjects.stringAllowed text s args v.toExpressionResult := by
   unfold NativeTextObjects.finishString
   split
   · rename_i allowed
@@ -92,26 +98,26 @@ theorem stringPosition {text : Source} {s : ParserState} {args : Bool} {v : Expr
 
 /-- Rejection at the original declaration produces no candidate. On its
 successful branch the semantic reader must recover all installed fields. -/
-theorem CharacterInstallation.of_native {text : Source} {s : ParserState} {args : Bool} {native source : ValueResult}
-    (fields : NativeTextObjects.characterAllowed text s args native → characterFields native = characterFields source) :
+theorem CharacterInstallation.of_native {text : Source} {s : ParserState} {args : Bool} {native source : NativeText.Atom}
+    (fields : NativeTextObjects.characterAllowed text s args native.toValueResult → characterStored native = characterStored source) :
     CharacterInstallation text s args native
-      (if (NativeTextObjects.finishCharacter text s args native).position ≠ 0 then source else invalidValue) := by
-  by_cases keep : NativeTextObjects.characterAllowed text s args native
+      (if (NativeTextObjects.finishCharacter text s args native).position ≠ 0 then source else invalidValue.withNoReads) := by
+  by_cases keep : NativeTextObjects.characterAllowed text s args native.toValueResult
   · rw [ite_eq_left (characterPosition.mpr keep)]
-    have ok : NativeTextObjects.characterAllowed text s args (characterFields native) := keep
+    have ok : NativeTextObjects.characterAllowed text s args (characterStored native).toValueResult := keep
     rw [fields keep] at ok
     exact ⟨⟨fun _ => ok, fun _ => keep⟩, fields⟩
   · rw [ite_eq_right (fun nonzero => keep (characterPosition.mp nonzero))]
     exact ⟨⟨fun h => False.elim (keep h), fun impossible => False.elim (Nat.not_lt_zero _ impossible.2)⟩,
       fun h => False.elim (keep h)⟩
 
-theorem StringInstallation.of_native {text : Source} {s : ParserState} {args : Bool} {native source : ExpressionResult}
-    (fields : NativeTextObjects.stringAllowed text s args native → stringFields native = stringFields source) :
+theorem StringInstallation.of_native {text : Source} {s : ParserState} {args : Bool} {native source : NativeText.Result}
+    (fields : NativeTextObjects.stringAllowed text s args native.toExpressionResult → stringStored native = stringStored source) :
     StringInstallation text s args native
-      (if (NativeTextObjects.finishString text s args native).position ≠ 0 then source else invalidExpression) := by
-  by_cases keep : NativeTextObjects.stringAllowed text s args native
+      (if (NativeTextObjects.finishString text s args native).position ≠ 0 then source else NativeText.invalid) := by
+  by_cases keep : NativeTextObjects.stringAllowed text s args native.toExpressionResult
   · rw [ite_eq_left (stringPosition.mpr keep)]
-    have ok : NativeTextObjects.stringAllowed text s args (stringFields native) := keep
+    have ok : NativeTextObjects.stringAllowed text s args (stringStored native).toExpressionResult := keep
     rw [fields keep] at ok
     exact ⟨⟨fun _ => ok, fun _ => keep⟩, fields⟩
   · rw [ite_eq_right (fun nonzero => keep (stringPosition.mp nonzero))]
@@ -146,11 +152,11 @@ structure At (r : Readers) (file : OriginalFile) (s : ParserState) (before : Fac
       NativeBoolean.cursor (Mixed.checkBoolean (arrayBooleanGrammar s p g.booleans) (scope.caller ctx before)
         (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells))
   character : CharacterInstallation file.prefixBytes s arguments
-    (NativeTextObjects.characterResult r.text file.prefixBytes s before.cells catalog).toValueResult
-    (if accepted .character then NativeTextObjects.characterValueOf (NativeTextObjects.operand file s before ctx scope .character g) else invalidValue)
+    (NativeTextObjects.characterResult r.text file.prefixBytes s before.cells catalog)
+    (if accepted .character then NativeTextObjects.characterValueOf (NativeTextObjects.operand file s before ctx scope .character g) else invalidValue.withNoReads)
   string : StringInstallation file.prefixBytes s arguments
-    (NativeTextObjects.stringResult r.text file.prefixBytes s before.cells catalog).toExpressionResult
-    (if accepted .string then NativeTextObjects.stringValueOf (NativeTextObjects.operand file s before ctx scope .string g) else invalidExpression)
+    (NativeTextObjects.stringResult r.text file.prefixBytes s before.cells catalog)
+    (if accepted .string then NativeTextObjects.stringValueOf (NativeTextObjects.operand file s before ctx scope .string g) else NativeText.invalid)
 
 abbrev Control (file : OriginalFile) (s : ParserState) (before : Facts) (ctx : EntryContext) (scope : Scope) :=
   fun value : StoredObject => value.control file s (scope.caller ctx before)

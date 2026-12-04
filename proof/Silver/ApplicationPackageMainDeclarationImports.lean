@@ -8,9 +8,10 @@ public import Silver.ComposeEquations
 namespace Silver.ApplicationPackageMain
 open Compose Compose.Expressions ApplicationPackageDeclarations
 
-/-- The inherited equations are supplied by the existing composed source
-interpretation. They are required on the exact native domain; no successful
-Main parse or declaration-history restriction is assumed here. -/
+/-- The inherited equations supply declaration cursor and metadata observations
+on the full input domain. The Character and String observations project the
+installed binding state at every read effect. The current packed reader obtains
+its complete control state from WorkerScanner.readDeclarations. -/
 structure DeclarationLibraries where
   identity : IdentityLibraries
   helpers : HelperEquations identity.boundary.names.shared.composed

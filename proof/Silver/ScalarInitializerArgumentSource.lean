@@ -18,7 +18,7 @@ def read (text : Source) (state : ParserState) : ParserState :=
   let parts := argumentParts text state
   if !newNameAllowed text state parts.first parts.after true ||
       decide (parts.following = 0 ∨ state.names.length ≠ 0) then invalidState
-  else {addBinding state parts.first parts.after (value parts.following).toValueResult false parts.following with
+  else {addBinding state parts.first parts.after (value parts.following) false parts.following with
     dynamicFirst := parts.first, dynamicAfter := parts.after, directUses := state.directUses.set .argument true}
 
 theorem read_eq (text : Source) (state : ParserState) : read text state = argumentAt text state := rfl
