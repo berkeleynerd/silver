@@ -621,3 +621,11 @@ These checkpoints do not establish complete delivery assurance. The physical
 scanner/public endpoint joins, final native and Lean checkpoints, complete
 regression applicability, samples/tutorial/Rosetta and critical acceptance
 remain outstanding. The eight-CPU shared ceiling remains in force.
+
+
+The [independent correction review](reviews/review-procedure-report-repairs-1baf057332.md)
+accepts both report-policy repairs at `1baf057332`, confirms the 140-method
+managed run's source and binary fingerprints, and preserves the earlier
+#484–#490 implementation dispositions. It found no further code defect in that
+scope. Its acceptance remains separate from the outstanding complete native,
+public Lean/source and final application/sample validation.
