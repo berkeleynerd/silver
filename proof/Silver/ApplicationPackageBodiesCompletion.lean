@@ -151,6 +151,28 @@ def completionReturn (calls : CompletionCalls) (text : Source) (context : ParseC
     if result.scan.position = 0 ∨ result.writes ≠ PackageBindings.emptyStateSet then none else some result
   else some result
 
+def completionEffects (item : PackageBindings.Routine) (scan : ApplicationScan) :
+    Option ProcedureBindings.EffectSummary :=
+  if item.kind = .procedure then some scan.completedEffects else none
+
+def finishedItem (item : PackageBindings.Routine) (after : Nat) (scan : ApplicationScan) : PackageBindings.Routine :=
+  {item with
+    bodyAfter := after
+    mayRead := scan.reads
+    mayWrite := scan.writes
+    assigned := scan.scan.assigned
+    effectSummary := (completionEffects item scan).getD item.effectSummary}
+
+def finishedInfo (info : PackageBindings.Metadata) (index : Nat) (item : PackageBindings.Routine)
+    (effects : Option ProcedureBindings.EffectSummary := none) : PackageBindings.Metadata :=
+  {info with
+    routines := info.routines.set (index - 1) item
+    completed := index
+    assigned := info.assigned || item.assigned
+    directUses := match effects with
+      | none => info.directUses
+      | some summary => info.directUses.union summary.directUses}
+
 def completionFooter (calls : CompletionCalls) (text : Source) (globals : ParserState)
     (info : PackageBindings.Metadata) (index : Nat) (item : PackageBindings.Routine)
     (result : ApplicationScan) : CompletionResult :=
@@ -160,16 +182,8 @@ def completionFooter (calls : CompletionCalls) (text : Source) (globals : Parser
   if following ≤ globals.position ∨ calls.sameName text ⟨first, last⟩ item.bodyName ≠ true then
     completionFailed info
   else
-    let item := {item with
-      bodyAfter := following
-      mayRead := result.reads
-      mayWrite := result.writes
-      assigned := result.scan.assigned}
     ⟨{globals with position := following},
-      {info with
-        routines := info.routines.set (index - 1) item
-        completed := index
-        assigned := info.assigned || item.assigned}⟩
+      finishedInfo info index (finishedItem item following result) (completionEffects item result)⟩
 
 def uncheckedCompletionBody (calls : CompletionCalls) (text : Source) (globals : ParserState)
     (info : PackageBindings.Metadata) (index : Nat) (item : PackageBindings.Routine)

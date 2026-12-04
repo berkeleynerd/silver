@@ -16,12 +16,6 @@ def footerName (calls : CompletionCalls) (text : Source) (scan : ApplicationScan
 def footerAfter (calls : CompletionCalls) (text : Source) (scan : ApplicationScan) : Nat :=
   calls.takeToken text (footerName calls text scan).after (.symbol ";")
 
-def finishedItem (item : Routine) (after : Nat) (scan : ApplicationScan) : Routine :=
-  {item with bodyAfter := after, mayRead := scan.reads, mayWrite := scan.writes, assigned := scan.scan.assigned}
-
-def finishedInfo (info : Metadata) (index : Nat) (item : Routine) : Metadata :=
-  {info with routines := info.routines.set (index - 1) item, completed := index, assigned := info.assigned || item.assigned}
-
 /-- A successful Completion exposes the original tail, optional function
 return, exact declared footer and the metadata fields written by that footer. -/
 structure CompletionBodyRead (calls : CompletionCalls) (text : Source) (globals : ParserState)
@@ -29,12 +23,23 @@ structure CompletionBodyRead (calls : CompletionCalls) (text : Source) (globals 
   returned : ApplicationScan
   valid : calls.validState text state.frame = true
   dispatchPresent : (completionDispatch calls text info item state).scan.position ≠ 0
-  readReturn : completionReturn calls text (completionContextOf calls state) info item
+  selectedReturn : completionReturn calls text (completionContextOf calls state (decide (item.kind = .procedure))) info item
     (completionDispatch calls text info item state) = some returned
   named : calls.sameName text (footerName calls text returned) item.bodyName = true
   advances : globals.position < footerAfter calls text returned
   globalsAfter : result.globals = {globals with position := footerAfter calls text returned}
   stored : result.info = finishedInfo info index (finishedItem item (footerAfter calls text returned) returned)
+    (completionEffects item returned)
+
+/-- Functions enter their return operand in the default mode. Procedures
+return the statement scan directly, so their return step ignores the context. -/
+theorem CompletionBodyRead.readReturn {calls text globals info index item state result}
+    (read : CompletionBodyRead calls text globals info index item state result) :
+    completionReturn calls text (completionContextOf calls state) info item
+      (completionDispatch calls text info item state) = some read.returned := by
+  cases kind : item.kind with
+  | function => simpa only [kind, reduceCtorEq, decide_false] using read.selectedReturn
+  | procedure => simpa only [completionReturn, kind, reduceCtorEq, ↓reduceIte] using read.selectedReturn
 
 theorem completion_body_read {calls : CompletionCalls} {text : Source} {globals : ParserState} {info : Metadata}
     {index : Nat} {item : Routine} {state : InitializationFrame} {result : CompletionResult}
@@ -63,7 +68,7 @@ private theorem finished_tables {original info : Metadata} (tables : CompletedTa
     (ending : Nat) (scan : ApplicationScan) :
     let id := original.completed + 1
     let item := finishedItem (info.routineAt id) ending scan
-    CompletedTables original (finishedInfo info id item) := by
+    CompletedTables original (finishedInfo info id item (completionEffects (info.routineAt id) scan)) := by
   let id := original.completed + 1
   let item := finishedItem (info.routineAt id) ending scan
   have same : routineDeclaration item = routineDeclaration (info.routineAt id) := rfl
