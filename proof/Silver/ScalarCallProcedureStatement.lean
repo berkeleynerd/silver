@@ -137,15 +137,15 @@ theorem Statement.progress {call : Statement} {ctx : ParseContext} {env : Statem
     obtain ⟨returned, _, copy⟩ := Option.bind_eq_some_iff.mp rest
     obtain ⟨shared, copied, done⟩ := Option.bind_eq_some_iff.mp copy
     cases done
-    exact ⟨rfl, rfl, ⟨returned.events, rfl⟩,
-      fun _ fixed => outputs_readonly frame.unique targets copied fixed⟩
+    exact Loops.Progress.ofAppend rfl rfl ⟨returned.events, rfl⟩
+      (fun _ fixed => outputs_readonly frame.unique targets copied fixed)
   | libraryCall identity p routine =>
     obtain ⟨inputs, _, rest⟩ := Option.bind_eq_some_iff.mp ran
     obtain ⟨entry, _, invoke⟩ := Option.bind_eq_some_iff.mp rest
     obtain ⟨⟨globals, returned⟩, _, copy⟩ := Option.bind_eq_some_iff.mp invoke
     obtain ⟨shared, copied, done⟩ := Option.bind_eq_some_iff.mp copy
     cases done
-    refine ⟨rfl, rfl, ⟨returned.events, rfl⟩, ?_⟩
+    refine Loops.Progress.ofAppend rfl rfl ⟨returned.events, rfl⟩ ?_
     intro index fixed
     exact (outputs_readonly frame.unique targets copied fixed).trans
       (replaceGlobals_readonly frame state.shared _ fixed)
