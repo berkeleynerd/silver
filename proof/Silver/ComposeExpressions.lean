@@ -28,7 +28,7 @@ structure Primitives where
 
 inductive Ty
   | number | integer | truth | source | spelling | token | form | operation
-  | binding | names | state | value | bindingValue | result | scan | decimal
+  | binding | names | state | value | bindingValue | textResult | result | scan | decimal
   | scalarNames | scalarBinding | scalarResult | scalarLiteral | interval | scalarConstraint
   | arrayMetadata | arrayTypes | arrayBinding | arrayType | arrayInitials | arrayEnv
   | subtypeNames | subtypeBinding | callHiding | booleanNames | nameReference
@@ -40,7 +40,7 @@ inductive Ty
   | .number => Nat | .integer => Int | .truth => Bool | .source => Source | .spelling => String
   | .token => ShellToken | .form => Form | .operation => Names.Operation | .binding => BindingInfo
   | .names => BindingEnvironment | .state => ParserState
-  | .value => ValueResult | .bindingValue => BindingValue | .result => ExpressionResult | .scan => ExpressionState
+  | .value => ValueResult | .bindingValue => BindingValue | .textResult => TextResult | .result => ExpressionResult | .scan => ExpressionState
   | .decimal => Guarded.DecimalResult
   | .scalarNames => ScalarExpression.Environment | .scalarBinding => ScalarExpression.Binding
   | .scalarResult => ScalarExpression.Result | .scalarLiteral => ScalarLiteral.Result
@@ -60,7 +60,7 @@ inductive Ty
 def Ty.default : (ty : Ty) → ty.meaning
   | Ty.number => 0 | Ty.integer => 0 | Ty.truth => false | Ty.source => [] | Ty.spelling => ""
   | Ty.token => .symbol ";" | Ty.form => .direct | Ty.operation => .output | Ty.binding => {}
-  | Ty.names => [] | Ty.state => invalidState | Ty.value => invalidValue | Ty.bindingValue => invalidValue.withNoReads
+  | Ty.names => [] | Ty.state => invalidState | Ty.value => invalidValue | Ty.bindingValue => invalidValue.withNoReads | Ty.textResult => invalidExpression.withNoReads
   | Ty.result => invalidExpression | Ty.scan => invalidExpressionState | Ty.decimal => ⟨0, 0⟩
   | Ty.scalarNames => [] | Ty.scalarBinding => ScalarExpression.emptyBinding
   | Ty.scalarResult => ScalarExpression.invalid | Ty.scalarLiteral => ScalarLiteral.invalid
@@ -77,7 +77,7 @@ inductive Function
   | characterLiteral
   | guardedAt
   | indexed
-  | characterValue
+  | characterValue | characterOperand
   | concatenatedFirst
   | concatenatedLast
   | characterDeclaration
@@ -120,7 +120,7 @@ inductive Function
   | fits
   | comparison
   | tail
-  | expression
+  | expression | stringOperand
   | target
   | dynamic
   | assignmentValue
@@ -144,7 +144,7 @@ def Function.name : Function → String
   | .characterLiteral => "character_literal_after"
   | .guardedAt => "guarded_at"
   | .indexed => "indexed_at"
-  | .characterValue => "character_at"
+  | .characterValue | .characterOperand => "character_at"
   | .concatenatedFirst => "concatenated_first"
   | .concatenatedLast => "concatenated_last"
   | .characterDeclaration => "character_declaration_at"
@@ -213,7 +213,7 @@ def Function.name : Function → String
   | .fits => "fits"
   | .comparison => "comparison_at"
   | .tail => "expression_tail"
-  | .expression => "expression_at"
+  | .expression | .stringOperand => "expression_at"
   | .target => "target_at"
   | .dynamic => "dynamic_at"
   | .assignmentValue => "assignment_at"
@@ -237,6 +237,7 @@ def Function.name : Function → String
   | .guardedAt => .arrow .source (.arrow .number (.arrow .number (.arrow .number (.arrow .truth (.arrow .truth .truth)))))
   | .indexed => .arrow .source (.arrow .number (.arrow .names (.arrow .scalarNames (.arrow .arrayMetadata (.arrow .arrayInitials (.arrow .truth (.arrow .truth (.arrow .number .value))))))))
   | .characterValue => .arrow .source (.arrow .number (.arrow .names (.arrow .scalarNames (.arrow .arrayMetadata (.arrow .arrayInitials (.arrow .truth .value))))))
+  | .characterOperand => .arrow .source (.arrow .number (.arrow .names (.arrow .scalarNames (.arrow .arrayMetadata (.arrow .arrayInitials (.arrow .truth .bindingValue))))))
   | .concatenatedFirst => .arrow .scan (.arrow .value .interval)
   | .concatenatedLast => .arrow .scan (.arrow .value .interval)
   | .characterDeclaration => .arrow .source (.arrow .state (.arrow .truth .state))
@@ -307,6 +308,7 @@ def Function.name : Function → String
   | .comparison => .arrow .source (.arrow .state .state)
   | .tail => .arrow .source (.arrow .names (.arrow .scan (.arrow .scalarNames (.arrow .truth (.arrow .arrayMetadata (.arrow .arrayInitials (.arrow .truth (.arrow .number .result))))))))
   | .expression => .arrow .source (.arrow .number (.arrow .names (.arrow .scalarNames (.arrow .truth (.arrow .arrayMetadata (.arrow .arrayInitials (.arrow .truth (.arrow .number .result))))))))
+  | .stringOperand => .arrow .source (.arrow .number (.arrow .names (.arrow .scalarNames (.arrow .truth (.arrow .arrayMetadata (.arrow .arrayInitials (.arrow .truth (.arrow .number .textResult))))))))
   | .target => .arrow .source (.arrow .state (.arrow .truth (.state)))
   | .dynamic => .arrow .source (.arrow .state (.state))
   | .assignmentValue => .arrow .source (.arrow .state (.state))
@@ -324,6 +326,17 @@ structure Calls where
   primitive : Primitives
   function : (symbol : Function) → symbol.type.meaning
 
+/-- Project the historical geometry-only declaration semantics into the shared
+guard/binding program. The current physical declarations supply their own complete
+operands. No equation for those operands follows from a geometry reader. -/
+def Calls.geometryReaders (calls : Calls) : Calls :=
+  {calls with function := fun
+    | .characterOperand => fun text pos names scalars arrays initials elaborating =>
+        (calls.function .characterValue text pos names scalars arrays initials elaborating).withNoReads
+    | .stringOperand => fun text pos names scalars hidden arrays initials elaborating first =>
+        (calls.function .expression text pos names scalars hidden arrays initials elaborating first).withNoReads
+    | symbol => calls.function symbol}
+
 /-- Lexical symbols are projected from the established lexical interface.
 Every recognizer helper is left arbitrary. -/
 def Calls.get (calls : Calls) : (symbol : Function) → symbol.type.meaning
@@ -337,6 +350,7 @@ def Calls.get (calls : Calls) : (symbol : Function) → symbol.type.meaning
   | .guardedAt => calls.function .guardedAt
   | .indexed => calls.function .indexed
   | .characterValue => calls.function .characterValue
+  | .characterOperand => calls.function .characterOperand
   | .concatenatedFirst => calls.function .concatenatedFirst
   | .concatenatedLast => calls.function .concatenatedLast
   | .characterDeclaration => calls.function .characterDeclaration
@@ -407,6 +421,7 @@ def Calls.get (calls : Calls) : (symbol : Function) → symbol.type.meaning
   | .comparison => calls.function .comparison
   | .tail => calls.function .tail
   | .expression => calls.function .expression
+  | .stringOperand => calls.function .stringOperand
   | .target => calls.function .target
   | .dynamic => calls.function .dynamic
   | .assignmentValue => calls.function .assignmentValue
@@ -669,9 +684,11 @@ def Field.get : Field a b → a.meaning → b.meaning
   | .decimalValue, value => value.value
 
 inductive Expr : Ty → Type
-  /-- The old scalar-free readers return only admission geometry. -/
-  | withNoReads : Expr .value → Expr .bindingValue
+  /-- Valid only for an aggregate that explicitly writes Reads => No_Reads. -/
+  | explicitNoReads : Expr .value → Expr .bindingValue
   | bindingFields : Expr .bindingValue → Expr .value
+  | resultFields : Expr .textResult → Expr .result
+  | stringBinding : Expr .textResult → Expr .bindingValue
   | nativeBinding : Expr .number → Expr .number → Expr .number → Expr .number → Expr .truth → Expr .truth → Expr .truth → Expr .integer → Expr .integer → Expr .binding
   | nativeValue (after valueFirst minimumLength staticLength : Expr .number)
       (dynamicSeen nonliteralSeen emptyValue : Expr .truth) (reference operands : Expr .number)
@@ -886,11 +903,22 @@ def updated (base : List String) (fields : List (String × List String)) : List 
   ["("] ++ base ++ ["with", "delta"] ++
     List.flatten (List.intersperse [","] (fields.map fun (field,value) => [field,"=>"] ++ value)) ++ [")"]
 
+/-- Only this native aggregate branch emits the named No_Reads field. -/
+def Expr.hasExplicitNoReads : Expr .value → Bool
+  | .nativeValue _ _ _ _ _ _ _ _ _ _ _ true => true
+  | _ => false
+
 /-- Application uses a token-list spine so nested typed applications render as
 one ordinary Ada call, without changing the meaning of argument evaluation. -/
 def Expr.render : Expr ty → List String
-  | .withNoReads v => v.render
-  | .bindingFields v => v.render
+  | .explicitNoReads v => if v.hasExplicitNoReads then v.render else []
+  | .bindingFields v | .resultFields v => v.render
+  | .stringBinding v =>
+      let field (name : String) := v.render ++ [".", name]
+      aggregate [("after", field "after"), ("value_first", ["0"]), ("minimum_length", field "minimum_length"),
+        ("static_length", field "static_length"), ("dynamic_seen", field "dynamic_count" ++ ["=", "1"]),
+        ("nonliteral_seen", field "named_seen"), ("empty_value", field "empty_value"), ("reference", ["0"]),
+        ("operands", ["1"]), ("first_index", field "first_index"), ("last_index", field "last_index"), ("reads", field "reads")]
   | .nativeBinding a b c d e f isCharacter first last => aggregate [("first",a.render),("after",b.render),("value_first",c.render), ("static_length",d.render),("dynamic",e.render),("mutable",f.render), ("is_character",isCharacter.render),("first_index",first.render),("last_index",last.render)]
   | .nativeValue a b m c d n e r operands first last includeNoReads =>
       aggregate ([("after",a.render),("value_first",b.render),("minimum_length",m.render),("static_length",c.render),
@@ -1127,8 +1155,12 @@ def firstFlag (text : Source) (member : Source → Form → Bool) (flag : Form �
     (allForms.takeWhile fun previous => previous != form).all (fun previous => !member text previous)
 
 def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
-  | .withNoReads v => (v.eval calls locals).withNoReads
+  | .explicitNoReads v => (v.eval calls locals).withNoReads
   | .bindingFields v => (v.eval calls locals).toValueResult
+  | .resultFields v => (v.eval calls locals).toExpressionResult
+  | .stringBinding v =>
+      let value := v.eval calls locals
+      value.toExpressionResult.value.withReads value.reads
   | .nativeBinding a b c d e f isCharacter first last => ⟨a.eval calls locals, b.eval calls locals, c.eval calls locals, d.eval calls locals, e.eval calls locals, f.eval calls locals, isCharacter.eval calls locals, first.eval calls locals, last.eval calls locals⟩
   | .nativeValue a b m c d n e r operands first last _ => ⟨a.eval calls locals, b.eval calls locals, m.eval calls locals, c.eval calls locals, d.eval calls locals, n.eval calls locals, e.eval calls locals, r.eval calls locals, operands.eval calls locals, first.eval calls locals, last.eval calls locals⟩
   | .nativeResult a m b c d e first last => ⟨a.eval calls locals, m.eval calls locals, b.eval calls locals, c.eval calls locals, d.eval calls locals, e.eval calls locals, first.eval calls locals, last.eval calls locals⟩
@@ -1499,7 +1531,8 @@ def addBindingBody : Expr .state :=
 def stringDeclarationBody : Expr .state :=
   let text : Expr .source := .variable "text"
   let state : Expr .state := .variable "state"
-  let value : Expr .result := .variable "value"
+  let result : Expr .textResult := .variable "value"
+  let value := Expr.resultFields result
   let first : Expr .number := .variable "first"
   let after : Expr .number := .variable "after"
   let take (p : Expr .number) (t : ShellToken) := Expr.app (.app (.app (.function .takeToken) text) p) (.token t)
@@ -1509,7 +1542,7 @@ def stringDeclarationBody : Expr .state :=
     .local "constant_after" "literal_position" (take (.variable "colon_after") (.word "constant")) <|
     .local "type_after" "literal_position" (take (.group <| .ite (.ne (.variable "constant_after") (.number 0))
       (.variable "constant_after") (.variable "colon_after")) (.word "string")) <|
-    .local "value" "expression_result" (.app (.app (.app (.app (.app (.app (.app (.app (.app (.function .expression) text)
+    .local "value" "expression_result" (.app (.app (.app (.app (.app (.app (.app (.app (.app (.function .stringOperand) text)
       (take (.variable "type_after") (.symbol ":="))) (.field .stateNames state)) (.field .stateScalarNames state))
       (.orElse (.orElse (.group (.andThen (.andThen (.ne first (.number 0)) (.gt after first)) (.eq (take first (.word "integer")) after)))
         (.app (.app (.function .booleanHidesInteger) text) (.field .stateBooleanNames state))) (.field .hiddenInteger (.field .stateHiding state)))) (.field .arrayNames (.field .stateArrayNames state))) (.field .arrayValues (.field .stateArrayNames state))) (.truth true)) (.field .stateContextFirst state)) <|
@@ -1535,9 +1568,7 @@ def stringDeclarationBody : Expr .state :=
         (.field .intervalLower (.field .resultFirstIndex value)))
         (.field .intervalLower (.field .resultLastIndex value))) (.add (.count (.field .stateNames state)) (.number 1)))) .invalid
       (.app (.app (.app (.app (.app (.app (.function .addBinding) state) first) after)
-        (.withNoReads <| .nativeValue (.field .resultAfter value) (.number 0) (.field .resultMinimum value) (.field .resultLength value)
-          (.eq (.field .resultDynamic value) (.number 1)) (.field .resultNamed value) (.field .resultEmpty value) (.number 0) (.number 1)
-          (.field .resultFirstIndex value) (.field .resultLastIndex value)))
+        (.stringBinding result))
         (.eq (.variable "constant_after") (.number 0))) (.variable "following"))
 
 def scalarConstraintBody : Expr .scalarConstraint :=
@@ -1782,7 +1813,7 @@ def argumentBody : Expr .state :=
       (.not <| .app (.app (.app (.app (.app (.function .newName) text) state) first) after) (.truth true))
       (.eq following (.number 0))) (.ne (.count (.field .stateNames state)) (.number 0))) .invalid
       (.stateDynamic (.app (.app (.app (.app (.app (.app (.function .addBinding) state) first) after)
-        (.withNoReads <| .nativeValue following (.number 0) (.number 0) (.number 0) (.truth true) (.truth true) (.truth false) (.number 0) (.number 1)
+        (.explicitNoReads <| .nativeValue following (.number 0) (.number 0) (.number 0) (.truth true) (.truth true) (.truth false) (.number 0) (.number 1)
           (.singleton (.integerNumber 1)) (.interval (.integerNumber 0) .maximumLength) (includeNoReads := true))) (.truth false)) following) first after state)
 
 def declarationsBody : Expr .state :=
@@ -1977,8 +2008,8 @@ def Function.isLexical : Function → Bool
 are names; parenthesized expressions and unqualified aggregates are not.
 Delta-aggregate bases that are not also selected retain their existing rules. -/
 def Expr.prefix : Expr ty → Bool
-  | .withNoReads v => v.prefix
-  | .bindingFields v => v.prefix
+  | .explicitNoReads _ => false
+  | .bindingFields v | .resultFields v => v.prefix
   | .wideMaximum _ _ | .valueNumber _ | .valueInteger _ | .capacityInteger _ |
     .singleton _ | .joinInterval _ _ | .minimumInteger | .maximumInteger | .maximumLength |
     .lexTrivia _ _ | .lexLiteralEnd _ _ | .lexLiteralLength _ _ | .lexIdentifier _ _ |
@@ -1999,8 +2030,9 @@ def Expr.prefix : Expr ty → Bool
 /-- Ada 2022 expression categories. Renderers preserve explicit grouping;
 these checks prevent a flattened tree from changing precedence or association. -/
 def Expr.primary : Expr ty → Bool
-  | .withNoReads v => v.primary
-  | .bindingFields v => v.primary
+  | .explicitNoReads v => v.hasExplicitNoReads
+  | .bindingFields v | .resultFields v => v.primary
+  | .stringBinding _ => true
   | .nativeBinding _ _ _ _ _ _ _ _ _ => true
   | .nativeValue _ _ _ _ _ _ _ _ _ _ _ _ => true
   | .nativeResult _ _ _ _ _ _ _ _ => true
@@ -2084,7 +2116,7 @@ def localType : (ty : Ty) → String → Bool
   | .nameReference, name => name == "scalar_expressions.name_reference"
   | .truth, name => name == "boolean"
   | .value, name | .bindingValue, name => name == "value_result"
-  | .result, name => name == "expression_result"
+  | .result, name | .textResult, name => name == "expression_result"
   | .scan, name => name == "expression_state"
   | _, _ => false
 
@@ -2115,8 +2147,9 @@ def Expr.qualifierDefaultSpine : Expr ty → Nat → Bool
   | _, _ => false
 
 def Expr.wellFormed : Expr ty → Bool
-  | .withNoReads v => v.wellFormed && v.expression
-  | .bindingFields v => v.wellFormed && v.expression
+  | .explicitNoReads v => v.hasExplicitNoReads && v.wellFormed
+  | .bindingFields v | .resultFields v => v.wellFormed && v.expression
+  | .stringBinding v => v.wellFormed && v.prefix
   | .nativeBinding a b c d e f isCharacter first last => a.wellFormed && b.wellFormed && c.wellFormed && d.wellFormed && e.wellFormed && f.wellFormed && isCharacter.wellFormed && first.wellFormed && last.wellFormed
   | .nativeValue a b m c d n e r operands first last _ => a.wellFormed && b.wellFormed && m.wellFormed && c.wellFormed && d.wellFormed && n.wellFormed && e.wellFormed && r.wellFormed && operands.wellFormed && first.wellFormed && last.wellFormed
   | .nativeResult a m b c d e first last => a.wellFormed && m.wellFormed && b.wellFormed && c.wellFormed && d.wellFormed && e.wellFormed && first.wellFormed && last.wellFormed
@@ -2348,6 +2381,13 @@ private theorem indexed_and_attribute_prefixes :
     (Expr.byteAt (.variable "text") (.number 1)).wellFormed = true ∧
     (Expr.spellingLength (.tokenSpelling (.token (.symbol ":")))).wellFormed = true := by decide +kernel
 
+private theorem explicit_binding_reads :
+    (Expr.explicitNoReads (.variable "value")).wellFormed = false ∧
+    (Expr.explicitNoReads (.bindingFields (.variable "value"))).wellFormed = false ∧
+    (Expr.explicitNoReads (.bindingFields (.variable "value"))).render = [] ∧
+    (Expr.stringBinding (.group (.variable "value"))).wellFormed = false ∧
+    (Expr.stringBinding (.variable "value")).wellFormed = true := by decide +kernel
+
 private theorem aggregate_base_categories :
     (Expr.stateBinding (.group .initial) (.number 1) (.variable "info") (.variable "value")).wellFormed = false ∧
     (Expr.subtypeAppend (.group (.variable "subtypes")) (.number 1) (.number 2)
@@ -2426,8 +2466,8 @@ def Scope.contains (scope : Scope) (name : String) (ty : Ty) : Bool :=
   ((scope.find? (fun item => item.1 == name)).map Prod.snd) == some ty
 
 def Expr.scoped (scope : Scope) : Expr ty → Bool
-  | .withNoReads v => v.scoped scope
-  | .bindingFields v => v.scoped scope
+  | .explicitNoReads v => v.hasExplicitNoReads && v.scoped scope
+  | .bindingFields v | .resultFields v | .stringBinding v => v.scoped scope
   | .nativeBinding a b c d e f isCharacter first last => a.scoped scope && b.scoped scope && c.scoped scope && d.scoped scope && e.scoped scope && f.scoped scope && isCharacter.scoped scope && first.scoped scope && last.scoped scope
   | .nativeValue a b m c d n e r operands first last _ => a.scoped scope && b.scoped scope && m.scoped scope && c.scoped scope && d.scoped scope && n.scoped scope && e.scoped scope && r.scoped scope && operands.scoped scope && first.scoped scope && last.scoped scope
   | .nativeResult a m b c d e first last => a.scoped scope && m.scoped scope && b.scoped scope && c.scoped scope && d.scoped scope && e.scoped scope && first.scoped scope && last.scoped scope

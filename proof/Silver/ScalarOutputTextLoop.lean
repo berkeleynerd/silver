@@ -13,9 +13,6 @@ set_option maxRecDepth 4096
 structure Scan extends ExpressionState where
   reads : ReadEffect
 
-structure Result extends ExpressionResult where
-  reads : ReadEffect
-
 inductive Action | invalid | unchanged | opened (after : Nat) | operand | join (after : Nat) | closed (after : Nat) | complete
 
 def choose (text : Source) (elaborating : Bool) (state : ExpressionState) (atom : ValueResult) : Action :=
