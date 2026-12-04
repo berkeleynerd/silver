@@ -5782,6 +5782,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
          and then Object_Observation_Agreement (Raw, L, Text, R),
        Post => Raw_Object_Policy (Raw, L, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) = Object_Policy (Text, R, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
    is
+      --  Mixed_Dependencies proves the two predicates equal for each Check.
+      --  Keep that equality available as the loop accumulates its prefix.
+      pragma Annotate
+        (GNATprove, Hide_Info, "Expression_Function_Body", Raw_Dependencies_Spec);
+      pragma Annotate
+        (GNATprove, Hide_Info, "Expression_Function_Body", Dependencies_Spec);
       pragma Annotate
         (GNATprove, Hide_Info, "Expression_Function_Body", Raw_List_Spec);
       pragma Annotate
@@ -5920,6 +5926,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         (GNATprove, Hide_Info, "Expression_Function_Body", Application_Metadata.Valid);
       pragma Annotate
         (GNATprove, Hide_Info, "Expression_Function_Body", Application_Metadata.Owned_Views_Match);
+      --  Dependencies_OK returns the exact predicate used by Object_Policy.
+      pragma Annotate
+        (GNATprove, Hide_Info, "Expression_Function_Body", Dependencies_Spec);
    begin
       if not Application_Metadata.Valid (Source, Context)
         or else not Application_Metadata.Owned_Views_Match (Context, Functions, Procedures)

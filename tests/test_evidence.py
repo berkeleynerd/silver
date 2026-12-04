@@ -1113,6 +1113,7 @@ class CompilerHideInfoPolicyTests(unittest.TestCase):
 
     def test_exact_caller_local_hide_info_targets_and_ada_layout(self) -> None:
         for target in ("Raw_List_Spec", "List_Spec", "rAw_LiSt_SpEc", "LIST_SPEC",
+                       "Raw_Dependencies_Spec", "Dependencies_Spec",
                        "Initializer_Message", "Raw_Initializer_Message",
                        "Procedure_Output_Message", "Raw_Procedure_Output_Message",
                        "Termination_Policy", "Initialization_Policy",
@@ -1133,7 +1134,8 @@ class CompilerHideInfoPolicyTests(unittest.TestCase):
         audit_source_policy(self.path)
 
     def test_hide_info_requires_exact_complete_pragma(self) -> None:
-        for target in ("Raw_List_Spec", "Formal_Advisory_Message",
+        for target in ("Raw_List_Spec", "Raw_Dependencies_Spec", "Dependencies_Spec",
+                       "Formal_Advisory_Message",
                        "Raw_Formal_Advisory_Message", "Object_Policy", "Raw_Object_Policy",
                        "Application_Metadata.Valid", "Application_Metadata.Owned_Views_Match"):
             safe = f'pragma Annotate (GNATprove, Hide_Info, "Expression_Function_Body", {target});'
