@@ -77,3 +77,24 @@ report body with two workers on CPUs 0–1. The separate historical native
 workspace is preparing `--unit silver_output_profile.adb` on CPUs 2–3.
 The report projection and library callers, complete compiler/runtime and
 Lean/source assurance, and final application and regression replay remain open.
+
+## Alt-Ergo memory exits in the selected contracts
+
+Ten Alt-Ergo attempts returned allocator errors during four successful helper
+checks. Linux run `20261204T151041-0b25336660a4` exported the original Why3
+queries on one worker. The query bytes, timeout salt, solver arguments and
+solver hash reproduce all ten original wrapper cache keys. Each key retrieves
+the captured error response from that helper's time window. The export ran no
+solver. [Attribution manifest](solver-attribution.json) · [Original inputs, queries, responses and export log](solver-attribution.tar.gz)
+
+| Helper | Ada location in `silver_library_reports.adb` | Alt-Ergo memory exits | Valid sibling |
+| --- | --- | ---: | --- |
+| `Audit_Normalized_Report` | Assertion at 6046:23 | 4 | Z3 |
+| `Dependencies_OK` | Invariant preservation at 2450:33 and 2452:23, loop variant at 2454:31 | 3 | CVC5 and Z3 |
+| `Mixed_Dependencies_From` | Postcondition at 5528:16 | 2 | Z3 |
+| `Mixed_Object` | Postcondition at 5806:16 | 1 | CVC5 and Z3 |
+
+Three branches of the assertion at 6046:23 have the same normalized sibling
+step count. The manifest gives their exact Why3 goals and all three possible
+raw check-tree paths for each. All ten attempts have an identified source
+obligation and a valid sibling in the original selected proof.

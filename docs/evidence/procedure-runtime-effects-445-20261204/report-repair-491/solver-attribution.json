@@ -1,0 +1,480 @@
+{
+  "source": "src/silver_library_reports.adb",
+  "source_sha256": "fea0ff27bb4902fc97aa9e34d2f96de15f45c01889016a710e04989bb5e738bd",
+  "platform": "linux-x86_64",
+  "export_run": "20261204T151041-0b25336660a4",
+  "export_context": "Separate main-checkout Alire context, one managed worker on CPU 5. The exporter reads the original feature-worktree inputs, Why3 binary, configuration and solver cache. It runs no solver.",
+  "method": "Private Why3 session output from the retained GNAT input, shapes and session, filtering only proof attempts. No solver executes. The captured wrapper arguments, timeout salt, driver query and solver hash identify each cache key.",
+  "candidate_queries": 14,
+  "confirmed_memory_exits": 10,
+  "why3_sha256": "74c39f8119b83fe19a2e5ea590dca7775be5b69efd37d358825b71726e8b2888",
+  "alt_ergo_sha256": "b21825912f28802662caee0005e4ea761a5087ce8c21f4dae510ae21bcc34189",
+  "wrapper_suffix_member": null,
+  "canonical_proof_options": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "original_run_by_helper": {
+    "Audit_Normalized_Report": "20261204T144431-2b9688d24e68",
+    "Dependencies_OK": "20261204T142925-2d5a549e0624",
+    "Mixed_Dependencies_From": "20261204T143148-d52f4e1343f2",
+    "Mixed_Object": "20261204T143852-c83f0ab8c61a"
+  },
+  "confirmed_per_helper": {
+    "Audit_Normalized_Report": 4,
+    "Dependencies_OK": 3,
+    "Mixed_Dependencies_From": 2,
+    "Mixed_Object": 1
+  },
+  "confirmed": [
+    {
+      "helper": "Audit_Normalized_Report",
+      "run": "20261204T144431-2b9688d24e68",
+      "goal": "def'vc.123",
+      "source": {
+        "check_col": 23,
+        "check_file": "silver_library_reports.adb",
+        "check_line": 6046,
+        "rule": "VC_ASSERT",
+        "severity": "info"
+      },
+      "raw_tree_path_candidates": [
+        [
+          3
+        ],
+        [
+          9
+        ],
+        [
+          15
+        ]
+      ],
+      "valid_siblings": [
+        "Z3"
+      ],
+      "cache_key": "20990c4c1e91d2789a6a8b168eb41fe662b349b0",
+      "query_sha256": "09441f70fdf940d091c38568b079ecace9a6146fe95796a15df44d146bd5946b",
+      "response_sha256": "3748e7f8c058ceb21b461d6530a84cc34c612e452d97b9bd1e5961f8fa194182",
+      "query": "Audit_Normalized_Report/20990c4c1e91d2789a6a8b168eb41fe662b349b0.query.gz",
+      "response": "Audit_Normalized_Report/20990c4c1e91d2789a6a8b168eb41fe662b349b0.solver-output.gz",
+      "cache_mtime": "2026-12-04T14:48:05.293726+00:00"
+    },
+    {
+      "helper": "Audit_Normalized_Report",
+      "run": "20261204T144431-2b9688d24e68",
+      "goal": "def'vc.129",
+      "source": {
+        "check_col": 23,
+        "check_file": "silver_library_reports.adb",
+        "check_line": 6046,
+        "rule": "VC_ASSERT",
+        "severity": "info"
+      },
+      "raw_tree_path_candidates": [
+        [
+          3
+        ],
+        [
+          9
+        ],
+        [
+          15
+        ]
+      ],
+      "valid_siblings": [
+        "Z3"
+      ],
+      "cache_key": "3f621465e31deef9d2994c35dea44d45344f1e70",
+      "query_sha256": "63c4b13859a55a876c31fb6b1b15f6aba5365e1f3d1b8866f5cfd5a603648b92",
+      "response_sha256": "3748e7f8c058ceb21b461d6530a84cc34c612e452d97b9bd1e5961f8fa194182",
+      "query": "Audit_Normalized_Report/3f621465e31deef9d2994c35dea44d45344f1e70.query.gz",
+      "response": "Audit_Normalized_Report/3f621465e31deef9d2994c35dea44d45344f1e70.solver-output.gz",
+      "cache_mtime": "2026-12-04T14:48:14.714668+00:00"
+    },
+    {
+      "helper": "Audit_Normalized_Report",
+      "run": "20261204T144431-2b9688d24e68",
+      "goal": "def'vc.134",
+      "source": {
+        "check_col": 23,
+        "check_file": "silver_library_reports.adb",
+        "check_line": 6046,
+        "rule": "VC_ASSERT",
+        "severity": "info"
+      },
+      "raw_tree_path_candidates": [
+        [
+          4
+        ]
+      ],
+      "valid_siblings": [
+        "Z3"
+      ],
+      "cache_key": "049f8db0c6e89ad9735d68d985b416c2e6137c86",
+      "query_sha256": "ba1bb33e1bd0e83cfc63f0afc3bd081af355c07878cc8c9608816988aadd2879",
+      "response_sha256": "3748e7f8c058ceb21b461d6530a84cc34c612e452d97b9bd1e5961f8fa194182",
+      "query": "Audit_Normalized_Report/049f8db0c6e89ad9735d68d985b416c2e6137c86.query.gz",
+      "response": "Audit_Normalized_Report/049f8db0c6e89ad9735d68d985b416c2e6137c86.solver-output.gz",
+      "cache_mtime": "2026-12-04T14:48:19.401959+00:00"
+    },
+    {
+      "helper": "Audit_Normalized_Report",
+      "run": "20261204T144431-2b9688d24e68",
+      "goal": "def'vc.135",
+      "source": {
+        "check_col": 23,
+        "check_file": "silver_library_reports.adb",
+        "check_line": 6046,
+        "rule": "VC_ASSERT",
+        "severity": "info"
+      },
+      "raw_tree_path_candidates": [
+        [
+          3
+        ],
+        [
+          9
+        ],
+        [
+          15
+        ]
+      ],
+      "valid_siblings": [
+        "Z3"
+      ],
+      "cache_key": "638ff69717dde3b9cc9040006b24bdf03248d7aa",
+      "query_sha256": "b5d0d3f64bc812e88f7ecf228785969732cf2fbb3e2d9f60867151360b1f3c7c",
+      "response_sha256": "3748e7f8c058ceb21b461d6530a84cc34c612e452d97b9bd1e5961f8fa194182",
+      "query": "Audit_Normalized_Report/638ff69717dde3b9cc9040006b24bdf03248d7aa.query.gz",
+      "response": "Audit_Normalized_Report/638ff69717dde3b9cc9040006b24bdf03248d7aa.solver-output.gz",
+      "cache_mtime": "2026-12-04T14:48:23.869889+00:00"
+    },
+    {
+      "helper": "Dependencies_OK",
+      "run": "20261204T142925-2d5a549e0624",
+      "goal": "def'vc.64",
+      "source": {
+        "check_col": 31,
+        "check_file": "silver_library_reports.adb",
+        "check_line": 2454,
+        "rule": "VC_LOOP_VARIANT",
+        "severity": "info"
+      },
+      "raw_tree_path_candidates": [
+        [
+          0
+        ]
+      ],
+      "valid_siblings": [
+        "CVC5",
+        "Z3"
+      ],
+      "cache_key": "949281e4230b2602d26b9550592915a06107b5b3",
+      "query_sha256": "d81a1a3368ce4b278c649b127ea028024c25027dcd38315529063ed1e20457fc",
+      "response_sha256": "3748e7f8c058ceb21b461d6530a84cc34c612e452d97b9bd1e5961f8fa194182",
+      "query": "Dependencies_OK/949281e4230b2602d26b9550592915a06107b5b3.query.gz",
+      "response": "Dependencies_OK/949281e4230b2602d26b9550592915a06107b5b3.solver-output.gz",
+      "cache_mtime": "2026-12-04T14:30:38.302171+00:00"
+    },
+    {
+      "helper": "Dependencies_OK",
+      "run": "20261204T142925-2d5a549e0624",
+      "goal": "def'vc.66",
+      "source": {
+        "check_col": 33,
+        "check_file": "silver_library_reports.adb",
+        "check_line": 2450,
+        "rule": "VC_LOOP_INVARIANT_PRESERV",
+        "severity": "info"
+      },
+      "raw_tree_path_candidates": [
+        [
+          0
+        ]
+      ],
+      "valid_siblings": [
+        "CVC5",
+        "Z3"
+      ],
+      "cache_key": "9d3a43224f52063170b80f5956fea2673ba2d970",
+      "query_sha256": "2fa9a1d04e74a5b53b2255aeb466d5e765249e59928d36c35b85e3b2e1ac6b53",
+      "response_sha256": "3748e7f8c058ceb21b461d6530a84cc34c612e452d97b9bd1e5961f8fa194182",
+      "query": "Dependencies_OK/9d3a43224f52063170b80f5956fea2673ba2d970.query.gz",
+      "response": "Dependencies_OK/9d3a43224f52063170b80f5956fea2673ba2d970.solver-output.gz",
+      "cache_mtime": "2026-12-04T14:31:15.551796+00:00"
+    },
+    {
+      "helper": "Dependencies_OK",
+      "run": "20261204T142925-2d5a549e0624",
+      "goal": "def'vc.67",
+      "source": {
+        "check_col": 23,
+        "check_file": "silver_library_reports.adb",
+        "check_line": 2452,
+        "rule": "VC_LOOP_INVARIANT_PRESERV",
+        "severity": "info"
+      },
+      "raw_tree_path_candidates": [
+        [
+          4
+        ]
+      ],
+      "valid_siblings": [
+        "CVC5",
+        "Z3"
+      ],
+      "cache_key": "e1572f829e97a2d75f360a89d83e3c62869ea650",
+      "query_sha256": "1c74afc477ef5fc3c4583f50e95b3d86200c924bbcf830eb44b5027d0802015a",
+      "response_sha256": "d1650f7b8bdcdb2383390771140ab677ac5fddc15058690eb8cb40caf12e417f",
+      "query": "Dependencies_OK/e1572f829e97a2d75f360a89d83e3c62869ea650.query.gz",
+      "response": "Dependencies_OK/e1572f829e97a2d75f360a89d83e3c62869ea650.solver-output.gz",
+      "cache_mtime": "2026-12-04T14:30:30.110025+00:00"
+    },
+    {
+      "helper": "Mixed_Dependencies_From",
+      "run": "20261204T143148-d52f4e1343f2",
+      "goal": "def'vc.178",
+      "source": {
+        "check_col": 16,
+        "check_file": "silver_library_reports.adb",
+        "check_line": 5528,
+        "rule": "VC_POSTCONDITION",
+        "severity": "info"
+      },
+      "raw_tree_path_candidates": [
+        [
+          1
+        ]
+      ],
+      "valid_siblings": [
+        "Z3"
+      ],
+      "cache_key": "9eaf83e05c3b0cd50c8599f754b84d194990ee65",
+      "query_sha256": "cbe4df68ba259190a08c13ba1ec3633fa196baa71676a5520b4337ee36647a85",
+      "response_sha256": "3748e7f8c058ceb21b461d6530a84cc34c612e452d97b9bd1e5961f8fa194182",
+      "query": "Mixed_Dependencies_From/9eaf83e05c3b0cd50c8599f754b84d194990ee65.query.gz",
+      "response": "Mixed_Dependencies_From/9eaf83e05c3b0cd50c8599f754b84d194990ee65.solver-output.gz",
+      "cache_mtime": "2026-12-04T14:32:48.835902+00:00"
+    },
+    {
+      "helper": "Mixed_Dependencies_From",
+      "run": "20261204T143148-d52f4e1343f2",
+      "goal": "def'vc.179",
+      "source": {
+        "check_col": 16,
+        "check_file": "silver_library_reports.adb",
+        "check_line": 5528,
+        "rule": "VC_POSTCONDITION",
+        "severity": "info"
+      },
+      "raw_tree_path_candidates": [
+        [
+          0
+        ]
+      ],
+      "valid_siblings": [
+        "Z3"
+      ],
+      "cache_key": "690b3e5c867c6aafa9f9f1e8986e1a8074adc448",
+      "query_sha256": "e3e9f82f4bf2608e56deb2814fba36f4ac42f31f2f8e7ab94b8df490b8bff97d",
+      "response_sha256": "3748e7f8c058ceb21b461d6530a84cc34c612e452d97b9bd1e5961f8fa194182",
+      "query": "Mixed_Dependencies_From/690b3e5c867c6aafa9f9f1e8986e1a8074adc448.query.gz",
+      "response": "Mixed_Dependencies_From/690b3e5c867c6aafa9f9f1e8986e1a8074adc448.solver-output.gz",
+      "cache_mtime": "2026-12-04T14:33:32.954241+00:00"
+    },
+    {
+      "helper": "Mixed_Object",
+      "run": "20261204T143852-c83f0ab8c61a",
+      "goal": "def'vc.297",
+      "source": {
+        "check_col": 16,
+        "check_file": "silver_library_reports.adb",
+        "check_line": 5806,
+        "rule": "VC_POSTCONDITION",
+        "severity": "info"
+      },
+      "raw_tree_path_candidates": [
+        [
+          21
+        ]
+      ],
+      "valid_siblings": [
+        "CVC5",
+        "Z3"
+      ],
+      "cache_key": "748ae15f1febd4221ee32fd552a45ac35cd9841b",
+      "query_sha256": "ca67dd5284901a0e9cab343fe2efa08a00b122749e8efc4f47ca0718d8fb6b12",
+      "response_sha256": "3748e7f8c058ceb21b461d6530a84cc34c612e452d97b9bd1e5961f8fa194182",
+      "query": "Mixed_Object/748ae15f1febd4221ee32fd552a45ac35cd9841b.query.gz",
+      "response": "Mixed_Object/748ae15f1febd4221ee32fd552a45ac35cd9841b.solver-output.gz",
+      "cache_mtime": "2026-12-04T14:40:44.507697+00:00"
+    }
+  ],
+  "archive": "solver-attribution.tar.gz",
+  "archive_bytes": 11167867,
+  "archive_sha256": "ad959ce9fcbc3e520a523663b9898fe589273104d98a32d1aaabfcbda064fb85",
+  "members": {
+    "Audit_Normalized_Report/049f8db0c6e89ad9735d68d985b416c2e6137c86.query.gz": {
+      "bytes": 168446,
+      "sha256": "bdf1a2404aa94c2bbebd776b5add16f7902d44abc1348aca54402bc44c4a09aa"
+    },
+    "Audit_Normalized_Report/049f8db0c6e89ad9735d68d985b416c2e6137c86.solver-output.gz": {
+      "bytes": 56,
+      "sha256": "5ce483883dc2f1737791f678fb0589bb1ffe9cf745b561b1731af1c15de2b66f"
+    },
+    "Audit_Normalized_Report/20990c4c1e91d2789a6a8b168eb41fe662b349b0.query.gz": {
+      "bytes": 168220,
+      "sha256": "399c7de718802e36eafa4b0e5aaa5d96804f20ee514cdca56609e64c450e9d83"
+    },
+    "Audit_Normalized_Report/20990c4c1e91d2789a6a8b168eb41fe662b349b0.solver-output.gz": {
+      "bytes": 56,
+      "sha256": "5ce483883dc2f1737791f678fb0589bb1ffe9cf745b561b1731af1c15de2b66f"
+    },
+    "Audit_Normalized_Report/3f621465e31deef9d2994c35dea44d45344f1e70.query.gz": {
+      "bytes": 168426,
+      "sha256": "410dc2d59faae619df1f9e00af4d5d520b56cb97d898ff33dfbc75ff3ffdae74"
+    },
+    "Audit_Normalized_Report/3f621465e31deef9d2994c35dea44d45344f1e70.solver-output.gz": {
+      "bytes": 56,
+      "sha256": "5ce483883dc2f1737791f678fb0589bb1ffe9cf745b561b1731af1c15de2b66f"
+    },
+    "Audit_Normalized_Report/638ff69717dde3b9cc9040006b24bdf03248d7aa.query.gz": {
+      "bytes": 168449,
+      "sha256": "3dc2583315cc0891a0a3bde78147d9ec385001ecbf36d4159fa7a3c95780aaa6"
+    },
+    "Audit_Normalized_Report/638ff69717dde3b9cc9040006b24bdf03248d7aa.solver-output.gz": {
+      "bytes": 56,
+      "sha256": "5ce483883dc2f1737791f678fb0589bb1ffe9cf745b561b1731af1c15de2b66f"
+    },
+    "Audit_Normalized_Report/gnat-json.gz": {
+      "bytes": 2272882,
+      "sha256": "a07be6ce777daa5a5ce8dbc13288b98b842bfbf5001ac76f4626a1ecb3f774e7"
+    },
+    "Audit_Normalized_Report/why3session.xml.gz": {
+      "bytes": 2953,
+      "sha256": "fe6dff3871af54d8905eded873bc316096ef5590b57a42ed494406544321724c"
+    },
+    "Audit_Normalized_Report/why3shapes.gz": {
+      "bytes": 20261,
+      "sha256": "b9b32c4ce72a8247168368ef2367ed2efa53a5fda28fa08f6d103dc7c455f6d2"
+    },
+    "Dependencies_OK/949281e4230b2602d26b9550592915a06107b5b3.query.gz": {
+      "bytes": 152324,
+      "sha256": "31a86d6be11ecf09b9c74126a3e987803b34eeb01b873657d2d8b1c1fc13bf27"
+    },
+    "Dependencies_OK/949281e4230b2602d26b9550592915a06107b5b3.solver-output.gz": {
+      "bytes": 56,
+      "sha256": "5ce483883dc2f1737791f678fb0589bb1ffe9cf745b561b1731af1c15de2b66f"
+    },
+    "Dependencies_OK/9d3a43224f52063170b80f5956fea2673ba2d970.query.gz": {
+      "bytes": 152341,
+      "sha256": "d7df2094d7b83e7d588fcf6602f116b8e4874b4aa83c5bbdc73a02ea0b41603d"
+    },
+    "Dependencies_OK/9d3a43224f52063170b80f5956fea2673ba2d970.solver-output.gz": {
+      "bytes": 56,
+      "sha256": "5ce483883dc2f1737791f678fb0589bb1ffe9cf745b561b1731af1c15de2b66f"
+    },
+    "Dependencies_OK/e1572f829e97a2d75f360a89d83e3c62869ea650.query.gz": {
+      "bytes": 152554,
+      "sha256": "66333b73dc8568ff5d50609befd1ac7036d28a773ecda680f47edee5d135b03b"
+    },
+    "Dependencies_OK/e1572f829e97a2d75f360a89d83e3c62869ea650.solver-output.gz": {
+      "bytes": 46,
+      "sha256": "df5bb903dff69de1f09cb6c4444c3088930bd9d0a12e492c7ae791283da77e29"
+    },
+    "Dependencies_OK/gnat-json.gz": {
+      "bytes": 1985840,
+      "sha256": "25ae1481666bc981326a91f1f4b40d97ed369c894f1e81cc7b1ad91d21f7f2bc"
+    },
+    "Dependencies_OK/why3session.xml.gz": {
+      "bytes": 1855,
+      "sha256": "4ea782ee742fe0c4847732766da31b49266a76a2f864f513c622c30ea56932a8"
+    },
+    "Dependencies_OK/why3shapes.gz": {
+      "bytes": 10475,
+      "sha256": "a6deef2d344810f826181e6371b5273eebf78493e296e4d5ea5c761b0fb68752"
+    },
+    "Mixed_Dependencies_From/690b3e5c867c6aafa9f9f1e8986e1a8074adc448.query.gz": {
+      "bytes": 265172,
+      "sha256": "1d350abe294505638795e096b4e73910aca47f924173d8cb7e6becc8c9e274a0"
+    },
+    "Mixed_Dependencies_From/690b3e5c867c6aafa9f9f1e8986e1a8074adc448.solver-output.gz": {
+      "bytes": 56,
+      "sha256": "5ce483883dc2f1737791f678fb0589bb1ffe9cf745b561b1731af1c15de2b66f"
+    },
+    "Mixed_Dependencies_From/9eaf83e05c3b0cd50c8599f754b84d194990ee65.query.gz": {
+      "bytes": 265171,
+      "sha256": "ba6e67941c8825fe184945bb3818daf4619abea56ff7413462d4d41141bc4a1e"
+    },
+    "Mixed_Dependencies_From/9eaf83e05c3b0cd50c8599f754b84d194990ee65.solver-output.gz": {
+      "bytes": 56,
+      "sha256": "5ce483883dc2f1737791f678fb0589bb1ffe9cf745b561b1731af1c15de2b66f"
+    },
+    "Mixed_Dependencies_From/gnat-json.gz": {
+      "bytes": 2969355,
+      "sha256": "6057ef81715da0d646c15424b1951881191522f807f346c63b78d0e4ce100f3c"
+    },
+    "Mixed_Dependencies_From/why3session.xml.gz": {
+      "bytes": 3814,
+      "sha256": "1313de05ea5cee73292aa21d21661156fcaf063414129ac5ad2cc09d8208903a"
+    },
+    "Mixed_Dependencies_From/why3shapes.gz": {
+      "bytes": 19226,
+      "sha256": "71d3df2158a62ff31442c63514b4be085c065f9b2e949ded407838a04539bbe2"
+    },
+    "Mixed_Object/748ae15f1febd4221ee32fd552a45ac35cd9841b.query.gz": {
+      "bytes": 160621,
+      "sha256": "59ccce3e239e55a7559aed457b6e8f6799424442b400ad01a8326aa6f72d01bf"
+    },
+    "Mixed_Object/748ae15f1febd4221ee32fd552a45ac35cd9841b.solver-output.gz": {
+      "bytes": 56,
+      "sha256": "5ce483883dc2f1737791f678fb0589bb1ffe9cf745b561b1731af1c15de2b66f"
+    },
+    "Mixed_Object/gnat-json.gz": {
+      "bytes": 2171044,
+      "sha256": "f0fbc3347b632eecbc55500739474d0704145deaff2cf398e54d525c48cc61a2"
+    },
+    "Mixed_Object/why3session.xml.gz": {
+      "bytes": 5870,
+      "sha256": "57eda00e4bcb116c86334977db048cfbdc598ac2b6680db25e5100605eb63a2a"
+    },
+    "Mixed_Object/why3shapes.gz": {
+      "bytes": 34150,
+      "sha256": "22a283adc5b42a916bc099307d17cc99064a2f1c4ea86a1b5dd79fb855fbf38a"
+    },
+    "collector/attribute-491-solver-results.py": {
+      "bytes": 6078,
+      "sha256": "2831ac09c4ed8f42a7f4cc32da6a797a61d8f589a70f1e13780240b0876f2c4f"
+    },
+    "collector/retain-491-solver-inputs.py": {
+      "bytes": 5225,
+      "sha256": "a1af232e01ef9c76aa100c43afc479ee35cbd6cdcf11d5fcd6fa89c2c7582b21"
+    },
+    "inputs.json": {
+      "bytes": 17157,
+      "sha256": "91d37e38e134f12c4b386b739868168356d07c25fa18feff782b5e8d2736af80"
+    },
+    "managed/events.jsonl.gz": {
+      "bytes": 4175,
+      "sha256": "62fd4fb15c9cad95926a5e40260bb9fb308a776ccf8bacc53d850219ce9e7d5f"
+    },
+    "managed/native.log.gz": {
+      "bytes": 497,
+      "sha256": "d90e393c5bf4118a0dfabdb9458c7665cc9a56de72eef7000c65ecfe471d6d8e"
+    },
+    "matches.json": {
+      "bytes": 20084,
+      "sha256": "e3c2cc91ed71a6566303930da20946bf4e1cdd22f39898c673c5868ba04add73"
+    },
+    "why3.conf": {
+      "bytes": 6266,
+      "sha256": "92b9c3cc7556b269507f0a790259a70a795fe1ef6a6b8cbb652ccea7adc8385f"
+    }
+  }
+}
