@@ -839,3 +839,20 @@ hashes against both the frozen combined review and the joined proof tree.
 Matching-object reuse in Main will be followed by its own rehash and audit.
 The authoritative Compose aggregation, public endpoints and complete validation
 remain required; this focused success alone does not close #493 or #480.
+
+## Structural-control model check — 2026-12-04, 18:42 UTC
+
+The independently reviewed five-file repair `52f2ae327f` passed focused run
+`20261204T184102-686a9b8c973c` for `ScalarOutputBasicDispatch` and
+`ProcedureCompletedEffects`, including the positive/negative grammar and scope
+controls. The [retained result](evidence/procedure-runtime-effects-445-20261204/structural-guards-models-495.json)
+records a fresh audit of 49,767 declarations, exact captured/mirrored repair
+bytes and cache-transfer provenance. Matching artifacts from 548 source modules
+were copied into an isolated workspace with before/after digest checks; changed
+modules and a regenerated-certificate mismatch were excluded from that copy.
+The managed check rehashed dependencies and performed its own fresh audit.
+
+The source-record constructors and public aggregation still need their Main
+checks. This focused success and the independent source acceptance do not close
+#494, #495 or #480. Guest CPUs 4–5 were released after the terminal result for
+the native report repair's rebuild, executable controls and focused contracts.
