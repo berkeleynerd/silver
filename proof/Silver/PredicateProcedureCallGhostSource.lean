@@ -404,6 +404,13 @@ def Construction.eval (invalidBodyCall : RawBody → RawBody) (scan : RawBody) (
 def lift : Construction := .aggregate .input
 def fail : Construction := .update (.invalid .component)
 
+/-- The aggregate retains the original raw body, including dormant path bounds.
+The delta aggregate preserves the incoming application permission. -/
+theorem raw_constructions (scan : RawBody) (value : Raw) :
+    lift.eval RawBody.invalid scan value = ⟨scan, true⟩ ∧
+    fail.eval RawBody.invalid scan value = {value with scan := value.scan.invalid} :=
+  ⟨rfl, rfl⟩
+
 /-- Application_Of preserves all incoming body fields, including both read
 flags. Invalid_Application replaces the body and retains the enclosing flag. -/
 theorem projected (scan : RawBody) (value : Raw) :
