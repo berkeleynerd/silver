@@ -690,3 +690,23 @@ the full-domain model, typed source tree and affected physical callers under #47
 The draft capability remains incomplete. Focused checks, independent acceptance
 and the final source audit must cover both query values and arbitrary incoming
 operation masks before delivery; a query-false premise cannot replace this work.
+
+## Packed source and initializer correspondence review — 2026-12-04
+
+The [independent packed-source review](reviews/review-packed-procedure-effects-577b6e5483.md)
+traced optional argument acquisition, actual procedure slots and full declared
+domains, conditional and loop effect transfers, Main's footer and the public
+invalid-input outcome. It found no additional defect in those inspected paths.
+This was a static pre-integration review, not a complete validation result.
+
+The remaining finding, [#493](https://github.com/berkeleynerd/silver/issues/493),
+requires primitive and array declarations to retain each original initializer's
+validity observation in the complete successor state. The Boolean initializer
+source gate also needs its current cursor-and-reads result rather than the
+removed cursor-only helper. This extends the initializer repair alongside
+#492's generic Character/String binding work. Neither finding is deferred.
+The repair must preserve all incoming unrelated operation bits, derive queries
+from parsed operands and nested actuals, handle both component orders and
+failing aggregate suffixes, and reach the active public source endpoints.
+Focused checks, independent acceptance and the complete applicable delivery
+checks remain required; the draft is not yet supported.
