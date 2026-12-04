@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarExpressionFunctionBody
 public import Silver.PackageSharedCallSafety
+public import Silver.ScalarProcedureInvocation
 
 @[expose] public section
 
@@ -26,6 +27,25 @@ structure Runtime.Fits (s : Runtime) (ctx : ParseContext) (layout : FrameLayout)
   allowed : flow.Allows s.inputValid s.input.length (s.effects.contains .reject) (s.shared.view layout).integers
   effects : ∀ effect ∈ s.effects, effect.Valid
 
+def Runtime.world (s : Runtime) : ScalarProcedures.World := ⟨s.input, s.inputValid⟩
+
+theorem Runtime.Fits.world {s : Runtime} {ctx layout schema flow} (fits : s.Fits ctx layout schema flow)
+    (bounded : flow.path.Bounded) : s.world.Fits :=
+  ScalarProcedures.World.fits_of_path bounded fits.allowed.1
+
+/-- Initializers and leading out assignments have already established the
+callee stores. Enter its ordinary statements with the actual argument world. -/
+def Runtime.enterProcedure (s : Runtime) (world : ScalarProcedures.World) : Runtime :=
+  {s with input := world.input, inputValid := world.valid, effects := []}
+
+theorem Runtime.Fits.enterProcedure {s : Runtime} {ctx layout schema flow}
+    (fits : s.Fits ctx layout schema flow) (empty : ctx.names = [])
+    {world : ScalarProcedures.World} (permitted : world.Fits) :
+    (s.enterProcedure world).Fits ctx layout schema {flow with path := PathFacts.Context.initial maxSourceLength} := by
+  refine ⟨fits.globals, fits.declared, ?_, ⟨permitted, fits.allowed.2⟩, by simp [Runtime.enterProcedure]⟩
+  intro index info found
+  simp [empty, Bindings.BindingEnvironment.shape, Bindings.BindingEnvironment.get] at found
+
 structure Environment where
   functions : ExpressionFunctions.Prefix
   procedures : ScalarProcedures.Environment
@@ -43,6 +63,11 @@ structure Runtime.Agrees (cells : List Cell) (left right : Runtime) : Prop where
   input : right.input = left.input
   inputValid : right.inputValid = left.inputValid
   effects : right.effects = left.effects
+
+theorem Runtime.Agrees.enterProcedure {cells left right} (same : Runtime.Agrees cells left right)
+    (world : ScalarProcedures.World) :
+    (left.enterProcedure world).Agrees cells (right.enterProcedure world) :=
+  ⟨same.shared, same.values, rfl, rfl, rfl⟩
 
 theorem Runtime.Agrees.write {cells left right} (same : Runtime.Agrees cells left right)
     (layout : FrameLayout) (target : Target) (value : ScalarFunctions.Value) :
