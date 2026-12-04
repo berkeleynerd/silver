@@ -1080,13 +1080,17 @@ end Probe;
             baseline['entities'].pop(' 3')
             if not with_output:
                 baseline['entities'].pop(' 5')
-            baseline['assumptions'] = []
+            baseline['assumptions'][0]['assumptions'] = [
+                {'arg': int(key), 'predicate': 'CLAIM_EFFECTS'}
+                for key in baseline['entities'] if key != ' 1']
             for kind in ('main', 'selected'):
                 with self.subTest(output=with_output, kind=kind):
                     self.assertTrue(self.accepts(baseline, kind=kind))
                     for key in (' 2', ' 4'):
                         missing = copy.deepcopy(baseline)
                         missing['entities'].pop(key)
+                        group = missing['assumptions'][0]
+                        group['assumptions'] = [r for r in group['assumptions'] if r['arg'] != int(key)]
                         self.assertFalse(self.accepts(missing, kind=kind))
                     duplicate = copy.deepcopy(baseline)
                     duplicate['entities'][' 6'] = duplicate['entities'][' 2']

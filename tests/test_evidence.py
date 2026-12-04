@@ -289,7 +289,7 @@ class ProofEvidenceTests(unittest.TestCase):
         self.report["flow"][-1].update(line=57, col=999)
         self.report["flow"].reverse()
         self.report["entities"] = dict(reversed(self.report["entities"].items()))
-        self.report["assumptions"] = []
+        self.report["assumptions"][0]["assumptions"].reverse()
         self.assertEqual(self.audit_procedures(kind="argument", unused_output=True,
             formals=library_reports.PROCEDURE_FORMALS)["assignment_advisories"], 1)
 
@@ -471,7 +471,10 @@ class ProofEvidenceTests(unittest.TestCase):
             self.report["entities"][f" {index}"] = {
                 "name": name, "sloc": [{"file": filename, "line": 1, "column": 1}]}
         self.report["assumptions"] = [{"claim": {"arg": 1, "predicate": "CLAIM_AORTE"},
-                                       "assumptions": [{"arg": 2, "predicate": "CLAIM_POST"}]}]
+                                       "assumptions": [
+                                           {"arg": index, "predicate": "CLAIM_POST" if name == "Silver_IO.Put_Line"
+                                            else "CLAIM_EFFECTS"}
+                                           for index, name in enumerate(names, 2)]}]
         self.report["flow"] = ([{
             "severity": "warning", "how_proved": "flow", "entity": 1,
             "rule": "INEFFECTIVE", "file": "main.adb", "line": 4, "col": 4,
@@ -527,10 +530,12 @@ class ProofEvidenceTests(unittest.TestCase):
                     self.prepare_composed(kind)
                     if not output:
                         del self.report["entities"][" 2"]
-                        self.report["assumptions"][0]["assumptions"] = []
                     if not query:
                         # A positive input length can establish validity.
                         del self.report["entities"][" 4"]
+                    group = self.report["assumptions"][0]
+                    group["assumptions"] = [r for r in group["assumptions"]
+                                            if f" {r['arg']}" in self.report["entities"]]
                     self.refresh_composed()
                     with self.subTest(kind=kind, output=output, query=query):
                         self.assertEqual(audit_reports(self.path, {"main"}, application_kind=kind)["proof_checks"], 1)
@@ -538,9 +543,8 @@ class ProofEvidenceTests(unittest.TestCase):
                     for missing in (" 3", " 5"):
                         self.report = copy.deepcopy(complete)
                         del self.report["entities"][missing]
-                        # First_Or_Default and Reject remain required in each
-                        # non-bare argument-call shape; neither is referenced
-                        # by these test dependencies.
+                        group = self.report["assumptions"][0]
+                        group["assumptions"] = [r for r in group["assumptions"] if r["arg"] != int(missing)]
                         self.refresh_composed()
                         with self.subTest(kind=kind, output=output, query=query, missing=missing), self.assertRaises(EvidenceError):
                             audit_reports(self.path, {"main"}, application_kind=kind)
