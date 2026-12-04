@@ -172,6 +172,6 @@ theorem output_statement {file} (s : BasicStatement.Site file) (lib : PhysicalLi
   rw [OutputStatement.arm_eq, OutputStatement.arm_eq]
   rw [op.start_facts]
   exact congrArg (fun v => if OutputStatement.denied start v then Basic.Outcome.returned (Basic.invalid s.before)
-    else Basic.Outcome.ordinary (OutputStatement.updated file.prefixBytes s.before v)) result
+    else Basic.Outcome.ordinary (OutputStatement.updated file.prefixBytes s.before start v)) result
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner

@@ -98,8 +98,9 @@ theorem source_arm {file p run scope before} (sound : OriginalBody.SoundCalls (f
   have armSource := onYes.source
   rw [← thenInput] at armSource
   have joined := (congrArg (fun f : ActiveFlow => scope.ctx.flow f) (congrArg Prod.fst equal)).trans (a.join_flow scope.ctx)
+  have guardOutput := congrArg (fun s : ApplicationScan => s.scan.outputOnInvalid) original.input
   exact ⟨.conditional original rfl armSource onNo.source ((congrArg Prod.fst eqn).trans falsePath) joined
-    ⟨congrArg (fun s : ApplicationScan => s.scan.outputOnInvalid) original.input, congrArg Prod.snd eqn, congrArg Prod.snd equal⟩ .empty,
+    ⟨guardOutput, congrArg Prod.snd eqn, congrArg Prod.snd equal⟩ .empty,
     p.choice_traits g onYes.traits onNo.traits⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary
