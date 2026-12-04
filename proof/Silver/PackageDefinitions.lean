@@ -1,6 +1,7 @@
 module
 
 public import Silver.PackageLowering
+public import Silver.ScalarProcedureInvocation
 
 @[expose] public section
 
@@ -200,15 +201,67 @@ theorem SharedEnvironment.append_localOn {environment : SharedEnvironment} {earl
       | function => simpa [append, current, kind] using And.intro (rfl : ([] : List Value) = []) same
       | procedure => simpa [append, current, kind] using definition.execute_local previous inferred same inputs
 
+/-- Observable effects, returned cells and private writes are selected from a
+single execution in the caller's immutable argument world. -/
+structure ProcedureEntry where
+  signature : ScalarProcedures.Signature
+  effects : Effects
+  summary : ProcedureEffects.Summary
+  run : ScalarProcedures.World → Frame → List Value → Option (Frame × ScalarProcedures.Return)
+
+structure ProcedureEntry.Valid (entry : ProcedureEntry) (schema : StateSchema) : Prop where
+  sound : ∀ world, world.Fits → ∀ globals, schema.Fits globals → ∀ inputs,
+    ScalarFunctions.ArgumentsFit (ScalarProcedures.inputTypes entry.signature.formals) inputs →
+    ∃ out result, entry.run world globals inputs = some (out, result) ∧ schema.Fits out ∧
+      result.Fits (ScalarProcedures.outputTypes entry.signature.formals) entry.summary world
+  writes : ∀ world globals inputs out result, entry.run world globals inputs = some (out, result) →
+    ChangesOnly entry.effects.writes globals out
+  localOn : ∀ world left right inputs, EqualOn entry.effects.cells left right →
+    ∀ a av b bv, entry.run world left inputs = some (a, av) → entry.run world right inputs = some (b, bv) →
+      bv = av ∧ EqualOn entry.effects.cells a b
+
 structure RoutineLibrary where
   environment : SharedEnvironment
   effects : EffectEnvironment
+  procedureAt : Nat → Option ProcedureEntry
 
-def RoutineLibrary.empty : RoutineLibrary := ⟨.empty, []⟩
+def RoutineLibrary.empty : RoutineLibrary := ⟨.empty, [], fun _ => none⟩
+
+def RoutineLibrary.nextProcedure (library : RoutineLibrary) (entry : Option ProcedureEntry)
+    (identity : Nat) : Option ProcedureEntry :=
+  if identity = library.environment.signatures.length + 1 then entry else library.procedureAt identity
+
+def RoutineLibrary.ValidProcedures (library : RoutineLibrary) (schema : StateSchema) : Prop :=
+  ∀ identity entry, library.procedureAt identity = some entry → entry.Valid schema
+
+theorem RoutineLibrary.empty_validProcedures (schema : StateSchema) : RoutineLibrary.empty.ValidProcedures schema :=
+  fun _ _ absent => nomatch absent
+
+theorem RoutineLibrary.nextProcedure_valid {library : RoutineLibrary} {schema : StateSchema}
+    (earlier : library.ValidProcedures schema) {next : Option ProcedureEntry}
+    (valid : ∀ entry, next = some entry → entry.Valid schema) {id entry}
+    (found : library.nextProcedure next id = some entry) : entry.Valid schema := by
+  unfold nextProcedure at found
+  split at found
+  · exact valid entry found
+  · exact earlier id entry found
+
+def RoutineDefinition.procedureEntry (definition : RoutineDefinition) (environment : SharedEnvironment)
+    (effects : Effects) : Option ProcedureEntry :=
+  match definition.signature with
+  | .function _ => none
+  | .procedure sig => some {
+      signature := sig
+      effects := effects
+      summary := ⟨false, false⟩
+      run := fun _ globals inputs =>
+        let (out, values) := definition.execute environment globals inputs
+        some (out, ⟨values, []⟩) }
 
 def RoutineLibrary.extend (library : RoutineLibrary) (definition : RoutineDefinition) : Option RoutineLibrary :=
   (definition.inferEffects library.effects).map fun effects =>
-    ⟨library.environment.append definition, library.effects ++ [⟨definition.signature, effects⟩]⟩
+    ⟨library.environment.append definition, library.effects ++ [⟨definition.signature, effects⟩],
+      library.nextProcedure (definition.procedureEntry library.environment effects)⟩
 
 def buildLibraryFrom : RoutineLibrary → List RoutineDefinition → Option RoutineLibrary
   | library, [] => some library
