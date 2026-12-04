@@ -900,7 +900,7 @@ Neither failed attempt changes the native implementation or justifies a weaker
 proof domain. The final source and whole-project checkpoints wait for the
 shared foundations to stabilize.
 
-## Worker and package-context focused repairs — 2026-12-04, 19:24 UTC
+## Worker and package-context focused repairs — 2026-12-04, 19:21 UTC
 
 The [retained focused attempts](evidence/procedure-runtime-effects-445-20261204/worker-package-focused-attempts.json)
 include two successful audits, their source identities and the preceding failed
@@ -931,3 +931,21 @@ An initial interpreted-import attempt was deliberately interrupted after
 prerequisites; its completed objects were retained for the matching continuation.
 These focused runs used guest CPUs 6–7, with two workers and two threads per
 Lean process, while the native jobs retained their other six CPUs.
+
+## Independent checked-repair acceptance — 2026-12-04, 19:35 UTC
+
+The [independent follow-up](reviews/review-checked-package-worker-b021da8761.md)
+accepts the nine-file package-context core and six-file worker repair on their
+respective focused Linux checks. It independently compares the complete native
+package-body token fragment, both early returns, both loops, the full procedure
+scan and the native package-report consumer. No new defect or added assumption
+was identified.
+
+The report also inspects all 16 Main caller drafts in immutable snapshot
+`b021da8761bcadff1b80390f8a8a42c51136bbc5`, recording each file hash. The draft
+public packed result now carries the original context observation through the
+same accepted package metadata used by the report consumer. These source
+arguments still require successful interpreted-import, original-source and
+public-caller checks. The complete delivery audits remain pending, including
+synchronization of final native and auditor inputs into the warm proof workspace.
+This is scoped repair acceptance, not feature completion or merge readiness.
