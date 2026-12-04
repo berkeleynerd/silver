@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarProcedureCallNativeSeparation
 public import Silver.ScalarProcedureCallNativeMasks
+public import Silver.ScalarProcedureCallNativeTransfer
 
 @[expose] public section
 
@@ -50,17 +51,17 @@ theorem original_signature {c : Invocation} {position}
     exact ⟨chosen.1.positive, chosen.1.active, chosen.2, by rw [Invocation.head, id]; exact library_signature _ _ _ _ _ chosen.2⟩
 
 def outFlow (site : Site) (frame : FrameLayout) (p : ProcedureCall.Payload) : Identity → Flow
-  | .localProcedure _ => p.afterLocal (site.ctx.flow site.before.scan.facts)
+  | .localProcedure _ => p.afterCall (p.afterLocal (site.ctx.flow site.before.scan.facts))
   | .libraryProcedure i =>
-    p.afterPackage site.ctx frame ((site.catalog.library.routineAt i).effects site.catalog.library).writes
-      (site.ctx.flow site.before.scan.facts)
+    p.afterCall (p.afterPackage site.ctx frame ((site.catalog.library.routineAt i).effects site.catalog.library).writes
+      (site.ctx.flow site.before.scan.facts))
 
 structure Trace {file} (s : Sources file) (c : Invocation) (out : ApplicationScan) where
   start : Frame
   parsed : Frame
   entries : List Written
   checked : ApplicationScan
-  selected : basicKind c.site.text.bytes c.site.ctx c.site.before.scan = .assignment
+  selected : Basic.kind c.site.text.bytes c.site.ctx c.site.before.scan = .assignment
   enabled : c.site.before.allowProcedureCalls = true
   header : HeadAt c.site.text c.site.ctx c.site.catalog c.site.locals c.site.before.scan.position c.id c.after
   headStart : file.first ≤ c.after
@@ -80,6 +81,12 @@ theorem Trace.effects {file} {s : Sources file} {c out} (t : Trace s c out) :
   exact ⟨(congrArg ApplicationScan.reads t.semicolon).trans t.call.mask_equations.1,
     (congrArg ApplicationScan.writes t.semicolon).trans t.call.mask_equations.2⟩
 
+theorem Trace.runtimeEffects {file} {s : Sources file} {c out} (t : Trace s c out) :
+    effectFields out = (effectFields c.site.before).afterCall c.site.before.scan.facts.path c.item.effects ∧
+      argumentReads out = t.entries.foldl ArgumentReads.add (argumentReads c.site.before) := by
+  exact ⟨(congrArg effectFields t.semicolon).trans t.call.transfer.1,
+    (congrArg argumentReads t.semicolon).trans t.call.transfer.2⟩
+
 theorem Trace.flow {file} {s : Sources file} {c out} (t : Trace s c out) (context : Context s c.site)
     {layout} (caller : CallerFrame c.site layout) :
     c.site.ctx.flow out.scan.facts = outFlow c.site layout (c.payload s t.parsed.rows) c.id := by
@@ -88,14 +95,14 @@ theorem Trace.flow {file} {s : Sources file} {c out} (t : Trace s c out) (contex
   have sameFacts := fields.trans (bodyToken_facts _ _ _)
   apply Eq.trans (congrArg c.site.ctx.flow sameFacts)
   cases id : c.id with
-  | localProcedure i => exact t.call.local_flow id actual rfl context.count
+  | localProcedure i => exact t.call.local_flow id actual rfl rfl context.count
   | libraryProcedure i =>
     cases caller with
-    | main _ _ own earlier => exact t.call.main_flow id context actual rfl own earlier
+    | main _ _ own earlier => exact t.call.main_flow id context actual rfl rfl own earlier
     | closed role =>
       have valid := (resolve_post t.originBound ((resolve_iff t.originBound).mpr t.header)).2.2
       simp [validHead, id, role] at valid
-    | packageBody bound role declarations fields hidden => exact t.call.package_flow id role context actual rfl bound declarations fields hidden
+    | packageBody bound role declarations fields hidden => exact t.call.package_flow id role context actual rfl rfl bound declarations fields hidden
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ProcedureCallNative
 
@@ -108,8 +115,14 @@ inductive Original {file} (s : Sources file) : ProcedureCallNative.Site → Iden
   | statement {c : Invocation} {out} (trace : Trace s c out) :
     Original s c.site c.id (c.payload s trace.parsed.rows) out
 
+theorem Original.runtimeFields {file} {s : Sources file} {site id payload out}
+    (original : Original s site id payload out) :
+    effectFields out = (effectFields site.before).afterCall site.before.scan.facts.path payload.effects := by
+  cases original with
+  | statement trace => exact trace.runtimeEffects.1
+
 theorem original_of_attempt {file} (s : Sources file) {site out} (text : site.text = file.text)
-    (selected : basicKind site.text.bytes site.ctx site.before.scan = .assignment)
+    (selected : Basic.kind site.text.bytes site.ctx site.before.scan = .assignment)
     (started : file.first ≤ site.before.scan.position) (bounded : site.before.scan.position ≤ file.prefixBytes.length + 1)
     (returned : attempt site (originalRead s) = some out) (positive : out.scan.position ≠ 0) :
     ∃ id p, Original s site id p out := by
@@ -124,7 +137,7 @@ theorem original_of_attempt {file} (s : Sources file) {site out} (text : site.te
   exact ⟨id, _, .statement t⟩
 
 theorem original_of_dispatch {file} (s : Sources file) {ctx catalog locals before scalar other chosen}
-    (present : before.scan.position ≠ 0) (selected : basicKind file.prefixBytes ctx.model before.scan = .assignment)
+    (present : before.scan.position ≠ 0) (selected : Basic.kind file.prefixBytes ctx.model before.scan = .assignment)
     (started : file.first ≤ before.scan.position) (bounded : before.scan.position ≤ file.prefixBytes.length + 1)
     (early : attempt (siteAt file ctx catalog locals before) (originalRead s) = some chosen)
     (accepted : (dispatch file ctx catalog locals before scalar (originalRead s) other).scan.position ≠ 0) :

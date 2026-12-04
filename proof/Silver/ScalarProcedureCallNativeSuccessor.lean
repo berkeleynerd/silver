@@ -43,21 +43,26 @@ theorem CallAt.local_flow {file bodies c read start parsed entries checked resul
     (source : CallAt c read start parsed entries checked result) (localId : c.id = .localProcedure id)
     (args : ArgumentsAt file bodies c parsed.rows c.slots p.inputs p.outputs)
     (signature : p.signature = semanticSignature c.site.catalog c.site.locals c.head c.site.ctx.arrayTypes)
+    (effects : p.effects = c.item.effects)
     (count : c.site.before.scan.count = c.site.ctx.scalarNames.length) :
-    c.site.ctx.flow result.scan.facts = p.afterLocal (c.site.ctx.flow c.site.before.scan.facts) := by
+    c.site.ctx.flow result.scan.facts = p.afterCall (p.afterLocal (c.site.ctx.flow c.site.before.scan.facts)) := by
   have actual := source.explicit_flow args signature count
   rw [source.finished]
-  simpa only [Invocation.finish, localId] using actual.2
+  have transferred := congrArg c.afterFlow actual.2
+  simpa only [Invocation.finish, localId, Invocation.applyEffects_flow, Invocation.afterFlow, ProcedureCall.Payload.afterCall,
+    ProcedureCall.Payload.summary, effects] using transferred
 
 private theorem CallAt.library_flow {file} {s : Sources file} {c read start parsed entries checked result id}
     {p : ProcedureCall.Payload} (source : CallAt c read start parsed entries checked result)
     (libraryId : c.id = .libraryProcedure id) (frame : Context s c.site)
     (args : ArgumentsAt file (s.bodies c.site.catalog) c parsed.rows c.slots p.inputs p.outputs)
-    (signature : p.signature = semanticSignature c.site.catalog c.site.locals c.head c.site.ctx.arrayTypes) :
-    c.site.ctx.flow result.scan.facts = ApplicationPackageCalls.resetSlotsFlow c.site.ctx.scalarNames
-      (c.resetSlots parsed) (p.afterLocal (c.site.ctx.flow c.site.before.scan.facts)) := by
+    (signature : p.signature = semanticSignature c.site.catalog c.site.locals c.head c.site.ctx.arrayTypes)
+    (effects : p.effects = c.item.effects) :
+    c.site.ctx.flow result.scan.facts = p.afterCall (ApplicationPackageCalls.resetSlotsFlow c.site.ctx.scalarNames
+      (c.resetSlots parsed) (p.afterLocal (c.site.ctx.flow c.site.before.scan.facts))) := by
   have actual := source.explicit_flow args signature frame.count
   rw [source.finished, library_reset libraryId frame.body frame.base.size actual.1, actual.2]
+  simp only [Invocation.afterFlow, ProcedureCall.Payload.afterCall, ProcedureCall.Payload.summary, effects]
 
 /-- Main's own unqualified names follow the package declarations. Therefore
 the physical pass resets no Main slot, even if a local has a package state's
@@ -67,12 +72,13 @@ theorem CallAt.main_flow {file} {s : Sources file} {c read start parsed entries 
     (libraryId : c.id = .libraryProcedure id) (frame : Context s c.site)
     (args : ArgumentsAt file (s.bodies c.site.catalog) c parsed.rows c.slots p.inputs p.outputs)
     (signature : p.signature = semanticSignature c.site.catalog c.site.locals c.head c.site.ctx.arrayTypes)
+    (effects : p.effects = c.item.effects)
     (own : ApplicationPackageMain.ScalarsFrom first c.site.ctx.scalarNames)
     (earlier : ∀ state ∈ c.site.catalog.library.states, state.name.first < first) :
-    c.site.ctx.flow result.scan.facts = p.afterPackage c.site.ctx Initializers.localLayout
+    c.site.ctx.flow result.scan.facts = p.afterCall (p.afterPackage c.site.ctx Initializers.localLayout
       ((c.site.catalog.library.routineAt id).effects c.site.catalog.library).writes
-      (c.site.ctx.flow c.site.before.scan.facts) := by
-  have raw := source.library_flow libraryId frame args signature
+      (c.site.ctx.flow c.site.before.scan.facts)) := by
+  have raw := source.library_flow libraryId frame args signature effects
   have empty := ApplicationPackageMain.main_reset_slots_empty (text := c.site.text.bytes) parsed.writes own earlier
   change c.resetSlots parsed = [] at empty
   rw [empty] at raw
@@ -87,14 +93,15 @@ theorem CallAt.package_flow {file} {s : Sources file} {c read start parsed entri
     (frame : Context s c.site)
     (args : ArgumentsAt file (s.bodies c.site.catalog) c parsed.rows c.slots p.inputs p.outputs)
     (signature : p.signature = semanticSignature c.site.catalog c.site.locals c.head c.site.ctx.arrayTypes)
+    (effects : p.effects = c.item.effects)
     (bound : Nat) (declarations : StateDeclarations c.site.text.bytes c.site.catalog.library.states)
     (fields : ScalarStateFields c.site.catalog.library.states c.site.ctx.scalarNames)
     (hiddenRanges : ∀ slot identity, (layout bound c.site.catalog.library c.site.ctx).integers slot = .global identity →
       ¬OriginalLookup c.site.text.bytes c.site.ctx (.integer slot) →
       (c.site.ctx.flow c.site.before.scan.facts).scalars slot = c.site.ctx.analysis.declared slot) :
-    c.site.ctx.flow result.scan.facts = p.afterPackage c.site.ctx (layout bound c.site.catalog.library c.site.ctx)
+    c.site.ctx.flow result.scan.facts = p.afterCall (p.afterPackage c.site.ctx (layout bound c.site.catalog.library c.site.ctx)
       ((c.site.catalog.library.routineAt id).effects c.site.catalog.library).writes
-      (c.site.ctx.flow c.site.before.scan.facts) := by
+      (c.site.ctx.flow c.site.before.scan.facts)) := by
   let flow := c.site.ctx.flow c.site.before.scan.facts
   have hiddenAfter (slot identity : Nat) (global : (layout bound c.site.catalog.library c.site.ctx).integers slot = .global identity)
       (hidden : ¬OriginalLookup c.site.text.bytes c.site.ctx (.integer slot)) :
@@ -108,6 +115,6 @@ theorem CallAt.package_flow {file} {s : Sources file} {c read start parsed entri
   have physical := resetGlobalFlow_membership (declared := c.site.ctx.analysis.declared)
     (layout := layout bound c.site.catalog.library c.site.ctx) cells (p.afterLocal flow)
   rw [libraryId] at physical
-  exact (source.library_flow libraryId frame args signature).trans (reset.trans physical)
+  exact (source.library_flow libraryId frame args signature effects).trans (congrArg p.afterCall (reset.trans physical))
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ProcedureCallNative

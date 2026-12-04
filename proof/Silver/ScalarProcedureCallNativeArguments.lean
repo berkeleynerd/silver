@@ -177,13 +177,16 @@ theorem ArgumentsAt.checks {file bodies c rows order inputs outputs}
       refine ⟨fun arg member => ?_, Bool.and_eq_true_iff.mpr ⟨meaning.copyIn mode, inputsOK⟩,
         Bool.and_eq_true_iff.mpr ⟨meaning.checked, outputsOK⟩⟩
       rcases List.mem_cons.mp member with rfl | rest
-      · exact meaning.readable.2
+      · have read := meaning.readable.2
+        change (ScalarProcedures.targetRead _).Readable (callerAt c.site.ctx).validityAllowed _ _
+        generalize procedureTargetIdentity c.site.ctx (rows i).target = target at read ⊢
+        cases target <;> exact read
       · exact original arg rest
 
 noncomputable def Invocation.payload {file} (c : Invocation) (s : Sources file) (rows : Nat → Actual) : ProcedureCall.Payload :=
   ⟨semanticSignature c.site.catalog c.site.locals c.head c.site.ctx.arrayTypes,
    c.slots.filterMap (fun i => slotInput s c.site (c.parameter i) (rows i)),
-   c.slots.filterMap (fun i => slotOutput c.site (c.parameter i) (rows i))⟩
+   c.slots.filterMap (fun i => slotOutput c.site (c.parameter i) (rows i)), c.item.effects⟩
 
 structure SlotAt {file} (s : Sources file) (c : Site) (f : ProcedureBindings.Formal) (row : Actual) : Prop where
   start : file.first ≤ row.first
