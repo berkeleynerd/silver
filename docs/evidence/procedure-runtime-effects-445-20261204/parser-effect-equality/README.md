@@ -43,3 +43,28 @@ sets inside each signature comparison. The existing
 The complete array helper and caller contracts, their incorporating
 parser-state operations and the containing unit require verification
 on the repaired sources. [Output profile](../../../../src/silver_output_profile.adb)
+
+## Checked repair
+
+The repaired array helper keeps per-index Ada signature equality and adds
+the checked logical equality of the direct and transitive operation sets.
+The reverse parser-state lemma shows that both bits agree for every
+procedure index and every operation, then establishes both inner logical
+equalities before using the outer equality. Both changes are static ghost
+proofs. [Implementation](https://github.com/berkeleynerd/silver/commit/247eff19b21542dbdc158b4aab2708a8488899db)
+
+| Full-contract owner | Canonical selector | Flow | Proof | Duration |
+| --- | --- | ---: | ---: | ---: |
+| `Same_Parser_Procedure_Items` | `20261204T204758-b6f86e5081ab`, line 3287 | 2 | 1 | 44.932 s |
+| `Lemma_Parser_State_Same` | `20261204T205001-2a5b183dd9b5`, line 3357 | 1 | 39 | 54.898 s |
+
+Both Linux x86-64 runs used the canonical full-contract policy, two
+workers on CPUs 6 and 7, and the 16 MiB stack. The retained raw reports
+give each requested owner SPARK status `all`; all skip and assumption
+arrays are empty. The current checker reproduced both complete selector
+counts. Each Why3 session has a proved root. The source hash is
+`f5710848a4865476917a70941efe3f808ef7c99c45d345b20ca83edebde10540`.
+The verified archive contains the original reports, journals, source,
+inputs and sessions for both selectors. Source correspondence and the
+complete native, executable and regression checks on the final inputs
+are separate delivery work. [Run and member hashes](repair-focus.json) · [Original focused evidence](repair-focus.tar.gz)
