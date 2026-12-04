@@ -238,3 +238,12 @@ reader type index from `d0e42408c6`. All 1,784 rendered files matched their
 hashes, and discovery reproduced all 919 method identities. The full suite
 restarted on those inputs as `20261204T202354-e9f5ec42573c`.
 [Fixture receipt](regression-interrupted/fixture-retry.json) · [Isolation and test logs](regression-interrupted/fixture-retry.tar.gz)
+
+## Procedure signature equality in Output_Profile
+
+The original containing-unit run exposed two unresolved Why3 branches in
+the complete signature-array equality helper and its parser-state caller.
+The prior and current inputs identify the new nested effect maps in the
+solver goal. The diagnostic records the two original sessions, four sampled
+solver queries and their precise resource outcomes.
+[Parser effect equality investigation](parser-effect-equality/README.md)
