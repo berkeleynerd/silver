@@ -78,9 +78,14 @@ theorem packageInstallationClosed {file : OriginalFile} {length reader cells bas
       (ClosedPhysical.nativeContext_model (bodyContext h i.ready) frame.noArguments)
   have mode : i.code.result.isNone = (bodyContext h i.ready).procedureEffects := by
     have terminal := source.source.returned
+    generalize resultEq : i.code.result = result at terminal ⊢
     cases terminal with
-    | function kind _ => simp [bodyContext, kind]
-    | procedure kind _ _ => simp [bodyContext, kind]
+    | function kind _ =>
+      change h.item.kind = .function at kind
+      simp [bodyContext, kind]
+    | procedure kind _ _ =>
+      change h.item.kind = .procedure at kind
+      simp [bodyContext, kind]
   refine ⟨declarations, outputs, ?_, ?_⟩
   · rw [mode]
     exact blockClosed block.source (applicationBodySites (fun _ => rfl) model block.anchored) closed

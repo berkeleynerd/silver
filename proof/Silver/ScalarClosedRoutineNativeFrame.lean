@@ -30,6 +30,14 @@ theorem StatementFrame.native {file state count} (frame : StatementFrame file st
     | false => exact Nat.zero_le _
     | true => exact PathFacts.Context.initial_bounded (Nat.le_refl _)
 
+/-- Output initializers read the pure prefix flow before procedure statements
+start recording effects. -/
+theorem StatementFrame.prefixFlow {file state count} (frame : StatementFrame file state count) :
+    Predicate.Native.ValidFlow (nativeContext (procedurePrefixContext state count))
+      (procedurePrefixFacts state count) := by
+  simpa only [procedurePrefixFacts, procedurePrefixContext, contextOf, contextFor, bodyFor, Bool.or_false]
+    using (frame.native false).2
+
 private theorem parameterFrameFacts {text frame index final}
     (source : ParameterFramesAt frame index final) (valid : Expressions.ValidState text frame)
     (positive : 0 < index) (ready : ScalarMetadata.HeaderReady frame.scalarNames) :

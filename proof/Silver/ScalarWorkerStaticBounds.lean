@@ -148,7 +148,7 @@ def integerDeclaration (w : PhysicalWorkers) (read : NativeInteger.Reader) (text
     (arguments : Bool) (catalog : Visibility.Catalog) : ParserState :=
   let h := integerHeader w text state
   let v := NativeInteger.initializer read text state cells h.valueFirst h.name.first h.name.after catalog
-  (NativeInteger.Frame.mk text state arguments h ⟨v.after, v.bounds, v.isStatic⟩).run
+  (NativeInteger.Frame.mk text state arguments h (NativeInteger.Operand.ofResult v)).run
 
 theorem integerDeclaration_eq (lib : PhysicalLibrary) (read : NativeInteger.Reader)
     {text state cells arguments catalog}

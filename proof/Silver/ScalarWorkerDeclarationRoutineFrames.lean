@@ -42,12 +42,6 @@ private theorem fromStatementFrame (lib : PhysicalLibrary) {file state count} (v
     locals subtypes formals (bodies := CatalogDeclarations.lookup cat c.arrayTypes) (fun _ => rfl)
   exact agreement closed (family native.scalarNames facts (frame.native false).1 flow) frame.first frame.valid.1
 
-private theorem initialFlow {file state count} (frame : ClosedPhysical.StatementFrame file state count) :
-    Predicate.Native.ValidFlow (ClosedPhysical.nativeContext (procedurePrefixContext state count))
-      (procedurePrefixFacts state count) := by
-  simpa only [procedurePrefixFacts, procedurePrefixContext, contextOf, contextFor, bodyFor, Bool.or_false]
-    using (frame.native false).2
-
 /-- The expression-function opener skips locals. The bound formals therefore
 come from the parsed header itself, even when the expression later rejects. -/
 theorem expressionAtHeader (lib : PhysicalLibrary) {file : OriginalFile} {outer arguments} (valid : file.Valid)
@@ -78,7 +72,7 @@ theorem expressionAtHeader (lib : PhysicalLibrary) {file : OriginalFile} {outer 
     simp [frame.noArgument]
   apply expression_eq _ _ closed _ (Or.inr ⟨frame.first, frame.valid.1⟩)
   exact fromStatementFrame lib valid legal frame rfl header.valid.functions header.valid.2.2.2.2.2.2.2.1
-    (RoutineCatalogNative.function_formals_typed legal header.valid) (initialFlow frame)
+    (RoutineCatalogNative.function_formals_typed legal header.valid) frame.prefixFlow
 
 /-- When Body_Tail returns zero, Function_Return rejects the missing return
 token before evaluating an input. A positive result supplies its own post-body
@@ -129,7 +123,7 @@ theorem outputsAtFrame (lib : PhysicalLibrary) {file state count} (valid : file.
   have closed : (procedurePrefixContext state count).hasArguments = false := by
     change decide (state.dynamicFirst ≠ 0) = false
     simp [frame.noArgument]
-  exact outputs_eq closed (fromStatementFrame lib valid legal frame library locals subtypes formals (initialFlow frame))
+  exact outputs_eq closed (fromStatementFrame lib valid legal frame library locals subtypes formals frame.prefixFlow)
     (Or.inr ⟨frame.first, frame.valid.1⟩) first
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.Declaration
