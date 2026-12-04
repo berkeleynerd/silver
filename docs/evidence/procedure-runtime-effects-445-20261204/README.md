@@ -247,3 +247,10 @@ The prior and current inputs identify the new nested effect maps in the
 solver goal. The diagnostic records the two original sessions, four sampled
 solver queries and their precise resource outcomes.
 [Parser effect equality investigation](parser-effect-equality/README.md)
+
+## Equality of nested body reads
+
+The third original Output_Profile obligation concerned logical equality of
+the nested read-effect record in the body-equality lemma. The independent
+review and complete repaired helper receipt accompany the original solver
+inputs. [Body read equality](body-read-equality-501/README.md)
