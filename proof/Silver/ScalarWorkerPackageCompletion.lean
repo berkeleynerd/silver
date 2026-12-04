@@ -245,8 +245,8 @@ private theorem local_context {file : OriginalFile} {h : PackageHeader} {s : Ini
     rcases fr.objects.reader.native.base.2.2.1 with absent | present
     · exact absent.2
     · exact False.elim ((Nat.ne_of_gt present.1) first)
-  simp only [ClosedPhysical.nativeContext, context, procedurePrefixContext, Predicate.contextOf,
-    ApplicationPackageCompletion.nativeContext, Adapter.contextOf, first, after]
+  simp only [ClosedPhysical.nativeContext, context, procedurePrefixContext, Predicate.contextOf, Predicate.contextFor,
+    ApplicationPackageCompletion.nativeContext, Adapter.contextFor, first, after]
 
 private theorem locals_equal {file : OriginalFile} (lib : PhysicalLibrary) (reader : BooleanElaboration.Native.Reader)
     (length : file.prefixBytes.length ≤ maxSourceLength) (cells : Storage) (storage : ObjectStorage) (base : OrdinaryCalls)
@@ -309,7 +309,7 @@ private theorem output_input {file : OriginalFile} (lib : PhysicalLibrary) (vali
   let p := outputStart text s
   let f := procedurePrefixFacts s.frame 0
   have reads := Application.completionReaders lib h s valid size domain.localFrame.objects.reader fr.objects.reader
-    domain.within domain.typed domain.writes f (ApplicationPackageCompletion.initial_flow_valid s fr.objects.reader)
+    domain.within domain.typed domain.writes f (Application.completionPrefixFlow s fr.objects.reader)
   unfold inputReader outputInput
   rw [show CatalogOperands.fileAt file file.prefixBytes = file from ite_eq_left rfl, local_context fr]
   by_cases missing : p = 0
@@ -444,13 +444,13 @@ private theorem scan_and_return {file : OriginalFile} (lib : PhysicalLibrary) {h
     let stop := if h.item.kind = .function then BodyStop.returnOnly else .endOnly
     let required := decide (h.item.kind = .procedure) && !s.initialized
     let out := scanned file h s
-    body lib.toPhysicalWorkers file file.prefixBytes (context s) (input h s) stop required h.catalog {} = out ∧
-      (out.scan.position ≠ 0 → returned lib.toPhysicalWorkers file file.prefixBytes (context s) out.scan (mark h) h.catalog =
-        ClosedPhysical.returned file file.prefixBytes (context s) out.scan (mark h) h.catalog) := by
-  let root := ApplicationPackageCompletion.nativeContext s
+    body lib.toPhysicalWorkers file file.prefixBytes (bodyContext h s) (input h s) stop required h.catalog {} = out ∧
+      (out.scan.position ≠ 0 → returned lib.toPhysicalWorkers file file.prefixBytes (bodyContext h s) out.scan (mark h) h.catalog =
+        ClosedPhysical.returned file file.prefixBytes (bodyContext h s) out.scan (mark h) h.catalog) := by
+  let root := ApplicationPackageCompletion.routineContext h.item s
   let sc := scope file h s
-  let tables := fun cat => CatalogDeclarations.lookup cat (context s).arrayTypes
-  let m := ControlNative.PackageBody.machine file (context s) h.catalog tables
+  let tables := fun cat => CatalogDeclarations.lookup cat (bodyContext h s).arrayTypes
+  let m := ControlNative.PackageBody.machine file (bodyContext h s) h.catalog tables
   let stop := if h.item.kind = .function then BodyStop.returnOnly else .endOnly
   let required := decide (h.item.kind = .procedure) && !s.initialized
   let site : ControlNative.Application.Invocation := ⟨.tail stop required, sc, input h s⟩
@@ -461,15 +461,13 @@ private theorem scan_and_return {file : OriginalFile} (lib : PhysicalLibrary) {h
     change ∀ name ∈ s.frame.names, name.staticLength ≤ maxSourceLength
     rw [reached.closed.names]
     exact fun _ member => False.elim (List.not_mem_nil member)
-  have native : FunctionDeclarationNative.NativeValidState file.prefixBytes s.frame :=
-    ⟨reached.valid, reached.scalars, reached.closed.names ▸ namesBoundsValid_empty⟩
-  have contextValid := FunctionDeclarationNative.body_context_valid file.prefixBytes s.frame 0 native (Nat.zero_le _)
+  have domain := Application.packageBodyNativeDomain reached
   have workers := Application.packedBodyWorkerFamily lib (file := file) root h.catalog valid size rfl sizes
     (FunctionBindings.valid_empty _) dom.localFrame.objects.reader.native.base.2.2.2.2.2.2.2.1 dom.within dom.typed
     (RoutineCatalogNative.header_formals_typed h dom.typed) dom.writes (bodies := tables h.catalog) (fun _ => rfl)
   have entry : ControlNative.Application.PhysicalEntry lib.toPhysicalWorkers m sc (input h s) :=
     ⟨reached.family tables, reached.entry valid tables, reached.prior, rootEq ▸ workers,
-      ctxEq ▸ contextValid, ctxEq ▸ (FunctionDeclarationNative.body_initial_valid _ _ 0 native).2.2⟩
+      ctxEq ▸ domain.1, ctxEq ▸ domain.2⟩
   have observed : scanned file h s = out := by
     unfold scanned tail
     rw [show CatalogOperands.fileAt file file.prefixBytes = file from ite_eq_left rfl]
@@ -483,7 +481,7 @@ private theorem scan_and_return {file : OriginalFile} (lib : PhysicalLibrary) {h
     have scannedFrame := (ControlNative.Application.scan_result m site m.layout entry.place entry.entry entry.states live).1.entry
     have result := ControlNative.Application.scan_workers lib m site (fun _ => rfl) entry live
     have flow : Predicate.Native.ValidFlow root out.scan.facts := ctxEq ▸ result.1
-    have reads := Application.completionContextReaders lib h root valid size dom.localFrame.objects.reader contextValid
+    have reads := Application.completionContextReaders lib h root valid size dom.localFrame.objects.reader domain.1
       rfl sizes dom.within dom.typed dom.writes out.scan.facts flow
     let p := fixedAfter file.prefixBytes out.scan.position "return" true
     unfold returned ClosedPhysical.returned
@@ -535,14 +533,14 @@ private theorem ordinary_equal {file : OriginalFile} (lib : PhysicalLibrary) {le
         have scanner : bodyScan a text h h.catalog ready = bodyScan c text h h.catalog ready := same.1
         rw [scanner]
         let out := bodyScan c text h h.catalog ready
-        have ret : checkedReturn a text h.catalog h (completionContextOf c.primitives ready) out =
-            checkedReturn c text h.catalog h (completionContextOf c.primitives ready) out := by
+        have ret : checkedReturn a text h.catalog h (completionContextOf c.primitives ready (decide (h.item.kind = .procedure))) out =
+            checkedReturn c text h.catalog h (completionContextOf c.primitives ready (decide (h.item.kind = .procedure))) out := by
           unfold checkedReturn
           by_cases failed : out.scan.position = 0
           · simp only [failed, ↓reduceIte]
           · simp only [failed, ↓reduceIte]
-            rw [show a.returned text (completionContextOf c.primitives ready) out.scan (mark h) h.catalog =
-              c.returned text (completionContextOf c.primitives ready) out.scan (mark h) h.catalog from same.2 failed]
+            rw [show a.returned text (completionContextOf c.primitives ready (decide (h.item.kind = .procedure))) out.scan (mark h) h.catalog =
+              c.returned text (completionContextOf c.primitives ready (decide (h.item.kind = .procedure))) out.scan (mark h) h.catalog from same.2 failed]
             rfl
         rw [ret]
         rfl
@@ -601,10 +599,10 @@ private theorem next_writes {text globals info expression calls}
   have inTable : info.completed < h.signature.info.routines.length := by
     rw [show h.signature.info.routines.length = info.routines.length from (readSignature_tables text globals info).lengths.2]
     exact room
-  let updated := {h.item with bodyAfter := arm.following, mayRead := arm.reads, mayWrite := arm.writes, assigned := arm.assigned}
-  have newRow : (arm.install h globals).info.routineAt (info.completed + 1) = updated := by
-    change (h.signature.info.routines.set (info.completed + 1 - 1) updated).getD (info.completed + 1 - 1) {} = updated
-    simp only [Nat.add_one_sub_one, List.getD_eq_getElem?_getD, List.getElem?_set_self inTable, Option.getD_some]
+  have newRow : (arm.install h globals).info.routineAt (info.completed + 1) = arm.routine h :=
+    arm.installed_routine h globals (by
+      change info.completed + 1 - 1 < h.signature.info.routines.length
+      simpa only [Nat.add_one_sub_one] using inTable)
   intro i positive within fn
   change i ≤ (arm.install h globals).info.completed at within
   rw [count] at within
