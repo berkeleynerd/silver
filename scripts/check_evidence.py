@@ -455,7 +455,8 @@ def audit_selected_runtime(unit: str, report: dict) -> None:
                     and all(type(check.get(k)) is int and check[k] > 0 for k in ("line", "col"))
                     and not any(k in check for k in ("suppressed", "justification", "justified", "annot_kind", "justif_msg")),
                     f"{unit}: unexpected selected runtime check")
-            if section == "proof" and check["rule"] == "VC_POSTCONDITION":
+            if (section == "proof" and check["rule"] == "VC_POSTCONDITION"
+                    and check["how_proved"] == "prover" and check["file"] == unit + ".ads"):
                 postconditions.add(names.get(f" {check['entity']}", names.get(str(check["entity"]))))
     require(required_posts <= postconditions, f"{unit}: missing required runtime postcondition")
 
@@ -504,6 +505,16 @@ def procedure_writes_formal(inventory: dict, owner: str) -> bool:
             or any(mode == "in out" for _, mode in inventory["source_formals"].get(owner, ())))
 
 
+def eligible_procedure_call(owner: str, callee: str, inventory: dict, *, package: bool,
+                            imported: bool = False) -> bool:
+    if owner == "main" and not package:
+        return True
+    if imported or owner not in inventory["procedure_names"] or callee not in inventory["procedures"]:
+        return False
+    order = tuple(inventory["procedures"])
+    return order.index(callee) < order.index(inventory["spelling"][owner])
+
+
 def runtime_output_target(target: str, callee: str, owner: str, inventory: dict, runtime: dict, *,
                           package: bool, imported_runtime: dict | None) -> bool:
     """Check the producer's exact global spelling and eligible procedure effects."""
@@ -521,9 +532,7 @@ def runtime_output_target(target: str, callee: str, owner: str, inventory: dict,
         return True
     if name not in runtime["may_output"] or callee not in runtime["may_output"]:
         return False
-    # Metadata preserves the earlier-only order within this procedure's unit.
-    order = tuple(inventory["procedures"])
-    return order.index(callee) < order.index(name)
+    return eligible_procedure_call(owner, callee, inventory, package=package)
 
 
 def audit_reports(report_dir: Path, expected_units: set[str],
@@ -730,15 +739,11 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                        for op in runtime["unit"]}
             actual_names = [value.get("name") for key, value in entities.items()
                             if key not in application_entities and key not in imported_package_entities]
-            # A caller's eliminated claims do not erase dependencies from other
-            # owned bodies. A surviving Main argument shell retains acquisition
-            # and its own rejection when directly present.
             procedure_callees = {APPLICATION_OPERATIONS[op]
                                  for calls in runtime["direct"].values() for op in calls}
             required_main = {APPLICATION_OPERATIONS[op]
                              for op in runtime["owner"] & {"First_Or_Default", "Reject"}}
             require(len(main_entities) == 1 and set(actual_names) <= callees.keys()
-                    and (required_main <= set(actual_names) or set(actual_names) <= procedure_callees)
                     and len(actual_names) == len(set(actual_names))
                     and coverage.keys() == application_entities.keys()
                     and all(value == "all" for value in coverage.values()),
@@ -763,11 +768,13 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                         "application: unexpected package warning")
             bare_callees = {inventory["spelling"][p] for p in procedure_names
                             if procedure_writes_formal(inventory, p)}
+            imported_bare_callees = set()
             global_output_messages = set()
             if package_inventory is not None:
-                bare_callees.update(package_inventory["spelling"][p]
-                                    for p in package_inventory["procedure_names"]
-                                    if procedure_writes_formal(package_inventory, p))
+                if not package_report:
+                    imported_bare_callees = {package_inventory["spelling"][p]
+                                             for p in package_inventory["procedure_names"]
+                                             if procedure_writes_formal(package_inventory, p)}
                 global_output_messages = {
                     f'"{state if package_report else package_unit + "." + state.lower()}" '
                     f'is set by "{callee}" but not used after the call'
@@ -782,9 +789,13 @@ def audit_reports(report_dir: Path, expected_units: set[str],
             require(report.get(key) == [], f"{unit}: missing or nonempty {key}")
         assumptions = report.get("assumptions")
         require(isinstance(assumptions, list), f"{unit}: missing assumption dependencies")
+        main_dependencies = set()
         for entry in assumptions:
-            require(isinstance(entry.get("assumptions"), list), f"{unit}: malformed assumption dependencies")
-            for reference in [entry.get("claim", {}), *entry["assumptions"]]:
+            require(isinstance(entry, dict) and isinstance(entry.get("assumptions"), list),
+                    f"{unit}: malformed assumption dependencies")
+            claim_owner = None
+            for index, reference in enumerate([entry.get("claim", {}), *entry["assumptions"]]):
+                require(isinstance(reference, dict), f"{unit}: malformed assumption reference")
                 require(reference.get("predicate") in {"CLAIM_POST", "CLAIM_AORTE", "CLAIM_EFFECTS"},
                         f"{unit}: unknown assumption predicate")
                 if application:
@@ -793,8 +804,24 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                 entity = entities.get(f" {reference.get('arg')}", entities.get(str(reference.get("arg"))))
                 require(isinstance(entity, dict), f"{unit}: assumption references unknown entity")
                 name = entity.get("name")
+                if application:
+                    if index == 0:
+                        claim_owner = name.lower()
+                        require(claim_owner == root_name or claim_owner in inventory["callable_names"],
+                                "application: claim must belong to the original unit")
+                    elif name in callees:
+                        if claim_owner == "main" and not package_report:
+                            permitted = runtime["owner"]
+                            main_dependencies.add(name)
+                        elif claim_owner in inventory["procedure_names"]:
+                            permitted = runtime["direct"][inventory["spelling"][claim_owner]]
+                        else:
+                            permitted = ()
+                        require(name.rsplit(".", 1)[1] in permitted,
+                                "application: runtime dependency outside its claim owner's direct operations")
                 if application and (name.lower() in all_callable_names
-                                    or (package_report and name.lower() == package_unit)):
+                                    or (package_report and name.lower() == package_unit)
+                                    or name in ("Silver_Arguments.Input_Is_Valid", "Silver_Arguments.Reject")):
                     require(reference["predicate"] in {"CLAIM_AORTE", "CLAIM_EFFECTS"},
                             "application: local subprogram has an unapproved claim")
                 locations = entity.get("sloc", [])
@@ -806,6 +833,10 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                 trusted_math = bool(instances) and big_integer_callee(entity)
                 require(application or owned_dependency or trusted_runtime or trusted_math,
                         f"{unit}: unapproved external assumption dependency {name}")
+        if application:
+            require((required_main <= main_dependencies if main_dependencies
+                     else set(actual_names) <= procedure_callees),
+                    "application: unexpected entities or missing Main runtime dependencies")
         for key in ("flow", "proof", "warn_error"):
             records = report.get(key)
             require(isinstance(records, list), f"{unit}: missing {key} results")
@@ -923,11 +954,18 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                     owner_name = owner.get("name", "").lower()
                     message = record.get("message", {}).get("text", "")
                     unused_match = re.fullmatch(r'"([^"]+)" is set by "([^"]+)" but not used after the call', message)
-                    unused_call = message in global_output_messages
+                    unused_call = False
                     if unused_match is not None:
                         target, callee = unused_match.groups()
-                        unused_call = (unused_call or (callee in bare_callees and len(target) <= 4096
-                            and re.fullmatch(r"[A-Za-z](?:[A-Za-z0-9]|_[A-Za-z0-9])*", target) is not None)
+                        local_call = eligible_procedure_call(owner_name, callee, inventory, package=package_report)
+                        imported_call = eligible_procedure_call(owner_name, callee, inventory,
+                                                                package=package_report, imported=True)
+                        writable = (callee in bare_callees and local_call
+                                    or callee in imported_bare_callees and imported_call)
+                        unused_call = ((message in global_output_messages
+                                        and (local_call if package_report else imported_call))
+                            or (writable and len(target) <= 4096
+                                and re.fullmatch(r"[A-Za-z](?:[A-Za-z0-9]|_[A-Za-z0-9])*", target) is not None)
                             or runtime_output_target(target, callee, owner_name, inventory, runtime,
                                 package=package_report, imported_runtime=None if package_report else package_runtime))
                     no_effect = (record.get("rule") == "INEFFECTIVE" and owner_name in procedure_names

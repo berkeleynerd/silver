@@ -1067,6 +1067,76 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (Name : Entity_Kind; Functions : Function_Metadata; Procedures : Procedure_Metadata) return Boolean is
      (Name = Main_Entity or else Is_Local_Subprogram (Name, Functions, Procedures));
 
+   function Runtime_Operation (Name : Entity_Kind) return Names.Operation_Kind is
+     (case Name is
+        when Put_Line => Names.Output_Call,
+        when Put => Names.Partial_Output_Call,
+        when First_Or_Default => Names.Argument_Call,
+        when Input_Is_Valid => Names.Validity_Call,
+        when others => Names.Reject_Call)
+     with Pre => Name in Put_Line | Put | First_Or_Default | Input_Is_Valid | Reject;
+
+   function Caller_Uses
+     (Name : Entity_Kind; Procedures : Procedure_Metadata; Context : Application_Context) return Names.Operation_Set is
+     (if Name = Main_Entity and then not Application_Metadata.Owns_Package (Context) then Context.Owner_Direct_Uses
+      elsif Is_Local_Procedure (Name, Procedures) then Procedures.Items (Name - Procedure_Entity_Base).Effects.Direct_Uses
+      else Names.No_Operations);
+
+   type Reference_Origin is (Library_Reference, Application_Claim, Application_Assumption);
+   type Reference_Scope is record
+      Origin : Reference_Origin := Library_Reference;
+      Uses : Names.Operation_Set := (others => True);
+   end record;
+   Library_Scope : constant Reference_Scope := (others => <>);
+
+   type Main_Dependency_Check is (All_Links, Without_Main, Without_Acquisition, Without_Rejection);
+
+   function Live_Main (Kind : Audit_Kind; Context : Application_Context) return Boolean is
+     (not Application_Metadata.Owns_Package (Context)
+      and then Kind in Static_Main | Argument_Main | Assigned_Main | Selected_Main);
+
+   --  First validate every claim and assumption. On that same report, excluding
+   --  one kind of Main edge changes acceptance exactly when that edge survived.
+   function Check_Required
+     (Check : Main_Dependency_Check; Kind : Audit_Kind; Context : Application_Context) return Boolean is
+     (declare
+        Argument_Main_Live : constant Boolean :=
+          Live_Main (Kind, Context) and then Kind in Argument_Main | Selected_Main;
+        Need_Acquisition : constant Boolean := Argument_Main_Live and then Context.Owner_Direct_Uses (Names.Argument_Call);
+        Need_Rejection : constant Boolean := Argument_Main_Live and then Context.Owner_Direct_Uses (Names.Reject_Call);
+      begin (case Check is
+        when All_Links => True,
+        when Without_Main => Live_Main (Kind, Context) and then not Need_Acquisition and then not Need_Rejection,
+        when Without_Acquisition => Need_Acquisition,
+        when Without_Rejection => Need_Rejection));
+
+   function Claim_Scope (Kind : Audit_Kind) return Reference_Scope is
+     (if Kind in Application_Audit then (Origin => Application_Claim, Uses => Names.No_Operations)
+      else Library_Scope);
+
+   function Assumption_Scope
+     (Owner : Entity_Kind; Kind : Audit_Kind; Check : Main_Dependency_Check;
+      Procedures : Procedure_Metadata; Context : Application_Context) return Reference_Scope is
+     (if Kind not in Application_Audit then Library_Scope
+      elsif Owner /= Main_Entity then (Application_Assumption, Caller_Uses (Owner, Procedures, Context))
+      elsif not Live_Main (Kind, Context) or else Check = Without_Main then
+        (Application_Assumption, Names.No_Operations)
+      else (Application_Assumption,
+        (for Op in Names.Operation_Kind => Context.Owner_Direct_Uses (Op)
+          and then (Check /= Without_Acquisition or else Op /= Names.Argument_Call)
+          and then (Check /= Without_Rejection or else Op /= Names.Reject_Call))));
+
+   function Permitted_Reference
+     (Name : Entity_Kind; Scope : Reference_Scope; Is_Post : Boolean;
+      Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
+     (Name /= Unknown
+      and then (Scope.Origin /= Application_Claim or else Is_Application_Entity (Name, Functions, Procedures))
+      and then (if Scope.Origin = Application_Assumption and then
+        Name in Put_Line | Put | First_Or_Default | Input_Is_Valid | Reject then Scope.Uses (Runtime_Operation (Name)))
+      and then (if Is_Post then
+        Name <= (if Application_Metadata.Owns_Package (Context) then Main_Entity - 1 else Main_Entity)
+        and then (Scope.Origin = Library_Reference or else Name not in Input_Is_Valid | Reject)));
+
    function Entity_File (Name : Entity_Kind; Source : String; Context : Application_Context) return String is
      (case Name is
         when IO_Package | Put_Line | Put => Atom_silver_io_ads,
@@ -1452,36 +1522,57 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       end;
    end Referenced_Entity;
 
+   function Reference_Target_Spec
+     (Text : String; Entities, Reference : Span;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Entity_Kind is
+     (Entity_Name_Spec (Text, Referenced_Entity_Spec (Text, Entities, Field_Spec (Text, Reference, JSON_arg)),
+        Source, Functions, Procedures, Context))
+     with Ghost => Static, Global => null, Pre => Text'First = 1 and then Text'Length <= Max_Report_Length;
+
    function Reference_Policy (Text : String; Entities, Reference : Span;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope) return Boolean
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length;
 
    function Reference_Policy (Text : String; Entities, Reference : Span;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
-     (((String_Equal (Text, Field_Spec (Text, Reference, JSON_predicate), Atom_CLAIM_POST) and then Entity_Name_Spec (Text, Referenced_Entity_Spec
-        (Text, Entities, Field_Spec (Text, Reference, JSON_arg)), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) <=
-          (if Application_Metadata.Owns_Package (Context) then Main_Entity - 1 else Main_Entity))
-       or else String_Equal (Text, Field_Spec (Text, Reference, JSON_predicate), Atom_CLAIM_AORTE)
-       or else String_Equal (Text, Field_Spec (Text, Reference, JSON_predicate), Atom_CLAIM_EFFECTS))
-      and then Entity_Name_Spec (Text, Referenced_Entity_Spec
-        (Text, Entities, Field_Spec (Text, Reference, JSON_arg)), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) /= Unknown);
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope) return Boolean is
+     (declare Predicate : constant Span := Field_Spec (Text, Reference, JSON_predicate);
+              Is_Post : constant Boolean := String_Equal (Text, Predicate, Atom_CLAIM_POST);
+      begin (Is_Post or else String_Equal (Text, Predicate, Atom_CLAIM_AORTE)
+             or else String_Equal (Text, Predicate, Atom_CLAIM_EFFECTS))
+        and then Permitted_Reference
+          (Reference_Target_Spec (Text, Entities, Reference, Source, Functions, Procedures, Context),
+           Scope, Is_Post, Functions, Procedures, Context));
+
+   function Reference_Target
+     (Text : String; Entities, Reference : Span;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Entity_Kind
+     with Global => null, Pre => Text'First = 1 and then Text'Length <= Max_Report_Length,
+       Post => (Static => Reference_Target'Result = Reference_Target_Spec
+         (Text, Entities, Reference, Source, Functions, Procedures, Context));
+   function Reference_Target
+     (Text : String; Entities, Reference : Span;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Entity_Kind is
+     (Entity_Name (Text, Referenced_Entity (Text, Entities, Field (Text, Reference, JSON_arg)),
+        Source, Functions, Procedures, Context));
 
    function Reference_OK (Text : String; Entities, Reference : Span;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope) return Boolean
      with Pre => Text'First = 1 and then Text'Length <= Max_Report_Length,
-       Post => (Static => Reference_OK'Result = Reference_Policy (Text, Entities, Reference, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context))
+       Post => (Static => Reference_OK'Result = Reference_Policy
+         (Text, Entities, Reference, Source, Functions, Procedures, Context, Scope))
    is
       Predicate : constant Span := Field (Text, Reference, JSON_predicate);
-      Entity : constant Span := Referenced_Entity
-        (Text, Entities, Field (Text, Reference, JSON_arg));
+      Is_Post : constant Boolean := String_Equal (Text, Predicate, Atom_CLAIM_POST);
    begin
-      return ((String_Equal (Text, Predicate, Atom_CLAIM_POST)
-               and then Entity_Name (Text, Entity, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) <=
-          (if Application_Metadata.Owns_Package (Context) then Main_Entity - 1 else Main_Entity))
-              or else String_Equal (Text, Predicate, Atom_CLAIM_AORTE)
-              or else String_Equal (Text, Predicate, Atom_CLAIM_EFFECTS))
-        and then Entity_Name (Text, Entity, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) /= Unknown;
+      return (Is_Post or else String_Equal (Text, Predicate, Atom_CLAIM_AORTE)
+               or else String_Equal (Text, Predicate, Atom_CLAIM_EFFECTS))
+        and then Permitted_Reference
+          (Reference_Target (Text, Entities, Reference, Source, Functions, Procedures, Context),
+           Scope, Is_Post, Functions, Procedures, Context);
    end Reference_OK;
 
    --  This advisory describes an unused initialized value, not a failed safety
@@ -1535,19 +1626,30 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    function Output_Message (Text : String; Item : Span; Callee : String; IO_Loaded : Boolean) return Boolean is
      (for some G in Output_Global => String_Equal (Text, Item, Ghost_Output_Text (G, Callee, IO_Loaded)));
 
-   function Caller_Uses
-     (Name : Entity_Kind; Procedures : Procedure_Metadata; Context : Application_Context) return Names.Operation_Set is
-     (if Name = Main_Entity and then not Application_Metadata.Owns_Package (Context) then Context.Owner_Direct_Uses
-      elsif Is_Local_Procedure (Name, Procedures) then Procedures.Items (Name - Procedure_Entity_Base).Effects.Direct_Uses
-      else Names.No_Operations);
+   function May_Call_Procedure
+     (Caller : Entity_Kind; P : Procedure_Bindings.Procedure_Index;
+      Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
+     (P <= Procedures.Count and then
+        ((Caller = Main_Entity and then not Application_Metadata.Owns_Package (Context))
+         or else (Is_Local_Procedure (Caller, Procedures) and then P < Caller - Procedure_Entity_Base)));
+
+   function May_Call_Package_Procedure
+     (Caller : Entity_Kind; R : Packages.Routine_Index;
+      Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
+     (if not Application_Metadata.Owns_Package (Context) then Caller = Main_Entity
+      else (for some P in 1 .. Procedures.Count =>
+        Procedures.Items (P).First = Context.Routines (R).Name.First
+        and then Procedures.Items (P).After = Context.Routines (R).Name.After
+        and then May_Call_Procedure (Caller, P, Procedures, Context)));
 
    function Earlier_Printer
      (Name : Entity_Kind; P : Procedure_Bindings.Procedure_Index;
       Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
-     (P <= Procedures.Count and then Names.May_Output (Procedures.Items (P).Effects.Transitive_Uses)
-      and then ((Name = Main_Entity and then not Application_Metadata.Owns_Package (Context))
-        or else (Is_Local_Procedure (Name, Procedures) and then P < Name - Procedure_Entity_Base
-          and then Names.May_Output (Procedures.Items (Name - Procedure_Entity_Base).Effects.Transitive_Uses))));
+     (May_Call_Procedure (Name, P, Procedures, Context)
+      and then Names.May_Output (Procedures.Items (P).Effects.Transitive_Uses)
+      and then (Name = Main_Entity or else
+        (Is_Local_Procedure (Name, Procedures)
+         and then Names.May_Output (Procedures.Items (Name - Procedure_Entity_Base).Effects.Transitive_Uses))));
 
    function No_Effect_Text
      (Name : Entity_Kind; Source : String; Procedures : Procedure_Metadata) return String is
@@ -1593,7 +1695,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (Text : String; Item : Span; Name : Entity_Kind; Source : String; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
      ((for some P in 1 .. Procedures.Count =>
         Source_Name_Valid (Source, Procedures.Items (P))
-        and then ((Has_Writable_Formal (Procedures, Procedures.Items (P))
+        and then ((May_Call_Procedure (Name, P, Procedures, Context)
+          and then Has_Writable_Formal (Procedures, Procedures.Items (P))
           and then Initializer_Message (Text, Item,
             Call_Name => Source (Procedures.Items (P).First .. Procedures.Items (P).After - 1)))
           or else (Earlier_Printer (Name, P, Procedures, Context)
@@ -1602,6 +1705,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       or else (Context.Enabled and then Packages.Valid_Name (Source, Context.Package_Name) and then
         (for some R in 1 .. Context.Routine_Count =>
           Context.Routines (R).Kind = Packages.Procedure_Routine
+          and then May_Call_Package_Procedure (Name, R, Procedures, Context)
           and then Packages.Valid_Name (Source, Context.Routines (R).Name)
           and then
             ((Context.Routines (R).Has_Explicit_Output
@@ -1919,15 +2023,17 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              and then String_Equal (Text, Message, Atom_statement_unreachable)))));
 
    function Record_Policy (Text : String; Item, Entities : Span; Kind : List_Kind;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope)
      return Boolean
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length;
 
    function Record_Policy (Text : String; Item, Entities : Span; Kind : List_Kind;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope)
      return Boolean is
-     (if Kind = References then Reference_Policy (Text, Entities, Item, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
+     (if Kind = References then Reference_Policy (Text, Entities, Item, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope)
       elsif Kind in Termination_Witness then
         String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_SUBPROGRAM_TERMINATION)
         and then Entity_Name_Spec (Text, Referenced_Entity_Spec
@@ -1992,6 +2098,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then Field_Spec (Text, Item, JSON_justif_msg) = Missing)
       elsif Kind in Postconditions | Put_Postconditions | Argument_Postconditions then
         String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_VC_POSTCONDITION)
+        and then String_Equal (Text, Field_Spec (Text, Item, JSON_how_proved), Atom_prover)
+        and then String_Equal (Text, Field_Spec (Text, Item, JSON_file),
+          (if Kind = Argument_Postconditions then Atom_silver_arguments_ads else Atom_silver_io_ads))
         and then Entity_Name_Spec (Text, Referenced_Entity_Spec
           (Text, Entities, Field_Spec (Text, Item, JSON_entity)), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) =
             (if Kind = Postconditions then Put_Line
@@ -2034,9 +2143,10 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    function Record_OK
      (Text : String; Item, Entities : Span; Kind : List_Kind;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope) return Boolean
      with Pre => Text'First = 1 and then Text'Length <= Max_Report_Length,
-       Post => (Static => Record_OK'Result = Record_Policy (Text, Item, Entities, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context))
+       Post => (Static => Record_OK'Result = Record_Policy (Text, Item, Entities, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope))
    is
       pragma Annotate
         (GNATprove, Hide_Info, "Expression_Function_Body", Diagnostic_Message);
@@ -2054,7 +2164,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         (GNATprove, Hide_Info, "Expression_Function_Body", Initialization_Index_Model);
       How : Span;
    begin
-      if Kind = References then return Reference_OK (Text, Entities, Item, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context); end if;
+      if Kind = References then return Reference_OK (Text, Entities, Item, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope); end if;
       if Kind in Termination_Witness then
          return String_Equal (Text, Field (Text, Item, JSON_rule), Atom_SUBPROGRAM_TERMINATION)
            and then Entity_Name (Text, Referenced_Entity
@@ -2124,6 +2234,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
       if Kind in Postconditions | Put_Postconditions | Argument_Postconditions then
          return String_Equal (Text, Field (Text, Item, JSON_rule), Atom_VC_POSTCONDITION)
+        and then String_Equal (Text, Field (Text, Item, JSON_how_proved), Atom_prover)
+        and then String_Equal (Text, Field (Text, Item, JSON_file),
+          (if Kind = Argument_Postconditions then Atom_silver_arguments_ads else Atom_silver_io_ads))
            and then Entity_Name (Text, Referenced_Entity
              (Text, Entities, Field (Text, Item, JSON_entity)), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
                 = (if Kind = Postconditions then Put_Line
@@ -2181,7 +2294,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    function List_From
      (Text : String; Items, Entities : Span; Kind : List_Kind; Position : Offset;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope)
      return List_Summary
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length
@@ -2191,7 +2305,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    function List_From
      (Text : String; Items, Entities : Span; Kind : List_Kind; Position : Offset;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope)
      return List_Summary is
      (declare M : constant Member := Item_Spec (Text, Items, Position);
       begin
@@ -2200,8 +2315,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
            when Finished => (True, True, False),
            when Present =>
              (declare Rest : constant List_Summary :=
-                 List_From (Text, Items, Entities, Kind, M.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
-                      Good : constant Boolean := Record_Policy (Text, M.Value, Entities, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
+                 List_From (Text, Items, Entities, Kind, M.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope);
+                      Good : constant Boolean := Record_Policy (Text, M.Value, Entities, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope);
               begin (Rest.Well_Formed and (Kind not in Exact_Witness or else not (Good and Rest.Has_OK)),
                      Good and Rest.Every_OK, Good or Rest.Has_OK))));
 
@@ -2219,22 +2334,25 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    function List_Spec
      (Text : String; Items, Entities : Span; Kind : List_Kind;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope) return Boolean
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length;
 
    function List_Spec
      (Text : String; Items, Entities : Span; Kind : List_Kind;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope) return Boolean is
      (Valid (Text, Items) and then Text (Items.First) = '['
         and then Text (Items.Last) = ']'
-        and then List_Policy (List_From (Text, Items, Entities, Kind, Items.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context), Kind));
+        and then List_Policy (List_From (Text, Items, Entities, Kind, Items.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope), Kind));
 
    function List_OK
      (Text : String; Items, Entities : Span; Kind : List_Kind;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope) return Boolean
      with Pre => Text'First = 1 and then Text'Length <= Max_Report_Length,
-       Post => (Static => List_OK'Result = List_Spec (Text, Items, Entities, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context))
+       Post => (Static => List_OK'Result = List_Spec (Text, Items, Entities, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope))
    is
       P : Offset;
       M : Member;
@@ -2247,8 +2365,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       loop
          pragma Loop_Invariant (P in Items.First + 1 .. Text'Length + 1);
          pragma Loop_Invariant
-           (Static => List_Spec (Text, Items, Entities, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) =
-             List_Policy (List_From (Text, Items, Entities, Kind, P, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context), Kind, Found));
+           (Static => List_Spec (Text, Items, Entities, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope) =
+             List_Policy (List_From (Text, Items, Entities, Kind, P, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope), Kind, Found));
          pragma Loop_Variant (Increases => P);
          M := Read_Item (Text, Items, P);
          case M.State is
@@ -2257,11 +2375,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
                return Kind not in Postconditions | Put_Postconditions | Argument_Postconditions | Exact_Witness or else Found;
             when Present =>
                if Kind in Postconditions | Put_Postconditions | Argument_Postconditions | Exact_Witness then
-                  if Record_OK (Text, M.Value, Entities, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) then
+                  if Record_OK (Text, M.Value, Entities, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope) then
                      if Kind in Exact_Witness and then Found then return False; end if;
                      Found := True;
                   end if;
-               elsif not Record_OK (Text, M.Value, Entities, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) then
+               elsif not Record_OK (Text, M.Value, Entities, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope) then
                   return False;
                end if;
                P := M.Next;
@@ -2271,7 +2389,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    function Dependencies_From
      (Text : String; Items, Entities : Span; Position : Offset;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Kind : Audit_Kind; Check : Main_Dependency_Check) return Boolean
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length
          and then Valid (Text, Items)
@@ -2280,34 +2399,40 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    function Dependencies_From
      (Text : String; Items, Entities : Span; Position : Offset;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Kind : Audit_Kind; Check : Main_Dependency_Check) return Boolean is
      (declare M : constant Member := Item_Spec (Text, Items, Position);
       begin
         (case M.State is
            when Broken => False,
            when Finished => True,
            when Present =>
-             Reference_Policy (Text, Entities, Field_Spec (Text, M.Value, JSON_claim), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
+             Reference_Policy (Text, Entities, Field_Spec (Text, M.Value, JSON_claim), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Claim_Scope (Kind))
              and then List_Spec
-               (Text, Field_Spec (Text, M.Value, JSON_assumptions), Entities, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
-             and then Dependencies_From (Text, Items, Entities, M.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)));
+               (Text, Field_Spec (Text, M.Value, JSON_assumptions), Entities, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context,
+                 Scope => Assumption_Scope (Reference_Target_Spec (Text, Entities, Field_Spec (Text, M.Value, JSON_claim),
+                   Source, Functions, Procedures, Context), Kind, Check, Procedures, Context))
+             and then Dependencies_From (Text, Items, Entities, M.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check)));
 
    function Dependencies_Spec (Text : String; Items, Entities : Span;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Kind : Audit_Kind; Check : Main_Dependency_Check) return Boolean
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length;
 
    function Dependencies_Spec (Text : String; Items, Entities : Span;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Kind : Audit_Kind; Check : Main_Dependency_Check) return Boolean is
      (Valid (Text, Items) and then Text (Items.First) = '['
       and then Text (Items.Last) = ']'
-      and then Dependencies_From (Text, Items, Entities, Items.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context));
+      and then Dependencies_From (Text, Items, Entities, Items.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check));
 
    function Dependencies_OK
      (Text : String; Items, Entities : Span;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Kind : Audit_Kind; Check : Main_Dependency_Check) return Boolean
      with Pre => Text'First = 1 and then Text'Length <= Max_Report_Length,
-       Post => (Static => Dependencies_OK'Result = Dependencies_Spec (Text, Items, Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context))
+       Post => (Static => Dependencies_OK'Result = Dependencies_Spec (Text, Items, Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check))
    is
       P : Offset;
       M : Member;
@@ -2319,17 +2444,19 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       loop
          pragma Loop_Invariant (P in Items.First + 1 .. Text'Length + 1);
          pragma Loop_Invariant
-           (Static => Dependencies_Spec (Text, Items, Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) =
-             Dependencies_From (Text, Items, Entities, P, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context));
+           (Static => Dependencies_Spec (Text, Items, Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check) =
+             Dependencies_From (Text, Items, Entities, P, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check));
          pragma Loop_Variant (Increases => P);
          M := Read_Item (Text, Items, P);
          case M.State is
             when Broken => return False;
             when Finished => return True;
             when Present =>
-               if not Reference_OK (Text, Entities, Field (Text, M.Value, JSON_claim), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
+               if not Reference_OK (Text, Entities, Field (Text, M.Value, JSON_claim), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Claim_Scope (Kind))
                  or else not List_OK
-                   (Text, Field (Text, M.Value, JSON_assumptions), Entities, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
+                   (Text, Field (Text, M.Value, JSON_assumptions), Entities, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context,
+                 Scope => Assumption_Scope (Reference_Target (Text, Entities, Field (Text, M.Value, JSON_claim),
+                   Source, Functions, Procedures, Context), Kind, Check, Procedures, Context))
                then return False; end if;
                P := M.Next;
          end case;
@@ -2363,15 +2490,6 @@ package body Silver_Library_Reports with SPARK_Mode => On is
            elsif Name in Argument_Count | Argument | Runtime_Exit_Status then Atom_spec else Atom_Empty),
         when Application_Audit =>
           (if Is_Application_Entity (Name, Functions, Procedures) then Atom_all else Atom_Empty));
-
-   function Runtime_Operation (Name : Entity_Kind) return Names.Operation_Kind is
-     (case Name is
-        when Put_Line => Names.Output_Call,
-        when Put => Names.Partial_Output_Call,
-        when First_Or_Default => Names.Argument_Call,
-        when Input_Is_Valid => Names.Validity_Call,
-        when others => Names.Reject_Call)
-     with Pre => Name in Put_Line | Put | First_Or_Default | Input_Is_Valid | Reject;
 
    --  GNAT emits dependency entities from each caller's surviving claims.
    --  Eliminating Main's calls leaves independently analyzed local bodies.
@@ -2658,7 +2776,10 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              (if Required_Output (I, Procedures) then List_Spec
                (Text, Field_Spec (Text, Object, JSON_flow), Entities, Initialization_Witness_Base + I,
                 Source => Source, Functions => Functions, Procedures => Procedures, Context => Context))))
-        and then Dependencies_Spec (Text, Field_Spec (Text, Object, JSON_assumptions), Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
+        and then (for all Check in Main_Dependency_Check =>
+          (if Check_Required (Check, Kind, Context) then
+            Dependencies_Spec (Text, Field_Spec (Text, Object, JSON_assumptions), Entities,
+              Source, Functions, Procedures, Context, Kind, Check) = (Check = All_Links)))
         and then (Kind in Libc_Interface | Argv_Interface | Application_Audit or else
           (not Empty_Array_Spec (Text, Field_Spec (Text, Object, JSON_flow))
            and then not Empty_Array_Spec (Text, Field_Spec (Text, Object, JSON_proof))
@@ -3015,19 +3136,28 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              and then (if Raw_Bytes.Get (Text, I) = '_' then Raw_Bytes.Get (Text, I - 1) /= '_'))))
      with Ghost => Static, Pre => Call_Name'Length <= 4_096;
 
+   function Raw_Reference_Target
+     (Text : Raw_Bytes.Sequence; Entities, Reference : Raw_Scan.Span;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Entity_Kind is
+     (Raw_Entity_Name (Text, Raw_Referenced_Entity (Text, Entities, Raw_Field (Text, Reference, JSON_arg)),
+        Source, Functions, Procedures, Context))
+     with Ghost => Static;
+
    function Raw_Reference_Policy (Text : Raw_Bytes.Sequence; Entities, Reference : Raw_Scan.Span;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope) return Boolean
      with Ghost => Static, Global => null;
 
    function Raw_Reference_Policy (Text : Raw_Bytes.Sequence; Entities, Reference : Raw_Scan.Span;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
-     (((Raw_String_Equal (Text, Raw_Field (Text, Reference, JSON_predicate), Atom_CLAIM_POST) and then Raw_Entity_Name (Text, Raw_Referenced_Entity
-        (Text, Entities, Raw_Field (Text, Reference, JSON_arg)), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) <=
-          (if Application_Metadata.Owns_Package (Context) then Main_Entity - 1 else Main_Entity))
-       or else Raw_String_Equal (Text, Raw_Field (Text, Reference, JSON_predicate), Atom_CLAIM_AORTE)
-       or else Raw_String_Equal (Text, Raw_Field (Text, Reference, JSON_predicate), Atom_CLAIM_EFFECTS))
-      and then Raw_Entity_Name (Text, Raw_Referenced_Entity
-        (Text, Entities, Raw_Field (Text, Reference, JSON_arg)), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) /= Unknown);
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope) return Boolean is
+     (declare Predicate : constant Raw_Scan.Span := Raw_Field (Text, Reference, JSON_predicate);
+              Is_Post : constant Boolean := Raw_String_Equal (Text, Predicate, Atom_CLAIM_POST);
+      begin (Is_Post or else Raw_String_Equal (Text, Predicate, Atom_CLAIM_AORTE)
+             or else Raw_String_Equal (Text, Predicate, Atom_CLAIM_EFFECTS))
+        and then Permitted_Reference
+          (Raw_Reference_Target (Text, Entities, Reference, Source, Functions, Procedures, Context),
+           Scope, Is_Post, Functions, Procedures, Context));
 
    function Raw_Output_Message
      (Text : Raw_Bytes.Sequence; Item : Raw_Scan.Span; Callee : String; IO_Loaded : Boolean) return Boolean is
@@ -3041,7 +3171,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (Text : Raw_Bytes.Sequence; Item : Raw_Scan.Span; Name : Entity_Kind; Source : String; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
      ((for some P in 1 .. Procedures.Count =>
         Source_Name_Valid (Source, Procedures.Items (P))
-        and then ((Has_Writable_Formal (Procedures, Procedures.Items (P))
+        and then ((May_Call_Procedure (Name, P, Procedures, Context)
+          and then Has_Writable_Formal (Procedures, Procedures.Items (P))
           and then Raw_Initializer_Message (Text, Item,
             Call_Name => Source (Procedures.Items (P).First .. Procedures.Items (P).After - 1)))
           or else (Earlier_Printer (Name, P, Procedures, Context)
@@ -3050,6 +3181,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       or else (Context.Enabled and then Packages.Valid_Name (Source, Context.Package_Name) and then
         (for some R in 1 .. Context.Routine_Count =>
           Context.Routines (R).Kind = Packages.Procedure_Routine
+          and then May_Call_Package_Procedure (Name, R, Procedures, Context)
           and then Packages.Valid_Name (Source, Context.Routines (R).Name)
           and then
             ((Context.Routines (R).Has_Explicit_Output
@@ -3182,14 +3314,16 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              and then Raw_String_Equal (Text, Message, Atom_statement_unreachable)))));
 
    function Raw_Record_Policy (Text : Raw_Bytes.Sequence; Item, Entities : Raw_Scan.Span; Kind : List_Kind;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope)
      return Boolean
      with Ghost => Static, Global => null;
 
    function Raw_Record_Policy (Text : Raw_Bytes.Sequence; Item, Entities : Raw_Scan.Span; Kind : List_Kind;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope)
      return Boolean is
-     (if Kind = References then Raw_Reference_Policy (Text, Entities, Item, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
+     (if Kind = References then Raw_Reference_Policy (Text, Entities, Item, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope)
       elsif Kind in Termination_Witness then
         Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_SUBPROGRAM_TERMINATION)
         and then Raw_Entity_Name (Text, Raw_Referenced_Entity
@@ -3254,6 +3388,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then Raw_Field (Text, Item, JSON_justif_msg) = Raw_Scan.Missing)
       elsif Kind in Postconditions | Put_Postconditions | Argument_Postconditions then
         Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_VC_POSTCONDITION)
+        and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_how_proved), Atom_prover)
+        and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_file),
+          (if Kind = Argument_Postconditions then Atom_silver_arguments_ads else Atom_silver_io_ads))
         and then Raw_Entity_Name (Text, Raw_Referenced_Entity
           (Text, Entities, Raw_Field (Text, Item, JSON_entity)), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) =
             (if Kind = Postconditions then Put_Line
@@ -3296,7 +3433,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    function Raw_List_From
      (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span; Kind : List_Kind; Position : Raw_Scan.Offset;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope)
      return List_Summary
      with Ghost => Static, Global => null,
        Pre => Raw_Scan.Valid (Text, Items)
@@ -3305,7 +3443,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    function Raw_List_From
      (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span; Kind : List_Kind; Position : Raw_Scan.Offset;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope)
      return List_Summary is
      (declare M : constant Raw_Scan.Member := Raw_Scan.Item_Spec (Text, Items, Position);
       begin
@@ -3314,26 +3453,29 @@ package body Silver_Library_Reports with SPARK_Mode => On is
            when Raw_Scan.Finished => (True, True, False),
            when Raw_Scan.Present =>
              (declare Rest : constant List_Summary :=
-                 Raw_List_From (Text, Items, Entities, Kind, M.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
-                      Good : constant Boolean := Raw_Record_Policy (Text, M.Value, Entities, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
+                 Raw_List_From (Text, Items, Entities, Kind, M.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope);
+                      Good : constant Boolean := Raw_Record_Policy (Text, M.Value, Entities, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope);
               begin (Rest.Well_Formed and (Kind not in Exact_Witness or else not (Good and Rest.Has_OK)),
                      Good and Rest.Every_OK, Good or Rest.Has_OK))));
 
    function Raw_List_Spec
      (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span; Kind : List_Kind;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope) return Boolean
      with Ghost => Static, Global => null;
 
    function Raw_List_Spec
      (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span; Kind : List_Kind;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope) return Boolean is
      (Raw_Scan.Valid (Text, Items) and then Raw_Bytes.Get (Text, Items.First) = '['
         and then Raw_Bytes.Get (Text, Items.Last) = ']'
-        and then List_Policy (Raw_List_From (Text, Items, Entities, Kind, Items.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context), Kind));
+        and then List_Policy (Raw_List_From (Text, Items, Entities, Kind, Items.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope), Kind));
 
    function Raw_Dependencies_From
      (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span; Position : Raw_Scan.Offset;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Kind : Audit_Kind; Check : Main_Dependency_Check) return Boolean
      with Ghost => Static, Global => null,
        Pre => Raw_Scan.Valid (Text, Items)
          and then Position >= Items.First + 1 and then Position <= Raw_Bytes.Length (Text) + 1,
@@ -3341,27 +3483,32 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    function Raw_Dependencies_From
      (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span; Position : Raw_Scan.Offset;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Kind : Audit_Kind; Check : Main_Dependency_Check) return Boolean is
      (declare M : constant Raw_Scan.Member := Raw_Scan.Item_Spec (Text, Items, Position);
       begin
         (case M.State is
            when Raw_Scan.Broken => False,
            when Raw_Scan.Finished => True,
            when Raw_Scan.Present =>
-             Raw_Reference_Policy (Text, Entities, Raw_Field (Text, M.Value, JSON_claim), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
+             Raw_Reference_Policy (Text, Entities, Raw_Field (Text, M.Value, JSON_claim), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Claim_Scope (Kind))
              and then Raw_List_Spec
-               (Text, Raw_Field (Text, M.Value, JSON_assumptions), Entities, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
-             and then Raw_Dependencies_From (Text, Items, Entities, M.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)));
+               (Text, Raw_Field (Text, M.Value, JSON_assumptions), Entities, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context,
+                 Scope => Assumption_Scope (Raw_Reference_Target (Text, Entities, Raw_Field (Text, M.Value, JSON_claim),
+                   Source, Functions, Procedures, Context), Kind, Check, Procedures, Context))
+             and then Raw_Dependencies_From (Text, Items, Entities, M.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check)));
 
    function Raw_Dependencies_Spec (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Kind : Audit_Kind; Check : Main_Dependency_Check) return Boolean
      with Ghost => Static, Global => null;
 
    function Raw_Dependencies_Spec (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Kind : Audit_Kind; Check : Main_Dependency_Check) return Boolean is
      (Raw_Scan.Valid (Text, Items) and then Raw_Bytes.Get (Text, Items.First) = '['
       and then Raw_Bytes.Get (Text, Items.Last) = ']'
-      and then Raw_Dependencies_From (Text, Items, Entities, Items.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context));
+      and then Raw_Dependencies_From (Text, Items, Entities, Items.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check));
 
    function Raw_Map_Name
      (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span; M : Raw_Scan.Member;
@@ -3459,7 +3606,10 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              (if Required_Output (I, Procedures) then Raw_List_Spec
                (Text, Raw_Field (Text, Object, JSON_flow), Entities, Initialization_Witness_Base + I,
                 Source => Source, Functions => Functions, Procedures => Procedures, Context => Context))))
-        and then Raw_Dependencies_Spec (Text, Raw_Field (Text, Object, JSON_assumptions), Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
+        and then (for all Check in Main_Dependency_Check =>
+          (if Check_Required (Check, Kind, Context) then
+            Raw_Dependencies_Spec (Text, Raw_Field (Text, Object, JSON_assumptions), Entities,
+              Source, Functions, Procedures, Context, Kind, Check) = (Check = All_Links)))
         and then (Kind in Libc_Interface | Argv_Interface | Application_Audit or else
           (not Raw_Empty_Array (Text, Raw_Field (Text, Object, JSON_flow))
            and then not Raw_Empty_Array (Text, Raw_Field (Text, Object, JSON_proof))
@@ -4752,12 +4902,13 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    procedure Mixed_Record_Congruence
      (Raw : Raw_Bytes.Sequence; L, LE : Raw_Scan.Span; Text : String; R, RE : Span; Kind : List_Kind;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope)
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length
          and then Kind /= References
          and then Record_Observation_Agreement (Raw, L, LE, Text, R, RE, Kind = Main_Advisories, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context),
-       Post => Raw_Record_Policy (Raw, L, LE, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) = Record_Policy (Text, R, RE, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
+       Post => Raw_Record_Policy (Raw, L, LE, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope) = Record_Policy (Text, R, RE, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope)
    is
       pragma Annotate
         (GNATprove, Hide_Info, "Expression_Function_Body", Diagnostic_Message);
@@ -4919,8 +5070,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
               Source => Source, Functions => Functions, Procedures => Procedures, Context => Context),
             Source, Functions, Procedures, Context => Context);
          pragma Assert
-           (Raw_Record_Policy (Raw, L, LE, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) =
-              Record_Policy (Text, R, RE, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context));
+           (Raw_Record_Policy (Raw, L, LE, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope) =
+              Record_Policy (Text, R, RE, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope));
       end if;
    end Mixed_Record_Congruence;
    function Reference_Observation_Agreement
@@ -4945,11 +5096,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    procedure Mixed_Reference_Congruence
      (Raw : Raw_Bytes.Sequence; L, LE : Raw_Scan.Span; Text : String; R, RE : Span;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope)
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length
          and then Reference_Observation_Agreement (Raw, L, LE, Text, R, RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context),
-       Post => Raw_Reference_Policy (Raw, LE, L, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) = Reference_Policy (Text, RE, R, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
+       Post => Raw_Reference_Policy (Raw, LE, L, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope) = Reference_Policy (Text, RE, R, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope)
    is
    begin
       Mixed_String_Congruence
@@ -5005,7 +5157,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    procedure Mixed_List_Items_Congruence
      (Raw : Raw_Bytes.Sequence; L, LE : Raw_Scan.Span; LP : Raw_Scan.Offset;
       Text : String; R, RE : Span; RP : Offset; Kind : List_Kind;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope)
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length
          and then Raw_Scan.Valid (Raw, L) and then Valid (Text, R)
@@ -5013,7 +5166,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
          and then RP in R.First + 1 .. Text'Length + 1
          and then List_Items_Agreement
            (Raw, L, LE, LP, Text, R, RE, RP, Kind = References, Kind = Main_Advisories, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context),
-       Post => Raw_List_From (Raw, L, LE, Kind, LP, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) = List_From (Text, R, RE, Kind, RP, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context),
+       Post => Raw_List_From (Raw, L, LE, Kind, LP, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope) = List_From (Text, R, RE, Kind, RP, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope),
        Subprogram_Variant => (Decreases => (Raw_Bytes.Length (Raw) + 1) - LP)
    is
       LM : constant Raw_Scan.Member := Raw_Scan.Item_Spec (Raw, L, LP);
@@ -5021,12 +5174,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    begin
       if LM.State = Raw_Scan.Present then
          if Kind = References then
-            Mixed_Reference_Congruence (Raw, LM.Value, LE, Text, RM.Value, RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
+            Mixed_Reference_Congruence (Raw, LM.Value, LE, Text, RM.Value, RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope);
          else
-            Mixed_Record_Congruence (Raw, LM.Value, LE, Text, RM.Value, RE, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
+            Mixed_Record_Congruence (Raw, LM.Value, LE, Text, RM.Value, RE, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope);
          end if;
          Mixed_List_Items_Congruence
-           (Raw, L, LE, LM.Next, Text, R, RE, RM.Next, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
+           (Raw, L, LE, LM.Next, Text, R, RE, RM.Next, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope);
       end if;
    end Mixed_List_Items_Congruence;
 
@@ -5050,15 +5203,16 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    procedure Mixed_List_Congruence
      (Raw : Raw_Bytes.Sequence; L, LE : Raw_Scan.Span; Text : String; R, RE : Span; Kind : List_Kind;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope)
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length
          and then List_Observation_Agreement (Raw, L, LE, Text, R, RE, Kind = References, Kind = Main_Advisories, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context),
-       Post => Raw_List_Spec (Raw, L, LE, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) = List_Spec (Text, R, RE, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
+       Post => Raw_List_Spec (Raw, L, LE, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope) = List_Spec (Text, R, RE, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope)
    is
    begin
       if Raw_Scan.Valid (Raw, L) and then Raw_Bytes.Get (Raw, L.First) = '[' and then Raw_Bytes.Get (Raw, L.Last) = ']' then
-         Mixed_List_Items_Congruence (Raw, L, LE, L.First + 1, Text, R, RE, R.First + 1, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
+         Mixed_List_Items_Congruence (Raw, L, LE, L.First + 1, Text, R, RE, R.First + 1, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope);
       end if;
    end Mixed_List_Congruence;
 
@@ -5350,13 +5504,14 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    procedure Mixed_Dependencies_From
      (Raw : Raw_Bytes.Sequence; L, LE : Raw_Scan.Span; LP : Raw_Scan.Offset;
       Text : String; R, RE : Span; RP : Offset;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Kind : Audit_Kind; Check : Main_Dependency_Check)
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length
          and then Mixed_Content (Raw, L, Text, R) and then Mixed_Field (Raw, LE, Text, RE)
          and then RP in R.First + 1 .. R.Last + 1
          and then LP = L.First + To_Big_Integer (RP - R.First),
-       Post => Raw_Dependencies_From (Raw, L, LE, LP, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) = Dependencies_From (Text, R, RE, RP, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context),
+       Post => Raw_Dependencies_From (Raw, L, LE, LP, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check) = Dependencies_From (Text, R, RE, RP, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check),
        Subprogram_Variant => (Decreases => (Raw_Bytes.Length (Raw) + 1) - LP)
    is
       LM : constant Raw_Scan.Member := Raw_Scan.Item_Spec (Raw, L, LP);
@@ -5379,46 +5534,49 @@ package body Silver_Library_Reports with SPARK_Mode => On is
             Text, Field_Spec (Text, RM.Value, JSON_claim), RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
          Mixed_Reference_Congruence
            (Raw, Raw_Field (Raw, LM.Value, JSON_claim), LE,
-            Text, Field_Spec (Text, RM.Value, JSON_claim), RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
+            Text, Field_Spec (Text, RM.Value, JSON_claim), RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Claim_Scope (Kind));
          Mixed_Preserved_Field (Raw, LM.Value, Text, RM.Value, JSON_assumptions);
          Observe_Preserved_List
            (Raw, Raw_Field (Raw, LM.Value, JSON_assumptions), LE,
             Text, Field_Spec (Text, RM.Value, JSON_assumptions), RE, True, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
          Mixed_List_Congruence
            (Raw, Raw_Field (Raw, LM.Value, JSON_assumptions), LE,
-            Text, Field_Spec (Text, RM.Value, JSON_assumptions), RE, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
-         Mixed_Dependencies_From (Raw, L, LE, LM.Next, Text, R, RE, RM.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
+            Text, Field_Spec (Text, RM.Value, JSON_assumptions), RE, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context,
+                 Scope => Assumption_Scope (Reference_Target_Spec (Text, RE, Field_Spec (Text, RM.Value, JSON_claim),
+                   Source, Functions, Procedures, Context), Kind, Check, Procedures, Context));
+         Mixed_Dependencies_From (Raw, L, LE, LM.Next, Text, R, RE, RM.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check);
       end if;
    end Mixed_Dependencies_From;
 
    procedure Mixed_Dependencies
      (Raw : Raw_Bytes.Sequence; L, LE : Raw_Scan.Span; Text : String; R, RE : Span;
-      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Kind : Audit_Kind; Check : Main_Dependency_Check)
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length
          and then Mixed_Field (Raw, L, Text, R) and then Mixed_Field (Raw, LE, Text, RE),
-       Post => Raw_Dependencies_Spec (Raw, L, LE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) = Dependencies_Spec (Text, R, RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
+       Post => Raw_Dependencies_Spec (Raw, L, LE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check) = Dependencies_Spec (Text, R, RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check)
    is
    begin
       pragma Assert (Raw_Scan.Valid (Raw, L) = Valid (Text, R));
       if not Raw_Scan.Valid (Raw, L) then
-         pragma Assert (not Raw_Dependencies_Spec (Raw, L, LE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context));
-         pragma Assert (not Dependencies_Spec (Text, R, RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context));
+         pragma Assert (not Raw_Dependencies_Spec (Raw, L, LE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check));
+         pragma Assert (not Dependencies_Spec (Text, R, RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check));
          return;
       end if;
       pragma Assert (Mixed_Content (Raw, L, Text, R));
       pragma Assert (Raw_Bytes.Get (Raw, L.First) = Text (R.First));
       pragma Assert (Raw_Bytes.Get (Raw, L.Last) = Text (R.Last));
       if Raw_Bytes.Get (Raw, L.First) /= '[' or else Raw_Bytes.Get (Raw, L.Last) /= ']' then
-         pragma Assert (not Raw_Dependencies_Spec (Raw, L, LE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context));
-         pragma Assert (not Dependencies_Spec (Text, R, RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context));
+         pragma Assert (not Raw_Dependencies_Spec (Raw, L, LE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check));
+         pragma Assert (not Dependencies_Spec (Text, R, RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check));
          return;
       end if;
-      Mixed_Dependencies_From (Raw, L, LE, L.First + 1, Text, R, RE, R.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
-      pragma Assert (Raw_Dependencies_Spec (Raw, L, LE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) =
-                      Raw_Dependencies_From (Raw, L, LE, L.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context));
-      pragma Assert (Dependencies_Spec (Text, R, RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) =
-                      Dependencies_From (Text, R, RE, R.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context));
+      Mixed_Dependencies_From (Raw, L, LE, L.First + 1, Text, R, RE, R.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check);
+      pragma Assert (Raw_Dependencies_Spec (Raw, L, LE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check) =
+                      Raw_Dependencies_From (Raw, L, LE, L.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check));
+      pragma Assert (Dependencies_Spec (Text, R, RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check) =
+                      Dependencies_From (Text, R, RE, R.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check));
    end Mixed_Dependencies;
 
    function Object_Observation_Agreement
@@ -5657,8 +5815,16 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         (Raw, Raw_Field (Raw, L, JSON_warn_error), LE, Text, Field_Spec (Text, R, JSON_warn_error), RE, Main_Advisories, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
       Mixed_Map (Raw, LE, LE, Text, RE, RE, Kind, False, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
       Mixed_Map (Raw, Raw_Field (Raw, L, JSON_spark), LE, Text, Field_Spec (Text, R, JSON_spark), RE, Kind, True, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
-      Mixed_Dependencies (Raw, Raw_Field (Raw, L, JSON_assumptions), LE,
-                          Text, Field_Spec (Text, R, JSON_assumptions), RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
+      for Check in Main_Dependency_Check loop
+         Mixed_Dependencies (Raw, Raw_Field (Raw, L, JSON_assumptions), LE,
+           Text, Field_Spec (Text, R, JSON_assumptions), RE,
+           Source, Functions, Procedures, Context, Kind, Check);
+         pragma Loop_Invariant (for all Seen in Main_Dependency_Check'First .. Check =>
+           Raw_Dependencies_Spec (Raw, Raw_Field (Raw, L, JSON_assumptions), LE,
+             Source, Functions, Procedures, Context, Kind, Seen) =
+           Dependencies_Spec (Text, Field_Spec (Text, R, JSON_assumptions), RE,
+             Source, Functions, Procedures, Context, Kind, Seen));
+      end loop;
       Observe_Flow_List (Raw, L, LE, Text, R, RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
       Mixed_Termination_Witnesses
         (Raw, Raw_Field (Raw, L, JSON_flow), LE,
@@ -5794,7 +5960,10 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              (if Required_Output (I, Procedures) then List_OK
                (Text, Field (Text, Object, JSON_flow), Entities, Initialization_Witness_Base + I,
                 Source => Source, Functions => Functions, Procedures => Procedures, Context => Context))))
-        and then Dependencies_OK (Text, Field (Text, Object, JSON_assumptions), Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
+        and then (for all Check in Main_Dependency_Check =>
+          (if Check_Required (Check, Kind, Context) then
+            Dependencies_OK (Text, Field (Text, Object, JSON_assumptions), Entities,
+              Source, Functions, Procedures, Context, Kind, Check) = (Check = All_Links)))
            and then (Kind in Libc_Interface | Argv_Interface | Application_Audit or else
              (not Empty_Array (Text, Field (Text, Object, JSON_flow))
               and then not Empty_Array (Text, Field (Text, Object, JSON_proof))
