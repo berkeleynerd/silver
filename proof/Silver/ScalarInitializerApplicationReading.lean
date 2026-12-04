@@ -83,19 +83,27 @@ noncomputable def runtime (reading : program.Reading) (raw : Arguments.Runtime.A
 theorem ran (reading : program.Reading) (raw : Arguments.Runtime.Arguments) :
     reading.main.run raw = some (reading.runtime raw) := (Option.some_get _).symm
 
+section
+attribute [local irreducible] fromHeader packageDeclarations
+
 /-- The public argument flag comes from the same final declaration frame
 whose source-selected path supplies the runtime argument initializer. -/
 theorem argumentFlag (reading : program.Reading) :
     answer.usesArguments = reading.main.option.isSome := by
   have replay := reading.main.declarations.replay [] (reading.main.initialFit [])
-  have flag := replay.objects.prefixAtBegin.reader.arguments
-  have frame := congrArg (fun s : State => s.control.dynamicFirst) replay.physical
-  change reading.main.final.parser.dynamicFirst =
-    (packageDeclarations (bodyHelpers imports.main) sources program.specification.exports program.packageResult.info).control.dynamicFirst at frame
-  change decide (reading.main.final.parser.dynamicFirst ≠ 0) = reading.main.option.isSome at flag
-  rw [frame] at flag
-  rw [program.selected.2.2.1.returned]
-  exact flag
+  have physical : Cursor.state reading.main.final =
+      packageDeclarations (bodyHelpers imports.main) sources program.specification.exports program.packageResult.info := by
+    simpa only [packedHeaderCursor, packageDeclarations, Cursor.state] using replay.physical
+  have flag : decide (reading.main.final.parser.dynamicFirst ≠ 0) = reading.main.option.isSome :=
+    replay.objects.prefixAtBegin.reader.arguments
+  let read := packageDeclarations (bodyHelpers imports.main) sources program.specification.exports program.packageResult.info
+  calc
+    answer.usesArguments = decide (read.control.dynamicFirst ≠ 0) := by
+      exact congrArg AnalysisResult.usesArguments program.selected.2.2.1.returned
+    _ = decide (reading.main.final.parser.dynamicFirst ≠ 0) :=
+      (congrArg (fun s : State => decide (s.control.dynamicFirst ≠ 0)) physical).symm
+    _ = reading.main.option.isSome := flag
+end
 
 /-- Invalid process input reaches a returning Reject without output, even
 when the external output environment is unhealthy. -/

@@ -58,6 +58,7 @@ theorem packed_read (lib : PhysicalLibrary) (other : ApplicationPackageMain.Call
       (headerStart other sources specification.exports info positive) (headerOrigins other sources specification.exports info complete))
     (fun _ => importedFits _ _ seed.2) (fun _ _ _ => (by decide : (Integer.Interval.singleton 0).Bounded)) chosen
   have canonical := fromHeader_readDeclarations file info (Cursor.state s) flag chosen
+  dsimp only
   rw [packageArgumentFlag_eq other sources body specification.exports info (specificationArgumentAbsent specified)]
   change (WorkerScanner.readDeclarations _ _ file ⟨arg, (importedFacts arg).cells⟩ flag info).control =
     (fromHeader file info.stateSchema .empty {} info flag (Cursor.state s)).control

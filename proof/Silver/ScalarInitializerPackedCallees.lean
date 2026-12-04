@@ -33,7 +33,7 @@ def OriginalCallee (s : RoutineSources) (row : RoutineRead) (p : Prefix) (librar
   | .ordinary i =>
     ¬selected s.file.prefixBytes (packageHeader s.file.prefixBytes row.before.globals row.before.info) ∧
       i.Original s.file s.calls row.before.globals row.before.info s.specText s.specEnd s.seeds
-        ⟨p, ScalarProcedures.Environment.empty, library⟩ row.result
+        ⟨p, ScalarProcedures.LocalTable.empty, library⟩ row.result
 
 theorem RoutineRow.hasCallee {s row p library next nextLibrary checks}
     (head : RoutineRow s row p library next nextLibrary checks) : ∃ callee, OriginalCallee s row p library callee := by
