@@ -72,6 +72,9 @@ structure HiddenMarks where
   characterHidden : Bool := false
   trueHidden : Bool := false
   falseHidden : Bool := false
+  ioHidden : Bool := false
+  argumentsHidden : Bool := false
+  hiddenCalls : Names.OperationSet := {}
   deriving DecidableEq, Repr
 
 structure ParserState where
@@ -88,6 +91,7 @@ structure ParserState where
   functions : FunctionBindings.Metadata := {}
   pure : Bool := false
   assignedInFunctions : Bool := false
+  directUses : Names.OperationSet := {}
   «hiding» : HiddenMarks := {}
   firstParameter : Nat := 0
   procedures : ProcedureBindings.Metadata := {}

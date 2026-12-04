@@ -41,10 +41,10 @@ structure Equations (implementation : Implementation) : Prop where
     NativeValidState text state → ValidWord word →
     implementation.calls.hiddenWord text state word = hiddenWordBody.eval implementation.calls {text, state, word}
   hiddenOuter : ∀ text, ValidText text → ∀ state,
-    NativeValidState text state → implementation.hiddenOuter text state = evalMarks implementation.calls {text, state} hiddenOuterField
+    NativeValidState text state → implementation.hiddenOuter text state = evalMarks implementation.calls {text, state} hiddenOuterField .outer
   hideName : ∀ text, ValidText text → ∀ flags first after,
     NameSpan text first after →
-    implementation.hideName text flags first after = evalMarks implementation.calls {text, flags, first, after} hideNameField
+    implementation.hideName text flags first after = evalMarks implementation.calls {text, flags, first, after} hideNameField .declared
 
 private theorem any_congr_on {α : Type} (items : List α) (left right : α → Bool)
     (same : ∀ item ∈ items, left item = right item) : items.any left = items.any right := by
@@ -167,8 +167,10 @@ theorem hiddenOuter_meaning (implementation : Implementation) (primitives : Prim
     dsimp only [hiddenOuterField, Expr.eval]
     rw [hiddenWord_meaning implementation primitives equations text textValid state valid mark.word (mark_word_valid mark)]
     rfl
-  dsimp only [evalMarks]
-  rw [fields, fields, fields, fields, fields]
+  have each (op : Names.Operation) := hiddenWord_meaning implementation primitives equations text textValid state valid op.name
+    (by cases op <;> decide)
+  dsimp only [evalMarks, OperationMarks.eval]
+  simp only [fields, each, modelCalls]
 
 theorem hideName_meaning (implementation : Implementation) (primitives : Primitives implementation.calls)
     (equations : Equations implementation) (text : Source) (textValid : ValidText text)
@@ -180,7 +182,9 @@ theorem hideName_meaning (implementation : Implementation) (primitives : Primiti
     dsimp only [hideNameField, Expr.eval]
     rw [primitives.nameIs text textValid first after mark.word span (mark_word_valid mark)]
     rfl
-  dsimp only [evalMarks]
-  rw [fields, fields, fields, fields, fields]
+  have each (op : Names.Operation) := primitives.nameIs text textValid first after op.name span
+    (by cases op <;> decide)
+  dsimp only [evalMarks, OperationMarks.eval]
+  simp only [fields, each, modelCalls]
 
 end Silver.Compose.FunctionVisibilityNative

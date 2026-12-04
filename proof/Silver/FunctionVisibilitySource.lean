@@ -62,11 +62,11 @@ structure Checked (tokens : List String) : Prop where
   hiddenWordHeader : functionHeader "hidden_word" "is" tokens =
     some (expectedTokens "(Text : String; State : Parser_State; Word : String) return Boolean")
   hiddenOuter : expressionDeclaration "hidden_outer" tokens =
-    some (renderMarks hiddenOuterField, expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_State (Text, State)")
+    some (renderMarks hiddenOuterField .outer, expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_State (Text, State)")
   hiddenOuterHeader : functionHeader "hidden_outer" "is" tokens =
     some (expectedTokens "(Text : String; State : Parser_State) return Hidden_Marks")
   hideName : expressionDeclaration "hide_name" tokens =
-    some (renderMarks hideNameField, expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then First > 0 and then After > First and then After <= Text'Last + 1")
+    some (renderMarks hideNameField .declared, expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then First > 0 and then After > First and then After <= Text'Last + 1")
   hideNameHeader : functionHeader "hide_name" "is" tokens =
     some (expectedTokens "(Text : String; Hiding : Hidden_Marks; First, After : Literal_Position) return Hidden_Marks")
 
