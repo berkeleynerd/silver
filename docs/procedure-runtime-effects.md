@@ -1241,3 +1241,56 @@ cache artifacts preserved on the host. This is retained useful compilation,
 not a successful original-source audit. The new original-source/caller run
 uses the checked repair; complete native and Lean assurance, final regression
 reconciliation and delivery acceptance remain outstanding.
+
+## Original record checks and retained Sequence repair — 2026-12-04
+
+Original-source run `20261204T223827-d88289ea728e` compiled the final ordered
+Output_Profile certificate and the complete #501 body-equality source chapter,
+but its `ProcedureNameSourceChecks` comparison failed: the expected
+`Checked_Actual.Reads` declaration still named the earlier state-set type and
+default. The actual Ada uses the complete scalar read effect. The run remains
+active on its frozen inputs while independent source computations finish; those
+completed modules do not constitute a successful original-source audit.
+
+The [independent record review](reviews/review-checked-actual-051d8a1b48.md)
+confirmed that the current payload, row installation, sibling checks and physical
+callers already retain the full state mask and both independent observation
+flags. It accepts candidate `051d8a1b48` on static inspection: the complete
+declaration now agrees with the original source, and explicit nested-record
+round trips, defaults, producer equations and installation/guard laws connect it
+to the existing flat model for arbitrary inputs. The source gate consumes the
+already checked scalar read-effect type and operations. This is a #479/#480
+source-witness correction; no native behavior change was needed.
+
+A broader source review found
+[#502](https://github.com/berkeleynerd/silver/issues/502). The retained
+`Sequence.Native.Context` omitted `ParserState.directUses`, so extracting its
+context and body lost that field. Its positional reconstruction no longer
+elaborates against the extended parser record. Merely supplying an empty set
+would not repair the unrestricted round-trip theorem: two scans differing in
+one direct-operation bit would have the same extracted pair. `SameContext` and
+its projection consumers also omitted the field. The current operational
+`Predicate.Adapter` is a separate route and preserves the original operation
+set. This finding blocks the complete module audit; it is not an admitted
+runtime counterexample.
+
+The [independent #502 repair review](reviews/review-sequence-direct-uses-502-ab844752e7.md)
+accepts the six-file candidate `ab844752e7` on static inspection. The retained
+Sequence context and preservation proofs now carry all five arbitrary operation
+bits, retaining the universal round-trip statement and adding a distinguishing
+witness for any chosen bit. The complete parser-state declaration and both
+initial/invalid aggregates agree with the original Ada, including their generated
+lexical witnesses. The default-state law is source-independent; authoritative
+Names evidence remains in the actual source bridge. A transient authoritative
+import in an uncommitted draft was removed before acceptance, preserving #500's
+candidate boundary. Both reviews were selected as GPT-6.2 Astra at Max; runtime
+model/effort telemetry was not independently exposed.
+
+Private validation join `6a5709a7585b` has the same proof, native and script
+trees as `ab844752e7`, including the earlier record correction. Native inputs
+are unchanged. Focused full-domain checks must cover the retained Sequence
+chain, including `Silver.SequenceModel`, the record conversion and the actual
+parser/declaration source gates before public and whole-project validation.
+Those checks, the complete native audit, final test/compiler applicability and
+combined delivery acceptance remain outstanding. #502 stays open until the
+completing commit reaches main; feature merge remains a separate owner decision.
