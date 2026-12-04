@@ -11,9 +11,8 @@ open Predicate PackageBindings Compose ApplicationPackages ScalarReadEffects
 abbrev Result := ConditionResult × ReadEffect
 
 def branch (text : Source) (before : ApplicationScan) (raw : Result) : ApplicationScan :=
-  {before with
-    scan := {before.scan with position := fixedAfter text raw.1.after "then" true, facts := raw.1.whenTrue}
-    reads := stateUnion before.reads raw.2.stateReads}
+  let entered := before.withReadEffect (unionReads before.readEffect raw.2)
+  {entered with scan := {before.scan with position := fixedAfter text raw.1.after "then" true, facts := raw.1.whenTrue}}
 
 def negative (yes : ApplicationScan) (raw : Result) : ApplicationScan :=
   {yes with scan := {yes.scan with facts := raw.1.whenFalse}}

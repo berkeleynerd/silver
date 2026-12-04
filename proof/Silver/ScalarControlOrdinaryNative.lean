@@ -92,7 +92,7 @@ def command (calls : Calls) (s : Frame) : Command → Option ApplicationScan × 
   | .assign e => (none, {s with result := value calls s e})
   | .condition =>
     let (cond, effect) := calls.condition s.scope s.result.scan.position s.result.scan.facts
-    (none, {s with cond, result := {s.result with reads := stateUnion s.result.reads effect.stateReads}})
+    (none, {s with cond, result := s.result.withReadEffect (ScalarReadEffects.unionReads s.result.readEffect effect)})
   | .positionAfter => (none, {s with result := {s.result with scan := {s.result.scan with position := s.cond.after}}})
   | .facts f => (none, {s with result := withFacts s.result (facts s f)})
   | .saveYes => (none, {s with yes := s.result.scan.facts})
@@ -111,7 +111,7 @@ def execute (calls : Calls) (s : Frame) (fn : Function) : ApplicationScan :=
 mutual
   def render : Command → List String
     | .condition => SourceBridge.expectedTokens
-        "Read_Condition_Into (Text, Context, Result.Position, Result.Facts, Condition, Catalog => Catalog); Result.Reads := Packages.Union (Result.Reads, Condition.Reads.State_Reads);"
+        "Read_Condition_Into (Text, Context, Result.Position, Result.Facts, Condition, Catalog => Catalog); Result.Reads := Scalar_Expressions.Union_Reads (Result.Reads, Condition.Reads);"
     | .sequence first second => render first ++ render second
     | .choose t yes no => ["if"] ++ t.render ++ ["then"] ++ render yes ++ renderElse no ++ ["end", "if", ";"]
     | c => c.render

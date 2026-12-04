@@ -103,9 +103,10 @@ private theorem basic_fields {file ctx catalog static lengths before item after}
     have flag : (rhs.finish file.prefixBytes ctx catalog before).allowProcedureCalls = before.allowProcedureCalls := by
       unfold Assignments.Rhs.finish
       dsimp only
-      split <;> rfl
+      split <;> simp only [invalidApplication, ApplicationScan.withReadEffect]
     exact ⟨finish_allow flag, finish_advances (by rw [scan]; exact progress)⟩
-  | arrayAssignment _ _ _ _ _ progress => exact ⟨finish_allow rfl, finish_advances progress⟩
+  | arrayAssignment _ _ _ _ _ progress =>
+    exact ⟨finish_allow (by simp only [ArrayWrite.Reading.finish, ApplicationScan.withReadEffect]), finish_advances progress⟩
   | textAssignment original _ =>
     refine ⟨?_, original.fields.2.1⟩
     rw [original.fields.1]
