@@ -74,3 +74,15 @@ assertions, the immutable Ada source, both managed journals and all Why3
 root and split-goal markers. It identified the outer state comparison, the
 opposite state implication and the array-parameter caller for final coverage.
 [Independent review](../../../reviews/review-parser-procedure-equality-c810515d87.md)
+
+### Parser-state callers
+
+The three complete caller contracts passed on the same repaired Ada source, with two Linux workers on CPUs 6 and 7 and the 16 MiB stack. The checker reproduced the selected owner and counts for each run. The raw reports have full SPARK coverage, empty skip and assumption lists, and a proved marker on every retained Why3 goal.
+
+| Owner | Declaration | Managed run | Flow | Proof |
+| --- | ---: | --- | ---: | ---: |
+| `Same_Parser_State` | 3304 | `20261204T205704-e2ab57e70f83` | 2 | 1 |
+| `Lemma_Parser_State_Equality` | 3346 | `20261204T205752-300aab2b86f5` | 1 | 1 |
+| `Append_Array_Parameter` | 8723 | `20261204T210654-60a8dffc75b7` | 2 | 9 |
+
+The earlier `Append_Array_Parameter` run `20261204T205845-7030c4b12159` selected the body at line 8731. GNATprove discharged its 11 checks and identified the owner at declaration line 8723. The managed checker rejected the mismatched selector. The packet retains that attempt and the successful declaration rerun. The containing-unit result and complete compiler audit remain outstanding. [Run and member hashes](caller-focus.json) · [Original caller reports, inputs and sessions](caller-focus.tar.gz)
