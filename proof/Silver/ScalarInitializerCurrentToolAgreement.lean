@@ -13,7 +13,9 @@ theorem Reading.observations_of_bodies {context : Context} {sources : Applicatio
     (locals : Ordinary.LocalBodyAgreement (.packed sources .mainBody))
     (body : MainBlockAgreement (.packed sources .mainBody))
     (one two : Reading context sources) :
-    one.checks = two.checks ∧ ∀ environment, one.observe environment = two.observe environment :=
+    one.checks = two.checks ∧
+      (∀ raw, (one.original.runtime raw).effects = (two.original.runtime raw).effects) ∧
+      ∀ environment, one.observe environment = two.observe environment :=
   Program.Reading.observations_of_bodies routines locals body one.original two.original
 
 /-- The model's consistency obligation is reduced to the three concrete body
@@ -24,8 +26,9 @@ theorem readings_agree_of_bodies (context : Context)
     (locals : ∀ sources : ApplicationUnits.Bundle, sources.Valid → Ordinary.LocalBodyAgreement (.packed sources .mainBody))
     (body : ∀ sources : ApplicationUnits.Bundle, sources.Valid → MainBlockAgreement (.packed sources .mainBody)) : ReadingsAgree context := by
   intro sources one two
-  exact Reading.observations_of_bodies (routines sources one.program.valid)
+  have agreement := Reading.observations_of_bodies (routines sources one.program.valid)
     (locals sources one.program.valid) (body sources one.program.valid) one two
+  exact ⟨agreement.1, agreement.2.2⟩
 
 theorem model_tool_contract_of_bodies (context : Context)
     (routines : ∀ sources : ApplicationUnits.Bundle, sources.Valid → PackageNative.BodyAgreement (.packed sources .packageBody))

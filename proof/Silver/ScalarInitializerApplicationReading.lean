@@ -101,20 +101,22 @@ theorem healthy (reading : program.Reading) {environment : Sequence.Environment}
     reading.observe environment = ⟨Sequence.expectedEffectStatus effects, Sequence.intendedEffectBytes effects⟩ :=
   Sequence.healthy_effects _ ok _ (reading.effects_valid _)
 
-/-- Lift package-body and packed-Main source-reading agreement to all
-ordered schemas and observations, including external output failures. -/
+/-- Original package and Main readings fix the ordered schemas and every
+event before the external output replies are interpreted. -/
 theorem observations_of_readers {other : Program imports reader sources represented ambient answer}
     (bodies : PackageNative.BodyAgreement (.packed sources .packageBody))
     (mains : ∀ first second : PackedReading imports.main sources program.specification.exports program.packageResult.info
       program.routines program.library, first = second)
     (one : program.Reading) (two : other.Reading) :
-    one.checks = two.checks ∧ ∀ environment, one.observe environment = two.observe environment := by
+    one.checks = two.checks ∧
+      (∀ raw, (one.runtime raw).effects = (two.runtime raw).effects) ∧
+      ∀ environment, one.observe environment = two.observe environment := by
   cases program.unique_of_bodies bodies other
   rcases one with ⟨initialized, main, _⟩
   rcases two with ⟨initialized', main', _⟩
   cases initialized.unique initialized'
   cases mains main main'
-  exact ⟨rfl, fun _ => rfl⟩
+  exact ⟨rfl, fun _ => rfl, fun _ => rfl⟩
 
 end Program.Reading
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application

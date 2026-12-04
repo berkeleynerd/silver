@@ -28,6 +28,8 @@ structure Execution {context : Context} {sources : ApplicationUnits.Bundle}
   dischargeSteps : ∃ n, n ≤ reading.checks.length + 1 ∧
     Semantics.DischargeSteps (reading.checks.map Predicate.Check.toObligation) true n
   pipeline : Pipeline tools sources artifact steps
+  events : ∀ original : Reading context sources, ∀ raw,
+    (reading.original.runtime raw).effects = (original.original.runtime raw).effects
   readings : ∀ original : Reading context sources,
     reading.checks = original.checks ∧
     (∀ checks n, tools.generate sources checks n →
@@ -47,9 +49,13 @@ theorem admitted_execution {context : Context} {sources : ApplicationUnits.Bundl
   obtain ⟨reading⟩ := context.reading admitted
   obtain ⟨artifact, steps, ran⟩ := automatic_pipeline contract reading
   obtain ⟨discharged, terminates⟩ := reading.original.discharge
-  refine ⟨reading, artifact, steps, reading.fragment, discharged, terminates, ran, ?_⟩
+  have agreement (original : Reading context sources) :=
+    Reading.observations_of_bodies (PackageNative.body_agreement _) (Ordinary.localBodyAgreement _)
+      (mainBlockAgreement _) reading original
+  refine ⟨reading, artifact, steps, reading.fragment, discharged, terminates, ran,
+    fun original => (agreement original).2.1, ?_⟩
   intro original
-  obtain ⟨checks, behavior⟩ := readings_agree context sources reading original
+  obtain ⟨checks, _, behavior⟩ := agreement original
   exact ⟨checks, contract.generationFaithful sources original, fun environment =>
     ⟨behavior environment, pipeline_execution contract original ran environment⟩⟩
 
