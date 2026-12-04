@@ -110,3 +110,31 @@ The managed retry IDs are `20261204T154719-ad2191908a6e` for the report
 unit and `20261204T154716-549810d370d8` for Output_Profile. Their prepared
 tool descriptions, options and all 2,692 and 2,691 respective input hashes
 match the original captures. [Original ledgers, archive inventories and retry identities](../native-containing-recovery/recovery.json)
+
+## Report containing-unit result
+
+The Linux retry at `dc66332f3a` finished successfully on December 4 at
+17:40:06 UTC. GNATprove discharged 393 flow checks and 3,726 proof checks
+across 288 entities. The managed elapsed time was 6,755.66 seconds with two
+workers on CPUs 0–1. All 84 changed declaration and body entries in the
+inventory map to a standalone owner with SPARK status `all`. All 120 Why3
+session roots written during this run carry their proved marker.
+[Managed events](../native-containing-recovery/20261204T154719-ad2191908a6e/events.jsonl.gz) · [Raw SPARK report](../native-containing-recovery/20261204T154719-ad2191908a6e/silver_library_reports.spark.gz) · [Owner coverage](../native-containing-recovery/20261204T154719-ad2191908a6e/owned.json.gz) · [Why3 sessions](../native-containing-recovery/20261204T154719-ad2191908a6e/terminal-why3-sessions.json.gz)
+
+The final SPARK trees record two Alt-Ergo timeouts and three Z3 memory
+exits. Each of these five nodes has a valid sibling. The live sampler
+separately retained 115 distinct solver inputs. It found 23 Alt-Ergo and
+three Z3 allocator responses under their exact wrapper cache keys.
+For each of these 26 responses, the associated terminal root was proved
+and every candidate unsuccessful attempt by that solver under the root had
+a valid sibling. Some transformed leaves share a root and the query alone
+does not identify a unique leaf. The two counts describe different records.
+[Terminal attempt trees](../native-containing-recovery/20261204T154719-ad2191908a6e/portfolio.json.gz) · [Queries, responses, cache keys and root receipts](../native-containing-recovery/20261204T154719-ad2191908a6e/sampled-memory-attempts.tar.gz)
+
+The host archive contains 913 hash-verified members. The retained inventory
+records every path and digest. After joining the eight evidence and review
+commits through `ddce6cffe3`, the native preflight reproduced all 2,692
+input hashes and all 12 tool descriptors. The projection wrapper,
+`Check_Proof_Evidence`, catalogue and Output_Profile containing-unit results
+and the complete native and Lean assurance checks were pending at this
+checkpoint. [Archive inventory](../native-containing-recovery/20261204T154719-ad2191908a6e/task-workspace.json.gz) · [Input comparison](../native-containing-recovery/20261204T154719-ad2191908a6e/governed-inputs-after-join.json.gz)
