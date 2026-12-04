@@ -629,3 +629,24 @@ managed run's source and binary fingerprints, and preserves the earlier
 #484–#490 implementation dispositions. It found no further code defect in that
 scope. Its acceptance remains separate from the outstanding complete native,
 public Lean/source and final application/sample validation.
+
+
+## Packed integration review and required repair — 2026-12-04
+
+The [independent packed/source review](reviews/review-procedure-packed-effects-e20c166e5a.md)
+found a substantive missing field in the argument helper's Lean model. Native
+`Argument_At` marks the successful acquisition in `Direct_Uses`; the canonical
+function, success relation and typed source expression omitted that update.
+The native implementation is unchanged and already records the bit. Repairing
+the full input-set-preserving update, its helper/source equations and both
+public Main consumers is required #479 delivery work. No complete
+correspondence claim is made while that omission remains. The reviewer also
+identified two stale ordinary conditional token witnesses.
+
+The [reviewed working-tree snapshot](evidence/procedure-runtime-effects-445-20261204/packed-integration-review-inputs.json)
+retains all 18 inspected file bytes and hashes on base `e20c166e5a`. The active
+focused run completed the actual application-statement source check, but failed
+on two loop-record syntax errors and the separately repaired application join.
+Those failures remain recorded. The next focused run checks the repaired loop
+record and ordinary/package render witnesses; complete physical/source and
+endpoint checks follow the argument-effect repair.
