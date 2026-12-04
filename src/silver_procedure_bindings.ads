@@ -9,9 +9,9 @@ package Silver_Procedure_Bindings with SPARK_Mode => On is
    use type Silver_Function_Bindings.Scalar_Kind;
    use Silver_Output_Lexical;
 
-   --  Every complete procedure consumes more than 32 source bytes. Each
+   --  The shortest declaration is "procedure b is begin a;end b;". Each
    --  single-name explicit-mode formal consumes at least seven disjoint bytes.
-   Max_Procedures : constant Positive := Max_Source_Length / 32;
+   Max_Procedures : constant Positive := Max_Source_Length / 29;
    Max_Formals : constant Positive := Max_Source_Length / 7;
    subtype Procedure_Count is Natural range 0 .. Max_Procedures;
    subtype Procedure_Index is Positive range 1 .. Max_Procedures;
@@ -60,11 +60,11 @@ package Silver_Procedure_Bindings with SPARK_Mode => On is
          Procedures.Items (I).First > 0
          and then Valid_Name_State
            (Text, Procedures.Items (I).First, Procedures.Items (I).After)
-         and then Procedures.Items (I).Count > 0
-         and then Procedures.Items (I).Formal_First > 0
-         and then Procedures.Items (I).Formal_First <= Procedures.Parameter_Count
-         and then Procedures.Items (I).Count <=
-           (Procedures.Parameter_Count - Procedures.Items (I).Formal_First) + 1));
+         and then (if Procedures.Items (I).Count = 0 then
+           Procedures.Items (I).Formal_First = 0
+         else Procedures.Items (I).Formal_First in 1 .. Procedures.Parameter_Count
+           and then Procedures.Items (I).Count <=
+             (Procedures.Parameter_Count - Procedures.Items (I).Formal_First) + 1)));
 
    function Lookup_Model
      (Text : String; Procedures : Metadata; First, After : Literal_Position;
