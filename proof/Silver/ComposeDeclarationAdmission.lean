@@ -403,7 +403,9 @@ def booleanInitializerContext (state : ParserState) (maskFirst maskAfter : Nat) 
     declarationCount := state.scalarNames.length
     arrayNames := state.arrayNames.names
     arrayTypes := state.arrayNames.types
-    subtypeHiding := state.subtypeNames.hiddenCalls
+    subtypeHiding := state.subtypeNames.hiddenCalls.withOuter state.hiding.hiddenCalls
+    ioHidden := state.hiding.ioHidden
+    argumentsHidden := state.hiding.argumentsHidden
     booleanNames := state.booleanNames
     trueHidden := state.subtypeNames.trueHidden || state.hiding.trueHidden
     falseHidden := state.subtypeNames.falseHidden || state.hiding.falseHidden
@@ -532,7 +534,9 @@ def booleanDeclarationContext (state : ParserState) (parts : BooleanDeclarationP
     declarationCount := state.scalarNames.length
     arrayNames := state.arrayNames.names
     arrayTypes := state.arrayNames.types
-    subtypeHiding := state.subtypeNames.hiddenCalls
+    subtypeHiding := state.subtypeNames.hiddenCalls.withOuter state.hiding.hiddenCalls
+    ioHidden := state.hiding.ioHidden
+    argumentsHidden := state.hiding.argumentsHidden
     booleanNames := state.booleanNames
     trueHidden := state.subtypeNames.trueHidden || state.hiding.trueHidden
     falseHidden := state.subtypeNames.falseHidden || state.hiding.falseHidden

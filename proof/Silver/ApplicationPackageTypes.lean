@@ -17,7 +17,19 @@ structure ApplicationScan where
   allowProcedureCalls : Bool := true
   reads : PackageBindings.StateSet := PackageBindings.emptyStateSet
   writes : PackageBindings.StateSet := PackageBindings.emptyStateSet
+  watchedObject : Bool := false
+  queriesValidity : Bool := false
   deriving DecidableEq, Repr
+
+/-- The native Completed_Effects reads the complete declaration scan. The
+validity observation in a nested expression belongs to its owner even when
+the containing source arm is unreachable. -/
+def ApplicationScan.completedEffects (value : ApplicationScan) : ProcedureBindings.EffectSummary :=
+  let direct := value.scan.directUses.withValidityQuery value.queriesValidity
+  { directUses := direct
+    transitiveUses := direct.union value.scan.calledUses
+    outputOnInvalid := value.scan.outputOnInvalid
+    rejectsInvalid := !value.scan.facts.path.invalidReachable || value.scan.facts.path.invalidRejected }
 
 def ApplicationScan.count (value : ApplicationScan) : Nat := value.scan.count
 
@@ -33,7 +45,9 @@ def invalidApplication (value : ApplicationScan) : ApplicationScan :=
   {value with
     scan := Predicate.invalidBody value.scan
     reads := PackageBindings.emptyStateSet
-    writes := PackageBindings.emptyStateSet}
+    writes := PackageBindings.emptyStateSet
+    watchedObject := false
+    queriesValidity := false}
 
 structure PackageActual where
   first : Nat := 0

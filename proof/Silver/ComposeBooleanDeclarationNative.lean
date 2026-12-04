@@ -35,6 +35,9 @@ structure Context where
   contextFirst : Nat := 1
   packageFirst : Nat := 0
   packageAfter : Nat := 0
+  ioHidden : Bool := false
+  argumentsHidden : Bool := false
+  procedureEffects : Bool := false
   deriving DecidableEq, Repr
 
 def Context.model (context : Context) : ParseContext :=
@@ -42,7 +45,8 @@ def Context.model (context : Context) : ParseContext :=
     context.declarationCount, context.arrayNames, context.subtypeHiding, context.booleanNames,
     context.trueHidden, context.falseHidden, context.elaborating, context.maskFirst, context.maskAfter,
     context.pure, context.integerHidden, context.arrayTypes,
-    context.contextFirst, context.packageFirst, context.packageAfter⟩
+    context.contextFirst, context.packageFirst, context.packageAfter,
+    context.ioHidden, context.argumentsHidden, context.procedureEffects⟩
 
 structure Scan where
   state : ParserState
@@ -53,11 +57,12 @@ structure Scan where
 def contextOf (scan : Scan) : Context :=
   ⟨scan.state.names, scan.state.dynamicFirst, scan.state.dynamicAfter,
     ScalarExpression.bodyEnvironment scan.state.scalarNames, scan.state.scalarNames.length,
-    scan.state.arrayNames.names, scan.state.subtypeNames.hiddenCalls, scan.state.booleanNames,
+    scan.state.arrayNames.names, (scan.state.subtypeNames.hiddenCalls.withOuter scan.state.hiding.hiddenCalls), scan.state.booleanNames,
     scan.state.subtypeNames.trueHidden || scan.state.hiding.trueHidden,
     scan.state.subtypeNames.falseHidden || scan.state.hiding.falseHidden, false, 0, 0,
     scan.state.pure, scan.state.hiding.integerHidden, scan.state.arrayNames.types,
-    scan.state.contextFirst, scan.state.packageFirst, scan.state.packageAfter⟩
+    scan.state.contextFirst, scan.state.packageFirst, scan.state.packageAfter,
+    scan.state.hiding.ioHidden, scan.state.hiding.argumentsHidden, false⟩
 
 def initialFlow (context : Context) : ActiveFlow :=
   ActiveFlow.initial context.scalarNames

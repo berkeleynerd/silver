@@ -38,7 +38,16 @@ structure ParseContext where
   contextFirst : Nat := 1
   packageFirst : Nat := 0
   packageAfter : Nat := 0
+  ioHidden : Bool := false
+  argumentsHidden : Bool := false
+  procedureEffects : Bool := false
   deriving Repr
+
+def ParseContext.outputAllowed (context : ParseContext) : Bool :=
+  !context.pure || context.procedureEffects
+
+def ParseContext.argumentEffectsAllowed (context : ParseContext) : Bool :=
+  context.hasArguments || context.procedureEffects
 
 def ParseContext.arrayTable (context : ParseContext) : ArrayBindings.Table :=
   ⟨context.arrayNames, context.arrayTypes⟩
