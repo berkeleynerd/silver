@@ -144,7 +144,8 @@ theorem procedureBody_imports (calls : Calls) (text : Source) (outer frame : Par
       by_cases bare : procedureFormalCount frame = 0
       · exact (ite_eq_left bare).trans (ite_eq_left bare).symm
       · exact (ite_eq_right bare).trans ((imports.inputFrame localsZero bare).trans (ite_eq_right bare).symm)
-    rw [inputSame]
+    have modelBound : (if procedureFormalCount frame = 0 then locals else procedureInputFrame text locals) = bound := rfl
+    rw [inputSame, modelBound]
     by_cases boundZero : bound.position = 0
     · simp only [boundZero, ↓reduceIte]
     · simp only [boundZero, ↓reduceIte]
@@ -153,7 +154,8 @@ theorem procedureBody_imports (calls : Calls) (text : Source) (outer frame : Par
         by_cases bare : procedureFormalCount frame = 0
         · exact (ite_eq_left bare).trans (ite_eq_left bare).symm
         · exact (ite_eq_right bare).trans ((imports.prefixReady localsZero boundZero bare).trans (ite_eq_right bare).symm)
-      rw (transparency := .default) [prefixSame]
+      have modelReady : (if procedureFormalCount frame = 0 then start else procedurePrefix text start locals.scalarNames.length) = ready := rfl
+      rw (transparency := .default) [prefixSame, modelReady]
       change (if ready.position = 0 then invalidState else
         bodyFinish calls text outer frame first after (bodyParts calls text frame locals start ready)) =
         (if ready.position = 0 then invalidState else

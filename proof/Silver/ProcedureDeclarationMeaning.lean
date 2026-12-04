@@ -524,8 +524,7 @@ theorem ProcedureDeclarationSource.functionCatalog {text state arguments definit
     catalogSignatures (procedureDeclarationAt text state arguments).functions (procedureDeclarationAt text state arguments).arrayNames.types =
       catalogSignatures state.functions state.arrayNames.types := by
   have stages := procedureDeclarationAt_stages source.accepted
-  rw [stages.equation, procedureBodyAt_installed stages.body]
-  rfl
+  simp only [stages.equation, procedureBodyAt_installed stages.body, procedureBodyInstalled]
 
 theorem ProcedureDeclarationSource.functionCount {text state arguments definition}
     (source : ProcedureDeclarationSource text state arguments definition) (valid : ValidState text state) :
