@@ -450,3 +450,45 @@ have a valid sibling proof. A subsequently written `Mixed_Object` goal,
 counterexample attempt timed out. Its source/contract diagnosis and terminal
 check-tree reconciliation are pending. The run is preserved, and no change to
 solver budgets or passing native checkpoint is claimed.
+
+
+## Report-policy diagnosis and callback integration — 2026-12-04
+
+The native report-unit attempt `20261204T110314-2a774da1fe73` finished
+**failed** at 12:43:03 UTC after 5,982.225 seconds on pre-#490 inputs
+`81aadb4406`. It retained 391 flow records and 3,705 successful proof diagnostics
+out of 3,707, with no skips or assumptions and complete analysis coverage for
+all 287 reported entities. The unresolved checks were `Mixed_Object` loop
+invariant preservation and `Audit_Normalized_Report`'s `Object_Policy`
+postcondition. This is not a passing native checkpoint.
+
+The retained portfolio distinguishes normalized Why3 outcomes from raw solver
+outputs. Earlier individual solver failures had successful siblings. At the
+second unresolved goal, Why3 classified Alt-Ergo as an unrecognized-answer
+failure; cache-key-verified raw output instead records an out-of-memory
+exception. Samples for that attempt reached 919,660 KiB resident memory and
+19.16 CPU seconds. The two other proof solvers reached their configured CPU
+limit without discharging the goal.
+
+A bounded experimental comparison, `20261204T125330-ce33ed4a5d86`, used the
+identical cached Alt-Ergo task, one CPU (guest CPU 3), 4,096 MiB and the original
+241 CPU-second guard. It ended without a proof at 240.939 CPU seconds
+(243.614 elapsed) with SIGKILL and 3,243,440 KiB peak resident memory. Increasing
+memory avoided the earlier immediate allocator failure but did not establish
+the obligation. This experimental result changes neither the canonical solver
+policy nor evidence acceptance.
+
+Repair `f535c81d90` keeps the verified dependency predicates abstract only at
+the two failing consumers, preserving their complete contracts, native guards
+and policy equalities. Its fresh build `20261204T125841-b36b3880cdc8` passed.
+The selected regression cohorts, both complete-helper focused checks, report
+unit coverage and final complete audit remain required before delivery.
+
+The generic Boolean declaration/initializer adapters and pure local-function
+repair passed `20261204T125235-2d36da84f619`, with 68,153 freshly audited Lean
+declarations and all five pertinent files matching the capture. The procedure
+callback integration now retains the complete `ApplicationScan` through native
+workers; only pure function wrappers project its `BodyScan`. Draft proofs cover
+both effect modes and preserve validity observations even when a later
+procedure-declaration check rejects. Their focused checks and the complete
+physical/public endpoint audit remain pending.
