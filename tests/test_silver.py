@@ -332,7 +332,9 @@ class SilverIntegrationTests(unittest.TestCase):
         self.assertEqual(capacity["condition"], "length_predicate")
         validity = constructs["input_guard"]["conditions"]
         self.assertEqual(constructs["input_guard"]["ada_kind"], "function_call")
-        self.assertEqual(validity["context"], "argument-input predicate primary")
+        self.assertEqual(validity["context"],
+                         "Boolean predicate primary in the argument shell or the ordinary "
+                         "statement region of a local or package procedure")
         self.assertFalse(validity["required"])
         self.assertEqual(validity["count"], "finite_within_complete_source_bound")
         self.assertEqual(constructs["string_literal"]["conditions"]["quote_escape"], '\"\"')
