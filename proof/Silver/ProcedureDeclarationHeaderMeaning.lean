@@ -256,13 +256,12 @@ theorem procedureHeader_ready {text state arguments}
     ProcedureHeaderReady text state arguments :=
   procedureHeader_ready_from_checks valid stages.allowed stages.parameters
 
-theorem procedureHeader_signature_valid {text state arguments}
-    (valid : ValidState text state) (stages : ProcedureHeaderStages text state arguments) :
+theorem ProcedureHeaderReady.signature_valid {text state arguments}
+    (ready : ProcedureHeaderReady text state arguments) :
     (ProcedureBindings.signatureModel (procedureHeaderFrame text state arguments).procedures
       (procedureSourceEntry (procedureHeaderFrame text state arguments)
         (procedureNameFirst text state) (procedureNameAfter text state))
       (procedureHeaderFrame text state arguments).arrayNames.types).Valid := by
-  have ready := procedureHeader_ready valid stages
   let frame := procedureHeaderFrame text state arguments
   apply ProcedureBindings.signatureModel_valid ready.valid.procedures ready.signature ready.valid.arrayTypes
   intro i lower upper
@@ -282,6 +281,14 @@ theorem procedureHeader_signature_valid {text state arguments}
   have same : frame.firstProcedureParameter - 1 + (i - frame.firstProcedureParameter) = i - 1 := by omega
   simp only [ProcedureBindings.parameter, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem inside, Option.getD_some]
   exact getElem_congr_idx same
+
+theorem procedureHeader_signature_valid {text state arguments}
+    (valid : ValidState text state) (stages : ProcedureHeaderStages text state arguments) :
+    (ProcedureBindings.signatureModel (procedureHeaderFrame text state arguments).procedures
+      (procedureSourceEntry (procedureHeaderFrame text state arguments)
+        (procedureNameFirst text state) (procedureNameAfter text state))
+      (procedureHeaderFrame text state arguments).arrayNames.types).Valid :=
+  (procedureHeader_ready valid stages).signature_valid
 
 theorem procedureHeader_callable_types_known {text state arguments} (known : CallableTypesKnown state) :
     CallableTypesKnown (procedureHeaderFrame text state arguments) := by

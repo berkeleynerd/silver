@@ -207,7 +207,6 @@ theorem ProcedureInitializationSource.descriptors
     procedureInstalledDescriptors (procedureSourceStart text frame arguments) =
       ScalarFunctions.formalArrays 1 (ScalarProcedures.inputTypes
         (ProcedureBindings.signatureModel frame.procedures (procedureSourceEntry frame first after) frame.arrayNames.types).formals) := by
-  let locals := functionLocals text frame arguments
   have localClosed := source.locals.closed closed
   have descriptors := source.inputs.arrayDescriptors
   rw [source.localFormals signatureValid, localClosed.noArrays] at descriptors

@@ -147,7 +147,7 @@ theorem body_library_imports {calls : Calls} (source : InterpretedHelpers calls)
     by_cases bare : procedureFormalCount frame = 0
     · have h : bound = locals := if_pos bare
       rw [h]
-      exact ⟨localsValid, .inr ⟨rfl, rfl, rfl, rfl, rfl, Nat.le_refl _⟩⟩
+      exact ⟨localsValid, .inr ⟨rfl, rfl, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩⟩
     · have h : bound = procedureInputFrame text locals := if_neg bare
       have info := source.traversal.inputFrame text locals (frameDomain accepted bare)
       rw [frameMeaning accepted bare] at info

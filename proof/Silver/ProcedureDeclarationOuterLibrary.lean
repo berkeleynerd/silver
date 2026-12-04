@@ -45,7 +45,7 @@ theorem declaration_library_imports {calls : Calls} (source : InterpretedHelpers
     let p := declarationParts modelCalls text state
     let initial := declarationInitial modelCalls text state p
     let header := if p.opening = 0 then initial else procedureParametersAt text initial arguments
-    have parameters (opened : p.opening ≠ 0) := source_parameters source text tv initial arguments initialValid
+    have parameters (_ : p.opening ≠ 0) := source_parameters source text tv initial arguments initialValid
     have headerValid : StateInput text header := by
       by_cases bare : p.opening = 0
       · simpa only [header, if_pos bare] using initialValid

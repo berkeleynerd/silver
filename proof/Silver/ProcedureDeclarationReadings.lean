@@ -52,7 +52,9 @@ theorem procedureBodyAt_initialization {text outer frame first after arguments}
   · have nonzero : frame.firstProcedureParameter ≠ 0 := fun zero => bare ((procedureFormalCount_zero frame).mpr zero)
     have localNonzero : localFrame.firstProcedureParameter ≠ 0 := fun zero => nonzero (first.symm.trans zero)
     have bound : procedureSourceBound text frame arguments = procedureInputFrame text localFrame := if_neg bare
-    have inputs := procedureInputFrames_reading (bound ▸ stages.inputs)
+    have acceptedInputs : (procedureInputFrame text localFrame).position ≠ 0 := bound ▸ stages.inputs
+    have inputs : ProcedureInputFramesAt localFrame localFrame.firstProcedureParameter (procedureInputFrame text localFrame) :=
+      procedureInputFrames_reading acceptedInputs
     have boundValid := inputs.valid (locals.valid valid) (Nat.pos_of_ne_zero localNonzero)
     have startFirst : start.firstProcedureParameter = localFrame.firstProcedureParameter := by
       change (procedureSourceBound text frame arguments).firstProcedureParameter = _
@@ -62,7 +64,9 @@ theorem procedureBodyAt_initialization {text outer frame first after arguments}
     have names : Expressions.ValidNames text start.names := by
       change Expressions.ValidNames text (procedureSourceBound text frame arguments).names
       rw [bound]; exact boundValid.2.1
-    obtain ⟨actuals, prefixRead⟩ := procedurePrefix_reading (readFrame := start) textValid names (ready ▸ stages.prefixReady)
+    obtain ⟨actuals, prefixRead⟩ := procedurePrefix_reading (readFrame := start) (frame := start)
+      (index := start.firstProcedureParameter) (declarationCount := localFrame.scalarNames.length)
+      textValid names (ready ▸ stages.prefixReady)
     refine ⟨integers, booleans, checks, booleanChecks, actuals, locals, ?_, ?_⟩
     · simpa only [bound, procedureFormalStart, if_neg localNonzero] using inputs
     · simpa only [ready, procedureFormalStart, if_neg startNonzero] using prefixRead
