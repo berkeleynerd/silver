@@ -1,5 +1,6 @@
 module
 
+public import Silver.ApplicationScanReads
 public import Silver.ScalarOutputCharacterReading
 public import Silver.ScalarTextAssignment
 
@@ -27,14 +28,14 @@ noncomputable def ordinary (file : OriginalFile) (ctx : ParseContext) (catalog :
   ⟨CharacterAtom.read file.prefixBytes ctx integer, fun p => IndexedAtom.read file.prefixBytes ctx p true integer,
    ValueAtom.readInFlow file ctx catalog NativeInput.ordinary facts model bodies lengths⟩
 
-def written (before : ApplicationScan) (target after : Nat) (mask : StateSet) : ApplicationScan :=
-  {before with scan := {before.scan with target, position := after, assigned := true}, reads := mask}
+def written (before : ApplicationScan) (target after : Nat) (mask : ReadEffect) : ApplicationScan :=
+  {before.withReadEffect mask with scan := {before.scan with target, position := after, assigned := true}}
 
 def charArm (text : Source) (read : Nat → Atom) (before : ApplicationScan)
-    (target targetAfter : Nat) (mask : StateSet) : Basic.Outcome :=
+    (target targetAfter : Nat) (mask : ReadEffect) : Basic.Outcome :=
   let value := read (fixedAfter text targetAfter ":=" false)
   if value.after = 0 then .returned (Basic.invalid before)
-  else .ordinary (written before target value.after (stateUnion mask value.reads.stateReads))
+  else .ordinary (written before target value.after (unionReads mask value.reads))
 
 inductive Branch | character | element | whole
 
@@ -43,16 +44,16 @@ def branch (text : Source) (row : Bindings.BindingInfo) (p : Nat) : Branch :=
 
 def Branch.run (text : Source) (before : ApplicationScan) (row : Bindings.BindingInfo)
     (target : ScalarBodyNative.StringTargetResult) (read : Readers) : Branch → Basic.Outcome
-  | .character => charArm text read.character before target.target target.after before.reads
+  | .character => charArm text read.character before target.target target.after before.readEffect
   | .element =>
     let element := read.element before.scan.position
-    charArm text read.character before target.target element.after (stateUnion before.reads element.reads.stateReads)
+    charArm text read.character before target.target element.after (unionReads before.readEffect element.reads)
   | .whole =>
     let value := read.string (fixedAfter text target.after ":=" false)
     let size := summaryOf value.toExpressionResult
     if value.after = 0 ∨ fitsLengthSummary before.scan.facts.path size = false ∨
       equalLengthIntervals before.scan.facts.path size (BasicNative.bindingSummary row) = false then .returned (Basic.invalid before)
-    else .ordinary (written before target.target value.after (stateUnion before.reads value.reads.stateReads))
+    else .ordinary (written before target.target value.after (unionReads before.readEffect value.reads))
 
 def arm (text : Source) (ctx : Predicate.Native.Context) (before : ApplicationScan) (read : Readers) : Basic.Outcome :=
   if ctx.pure then .returned (Basic.invalid before) else

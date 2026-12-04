@@ -1,7 +1,7 @@
 module
 
 public import Silver.ScalarOutputAssignmentReadings
-public import Silver.PredicateBasicExpressions
+public import Silver.ScalarProcedureBasicSource
 
 @[expose] public section
 
@@ -10,14 +10,14 @@ open Predicate PackageBindings ApplicationPackages SourceBridge
 open ScalarReadEffects
 
 def readMask (value : String) : List String :=
-  expectedTokens "Result.Reads := Packages.Union (Result.Reads," ++ [value] ++ expectedTokens ".Reads.State_Reads);"
+  expectedTokens "Result.Reads := Scalar_Expressions.Union_Reads (Result.Reads," ++ [value] ++ expectedTokens ".Reads);"
 
 def readString := expectedTokens "Value := Read_String_In_Flow (Text, Context, Result.Position, Result.Facts, Catalog => Catalog);"
 
-def outputTokens (op : Names.Operation) : List String :=
-  (BasicNative.Update.operation op).render ++ (BasicNative.Update.token (.symbol "(")).render ++
+def outputTokens : List String :=
+  outputHeadTokens ++ (BasicNative.Update.token (.symbol "(")).render ++
   BasicNative.Update.association.render ++ readString ++
-  (BasicNative.guard (.orElse (.orElse .zeroValue .invalidInput) .notFits)).render ++ readMask "value" ++
+  (BasicNative.guard (.orElse .zeroValue .notFits)).render ++ invalidOutputTokens ++ readMask "value" ++
   BasicNative.Update.valueAfter.render ++ (BasicNative.Update.token (.symbol ")")).render ++ BasicNative.Update.output.render
 
 def readCharacter : List String :=
@@ -40,9 +40,8 @@ def procedureOrStringTokens : List String :=
 
 def actionTokens : BasicKind → List String
   | .null => (BasicNative.Update.token (.word "null")).render
-  | .output => outputTokens .output
-  | .put => outputTokens .partialOutput
-  | .reject => BasicNative.rejectCommands.render
+  | .output | .put => outputTokens
+  | .reject => rejectTokens
   | .scalarAssignment => expectedTokens "Result := Scalar_Assignment_Body (Text, Context, Result, Catalog);"
   | .booleanAssignment => expectedTokens "Result := Boolean_Assignment_Body (Text, Context, Result, Catalog);"
   | .arrayAssignment => expectedTokens "Result := Array_Assignment_Body (Text, Context, Result, Catalog);"
@@ -51,29 +50,33 @@ def actionTokens : BasicKind → List String
 
 inductive Dispatch
   | action (kind : BasicKind)
-  | choose (test : BasicNative.Test) (yes no : Dispatch)
+  | output
+  | choose (test : Guard) (yes no : Dispatch)
 
 mutual
   def Dispatch.render : Dispatch → List String
     | .action kind => actionTokens kind
+    | .output => outputTokens
     | .choose test yes no => ["if"] ++ test.render ++ ["then"] ++ yes.render ++ no.renderElse ++ ["end", "if", ";"]
   def Dispatch.renderElse : Dispatch → List String
     | .choose test yes no => ["elsif"] ++ test.render ++ ["then"] ++ yes.render ++ no.renderElse
     | .action kind => ["else"] ++ actionTokens kind
+    | .output => ["else"] ++ outputTokens
 end
 
-def Dispatch.select (tests : BasicNative.Test → Bool) : Dispatch → BasicKind
+def Dispatch.select (text : Source) (ctx : ParseContext) (scan : BodyScan) : Dispatch → BasicKind
   | .action kind => kind
-  | .choose test yes no => if tests test then yes.select tests else no.select tests
+  | .output => if lineAfter text ctx scan ≠ 0 then .output else .put
+  | .choose test yes no =>
+    if test.eval text ctx scan then yes.select text ctx scan else no.select text ctx scan
 
 def dispatch : Dispatch :=
-  .choose (.present (.word "null")) (.action .null) <|
-  .choose (.andThen .impure (.operation .output)) (.action .output) <|
-  .choose (.andThen .impure (.operation .partialOutput)) (.action .put) <|
-  .choose (.andThen .hasArguments (.operation .reject)) (.action .reject) <|
-  .choose .scalarTarget (.action .scalarAssignment) <|
-  .choose (.andThen .impure .arrayTarget) (.choose .booleanArrayTarget (.action .booleanArrayAssignment) (.action .arrayAssignment)) <|
-  .choose .booleanTarget (.action .booleanAssignment) (.action .assignment)
+  .choose .null (.action .null) <|
+  .choose .output .output <|
+  .choose .reject (.action .reject) <|
+  .choose .scalar (.action .scalarAssignment) <|
+  .choose .array (.choose .booleanArray (.action .booleanArrayAssignment) (.action .arrayAssignment)) <|
+  .choose .boolean (.action .booleanAssignment) (.action .assignment)
 
 def basicBodyTokens : List String :=
   expectedTokens "Result : Body_Scan (Scan.Count) := Scan; Value : Expression_Result; Target : String_Target_Result; Character_Value : Value_Result; Head : Procedure_Head; begin" ++
@@ -95,25 +98,29 @@ def ApplicationAction.run (runBody : Source → ParseContext → ApplicationScan
     ApplicationAction → ApplicationScan
   | .basic =>
     let body := runBody text ctx input catalog procedures input.allowProcedureCalls
-    {input with scan := body.scan, reads := body.reads, writes := body.writes}
+    {body with allowProcedureCalls := input.allowProcedureCalls}
+
+def basicSignature : List String := expectedTokens
+  "(Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata; Allow_Procedure_Calls : Boolean := True) return Body_Scan"
+
+def basicAspects : List String :=
+  expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length" ++
+  expectedTokens "and then Valid_Function_Catalog (Text, Catalog) and then Procedures.Valid_Metadata (Text, Procedure_Catalog)" ++
+  expectedTokens "and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan)," ++
+  expectedTokens "Post => Valid_Body (Text, Context, Basic_Body'Result) and then (Basic_Body'Result.Position = 0 or else Basic_Body'Result.Position > Scan.Position)"
 
 structure Checked (tokens : List String) : Prop where
-  basic_header : functionHeader "basic_body" "is" tokens = some (expectedTokens
-    "(Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata; Allow_Procedure_Calls : Boolean := True) return Body_Scan")
+  basic_declaration : functionHeader "basic_body" ";" tokens = some (basicSignature ++ basicAspects)
+  basic_header : functionHeader "basic_body" "is" tokens = some basicSignature
   basic_body : Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "basic_body" tokens = some basicBodyTokens
   application_header : functionHeader "application_basic" "is" tokens = some (expectedTokens
     "(Text : String; Context : Body_Context; Input : Application_Scan; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata) return Application_Scan with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Input.Scan) and then Valid_Function_Catalog (Text, Catalog) and then Procedures.Valid_Metadata (Text, Procedure_Catalog), Post => Application_Basic'Result.Count = Input.Count and then Application_Basic'Result.Allow_Procedure_Calls = Input.Allow_Procedure_Calls and then Valid_Body (Text, Context, Application_Basic'Result.Scan) and then (Application_Basic'Result.Scan.Position = 0 or else Application_Basic'Result.Scan.Position > Input.Scan.Position)")
   application_body : Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "application_basic" tokens = some applicationBodyTokens
 
 theorem selected_kind (text : Source) (ctx : Predicate.Native.Context) (scan : BodyScan) :
-    dispatch.select (BasicNative.Test.eval BasicNative.modelPrimitives {text, context := ctx, scan}) =
-      basicKind text ctx.model scan := by
-  simp only [dispatch, Dispatch.select, BasicNative.Test.eval, BasicNative.modelPrimitives, basicKind,
-    decide_eq_true_eq, Predicate.Native.Context.model]
-  rfl
+    dispatch.select text ctx.model scan = kind text ctx.model scan := rfl
 
-def invalid (input : ApplicationScan) : ApplicationScan :=
-  {input with scan := invalidBody input.scan, reads := emptyStateSet, writes := emptyStateSet}
+def invalid (input : ApplicationScan) : ApplicationScan := invalidApplication input
 
 def finish (text : Source) (input raw : ApplicationScan) : ApplicationScan :=
   let terminated := {raw with scan := bodyToken text raw.scan (.symbol ";")}
@@ -126,7 +133,7 @@ inductive Outcome | ordinary (scan : ApplicationScan) | returned (scan : Applica
 def dispatchBody {text : Source} (ctx : Predicate.Native.Context) (catalog : Visibility.Catalog)
     (readers : Assignments.Native.Readers text) (input : ApplicationScan) (other : BasicKind → Outcome) : ApplicationScan :=
   if input.scan.position = 0 then invalid input else
-    let selected := dispatch.select (BasicNative.Test.eval BasicNative.modelPrimitives {text, context := ctx, scan := input.scan})
+    let selected := dispatch.select text ctx.model input.scan
     let arm : Outcome := match selected with
       | .scalarAssignment => .ordinary ((Assignments.Native.implementation .integer).execute readers ctx.model catalog input)
       | .booleanAssignment => .ordinary ((Assignments.Native.implementation .boolean).execute readers ctx.model catalog input)
@@ -141,7 +148,7 @@ def assignmentKind : Assignments.Rhs → BasicKind
 
 theorem original_dispatch {file : OriginalFile} {ctx : Predicate.Native.Context} {catalog model bodies lengths}
     {input : ApplicationScan} {rhs : Assignments.Rhs} (present : input.scan.position ≠ 0)
-    (selected : basicKind file.prefixBytes ctx.model input.scan = assignmentKind rhs)
+    (selected : kind file.prefixBytes ctx.model input.scan = assignmentKind rhs)
     (bounded : scalarAssignmentStart file.prefixBytes input.scan ≤ file.prefixBytes.length + 1)
     (source : Assignments.At file ctx.model
       (reachedSource file ctx.model catalog ⟨0, 0⟩ (model ctx.model) (bodies catalog) (lengths ctx.model))

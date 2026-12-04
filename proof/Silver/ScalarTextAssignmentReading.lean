@@ -44,12 +44,12 @@ def Form.valueStart (text : Source) (named : Nat) (form : Form) : Nat :=
     | .element i => fixedAfter text i.parsed.after ")" false
   fixedAfter text after ":=" false
 
-def Form.priorReads (origin : ReadEffects.Context) (before : StateSet) : Form → StateSet
+def Form.priorReads (origin : ReadEffects.Context) (before : ReadEffect) : Form → ReadEffect
   | .whole | .character => before
-  | .element index => stateUnion before (ReadEffects.complete origin (.integer index.term) index.parsed.value.entries).stateReads
+  | .element index => unionReads before (ReadEffects.complete origin (.integer index.term) index.parsed.value.entries)
 
 def Payload.updated {file} (p : Payload) (s : Site file) : ApplicationScan :=
-  let mask := stateUnion (p.form.priorReads s.origin s.before.reads) (textReads s.origin p.value).stateReads
+  let mask := unionReads (p.form.priorReads s.origin s.before.readEffect) (textReads s.origin p.value)
   let raw := Native.written s.before p.target p.value.after mask
   {raw with scan := bodyToken file.prefixBytes raw.scan (.symbol ";")}
 
@@ -73,7 +73,7 @@ theorem AddressAt.indexSource {file} {s : Site file} {name form} (address : Addr
 
 inductive At {file} (s : Site file) : Payload → ApplicationScan → Prop
   | step (name : ResolvedTextName file.prefixBytes s.ctx s.before.scan.position) (form : Form) (v : Parsed TextReading)
-      (selected : basicKind file.prefixBytes s.ctx s.before.scan = .assignment) (mutable : name.info.mutable = true)
+      (selected : Basic.kind file.prefixBytes s.ctx s.before.scan = .assignment) (mutable : name.info.mutable = true)
       (address : AddressAt s name form)
       (start : file.first ≤ form.valueStart file.prefixBytes name.after)
       (bounded : form.valueStart file.prefixBytes name.after ≤ file.prefixBytes.length + 1)
@@ -91,7 +91,8 @@ theorem At.fields {file} {s : Site file} {p after} (source : At s p after) :
     after = p.updated s ∧ s.before.scan.position < after.scan.position ∧ after.scan.assigned = true ∧
     after.scan.facts = s.before.scan.facts ∧ after.writes = s.before.writes := by
   cases source with
-  | step _ _ _ _ _ _ _ _ _ _ advanced => exact ⟨rfl, advanced, rfl, rfl, rfl⟩
+  | step _ _ _ _ _ _ _ _ _ _ advanced =>
+    exact ⟨rfl, advanced, rfl, rfl, by simp only [Payload.updated, Native.written, ApplicationScan.withReadEffect]⟩
 
 theorem At.evaluated {file} {s : Site file} {p after} (source : At s p after) (ready : s.Ready)
     {reached state} (same : SameDeclarations s.static reached)
@@ -127,14 +128,15 @@ theorem character_read {file} {s : Site file} (ready : s.Ready) {targetAfter : N
   have one := original_character_length span.2 read.source ready.context.names (callerAt s.ctx) _ s.flow read.inferred
   exact ⟨v, start, span.2, read, one ▸ read.inferred⟩
 
-theorem complete_finish {file} {s : Site file} {p : Payload} {mask : StateSet} {endPos}
-    (position : endPos = p.value.after) (reads : mask = stateUnion (p.form.priorReads s.origin s.before.reads) (textReads s.origin p.value).stateReads)
+theorem complete_finish {file} {s : Site file} {p : Payload} {mask : ReadEffect} {endPos}
+    (position : endPos = p.value.after)
+    (reads : mask = unionReads (p.form.priorReads s.origin s.before.readEffect) (textReads s.origin p.value))
     (accepted : (Basic.finish file.prefixBytes s.before (Native.written s.before p.target endPos mask)).scan.position ≠ 0) :
     Basic.finish file.prefixBytes s.before (Native.written s.before p.target endPos mask) = p.updated s ∧
       s.before.scan.position < (p.updated s).scan.position := by
   subst endPos mask
   let raw := Native.written s.before p.target p.value.after
-    (stateUnion (p.form.priorReads s.origin s.before.reads) (textReads s.origin p.value).stateReads)
+    (unionReads (p.form.priorReads s.origin s.before.readEffect) (textReads s.origin p.value))
   have progress : s.before.scan.position < (bodyToken file.prefixBytes raw.scan (.symbol ";")).position := by
     by_cases stalled : (bodyToken file.prefixBytes raw.scan (.symbol ";")).position ≤ s.before.scan.position
     · apply False.elim

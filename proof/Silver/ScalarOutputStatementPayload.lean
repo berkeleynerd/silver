@@ -18,7 +18,7 @@ def Payload.infer (value : Payload) (ctx : ParseContext) (bodies : Bodies) (flow
 
 def Payload.check (value : Payload) (ctx : ParseContext) (bodies : Bodies) (flow : Flow) : Option (List Obligation) := do
   let length ← value.infer ctx bodies flow
-  if ctx.pure || flow.path.invalidReachable || !fitsLengthSummary flow.path length then none
+  if !ctx.outputAllowed || !fitsLengthSummary flow.path length then none
   else some (obligations ctx bodies flow value.operand length)
 
 def Payload.emit (value : Payload) (ctx : ParseContext) (bodies : Bodies) (state : State) : Option Sequence.Effect :=
@@ -27,17 +27,17 @@ def Payload.emit (value : Payload) (ctx : ParseContext) (bodies : Bodies) (state
 
 theorem Payload.checked {value : Payload} {ctx bodies flow checks}
     (accepted : value.check ctx bodies flow = some checks) :
-    ∃ length, value.infer ctx bodies flow = some length ∧ ctx.pure = false ∧
-      flow.path.invalidReachable = false ∧ fitsLengthSummary flow.path length = true ∧
+    ∃ length, value.infer ctx bodies flow = some length ∧ ctx.outputAllowed = true ∧
+      fitsLengthSummary flow.path length = true ∧
       checks = obligations ctx bodies flow value.operand length ∧ discharged checks = true := by
   obtain ⟨length, inferred, answer⟩ := Option.bind_eq_some_iff.mp accepted
   split at answer
   · contradiction
   · rename_i ok
-    have guards : ctx.pure = false ∧ flow.path.invalidReachable = false ∧ fitsLengthSummary flow.path length = true := by
-      simpa [Bool.or_eq_true, Bool.not_eq_true', not_or, and_assoc] using ok
+    have guards : ctx.outputAllowed = true ∧ fitsLengthSummary flow.path length = true := by
+      simpa [Bool.or_eq_true, Bool.not_eq_true', not_or] using ok
     cases answer
-    exact ⟨length, inferred, guards.1, guards.2.1, guards.2.2, rfl, obligations_discharge inferred guards.2.1 guards.2.2⟩
+    exact ⟨length, inferred, guards.1, guards.2, rfl, obligations_discharge inferred guards.2⟩
 
 theorem Payload.emits {file : OriginalFile} {ctx : ParseContext} {g : Grammar file.prefixBytes IntegerOperand}
     {value : Payload} {p static reached flow state checks}
@@ -49,7 +49,7 @@ theorem Payload.emits {file : OriginalFile} {ctx : ParseContext} {g : Grammar fi
     (checked : value.check ctx static flow = some checks) :
     ∃ bytes, value.emit ctx reached state = some (value.op.effect bytes) ∧
       (value.op.effect bytes).Valid ∧ value.op.effect bytes ≠ .reject := by
-  obtain ⟨length, inferred, _, _, fits, _, _⟩ := value.checked checked
+  obtain ⟨length, inferred, _, fits, _, _⟩ := value.checked checked
   obtain ⟨bytes, emitted, printable, within⟩ := text_execution start bounded original integers names same safe path allowed inferred
   obtain ⟨_, possible⟩ := allowed.2.2
   exact ⟨bytes, by simp [Payload.emit, emitted],

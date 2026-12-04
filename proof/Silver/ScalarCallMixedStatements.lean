@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarCallStatementRuntime
+public import Silver.ProcedureEffectSummary
 public import Silver.ScalarCallRejectReading
 public import Silver.ScalarCallArrayWriteReading
 public import Silver.ScalarOutputStatementReading
@@ -74,6 +75,37 @@ def Statement.run (ctx : ParseContext) (env : Environment) (layout : FrameLayout
   | .textAssignment payload => (payload.evaluate ctx (env.functions.bodies s.shared.globals) (s.state layout)).map (s.writeText payload.target)
   | .output payload => (payload.emit ctx (env.functions.bodies s.shared.globals) (s.state layout)).map s.emit
 
+def Statement.outputAt : Statement → PathFacts.Context → Bool
+  | .output _, path => path.invalidReachable
+  | _, _ => false
+
+/-- A direct statement appends its own event to the actual incoming trace.
+The absence of an invalid path is needed only for the direct output event. -/
+theorem Statement.run_extension {ctx env layout item schema flow} {s result : Runtime}
+    (fits : s.Fits ctx layout schema flow) (ran : Statement.run ctx env layout s item = some result) :
+    ProcedureEffects.Extension s.inputValid (item.outputAt flow.path) s.effects result.effects := by
+  cases item with
+  | null => cases ran; exact .same _ _
+  | reject => cases ran; exact .reject _ _
+  | assignment _ _ =>
+    obtain ⟨_, _, rest⟩ := Option.bind_eq_some_iff.mp ran
+    obtain ⟨_, _, done⟩ := Option.bind_eq_some_iff.mp rest
+    cases done
+    exact .same _ _
+  | arrayAssignment _ =>
+    obtain ⟨⟨_, _⟩, _, rest⟩ := Option.bind_eq_some_iff.mp ran
+    obtain ⟨_, _, done⟩ := Option.bind_eq_some_iff.mp rest
+    cases done
+    exact .same _ _
+  | textAssignment _ =>
+    obtain ⟨_, _, done⟩ := Option.map_eq_some_iff.mp ran
+    cases done
+    exact .same _ _
+  | output _ =>
+    obtain ⟨effect, _, done⟩ := Option.map_eq_some_iff.mp ran
+    cases done
+    exact ProcedureEffects.Extension.output fits.allowed.1 _ effect
+
 def Block.run (ctx : ParseContext) (env : Environment) (layout : FrameLayout) (s : Runtime) :
     Block → Option Runtime
   | [] => some s
@@ -87,7 +119,7 @@ inductive StepAt (file : OriginalFile) (ctx : ParseContext) (catalog : Visibilit
     (static : Bodies) (lengths : ConditionGrammar file.prefixBytes) :
     ApplicationScan → Statement → ApplicationScan → Prop
   | null {before} (present : before.scan.position ≠ 0)
-      (selected : basicKind file.prefixBytes ctx before.scan = .null)
+      (selected : Basic.kind file.prefixBytes ctx before.scan = .null)
       (progress : before.scan.position < (bodyTokens file.prefixBytes before.scan
         [.word "null", .symbol ";"]).position) :
       StepAt file ctx catalog static lengths before .null
@@ -95,7 +127,7 @@ inductive StepAt (file : OriginalFile) (ctx : ParseContext) (catalog : Visibilit
   | reject {before after} (source : Rejection.At file ctx before after) :
       StepAt file ctx catalog static lengths before .reject after
   | assignment {before rhs} (present : before.scan.position ≠ 0)
-      (selected : basicKind file.prefixBytes ctx before.scan = Basic.assignmentKind rhs)
+      (selected : Basic.kind file.prefixBytes ctx before.scan = Basic.assignmentKind rhs)
       (source : Assignments.At file ctx (reachedSource file ctx catalog ⟨0, 0⟩ (fun f => ctx.flow f) static lengths)
         (fun f => ctx.flow f) static before.scan rhs)
       (start : file.first ≤ scalarAssignmentStart file.prefixBytes before.scan)
@@ -109,7 +141,7 @@ inductive StepAt (file : OriginalFile) (ctx : ParseContext) (catalog : Visibilit
         (.assignment (functionAssignmentTarget file.prefixBytes ctx before.scan) rhs)
         (Basic.finish file.prefixBytes before (rhs.finish file.prefixBytes ctx catalog before))
   | arrayAssignment {before r} (present : before.scan.position ≠ 0)
-      (selected : basicKind file.prefixBytes ctx before.scan = r.kind)
+      (selected : Basic.kind file.prefixBytes ctx before.scan = r.kind)
       (source : ArrayWrite.At file ctx catalog static lengths before.scan r)
       (arrays : ctx.ArraysReady file.prefixBytes)
       (advanced : before.scan.position < r.value.after)
@@ -135,6 +167,52 @@ inductive SourceAt (file : OriginalFile) (ctx : ParseContext) (catalog : Visibil
   | cons {before middle after head tail} : StepAt file ctx catalog static lengths before head middle →
       SourceAt file ctx catalog static lengths middle tail after →
       SourceAt file ctx catalog static lengths before (head :: tail) after
+
+private theorem finish_risk {text} {before raw : ApplicationScan}
+    (advance : before.scan.position < (bodyToken text raw.scan (.symbol ";")).position) :
+    (Basic.finish text before raw).scan.outputOnInvalid = raw.scan.outputOnInvalid := by
+  rw [Basic.finish, ite_eq_right (Nat.not_le.mpr advance)]
+  rfl
+
+private theorem assignment_risk {text ctx scan} (rhs : Assignments.Rhs)
+    (accepted : (rhs.scan text ctx scan).position ≠ 0) :
+    (rhs.scan text ctx scan).outputOnInvalid = scan.outputOnInvalid := by
+  cases rhs <;> simp only [Assignments.Rhs.scan, Assignments.integerScan, Assignments.booleanScan] at accepted ⊢
+  all_goals split at accepted <;> first
+    | exact False.elim (accepted rfl)
+    | (rename_i good; rw [ite_eq_right good])
+
+theorem StepAt.outputOnInvalid {file ctx catalog static lengths before item after}
+    (source : StepAt file ctx catalog static lengths before item after) :
+    after.scan.outputOnInvalid = (before.scan.outputOnInvalid || item.outputAt before.scan.facts.path) := by
+  cases source with
+  | null => exact (Bool.or_false _).symm
+  | reject taken => simpa only [Statement.outputAt, Bool.or_false] using taken.effects.2.2
+  | @assignment rhs _ _ _ _ _ _ _ accepted progress =>
+    have scan : (rhs.finish file.prefixBytes ctx catalog before).scan = rhs.scan file.prefixBytes ctx before.scan := by
+      unfold Assignments.Rhs.finish
+      dsimp only
+      split <;> rfl
+    rw [finish_risk (by rw [scan]; exact progress), scan, assignment_risk rhs accepted]
+    simp only [Statement.outputAt, Bool.or_false]
+  | arrayAssignment _ _ _ _ _ progress =>
+    rw [finish_risk progress]
+    exact (Bool.or_false _).symm
+  | textAssignment taken _ =>
+    rw [taken.fields.1]
+    exact (Bool.or_false _).symm
+  | output taken _ _ _ => exact taken.effects.2.2.1
+
+theorem StepAt.outputMonotone {file ctx catalog static lengths before item after}
+    (source : StepAt file ctx catalog static lengths before item after) (quiet : after.scan.outputOnInvalid = false) :
+    before.scan.outputOnInvalid = false := (Bool.or_eq_false_iff.mp (source.outputOnInvalid.symm.trans quiet)).1
+
+theorem StepAt.effectExtension {file ctx catalog static lengths before item after env layout schema}
+    (source : StepAt file ctx catalog static lengths before item after) {s result : Runtime}
+    (fits : s.Fits ctx layout schema (ctx.flow before.scan.facts)) (ran : item.run ctx env layout s = some result) :
+    ProcedureEffects.Extension s.inputValid after.scan.outputOnInvalid s.effects result.effects :=
+  (Statement.run_extension fits ran).weaken fun quiet =>
+    (Bool.or_eq_false_iff.mp (source.outputOnInvalid.symm.trans quiet)).2
 
 structure ReaderFacts (file : OriginalFile) (ctx : ParseContext) (catalog : Visibility.Catalog)
     (static : Bodies) (lengths : ConditionGrammar file.prefixBytes) : Prop where
@@ -338,14 +416,13 @@ theorem StepAt.checked_run {file ctx catalog lengths before item after}
 operation. Its caller receives the original effect trace on return. -/
 theorem StepAt.pure_effects {file ctx catalog static lengths before item after}
     (source : StepAt file ctx catalog static lengths before item after) (pure : ctx.pure = true)
-    (closed : ctx.hasArguments = false)
+    (closed : ctx.hasArguments = false) (disabled : ctx.procedureEffects = false)
     {env layout state out} (ran : item.run ctx env layout state = some out) : out.effects = state.effects := by
   cases source with
   | null => cases ran; rfl
   | reject original =>
-    have enabled := original.arguments
-    rw [closed] at enabled
-    contradiction
+    have enabled := original.argumentEffectsAllowed
+    simp [ParseContext.argumentEffectsAllowed, closed, disabled] at enabled
   | assignment =>
     obtain ⟨v, _, tail⟩ := Option.bind_eq_some_iff.mp ran
     obtain ⟨_, _, done⟩ := Option.bind_eq_some_iff.mp tail
@@ -362,19 +439,18 @@ theorem StepAt.pure_effects {file ctx catalog static lengths before item after}
     cases done
     rfl
   | output original _ _ _ =>
-    have impure := original.impure
-    rw [pure] at impure
-    contradiction
+    have enabled := original.outputAllowed
+    simp [ParseContext.outputAllowed, pure, disabled] at enabled
 
 theorem SourceAt.pure_effects {file ctx catalog static lengths before block after}
     (source : SourceAt file ctx catalog static lengths before block after) (pure : ctx.pure = true)
-    (closed : ctx.hasArguments = false)
+    (closed : ctx.hasArguments = false) (disabled : ctx.procedureEffects = false)
     {env layout state out} (ran : Block.run ctx env layout state block = some out) : out.effects = state.effects := by
   induction source generalizing state out with
   | nil => cases ran; rfl
   | cons head _ ih =>
     obtain ⟨middle, first, rest⟩ := Option.bind_eq_some_iff.mp ran
-    exact (ih rest).trans (head.pure_effects pure closed first)
+    exact (ih rest).trans (head.pure_effects pure closed disabled first)
 
 /-- The final scan is the one reached by the complete source trace. Each
 statement checks at its own incoming flow and runs at its reached store. -/
