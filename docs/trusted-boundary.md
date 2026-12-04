@@ -331,10 +331,9 @@ Silver admission still uses complete declared result domains. Its Lean model
 does not model every Why hypothesis or prove a solver-search bound. The existing
 pinned-generation and portfolio-completion assumptions apply to each actual
 source occurrence and required check under the shipped limits. The
-[December 3 checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
-retains the successful native and Lean/actual-source checks on its recorded
-inputs; the [external-review response](reviews/review-c266f90cd0-gemini-response.md)
-tracks the pending sequential-versus-common-pre-output procedure proof repair.
+[delivery checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
+covers the original-source producer checks and the subsequent sequential-output
+repair under these tool assumptions.
 The earlier matched exploratory expression/ordinary-body commands took 547.376/15.830
 seconds; one CVC5 attempt exhausted its allowance after 501.561 seconds before
 Z3 succeeded. These observations establish a possible search-cost increase,
@@ -1330,7 +1329,7 @@ these restrictions; the SPARK executable/ghost refinement shares the message
 classifier and does not independently prove that its acceptance is narrow enough.
 
 Package applications additionally audit the package root and all declared
-routines under a separate source-derived scope, with no runtime callee,
+routines under a separate source-derived scope, with no runtime callee or
 package postcondition claim. Their warning list permits only the exact
 `operator-reassociation` advisory at the selected package's lowercase `.adb`
 origin under the policy below, never at its `.ads` origin. Their formal,
@@ -1517,15 +1516,19 @@ and packed endpoints in `ScalarExpressionSourceEndpoints`, with
 `ScalarExpressionCurrentSourceEndpoints` specializing the source gates to the
 actual compiler in `Silver.ScalarFunctions.Initializers.CurrentSource`.
 `CurrentSource.Correspondence` contains the predicate source checks and worker
-scanner interpretation. The packed theorem additionally returns
+scanner interpretation. The `selected` and `single` theorems additionally return
+`CurrentSource.SingleSourceChecks`. Its five closed checks cover the
+Output_Profile selector body (`Single.Checked`), specification
+(`Single.SpecChecked`), routine metadata selectors (`Single.MetadataChecked`),
+profile source bridge (`Silver.SourceBridge.CheckedSource`) and native scalar
+specification (`Silver.Integer.NativeSourceChecks.CheckedSource`). The packed theorem returns
 `ApplicationPackageSourceBridge.Actual.CheckedSource`, including the current
-package completion, Main, statement and call gates. The
-[December 3 delivery checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
-retains the successful combined checks on its recorded inputs. The subsequent
-[external-review response](reviews/review-c266f90cd0-gemini-response.md) tracks
-the pending equivalence repair for sequential procedure-output updates and
-their common pre-output frame when output expressions contain calls; a repaired
-complete-assurance checkpoint remains pending. The
+package completion, Main, statement and call gates. The repaired
+checkpoint checked the combined source interpretation and the equivalence
+between ordered and frozen output initialization at the body-entry runtime.
+[Delivery evidence](evidence/scalar-expression-calls-444-20261130/gemini-response/README.md)
+
+The
 [scanner-composition repair](reviews/review-scalar-endpoints-20261202/README.md)
 and [final review response](reviews/review-scalar-final-proof-20261203/README.md)
 retain the focused scopes and repairs.

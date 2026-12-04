@@ -1,0 +1,388 @@
+[
+  {
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "duration_seconds": 15.168528873,
+    "failure_keys": [
+      "lean:build:Silver/ScalarOutputPrefixAssignments.lean:60:34:Invalid `\u2190` modifier: `Row.valueIn` is a declaration name to be unfolded",
+      "lean:build:Silver/ScalarOutputPrefixAssignments.lean:62:14:Tactic `rfl` failed: The left-hand side",
+      "lean:build:Silver/ScalarOutputPrefixAssignments.lean:64:17:This simp argument is unused:",
+      "lean:build:Silver/ScalarOutputPrefixAssignments.lean:65:66:Tactic `rfl` failed: The left-hand side"
+    ],
+    "outcome": "failure",
+    "run": "20261203T221313-ed1342a2f6e1",
+    "scope": [
+      "Silver.ScalarOutputPrefixAssignments"
+    ],
+    "task": "#444",
+    "workers": 8
+  },
+  {
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "duration_seconds": 14.859934662,
+    "failure_keys": [
+      "lean:build:Silver/ScalarControlPackageOutputAssignments.lean:108:39:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarControlPackageOutputAssignments.lean:115:6:Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "lean:build:Silver/ScalarControlPackageOutputAssignments.lean:29:6:Tactic `contradiction` failed",
+      "lean:build:Silver/ScalarControlPackageOutputAssignments.lean:39:57:Function expected at",
+      "lean:build:Silver/ScalarControlPackageOutputAssignments.lean:49:45:Invalid argument: Variable `formalInput` is not a proposition or let-declaration",
+      "lean:build:Silver/ScalarControlPackageOutputAssignments.lean:52:4:unsolved goals",
+      "lean:build:Silver/ScalarControlPackageOutputAssignments.lean:57:45:Invalid argument: Variable `formalInput` is not a proposition or let-declaration",
+      "lean:build:Silver/ScalarControlPackageOutputAssignments.lean:60:4:unsolved goals",
+      "lean:build:Silver/ScalarControlPackageOutputAssignments.lean:85:38:Unknown identifier `formalInput`",
+      "lean:build:Silver/ScalarControlPackageOutputAssignments.lean:85:63:unsolved goals",
+      "lean:build:Silver/ScalarControlPackageOutputAssignments.lean:86:51:Unknown identifier `formalInput`"
+    ],
+    "outcome": "failure",
+    "run": "20261203T221507-4f12cf268165",
+    "scope": [
+      "Silver.ScalarControlPackageOutputAssignments",
+      "Silver.ScalarOutputPrefixAssignments"
+    ],
+    "task": "#472",
+    "workers": 8
+  },
+  {
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "duration_seconds": 14.151331198,
+    "failure_keys": [
+      "lean:build:Silver/ScalarControlPackageOutputAssignments.lean:111:65:unsolved goals",
+      "lean:build:Silver/ScalarControlPackageOutputAssignments.lean:85:63:unsolved goals",
+      "lean:build:Silver/ScalarOutputPrefixReadScope.lean:111:6:omega could not prove the goal:",
+      "lean:build:Silver/ScalarOutputPrefixReadScope.lean:159:34:Tactic `unfold` failed to unfold `withinActual` in"
+    ],
+    "outcome": "failure",
+    "run": "20261203T221737-ad9846e92b89",
+    "scope": [
+      "Silver.ScalarControlPackageOutputAssignments",
+      "Silver.ScalarOutputPrefixReadScope"
+    ],
+    "task": "#472",
+    "workers": 8
+  },
+  {
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "duration_seconds": 14.196891944,
+    "failure_keys": [
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:113:4:Dependent elimination failed: Failed to solve equation",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:154:2:Invalid target: Index in target's type is not a variable (consider using the `cases` tactic instead)",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:165:88:unsolved goals",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:183:18:don't know how to synthesize implicit argument `facts`",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:183:18:don't know how to synthesize implicit argument `p`",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:183:18:don't know how to synthesize implicit argument `r`",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:183:7:failed to infer `have` declaration type",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:201:90:unsolved goals",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:211:107:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:73:49:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:88:10:Type mismatch"
+    ],
+    "outcome": "failure",
+    "run": "20261203T222325-f15aefb25fdd",
+    "scope": [
+      "Silver.ScalarOutputPrefixReadSource"
+    ],
+    "task": "#472",
+    "workers": 4
+  },
+  {
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "duration_seconds": 21.287469155,
+    "failure_keys": [
+      "lean:build:Silver/ScalarControlPackageOutputAssignments.lean:30:60:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarControlPackageOutputAssignments.lean:31:4:unsolved goals"
+    ],
+    "outcome": "failure",
+    "run": "20261203T222412-e19ebeb0145e",
+    "scope": [
+      "Silver.ScalarControlPackageOutputAssignments"
+    ],
+    "task": "#472",
+    "workers": 4
+  },
+  {
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "duration_seconds": 14.635502661,
+    "failure_keys": [
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:117:12:Type mismatch",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:205:4:Dependent elimination failed: Failed to solve equation",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:209:10:Invalid field notation: Type of",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:210:10:Invalid field notation: Type of",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:218:90:unsolved goals",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:229:13:unexpected token ':'; expected 'binder_predicate', 'builtin_cbv_simproc', 'builtin_dsimproc', 'builtin_simproc', 'cbv_simproc', 'dsimproc', 'elab', 'elab_rules', 'grind_pattern', 'infix', 'infixl', 'infixr', 'instance', 'macro', 'macro_rules', 'notation', 'postfix', 'prefix', 'simproc', 'syntax' or 'unif_hint'",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:229:7:Missing cases:",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:229:7:unexpected token 'scoped'; expected '(', ':=', '|' or term"
+    ],
+    "outcome": "failure",
+    "run": "20261203T222425-b05f3461a37f",
+    "scope": [
+      "Silver.ScalarOutputPrefixReadSource"
+    ],
+    "task": "#472",
+    "workers": 4
+  },
+  {
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "duration_seconds": 13.644989969,
+    "failure_keys": [
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:225:90:unsolved goals",
+      "lean:build:Silver/ScalarOutputPrefixReadSource.lean:238:69:Application type mismatch: The argument"
+    ],
+    "outcome": "failure",
+    "run": "20261203T222517-0364f11fb659",
+    "scope": [
+      "Silver.ScalarOutputPrefixReadSource"
+    ],
+    "task": "#472",
+    "workers": 4
+  },
+  {
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "duration_seconds": 15.561718131,
+    "failure_keys": [
+      "lean:build:Silver/ScalarControlPackageStart.lean:147:115:Unknown identifier `seeds`",
+      "lean:build:Silver/ScalarControlPackageStart.lean:76:2:Tactic `apply` failed: could not unify the conclusion of `@funext`",
+      "lean:build:Silver/ScalarControlPackageStart.lean:86:13:Application type mismatch: The argument"
+    ],
+    "outcome": "failure",
+    "run": "20261203T222526-58fc1d438574",
+    "scope": [
+      "Silver.ScalarControlPackageOutputAssignments",
+      "Silver.ScalarControlPackageStart"
+    ],
+    "task": "#472",
+    "workers": 4
+  },
+  {
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "duration_seconds": 14.112314639,
+    "failure_keys": [
+      "lean:build:Silver/ScalarControlPackageStart.lean:77:2:Type mismatch"
+    ],
+    "outcome": "failure",
+    "run": "20261203T222601-c096a25a6fb7",
+    "scope": [
+      "Silver.ScalarControlPackageOutputAssignments",
+      "Silver.ScalarControlPackageRoutineSource",
+      "Silver.ScalarControlPackageStartLocality"
+    ],
+    "task": "#472",
+    "workers": 4
+  },
+  {
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "duration_seconds": 26.147164532,
+    "failure_keys": [
+      "lean:build:Silver/ScalarOutputPrefixClosedAssignments.lean:105:19:unexpected identifier; expected '}'",
+      "lean:build:Silver/ScalarOutputPrefixClosedAssignments.lean:137:25:(deterministic) timeout at `\u00abtactic execution\u00bb`, maximum number of heartbeats (200000) has been reached",
+      "lean:build:Silver/ScalarOutputPrefixClosedAssignments.lean:141:62:(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+      "lean:build:Silver/ScalarOutputPrefixClosedAssignments.lean:146:8:declaration uses `sorry`",
+      "lean:build:Silver/ScalarOutputPrefixClosedAssignments.lean:156:50:This simp argument is unused:",
+      "lean:build:Silver/ScalarOutputPrefixClosedAssignments.lean:48:22:unsolved goals"
+    ],
+    "outcome": "failure",
+    "run": "20261203T222640-b1165c22049b",
+    "scope": [
+      "Silver.ScalarOutputPrefixClosedAssignments"
+    ],
+    "task": "#472",
+    "workers": 4
+  },
+  {
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "duration_seconds": 13.929197165,
+    "failure_keys": [
+      "lean:build:Silver/ScalarControlPackageStart.lean:77:2:Type mismatch: After simplification, term"
+    ],
+    "outcome": "failure",
+    "run": "20261203T222658-dd3bc5fa957b",
+    "scope": [
+      "Silver.ScalarControlPackageOutputAssignments",
+      "Silver.ScalarControlPackageRoutineSource",
+      "Silver.ScalarControlPackageStartLocality"
+    ],
+    "task": "#472",
+    "workers": 4
+  },
+  {
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "duration_seconds": 14.146242214,
+    "failure_keys": [
+      "lean:build:Silver/ScalarControlPackageStart.lean:77:2:Type mismatch: After simplification, term"
+    ],
+    "outcome": "failure",
+    "run": "20261203T222737-870c72855bf8",
+    "scope": [
+      "Silver.ScalarControlPackageOutputAssignments",
+      "Silver.ScalarControlPackageRoutineSource",
+      "Silver.ScalarControlPackageStartLocality"
+    ],
+    "task": "#472",
+    "workers": 4
+  },
+  {
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "duration_seconds": 13.637526634,
+    "failure_keys": [
+      "lean:build:Silver/ScalarOutputPrefixClosedAssignments.lean:110:13:Tactic `rfl` failed: The left-hand side",
+      "lean:build:Silver/ScalarOutputPrefixClosedAssignments.lean:120:13:Tactic `rfl` failed: The left-hand side"
+    ],
+    "outcome": "failure",
+    "run": "20261203T222812-4d20885c5dfc",
+    "scope": [
+      "Silver.ScalarCallLocalProcedure",
+      "Silver.ScalarOutputPrefixClosedAssignments"
+    ],
+    "task": "#472",
+    "workers": 4
+  },
+  {
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "duration_seconds": 45.156445925,
+    "failure_keys": [],
+    "outcome": "success",
+    "run": "20261203T222819-c2d3b4effdd2",
+    "scope": [
+      "Silver.ScalarControlPackageOutputAssignments",
+      "Silver.ScalarControlPackageRoutineSource",
+      "Silver.ScalarControlPackageStartLocality"
+    ],
+    "task": "#472",
+    "workers": 4
+  },
+  {
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "duration_seconds": 34.101892464,
+    "failure_keys": [],
+    "outcome": "success",
+    "run": "20261203T222847-901264fe0c0c",
+    "scope": [
+      "Silver.ScalarCallLocalProcedure",
+      "Silver.ScalarOutputPrefixClosedAssignments"
+    ],
+    "task": "#472",
+    "workers": 4
+  },
+  {
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "duration_seconds": 79.019688514,
+    "failure_keys": [],
+    "outcome": "success",
+    "run": "20261203T222944-823c0a780a69",
+    "scope": [
+      "Silver.ScalarControlPackageInstallationAgreement",
+      "Silver.ScalarInitializerPackedObjectWalk"
+    ],
+    "task": "#472",
+    "workers": 4
+  },
+  {
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "duration_seconds": 96.868276467,
+    "failure_keys": [],
+    "outcome": "success",
+    "run": "20261203T222946-7695ca5f2e33",
+    "scope": [
+      "Silver.ScalarClosedRoutineNativeFrame",
+      "Silver.ScalarInitializerMainRoutineSteps",
+      "Silver.ScalarInitializerMainWalk"
+    ],
+    "task": "#472",
+    "workers": 4
+  }
+]

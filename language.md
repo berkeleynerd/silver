@@ -2,14 +2,15 @@
 
 The scalar expression-call, initializer and expression-function rules for
 [#444](https://github.com/berkeleynerd/silver/issues/444) are implemented within the
-rules below. The [December 3 delivery checkpoint](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
-retains the successful Linux x86-64 native and Lean/actual-source checks,
-applicable regression coverage and independent review on its recorded inputs.
-The [subsequent external-review response](docs/reviews/review-c266f90cd0-gemini-response.md)
-tracks the pending proof repair connecting sequential procedure-output updates
-to their common pre-output frame when calls occur in output expressions. A
-repaired complete-assurance checkpoint remains pending. Earlier checkpoints
-retain their original input scope.
+rules below. The repaired Linux x86-64 checkpoint covers both
+Main-local and package procedures. Output assignments run in source order.
+Each expression reads the current runtime, including earlier output writes.
+The source proofs show that
+the final runtime equals the one obtained by evaluating all outputs in the
+initial frame and then installing their values. This equality carries the
+checked range and initialization facts into the body.
+[Capability and validation](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
+[External-review response](docs/reviews/review-c266f90cd0-gemini-response.md)
 
 The bounded-library-package fragment for [#416](https://github.com/berkeleynerd/silver/issues/416)
 is implemented within the rules below. The
@@ -1986,10 +1987,10 @@ actual logical definitions, defining equalities, original-source context and
 every split primitive goal under the existing completion premise. Matching
 report counts or successful samples do not establish that correspondence or a
 universal solver/resource bound. Expression functions select no additional
-safety-check class or authored contract. The [December 3 checkpoint](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
-retains the successful checks on its recorded inputs; the subsequent
-[external-review repair](docs/reviews/review-c266f90cd0-gemini-response.md) of
-sequential versus common-pre-output procedure updates remains pending.
+safety-check class or authored contract. The Linux
+delivery record covers these producer assumptions and the repaired source
+correspondence for ordered procedure-output assignments.
+[Delivery assurance](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
 
 All output policies classify finite lists of the exact `INEFFECTIVE` initializer
 advisory. Assignment-bearing policies also classify the exact `unused assignment`

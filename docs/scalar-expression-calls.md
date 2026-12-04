@@ -1,6 +1,6 @@
 # Scalar expression calls and ordinary operators
 
-**Implemented and validated on Linux x86-64, 2026-12-03.** Feature merge awaits the owner’s separate instruction.
+**Validated on Linux x86-64 through the external-review repair, 2026-12-04.**
 The owner selected [#444](https://github.com/berkeleynerd/silver/issues/444)
 after the language-planning cleanup and instructed **“Proceed.”** The
 [dated authorization](session-memory.md#2026-11-30--scalar-expression-calls-and-ordinary-operators-selected)
@@ -162,8 +162,8 @@ does not waive those checks. Static constraints/aggregate choices remain static.
 The [initializer design and contract inventory](evidence/scalar-expression-calls-444-20261130/design/initializer-intervals-463.md)
 specifies per-cell intervals, raw partial-prefix contracts, scoped name masks,
 immutable flow refinement and the ordered concrete/abstract fit invariant.
-These rules still require implementation and proof in #463 before general
-initializer admission relies on them.
+The #463 implementation and proof connect these abstract intervals to the
+source-ordered concrete values used when admitted initializers execute.
 
 Closed Main-local routine initializers may call earlier functions only using
 their currently permitted initializer operands: literals, earlier locals and
@@ -371,15 +371,19 @@ build, test, native proof or Lean proof was run for it.
 
 ## Delivery assurance and validation
 
-**External-review correction in progress, December 3.** The subsequent Gemini
-review found a missing source-derived equivalence between sequential procedure
-output assignments and the current frozen evaluation, on both local and package
-paths. [#472](https://github.com/berkeleynerd/silver/issues/472) is required before
-merge; documentation findings #473/#474 and five targeted regression gaps are
-included in the same [response](reviews/review-c266f90cd0-gemini-response.md).
-PR #466 is draft pending repair, independent review and a fresh complete Lean
-checkpoint. The prior results below remain valid for their recorded inputs;
-they do not close this newly identified proof gap.
+### External-review repair, December 4, 2026
+
+The repaired implementation at `b8d8e04727` closes the missing sequential
+output-assignment correspondence in both Main-local and package procedures.
+Its public single-file endpoints return all five existing source checks.
+The complete incremental Linux x86-64 run `20261204T000127-b21bb6ba0e1c` audited
+2,521 project modules and 260,567 declarations. Input reconciliation
+retains the 22,324-check native result. The independent regression review
+accepted 864 retained and 15 freshly exercised identities, covering all 879.
+[Validation records](evidence/scalar-expression-calls-444-20261130/gemini-response/README.md)
+[External-review findings and disposition](reviews/review-c266f90cd0-gemini-response.md)
+
+### Earlier December 3 delivery
 
 Linux x86-64 validation covers implementation snapshot
 `d5ad252c3851d2ce365a5aadc0e496d0b2e4a96f`. The owner authorized delivery

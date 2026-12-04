@@ -139,7 +139,12 @@ assembles the worker-backed single-file and packed pipelines, and
 actual compiler. Its namespace is
 `Silver.ScalarFunctions.Initializers.CurrentSource`.
 `CurrentSource.Correspondence` contains the predicate source checks and worker
-scanner interpretation. `CurrentSource.packed` additionally returns
+scanner interpretation. The `selected` and `single` theorems additionally return
+`CurrentSource.SingleSourceChecks`. Its five closed checks cover the
+Output_Profile selector body (`Single.Checked`), specification
+(`Single.SpecChecked`), routine metadata selectors (`Single.MetadataChecked`),
+profile source bridge (`Silver.SourceBridge.CheckedSource`) and native scalar
+specification (`Silver.Integer.NativeSourceChecks.CheckedSource`). The packed theorem returns
 `ApplicationPackageSourceBridge.Actual.CheckedSource`, pinning the current
 package declarations, completions, Main, statements and calls alongside the
 worker interpretation and checked execution on the same Bundle. The
@@ -242,6 +247,21 @@ only initialized locals and input-bearing formals. The source bridge must connec
 the actual sequential assignments to their common pre-output frame; it cannot
 replace those assignments with arbitrary initialized output values. Ordinary
 body checking starts writable Integer formals at their full declared ranges.
+
+For call-bearing prefixes, `OutputPrefix.execute` evaluates each original row
+in the current runtime, writes the matched formal immediately, and passes that
+runtime to the next row. Main-local `SourceAt.sequential_eq` derives equality
+with the checked frozen evaluation from the accepted row/slot sequence and
+source-derived read scope, including nested actuals and Integer-array cells.
+`ProcedureAt.outputAssignments` consumes this equality in `invocation`, while
+`LocalProcedure.run` uses the sequential executor. Package
+`Initialization.Original.enter_eq_frozen` derives the corresponding complete
+runtime equality from the reached source layout. `Initialization.enter` uses
+sequential execution, and both invocation entry and locality consume the
+equality. The original declarations supply these facts for every fitting
+invocation, including procedures that are never called. The external tool
+contract keeps its existing premises.
+[Review and validation](reviews/review-c266f90cd0-gemini-response.md)
 
 Calls check all inputs in the same incoming caller state. Every writable actual
 is a bare mutable scalar, and its declared range contains the complete formal

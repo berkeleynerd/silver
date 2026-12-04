@@ -1,5 +1,20 @@
 # Session memory
 
+## 2026-12-04 — Scalar-expression review repair delivered for owner review
+
+The owner-authorized repair to [PR #466](https://github.com/berkeleynerd/silver/pull/466)
+now covers the actual sequential output assignments in both procedure paths,
+all five closed single-file source checks, and the expression-function and
+report-policy corrections. The complete incremental Linux Lean/source audit
+and the independently reconciled regression inventory cover implementation
+`b8d8e04727`. The native input comparison preserves the applicable
+earlier compiler proof.
+[Response and validation](reviews/review-c266f90cd0-gemini-response.md)
+
+The feature merge remains the owner's decision. The portfolio-latency
+investigation [#475](https://github.com/berkeleynerd/silver/issues/475)
+stays Backlog under #373. CLI memory was disabled and was not updated.
+
 ## 2026-12-03 — Repair Gemini's scalar-expression review findings
 
 After receiving the external review of PR #466 at `c266f90cd0` and the

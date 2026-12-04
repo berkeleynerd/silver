@@ -1,11 +1,13 @@
 # Scalar expression capability evidence
 
-The December 3 delivery covers the compiler proof, the complete Lean source
-and axiom audit, and all 874 regression identities for milestone 29. The
-dated sections preserve the original observations, failed attempts and
-intermediate proof scopes. The owner authorized this batch through PR #460.
+The repaired Linux x86-64 delivery covers the retained compiler proof,
+the complete Lean/source audit at `b8d8e04727`, and 879 regression
+identities. The December 3 checkpoint described below covered its own proof
+snapshot and the preceding 874 identities. Dated sections preserve failed
+and successful observations on their original inputs.
+[Gemini review repair and final validation](gemini-response/README.md)
 [Capability and limits](../../scalar-expression-calls.md#delivery-assurance-and-validation)
-[Final regression and review records](#final-regressions-rosetta-and-independent-review)
+[Earlier regression and review records](#final-regressions-rosetta-and-independent-review)
 
 ## Inputs and observations
 

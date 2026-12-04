@@ -14,11 +14,10 @@ This account extends the historical
 Integer/Boolean calls, ordinary operators and the selected expression-function
 bodies. Source remains limited to 4,096 bytes and 63 arithmetic/concatenation
 operators. It changes no allocation, source limit, warning policy or Oracle
-premise. The [capability's December 3 checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
-retains successful native and Lean/actual-source checks on its recorded inputs.
-The [subsequent external-review response](reviews/review-c266f90cd0-gemini-response.md)
-tracks the pending sequential-versus-common-pre-output procedure proof repair;
-a repaired complete-assurance checkpoint remains pending.
+premise. The capability record covers the native proof, the complete Lean/source
+audit and the repaired source correspondence for sequential output assignments.
+[Delivery validation](scalar-expression-calls.md#delivery-assurance-and-validation)
+[External-review response](reviews/review-c266f90cd0-gemini-response.md)
 
 The detailed [source account](evidence/scalar-expression-calls-444-20261130/capacity/source-account.md)
 records the inspected definitions, pinned identities, reservation argument and
@@ -123,8 +122,7 @@ corroborate source coverage, termination and direct dependencies. Their guarded
 expression case also shows a substantial solver-time increase. Report capacity
 does not settle the separate E2 obligation concerning enriched proof context,
 visible refinement, split goals and actual-source correspondence. The
-[December 3 delivery checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
-retains the subsequent successful implementation and applicability checks on
-its recorded inputs. The [external-review response](reviews/review-c266f90cd0-gemini-response.md)
-tracks the pending procedure-output proof repair and its required validation;
-the retained capacity argument does not establish that repair.
+[delivery checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
+records validation under those producer premises. The procedure-output
+correspondence follows from the source-derived read and storage proofs.
+[External-review response](reviews/review-c266f90cd0-gemini-response.md)

@@ -5,9 +5,9 @@ this historical ledger for nested typed calls, ordinary operator chains and
 expression-function bodies. It preserves the hidden-output product and existing
 allocation, and supplies the revised actual-conversion and warning counts.
 Its [December 3 checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
-retains successful checks on its recorded inputs; the subsequent
-[external-review procedure-output proof repair](reviews/review-c266f90cd0-gemini-response.md)
-and repaired complete-assurance checkpoint remain pending.
+retains the earlier successful checks. The repaired checkpoint also covers
+sequential procedure-output assignments on both execution paths.
+[External-review response](reviews/review-c266f90cd0-gemini-response.md)
 
 2026-11-22, [#416](https://github.com/berkeleynerd/silver/issues/416).
 The package audit subthread derived this account; the integration lead checked
