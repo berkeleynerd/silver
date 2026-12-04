@@ -1175,3 +1175,34 @@ the complete all-module audit follows. Regression and original-application
 reconciliation use the same proof tree with the reviewed test corrections and
 prepared Rosetta data. Complete native and Lean assurance and final coverage
 are still outstanding.
+
+## Combined source review and body-equality repair — 2026-12-04
+
+The [combined independent review](reviews/review-procedure-combined-ec337d9df7.md)
+verified that joined snapshot `ec337d9df7` preserves the reviewed #484–#500
+repairs, the public premises and the source-candidate independence boundary.
+It found a further blocker,
+[#501](https://github.com/berkeleynerd/silver/issues/501), in a retained
+body-equality source model. The implementing proof agent independently confirmed
+the defect. This snapshot has no completed whole-project assurance claim.
+
+The [counterexamples and exact source path](reviews/review-body-equality-501-ec337d9df7.md)
+show that the old comparison omits the added read flags, operation sets and
+invalid-output flag. Arbitrary raw records differing in those fields can compare
+equal in that model. Its rendered helper and assertion sequence also disagree
+with the actual native source. The application-lift theorem similarly drops
+arbitrary incoming watched/query flags. The repair must preserve all current
+native fields, the unrestricted domains and the original source gates. The
+associated `Same_Read_Effect` source expectation also needs its new validity-query
+field; this belongs to the same complete callee correspondence.
+
+Separately, the frozen original Output_Profile unit exposed an unproved
+`Lemma_Body_Equality` root. Its retained solver query asks for logical equality
+of the nested `Read_Effect` record after Ada equality supplies its field and
+state-cell equalities. The candidate adds two Static assertions matching the
+already proved sibling condition helper, with unchanged runtime behavior and
+contract domains. It has not yet passed its complete focused native check.
+The active original runs retain their frozen inputs; the subsequent complete
+audit and final regression continuation wait for the repaired joined snapshot.
+Final native, Lean/source, regression applicability and independent repair
+acceptance remain required before support promotion.
