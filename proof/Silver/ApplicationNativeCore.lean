@@ -1031,7 +1031,7 @@ inductive PackageRecord : Ty → Type
 def PackageRecord.fields : PackageRecord ty → List String
   | .routine => ["kind", "spec_name", "body_name", "spec_first", "spec_after", "body_first",
       "body_after", "formal_first", "count", "result_kind", "result_bounds", "result_type_identity",
-      "spec_result_name", "body_result_name", "may_read", "may_write", "assigned"]
+      "spec_result_name", "body_result_name", "may_read", "may_write", "effects", "assigned"]
   | .formal => ["spec_name", "body_name", "spec_type_name", "body_type_name", "kind", "bounds",
       "type_identity", "mode"]
   | .exportItem => ["name", "kind", "bounds", "type_name", "type_identity",
