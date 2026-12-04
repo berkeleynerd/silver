@@ -34,5 +34,23 @@ logs, reports, solver summaries and available Why3 session records.
 | `Raw_Reference_Policy` | `20261204T184741-b068e7c2cefe` | 2 | 0 |
 | `Mixed_Reference_Congruence` | `20261204T184833-87dd8b5e1473` | 1 | 10 |
 
-The repaired Report containing-unit proof, complete compiler proof and final
-regression inventory still require their own evidence at this checkpoint.
+## Repaired Report containing unit
+
+Run `20261204T185041-e016bd2ea762` completed
+`dev.py prove --unit silver_library_reports.adb` on the repaired Ada and
+auditor sources in 3,431.575 seconds. Four workers used guest CPUs 0, 1, 4
+and 5. The canonical policy checked 288 entities, 393 flow checks and 3,726
+proof checks. All proof records have severity `info`, and the three skip or
+assumption arrays are empty. All 39 freshly written Why3 sessions contain
+proved root markers. The check trees retain two Alt-Ergo timeouts and three
+Z3 memory exits alongside the successful results. The ten-member archive
+was read back against its member hashes. Its workspace inventory identifies
+the separate host-retained terminal archive containing original solver
+inputs and outputs. [Run and member hashes](unit.json) · [Original reports and solver summaries](unit-evidence.tar.gz)
+
+The current auditor maps all 84 changed Report declaration/body entries to
+their verified owners. Joining the retained supporting units now covers
+103 of 174 named changed entries and all seven requested callers and exports.
+The outstanding 69 body and two specification entries belong to the running
+`Silver_Output_Profile` unit. Complete native, Lean/source, regression and
+delivery review evidence remain separate. [Partial ownership join](partial-native-ownership.json.gz)
