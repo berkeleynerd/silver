@@ -59,11 +59,14 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
                          functions: tuple[str, ...] = (),
                          procedures: dict[str, tuple[str, ...]] | None = None,
                          formals: dict[str, tuple[tuple[str, str], ...]] | None = None,
-                         package: tuple[bytes, bytes, dict] | None = None) -> Path:
+                         package: tuple[bytes, bytes, dict] | None = None,
+                         runtime: dict | None = None) -> Path:
         """Audit all original units, including unused routines, before execution."""
         originals = {'main.adb': source}
         self.source.write_bytes(source)
         options = {}
+        if runtime is not None:
+            options['application_runtime'] = runtime
         if package is not None:
             specification, body, inventory = package
             self.specification.write_bytes(specification)
@@ -107,7 +110,7 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
             b'procedure Show(N:in Small;B:in Boolean)is begin '
             b'if B then Silver_IO.Put_Line(Item=>("["&Integer\'Image(N)&"]"));end if;end Show;'
             b'procedure Array_Show(A:in Vector)is begin '
-            b'for N of A loop Show(B=>True,N=>N);end loop;end Array_Show;'
+            b'for I in A\'Range loop Show(B=>True,N=>A(I));end loop;end Array_Show;'
             b'Values:constant Vector:=(2,3);')
         self.check(main(declarations, b'eMPTY;Show(1,True);Array_Show(Values);'))
         for call in (b'Empty();', b'Empty(1);', b'Show;', b'Show();',
@@ -131,9 +134,9 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
         for statement in (b'null;', b'Show(0);'):
             self.check(main(unsafe, statement), 2)
         guarded = (b'procedure Show(N:in Integer)is begin '
-                   b'if N/=0 then Silver_IO.Put_Line(Integer\'Image(1/N));end if;end Show;')
+                   b'if N>0 then Silver_IO.Put_Line(Integer\'Image(1/N));end if;end Show;')
         self.check(main(guarded, b'null;'))
-        self.check(main(guarded.replace(b'if N/=0 then ', b'').replace(b'end if;', b''),
+        self.check(main(guarded.replace(b'if N>0 then ', b'').replace(b'end if;', b''),
                         b'null;'), 2)
         for declaration in (
             b'Outer:String:="x";procedure P is begin Silver_IO.Put(Outer);end P;',
@@ -386,13 +389,18 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
                         b'procedure Show(N:in Integer)is begin '
                         b'Silver_IO.Put("["&Integer\'Image(N)&"]");end Show;'
                         b'procedure Twice(N:in Integer)is begin Empty;Show(N);Show(N);end Twice;'
-                        b'procedure Unused(N:in Integer)is begin if N/=0 then '
+                        b'procedure Unused(N:in Integer)is begin if N>0 then '
                         b'Silver_IO.Put_Line(Integer\'Image(1/N));end if;end Unused;')
         executable = self.compile_original(main(declarations,
                                                b'Empty;Twice(2);Empty;Silver_IO.Put_Line("tail");'),
                                            procedures={'Empty': (), 'Show': (), 'Twice': (), 'Unused': ()},
                                            formals={'Empty': (), 'Show': (('N', 'in'),),
-                                                    'Twice': (('N', 'in'),), 'Unused': (('N', 'in'),)})
+                                                    'Twice': (('N', 'in'),), 'Unused': (('N', 'in'),)},
+                                           runtime={'owner': ('Put_Line',),
+                                                    'procedures': {'Empty': (), 'Show': ('Put',),
+                                                                   'Twice': (), 'Unused': ('Put_Line',)},
+                                                    'may_output': ('Show', 'Twice', 'Unused'),
+                                                    'io_loaded': True})
         self.run_program(executable, b'[ 2][ 2]tail\n')
         # A static program keeps the existing raw-argument behavior.
         self.run_program(executable, b'[ 2][ 2]tail\n', (b'one', b'two'))
@@ -416,7 +424,11 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
             procedures={'Choose': ('Value', 'Flag'), 'Wrapper': ('Value', 'Flag'), 'Finish': ()},
             formals={'Choose': (('Value', 'out'), ('Flag', 'out')),
                      'Wrapper': (('Value', 'out'), ('Flag', 'out')),
-                     'Finish': (('Value', 'in out'),)})
+                     'Finish': (('Value', 'in out'),)},
+            runtime={'owner': ('First_Or_Default', 'Input_Is_Valid', 'Put_Line'),
+                     'procedures': {'Choose': ('Input_Is_Valid', 'Reject'),
+                                    'Wrapper': (), 'Finish': ('Reject',)},
+                     'may_output': (), 'io_loaded': True})
         for arguments in ((), (b'',), (b'abc',), (b'x' * 4096,)):
             self.run_program(executable, b' 2\n 7\n', arguments, 1)
         self.assert_invalid_arguments(executable)
@@ -424,7 +436,10 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
     def test_native_empty_output_counts_and_failure_status_stays_failed(self) -> None:
         declaration = b'procedure Empty_Put is begin Silver_IO.Put("");end Empty_Put;'
         executable = self.compile_original(main(declaration, b'Empty_Put;Silver_IO.Put_Line("later");'),
-                                           procedures={'Empty_Put': ()}, formals={'Empty_Put': ()})
+                                           procedures={'Empty_Put': ()}, formals={'Empty_Put': ()},
+                                           runtime={'owner': ('Put_Line',),
+                                                    'procedures': {'Empty_Put': ('Put',)},
+                                                    'may_output': ('Empty_Put',), 'io_loaded': True})
         self.run_program(executable, b'later\n')
         if not HOST.key.startswith('linux-'):
             return
@@ -452,12 +467,18 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
                      'procedures': {'Choose': ('Value',), 'Wrapper': ('Value',)},
                      'formals': {'Choose': (('Value', 'out'),), 'Wrapper': (('Value', 'out'),), 'Read': ()},
                      'states': ('Stored',), 'writes': {'Choose': ('Stored',), 'Wrapper': ('Stored',)},
-                     'assigned': True}
+                     'assigned': True,
+                     'runtime': {'owner': (),
+                                 'procedures': {'Choose': ('Input_Is_Valid', 'Put', 'Reject'),
+                                                'Wrapper': ('Input_Is_Valid', 'Put_Line')},
+                                 'may_output': ('Choose', 'Wrapper'), 'io_loaded': True}}
         source = main(b'Value:P.Small:=0;', b'P.Wrapper(Value);if ' + VALID
                       + b' then Silver_IO.Put_Line(Integer\'Image(P.Read));end if;',
                       arguments=True, package=True)
         executable = self.compile_original(source, kind='selected',
-                                           package=(specification, body, inventory))
+                                           package=(specification, body, inventory),
+                                           runtime={'owner': ('First_Or_Default', 'Input_Is_Valid', 'Put_Line'),
+                                                    'procedures': {}, 'may_output': (), 'io_loaded': True})
         for arguments in ((), (b'',), (b'abc',), (b'x' * 4096,)):
             self.run_program(executable, b'chosen 3\n 3\n', arguments)
         self.assert_invalid_arguments(executable)
@@ -477,17 +498,24 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
                         f'not A={str(not first).lower()} xor={str(first != second).lower()}\n').encode()
         cases = (
             ('rosetta_multiplication_tables.adb', multiplication, (),
-             {'Show': (), 'End_Row': ()}, {'Show': (('Value', 'in'),), 'End_Row': ()}),
+             {'Show': (), 'End_Row': ()}, {'Show': (('Value', 'in'),), 'End_Row': ()},
+             {'owner': ('Put',), 'procedures': {'Show': ('Put',), 'End_Row': ('Put_Line',)},
+              'may_output': ('Show', 'End_Row'), 'io_loaded': True}),
             ('rosetta_tau_function.adb', tau, ('Tau',), {'Show': ()},
-             {'Tau': (('N', 'in'),), 'Show': (('N', 'in'),)}),
+             {'Tau': (('N', 'in'),), 'Show': (('N', 'in'),)},
+             {'owner': (), 'procedures': {'Show': ('Put_Line',)},
+              'may_output': ('Show',), 'io_loaded': True}),
             ('rosetta_logical_operations.adb', logical, (),
              {'Show_Boolean': (), 'Logical_Operations': ()},
-             {'Show_Boolean': (('Value', 'in'),), 'Logical_Operations': (('A', 'in'), ('B', 'in'))}),
+             {'Show_Boolean': (('Value', 'in'),), 'Logical_Operations': (('A', 'in'), ('B', 'in'))},
+             {'owner': (), 'procedures': {'Show_Boolean': ('Put',), 'Logical_Operations': ('Put', 'Put_Line')},
+              'may_output': ('Show_Boolean', 'Logical_Operations'), 'io_loaded': True}),
         )
-        for filename, expected, functions, procedures, formals in cases:
+        for filename, expected, functions, procedures, formals, runtime in cases:
             with self.subTest(sample=filename):
                 executable = self.compile_original((ROOT / 'samples' / filename).read_bytes(),
-                                                   functions=functions, procedures=procedures, formals=formals)
+                                                   functions=functions, procedures=procedures, formals=formals,
+                                                   runtime=runtime)
                 self.run_program(executable, expected)
 
 
