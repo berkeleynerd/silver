@@ -391,3 +391,24 @@ Native processes retain the 16 MiB stack. All runs use host-backed temporary
 storage because the overlay containing `/tmp` is full; the repository filesystem
 has sufficient space. These allocations are temporary shares of the existing
 eight-CPU ceiling, not changes to future automatic worker defaults.
+
+The source run `20261204T114655-aa610d4fe18e` encountered the retained flat
+binding proof's obsolete three-field context constructor. The lead stopped
+that run after six minutes when inspection also showed its Output_Profile
+mirror still contained the redundant assignment removed by native commit
+`e27026366b`. Completed objects and the failed/interrupted log remain retained;
+no passing result is claimed. The proof worktrees are adopting the native bytes,
+not changing the validated native implementation to fit the older witness.
+Commit `b3e0f9e5d6` repairs the flat context construction and the scalar package's
+complete read-effect specification witness. Both modules compiled in replacement
+run `20261204T115403-7d6a7162b2ad`; its two isolated actual-source gates and fresh
+audit are still pending at this record. The gates check `Completed_Effects` and
+`Call_After` on the native Output_Profile file whose SHA-256 is
+`1d937ec24517f79819e9b51f429d9d1edb07caeb8abc04bcb7ade658fcd52e8d`.
+
+Main integration separately passed `20261204T115559-35b0774bc8be` for generic
+completed metadata and package-loop transfers (33,221 audited declarations),
+and `20261204T115855-701641e03636` for package Main-flow imports and the primary
+condition model on those frozen native bytes (77,627 declarations). These
+focused checks preserve their recorded scope; package execution, local table
+construction, source aggregation and the public endpoints remain in progress.
