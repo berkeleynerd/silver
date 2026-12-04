@@ -1068,3 +1068,39 @@ restarted as `20261204T202354-e9f5ec42573c`, with a 16 MiB stack and guest CPUs
 0, 1, 4 and 5. Its snapshot `6ac52eef78` has exactly the `d0e42408c6` proof tree,
 the current #496 native/auditor/test inputs and the same 1,784 rendered Rosetta
 hashes. It remains a running check, not final regression coverage.
+
+## Public package context review and native equality diagnosis — 2026-12-04
+
+The [independent public-endpoint review](reviews/review-procedure-public-dbe8e83b3b.md)
+of immutable candidate `dbe8e83b3b` found
+[#499](https://github.com/berkeleynerd/silver/issues/499). The native package
+completion correctly enables procedure effects for a procedure's statement
+range, after its closed output/local initialization. Some physical proof workers
+and their exported reader contracts still select the closed context for that
+statement range. The existing `P.Show` fixture distinguishes the two readings.
+The implementation lead and review lead independently corroborated the mismatch.
+The repair must carry the kind-selected body context through every affected
+reader and worker, retaining closed initializers and function-only return.
+
+That review accepts the inspected package metadata/report-context path, local
+metadata append, selected/single invalid-input argument and `cc540561ca` proof
+terms on static evidence. It does not accept the packed endpoint, and it ran no
+proofs or tests. The separate public build also exposed two elaboration failures;
+compiled dependencies do not constitute a successful audit. All complete
+assurance and final repair acceptance remain pending.
+
+The [native diagnostic packet](https://github.com/berkeleynerd/silver/blob/5a8fb7fa19/docs/evidence/procedure-runtime-effects-445-20261204/parser-effect-equality/README.md)
+retains two unresolved roots observed during the still-running Output_Profile
+unit: `Same_Parser_Procedure_Items` and its reverse parser-state lemma. Their
+source bodies match the earlier successful version, but procedure signatures
+now contain two nested operation sets. The current query compares element
+values without supplying the inner representation-equality facts needed for
+the outer logical equality. A repair using existing checked set-equality
+helpers is under independent design review before focused validation.
+
+The packet distinguishes canonical Why3 outcomes from actual sampled prover
+responses. The 60-second, 1,000 MB policy recorded timeout/unknown/out-of-memory
+outcomes; retained Alt-Ergo responses report out of memory even where Why3
+classified the attempt as timeout. These are different views of the same
+attempts. Host RAM was not exhausted. No budget increase, assumption, domain
+restriction or successful native checkpoint is claimed by this diagnostic.
