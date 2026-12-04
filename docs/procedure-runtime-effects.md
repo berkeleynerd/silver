@@ -949,3 +949,22 @@ arguments still require successful interpreted-import, original-source and
 public-caller checks. The complete delivery audits remain pending, including
 synchronization of final native and auditor inputs into the warm proof workspace.
 This is scoped repair acceptance, not feature completion or merge readiness.
+
+## Zero-formal metadata source contract — 2026-12-04, 19:46 UTC
+
+Final source preflight found a further required correspondence repair,
+[#498](https://github.com/berkeleynerd/silver/issues/498), in the active procedure
+metadata-append contract witness. The native helper permits zero formals with
+a zero first-formal offset, otherwise requiring a bounded positive formal
+window. Its Lean header expectation and compact character/token witnesses
+still demand a positive formal count. The lead independently corroborated the
+[mismatching headers on the immutable reviewed snapshot](evidence/procedure-runtime-effects-445-20261204/metadata-append-source-mismatch-498.json).
+The exact source equality cannot hold on those inputs.
+
+The current semantic `ValidSignature` and metadata-preservation proof already
+cover both branches; no native runtime defect was demonstrated. Main proof
+integration owns the source witness and its full-domain linkage. Focused
+original-source checking, independent repair acceptance and the complete
+audit remain required. The earlier scoped review did not inspect this header
+and its acceptance is not widened retroactively. Native and package checks
+continue on their unchanged inputs.
