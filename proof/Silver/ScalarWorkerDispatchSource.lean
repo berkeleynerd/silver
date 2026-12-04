@@ -19,8 +19,7 @@ def basicTokens (tree : Basic.Dispatch) : List String :=
 
 def basicExecute {file} (w : PhysicalWorkers) (s : BasicStatement.Site file) (tree : Basic.Dispatch) : ApplicationScan :=
   if s.before.scan.position = 0 then Basic.invalid s.before else
-    let selected := tree.select (BasicNative.Test.eval BasicNative.modelPrimitives
-      {text := file.prefixBytes, context := s.ctx, scan := s.before.scan})
+    let selected := tree.select file.prefixBytes s.ctx.model s.before.scan
     let arm : Basic.Outcome := match selected with
       | .scalarAssignment => .ordinary ((Assignments.Native.implementation .integer).execute
           (scalar w file.prefixBytes s.ctx) s.ctx.model s.catalog s.before)

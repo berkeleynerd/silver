@@ -25,9 +25,9 @@ def completion (static : BooleanElaboration.Native.Reader) : CompletionCalls whe
   signatureAt := readSignature
   routineFrame := ApplicationPackageRoutineFrame.routineFrame ApplicationPackageBodies.routineFrameReaders
   objectAt := fun text frame info localObject => objectStep (modelObjectCalls static) text frame info localObject
-  contextOf := Predicate.contextOf
-  bodyOf := Predicate.bodyOf
-  initialFlow := fun c => ActiveFlow.initial c.scalarNames (Predicate.initialFacts c.hasArguments)
+  contextFor := Predicate.contextFor
+  bodyFor := Predicate.bodyFor
+  initialFlow := fun c => ActiveFlow.initial c.scalarNames (Predicate.initialFacts (c.hasArguments || c.procedureEffects))
   stateReads := ApplicationPackageEffects.stateReads ApplicationPackageEffects.modelCalls
   actualAfter := Predicate.actualAfter
   appendFormal := ApplicationPackageDeclarations.appendFormal

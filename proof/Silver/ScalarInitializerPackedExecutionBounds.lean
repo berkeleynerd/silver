@@ -74,6 +74,7 @@ structure CurrentTools.CheckedExecution {ctx : CurrentTools.Context} {sources : 
   mainBounds : ∀ original : CurrentTools.Reading ctx sources, original.original.main.BodyBounds
   localCallees : ∀ original : CurrentTools.Reading ctx sources, original.original.main.declarations.ClosedCallees
   packageCallees : ∀ original : CurrentTools.Reading ctx sources, original.program.PackageCalleeBounds
+  packageContext : ∀ original : CurrentTools.Reading ctx sources, original.program.OriginalUnitIOLoaded
   physicalReads : ∀ original : CurrentTools.Reading ctx sources, original.original.PhysicalReads readers
 
 theorem SourceLibraries.execution (lib : SourceLibraries) (ambient : ApplicationNative.Locals)
@@ -91,6 +92,7 @@ theorem SourceLibraries.execution (lib : SourceLibraries) (ambient : Application
   obtain ⟨reading, artifact, steps, execution⟩ := CurrentTools.admitted_execution contract admitted
   exact ⟨reading, artifact, steps, execution, fun original => original.mainBounds,
     fun original => original.original.main.declarations.closedCallees, fun original => original.program.packageCalleeBounds,
+    fun original => original.program.original_unit_ioLoaded,
     fun original => original.original.physicalReads lib.readers⟩
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application
