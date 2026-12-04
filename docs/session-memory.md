@@ -1,5 +1,38 @@
 # Session memory
 
+## 2026-12-04 — Procedure output and argument effects selected
+
+After the scalar-expression delivery and outstanding-work promotion, the owner
+asked for another developer-experience improvement. The recommendation was to
+select all of [#445](https://github.com/berkeleynerd/silver/issues/445): ordinary
+zero-formal and input-only procedure helpers, existing output expressions,
+validity queries and returning rejection across local and package procedure
+chains. The owner replied **“Agreed. Please proceed.”**
+
+This authorizes capability planning, implementation, focused verification,
+complete native and Lean/actual-source assurance, independent review, relevant
+Rosetta samples and tutorial updates, through a reviewable delivery PR. Put this
+one batch ahead of protected objects #417, then reassess the next selection.
+The remaining Ravenscar order and immediate Jorvik reassessment remain planned;
+#446/#447/#448 and later tasking implementation are not selected by this reply.
+Feature merge remains a separate owner decision.
+
+[Milestone 30](https://github.com/berkeleynerd/silver/milestone/30), **Procedure
+output and argument effects**, contains #445 and increments #477–#480. The
+[capability plan](procedure-runtime-effects.md) records their order, common
+proof boundary, source-derived storage work, sample candidates and final checks.
+Preserve the existing call topology: newly permitting Main-local routines to call
+package routines belongs to #446. Neither effectful functions nor task/protected
+output, String signatures, extra argument acquisition or an Oracle amendment
+is included. A printing-only tier does not complete #445.
+
+Use the shared eight-CPU allocation and actual affinity, focused full-contract
+checks before expensive integrated runs, and matching warm caches. The existing
+stop-Worca instruction remains. Native and proof design/review subthreads use
+Astra Max; routine scope/sample planning uses Sol High. These are selected
+settings; independent runtime model/effort and token/cost telemetry are not
+exposed. CLI memory is disabled and was not updated.
+
 ## 2026-12-04 — Merge scalar expressions and promote completed outstanding work
 
 The owner instructed **“Let's merge this unit of work. Afterward, ensure all

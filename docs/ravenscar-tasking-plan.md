@@ -2,6 +2,14 @@
 
 ## Selection and scope
 
+**Current sequencing, 2026-12-04.** Bounded packages and the #444 scalar-expression
+batch are delivered. The owner has now selected
+[#445 procedure effects](procedure-runtime-effects.md) before protected objects
+#417, then a reassessment of the next unit. That batch is sequential: it does not
+admit output from tasks or protected operations, nor change #421's output-ownership
+boundary. The remaining Ravenscar order and immediate Jorvik reassessment stay
+planned, without new implementation authorization.
+
 **Implementation selected, 2026-11-22.** Following PR #412's merge, the owner
 authorized #416 and the upfront #421 feasibility check, with relevant Rosetta
 samples delivered alongside each new feature. The

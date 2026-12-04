@@ -39,6 +39,31 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
+**Selected next, 2026-12-04 — procedure output and argument effects
+[#445](https://github.com/berkeleynerd/silver/issues/445).** The owner
+[approved this developer-experience batch](docs/session-memory.md#2026-12-04--procedure-output-and-argument-effects-selected)
+after #466. [Milestone 30](https://github.com/berkeleynerd/silver/milestone/30)
+and the [capability plan](docs/procedure-runtime-effects.md) cover one complete
+sequential procedure-effects delivery before protected objects #417. The new
+forms are planned, not supported by this selection.
+
+| Order | Increment | Issue |
+| --- | --- | --- |
+| 1 | Local zero-/input-only signatures, output expressions and revised storage bounds | [#477](https://github.com/berkeleynerd/silver/issues/477) |
+| 2 | Validity and returning rejection, with sound call/path effects | [#478](https://github.com/berkeleynerd/silver/issues/478) |
+| 3 | Package runtime calls, original contexts, report policy and transitive effects | [#479](https://github.com/berkeleynerd/silver/issues/479) |
+| 4 | Shared complete assurance, regression inventory, Rosetta, tutorial and delivery | [#480](https://github.com/berkeleynerd/silver/issues/480) |
+
+The dependency order is #477 → #478 → #479 → #480; pinned producer/context
+research can precede package implementation. Focused complete-helper checks and
+review precede one shared final assurance checkpoint. Preserve the existing call
+topology and declared domains; #446's local-to-package calls, new String
+interfaces and concurrent output are outside this batch. Multiplication tables
+and Tau are existing-mapping refactor drivers; Logical operations is a candidate
+new mapping subject to faithful source review and validation, not a promised
+count. After delivery, reassess the next unit while retaining the remaining
+Ravenscar/Jorvik plan. Feature merge is a separate decision.
+
 **Complete on Linux and merged through PR #466, 2026-12-04 — scalar expression calls and ordinary operators
 [#444](https://github.com/berkeleynerd/silver/issues/444).** The owner
 [authorized this batch](docs/session-memory.md#2026-11-30--scalar-expression-calls-and-ordinary-operators-selected)
@@ -110,8 +135,8 @@ review found no consequential findings, and the owner
 [authorized the merge](docs/session-memory.md#2026-11-30--merge-language-planning-coverage).
 The issue closes through the completion commit in PR #459.
 
-The cleanup itself created no implementation batch; the subsequent #444
-selection above is the current milestone. Other inventory proposals remain
+The cleanup itself created no implementation batch. The subsequent #444
+delivery is complete; #445 above is the current selected batch. Other inventory proposals remain
 Backlog. The remaining Ravenscar/Jorvik order below is preserved, as are
 capacity/performance authorizations. Future choices about effect, String,
 array-capacity and input rules remain explicit in the scoped issues; the cleanup
@@ -164,8 +189,9 @@ its [bounded plan](docs/ravenscar-tasking-plan.md) records scope, dependencies,
 assurance questions and completion criteria. The package increment is complete
 as recorded below; #421 began with feasibility and remains incomplete until its
 later integration. The other four implementation issues remain Backlog. The
-selected #444 batch precedes #417 without authorizing later tasking implementation. Feature
-merge is a separate decision.
+completed #444 batch and the subsequently selected #445 procedure-effects batch
+precede #417 without authorizing later tasking implementation. Feature merge is
+a separate decision.
 
 **Complete on Linux, 2026-11-30 (PR #424):** the
 [repaired checkpoint](docs/bounded-library-packages.md#external-review-validation--2026-11-30)

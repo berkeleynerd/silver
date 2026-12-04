@@ -1,0 +1,198 @@
+# Procedure output and argument effects
+
+## Selection and current status
+
+**Selected for implementation, 2026-12-04; not yet supported.** After #444's
+scalar-expression delivery, the owner approved
+[#445](https://github.com/berkeleynerd/silver/issues/445) as the next
+developer-experience batch, ahead of protected objects #417. The
+[dated instruction](session-memory.md#2026-12-04--procedure-output-and-argument-effects-selected)
+authorizes implementation through a reviewable delivery PR; feature merge
+remains a separate owner decision. [Milestone 30](https://github.com/berkeleynerd/silver/milestone/30)
+contains the four increments below. The existing [language](../language.md) and
+[catalogue](../catalogue/silver.json) remain the current membership rules until
+implementation and complete assurance establish the additions.
+
+The user-visible outcome is ordinary procedure extraction: a helper can accept
+inputs, print a bounded expression, inspect argument validity or reject input,
+and return to its caller without a dummy writable parameter. Output, validity queries and rejection must compose through currently admitted
+call chains. Printing
+alone does not complete this package. The remaining Ravenscar/Jorvik plan stays
+recorded; selecting this batch does not select #446–#458 or tasking implementation.
+
+## Scope and order
+
+| Order | Increment | Completion boundary |
+| --- | --- | --- |
+| 1 | [#477 Local signatures, output and storage](https://github.com/berkeleynerd/silver/issues/477) | Zero-/input-only Main-local procedures, existing output expressions, shared effect representation, source-derived procedure/entity capacity, full native contracts and source proofs. |
+| 2 | [#478 Validity and returning rejection](https://github.com/berkeleynerd/silver/issues/478) | Sound call/path summaries, one actual invocation for values and effects, invalid-shell rejection with no output, guards/loops/later statements and public endpoint consumption. |
+| 3 | [#479 Package runtime calls and effects](https://github.com/berkeleynerd/silver/issues/479) | Original package contexts, existing package procedure chains, private-state effects, owned runtime/report origins and revised capacity accounting. |
+| 4 | [#480 Shared assurance and delivery](https://github.com/berkeleynerd/silver/issues/480) | Complete applicable native/Lean/source/regression assurance, faithful samples, tutorial, independent review, current-language records and residual accounting. |
+
+Order is #477 → #478 → #479 → #480. Producer/context research and common proof
+design can overlap before implementation; each increment needs focused success
+and review before the shared expensive checkpoint. A partial increment does not
+complete #445 or its full supported identifier.
+
+Zero-formal declarations/calls use Ada's bare form, not empty parentheses.
+Input-only signatures preserve current scalar and read-only named Integer-array
+inputs. Existing writable modes, declaration-ordered output prefixes, immediate
+sequential assignments, named associations, alias exclusions and copy-back
+ranges remain covered. Every unused body is still checked over its full declared
+domains. Preserve earlier-only calls and finite loops.
+
+Output consumes existing String expression forms where their leaves are visible:
+literals, concatenation, grouping and Integer Image of the routine's admitted
+scalar expressions/calls. Reusing the consumer does not admit outer Main String
+capture or new local String/Character/array objects. Package procedures retain
+their existing scalar state/constant visibility. Query and Reject are restricted
+to the ordinary procedure statement region and the existing query/predicate
+positions; pure functions, closed initializers and output-prefix expressions
+keep their current restrictions.
+
+Preserve the current call topology: Main-local procedures call earlier local
+procedures; package procedures call earlier package procedures; Main can call
+either kind. A new Main-local-to-package edge belongs to #446. No new external
+API, String signature/result, effectful function, argument acquisition, early
+return, loop exit, task/protected output or Oracle amendment is included.
+
+## Input, effects and operational correspondence
+
+The initial design derives two semantic bits for each completed procedure over
+all fitting formal/state tuples and both input-validity cases. The may-output
+bit is an upper bound on output calls made on invalid input; the must-reject bit
+is a lower bound guaranteeing a Reject event on every invalid invocation. Both
+refer only to the invocation's fresh event suffix, never inherited rejection
+or prior caller output. An empty Put still counts as an output call/flush.
+
+Definitions retain every native scalar, array, length and nested-call check.
+An unconditional printing helper records its conditional invalid-output risk;
+caller/Main admission must discharge that risk from source-derived path facts.
+An arbitrary Boolean actual/result does not convey an input-validity proof.
+Branches and definitely/possibly empty loops must compose may/must in the correct
+direction. Reject returns, grants no new validity or length facts and cannot
+prevent subsequent statements or output. Failed output and rejection status stay
+sticky through later successful operations.
+
+One successful original-source invocation must produce its scalar outputs,
+package writes and ordered event suffix together under the caller's actual
+immutable argument world. Do not evaluate values with validity forced true and
+effects under a different world. Prove run = some(result) and installed-call
+lookup agreement explicitly, including zero-output procedures: a totalized
+empty-list fallback is not evidence of successful effectful execution. Preserve
+current source-derived sequential-prefix equivalence and state/read locality.
+Prove fresh-suffix extension under arbitrary incoming history, including each
+loop iteration, then append the events in original execution order.
+
+The public selected/single/packed source-assurance paths must consume the new
+source-derived call proofs. For argument-shell programs expose both rejection
+and absence of every output event on invalid input, then the exact failed status
+and empty emitted bytes under the existing external-effect model. Keep original
+String bounds, printable-byte checks, complete generated obligations, checked
+source gates and every existing explicit trusted-boundary premise. No free
+summary table, arbitrary event list or new compilation-preservation assumption
+can replace the correspondence argument.
+
+### Existing argument shell and separate source uses
+
+Keep static programs' existing raw-argument behavior. A source-derived call
+dependency from Main to a query/Reject operation requires the existing written
+First_Or_Default shell; no hidden acquisition is introduced. The conservative
+call graph includes resolved calls in checked dead arms and loops. An unused
+procedure declaration or a plain with clause alone does not require a shell.
+Direct Main argument operations remain confined to the argument form.
+
+Separate lexical runtime imports, actual presence of the argument initializer,
+transitive argument dependence and semantic may/must summaries. Each original
+unit still needs its own real Ada contexts and full report/library coverage for
+unused and unreachable bodies. Main's imports do not grant names in a package.
+Names hidden by formals, locals, loops, inaccessible outer objects, the current
+procedure or later package signatures must not resolve as runtime operations.
+Qualified Silver_IO/Silver_Arguments prefixes need the same actual lexical check.
+
+## Native producer, capacity and report policy
+
+Settle source-derived capacity before enabling shorter signatures/calls. The
+current 32-byte-per-procedure reservation is invalidated by a 29-byte earlier-call
+wrapper. Re-derive callable/formal/entity metadata bounds and any retained report
+allowance while preserving the shared 4,096-byte source, 64-operand and
+63-operator limits. No replacement arbitrary limit or capacity expansion beyond
+the selected source grammar is assumed.
+
+Pinned original-source probes cover single files, three-unit package programs,
+unused/no-effect procedures, Image warnings and overwritten output ghosts.
+They must determine exact source-unit/entity ownership, direct/transitive runtime
+imports, declaration origins and visible versus qualified ghost spellings.
+Accept only producer-backed diagnostics with their complete existing severity,
+origin, provenance, suppression and native/SARIF constraints. Mutations must
+reject wrong owners, units, spellings, undeclared effects and missing obligations.
+Update Ada and Python audit representations and their source/discharge proofs
+together. Probe success is discovery evidence, not current Silver admission or
+complete implementation assurance.
+
+## Samples and tutorial
+
+- Refactor [Multiplication tables](../samples/rosetta_multiplication_tables.adb)
+  to share formatting helpers while preserving all upper-triangle products,
+  headings and exact output. Refactor [Tau function](../samples/rosetta_tau_function.adb)
+  to an input-only Show helper preserving all 100 inputs and divisor counts.
+  Both are existing mappings, so refactoring adds no task count.
+- Assess [Logical operations](../rosetta/l/logical-operations/task.wiki) as a new
+  faithful mapping with two Boolean inputs and printed and/or/not/xor results,
+  exercising all four input pairs. Literal branches suffice without Boolean Image.
+  [Leonardo numbers](../rosetta/l/leonardo-numbers/task.wiki) is an optional second
+  candidate only if its callable seed/add interface, 25 terms and full declared
+  domains are preserved. Do not promise a mapping count before review/validation.
+- Do not substitute printing procedures for Short-circuit evaluation's required
+  printing Boolean functions, or printed pairs for Two sum's returned index array.
+- Add a tutorial lesson showing helper extraction, output continuation and
+  returning Reject. Verify every new example's actual output/status. Preserve
+  the tutorial's historical macOS evidence separately from new Linux results.
+
+A candidate precise identifier is procedure-runtime-effects, for sequential
+procedure output, validity and rejection in this bounded fragment. Keep broad
+procedures unsupported. At validated delivery update the catalogue, supported
+identifier, assessor description, task/source reviews and stage issue, render
+through the normal workflow and reconcile stage positions. Identify remaining
+forms with scoped issue links or reasoned limits; no blanket completion of
+procedures or tasking is implied.
+
+## Validation and execution plan
+
+Use the existing managed runners and eight-CPU guest allocation (0–7 on this
+host), including actual process/thread affinity. Preserve warm caches and exact
+source/tool inputs. Use a private host-backed temporary directory for large test
+fixtures; the December 4 baseline attempt exhausted the overlay backing /tmp.
+Start with automatic available workers/threads, reducing dense concurrency only
+for measured memory requirements with a recorded resource reason. Do not overlap
+native/Lean jobs beyond shared worker or memory headroom.
+
+Before the complete checkpoint, establish focused success for every changed or
+new helper's complete native contract and its affected callers, and full-domain
+Lean checks for summary laws, invocation success, effects, source readings,
+report/capacity claims and public endpoints. Resolve recurring diagnostics before
+another expensive attempt. Source pin updates require matching source and
+semantic proofs. Preserve failed/interrupted runs and distinguish discovery
+experiments from canonical assurance.
+
+The shared final checkpoint requires the complete compiler/runtime native audit,
+complete incremental Lean/source/module/axiom check, independently reconciled
+regression inventory, faithful sample application proof/build/execution and
+Rosetta/tutorial verification on final inputs. Reuse only evidence whose relevant
+inputs and scope still match. No cold build, kernel replay or unrelated expensive
+rerun is selected by habit. Independent critical review covers all effect/source
+joins and invalid-input/failed-output outcomes. Feature support and final issue
+closure wait for that evidence; publication is a reviewable PR.
+
+## Initial round record
+
+| Work | Selected setting | Result/status |
+| --- | --- | --- |
+| Native interfaces and pinned producer design | GPT-6.2 Astra / Max | Source/report/storage investigation and bounded producer probes; implementation and complete assurance pending. |
+| Operational proof and source design | GPT-6.2 Astra / Max | Full-domain suffix/summary and authoritative endpoint obligations mapped; no proof implementation result claimed. |
+| Independent critical design review | GPT-6.2 Astra / Max | Design review complete: eight acceptance obligations for fresh suffixes, nonvacuity, loop joins, lexical scope and source endpoints; implementation review remains pending. |
+| Scope, samples and tutorial inventory | GPT-6.1 Sol / High | Four increments reconciled; existing mappings distinguished from task-fidelity candidates. |
+
+These are selected subthread settings. Independent runtime model/effort and
+elapsed/token/cost telemetry are unavailable. Exact probe/run identities and
+actual validation outcomes belong in subsequent evidence records.
