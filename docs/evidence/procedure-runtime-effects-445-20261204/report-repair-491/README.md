@@ -98,3 +98,15 @@ Three branches of the assertion at 6046:23 have the same normalized sibling
 step count. The manifest gives their exact Why3 goals and all three possible
 raw check-tree paths for each. All ten attempts have an identified source
 obligation and a valid sibling in the original selected proof.
+
+## Containing-unit recovery
+
+At 15:43 UTC both original containing-unit launchers and their GNATprove
+descendants had exited. The managed ledgers end during flow analysis and
+proof, before a terminal event. The report workspace retained 723 files and
+the Output_Profile workspace retained 389 files, including original Why3
+queries and sessions. Both archives were read back and verified before reuse.
+The managed retry IDs are `20261204T154719-ad2191908a6e` for the report
+unit and `20261204T154716-549810d370d8` for Output_Profile. Their prepared
+tool descriptions, options and all 2,692 and 2,691 respective input hashes
+match the original captures. [Original ledgers, archive inventories and retry identities](../native-containing-recovery/recovery.json)
