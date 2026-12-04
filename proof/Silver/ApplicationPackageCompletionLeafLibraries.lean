@@ -50,8 +50,8 @@ theorem initial_native (library : LeafLibraries) (context : Predicate.Native.Con
 
 noncomputable def calls (library : LeafLibraries) (other : CompletionCalls) : CompletionCalls :=
   {other with
-    contextOf := fun scan => (library.flow.context scan).model
-    bodyOf := library.flow.wrappers.bodyOf
+    contextFor := fun scan procedureEffects => (library.flow.context scan procedureEffects).model
+    bodyFor := library.flow.wrappers.bodyFor
     initialFlow := library.initialFlow
     stateReads := ApplicationPackageEffects.stateReads (ApplicationPackageEffects.importedCalls library.effects)
     actualAfter := library.returns.actual.projected
@@ -59,8 +59,8 @@ noncomputable def calls (library : LeafLibraries) (other : CompletionCalls) : Co
 
 def model (other : CompletionCalls) : CompletionCalls :=
   {other with
-    contextOf := Predicate.contextOf
-    bodyOf := Predicate.bodyOf
+    contextFor := Predicate.contextFor
+    bodyFor := Predicate.bodyFor
     initialFlow := fun context => ActiveFlow.initial context.scalarNames (initialFacts (context.hasArguments || context.procedureEffects))
     stateReads := ApplicationPackageEffects.stateReads ApplicationPackageEffects.modelCalls
     actualAfter := Predicate.actualAfter
