@@ -2,7 +2,6 @@ module
 
 public import Silver.ApplicationPackageTypes
 public import Silver.ProcedureEffectSummary
-public import Silver.NamesOperationSetSource
 public import Silver.SourceDeclarations
 
 @[expose] public section
@@ -92,9 +91,14 @@ theorem postcondition (scan : ApplicationScan) (op : Operation) :
     (implementation.eval scan).directUses.get op =
       (scan.scan.directUses.get op || (decide (op = .validity) && scan.queriesValidity)) ∧
     (implementation.eval scan).transitiveUses.get op =
-      ((implementation.eval scan).directUses.get op || scan.scan.calledUses.get op) :=
-  ⟨rfl, rfl, (OperationSetSource.pointwise {} {} scan.scan.directUses scan.queriesValidity op).2,
-    OperationSet.get_union ..⟩
+      ((implementation.eval scan).directUses.get op || scan.scan.calledUses.get op) := by
+  refine ⟨rfl, rfl, ?_, OperationSet.get_union ..⟩
+  change (scan.scan.directUses.withValidityQuery scan.queriesValidity).get op = _
+  rw [OperationSet.withValidityQuery, OperationSet.get_set]
+  by_cases same : op = .validity
+  · subst op
+    simp [OperationSet.get]
+  · simp [same]
 
 def signature := expectedTokens "(Scan : Body_Scan) return Procedures.Effect_Summary"
 
