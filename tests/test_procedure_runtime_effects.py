@@ -1,6 +1,7 @@
 """Procedure extraction preserves original calls, output and returning rejection."""
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 import re
@@ -397,6 +398,29 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
                            specification=specification, body=body)
         self.check_package(main(b'', b'null;', package=True), 2, specification=specification,
                            body=body.replace(b'with Silver_Arguments;', b''))
+
+    def test_native_writable_copy_back_names_match_real_scalar_destinations(self) -> None:
+        declarations = (b'Written_Count:Integer:=0;Succeeded:Boolean:=False;'
+                        b'procedure Fill(Count:out Integer;Ready:out Boolean)is '
+                        b'begin Count:=7;Ready:=True;end Fill;')
+        statements = (b'Fill(Written_Count,Succeeded);Fill(Written_Count,Succeeded);'
+                      b'if Succeeded then Silver_IO.Put_Line(Integer\'Image(Written_Count));end if;')
+        executable = self.compile_original(
+            main(declarations, statements), kind='assigned',
+            procedures={'Fill': ('Count', 'Ready')},
+            formals={'Fill': (('Count', 'out'), ('Ready', 'out'))},
+            runtime={'owner': ('Put_Line',), 'procedures': {'Fill': ()},
+                     'may_output': (), 'io_loaded': True})
+        self.run_program(executable, b' 7\n')
+        report, = (executable.parent.parent / 'obj' / 'gnatprove').glob('main*.spark')
+        data = json.loads(report.read_bytes())
+        owners = {int(key): item['name'] for key, item in data['entities'].items()}
+        messages = {item['message']['text'] for item in data['flow']
+                    if item['rule'] == 'INEFFECTIVE' and item['how_proved'] == 'flow'
+                    and owners[item['entity']] == 'Main'}
+        for name in ('Written_Count', 'Succeeded'):
+            with self.subTest(destination=name):
+                self.assertIn(f'"{name}" is set by "Fill" but not used after the call', messages)
 
     def test_native_zero_output_calls_and_repeated_output_keep_event_order(self) -> None:
         declarations = (b'procedure Empty is begin null;end Empty;'

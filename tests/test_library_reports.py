@@ -130,7 +130,8 @@ def report(interface: bool = False) -> dict:
                       if interface else {" 1": "all", " 2": "all", " 6": "all"}),
             "progress": "PROGRESS_PROOF", "stop_reason": "STOP_REASON_NONE",
             "flow": [] if interface else [dict(check(), how_proved="flow")],
-            "proof": [] if interface else [check(), dict(check(), entity=6)],
+            "proof": [] if interface else [dict(check(), file="silver_io.ads", entity=owner)
+                                            for owner in (1, 6)],
             "skip_flow_proof": [], "skip_proof": [],
             "pragma_assume": [], "warn_error": [], "assumptions": []}
 
@@ -153,7 +154,8 @@ def argument_report(interface: bool = False) -> dict:
                       {f" {i}": "all" for i in range(1, 6)}),
             "progress": "PROGRESS_PROOF", "stop_reason": "STOP_REASON_NONE",
             "flow": [] if interface else [dict(obligation, how_proved="flow")],
-            "proof": [] if interface else [obligation], "skip_flow_proof": [], "skip_proof": [],
+            "proof": [] if interface else [dict(obligation, file="silver_arguments.ads")],
+            "skip_flow_proof": [], "skip_proof": [],
             "pragma_assume": [], "warn_error": [], "assumptions": []}
 
 
@@ -168,7 +170,8 @@ def main_report(count: int = 2) -> dict:
     data["proof"] = [dict(check(), rule="VC_RANGE_CHECK", file="main.adb") for _ in range(count)]
     data["assumptions"] = [{"claim": {"predicate": "CLAIM_AORTE", "arg": 1},
         "assumptions": [{"predicate": "CLAIM_POST", "arg": 2},
-                        {"predicate": "CLAIM_EFFECTS", "arg": 3}]}]
+                        {"predicate": "CLAIM_EFFECTS", "arg": 3},
+                        {"predicate": "CLAIM_EFFECTS", "arg": 4}]}]
     return data
 
 
@@ -250,6 +253,7 @@ def procedure_kind_report(kind: str) -> dict:
         names = ()
     for index, name in enumerate(names, 6):
         data["entities"][f" {index}"] = entity(name)
+        data["assumptions"][0]["assumptions"].append({"arg": index, "predicate": "CLAIM_EFFECTS"})
     return data
 
 
@@ -446,7 +450,7 @@ end Probe;
         data["flow"][-1].update(line=57, col=999)
         data["flow"].reverse()
         data["entities"] = dict(reversed(data["entities"].items()))
-        data["assumptions"] = []
+        data["assumptions"][0]["assumptions"].reverse()
         self.assertTrue(self.accepts(data, kind="procedures-argument"))
 
     def test_genuine_previously_accepted_reports_keep_their_verdicts(self) -> None:

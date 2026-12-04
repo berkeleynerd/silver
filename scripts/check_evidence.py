@@ -399,6 +399,7 @@ OUTPUT_OPERATIONS = {"Put": "Silver_IO.Put", "Put_Line": "Silver_IO.Put_Line"}
 ARGUMENT_OPERATIONS = {name: "Silver_Arguments." + name for name in
                        ("First_Or_Default", "Input_Is_Valid", "Reject")}
 APPLICATION_OPERATIONS = OUTPUT_OPERATIONS | ARGUMENT_OPERATIONS
+CONTRACTED_RUNTIME_OPERATIONS = {*OUTPUT_OPERATIONS.values(), ARGUMENT_OPERATIONS["First_Or_Default"]}
 OUTPUT_GLOBALS = ("Written_Bytes", "Written_Count", "Flushed", "Succeeded")
 SELECTED_RUNTIME_PACKAGES = {
     "silver_io": "Silver_IO", "silver_arguments": "Silver_Arguments",
@@ -503,6 +504,12 @@ def application_runtime_inventory(runtime: Mapping | None, inventory: dict, *,
 def procedure_writes_formal(inventory: dict, owner: str) -> bool:
     return (bool(inventory["procedure_outputs"][owner])
             or any(mode == "in out" for _, mode in inventory["source_formals"].get(owner, ())))
+
+
+def application_postcondition_available(name: str, callables: set[str], package_root: str | None) -> bool:
+    if name in APPLICATION_OPERATIONS.values():
+        return name in CONTRACTED_RUNTIME_OPERATIONS
+    return name.lower() not in callables and name.lower() != package_root
 
 
 def eligible_procedure_call(owner: str, callee: str, inventory: dict, *, package: bool,
@@ -819,11 +826,10 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                             permitted = ()
                         require(name.rsplit(".", 1)[1] in permitted,
                                 "application: runtime dependency outside its claim owner's direct operations")
-                if application and (name.lower() in all_callable_names
-                                    or (package_report and name.lower() == package_unit)
-                                    or name in ("Silver_Arguments.Input_Is_Valid", "Silver_Arguments.Reject")):
-                    require(reference["predicate"] in {"CLAIM_AORTE", "CLAIM_EFFECTS"},
-                            "application: local subprogram has an unapproved claim")
+                if application and reference["predicate"] == "CLAIM_POST":
+                    require(application_postcondition_available(
+                        name, all_callable_names, package_unit if package_report else None),
+                        "application: subprogram has an unapproved claim")
                 locations = entity.get("sloc", [])
                 trusted_runtime = name in TRUSTED_RUNTIME_CALLEES and bool(locations) and all(
                     Path(location["file"]).name == TRUSTED_RUNTIME_CALLEES[name]

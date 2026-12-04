@@ -10,7 +10,8 @@ import re
 import tempfile
 import unittest
 
-from scripts.check_evidence import EvidenceError, audit_reports
+from scripts.check_evidence import (EvidenceError, application_postcondition_available, audit_reports,
+                                   audit_selected_runtime, eligible_procedure_call)
 from tests import test_library_reports as native
 
 
@@ -165,6 +166,49 @@ class ProcedureRuntimeEvidenceTests(unittest.TestCase):
                 self.assertEqual(stats["flow_checks"] + stats["proof_checks"],
                                  67 if case in ("single", "package") else 66)
 
+    def test_claim_owners_use_their_own_effects(self):
+        options = source_inventory("single")
+        runtime = options["application_runtime"]
+        # Main's surviving acquisition cannot obtain its own direct rejection
+        # from Gate's distinct claim. The original report stays byte-for-byte intact.
+        runtime["owner"] += ("Reject",)
+        with self.assertRaisesRegex(EvidenceError, "missing Main runtime dependencies"):
+            self.audit("single", options)
+        options = source_inventory("single")
+        direct = options["application_runtime"]["procedures"]
+        direct["Echo"] = ("Put_Line",)
+        direct["Uncalled"] = ("Put_Line", "Put")
+        with self.assertRaisesRegex(EvidenceError, "claim owner's direct operations"):
+            self.audit("single", options)
+
+    def test_postcondition_predicates_and_witnesses_follow_runtime_specs(self):
+        for name in ("Silver_IO.Put", "Silver_IO.Put_Line", "Silver_Arguments.First_Or_Default"):
+            self.assertTrue(application_postcondition_available(name, set(), None), name)
+        for name in ("Silver_Arguments.Input_Is_Valid", "Silver_Arguments.Reject"):
+            self.assertFalse(application_postcondition_available(name, set(), None), name)
+        for unit, factory in (("silver_io", native.report), ("silver_arguments", native.argument_report)):
+            baseline = factory()
+            audit_selected_runtime(unit, baseline)
+            for index in range(len(baseline["proof"])):
+                for field, wrong in (("how_proved", "flow"), ("how_proved", "trivial"),
+                                     ("file", "silver_runtime.ads"), ("file", unit + ".adb")):
+                    with self.subTest(unit=unit, witness=index, field=field, value=wrong):
+                        checks = list(baseline["proof"])
+                        checks[index] = dict(checks[index], **{field: wrong})
+                        with self.assertRaisesRegex(EvidenceError, "missing required runtime postcondition"):
+                            audit_selected_runtime(unit, dict(baseline, proof=checks))
+
+    def test_procedure_advisories_require_a_callable_callee(self):
+        inventory = {"procedures": {"First": (), "Second": ()},
+                     "procedure_names": {"device.first", "device.second"},
+                     "spelling": {"device.first": "First", "device.second": "Second"}}
+        self.assertTrue(eligible_procedure_call("device.second", "First", inventory, package=True))
+        for owner, callee in (("device.first", "Second"), ("device.first", "First"),
+                              ("device.pure", "First"), ("device", "First")):
+            self.assertFalse(eligible_procedure_call(owner, callee, inventory, package=True))
+        self.assertTrue(eligible_procedure_call("main", "First", inventory, package=False, imported=True))
+        self.assertFalse(eligible_procedure_call("main.local", "First", inventory, package=False, imported=True))
+
     def test_mutated_application_records_fail_the_unit_policy(self):
         for case, unit, label, value, message in mutations():
             with self.subTest(case=case, unit=unit, mutation=label):
@@ -292,3 +336,40 @@ class ProcedureRuntimeNativeReportTests(unittest.TestCase):
         for case, unit, label, value, _ in mutations():
             with self.subTest(case=case, unit=unit, mutation=label):
                 self.assertFalse(self.accepted(case, unit, value))
+
+    def test_claim_owners_follow_the_original_procedure_source(self):
+        source = (PRODUCER / "single/originals/main.adb").read_text()
+        original = read_report("single", "main")
+        extra_reject = source.replace("   Wrapper;\nend Main;", "   Wrapper;\n   Reject;\nend Main;")
+        move_put = source.replace('      Put ("v=" & Integer\'Image (N));\n', '')
+        move_put = move_put.replace('      Put_Line ("unused");', '      Put ("v=");\n      Put_Line ("unused");')
+        for changed in (extra_reject, move_put):
+            self.assertNotEqual(source, changed)
+            self.assertFalse(self.accepts(original, kind="procedures-argument", application_source=changed))
+
+    def test_native_runtime_proof_and_claim_predicates(self):
+        for kind, factory in (("body", native.report), ("arguments", native.argument_report)):
+            baseline = factory()
+            self.assertTrue(self.accepts(baseline, kind=kind))
+            for index in range(len(baseline["proof"])):
+                for field, wrong in (("how_proved", "flow"), ("how_proved", "trivial"),
+                                     ("file", "silver_runtime.ads")):
+                    with self.subTest(kind=kind, witness=index, field=field, value=wrong):
+                        checks = list(baseline["proof"])
+                        checks[index] = dict(checks[index], **{field: wrong})
+                        self.assertFalse(self.accepts(dict(baseline, proof=checks), kind=kind))
+        for operation in ("Silver_Arguments.Input_Is_Valid", "Silver_Arguments.Reject"):
+            report = native.main_report()
+            reference = next(item for item in report["assumptions"][0]["assumptions"]
+                             if report["entities"][f" {item['arg']}"]["name"] == operation)
+            self.assertTrue(self.accepts(report, kind="main"))
+            reference["predicate"] = "CLAIM_POST"
+            self.assertFalse(self.accepts(report, kind="main"))
+
+    def test_copy_back_advisory_requires_a_legal_procedure_caller(self):
+        report = native.unused_procedure_output_report()
+        for owner, permitted in (("Main.Id", False), ("Main.Set_Value", False), ("Main.Reset", True)):
+            with self.subTest(owner=owner):
+                report["flow"][-1]["entity"] = next(int(k) for k, item in report["entities"].items()
+                                                     if item["name"] == owner)
+                self.assertEqual(self.accepts(report, kind="procedures"), permitted)
