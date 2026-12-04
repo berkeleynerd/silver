@@ -19,7 +19,7 @@ structure Checked (tokens : List String) : Prop where
   contextReader : Names.SourceBridge.CheckedSource
   contextCall : ∀ reader completion names, Names.InterpretedSource names →
     ∀ text, Names.ValidText text → ∀ first, Names.ValidContext text first 0 0 →
-      ApplicationPackageUnit.Native.modelFunctions (unitReaders reader completion) .readContext text first =
+      ApplicationPackageUnit.Native.modelFunctions (unitReaders reader completion) _ .readContext text first =
         names.readContext text first 0 0
   unitTree : ApplicationPackageUnit.Native.CheckedTree
   unitHeader : procedureHeader "package_body_at" "is" tokens = some SourceChecks.unitHeader
