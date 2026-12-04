@@ -128,9 +128,9 @@ theorem source {ri rb} (file : OriginalFile) (arguments : Bool) (s : ParserState
   split
   · apply declaration_supplied _ _ _ _ bounded
     intro passed first start lower within
-    obtain ⟨cursor, queries⟩ := Prod.mk.inj (booleans (of_decide_eq_true passed) first start lower within)
-    rw [cursor, queries]
-    exact boolean_operand _ _ _ _ _
+    have observed := booleans (of_decide_eq_true passed) first start lower within
+    exact (congrArg (fun value : Nat × Bool => (booleanValue value.1 value.2).bind usable)
+      observed).trans (boolean_operand _ _ _ _ _)
   · apply declaration_supplied _ _ _ _ bounded
     intro passed first start lower within
     rw [integers (of_decide_eq_true passed) first start lower within]
