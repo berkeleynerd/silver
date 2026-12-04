@@ -18,8 +18,13 @@ procedure Main is
       return Count;
    end Tau;
 
+   procedure Show (N : in Positive_Input) is
+   begin
+      Silver_IO.Put_Line (Integer'Image (N) & ":" & Integer'Image (Tau (N)));
+   end Show;
+
 begin
    for N in 1 .. 100 loop
-      Silver_IO.Put_Line (Integer'Image (N) & ":" & Integer'Image (Tau (N)));
+      Show (N);
    end loop;
 end Main;
