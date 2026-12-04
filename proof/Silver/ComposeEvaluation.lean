@@ -100,7 +100,7 @@ def Expr.Legal (calls : Calls) (locals : Locals) : Expr ty → Prop
   | .ge a b => a.Legal calls locals ∧ b.Legal calls locals
   | .integerLe a b => a.Legal calls locals ∧ b.Legal calls locals
   | .nativeBinding a b c d e f g h i => a.Legal calls locals ∧ b.Legal calls locals ∧ c.Legal calls locals ∧ d.Legal calls locals ∧ e.Legal calls locals ∧ f.Legal calls locals ∧ g.Legal calls locals ∧ h.Legal calls locals ∧ i.Legal calls locals
-  | .nativeValue a b c d e f g h i j k => a.Legal calls locals ∧ b.Legal calls locals ∧ c.Legal calls locals ∧ d.Legal calls locals ∧ e.Legal calls locals ∧ f.Legal calls locals ∧ g.Legal calls locals ∧ h.Legal calls locals ∧ i.Legal calls locals ∧ j.Legal calls locals ∧ k.Legal calls locals
+  | .nativeValue a b c d e f g h i j k _ => a.Legal calls locals ∧ b.Legal calls locals ∧ c.Legal calls locals ∧ d.Legal calls locals ∧ e.Legal calls locals ∧ f.Legal calls locals ∧ g.Legal calls locals ∧ h.Legal calls locals ∧ i.Legal calls locals ∧ j.Legal calls locals ∧ k.Legal calls locals
   | .nativeResult a b c d e f g h => a.Legal calls locals ∧ b.Legal calls locals ∧ c.Legal calls locals ∧ d.Legal calls locals ∧ e.Legal calls locals ∧ f.Legal calls locals ∧ g.Legal calls locals ∧ h.Legal calls locals
   | .nativeScan a b c d e f g h i j k l => a.Legal calls locals ∧ b.Legal calls locals ∧ c.Legal calls locals ∧ d.Legal calls locals ∧ e.Legal calls locals ∧ f.Legal calls locals ∧ g.Legal calls locals ∧ h.Legal calls locals ∧ i.Legal calls locals ∧ j.Legal calls locals ∧ k.Legal calls locals ∧ l.Legal calls locals
   | .nativeScanAtom a b c d e f g h i j => a.Legal calls locals ∧ b.Legal calls locals ∧ c.Legal calls locals ∧ d.Legal calls locals ∧ e.Legal calls locals ∧ f.Legal calls locals ∧ g.Legal calls locals ∧ h.Legal calls locals ∧ i.Legal calls locals ∧ j.Legal calls locals
@@ -127,7 +127,8 @@ def Expr.Legal (calls : Calls) (locals : Locals) : Expr ty → Prop
   | .statePosition s p => s.Legal calls locals ∧ p.Legal calls locals
   | .stateTarget s p t => s.Legal calls locals ∧ p.Legal calls locals ∧ t.Legal calls locals
   | .stateCapacity s p c => s.Legal calls locals ∧ p.Legal calls locals ∧ c.Legal calls locals
-  | .stateDynamic s a b => s.Legal calls locals ∧ a.Legal calls locals ∧ b.Legal calls locals
+  | .stateDynamic bound first after incoming =>
+      bound.Legal calls locals ∧ first.Legal calls locals ∧ after.Legal calls locals ∧ incoming.Legal calls locals
   | .stateBinding s p info => s.Legal calls locals ∧ p.Legal calls locals ∧ info.Legal calls locals
   | .someForm source => source.Legal calls locals
   | .firstForm _ source => source.Legal calls locals
@@ -775,7 +776,7 @@ theorem Expr.eval_lexical (calls : Calls) (meaning : Compose.Lexical.Meaning cal
     rw [h0, h1, h2, h3, h4, h5, h6, h7, h8]
     all_goals rfl
 
-  | .nativeValue a b c d e f g h i j k, legal => by
+  | .nativeValue a b c d e f g h i j k _, legal => by
     dsimp only [Expr.Legal] at legal
     have h0 := Expr.eval_lexical calls meaning locals a legal.1
     have h1 := Expr.eval_lexical calls meaning locals b legal.2.1
@@ -1080,16 +1081,13 @@ theorem Expr.eval_lexical (calls : Calls) (meaning : Compose.Lexical.Meaning cal
     rw [h2]
     all_goals rfl
 
-  | .stateDynamic s a b, legal => by
+  | .stateDynamic bound first after incoming, legal => by
     dsimp only [Expr.Legal] at legal
-    have h0 := Expr.eval_lexical calls meaning locals s legal.1
-    have h1 := Expr.eval_lexical calls meaning locals a legal.2.1
-    have h2 := Expr.eval_lexical calls meaning locals b legal.2.2
-    dsimp only [Expr.eval, lexical]
-    rw [h0]
-    rw [h1]
-    rw [h2]
-    all_goals rfl
+    dsimp only [Expr.eval]
+    rw [Expr.eval_lexical calls meaning locals bound legal.1,
+      Expr.eval_lexical calls meaning locals first legal.2.1,
+      Expr.eval_lexical calls meaning locals after legal.2.2.1,
+      Expr.eval_lexical calls meaning locals incoming legal.2.2.2]
 
   | .stateBinding s p info, legal => by
     dsimp only [Expr.Legal] at legal
