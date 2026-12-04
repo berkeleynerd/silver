@@ -104,6 +104,7 @@ package Silver_Package_Bindings with SPARK_Mode => On is
    type Routine_Array is array (Routine_Index) of Routine;
 
    type Metadata is record
+      IO_Loaded : Boolean := False;
       Direct_Uses : Silver_Names.Operation_Set := Silver_Names.No_Operations;
       Name_First, Name_After : Literal_Position := 0;
       Body_Name_First, Body_Name_After : Literal_Position := 0;

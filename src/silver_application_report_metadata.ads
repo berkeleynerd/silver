@@ -27,6 +27,9 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
    type Routine_Array is array (Packages.Routine_Index) of Routine_Identity;
    type State_Names is array (Packages.State_Index) of Packages.Name_Span;
    type Context is record
+      --  The driver supplies these selectors from the admitted physical unit.
+      Direct_Uses, Owner_Direct_Uses : Silver_Names.Operation_Set := (others => True);
+      IO_Loaded : Boolean := True;
       Enabled : Boolean := False;
       Scope : Report_Scope := Main_Report;
       Package_Name : Packages.Name_Span := Packages.No_Name;
@@ -50,6 +53,9 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
 
    function View (Info : Packages.Metadata; Scope : Report_Scope) return Context is
      (Enabled => True, Scope => Scope,
+      Direct_Uses => (if Scope = Package_Report then Info.Direct_Uses else (others => True)),
+      Owner_Direct_Uses => (if Scope = Package_Report then Silver_Names.No_Operations else (others => True)),
+      IO_Loaded => Scope = Main_Report or else Info.IO_Loaded,
       Package_Name => (Info.Name_First, Info.Name_After),
       Source_Units => Info.Units,
       Routine_Count => Info.Routine_Count,

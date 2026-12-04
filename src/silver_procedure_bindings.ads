@@ -53,6 +53,12 @@ package Silver_Procedure_Bindings with SPARK_Mode => On is
    Empty_Metadata : constant Metadata :=
      (0, (others => Empty_Signature), 0, (others => Empty_Formal));
 
+   function Unit_Uses (Owner : Silver_Names.Operation_Set; Procedures : Metadata)
+      return Silver_Names.Operation_Set is
+     (for Op in Silver_Names.Operation_Kind => Owner (Op) or else
+       (for some I in 1 .. Procedures.Count => Procedures.Items (I).Effects.Direct_Uses (Op)))
+     with Global => null;
+
    function Valid_Metadata (Text : String; Procedures : Metadata) return Boolean
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
