@@ -412,3 +412,41 @@ and `20261204T115855-701641e03636` for package Main-flow imports and the primary
 condition model on those frozen native bytes (77,627 declarations). These
 focused checks preserve their recorded scope; package execution, local table
 construction, source aggregation and the public endpoints remain in progress.
+
+## Package execution checkpoint — 2026-12-04, 12:40 UTC
+
+The original package output-prefix proof and its initializer/domain callers
+passed `20261204T121634-32c58513d8d1`, with a fresh audit of 102,683
+declarations. The full original package-body simulation and body domains then
+passed `20261204T123358-2c10b377ab3a` (92,040 declarations), recorded in
+`c0366ac115`. The intervening native-consumer attempt
+`20261204T122803-0149248ca11d` remains failed: it exposed two obsolete Boolean
+initial-flow adapters and a closed-reader adapter. The successful simulation
+check does not establish the still-pending native-library consumer or either
+public source endpoint.
+
+The package successor/table construction passed
+`20261204T123037-c781fbef7d81` (80,061 declarations), and the original/reached
+package completion contracts passed `20261204T123418-d1a3a6e7fd2b` (80,074).
+These focused checks include the original declaration ordinal, procedure
+signature, effect summary and private-state footprint. Main/local procedure
+construction, package statement/return integration, actual-source aggregation
+and the shared complete audit remain open.
+
+The Boolean adapter repair preserves the full context domain. Native
+`Initial_Flow` initializes the argument path when either a dynamic argument
+exists or procedure effects are enabled; its former Boolean-specific model
+ignored the latter flag. The corrected generic model covers both values of
+that flag, while ordinary declaration/initializer contexts retain their existing
+false value. An independent static review checked all four combinations and
+the callers, including preservation of the three trailing context fields in
+both native/model conversions. Kernel validation of that repair is still
+pending at this checkpoint.
+
+The native report-unit run `20261204T110314-2a774da1fe73` is still active on
+its frozen inputs, before the #490 repair. Five individual solver limit results
+have a valid sibling proof. A subsequently written `Mixed_Object` goal,
+`def'vc.191`, has no valid sibling: all three proof solvers and the separate
+counterexample attempt timed out. Its source/contract diagnosis and terminal
+check-tree reconciliation are pending. The run is preserved, and no change to
+solver budgets or passing native checkpoint is claimed.
