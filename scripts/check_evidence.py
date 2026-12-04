@@ -506,12 +506,6 @@ def procedure_writes_formal(inventory: dict, owner: str) -> bool:
             or any(mode == "in out" for _, mode in inventory["source_formals"].get(owner, ())))
 
 
-def application_postcondition_available(name: str, callables: set[str], package_root: str | None) -> bool:
-    if name in APPLICATION_OPERATIONS.values():
-        return name in CONTRACTED_RUNTIME_OPERATIONS
-    return name.lower() not in ("main", package_root) and name.lower() not in callables
-
-
 def eligible_procedure_call(owner: str, callee: str, inventory: dict, *, package: bool,
                             imported: bool = False) -> bool:
     if owner == "main" and not package:
@@ -827,9 +821,8 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                         require(name.rsplit(".", 1)[1] in permitted,
                                 "application: runtime dependency outside its claim owner's direct operations")
                 if application and reference["predicate"] == "CLAIM_POST":
-                    require(application_postcondition_available(
-                        name, all_callable_names, package_unit if package_report else None),
-                        "application: subprogram has an unapproved claim")
+                    require(name in CONTRACTED_RUNTIME_OPERATIONS,
+                            "application: subprogram has an unapproved claim")
                 locations = entity.get("sloc", [])
                 trusted_runtime = name in TRUSTED_RUNTIME_CALLEES and bool(locations) and all(
                     Path(location["file"]).name == TRUSTED_RUNTIME_CALLEES[name]

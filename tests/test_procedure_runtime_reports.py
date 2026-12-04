@@ -12,8 +12,7 @@ import shutil
 import tempfile
 import unittest
 
-from scripts.check_evidence import (EvidenceError, application_postcondition_available, audit_reports,
-                                   audit_selected_runtime, eligible_procedure_call)
+from scripts.check_evidence import EvidenceError, audit_reports, audit_selected_runtime, eligible_procedure_call
 from tests import test_library_reports as native
 
 
@@ -237,10 +236,12 @@ class ProcedureRuntimeEvidenceTests(unittest.TestCase):
             self.audit("single", options)
 
     def test_postcondition_predicates_and_witnesses_follow_runtime_specs(self):
-        for name in ("Silver_IO.Put", "Silver_IO.Put_Line", "Silver_Arguments.First_Or_Default"):
-            self.assertTrue(application_postcondition_available(name, set(), None), name)
-        for name in ("Silver_Arguments.Input_Is_Valid", "Silver_Arguments.Reject"):
-            self.assertFalse(application_postcondition_available(name, set(), None), name)
+        original = read_report("single", "main")
+        dependencies = {original["entities"][f" {reference['arg']}"]["name"]
+                        for entry in original["assumptions"] for reference in entry["assumptions"]
+                        if reference["predicate"] == "CLAIM_POST"}
+        self.assertEqual(dependencies, {"Silver_IO.Put", "Silver_IO.Put_Line", "Silver_Arguments.First_Or_Default"})
+        self.assertEqual(self.audit("single")["units"], 5)
         for unit, factory in (("silver_io", native.report), ("silver_arguments", native.argument_report)):
             baseline = factory()
             audit_selected_runtime(unit, baseline)
@@ -333,7 +334,8 @@ class ProcedureRuntimeEvidenceTests(unittest.TestCase):
                                  originals[summary_file].decode())
                 summary = re.sub(r"(?m)^Total .*$", "Total 65 19 46 . .", summary)
                 try:
-                    witness["file"] = witness["check_file"] = unit + ".adb"
+                    wrong_spec = "silver_arguments.ads" if unit == "silver_io" else "silver_io.ads"
+                    witness["file"] = witness["check_file"] = wrong_spec
                     matches[0]["locations"][0]["physicalLocation"]["artifactLocation"]["uri"] = witness["file"]
                     report_file.write_text(json.dumps(report))
                     sarif_file.write_text(json.dumps(sarif))
