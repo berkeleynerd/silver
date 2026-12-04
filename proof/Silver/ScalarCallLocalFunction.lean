@@ -92,8 +92,8 @@ theorem header_pure {text outer arguments proc header}
     change (parametersAt _ _ _).pure = true
     rw [parametersAt_fields parsed]; rfl
   | procedure parsed =>
-    change (procedureParametersAt _ _ _).pure = true
-    rw [procedureParametersAt_fields parsed]; rfl
+    change (procedureHeaderParameters _ _ _).pure = true
+    rw [procedureHeaderParameters_fields parsed]; rfl
 
 theorem LocalAt.contextPure {d outer arguments prior header lengths after}
     (source : LocalAt d outer arguments prior header lengths after) : d.context.pure = true := by
@@ -123,7 +123,7 @@ theorem LocalAt.bodyEffects {d outer arguments prior header lengths after}
     (source : LocalAt d outer arguments prior header lengths after)
     {env layout state out} (ran : ControlBlocks.Block.run d.context env layout state d.tail.statements = some out) :
     out.effects = state.effects :=
-  d.tail.statements.silent_effects source.bodyScope.1 ran
+  d.tail.statements.silent_effects source.bodyScope.1 source.bodyScope.2 ran
 
 /-- A source-derived local definition is callable over its entire declared
 formal product, including unused routines. Its value is the original tail's
@@ -138,11 +138,20 @@ theorem LocalAt.sound {d outer arguments prior header lengths after}
     (readStoredObjects_source source.declarations) source.headerValid source.firstFormal source.parameters fitting
   have runtimeFits :
       (closedRuntime (installInputs d.locals.control stores.frame d.signature.formals values) stores).Fits
-        d.context localLayout [] (d.context.flow d.start.scan.facts) := fit
+        d.context localLayout [] (d.context.flow d.start.scan.facts) := by
+    have facts : d.start.scan.facts = procedurePrefixFacts d.bound d.locals.control.scalarNames.length := by
+      change ActiveFlow.initial (ScalarExpression.bodyEnvironment d.bound.scalarNames)
+          (Predicate.initialFacts (decide (d.bound.dynamicFirst ≠ 0) || false)) =
+        ActiveFlow.initial (ScalarExpression.bodyEnvironment d.bound.scalarNames)
+          (Predicate.initialFacts (decide (d.bound.dynamicFirst ≠ 0)))
+      rw [Bool.or_false]
+    rw [facts]
+    exact fit
   have emptyValid : StateSchema.Valid [] := by simp [StateSchema.Valid]
   obtain ⟨checks, value, _, _, executed, contained⟩ := source.body.checked_run (env := localEnvironment prior) (reference := emptyFrame) source.bodyReaders source.arrays
     (closedPrefix_valid safe)
-    ⟨ScalarProcedures.Environment.empty_valid, SharedEnvironment.empty_typed [], SharedEnvironment.empty_localOn.footprints⟩
+    ⟨ScalarProcedures.LocalTable.empty_valid, SharedEnvironment.empty_typed [],
+      SharedEnvironment.empty_localOn.footprints, RoutineLibrary.empty_validProcedures []⟩
     (d.tail.statements.noProcedures_match source.bodyScope.2 _) (d.tail.statements.localBinders)
     emptyValid (localLayout_context d.context.analysis) runtimeFits
   refine ⟨value, ?_, contained⟩
