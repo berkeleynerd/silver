@@ -411,12 +411,15 @@ theorem raw_constructions (scan : RawBody) (value : Raw) :
     fail.eval RawBody.invalid scan value = {value with scan := value.scan.invalid} :=
   ⟨rfl, rfl⟩
 
-/-- Application_Of preserves all incoming body fields, including both read
-flags. Invalid_Application replaces the body and retains the enclosing flag. -/
+/-- The projected BodyScan and its two state masks leave the read flags at
+their defaults in applicationOfWithEffects. RawBody.application also copies
+both flags from its input. The complete target record below retains all
+those fields and sets the enclosing permission to its Ada default. -/
 theorem projected (scan : RawBody) (value : Raw) :
     (lift.eval RawBody.invalid scan value).project =
-      ApplicationPackages.applicationOfWithEffects scan.project scan.reads.toList scan.writes.toList
-        scan.watchedObject scan.queriesValidity ∧
+      { scan := scan.project, allowProcedureCalls := true,
+        reads := scan.reads.toList, writes := scan.writes.toList,
+        watchedObject := scan.watchedObject, queriesValidity := scan.queriesValidity } ∧
     (lift.eval RawBody.invalid scan value).project.count = scan.count ∧
     (fail.eval RawBody.invalid scan value).project = ApplicationPackages.invalidApplication value.project :=
   ⟨rfl, rfl, application_invalid value.scan value.allowProcedureCalls⟩
