@@ -820,3 +820,22 @@ complete validation. These findings remain open through delivery. No current
 incorrect native output was demonstrated, and no Oracle or admitted-domain
 change is part of the repairs. The initial report and later repair follow-ups
 retain their separate targets and evidence scopes.
+
+## Original array source check — 2026-12-04, 18:39 UTC
+
+Run `20261204T175738-6bb2b9e2088a` passed the original
+`ComposeBooleanArraySourceCandidate` and `OutputSourceBridge` targets, then
+freshly audited 160,712 declarations from 891 modules. Its build took 2,477.776
+seconds and its audit 17.537 seconds on guest CPUs 4–5, within the shared
+eight-CPU allocation. The [acceptance receipt](evidence/procedure-runtime-effects-445-20261204/array-source-acceptance.json)
+records captured native/source/mirror/tool comparisons, required model/reader/
+worker imports and the three permitted foundations. The
+[retained run packet](evidence/procedure-runtime-effects-445-20261204/initializer-observations-retention.json)
+preserves the complete log and audit evidence. This was an incremental build,
+not a fresh kernel replay of every imported object.
+
+The independent reviewer checked the receipt and the eight selected source
+hashes against both the frozen combined review and the joined proof tree.
+Matching-object reuse in Main will be followed by its own rehash and audit.
+The authoritative Compose aggregation, public endpoints and complete validation
+remain required; this focused success alone does not close #493 or #480.
