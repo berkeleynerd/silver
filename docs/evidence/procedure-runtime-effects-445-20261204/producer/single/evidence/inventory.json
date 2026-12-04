@@ -1,0 +1,906 @@
+{
+  "run": "20261204T074007-47195560fd24",
+  "originals": {
+    "main.adb": "ec53e56278d3fbb6827de69d0f52694cf99b937acd7a86bfa9f0a54164abafda"
+  },
+  "source_bytes": 769,
+  "project": "165d3ed248b34618e2a11ca890e4aa700984dc546044e864bcd7cdcfb7e1c139",
+  "reports": {
+    "main~1.spark": {
+      "sha256": "fa1f4c84cee2850a437a08513cba46f4d6e70af4dd5ebeafb8e663b64849be2c",
+      "names": {
+        "1": "Main.Quiet",
+        "10": "Silver_Arguments.Input_Is_Valid",
+        "11": "Silver_Arguments.Reject",
+        "2": "Main.Echo",
+        "3": "Main",
+        "4": "Main.Gate",
+        "5": "Main.Uncalled",
+        "6": "Main.Wrapper",
+        "7": "Silver_IO.Put",
+        "8": "Silver_IO.Put_Line",
+        "9": "Silver_Arguments.First_Or_Default"
+      },
+      "owned": {
+        "Main.Quiet": "all",
+        "Main.Echo": "all",
+        "Main": "all",
+        "Main.Gate": "all",
+        "Main.Uncalled": "all",
+        "Main.Wrapper": "all"
+      },
+      "records": {
+        "flow": [
+          {
+            "file": "main.adb",
+            "line": 6,
+            "col": 14,
+            "owner": "Main.Quiet",
+            "rule": "INEFFECTIVE",
+            "how_proved": "flow",
+            "severity": "warning",
+            "message": "subprogram \"Quiet\" has no effect"
+          },
+          {
+            "file": "main.adb",
+            "line": 12,
+            "col": 7,
+            "owner": "Main.Echo",
+            "rule": "INEFFECTIVE",
+            "how_proved": "flow",
+            "severity": "warning",
+            "message": "\"Succeeded\" is set by \"Put\" but not used after the call"
+          },
+          {
+            "file": "main.adb",
+            "line": 12,
+            "col": 7,
+            "owner": "Main.Echo",
+            "rule": "INEFFECTIVE",
+            "how_proved": "flow",
+            "severity": "warning",
+            "message": "\"Written_Bytes\" is set by \"Put\" but not used after the call"
+          },
+          {
+            "file": "main.adb",
+            "line": 12,
+            "col": 7,
+            "owner": "Main.Echo",
+            "rule": "INEFFECTIVE",
+            "how_proved": "flow",
+            "severity": "warning",
+            "message": "\"Written_Count\" is set by \"Put\" but not used after the call"
+          },
+          {
+            "file": "main.adb",
+            "line": 12,
+            "col": 7,
+            "owner": "Main.Echo",
+            "rule": "INEFFECTIVE",
+            "how_proved": "flow",
+            "severity": "warning",
+            "message": "\"Flushed\" is set by \"Put\" but not used after the call"
+          }
+        ],
+        "proof": [
+          {
+            "file": "main.adb",
+            "line": 12,
+            "col": 17,
+            "owner": "Main.Echo",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          }
+        ],
+        "warn_error": [
+          {
+            "file": "main.adb",
+            "line": 12,
+            "col": 26,
+            "owner": null,
+            "rule": "imprecise-image",
+            "how_proved": "trivial",
+            "severity": "warning",
+            "message": "references to the \"Image\" attribute are handled in an imprecise way, so nothing will be known about the evaluation of the attribute reference apart from a bound on its length [imprecise-image]"
+          }
+        ]
+      },
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "stop_reason": "STOP_REASON_NONE",
+      "progress": "PROGRESS_PROOF"
+    },
+    "silver_arguments.spark": {
+      "sha256": "ec2464a5975c77c88b5097207e6239e5f46762aaf6bb2f359a3795314746b5f5",
+      "names": {
+        "1": "Silver_Arguments.Is_Message",
+        "2": "Silver_Arguments.Input_Is_Valid",
+        "3": "Silver_Arguments.First_Or_Default",
+        "4": "Silver_Arguments.Reject",
+        "5": "Silver_Arguments",
+        "6": "Silver_Output_Libc.Set_Exit_Status",
+        "7": "Silver_Runtime.Argument",
+        "8": "Silver_Runtime.Argument_Count"
+      },
+      "owned": {
+        "Silver_Arguments.Is_Message": "all",
+        "Silver_Arguments.Input_Is_Valid": "all",
+        "Silver_Arguments.First_Or_Default": "all",
+        "Silver_Arguments.Reject": "all",
+        "Silver_Arguments": "all"
+      },
+      "records": {
+        "flow": [
+          {
+            "file": "silver_arguments.adb",
+            "line": 5,
+            "col": 13,
+            "owner": "Silver_Arguments.Is_Message",
+            "rule": "SUBPROGRAM_TERMINATION",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate"
+          },
+          {
+            "file": "silver_arguments.ads",
+            "line": 9,
+            "col": 13,
+            "owner": "Silver_Arguments.Input_Is_Valid",
+            "rule": "SUBPROGRAM_TERMINATION",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate"
+          },
+          {
+            "file": "silver_arguments.ads",
+            "line": 9,
+            "col": 48,
+            "owner": "Silver_Arguments.Input_Is_Valid",
+            "rule": "GLOBAL_WRONG",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "data dependencies proved"
+          },
+          {
+            "file": "silver_arguments.ads",
+            "line": 13,
+            "col": 13,
+            "owner": "Silver_Arguments.First_Or_Default",
+            "rule": "SUBPROGRAM_TERMINATION",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate"
+          },
+          {
+            "file": "silver_arguments.ads",
+            "line": 14,
+            "col": 11,
+            "owner": "Silver_Arguments.First_Or_Default",
+            "rule": "GLOBAL_WRONG",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "data dependencies proved"
+          },
+          {
+            "file": "silver_arguments.ads",
+            "line": 21,
+            "col": 14,
+            "owner": "Silver_Arguments.Reject",
+            "rule": "SUBPROGRAM_TERMINATION",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate"
+          },
+          {
+            "file": "silver_arguments.ads",
+            "line": 22,
+            "col": 11,
+            "owner": "Silver_Arguments.Reject",
+            "rule": "GLOBAL_WRONG",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "data dependencies proved"
+          }
+        ],
+        "proof": [
+          {
+            "file": "silver_arguments.adb",
+            "line": 14,
+            "col": 43,
+            "owner": "Silver_Arguments.Input_Is_Valid",
+            "rule": "VC_PRECONDITION",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "precondition proved"
+          },
+          {
+            "file": "silver_arguments.adb",
+            "line": 26,
+            "col": 20,
+            "owner": "Silver_Arguments.First_Or_Default",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_arguments.adb",
+            "line": 26,
+            "col": 49,
+            "owner": "Silver_Arguments.First_Or_Default",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_arguments.adb",
+            "line": 26,
+            "col": 61,
+            "owner": "Silver_Arguments.First_Or_Default",
+            "rule": "VC_LENGTH_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "length check proved"
+          },
+          {
+            "file": "silver_arguments.adb",
+            "line": 33,
+            "col": 23,
+            "owner": "Silver_Arguments.First_Or_Default",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_arguments.adb",
+            "line": 33,
+            "col": 49,
+            "owner": "Silver_Arguments.First_Or_Default",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_arguments.adb",
+            "line": 33,
+            "col": 61,
+            "owner": "Silver_Arguments.First_Or_Default",
+            "rule": "VC_LENGTH_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "length check proved"
+          },
+          {
+            "file": "silver_arguments.adb",
+            "line": 30,
+            "col": 53,
+            "owner": "Silver_Arguments.First_Or_Default",
+            "rule": "VC_PRECONDITION",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "precondition proved"
+          },
+          {
+            "file": "silver_arguments.ads",
+            "line": 16,
+            "col": 45,
+            "owner": "Silver_Arguments.First_Or_Default",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_arguments.ads",
+            "line": 15,
+            "col": 19,
+            "owner": "Silver_Arguments.First_Or_Default",
+            "rule": "VC_POSTCONDITION",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "postcondition proved"
+          },
+          {
+            "file": "silver_arguments.adb",
+            "line": 6,
+            "col": 11,
+            "owner": "Silver_Arguments.Is_Message",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          }
+        ],
+        "warn_error": []
+      },
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "stop_reason": "STOP_REASON_NONE",
+      "progress": "PROGRESS_PROOF"
+    },
+    "silver_io.spark": {
+      "sha256": "c3101f4612a0b7f63dbf27ffd74ad7084f586d2aa8a440c88f024245c5667c43",
+      "names": {
+        "1": "Silver_IO.Put",
+        "2": "Silver_IO.Put_Line",
+        "3": "Silver_IO",
+        "4": "Silver_Output_Libc.Flush",
+        "5": "Silver_Output_Libc.Put_Byte",
+        "6": "Silver_Output_Libc.Set_Exit_Status"
+      },
+      "owned": {
+        "Silver_IO.Put": "all",
+        "Silver_IO.Put_Line": "all",
+        "Silver_IO": "all"
+      },
+      "records": {
+        "flow": [
+          {
+            "file": "silver_io.ads",
+            "line": 31,
+            "col": 48,
+            "owner": "Silver_IO.Put",
+            "rule": "UNINITIALIZED",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "initialization of \"Written_Count\" proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 31,
+            "col": 63,
+            "owner": "Silver_IO.Put",
+            "rule": "UNINITIALIZED",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "initialization of \"Flushed\" proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 31,
+            "col": 72,
+            "owner": "Silver_IO.Put",
+            "rule": "UNINITIALIZED",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "initialization of \"Succeeded\" proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 31,
+            "col": 33,
+            "owner": "Silver_IO.Put",
+            "rule": "UNINITIALIZED",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "initialization of \"Written_Bytes\" proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 50,
+            "col": 7,
+            "owner": "Silver_IO.Put",
+            "rule": "UNINITIALIZED",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "initialization of \"Status\" proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 30,
+            "col": 11,
+            "owner": "Silver_IO.Put",
+            "rule": "GLOBAL_WRONG",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "data dependencies proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 20,
+            "col": 48,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "UNINITIALIZED",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "initialization of \"Written_Count\" proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 20,
+            "col": 63,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "UNINITIALIZED",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "initialization of \"Flushed\" proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 20,
+            "col": 72,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "UNINITIALIZED",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "initialization of \"Succeeded\" proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 20,
+            "col": 33,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "UNINITIALIZED",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "initialization of \"Written_Bytes\" proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 7,
+            "col": 7,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "UNINITIALIZED",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "initialization of \"Status\" proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 19,
+            "col": 11,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "GLOBAL_WRONG",
+            "how_proved": "flow",
+            "severity": "info",
+            "message": "data dependencies proved"
+          }
+        ],
+        "proof": [
+          {
+            "file": "silver_io.adb",
+            "line": 13,
+            "col": 14,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 29,
+            "col": 41,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 30,
+            "col": 25,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_INDEX_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "index check proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 22,
+            "col": 30,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_INDEX_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "index check proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 22,
+            "col": 57,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_OVERFLOW_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "overflow check proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 22,
+            "col": 57,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_INDEX_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "index check proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 21,
+            "col": 23,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_LOOP_INVARIANT_INIT",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "loop invariant initialization proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 21,
+            "col": 23,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_LOOP_INVARIANT_PRESERV",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "loop invariant preservation proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 19,
+            "col": 65,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_OVERFLOW_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "overflow check proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 19,
+            "col": 43,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_LOOP_INVARIANT_INIT",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "loop invariant initialization proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 19,
+            "col": 43,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_LOOP_INVARIANT_PRESERV",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "loop invariant preservation proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 37,
+            "col": 38,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 38,
+            "col": 22,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_INDEX_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "index check proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 23,
+            "col": 45,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 24,
+            "col": 44,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 24,
+            "col": 52,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_OVERFLOW_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "overflow check proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 25,
+            "col": 48,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 25,
+            "col": 24,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 26,
+            "col": 39,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_INDEX_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "index check proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 22,
+            "col": 30,
+            "owner": "Silver_IO.Put_Line",
+            "rule": "VC_POSTCONDITION",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "postcondition proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 56,
+            "col": 14,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 72,
+            "col": 41,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 73,
+            "col": 25,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_INDEX_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "index check proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 65,
+            "col": 30,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_INDEX_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "index check proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 65,
+            "col": 57,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_OVERFLOW_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "overflow check proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 65,
+            "col": 57,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_INDEX_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "index check proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 64,
+            "col": 23,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_LOOP_INVARIANT_INIT",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "loop invariant initialization proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 64,
+            "col": 23,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_LOOP_INVARIANT_PRESERV",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "loop invariant preservation proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 62,
+            "col": 65,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_OVERFLOW_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "overflow check proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 62,
+            "col": 43,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_LOOP_INVARIANT_INIT",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "loop invariant initialization proved"
+          },
+          {
+            "file": "silver_io.adb",
+            "line": 62,
+            "col": 43,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_LOOP_INVARIANT_PRESERV",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "loop invariant preservation proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 34,
+            "col": 45,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 35,
+            "col": 44,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 36,
+            "col": 48,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 36,
+            "col": 24,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_RANGE_CHECK",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "range check proved"
+          },
+          {
+            "file": "silver_io.ads",
+            "line": 33,
+            "col": 30,
+            "owner": "Silver_IO.Put",
+            "rule": "VC_POSTCONDITION",
+            "how_proved": "prover",
+            "severity": "info",
+            "message": "postcondition proved"
+          }
+        ],
+        "warn_error": []
+      },
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "stop_reason": "STOP_REASON_NONE",
+      "progress": "PROGRESS_PROOF"
+    },
+    "silver_output_libc.spark": {
+      "sha256": "b7d89d49fcf5d7d8fb06b94c6cc8a6a7dcc5826c7acc3ad45ca7a65e8db4882a",
+      "names": {
+        "1": "Silver_Output_Libc",
+        "2": "Silver_Output_Libc.Put_Byte",
+        "3": "Silver_Output_Libc.Flush",
+        "4": "Silver_Output_Libc.Set_Exit_Status"
+      },
+      "owned": {
+        "Silver_Output_Libc": "all",
+        "Silver_Output_Libc.Put_Byte": "spec",
+        "Silver_Output_Libc.Flush": "spec",
+        "Silver_Output_Libc.Set_Exit_Status": "spec"
+      },
+      "records": {
+        "flow": [],
+        "proof": [],
+        "warn_error": []
+      },
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "stop_reason": "STOP_REASON_NONE",
+      "progress": "PROGRESS_PROOF"
+    },
+    "silver_runtime.spark": {
+      "sha256": "3eb7c63c2db28d0926eace51833a7d46bd03d9b86c749d44e9fdf695cdcf4b17",
+      "names": {
+        "1": "Silver_Runtime",
+        "2": "Silver_Runtime.Argument_Count",
+        "3": "Silver_Runtime.Argument",
+        "4": "Silver_Runtime.Set_Exit_Status"
+      },
+      "owned": {
+        "Silver_Runtime": "all",
+        "Silver_Runtime.Argument_Count": "spec",
+        "Silver_Runtime.Argument": "spec",
+        "Silver_Runtime.Set_Exit_Status": "spec"
+      },
+      "records": {
+        "flow": [],
+        "proof": [],
+        "warn_error": []
+      },
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "stop_reason": "STOP_REASON_NONE",
+      "progress": "PROGRESS_PROOF"
+    }
+  },
+  "image_models": {
+    "main__echo.gnat-json": {
+      "sha256": "a29d79f87e748b2c88b16478920c4e346bd09113e0df9e5ab58fcd77d25f6494",
+      "applications": [
+        {
+          "outer": [
+            "Standard_String__Img",
+            "to_string"
+          ],
+          "inner": [
+            "Standard__integer",
+            "attr__ATTRIBUTE_IMAGE"
+          ],
+          "size": "12",
+          "operand_names": [
+            [
+              "n",
+              ""
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

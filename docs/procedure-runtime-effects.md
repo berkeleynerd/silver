@@ -184,6 +184,16 @@ rerun is selected by habit. Independent critical review covers all effect/source
 joins and invalid-input/failed-output outcomes. Feature support and final issue
 closure wait for that evidence; publication is a reviewable PR.
 
+## Initial design and producer evidence
+
+The [retained packet](evidence/procedure-runtime-effects-445-20261204/README.md)
+contains the native and operational designs, independent critical design review,
+original-source producer probes and the proof-cache transfer identity. The four
+experimental probes passed on Linux; they do not establish Silver admission or
+feature assurance. The [proposed report envelope](procedure-runtime-effects-report-capacity.md)
+uses the new 29-byte procedure bound and includes package output diagnostics.
+Its implementation checks and review remain separate from complete assurance.
+
 ## Initial round record
 
 | Work | Selected setting | Result/status |

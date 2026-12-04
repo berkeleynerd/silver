@@ -33,10 +33,8 @@ class ScalarProcedureTests(unittest.TestCase):
 
     def test_formal_modes_names_and_closing_name(self) -> None:
         for declaration in (
-            b'procedure P is begin null;end P;',
             b'procedure P()is begin null;end P;',
             b'procedure P(X:Integer)is begin null;end P;',
-            b'procedure P(X:in Integer)is begin null;end P;',
             b'procedure P(X:in out Integer)is begin end P;',
             b'procedure P(X,Y:out Integer)is begin X:=0;Y:=0;end P;',
             b'procedure P(X:out Integer;)is begin X:=0;end P;',
@@ -287,7 +285,6 @@ class ScalarProcedureTests(unittest.TestCase):
             (b'', b'X:=Outer;'), (b'', b'X:=0;Outer:=N;'), (b'', b'X:=0;N:=1;'),
             (b'K:Integer:=N;', b'X:=K;'), (b'K:Integer:=Outer;', b'X:=K;'),
             (b'S:String:="x";', b'X:=0;'), (b'B:array(1..1)of Boolean:=(1=>True);', b'X:=0;'),
-            (b'', b'X:=0;Silver_IO.Put_Line("bad");'),
             (b'', b'X:=0;return;'), (b'', b'X:=0;return X;'),
         ):
             with self.subTest(locals=locals_, body=body):
