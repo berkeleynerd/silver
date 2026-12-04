@@ -497,6 +497,40 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
             self.run_program(executable, b'chosen 3\n 3\n', arguments)
         self.assert_invalid_arguments(executable)
 
+    def test_native_tutorial_helpers_and_returning_reject(self) -> None:
+        tutorial = (ROOT / 'docs' / 'tutorial.md').read_bytes()
+
+        def lesson(filename: bytes) -> bytes:
+            marker = b'cat > "$silver_lessons/' + filename + b'" <<\'ADA\'\n'
+            self.assertEqual(tutorial.count(marker), 1)
+            return tutorial.split(marker, 1)[1].split(b'\nADA\n', 1)[0] + b'\n'
+
+        helpers = self.compile_original(
+            lesson(b'helpers.adb'),
+            procedures={'Show': (), 'Heading': ()},
+            formals={'Show': (('Value', 'in'),), 'Heading': ()},
+            runtime={'owner': (),
+                     'procedures': {'Show': ('Put_Line',), 'Heading': ('Put_Line',)},
+                     'may_output': ('Show', 'Heading'), 'io_loaded': True})
+        self.run_program(helpers, b'Two values\nValue: 3\nValue:-4\n')
+
+        source = lesson(b'helper-input.adb')
+        guarded = self.compile_original(
+            source, kind='argument', procedures={'Report': ()}, formals={'Report': ()},
+            runtime={'owner': ('First_Or_Default', 'Input_Is_Valid', 'Put_Line'),
+                     'procedures': {'Report': ('Input_Is_Valid', 'Put_Line', 'Reject')},
+                     'may_output': ('Report',), 'io_loaded': True})
+        for arguments in ((), (b'Ada',)):
+            self.run_program(guarded, b'Input accepted\nMain continues\n', arguments)
+        self.assert_invalid_arguments(guarded)
+        # Returning Reject cannot protect an unconditional later output.
+        guarded_continuation = (b'   if Silver_Arguments.Input_Is_Valid then\n'
+                                b'      Silver_IO.Put_Line ("Main continues");\n'
+                                b'   end if;')
+        self.assertIn(guarded_continuation, source)
+        self.check(source.replace(guarded_continuation,
+                                  b'   Silver_IO.Put_Line ("Main continues");'), 2)
+
     def test_native_refactored_rosetta_samples_preserve_complete_outputs(self) -> None:
         multiplication = b'    ' + b''.join(f'{number:4d}'.encode() for number in range(1, 13)) + b'\n'
         for row in range(1, 13):
