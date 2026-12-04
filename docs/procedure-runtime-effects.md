@@ -684,8 +684,8 @@ The [independent argument repair review](reviews/review-procedure-argument-bindi
 accepts the local acquisition and packed fallback equations but identifies a
 required generic binding repair, tracked in [#492](https://github.com/berkeleynerd/silver/issues/492).
 Ada carries an initializer's validity-query observation into the unit's direct
-operation inventory; the current generic Lean helper and active text initializer
-adapters omit it. The implementation team confirmed the mismatch and is repairing
+operation inventory; the reviewed generic Lean helper and active text initializer
+adapters omitted it. The implementation team confirmed the mismatch and is repairing
 the full-domain model, typed source tree and affected physical callers under #479.
 The draft capability remains incomplete. Focused checks, independent acceptance
 and the final source audit must cover both query values and arbitrary incoming
@@ -724,3 +724,36 @@ arbitrary incoming operation sets and failing suffixes. It also identified the
 stale candidate header/selector corrected with the model. Focused kernel and
 complete public/source validation remain pending; this is not final delivery
 acceptance.
+
+## Initializer observation focused validation — 2026-12-04
+
+The [retained packets](evidence/procedure-runtime-effects-445-20261204/initializer-observations-retention.json)
+preserve the logs, input inventories and fresh audit results for the following
+repair checks. Their [scope and timing summary](evidence/procedure-runtime-effects-445-20261204/initializer-observations-focus.json)
+distinguishes successful, failed and interrupted runs. All ran on Linux x86-64
+within the shared eight-CPU allocation, using retained matching objects and a
+fresh selected-import axiom audit. These are partial checks, not a clean build,
+kernel replay of every object or complete capability validation.
+
+| Run | Selected result |
+| --- | --- |
+| `20261204T171145-e5e291220714` | Generic binding equations, helper equations, legality and original text declaration rows passed; 429 audited modules, 43,816 declarations. |
+| `20261204T171855-0d9eda8e44b0` | Integer/Boolean source declaration successors and cumulative closed-frame invariant passed; 518 modules, 43,886 declarations. |
+| `20261204T172316-25db1d2d1d16` | Native Integer/Boolean declaration adapters passed; 842 modules, 67,405 declarations. The six-file primitive slice is `611a7cfdac`. |
+| `20261204T172707-86e2c8045bef` | Array component accumulation and array-prefix successor passed; 380 modules, 37,411 declarations. The two-file correction is `3d480cb064`; selected source and mirror hashes were verified against its capture. |
+| `20261204T173102-f51e54e0771f` | Complete native text guards, original Character/String specs, headers and bodies, generic binding source and argument/object adapters passed; 907 audited modules, 165,511 declarations. The physical packet is `c416003f77`. |
+
+Array run `20261204T170150-02dbbedf3ed1` contained a malformed multiline
+record update and an unsimplified concrete operation-constructor comparison.
+After both fixes were prepared, the lead superseded the run at 1,479 seconds,
+preserving its log and completed objects. It is recorded as interrupted, not
+successful. The smaller array check above passed both repairs without changing
+native source, theorem domains or operation-preservation claims. Text run
+`20261204T171607-40e03e213296` failed on two geometry-projection proof steps;
+its successful authoritative-token builds were reused in the subsequent fresh
+audit. The failed run remains failed.
+
+The full array model/reader/worker source chain, remaining Main/package callers,
+combined physical/public endpoints, independent repair acceptance and complete
+#480 checks remain outstanding. #492 and #493 remain open through delivery;
+none of these focused results makes the draft feature supported.
