@@ -13,23 +13,24 @@ public import Silver.ApplicationStringBoundsPaths
 namespace Silver.ScalarFunctions.Initializers.MainPhysical.Single
 open Compose Predicate Occurrence Packages
 
-/-- The six public selector results obtained from this one physical form
+/-- The public selector results obtained from this one physical form
 reader. The verified executable postconditions also identify this record. -/
 noncomputable def physicalResults (text : Source) : PublicResults :=
   let native := (physicalForms withinWorkBudget).bind withinWorkBudget
   ⟨Outer.memberBody.eval native text, Outer.argumentsBody.eval native text, Outer.assignmentBody.eval native text,
    Outer.outputBody.eval native text, metadataSelector.eval .functions native.formResult text,
-   metadataSelector.eval .procedures native.formResult text⟩
+   metadataSelector.eval .procedures native.formResult text,
+   ProcedureDirectUsesNative.select native.formResult text⟩
 
 theorem physicalContracts (text : Source) :
     PublicContracts ((physicalForms withinWorkBudget).bind withinWorkBudget) text (physicalResults text) :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 theorem PublicContracts.physical {text result} (publicCalls :
     PublicContracts ((physicalForms withinWorkBudget).bind withinWorkBudget) text result) :
     result = physicalResults text := by
   cases result
-  rcases publicCalls with ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+  rcases publicCalls with ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   rfl
 
 /-- The selected reading fixes Main's declaration and body checks once.

@@ -8,17 +8,18 @@ public import Silver.ScalarInitializerSingleToolAssurance
 namespace Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner
 open Compose Predicate Occurrence.Mixed ConditionNative.Reached
 
-/-- The six public calls all interpret the source form with the fixed
+/-- The public calls all interpret the source form with the fixed
 declaration and body workers, at the same original source and work budget. -/
 noncomputable def singleResults (w : PhysicalWorkers) (text : Source) : Single.PublicResults :=
   let native := (singleFormCalls w).outer withinWorkBudget
   ⟨Outer.memberBody.eval native text, Outer.argumentsBody.eval native text, Outer.assignmentBody.eval native text,
     Outer.outputBody.eval native text, Single.metadataSelector.eval .functions native.formResult text,
-    Single.metadataSelector.eval .procedures native.formResult text⟩
+    Single.metadataSelector.eval .procedures native.formResult text,
+    ProcedureDirectUsesNative.select native.formResult text⟩
 
 theorem single_results (lib : PhysicalLibrary) (text : Source) :
     singleResults lib.toPhysicalWorkers text = Single.physicalResults text :=
-  ((single_public_contracts lib withinWorkBudget text _).mp ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩).physical
+  ((single_public_contracts lib withinWorkBudget text _).mp ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩).physical
 
 /-- The single-source driver first tests the null profile and otherwise
 uses the result of the output selector backed by these workers. -/

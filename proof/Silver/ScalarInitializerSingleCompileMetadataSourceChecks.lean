@@ -3,6 +3,7 @@ module
 public import Silver.ScalarInitializerSingleCompileSelectors
 public import Silver.OutputSpecCertificate
 public import Silver.OutputBodyCertificate
+public import Silver.ProcedureDirectUsesSourceBridge
 import all Init.Data.Repr
 
 @[expose] public section
@@ -19,5 +20,6 @@ theorem actual_metadata_checked : MetadataChecked Source.outputSpecTokens Source
   procedures := by decide +kernel
   localFunctions := by decide +kernel
   localProcedures := by decide +kernel
+  directUses := Silver.ProcedureDirectUsesSourceChecks.checked_source
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Single

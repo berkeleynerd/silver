@@ -3,6 +3,7 @@ module
 public import Silver.PredicateOuterExpressions
 public import Silver.SourceDeclarations
 public import Silver.ProcedureMetadataNative
+public import Silver.ProcedureDirectUsesSource
 
 @[expose] public section
 
@@ -67,9 +68,10 @@ structure MetadataChecked (specification implementation : List String) : Prop wh
     some (metadataContract "local_functions" "function_model" "silver_function_bindings")
   localProcedures : functionHeader "local_procedures" ";" specification =
     some (metadataContract "local_procedures" "procedure_model" "silver_procedure_bindings")
+  directUses : ProcedureDirectUsesNative.SourceChecks.Checked specification implementation
 
 /-- Results of the public calls on the very same single-unit Source passed to
-Compile. Uses_Output is also retained as a public observation. -/
+Compile. Direct_Uses keeps both owner-only and whole-unit projections. -/
 structure PublicResults where
   accepts : Bool
   arguments : Bool
@@ -77,9 +79,10 @@ structure PublicResults where
   output : Bool
   functions : FunctionBindings.Metadata
   procedures : ProcedureBindings.Metadata
+  directUses : Bool → Names.OperationSet
 
-/-- Interpret the six verified executable postconditions by their ghost bodies.
-All six call the same raw Form_Result. -/
+/-- Interpret the verified executable postconditions by their ghost bodies.
+All selectors call the same raw Form_Result. -/
 structure PublicContracts (native : Outer.Calls) (text : Source) (result : PublicResults) : Prop where
   accepts : result.accepts = Outer.memberBody.eval native text
   arguments : result.arguments = Outer.argumentsBody.eval native text
@@ -87,5 +90,6 @@ structure PublicContracts (native : Outer.Calls) (text : Source) (result : Publi
   output : result.output = Outer.outputBody.eval native text
   functions : result.functions = metadataSelector.eval .functions native.formResult text
   procedures : result.procedures = metadataSelector.eval .procedures native.formResult text
+  directUses : result.directUses = ProcedureDirectUsesNative.select native.formResult text
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Single

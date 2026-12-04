@@ -20,6 +20,20 @@ theorem metadata_selected {budget text form} (table : RoutineTable)
       cases uniqueForm found accepted
     exact (ite_eq_right direct).trans (ite_eq_left accepted)
 
+theorem direct_uses_selected {budget text form}
+    (accepted : (formResult budget text form).state.position ≠ 0) :
+    ProcedureDirectUsesNative.select (formResult budget) text =
+      ProcedureDirectUsesNative.selectedUses (formResult budget text form).state := by
+  funext includeLocal
+  cases form with
+  | direct =>
+    exact ite_eq_left accepted
+  | argument =>
+    have direct : ¬(formResult budget text .direct).state.position ≠ 0 := by
+      intro found
+      cases uniqueForm found accepted
+    exact (ite_eq_right direct).trans (ite_eq_left accepted)
+
 private theorem footerTables (text : Source) (state : ParserState) (body : BodyScan) :
     let last := footerWords.foldl (fixedStep text) (expandBody state body)
     last.state.functions = state.functions ∧ last.state.procedures = state.procedures := ⟨rfl, rfl⟩
@@ -46,6 +60,8 @@ structure CompileSelection (budget : Source → Bool) (text : Source) (result : 
   output : result.output = (formResult budget text form).output
   functions : result.functions = (singleDeclarations text form).control.functions
   procedures : result.procedures = (singleDeclarations text form).control.procedures
+  directUses : result.directUses =
+    ProcedureDirectUsesNative.selectedUses (formResult budget text form).state
 
 theorem selected_compile {readers budget valid text result}
     (source : FormEquations readers budget valid) (publicResults : PublicContracts (readers.bind budget) text result)
@@ -74,10 +90,14 @@ theorem selected_compile {readers budget valid text result}
   have tables := (sourceFooter (entered ▸ positive))
   rw [← entered] at tables
   obtain ⟨functions, procedures⟩ := tables.tables
+  have uses : result.directUses = ProcedureDirectUsesNative.select (formResult budget) text := by
+    simpa only [FormReaders.bind, ProcedureDirectUsesNative.select, forms]
+      using publicResults.directUses
   exact ⟨form, positive, fun _ other => uniqueForm other positive, acceptedContext positive,
     a.trans args, b.trans assigned, c.trans output,
     funcs.trans ((metadata_selected .functions positive).trans functions),
-    procs.trans ((metadata_selected .procedures positive).trans procedures)⟩
+    procs.trans ((metadata_selected .procedures positive).trans procedures),
+    uses.trans (direct_uses_selected positive)⟩
 
 /-- The public selectors, original source reading and execution for every
 process argument on the same single-unit Main. -/
