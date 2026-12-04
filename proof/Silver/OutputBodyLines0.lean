@@ -2877,6 +2877,12 @@ def outputBodyTokens_line_80d6c3176394d6c3ac511cd2b170ed0dda62c6706aa812c67b9cf6
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_80e107cbed6d6b57d550dd3e575de8a4c1ad36db22666853616f5b7b657203ba : LineCertificate where
+  text := "            Left.Procedures.Items (Index).Effects.Direct_Uses (Operation) ="
+  tokens := ["left", ".", "procedures", ".", "items", "(", "index", ")", ".", "effects", ".", "direct_uses", "(", "operation", ")", "="]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_80e9bd2610fd3ce8dd09afa3cab6775f883c75b3f929b4dcd5bc78970fe62050 : LineCertificate where
   text := "     with Global => null, Pre => State.Array_Names.Used < Array_Bindings.Max_Elements;"
   tokens := ["with", "global", "=>", "null", ",", "pre", "=>", "state", ".", "array_names", ".", "used", "<", "array_bindings", ".", "max_elements", ";"]

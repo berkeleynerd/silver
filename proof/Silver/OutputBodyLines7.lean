@@ -1737,12 +1737,6 @@ def outputBodyTokens_line_575c4c2d8d52056ae3a98ca6bac9193cba2b099ee9b7ab7ccf6a96
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_576bb86fa25711192f0613b15ab1cc417fe6ffc097b1e90f55f8bb361189260f : LineCertificate where
-  text := "      and then (for all Index in Procedures.Procedure_Index => Left (Index) = Right (Index)))"
-  tokens := ["and", "then", "(", "for", "all", "index", "in", "procedures", ".", "procedure_index", "=>", "left", "(", "index", ")", "=", "right", "(", "index", ")", ")", ")"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_57742ce87f6b1bccc513786d8aca175760bba3fc5858c5eee0692af6197cf37d : LineCertificate where
   text := "      Result.Subtype_Names.False_Hidden := False;"
   tokens := ["result", ".", "subtype_names", ".", "false_hidden", ":=", "false", ";"]
@@ -2427,6 +2421,12 @@ def outputBodyTokens_line_7762cd27c47b4373bd157f1185e07b50d4c499f4067c3be683fb1a
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_7768b17268f5d86bffe47bd9cfa39678e872551fc4a77f94e99d917b1b9c8c7a : LineCertificate where
+  text := "            (Left.Procedures.Items (Index).Effects.Transitive_Uses,"
+  tokens := ["(", "left", ".", "procedures", ".", "items", "(", "index", ")", ".", "effects", ".", "transitive_uses", ","]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_777f983e8b780bb4176403ccfed14bd4d2f57241fc8d558bcec1bce1bba96600 : LineCertificate where
   text := "      if Low.After = 0 or else Scalars.Is_Empty (Low.Bounds) then return Invalid_Value; end if;"
   tokens := ["if", "low", ".", "after", "=", "0", "or", "else", "scalars", ".", "is_empty", "(", "low", ".", "bounds", ")", "then", "return", "invalid_value", ";", "end", "if", ";"]
@@ -2526,6 +2526,12 @@ def outputBodyTokens_line_7f19ef79341e8d73897284b52fbafbfd431b5498c0bcce07b01470
 def outputBodyTokens_line_7f1cad5cf81bf1c4e05a493ebe92eba38c0457013010eb1d70adff96186120a1 : LineCertificate where
   text := "               if Object.Frame.Position <= Before then Globals := Invalid_State; return; end if;"
   tokens := ["if", "object", ".", "frame", ".", "position", "<=", "before", "then", "globals", ":=", "invalid_state", ";", "return", ";", "end", "if", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_7f244ed5e77b76301362f045661ce5cf680b1224fa31a17148bb4e52b8847fb5 : LineCertificate where
+  text := "            (Left.Procedures.Items (Index).Effects.Direct_Uses,"
+  tokens := ["(", "left", ".", "procedures", ".", "items", "(", "index", ")", ".", "effects", ".", "direct_uses", ","]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -4644,6 +4650,12 @@ def outputBodyTokens_line_d7b787d1753f46800ebc54f9113333b771750b1426fa46c2a1bb9b
 def outputBodyTokens_line_d7ba9381a0d521a7c79aefeedf28c3445dd5184296847a099558aa7b3c20413b : LineCertificate where
   text := "           or else Procedures.Lookup (Text, State.Procedures, First, After) /= 0"
   tokens := ["or", "else", "procedures", ".", "lookup", "(", "text", ",", "state", ".", "procedures", ",", "first", ",", "after", ")", "/=", "0"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_d7c1a0b78a6e013bd86e9edb31701bf811213f09d581ee6b54c9fb6a13d2fa73 : LineCertificate where
+  text := "             Right.Procedures.Items (Index).Effects.Direct_Uses)"
+  tokens := ["right", ".", "procedures", ".", "items", "(", "index", ")", ".", "effects", ".", "direct_uses", ")"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

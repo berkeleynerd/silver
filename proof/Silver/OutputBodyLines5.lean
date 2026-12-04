@@ -1071,6 +1071,12 @@ def outputBodyTokens_line_2d85d097d3ff16a2ce9e6ec281f64e7c098270c93a833febd5b81f
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_2d8fa2b1839fd51b3e6fd2c64cbba94d1bdd4a76c7f40bd907ad84595848a8c1 : LineCertificate where
+  text := "          and then Same_Parser_Subtype_Visibility"
+  tokens := ["and", "then", "same_parser_subtype_visibility"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_2d977f973669cd196181538c6a7d1894230026ae306023beaf1491137b494d57 : LineCertificate where
   text := "      and then Left.Capacity = Right.Capacity"
   tokens := ["and", "then", "left", ".", "capacity", "=", "right", ".", "capacity"]
@@ -3513,6 +3519,12 @@ def outputBodyTokens_line_a51cbe568ceb16d41f4ea9b86fdb996423a4c3d4f7b023ba856275
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_a53340adcc3ca7d5692ffffab6062c9f289bb1d60396db69151df0f04bf0f104 : LineCertificate where
+  text := "            and then Left.Procedures.Items (Index).Effects.Transitive_Uses (Operation) ="
+  tokens := ["and", "then", "left", ".", "procedures", ".", "items", "(", "index", ")", ".", "effects", ".", "transitive_uses", "(", "operation", ")", "="]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_a5337a7e0c3f90f95b1a6d8e82238ee6dbdaa306444893c63554ee2a4a46f6b3 : LineCertificate where
   text := "            else Expression_Tail (Text, Names, Next, Scalar_Names, Integer_Hidden,"
   tokens := ["else", "expression_tail", "(", "text", ",", "names", ",", "next", ",", "scalar_names", ",", "integer_hidden", ","]
@@ -5109,6 +5121,12 @@ def outputBodyTokens_line_f515f0cd6883200a149234d46f56e396f61317992a2b54f080bb3a
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_f51a2491c1db84153cdcf71ed0f3008699654b0dc930e5f2d8c102d09341119a : LineCertificate where
+  text := "              Right.Procedures.Items (Index).Effects.Transitive_Uses (Operation))));"
+  tokens := ["right", ".", "procedures", ".", "items", "(", "index", ")", ".", "effects", ".", "transitive_uses", "(", "operation", ")", ")", ")", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_f51da1b33d6bcf927b54849a3fb9d5f678af3d8c5ca51aa1eccf952d4dd734f9 : LineCertificate where
   text := "         Result.Output := True;"
   tokens := ["result", ".", "output", ":=", "true", ";"]
@@ -5382,6 +5400,12 @@ def outputBodyTokens_line_fdae1b098a2b58d8e3c10d4eb0591427ba5fbd40bea54657484776
 def outputBodyTokens_line_fdb13a3a506a8bd6beef9a551bc95243f45b5e79e66f9b5d0a2b7671644caa70 : LineCertificate where
   text := "   function Expression_At"
   tokens := ["function", "expression_at"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_fdbb62791ccdb9eee14295c778e8ce6dd1e2129af6ee231f35fd0ccf84609dd6 : LineCertificate where
+  text := "              Right.Procedures.Items (Index).Effects.Direct_Uses (Operation)"
+  tokens := ["right", ".", "procedures", ".", "items", "(", "index", ")", ".", "effects", ".", "direct_uses", "(", "operation", ")"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
