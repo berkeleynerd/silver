@@ -2811,6 +2811,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       and then Raw_Scan.Space_End (Text, Item.First + 1) = Item.Last)
      with Ghost => Static;
 
+   function Raw_Digits (Text : Raw_Bytes.Sequence; Item : Raw_Scan.Span) return Boolean is
+     (Raw_Scan.Valid (Text, Item)
+      and then (for all I in Text =>
+        (if I >= Item.First and then I <= Item.Last then Raw_Bytes.Get (Text, I) in '0' .. '9')))
+     with Ghost => Static;
+
    function Raw_Positive_Number (Text : Raw_Bytes.Sequence; Item : Raw_Scan.Span) return Boolean is
      (Raw_Digits (Text, Item)
       and then (for some I in Text =>
@@ -2965,12 +2971,6 @@ package body Silver_Library_Reports with SPARK_Mode => On is
           else (if Raw_Function_Name (Text, Name, Source, Functions, Functions.Count, Context => Context) /= Unknown then Raw_Function_Name (Text, Name, Source, Functions, Functions.Count, Context => Context)
            else Raw_Procedure_Name (Text, Name, Source, Procedures, Procedures.Count, Context => Context)));
       begin (if Raw_Location (Text, Entity, Kind, Source => Source, Context => Context) then Kind else Unknown));
-
-   function Raw_Digits (Text : Raw_Bytes.Sequence; Item : Raw_Scan.Span) return Boolean is
-     (Raw_Scan.Valid (Text, Item)
-      and then (for all I in Text =>
-        (if I >= Item.First and then I <= Item.Last then Raw_Bytes.Get (Text, I) in '0' .. '9')))
-     with Ghost => Static;
 
    function Raw_Nonempty_String (Text : Raw_Bytes.Sequence; Item : Raw_Scan.Span) return Boolean is
      (Raw_Scan.Valid (Text, Item) and then Item.Last - Item.First > 1
