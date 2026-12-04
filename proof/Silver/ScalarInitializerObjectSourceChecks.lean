@@ -1,8 +1,7 @@
 module
 
 public import Silver.OutputBodyCertificate
-public import Silver.ScalarInitializerNativeInteger
-public import Silver.ScalarInitializerNativeBoolean
+public import Silver.ScalarInitializerPrimitiveSourceChecks
 public import Silver.ScalarInitializerNativeTextObjects
 public import Silver.ScalarInitializerNativeArrayModels
 public import Silver.ScalarInitializerNativeArrayReads
@@ -18,20 +17,6 @@ set_option maxHeartbeats 10000000
 Every extraction ranges over the complete source, including forward declarations. -/
 
 namespace Silver.ScalarFunctions.Initializers
-
-namespace NativeInteger
-
-theorem actual_checked : Checked Silver.Source.outputBodyTokens := by
-  constructor <;> decide +kernel
-
-end NativeInteger
-
-namespace NativeBoolean
-
-theorem actual_checked : Checked Silver.Source.outputBodyTokens := by
-  constructor <;> decide +kernel
-
-end NativeBoolean
 
 namespace NativeTextObjects
 
