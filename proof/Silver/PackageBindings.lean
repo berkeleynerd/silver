@@ -102,6 +102,7 @@ structure Routine where
   deriving DecidableEq, Repr
 
 structure Metadata where
+  ioLoaded : Bool := false
   directUses : Names.OperationSet := {}
   nameFirst : Nat := 0
   nameAfter : Nat := 0

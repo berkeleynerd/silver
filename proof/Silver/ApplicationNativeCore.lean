@@ -157,6 +157,7 @@ inductive Field : Ty → Ty → Type
   | procedureFormalTypeId : Field .procedureFormal .number
   | procedureFormalMode : Field .procedureFormal .mode
   | contextAfter : Field .contextClauses .number
+  | contextIOWith : Field .contextClauses .truth
   | contextArgumentsWith : Field .contextClauses .truth
   | scanResultState : Field .scanResult .state
   | scanResultAssigned : Field .scanResult .truth
@@ -220,6 +221,7 @@ inductive Field : Ty → Ty → Type
   | stateAssignedInFunctions : Field .state .truth
   | infoNameFirst : Field .metadata .number
   | infoNameAfter : Field .metadata .number
+  | infoIOLoaded : Field .metadata .truth
   | infoBodyNameFirst : Field .metadata .number
   | infoBodyNameAfter : Field .metadata .number
   | infoCompleted : Field .metadata .number
@@ -357,6 +359,7 @@ def Field.name : Field a b → String
   | .procedureFormalTypeId => "type_id"
   | .procedureFormalMode => "mode"
   | .contextAfter => "after"
+  | .contextIOWith => "io_with"
   | .contextArgumentsWith => "arguments_with"
   | .scanResultState => "state"
   | .scanResultAssigned => "assigned"
@@ -420,6 +423,7 @@ def Field.name : Field a b → String
   | .stateAssignedInFunctions => "assigned_in_functions"
   | .infoNameFirst => "name_first"
   | .infoNameAfter => "name_after"
+  | .infoIOLoaded => "io_loaded"
   | .infoBodyNameFirst => "body_name_first"
   | .infoBodyNameAfter => "body_name_after"
   | .infoCompleted => "completed"
@@ -557,6 +561,7 @@ def Field.get : Field a b → a.meaning → b.meaning
   | .procedureFormalTypeId, value => value.typeId
   | .procedureFormalMode, value => value.mode
   | .contextAfter, value => value.after
+  | .contextIOWith, value => value.ioWith
   | .contextArgumentsWith, value => value.argumentsWith
   | .scanResultState, value => value.state
   | .scanResultAssigned, value => value.assigned
@@ -620,6 +625,7 @@ def Field.get : Field a b → a.meaning → b.meaning
   | .stateAssignedInFunctions, value => value.assignedInFunctions
   | .infoNameFirst, value => value.nameFirst
   | .infoNameAfter, value => value.nameAfter
+  | .infoIOLoaded, value => value.ioLoaded
   | .infoBodyNameFirst, value => value.bodyNameFirst
   | .infoBodyNameAfter, value => value.bodyNameAfter
   | .infoCompleted, value => value.completed
@@ -760,6 +766,7 @@ def Field.set : Field a b → a.meaning → b.meaning → a.meaning
   | .procedureFormalTypeId, value, item => {value with typeId := item}
   | .procedureFormalMode, value, item => {value with mode := item}
   | .contextAfter, value, item => {value with after := item}
+  | .contextIOWith, value, item => {value with ioWith := item}
   | .contextArgumentsWith, value, item => {value with argumentsWith := item}
   | .scanResultState, value, item => {value with state := item}
   | .scanResultAssigned, value, item => {value with assigned := item}
@@ -823,6 +830,7 @@ def Field.set : Field a b → a.meaning → b.meaning → a.meaning
   | .stateAssignedInFunctions, value, item => {value with assignedInFunctions := item}
   | .infoNameFirst, value, item => {value with nameFirst := item}
   | .infoNameAfter, value, item => {value with nameAfter := item}
+  | .infoIOLoaded, value, item => {value with ioLoaded := item}
   | .infoBodyNameFirst, value, item => {value with bodyNameFirst := item}
   | .infoBodyNameAfter, value, item => {value with bodyNameAfter := item}
   | .infoCompleted, value, item => {value with completed := item}

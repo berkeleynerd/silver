@@ -12,6 +12,7 @@ open ApplicationNative
 open ApplicationPackageProcedure
 
 inductive Fn : Ty → Type
+  | readContext : Fn (.arrow .source (.arrow .number .contextClauses))
   | validState : Fn (.arrow .source (.arrow .state .truth))
   | packageWord : Fn (.arrow .source (.arrow .number (.arrow .spelling .number)))
   | skipAt : Fn (.arrow .source (.arrow .number .number))
@@ -23,6 +24,7 @@ inductive Fn : Ty → Type
   | objectAt : Fn (.arrow .source (.arrow .state (.arrow .metadata .objectResult)))
 
 def functionNames : FunctionNames Fn
+  | _, .readContext => ["names", ".", "read_context"]
   | _, .validState => ["valid_state"]
   | _, .packageWord => ["package_word"]
   | _, .skipAt => ["skip_at"]
@@ -34,6 +36,7 @@ def functionNames : FunctionNames Fn
   | _, .objectAt => ["package_object_at"]
 
 def modelFunctions (calls : ApplicationPackageBodies.UnitCalls) : Calls Fn
+  | _, .readContext => calls.readContext
   | _, .validState => calls.validState
   | _, .packageWord => calls.packageWord
   | _, .skipAt => calls.skipAt
@@ -64,20 +67,30 @@ abbrev same (first last : Expr Fn .number) : Expr Fn .truth :=
   .app (.app (.app (.function .sameName) text) (.nameSpan first last))
     (.nameSpan (.field .infoNameFirst info) (.field .infoNameAfter info))
 
+abbrev bodyFirst : Expr Fn .number := .field .unitFirst (.index .unit info (.unitKind .packageBody))
+abbrev clauses : Expr Fn .contextClauses := .variable "clauses"
+
 def declarations : List (Declaration Fn) := [
+  {
+    type := .contextClauses
+    name := "clauses"
+    typeName := ["names", ".", "context_result"]
+    constant := true
+    initial := some (.app (.app (.function .readContext) text) bodyFirst)},
   {
     type := .number
     name := "first"
     typeName := ["literal_position"]
     constant := true
-    initial := some (skip (word (word (.field .unitFirst (.index .unit info (.unitKind .packageBody))) "package") "body"))},
+    initial := some (skip (word (word (.field .contextAfter clauses) "package") "body"))},
   {
     type := .number
     name := "last"
     typeName := ["literal_position"]
     constant := true
     initial := some (after (.variable "first"))},
-  {type := .state, name := "globals", typeName := ["parser_state"], initial := some (.variable "exports")},
+  {type := .state, name := "globals", typeName := ["parser_state"],
+    initial := some (.update (.variable "exports") (.one .stateContextFirst bodyFirst))},
   {type := .objectResult, name := "object", typeName := ["package_object_result"], initial := none},
   {
     type := .number
@@ -118,6 +131,8 @@ def routineLoopBody : ApplicationPackageProcedure.Command Fn := .list [
 def prefixCommands : ApplicationPackageProcedure.Command Fn := .list [
   .assign (.variable "accepted") (.truth false),
   .choose (.not (same (.variable "first") (.variable "last"))) .returned .nothing,
+  .assign (.field .infoIOLoaded (.variable "info"))
+    (.eagerOr (.field .contextIOWith clauses) (.field .contextArgumentsWith clauses)),
   .assign (.field .infoBodyNameFirst (.variable "info")) (.variable "first"),
   .assign (.field .infoBodyNameAfter (.variable "info")) (.variable "last"),
   .assign (.field .statePosition (.variable "globals"))

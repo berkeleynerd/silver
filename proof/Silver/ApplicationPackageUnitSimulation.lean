@@ -191,18 +191,21 @@ theorem loops_simulation {calls : UnitCalls} {text : Source} {fuel : Nat} {local
       simpa only [routinesStable.1] using footerStep_simulation calls routines.locals
 
 theorem initializedLocals_fields (calls : UnitCalls) (locals : Locals) :
+    let bodyFirst := ((locals .metadata "info").units .packageBody).first
+    let clauses := calls.readContext (locals .source "text") bodyFirst
     let first := calls.skipAt (locals .source "text") (calls.packageWord (locals .source "text")
-      (calls.packageWord (locals .source "text") ((locals .metadata "info").units .packageBody).first "package") "body")
+      (calls.packageWord (locals .source "text") clauses.after "package") "body")
     let updated := initializedLocals calls locals
     updated .source "text" = locals .source "text" ∧
       updated .metadata "info" = locals .metadata "info" ∧
-      updated .state "globals" = locals .state "exports" ∧
+      updated .state "globals" = {locals .state "exports" with contextFirst := bodyFirst} ∧
       updated .number "first" = first ∧
-      updated .number "last" = calls.nameAfter (locals .source "text") first := by
+      updated .number "last" = calls.nameAfter (locals .source "text") first ∧
+      updated .contextClauses "clauses" = clauses := by
   dsimp only [initializedLocals, declarations, Declaration.eval, Declaration.names, List.foldl,
-    Expr.eval, modelFunctions, Field.get, Index.get, Locals.set, skip, word, after, text,
-    info, Initialization.value]
-  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+    Expr.eval, Updates.eval, modelFunctions, Field.get, Field.set, Index.get, Locals.set,
+    skip, word, after, text, info, bodyFirst, clauses, Initialization.value]
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 theorem prefixStep_stable (calls : UnitCalls) (locals : Locals) :
     Stable (locals .source "text") (prefixStep calls locals).locals := by
@@ -219,7 +222,7 @@ theorem startUnit_simulation (calls : UnitCalls) (locals : Locals) :
   let updated := initializedLocals calls locals
   change startUnit calls _ _ _ = if (prefixStep calls updated).returned then _ else _
   dsimp only [prefixStep, Locals.set]
-  simp only [updated, fields.1, fields.2.1, fields.2.2.1, fields.2.2.2.1, fields.2.2.2.2]
+  simp only [updated, fields.1, fields.2.1, fields.2.2.1, fields.2.2.2.1, fields.2.2.2.2.1, fields.2.2.2.2.2]
   dsimp only [startUnit]
   split
   · simp_all [observed, Locals.set]

@@ -22,12 +22,28 @@ def prefixStep (calls : UnitCalls) (locals : Locals) : Outcome :=
   if !calls.sameName (locals .source "text") ⟨first, last⟩ ⟨original.nameFirst, original.nameAfter⟩ then
     ⟨locals, true⟩
   else
-    let info := {original with bodyNameFirst := first, bodyNameAfter := last}
+    let clauses := locals .contextClauses "clauses"
+    let info := {original with ioLoaded := clauses.ioWith || clauses.argumentsWith, bodyNameFirst := first, bodyNameAfter := last}
     let globals := {locals .state "globals" with
       position := calls.sparkPragmaAfter (locals .source "text")
         (calls.takeToken (locals .source "text") last (.word "is"))}
     let updated := (locals.set .metadata "info" info).set .state "globals" globals
     ⟨updated, decide (globals.position = 0)⟩
+
+/-- A matching name writes the parsed IO observation before testing the
+pragma cursor. A mismatched name retains the incoming metadata. -/
+theorem prefixStep_info (calls : UnitCalls) (locals : Locals) :
+    let original := locals .metadata "info"
+    let first := locals .number "first"
+    let last := locals .number "last"
+    let clauses := locals .contextClauses "clauses"
+    (prefixStep calls locals).locals .metadata "info" =
+      if calls.sameName (locals .source "text") ⟨first, last⟩ ⟨original.nameFirst, original.nameAfter⟩ then
+        {original with ioLoaded := clauses.ioWith || clauses.argumentsWith, bodyNameFirst := first, bodyNameAfter := last}
+      else original := by
+  cases matched : calls.sameName (locals .source "text") ⟨locals .number "first", locals .number "last"⟩
+      ⟨(locals .metadata "info").nameFirst, (locals .metadata "info").nameAfter⟩ <;>
+    simp [prefixStep, Locals.set, matched]
 
 def footerStep (calls : UnitCalls) (locals : Locals) : Outcome :=
   let text := locals .source "text"
@@ -44,7 +60,7 @@ local macro "reduce_unit_prefix" : tactic => `(tactic|
   (dsimp only [prefixCommands, prefixStep, ApplicationPackageProcedure.Command.list, List.foldr,
     ApplicationPackageProcedure.Command.eval, Outcome.bind, Place.set, Place.expression,
     Expr.eval, modelFunctions, Field.get, Field.set, Locals.set, text, info, globals,
-    same, position, token]
+    same, position, token, clauses]
    simp_all))
 
 theorem prefixCommands_meaning (calls : UnitCalls) (fuel : Nat) (locals : Locals) :
