@@ -20,7 +20,9 @@ theorem ArmWalk.decoded {file p child scope state finish} (walk : ArmWalk (file 
     have restored : finish.value = negativeScan item := congrArg Statement.Arms.value last
     have negative : finish.value.scan.facts = item.whenFalse := by rw [restored]; rfl
     have position : finish.value.scan.position = item.branch.scan.position := by rw [restored]; rfl
-    have permission : finish.value.allowProcedureCalls = state.value.allowProcedureCalls := by rw [restored]; exact yes.flag
+    have permission : finish.value.allowProcedureCalls = state.value.allowProcedureCalls := by
+      rw [restored]
+      exact yes.flag.trans (positiveScan_permission p scope state)
     have noEntry := frame.otherwise finish.value negative (position ▸ yes.entry.started) (position ▸ yes.entry.bounded)
     have reached := Nat.le_trans (Nat.le_of_lt visit.advances) yes.forward
     have noStates := states.forward (after := finish.value) (position ▸ reached)
@@ -52,7 +54,9 @@ theorem ArmWalk.decoded {file p child scope state finish} (walk : ArmWalk (file 
       rw [selected]
       exact states.forward (Nat.le_trans reached (Nat.le_of_lt progress))
     obtain ⟨rest, arms⟩ := ih closing nextEntry nextStates
-    have nextFlag : next.value.allowProcedureCalls = state.value.allowProcedureCalls := by rw [selected]; exact yes.flag
+    have nextFlag : next.value.allowProcedureCalls = state.value.allowProcedureCalls := by
+      rw [selected]
+      exact yes.flag.trans (positiveScan_permission p scope state)
     have falseFacts : next.value.scan.facts = item.whenFalse := by rw [selected]; rfl
     let remaining := Ordinary.withFacts after rest
     have no := arms.reading next.value remaining rfl rfl rfl rfl

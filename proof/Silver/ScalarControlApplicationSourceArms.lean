@@ -88,7 +88,9 @@ theorem ArmWalk.source_blocks {file p scope state finish} (walk : ArmWalk (file 
     have restored : finish.value = negativeScan item := congrArg Statement.Arms.value last
     have negative : finish.value.scan.facts = item.whenFalse := by rw [restored]; rfl
     have position : finish.value.scan.position = item.branch.scan.position := by rw [restored]; rfl
-    have permission : finish.value.allowProcedureCalls = state.value.allowProcedureCalls := by rw [restored]; exact yes.flag
+    have permission : finish.value.allowProcedureCalls = state.value.allowProcedureCalls := by
+      rw [restored]
+      exact yes.flag.trans (positiveScan_permission p scope state)
     have noEntry := frame.otherwise finish.value negative (position ▸ yes.entry.started) (position ▸ yes.entry.bounded)
     have reached := Nat.le_trans (Nat.le_of_lt visit.advances) yes.forward
     have noStates := states.forward (after := finish.value) (position ▸ reached)
@@ -103,7 +105,7 @@ theorem ArmWalk.source_blocks {file p scope state finish} (walk : ArmWalk (file 
         (.alternative scope finish)) := by
       simp only [sourceArms, visit.read_eq, frame.read entry.bounded, bind, Option.bind_some, stopped]
     have yesInput : item.branch = body p scope (positiveScan p scope state) .arm true := visit.called
-    rw [← yesInput] at yesCode
+    rw [← yesInput, positiveScan_permission] at yesCode
     refine ⟨_, _, SourceTree.Trace.conditional node left right, FlowDomain.join entry family (flow_domain yes.entry)
       (flow_domain returned), permitted.trans (flag.trans permission), afterFlow.trans (finish_join visit _), ?_⟩
     intro before out initial final initialMasks finalMasks
@@ -116,7 +118,7 @@ theorem ArmWalk.source_blocks {file p scope state finish} (walk : ArmWalk (file 
     obtain ⟨positive, left, yesCode⟩ := tails (stop := .arm) (Nat.lt_of_le_of_lt forward visit.advances)
       frame.entered (states.forward (Nat.le_of_lt visit.advances)) (by change (tailOf (scan p) scope (positiveScan p scope state) .arm true).scan.position ≠ 0; rw [← visit.called]; exact visit.present)
     have yesInput : item.branch = body p scope (positiveScan p scope state) .arm true := visit.called
-    rw [← yesInput] at yesCode
+    rw [← yesInput, positiveScan_permission] at yesCode
     obtain ⟨advance, selected⟩ := exit_continued again
     let neg := negativeScan item
     have noEntry := frame.otherwise neg rfl yes.entry.started yes.entry.bounded
@@ -127,7 +129,9 @@ theorem ArmWalk.source_blocks {file p scope state finish} (walk : ArmWalk (file 
     have nextForward : state.value.scan.position ≤ next.value.scan.position := by
       rw [selected]; exact Nat.le_trans reached (Nat.le_of_lt progress)
     obtain ⟨rest, alternative, right, arms⟩ := ih closing (Nat.le_trans forward nextForward) nextEntry (states.forward nextForward)
-    have nextFlag : next.value.allowProcedureCalls = state.value.allowProcedureCalls := by rw [selected]; exact yes.flag
+    have nextFlag : next.value.allowProcedureCalls = state.value.allowProcedureCalls := by
+      rw [selected]
+      exact yes.flag.trans (positiveScan_permission p scope state)
     have falseFacts : next.value.scan.facts = item.whenFalse := by rw [selected]; rfl
     let remaining := Ordinary.withFacts after rest
     have no := arms.reading next.value remaining rfl rfl rfl rfl
