@@ -400,6 +400,64 @@ ARGUMENT_OPERATIONS = {name: "Silver_Arguments." + name for name in
                        ("First_Or_Default", "Input_Is_Valid", "Reject")}
 APPLICATION_OPERATIONS = OUTPUT_OPERATIONS | ARGUMENT_OPERATIONS
 OUTPUT_GLOBALS = ("Written_Bytes", "Written_Count", "Flushed", "Succeeded")
+SELECTED_RUNTIME_PACKAGES = {
+    "silver_io": "Silver_IO", "silver_arguments": "Silver_Arguments",
+    "silver_output_libc": "Silver_Output_Libc", "silver_runtime": "Silver_Runtime",
+}
+SELECTED_RUNTIME_FILES = {p + ".ads" for p in SELECTED_RUNTIME_PACKAGES} | {
+    "silver_io.adb", "silver_arguments.adb"}
+
+
+def audit_selected_runtime(unit: str, report: dict) -> None:
+    """Match the compiler's exact four report inventories and required postconditions."""
+    root = SELECTED_RUNTIME_PACKAGES[unit]
+    owned = {root}
+    spec = set()
+    imports = set()
+    required_posts = set()
+    if unit in ("silver_output_libc", "silver_runtime"):
+        spec = TRUSTED_IMPORT_ENTITIES[unit]
+    elif unit == "silver_io":
+        required_posts = set(OUTPUT_OPERATIONS.values())
+        owned |= required_posts
+        imports = TRUSTED_IMPORT_ENTITIES["silver_output_libc"]
+    else:
+        owned |= set(ARGUMENT_OPERATIONS.values()) | {"Silver_Arguments.Is_Message"}
+        required_posts = {"Silver_Arguments.First_Or_Default"}
+        imports = {"Silver_Output_Libc.Set_Exit_Status", "Silver_Runtime.Argument_Count",
+                   "Silver_Runtime.Argument"}
+    entities = report["entities"]
+    names = {key: item.get("name") for key, item in entities.items()}
+    require(len(names) == len(set(names.values())) and set(names.values()) == owned | spec | imports,
+            f"{unit}: unexpected selected runtime entity inventory")
+    require(report["spark"] == {key: ("spec" if name in spec else "all")
+                                for key, name in names.items() if name in owned | spec},
+            f"{unit}: unexpected selected runtime coverage")
+    for key, name in names.items():
+        file = ("silver_arguments.adb" if name == "Silver_Arguments.Is_Message"
+                else name.split(".")[0].lower() + ".ads")
+        locations = entities[key].get("sloc")
+        require(isinstance(locations, list) and len(locations) == 1 and isinstance(locations[0], dict)
+                and locations[0].get("file") == file
+                and all(type(locations[0].get(k)) is int and locations[0][k] > 0 for k in ("line", "column")),
+                f"{unit}: unexpected selected runtime declaration")
+    require(report.get("warn_error") == [], f"{unit}: unexpected selected runtime warning")
+    postconditions = set()
+    for section in ("flow", "proof"):
+        checks = report.get(section)
+        require(isinstance(checks, list) and (not required_posts or bool(checks)),
+                f"{unit}: missing selected runtime {section} checks")
+        for check in checks:
+            require(isinstance(check, dict) and type(check.get("entity")) is int and check["entity"] > 0
+                    and check.get("severity") == "info" and check.get("how_proved") in ("flow", "prover", "trivial")
+                    and check.get("file") in SELECTED_RUNTIME_FILES
+                    and isinstance(check.get("rule"), str) and bool(check["rule"])
+                    and all(type(check.get(k)) is int and check[k] > 0 for k in ("line", "col"))
+                    and not any(k in check for k in ("suppressed", "justification", "justified", "annot_kind", "justif_msg")),
+                    f"{unit}: unexpected selected runtime check")
+            if section == "proof" and check["rule"] == "VC_POSTCONDITION":
+                postconditions.add(names.get(f" {check['entity']}", names.get(str(check["entity"]))))
+    require(required_posts <= postconditions, f"{unit}: missing required runtime postcondition")
 
 
 def application_runtime_inventory(runtime: Mapping | None, inventory: dict, *,
@@ -446,30 +504,26 @@ def procedure_writes_formal(inventory: dict, owner: str) -> bool:
             or any(mode == "in out" for _, mode in inventory["source_formals"].get(owner, ())))
 
 
-def runtime_output_messages(owner: str, inventory: dict, runtime: dict, *,
-                            package: bool, imported_runtime: dict | None) -> set[str]:
-    """Select producer spellings and callee effects for this diagnostic owner."""
+def runtime_output_target(target: str, callee: str, owner: str, inventory: dict, runtime: dict, *,
+                          package: bool, imported_runtime: dict | None) -> bool:
+    """Check the producer's exact global spelling and eligible procedure effects."""
+    if not any(target == (ghost if runtime["io_loaded"] else "silver_io." + ghost.lower())
+               for ghost in OUTPUT_GLOBALS):
+        return False
     if owner == "main" and not package:
-        direct = runtime["owner"]
-        printers = runtime["may_output"]
-        if imported_runtime is not None:
-            printers = printers | imported_runtime["may_output"]
-    elif owner in inventory["procedure_names"]:
-        name = inventory["spelling"][owner]
-        direct = runtime["direct"][name]
-        printers = set()
-        if name in runtime["may_output"]:
-            for earlier in inventory["procedures"]:
-                if earlier == name:
-                    break
-                if earlier in runtime["may_output"]:
-                    printers.add(earlier)
-    else:
-        return set()
-    callees = printers | (direct & OUTPUT_OPERATIONS.keys())
-    return {f'"{ghost if runtime["io_loaded"] else "silver_io." + ghost.lower()}" '
-            f'is set by "{callee}" but not used after the call'
-            for ghost in OUTPUT_GLOBALS for callee in callees}
+        return ((callee in OUTPUT_OPERATIONS and callee in runtime["owner"])
+                or callee in runtime["may_output"]
+                or (imported_runtime is not None and callee in imported_runtime["may_output"]))
+    if owner not in inventory["procedure_names"]:
+        return False
+    name = inventory["spelling"][owner]
+    if callee in OUTPUT_OPERATIONS and callee in runtime["direct"][name]:
+        return True
+    if name not in runtime["may_output"] or callee not in runtime["may_output"]:
+        return False
+    # Metadata preserves the earlier-only order within this procedure's unit.
+    order = tuple(inventory["procedures"])
+    return order.index(callee) < order.index(name)
 
 
 def audit_reports(report_dir: Path, expected_units: set[str],
@@ -573,6 +627,9 @@ def audit_reports(report_dir: Path, expected_units: set[str],
             signed_conversion_entities(signed_conversion_instance))
     require(application_kind in (None, "static", "argument", "assigned", "selected"),
             "unknown application report policy")
+    if application_kind is not None and expected_units & SELECTED_RUNTIME_PACKAGES.keys():
+        require(SELECTED_RUNTIME_PACKAGES.keys() <= expected_units,
+                "application: incomplete selected runtime report set")
     require((not application_functions and not application_procedures and not application_formals
              and application_runtime is None)
             or application_kind is not None,
@@ -627,6 +684,8 @@ def audit_reports(report_dir: Path, expected_units: set[str],
         require(isinstance(coverage, dict) and bool(coverage), f"{unit}: no SPARK coverage")
         package_report = package_inventory is not None and unit == package_unit
         application = application_kind is not None and (unit == "main" or package_report)
+        if application_kind is not None and unit in SELECTED_RUNTIME_PACKAGES:
+            audit_selected_runtime(unit, report)
         unit_kind = ("assigned" if package_assigned else "static") if package_report else application_kind
         assignment = application and unit_kind in ("assigned", "selected")
         comparison = application
@@ -860,18 +919,17 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                     stats["initialization_checks"] += 1
                 advisory = application and key == "flow" and not termination and not initialization
                 if advisory:
-                    unused_match = re.fullmatch(
-                        r'"([A-Za-z](?:[A-Za-z0-9]|_[A-Za-z0-9])*)" is set by "([^\"]+)"'
-                        r' but not used after the call', record.get("message", {}).get("text", ""))
-                    unused_call = (unused_match is not None and len(unused_match[1]) <= 4096
-                                   and len(unused_match[2]) <= 4096 and unused_match[2] in bare_callees)
                     owner = entities.get(f" {record.get('entity')}", entities.get(str(record.get("entity")), {}))
                     owner_name = owner.get("name", "").lower()
-                    output_messages = runtime_output_messages(
-                        owner_name, inventory, runtime, package=package_report,
-                        imported_runtime=None if package_report else package_runtime)
                     message = record.get("message", {}).get("text", "")
-                    unused_call = unused_call or message in global_output_messages or message in output_messages
+                    unused_match = re.fullmatch(r'"([^"]+)" is set by "([^"]+)" but not used after the call', message)
+                    unused_call = message in global_output_messages
+                    if unused_match is not None:
+                        target, callee = unused_match.groups()
+                        unused_call = (unused_call or (callee in bare_callees and len(target) <= 4096
+                            and re.fullmatch(r"[A-Za-z](?:[A-Za-z0-9]|_[A-Za-z0-9])*", target) is not None)
+                            or runtime_output_target(target, callee, owner_name, inventory, runtime,
+                                package=package_report, imported_runtime=None if package_report else package_runtime))
                     no_effect = (record.get("rule") == "INEFFECTIVE" and owner_name in procedure_names
                                  and message == f'subprogram "{callable_spelling[owner_name]}" has no effect')
                     inout_only_read = (record.get("rule") == "INOUT_ONLY_READ"

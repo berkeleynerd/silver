@@ -6,6 +6,7 @@ import copy
 import gzip
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
@@ -209,6 +210,55 @@ class ProcedureRuntimeEvidenceTests(unittest.TestCase):
         file.write_text(json.dumps(value))
         with self.assertRaisesRegex(EvidenceError, "suppressed SARIF diagnostic"):
             self.audit("package")
+
+    def test_required_runtime_postconditions_survive_consistent_totals_and_sarif(self):
+        directory = self.directories["import_only"]
+        for unit, callee in (("silver_io", "Silver_IO.Put"), ("silver_io", "Silver_IO.Put_Line"),
+                             ("silver_arguments", "Silver_Arguments.First_Or_Default")):
+            with self.subTest(callee=callee):
+                report_file = directory / (unit + ".spark")
+                sarif_file = directory / "gnatprove.sarif"
+                summary_file = directory / "gnatprove.out"
+                originals = {p: p.read_bytes() for p in (report_file, sarif_file, summary_file)}
+                report = json.loads(originals[report_file])
+                witness = next(r for r in report["proof"] if r["rule"] == "VC_POSTCONDITION"
+                               and report["entities"][f" {r['entity']}"]["name"] == callee)
+                report["proof"].remove(witness)
+                sarif = json.loads(originals[sarif_file])
+                results = sarif["runs"][0]["results"]
+                matches = [r for r in results if r["ruleId"] == witness["rule"] and
+                           r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"] == witness["file"]
+                           and r["locations"][0]["physicalLocation"]["region"] ==
+                           {"startLine": witness["line"], "startColumn": witness["col"]}]
+                self.assertEqual(len(matches), 1)
+                results.remove(matches[0])
+                summary = re.sub(r"(?m)^Functional Contracts .*$", "Functional Contracts 4 . 4 . .",
+                                 originals[summary_file].decode())
+                summary = re.sub(r"(?m)^Total .*$", "Total 65 19 46 . .", summary)
+                try:
+                    report_file.write_text(json.dumps(report))
+                    sarif_file.write_text(json.dumps(sarif))
+                    summary_file.write_text(summary)
+                    with self.assertRaisesRegex(EvidenceError, "missing required runtime postcondition"):
+                        self.audit("import_only")
+                finally:
+                    for path, data in originals.items():
+                        path.write_bytes(data)
+
+    def test_selecting_runtime_requires_all_four_reports_and_exact_origins(self):
+        directory = self.directories["import_only"]
+        file = directory / "silver_output_libc.spark"
+        original = file.read_bytes()
+        file.unlink()
+        with self.assertRaisesRegex(EvidenceError, "incomplete selected runtime report set"):
+            audit_reports(directory, (RUNTIME_UNITS - {"silver_output_libc"}) | {"main", "device"},
+                          {"silver_runtime"}, **source_inventory("import_only"))
+        report = json.loads(original)
+        imported = next(e for e in report["entities"].values() if e["name"] == "Silver_Output_Libc.Flush")
+        imported["sloc"][0]["file"] = "silver_io.ads"
+        file.write_text(json.dumps(report))
+        with self.assertRaisesRegex(EvidenceError, "unexpected selected runtime declaration"):
+            self.audit("import_only")
 
 
 class ProcedureRuntimeNativeReportTests(unittest.TestCase):
