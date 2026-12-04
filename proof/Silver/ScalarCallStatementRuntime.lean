@@ -2,7 +2,7 @@ module
 
 public import Silver.ScalarExpressionFunctionBody
 public import Silver.PackageSharedCallSafety
-public import Silver.ScalarProcedureInvocation
+public import Silver.ScalarLocalProcedureTable
 
 @[expose] public section
 
@@ -48,8 +48,11 @@ theorem Runtime.Fits.enterProcedure {s : Runtime} {ctx layout schema flow}
 
 structure Environment where
   functions : ExpressionFunctions.Prefix
-  procedures : ScalarProcedures.Environment
+  procedures : ScalarProcedures.LocalTable
   library : RoutineLibrary
+
+def Runtime.finishProcedure (s : Runtime) (shared : SharedState) (result : ScalarProcedures.Return) : Runtime :=
+  {s with shared, effects := s.effects ++ result.events}
 
 def Runtime.write (s : Runtime) (layout : FrameLayout) (target : Target) (value : ScalarFunctions.Value) : Runtime :=
   {s with shared := s.shared.write (layout.place (ScalarProcedures.targetCell target)) value}
@@ -63,6 +66,10 @@ structure Runtime.Agrees (cells : List Cell) (left right : Runtime) : Prop where
   input : right.input = left.input
   inputValid : right.inputValid = left.inputValid
   effects : right.effects = left.effects
+
+theorem Runtime.Agrees.world {cells left right} (same : Runtime.Agrees cells left right) :
+    right.world = left.world := by
+  simp only [Runtime.world, same.input, same.inputValid]
 
 theorem Runtime.Agrees.enterProcedure {cells left right} (same : Runtime.Agrees cells left right)
     (world : ScalarProcedures.World) :

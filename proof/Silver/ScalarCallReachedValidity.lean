@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarCallReachedComparisons
+public import Silver.ProcedureContextOperations
 
 @[expose] public section
 
@@ -9,18 +10,17 @@ open Predicate Compose Compose.Expressions
 
 /-- The native primary tries the predefined validity call only after the
 object, array component and visible user-call alternatives have failed. -/
-def validityAfter (text : Source) (ctx : ParseContext) (p : Nat) : Nat :=
-  callAfter text ctx.names p .validity ctx.scalarNames ctx.arrayTable (ctx.validityHidden text)
-    ctx.booleanNames ctx.contextFirst ctx.packageFirst ctx.packageAfter
+def validityAfter (text : Source) (ctx : ParseContext) (p : Nat) (mask : PackageBindings.NameSpan) : Nat :=
+  ctx.callAfter text p .validity mask
 
 def validityReading (facts : ActiveFlow) (after : Nat) : ConditionReading :=
   ⟨inheritedCondition after .inputValid, {facts with path := facts.path.assumeValid}, {facts with path := facts.path.assumeInvalid}⟩
 
-def validityPrimary (text : Source) (ctx : ParseContext) : ConditionGrammar text where
-  read := fun facts p => if p ≠ 0 ∧ ctx.hasArguments = true ∧ validityAfter text ctx p ≠ 0 then
-    some (validityReading facts (validityAfter text ctx p)) else none
-  At := fun facts p r => p ≠ 0 ∧ ctx.hasArguments = true ∧ validityAfter text ctx p ≠ 0 ∧
-    validityReading facts (validityAfter text ctx p) = r
+def validityPrimary (text : Source) (ctx : ParseContext) (mask : PackageBindings.NameSpan) : ConditionGrammar text where
+  read := fun facts p => if p ≠ 0 ∧ ctx.argumentEffectsAllowed = true ∧ validityAfter text ctx p mask ≠ 0 then
+    some (validityReading facts (validityAfter text ctx p mask)) else none
+  At := fun facts p r => p ≠ 0 ∧ ctx.argumentEffectsAllowed = true ∧ validityAfter text ctx p mask ≠ 0 ∧
+    validityReading facts (validityAfter text ctx p mask) = r
   recognizes := by
     intro facts p r _
     split
@@ -32,16 +32,14 @@ def validityPrimary (text : Source) (ctx : ParseContext) : ConditionGrammar text
         exact False.elim (no ⟨nz, args, yes⟩)
   bounds := by
     rintro facts p r bounded ⟨_, _, nonzero, rfl⟩
-    exact ⟨model_callAfter_advances text ctx.names p .validity bounded nonzero,
-      model_callAfter_valid text ctx.names p .validity bounded (ctx.validityHidden text)
-        ctx.booleanNames ctx.contextFirst ctx.packageFirst ctx.packageAfter⟩
+    exact (ctx.callAfter_range text p .validity mask bounded).resolve_left nonzero
 
-theorem validityPrimary_valid {file : OriginalFile} {ctx : ParseContext} {model : ActiveFlow → Flow} {bodies}
+theorem validityPrimary_valid {file : OriginalFile} {ctx : ParseContext} {model : ActiveFlow → Flow} {bodies mask}
     (path : ∀ facts, (model facts).path = facts.path)
     (update : ∀ (facts : ActiveFlow) value, model {facts with path := value} = {model facts with path := value}) :
-    (validityPrimary file.prefixBytes ctx).Valid ctx model bodies := by
+    (validityPrimary file.prefixBytes ctx mask).Valid ctx model bodies := by
   intro p facts r _ bounded compatible within source
-  have extent := (validityPrimary file.prefixBytes ctx).bounds bounded source
+  have extent := (validityPrimary file.prefixBytes ctx mask).bounds bounded source
   obtain ⟨_, arguments, _, rfl⟩ := source
   refine ⟨extent.1, extent.2, PayloadFacts.atom rfl arguments, ?_, ?_, ?_⟩
   · change some (Condition.refine (callerAt ctx).shape (callerAt ctx).analysis .inputValid (model facts)) = _
