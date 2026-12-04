@@ -3287,7 +3287,12 @@ is
    function Same_Parser_Procedure_Items
      (Left, Right : Procedures.Signature_Array) return Boolean is
      (Left'First = Right'First and then Left'Last = Right'Last
-      and then (for all Index in Procedures.Procedure_Index => Left (Index) = Right (Index)))
+      and then (for all Index in Procedures.Procedure_Index =>
+        Left (Index) = Right (Index)
+        and then Same_Parser_Subtype_Visibility
+          (Left (Index).Effects.Direct_Uses, Right (Index).Effects.Direct_Uses)
+        and then Same_Parser_Subtype_Visibility
+          (Left (Index).Effects.Transitive_Uses, Right (Index).Effects.Transitive_Uses)))
      with Ghost => Static, Global => null,
        Annotate => (GNATprove, Logical_Equal);
    function Same_Parser_Procedure_Formals
@@ -3373,6 +3378,21 @@ is
       pragma Assert (Static =>
         (for all Index in Procedures.Procedure_Index =>
           Left.Procedures.Items (Index) = Right.Procedures.Items (Index)));
+      pragma Assert (Static =>
+        (for all Index in Procedures.Procedure_Index =>
+          (for all Operation in Names.Operation_Kind =>
+            Left.Procedures.Items (Index).Effects.Direct_Uses (Operation) =
+              Right.Procedures.Items (Index).Effects.Direct_Uses (Operation)
+            and then Left.Procedures.Items (Index).Effects.Transitive_Uses (Operation) =
+              Right.Procedures.Items (Index).Effects.Transitive_Uses (Operation))));
+      pragma Assert (Static =>
+        (for all Index in Procedures.Procedure_Index =>
+          Same_Parser_Subtype_Visibility
+            (Left.Procedures.Items (Index).Effects.Direct_Uses,
+             Right.Procedures.Items (Index).Effects.Direct_Uses)
+          and then Same_Parser_Subtype_Visibility
+            (Left.Procedures.Items (Index).Effects.Transitive_Uses,
+             Right.Procedures.Items (Index).Effects.Transitive_Uses)));
       pragma Assert (Static => Same_Parser_Procedure_Items
         (Left.Procedures.Items, Right.Procedures.Items));
       pragma Assert (Static => Left.Procedures.Parameters = Right.Procedures.Parameters);
