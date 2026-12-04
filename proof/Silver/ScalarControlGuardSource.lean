@@ -92,8 +92,8 @@ private theorem level_targets {file : OriginalFile} {ctx catalog mask model bodi
   let ints := fun f => countedInteger (integerLevel file ctx catalog mask ctx.scalarNames (args f) mode)
   let leaf := reachedFlags file ctx catalog mask mode (fun f => (args f).input mode)
     (prior.integer .noElements) model bodies
-  let prim := conditionGroups (leaf.fallback (validityPrimary file.prefixBytes ctx)) (prior.condition mode)
-  have heads : HiddenTargets slot (leaf.fallback (validityPrimary file.prefixBytes ctx)) := by
+  let prim := conditionGroups (leaf.fallback (validityPrimary file.prefixBytes ctx mask)) (prior.condition mode)
+  have heads : HiddenTargets slot (leaf.fallback (validityPrimary file.prefixBytes ctx mask)) := by
     intro facts p r source
     rcases source with ordinary | ⟨_, _, _, _, rfl⟩
     · exact flag_targets ordinary
