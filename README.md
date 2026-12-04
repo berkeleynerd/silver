@@ -354,6 +354,10 @@ classify the exact unused-assignment advisory. All sequence policies classify
 two exact statically known predicate advisories and four exact overwritten ghost-output
 messages for each of Put and Put_Line. Local subprograms also permit the exact
 unused-formal advisory, and unused-copy-back advisories name a declared procedure.
+The pending procedure-effects extension adds source-owned no-effect procedure
+advisories and runtime ghost overwrites through eligible procedure calls, with
+per-unit runtime inventories and exact producer spellings/origins. Required
+runtime postcondition witnesses remain independently mandatory.
 The additional `INOUT_ONLY_READ` and `UNUSED_INITIAL_VALUE` flow advisories bind
 the exact declared local owner, formal spelling and eligible mode. The warning
 list separately classifies the pinned Image and array-initialization notes.
