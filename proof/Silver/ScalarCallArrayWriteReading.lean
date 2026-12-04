@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarCallArrayWriteStorage
 public import Silver.ScalarOutputBasicDispatch
+public import Silver.ApplicationScanReads
 
 @[expose] public section
 
@@ -31,9 +32,8 @@ def Reading.finish (r : Reading) (ctx : ParseContext) (catalog : Visibility.Cata
     (before : ApplicationScan) : ApplicationScan :=
   let reads := ReadEffects.complete ⟨ctx, catalog, none⟩ r.payload.subscript.value.term r.payload.subscript.value.nested
   let value := ReadEffects.complete ⟨ctx, catalog, none⟩ r.value.value.term r.value.value.nested
-  {before with
-    scan := {before.scan with position := r.value.after, assigned := true}
-    reads := PackageBindings.stateUnion before.reads (PackageBindings.stateUnion reads.stateReads value.stateReads)}
+  let written := before.withReadEffect (ScalarReadEffects.unionReads before.readEffect (ScalarReadEffects.unionReads reads value))
+  {written with scan := {before.scan with position := r.value.after, assigned := true}}
 
 theorem Reading.finishFacts {r : Reading} {text : Source} {ctx : ParseContext}
     {catalog : Visibility.Catalog} {before : ApplicationScan}

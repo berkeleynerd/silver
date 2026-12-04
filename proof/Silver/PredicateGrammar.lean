@@ -51,7 +51,7 @@ theorem form_reading_sound {source : Source} {form : Form}
       have bad : (!completed (rawBody source form).facts.path) = true := by
         cases h : completed (rawBody source form).facts.path <;> simp_all
       simp only [rawBody] at bad
-      rw [ite_eq_left (Or.inr bad)] at bodyPositive
+      rw [ite_eq_left (Or.inr (Or.inr (Or.inl bad)))] at bodyPositive
       exact False.elim (bodyPositive rfl)
   obtain ⟨events, headRead⟩ := tokens_sound source form.helper form.prefix initialScan prefixPositive
   have ranges := scanTokens_ranges source form.helper form.prefix initialScan ⟨domain.1, domain.2.1⟩ (initial_ranges source)

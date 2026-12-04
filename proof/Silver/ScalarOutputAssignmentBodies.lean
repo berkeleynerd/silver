@@ -76,7 +76,7 @@ def Kind.definition (kind : Kind) (ctx : ParseContext) (target : Nat) : NameSpan
 def Field.value (kind : Kind) : Field → List String
   | .position => expectedTokens "Value.After"
   | .assigned => ["true"]
-  | .reads => expectedTokens "Packages.Union (Scan.Reads, Value.Reads.State_Reads)"
+  | .reads => expectedTokens "Scalar_Expressions.Union_Reads (Scan.Reads, Value.Reads)"
   | .writes => expectedTokens "Packages.Union (Scan.Writes, Binding_Read (Catalog, No_Watched_Object, (Context." ++ [kind.row] ++
       expectedTokens ".Items (Target).First, Context." ++ [kind.row] ++ expectedTokens ".Items (Target).After), Functions." ++
       [match kind with | .integer => "integer_kind" | .boolean => "boolean_kind"] ++ expectedTokens ", False).State_Reads)"
@@ -86,7 +86,7 @@ def Field.update (kind : Kind) (ctx : ParseContext) (catalog : Visibility.Catalo
     (input output : ApplicationScan) : Field → ApplicationScan
   | .position => {output with scan := {output.scan with position := v.after}}
   | .assigned => {output with scan := {output.scan with assigned := true}}
-  | .reads => {output with reads := stateUnion input.reads v.reads.stateReads}
+  | .reads => output.withReadEffect (unionReads input.readEffect v.reads)
   | .writes =>
     let written := ReadEffects.bindingRead ⟨ctx, catalog, none⟩ (kind.definition ctx target) kind.writeKind false
     {output with writes := stateUnion input.writes written.stateReads}
@@ -114,7 +114,7 @@ def Body.apply (body : Body) (text : Source) (ctx : ParseContext) (catalog : Vis
     (v : Value) : ApplicationScan :=
   let target := body.kind.target text ctx input.scan.position
   if body.tests.any (Guard.eval body.kind ctx input.scan target v) then
-    {input with scan := invalidBody input.scan, reads := emptyStateSet, writes := emptyStateSet}
+    invalidApplication input
   else body.fields.foldl (fun result field => field.update body.kind ctx catalog target v input result) input
 
 def RhsSourceKind : Rhs → Kind | .integer _ => .integer | .boolean _ => .boolean
@@ -136,18 +136,18 @@ theorem assignment_denotation (text : Source) (ctx : ParseContext) (catalog : Vi
     all_goals simp only [Body.apply, implementation, RhsSourceKind, sourceValue, List.any_cons, List.any_nil,
       Bool.or_false, Bool.or_eq_true, decide_eq_true_eq, Guard.eval, Kind.target, Rhs.after, Rhs.callResult,
       Rhs.finish, Rhs.scan, integerScan, Rhs.expression, Parsed.input, slot, row] at fail ⊢
-    · simp only [fail, ↓reduceIte, invalidBody]
+    · simp only [fail, ↓reduceIte, invalidApplication, invalidBody]
     · have later : v.original.after ≠ 0 := by omega
-      simp only [fail, ↓reduceIte, List.foldl_cons, List.foldl_nil, Field.update, Kind.definition, Kind.writeKind, writeReads, later]
+      simp only [fail, ↓reduceIte, List.foldl_cons, List.foldl_nil, Field.update, Kind.definition, Kind.writeKind, writeReads, ApplicationScan.withReadEffect, later]
   | boolean v =>
     let slot := booleanTarget text ctx input.scan.position
     by_cases fail : slot = 0 ∨ !(BooleanBindings.binding ctx.booleanNames slot).mutable ∨ v.original.after ≤ input.scan.position
     all_goals simp only [Body.apply, implementation, RhsSourceKind, sourceValue, List.any_cons, List.any_nil,
       Bool.or_false, Bool.or_eq_true, decide_eq_true_eq, Guard.eval, Kind.target, Rhs.after, Rhs.callResult,
       Rhs.finish, Rhs.scan, booleanScan, Rhs.expression, Parsed.input, slot] at fail ⊢
-    · simp only [fail, ↓reduceIte, invalidBody]
+    · simp only [fail, ↓reduceIte, invalidApplication, invalidBody]
     · have later : v.original.after ≠ 0 := by omega
-      simp only [fail, ↓reduceIte, List.foldl_cons, List.foldl_nil, Field.update, Kind.definition, Kind.writeKind, writeReads, later]
+      simp only [fail, ↓reduceIte, List.foldl_cons, List.foldl_nil, Field.update, Kind.definition, Kind.writeKind, writeReads, ApplicationScan.withReadEffect, later]
 
 def header := expectedTokens "(Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog) return Body_Scan"
 

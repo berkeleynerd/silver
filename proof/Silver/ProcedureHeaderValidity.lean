@@ -117,4 +117,45 @@ theorem procedureParametersAt_valid (text : Source) (state : ParserState) (argum
     ProcedureParameterResultValid text state (procedureParametersAt text state arguments) :=
   procedureParametersModel_valid text state arguments metadata subtypes arrays
 
+/-- The actual header either retains the entire old pool, or appends a
+nonempty, freshly typed suffix. In both cases traversal starts after the old pool. -/
+structure ProcedureHeaderPool (text : Source) (state : ParserState) (arguments : Bool) : Prop where
+  metadata : ProcedureBindings.ValidMetadata text (procedureHeaderParameters text state arguments).procedures
+  items : (procedureHeaderParameters text state arguments).procedures.items = state.procedures.items
+  functions : (procedureHeaderParameters text state arguments).functions = state.functions
+  types : (procedureHeaderParameters text state arguments).arrayNames.types = state.arrayNames.types
+  first : (procedureHeaderParameters text state arguments).firstProcedureParameter =
+    if procedureHeaderOpen text state = 0 then 0 else state.procedures.parameters.length + 1
+  bound : (procedureHeaderParameters text state arguments).firstProcedureParameter ≤
+    (procedureHeaderParameters text state arguments).procedures.parameters.length
+  start : procedureFormalStart (procedureHeaderParameters text state arguments) = state.procedures.parameters.length + 1
+  extension : ∃ more, (procedureHeaderParameters text state arguments).procedures.parameters = state.procedures.parameters ++ more ∧
+    ∀ formal ∈ more, formal.typeId ≤ state.arrayNames.types.length
+
+theorem procedureHeader_pool {text state arguments}
+    (metadata : ProcedureBindings.ValidMetadata text state.procedures)
+    (subtypes : IntegerSubtypes.ValidEnvironment text state.subtypeNames)
+    (arrays : ArrayBindings.ValidTypes text state.arrayNames.types)
+    (accepted : (procedureHeaderParameters text state arguments).position ≠ 0) :
+    ProcedureHeaderPool text state arguments := by
+  let initial := procedureHeaderInitial text state
+  by_cases bare : procedureHeaderOpen text state = 0
+  · have h : procedureHeaderParameters text state arguments = initial := ite_eq_left bare
+    refine ⟨by rw [h]; exact metadata, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · rw [h]; rfl
+    · rw [h]; rfl
+    · rw [h]; rfl
+    · rw [h]; rfl
+    · simp [h, initial, procedureHeaderInitial, bare]
+    · simp [h, initial, procedureFormalStart, procedureHeaderInitial, bare]
+    · exact ⟨[], by rw [h, List.append_nil]; rfl, by simp⟩
+  · have h : procedureHeaderParameters text state arguments = procedureParametersAt text initial arguments := ite_eq_right bare
+    have parsed := (procedureParametersAt_valid text initial arguments metadata subtypes arrays).resolve_left (h ▸ accepted)
+    have first : (procedureParametersAt text initial arguments).firstProcedureParameter =
+        state.procedures.parameters.length + 1 := parsed.firstParameter.trans (ite_eq_right bare)
+    refine ⟨h.symm ▸ parsed.valid, h.symm ▸ parsed.items, h.symm ▸ parsed.functions, h.symm ▸ parsed.arrayTypes,
+      h.symm ▸ parsed.firstParameter, ?_, ?_, h.symm ▸ parsed.parameterPrefix⟩
+    · rw [h, first]; exact parsed.grows
+    · simp [h, procedureFormalStart, first]
+
 end Silver.Compose

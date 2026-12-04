@@ -129,7 +129,7 @@ theorem prefix_boolean_analysis {source form declarations checks}
     rw [empty.1, empty.2]
     exact empty_boolean_analysis
   rw [initial] at analyzed
-  dsimp only [contextOf]
+  dsimp only [contextOf, contextFor]
   rw [← ending.scanned]
   simpa only [step, ending.positive, ↓reduceIte, ShellToken.word, booleanBodyAnalysis] using analyzed
 

@@ -1,5 +1,6 @@
 module
 
+public import Silver.ScalarInitializerMainNativeSelection
 public import Silver.ScalarInitializerNativeObjectCalls
 public import Silver.ScalarInitializerPhysicalArrayObject
 

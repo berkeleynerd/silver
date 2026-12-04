@@ -97,10 +97,12 @@ structure Routine where
   bodyResultName : NameSpan := {}
   mayRead : StateSet := emptyStateSet
   mayWrite : StateSet := emptyStateSet
+  effectSummary : ProcedureBindings.EffectSummary := {}
   assigned : Bool := false
   deriving DecidableEq, Repr
 
 structure Metadata where
+  directUses : Names.OperationSet := {}
   nameFirst : Nat := 0
   nameAfter : Nat := 0
   bodyNameFirst : Nat := 0

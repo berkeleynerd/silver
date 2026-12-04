@@ -24,10 +24,10 @@ def TextEstimate.stringResult (e : TextEstimate) (after : Nat) (named : Bool) : 
 def textBinding (first after : Nat) (mutable character : Bool) (value : Compose.ValueResult) : Bindings.BindingInfo :=
   ⟨first, after, value.valueFirst, value.staticLength, value.dynamicSeen, mutable, character, value.firstIndex.lower, value.lastIndex.lower⟩
 
-theorem textBinding_append (state : Compose.ParserState) (first after : Nat) (v : Compose.ValueResult)
+theorem textBinding_append (state : Compose.ParserState) (first after : Nat) (v : Compose.BindingValue)
     (mutable : Bool) (following : Nat) (character : Bool) :
     (Compose.addBinding state first after v mutable following character).names =
-      state.names ++ [textBinding first after mutable character v] := rfl
+      state.names ++ [textBinding first after mutable character v.toValueResult] := rfl
 
 def TextEstimate.StringAccepted (e : TextEstimate) (after : Nat) (named : Bool) (slot : Nat) : Prop :=
   let result := e.stringResult after named

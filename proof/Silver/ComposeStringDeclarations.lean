@@ -35,7 +35,7 @@ inductive StringDeclarationAt (text : Source) (arguments : Bool) : ParserState �
       declarationStringTypeHidden text state = false →
       StringDeclarationAt text arguments state
         ⟨state.names.length + 1, decide (parts.constantAfter = 0), value.freezeImages (frozenIntegers state.scalarNames state.arrayNames.names state.arrayNames.values)⟩
-        (addBinding state parts.first parts.after parts.value.value (decide (parts.constantAfter = 0)) parts.following)
+        (addBinding state parts.first parts.after parts.value.value.withNoReads (decide (parts.constantAfter = 0)) parts.following)
 
 theorem string_declaration_complete {text : Source} {arguments : Bool} {state next : ParserState}
     {declaration : Declaration} (parsed : StringDeclarationAt text arguments state declaration next) :
@@ -54,7 +54,7 @@ theorem string_declaration_sound (text : Source) (state : ParserState) (argument
           parts.value.emptyValue || decide (parts.value.minimumLength ≠ parts.value.staticLength) ||
           !fixedDeclarationBounds parts.value (state.names.length + 1)
       then invalidState
-      else addBinding state parts.first parts.after parts.value.value (decide (parts.constantAfter = 0)) parts.following := by
+      else addBinding state parts.first parts.after parts.value.value.withNoReads (decide (parts.constantAfter = 0)) parts.following := by
     simp only [stringDeclarationAt, partsEq]
   have allowed : newNameAllowed text state parts.first parts.after arguments = true := by
     by_cases good : newNameAllowed text state parts.first parts.after arguments = true

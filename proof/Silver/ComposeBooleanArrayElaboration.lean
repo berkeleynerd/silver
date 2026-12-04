@@ -9,7 +9,7 @@ public import Silver.ComposeArrayElaboration
 table. These zero placeholders preserve its storage invariant; Boolean values
 and their initializer obligations are recovered separately from the source. -/
 namespace Silver.Compose
-open Expressions
+open _root_.Silver.Compose.Expressions
 
 theorem booleanArrayValuesModel_canonical (text : Source) (source result : ParserState)
     (position length parsed maskFirst maskAfter : Nat)

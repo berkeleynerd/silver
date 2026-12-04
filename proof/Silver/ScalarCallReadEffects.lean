@@ -20,7 +20,7 @@ def bindingRead (ctx : Context) (definition : NameSpan) (kind : ScalarKind)
     (qualified : Bool) : ReadEffect :=
   match ctx.catalog.role with
   | .noUserCalls | .closedLocal =>
-      ⟨emptyStateSet, !qualified && decide (ctx.watch = some (definition, kind))⟩
+      ⟨emptyStateSet, !qualified && decide (ctx.watch = some (definition, kind)), false⟩
   | .main | .packageRoutine => objectRead ctx.catalog.library ctx.watch definition kind qualified
 
 def scalarRead (ctx : Context) (slot : Nat) : ReadEffect :=
@@ -67,7 +67,8 @@ def stringExisting (ctx : Context) : Bindings.Value → ReadEffect
 abbrev collect := collectReads
 
 def conditionExisting (ctx : Context) : Predicate.Condition → ReadEffect
-  | .inputValid | .booleanLiteral _ | .lengthCompare _ _ _ => noReads
+  | .inputValid => validityRead
+  | .booleanLiteral _ | .lengthCompare _ _ _ => noReads
   | .booleanName slot => booleanRead ctx slot
   | .booleanArrayRead _ index => integerExisting ctx index
   | .stringCompare _ a b => unionReads (collect (a.map (stringExisting ctx))) (collect (b.map (stringExisting ctx)))

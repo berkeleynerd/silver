@@ -9,13 +9,13 @@ public import Silver.ComposeModelCalls
 namespace Silver.ScalarFunctions.Initializers.NativeTextObjects
 open Occurrence Occurrence.Mixed Predicate Compose Compose.Expressions
 
-/-- Bind the projected value of the changed expression reader to the exact
+/-- Pass the full result of the selected expression reader to the
 remaining declaration program. Its source arguments are supplied by
 characterResult/stringResult before this binding. -/
-def valueCalls (characterOperand : ValueResult) (stringOperand : ExpressionResult) : Expressions.Calls :=
+def valueCalls (characterOperand : BindingValue) (stringOperand : TextResult) : Expressions.Calls :=
   {modelCalls with function := fun
-    | .characterValue => fun _ _ _ _ _ _ _ => characterOperand
-    | .expression => fun _ _ _ _ _ _ _ _ _ => stringOperand
+    | .characterOperand => fun _ _ _ _ _ _ _ => characterOperand
+    | .stringOperand => fun _ _ _ _ _ _ _ _ _ => stringOperand
     | fn => modelCalls.function fn}
 
 private theorem gate {α : Type} {test : Bool} {allowed : Prop} [Decidable allowed] {bad good : α}
@@ -27,8 +27,8 @@ private theorem gate {α : Type} {test : Bool} {allowed : Prop} [Decidable allow
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-theorem character_guard (text : Source) (s : ParserState) (arguments : Bool) (v : ValueResult) :
-    StringNative.characterDeclarationBody.eval (valueCalls v invalidExpression) (Context.locals {text, state := s, arguments}) =
+theorem character_guard (text : Source) (s : ParserState) (arguments : Bool) (v : BindingValue) :
+    StringNative.characterDeclarationBody.eval (valueCalls v invalidExpression.withNoReads) (Context.locals {text, state := s, arguments}) =
       finishCharacter text s arguments v := by
   rw [characterDeclaration_denotation]
   unfold characterDeclarationEquation finishCharacter
@@ -43,8 +43,8 @@ theorem character_guard (text : Source) (s : ParserState) (arguments : Bool) (v 
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-theorem string_guard (text : Source) (s : ParserState) (arguments : Bool) (v : ExpressionResult) :
-    stringDeclarationBody.eval (lexical (valueCalls invalidValue v)) (Context.locals {text, state := s, arguments}) =
+theorem string_guard (text : Source) (s : ParserState) (arguments : Bool) (v : TextResult) :
+    stringDeclarationBody.eval (lexical (valueCalls invalidValue.withNoReads v)) (Context.locals {text, state := s, arguments}) =
       finishString text s arguments v := by
   rw [stringDeclaration_denotation]
   unfold stringDeclarationEquation finishString
@@ -55,5 +55,20 @@ theorem string_guard (text : Source) (s : ParserState) (arguments : Bool) (v : E
     decide_eq_true_eq, Bool.or_eq_true, Bool.and_eq_false_imp]
   intros
   exact Decidable.imp_iff_not_or
+
+/-- The physical functions return the native masks. Selecting the inherited
+geometry view gives the same metadata for every full read effect, in both the
+accepted and rejected cases. -/
+theorem character_geometry (text : Source) (state : ParserState) (arguments : Bool) (v : BindingValue) :
+    textDeclarationGeometry state (finishCharacter text state arguments v) =
+      finishCharacter text state arguments v.toValueResult.withNoReads := by
+  unfold finishCharacter store
+  rw [apply_ite (textDeclarationGeometry state), textDeclarationGeometry_binding, textDeclarationGeometry_invalid] <;> rfl
+
+theorem string_geometry (text : Source) (state : ParserState) (arguments : Bool) (v : TextResult) :
+    textDeclarationGeometry state (finishString text state arguments v) =
+      finishString text state arguments v.toExpressionResult.withNoReads := by
+  unfold finishString store
+  rw [apply_ite (textDeclarationGeometry state), textDeclarationGeometry_binding, textDeclarationGeometry_invalid] <;> rfl
 
 end Silver.ScalarFunctions.Initializers.NativeTextObjects

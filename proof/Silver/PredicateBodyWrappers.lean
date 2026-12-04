@@ -34,6 +34,25 @@ def MaskValue.value (scan : RawBody) : MaskValue → StateCells
   | .incomingReads => scan.reads
   | .incomingWrites => scan.writes
 
+/-- Read_Effect has a state set and two independent read flags. -/
+inductive ReadValue | empty | incoming
+
+def ReadValue.render : ReadValue → List String
+  | .empty => ["scalar_expressions", ".", "no_reads"]
+  | .incoming => ["scan", ".", "reads"]
+
+def ReadValue.cells (scan : RawBody) : ReadValue → StateCells
+  | .empty => emptyCells
+  | .incoming => scan.reads
+
+def ReadValue.watched (scan : RawBody) : ReadValue → Bool
+  | .empty => false
+  | .incoming => scan.watchedObject
+
+def ReadValue.queries (scan : RawBody) : ReadValue → Bool
+  | .empty => false
+  | .incoming => scan.queriesValidity
+
 inductive Expr : Ty → Type
   | input : Expr .scan
   | count : Expr .scan → Expr .number
@@ -43,7 +62,7 @@ inductive Expr : Ty → Type
   | emptyPath : Expr .path
   | flow : Expr .number → Expr .path → Expr .values → Expr .flow
   | body : Expr .number → Expr .flow → Expr .number → Expr .number → Expr .number →
-      Expr .truth → Expr .truth → MaskValue → MaskValue → Expr .scan
+      Expr .truth → Expr .truth → ReadValue → MaskValue → Expr .scan
   | invalidModel : Expr .scan → Expr .scan
 
 def Expr.eval (calls : Calls) (scan : BodyScan) : Expr ty → ty.meaning
@@ -54,7 +73,7 @@ def Expr.eval (calls : Calls) (scan : BodyScan) : Expr ty → ty.meaning
   | .flow _ pathExpr valuesExpr => ⟨pathExpr.eval calls scan, valuesExpr.eval calls scan⟩
   | .body _ flowExpr positionExpr targetExpr capacityExpr assignedExpr outputExpr _ _ =>
       ⟨positionExpr.eval calls scan, targetExpr.eval calls scan, capacityExpr.eval calls scan,
-        flowExpr.eval calls scan, assignedExpr.eval calls scan, outputExpr.eval calls scan⟩
+        flowExpr.eval calls scan, assignedExpr.eval calls scan, outputExpr.eval calls scan, {}, {}, false⟩
   | .invalidModel scanExpr => calls.invalidModel (scanExpr.eval calls scan)
 
 def Expr.render : Expr ty → List String
@@ -70,7 +89,9 @@ def Expr.render : Expr ty → List String
         [",", "position", "=>"] ++ positionExpr.render ++ [",", "target", "=>"] ++ targetExpr.render ++
         [",", "capacity", "=>"] ++ capacityExpr.render ++ [",", "assigned", "=>"] ++ assignedExpr.render ++
         [",", "output", "=>"] ++ outputExpr.render ++ [",", "reads", "=>"] ++ reads.render ++
-        [",", "writes", "=>"] ++ writes.render ++ [")"]
+        [",", "writes", "=>"] ++ writes.render ++
+        [",", "direct_uses", "=>", "names", ".", "no_operations", ",", "called_uses", "=>", "names", ".", "no_operations",
+          ",", "output_on_invalid", "=>", "false", ")"]
   | .invalidModel scanExpr => ["invalid_body_model", "("] ++ scanExpr.render ++ [")"]
 
 def Expr.Sized (calls : Calls) (scan : BodyScan) : Expr ty → Prop
@@ -103,7 +124,8 @@ def Expr.raw (invalid : RawBody → RawBody) (scan : RawBody) : Expr ty → ty.s
   | .flow _ pathExpr valuesExpr => ⟨pathExpr.raw invalid scan, valuesExpr.raw invalid scan⟩
   | .body _ facts position target capacity assigned output reads writes =>
       ⟨position.raw invalid scan, target.raw invalid scan, capacity.raw invalid scan, facts.raw invalid scan,
-        assigned.raw invalid scan, output.raw invalid scan, reads.value scan, writes.value scan⟩
+        assigned.raw invalid scan, output.raw invalid scan, reads.cells scan, writes.value scan,
+        reads.watched scan, reads.queries scan, {}, {}, false⟩
   | .invalidModel scanExpr => invalid (scanExpr.raw invalid scan)
 
 theorem invalidBody_raw (invalid : RawBody → RawBody) (scan : RawBody) :
@@ -117,7 +139,7 @@ inductive Assignment
   | capacity (value : Expr .number)
   | assigned (value : Expr .truth)
   | output (value : Expr .truth)
-  | reads (value : MaskValue)
+  | reads (value : ReadValue)
   | writes (value : MaskValue)
 
 def Assignment.render (command : Assignment) : List String :=
@@ -141,7 +163,8 @@ def Assignment.run (scan result : RawBody) : Assignment → RawBody
   | .capacity value => {result with capacity := value.raw RawBody.invalid scan}
   | .assigned value => {result with assigned := value.raw RawBody.invalid scan}
   | .output value => {result with output := value.raw RawBody.invalid scan}
-  | .reads value => {result with reads := value.value scan}
+  | .reads value => {result with
+      reads := value.cells scan, watchedObject := value.watched scan, queriesValidity := value.queries scan}
   | .writes value => {result with writes := value.value scan}
 
 def invalidAssignments : List Assignment :=
@@ -153,10 +176,11 @@ def implementationTokens : List String :=
     invalidAssignments.flatMap Assignment.render ++ ["end", "return", ";", "end", "invalid_body", ";"]
 
 def returnedBody (scan initial : RawBody) : RawBody :=
-  invalidAssignments.foldl (Assignment.run scan) initial
+  invalidAssignments.foldl (Assignment.run scan)
+    {initial with directUses := {}, calledUses := {}, outputOnInvalid := false}
 
-/-- The checked writes initialize every field of the extended return object.
-Its two masks agree with the ghost aggregate for every incoming value. -/
+/-- The extended return first receives native effect defaults, then the checked
+assignments initialize its remaining fields for arbitrary incoming storage. -/
 theorem returned_body_model (scan initial : RawBody) (allowProcedureCalls : Bool) :
     returnedBody scan initial = invalidBodyExpr.raw RawBody.invalid scan ∧
     (returnedBody scan initial).count = scan.count ∧

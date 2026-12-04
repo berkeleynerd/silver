@@ -67,16 +67,22 @@ private theorem contracts_congr (left right : Outer.Calls) (text : Source) (resu
   have metadata (table : Single.RoutineTable) :
       Single.metadataSelector.eval table left.formResult text = Single.metadataSelector.eval table right.formResult text := by
     simp only [Single.MetadataSelector.eval, forms]
+  have uses : ProcedureDirectUsesNative.select left.formResult text =
+      ProcedureDirectUsesNative.select right.formResult text := by
+    funext includeLocal
+    simp only [ProcedureDirectUsesNative.select, forms]
   constructor
   · intro h
     exact ⟨h.accepts.trans (observed _), h.arguments.trans (observed _), h.assigned.trans (observed _),
-      h.output.trans (observed _), h.functions.trans (metadata _), h.procedures.trans (metadata _)⟩
+      h.output.trans (observed _), h.functions.trans (metadata _), h.procedures.trans (metadata _),
+      h.directUses.trans uses⟩
   · intro h
     exact ⟨h.accepts.trans (observed _).symm, h.arguments.trans (observed _).symm,
       h.assigned.trans (observed _).symm, h.output.trans (observed _).symm,
-      h.functions.trans (metadata _).symm, h.procedures.trans (metadata _).symm⟩
+      h.functions.trans (metadata _).symm, h.procedures.trans (metadata _).symm,
+      h.directUses.trans uses.symm⟩
 
-/-- All six executable postconditions observe the same direct and argument
+/-- All executable postconditions observe the same direct and argument
 form results, including every way that either form can reject. -/
 theorem public_contracts (f : Calls) (budget : Source → Bool) (text : Source)
     (reached : ∀ form, Expressions.ValidText text → Reached f text form) (result : Single.PublicResults) :

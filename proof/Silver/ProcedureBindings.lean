@@ -1,6 +1,7 @@
 module
 
 public import Silver.FunctionBindings
+public import Silver.Names
 
 @[expose] public section
 
@@ -9,7 +10,7 @@ capacities bound active prefixes; unused fixed-array cells carry no lookup meani
 Mode-aware Integer/Boolean call semantics and body certificates are separate from metadata. -/
 namespace Silver.ProcedureBindings
 
-def maxProcedures : Nat := 4096 / 32
+def maxProcedures : Nat := 4096 / 29
 def maxFormals : Nat := 4096 / 7
 
 abbrev ScalarKind := FunctionBindings.ScalarKind
@@ -26,11 +27,19 @@ structure Formal where
   typeId : Nat := 0
   deriving DecidableEq, Repr
 
+structure EffectSummary where
+  directUses : Names.OperationSet := {}
+  transitiveUses : Names.OperationSet := {}
+  outputOnInvalid : Bool := false
+  rejectsInvalid : Bool := false
+  deriving DecidableEq, Repr
+
 structure Signature where
   first : Nat
   after : Nat
   formalFirst : Nat
   count : Nat
+  effects : EffectSummary := {}
   deriving DecidableEq, Repr
 
 structure Metadata where
@@ -39,11 +48,39 @@ structure Metadata where
   deriving DecidableEq, Repr
 
 def emptyFormal : Formal := ⟨0, 0, .integer, .empty, .input, 0⟩
-def emptySignature : Signature := ⟨0, 0, 0, 0⟩
+def emptySignature : Signature := ⟨0, 0, 0, 0, {}⟩
 def signature (procedures : Metadata) (index : Nat) : Signature :=
   procedures.items.getD (index - 1) emptySignature
 def parameter (procedures : Metadata) (index : Nat) : Formal :=
   procedures.parameters.getD (index - 1) emptyFormal
+
+/-- The owning unit stages direct runtime references in every completed
+declaration, including an unused declaration. Calls reachable from Main are
+handled separately when selecting its argument shell. -/
+def unitUses (owner : Names.OperationSet) (procedures : Metadata) : Names.OperationSet :=
+  Names.OperationSet.ofFunction fun op => owner.get op ||
+    (List.range procedures.items.length).any fun index =>
+      (signature procedures (index + 1)).effects.directUses.get op
+
+theorem unitUses_member (owner : Names.OperationSet) (procedures : Metadata) (op : Names.Operation) :
+    (unitUses owner procedures).get op = true ↔ owner.get op = true ∨
+      ∃ item ∈ procedures.items, item.effects.directUses.get op = true := by
+  have bit : (unitUses owner procedures).get op = (owner.get op ||
+      (List.range procedures.items.length).any fun i => (signature procedures (i + 1)).effects.directUses.get op) := by
+    cases op <;> rfl
+  rw [bit, Bool.or_eq_true, List.any_eq_true]
+  apply or_congr_right
+  constructor
+  · rintro ⟨i, inside, used⟩
+    have bound := List.mem_range.mp inside
+    exact ⟨procedures.items[i], List.getElem_mem bound, by
+      simpa only [signature, Nat.add_sub_cancel, List.getD_eq_getElem?_getD,
+        List.getElem?_eq_getElem bound, Option.getD_some] using used⟩
+  · rintro ⟨item, member, used⟩
+    obtain ⟨i, bound, rfl⟩ := List.mem_iff_getElem.mp member
+    exact ⟨i, List.mem_range.mpr bound, by
+      simpa only [signature, Nat.add_sub_cancel, List.getD_eq_getElem?_getD,
+        List.getElem?_eq_getElem bound, Option.getD_some] using used⟩
 
 def NameSpan (text : Source) (first after : Nat) : Prop :=
   0 < first ∧ first < after ∧ after ≤ text.length + 1
@@ -56,9 +93,23 @@ def ValidFormal (text : Source) (item : Formal) : Prop :=
     (item.typeId ≠ 0 → item.mode = .input ∧ item.kind = .integer) ∧ item.typeId ≤ ArrayBindings.maxTypes
 
 def ValidSignature (text : Source) (procedures : Metadata) (item : Signature) : Prop :=
-  NameSpan text item.first item.after ∧ 0 < item.count ∧ 0 < item.formalFirst ∧
-    item.formalFirst ≤ procedures.parameters.length ∧
-    item.count ≤ procedures.parameters.length - item.formalFirst + 1
+  NameSpan text item.first item.after ∧
+    (if item.count = 0 then item.formalFirst = 0
+     else 0 < item.formalFirst ∧ item.formalFirst ≤ procedures.parameters.length ∧
+       item.count ≤ procedures.parameters.length - item.formalFirst + 1)
+
+theorem ValidSignature.window {text procedures item} (valid : ValidSignature text procedures item)
+    (nonempty : item.count ≠ 0) :
+    0 < item.formalFirst ∧ item.formalFirst ≤ procedures.parameters.length ∧
+      item.count ≤ procedures.parameters.length - item.formalFirst + 1 := by
+  simpa only [nonempty, ↓reduceIte] using valid.2
+
+theorem ValidSignature.slot {text procedures item} (valid : ValidSignature text procedures item)
+    {i : Nat} (lo : item.formalFirst ≤ i) (hi : i < item.formalFirst + item.count) :
+    0 < i ∧ i ≤ procedures.parameters.length := by
+  have nonempty : item.count ≠ 0 := by omega
+  obtain ⟨first, bound, count⟩ := valid.window nonempty
+  omega
 
 def ValidMetadata (text : Source) (procedures : Metadata) : Prop :=
   procedures.items.length ≤ maxProcedures ∧ procedures.parameters.length ≤ maxFormals ∧
@@ -69,7 +120,9 @@ instance (text : Source) (item : Formal) : Decidable (ValidFormal text item) :=
   inferInstanceAs (Decidable ((_ ∧ _ ∧ _) ∧ _ ∧ _ ∧ (_ → _ ∧ _) ∧ _))
 instance (text : Source) (procedures : Metadata) (item : Signature) :
     Decidable (ValidSignature text procedures item) :=
-  inferInstanceAs (Decidable ((_ ∧ _ ∧ _) ∧ _ ∧ _ ∧ _ ∧ _))
+  by
+  unfold ValidSignature
+  split <;> infer_instance
 instance (text : Source) (procedures : Metadata) : Decidable (ValidMetadata text procedures) :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ (∀ item ∈ _, _) ∧ (∀ item ∈ _, _)))
 

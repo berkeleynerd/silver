@@ -30,8 +30,8 @@ def declarationReaders (staticBoolean : BooleanElaboration.Native.Reader) (calls
     nameAfter := Compose.nameAfter
     validName := fun text => PackageBindings.validName (ApplicationPackageNames.metadataText text)
     sameName := fun text => PackageBindings.sameName (ApplicationPackageNames.metadataText text)
-    contextOf := Predicate.contextOf
-    bodyOf := Predicate.bodyOf
+    contextFor := Predicate.contextFor
+    bodyFor := Predicate.bodyFor
     appendFormal := ApplicationPackageDeclarations.appendFormal
     validState := ApplicationPackageFrames.stateValid}
 

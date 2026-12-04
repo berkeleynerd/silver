@@ -21,8 +21,11 @@ def Checked (tokens : List String) : Prop :=
   (qualifiedExpressionBody "scalar_binding_at" tokens).map (fun body => ["("] ++ body ++ [")"]) =
     some (readingItem.renderWith .flat)
 
+/-- Scalar_Binding_At reads only names and declaration bounds. Its flat
+arguments have no argument-world or procedure-effects mode; ReadingExpr ignores
+both context fields, as interpreted_materialized proves for arbitrary contexts. -/
 def pointModel : PointReader := fun names facts declarations index =>
-  readingItem.eval (flowLocals ⟨names, declarations, 0⟩ facts index)
+  readingItem.eval (flowLocals ⟨names, declarations, 0, false⟩ facts index)
 
 /-- The index subtype, the two native counts, and `Declaration_Count` give
 all implicit bounds. The body has no count-equality or active-index premise. -/

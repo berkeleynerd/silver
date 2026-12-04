@@ -3,6 +3,7 @@ module
 public import Silver.ScalarInitializerMainStatementEntry
 public import Silver.ScalarControlApplicationRebinding
 public import Silver.ApplicationPackageCallsSemantics
+public import Silver.ScalarExpressionFunctionPackageNativeSuccessor
 
 @[expose] public section
 
@@ -14,7 +15,8 @@ Qualified calls use the completed library's signatures and effect table. -/
 theorem AtBegin.statementTables {p args initial stores read final rows checks inherited}
     (source : AtBegin p args initial stores read final rows checks inherited)
     (library : RoutineLibrary) (members : library.effects = ApplicationPackageCalls.completedEnvironment p.library)
-    (localOn : library.environment.LocalOn library.effects) (globals : Frame) (assigned output : Bool) :
+    (localOn : library.environment.LocalOn library.effects) (slots : PackageNative.ProcedureSlots p.library library)
+    (globals : Frame) (assigned output : Bool) :
     let start := bodyEntry p.file read assigned output
     let scope := statementScope p.file start p.library
     let env : Statements.Environment := ⟨final.functions, final.procedures, library⟩
@@ -27,12 +29,12 @@ theorem AtBegin.statementTables {p args initial stores read final rows checks in
   constructor
   · intro _ id positive inside
     exact source.frame.procedures.lookup positive inside
-  · intro _ id positive inside _
+  · intro _ id positive inside procedure
     have native := ApplicationPackageCalls.completedEnvironment_lookup p.library id positive inside catalog.within
     have row : lookupRoutine library.effects id = some ⟨(p.library.routineAt id).signature p.library,
         (p.library.routineAt id).effects p.library⟩ := by rw [members]; exact native
     have sig := congrArg (Option.map RoutineEffects.signature) row
-    refine ⟨?_, row⟩
+    refine ⟨?_, row, slots id positive inside procedure⟩
     change lookupRoutine library.environment.signatures id = some ((p.library.routineAt id).signature p.library)
     rw [localOn.footprints.1]
     simpa only [lookupRoutine, Nat.ne_of_gt positive, ↓reduceIte, List.getElem?_map, Option.map_some] using sig

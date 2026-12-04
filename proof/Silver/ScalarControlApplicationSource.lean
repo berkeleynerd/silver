@@ -34,7 +34,7 @@ def readGuard :=
   expectedTokens "pragma Loop_Invariant (Valid_Body (Text, Context, Result.Scan)); pragma Loop_Invariant (Valid_Flow (Context, Yes));" ++
   expectedTokens "pragma Loop_Invariant (Result.Allow_Procedure_Calls = Input.Allow_Procedure_Calls); pragma Loop_Invariant (Result.Scan.Position > Input.Scan.Position); pragma Loop_Variant (Increases => Result.Scan.Position);" ++
   expectedTokens "Start := Result.Scan.Position; Read_Condition_Into (Text, Context, Start, Result.Scan.Facts, Condition, Catalog => Catalog);" ++
-  expectedTokens "if Condition.After = 0 then return Invalid_Application (Input); end if; Result.Scan.Reads := Packages.Union (Result.Scan.Reads, Condition.Reads.State_Reads);" ++
+  expectedTokens "if Condition.After = 0 then return Invalid_Application (Input); end if; Result.Scan.Reads := Scalar_Expressions.Union_Reads (Result.Scan.Reads, Condition.Reads);" ++
   expectedTokens "Result.Scan.Position := Take_Token (Text, Condition.After, Then_Keyword); Result.Scan.Facts := Condition.When_True; if Result.Scan.Position <= Start then return Invalid_Application (Input); end if;" ++
   ChildSite.arm.render ++ expectedTokens "if Result.Scan.Position = 0 then return Invalid_Application (Input); end if;"
 
@@ -54,18 +54,18 @@ def counted :=
   Statement.Native.shapeDeclaration.render Statement.Native.names ++
   expectedTokens "begin if Shape.After /= 0 then Result.Scan.Position := Take_Token (Text, Shape.After, Loop_Keyword); Bounds := Shape.Bounds; Definite := True; else" ++
   readBound "low" ["start"] ++ readBound "high" (expectedTokens "Take_Token (Text, Low.After, Range_Delimiter)") ++
-  expectedTokens "Result.Scan.Reads := Packages.Union (Result.Scan.Reads, Packages.Union (Low.Reads.State_Reads, High.Reads.State_Reads)); Result.Scan.Position := Take_Token (Text, High.After, Loop_Keyword);" ++
+  expectedTokens "Result.Scan.Reads := Scalar_Expressions.Union_Reads (Result.Scan.Reads, Scalar_Expressions.Union_Reads (Low.Reads, High.Reads)); Result.Scan.Position := Take_Token (Text, High.After, Loop_Keyword);" ++
   expectedTokens "Bounds := (if Scalars.Is_Empty (Low.Bounds) or else Scalars.Is_Empty (High.Bounds) then Scalars.Empty else Scalars.Normalize ((Low.Bounds.Lower, High.Bounds.Upper)));" ++
   expectedTokens "Definite := not Scalars.Is_Empty (Low.Bounds) and then not Scalars.Is_Empty (High.Bounds) and then Low.Bounds.Upper <= High.Bounds.Lower; end if; end;"
 
 def inner :=
   retained Statement.Native.extendInner ++ retained Statement.Native.copyCursor ++ retained Statement.Native.copyFlags ++
-  expectedTokens "Inside.Allow_Procedure_Calls := Result.Allow_Procedure_Calls; Inside.Scan.Reads := Result.Scan.Reads; Inside.Scan.Writes := Result.Scan.Writes;" ++
+  expectedTokens "Inside.Allow_Procedure_Calls := Result.Allow_Procedure_Calls; Inside.Scan.Reads := Result.Scan.Reads; Inside.Scan.Writes := Result.Scan.Writes; Inside.Scan.Direct_Uses := Result.Scan.Direct_Uses; Inside.Scan.Called_Uses := Result.Scan.Called_Uses; Inside.Scan.Output_On_Invalid := Result.Scan.Output_On_Invalid;" ++
   retained Statement.Native.prepareValues ++ retained Statement.Native.copyValues ++ retained Statement.Native.setIterator ++
   ChildSite.loop.render ++ expectedTokens "if Inside.Scan.Position = 0 then return Invalid_Application (Input); end if;" ++
   retained (Statement.Native.moveCursor Statement.Native.scan Statement.Native.insideScan) ++
   retained (Statement.Native.moveFlags Statement.Native.scan Statement.Native.insideScan) ++
-  expectedTokens "Result.Scan.Reads := Inside.Scan.Reads; Result.Scan.Writes := Inside.Scan.Writes;" ++ retained Statement.Native.returnPath
+  expectedTokens "Result.Scan.Reads := Inside.Scan.Reads; Result.Scan.Writes := Inside.Scan.Writes; Result.Scan.Direct_Uses := Inside.Scan.Direct_Uses; Result.Scan.Called_Uses := Inside.Scan.Called_Uses; Result.Scan.Output_On_Invalid := Inside.Scan.Output_On_Invalid;" ++ retained Statement.Native.returnPath
 
 /-- The package-name guard selects the library from the complete
 Function_Catalog passed to this invocation. -/

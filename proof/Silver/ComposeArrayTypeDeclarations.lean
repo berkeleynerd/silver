@@ -9,7 +9,7 @@ public import Silver.ArrayBindingsEnvironment
 subtype. Object type names resolve through the independent Ada identifier
 relation and the complete namespace, before inheriting the stored shape. -/
 namespace Silver.Compose
-open Expressions
+open _root_.Silver.Compose.Expressions
 
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 10000

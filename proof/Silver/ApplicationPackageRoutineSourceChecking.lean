@@ -49,8 +49,15 @@ theorem original_results {reader : BooleanElaboration.Native.Reader} {calls : Co
   obtain ⟨read⟩ := completion_body_read frames.executed present
   cases kind : (frames.signature.info.routineAt (info.completed + 1)).kind with
   | function =>
+    have context : frames.bodySource.context = completionContextOf (declarationReaders reader calls) frames.outputs.body := by
+      change completionContextOf _ _ (decide ((frames.signature.info.routineAt (info.completed + 1)).kind = .procedure)) = _
+      rw [kind, show decide (PackageBindings.RoutineKind.function = .procedure) = false by decide]
+    have domain : NativeDomain
+        ⟨text, frames.bodySource.context, frames.dispatched, frames.signature.info, {}, {}⟩ := legal
+    have closed := frames.closed_context tables
+    rw [context] at domain closed ⊢
     obtain ⟨value, source, readable, scalar, checked, _, _⟩ :=
-      function_results read rfl returned legal (frames.closed_context tables) kind
+      function_results read rfl returned domain closed kind
     refine ⟨[value], .function kind source, ?_, ?_, checked⟩
     · intro seen member
       have same := List.mem_singleton.mp member
@@ -138,7 +145,7 @@ theorem original_routine {reader : BooleanElaboration.Native.Reader}
     {readers : Readers} (equations : Equations (sourceReaders readers) NativeDomain)
     (tail : calls.applicationTail = (sourceReaders readers).statement.applicationTail)
     (actual : calls.actualAfter = Predicate.actualAfter)
-    (flow : calls.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts context.hasArguments))
+    (flow : calls.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts (context.hasArguments || context.procedureEffects)))
     (returned : calls.functionReturnAfter = functionReturnAfter) :
     ∃ source : RoutineCode frames readers, (source.entry specRows).Form frames.signature.info.stateSchema ∧
       ∃ initialized after,
@@ -185,7 +192,13 @@ theorem original_routine {reader : BooleanElaboration.Native.Reader}
   have entered : (source.definition specRows).bodyEntry initialized.body =
       frames.bodySource.context.flow frames.bodySource.input.scan.facts := by
     rw [frames.initial_flow tables]
-    exact congrArg (fun ranges => Flow.mk ScalarFunctions.entryContext ranges) declaredEq.symm
+    let item := frames.signature.info.routineAt (info.completed + 1)
+    have mode : (item.signature frames.signature.info).procedureSignature.isSome =
+        decide (item.kind = .procedure) := by
+      cases kind : item.kind <;> simp [PackageBindings.Routine.signature, kind, RoutineSignature.procedureSignature]
+    change Flow.mk (initialFacts (item.signature frames.signature.info).procedureSignature.isSome) _ = _
+    rw [mode]
+    exact congrArg (fun ranges => Flow.mk (initialFacts (decide (item.kind = .procedure))) ranges) declaredEq.symm
   have bodyCheck := bodyChecked.check
   change checkPackageStatements (ApplicationPackageCalls.completedEnvironment frames.signature.info)
     (source.definition specRows).layout source.context.analysis

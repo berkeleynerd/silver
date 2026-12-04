@@ -59,24 +59,18 @@ theorem OutputStatement.At.successor {file ctx catalog static lengths before pay
       scan := {before.scan with
         position := tokenAfter file.prefixBytes
           (tokenAfter file.prefixBytes payload.operand.after (.symbol ")")) (.symbol ";")
-        output := true}
-      reads := PackageBindings.stateUnion before.reads (payload.reads ctx catalog).stateReads} := by
+        output := true
+        directUses := before.scan.directUses.set payload.op.operation true
+        outputOnInvalid := before.scan.outputOnInvalid || before.scan.facts.path.invalidReachable}
+      reads := PackageBindings.stateUnion before.reads (payload.reads ctx catalog).stateReads
+      watchedObject := before.watchedObject || (payload.reads ctx catalog).watchedObject
+      queriesValidity := before.queriesValidity || (payload.reads ctx catalog).queriesValidity} := by
   cases source with
-  | step native _ _ _ _ operand accepted =>
-    have allowed : OutputStatement.denied (payload.op.start file.prefixBytes ctx before.scan) native = false := by
-      apply Bool.eq_false_iff.mpr
-      intro bad
-      apply accepted
-      simp only [OutputStatement.finish, bad, ↓reduceIte, Basic.invalid, invalidBody]
-    have advance : ¬(bodyToken file.prefixBytes
-        (OutputStatement.updated file.prefixBytes before native).scan (.symbol ";")).position ≤ before.scan.position := by
-      intro stalled
-      apply accepted
-      simp only [OutputStatement.finish, allowed, Bool.false_eq_true, ↓reduceIte,
-        Basic.finish, stalled, Basic.invalid, invalidBody]
-    simp only [OutputStatement.updated, bodyToken, operand.cursor] at advance
-    simp only [OutputStatement.finish, allowed, Bool.false_eq_true, ↓reduceIte,
-      Basic.finish, OutputStatement.updated, bodyToken, operand.cursor, operand.mask, advance]
+  | step native _ chosen _ _ operand accepted =>
+    rw [(OutputStatement.finish_success accepted).2.2]
+    simp only [OutputStatement.updated, OutputStatement.Op.start, Basic.outputHead, bodyToken,
+      ApplicationScan.withReadEffect, ApplicationScan.readEffect, ScalarReadEffects.unionReads,
+      operand.cursor, operand.mask, (payload.op.selected chosen).2]
 
 theorem OutputStatement.At.unique {file ctx catalog static lengths before a b after other}
     (first : OutputStatement.At file ctx catalog static lengths before a after)
@@ -185,7 +179,7 @@ private theorem output_tag (op : OutputStatement.Op) : dispatchTag op.kind = 5 :
 
 private theorem StepAt.tag {file ctx catalog static lengths before item after}
     (source : StepAt file ctx catalog static lengths before item after) :
-    dispatchTag (basicKind file.prefixBytes ctx before.scan) = item.tag := by
+    dispatchTag (Basic.kind file.prefixBytes ctx before.scan) = item.tag := by
   cases source with
   | null _ selected _ => rw [selected]; rfl
   | reject source => rw [source.selected]; rfl

@@ -13,7 +13,7 @@ always begins on the actual ELSE/ELSIF/END dispatcher input. -/
 def SourceResult {file} (p : OriginalBody file) (site : Invocation) (after : ApplicationScan) : Prop :=
   ∃ code, SourceTree.Trace (sourceStep p) site code ∧
     match site.routine with
-    | .alternative => ∃ start, start.scan.facts = site.before.scan.facts ∧
+    | .alternative => ∃ start, branchState start = branchState site.before ∧
         SourceBlock p site.scope site.before.allowProcedureCalls start after code
     | _ => SourceBlock p site.scope site.before.allowProcedureCalls site.before after code
 
@@ -78,7 +78,7 @@ theorem source_arm {file p run scope before} (sound : OriginalBody.SoundCalls (f
         some (.conditional guard ⟨.read .arm, scope, a.positive⟩ ⟨.alternative, scope, a.negative⟩) ∧
       SourceTree.Trace (sourceStep p) ⟨.read .arm, scope, a.positive⟩ yes ∧
       SourceTree.Trace (sourceStep p) ⟨.alternative, scope, a.negative⟩ no ∧
-      ∀ final : ApplicationScan, final.scan.facts = a.joined.scan.facts →
+      ∀ final : ApplicationScan, branchState final = branchState a.joined →
         SourceBlock p scope before.allowProcedureCalls before final (.conditional guard yes no .empty) := by
   let calls := p.recursive run
   let a := arm calls scope before word
@@ -97,8 +97,10 @@ theorem source_arm {file p run scope before} (sound : OriginalBody.SoundCalls (f
   intro final equal
   have armSource := onYes.source
   rw [← thenInput] at armSource
-  have joined := (congrArg (fun f : ActiveFlow => scope.ctx.flow f) equal).trans (a.join_flow scope.ctx)
-  exact ⟨.conditional original rfl armSource onNo.source (eqn.trans falsePath) joined .empty,
+  have joined := (congrArg (fun f : ActiveFlow => scope.ctx.flow f) (congrArg Prod.fst equal)).trans (a.join_flow scope.ctx)
+  have guardOutput := congrArg (fun s : ApplicationScan => s.scan.outputOnInvalid) original.input
+  exact ⟨.conditional original rfl armSource onNo.source ((congrArg Prod.fst eqn).trans falsePath) joined
+    ⟨guardOutput, congrArg Prod.snd eqn, congrArg Prod.snd equal⟩ .empty,
     p.choice_traits g onYes.traits onNo.traits⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary

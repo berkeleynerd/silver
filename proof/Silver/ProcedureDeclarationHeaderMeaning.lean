@@ -67,6 +67,17 @@ theorem procedureParametersAt_fields {text state arguments}
     ProcedureParameterFields state (procedureParametersAt text state arguments) :=
   (procedureParametersModel_fields_or_rejected text state arguments).resolve_left accepted
 
+theorem procedureHeaderParameters_fields {text state arguments}
+    (accepted : (procedureHeaderParameters text state arguments).position ≠ 0) :
+    ProcedureParameterFields (procedureHeaderInitial text state) (procedureHeaderParameters text state arguments) := by
+  by_cases bare : procedureHeaderOpen text state = 0
+  · rw [procedureHeaderParameters, ite_eq_left bare]
+    rfl
+  · have selected : procedureHeaderParameters text state arguments =
+        procedureParametersAt text (procedureHeaderInitial text state) arguments := ite_eq_right bare
+    rw [selected] at accepted ⊢
+    exact procedureParametersAt_fields accepted
+
 theorem procedureParameterStep_cursor (text : Source) (state : ParserState) (arguments : Bool) :
     ValidCursor text (procedureParameterStep text state arguments).state.position := by
   dsimp only [procedureParameterStep]
@@ -145,13 +156,17 @@ structure ProcedureHeaderReady (text : Source) (state : ParserState) (arguments 
   emptyIntegers : (procedureHeaderFrame text state arguments).scalarNames = []
   emptyBooleans : (procedureHeaderFrame text state arguments).booleanNames = []
   arrayTypes : (procedureHeaderFrame text state arguments).arrayNames.types = state.arrayNames.types
-  firstPositive : 0 < (procedureHeaderFrame text state arguments).firstProcedureParameter
+  first : (procedureHeaderFrame text state arguments).firstProcedureParameter =
+    if procedureHeaderOpen text state = 0 then 0 else state.procedures.parameters.length + 1
+  bound : (procedureHeaderFrame text state arguments).firstProcedureParameter ≤
+    (procedureHeaderFrame text state arguments).procedures.parameters.length
+  start : procedureFormalStart (procedureHeaderFrame text state arguments) = state.procedures.parameters.length + 1
   signature : ProcedureBindings.ValidSignature text (procedureHeaderFrame text state arguments).procedures
     (procedureSourceEntry (procedureHeaderFrame text state arguments)
       (procedureNameFirst text state) (procedureNameAfter text state))
   functions : (procedureHeaderFrame text state arguments).functions = state.functions
   known : ∀ formal ∈ (procedureHeaderFrame text state arguments).procedures.parameters.drop
-      ((procedureHeaderFrame text state arguments).firstProcedureParameter - 1),
+      (procedureFormalStart (procedureHeaderFrame text state arguments) - 1),
     formal.typeId ≤ (procedureHeaderFrame text state arguments).arrayNames.types.length
   catalogPrefix : ProcedureBindings.catalogSignatures (procedureHeaderFrame text state arguments).procedures
       (procedureHeaderFrame text state arguments).arrayNames.types =
@@ -169,23 +184,36 @@ theorem procedureHeader_ready_from_checks {text state arguments}
   have admitted := allowedHeader
   simp only [procedureHeaderRejected, not_or, Bool.not_eq_true'] at admitted
   have allowed : newNameAllowed text state (procedureNameFirst text state) (procedureNameAfter text state) arguments = true :=
-    Bool.eq_true_of_ne_false admitted.2.2.2.1
-  have cap : state.procedures.parameters.length + 1 ≤ ProcedureBindings.maxFormals := by
+    Bool.eq_true_of_ne_false admitted.2.2.1
+  have firstBound : initial.firstProcedureParameter ≤ state.procedures.parameters.length + 1 := by
+    dsimp only [initial, procedureHeaderInitial]; split <;> omega
+  have cap : initial.firstProcedureParameter ≤ ProcedureBindings.maxFormals := by
     have bounded := valid.procedures.2.1
-    omega
+    change (if procedureHeaderOpen text state = 0 then 0 else state.procedures.parameters.length + 1) ≤ _
+    split
+    · exact Nat.zero_le _
+    · rename_i opened
+      have room := fun full => admitted.2.2.2.2 ⟨opened, full⟩
+      omega
+  have cursor : ValidCursor text initial.position := by
+    dsimp only [initial, procedureHeaderInitial]
+    split
+    · exact function_nameAfter_bound text _
+    · exact fixedAfter_result_bound text _ "(" false (by decide)
   have empty := model_invalid_state_valid text
-  have initialValid : ValidState text initial := by
-    refine ⟨fixedAfter_result_bound text _ "(" false (by decide), empty.2.1, empty.2.2.1,
-      empty.2.2.2.1, Nat.le_refl _, empty.2.2.2.2.2.1, ArrayBindings.ValidNativeEnvironment.emptyItems valid.arrayTypes,
-      valid.2.2.2.2.2.2.2.1, empty.booleans, valid.functions, Nat.zero_le _, Nat.zero_le _,
-      valid.procedures, Nat.le_refl _, cap, valid.unit⟩
-  have headerValid : ValidState text header := procedureParametersModel_state_valid initialValid
+  have initialValid : ValidState text initial :=
+    ⟨cursor, empty.2.1, empty.2.2.1, empty.2.2.2.1, Nat.le_refl _, empty.2.2.2.2.2.1,
+      ArrayBindings.ValidNativeEnvironment.emptyItems valid.arrayTypes, valid.2.2.2.2.2.2.2.1,
+      empty.booleans, valid.functions, Nat.zero_le _, Nat.zero_le _, valid.procedures, firstBound, cap, valid.unit⟩
+  have headerValid : ValidState text header := by
+    unfold header procedureHeaderParameters
+    split
+    · exact initialValid
+    · exact procedureParametersModel_state_valid initialValid
   have frameValid : ValidState text frame := model_state_position_valid text header headerValid _
     (fixedAfter_result_bound text _ "is" true (by decide))
-  have fields : ProcedureParameterFields initial header := procedureParametersAt_fields parameters
-  have headerInfo : ProcedureParameterExtension text initial header :=
-    (procedureParametersAt_valid text initial arguments initialValid.procedures initialValid.2.2.2.2.2.2.2.1 initialValid.arrayTypes).resolve_left
-      parameters
+  have fields : ProcedureParameterFields initial header := procedureHeaderParameters_fields parameters
+  have pool := procedureHeader_pool valid.procedures valid.2.2.2.2.2.2.2.1 valid.arrayTypes parameters
   have closed : ClosedFunctionState frame := by
     change ClosedFunctionState {header with position := frame.position}
     rw [fields]
@@ -198,117 +226,86 @@ theorem procedureHeader_ready_from_checks {text state arguments}
     change header.booleanNames = []
     rw [fields]
     rfl
-  have first : frame.firstProcedureParameter = state.procedures.parameters.length + 1 := headerInfo.firstParameter
-  have firstPositive : 0 < frame.firstProcedureParameter := by rw [first]; omega
-  have firstBound : frame.firstProcedureParameter ≤ frame.procedures.parameters.length := by
-    have grows := headerInfo.grows
-    change state.procedures.parameters.length < header.procedures.parameters.length at grows
-    change frame.firstProcedureParameter ≤ header.procedures.parameters.length
-    rw [first]
-    omega
   have nameSpan := newNameAllowed_span text state _ _ arguments allowed
   have span : ProcedureBindings.NameSpan text (procedureNameFirst text state) (procedureNameAfter text state) :=
     ⟨nameSpan.1, nameSpan.2, function_nameAfter_bound text _⟩
   have signature : ProcedureBindings.ValidSignature text frame.procedures
-      (procedureSourceEntry frame (procedureNameFirst text state) (procedureNameAfter text state)) :=
-    ⟨span, by dsimp [procedureSourceEntry]; omega, firstPositive, firstBound, Nat.le_refl _⟩
-  obtain ⟨more, extended, known⟩ := headerInfo.parameterPrefix
-  change header.procedures.parameters = state.procedures.parameters ++ more at extended
-  have suffix : ∀ formal ∈ frame.procedures.parameters.drop (frame.firstProcedureParameter - 1),
+      (procedureSourceEntry frame (procedureNameFirst text state) (procedureNameAfter text state)) := by
+    refine ⟨span, ?_⟩
+    by_cases bare : frame.firstProcedureParameter = 0
+    · simp [procedureSourceEntry, procedureFormalCount, bare]
+    · simp only [procedureSourceEntry, procedureFormalCount, ite_eq_right bare, Nat.add_one_ne_zero, ↓reduceIte]
+      exact ⟨Nat.pos_of_ne_zero bare, pool.bound, Nat.le_refl _⟩
+  obtain ⟨more, extended, known⟩ := pool.extension
+  have suffix : ∀ formal ∈ frame.procedures.parameters.drop (procedureFormalStart frame - 1),
       formal.typeId ≤ frame.arrayNames.types.length := by
     intro formal member
-    rw [first, Nat.add_sub_cancel] at member
+    have start : procedureFormalStart frame = state.procedures.parameters.length + 1 := pool.start
+    rw [start, Nat.add_sub_cancel] at member
     change formal ∈ header.procedures.parameters.drop state.procedures.parameters.length at member
     rw [extended, List.drop_left] at member
     change formal.typeId ≤ header.arrayNames.types.length
-    rw [headerInfo.arrayTypes]
+    rw [pool.types]
     exact known _ member
   have catalogPrefix : ProcedureBindings.catalogSignatures frame.procedures frame.arrayNames.types =
       ProcedureBindings.catalogSignatures state.procedures state.arrayNames.types := by
     have catalog : header.procedures = {state.procedures with parameters := state.procedures.parameters ++ more} := by
       calc
         header.procedures = ⟨header.procedures.items, header.procedures.parameters⟩ := rfl
-        _ = _ := by rw [headerInfo.items, extended]; rfl
+        _ = _ := by rw [pool.items, extended]
     change ProcedureBindings.catalogSignatures header.procedures header.arrayNames.types = _
-    rw [catalog, headerInfo.arrayTypes]
+    rw [catalog, pool.types]
     exact ProcedureBindings.catalogSignatures_append_parameters state.procedures more valid.procedures
-  exact ⟨frameValid, closed, emptyIntegers, emptyBooleans, headerInfo.arrayTypes, firstPositive, signature, headerInfo.functions, suffix, catalogPrefix⟩
+  exact ⟨frameValid, closed, emptyIntegers, emptyBooleans, pool.types, pool.first, pool.bound, pool.start, signature, pool.functions, suffix, catalogPrefix⟩
 
 theorem procedureHeader_ready {text state arguments}
     (valid : ValidState text state) (stages : ProcedureHeaderStages text state arguments) :
     ProcedureHeaderReady text state arguments :=
   procedureHeader_ready_from_checks valid stages.allowed stages.parameters
 
-private theorem procedure_formalModels_parameter_mem (catalog : ProcedureBindings.Metadata)
-    (first count index : Nat) (types : ArrayBindings.TypeEnvironment) (lower : first ≤ index) (upper : index < first + count) :
-    ProcedureBindings.formalModel (ProcedureBindings.parameter catalog index) types ∈
-      ProcedureBindings.formalModels catalog first count types := by
-  induction count generalizing first with
-  | zero => omega
-  | succ count ih =>
-      by_cases same : index = first
-      · simp [ProcedureBindings.formalModels, same]
-      · exact List.mem_cons_of_mem _ (ih (first + 1) (by omega) (by omega))
-
-private theorem procedure_outputTypes_empty (formals : List ScalarProcedures.Formal) :
-    ScalarProcedures.outputTypes formals = [] ↔ ∀ formal ∈ formals, formal.mode = .input := by
-  induction formals with
-  | nil => simp [ScalarProcedures.outputTypes]
-  | cons formal formals ih =>
-      rcases formal with ⟨mode, domain⟩
-      cases mode <;> simp [ScalarProcedures.outputTypes, ih]
-
-/-- Writable existence is derived from the exact admitted pooled suffix. It
-does not become an extra precondition on the generic metadata helpers. -/
-theorem procedure_formalModels_writable (catalog : ProcedureBindings.Metadata) (first : Nat) (types : ArrayBindings.TypeEnvironment)
-    (positive : 0 < first) (within : first ≤ catalog.parameters.length)
-    (writable : (catalog.parameters.drop (first - 1)).any (fun formal => formal.mode != .input) = true) :
-    ScalarProcedures.outputTypes
-      (ProcedureBindings.formalModels catalog first (catalog.parameters.length - first + 1) types) ≠ [] := by
-  obtain ⟨formal, member, selected⟩ := List.any_eq_true.mp writable
-  obtain ⟨offset, bounded, slot⟩ := List.mem_drop_iff_getElem.mp member
-  have formalAt : ProcedureBindings.parameter catalog (first + offset) = formal := by
-    have index : first + offset - 1 = first - 1 + offset := by omega
-    simpa only [ProcedureBindings.parameter, List.getD_eq_getElem?_getD, index,
-      List.getElem?_eq_getElem (show first - 1 + offset < catalog.parameters.length by omega), Option.getD_some] using slot
-  have present := procedure_formalModels_parameter_mem catalog first (catalog.parameters.length - first + 1)
-    (first + offset) types (by omega) (by omega)
-  rw [formalAt] at present
-  have noninput : (ProcedureBindings.formalModel formal types).mode ≠ .input := by
-    cases mode : formal.mode <;>
-      simp_all [ProcedureBindings.formalModel, ProcedureBindings.modeModel]
-  intro empty
-  exact noninput ((procedure_outputTypes_empty _).mp empty _ present)
+theorem ProcedureHeaderReady.signature_valid {text state arguments}
+    (ready : ProcedureHeaderReady text state arguments) :
+    (ProcedureBindings.signatureModel (procedureHeaderFrame text state arguments).procedures
+      (procedureSourceEntry (procedureHeaderFrame text state arguments)
+        (procedureNameFirst text state) (procedureNameAfter text state))
+      (procedureHeaderFrame text state arguments).arrayNames.types).Valid := by
+  let frame := procedureHeaderFrame text state arguments
+  apply ProcedureBindings.signatureModel_valid ready.valid.procedures ready.signature ready.valid.arrayTypes
+  intro i lower upper
+  let entry := procedureSourceEntry frame (procedureNameFirst text state) (procedureNameAfter text state)
+  have nonempty : entry.count ≠ 0 := by change entry.formalFirst ≤ i at lower; change i < entry.formalFirst + entry.count at upper; omega
+  have positive : 0 < frame.firstProcedureParameter := (ready.signature.window nonempty).1
+  have slot := ready.signature.slot lower upper
+  change frame.firstProcedureParameter ≤ i at lower
+  have inside : i - 1 < frame.procedures.parameters.length := by
+    change 0 < i ∧ i ≤ frame.procedures.parameters.length at slot
+    omega
+  apply ready.known
+  change ProcedureBindings.parameter frame.procedures i ∈ frame.procedures.parameters.drop (procedureFormalStart frame - 1)
+  rw [procedureFormalStart, ite_eq_right (Nat.ne_of_gt positive)]
+  apply List.mem_drop_iff_getElem.mpr
+  refine ⟨i - frame.firstProcedureParameter, by omega, ?_⟩
+  have same : frame.firstProcedureParameter - 1 + (i - frame.firstProcedureParameter) = i - 1 := by omega
+  simp only [ProcedureBindings.parameter, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem inside, Option.getD_some]
+  exact getElem_congr_idx same
 
 theorem procedureHeader_signature_valid {text state arguments}
     (valid : ValidState text state) (stages : ProcedureHeaderStages text state arguments) :
     (ProcedureBindings.signatureModel (procedureHeaderFrame text state arguments).procedures
       (procedureSourceEntry (procedureHeaderFrame text state arguments)
         (procedureNameFirst text state) (procedureNameAfter text state))
-      (procedureHeaderFrame text state arguments).arrayNames.types).Valid := by
-  have ready := procedureHeader_ready valid stages
-  let frame := procedureHeaderFrame text state arguments
-  apply ProcedureBindings.signatureModel_valid ready.valid.procedures ready.signature ready.valid.arrayTypes
-  · intro i lower upper
-    have positive := ready.firstPositive
-    have start := ready.signature.2.2.2.1
-    change frame.firstProcedureParameter ≤ i at lower
-    change i < frame.firstProcedureParameter + (frame.procedures.parameters.length - frame.firstProcedureParameter + 1) at upper
-    change 0 < frame.firstProcedureParameter at positive
-    change frame.firstProcedureParameter ≤ frame.procedures.parameters.length at start
-    have inside : i - 1 < frame.procedures.parameters.length := by omega
-    apply ready.known
-    change ProcedureBindings.parameter frame.procedures i ∈ frame.procedures.parameters.drop (frame.firstProcedureParameter - 1)
-    apply List.mem_drop_iff_getElem.mpr
-    refine ⟨i - frame.firstProcedureParameter, by omega, ?_⟩
-    change frame.procedures.parameters[frame.firstProcedureParameter - 1 + (i - frame.firstProcedureParameter)] =
-      ProcedureBindings.parameter frame.procedures i
-    have same : frame.firstProcedureParameter - 1 + (i - frame.firstProcedureParameter) = i - 1 := by omega
-    simp only [ProcedureBindings.parameter, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem inside,
-      Option.getD_some]
-    exact getElem_congr_idx same
-  · exact procedure_formalModels_writable frame.procedures frame.firstProcedureParameter frame.arrayNames.types
-      ready.firstPositive ready.signature.2.2.2.1 stages.writable
+      (procedureHeaderFrame text state arguments).arrayNames.types).Valid :=
+  (procedureHeader_ready valid stages).signature_valid
+
+theorem procedureHeader_callable_types_known {text state arguments} (known : CallableTypesKnown state) :
+    CallableTypesKnown (procedureHeaderFrame text state arguments) := by
+  have initial : CallableTypesKnown (procedureHeaderInitial text state) := ⟨known.functions, known.procedures⟩
+  have header : CallableTypesKnown (procedureHeaderParameters text state arguments) := by
+    unfold procedureHeaderParameters
+    split
+    · exact initial
+    · exact procedureParametersModel_callable_types_known text _ arguments initial
+  exact ⟨header.functions, header.procedures⟩
 
 /-- The accepted body restores the outer type table and retains the complete
 formal pool supplied by the parsed header. -/
@@ -318,9 +315,7 @@ theorem procedureDeclarationAt_callable_types_known {text state arguments}
     CallableTypesKnown (procedureDeclarationAt text state arguments) := by
   have stages := procedureDeclarationAt_stages accepted
   have ready := procedureHeader_ready valid stages
-  have initial : CallableTypesKnown (procedureHeaderInitial text state) := ⟨known.functions, known.procedures⟩
-  have header := procedureParametersModel_callable_types_known text _ arguments initial
-  have frame : CallableTypesKnown (procedureHeaderFrame text state arguments) := ⟨header.functions, header.procedures⟩
+  have frame := procedureHeader_callable_types_known (text := text) (arguments := arguments) known
   rw [stages.equation, procedureBodyAt_installed stages.body]
   refine ⟨known.functions, ?_⟩
   intro formal member

@@ -16,13 +16,13 @@ noncomputable def withControl (file : OriginalFile) (calls : OrdinaryCalls) : Or
 
 def resultCells (file : OriginalFile) (h : PackageHeader) (s : InitializationFrame) (prior : Prefix)
     (value : ParsedInput ReadExpression) : List Cell :=
-  ReadEffects.Footprint.complete (layout file.prefixBytes.length h.signature.info (context s))
+  ReadEffects.Footprint.complete (layout file.prefixBytes.length h.signature.info (bodyContext h s))
     prior.reads value.value.term value.value.nested
 
 structure ResultAt (file : OriginalFile) (h : PackageHeader) (s : InitializationFrame) (static : Bodies) (env : Statements.Environment)
     (scanned : ApplicationScan) (code : Block) (arm : ArmResult) (value : ParsedInput ReadExpression) : Prop where
-  original : Mixed.Ordinary.TailAt file (context s) h.catalog static (layout file.prefixBytes.length h.signature.info (context s))
-    (initializerLengths file.prefixBytes (context s)) (input h s) ⟨code, value⟩ scanned (mark h)
+  original : Mixed.Ordinary.TailAt file (bodyContext h s) h.catalog static (layout file.prefixBytes.length h.signature.info (bodyContext h s))
+    (initializerLengths file.prefixBytes (bodyContext h s)) (input h s) ⟨code, value⟩ scanned (mark h)
   reads : ∀ cell ∈ resultCells file h s env.functions value, cell ∈ h.signature.info.effectCells arm.reads
   readOnly : arm.writes = emptyStateSet
 
@@ -40,7 +40,9 @@ private theorem function_return {c : OrdinaryCalls} {text h catalog ctx scanned 
   let last := c.primitives.takeToken text value.after (.symbol ";")
   let result : ApplicationScan := {scanned with
     scan := {scanned.scan with position := last}
-    reads := stateUnion scanned.reads value.reads.stateReads}
+    reads := stateUnion scanned.reads value.reads.stateReads
+    watchedObject := scanned.watchedObject || value.reads.watchedObject
+    queriesValidity := scanned.queriesValidity || value.reads.queriesValidity}
   change (if scanned.scan.position = 0 then none else if h.item.kind = .function then
     (if last = 0 ∨ scanned.writes ≠ emptyStateSet then none else some result) else some scanned) = some returned at read
   by_cases zero : scanned.scan.position = 0
@@ -61,27 +63,27 @@ private theorem function_return {c : OrdinaryCalls} {text h catalog ctx scanned 
 theorem result_at {file : OriginalFile} {h s static} {env : Statements.Environment} {scanned code returned arm globals}
     (block : BlockAt file h s static env scanned code) (stored : env.functions.StoredReads h.signature.info)
     (capacity : h.signature.info.states.length ≤ maxStates)
-    (same : SameDeclarations (CatalogDeclarations.lookup h.catalog (context s).arrayTypes) static)
+    (same : SameDeclarations (CatalogDeclarations.lookup h.catalog (bodyContext h s).arrayTypes) static)
     {c : OrdinaryCalls} (original : c.returned = ClosedPhysical.returned file) (tokens : c.primitives.takeToken = tokenAfter)
-    (read : checkedReturn c file.prefixBytes h.catalog h (context s) scanned = some returned)
+    (read : checkedReturn c file.prefixBytes h.catalog h (bodyContext h s) scanned = some returned)
     (ending : checkedEnding c file.prefixBytes globals h returned = some arm) (kind : h.item.kind = .function) :
     ∃ value, ResultAt file h s static env scanned code arm value := by
-  let raw := c.returned file.prefixBytes (context s) scanned.scan (mark h) h.catalog
+  let raw := c.returned file.prefixBytes (bodyContext h s) scanned.scan (mark h) h.catalog
   obtain ⟨_, semicolon, readMask, writeMask, empty⟩ := function_return read kind
   change c.primitives.takeToken file.prefixBytes raw.after (.symbol ";") ≠ 0 at semicolon
   rw [tokens] at semicolon
   have positive : raw.after ≠ 0 := Expressions.model_fixed_input_nonzero _ _ ";" false semicolon
-  have actual : raw = ClosedPhysical.returned file file.prefixBytes (context s) scanned.scan (mark h) h.catalog := by
+  have actual : raw = ClosedPhysical.returned file file.prefixBytes (bodyContext h s) scanned.scan (mark h) h.catalog := by
     dsimp only [raw]
     rw [original]
   obtain ⟨value, source, projected⟩ := ClosedPhysical.returned_original same scanned.scan (mark h) (actual ▸ positive)
-  have effect : raw = NativeInput.parsedResult ⟨context s, h.catalog, none⟩ value := actual.trans projected
+  have effect : raw = NativeInput.parsedResult ⟨bodyContext h s, h.catalog, none⟩ value := actual.trans projected
   obtain ⟨_, _, installed⟩ := checkedEnding_source ending
   have returnedReads : arm.reads = stateUnion scanned.reads raw.reads.stateReads := (congrArg ArmResult.reads installed).trans readMask
   have stores : arm.writes = emptyStateSet := (congrArg ArmResult.writes installed).trans (writeMask.trans empty)
   refine ⟨value, ⟨⟨block.source, source, block.started, block.bounded, block.compatible, block.path⟩, ?_, stores⟩⟩
-  have covered := ReadEffects.complete_covered (⟨context s, h.catalog, none⟩ : ReadEffects.Context) (Or.inr rfl)
-    capacity file.prefixBytes.length env.functions.reads (stored.covered (ctx := ⟨context s, h.catalog, none⟩))
+  have covered := ReadEffects.complete_covered (⟨bodyContext h s, h.catalog, none⟩ : ReadEffects.Context) (Or.inr rfl)
+    capacity file.prefixBytes.length env.functions.reads (stored.covered (ctx := ⟨bodyContext h s, h.catalog, none⟩))
     value.value.term value.value.nested
   intro cell used
   rw [returnedReads, effect]
@@ -116,12 +118,8 @@ theorem installed_effects {globals : ParserState} (h : PackageHeader) (arm : Arm
     (room : h.index - 1 < h.signature.info.routines.length) :
     let out := arm.install h globals
     (out.info.routineAt out.info.completed).effects out.info = maskEffects h.signature.info arm.reads arm.writes := by
-  let row := {h.item with bodyAfter := arm.following, mayRead := arm.reads, mayWrite := arm.writes, assigned := arm.assigned}
-  have found : ((arm.install h globals).info).routineAt (arm.install h globals).info.completed = row := by
-    change (h.signature.info.routines.set (h.index - 1) row).getD (h.index - 1) {} = row
-    simp only [List.getD_eq_getElem?_getD, List.getElem?_set_self room, Option.getD_some]
   dsimp only
-  rw [found]
+  rw [arm.installed_routine h globals room]
   rfl
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.PackageBody

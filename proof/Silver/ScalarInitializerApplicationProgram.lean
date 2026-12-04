@@ -149,11 +149,11 @@ def Invocation (other : ApplicationPackageMain.Calls) (sources : ApplicationUnit
   let start := packageBody sources read
   let calls := packedCalls other sources specification.exports info
   let out := mainScan file .application start info
-  let args := packageArguments (bodyHelpers other) sources info
+  let args := packageArguments (bodyHelpers other) sources specification.exports info
   let h := packageHeader (bodyHelpers other) sources specification.exports info
   PackageMain.entered calls sources specification.exports info = start.state ∧
     PackageMain.scanned calls (textOf sources) info (PackageMain.entered calls sources specification.exports info) = out ∧
-    PackageMain.Completed calls file.prefixBytes info start.state args out answer ∧
+    PackageMain.Completed calls file.prefixBytes info start.state (packageIOLoaded (bodyHelpers other) sources info) out answer ∧
     ∃ option final rows checks code stores result, ChosenArgument file.prefixBytes h args option ∧
       PackageNative.PrefixFacts info final.functions library ∧
       AtBegin (originalMain file info.stateSchema .empty {} option info) (sourceMainInputs info.stateSchema option raw)
@@ -171,10 +171,9 @@ def SelectedInvocation (other : ApplicationPackageMain.Calls) (sources : Applica
   let start := packageBody sources read
   let calls := packedCalls other sources specification.exports info
   let out := mainScan file .application start info
-  let args := packageArguments (bodyHelpers other) sources info
   PackageMain.entered calls sources specification.exports info = start.state ∧
     PackageMain.scanned calls (textOf sources) info (PackageMain.entered calls sources specification.exports info) = out ∧
-    PackageMain.Completed calls file.prefixBytes info start.state args out answer ∧
+    PackageMain.Completed calls file.prefixBytes info start.state (packageIOLoaded (bodyHelpers other) sources info) out answer ∧
     ∃ main : PackedReading other sources specification.exports info prior library,
       PackageNative.PrefixFacts info main.final.functions library
 

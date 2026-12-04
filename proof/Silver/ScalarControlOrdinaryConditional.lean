@@ -52,10 +52,10 @@ theorem conditional_eq (calls : Calls) (s : Frame) :
   by_cases first : (arm calls s.scope s.before "if").positive.scan.position ≤ s.before.scan.position
   all_goals by_cases second : (arm calls s.scope s.before "if").yes.scan.position ≤ s.before.scan.position
   all_goals by_cases last : (close s.scope.text (arm calls s.scope s.before "if").joined "if").scan.position ≤ s.before.scan.position
-  all_goals simp only [arm, close, Arm.joined, Guard.branch, Guard.negative, withFacts,
+  all_goals simp only [arm, close, Arm.joined, Guard.branch, ApplicationScan.withReadEffect, ApplicationScan.readEffect, Guard.negative, withFacts,
     token, bodyToken, tokenAfter, ShellToken.word, ShellToken.symbol] at first second last
   all_goals simp +instances [execute, conditionalFunction, Command.list, BodyNative.guard, BodyNative.finish,
-    command, test, value, facts, stopAt, conditional, arm, close, Arm.joined, Guard.branch, Guard.negative,
+    command, test, value, facts, stopAt, conditional, arm, close, Arm.joined, Guard.branch, ApplicationScan.withReadEffect, ApplicationScan.readEffect, Guard.negative,
     withFacts, token, bodyToken, tokenAfter, ShellToken.word, ShellToken.symbol, first, second, last]
 
 theorem alternative_eq (calls : Calls) (s : Frame) :
@@ -65,9 +65,9 @@ theorem alternative_eq (calls : Calls) (s : Frame) :
   by_cases elsif : fixedAfter s.scope.text s.before.scan.position "elsif" true ≠ 0
   · by_cases first : (arm calls s.scope s.before "elsif").positive.scan.position ≤ s.before.scan.position
     all_goals by_cases second : (arm calls s.scope s.before "elsif").yes.scan.position ≤ s.before.scan.position
-    all_goals simp only [arm, Guard.branch, token, bodyToken, tokenAfter, ShellToken.word] at first second
+    all_goals simp only [arm, Guard.branch, ApplicationScan.withReadEffect, ApplicationScan.readEffect, token, bodyToken, tokenAfter, ShellToken.word] at first second
     all_goals simp +instances [execute, alternativeFunction, BodyNative.guard, Command.list, command, test,
-      value, facts, stopAt, alternative, arm, Arm.joined, Guard.branch, Guard.negative, withFacts,
+      value, facts, stopAt, alternative, arm, Arm.joined, Guard.branch, ApplicationScan.withReadEffect, ApplicationScan.readEffect, Guard.negative, withFacts,
       token, bodyToken, tokenAfter, ShellToken.word, zero, elsif, first, second]
   by_cases otherwise : fixedAfter s.scope.text s.before.scan.position "else" true ≠ 0
   · by_cases stalled : fixedAfter s.scope.text s.before.scan.position "else" true ≤ s.before.scan.position <;>

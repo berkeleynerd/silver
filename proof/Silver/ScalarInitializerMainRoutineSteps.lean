@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarInitializerMainChoices
 public import Silver.ScalarCallLocalProcedure
+public import Silver.ScalarCallProcedureObservations
 public import Silver.ScalarCallSourceObligations
 
 @[expose] public section
@@ -24,19 +25,28 @@ theorem ordinaryFunction_stores {file : OriginalFile} {ctx outer facts arguments
   exact ⟨advances, fixedAfter_result_bound _ _ ";" false (by decide),
     start.sameObjects ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ start.subtypes start.arrays.environment.1⟩
 
+private theorem procedureFooter_stores {file : OriginalFile} {ctx outer facts arguments}
+    (start : StoredPrefix file ctx outer facts) (result : ApplicationPackages.ApplicationScan)
+    (progress : outer.position < (Ordinary.procedureEnding file.prefixBytes result).following) :
+    let ending := Ordinary.procedureEnding file.prefixBytes result
+    let next := ending.install (ProcedureBodyNative.inputAt file.prefixBytes outer arguments)
+    outer.position < next.position ∧ next.position ≤ file.prefixBytes.length + 1 ∧
+      StoredPrefix file ctx next facts :=
+  ⟨progress, fixedAfter_result_bound _ _ ";" false (by decide),
+    start.sameObjects ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ start.subtypes start.arrays.environment.1⟩
+
 theorem procedure_stores {file : OriginalFile} {ctx outer facts arguments calls}
     (start : StoredPrefix file ctx outer facts)
     (success : (ProcedureBodyNative.declaration calls file.prefixBytes outer arguments).position ≠ 0) :
     let next := ProcedureBodyNative.declaration calls file.prefixBytes outer arguments
     outer.position < next.position ∧ next.position ≤ file.prefixBytes.length + 1 ∧
       StoredPrefix file ctx next facts := by
-  obtain ⟨_, _, _, _, entered⟩ := ProcedureBodyNative.declaration_stages success
-  rw [entered] at success ⊢
-  obtain ⟨_, _, _, ending, installed⟩ := ProcedureBodyNative.accepted success
+  let read := Ordinary.procedureReadings calls file.prefixBytes outer arguments
+  have seen : Ordinary.ProcedureObservations calls file.prefixBytes outer arguments
+      read.locals read.bound read.ready read.result := rfl
+  obtain ⟨_, _, _, _, _, _, _, progress, installed⟩ := seen.successfulEnding success
   rw [installed]
-  exact ⟨(ProcedureBodyNative.Ending.matched ending).2.2.2.2,
-    fixedAfter_result_bound _ _ ";" false (by decide),
-    start.sameObjects ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ start.subtypes start.arrays.environment.1⟩
+  exact procedureFooter_stores (arguments := arguments) start read.result progress
 
 noncomputable def functionChecks (d : Ordinary.LocalFunction) (arguments : Bool)
     (header : ParserState) (prior : Prefix) : Option (List Predicate.Check) := do

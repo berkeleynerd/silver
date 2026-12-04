@@ -16,6 +16,8 @@ structure InterpretedSource (calls : Native.Calls) : Prop where
   definitions : Native.Equations calls
 
 structure ImplementationCorrect (calls : Native.Calls) : Prop where
+  unitUses : ∀ owner procedures, Native.MetadataType procedures →
+    calls.unitUses owner procedures = ProcedureBindings.unitUses owner procedures
   lookup : ∀ text, Native.ValidText text → ∀ procedures, ValidMetadata text procedures →
     ∀ first after, first ≤ text.length + 1 → after ≤ text.length + 1 →
       calls.lookup text procedures first after = ProcedureBindings.lookup text procedures first after
@@ -30,6 +32,8 @@ structure ImplementationCorrect (calls : Native.Calls) : Prop where
 
 theorem interpreted_complete (calls : Native.Calls) (source : InterpretedSource calls) :
     ImplementationCorrect calls where
+  unitUses owner procedures typed := (source.definitions.unitUses owner procedures typed).trans
+    (Native.unitUses_denotation calls owner procedures)
   lookup := Native.interpreted_lookup calls source.primitives source.definitions
   validMetadata := Native.interpreted_validMetadata calls source.primitives source.definitions
   appendFormal := Native.interpreted_appendFormal calls source.definitions

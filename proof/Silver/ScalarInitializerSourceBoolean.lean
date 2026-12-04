@@ -72,7 +72,8 @@ def BooleanDeclarationRead.row (file : OriginalFile) (state : Compose.ParserStat
     (decide (parts.constantAfter = 0)) read.value
 
 def BooleanDeclarationRead.nextState (file : OriginalFile) (state : Compose.ParserState) (read : BooleanDeclarationRead) :=
-  Compose.addBooleanBinding state (Compose.booleanDeclarationParts file.prefixBytes state) read.following
+  {Compose.addBooleanBinding state (Compose.booleanDeclarationParts file.prefixBytes state) read.following with
+    directUses := state.directUses.withValidityQuery (NativeBoolean.queries (some read.value))}
 
 structure BooleanSourceAt (file : OriginalFile) (arguments : Bool) (state : Compose.ParserState)
     (before : Facts) (ctx : EntryContext) (s : Scope)

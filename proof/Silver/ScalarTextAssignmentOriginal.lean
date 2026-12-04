@@ -16,22 +16,22 @@ private theorem char_result {text : Source} {read : Nat → Atom} {before : Appl
     (ok : (Native.finish text before (Native.charArm text read before target targetAfter mask)).scan.position ≠ 0) :
     let a := read (fixedAfter text targetAfter ":=" false)
     a.after ≠ 0 ∧ Native.finish text before (Native.charArm text read before target targetAfter mask) =
-      Basic.finish text before (Native.written before target a.after (stateUnion mask a.reads.stateReads)) := by
+      Basic.finish text before (Native.written before target a.after (unionReads mask a.reads)) := by
   by_cases zero : (read (fixedAfter text targetAfter ":=" false)).after = 0
   · exact False.elim (ok (by simp only [Native.charArm, zero, ↓reduceIte, Native.finish]; rfl))
   · exact ⟨zero, by simp only [Native.charArm, zero, ↓reduceIte, Native.finish]⟩
 
 theorem character_original {file} {s : Site file} (ready : s.Ready)
-    (chosen : basicKind file.prefixBytes s.ctx s.before.scan = .assignment)
+    (chosen : Basic.kind file.prefixBytes s.ctx s.before.scan = .assignment)
     (impure : s.ctx.pure = false) {name : ResolvedTextName file.prefixBytes s.ctx s.before.scan.position} (mutable : name.info.mutable = true)
     {form : Form} (address : AddressAt s name form) (typed : form.kind = .character) (matching : form.matches name.info = true)
     (checks : ∃ extra, form.check s.ctx s.static s.flow name.info oneCharacter = some extra)
     {targetAfter : Nat} (position : fixedAfter file.prefixBytes targetAfter ":=" false = form.valueStart file.prefixBytes name.after)
     (low : file.first ≤ targetAfter) (high : targetAfter ≤ file.prefixBytes.length + 1)
     (ok : (Native.finish file.prefixBytes s.before (Native.charArm file.prefixBytes s.read.character s.before name.target targetAfter
-      (form.priorReads s.origin s.before.reads))).scan.position ≠ 0) :
+      (form.priorReads s.origin s.before.readEffect))).scan.position ≠ 0) :
     ∃ payload, At s payload (Native.finish file.prefixBytes s.before
-      (Native.charArm file.prefixBytes s.read.character s.before name.target targetAfter (form.priorReads s.origin s.before.reads))) := by
+      (Native.charArm file.prefixBytes s.read.character s.before name.target targetAfter (form.priorReads s.origin s.before.readEffect))) := by
   obtain ⟨positive, result⟩ := char_result ok
   obtain ⟨v, start, bounded, value, size⟩ := character_read ready low high positive
   let p : Payload := ⟨name.target, form, v⟩
@@ -44,7 +44,7 @@ theorem character_original {file} {s : Site file} (ready : s.Ready)
     rfl
   rw [result] at ok ⊢
   obtain ⟨finish, progress⟩ := complete_finish (s := s) (p := p) value.cursor
-    (congrArg (fun r : ReadEffect => stateUnion (form.priorReads s.origin s.before.reads) r.stateReads) value.mask) ok
+    (congrArg (unionReads (form.priorReads s.origin s.before.readEffect)) value.mask) ok
   rw [finish]
   refine ⟨p, .step name form v chosen mutable address (position ▸ start) (position ▸ bounded) ?_ ⟨_, checked⟩ progress⟩
   rw [typed, ← position]
@@ -56,7 +56,7 @@ noncomputable def Site.branchResult {file} (s : Site file) (b : Native.Branch)
     (b.run file.prefixBytes s.before name.info ⟨name.after, name.target⟩ s.read)
 
 theorem whole_original {file} {s : Site file} (ready : s.Ready)
-    (chosen : basicKind file.prefixBytes s.ctx s.before.scan = .assignment)
+    (chosen : Basic.kind file.prefixBytes s.ctx s.before.scan = .assignment)
     (impure : s.ctx.pure = false) {name : ResolvedTextName file.prefixBytes s.ctx s.before.scan.position} (mutable : name.info.mutable = true)
     (string : name.info.isCharacter = false) (plain : fixedAfter file.prefixBytes name.after "(" false = 0)
     (ok : (s.branchResult .whole name).scan.position ≠ 0) :
@@ -65,7 +65,7 @@ theorem whole_original {file} {s : Site file} (ready : s.Ready)
   let raw := s.read.string p
   let length := summaryOf raw.toExpressionResult
   let before := s.before
-  let mask := stateUnion before.reads raw.reads.stateReads
+  let mask := unionReads before.readEffect raw.reads
   have eqn : s.branchResult .whole name =
       if raw.after = 0 ∨ fitsLengthSummary before.scan.facts.path length = false ∨
           equalLengthIntervals before.scan.facts.path length (BasicNative.bindingSummary name.info) = false
@@ -110,16 +110,16 @@ theorem whole_original {file} {s : Site file} (ready : s.Ready)
       Bool.false_eq_true, ↓reduceIte, read, Form.check, cap, same, Bool.true_and]
     exact ⟨_, rfl⟩
   obtain ⟨finalEq, progress⟩ := complete_finish (s := s) (p := payload) original.cursor
-    (congrArg (fun r : ReadEffect => stateUnion before.reads r.stateReads) original.mask) ok
+    (congrArg (unionReads before.readEffect) original.mask) ok
   exact ⟨payload, finalEq ▸ At.step name .whole v chosen mutable (.whole string plain) start span.2 source.1 checked progress⟩
 
 private theorem element_original {file} {s : Site file} (ready : s.Ready)
-    (chosen : basicKind file.prefixBytes s.ctx s.before.scan = .assignment)
+    (chosen : Basic.kind file.prefixBytes s.ctx s.before.scan = .assignment)
     (impure : s.ctx.pure = false) {name : ResolvedTextName file.prefixBytes s.ctx s.before.scan.position}
     (found : resolveTextName file.prefixBytes s.ctx s.before.scan.position = some name) (mutable : name.info.mutable = true)
     (ok : (s.branchResult .element name).scan.position ≠ 0) : ∃ p, At s p (s.branchResult .element name) := by
   let element := s.read.element s.before.scan.position
-  let mask := stateUnion s.before.reads element.reads.stateReads
+  let mask := unionReads s.before.readEffect element.reads
   change (Native.finish _ s.before (Native.charArm _ s.read.character s.before name.target element.after mask)).scan.position ≠ 0 at ok
   change ∃ p, At s p (Native.finish _ s.before (Native.charArm _ s.read.character s.before name.target element.after mask))
   obtain ⟨positive, _⟩ := char_result ok
@@ -130,8 +130,8 @@ private theorem element_original {file} {s : Site file} (ready : s.Ready)
   have after : element.after = stop := congrArg (fun a : Atom => a.after) index.native
   have reads : element.reads = ReadEffects.complete s.origin (.integer c.term) c.parsed.value.entries :=
     (congrArg (fun a : Atom => a.reads) index.native).trans index.index.mask
-  have accumulated : mask = (Form.element c).priorReads s.origin s.before.reads :=
-    congrArg (fun r : ReadEffect => stateUnion s.before.reads r.stateReads) reads
+  have accumulated : mask = (Form.element c).priorReads s.origin s.before.readEffect :=
+    congrArg (unionReads s.before.readEffect) reads
   rw [accumulated] at ok ⊢
   have close := ImageAtom.fixed_of_symbol (word := ")") (by decide) (by decide) index.closing
   have position : fixedAfter file.prefixBytes element.after ":=" false = (Form.element c).valueStart file.prefixBytes name.after := by
@@ -155,7 +155,7 @@ private theorem element_original {file} {s : Site file} (ready : s.Ready)
 writable target and which of the three right-side readers was reached. -/
 theorem of_arm {file} (ctx : Predicate.Native.Context) {catalog static lengths before}
     (ready : (Site.mk ctx.model before catalog static lengths : Site file).Ready)
-    (chosen : basicKind file.prefixBytes ctx.model before.scan = .assignment)
+    (chosen : Basic.kind file.prefixBytes ctx.model before.scan = .assignment)
     (accepted : (Native.finish file.prefixBytes before (Native.arm file.prefixBytes ctx before
       (Site.mk ctx.model before catalog static lengths : Site file).read)).scan.position ≠ 0) :
     let s : Site file := ⟨ctx.model, before, catalog, static, lengths⟩

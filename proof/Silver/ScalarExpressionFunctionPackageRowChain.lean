@@ -38,7 +38,7 @@ structure RoutineRow (s : RoutineSources) (row : RoutineRead) (p : Prefix) (libr
         checks = body.result.checks (callerAt h.context) (p.bodies (initialState h.signature.info.stateSchema))
           (initialFlow h.context) h.item.resultDomain
     else
-      let env : Mixed.Statements.Environment := ⟨p, ScalarProcedures.Environment.empty, library⟩
+      let env : Mixed.Statements.Environment := ⟨p, ScalarProcedures.LocalTable.empty, library⟩
       ∃ i : Mixed.ControlNative.PackageBody.Installation,
         i.Original s.file s.calls globals info s.specText s.specEnd s.seeds env row.result ∧
         i.checks s.file s.calls globals info s.specText s.specEnd s.seeds env = some checks ∧

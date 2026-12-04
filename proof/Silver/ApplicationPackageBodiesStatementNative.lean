@@ -274,10 +274,12 @@ def moveFlags (dest src : P .bodyScan) : C := .list [
 def copyCursor : C := moveCursor insideScan scan
 def copyFlags : C := moveFlags insideScan scan
 
-def copyEffects : C := .list [
-  .assign (.field .applicationAllowProcedureCalls inside) (.field .applicationAllowProcedureCalls result.expression),
-  .assign (.field .applicationReads inside) reads.expression,
-  .assign (.field .applicationWrites inside) (.field .applicationWrites result.expression)]
+def copyScanEffects (target : P .appScan) (source : E .appScan) : C :=
+  .list (ScanEffectField.all.map fun field => .procedure (.copyEffect field target source))
+
+def copyEffects : C := .sequence
+  (.assign (.field .applicationAllowProcedureCalls inside) (.field .applicationAllowProcedureCalls result.expression))
+  (copyScanEffects inside result.expression)
 
 def prepareValues : C := .list [
   .assign (.field .activeFlowPath insideFacts) (.group (.ite (isEmpty bounds) (.function .emptyPath) (.field .activeFlowPath facts.expression))),
@@ -312,9 +314,7 @@ def setIterator : C := .list [
 
 def innerEntry : C := .list [prepareInner, copyValues, setIterator]
 
-def returnEffects : C := .list [
-  .assign reads (.field .applicationReads inside.expression),
-  .assign (.field .applicationWrites result) (.field .applicationWrites inside.expression)]
+def returnEffects : C := copyScanEffects result inside.expression
 
 def returnPath : C :=
   .choose (isEmpty bounds) (.assign facts inputFacts)

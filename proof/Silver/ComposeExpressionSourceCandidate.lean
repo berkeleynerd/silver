@@ -1,5 +1,6 @@
 module
 
+public import Silver.ComposeBindingSource
 public import Silver.ScalarOutputTextWorkerFragment
 public import Silver.ComposeBoundIntegerReaderSource
 public import Silver.ScalarInitializerMainDispatch
@@ -104,10 +105,6 @@ private theorem expression_fact_06 :
   Source.expressionBody "new_name_allowed" Output.SourceShape.outputImplementation =
     some Expressions.newNameBody.render := by decide +kernel
 
-private theorem expression_fact_07 :
-  Source.expressionBody "add_binding" Output.SourceShape.outputImplementation =
-    some (Expressions.addBindingBody.render.drop 1 |>.dropLast) := by decide +kernel
-
 private theorem expression_string_declaration :
   Source.expressionBody "string_declaration_at" Output.SourceShape.outputImplementation =
     some NativeTextObjects.stringBodyTokens := by decide +kernel
@@ -189,7 +186,7 @@ theorem candidate_expressions : ExpressionTranslationFor Output.SourceShape.outp
     expression_image,
     expression_fact_05,
     expression_fact_06,
-    expression_fact_07,
+    addBinding_source,
     expression_string_declaration,
     expression_scalar_constraint,
     expression_scalar_declaration,

@@ -9,6 +9,8 @@ public import Silver.FunctionSourceChecks
 public import Silver.ProcedureNameSourceChecks
 public import Silver.PredicateProcedureCallSourceChecks
 public import Silver.ProcedureMetadataSourceChecks
+public import Silver.ProcedureCompletedEffectsSource
+public import Silver.ProcedureContextOperationsSource
 
 @[expose] public section
 
@@ -25,6 +27,8 @@ structure CheckedSource : Prop where
   procedureAliases : Silver.ProcedureNameSourceChecks.CheckedSource Source.outputBodyTokens
   procedureCalls : Silver.PredicateProcedureCallSourceChecks.CheckedSource Source.outputBodyTokens
   procedureMetadata : ProcedureMetadataNative.SourceChecks.Checked Source.outputSpecTokens Source.outputBodyTokens
+  completedEffects : ProcedureEffects.CompletedSource.Checked Source.outputBodyTokens
+  operationLookup : OperationLookup.Checked Source.outputBodyTokens
   precedence : Native.WellFormedTrees
   /-- Retained conditional-model tree inventory, independent of current assignments. -/
   legacyScalarBodyPrecedence : ScalarBodyNative.WellFormedTrees
@@ -40,6 +44,8 @@ theorem actualSource : CheckedSource where
   procedureAliases := Silver.ProcedureNameSourceChecks.checked_source
   procedureCalls := Silver.PredicateProcedureCallSourceChecks.checked_source
   procedureMetadata := Silver.ProcedureMetadataSourceChecks.checked_source
+  completedEffects := ProcedureEffects.CompletedSource.actual
+  operationLookup := OperationLookup.actual
   precedence := Native.checked_precedence
   legacyScalarBodyPrecedence := ScalarBodyNative.checked_precedence
   scalarHelperPrecedence := Native.ScalarHelpers.checked_precedence

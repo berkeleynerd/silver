@@ -55,19 +55,19 @@ inductive Original {file} (s : Site file) (after : ApplicationScan) : Prop
 
 private theorem arms_congr {text : Source} (ctx : Predicate.Native.Context) (catalog : Visibility.Catalog)
     (scalar : Assignments.Native.Readers text) (before : ApplicationScan) (left right : BasicKind → Basic.Outcome)
-    (same : left (basicKind text ctx.model before.scan) = right (basicKind text ctx.model before.scan)) :
+    (same : left (Basic.kind text ctx.model before.scan) = right (Basic.kind text ctx.model before.scan)) :
     Basic.dispatchBody ctx catalog scalar before left = Basic.dispatchBody ctx catalog scalar before right := by
   unfold Basic.dispatchBody
   split
   · rfl
   simp only [Basic.selected_kind]
-  generalize chosen : basicKind text ctx.model before.scan = kind at same ⊢
+  generalize chosen : Basic.kind text ctx.model before.scan = kind at same ⊢
   cases kind <;> simp only [same]
 
 attribute [local irreducible] ProcedureCallNative.attempt Assignments.Native.scalarReaders reachedSource
 
 private theorem output {file} (s : Site file) (ready : s.text.Ready) (op : OutputStatement.Op)
-    (present : s.before.scan.position ≠ 0) (chosen : basicKind file.prefixBytes s.ctx.model s.before.scan = op.kind)
+    (present : s.before.scan.position ≠ 0) (chosen : Basic.kind file.prefixBytes s.ctx.model s.before.scan = op.kind)
     (accepted : s.read.scan.position ≠ 0) : Original s s.read := by
   let native := OutputStatement.dispatch file.prefixBytes s.ctx s.catalog (Assignments.Native.scalarReaders s.sources)
     (OutputStatement.ordinaryReader file s.text.static s.text.lengths) s.before s.arms
@@ -81,7 +81,7 @@ private theorem output {file} (s : Site file) (ready : s.text.Ready) (op : Outpu
 
 private theorem array {file} (s : Site file) (ready : s.text.Ready) (boolean : Bool)
     (flow : s.sources.model [] s.ctx.model = s.ctx.model.flow) (arrays : s.ctx.model.ArraysReady file.prefixBytes)
-    (chosen : basicKind file.prefixBytes s.ctx.model s.before.scan = if boolean then .booleanArrayAssignment else .arrayAssignment)
+    (chosen : Basic.kind file.prefixBytes s.ctx.model s.before.scan = if boolean then .booleanArrayAssignment else .arrayAssignment)
     (accepted : s.read.scan.position ≠ 0) : Original s s.read := by
   let native := ArrayWriteNative.dispatch s.sources s.ctx s.catalog s.before (Assignments.Native.scalarReaders s.sources) s.arms
   have eqn : s.read = native := by
@@ -93,7 +93,7 @@ private theorem array {file} (s : Site file) (ready : s.text.Ready) (boolean : B
   exact .basic step
 
 private theorem fallback {file} (s : Site file) (ready : s.text.Ready) (present : s.before.scan.position ≠ 0)
-    (chosen : basicKind file.prefixBytes s.ctx.model s.before.scan = .assignment) (accepted : s.read.scan.position ≠ 0) :
+    (chosen : Basic.kind file.prefixBytes s.ctx.model s.before.scan = .assignment) (accepted : s.read.scan.position ≠ 0) :
     Original s s.read := by
   cases returned : s.attempt with
   | some out =>
@@ -121,7 +121,7 @@ theorem of_success {file} (s : Site file) (ready : s.text.Ready)
     apply accepted
     simp only [Site.read, Basic.dispatchBody, zero, ↓reduceIte]
     rfl
-  cases chosen : basicKind file.prefixBytes s.ctx.model s.before.scan with
+  cases chosen : Basic.kind file.prefixBytes s.ctx.model s.before.scan with
   | null =>
     let raw := {s.before with scan := bodyToken file.prefixBytes s.before.scan (.word "null")}
     have eqn : s.read = Basic.finish file.prefixBytes s.before raw := by

@@ -282,7 +282,8 @@ inductive FormalResultAt (context : ParseContext) (formal : PackageBindings.Form
 
 theorem FormalPresent.result {frame : ParserState} {formal : PackageBindings.Formal}
     (present : FormalPresent frame formal) (scan : ScanResult) (same : scan.state = frame)
-    (count : Nat) : ∃ actual, FormalResultAt {Predicate.contextOf scan with declarationCount := count} formal actual := by
+    (count : Nat) (procedureEffects : Bool := false) :
+    ∃ actual, FormalResultAt {Predicate.contextFor scan procedureEffects with declarationCount := count} formal actual := by
   subst frame
   cases kind : formal.kind with
   | integer =>
@@ -296,16 +297,16 @@ theorem FormalPresent.result {frame : ParserState} {formal : PackageBindings.For
           split <;> rfl
         exact List.mem_map.mpr ⟨row, member, fixed⟩
       obtain ⟨index, inside, atRow⟩ := List.mem_iff_getElem.mp widened
-      refine ⟨.integer (.name (index + 1)), .integer kind (by omega) (by simpa only [Predicate.contextOf] using Nat.succ_le_of_lt inside) ?_⟩
-      simpa only [Predicate.contextOf, ScalarExpression.binding, Nat.add_one_sub_one,
+      refine ⟨.integer (.name (index + 1)), .integer kind (by omega) (by simpa only [Predicate.contextFor] using Nat.succ_le_of_lt inside) ?_⟩
+      simpa only [Predicate.contextFor, ScalarExpression.binding, Nat.add_one_sub_one,
         List.getD_eq_getElem?_getD, List.getElem?_eq_getElem inside, Option.getD_some] using atRow
   | boolean =>
       let row : BooleanBindings.Binding :=
         ⟨formal.bodyName.first, formal.bodyName.after, decide (formal.mode ≠ .input), 0, 0, false, false⟩
       have member : row ∈ scan.state.booleanNames := present.2 row (by simp only [flag, kind, ↓reduceIte, row])
       obtain ⟨index, inside, atRow⟩ := List.mem_iff_getElem.mp member
-      refine ⟨.boolean (.booleanName (index + 1)), .boolean kind (by omega) (by simpa only [Predicate.contextOf] using Nat.succ_le_of_lt inside) ?_⟩
-      simpa only [Predicate.contextOf, BooleanBindings.binding, Nat.add_one_sub_one,
+      refine ⟨.boolean (.booleanName (index + 1)), .boolean kind (by omega) (by simpa only [Predicate.contextFor] using Nat.succ_le_of_lt inside) ?_⟩
+      simpa only [Predicate.contextFor, BooleanBindings.binding, Nat.add_one_sub_one,
         List.getD_eq_getElem?_getD, List.getElem?_eq_getElem inside, Option.getD_some] using atRow
 
 theorem FormalResultAt.checked {context : ParseContext} {formal : PackageBindings.Formal}
@@ -431,7 +432,8 @@ theorem completion_procedure_results {reader : BooleanElaboration.Native.Reader}
   have present := completion_formals_present frames notOuter
   obtain ⟨actuals, original⟩ := procedure_results_at (context := frames.bodySource.context)
     (fun formal member => (present formal member).result
-      ⟨frames.outputs.completed, frames.outputs.initialized.initialized, false⟩ rfl 0)
+      ⟨frames.outputs.completed, frames.outputs.initialized.initialized, false⟩ rfl 0
+      (decide ((frames.signature.info.routineAt (info.completed + 1)).kind = .procedure)))
   have checked := original.checked ready (frames.body_closed tables).arrayNames
   refine ⟨actuals, original, checked.1, checked.2.1, ?_⟩
   simpa only [PackageBindings.Routine.signature, kind, RoutineSignature.outputTypes] using checked.2.2

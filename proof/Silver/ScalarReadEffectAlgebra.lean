@@ -10,13 +10,14 @@ open PackageBindings
 def ReadEffect.Canonical (effect : ReadEffect) : Prop := effect.stateReads.length = maxStates
 
 @[simp] theorem noReads_canonical : noReads.Canonical := by simp [ReadEffect.Canonical, noReads, emptyStateSet]
+@[simp] theorem validityRead_canonical : validityRead.Canonical := noReads_canonical
 @[simp] theorem unionReads_canonical (a b : ReadEffect) : (unionReads a b).Canonical := by
   simp [ReadEffect.Canonical, unionReads, stateUnion]
 
 /-- Equality includes the entire allocated native mask, including inactive bits. -/
 theorem effect_ext {a b : ReadEffect} (ac : a.Canonical) (bc : b.Canonical)
     (bits : ∀ slot, 0 < slot → slot ≤ maxStates → a.stateReads.get slot = b.stateReads.get slot)
-    (watched : a.watchedObject = b.watchedObject) : a = b := by
+    (watched : a.watchedObject = b.watchedObject) (queried : a.queriesValidity = b.queriesValidity) : a = b := by
   have masks : a.stateReads = b.stateReads := by
     apply List.ext_getElem
     · exact ac.trans bc.symm
@@ -39,17 +40,20 @@ theorem unionReads_assoc (a b c : ReadEffect) :
   · intro slot positive bounded
     simp only [unionReads_bit _ _ slot positive bounded, Bool.or_assoc]
   · exact Bool.or_assoc ..
+  · exact Bool.or_assoc ..
 
 theorem unionReads_comm (a b : ReadEffect) : unionReads a b = unionReads b a := by
   apply effect_ext (unionReads_canonical ..) (unionReads_canonical ..)
   · intro slot positive bounded
     simp only [unionReads_bit _ _ slot positive bounded, Bool.or_comm]
   · exact Bool.or_comm ..
+  · exact Bool.or_comm ..
 
 theorem unionReads_empty_right (a : ReadEffect) (canonical : a.Canonical) : unionReads a noReads = a := by
   apply effect_ext (unionReads_canonical ..) canonical
   · intro slot positive bounded
     simp only [unionReads_bit _ _ slot positive bounded, noReads_bit slot positive bounded, Bool.or_false]
+  · exact Bool.or_false _
   · exact Bool.or_false _
 
 theorem unionReads_empty_left (a : ReadEffect) (canonical : a.Canonical) : unionReads noReads a = a := by
@@ -59,6 +63,7 @@ theorem unionReads_idempotent (a : ReadEffect) (canonical : a.Canonical) : union
   apply effect_ext (unionReads_canonical ..) canonical
   · intro slot positive bounded
     simp only [unionReads_bit _ _ slot positive bounded, Bool.or_self]
+  · exact Bool.or_self _
   · exact Bool.or_self _
 
 def collectReads (effects : List ReadEffect) : ReadEffect := effects.foldr unionReads noReads

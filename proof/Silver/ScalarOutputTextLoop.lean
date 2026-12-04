@@ -1,6 +1,6 @@
 module
 
-public import Silver.ComposeAtomAdmission
+public import Silver.ComposeBindingValue
 public import Silver.ScalarCallReadEffectWatch
 
 @[expose] public section
@@ -10,13 +10,7 @@ open Compose ScalarReadEffects
 
 set_option maxRecDepth 4096
 
-structure Atom extends ValueResult where
-  reads : ReadEffect
-
 structure Scan extends ExpressionState where
-  reads : ReadEffect
-
-structure Result extends ExpressionResult where
   reads : ReadEffect
 
 inductive Action | invalid | unchanged | opened (after : Nat) | operand | join (after : Nat) | closed (after : Nat) | complete

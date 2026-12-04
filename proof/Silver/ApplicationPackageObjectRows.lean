@@ -18,7 +18,7 @@ theorem context_rows (scan : Predicate.ScanResult) :
     scalarRows (Predicate.contextOf scan) = integerRows scan.state ∧
       booleanRows (Predicate.contextOf scan) = flagRows scan.state := by
   constructor
-  · simp [Predicate.contextOf, ScalarExpression.bodyEnvironment, ScalarExpression.bodyBinding,
+  · simp [Predicate.contextOf, Predicate.contextFor, ScalarExpression.bodyEnvironment, ScalarExpression.bodyBinding,
       scalarRows, integerRows, List.map_map, Function.comp_def]
   · rfl
 

@@ -61,4 +61,20 @@ theorem prefixCommands_meaning (calls : CompletionCalls) (fuel : Nat) (locals : 
         · dsimp only [signature, item] at *
           reduce_completion_prefix
 
+def initializedLocals (calls : CompletionCalls) (locals : Locals) : Locals :=
+  declarations.foldl (Declaration.eval (modelFunctions calls)) locals
+
+def originalLocals (locals : Locals) : Prop :=
+  locals .number "original" = (locals .state "globals").position ∧
+  locals .stateSet "reads" = PackageBindings.emptyStateSet ∧ locals .truth "initialized" = false
+
+theorem initialized_inputs (calls : CompletionCalls) (locals : Locals) :
+    originalLocals (initializedLocals calls locals) ∧
+    initializedLocals calls locals .source "text" = locals .source "text" ∧
+    initializedLocals calls locals .state "globals" = locals .state "globals" ∧
+    initializedLocals calls locals .metadata "info" = locals .metadata "info" := by
+  dsimp only [originalLocals, initializedLocals, declarations, List.foldl, Declaration.eval,
+    Declaration.names, Expr.eval, Field.get, globals]
+  simp [Locals.set]
+
 end Silver.ApplicationPackageCompletion.Native

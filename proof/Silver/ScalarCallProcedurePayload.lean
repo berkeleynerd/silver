@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarCallNativeInputMeaning
 public import Silver.PackageSharedCallSafety
+public import Silver.ScalarProcedureInvocation
 
 @[expose] public section
 
@@ -42,7 +43,7 @@ theorem Argument.discharged {caller bodies flow domain arg}
 
 def Argument.Facts (file : OriginalFile) (caller : Caller) : Argument → Prop
   | .expression first input => PayloadFacts file caller first input
-  | .inputOutput target => (ScalarProcedures.targetRead target).Readable caller.hasArguments caller.shape caller.booleans
+  | .inputOutput target => (ScalarProcedures.targetRead target).Readable caller.validityAllowed caller.shape caller.booleans
 
 theorem Argument.evaluated {file caller arg domain static reached flow state}
     (original : Argument.Facts file caller arg)
@@ -100,6 +101,9 @@ structure Payload where
   signature : ScalarProcedures.Signature
   inputs : List Argument
   outputs : List Target
+  effects : ProcedureBindings.EffectSummary
+
+def Payload.summary (p : Payload) := ProcedureEffects.ofMetadata p.effects
 
 def Payload.inputTypes (p : Payload) := ScalarProcedures.inputTypes p.signature.formals
 def Payload.outputTypes (p : Payload) := ScalarProcedures.outputTypes p.signature.formals
@@ -140,34 +144,5 @@ theorem Payload.inputs_evaluated {p : Payload} {file caller static reached flow 
     (allowed : caller.Allows flow state) :
     ∃ values, p.evaluateInputs caller reached state = some values ∧ ArgumentsFit p.inputTypes values :=
   arguments_evaluated original (Payload.checked checked).1 same safe allowed
-
-/-- The earlier local environment supplies the already proved result domain.
-Every mixed actual is evaluated in the one incoming caller state. -/
-theorem Payload.local_results {p : Payload} {file caller static reached flow state checks identity}
-    {procedures : ScalarProcedures.Environment} (valid : procedures.Valid)
-    (found : ScalarProcedures.lookup procedures.signatures identity = some p.signature)
-    (original : OriginalArguments file caller p.inputs)
-    (checked : p.check caller static flow = some checks) (same : SameDeclarations static reached)
-    (safe : ∀ id body, reached id = some body → ∀ f, body.Sound (caller.Allows f))
-    (allowed : caller.Allows flow state) :
-    ∃ values, p.evaluateInputs caller reached state = some values ∧
-      ArgumentsFit p.outputTypes (procedures.values identity values) := by
-  obtain ⟨values, evaluated, fitting⟩ := p.inputs_evaluated original checked same safe allowed
-  exact ⟨values, evaluated, valid identity p.signature found values fitting⟩
-
-/-- A library call also returns a frame satisfying its declared state schema;
-the source/runtime join still applies its exact write footprint and copyback. -/
-theorem Payload.package_results {p : Payload} {file caller static reached flow state checks identity schema globals}
-    {procedures : SharedEnvironment} (valid : procedures.Typed schema) (globalsFit : schema.Fits globals)
-    (found : lookupRoutine procedures.signatures identity = some (.procedure p.signature))
-    (original : OriginalArguments file caller p.inputs)
-    (checked : p.check caller static flow = some checks) (same : SameDeclarations static reached)
-    (safe : ∀ id body, reached id = some body → ∀ f, body.Sound (caller.Allows f))
-    (allowed : caller.Allows flow state) :
-    ∃ values, p.evaluateInputs caller reached state = some values ∧
-      schema.Fits (procedures.procedures identity globals values).1 ∧
-      ArgumentsFit p.outputTypes (procedures.procedures identity globals values).2 := by
-  obtain ⟨values, evaluated, fitting⟩ := p.inputs_evaluated original checked same safe allowed
-  exact ⟨values, evaluated, valid.procedures identity p.signature found globals globalsFit values fitting⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ProcedureCall

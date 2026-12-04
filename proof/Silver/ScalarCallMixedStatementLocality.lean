@@ -24,8 +24,7 @@ def Block.footprint (layout : FrameLayout) (prior : Prefix) : Block → Effects
   | head :: tail => (head.footprint layout prior).merge (Block.footprint layout prior tail)
 
 def Statement.PackageShape : Statement → Prop
-  | .null => True
-  | .reject => False
+  | .null | .reject => True
   | .assignment _ rhs => ReadEffects.Locality.actualScalar rhs.expression.term ∧
     ∀ entry ∈ rhs.expression.nested, ∀ arg ∈ entry.written, ReadEffects.Locality.actualScalar arg.2.value
   -- Array assignments are excluded by the package routine's scalar grammar.
@@ -85,7 +84,7 @@ theorem Statement.run_agrees {ctx env layout item cells left right first second 
     first.Agrees cells second := by
   cases item with
   | null => cases lrun; cases rrun; exact same
-  | reject => exact False.elim shape
+  | reject => cases lrun; cases rrun; exact same.emit .reject
   | assignment target rhs =>
     obtain ⟨a, firstRead, rfl⟩ := assigned lrun
     obtain ⟨b, secondRead, rfl⟩ := assigned rrun

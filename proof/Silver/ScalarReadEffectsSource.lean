@@ -26,11 +26,11 @@ def objectHeader := expectedTokens
 def privateContract := expectedTokens
   "with Global => null, Post => (Runtime => Private_State_Of'Result <= Info.State_Count, Static => (if Private_State_Of'Result = 0 then (for all State in 1 .. Info.State_Count => not State_Matches (Info.States (State), Object)) else State_Matches (Info.States (Private_State_Of'Result), Object) and then (for all Earlier in 1 .. Private_State_Of'Result - 1 => not State_Matches (Info.States (Earlier), Object))))"
 def objectContract := expectedTokens
-  "with Global => null, Post => (Static => Packages.Within (Object_Read'Result.State_Reads, Info.State_Count) and then (for all State in Packages.State_Index => Object_Read'Result.State_Reads (State) = (not Qualified and then State = Private_State_Of (Info, (True, Definition, Kind)))) and then Object_Read'Result.Watched_Object = (not Qualified and then Watch = (True, Definition, Kind)) and then (declare State : constant Packages.State_Id := Private_State_Of (Info, Watch); begin (if State /= 0 then Object_Read'Result.Watched_Object = Object_Read'Result.State_Reads (State))))"
+  "with Global => null, Post => (Static => not Object_Read'Result.Queries_Validity and then Packages.Within (Object_Read'Result.State_Reads, Info.State_Count) and then (for all State in Packages.State_Index => Object_Read'Result.State_Reads (State) = (not Qualified and then State = Private_State_Of (Info, (True, Definition, Kind)))) and then Object_Read'Result.Watched_Object = (not Qualified and then Watch = (True, Definition, Kind)) and then (declare State : constant Packages.State_Id := Private_State_Of (Info, Watch); begin (if State /= 0 then Object_Read'Result.Watched_Object = Object_Read'Result.State_Reads (State))))"
 def unionContract := expectedTokens
-  "with Global => null, Post => (Static => Union_Reads'Result.Watched_Object = (Left.Watched_Object or Right.Watched_Object) and then (for all State in Packages.State_Index => Union_Reads'Result.State_Reads (State) = (Left.State_Reads (State) or Right.State_Reads (State))))"
+  "with Global => null, Post => (Static => Union_Reads'Result.Watched_Object = (Left.Watched_Object or Right.Watched_Object) and then Union_Reads'Result.Queries_Validity = (Left.Queries_Validity or Right.Queries_Validity) and then (for all State in Packages.State_Index => Union_Reads'Result.State_Reads (State) = (Left.State_Reads (State) or Right.State_Reads (State))))"
 def calleeContract := expectedTokens
-  "with Global => null, Post => (Static => Callee_Reads'Result.State_Reads = May_Read and then Callee_Reads'Result.Watched_Object = (declare State : constant Packages.State_Id := Private_State_Of (Info, Watch); begin State /= 0 and then May_Read (State)))"
+  "with Global => null, Post => (Static => not Callee_Reads'Result.Queries_Validity and then Callee_Reads'Result.State_Reads = May_Read and then Callee_Reads'Result.Watched_Object = (declare State : constant Packages.State_Id := Private_State_Of (Info, Watch); begin State /= 0 and then May_Read (State)))"
 
 /-- The discriminant, complete state masks, typed expression bodies and exact
 native contracts are selected from authoritative source tokens. No Valid_Metadata
@@ -41,9 +41,11 @@ structure Checked (spec body : List String) : Prop where
   noWatch : Source.declaration "no_watched_object" spec = some (expectedTokens
     "constant Watched_Object := (Present => False)")
   effectShape : recordDeclaration "read_effect" spec = some (expectedTokens
-    "record State_Reads : Packages.State_Set; Watched_Object : Boolean; end record")
+    "record State_Reads : Packages.State_Set; Watched_Object, Queries_Validity : Boolean; end record")
   empty : Source.declaration "no_reads" spec = some (expectedTokens
-    "constant Read_Effect := (Packages.Empty_State_Set, False)")
+    "constant Read_Effect := (Packages.Empty_State_Set, False, False)")
+  validity : Source.declaration "validity_read" spec = some (expectedTokens
+    "constant Read_Effect := (No_Reads with delta Queries_Validity => True)")
   matchesSignature : functionHeader "state_matches" "is" spec = some matchesHeader
   matchBody : expressionDeclaration "state_matches" spec =
     some (Native.matchesBody.render, expectedTokens "with Global => null")
@@ -75,7 +77,7 @@ theorem private_contract_meaning {info : Metadata} {watch : WatchedObject} {resu
 determine its entire result. Inactive allocated cells are included. -/
 theorem object_contract_meaning {info : Metadata} (capacity : info.states.length ≤ maxStates)
     (watch : WatchedObject) (definition : NameSpan) (kind : ScalarKind) (qualified : Bool)
-    (result : ReadEffect) (size : result.stateReads.length = maxStates)
+    (result : ReadEffect) (noQuery : result.queriesValidity = false) (size : result.stateReads.length = maxStates)
     (bits : ∀ slot, 0 < slot → slot ≤ maxStates → result.stateReads.get slot =
       (!qualified && decide (slot = privateStateOf info (some (definition, kind)))) )
     (watched : result.watchedObject = (!qualified && decide (watch = some (definition, kind)))) :
@@ -98,9 +100,10 @@ theorem object_contract_meaning {info : Metadata} (capacity : info.states.length
         List.getElem?_eq_getElem leftBound, List.getElem?_eq_getElem rightBound, Option.getD_some] using same
   have equalWatch := watched.trans (objectRead_spec capacity watch definition kind qualified).2.2.1.symm
   calc
-    result = ⟨result.stateReads, result.watchedObject⟩ := rfl
+    result = ⟨result.stateReads, result.watchedObject, result.queriesValidity⟩ := rfl
     _ = ⟨(objectRead info watch definition kind qualified).stateReads,
-      (objectRead info watch definition kind qualified).watchedObject⟩ := by rw [equalMask, equalWatch]
+      (objectRead info watch definition kind qualified).watchedObject,
+      (objectRead info watch definition kind qualified).queriesValidity⟩ := by rw [equalMask, equalWatch, noQuery, objectRead_queriesValidity]
     _ = objectRead info watch definition kind qualified := rfl
 
 end Silver.ScalarReadEffects.SourceBridge

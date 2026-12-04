@@ -13,7 +13,7 @@ open ExpressionFunctions ExpressionFunctions.PackageNative Initializers ControlB
 checks its written return against the domain from its own physical header. -/
 def terminalChecks (file : OriginalFile) (h : PackageHeader) (ready : InitializationFrame)
     (static : Bodies) (code : Block) (result : Option (ParsedInput ReadExpression)) : Option (List Predicate.Obligation) :=
-  let ctx := context ready
+  let ctx := bodyContext h ready
   let storage := layout file.prefixBytes.length h.signature.info ctx
   let entry := ctx.flow (input h ready).scan.facts
   match result with

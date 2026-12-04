@@ -56,7 +56,7 @@ def returnedFlags (f : LoopFrame) : LoopFrame :=
   f.withResult {v with scan := {v.scan with assigned := f.inside.scan.assigned, output := f.inside.scan.output}}
 
 def returnedEffects (f : LoopFrame) : LoopFrame :=
-  f.withResult {f.current.value with reads := f.inside.reads, writes := f.inside.writes}
+  f.withResult (ScanEffectField.copyAll f.inside f.current.value)
 
 def returnedPath (calls : Statement.Calls) (f : LoopFrame) : ApplicationScan :=
   let v := f.current.value
@@ -89,8 +89,7 @@ theorem returnEffects_meaning (calls : Statement.Calls) (valid : ValidFlow) (fue
     (next : LoopFrame → Option ApplicationScan) (leave : Continuation) :
     returnEffects.eval (functions calls valid) (procedures calls) fuel locals (fun l => next (frame l)) leave =
     next (returnedEffects (frame locals)) := by
-  unfold returnEffects returnedEffects
-  reduce_return_fields
+  rfl
 
 def finishReturned (calls : Statement.Calls) (f : LoopFrame) (next : ResultContinuation) : Option ApplicationScan :=
   next f.scope (returnedPath calls f)

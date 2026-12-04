@@ -20,11 +20,14 @@ structure BodyScan where
   facts : ActiveFlow
   assigned : Bool
   output : Bool
+  directUses : Names.OperationSet := {}
+  calledUses : Names.OperationSet := {}
+  outputOnInvalid : Bool := false
   deriving DecidableEq, Repr
 
 def BodyScan.count (scan : BodyScan) : Nat := scan.facts.count
 
-def invalidBody (scan : BodyScan) : BodyScan := ⟨0, 0, 0, scan.facts.invalid, false, false⟩
+def invalidBody (scan : BodyScan) : BodyScan := {position := 0, target := 0, capacity := 0, facts := scan.facts.invalid, assigned := false, output := false}
 
 def bodyToken (text : Source) (scan : BodyScan) (token : ShellToken) : BodyScan :=
   {scan with position := tokenAfter text scan.position token}

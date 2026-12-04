@@ -20,7 +20,7 @@ def visibilityCalls (imports : ApplicationPackageImports.Imports) : FunctionVisi
 def importedHideName (imports : ApplicationPackageImports.Imports) (text : Source)
     (flags : HiddenMarks) (first after : Nat) : HiddenMarks :=
   FunctionVisibilityNative.evalMarks (visibilityCalls imports) {text,flags,first,after}
-    FunctionVisibilityNative.hideNameField
+    FunctionVisibilityNative.hideNameField .declared
 
 theorem importedHideName_meaning (imports : ApplicationPackageImports.Imports)
     (text : Source) (valid : Compose.Expressions.ValidText text) (flags : HiddenMarks)
@@ -41,8 +41,12 @@ theorem importedHideName_meaning (imports : ApplicationPackageImports.Imports)
     dsimp only [ApplicationPackageImports.nameIs] at spelling
     rw [spelling]
     rfl
+  have ops (op : Names.Operation) := ApplicationPackageImports.nameIs_meaning imports text valid first after name op.name
+    (by cases op <;> decide) (by cases op <;> decide)
+  dsimp only [ApplicationPackageImports.nameIs] at ops
   unfold importedHideName FunctionVisibilityNative.evalMarks
-  rw [fields, fields, fields, fields, fields]
+  simp only [fields]
+  simp only [FunctionVisibilityNative.OperationMarks.eval, visibilityCalls, FunctionVisibilityNative.modelCalls, ops]
 
 def frameCalls (imports : ApplicationPackageImports.Imports) (validity : ValidityNative.Imports) : Calls Function
   | _, .validState => fun text state => ValidityNative.validStateBody.eval

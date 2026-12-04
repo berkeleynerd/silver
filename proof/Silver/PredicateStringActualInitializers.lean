@@ -100,7 +100,7 @@ theorem declaration_target_bounds_equivalent
               mutable := decide (parts.constantAfter = 0), isCharacter := false,
               firstIndex := parts.value.firstIndex.lower, lastIndex := parts.value.lastIndex.lower}
           have selected :
-              (addBinding state parts.first parts.after parts.value.value
+              (addBinding state parts.first parts.after parts.value.value.withNoReads
                 (decide (parts.constantAfter = 0)) parts.following).names.get
                   (state.names.length + 1) = some info := by
             simp [addBinding, BindingEnvironment.get, ExpressionResult.value, info]

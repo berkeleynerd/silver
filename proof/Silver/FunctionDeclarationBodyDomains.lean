@@ -32,6 +32,6 @@ theorem body_initial_valid (text : Source) (state : ParserState) (declarations :
   refine ⟨valid.base.1, ⟨valid.base.2.2.2.1, valid.base.2.2.2.2.1⟩,
     initial_path_bounded _, ?_⟩
   exact functionFrame_flowReady declarations valid.base valid.ready
-    (Predicate.initialFacts (decide (state.dynamicFirst ≠ 0)))
+    (Predicate.initialFacts (decide (state.dynamicFirst ≠ 0) || false))
 
 end Silver.Compose.FunctionDeclarationNative

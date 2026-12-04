@@ -48,9 +48,7 @@ private theorem Invocation.finish_allow (c : Invocation) (parsed : Frame) (check
   cases c.id with
   | localProcedure => rfl
   | libraryProcedure i =>
-    exact reset_allow c.site parsed.writes (List.range' 1 c.site.catalog.library.states.length)
-      {checked with reads := stateUnion checked.reads ((Identity.libraryProcedure i).hiddenReads c.site.catalog.library),
-                    writes := stateUnion checked.writes parsed.writes}
+    exact reset_allow c.site parsed.writes (List.range' 1 c.site.catalog.library.states.length) _
 
 theorem CallAt.allowCalls {c read start parsed entries checked result}
     (source : CallAt c read start parsed entries checked result) : result.allowProcedureCalls = c.site.before.allowProcedureCalls := by
@@ -105,13 +103,14 @@ private theorem basic_fields {file ctx catalog static lengths before item after}
     have flag : (rhs.finish file.prefixBytes ctx catalog before).allowProcedureCalls = before.allowProcedureCalls := by
       unfold Assignments.Rhs.finish
       dsimp only
-      split <;> rfl
+      split <;> simp only [invalidApplication, ApplicationScan.withReadEffect]
     exact ⟨finish_allow flag, finish_advances (by rw [scan]; exact progress)⟩
-  | arrayAssignment _ _ _ _ _ progress => exact ⟨finish_allow rfl, finish_advances progress⟩
+  | arrayAssignment _ _ _ _ _ progress =>
+    exact ⟨finish_allow (by simp only [ArrayWrite.Reading.finish, ApplicationScan.withReadEffect]), finish_advances progress⟩
   | textAssignment original _ =>
     refine ⟨?_, original.fields.2.1⟩
     rw [original.fields.1]
-    rfl
+    simp only [TextAssignment.Payload.updated, TextAssignment.Native.written, ApplicationScan.withReadEffect]
   | output original _ _ _ =>
     have advanced := original.checked.2.2.2.2.2.1
     refine ⟨?_, advanced⟩
@@ -120,7 +119,7 @@ private theorem basic_fields {file ctx catalog static lengths before item after}
       unfold OutputStatement.finish
       split
       · rfl
-      · exact finish_allow rfl
+      · exact finish_allow (by simp only [OutputStatement.updated, ApplicationScan.withReadEffect])
 
 theorem Original.fields {file} {s : Site file} {after} (source : Original s after) :
     after.allowProcedureCalls = s.before.allowProcedureCalls ∧ s.before.scan.position < after.scan.position := by

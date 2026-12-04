@@ -22,8 +22,9 @@ def stringDeclarationEquation (calls : Calls) (text : Source) (state : ParserSta
   let hidden := (decide (first ≠ 0) && decide (after > first) &&
     decide (take first (.word "integer") = after)) ||
     calls.function .booleanHidesInteger text state.booleanNames || state.hiding.integerHidden
-  let value := calls.function .expression text (take typeAfter (.symbol ":=")) state.names
+  let operand : TextResult := calls.function .stringOperand text (take typeAfter (.symbol ":=")) state.names
     state.scalarNames hidden state.arrayNames.table state.arrayNames.values true state.contextFirst
+  let value := operand.toExpressionResult
   let following := take value.after (.symbol ";")
   if !calls.function .newName text state first after arguments || decide (following = 0) ||
       decide (state.names.length = maxBindings) ||
@@ -38,7 +39,7 @@ def stringDeclarationEquation (calls : Calls) (text : Source) (state : ParserSta
       !calls.function .fixedBoundsValid value.staticLength (decide (value.dynamicCount = 1)) false
         value.firstIndex.lower value.lastIndex.lower (state.names.length + 1)
   then invalidState
-  else calls.function .addBinding state first after value.value (decide (constant = 0)) following
+  else calls.function .addBinding state first after (value.value.withReads operand.reads) (decide (constant = 0)) following
 
 theorem stringDeclaration_denotation : ∀ (calls : Calls) (text : Source) (state : ParserState)
     (arguments : Bool),

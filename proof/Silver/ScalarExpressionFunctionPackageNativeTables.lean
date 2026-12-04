@@ -1,14 +1,12 @@
 module
 
 public import Silver.ScalarExpressionFunctionPackageNativeSuccessor
+public import Silver.ScalarCallPackageLibrary
 
 @[expose] public section
 
 namespace Silver.ScalarFunctions.ExpressionFunctions.PackageNative
 open Compose Predicate Packages Occurrence ApplicationPackageDeclarations ApplicationPackageBodies
-
-private def ArmResult.routine (a : ArmResult) (h : PackageHeader) : PackageBindings.Routine :=
-  {h.item with bodyAfter := a.following, mayRead := a.reads, mayWrite := a.writes, assigned := a.assigned}
 
 private theorem ArmResult.stored {text : Source} {globals : ParserState} {info : PackageBindings.Metadata} (room : info.completed < info.routines.length)
     (a : ArmResult) :
@@ -27,8 +25,7 @@ private theorem ArmResult.stored {text : Source} {globals : ParserState} {info :
   · intro i different
     change (h.signature.info.routines.set (info.completed + 1 - 1) (a.routine h))[i]? = info.routines[i]?
     rw [Nat.add_one_sub_one, List.getElem?_set_ne different.symm, signed.otherRoutines i different]
-  · change (h.signature.info.routines.set (info.completed + 1 - 1) (a.routine h)).getD (info.completed + 1 - 1) {} = a.routine h
-    simp only [Nat.add_one_sub_one, List.getD_eq_getElem?_getD, List.getElem?_set_self within, Option.getD_some]
+  · exact a.installed_routine h globals (by change info.completed + 1 - 1 < _; simpa only [Nat.add_one_sub_one] using within)
 
 theorem arm_progress {text globals h expression calls arm}
     (parsed : implementation.eval expression calls text globals h = some arm) :
@@ -49,6 +46,38 @@ theorem arm_progress {text globals h expression calls arm}
     obtain ⟨progress, _, stored⟩ := checkedEnding_source closed
     rw [stored]
     exact ⟨progress, fun function => ordinary_function_read_only function returned⟩
+
+theorem ArmResult.installed_signature (arm : ArmResult) (h : PackageHeader) (globals : ParserState)
+    (room : h.index - 1 < h.signature.info.routines.length) :
+    let out := arm.install h globals
+    (out.info.routineAt out.info.completed).signature out.info = h.item.signature h.signature.info := by
+  dsimp only
+  rw [arm.installed_routine h globals room]
+  rfl
+
+/-- At the newly completed ordinal, the executable procedure entry has the
+signature, private footprint and runtime summary of the original footer. -/
+theorem ordinary_procedure_slot {c : OrdinaryCalls} {text globals returned arm} {h : PackageHeader}
+    {out : CompletionResult} {schema : StateSchema} {library : RoutineLibrary} {body : Mixed.PackageBody.Body}
+    (ending : checkedEnding c text globals h returned = some arm) (installed : out = arm.install h globals)
+    (room : h.index - 1 < h.signature.info.routines.length)
+    (position : out.info.completed = library.environment.signatures.length + 1)
+    (signature : body.signature = h.item.signature h.signature.info)
+    (effects : body.effects = (out.info.routineAt out.info.completed).effects out.info)
+    (summary : h.item.kind = .procedure → body.summary = ProcedureEffects.Summary.ofExit
+      returned.scan.outputOnInvalid returned.scan.facts.path) :
+    ProcedureSlot out.info (body.extend schema library) out.info.completed := by
+  subst out
+  intro isProcedure
+  have row := arm.installed_routine h globals room
+  have kind : h.item.kind = .procedure := (congrArg PackageBindings.Routine.kind row).symm.trans isProcedure
+  obtain ⟨sig, procedure⟩ : ∃ sig, body.signature = .procedure sig := by
+    rw [signature, PackageBindings.Routine.signature, kind]
+    exact ⟨_, rfl⟩
+  let entry : ProcedureEntry := ⟨sig, body.effects, body.summary, body.dispatch schema⟩
+  refine ⟨entry, ?_, procedure.symm.trans (signature.trans (arm.installed_signature h globals room).symm),
+    (summary kind).trans (installed_procedure_summary kind ending room), effects⟩
+  rw [position, body.extend_entry, Mixed.PackageBody.Body.procedureEntry, procedure]
 
 /-- The positive native exit installs the next ordinal and its summary on
 both arms. Even a block-bodied function must pass the write check at return. -/
@@ -83,18 +112,20 @@ theorem ordinary_successor {text globals info expression calls p old}
     (members : library.effects = ApplicationPackageCalls.completedEnvironment (run expression calls text globals info).info)
     (typed : library.environment.Typed (run expression calls text globals info).info.stateSchema)
     (locality : library.environment.LocalOn library.effects)
-    (kept : ∀ id, id ≤ info.completed → library.environment.functions id = old.environment.functions id) :
+    (kept : ∀ id, id ≤ info.completed → library.environment.functions id = old.environment.functions id)
+    (procedures : library.ValidProcedures (run expression calls text globals info).info.stateSchema)
+    (procedureSlots : ProcedureSlots (run expression calls text globals info).info library) :
     let out := run expression calls text globals info
     let h := packageHeader text globals info
     (∃ arm locals ready returned, enteredLocals calls text h h.catalog {frame := h.frame} = some locals ∧
       installOutputs calls text h h.catalog (begun calls text locals) = some ready ∧
       calls.primitives.validState text ready.frame = true ∧
-      checkedReturn calls text h.catalog h (completionContextOf calls.primitives ready) (bodyScan calls text h h.catalog ready) = some returned ∧
+      checkedReturn calls text h.catalog h (completionContextOf calls.primitives ready (decide (h.item.kind = .procedure))) (bodyScan calls text h h.catalog ready) = some returned ∧
       checkedEnding calls text globals h returned = some arm ∧ out = arm.install h globals) ∧
     PrefixFacts out.info (p.appendRoutine (ordinarySlot library out.info out.info.completed)) library := by
   obtain ⟨next, available, states, tables, readOnly⟩ := accepted_tables present
   obtain ⟨safe, count, reads, slots, agree⟩ := ordinary_prefix_step before.length next available tables states
     before.valid before.reads before.slots before.agrees members typed locality kept readOnly
-  exact ⟨ordinary_completion ordinary present, ⟨safe, count, reads, slots, members, typed, locality, agree⟩⟩
+  exact ⟨ordinary_completion ordinary present, ⟨safe, count, reads, slots, members, typed, locality, agree, procedures, procedureSlots⟩⟩
 
 end Silver.ScalarFunctions.ExpressionFunctions.PackageNative

@@ -11,7 +11,20 @@ open Packages PackageBindings
 
 def callerAt (ctx : Predicate.ParseContext) : Caller :=
   ⟨ctx.hasArguments, ctx.names.shape, ctx.analysis, ArrayBindings.booleanAnalysis ctx.arrayNames
-    (BooleanBindings.analysis ctx.booleanNames), fun _ => True⟩
+    (BooleanBindings.analysis ctx.booleanNames), fun _ => True, ctx.argumentEffectsAllowed⟩
+
+/-- The inherited condition reader requires a dynamic argument for a validity
+test. The mixed call site also permits that test inside a procedure body. -/
+theorem inherited_condition_readable (ctx : Predicate.ParseContext) (term : Predicate.Condition)
+    (readable : term.Readable ctx.hasArguments (callerAt ctx).shape (callerAt ctx).booleans) :
+    term.Readable (callerAt ctx).validityAllowed (callerAt ctx).shape (callerAt ctx).booleans := by
+  induction term with
+  | inputValid => exact Bool.or_eq_true_iff.mpr (Or.inl readable)
+  | booleanLiteral | booleanName | booleanArrayRead | stringCompare | lengthCompare | scalarCompare | characterCompare =>
+    exact readable
+  | parenthesized _ ih | negated _ ih => exact ih readable
+  | andThen _ _ left right | orElse _ _ left right | eager _ _ _ left right | booleanCompare _ _ _ left right =>
+    exact ⟨left readable.1, right readable.2⟩
 
 structure CheckedReading where
   original : WrittenCall ReadExpression

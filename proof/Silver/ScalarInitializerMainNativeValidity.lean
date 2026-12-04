@@ -76,28 +76,47 @@ private theorem finishedFunctionValid {text outer arguments} (valid : Expression
     FunctionBindings.append_valid header.valid.functions header.room header.signature,
     Nat.le_trans param (Nat.succ_le_succ (Nat.le_of_lt growth)), rest⟩
 
+/-- The installed footer preserves the incoming native fields and extends only
+its verified procedure pool. Keeping the actual ending abstract avoids reducing
+the complete statement interpreter while proving these record projections. -/
+private theorem installedProcedureValid (input : ProcedureBodyNative.Input) (ending : ProcedureBodyNative.Ending)
+    (valid : Expressions.ValidState input.text input.outer)
+    (metadata : ProcedureBindings.ValidMetadata input.text input.frame.procedures)
+    (space : input.frame.procedures.items.length < ProcedureBindings.maxProcedures)
+    (signature : ProcedureBindings.ValidSignature input.text input.frame.procedures
+      (procedureSourceEntry input.frame input.first input.after))
+    (preserved : input.outer.procedures.parameters.length ≤ input.frame.procedures.parameters.length)
+    (last : (ending.install input).position ≤ input.text.length + 1) :
+    Expressions.ValidState input.text (ending.install input) := by
+  rcases valid with ⟨_, names, dynamic, target, capacity, scalars, arrays, subtypes, booleans, functions,
+    first, room, _, proc, rest⟩
+  exact ⟨last, names, dynamic, target, capacity, scalars, arrays, subtypes, booleans, functions, first, room,
+    ProcedureBindings.append_valid metadata space signature,
+    Nat.le_trans proc (Nat.succ_le_succ preserved), rest⟩
+
 private theorem enteredProcedureValid {text state arguments calls} (valid : Expressions.ValidState text state)
     (ok : (ProcedureBodyNative.declaration calls text state arguments).position ≠ 0)
     (last : (ProcedureBodyNative.declaration calls text state arguments).position ≤ text.length + 1) :
     Expressions.ValidState text (ProcedureBodyNative.declaration calls text state arguments) := by
   have header := (ProcedureBodyNative.declaration_header valid ok).1
-  obtain ⟨allowed, params, _, _, entered⟩ := ProcedureBodyNative.declaration_stages ok
+  obtain ⟨allowed, params, _, entered⟩ := ProcedureBodyNative.declaration_stages ok
   let h := procedureHeaderFrame text state arguments
-  have info := (procedureParametersAt_valid text (procedureHeaderInitial text state) arguments valid.procedures
-    valid.2.2.2.2.2.2.2.1 valid.arrayTypes).resolve_left params
+  have info := procedureHeader_pool valid.procedures valid.2.2.2.2.2.2.2.1 valid.arrayTypes params
   have space : h.procedures.items.length < ProcedureBindings.maxProcedures := by
-    change (procedureParametersAt text (procedureHeaderInitial text state) arguments).procedures.items.length < _
+    change (procedureHeaderParameters text state arguments).procedures.items.length < _
     rw [info.items]
     change state.procedures.items.length < _
-    exact Nat.lt_of_le_of_ne valid.procedures.1 (fun full => allowed (.inr (.inr (.inr (.inr (.inl full))))))
-  have grows : state.procedures.parameters.length < h.procedures.parameters.length := info.grows
+    exact Nat.lt_of_le_of_ne valid.procedures.1 (fun full => allowed (.inr (.inr (.inr (.inl full)))))
+  obtain ⟨more, suffix, _⟩ := info.extension
+  have preserved : state.procedures.parameters.length ≤ h.procedures.parameters.length := by
+    change _ ≤ (procedureHeaderParameters text state arguments).procedures.parameters.length
+    rw [suffix, List.length_append]
+    omega
   have done := ProcedureBodyNative.accepted (entered ▸ ok)
   rw [entered, done.2.2.2.2] at last ⊢
-  rcases valid with ⟨_, names, dynamic, target, capacity, scalars, arrays, subtypes, booleans, functions,
-    first, room, _, proc, rest⟩
-  exact ⟨last, names, dynamic, target, capacity, scalars, arrays, subtypes, booleans, functions, first, room,
-    ProcedureBindings.append_valid header.valid.procedures space header.signature,
-    Nat.le_trans proc (Nat.succ_le_succ (Nat.le_of_lt grows)), rest⟩
+  let input := ProcedureBodyNative.inputAt text state arguments
+  let ending := ((ProcedureBodyNative.Frame.initial calls input).bindInputs.prepare calls).ending calls
+  exact installedProcedureValid input ending valid header.valid.procedures space header.signature preserved last
 
 /-- Carry the native Valid_State facts through every selected declaration.
 The stored reader facts alone do not constrain unused parameter metadata. -/

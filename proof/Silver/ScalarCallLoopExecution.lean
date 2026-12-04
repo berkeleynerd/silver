@@ -8,32 +8,48 @@ public import Silver.PackageIterationSafety
 namespace Silver.ScalarFunctions.Occurrence.Mixed.Loops
 open Predicate Packages Statements
 
-/-- Body execution preserves the original input and every readonly scalar.
-Effects extend the existing trace, so rejection remains sticky. String values,
-mutable locals and package state may change between iterations. -/
+/-- Body execution preserves the input and readonly scalars. Its exact event
+suffix respects the source's output bound whenever the input is invalid. -/
 structure Progress (analysis : Integer.Analysis) (layout : FrameLayout)
-    (before after : Runtime) : Prop where
+    (before after : Runtime) (possibleOutput : Bool := true) : Prop where
   input : after.input = before.input
   inputValid : after.inputValid = before.inputValid
-  effects : ∃ emitted, after.effects = before.effects ++ emitted
+  extension : ProcedureEffects.Extension before.inputValid possibleOutput before.effects after.effects
   readonly : ∀ index, analysis.mutable index = false →
     (after.shared.view layout).integers index = (before.shared.view layout).integers index
 
-theorem Progress.refl (analysis : Integer.Analysis) (layout : FrameLayout) (state : Runtime) :
-    Progress analysis layout state state :=
-  ⟨rfl, rfl, ⟨[], (List.append_nil _).symm⟩, fun _ _ => rfl⟩
+/-- Structural progress on a raw successful run only identifies its suffix.
+The accepted source and its fitting inputs supply a tighter bound. -/
+theorem Progress.ofAppend {analysis : Integer.Analysis} {layout : FrameLayout} {before after : Runtime}
+    (input : after.input = before.input) (valid : after.inputValid = before.inputValid)
+    (append : ∃ emitted, after.effects = before.effects ++ emitted)
+    (readonly : ∀ index, analysis.mutable index = false →
+      (after.shared.view layout).integers index = (before.shared.view layout).integers index) :
+    Progress analysis layout before after := by
+  obtain ⟨fresh, appended⟩ := append
+  exact ⟨input, valid, ⟨fresh, appended, fun _ impossible => Bool.noConfusion impossible⟩, readonly⟩
 
-theorem Progress.trans {analysis layout a b c}
-    (first : Progress analysis layout a b) (second : Progress analysis layout b c) :
-    Progress analysis layout a c := by
-  obtain ⟨x, hx⟩ := first.effects
-  obtain ⟨y, hy⟩ := second.effects
-  exact ⟨second.input.trans first.input, second.inputValid.trans first.inputValid,
-    ⟨x ++ y, by rw [hy, hx, List.append_assoc]⟩,
+theorem Progress.effects {analysis layout before after possibleOutput}
+    (p : Progress analysis layout before after possibleOutput) :
+    ∃ emitted, after.effects = before.effects ++ emitted :=
+  let ⟨fresh, appended, _⟩ := p.extension
+  ⟨fresh, appended⟩
+
+theorem Progress.refl (analysis : Integer.Analysis) (layout : FrameLayout)
+    (state : Runtime) {possibleOutput : Bool} : Progress analysis layout state state possibleOutput :=
+  ⟨rfl, rfl, (ProcedureEffects.Extension.same state.inputValid state.effects).weaken (fun _ => rfl), fun _ _ => rfl⟩
+
+theorem Progress.trans {analysis layout a b c possibleOutput}
+    (first : Progress analysis layout a b possibleOutput) (second : Progress analysis layout b c possibleOutput) :
+    Progress analysis layout a c possibleOutput := by
+  have following := second.extension
+  rw [first.inputValid] at following
+  refine ⟨second.input.trans first.input, second.inputValid.trans first.inputValid, ?_,
     fun index fixed => (second.readonly index fixed).trans (first.readonly index fixed)⟩
+  simpa only [Bool.or_self] using first.extension.trans following
 
-theorem Progress.path {analysis layout before after} {path : PathFacts.Context}
-    (progress : Progress analysis layout before after)
+theorem Progress.path {analysis layout before after possibleOutput} {path : PathFacts.Context}
+    (progress : Progress analysis layout before after possibleOutput)
     (allowed : path.Allows before.inputValid before.input.length (before.effects.contains .reject)) :
     path.Allows after.inputValid after.input.length (after.effects.contains .reject) := by
   rw [progress.input, progress.inputValid]
@@ -96,7 +112,7 @@ theorem enter_fits {ctx inner : ParseContext} {schema : StateSchema} {layout : F
 
 /-- The loop induction uses the actual body's full contract. It does not
 assume a successful invocation for any particular input. -/
-theorem iteration_sound {ctx inner : ParseContext} {schema : StateSchema} {layout : FrameLayout}
+theorem iteration_sound {ctx inner : ParseContext} {schema : StateSchema} {layout : FrameLayout} {possibleOutput : Bool}
     {before after : Flow} {index identity : Nat} {bounds : Integer.Interval}
     {body : Runtime → Option Runtime} {state : Runtime} {value : Int}
     (context : layout.Context schema ctx.analysis)
@@ -105,12 +121,12 @@ theorem iteration_sound {ctx inner : ParseContext} {schema : StateSchema} {layou
     (names : inner.names.shape = ctx.names.shape)
     (bodySound : ∀ current, current.Fits inner layout schema (loopEntry ctx.analysis before index bounds) →
       ∃ result, body current = some result ∧ result.Fits inner layout schema after ∧
-        Progress inner.analysis layout current result)
+        Progress inner.analysis layout current result possibleOutput)
     (fits : state.Fits ctx layout schema ⟨before.path, ctx.analysis.widen before.scalars⟩)
     (within : bounds.Contains value) :
     ∃ result, iteration layout index body state value = some result ∧
       result.Fits ctx layout schema ⟨after.path, ctx.analysis.widen before.scalars⟩ ∧
-      Progress ctx.analysis layout state result := by
+      Progress ctx.analysis layout state result possibleOutput := by
   let entered := enter layout index value state
   have enteredFits := enter_fits context localIndex analysis names fits within
   obtain ⟨finished, executed, finishedFits, progressed⟩ := bodySound entered enteredFits
@@ -133,21 +149,21 @@ theorem iteration_sound {ctx inner : ParseContext} {schema : StateSchema} {layou
   · exact ⟨globals, declared, by simpa only [names, result, restore] using finishedFits.strings,
       ⟨finishedFits.allowed.1, ctx.analysis.widen_closed fits.allowed.2 declared readonly⟩,
       finishedFits.effects⟩
-  · exact ⟨progressed.input, progressed.inputValid, progressed.effects, readonly⟩
+  · exact ⟨progressed.input, progressed.inputValid, progressed.extension, readonly⟩
 
 /-- All iterations retain writes to other objects, fixed String shapes and the
 entire effect trace. The incoming path remains valid for the next iteration;
 the final path is the body's exit only when an iteration actually executes. -/
-theorem run_sound {ctx : ParseContext} {schema : StateSchema} {layout : FrameLayout}
+theorem run_sound {ctx : ParseContext} {schema : StateSchema} {layout : FrameLayout} {possibleOutput : Bool}
     {ranges : Integer.Ranges} {before after : PathFacts.Context}
     {step : Runtime → Int → Option Runtime} {state : Runtime} {values : List Int}
     (body : ∀ value ∈ values, ∀ current, current.Fits ctx layout schema ⟨before, ranges⟩ →
       ∃ result, step current value = some result ∧ result.Fits ctx layout schema ⟨after, ranges⟩ ∧
-        Progress ctx.analysis layout current result)
+        Progress ctx.analysis layout current result possibleOutput)
     (fits : state.Fits ctx layout schema ⟨before, ranges⟩) :
     ∃ result, run step state values = some result ∧
       result.Fits ctx layout schema ⟨if values = [] then before else after, ranges⟩ ∧
-      Progress ctx.analysis layout state result := by
+      Progress ctx.analysis layout state result possibleOutput := by
   induction values generalizing state with
   | nil => exact ⟨state, rfl, fits, Progress.refl _ _ _⟩
   | cons value rest ih =>
@@ -180,7 +196,7 @@ theorem iteration_progress {analysis : Integer.Analysis} {layout : FrameLayout}
   obtain ⟨finished, bodyRan, same⟩ := Option.map_eq_some_iff.mp ran
   cases same
   have moved := progress _ _ bodyRan
-  refine ⟨moved.input, moved.inputValid, moved.effects, ?_⟩
+  refine ⟨moved.input, moved.inputValid, moved.extension, ?_⟩
   exact restored_iteration_readonly unique moved.readonly
 
 theorem run_progress {analysis : Integer.Analysis} {layout : FrameLayout}

@@ -97,14 +97,25 @@ structure PrefixChecked (tokens : List String) : Prop where
   header : functionHeader "procedure_prefix" "is" tokens = some prefixSignature
   body : Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "procedure_prefix" tokens = some prefixBodyTokens
 
-theorem prefix_eq_run (file : OriginalFile) (frame : ParserState) (count : Nat)
+theorem prefix_eq_raw_run (file : OriginalFile) (frame : ParserState) (count : Nat)
     (catalog : Visibility.Catalog) (bodies : Bodies) (lengths : ConditionGrammar file.prefixBytes) :
     prefixImplementation.eval file frame count catalog bodies lengths =
-      run file frame count catalog bodies lengths (formalWindow frame) frame := by
+      run file frame count catalog bodies lengths ((List.range' frame.firstProcedureParameter
+        (frame.procedures.parameters.length + 1 - frame.firstProcedureParameter)).map (ProcedureBindings.parameter frame.procedures)) frame := by
   unfold prefixImplementation PrefixTree.eval
   split
   · rename_i zero
     exact (run_zero zero).symm
   · exact loop_eq_run ..
+
+/-- On the declared positive worker domain, the executable prefix traverses
+the same ordered rows as the semantic window. -/
+theorem prefix_eq_run (file : OriginalFile) (frame : ParserState) (count : Nat)
+    (catalog : Visibility.Catalog) (bodies : Bodies) (lengths : ConditionGrammar file.prefixBytes)
+    (first : 0 < frame.firstProcedureParameter) :
+    prefixImplementation.eval file frame count catalog bodies lengths =
+      run file frame count catalog bodies lengths (formalWindow frame) frame := by
+  simpa only [formalWindow, procedureFormalStart, ite_eq_right (Nat.ne_of_gt first)] using
+    prefix_eq_raw_run file frame count catalog bodies lengths
 
 end Silver.ScalarFunctions.Occurrence.Mixed.OutputPrefix

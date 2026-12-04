@@ -1,6 +1,6 @@
 module
 
-public import Silver.ScalarInitializerSingleRoute
+public import Silver.ScalarInitializerSingleDeclarationDisjoint
 
 @[expose] public section
 
@@ -15,9 +15,11 @@ effect flags as Scan_Step prescribes and then checks the exact EOF. -/
 structure Completed (text : Source) (start : ScanResult) (out : ApplicationScan) (answer : ScanResult) : Prop where
   body : out.scan.position ≠ 0
   path : completed out.scan.facts.path = true
+  quiet : out.scan.outputOnInvalid = false
+  arguments : start.state.dynamicFirst = 0 → out.scan.calledUses.requiresArguments = false
   endToken : ending text out.scan ≠ 0
   eof : Cursor.triviaPosition text (ending text out.scan) = text.length + 1
-  returned : answer = footerWords.foldl (fixedStep text) (expandBody start.state out.scan)
+  returned : answer = footerWords.foldl (fixedStep text) (expandBody start.state out.scan out.queriesValidity)
 
 private theorem footerResult {budget text form scan} (accepted : (suffix budget text form (fixedTokens footerWords) scan).state.position ≠ 0) :
     let final := footerWords.foldl (fixedStep text) scan
@@ -43,15 +45,18 @@ theorem sourceFooter {budget text form start}
   have positive := origin (statement ▸ accepted)
   change (readStatements text start (.word "end")).state.position ≠ 0 at positive
   rw [readEnd] at positive
-  have ok : ¬(out.scan.position = 0 ∨ !completed out.scan.facts.path) := by
+  have ok : ¬(out.scan.position = 0 ∨ out.scan.outputOnInvalid ∨ !completed out.scan.facts.path ∨
+      (start.state.dynamicFirst = 0 ∧ out.scan.calledUses.requiresArguments)) := by
     intro absent
     exact positive (congrArg (fun r : ScanResult => r.state.position) (ite_eq_left absent))
-  have fields := not_or.mp ok
-  have scan : step budget text form .statements start = expandBody start.state out.scan := (readEnd text start).trans (ite_eq_right ok)
+  have scan : step budget text form .statements start = expandBody start.state out.scan out.queriesValidity :=
+    (readEnd text start).trans (ite_eq_right ok)
   rw [scan] at statement
   obtain ⟨ended, eof, returned⟩ := footerResult (statement ▸ accepted)
-  refine ⟨fields.1, ?_, ended, eof, statement.trans returned⟩
-  simpa only [Bool.not_eq_true', Bool.not_eq_false] using fields.2
+  simp only [not_or, Bool.not_eq_true', Bool.not_eq_false] at ok
+  refine ⟨ok.1, ok.2.2.1, Bool.eq_false_iff.mpr ok.2.1, ?_, ended, eof, statement.trans returned⟩
+  intro absent
+  exact Bool.eq_false_iff.mpr (fun required => ok.2.2.2 ⟨absent, required⟩)
 
 private theorem emptyTyped : ({} : PackageBindings.Metadata).Typed := by
   simp [PackageBindings.Metadata.Typed, PackageBindings.NameSpan.Typed]
@@ -76,8 +81,9 @@ theorem formExecution {budget text form} (raw : Arguments.Runtime.Arguments)
   have members : RoutineLibrary.empty.effects = ApplicationPackageCalls.completedEnvironment {} := rfl
   have schema : StateSchema.Valid [] := ⟨List.Pairwise.nil, fun _ member => by cases member⟩
   obtain ⟨code, stores, result, run⟩ := atBegin.run (file := .single text) (info := {}) (option := option) (raw := raw) True.intro emptyTyped schema (fun _ absent => by cases absent) .empty
-    members (SharedEnvironment.empty_typed []) SharedEnvironment.empty_localOn .ordinary ((chosenScan text form).assigned || (singleDeclarations text form).control.assignedInFunctions)
-    false footer.body footer.path
+    members (SharedEnvironment.empty_typed []) SharedEnvironment.empty_localOn (RoutineLibrary.empty_validProcedures [])
+    (ExpressionFunctions.PackageNative.PrefixFacts.initial {} rfl).procedureSlots .ordinary ((chosenScan text form).assigned || (singleDeclarations text form).control.assignedInFunctions)
+    false footer.body footer.path footer.quiet
   exact ⟨legal, allowed, charged, body.symm ▸ footer, option, final, rows, checks, code, stores, result, chosen, atBegin, run⟩
 
 /-- An Is_Member result selects one of exactly the two source-rendered forms.
@@ -87,10 +93,11 @@ theorem memberForm {budget text} (accepted : (calls budget).member text = true) 
   obtain ⟨form, member, present⟩ := List.any_eq_true.mp accepted
   exact ⟨form, member, of_decide_eq_true present⟩
 
-/-- Context_Clauses compares the form to the original Silver_Arguments import.
-Consequently every public selector observes the same accepted form. -/
+/-- Context_Clauses requires Silver_IO for both forms and Silver_Arguments
+for the acquisition form. An ordinary Main can import unused operations. -/
 theorem acceptedContext {budget text form} (accepted : (formResult budget text form).state.position ≠ 0) :
-    (Names.readContext text).argumentsWith = form.hasArguments := by
+    (Names.readContext text).ioWith = true ∧
+      (form.hasArguments = true → (Names.readContext text).argumentsWith = true) := by
   have route := (acceptedForm accepted).2.2.2
   have positive := route ▸ accepted
   rw [tokens] at positive
@@ -103,14 +110,19 @@ theorem acceptedContext {budget text form} (accepted : (formResult budget text f
   dsimp only at first
   split at first
   · rename_i enabled
-    exact beq_iff_eq.mp (Bool.and_eq_true_iff.mp enabled).2
+    have clauses := Bool.and_eq_true_iff.mp enabled
+    refine ⟨clauses.1, fun acquisition => ?_⟩
+    simpa only [acquisition, Bool.not_true, Bool.false_or] using clauses.2
   · exact False.elim (first rfl)
 
 theorem uniqueForm {budget text left right}
     (first : (formResult budget text left).state.position ≠ 0)
     (second : (formResult budget text right).state.position ≠ 0) : left = right := by
-  have equal := (acceptedContext first).symm.trans (acceptedContext second)
-  cases left <;> cases right <;> first | rfl | contradiction
+  cases left <;> cases right
+  · rfl
+  · exact False.elim (acceptedFormsDisjoint first second)
+  · exact False.elim (acceptedFormsDisjoint second first)
+  · rfl
 
 theorem selectedFlags {budget text form} (accepted : (formResult budget text form).state.position ≠ 0) :
     let answer := formResult budget text form

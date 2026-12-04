@@ -4,6 +4,7 @@ public import Silver.PredicateBodyCorrespondence
 public import Silver.PathNativeModel
 public import Silver.PredicateOuterReadiness
 public import Silver.PredicateRawBody
+public import Silver.ScalarMainCatalog
 
 @[expose] public section
 
@@ -12,22 +13,29 @@ body calls remain arbitrary; their equations are used only by adapter_unique. -/
 namespace Silver.Predicate.Adapter
 open Compose
 open ProcedureCallNative.BodyEquality
+open ApplicationPackages
 
 set_option backward.dsimp.instances true
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
 
-def contextOf (scan : ScanResult) : Native.Context :=
+def contextFor (scan : ScanResult) (procedureEffects : Bool) : Native.Context :=
   ⟨scan.state.names, scan.state.dynamicFirst, scan.state.dynamicAfter,
-    ScalarExpression.bodyEnvironment scan.state.scalarNames, scan.state.scalarNames.length, scan.state.arrayNames.names, scan.state.subtypeNames.hiddenCalls,
+    ScalarExpression.bodyEnvironment scan.state.scalarNames, scan.state.scalarNames.length,
+    scan.state.arrayNames.names, scan.state.subtypeNames.hiddenCalls.withOuter scan.state.hiding.hiddenCalls,
     scan.state.booleanNames, scan.state.subtypeNames.trueHidden || scan.state.hiding.trueHidden,
     scan.state.subtypeNames.falseHidden || scan.state.hiding.falseHidden, false, 0, 0,
     scan.state.pure, scan.state.hiding.integerHidden, scan.state.arrayNames.types,
-    scan.state.contextFirst, scan.state.packageFirst, scan.state.packageAfter⟩
+    scan.state.contextFirst, scan.state.packageFirst, scan.state.packageAfter,
+    scan.state.hiding.ioHidden, scan.state.hiding.argumentsHidden, procedureEffects⟩
 
-def expand (context : Native.Context) (scan : BodyScan) (original : ParserState) : ScanResult :=
+def contextOf (scan : ScanResult) : Native.Context := contextFor scan false
+
+def expand (context : Native.Context) (scan : BodyScan) (original : ParserState)
+    (queriesValidity : Bool := false) : ScanResult :=
   ⟨{original with
       position := scan.position
+      directUses := original.directUses.union (scan.directUses.withValidityQuery queriesValidity)
       names := context.names
       scalarNames := context.scalarNames
       booleanNames := context.booleanNames
@@ -36,6 +44,10 @@ def expand (context : Native.Context) (scan : BodyScan) (original : ParserState)
       target := scan.target
       capacity := scan.capacity}, scan.assigned, scan.output⟩
 
+/-- Expansion preserves the query bit of the very same physical body result. -/
+def expandApplication (context : Native.Context) (scan : ApplicationScan) (original : ParserState) : ScanResult :=
+  expand context scan.scan original scan.queriesValidity
+
 def stopOf (token : ShellToken) : BodyStop :=
   if token = .word "else" then .elseOnly else .endOnly
 
@@ -43,12 +55,21 @@ def adapterEval (calls : BodyNative.Calls) (text : Source) (scan : ScanResult)
     (stop : ShellToken) : ScanResult :=
   let context := contextOf scan
   let result := calls.read text context (bodyOf scan) (stopOf stop) scan.state.functions scan.state.procedures
-  if result.position = 0 ∨ !completed result.facts.path then invalidScan else expand context result scan.state
+  if result.position = 0 ∨ result.outputOnInvalid ∨ !completed result.facts.path ∨
+      (context.dynamicFirst = 0 ∧ result.calledUses.requiresArguments) then invalidScan
+  else expand context result scan.state
+
+@[simp] theorem contextFor_model (scan : ScanResult) (procedureEffects : Bool) :
+    (contextFor scan procedureEffects).model = Predicate.contextFor scan procedureEffects := rfl
 
 @[simp] theorem contextOf_model (scan : ScanResult) : (contextOf scan).model = Predicate.contextOf scan := rfl
 
-@[simp] theorem expand_model (before : ScanResult) (scan : BodyScan) :
-    expand (contextOf before) scan before.state = expandBody before.state scan := rfl
+@[simp] theorem expand_model (before : ScanResult) (scan : BodyScan) (queriesValidity : Bool := false) :
+    expand (contextOf before) scan before.state queriesValidity = expandBody before.state scan queriesValidity := rfl
+
+@[simp] theorem expandApplication_model (before : ScanResult) (scan : ApplicationScan) :
+    expandApplication (contextOf before) scan before.state =
+      expandBody before.state scan.scan scan.queriesValidity := rfl
 
 theorem initial_model (arguments : Bool) :
     (PathFacts.Native.initial arguments).model = initialFacts arguments := by
@@ -62,24 +83,39 @@ theorem initialFacts_bounded (arguments : Bool) : (initialFacts arguments).Bound
   · exact Nat.zero_le _
   · exact PathFacts.Context.initial_bounded (Nat.le_refl _)
 
-theorem context_valid (text : Source) (scan : ScanResult)
-    (valid : OuterReadiness.ValidState text scan.state) : Native.ValidContext text (contextOf scan) :=
+theorem contextFor_valid (text : Source) (scan : ScanResult) (procedureEffects : Bool)
+    (valid : OuterReadiness.ValidState text scan.state) : Native.ValidContext text (contextFor scan procedureEffects) :=
   ⟨valid.1.2.1, valid.1.2.2.1, ScalarExpression.bodyEnvironment_valid valid.1.2.2.2.2.2.1,
     (valid.2.baseReady valid.1.2.2.2.2.2.1.1).toContextReady,
     valid.1.2.2.2.2.2.2.1.1, valid.base.booleans, Or.inl ⟨rfl, rfl⟩, valid.bounds, valid.base.unit⟩
 
-theorem initial_flow_valid (text : Source) (scan : ScanResult)
+theorem context_valid (text : Source) (scan : ScanResult)
+    (valid : OuterReadiness.ValidState text scan.state) : Native.ValidContext text (contextOf scan) :=
+  contextFor_valid text scan false valid
+
+theorem initial_flowFor_valid (text : Source) (scan : ScanResult) (procedureEffects : Bool)
     (valid : OuterReadiness.ValidState text scan.state) :
-    Native.ValidFlow (contextOf scan) (bodyOf scan).facts := by
+    Native.ValidFlow (contextFor scan procedureEffects) (bodyFor scan procedureEffects).facts := by
   refine ⟨initialFacts_bounded _, ?_⟩
   have ready := valid.2.bodyEnvironment.initial
     (ScalarExpression.bodyEnvironment_valid valid.1.2.2.2.2.2.1)
-    (initialFacts (decide (scan.state.dynamicFirst ≠ 0)))
-  simpa only [bodyOf, Predicate.contextOf, contextOf, ScalarExpression.bodyEnvironment_length] using ready
+    (initialFacts (decide (scan.state.dynamicFirst ≠ 0) || procedureEffects))
+  simpa only [bodyFor, Predicate.contextFor, contextFor,
+    ScalarExpression.bodyEnvironment_length] using ready
+
+theorem initial_flow_valid (text : Source) (scan : ScanResult)
+    (valid : OuterReadiness.ValidState text scan.state) :
+    Native.ValidFlow (contextOf scan) (bodyOf scan).facts :=
+  initial_flowFor_valid text scan false valid
+
+theorem bodyFor_valid (text : Source) (scan : ScanResult) (procedureEffects : Bool)
+    (valid : OuterReadiness.ValidState text scan.state) :
+    BodyNative.ValidScan text (contextFor scan procedureEffects) (bodyFor scan procedureEffects) :=
+  ⟨valid.1.1, ⟨valid.1.2.2.2.1, valid.1.2.2.2.2.1⟩, initial_flowFor_valid text scan procedureEffects valid⟩
 
 theorem body_valid (text : Source) (scan : ScanResult)
     (valid : OuterReadiness.ValidState text scan.state) : BodyNative.ValidScan text (contextOf scan) (bodyOf scan) :=
-  ⟨valid.1.1, ⟨valid.1.2.2.2.1, valid.1.2.2.2.2.1⟩, initial_flow_valid text scan valid⟩
+  bodyFor_valid text scan false valid
 
 theorem expand_valid (text : Source) (context : Native.Context) (scan : BodyScan)
     (cv : Native.ValidContext text context) (sv : BodyNative.ValidScan text context scan)
@@ -146,6 +182,12 @@ inductive Field : Type → Type → Type
   | hiddenTrue : Field HiddenMarks Bool
   | hiddenFalse : Field HiddenMarks Bool
   | hiddenInteger : Field HiddenMarks Bool
+  | hiddenIO : Field HiddenMarks Bool
+  | hiddenArguments : Field HiddenMarks Bool
+  | hiddenCalls : Field HiddenMarks Names.OperationSet
+  | stateDirectUses : Field ParserState Names.OperationSet
+  | bodyCalledUses : Field BodyScan Names.OperationSet
+  | bodyOutputOnInvalid : Field BodyScan Bool
   | stateBooleans : Field ParserState BooleanBindings.Environment
   | contextBooleans : Field Native.Context BooleanBindings.Environment
   | subtypeTrueHidden : Field IntegerSubtypes.Environment Bool
@@ -178,6 +220,12 @@ def Field.eval : Field α β → α → β
   | .hiddenTrue => HiddenMarks.trueHidden
   | .hiddenFalse => HiddenMarks.falseHidden
   | .hiddenInteger => HiddenMarks.integerHidden
+  | .hiddenIO => HiddenMarks.ioHidden
+  | .hiddenArguments => HiddenMarks.argumentsHidden
+  | .hiddenCalls => HiddenMarks.hiddenCalls
+  | .stateDirectUses => ParserState.directUses
+  | .bodyCalledUses => BodyScan.calledUses
+  | .bodyOutputOnInvalid => BodyScan.outputOnInvalid
   | .stateScalarNames => ParserState.scalarNames
   | .stateArrays => ParserState.arrayNames | .arrayMetadata => ArrayBindings.Env.table
   | .stateBooleans => ParserState.booleanNames | .contextBooleans => Native.Context.booleanNames
@@ -202,6 +250,8 @@ def Field.name : Field α β → String
   | .scanState => "state" | .scanAssigned => "assigned" | .scanOutput => "output"
   | .stateProcedures => "procedures"
   | .stateFunctions => "functions" | .statePure => "pure" | .stateHiding => "hiding"
+  | .hiddenIO => "io_hidden" | .hiddenArguments => "arguments_hidden" | .hiddenCalls => "hidden_calls"
+  | .stateDirectUses => "direct_uses" | .bodyCalledUses => "called_uses" | .bodyOutputOnInvalid => "output_on_invalid"
   | .hiddenTrue => "true_hidden" | .hiddenFalse => "false_hidden" | .hiddenInteger => "integer_hidden"
   | .stateScalarNames | .contextScalarNames => "scalar_names"
   | .stateArrays => "array_names" | .arrayMetadata => "names"
@@ -222,10 +272,12 @@ def Field.name : Field α β → String
 structure Frame where
   text : Source := []
   scan : ScanResult := invalidScan
-  body : BodyScan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false⟩
+  body : BodyScan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩
   context : Native.Context := {names := [], dynamicFirst := 0, dynamicAfter := 0}
   original : ParserState := {}
-  result : BodyScan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false⟩
+  result : ApplicationScan := applicationOf ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩
+  procedureEffects : Bool := false
+  queriesValidity : Bool := false
   position : Nat := 0
   token : ShellToken := .word "end"
   stop : BodyStop := .endOnly
@@ -234,6 +286,16 @@ inductive Expr : Type → Type 1
   | scan : Expr ScanResult | body : Expr BodyScan | context : Expr Native.Context
   | truth (value : Bool) : Expr Bool | number (value : Nat) : Expr Nat
   | original : Expr ParserState
+  | procedureEffects : Expr Bool
+  | fullResult : Expr ApplicationScan
+  | fullBody : Expr ApplicationScan
+  | group (value : Expr α) : Expr α
+  | andThen (left right : Expr Bool) : Expr Bool
+  | withOuter (hidden : Expr IntegerSubtypes.CallHiding) (outer : Expr Names.OperationSet) : Expr IntegerSubtypes.CallHiding
+  | unionUses (left right : Expr Names.OperationSet) : Expr Names.OperationSet
+  | completedUses (scan : Expr ApplicationScan) : Expr Names.OperationSet
+  | requiresArguments (uses : Expr Names.OperationSet) : Expr Bool
+  | mainCatalog (state : Expr ParserState) : Expr ScalarFunctions.Visibility.Catalog
   | result : Expr BodyScan | position : Expr Nat | token : Expr ShellToken | stop : Expr BodyStop
   | field (field : Field α β) (value : Expr α) : Expr β
   | zero (value : Expr Nat) : Expr Bool
@@ -252,10 +314,11 @@ inductive Expr : Type → Type 1
   | contextValue (names : Expr BindingEnvironment) (scalarNames : Expr ScalarExpression.Environment)
       (arrays : Expr ArrayBindings.Table) (hiddenCalls : Expr IntegerSubtypes.CallHiding)
       (booleans : Expr BooleanBindings.Environment) (trueHidden falseHidden pure integerHidden elaborating : Expr Bool)
-      (maskFirst maskAfter declarations first after unitFirst packageFirst packageAfter : Expr Nat) : Expr Native.Context
+      (maskFirst maskAfter declarations first after unitFirst packageFirst packageAfter : Expr Nat)
+      (ioHidden argumentsHidden effects : Expr Bool) : Expr Native.Context
   | bodyValue (count : Expr Nat) (facts : Expr ActiveFlow) (position target capacity : Expr Nat)
       (assigned output : Expr Bool) : Expr BodyScan
-  | stateValue (original : Expr ParserState) (position : Expr Nat) (names : Expr BindingEnvironment) (scalarNames : Expr ScalarExpression.Environment)
+  | stateValue (original : Expr ParserState) (position : Expr Nat) (uses : Expr Names.OperationSet) (names : Expr BindingEnvironment) (scalarNames : Expr ScalarExpression.Environment)
       (booleans : Expr BooleanBindings.Environment)
       (first after target capacity : Expr Nat) : Expr ParserState
   | scanValue (state : Expr ParserState) (assigned output : Expr Bool) : Expr ScanResult
@@ -263,13 +326,14 @@ inductive Expr : Type → Type 1
   | takeToken (position : Expr Nat) (token : ShellToken) : Expr Nat
   | invalid : Expr ScanResult
   | contextOf (scan : Expr ScanResult) : Expr Native.Context
+  | contextFor (scan : Expr ScanResult) (effects : Expr Bool) : Expr Native.Context
   | bodyOf (scan : Expr ScanResult) : Expr BodyScan
-  | expand (context : Expr Native.Context) (scan : Expr BodyScan) (original : Expr ParserState) : Expr ScanResult
-  | read (context : Expr Native.Context) (scan : Expr BodyScan) (stop : Expr BodyStop) (catalog : Expr FunctionBindings.Metadata) (procedures : Expr ProcedureBindings.Metadata) : Expr BodyScan
+  | expand (context : Expr Native.Context) (scan : Expr ApplicationScan) (original : Expr ParserState) : Expr ScanResult
+  | read (context : Expr Native.Context) (scan : Expr BodyScan) (stop : Expr BodyStop) (catalog : Expr ScalarFunctions.Visibility.Catalog) (procedures : Expr ProcedureBindings.Metadata) : Expr BodyScan
   | stopCase (ending alternative arm returning : Expr Bool) : Expr Bool
 
 def initialFlow (context : Native.Context) : ActiveFlow :=
-  ActiveFlow.initial context.scalarNames (initialFacts (decide (context.dynamicFirst ≠ 0)))
+  ActiveFlow.initial context.scalarNames (initialFacts (decide (context.dynamicFirst ≠ 0) || context.procedureEffects))
 
 /-- The native Take_Token operation uses Spelling/Is_Word_Token for every
 Token_Kind, including the literal and capacity enum values. -/
@@ -291,8 +355,18 @@ def Expr.eval (calls : BodyNative.Calls) (frame : Frame)
     (initialFlowCall : Native.Context → ActiveFlow := Adapter.initialFlow)
     (takeTokenCall : Source → Nat → ShellToken → Nat := takeTokenModel) : Expr α → α
   | .truth value => value | .number value => value
-  | .scan => frame.scan | .body => frame.body | .context => frame.context | .result => frame.result
+  | .scan => frame.scan | .body => frame.body | .context => frame.context | .result => frame.result.scan
   | .original => frame.original
+  | .procedureEffects => frame.procedureEffects
+  | .fullResult => frame.result
+  | .fullBody => {applicationOf frame.body with queriesValidity := frame.queriesValidity}
+  | .group value => value.eval calls frame bodyOfCall initialFlowCall takeTokenCall
+  | .andThen left right => left.eval calls frame bodyOfCall initialFlowCall takeTokenCall && right.eval calls frame bodyOfCall initialFlowCall takeTokenCall
+  | .withOuter hidden outer => (hidden.eval calls frame bodyOfCall initialFlowCall takeTokenCall).withOuter (outer.eval calls frame bodyOfCall initialFlowCall takeTokenCall)
+  | .unionUses left right => (left.eval calls frame bodyOfCall initialFlowCall takeTokenCall).union (right.eval calls frame bodyOfCall initialFlowCall takeTokenCall)
+  | .completedUses scanExpr => (scanExpr.eval calls frame bodyOfCall initialFlowCall takeTokenCall).completedEffects.directUses
+  | .requiresArguments uses => (uses.eval calls frame bodyOfCall initialFlowCall takeTokenCall).requiresArguments
+  | .mainCatalog state => ScalarFunctions.Occurrence.mainCatalog (state.eval calls frame bodyOfCall initialFlowCall takeTokenCall) {}
   | .position => frame.position | .token => frame.token | .stop => frame.stop
   | .field projection value => projection.eval (value.eval calls frame bodyOfCall initialFlowCall takeTokenCall)
   | .zero value => decide (value.eval calls frame bodyOfCall initialFlowCall takeTokenCall = 0)
@@ -307,7 +381,7 @@ def Expr.eval (calls : BodyNative.Calls) (frame : Frame)
   | .nameCount names => (names.eval calls frame bodyOfCall initialFlowCall takeTokenCall).length
   | .completed facts => Predicate.completed (facts.eval calls frame bodyOfCall initialFlowCall takeTokenCall)
   | .bodyEnvironment names => ScalarExpression.bodyEnvironment (names.eval calls frame bodyOfCall initialFlowCall takeTokenCall)
-  | .contextValue names scalarNames arrayNames hiddenCalls booleans trueHidden falseHidden pure integerHidden elaborating maskFirst maskAfter declarations first after unitFirst packageFirst packageAfter =>
+  | .contextValue names scalarNames arrayNames hiddenCalls booleans trueHidden falseHidden pure integerHidden elaborating maskFirst maskAfter declarations first after unitFirst packageFirst packageAfter ioHidden argumentsHidden effects =>
       ⟨names.eval calls frame bodyOfCall initialFlowCall takeTokenCall, first.eval calls frame bodyOfCall initialFlowCall takeTokenCall, after.eval calls frame bodyOfCall initialFlowCall takeTokenCall,
         scalarNames.eval calls frame bodyOfCall initialFlowCall takeTokenCall, declarations.eval calls frame bodyOfCall initialFlowCall takeTokenCall, (arrayNames.eval calls frame bodyOfCall initialFlowCall takeTokenCall).items, hiddenCalls.eval calls frame bodyOfCall initialFlowCall takeTokenCall,
         booleans.eval calls frame bodyOfCall initialFlowCall takeTokenCall,
@@ -321,13 +395,17 @@ def Expr.eval (calls : BodyNative.Calls) (frame : Frame)
         (arrayNames.eval calls frame bodyOfCall initialFlowCall takeTokenCall).types,
         unitFirst.eval calls frame bodyOfCall initialFlowCall takeTokenCall,
         packageFirst.eval calls frame bodyOfCall initialFlowCall takeTokenCall,
-        packageAfter.eval calls frame bodyOfCall initialFlowCall takeTokenCall⟩
+        packageAfter.eval calls frame bodyOfCall initialFlowCall takeTokenCall,
+        ioHidden.eval calls frame bodyOfCall initialFlowCall takeTokenCall,
+        argumentsHidden.eval calls frame bodyOfCall initialFlowCall takeTokenCall,
+        effects.eval calls frame bodyOfCall initialFlowCall takeTokenCall⟩
   | .bodyValue _ facts pos target capacity assigned output =>
       ⟨pos.eval calls frame bodyOfCall initialFlowCall takeTokenCall, target.eval calls frame bodyOfCall initialFlowCall takeTokenCall, capacity.eval calls frame bodyOfCall initialFlowCall takeTokenCall,
-        facts.eval calls frame bodyOfCall initialFlowCall takeTokenCall, assigned.eval calls frame bodyOfCall initialFlowCall takeTokenCall, output.eval calls frame bodyOfCall initialFlowCall takeTokenCall⟩
-  | .stateValue originalExpr pos names scalarNames booleans first after target capacity =>
+        facts.eval calls frame bodyOfCall initialFlowCall takeTokenCall, assigned.eval calls frame bodyOfCall initialFlowCall takeTokenCall, output.eval calls frame bodyOfCall initialFlowCall takeTokenCall, {}, {}, false⟩
+  | .stateValue originalExpr pos uses names scalarNames booleans first after target capacity =>
       {originalExpr.eval calls frame bodyOfCall initialFlowCall takeTokenCall with
         position := pos.eval calls frame bodyOfCall initialFlowCall takeTokenCall,
+        directUses := uses.eval calls frame bodyOfCall initialFlowCall takeTokenCall,
         names := names.eval calls frame bodyOfCall initialFlowCall takeTokenCall,
         scalarNames := scalarNames.eval calls frame bodyOfCall initialFlowCall takeTokenCall,
         booleanNames := booleans.eval calls frame bodyOfCall initialFlowCall takeTokenCall,
@@ -342,9 +420,10 @@ def Expr.eval (calls : BodyNative.Calls) (frame : Frame)
   | .takeToken pos tok => takeTokenCall frame.text (pos.eval calls frame bodyOfCall initialFlowCall takeTokenCall) tok
   | .invalid => invalidScan
   | .contextOf input => Adapter.contextOf (input.eval calls frame bodyOfCall initialFlowCall takeTokenCall)
+  | .contextFor input effects => Adapter.contextFor (input.eval calls frame bodyOfCall initialFlowCall takeTokenCall) (effects.eval calls frame bodyOfCall initialFlowCall takeTokenCall)
   | .bodyOf input => bodyOfCall (input.eval calls frame bodyOfCall initialFlowCall takeTokenCall)
-  | .expand ctx input originalExpr => Adapter.expand (ctx.eval calls frame bodyOfCall initialFlowCall takeTokenCall) (input.eval calls frame bodyOfCall initialFlowCall takeTokenCall) (originalExpr.eval calls frame bodyOfCall initialFlowCall takeTokenCall)
-  | .read ctx input boundary catalog procedures => calls.read frame.text (ctx.eval calls frame bodyOfCall initialFlowCall takeTokenCall) (input.eval calls frame bodyOfCall initialFlowCall takeTokenCall) (boundary.eval calls frame bodyOfCall initialFlowCall takeTokenCall) (catalog.eval calls frame bodyOfCall initialFlowCall takeTokenCall) (procedures.eval calls frame bodyOfCall initialFlowCall takeTokenCall)
+  | .expand ctx input originalExpr => Adapter.expandApplication (ctx.eval calls frame bodyOfCall initialFlowCall takeTokenCall) (input.eval calls frame bodyOfCall initialFlowCall takeTokenCall) (originalExpr.eval calls frame bodyOfCall initialFlowCall takeTokenCall)
+  | .read ctx input boundary catalog procedures => calls.read frame.text (ctx.eval calls frame bodyOfCall initialFlowCall takeTokenCall) (input.eval calls frame bodyOfCall initialFlowCall takeTokenCall) (boundary.eval calls frame bodyOfCall initialFlowCall takeTokenCall) (catalog.eval calls frame bodyOfCall initialFlowCall takeTokenCall).locals (procedures.eval calls frame bodyOfCall initialFlowCall takeTokenCall)
   | .stopCase ending alternative arm returning => match frame.stop with
       | .endOnly => ending.eval calls frame bodyOfCall initialFlowCall takeTokenCall | .elseOnly => alternative.eval calls frame bodyOfCall initialFlowCall takeTokenCall | .arm => arm.eval calls frame bodyOfCall initialFlowCall takeTokenCall
       | .returnOnly => returning.eval calls frame bodyOfCall initialFlowCall takeTokenCall
@@ -356,6 +435,15 @@ def Expr.render : Expr α → List String
   | .truth value => [if value then "true" else "false"] | .number value => [toString value]
   | .scan => ["scan"] | .body => ["scan"] | .context => ["context"] | .result => ["result"]
   | .original => ["original"]
+  | .procedureEffects => ["procedure_effects"]
+  | .fullResult => ["result"] | .fullBody => ["scan"]
+  | .group value => ["("] ++ value.render ++ [")"]
+  | .andThen left right => left.render ++ ["and", "then"] ++ right.render
+  | .withOuter hidden outer => ["names", "."] ++ Expressions.call "union" [hidden.render, outer.render]
+  | .unionUses left right => ["names", "."] ++ Expressions.call "union" [left.render, right.render]
+  | .completedUses scanExpr => Expressions.call "completed_effects" [scanExpr.render] ++ [".", "direct_uses"]
+  | .requiresArguments uses => ["names", "."] ++ Expressions.call "requires_arguments" [uses.render]
+  | .mainCatalog state => Expressions.call "main_catalog" [state.render]
   | .position => ["position"] | .token => ["token"] | .stop => ["stop"]
   | .field projection value => value.render ++ [".", projection.name]
   | .zero value => value.render ++ ["=", "0"]
@@ -371,19 +459,21 @@ def Expr.render : Expr α → List String
   | .nameCount names => names.render ++ [".", "count"]
   | .completed facts => ["paths", "."] ++ Expressions.call "completed" [facts.render]
   | .bodyEnvironment names => ["scalar_expressions", "."] ++ Expressions.call "body_environment" [names.render]
-  | .contextValue names scalarNames arrayNames hiddenCalls booleans trueHidden falseHidden pure integerHidden elaborating maskFirst maskAfter declarations first after unitFirst packageFirst packageAfter => record [("context_first", unitFirst.render), ("package_first", packageFirst.render),
+  | .contextValue names scalarNames arrayNames hiddenCalls booleans trueHidden falseHidden pure integerHidden elaborating maskFirst maskAfter declarations first after unitFirst packageFirst packageAfter ioHidden argumentsHidden effects => record [("context_first", unitFirst.render), ("package_first", packageFirst.render),
       ("package_after", packageAfter.render), ("names", names.render),
-      ("scalar_names", scalarNames.render), ("array_names", arrayNames.render), ("subtype_hiding", hiddenCalls.render), ("boolean_names", booleans.render),
+      ("scalar_names", scalarNames.render), ("array_names", arrayNames.render), ("subtype_hiding", hiddenCalls.render), ("io_hidden", ioHidden.render),
+      ("arguments_hidden", argumentsHidden.render), ("procedure_effects", effects.render), ("boolean_names", booleans.render),
       ("true_hidden", trueHidden.render), ("false_hidden", falseHidden.render), ("pure", pure.render), ("integer_hidden", integerHidden.render), ("elaborating", elaborating.render),
       ("mask_first", maskFirst.render), ("mask_after", maskAfter.render), ("declaration_count", declarations.render),
       ("dynamic_first", first.render), ("dynamic_after", after.render)]
   | .bodyValue count facts pos target capacity assigned output => record [("count", count.render), ("facts", facts.render),
       ("position", pos.render), ("target", target.render), ("capacity", capacity.render),
       ("assigned", assigned.render), ("output", output.render),
-      ("reads", ["packages", ".", "empty_state_set"]), ("writes", ["packages", ".", "empty_state_set"])]
-  | .stateValue originalExpr pos names scalarNames booleans first after target capacity =>
+      ("reads", ["scalar_expressions", ".", "no_reads"]), ("writes", ["packages", ".", "empty_state_set"]),
+      ("direct_uses", ["names", ".", "no_operations"]), ("called_uses", ["names", ".", "no_operations"]), ("output_on_invalid", ["false"])]
+  | .stateValue originalExpr pos uses names scalarNames booleans first after target capacity =>
       ["("] ++ originalExpr.render ++ ["with", "delta"] ++
-      List.intercalate [","] ([("position", pos.render), ("names", names.render),
+      List.intercalate [","] ([("position", pos.render), ("direct_uses", uses.render), ("names", names.render),
         ("scalar_names", scalarNames.render), ("boolean_names", booleans.render),
         ("dynamic_first", first.render), ("dynamic_after", after.render),
         ("target", target.render), ("capacity", capacity.render)].map fun (name, value) =>
@@ -394,6 +484,7 @@ def Expr.render : Expr α → List String
   | .takeToken pos tok => Expressions.call "take_token" [["text"], pos.render, [Expressions.tokenName tok]]
   | .invalid => ["invalid_scan"]
   | .contextOf input => Expressions.call "context_of" [input.render]
+  | .contextFor input effects => Expressions.call "context_of" [input.render, effects.render]
   | .bodyOf input => Expressions.call "body_of" [input.render]
   | .expand ctx input originalExpr => Expressions.call "expand_body" [ctx.render, input.render, originalExpr.render]
   | .read ctx input boundary catalog procedures => Expressions.call "read_body" [["text"], ctx.render, input.render, boundary.render, catalog.render, procedures.render]
@@ -404,7 +495,8 @@ def Expr.render : Expr α → List String
 def contextExpr : Expr Native.Context :=
   .contextValue (.field .stateNames (.field .scanState .scan)) (.bodyEnvironment (.field .stateScalarNames (.field .scanState .scan)))
     (.field .arrayMetadata (.field .stateArrays (.field .scanState .scan)))
-    (.field .subtypeHiding (.field .stateSubtypes (.field .scanState .scan)))
+    (.withOuter (.field .subtypeHiding (.field .stateSubtypes (.field .scanState .scan)))
+      (.field .hiddenCalls (.field .stateHiding (.field .scanState .scan))))
     (.field .stateBooleans (.field .scanState .scan))
     (.or (.field .subtypeTrueHidden (.field .stateSubtypes (.field .scanState .scan)))
       (.field .hiddenTrue (.field .stateHiding (.field .scanState .scan))))
@@ -418,6 +510,8 @@ def contextExpr : Expr Native.Context :=
     (.field .stateContextFirst (.field .scanState .scan))
     (.field .statePackageFirst (.field .scanState .scan))
     (.field .statePackageAfter (.field .scanState .scan))
+    (.field .hiddenIO (.field .stateHiding (.field .scanState .scan)))
+    (.field .hiddenArguments (.field .stateHiding (.field .scanState .scan))) .procedureEffects
 
 /-- The entry uses the same native operands in its record aggregate and
 extended return. Initial_Flow returns the complete physical flow. -/
@@ -431,7 +525,7 @@ structure EntryFields where
   output : Expr Bool
 
 def entryFields : EntryFields :=
-  ⟨.nameCount (.field .stateScalarNames (.field .scanState .scan)), .contextOf .scan,
+  ⟨.nameCount (.field .stateScalarNames (.field .scanState .scan)), .contextFor .scan .procedureEffects,
     .field .statePosition (.field .scanState .scan), .field .stateTarget (.field .scanState .scan),
     .field .stateCapacity (.field .scanState .scan), .field .scanAssigned .scan, .field .scanOutput .scan⟩
 
@@ -446,7 +540,7 @@ def EntryFields.raw (fields : EntryFields) (calls : BodyNative.Calls) (frame : F
   let read {α : Type} (tree : Expr α) := tree.eval calls frame
     (initialFlowCall := fun context => (initial context).project)
   ⟨read fields.position, read fields.target, read fields.capacity, initial (read fields.context),
-    read fields.assigned, read fields.output, emptyCells, emptyCells⟩
+    read fields.assigned, read fields.output, emptyCells, emptyCells, false, false, {}, {}, false⟩
 
 inductive EntryAssignment
   | facts (ctxExpr : Expr Native.Context)
@@ -491,7 +585,9 @@ extended return executes. Its six assignments overwrite all other fields. -/
 def EntryFields.returned (fields : EntryFields) (calls : BodyNative.Calls) (frame : Frame)
     (initial : Native.Context → RawFlow) (storage : RawBody) : RawBody :=
   fields.assignments.foldl (EntryAssignment.run calls frame initial)
-    {storage with reads := emptyCells, writes := emptyCells}
+    {storage with
+      reads := emptyCells, writes := emptyCells, watchedObject := false, queriesValidity := false,
+      directUses := {}, calledUses := {}, outputOnInvalid := false}
 
 theorem entry_raw (fields : EntryFields) (calls : BodyNative.Calls) (frame : Frame)
     (initial : Native.Context → RawFlow) (storage : RawBody) :
@@ -501,7 +597,7 @@ theorem entry_raw (fields : EntryFields) (calls : BodyNative.Calls) (frame : Fra
   ⟨rfl, rfl⟩
 
 def rawInitialFlow (context : Native.Context) : RawFlow :=
-  ⟨PathFacts.Native.initial (decide (context.dynamicFirst ≠ 0)), context.scalarNames.map (·.bounds)⟩
+  ⟨PathFacts.Native.initial (decide (context.dynamicFirst ≠ 0) || context.procedureEffects), context.scalarNames.map (·.bounds)⟩
 
 theorem rawInitialFlow_project (context : Native.Context) :
     (rawInitialFlow context).project = initialFlow context := by
@@ -509,7 +605,8 @@ theorem rawInitialFlow_project (context : Native.Context) :
   rfl
 
 def expandExpr : Expr ScanResult :=
-  .scanValue (.stateValue .original (.field .bodyPosition .body) (.field .contextNames .context) (.field .contextScalarNames .context) (.field .contextBooleans .context)
+  .scanValue (.stateValue .original (.field .bodyPosition .body)
+    (.unionUses (.field .stateDirectUses .original) (.completedUses .fullBody)) (.field .contextNames .context) (.field .contextScalarNames .context) (.field .contextBooleans .context)
     (.field .contextFirst .context) (.field .contextAfter .context)
     (.field .bodyTarget .body) (.field .bodyCapacity .body))
     (.field .bodyAssigned .body) (.field .bodyOutput .body)
@@ -533,7 +630,7 @@ def Function.eval (fn : Function) (calls : BodyNative.Calls) (frame : Frame)
     (initialFlowCall : Native.Context → ActiveFlow := Adapter.initialFlow)
     (takeTokenCall : Source → Nat → ShellToken → Nat := takeTokenModel) : ScanResult :=
   let next := {frame with context := fn.context.eval calls frame bodyOfCall initialFlowCall takeTokenCall}
-  let last := {next with result := fn.result.eval calls next bodyOfCall initialFlowCall takeTokenCall}
+  let last := {next with result := applicationOf (fn.result.eval calls next bodyOfCall initialFlowCall takeTokenCall)}
   fn.returned.eval calls last bodyOfCall initialFlowCall takeTokenCall
 
 def Function.render (fn : Function) : List String :=
@@ -543,17 +640,19 @@ def Function.render (fn : Function) : List String :=
 
 def adapterFunction : Function :=
   ⟨.contextOf .scan,
-   .read .context (.bodyOf .scan) (.choose (.tokenEqual (.word "else")) (.stopValue .elseOnly) (.stopValue .endOnly)) (.field .stateFunctions (.field .scanState .scan)) (.field .stateProcedures (.field .scanState .scan)),
-   .choose (.orElse (.zero (.field .bodyPosition .result)) (.not (.completed (.field .flowPath (.field .bodyFacts .result)))))
-     .invalid (.expand .context .result (.field .scanState .scan))⟩
+   .read .context (.bodyOf .scan) (.choose (.tokenEqual (.word "else")) (.stopValue .elseOnly) (.stopValue .endOnly)) (.mainCatalog (.field .scanState .scan)) (.field .stateProcedures (.field .scanState .scan)),
+   .choose (.orElse (.orElse (.orElse (.zero (.field .bodyPosition .result))
+       (.field .bodyOutputOnInvalid .result)) (.not (.completed (.field .flowPath (.field .bodyFacts .result)))))
+       (.group (.andThen (.zero (.field .contextFirst .context)) (.requiresArguments (.field .bodyCalledUses .result)))))
+     .invalid (.expand .context .fullResult (.field .scanState .scan))⟩
 
 theorem context_eval (calls : BodyNative.Calls) (frame : Frame) :
-    contextExpr.eval calls frame = contextOf frame.scan := rfl
+    contextExpr.eval calls frame = contextFor frame.scan frame.procedureEffects := rfl
 
 theorem body_eval (calls : BodyNative.Calls) (frame : Frame) :
-    bodyExpr.eval calls frame = bodyOf frame.scan := by
-  simp only [bodyExpr, entryFields, EntryFields.expression, Expr.eval, Field.eval, bodyOf,
-    Adapter.contextOf, Predicate.contextOf]
+    bodyExpr.eval calls frame = bodyFor frame.scan frame.procedureEffects := by
+  simp only [bodyExpr, entryFields, EntryFields.expression, Expr.eval, Field.eval, bodyFor,
+    Adapter.contextFor, Predicate.contextFor]
   rfl
 
 /-- The count rendered in Body_Of_Model is exactly the count supplied by its
@@ -561,12 +660,12 @@ Initial_Flow field. The active model derives the discriminant from that field. -
 theorem body_count (calls : BodyNative.Calls) (frame : Frame) :
     (bodyExpr.eval calls frame).count = frame.scan.state.scalarNames.length := by
   rw [body_eval]
-  simp only [BodyScan.count, bodyOf, ActiveFlow.initial_count, Predicate.contextOf,
+  simp only [BodyScan.count, bodyFor, ActiveFlow.initial_count, Predicate.contextFor,
     ScalarExpression.bodyEnvironment_length]
 
 theorem entry_application (calls : BodyNative.Calls) (frame : Frame) (storage : RawBody) :
     (entryFields.returned calls frame rawInitialFlow storage).application true =
-      ApplicationPackages.applicationOf (Predicate.bodyOf frame.scan) ∧
+      ApplicationPackages.applicationOf (Predicate.bodyFor frame.scan frame.procedureEffects) ∧
     (entryFields.returned calls frame rawInitialFlow storage).count = frame.scan.state.scalarNames.length := by
   have phases := entry_raw entryFields calls frame rawInitialFlow storage
   have initial : (fun context => (rawInitialFlow context).project) = initialFlow :=
@@ -578,7 +677,7 @@ theorem entry_application (calls : BodyNative.Calls) (frame : Frame) (storage : 
     (congrArg ApplicationPackages.ApplicationScan.count phases.2).trans (body_count calls frame)⟩
 
 theorem expand_eval (calls : BodyNative.Calls) (frame : Frame) :
-    expandExpr.eval calls frame = expand frame.context frame.body frame.original := rfl
+    expandExpr.eval calls frame = expand frame.context frame.body frame.original frame.queriesValidity := rfl
 
 theorem token_eval (calls : BodyNative.Calls) (frame : Frame) (fixed : FixedToken frame.token) :
     tokenExpr.eval calls frame = bodyToken frame.text frame.body frame.token := by
@@ -594,8 +693,11 @@ theorem atStop_eval (calls : BodyNative.Calls) (frame : Frame) :
 
 theorem adapter_eval (calls : BodyNative.Calls) (frame : Frame) :
     adapterFunction.eval calls frame = adapterEval calls frame.text frame.scan frame.token := by
-  simp only [adapterFunction, Function.eval, Expr.eval, Field.eval, adapterEval, stopOf]
-  simp only [Bool.or_eq_true, decide_eq_true_eq]
-  rfl
+  by_cases arguments : (contextOf frame.scan).dynamicFirst = 0 <;>
+    by_cases zero : (calls.read frame.text (contextOf frame.scan) (bodyOf frame.scan)
+      (stopOf frame.token) frame.scan.state.functions frame.scan.state.procedures).position = 0 <;>
+    simp_all [adapterFunction, Function.eval, Expr.eval, Field.eval, adapterEval, stopOf,
+      applicationOf, applicationOfWithEffects, ScalarFunctions.Occurrence.mainCatalog,
+      expandApplication, or_assoc]
 
 end Silver.Predicate.Adapter

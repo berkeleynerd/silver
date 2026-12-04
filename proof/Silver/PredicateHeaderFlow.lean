@@ -125,7 +125,7 @@ theorem prefix_analysis {source form values}
       (prefixScan source form).state.scalarNames.length =
       ScalarExpression.mutability (ScalarExpression.bodyEnvironment (prefixScan source form).state.scalarNames) := by
     exact ScalarMetadata.refinable_body_singletons _ (prefix_scalar_checked trace).2.1
-  simp only [contextOf, ParseContext.analysis, ArrayViews.analysis_stored stored,
+  simp only [contextOf, contextFor, ParseContext.analysis, ArrayViews.analysis_stored stored,
     ScalarMetadata.analysis, Integer.Analysis.ofDeclarations]
   congr 1
   rw [← ranges, ← mutable, static, refinable, ← mutable]
@@ -143,7 +143,7 @@ theorem prefix_baseReady {source form values}
     intro index positive declared
     have active : 0 < index ∧ index ≤
         (ScalarExpression.bodyEnvironment (prefixScan source form).state.scalarNames).length := by
-      simpa only [contextOf, ScalarExpression.bodyEnvironment_length] using And.intro positive declared
+      simpa only [contextOf, contextFor, ScalarExpression.bodyEnvironment_length] using And.intro positive declared
     have found : ScalarExpression.ranges
         (ScalarExpression.bodyEnvironment (prefixScan source form).state.scalarNames) index =
         some (ScalarExpression.binding
@@ -153,12 +153,12 @@ theorem prefix_baseReady {source form values}
     exact Integer.Interval.contains_nonempty
       (Integer.ObjectBindings.fits (Integer.elaborate_valid (prefix_scalar_checked trace).1) index _ found)
   refine ⟨ScalarExpression.bodyEnvironment_ready _, ?_, nonempty, ?_, ?_⟩
-  · simp only [contextOf, ScalarExpression.bodyEnvironment_length]
+  · simp only [contextOf, contextFor, ScalarExpression.bodyEnvironment_length]
     exact Nat.le_refl _
   · intro index positive bounded _mutable
     exact nonempty index positive
-      (by simpa only [contextOf, ScalarExpression.bodyEnvironment_length] using bounded)
-  · simpa only [contextOf, ScalarExpression.bodyEnvironment_length] using prefix_scalar_count_bound trace
+      (by simpa only [contextOf, contextFor, ScalarExpression.bodyEnvironment_length] using bounded)
+  · simpa only [contextOf, contextFor, ScalarExpression.bodyEnvironment_length] using prefix_scalar_count_bound trace
 
 private theorem declarations_native_arrays {text arguments state final declarations}
     (parsed : DeclarationsAt text arguments state declarations final)
@@ -224,11 +224,17 @@ theorem bodyOf_compatible (scan : ScanResult) :
     ScalarMetadata.OverlayCompatible (contextOf scan).scalarNames (contextOf scan).declarationCount
       (bodyOf scan).facts := ScalarMetadata.initial_compatible ..
 
+theorem bodyFor_model (scan : ScanResult) (procedureEffects : Bool) :
+    (contextFor scan procedureEffects).flow (bodyFor scan procedureEffects).facts =
+      Flow.initial (contextFor scan procedureEffects).analysis
+        (initialFacts ((contextFor scan procedureEffects).hasArguments || procedureEffects)) := by
+  simp only [ParseContext.flow, bodyFor, ActiveFlow.initial_model, Flow.initial,
+    contextFor, ParseContext.analysis, ArrayViews.analysis, ArrayFlow.analysis, ScalarMetadata.analysis]
+  rfl
+
 theorem bodyOf_model (scan : ScanResult) :
     (contextOf scan).flow (bodyOf scan).facts =
       Flow.initial (contextOf scan).analysis (initialFacts (contextOf scan).hasArguments) := by
-  simp only [ParseContext.flow, bodyOf, ActiveFlow.initial_model, Flow.initial,
-    contextOf, ParseContext.analysis, ArrayViews.analysis, ArrayFlow.analysis, ScalarMetadata.analysis]
-  rfl
+  simpa only [contextOf, bodyOf, Bool.or_false] using bodyFor_model scan false
 
 end Silver.Predicate

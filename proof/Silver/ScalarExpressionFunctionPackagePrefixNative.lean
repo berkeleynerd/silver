@@ -1,7 +1,7 @@
 module
 
 public import Silver.ScalarExpressionFunctionPackageNativeSource
-public import Silver.ApplicationPackageCompletionSimulation
+public import Silver.ApplicationPackageCompletionPrefix
 
 @[expose] public section
 

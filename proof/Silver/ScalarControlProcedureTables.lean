@@ -24,12 +24,17 @@ def ProcedureTables.libraryScope (tables : ProcedureTables) : Prop :=
   tables.role = .main ∨ tables.role = .packageRoutine
 
 def ProcedureTables.selected (tables : ProcedureTables) : ProcedureCall.Statement → Prop
-  | .localCall id payload => tables.localScope ∧ 0 < id ∧ id ≤ tables.locals.items.length ∧ payload.signature =
-      ProcedureBindings.signatureModel tables.locals (ProcedureBindings.signature tables.locals id) tables.arrays
+  | .localCall id payload =>
+      let row := ProcedureBindings.signature tables.locals id
+      tables.localScope ∧ 0 < id ∧ id ≤ tables.locals.items.length ∧
+        payload.signature = ProcedureBindings.signatureModel tables.locals row tables.arrays ∧
+        payload.summary = ProcedureEffects.ofMetadata row.effects
   | .libraryCall id payload routine =>
       let entry := tables.library.routineAt id
       tables.libraryScope ∧ 0 < id ∧ id ≤ tables.library.completed ∧ entry.kind = .procedure ∧
-        entry.signature tables.library = .procedure payload.signature ∧ routine = ⟨entry.signature tables.library, entry.effects tables.library⟩
+        entry.signature tables.library = .procedure payload.signature ∧
+        routine = ⟨entry.signature tables.library, entry.effects tables.library⟩ ∧
+        payload.summary = ProcedureEffects.ofMetadata entry.effectSummary
 
 def ProcedureTables.selectedBlock (tables : ProcedureTables) : Block → Prop
   | .empty => True
@@ -47,22 +52,26 @@ theorem ProcedureTables.selected_append {tables : ProcedureTables} {front back :
   | conditional _ _ _ _ _ _ ih => exact ⟨a.1, a.2.1, ih a.2.2⟩
   | iteration _ _ _ _ _ _ ih => exact ⟨a.1, ih a.2⟩
 
-structure ProcedureTables.Matches (tables : ProcedureTables) (env : Statements.Environment) : Prop where
-  locals : tables.localScope → ∀ id, 0 < id → id ≤ tables.locals.items.length →
-    ScalarProcedures.lookup env.procedures.signatures id =
-      some (ProcedureBindings.signatureModel tables.locals (ProcedureBindings.signature tables.locals id) tables.arrays)
-  library : tables.libraryScope → ∀ id, 0 < id → id ≤ tables.library.completed → (tables.library.routineAt id).kind = .procedure →
-    let entry := tables.library.routineAt id
-    Packages.lookupRoutine env.library.environment.signatures id = some (entry.signature tables.library) ∧
-      Packages.lookupRoutine env.library.effects id = some ⟨entry.signature tables.library, entry.effects tables.library⟩
+/-- The runtime at the resolved slot comes from the same completed declaration
+as the native signature and both invalid-input effect bits. -/
+def ProcedureTables.LocalSlot (tables : ProcedureTables) (locals : ScalarProcedures.LocalTable) (id : Nat) : Prop :=
+  let row := ProcedureBindings.signature tables.locals id
+  ∃ entry, locals.entry id = some entry ∧
+    entry.signature = ProcedureBindings.signatureModel tables.locals row tables.arrays ∧
+    entry.summary = ProcedureEffects.ofMetadata row.effects
 
-/-- The closed declaration scanner resolves only the earlier local procedure
-table. Its original formal-order signatures suffice for every eligible call. -/
+structure ProcedureTables.Matches (tables : ProcedureTables) (env : Statements.Environment) : Prop where
+  locals : tables.localScope → ∀ id, 0 < id → id ≤ tables.locals.items.length → tables.LocalSlot env.procedures id
+  library : tables.libraryScope → ∀ id, 0 < id → id ≤ tables.library.completed → (tables.library.routineAt id).kind = .procedure →
+    let row := tables.library.routineAt id
+    Packages.lookupRoutine env.library.environment.signatures id = some (row.signature tables.library) ∧
+      Packages.lookupRoutine env.library.effects id = some ⟨row.signature tables.library, row.effects tables.library⟩ ∧
+      ∃ entry, env.library.procedureAt id = some entry ∧ .procedure entry.signature = row.signature tables.library ∧
+        entry.summary = ProcedureEffects.ofMetadata row.effectSummary ∧ entry.effects = row.effects tables.library
+
 theorem ProcedureTables.Matches.closed {tables : ProcedureTables} {env : Statements.Environment}
     (role : tables.role = .closedLocal)
-    (locals : ∀ id, 0 < id → id ≤ tables.locals.items.length →
-      ScalarProcedures.lookup env.procedures.signatures id =
-        some (ProcedureBindings.signatureModel tables.locals (ProcedureBindings.signature tables.locals id) tables.arrays)) :
+    (locals : ∀ id, 0 < id → id ≤ tables.locals.items.length → tables.LocalSlot env.procedures id) :
     tables.Matches env where
   locals := fun _ => locals
   library := by intro visible; simp [ProcedureTables.libraryScope, role] at visible
@@ -71,12 +80,14 @@ theorem ProcedureTables.Matches.call {tables : ProcedureTables} {env} (lookups :
     {call : ProcedureCall.Statement} (resolved : tables.selected call) : call.Matches env := by
   cases call with
   | localCall id p =>
-    obtain ⟨visible, positive, bound, signature⟩ := resolved
-    exact (lookups.locals visible id positive bound).trans (congrArg some signature.symm)
+    obtain ⟨visible, positive, bound, signature, summary⟩ := resolved
+    obtain ⟨entry, found, typed, describes⟩ := lookups.locals visible id positive bound
+    exact ⟨entry, found, typed.trans signature.symm, describes.trans summary.symm⟩
   | libraryCall id p routine =>
-    obtain ⟨visible, positive, bound, kind, signature, observed⟩ := resolved
-    obtain ⟨native, effects⟩ := lookups.library visible id positive bound kind
-    exact ⟨native.trans (congrArg some signature), effects.trans (congrArg some observed.symm)⟩
+    obtain ⟨visible, positive, bound, kind, signature, rfl, summary⟩ := resolved
+    obtain ⟨native, effects, entry, found, typed, describes, writes⟩ := lookups.library visible id positive bound kind
+    exact ⟨native.trans (congrArg some signature), effects, entry, found,
+      RoutineSignature.procedure.inj (typed.trans signature), describes.trans summary.symm, writes⟩
 
 theorem ProcedureTables.Matches.block {tables : ProcedureTables} {env} (lookups : tables.Matches env)
     {code : Block} (resolved : tables.selectedBlock code) : code.CallsMatch env := by
@@ -99,10 +110,16 @@ theorem selected_source {file} {s : ProcedureCallNative.Sources file} {site id p
     cases chosen : c.id with
     | localProcedure i =>
       rw [chosen] at resolved visible
-      exact ⟨(decide_eq_true_eq.mp visible).1, resolved⟩
+      refine ⟨(decide_eq_true_eq.mp visible).1, resolved.1, resolved.2.1, resolved.2.2, ?_⟩
+      change ProcedureEffects.ofMetadata c.item.effects = _
+      rw [ProcedureCallNative.Invocation.item, ProcedureCallNative.Invocation.head, chosen]
+      rfl
     | libraryProcedure i =>
       rw [chosen] at resolved visible
-      exact ⟨(decide_eq_true_eq.mp visible).1, resolved.1, resolved.2.1, resolved.2.2.1, resolved.2.2.2, rfl⟩
+      refine ⟨(decide_eq_true_eq.mp visible).1, resolved.1, resolved.2.1, resolved.2.2.1, resolved.2.2.2, rfl, ?_⟩
+      change ProcedureEffects.ofMetadata c.item.effects = _
+      rw [ProcedureCallNative.Invocation.item, ProcedureCallNative.Invocation.head, chosen]
+      rfl
 
 theorem selected_leaf {file} {s : BasicStatement.Site file} {after layout} (original : BasicStatement.Original s after)
     (context : ProcedureCallNative.Context s.sources s.procedure) (frame : ProcedureCallNative.CallerFrame s.procedure layout) :

@@ -44,7 +44,7 @@ noncomputable abbrev Site.flags (s : Site file) :=
     (s.readers.integer .noElements) s.model s.bodies
 
 noncomputable abbrev Site.primary (s : Site file) :=
-  conditionGroups (s.flags.fallback (validityPrimary file.prefixBytes s.context.model)) (s.readers.condition s.policy.mode)
+  conditionGroups (s.flags.fallback (validityPrimary file.prefixBytes s.context.model s.policy.mask)) (s.readers.condition s.policy.mode)
 
 noncomputable def Site.option (s : Site file) : RelationKind → ConditionGrammar file.prefixBytes
   | .boolean => conditionComparisons (conditionFactors s.primary)

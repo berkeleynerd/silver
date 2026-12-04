@@ -19,10 +19,15 @@ def textObjectContext (text : Silver.Source) (state : Compose.ParserState) :=
 def textObjectIntegers (state : Compose.ParserState) (integers : ArrayOperandGrammar text IntegerOperand) :=
   integers (textObjectContext text state) ⟨0, 0⟩
 
+def textObjectReads (text : Silver.Source) (state : Compose.ParserState) (catalog : Visibility.Catalog)
+    (value : Mixed.Parsed TextReading) : ScalarReadEffects.ReadEffect :=
+  Mixed.OutputStatement.textReads ⟨textObjectContext text state, catalog, none⟩ value
+
 structure TextObjectRead where
   value : Mixed.Parsed TextReading
   estimate : TextEstimate
   following : Nat
+  reads : ScalarReadEffects.ReadEffect
 
 def TextObjectRead.nativeValue (read : TextObjectRead) : TextKind → Compose.ValueResult
   | .string => (read.estimate.stringResult read.value.after read.value.value.term.term.nonliteral).value
@@ -33,11 +38,14 @@ def TextObjectRead.binding (read : TextObjectRead) (text : Silver.Source) (state
     (decide (Compose.declarationConstantAfter text state = 0)) (match kind with | .string => false | .character => true) (read.nativeValue kind)
 
 def TextObjectRead.nextState (read : TextObjectRead) (text : Silver.Source) (state : Compose.ParserState) (kind : TextKind) : Compose.ParserState :=
-  {state with position := read.following, names := state.names ++ [read.binding text state kind]}
+  {state with
+    position := read.following
+    names := state.names ++ [read.binding text state kind]
+    directUses := Compose.bindingUses state.directUses read.reads.queriesValidity}
 
 theorem TextObjectRead.nextState_native (read : TextObjectRead) (text : Silver.Source) (state : Compose.ParserState) (kind : TextKind) :
     read.nextState text state kind = Compose.addBinding state (Compose.declarationFirst text state) (Compose.declarationAfter text state)
-      (read.nativeValue kind) (decide (Compose.declarationConstantAfter text state = 0)) read.following
+      ((read.nativeValue kind).withReads read.reads) (decide (Compose.declarationConstantAfter text state = 0)) read.following
       (match kind with | .string => false | .character => true) := rfl
 
 def TextObjectRead.row (read : TextObjectRead) (file : OriginalFile) (state : Compose.ParserState) (s : Scope) (kind : TextKind) :=
@@ -70,7 +78,7 @@ def readTextObject (file : OriginalFile) (arguments : Bool) (state : Compose.Par
   let g := textGrammar (textObjectContext text state) (textObjectIntegers state integers) kind
   let value ← g.read (kind.valueFirst text state)
   let estimate ← value.value.term.estimate text state before ctx s
-  let read := TextObjectRead.mk value estimate (Compose.fixedAfter text value.after ";" false)
+  let read := TextObjectRead.mk value estimate (Compose.fixedAfter text value.after ";" false) (textObjectReads text state s.catalog value)
   if read.Accepted text state arguments kind then some read else none
 
 structure TextObjectSourceAt (file : OriginalFile) (arguments : Bool) (state : Compose.ParserState) (before : Facts)
@@ -78,6 +86,7 @@ structure TextObjectSourceAt (file : OriginalFile) (arguments : Bool) (state : C
   parsed : (textGrammar (textObjectContext file.prefixBytes state) (textObjectIntegers state integers) kind).read
     (kind.valueFirst file.prefixBytes state) = some read.value
   checked : read.value.value.term.estimate file.prefixBytes state before ctx s = some read.estimate
+  originalReads : read.reads = textObjectReads file.prefixBytes state s.catalog read.value
   semicolon : read.following = Compose.fixedAfter file.prefixBytes read.value.after ";" false
   accepted : read.Accepted file.prefixBytes state arguments kind
 
@@ -92,14 +101,15 @@ theorem readTextObject_iff {file arguments state before ctx s kind integers read
     split at result
     · rename_i accepted
       cases result
-      exact ⟨parsed, checked, rfl, accepted⟩
+      exact ⟨parsed, checked, rfl, rfl, accepted⟩
     · contradiction
-  · rintro ⟨parsed, checked, semicolon, accepted⟩
+  · rintro ⟨parsed, checked, originalReads, semicolon, accepted⟩
     apply Option.bind_eq_some_iff.mpr
     refine ⟨read.value, parsed, Option.bind_eq_some_iff.mpr ⟨read.estimate, checked, ?_⟩⟩
     cases read with
-    | mk value estimate next =>
-      dsimp only at semicolon; subst next
+    | mk value estimate next reads =>
+      dsimp only at semicolon originalReads
+      subst next reads
       exact ite_eq_left accepted
 
 private theorem textName_start {text ctx p after target info} (name : TextNameAt text ctx p after target info) : p ≠ 0 := by

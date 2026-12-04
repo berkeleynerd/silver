@@ -46,27 +46,35 @@ private theorem assignment_range {file : OriginalFile} {scan : BodyScan}
     (Expressions.model_name_valid file.prefixBytes first) (by decide) present
   exact ⟨Nat.le_trans start (Nat.le_trans skip (Nat.le_of_lt (Nat.lt_trans name.2 step))), fixedAfter_result_bound _ _ _ _ (by decide)⟩
 
-private theorem integer_kind {text ctx scan} (selected : basicKind text ctx scan = .scalarAssignment) :
+private theorem integer_kind {text ctx scan} (selected : Basic.kind text ctx scan = .scalarAssignment) :
     scalarTarget text ctx scan.position ≠ 0 := by
-  unfold basicKind at selected
-  repeat' (first | contradiction | assumption | split at selected)
+  dsimp only [Basic.kind] at selected
+  cases arrayKind : Basic.Guard.eval text ctx scan .booleanArray <;>
+    simp [arrayKind] at selected <;> repeat' (first | contradiction | split at selected)
+  all_goals exact of_decide_eq_true (by assumption : Basic.Guard.eval text ctx scan .scalar = true)
 
-private theorem boolean_kind {text ctx scan} (selected : basicKind text ctx scan = .booleanAssignment) :
+private theorem boolean_kind {text ctx scan} (selected : Basic.kind text ctx scan = .booleanAssignment) :
     scalarTarget text ctx scan.position = 0 ∧ ¬(ctx.pure = false ∧ arrayTarget text ctx scan.position ≠ 0) ∧
       booleanTarget text ctx scan.position ≠ 0 := by
-  unfold basicKind at selected
-  repeat' (first | contradiction | split at selected)
-  refine ⟨Classical.not_not.mp (by assumption), ?_, by assumption⟩
-  rintro ⟨impure, array⟩
-  have yes : (!ctx.pure && decide (arrayTarget text ctx scan.position ≠ 0)) = true := by simp [impure, array]
-  contradiction
+  dsimp only [Basic.kind] at selected
+  cases arrayKind : Basic.Guard.eval text ctx scan .booleanArray <;>
+    simp [arrayKind] at selected <;> repeat' (first | contradiction | split at selected)
+  all_goals
+    have noScalar : ¬Basic.Guard.eval text ctx scan .scalar = true := by assumption
+    have noArray : ¬Basic.Guard.eval text ctx scan .array = true := by assumption
+    have yes : Basic.Guard.eval text ctx scan .boolean = true := by assumption
+    refine ⟨Classical.not_not.mp (fun present => noScalar (decide_eq_true present)), ?_, of_decide_eq_true yes⟩
+    rintro ⟨impure, array⟩
+    apply noArray
+    change (!ctx.pure && decide (arrayTarget text ctx scan.position ≠ 0)) = true
+    simp [impure, array]
 
 attribute [local irreducible] reachedSource checkAt
 
 private theorem source_rhs {file : OriginalFile} (s : ArrayWriteNative.Sources file) (ctx : ParseContext)
     (catalog : Visibility.Catalog) (before : ApplicationScan) (k : Kind)
     (start : file.first ≤ before.scan.position) (bound : before.scan.position ≤ file.prefixBytes.length + 1)
-    (selected : basicKind file.prefixBytes ctx before.scan = k.basic)
+    (selected : Basic.kind file.prefixBytes ctx before.scan = k.basic)
     (positive : (k.value (scalarReaders s) ctx catalog before.scan).after ≠ 0) :
     let p := scalarAssignmentStart file.prefixBytes before.scan
     let r := reachedSource file ctx catalog ⟨0,0⟩ ctx.flow (s.bodies catalog) (s.lengths [] ctx)
@@ -118,7 +126,7 @@ theorem step_of_dispatch {file : OriginalFile} (s : ArrayWriteNative.Sources fil
     (start : file.first ≤ before.scan.position) (bound : before.scan.position ≤ file.prefixBytes.length + 1)
     (compatible : ScalarMetadata.OverlayCompatible ctx.model.scalarNames ctx.model.declarationCount before.scan.facts)
     (path : before.scan.facts.path.Bounded) (present : before.scan.position ≠ 0)
-    (selected : basicKind file.prefixBytes ctx.model before.scan = k.basic)
+    (selected : Basic.kind file.prefixBytes ctx.model before.scan = k.basic)
     (accepted : (Basic.dispatchBody ctx catalog (scalarReaders s) before other).scan.position ≠ 0) :
     ∃ rhs, Statements.StepAt file ctx.model catalog (s.bodies catalog) (s.lengths [] ctx.model) before
       (.assignment (functionAssignmentTarget file.prefixBytes ctx.model before.scan) rhs)

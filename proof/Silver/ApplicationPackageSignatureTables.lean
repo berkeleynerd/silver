@@ -20,7 +20,8 @@ def routineDeclaration (item : Routine) : Routine :=
     bodyAfter := 0
     mayRead := []
     mayWrite := []
-    assigned := false}
+    assigned := false
+    effectSummary := {}}
 
 def completingItem (info : Metadata) : Routine := info.routineAt (info.completed + 1)
 

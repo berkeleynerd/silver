@@ -24,6 +24,7 @@ structure Context where
   names : NameStorage
   declarations : Nat
   dynamicFirst : Nat
+  procedureEffects : Bool := false
 
 def Context.InRange (context : Context) : Prop := context.names.count ≤ maxBindings
 
@@ -70,14 +71,14 @@ inductive PathExpr
   deriving DecidableEq
 
 def PathExpr.eval (calls : Calls) (locals : Locals) : PathExpr → PathFacts.Context
-  | .initial => calls.initial (decide (locals.context.dynamicFirst ≠ 0))
+  | .initial => calls.initial ((decide (locals.context.dynamicFirst ≠ 0) || locals.context.procedureEffects))
   | .old => locals.facts.path
   | .left => locals.left.path
   | .right => locals.right.path
   | .join first second => calls.pathJoin (first.eval calls locals) (second.eval calls locals)
 
 def PathExpr.render : PathExpr → List String
-  | .initial => expectedTokens "Paths.Initial (Context.Dynamic_First /= 0)"
+  | .initial => expectedTokens "Paths.Initial (Context.Dynamic_First /= 0 or Context.Procedure_Effects)"
   | .old => expectedTokens "Facts'Old.Path"
   | .left => expectedTokens "Left.Path"
   | .right => expectedTokens "Right.Path"
@@ -205,7 +206,7 @@ def JoinIntoExpr.render (tree : JoinIntoExpr) : List String :=
 def joinIntoBody : JoinIntoExpr := ⟨.oldLeft, .right⟩
 
 def unusedFlow : FlowStorage := ⟨0, PathFacts.Context.empty, fun _ => Integer.Interval.empty⟩
-def unusedContext : Context := ⟨⟨0, fun _ => emptyBinding⟩, 0, 0⟩
+def unusedContext : Context := ⟨⟨0, fun _ => emptyBinding⟩, 0, 0, false⟩
 def initialLocals (context : Context) (index : Nat := 0) : Locals :=
   ⟨context, unusedFlow, unusedFlow, unusedFlow, index⟩
 def joinedLocals (left right : FlowStorage) (index : Nat := 0) : Locals :=
@@ -304,7 +305,7 @@ theorem active_value (facts : FlowStorage) (index : Nat)
 
 theorem initial_storage_active (calls : Calls) (meaning : CallsMeaning calls) (context : Context) :
     (initialStorage calls context).active =
-      ActiveFlow.initial context.names.active (initialPath (decide (context.dynamicFirst ≠ 0))) := by
+      ActiveFlow.initial context.names.active (initialPath ((decide (context.dynamicFirst ≠ 0) || context.procedureEffects))) := by
   simp only [initialStorage, initialCount, initialPathExpr, initialValue, CountExpr.eval,
     PathExpr.eval, IntervalExpr.eval, initialLocals, ActiveFlow.Storage.active,
     ActiveFlow.initial, EnvironmentSourceBridge.Storage.active, List.map_ofFn, meaning.initial]
@@ -371,7 +372,7 @@ theorem interpreted_initial (calls : Calls) (meaning : CallsMeaning calls)
     (initial : Context → FlowStorage) (source : InterpretedInitial calls initial)
     (context : Context) (legal : context.InRange) :
     (initial context).active =
-      ActiveFlow.initial context.names.active (initialPath (decide (context.dynamicFirst ≠ 0))) := by
+      ActiveFlow.initial context.names.active (initialPath ((decide (context.dynamicFirst ≠ 0) || context.procedureEffects))) := by
   apply Eq.trans (b := (initialStorage calls context).active)
   · apply ActiveFlow.Storage.active_ext
     · exact source.count context legal
@@ -576,7 +577,7 @@ theorem checked_correspondence (tokens : List String) (checked : Checked tokens)
     (widen : Context → FlowStorage → FlowStorage) (widenSource : InterpretedWidenInto widen) :
     Checked tokens ∧
     (∀ context, context.InRange → (initial context).active =
-      ActiveFlow.initial context.names.active (initialPath (decide (context.dynamicFirst ≠ 0)))) ∧
+      ActiveFlow.initial context.names.active (initialPath ((decide (context.dynamicFirst ≠ 0) || context.procedureEffects)))) ∧
     (∀ left right, left.count ≤ maxBindings → left.count = right.count →
       (joined left right).active = left.active.join right.active) ∧
     (∀ context facts, context.InRange → facts.count = context.names.count →

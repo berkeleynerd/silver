@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarProcedureCallNativeGuards
 public import Silver.ScalarOutputBasicDispatch
+public import Silver.ProcedureCallEffectTransfer
 
 @[expose] public section
 
@@ -31,9 +32,19 @@ def Invocation.opening (c : Invocation) : Option Frame :=
     else if c.openAt = 0 then none else some (c.initial c.openAt)
   else if c.openAt ≠ 0 then none else some (c.initial c.after)
 
+def Invocation.afterFlow (c : Invocation) (flow : Flow) : Flow :=
+  {flow with path := (ProcedureEffects.ofMetadata c.item.effects).afterCall flow.path}
+
+/-- A procedure transfers the selected metadata into the caller's scan before
+the remaining package range resets. Explicit writable actuals have already
+been checked against the original incoming path. -/
+def Invocation.applyEffects (c : Invocation) (state : ApplicationScan) : ApplicationScan :=
+  {state with scan := ProcedureEffects.CallTransfer.apply c.site.before.scan.facts.path c.item.effects state.scan}
+
 def Invocation.finish (c : Invocation) (f : Frame) (checked : ApplicationScan) : ApplicationScan :=
   let info := c.site.catalog.library
-  let result := {checked with reads := stateUnion checked.reads (c.id.hiddenReads info), writes := stateUnion checked.writes f.writes}
+  let merged := c.applyEffects checked
+  let result := {merged with reads := stateUnion checked.reads (c.id.hiddenReads info), writes := stateUnion checked.writes f.writes}
   let result := match c.id with
     | .localProcedure _ => result
     | .libraryProcedure _ => (List.range' 1 info.states.length).foldl (c.site.resetState f.writes) result
@@ -68,14 +79,14 @@ def Loop.render : Loop → List String
       expectedTokens "Actuals (Selected) := Procedure_Payload (Text, Context, Association.Payload_First, Input.Facts," ++
       expectedTokens "Catalog, Procedure_Formal (Catalog, Locals, Head, Selected));" ++
       expectedTokens "if Actuals (Selected).After = 0 then return Invalid_Body (Input); end if;" ++
-      expectedTokens "Result.Reads := Packages.Union (Result.Reads, Actuals (Selected).Reads);" ++
+      expectedTokens "Result.Reads := Scalar_Expressions.Union_Reads (Result.Reads, Actuals (Selected).Reads);" ++
       expectedTokens "if Actuals (Selected).State /= 0 then Writes (Actuals (Selected).State) := True; end if;" ++
       expectedTokens "Cursor := Take_Token (Text, Actuals (Selected).After, (if Ordinal = Last then Right_Parenthesis else Comma));" ++
       expectedTokens "if Cursor = 0 then return Invalid_Body (Input); end if;" ++
       expectedTokens "end loop;"
   | .guards => expectedTokens "for I in Actuals'Range loop" ++
       expectedTokens "if Actuals (I).After = 0 or else" ++
-      expectedTokens "(for some S in 1 .. Catalog.Library_Info.State_Count => Hidden_Writes (S) and then Actuals (I).Reads (S))" ++
+      expectedTokens "(for some S in 1 .. Catalog.Library_Info.State_Count => Hidden_Writes (S) and then Actuals (I).Reads.State_Reads (S))" ++
       expectedTokens "then return Invalid_Body (Input); end if;" ++
       expectedTokens "if Actuals (I).Object.Present then" ++
       expectedTokens "Result.Assigned := True;" ++
@@ -135,7 +146,8 @@ def CallBody.render (b : CallBody) : List String :=
       expectedTokens "begin" ++ b.parse.render ++ b.check.render ++ expectedTokens "end;" ++
       expectedTokens "elsif Take_Token (Text, Cursor, Left_Parenthesis) /= 0 then return Invalid_Body (Input);" ++
       expectedTokens "end if;" ++
-      expectedTokens "Result.Reads := Packages.Union (Result.Reads, Hidden_Reads);" ++
+      expectedTokens "Result.Reads.State_Reads := Packages.Union (Result.Reads.State_Reads, Hidden_Reads);" ++
+      ProcedureEffects.CallTransfer.rendered ++
       expectedTokens "Result.Writes := Packages.Union (Result.Writes, Writes);" ++
       expectedTokens "if Head.Origin = Library_Procedure then" ++
       expectedTokens "for S in 1 .. Catalog.Library_Info.State_Count loop" ++
@@ -250,8 +262,17 @@ structure CallChecked (tokens : List String) : Prop where
       expectedTokens "and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Input)" ++
       expectedTokens "and then Valid_Function_Catalog (Text, Catalog) and then Procedures.Valid_Metadata (Text, Locals)" ++
       expectedTokens "and then Valid_Procedure_Head (Catalog, Locals, Head) and then Head.After in Input.Position + 1 .. Text'Last + 1," ++
-      expectedTokens "Post => Procedure_Call'Result.Count = Input.Count and then Valid_Body (Text, Context, Procedure_Call'Result)" ++
-      expectedTokens "and then (Procedure_Call'Result.Position = 0 or else Procedure_Call'Result.Position > Input.Position)")
+      expectedTokens "Post => (Runtime => Procedure_Call'Result.Count = Input.Count and then Valid_Body (Text, Context, Procedure_Call'Result)" ++
+      expectedTokens "and then (Procedure_Call'Result.Position = 0 or else Procedure_Call'Result.Position > Input.Position)," ++
+      expectedTokens "Static => (if Procedure_Call'Result.Position /= 0 then" ++
+      expectedTokens "(declare Effects : constant Procedures.Effect_Summary := Procedure_Signature (Catalog, Locals, Head).Effects;" ++
+      expectedTokens "begin Procedure_Call'Result.Facts.Path = (Input.Facts.Path with delta" ++
+      expectedTokens "Invalid_Rejected => Input.Facts.Path.Invalid_Rejected or Effects.Rejects_Invalid)" ++
+      expectedTokens "and then Procedure_Call'Result.Output_On_Invalid =" ++
+      expectedTokens "(Input.Output_On_Invalid or (Input.Facts.Path.Invalid_Reachable and Effects.Output_On_Invalid))" ++
+      expectedTokens "and then Procedure_Call'Result.Direct_Uses = Input.Direct_Uses" ++
+      expectedTokens "and then Procedure_Call'Result.Called_Uses = Names.Union (Input.Called_Uses, Effects.Transitive_Uses)" ++
+      expectedTokens "and then Procedure_Call'Result.Output = (Input.Output or Names.May_Output (Effects.Transitive_Uses)))))")
   header : functionHeader "procedure_call" "is" tokens = some callHeader
   body : Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "procedure_call" tokens = some callBody.render
 

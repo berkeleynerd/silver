@@ -17,7 +17,7 @@ inductive CharacterDeclarationAt (text : Source) (arguments : Bool) : ParserStat
       CharacterDeclarationAt text arguments state
         ⟨state.names.length + 1, decide (parts.constantAfter = 0),
           Expression.freezeImages [Value.character value] (frozenIntegers state.scalarNames state.arrayNames.names state.arrayNames.values)⟩
-        (addBinding state parts.first parts.after parts.value (decide (parts.constantAfter = 0)) parts.following true)
+        (addBinding state parts.first parts.after parts.value.withNoReads (decide (parts.constantAfter = 0)) parts.following true)
 
 theorem character_declaration_complete {text arguments state next declaration}
     (parsed : CharacterDeclarationAt text arguments state declaration next) :
@@ -36,7 +36,7 @@ theorem character_declaration_sound (text : Source) (state : ParserState) (argum
   generalize partsEq : characterDeclarationParts text state = parts
   have observed : characterDeclarationAt text state arguments =
       if characterDeclarationRejected text state arguments parts then invalidState
-      else addBinding state parts.first parts.after parts.value (decide (parts.constantAfter = 0)) parts.following true := by
+      else addBinding state parts.first parts.after parts.value.withNoReads (decide (parts.constantAfter = 0)) parts.following true := by
     simp only [characterDeclarationAt, partsEq]
   have ready : characterDeclarationRejected text state arguments parts = false := by
     cases rejected : characterDeclarationRejected text state arguments parts with
@@ -67,7 +67,7 @@ theorem character_declaration_normal {text arguments state next declaration}
   | declaration _ _ _ source =>
       have metadata := character_metadata source
       apply namesNormal_append (slot := state.names.length + 1) normal
-      simp [fixedBoundsValid, metadata.1, metadata.2.2.1,
+      simp [ValueResult.withNoReads, ValueResult.withReads, fixedBoundsValid, metadata.1, metadata.2.2.1,
         metadata.2.2.2.2.1, metadata.2.2.2.2.2, Integer.Interval.singleton]
 
 theorem character_declaration_shape {text arguments state next declaration}
@@ -85,7 +85,7 @@ theorem character_declaration_shape {text arguments state next declaration}
       have metadata := character_metadata source
       refine ⟨⟨environment_fresh _, Expression.infer_iff.mpr ⟨safe.1, summary⟩,
         safe.2.1, safe.2.2.1, safe.2.2.2.1, by decide⟩, ?_⟩
-      simp only [addBinding, environment_append, Declaration.extend, BindingInfo.cell, BindingInfo.bound,
+      simp only [addBinding, ValueResult.withNoReads, ValueResult.withReads, environment_append, Declaration.extend, BindingInfo.cell, BindingInfo.bound,
         metadata.1, metadata.2.2.1, Bool.false_eq_true, ↓reduceIte]
 
 theorem character_declaration_scalarNames {text arguments state next declaration}

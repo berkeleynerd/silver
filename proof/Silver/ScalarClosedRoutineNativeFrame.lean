@@ -12,10 +12,11 @@ open Predicate Compose Occurrence Occurrence.Mixed ExpressionFunctions
 /-- The original closed frame supplies every native context field and the
 complete initial flow, including the immutable formal suffix. -/
 theorem StatementFrame.native {file state count} (frame : StatementFrame file state count)
-    (assigned : Bool) :
-    Predicate.Native.ValidContext file.prefixBytes (nativeContext (procedurePrefixContext state count)) ∧
-      Predicate.Native.ValidFlow (nativeContext (procedurePrefixContext state count))
-        (bodyOf ⟨state, assigned, false⟩).facts := by
+    (assigned : Bool) (procedureEffects : Bool := false) :
+    let ctx := {procedurePrefixContext state count with procedureEffects := procedureEffects}
+    Predicate.Native.ValidContext file.prefixBytes (nativeContext ctx) ∧
+      Predicate.Native.ValidFlow (nativeContext ctx)
+        (bodyFor ⟨state, assigned, false⟩ procedureEffects).facts := by
   have bounds : NamesBoundsValid state.names := by rw [frame.names]; exact namesBoundsValid_empty
   constructor
   · exact ⟨frame.valid.2.1, Or.inl ⟨rfl, rfl⟩,
@@ -23,9 +24,11 @@ theorem StatementFrame.native {file state count} (frame : StatementFrame file st
       functionFrame_contextReady count frame.valid frame.scalars frame.countBound,
       frame.valid.arrays.1, frame.valid.booleans, Or.inl ⟨rfl, rfl⟩, bounds, frame.valid.unit⟩
   · refine ⟨?_, functionFrame_flowReady count frame.valid frame.scalars _⟩
-    change (Predicate.initialFacts (decide (state.dynamicFirst ≠ 0))).Bounded
+    change (Predicate.initialFacts (decide (state.dynamicFirst ≠ 0) || procedureEffects)).Bounded
     rw [frame.noArgument]
-    exact Nat.zero_le _
+    cases procedureEffects with
+    | false => exact Nat.zero_le _
+    | true => exact PathFacts.Context.initial_bounded (Nat.le_refl _)
 
 private theorem parameterFrameFacts {text frame index final}
     (source : ParameterFramesAt frame index final) (valid : Expressions.ValidState text frame)
@@ -91,8 +94,7 @@ theorem _root_.Silver.ScalarFunctions.Occurrence.Mixed.Ordinary.ProcedureAt.inpu
   have fields := (source.headerRead.bodyRanges rows).fields
   have locals := rows.closedValid source.headerValid
     (source.headerRead.emptyObjects.1 ▸ ScalarMetadata.headerReady_empty)
-  have first : 0 < d.locals.control.firstProcedureParameter :=
-    (congrArg ParserState.firstProcedureParameter fields).symm ▸ source.firstFormal
+  have first := procedureFormalStart_positive d.locals.control
   have ready := source.parameters.headerReady locals.1 first locals.2
   have count : d.locals.control.scalarNames.length ≤ d.bound.scalarNames.length := by
     rw [source.parameters.lengths.1]
@@ -106,17 +108,12 @@ theorem _root_.Silver.ScalarFunctions.Occurrence.Mixed.Ordinary.ProcedureAt.inpu
 theorem _root_.Silver.ScalarFunctions.Occurrence.Mixed.Ordinary.ProcedureAt.statementFrame {d outer arguments prior earlier header lengths after}
     (source : Ordinary.ProcedureAt d outer arguments prior earlier header lengths after) :
     StatementFrame d.file d.ready d.locals.control.scalarNames.length := by
-  have fields := (source.headerRead.bodyRanges (readStoredObjects_source source.declarations)).fields
-  have same : d.inputStart.firstProcedureParameter = header.firstProcedureParameter := by
-    have installed := congrArg ParserState.firstProcedureParameter source.parameters.fields
-    have declared := congrArg ParserState.firstProcedureParameter fields
-    exact installed.trans declared
-  exact outputFrame source.outputs source.inputStatementFrame (same ▸ source.firstFormal)
+  exact outputFrame source.outputs source.inputStatementFrame
 
 theorem _root_.Silver.ScalarFunctions.Occurrence.Mixed.Ordinary.ProcedureAt.nativeFrame {d outer arguments prior earlier header lengths after}
     (source : Ordinary.ProcedureAt d outer arguments prior earlier header lengths after) :
     Predicate.Native.ValidContext d.file.prefixBytes (nativeContext d.context) ∧
       Predicate.Native.ValidFlow (nativeContext d.context) d.start.scan.facts :=
-  source.statementFrame.native _
+  source.statementFrame.native _ true
 
 end Silver.ScalarFunctions.Initializers.ClosedPhysical

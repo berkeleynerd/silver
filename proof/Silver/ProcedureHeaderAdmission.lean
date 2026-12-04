@@ -10,6 +10,31 @@ introduces each output into the separate body frame. -/
 namespace Silver.Compose
 open Named
 
+/-- A bare procedure stores zero in the shared pool. Its semantic traversal
+starts after all earlier formals, where both ordered readers are finished. -/
+def procedureFormalStart (frame : ParserState) : Nat :=
+  if frame.firstProcedureParameter = 0 then frame.procedures.parameters.length + 1
+  else frame.firstProcedureParameter
+
+/-- The count stored by Procedure_Body_At, including the physical zero sentinel. -/
+def procedureFormalCount (frame : ParserState) : Nat :=
+  if frame.firstProcedureParameter = 0 then 0
+  else frame.procedures.parameters.length - frame.firstProcedureParameter + 1
+
+theorem procedureFormalStart_positive (frame : ParserState) : 0 < procedureFormalStart frame := by
+  unfold procedureFormalStart
+  split <;> omega
+
+theorem procedureFormalCount_zero (frame : ParserState) :
+    procedureFormalCount frame = 0 ↔ frame.firstProcedureParameter = 0 := by
+  simp [procedureFormalCount]
+
+theorem procedureFormalStart_count (frame : ParserState)
+    (bound : frame.firstProcedureParameter ≤ frame.procedures.parameters.length) :
+    frame.procedures.parameters.length + 1 - procedureFormalStart frame = procedureFormalCount frame := by
+  unfold procedureFormalStart procedureFormalCount
+  split <;> omega
+
 structure ProcedureParameterStepResult where
   state : ParserState
   closed : Bool

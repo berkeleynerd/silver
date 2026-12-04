@@ -6,7 +6,7 @@ public import Silver.ProcedurePrefixReadings
 @[expose] public section
 
 namespace Silver.ScalarFunctions.Occurrence.Mixed.Ordinary
-open Compose Predicate ProcedureBodyNative
+open Compose Predicate ApplicationPackages ProcedureBodyNative
 
 /-- Values exposed to the Main declaration constructor by one execution of
 Procedure_Body_At at its original accepted declaration header. -/
@@ -14,7 +14,7 @@ Procedure_Body_At at its original accepted declaration header. -/
   locals : ParserState
   bound : ParserState
   ready : ParserState
-  result : BodyScan
+  result : ApplicationScan
 
 def procedureReadings (calls : Calls) (text : Source) (outer : ParserState) (arguments : Bool) : ProcedureReadings :=
   let i := inputAt text outer arguments
@@ -22,7 +22,7 @@ def procedureReadings (calls : Calls) (text : Source) (outer : ParserState) (arg
   ⟨s.locals, s.bound, s.ready, (s.ending calls).result⟩
 
 def ProcedureObservations (calls : Calls) (text : Source) (outer : ParserState) (arguments : Bool)
-    (locals bound ready : ParserState) (result : BodyScan) : Prop :=
+    (locals bound ready : ParserState) (result : ApplicationScan) : Prop :=
   procedureReadings calls text outer arguments = ⟨locals, bound, ready, result⟩
 
 def procedureStart (text : Source) (bound : ParserState) : ParserState :=
@@ -32,17 +32,17 @@ def procedureInitialized (text : Source) (bound ready : ParserState) : Bool :=
   decide ((procedureStart text bound).position < ready.position)
 
 def procedureScan (text : Source) (bound ready : ParserState) : BodyScan :=
-  bodyOf ⟨ready, procedureInitialized text bound ready, false⟩
+  bodyFor ⟨ready, procedureInitialized text bound ready, false⟩ true
 
-def selectedProcedureBody (calls : Calls) (text : Source) (header locals bound ready : ParserState) : BodyScan :=
-  let ctx := procedurePrefixContext ready locals.scalarNames.length
+def selectedProcedureBody (calls : Calls) (text : Source) (header locals bound ready : ParserState) : ApplicationScan :=
+  let ctx := procedureContext ready locals.scalarNames.length
   let scan := procedureScan text bound ready
   let catalog := closedCatalog header
   if procedureInitialized text bound ready then calls.bodyTail text ctx scan .endOnly catalog header.procedures
   else calls.readBody text ctx scan .endOnly catalog header.procedures
 
-def procedureEnding (text : Source) (result : BodyScan) : Ending :=
-  let first := skipAt text (fixedAfter text result.position "end" true)
+def procedureEnding (text : Source) (result : ApplicationScan) : Ending :=
+  let first := skipAt text (fixedAfter text result.scan.position "end" true)
   let after := nameAfter text first
   ⟨result, first, after, fixedAfter text after ";" false⟩
 
@@ -50,15 +50,15 @@ private theorem native_reads (calls : Calls) (text : Source) (outer : ParserStat
     let d := procedureReadings calls text outer arguments
     let h := procedureHeaderFrame text outer arguments
     calls.locals text h arguments (closedCatalog h) = d.locals ∧
-      procedureInputFrame text d.locals = d.bound ∧
-      calls.outputs text (procedureStart text d.bound) d.locals.scalarNames.length (closedCatalog h) = d.ready ∧
+      bindInputs text h d.locals = d.bound ∧
+      prepareOutputs calls text h (procedureStart text d.bound) d.locals.scalarNames.length (closedCatalog h) = d.ready ∧
       selectedProcedureBody calls text h d.locals d.bound d.ready = d.result := ⟨rfl, rfl, rfl, rfl⟩
 
 theorem ProcedureObservations.equations {calls text outer arguments locals bound ready result}
     (observed : ProcedureObservations calls text outer arguments locals bound ready result) :
     let h := procedureHeaderFrame text outer arguments
-    calls.locals text h arguments (closedCatalog h) = locals ∧ procedureInputFrame text locals = bound ∧
-      calls.outputs text (procedureStart text bound) locals.scalarNames.length (closedCatalog h) = ready ∧
+    calls.locals text h arguments (closedCatalog h) = locals ∧ bindInputs text (procedureHeaderFrame text outer arguments) locals = bound ∧
+      prepareOutputs calls text h (procedureStart text bound) locals.scalarNames.length (closedCatalog h) = ready ∧
       selectedProcedureBody calls text h locals bound ready = result := by
   have read := native_reads calls text outer arguments
   dsimp only at read
@@ -67,8 +67,8 @@ theorem ProcedureObservations.equations {calls text outer arguments locals bound
 
 theorem ProcedureObservations.ofReads {calls : Calls} {text outer arguments locals bound ready result}
     (initial : let h := procedureHeaderFrame text outer arguments; calls.locals text h arguments (closedCatalog h) = locals)
-    (boundAt : procedureInputFrame text locals = bound)
-    (outputs : calls.outputs text (procedureStart text bound) locals.scalarNames.length (closedCatalog (procedureHeaderFrame text outer arguments)) = ready)
+    (boundAt : bindInputs text (procedureHeaderFrame text outer arguments) locals = bound)
+    (outputs : prepareOutputs calls text (procedureHeaderFrame text outer arguments) (procedureStart text bound) locals.scalarNames.length (closedCatalog (procedureHeaderFrame text outer arguments)) = ready)
     (body : selectedProcedureBody calls text (procedureHeaderFrame text outer arguments) locals bound ready = result) :
     ProcedureObservations calls text outer arguments locals bound ready result := by
   let d := procedureReadings calls text outer arguments
@@ -86,11 +86,11 @@ theorem ProcedureObservations.localsRead {calls text outer arguments locals boun
 
 theorem ProcedureObservations.inputsBound {calls text outer arguments locals bound ready result}
     (s : ProcedureObservations calls text outer arguments locals bound ready result) :
-    procedureInputFrame text locals = bound := s.equations.2.1
+    bindInputs text (procedureHeaderFrame text outer arguments) locals = bound := s.equations.2.1
 
 theorem ProcedureObservations.outputsRead {calls text outer arguments locals bound ready result}
     (s : ProcedureObservations calls text outer arguments locals bound ready result) :
-    calls.outputs text (procedureStart text bound) locals.scalarNames.length (closedCatalog (procedureHeaderFrame text outer arguments)) = ready :=
+    prepareOutputs calls text (procedureHeaderFrame text outer arguments) (procedureStart text bound) locals.scalarNames.length (closedCatalog (procedureHeaderFrame text outer arguments)) = ready :=
   s.equations.2.2.1
 
 theorem ProcedureObservations.bodySelected {calls text outer arguments locals bound ready result}
@@ -101,14 +101,14 @@ theorem ProcedureObservations.tailSelected {calls text outer arguments locals bo
     (s : ProcedureObservations calls text outer arguments locals bound ready result)
     (advanced : (procedureStart text bound).position < ready.position) :
     let h := procedureHeaderFrame text outer arguments
-    calls.bodyTail text (procedurePrefixContext ready locals.scalarNames.length) (procedureScan text bound ready) .endOnly (closedCatalog h) h.procedures = result := by
+    calls.bodyTail text (procedureContext ready locals.scalarNames.length) (procedureScan text bound ready) .endOnly (closedCatalog h) h.procedures = result := by
   simpa [selectedProcedureBody, procedureInitialized, advanced] using s.bodySelected
 
 theorem ProcedureObservations.readSelected {calls text outer arguments locals bound ready result}
     (s : ProcedureObservations calls text outer arguments locals bound ready result)
     (stayed : ready.position ≤ (procedureStart text bound).position) :
     let h := procedureHeaderFrame text outer arguments
-    calls.readBody text (procedurePrefixContext ready locals.scalarNames.length) (procedureScan text bound ready) .endOnly (closedCatalog h) h.procedures = result := by
+    calls.readBody text (procedureContext ready locals.scalarNames.length) (procedureScan text bound ready) .endOnly (closedCatalog h) h.procedures = result := by
   simpa [selectedProcedureBody, procedureInitialized, Nat.not_lt_of_ge stayed] using s.bodySelected
 
 private theorem native_ending {calls text outer arguments} (success : (declaration calls text outer arguments).position ≠ 0) :
@@ -117,7 +117,7 @@ private theorem native_ending {calls text outer arguments} (success : (declarati
     let ending := procedureEnding text d.result
     d.locals.position ≠ 0 ∧ d.bound.position ≠ 0 ∧ d.ready.position ≠ 0 ∧
       ¬ending.Rejected i ∧ declaration calls text outer arguments = ending.install i := by
-  obtain ⟨_, _, _, _, declared⟩ := declaration_stages success
+  obtain ⟨_, _, _, declared⟩ := declaration_stages success
   obtain ⟨localRead, boundRead, readyRead, close, installed⟩ := ProcedureBodyNative.accepted (declared ▸ success)
   exact ⟨localRead, boundRead, readyRead, close, declared.trans installed⟩
 
@@ -127,7 +127,7 @@ theorem ProcedureObservations.successfulEnding {calls text outer arguments local
     (s : ProcedureObservations calls text outer arguments locals bound ready result) (success : (declaration calls text outer arguments).position ≠ 0) :
     let i := inputAt text outer arguments
     let ending := procedureEnding text result
-    locals.position ≠ 0 ∧ bound.position ≠ 0 ∧ ready.position ≠ 0 ∧ result.position ≠ 0 ∧
+    locals.position ≠ 0 ∧ bound.position ≠ 0 ∧ ready.position ≠ 0 ∧ result.scan.position ≠ 0 ∧
       ending.first ≠ 0 ∧ ending.first < ending.after ∧ Named.equalName text i.first i.after ending.first ending.after = true ∧
       outer.position < ending.following ∧ declaration calls text outer arguments = ending.install i := by
   have positive := native_ending success

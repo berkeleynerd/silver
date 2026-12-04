@@ -25,7 +25,7 @@ theorem singleFrame {bytes : Source} {option : Option Source} {position : Nat}
     Expressions.model_state_position_valid bytes Compose.initialState (OuterReadiness.initial_valid bytes).base position bound
   have catalog : MainCatalog.At bytes {} s.parser s.functions := MainCatalog.entry bytes rfl rfl rfl
     (Prefix.empty_packageSlots _) rfl (Nat.zero_le _)
-  exact ⟨⟨valid, catalog, rfl⟩, Nat.pos_of_ne_zero positive, fun _ member _ => by cases member⟩
+  exact ⟨⟨valid, catalog, ⟨rfl, rfl⟩⟩, Nat.pos_of_ne_zero positive, fun _ member _ => by cases member⟩
 
 /-- Both single-file forms use the header cursor and the initial empty native
 tables. The successful scanner recovers unused local declarations as well. -/
@@ -48,7 +48,7 @@ theorem selectSingleDeclarations {text : Source} (textValid : Expressions.ValidT
   have schema : Packages.StateSchema.Valid [] := ⟨List.Pairwise.nil, fun _ member => by cases member⟩
   exact selectHeader (file := .single text) (schema := []) (globals := .empty) (bits := {}) (library := {})
     (s := s) True.intro textValid schema form.hasArguments (singleMainStoredPrefix text position 1 [] .empty {})
-    (Prefix.empty_valid []) ScalarProcedures.Environment.empty_valid (fun _ => singleFrame positive (singleHeader_bound text _))
+    (Prefix.empty_valid []) ScalarProcedures.LocalTable.empty_valid (fun _ => singleFrame positive (singleHeader_bound text _))
     (fun _ => emptyFacts_fits _) accepted
 
 theorem sourceSingle {text : Source} (textValid : Expressions.ValidText text) (form : Predicate.Form)
