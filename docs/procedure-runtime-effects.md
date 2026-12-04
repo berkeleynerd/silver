@@ -457,7 +457,7 @@ solver budgets or passing native checkpoint is claimed.
 The native report-unit attempt `20261204T110314-2a774da1fe73` finished
 **failed** at 12:43:03 UTC after 5,982.225 seconds on pre-#490 inputs
 `81aadb4406`. It retained 391 flow records and 3,705 successful proof diagnostics
-out of 3,707, with no skips or assumptions and complete analysis coverage for
+out of 3,707, with no skipped checks or pragma Assume directives and complete analysis coverage for
 all 287 reported entities. The unresolved checks were `Mixed_Object` loop
 invariant preservation and `Audit_Normalized_Report`'s `Object_Policy`
 postcondition. This is not a passing native checkpoint.
@@ -514,7 +514,8 @@ and invariant preservation. Its repaired caller `Audit_Normalized_Report`
 passed `20261204T134138-1912129c36fc` in 193.198 seconds: six flow and
 52 proof diagnostics, including the original postcondition and the local
 assertion. Both captures use the same native source digest. They cover each
-selected entity in analysis-all mode, with no skipped checks or assumptions.
+selected entity in analysis-all mode, with no skipped checks or pragma Assume directives. Ordinary modular contract
+dependencies remain recorded in the reports.
 Neither selector reported a timeout, unrecognized-answer or memory-limit
 outcome. The executable object-policy conjunction and accepted-report domain
 remain unchanged; the new helper supplies a proved equality, not an axiom or
