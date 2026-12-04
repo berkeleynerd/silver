@@ -235,3 +235,63 @@ Its implementation checks and review remain separate from complete assurance.
 These are selected subthread settings. Independent runtime model/effort and
 elapsed/token/cost telemetry are unavailable. Exact probe/run identities and
 actual validation outcomes belong in subsequent evidence records.
+
+## Implementation checkpoint — 2026-12-04
+
+Draft [PR #482](https://github.com/berkeleynerd/silver/pull/482) is published
+through native implementation `b250a3310b`. The feature remains unfinished:
+the complete source-derived local/package effects, public endpoints, native and
+Lean checkpoints, final regression inventory and independent implementation
+review are still required. This checkpoint does not change the support labels.
+
+The [focused build and application record](evidence/procedure-runtime-effects-445-20261204/README.md#first-combined-compiler-and-original-applications--2026-12-04)
+retains the exact inputs of the passing combined build and seven compiled
+applications. The 17 admission methods passed, including 131 short procedures;
+the five end-to-end methods passed original-source proof/build/execution,
+valid/invalid arguments, output order, returning rejection, package state and
+injected output failure. All three selected Rosetta sample outputs matched.
+These tests used compiler source `dcb90d3c24`. Final compiler-dependent
+regressions must cover the later driver repair. The tutorial's two literal
+source blocks and its deliberately unguarded continuation now have a dedicated
+native regression method; that method has not yet run.
+
+The five supporting native units passed their complete focused checks:
+Names (149), Procedure_Bindings (68), Scalar_Expressions (231), Package_Bindings
+(151), and Application_Report_Metadata (109). An initial critical-helper
+attempt failed in GNATprove Global generation on an inline conditional inside
+a record delta. Naming the base context preserves every overridden field and
+the substituted expression; `b250a3310b` contains the repair. The identical
+Completed_Effects selector passed as `20261204T091941-c767be617a9d` (3 checks),
+the whole driver passed as `20261204T092128-cbc65dc8b6fa` (264), Call_After
+passed as `20261204T093547-63cc4141476b` (14), and Procedure_Call passed as
+`20261204T093643-61ad6a2ee1f0` (62). Remaining changed-helper/caller and
+report-auditor checks precede the complete native checkpoint. The lowering
+failure is retained as a failure; it was not a solver-budget exhaustion.
+
+Lean focused work has checked fresh event suffixes, world-indexed invocation
+interfaces, operation ownership, native read effects, and zero-formal
+declaration/header correspondence. The header source checkpoint
+`20261204T092756-69081a660988` passed with a fresh 107,195-declaration axiom
+audit. Its scope is the selected header modules, not the entire language.
+The earlier broad source attempt compiled the eight Output body token groups
+and their assembled certificate, then failed on separate source/model checks;
+that attempt remains failed. The implementation still must connect actual
+body execution, calls, control flow, source-computed summaries and the public
+selected/single/packed endpoints, preserving the existing sequential output
+initialization and the same immutable input world for values and effects.
+
+Direct-use selection is being connected separately to its actual source and
+the single-file public metadata observations. The driver and report-auditor
+ordering retain their existing native proof/review boundary, as described in
+[assurance](assurance.md#selected-library-sources-and-evidence); this work does
+not claim a new Lean theorem for the entire CLI or filesystem. Final review
+must check these native selectors and their policy consumers together with the
+source-derived semantic summaries.
+
+Runs use the host's eight-CPU allocation, actual affinity and independent
+managed workspaces. Native checks reserve CPUs 0–3. The proof lanes share 4–7;
+the temporary selector check uses CPU 5 while main integration uses 4 and the
+header/direct-output lane uses 6–7. Counts and per-process threads are bounded
+by each grant. These are temporary concurrent allocations, not new defaults.
+Native processes use the 16 MiB stack and host-backed temporary storage. The
+final checkpoint will reassess the allocation when these focused lanes finish.
