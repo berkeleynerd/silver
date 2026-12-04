@@ -492,3 +492,75 @@ workers; only pure function wrappers project its `BodyScan`. Draft proofs cover
 both effect modes and preserve validity observations even when a later
 procedure-declaration check rejects. Their focused checks and the complete
 physical/public endpoint audit remain pending.
+
+
+## Focused repair checkpoint — 2026-12-04, 13:48 UTC
+
+Both previously unresolved report checks now have complete-helper successes on
+repaired source. `Mixed_Object` passed `20261204T130142-f6731590aeab`
+(371.54 seconds; one flow and 56 proof diagnostics). The paired normalized
+selector `20261204T131008-33e79a860c51` still failed, so that result was not
+promoted to whole-unit success. A subsequent proof cut in
+`20261204T132321-69f7d0b595eb` discharged the original normalized-report
+postcondition but exposed the original-text dependency equality as its sole
+remaining assertion (49 of 50 proof diagnostics passed).
+
+The repair establishes that equality from the existing complete
+`Dependencies_OK` contract, over the finite dependency-check modes. The new
+static ghost helper `Dependency_Checks_Agree` passed its complete canonical
+selector `20261204T133923-646323601c5d` in 65.048 seconds: one flow and
+11 proof diagnostics, including its preconditions, quantified postcondition
+and invariant preservation. Its repaired caller `Audit_Normalized_Report`
+passed `20261204T134138-1912129c36fc` in 193.198 seconds: six flow and
+52 proof diagnostics, including the original postcondition and the local
+assertion. Both captures use the same native source digest. They cover each
+selected entity in analysis-all mode, with no skipped checks or assumptions.
+Neither selector reported a timeout, unrecognized-answer or memory-limit
+outcome. The executable object-policy conjunction and accepted-report domain
+remain unchanged; the new helper supplies a proved equality, not an axiom or
+an additional acceptance premise. Remaining changed callers, report-unit
+coverage and the complete native checkpoint are still required.
+
+Final reconciliation of the original failed report-unit run found **25**
+cache-key-matched raw out-of-memory attempts (23 Alt-Ergo, two Z3), across
+19 source sites. Of these, 24 had a valid sibling proof; only the normalized
+postcondition lacked one. This supersedes the interim attribution of 24 raw
+attempts. The other originally unresolved invariant was a timeout rather than
+an unrescued memory failure. The experimental 4 GiB comparison above remains
+separate from the unchanged canonical solver policy.
+
+Focused Lean progress includes the world-aware local procedure and its
+reject/footprint/loop leaves (`20261204T125837-ab918e402d0b`, 68,511 audited
+declarations), the repaired native-library context (`20261204T130943-dd84f2f02503`,
+109,341), and its actual import caller (`20261204T131224-29f7ff65b797`,
+109,661). The context proof now uses the existing semantic equality instead of
+expanding the whole library; its earlier 841-second failed capture remains
+retained. The five closed-frame/statement adapters passed
+`20261204T132410-5a7d118530be` (92,012), followed by the physical statement
+worker/catalogue group in `20261204T132655-63edf0442e4c` (101,050).
+The complete native declaration-validity lemma and its reached-body caller
+passed `20261204T134114-a37576b53ec6` (68,850). Factoring its proof over
+arbitrary input/ending records removed elaborator expansion without increasing
+the heartbeat limit or restricting the domain.
+
+The packed Main typed model passed `20261204T134126-2a2e19b7c135`
+(34,716 audited declarations). It retains optional argument-acquisition fallback,
+the selected frame's dynamic-argument flag, output/argument footer guards and
+the complete returned effect inventories for arbitrary native locals. Its
+736 rendered body tokens match an independent lexical check of the frozen
+native file. That lexical check is not the pending certified actual-source
+gate. The worker integration also derives the absence of an argument from the
+actual specification tables, rather than adding an endpoint assumption.
+
+These are focused checks, not complete delivery assurance. The Main and package
+semantic consumers, physical worker chain, certified source aggregation,
+public endpoints, full native/Lean checkpoints and final regression/sample
+applicability remain in progress. New packed-footer precedence controls are
+being added before final acceptance. PR #482 remains a draft; findings
+#484–#490 remain open pending complete verification and independent acceptance.
+
+The host detects eight CPUs. Running jobs retain disjoint affinity masks:
+native 0–3, packed-shell proofs 4, certified source 5, package proofs 6 and Main
+proofs 7. A 13:44 UTC inspection of live threads found no affinity exceptions;
+approximately 56 GiB of memory remained available. Cache transfers between
+proof workspaces are recorded separately from the fresh rehash and axiom audit.
