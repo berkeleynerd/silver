@@ -328,3 +328,27 @@ outcome. At 10:38 UTC its launcher, GNATprove and solver descendants were absent
 and the log ended during flow/proof. Its termination cause was not established.
 It provides no passing checkpoint; retained logs and completed caches remain
 available. The repaired whole-unit check is required on the new inputs.
+
+
+## Adapter review and repair validation — 2026-12-04
+
+The [independent adapter review](reviews/review-procedure-effects-adapter-fcc0f8c804.md)
+checked `fcc0f8c804` and its caller/source-requirement changes. It found stale
+`Body_Context` and `Body_Scan` declaration witnesses; the author corrected them
+and the reviewer confirmed their current Ada fields and defaults. No further
+issue was found in that static slice. The focused adapter/environment/candidate
+run `20261204T110114-af7afe73db24` passed with a fresh 34,139-declaration audit.
+Actual-source extraction and physical/public endpoint integration remain
+required; candidate render equalities do not establish those joins.
+
+The repaired native build `20261204T104711-7bd4256fe296` passed. Focused complete
+checks passed for `Dependencies_OK` (25 checks, `20261204T104845-da174eee24da`)
+and `Mixed_Dependencies_From` (41 checks, `20261204T105606-8d7383be29fe`).
+The new auditor controls passed all 14 methods in
+`20261204T105332-cf3090fc5e42`, including original compiled variables named
+`Written_Count` and `Succeeded`. The first legacy cohort
+`20261204T105432-3422f9037401` failed because synthetic positives omitted the
+now-required Main dependencies. Fixture repair `81aadb4406` preserved the genuine
+producer suites; the corrected cohort passed all 124 methods in
+`20261204T110057-86efe26cf135`. These are focused results, not the pending
+complete native/Lean and original-sample replay checkpoints.
