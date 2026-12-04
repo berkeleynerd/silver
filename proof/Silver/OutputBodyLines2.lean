@@ -801,6 +801,12 @@ def outputBodyTokens_line_22e75f29c311a884a4e83ae5e7a6fc10ff9502649774ec86e9cfb5
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_22ed1780bd98266cf9925716ffea8561037685c9dff07dcc1660ab5be6347409 : LineCertificate where
+  text := "      and then (for all Index in Procedures.Procedure_Index =>"
+  tokens := ["and", "then", "(", "for", "all", "index", "in", "procedures", ".", "procedure_index", "=>"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_22f060c175ab48eef78b60532141dee4baa4e08f4f4012915cf5685627862cb1 : LineCertificate where
   text := "              Target : constant Array_Bindings.Binding_Count :="
   tokens := ["target", ":", "constant", "array_bindings", ".", "binding_count", ":="]
@@ -3195,6 +3201,12 @@ def outputBodyTokens_line_92a6290d909012db035f6a3e61fa014ebe6c4e7cae6cf18d4d5665
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_92ac67275fe20b799c59ef28c6413d63c98a2733eca1bc38b012aad8ba5e6f97 : LineCertificate where
+  text := "          Same_Parser_Subtype_Visibility"
+  tokens := ["same_parser_subtype_visibility"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_92b103dc847d722f44bfd9a6eca9b2cf9db0c0596e2cc28f568304c97df63c76 : LineCertificate where
   text := "      Lemma_Condition_Equality (Result, Final_Result);"
   tokens := ["lemma_condition_equality", "(", "result", ",", "final_result", ")", ";"]
@@ -3744,6 +3756,12 @@ def outputBodyTokens_line_aad7ef8d7bb1694d3001c434d7cb995e9abcff36e2aa6db20ee665
 def outputBodyTokens_line_aadc08290d2ce6a5d998cdbadf4187759a5098685621c6d896d03269b4a9e4b1 : LineCertificate where
   text := "         then Index else 0));"
   tokens := ["then", "index", "else", "0", ")", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_aae4a07989e117b375ceb5c37e024a2bd48494528984ea1e34a9363f08269bf9 : LineCertificate where
+  text := "          (Left (Index).Effects.Transitive_Uses, Right (Index).Effects.Transitive_Uses)))"
+  tokens := ["(", "left", "(", "index", ")", ".", "effects", ".", "transitive_uses", ",", "right", "(", "index", ")", ".", "effects", ".", "transitive_uses", ")", ")", ")"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

@@ -3615,6 +3615,12 @@ def outputBodyTokens_line_aecbd3250e56fb2c430feeef0a34531dfef9e846db78abc2776f02
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_aecef45e5c778348767ad9ecf2fe2b5fa6bbe02f7c67e2654d58419611ef33b1 : LineCertificate where
+  text := "        and then Same_Parser_Subtype_Visibility"
+  tokens := ["and", "then", "same_parser_subtype_visibility"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_aed1f46e94f3703702579de4c456d4d4dc8e315a2addabab58707f34e994aff6 : LineCertificate where
   text := "        (Text, State.Package_First, State.Package_After, First, After))"
   tokens := ["(", "text", ",", "state", ".", "package_first", ",", "state", ".", "package_after", ",", "first", ",", "after", ")", ")"]
@@ -4632,6 +4638,12 @@ def outputBodyTokens_line_e60fd26ff6cc8acb6ce9ef09051bd0e3cb418c4eb3db18fd78902f
 def outputBodyTokens_line_e61c3aa1fab1346bbd5a118d756cdb37093fb4429c41de56b48a628b033ebbda : LineCertificate where
   text := "      and then not Name_Is (Text, Name.First, Name.After, \"main\")"
   tokens := ["and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"main\"", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_e61d186d9053ce3cfe5fa13b872aa9235b479fbf56efc17b2b973f8fc6b6dc38 : LineCertificate where
+  text := "          (Left (Index).Effects.Direct_Uses, Right (Index).Effects.Direct_Uses)"
+  tokens := ["(", "left", "(", "index", ")", ".", "effects", ".", "direct_uses", ",", "right", "(", "index", ")", ".", "effects", ".", "direct_uses", ")"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

@@ -4749,6 +4749,12 @@ def outputBodyTokens_line_d37a19668a1c1d6f90cb9a01f32ef415e0f2ae63c87b04fdca178f
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_d3881cbc7ff650fc67d4b482211e48a9a93b0e5e384944973a30e361fc56ddbc : LineCertificate where
+  text := "          (for all Operation in Names.Operation_Kind =>"
+  tokens := ["(", "for", "all", "operation", "in", "names", ".", "operation_kind", "=>"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_d39d9c385de9beed3105b58dbb9985d9efabebc75a08ce9cb7878cf41c975250 : LineCertificate where
   text := "                 (Result.When_False, Refined_Flow (Facts, Target, Selected, Threshold, False));"
   tokens := ["(", "result", ".", "when_false", ",", "refined_flow", "(", "facts", ",", "target", ",", "selected", ",", "threshold", ",", "false", ")", ")", ";"]

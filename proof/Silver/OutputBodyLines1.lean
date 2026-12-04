@@ -1473,6 +1473,12 @@ def outputBodyTokens_line_415a8c883d8e792d2b24ade6e4f87a8b55b1e9d79fca8a0f61d673
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_41694262d49ff2c68f8f701b4c5da16dc50afa7f075349df0409d93d96a563ec : LineCertificate where
+  text := "        Left (Index) = Right (Index)"
+  tokens := ["left", "(", "index", ")", "=", "right", "(", "index", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_416c50c3aaa849979b1faf2abe02519bda7711a8aa9410d0f64dd3b16a713684 : LineCertificate where
   text := "         or else (Group_Step'Result.After in Value.After + 1 .. Text'Last + 1"
   tokens := ["or", "else", "(", "group_step", "'", "result", ".", "after", "in", "value", ".", "after", "+", "1", "..", "text", "'", "last", "+", "1"]
@@ -2556,6 +2562,12 @@ def outputBodyTokens_line_71a81cd2fdc0de73f0ecd4b6a90654a3ada357c497de74a751d407
 def outputBodyTokens_line_71ac7281bc0ec8afb12da5ae04c644ea44f5f91d888914a6047b8621bd2d75c2 : LineCertificate where
   text := "                     First := Skip_At (Text, Frame.Position);"
   tokens := ["first", ":=", "skip_at", "(", "text", ",", "frame", ".", "position", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_71ad4dfbadbf1cd01730a254b9bf17ce76bf83837f9fee004466769c7b41ea07 : LineCertificate where
+  text := "             Right.Procedures.Items (Index).Effects.Transitive_Uses)));"
+  tokens := ["right", ".", "procedures", ".", "items", "(", "index", ")", ".", "effects", ".", "transitive_uses", ")", ")", ")", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
