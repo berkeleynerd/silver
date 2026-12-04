@@ -5045,11 +5045,11 @@ is
    is
    begin
       Lemma_Flow_Equality (Left.Facts, Right.Facts);
+      pragma Assert (Static => Left.Reads = Right.Reads);
+      pragma Assert (Static => Same_State_Set (Left.Reads.State_Reads, Right.Reads.State_Reads));
       pragma Assert (Static => Same_Read_Effect (Left.Reads, Right.Reads));
       pragma Assert (Static => Same_State_Set (Left.Writes, Right.Writes));
    end Lemma_Body_Equality;
-
-
    procedure Lemma_Join_Identity (Result, Before, Right : Scalar_Flow)
      with Ghost => Static, Global => null,
        Pre => Result.Count = Before.Count and then Before.Count = Right.Count
