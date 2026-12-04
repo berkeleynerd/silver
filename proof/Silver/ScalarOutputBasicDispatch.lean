@@ -70,6 +70,10 @@ def Dispatch.select (text : Source) (ctx : ParseContext) (scan : BodyScan) : Dis
   | .choose test yes no =>
     if test.eval text ctx scan then yes.select text ctx scan else no.select text ctx scan
 
+def Dispatch.wellFormed : Dispatch → Bool
+  | .action _ | .output => true
+  | .choose test yes no => test.wellFormed && yes.wellFormed && no.wellFormed
+
 def dispatch : Dispatch :=
   .choose .null (.action .null) <|
   .choose .output .output <|
@@ -77,6 +81,12 @@ def dispatch : Dispatch :=
   .choose .scalar (.action .scalarAssignment) <|
   .choose .array (.choose .booleanArray (.action .booleanArrayAssignment) (.action .arrayAssignment)) <|
   .choose .boolean (.action .booleanAssignment) (.action .assignment)
+
+theorem dispatch_structure_controls :
+    dispatch.wellFormed = true ∧
+    (Dispatch.choose .null (.action .null)
+      (.choose (.orElse .null (.andThen .hasArguments .procedureEffects)) .output (.action .reject))).wellFormed = false := by
+  decide +kernel
 
 def basicBodyTokens : List String :=
   expectedTokens "Result : Body_Scan (Scan.Count) := Scan; Value : Expression_Result; Target : String_Target_Result; Character_Value : Value_Result; Head : Procedure_Head; begin" ++
@@ -110,6 +120,7 @@ def basicAspects : List String :=
   expectedTokens "Post => Valid_Body (Text, Context, Basic_Body'Result) and then (Basic_Body'Result.Position = 0 or else Basic_Body'Result.Position > Scan.Position)"
 
 structure Checked (tokens : List String) : Prop where
+  dispatch_wellFormed : dispatch.wellFormed = true
   basic_declaration : functionHeader "basic_body" ";" tokens = some (basicSignature ++ basicAspects)
   basic_header : functionHeader "basic_body" "is" tokens = some basicSignature
   basic_body : Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "basic_body" tokens = some basicBodyTokens

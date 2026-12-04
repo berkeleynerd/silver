@@ -2,6 +2,7 @@ module
 
 public import Silver.ProcedureContextOperations
 public import Silver.PredicateBasicExpressions
+public import Silver.ApplicationNativeGuards
 
 @[expose] public section
 
@@ -67,6 +68,30 @@ def Guard.render : Guard → List String
   | .either left right => left.render ++ ["or"] ++ right.render
   | .orElse left right => left.render ++ ["or", "else"] ++ right.render
   | .andThen left right => left.render ++ ["and", "then"] ++ right.render
+
+/-- Preserve the written operator categories in the shared Ada grammar.
+The fixed leaves contain only bound parameter fields, calls and relations;
+their exact tokens and meanings remain in render/eval above. -/
+def Guard.expression : Guard → ApplicationNative.Expr (fun _ => Empty) .truth
+  | .null | .hasArguments | .operation _ | .scalar | .arrayTarget | .boolean => .ne (.number 1) (.number 0)
+  | .impure => .not (.truth true)
+  | .procedureEffects | .booleanArray => .truth true
+  | .group value => .group value.expression
+  | .either left right => .eagerOr left.expression right.expression
+  | .orElse left right => .orElse left.expression right.expression
+  | .andThen left right => .andThen left.expression right.expression
+
+def Guard.wellFormed (test : Guard) : Bool :=
+  test.expression.wellFormedRoot (fun symbol => nomatch symbol)
+
+theorem guard_precedence_controls :
+    (Guard.orElse .null (.andThen .hasArguments .procedureEffects)).wellFormed = false ∧
+    (Guard.orElse .null (.orElse .hasArguments .procedureEffects)).wellFormed = false ∧
+    (Guard.either (.orElse .null .hasArguments) .procedureEffects).wellFormed = false ∧
+    (Guard.orElse .null (.group (.andThen .hasArguments .procedureEffects))).wellFormed = true ∧
+    (Guard.orElse (.orElse .null .hasArguments) .procedureEffects).wellFormed = true ∧
+    (Guard.group (.orElse .null (.andThen .hasArguments .procedureEffects))).wellFormed = false := by
+  decide +kernel
 
 def lineAfter (text : Source) (ctx : ParseContext) (scan : BodyScan) : Nat :=
   ctx.callAfter text scan.position outputs.first

@@ -30,6 +30,14 @@ def Uses.render : Uses → List String
       expectedTokens ", Scan.Reads.Queries_Validity)"
   | .union left right => expectedTokens "Names.Union (" ++ left.render ++ [","] ++ right.render ++ [")"]
 
+/-- Scan is the function parameter; Direct enters scope only after its
+initializer. Visit every operand, including nested helper calls. -/
+def Uses.scoped (hasDirect : Bool) : Uses → Bool
+  | .directField | .calledField => true
+  | .localDirect => hasDirect
+  | .addQuery uses => uses.scoped hasDirect
+  | .union left right => left.scoped hasDirect && right.scoped hasDirect
+
 inductive Flag | possibleOutput | completed
 
 def Flag.eval (scan : ApplicationScan) : Flag → Bool
@@ -60,8 +68,18 @@ def Body.render (b : Body) : List String :=
     expectedTokens ", Output_On_Invalid =>" ++ b.hazard.render ++
     expectedTokens ", Rejects_Invalid =>" ++ b.rejection.render ++ [")"]
 
+def Body.scoped (b : Body) : Bool :=
+  b.binding.scoped false && b.direct.scoped true && b.transitive.scoped true
+
 def implementation : Body :=
   ⟨.addQuery .directField, .localDirect, .union .localDirect .calledField, .possibleOutput, .completed⟩
+
+theorem binding_scope_controls :
+    implementation.scoped = true ∧
+    ({implementation with binding := .localDirect} : Body).scoped = false ∧
+    ({implementation with binding := .addQuery (.union .directField .localDirect)} : Body).scoped = false ∧
+    ({implementation with transitive := .union .localDirect (.addQuery .calledField)} : Body).scoped = true := by
+  decide +kernel
 
 theorem meaning (scan : ApplicationScan) : implementation.eval scan = scan.completedEffects := rfl
 
@@ -84,7 +102,8 @@ def contract := expectedTokens
   "with Global => null, Post => (Static => Completed_Effects'Result.Output_On_Invalid = Scan.Output_On_Invalid and then Completed_Effects'Result.Rejects_Invalid = Paths.Completed (Scan.Facts.Path) and then (for all Op in Names.Operation_Kind => Completed_Effects'Result.Direct_Uses (Op) = (Scan.Direct_Uses (Op) or (Op = Names.Validity_Call and Scan.Reads.Queries_Validity)) and then Completed_Effects'Result.Transitive_Uses (Op) = (Completed_Effects'Result.Direct_Uses (Op) or Scan.Called_Uses (Op))))"
 
 def Checked (tokens : List String) : Prop :=
-  functionHeader "completed_effects" "is" tokens = some signature ∧
+  implementation.scoped = true ∧
+    functionHeader "completed_effects" "is" tokens = some signature ∧
     expressionDeclaration "completed_effects" tokens = some (implementation.render, contract)
 
 end Silver.ProcedureEffects.CompletedSource

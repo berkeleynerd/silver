@@ -10,6 +10,6 @@ namespace Silver.ProcedureEffects.CompletedSource
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 theorem actual : Checked Source.outputBodyTokens := by
-  constructor <;> decide +kernel
+  refine ⟨by decide +kernel, ?_, ?_⟩ <;> decide +kernel
 
 end Silver.ProcedureEffects.CompletedSource
