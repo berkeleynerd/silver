@@ -20,7 +20,7 @@ noncomputable def dispatch {file : OriginalFile} (s : Sources file) (ctx : Predi
 
 theorem dispatch_selected {file : OriginalFile} (s : Sources file) (ctx : Predicate.Native.Context)
     (catalog before scalar remaining) (boolean : Bool) (present : before.scan.position ≠ 0)
-    (selected : basicKind file.prefixBytes ctx.model before.scan = if boolean then .booleanArrayAssignment else .arrayAssignment) :
+    (selected : Basic.kind file.prefixBytes ctx.model before.scan = if boolean then .booleanArrayAssignment else .arrayAssignment) :
     dispatch s ctx catalog before scalar remaining =
       Basic.finish file.prefixBytes before (run boolean (inputAt file ctx.model catalog before) s.readers) := by
   cases boolean <;> simp [dispatch, Basic.dispatchBody, present, Basic.selected_kind, selected, arrayArms, run]
@@ -44,7 +44,7 @@ theorem original_step {file : OriginalFile} (s : Sources file) (ctx : Predicate.
     (started : file.first ≤ before.scan.position) (bounded : before.scan.position ≤ file.prefixBytes.length + 1)
     (compatible : ScalarMetadata.OverlayCompatible ctx.model.scalarNames ctx.model.declarationCount before.scan.facts)
     (within : before.scan.facts.path.Bounded) (arrays : ctx.model.ArraysReady file.prefixBytes)
-    (selected : basicKind file.prefixBytes ctx.model before.scan = if boolean then .booleanArrayAssignment else .arrayAssignment)
+    (selected : Basic.kind file.prefixBytes ctx.model before.scan = if boolean then .booleanArrayAssignment else .arrayAssignment)
     (accepted : (dispatch s ctx catalog before scalar remaining).scan.position ≠ 0) :
     ∃ r : ArrayWrite.Reading,
       ArrayWrite.At file ctx.model catalog (s.bodies catalog) (s.lengths [] ctx.model) before.scan r ∧

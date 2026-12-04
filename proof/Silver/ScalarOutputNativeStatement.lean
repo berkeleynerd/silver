@@ -10,16 +10,13 @@ open Compose Predicate ApplicationPackages
 theorem Op.start_extent (op : Op) {text : Source} {ctx : ParseContext} {scan : BodyScan}
     (bounded : scan.position ≤ text.length + 1) (present : (op.start text ctx scan).position ≠ 0) :
     scan.position < (op.start text ctx scan).position ∧ (op.start text ctx scan).position ≤ text.length + 1 := by
-  let called := callAfter text ctx.names scan.position op.operation ctx.scalarNames ctx.arrayTable
-    (ctx.subtypeHiding.get op.operation) ctx.booleanNames ctx.contextFirst ctx.packageFirst ctx.packageAfter
+  let called := (Basic.outputHead text ctx scan).position
   let opening := fixedAfter text called "(" false
   have equation : (op.start text ctx scan).position = Names.associationAfter text opening false := by cases op <;> rfl
   rw [equation] at present ⊢
   have paren : opening ≠ 0 := by intro zero; exact present (by rw [zero, Names.associationAfter_zero])
   have name : called ≠ 0 := by intro zero; exact paren (by simp [opening, zero, fixedAfter])
-  have callBound : called ≤ text.length + 1 := Expressions.model_callAfter_valid text ctx.names scan.position
-    op.operation bounded (ctx.subtypeHiding.get op.operation) ctx.booleanNames ctx.contextFirst ctx.packageFirst ctx.packageAfter
-  have callAdvance := Expressions.model_callAfter_advances text ctx.names scan.position op.operation bounded name
+  obtain ⟨callAdvance, callBound⟩ := Basic.outputHead_range bounded name
   have openBound : opening ≤ text.length + 1 := fixedAfter_result_bound text called "(" false (by decide)
   have openAdvance := Expressions.model_fixed_advances text called "(" false callBound (by decide) paren
   have associated := Names.associationAfter_range text opening false openBound
@@ -39,7 +36,7 @@ theorem At.of_native {file : OriginalFile} {ctx : Predicate.Native.Context} {cat
     (compatible : ScalarMetadata.OverlayCompatible ctx.model.scalarNames ctx.model.declarationCount before.scan.facts)
     (path : before.scan.facts.path.Bounded) (start : file.first ≤ before.scan.position)
     (bounded : before.scan.position ≤ file.prefixBytes.length + 1) (present : before.scan.position ≠ 0)
-    (chosen : basicKind file.prefixBytes ctx.model before.scan = op.kind)
+    (chosen : Basic.kind file.prefixBytes ctx.model before.scan = op.kind)
     (accepted : (dispatch file.prefixBytes ctx catalog assignments (ordinaryReader file static lengths) before other).scan.position ≠ 0) :
     ∃ v, At file ctx.model catalog static lengths before ⟨op, v⟩
       (dispatch file.prefixBytes ctx catalog assignments (ordinaryReader file static lengths) before other) := by
@@ -47,7 +44,7 @@ theorem At.of_native {file : OriginalFile} {ctx : Predicate.Native.Context} {cat
   let raw := NativeText.ValueAtom.readInFlow file ctx.model catalog NativeInput.ordinary entered.facts (fun f => ctx.model.flow f) static lengths entered.position
   have equation := selected (catalog := catalog) (assignments := assignments) (read := ordinaryReader file static lengths)
     (other := other) op present chosen
-  change dispatch _ _ _ _ _ _ _ = (if denied entered raw then Basic.invalid before else Basic.finish _ before (updated _ before raw)) at equation
+  change dispatch _ _ _ _ _ _ _ = (if denied entered raw then Basic.invalid before else Basic.finish _ before (updated _ before entered raw)) at equation
   have positive : raw.after ≠ 0 := by
     intro zero
     have reject : denied entered raw = true := by simp [denied, zero]
