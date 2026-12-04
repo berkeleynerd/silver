@@ -75,11 +75,13 @@ is
      with Global => null,
        Post => (Static => Local_Procedures'Result = Procedure_Model (Source));
 
-   function Direct_Uses_Model (Source : String) return Silver_Names.Operation_Set
+   --  The physical Main unit includes even uncalled local procedures. An
+   --  owner-specific report check can select Main's own declarations and statements.
+   function Direct_Uses_Model (Source : String; Include_Local_Procedures : Boolean := True) return Silver_Names.Operation_Set
      with Ghost => Static, Global => null;
-   function Direct_Uses (Source : String) return Silver_Names.Operation_Set
+   function Direct_Uses (Source : String; Include_Local_Procedures : Boolean := True) return Silver_Names.Operation_Set
      with Global => null,
-       Post => (Static => Direct_Uses'Result = Direct_Uses_Model (Source));
+       Post => (Static => Direct_Uses'Result = Direct_Uses_Model (Source, Include_Local_Procedures));
 
    function Is_Member (Source : String) return Boolean
      with Ghost => Static, Global => null;
@@ -119,7 +121,8 @@ is
         Silver_Function_Bindings.Empty_Metadata;
       Main_Procedures : Silver_Procedure_Bindings.Metadata :=
         Silver_Procedure_Bindings.Empty_Metadata;
-      Main_Direct_Uses : Silver_Names.Operation_Set := Silver_Names.No_Operations;
+      Main_Direct_Uses, Main_Own_Direct_Uses : Silver_Names.Operation_Set := Silver_Names.No_Operations;
+      Main_IO_Loaded : Boolean := False;
       Uses_Arguments, Uses_Assignment, Uses_Output : Boolean := False;
    end record;
    Invalid_Analysis : constant Analysis_Result := (others => <>);

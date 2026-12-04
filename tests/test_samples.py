@@ -286,11 +286,18 @@ class SupportedSampleTests(unittest.TestCase):
                     units |= {"silver_io", "silver_output_libc", "silver_arguments", "silver_runtime"}
                 statistics = audit_reports(reports[0].parent, units,
                                            {"silver_output_libc", "silver_runtime"} if output else set(),
-                                           application_kind=("selected" if assignment else "argument")
-                                           if "argument_context" in sample["capabilities"]
-                                           else ("assigned" if assignment else "static") if output else None,
+                                           application_kind=sample.get("application_kind",
+                                               (("selected" if assignment else "argument")
+                                                if "argument_context" in sample["capabilities"]
+                                                else ("assigned" if assignment else "static")) if output else None),
                                            indexed_main=True, application_functions=functions,
                                            **({'application_procedures': procedures} if procedures else {}),
+                                           **({'application_formals': {
+                                               name: tuple(tuple(formal) for formal in formals)
+                                               for name, formals in sample['application_formals'].items()}}
+                                              if 'application_formals' in sample else {}),
+                                           **({'application_runtime': sample['application_runtime']}
+                                              if 'application_runtime' in sample else {}),
                                            **({'application_package': package, 'indexed_packages': True}
                                               if package is not None else {}))
                 self.assertEqual(statistics["units"], len(units))

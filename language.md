@@ -1,5 +1,12 @@
 # Silver language specification
 
+**Development branch: procedure runtime effects (#445) are being implemented.**
+The additions below describe this branch's intended membership rules; their
+complete native, Lean/actual-source and regression assurance is still pending.
+The [capability record](docs/procedure-runtime-effects.md) distinguishes this
+work from the completed deliveries below. Do not treat this branch as a
+validated release of the new forms.
+
 The scalar expression-call, initializer and expression-function rules for
 [#444](https://github.com/berkeleynerd/silver/issues/444) are implemented within the
 rules below. The repaired Linux x86-64 checkpoint covers both
@@ -165,13 +172,17 @@ end Main;
 ```
 
 Every single-unit output-capable shell has a `with` clause naming `Silver_IO`. The
-argument-input shell also names `Silver_Arguments`; the static shell cannot
-name that package in its context. These exact package sets remain part of shell
-membership, regardless of which body operations are used. The bounded-package
+argument-input shell also names `Silver_Arguments`. A static shell may import
+`Silver_Arguments` for unused procedure bodies without acquiring input. A `with`
+clause alone does not select the argument shell. A resolved Main call that
+transitively uses a validity query or Reject requires the explicit argument
+initializer, even when the call is in a dead arm or an empty loop. An unused
+procedure declaration alone does not require that initializer. The bounded-package
 form below additionally admits one application specification/body and permits
-a package-only Main without I/O. These package sets select the current shell, runtime dependencies
-and corresponding proof-report policy; they are Silver's current scope, not an
-Ada requirement that every imported operation be used.
+a package-only Main without I/O. Runtime contexts provide lexical visibility;
+resolved operations select report dependencies separately for each physical unit.
+These are Silver's current scope rules, not an Ada requirement that every
+imported operation be used.
 The grammar below uses `L` for a literal, `S` for an assignment's
 mutable target, `D` for the original immutable argument binding, and `E` for a String
 expression. Initializers, assignment values, comparison operands and output
@@ -180,8 +191,10 @@ These are grammar metavariables; authors write ordinary Ada source.
 
 ### Context clauses and call names
 
-Before `procedure Main`, single-unit output-capable programs may arrange the two
-approved runtime packages in grouped or separate clauses:
+Before `procedure Main`, or before the selected application package body,
+programs may arrange the two approved runtime packages in grouped or separate
+clauses. Each physical unit uses its own contexts; Main's imports do not make
+operations visible in a package body:
 
 ```text
 context_clause ::= "with" package_name { "," package_name } ";"
@@ -198,9 +211,10 @@ permits, are also excluded: this fragment derives package use visibility from
 context clauses and does not track changes to it inside Main. The bounded-package
 form adds only its selected application package to `with`; it does not allow
 `use` of that package. Other packages, `use type`, renamings,
-and limited/private `with` clauses remain outside this fragment: the current
-name rules cover only the existing library operations and a single declaration
-region, not general Ada visibility.
+and limited/private `with` clauses remain outside this fragment. Package
+specifications retain their declaration-first form without runtime contexts.
+These rules cover the selected runtime operations and bounded declaration
+regions rather than general Ada visibility.
 
 Each operation may use its qualified name. It may instead use its unqualified
 name when a context `use` clause names its package and no local declaration hides
@@ -221,8 +235,11 @@ not expand the admitted argument expressions or API placements.
 
 Operation names remain legal local object names. Such an object hides the
 unqualified operation but remains available for ordinary String expressions and
-assignments. Qualified calls remain available because the package names cannot
-be redeclared in the corresponding shell. An input declaration named
+assignments. A qualified call also requires its package prefix to remain
+visible. Formal, local and loop names, the enclosing procedure name, and visible
+package declarations can hide an operation or package prefix. Unavailable outer
+objects still hide identically named operations within a closed local frame.
+Hiding only an operation does not hide a distinct, visible package prefix. An input declaration named
 `First_Or_Default` must itself use the qualified initializer: Ada already hides
 the unqualified function inside that object's declaration. For example,
 `First_Or_Default : constant String :=
@@ -733,20 +750,22 @@ Procedures are local to Main, among its ordered declarations and after argument
 initialization when present. The selected forms are:
 
 ```text
-scalar_procedure ::= "procedure" name "(" procedure_formal
-                     { ";" procedure_formal } ")" "is" { function_local }
+scalar_procedure ::= "procedure" name [ "(" procedure_formal
+                     { ";" procedure_formal } ")" ] "is" { function_local }
                      "begin" output_initialization_prefix
                      { procedure_statement } "end" name ";"
 procedure_formal ::= name ":" parameter_mode function_type
                    | name ":" "in" earlier_named_integer_array_type
 parameter_mode   ::= "in" | "out" | "in" "out"
-procedure_call   ::= visible_earlier_procedure "(" procedure_association
-                     { "," procedure_association } ")" ";"
+procedure_call   ::= visible_earlier_procedure [ "(" procedure_association
+                     { "," procedure_association } ")" ] ";"
 procedure_association ::= [ formal_selector "=>" ] procedure_actual
 ```
 
-Each formal has one name, an explicit mode and no default. There is at least one
-formal and at least one `out` or `in out` formal. `function_type` and
+A procedure may have zero formals, only `in` formals, or writable formals.
+Zero-formal declarations and calls omit the whole parenthesized list; `P()` is
+not an alternative. Each listed formal has one name, an explicit mode and no
+default. `function_type` and
 `function_local` reuse the Integer/Boolean and initialized-local rules above.
 There are no inline formal range constraints, overloads, forward declarations,
 nested subprograms, default formals, String/Character signatures, array results
@@ -778,10 +797,10 @@ still needs a guard before an ordinary `(X + 1)` assignment back to X; an ordina
 post-prefix `X := 1;` establishes the usual narrower flow fact.
 
 `procedure_statement` admits local scalar assignment, including typed calls,
-procedure call, null, pure scalar/Boolean conditionals and counted loops,
-recursively. The frame is closed: no outer object reads or writes, output,
-input acquisition/query, Reject, local Strings/Characters/arrays or return
-statements. Local initializers may call earlier functions over literals, earlier
+procedure call, null, scalar/Boolean conditionals, counted loops and the
+[procedure runtime effects](#procedure-runtime-effects) below, recursively.
+The object frame remains closed: no outer object reads or writes, input
+acquisition, local Strings/Characters/arrays or return statements. Local initializers may call earlier functions over literals, earlier
 locals and admitted type metadata; formals, outer objects and package values/calls
 remain unavailable in this closed initializer frame.
 `in` formals are immutable; `in out` and initialized `out` formals are mutable.
@@ -831,13 +850,63 @@ copy-back and avoids depending on an argument or copy-back evaluation order.
 All inputs are evaluated before caller updates. On return, each written Integer
 target receives the corresponding formal's full declared interval, discarding
 its previous target refinement. Boolean results retain no predicate relation.
-Every other caller value, String/array store and path fact is preserved.
+Every other caller value and String/array store is preserved. The invocation's
+runtime effects update the caller's path summary as specified below; writable
+Boolean results themselves provide no validity or interval facts.
 
 All Main, function and procedure declarations and bodies share the existing
 4,096-byte source and 63-operator limits. Existing per-expression limits remain;
 no budget resets at a procedure boundary. Signature/formal storage is pooled and
 derived from the admitted source spellings. Report capacity and exact native
 initialization/copy-back obligations are recorded with the capability evidence.
+
+### Procedure runtime effects
+
+After local initialization and the complete ordered output prefix, Main-local
+and package procedures may call `Silver_IO.Put`, `Silver_IO.Put_Line` and
+`Silver_Arguments.Reject`, and use `Silver_Arguments.Input_Is_Valid` in admitted
+Boolean expression positions. This includes nested typed actuals in ordinary
+statements. Existing runtime naming, association and String-expression rules
+apply. Output expressions can combine literals, grouping, concatenation and
+Integer Image of visible scalar expressions and calls. This does not introduce
+String formals or outer Main String capture. Functions, closed initializers and
+output-prefix expressions retain their existing effect-free restrictions.
+
+Every procedure body, including an unused one, is checked over its full declared scalar,
+array and private-state domains with both possible immutable input-validity
+values. The checker derives two conservative facts about each completed
+procedure: whether an invalid invocation may make any output call, and whether
+every invalid invocation must perform a new Reject. These facts describe only
+the invocation's own events. A prior caller rejection cannot establish the
+callee's must-reject fact. Empty output still counts as a call and flush.
+
+Each call evaluates its inputs, performs one invocation in the current argument
+world, and returns its values, state writes and ordered runtime events together.
+A caller's reachable invalid path inherits the callee's possible invalid output;
+a callee's guaranteed invalid rejection establishes that the caller has rejected
+on that path. Branch joins preserve rejection only when every reachable invalid
+arm rejects. A possibly empty loop cannot by itself establish that rejection;
+loop bodies and later iterations retain all applicable output risks. Ordinary
+Boolean inputs or results carry no implicit argument-validity relation.
+
+Main's argument shell must still reject every invalid-input execution without
+any output call. A wrapper procedure may call an unconditionally printing helper
+and inherit its invalid-output risk. Main must then exclude invalid input on
+any path that reaches that risk, possibly through several wrappers. A helper
+may instead use its own validity guard and Reject. Reject returns without establishing validity or
+ending the sequence; output after it still needs the usual path justification.
+Output failure and rejection status remain sticky through later operations.
+A static program retains its existing raw-argument behavior; merely importing
+`Silver_Arguments` or defining an unused querying helper does not acquire input.
+The explicit initializer requirement for Main's resolved transitive query/Reject
+calls applies even to calls in dead arms and empty loops.
+
+Main-local procedures call only earlier local routines. Package procedures call
+only earlier package routines. Main may call either kind; a local-to-package
+call is not added by this capability. The physical unit containing each runtime
+call must supply its own real context. Unused and unreachable procedure bodies
+remain included in its native report inventory. No new runtime API, argument
+acquisition site, effectful function or task/protected-operation output is added.
 
 ### Bounded library packages
 
@@ -897,7 +966,7 @@ package_constant ::= name ":" "constant" package_scalar_mark [ package_integer_c
 package_signature ::= "function" name [ "(" package_formals ")" ]
                       "return" package_scalar_mark ";"
                     | "procedure" name [ "(" package_formals ")" ] ";"
-package_body ::= "package" "body" same_name "is" spark_pragma
+package_body ::= { context_clause } "package" "body" same_name "is" spark_pragma
                  package_state* package_completion* "end" same_name ";"
 package_state ::= name ":" package_scalar_mark [ package_integer_constraint ]
                   ":=" package_initializer ";"
@@ -966,6 +1035,8 @@ range rules as scalar procedures. Each `out` formal has one leading assignment
 in declaration order. Every prefix RHS is checked in the same pre-output frame
 and cannot read any `out` formal, including one initialized earlier in the prefix.
 Ordinary body analysis then starts writable formals at their full declared ranges.
+Package procedures may also use the runtime effects above after that prefix,
+under the package body's own runtime contexts. Functions remain effect-free.
 
 The checker derives each routine's possible state reads and writes, including
 every call-bearing expression position, local initializers, nested actuals,
@@ -998,7 +1069,7 @@ their rules.
 
 Package arrays, Character/String package interfaces or state, private parts and
 types, nested/child/generic/renamed packages, additional application dependencies,
-package I/O, author contracts and other pragmas are excluded. These are the
+effectful package functions, author contracts and other pragmas are excluded. These are the
 current scalar-package scope limits, not restrictions inherited from Ada/SPARK.
 The purpose is to establish exact multiunit identity, ordered elaboration and
 shared scalar-state composition before adding larger library and tasking forms.
@@ -1732,8 +1803,9 @@ comparison orientation in this initial predicate fragment. Arithmetic and attrib
 other than Length are excluded from these length operands; the separate scalar
 comparison grammar above admits Integer arithmetic. Ordering String bytes is excluded
 because this fragment refines lengths, not lexical order. These are current scope
-limits, not inherited Ada restrictions. The validity query is available only in the
-argument-input shell and has no parentheses of its own. Visible predefined
+limits, not inherited Ada restrictions. The validity query is available in the
+argument-input shell and the ordinary statement region of an admitted procedure;
+it has no parentheses of its own. Visible predefined
 `True` and `False` denote Boolean literals. Boolean equality and inequality
 compare Boolean factors; ordering is excluded. The optional `not` belongs to its
 factor, so `not Flag = True` compares `(not Flag)` with `True`, following Ada.
@@ -1763,7 +1835,8 @@ excludes zero. Parentheses and `not` retain existing short-circuit transfer rule
 
 A conditional executes the first true arm, its optional else, or no statements
 if every condition is false and else is absent. Each written arm is nonempty and
-may contain null, assignment, output, Reject in an argument shell, and nested
+may contain null, assignment, output, Reject in an argument shell or procedure,
+and nested
 conditionals and loops. Multiple conditionals and elsif arms are permitted up to the
 complete-source bound, without a separate count or nesting cap.
 
@@ -1862,7 +1935,7 @@ The catalogue uses these construct identifiers:
 | Capability | Admitted scope |
 | --- | --- |
 | `main_procedure`, `spark_mode_on`, `null_statement` | Fixed Main skeleton, required pragma, separate null shell and basic null statements. |
-| `runtime_context`, `argument_context` | Grouped, reordered or repeated with/use clauses for the shell's exact package set; with precedes use. |
+| `runtime_context`, `argument_context` | Grouped, reordered or repeated with/use clauses for the selected runtime packages in each physical unit; with precedes use. |
 | `string_literal`, `named_string_constant`, `named_string_variable` | Restricted literals and ordered initialized constant/mutable declarations. |
 | `string_copy` | Snapshot initialization and current name reads for compatible assignments. |
 | `string_expression`, `string_concatenation` | One through sixty-four leaves, including slice endpoint leaves; sixty-three operators shared with scalar arithmetic. |
@@ -1876,7 +1949,8 @@ The catalogue uses these construct identifiers:
 | `integer_array_iteration` | Forward/reverse iteration over constant Integer arrays, with immutable nonstatic elements, declared component entry bounds and existing guard/statement compositions. |
 | `scalar_function`, `scalar_function_call` | Closed scalar-result functions with Integer/Boolean and read-only named Integer-array inputs, block or actual expression bodies, earlier-only typed calls throughout permitted expressions and snapshot initializers, full declared results and unchanged caller frames. |
 | `bounded_library_packages` | One original package specification/body plus Main, initialized private scalar state, ordered scalar routines, qualified exports and complete unit/entity assurance. |
-| `scalar_procedure`, `scalar_procedure_call` | Closed procedures with scalar modes and read-only named Integer-array inputs, leading scalar output initialization, earlier-only positional/named/mixed calls, nonaliasing writable scalar actuals and range-checked copy-back. |
+| `scalar_procedure`, `scalar_procedure_call` | Zero-/input-only or writable-mode procedures with closed local object frames, read-only named Integer-array inputs, leading scalar output initialization, earlier-only positional/named/mixed calls and nonaliasing range-checked copy-back. |
+| `procedure_runtime_effects` | Existing output expressions, validity queries and returning rejection in ordinary local/package procedure statements, composed through calls with fresh invalid-output and guaranteed-rejection summaries. |
 | `named_boolean_constant`, `named_boolean_variable`, `boolean_assignment`, `boolean_expression`, `boolean_comparison` | Initialized scalar Boolean objects, snapshot copies, assignment, logical expressions and Boolean equality/inequality under the visibility, evaluation and xor restrictions above; stored flags retain no scalar or String/input facts. |
 | `integer_comparison`, `scalar_guard_refinement`, `integer_image`, `for_loop` | Bare mutable/immutable object, formal, index and element names against static thresholds, current read intervals with assignment replacement and branch hulls, standard decimal Image and scoped finite loops with captured bounds and mutable widening. |
 | `expression_output`, `literal_output`, `named_output`, `concatenated_output` | Returning output calls with qualified or visible unqualified names and positional or `Item =>` actuals. |
@@ -1884,7 +1958,7 @@ The catalogue uses these construct identifiers:
 | `string_equality`, `string_choice` | Nested predicates with nonempty statements, repeated `elsif`, optional `else` and path refinement. |
 | `length_predicate`, `boolean_predicate`, `integer_literal` | Fixed-bound length comparisons, grouped short-circuit logic and bounded decimal/based integer spelling. |
 | `string_assignment` | Fixed-bound assignment, including self-copy and path-established length equality. |
-| `statement_sequence`, `basic_statement_sequence` | Nonempty finite ordered statements; basic sequences contain null, assignment, scalar procedure calls, output and argument-shell Reject; general sequences also contain choices and loops. |
+| `statement_sequence`, `basic_statement_sequence` | Nonempty finite ordered statements; basic sequences contain null, assignment, scalar procedure calls, output and argument-shell/procedure Reject; general sequences also contain choices and loops. |
 
 Everything else is excluded, including derived scalar types, subtype alias chains, conversions,
 other loop forms,
@@ -1981,6 +2055,11 @@ discharge requirements apply to their records. Successful
 `SUBPROGRAM_TERMINATION` flow records establish the reported termination checks.
 Local dependencies may name only the identified subprograms' effect and
 absence-of-runtime-error claims; no authored function contract is introduced.
+Each unit's runtime references are limited to its own resolved direct operations,
+including checked unused procedures. Transitive procedure effects do not grant
+a caller extra runtime imports. Runtime implementation evidence is audited
+separately, including the required Put, Put_Line and First_Or_Default
+postcondition witnesses. No new safety-check class or author contract is added.
 
 Expression-function assurance must additionally cover the pinned producer's
 actual logical definitions, defining equalities, original-source context and
@@ -1996,15 +2075,21 @@ All output policies classify finite lists of the exact `INEFFECTIVE` initializer
 advisory. Assignment-bearing policies also classify the exact `unused assignment`
 advisory. All output-capable policies also classify the exact `INEFFECTIVE` message
 `statement has no effect` and `DEAD_CODE` message `this statement is never reached`,
-produced by statically known predicates. Repeated output additionally permits only
-the four exact `INEFFECTIVE` messages naming the overwritten ghost outputs
-`Written_Count`, `Flushed`, `Succeeded` and `Written_Bytes` of either `Put` or
-`Put_Line` (eight exact messages). These flow advisories retain a location in
+produced by statically known predicates. Runtime-effect procedures additionally
+permit the exact `INEFFECTIVE` message `subprogram "NAME" has no effect`, bound
+to that declared procedure's exact name and declaration origin (`main.adb` or
+the package specification). Repeated output permits the four exact overwritten
+ghost targets `Written_Count`, `Flushed`, `Succeeded` and `Written_Bytes` with
+an eligible direct `Put`/`Put_Line` operation or source-declared output-producing
+procedure. The owning unit's imports select either those bare spellings or their
+lowercase `silver_io.*` spellings. The procedure callee must have the exact
+declaration spelling and fit the admitted call scope/order; functions and the
+package root cannot own runtime output. These body flow advisories retain a location in
 `main.adb`, the exact Main or declared local-subprogram entity, flow
 provenance and no suppression. Package reports use the corresponding original
 package file and source-owned package/routine identities; they cannot borrow Main
 locations or entities. Initializers still establish object bounds even when
-their bytes are unused. Main's warning list additionally permits the exact producer
+their bytes are unused. Main and package-body warning lists additionally permit the exact producer
 `imprecise-image` advisory, including its full message with exactly the producer's
 `Image`, `image` or `IMAGE` spelling and its producer state; it never
 discharges or removes a safety check. The [assurance policy](docs/assurance.md)
@@ -2022,7 +2107,8 @@ string and empty proof tree under the existing native field/projection policy
 and the evidence auditor's exact producer-field and matching SARIF diagnostic
 policy, detailed in the [trusted boundary](docs/trusted-boundary.md#audit-of-the-boundary).
 It contributes no discharged check and permits no authored suppression. Package
-reports exclude the Image and array-initialization notes. Other warnings in the
+reports exclude the array-initialization note; the Image note must originate in
+the selected package's original body, never its specification. Other warnings in the
 audited reports fail; naming conventions that make GNATprove omit an advisory
 do not change membership.
 

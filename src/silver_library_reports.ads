@@ -84,8 +84,8 @@ package Silver_Library_Reports with SPARK_Mode => On is
      (Report : String; Kind : Report_Kind) return Boolean
      with Global => null,
        Post => (Static => Complete_Runtime_Proof'Result = Runtime_Report_Policy (Report, Kind));
-   --  Source membership selects Main, every declared local subprogram, and the
-   --  applicable runtime callees. Every local subprogram has distinct all coverage,
+   --  Source membership selects the original unit, every owned subprogram and
+   --  its direct runtime operations. Every owned subprogram has distinct all coverage,
    --  even if unused. Functions require one successful implicit termination record;
    --  each procedure out formal requires one successful initialization record with
    --  its exact owner and source-case name. Inout formals need no such witness.
@@ -96,10 +96,14 @@ package Silver_Library_Reports with SPARK_Mode => On is
    --  All output forms permit exact ineffective-initialization advisories; assigned and
    --  selected results additionally permit the exact unused-assignment advisory.
    --  All sequence forms permit the exact ineffective/unreachable-statement
-   --  advisories from constant-folded comparisons and loops, and four exact unused ghost
-   --  output messages from each of Put and Put_Line. Local functions/procedures
-   --  also permit the exact UNUSED_VARIABLE unused-formal advisory. The exact
-   --  INEFFECTIVE unused-copy-back message names a declared procedure callee.
+   --  advisories from constant-folded comparisons and loops. Four Silver_IO
+   --  ghost targets may be overwritten by a caller's direct output operation
+   --  or a visible, syntactically output-capable procedure. The unit's loaded
+   --  runtime specs determine their exact bare or qualified spellings. Each
+   --  no-effect procedure advisory names its owned declaration, including its
+   --  original spec file for a package. Local functions/procedures also permit
+   --  the exact UNUSED_VARIABLE unused-formal advisory. A scalar copy-back
+   --  advisory requires a callee with a writable formal.
    --  INOUT_ONLY_READ accepts only '"NAME" is not modified, could be IN' for
    --  a procedure in out formal. UNUSED_INITIAL_VALUE accepts only
    --  'unused initial value of "NAME"' for procedure in/in out or function in.
@@ -114,7 +118,9 @@ package Silver_Library_Reports with SPARK_Mode => On is
    --  These advisories do not remove safety checks or fixed object bounds.
    --  GNAT can omit callees after static elimination, including sequences with
    --  no output. Reports without runtime callees retain the check/dependency audit;
-   --  argument sequences may retain the three argument callees without IO.
+   --  argument sequences retain acquisition and any direct rejection when
+   --  Main's calls survive. Other owned bodies can independently retain their
+   --  direct callees. Package bodies never acquire arguments.
    function Complete_Application_Proof
      (Report : String; Kind : Application_Kind := Argument_Output;
       Source : String := ""; Functions : Function_Metadata := Empty_Functions;

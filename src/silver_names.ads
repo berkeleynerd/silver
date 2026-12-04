@@ -9,9 +9,12 @@ package Silver_Names with SPARK_Mode => On is
    type Operation_Set is array (Operation_Kind) of Boolean with Pack;
    No_Operations : constant Operation_Set := (others => False);
    function Union (Left, Right : Operation_Set) return Operation_Set is
-     (Left or Right) with Global => null;
+     (for Op in Operation_Kind => Left (Op) or Right (Op)) with Global => null,
+       Post => (Static => (for all Op in Operation_Kind => Union'Result (Op) = (Left (Op) or Right (Op))));
    function With_Validity_Query (Uses : Operation_Set; Queried : Boolean) return Operation_Set is
-     (Uses with delta Validity_Call => Uses (Validity_Call) or Queried) with Global => null;
+     (Uses with delta Validity_Call => Uses (Validity_Call) or Queried) with Global => null,
+       Post => (Static => (for all Op in Operation_Kind =>
+         With_Validity_Query'Result (Op) = (Uses (Op) or (Op = Validity_Call and Queried))));
    function May_Output (Uses : Operation_Set) return Boolean is
      (Uses (Output_Call) or Uses (Partial_Output_Call)) with Global => null;
    function Requires_Arguments (Uses : Operation_Set) return Boolean is

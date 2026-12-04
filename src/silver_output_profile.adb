@@ -3432,7 +3432,7 @@ is
    end Lemma_Parser_State_Same;
 
    --  A Boolean initializer is checked in the declaration's incoming state.
-   --  This cursor-only interface deliberately stores neither truth nor facts.
+   --  Aggregate elements retain the cursor and reads without storing truth or path refinements.
    function Boolean_Initializer_Model
      (Text : String; State : Parser_State; Position, Mask_First, Mask_After : Literal_Position; Catalog : Function_Catalog)
       return Input_Result
@@ -4422,7 +4422,14 @@ is
         Names.With_Validity_Query (Scan.Direct_Uses, Scan.Reads.Queries_Validity);
       begin (Direct_Uses => Direct, Transitive_Uses => Names.Union (Direct, Scan.Called_Uses),
              Output_On_Invalid => Scan.Output_On_Invalid, Rejects_Invalid => Paths.Completed (Scan.Facts.Path)))
-     with Global => null;
+     with Global => null,
+       Post => (Static => Completed_Effects'Result.Output_On_Invalid = Scan.Output_On_Invalid
+         and then Completed_Effects'Result.Rejects_Invalid = Paths.Completed (Scan.Facts.Path)
+         and then (for all Op in Names.Operation_Kind =>
+           Completed_Effects'Result.Direct_Uses (Op) =
+             (Scan.Direct_Uses (Op) or (Op = Names.Validity_Call and Scan.Reads.Queries_Validity))
+           and then Completed_Effects'Result.Transitive_Uses (Op) =
+             (Completed_Effects'Result.Direct_Uses (Op) or Scan.Called_Uses (Op))));
 
    function Expand_Body
      (Context : Body_Context; Scan : Body_Scan; Original : Parser_State) return Scan_Result is
@@ -7768,8 +7775,17 @@ is
          and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Input)
          and then Valid_Function_Catalog (Text, Catalog) and then Procedures.Valid_Metadata (Text, Locals)
          and then Valid_Procedure_Head (Catalog, Locals, Head) and then Head.After in Input.Position + 1 .. Text'Last + 1,
-       Post => Procedure_Call'Result.Count = Input.Count and then Valid_Body (Text, Context, Procedure_Call'Result)
-         and then (Procedure_Call'Result.Position = 0 or else Procedure_Call'Result.Position > Input.Position);
+       Post => (Runtime => Procedure_Call'Result.Count = Input.Count and then Valid_Body (Text, Context, Procedure_Call'Result)
+         and then (Procedure_Call'Result.Position = 0 or else Procedure_Call'Result.Position > Input.Position),
+         Static => (if Procedure_Call'Result.Position /= 0 then
+           (declare Effects : constant Procedures.Effect_Summary := Procedure_Signature (Catalog, Locals, Head).Effects;
+            begin Procedure_Call'Result.Facts.Path = (Input.Facts.Path with delta
+                    Invalid_Rejected => Input.Facts.Path.Invalid_Rejected or Effects.Rejects_Invalid)
+              and then Procedure_Call'Result.Output_On_Invalid =
+                (Input.Output_On_Invalid or (Input.Facts.Path.Invalid_Reachable and Effects.Output_On_Invalid))
+              and then Procedure_Call'Result.Direct_Uses = Input.Direct_Uses
+              and then Procedure_Call'Result.Called_Uses = Names.Union (Input.Called_Uses, Effects.Transitive_Uses)
+              and then Procedure_Call'Result.Output = (Input.Output or Names.May_Output (Effects.Transitive_Uses)))));
    function Procedure_Call
      (Text : String; Context : Body_Context; Input : Body_Scan; Catalog : Function_Catalog;
       Locals : Procedures.Metadata; Head : Procedure_Head) return Body_Scan is
@@ -9334,7 +9350,6 @@ is
                    (First, After, Frame.First_Procedure_Parameter, Count, Completed_Effects (Body_Result))),
                  Hiding => Hide_Name (Text, Outer.Hiding, First, After),
                  Assigned_In_Functions => Outer.Assigned_In_Functions or Body_Result.Assigned,
-                 Direct_Uses => Names.Union (Outer.Direct_Uses, Completed_Effects (Body_Result).Direct_Uses),
                  Subtype_Names => (Outer.Subtype_Names with delta Hidden_Calls =>
                    (for Operation in Names.Operation_Kind =>
                      Outer.Subtype_Names.Hidden_Calls (Operation) or else
@@ -9460,11 +9475,17 @@ is
         Form_Result (Source, Argument_Form).State.Procedures
       else Procedures.Empty_Metadata);
 
-   function Direct_Uses_Model (Source : String) return Names.Operation_Set is
+   function Selected_Uses (State : Parser_State; Include_Local_Procedures : Boolean)
+      return Names.Operation_Set is
+     (if Include_Local_Procedures then Procedures.Unit_Uses (State.Direct_Uses, State.Procedures)
+      else State.Direct_Uses) with Global => null;
+
+   function Direct_Uses_Model (Source : String; Include_Local_Procedures : Boolean := True)
+      return Names.Operation_Set is
      (if Form_Result (Source, Direct_Form).State.Position /= 0 then
-        Form_Result (Source, Direct_Form).State.Direct_Uses
+        Selected_Uses (Form_Result (Source, Direct_Form).State, Include_Local_Procedures)
       elsif Form_Result (Source, Argument_Form).State.Position /= 0 then
-        Form_Result (Source, Argument_Form).State.Direct_Uses
+        Selected_Uses (Form_Result (Source, Argument_Form).State, Include_Local_Procedures)
       else Names.No_Operations);
 
    function Is_Member (Source : String) return Boolean is
@@ -9528,13 +9549,14 @@ is
       end;
    end Local_Procedures;
 
-   function Direct_Uses (Source : String) return Names.Operation_Set is
+   function Direct_Uses (Source : String; Include_Local_Procedures : Boolean := True)
+      return Names.Operation_Set is
       Direct : constant Scan_Result := Read_Form (Source, Direct_Form);
    begin
-      if Direct.State.Position /= 0 then return Direct.State.Direct_Uses; end if;
+      if Direct.State.Position /= 0 then return Selected_Uses (Direct.State, Include_Local_Procedures); end if;
       declare Argument : constant Scan_Result := Read_Form (Source, Argument_Form);
       begin
-         return (if Argument.State.Position /= 0 then Argument.State.Direct_Uses
+         return (if Argument.State.Position /= 0 then Selected_Uses (Argument.State, Include_Local_Procedures)
                  else Names.No_Operations);
       end;
    end Direct_Uses;
@@ -10903,6 +10925,7 @@ is
    begin
       Accepted := False;
       if not Packages.Same_Name (Text, (First, Last), (Info.Name_First, Info.Name_After)) then return; end if;
+      Info.IO_Loaded := Clauses.IO_With or Clauses.Arguments_With;
       Info.Body_Name_First := First;
       Info.Body_Name_After := Last;
       Globals.Position := Spark_Pragma_After (Text, Take_Token (Text, Last, Is_Keyword));
@@ -11035,6 +11058,8 @@ is
          pragma Assert (Static => Procedures.Valid_Metadata (Text, Frame.Procedures));
          Result : constant Application_Scan := Application_Tail
            (Text, Context, Input, End_Only, True, Main_Catalog (Frame, Info), Frame.Procedures);
+         Owner_Uses : constant Names.Operation_Set :=
+           Names.Union (Frame.Direct_Uses, Completed_Effects (Result.Scan).Direct_Uses);
       begin
          Following := Take_Token (Text, Take_Token
            (Text, Take_Token (Text, Result.Scan.Position, End_Keyword), Main_Name), Semicolon);
@@ -11045,7 +11070,8 @@ is
          return (Accepted => True, Package_Info => Info,
            Main_Functions => Frame.Functions, Main_Procedures => Frame.Procedures,
            Uses_Arguments => Frame.Dynamic_First /= 0,
-           Main_Direct_Uses => Names.Union (Frame.Direct_Uses, Completed_Effects (Result.Scan).Direct_Uses),
+           Main_Direct_Uses => Procedures.Unit_Uses (Owner_Uses, Frame.Procedures),
+           Main_Own_Direct_Uses => Owner_Uses, Main_IO_Loaded => Context_Clauses.IO_With or Context_Clauses.Arguments_With,
            Uses_Assignment => Result.Scan.Assigned, Uses_Output => Result.Scan.Output);
       end;
    end Package_Main_At;

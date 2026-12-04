@@ -9,9 +9,10 @@ developer-experience batch, ahead of protected objects #417. The
 [dated instruction](session-memory.md#2026-12-04--procedure-output-and-argument-effects-selected)
 authorizes implementation through a reviewable delivery PR; feature merge
 remains a separate owner decision. [Milestone 30](https://github.com/berkeleynerd/silver/milestone/30)
-contains the four increments below. The existing [language](../language.md) and
-[catalogue](../catalogue/silver.json) remain the current membership rules until
-implementation and complete assurance establish the additions.
+contains the four increments below. The [language draft](../language.md) and
+[catalogue](../catalogue/silver.json) describe this implementation branch. Their
+new forms remain unvalidated until the complete checkpoint; main retains the
+last delivered language in the meantime.
 
 The user-visible outcome is ordinary procedure extraction: a helper can accept
 inputs, print a bounded expression, inspect argument validity or reject input,
@@ -149,13 +150,41 @@ complete implementation assurance.
   returning Reject. Verify every new example's actual output/status. Preserve
   the tutorial's historical macOS evidence separately from new Linux results.
 
-A candidate precise identifier is procedure-runtime-effects, for sequential
-procedure output, validity and rejection in this bounded fragment. Keep broad
+[Stage issue #483](https://github.com/berkeleynerd/silver/issues/483) tracks the
+precise identifier `procedure-runtime-effects`, for sequential procedure output,
+validity and rejection in this bounded fragment. Its current driver is grouped
+under broad procedures at Stage 5; the final render will place the delivered
+fragment separately. Keep broad
 procedures unsupported. At validated delivery update the catalogue, supported
 identifier, assessor description, task/source reviews and stage issue, render
 through the normal workflow and reconcile stage positions. Identify remaining
 forms with scoped issue links or reasoned limits; no blanket completion of
 procedures or tasking is implied.
+
+## Remaining forms and dispositions
+
+These are boundaries of this batch, not unfinished portions of its selected
+output/query/Reject delivery. Recheck the table against the final implementation
+and review findings before closing #445.
+
+| Remaining form or interaction | Disposition |
+| --- | --- |
+| Main-local calls into package routines; earlier immutable Main/package capture; incoming formals in Main-local initializers; zero-formal local functions and omitted `in` | [#446](https://github.com/berkeleynerd/silver/issues/446) names these frame/call parity forms. |
+| Early procedure return, finite-loop exit and all-path output initialization instead of the mandatory prefix | [#447](https://github.com/berkeleynerd/silver/issues/447). Returning Reject remains an ordinary runtime operation, not an early return. |
+| Routine-local arrays, writable/returned arrays, aggregate input actuals and read-only element iteration over input arrays | [#450](https://github.com/berkeleynerd/silver/issues/450). This batch retains counted index loops over read-only array formals. |
+| Character/fixed-bound String locals and signatures, including package interfaces/state | [#454](https://github.com/berkeleynerd/silver/issues/454). Output expressions do not imply String capture or String parameters. |
+| Package-private helper routines/constants/subtypes | [#455](https://github.com/berkeleynerd/silver/issues/455). Runtime imports do not add private declaration forms. |
+| Data-only packages, additional bounded application imports and context `use P` | [#457](https://github.com/berkeleynerd/silver/issues/457). Each current program still has at most one original application specification/body. |
+| Task/protected-operation output and concurrent ownership | [#421](https://github.com/berkeleynerd/silver/issues/421) includes the output-ownership decision; this batch supplies sequential effects only. |
+| Output/query/Reject inside functions, closed initializers or leading output assignments | Deliberately excluded. Retain effect-free expression evaluation and the existing source-derived sequential-prefix equivalence; put ordered external effects in ordinary procedure statements. No effectful-function capability is claimed. |
+| Additional argument acquisition, executable package elaboration and runtime contexts on package specifications | Deliberately excluded. One source-written Main acquisition supplies the immutable argument world; effects begin in ordinary bodies after declaration/prefix initialization. |
+| General mutable outer capture, grouped/default/overloaded formal signatures, recursion, general while loops and local `use`/renaming | Retain the explicit bounded frame, one-name signature, earlier-only termination and context-only visibility rules. General forms need separate designs; they are not required to extract an input-only or zero-formal procedure. |
+
+The new Rosetta mapping is limited to the selected Logical operations candidate
+if its validation succeeds. The optional Leonardo numbers candidate is not a
+completion requirement; Short-circuit evaluation's printing functions and Two
+sum's returned array remain outside this procedure-effects fragment. Existing
+Multiplication tables and Tau mappings retain their whole task domains.
 
 ## Validation and execution plan
 
