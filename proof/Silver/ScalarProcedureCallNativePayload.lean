@@ -29,6 +29,8 @@ structure Actual where
   object : WatchedObject := none
   state : Nat := 0
   reads : StateSet := emptyStateSet
+  watchedObject : Bool := false
+  queriesValidity : Bool := false
   deriving DecidableEq, Repr
 
 def watched (ctx : ParseContext) (a : ProcedureActualResult) : WatchedObject :=
@@ -54,22 +56,30 @@ def Site.privateId (s : Site) (o : WatchedObject) : Nat :=
 def ownReads (id : Nat) (mode : ProcedureBindings.Mode) : StateSet :=
   if id ≠ 0 ∧ mode = .inputOutput then emptyStateSet.set (id - 1) true else emptyStateSet
 
+def Actual.ofInput (first : Nat) (value : NativeInput.Result) : Actual where
+  first
+  after := value.after
+  reads := value.reads.stateReads
+  watchedObject := value.reads.watchedObject
+  queriesValidity := value.reads.queriesValidity
+
 inductive PayloadArm | expression | writable
 
 def PayloadArm.eval (s : Site) (read : ReadInput) (p : Nat) (f : ProcedureBindings.Formal) : PayloadArm → Actual
   | .expression =>
     let value := s.input read p f NativeInput.ordinary
-    if value.after = 0 then {} else {first := p, after := value.after, reads := value.reads.stateReads}
+    if value.after = 0 then {} else
+      Actual.ofInput p value
   | .writable =>
     let t := s.target p f
     let o := watched s.ctx t
     if o.isNone then {} else
       let state := s.privateId o
-      ⟨p, t.after, t, o, state, ownReads state f.mode⟩
+      ⟨p, t.after, t, o, state, ownReads state f.mode, false, false⟩
 
 def PayloadArm.render : PayloadArm → List String
-  | .expression => expectedTokens "declare Value : constant Input_Result := Read_Function_Input (Text, Context, Position, Facts, Catalog, Input_Formal (Parameter), Ordinary_Input, Array_Bindings.Empty_Values); begin return (if Value.After = 0 then (others => <>) else (First => Position, After => Value.After, Reads => Value.Reads.State_Reads, others => <>)); end;"
-  | .writable => expectedTokens "Target := Procedure_Target_Actual (Text, Context, Position, Facts, Parameter); Object := Writable_Identity (Context, Target); if not Object.Present then return (others => <>); end if; if Catalog.Role in Main_Unit | Package_Routine then State := Scalar_Expressions.Private_State_Of (Catalog.Library_Info, Object); end if; if State /= 0 and then Parameter.Mode = Procedures.Input_Output then Reads (State) := True; end if; return (Position, Target.After, Target, Object, State, Reads);"
+  | .expression => expectedTokens "declare Value : constant Input_Result := Read_Function_Input (Text, Context, Position, Facts, Catalog, Input_Formal (Parameter), Ordinary_Input, Array_Bindings.Empty_Values); begin return (if Value.After = 0 then (others => <>) else (First => Position, After => Value.After, Reads => Value.Reads, others => <>)); end;"
+  | .writable => expectedTokens "Target := Procedure_Target_Actual (Text, Context, Position, Facts, Parameter); Object := Writable_Identity (Context, Target); if not Object.Present then return (others => <>); end if; if Catalog.Role in Main_Unit | Package_Routine then State := Scalar_Expressions.Private_State_Of (Catalog.Library_Info, Object); end if; if State /= 0 and then Parameter.Mode = Procedures.Input_Output then Reads.State_Reads (State) := True; end if; return (Position, Target.After, Target, Object, State, Reads);"
 
 structure PayloadBody where
   input : PayloadArm
@@ -81,12 +91,12 @@ def PayloadBody.eval (b : PayloadBody) (s : Site) (read : ReadInput) (p : Nat) (
   if f.mode = .input then b.input.eval s read p f else b.target.eval s read p f
 
 def PayloadBody.render (b : PayloadBody) : List String :=
-  expectedTokens "Target : Procedure_Actual_Result; Object : Watched_Object; State : Packages.State_Id := 0; Reads : Packages.State_Set := Packages.Empty_State_Set; begin if Parameter.Mode = Procedures.Input then" ++
+  expectedTokens "Target : Procedure_Actual_Result; Object : Watched_Object; State : Packages.State_Id := 0; Reads : Scalar_Expressions.Read_Effect := Scalar_Expressions.No_Reads; begin if Parameter.Mode = Procedures.Input then" ++
   b.input.render ++ expectedTokens "end if;" ++ b.target.render ++ expectedTokens "end Procedure_Payload;"
 
 theorem input_rows {s read p f} (input : f.mode = .input) (present : (payloadBody.eval s read p f).after ≠ 0) :
     let value := s.input read p f NativeInput.ordinary
-    value.after ≠ 0 ∧ payloadBody.eval s read p f = {first := p, after := value.after, reads := value.reads.stateReads} := by
+    value.after ≠ 0 ∧ payloadBody.eval s read p f = Actual.ofInput p value := by
   simp only [PayloadBody.eval, input, ↓reduceIte, payloadBody, PayloadArm.eval] at present ⊢
   split at present
   · exact False.elim (present rfl)
@@ -98,7 +108,7 @@ theorem writable_row {s read p f} (writable : f.mode ≠ .input) (present : (pay
     let o := watched s.ctx t
     let state := s.privateId o
     t.after ≠ 0 ∧ o.isSome = true ∧
-      payloadBody.eval s read p f = ⟨p, t.after, t, o, state, ownReads state f.mode⟩ := by
+      payloadBody.eval s read p f = ⟨p, t.after, t, o, state, ownReads state f.mode, false, false⟩ := by
   simp only [PayloadBody.eval, writable, ↓reduceIte, payloadBody, PayloadArm.eval] at present ⊢
   split at present
   · exact False.elim (present rfl)
@@ -131,7 +141,7 @@ def SiblingArm.eval (s : Site) (read : ReadInput) (w a : Actual) (f : ProcedureB
 
 def SiblingArm.render : SiblingArm → List String
   | .object => expectedTokens "return Writable.Object /= Sibling.Object;"
-  | .privateState => expectedTokens "return not Sibling.Reads (Writable.State);"
+  | .privateState => expectedTokens "return not Sibling.Reads.State_Reads (Writable.State);"
   | .replay => expectedTokens "declare Value : constant Input_Result := Read_Function_Input (Text, Context, Sibling.First, Facts, Catalog, Input_Formal (Parameter), (Ordinary_Input with delta Watch => Writable.Object), Array_Bindings.Empty_Values); begin return Sibling.After /= 0 and then Value.After = Sibling.After and then not Value.Reads.Watched_Object; end;"
 
 structure SiblingBody where
