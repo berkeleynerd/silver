@@ -677,3 +677,16 @@ audit; they are not clean builds or kernel replay of every retained module.
 The Argument_At operation-bit repair, explicit public invalid-input outcome
 conclusions, physical scanner integration and complete delivery checkpoints
 remain in progress.
+
+## Generic binding correspondence review — 2026-12-04
+
+The [independent argument repair review](reviews/review-procedure-argument-binding-e64b35e743.md)
+accepts the local acquisition and packed fallback equations but identifies a
+required generic binding repair, tracked in [#492](https://github.com/berkeleynerd/silver/issues/492).
+Ada carries an initializer's validity-query observation into the unit's direct
+operation inventory; the current generic Lean helper and active text initializer
+adapters omit it. The implementation team confirmed the mismatch and is repairing
+the full-domain model, typed source tree and affected physical callers under #479.
+The draft capability remains incomplete. Focused checks, independent acceptance
+and the final source audit must cover both query values and arbitrary incoming
+operation masks before delivery; a query-false premise cannot replace this work.
