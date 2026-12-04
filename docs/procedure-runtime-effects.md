@@ -584,3 +584,40 @@ The low evidence-wording correction distinguishes empty skip/pragma-assume
 fields from the ordinary modular dependency rules actually recorded. No
 finding permits weakening source correspondence, obligation coverage or the
 original declared domains.
+
+
+## Source and policy integration checkpoint — 2026-12-04, 14:24 UTC
+
+Draft PR #482 now contains the two report-policy corrections through
+`1baf057332`. The #486 follow-up compares the three mandatory selected-runtime
+SPARK/SARIF witnesses using their exact original specification URI, logical
+owner, coordinates and producer success classification. The new
+[#491](https://github.com/berkeleynerd/silver/issues/491) correction carries the
+caller Effects predicate through the bounded, executable and raw traversals;
+under that predicate, runtime assumptions must themselves be Effects. The
+combined controls passed all 140 methods in `20261204T141307-841cdab3700d`.
+The affected complete-helper/caller proofs and independent correction review
+are still in progress. Earlier native results retain their original source
+attribution.
+
+The frozen actual-source run `20261204T115403-7d6a7162b2ad` passed, including
+all eight Output body line certificates, their assembled certificate, scalar
+flow binding and expression shapes, scalar read effects, completed procedure
+effects and primitive-operation lookup. Its fresh focused axiom audit checked
+109,829 declarations. The last two gates are retained in `4d49effbb7`; final
+authoritative aggregation and public endpoint validation remain required. The
+source certificate uses Output_Profile SHA-256
+`1d937ec24517f79819e9b51f429d9d1edb07caeb8abc04bcb7ade658fcd52e8d`.
+
+The complete assignment and conditional-guard models passed
+`20261204T142013-f8c8eea872a2` with 60,573 audited declarations. Counted headers
+now carry all three read-effect fields from the incoming scan and both bounds;
+`20261204T141617-8e7f83ccab71` passed 50,913 declarations. Its seven direct
+semantic callers passed `20261204T142124-cb19c587f2f1` with 94,499 declarations,
+preserving the original footprint domain. Their corresponding physical loop
+and application source models remain under focused verification.
+
+These checkpoints do not establish complete delivery assurance. The physical
+scanner/public endpoint joins, final native and Lean checkpoints, complete
+regression applicability, samples/tutorial/Rosetta and critical acceptance
+remain outstanding. The eight-CPU shared ceiling remains in force.
