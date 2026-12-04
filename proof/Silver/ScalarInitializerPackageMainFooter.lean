@@ -67,8 +67,30 @@ def FooterTest.render : FooterTest → List String
   | .orElse a b => a.render ++ ["or", "else"] ++ b.render
   | .either a b => a.render ++ ["or"] ++ b.render
 
+/-- Use the shared Ada expression grammar for operator precedence and
+association. A field selection or function call is a primary, so a Boolean
+literal represents that syntax class here. Its actual spelling and value
+come from the separate render and eval functions above. -/
+def FooterTest.expression : FooterTest → Expr Fn .truth
+  | .value term => term
+  | .possibleOutput | .ioWith | .requires _ => .truth true
+  | .group a => .group a.expression
+  | .andThen a b => .andThen a.expression b.expression
+  | .orElse a b => .orElse a.expression b.expression
+  | .either a b => .eagerOr a.expression b.expression
+
+def FooterTest.wellFormed (test : FooterTest) : Bool :=
+  test.expression.wellFormedRoot functionNames
+
+theorem footer_precedence_controls :
+    (FooterTest.orElse .ioWith (.andThen .possibleOutput (.requires .called))).wellFormed = false ∧
+    (FooterTest.orElse .ioWith (.orElse .possibleOutput (.requires .called))).wellFormed = false ∧
+    (FooterTest.either (.orElse .ioWith .possibleOutput) (.requires .called)).wellFormed = false ∧
+    (FooterTest.orElse .ioWith (.group (.andThen .possibleOutput (.requires .called)))).wellFormed = true := by
+  decide +kernel
+
 def FooterTest.scoped (scope : Scope) : FooterTest → Bool
-  | .value term => term.wellFormedRoot functionNames && term.scoped scope
+  | .value term => term.scoped scope
   | .possibleOutput => scope.contains .appScan "result"
   | .ioWith => scope.contains .contextClauses "context_clauses"
   | .requires uses => uses.scoped scope true
@@ -120,9 +142,9 @@ def Footer.eval (f : Footer) (calls : ApplicationPackageMain.Calls) (locals : Lo
 
 def Footer.scoped (f : Footer) (scope : Scope) (writable : List String) : Bool :=
   f.owner.scoped scope false && decide ("following" ∈ writable) && scope.contains .number "following" &&
-    f.following.wellFormedRoot functionNames && f.following.scoped scope && f.rejected.scoped scope &&
+    f.following.wellFormedRoot functionNames && f.following.scoped scope && f.rejected.wellFormed && f.rejected.scoped scope &&
     scope.contains .metadata "info" && scope.contains .state "frame" && scope.contains .appScan "result" &&
     f.arguments.wellFormedRoot functionNames && f.arguments.scoped scope && f.direct.scoped scope true &&
-    f.own.scoped scope true && f.loaded.scoped scope
+    f.own.scoped scope true && f.loaded.wellFormed && f.loaded.scoped scope
 
 end Silver.ScalarFunctions.Initializers.PackageMain
