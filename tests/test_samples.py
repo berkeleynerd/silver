@@ -19,6 +19,15 @@ from scripts.check_evidence import audit_reports
 from tests.test_silver import HOST, ROOT, SILVER, invoke
 
 
+def _manifest_runtime(runtime: dict) -> dict:
+    """Translate JSON sequences into the auditor's source-inventory tuples."""
+    return {**runtime,
+            "owner": tuple(runtime["owner"]),
+            "procedures": {name: tuple(operations)
+                           for name, operations in runtime["procedures"].items()},
+            "may_output": tuple(runtime["may_output"])}
+
+
 def _compile_maximum_dynamic_expression(
         source: Path, *, timeout: float = 3 * 60 * 60) -> subprocess.CompletedProcess[str]:
     command = [str(SILVER), "compile", str(source)]
@@ -242,6 +251,8 @@ class SupportedSampleTests(unittest.TestCase):
                                            for name, formals in package["formals"].items()},
                                "states": tuple(package["states"]),
                                "writes": {name: tuple(states) for name, states in package["writes"].items()}}
+                    if "runtime" in package:
+                        package["runtime"] = _manifest_runtime(package["runtime"])
                     for key, extension in (("specification", ".ads"), ("body", ".adb")):
                         original = directory / package[key]
                         self.assertEqual(original.parent, source.parent)
@@ -296,7 +307,7 @@ class SupportedSampleTests(unittest.TestCase):
                                                name: tuple(tuple(formal) for formal in formals)
                                                for name, formals in sample['application_formals'].items()}}
                                               if 'application_formals' in sample else {}),
-                                           **({'application_runtime': sample['application_runtime']}
+                                           **({'application_runtime': _manifest_runtime(sample['application_runtime'])}
                                               if 'application_runtime' in sample else {}),
                                            **({'application_package': package, 'indexed_packages': True}
                                               if package is not None else {}))
