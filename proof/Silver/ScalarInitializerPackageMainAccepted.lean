@@ -59,10 +59,13 @@ theorem packageArgumentFlag_eq (other : ApplicationPackageMain.Calls) (sources :
     · rfl
   rw [packageArgumentFrame_eq]
   cases selected : packageArguments other sources exports info with
-  | false => simp only [Bool.false_eq_true, ↓reduceIte, none, ne_self, decide_false]
+  | false =>
+    change decide ((packageHeader other sources exports info).dynamicFirst ≠ 0) = false
+    exact decide_eq_false (fun present => present none)
   | true =>
-    have positive := of_decide_eq_true (Bool.and_eq_true_iff.mp selected).2
-    simp only [↓reduceIte, argumentFirst positive, decide_true]
+    have positive : (argumentAt (textOf sources) (packageHeader other sources exports info)).position ≠ 0 :=
+      of_decide_eq_true (Bool.and_eq_true_iff.mp selected).2
+    exact decide_eq_true (argumentFirst positive)
 
 private theorem ioLoaded_eq (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle) (body : Tail)
     (info : PackageBindings.Metadata) :
@@ -83,7 +86,7 @@ theorem declared_eq (other : ApplicationPackageMain.Calls) {sources : Applicatio
   rw [packageArgumentFrame_eq, ← bytes] at present
   have eq := fromHeader_readDeclarations f info state flag present
   have physical : CatalogOperands.fileAt f (textOf sources) = f := ite_eq_left bytes.symm
-  unfold PackageMain.declared
+  dsimp only [PackageMain.declared]
   rw [packageArgumentFlag_eq other sources body exports info absent, packageArgumentFrame_eq]
   change (readDeclarations (CatalogOperands.fileAt f (textOf sources))
     ⟨if flag then argumentAt (textOf sources) h else h, _⟩ flag info).control = _
