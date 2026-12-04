@@ -650,3 +650,30 @@ on two loop-record syntax errors and the separately repaired application join.
 Those failures remain recorded. The next focused run checks the repaired loop
 record and ordinary/package render witnesses; complete physical/source and
 endpoint checks follow the argument-effect repair.
+
+## Lexical selection and source-witness checkpoint — 2026-12-04
+
+The [retained run packets](evidence/procedure-runtime-effects-445-20261204/packed-lexical-source-retention.json)
+preserve both the failed integration and its subsequent focused corrections:
+
+- `20261204T142229-660b6db0900c` failed on the loop record layout and
+  application join. Its application-statement source target compiled, but the
+  run did not produce a successful focused audit.
+- `20261204T143230-ec267d5f167a` passed the complete application conditional
+  joins and source arms, plus the original argument-object token recognizer;
+  its fresh audit checked 63,530 declarations.
+- `20261204T143829-d09c33487940` passed the corrected loop source tree,
+  ordinary conditional rendering and package completion candidate, with a
+  fresh audit of 99,495 declarations. The completion candidate matches the
+  existing correct renderer's 1,565 native tokens. Full counted-bound reads
+  and all five loop effect-field copies remain explicit.
+- `20261204T144132-fd65a02d9a29` passed the lexical separation of ordinary
+  declarations from the successful argument header, including both qualified
+  and bare acquisition spellings, and the single Main public selector chain;
+  its fresh audit checked 100,439 declarations.
+
+These are incremental focused checks, with Lake rehash and a fresh axiom
+audit; they are not clean builds or kernel replay of every retained module.
+The Argument_At operation-bit repair, explicit public invalid-input outcome
+conclusions, physical scanner integration and complete delivery checkpoints
+remain in progress.
