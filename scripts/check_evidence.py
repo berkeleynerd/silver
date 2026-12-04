@@ -817,19 +817,20 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                         claim_owner = name.lower()
                         require(claim_owner == root_name or claim_owner in inventory["callable_names"],
                                 "application: claim must belong to the original unit")
-                    elif name in callees:
+                    else:
                         require(entry["claim"]["predicate"] != "CLAIM_EFFECTS"
                                 or reference["predicate"] == "CLAIM_EFFECTS",
-                                "application: an effects claim requires runtime effects assumptions")
-                        if claim_owner == "main" and not package_report:
-                            permitted = runtime["owner"]
-                            main_dependencies.add(name)
-                        elif claim_owner in inventory["procedure_names"]:
-                            permitted = runtime["direct"][inventory["spelling"][claim_owner]]
-                        else:
-                            permitted = ()
-                        require(name.rsplit(".", 1)[1] in permitted,
-                                "application: runtime dependency outside its claim owner's direct operations")
+                                "application: an effects claim requires effects assumptions")
+                        if name in callees:
+                            if claim_owner == "main" and not package_report:
+                                permitted = runtime["owner"]
+                                main_dependencies.add(name)
+                            elif claim_owner in inventory["procedure_names"]:
+                                permitted = runtime["direct"][inventory["spelling"][claim_owner]]
+                            else:
+                                permitted = ()
+                            require(name.rsplit(".", 1)[1] in permitted,
+                                    "application: runtime dependency outside its claim owner's direct operations")
                 if application and reference["predicate"] == "CLAIM_POST":
                     require(name in CONTRACTED_RUNTIME_OPERATIONS,
                             "application: subprogram has an unapproved claim")

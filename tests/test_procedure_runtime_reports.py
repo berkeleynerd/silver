@@ -118,7 +118,10 @@ def mutations():
     for case, unit, caller, callee in (
             ("single", "main", "Main", "Silver_Arguments.First_Or_Default"),
             ("single", "main", "Main.Uncalled", "Silver_IO.Put_Line"),
+            ("single", "main", "Main.Wrapper", "Main.Gate"),
             ("package", "main", "Main", "Silver_Arguments.First_Or_Default"),
+            ("package", "main", "Main", "Device.Dispatch"),
+            ("package", "device", "Device.Dispatch", "Device.Gate"),
             ("package", "device", "Device.Uncalled", "Silver_IO.Put_Line")):
         for predicate in ("CLAIM_AORTE", "CLAIM_POST"):
             value = read_report(case, unit)

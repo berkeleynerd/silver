@@ -1131,10 +1131,10 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
      (Name /= Unknown
       and then (Scope.Origin /= Application_Claim or else Is_Application_Entity (Name, Functions, Procedures))
+      and then (Scope.Origin /= Application_Effects_Assumption or else Is_Effects)
       and then (if Scope.Origin in Application_Assumption | Application_Effects_Assumption and then
         Name in Put_Line | Put | First_Or_Default | Input_Is_Valid | Reject then
-          Scope.Uses (Runtime_Operation (Name))
-          and then (Scope.Origin /= Application_Effects_Assumption or else Is_Effects))
+          Scope.Uses (Runtime_Operation (Name)))
       and then (if Is_Post then
         Name <= (if Application_Metadata.Owns_Package (Context) then Main_Entity - 1 else Main_Entity)
         and then (Scope.Origin = Library_Reference or else Name in Put_Line | Put | First_Or_Default)));
