@@ -31,8 +31,8 @@ theorem procedureBodyAt_valid (text : Source) (outer frame : ParserState)
     ValidState text (procedureBodyAt text outer frame first after arguments) := by
   have signatureValid : ProcedureBindings.ValidSignature text frame.procedures
       ⟨first, after, frame.firstProcedureParameter,
-        frame.procedures.parameters.length - frame.firstProcedureParameter + 1⟩ :=
-    ⟨span, by dsimp; omega, firstPositive, firstBound, Nat.le_refl _⟩
+        frame.procedures.parameters.length - frame.firstProcedureParameter + 1, {}⟩ :=
+    ⟨span, firstPositive, firstBound, Nat.le_refl _⟩
   have extended := ProcedureBindings.append_valid metadata space signatureValid
   rcases outerValid with ⟨position, names, dynamic, target, capacity, scalars, arrays,
     subtypes, booleans, functions, parameterBound, parameterCapacity,

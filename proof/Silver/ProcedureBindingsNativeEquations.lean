@@ -149,19 +149,26 @@ theorem signature_test (calls : Calls) (primitives : Primitives calls)
     (text : Source) (valid : ValidText text) (procedures : Metadata) (item : Signature)
     (typed : SignatureType item) :
     (decide (item.first > 0) && calls.validNameState text item.first item.after &&
-      decide (item.count > 0) && decide (item.formalFirst > 0) &&
-      decide (item.formalFirst ≤ procedures.parameters.length) &&
-      decide (item.count ≤ procedures.parameters.length - item.formalFirst + 1)) = true ↔
+      (if decide (item.count = 0) then decide (item.formalFirst = 0)
+       else decide (1 ≤ item.formalFirst ∧ item.formalFirst ≤ procedures.parameters.length) &&
+         decide (item.count ≤ procedures.parameters.length - item.formalFirst + 1))) = true ↔
       ValidSignature text procedures item := by
   rw [primitives.validNameState text valid _ _ typed.1 typed.2.1]
-  unfold validNameState
-  simp only [Bool.and_eq_true, decide_eq_true_eq, ValidSignature]
-  constructor
-  · rintro ⟨⟨⟨⟨⟨positive, zero | span⟩, count⟩, first⟩, firstBound⟩, countBound⟩
-    · omega
-    · exact ⟨span, count, first, firstBound, countBound⟩
-  · rintro ⟨span, count, first, firstBound, countBound⟩
-    exact ⟨⟨⟨⟨⟨span.1, .inr span⟩, count⟩, first⟩, firstBound⟩, countBound⟩
+  by_cases zero : item.count = 0 <;>
+    simp only [zero, decide_true, decide_false, Bool.false_eq_true, ↓reduceIte,
+      Bool.and_eq_true, decide_eq_true_eq, ValidSignature, validNameState]
+  · constructor
+    · rintro ⟨⟨positive, absent | span⟩, first⟩
+      · omega
+      · exact ⟨span, first⟩
+    · rintro ⟨span, first⟩
+      exact ⟨⟨span.1, .inr span⟩, first⟩
+  · constructor
+    · rintro ⟨⟨positive, absent | span⟩, ⟨first, within⟩, count⟩
+      · omega
+      · exact ⟨span, first, within, count⟩
+    · rintro ⟨span, first, within, count⟩
+      exact ⟨⟨span.1, .inr span⟩, ⟨first, within⟩, count⟩
 
 theorem validMetadata_meaning (calls : Calls) (primitives : Primitives calls)
     (text : Source) (textValid : ValidText text) (procedures : Metadata)

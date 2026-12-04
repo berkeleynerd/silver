@@ -25,8 +25,12 @@ theorem parameter_bounds {text : Source} {procedures : Metadata}
 theorem ValidSignature.moreParameters {text : Source} {before after : Metadata} {item : Signature}
     (valid : ValidSignature text before item)
     (growth : before.parameters.length ≤ after.parameters.length) : ValidSignature text after item := by
-  rcases valid with ⟨span, count, first, firstBound, countBound⟩
-  exact ⟨span, count, first, by omega, by omega⟩
+  refine ⟨valid.1, ?_⟩
+  by_cases zero : item.count = 0
+  · simpa only [zero, ↓reduceIte] using valid.2
+  · obtain ⟨first, firstBound, countBound⟩ := valid.window zero
+    simp only [zero, ↓reduceIte]
+    exact ⟨first, by omega, by omega⟩
 
 theorem appendFormal_valid {text : Source} {procedures : Metadata} {item : Formal}
     (valid : ValidMetadata text procedures) (space : procedures.parameters.length < maxFormals)

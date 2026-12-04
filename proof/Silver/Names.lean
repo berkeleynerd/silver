@@ -14,6 +14,39 @@ set_option backward.dsimp.instances true
 inductive Operation | output | partialOutput | argument | validity | reject
   deriving DecidableEq, Repr
 
+/-- The packed Ada operation set has one Boolean for each resolved runtime
+operation. This inventory includes syntactic uses on unreachable paths. -/
+structure OperationSet where
+  output : Bool := false
+  partialOutput : Bool := false
+  argument : Bool := false
+  validity : Bool := false
+  reject : Bool := false
+  deriving DecidableEq, Repr
+
+def OperationSet.get (uses : OperationSet) : Operation → Bool
+  | .output => uses.output
+  | .partialOutput => uses.partialOutput
+  | .argument => uses.argument
+  | .validity => uses.validity
+  | .reject => uses.reject
+
+def OperationSet.ofFunction (f : Operation → Bool) : OperationSet :=
+  ⟨f .output, f .partialOutput, f .argument, f .validity, f .reject⟩
+
+def OperationSet.union (left right : OperationSet) : OperationSet :=
+  ofFunction fun op => left.get op || right.get op
+
+theorem OperationSet.get_union (left right : OperationSet) (op : Operation) :
+    (left.union right).get op = (left.get op || right.get op) := by cases op <;> rfl
+
+def OperationSet.withValidityQuery (uses : OperationSet) (queried : Bool) : OperationSet :=
+  {uses with validity := uses.validity || queried}
+
+def OperationSet.mayOutput (uses : OperationSet) : Bool := uses.output || uses.partialOutput
+
+def OperationSet.requiresArguments (uses : OperationSet) : Bool := uses.validity || uses.reject
+
 def Operation.name : Operation → String
   | .output => "put_line" | .partialOutput => "put" | .argument => "first_or_default"
   | .validity => "input_is_valid" | .reject => "reject"

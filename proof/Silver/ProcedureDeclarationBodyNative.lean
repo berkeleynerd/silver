@@ -124,7 +124,7 @@ def bodyFinish (calls : Calls) (text : Source) (outer frame : ParserState) (firs
   {outer with
     position := parts.following,
     procedures := calls .appendProcedure frame.procedures ⟨first, after, frame.firstProcedureParameter,
-      frame.procedures.parameters.length - frame.firstProcedureParameter + 1⟩,
+      frame.procedures.parameters.length - frame.firstProcedureParameter + 1, {}⟩,
     «hiding» := calls .hideName text outer.hiding first after,
     assignedInFunctions := outer.assignedInFunctions || parts.result.assigned,
     subtypeNames := {outer.subtypeNames with hiddenCalls := {

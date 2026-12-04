@@ -93,6 +93,7 @@ inductive Expr : Ty → Type
   | guarded : Expr .truth → Expr .truth → Expr .truth
   | le : Expr .number → Expr .number → Expr .truth
   | gt : Expr .number → Expr .number → Expr .truth
+  | inRange : Expr .number → Expr .number → Expr .number → Expr .truth
   | andThen : Expr .truth → Expr .truth → Expr .truth
   | orElse : Expr .truth → Expr .truth → Expr .truth
   | not : Expr .truth → Expr .truth
@@ -127,6 +128,7 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .guarded c a => !c.eval calls locals || a.eval calls locals
   | .le a b => decide (a.eval calls locals ≤ b.eval calls locals)
   | .gt a b => decide (a.eval calls locals > b.eval calls locals)
+  | .inRange n lo hi => decide (lo.eval calls locals ≤ n.eval calls locals ∧ n.eval calls locals ≤ hi.eval calls locals)
   | .andThen a b => a.eval calls locals && b.eval calls locals
   | .orElse a b => a.eval calls locals || b.eval calls locals
   | .not a => !a.eval calls locals | .group a => a.eval calls locals
@@ -156,6 +158,7 @@ def Expr.render : Expr ty → List String
   | .guarded c a => ["if"] ++ c.render ++ ["then"] ++ a.render
   | .eq a b | .modeEq a b => a.render ++ ["="] ++ b.render | .le a b => a.render ++ ["<="] ++ b.render
   | .gt a b => a.render ++ [">"] ++ b.render
+  | .inRange n lo hi => n.render ++ ["in"] ++ lo.render ++ [".."] ++ hi.render
   | .andThen a b => a.render ++ ["and", "then"] ++ b.render
   | .orElse a b => a.render ++ ["or", "else"] ++ b.render
   | .not a => ["not"] ++ a.render | .group a => ["("] ++ a.render ++ [")"]
@@ -207,14 +210,13 @@ def validMetadataBody : Expr .truth :=
         (.andThen (.modeEq (.field .parameterMode parameter) .input)
           (.kindEq (.field .parameterKind parameter) .integerKind))))
     (.group <| .forAllSignatures "i" procedures <|
-      .andThen (.andThen (.andThen (.andThen (.andThen
-        (.gt (.field .first item) (.number 0))
+      .andThen (.andThen (.gt (.field .first item) (.number 0))
         (apply3 (.function .validNameState) text (.field .first item) (.field .after item)))
-        (.gt (.field .formalCount item) (.number 0)))
-        (.gt (.field .formalFirst item) (.number 0)))
-        (.le (.field .formalFirst item) (.field .parameterCount procedures)))
-        (.le (.field .formalCount item)
-          (.natAdd (.group (.natSub (.field .parameterCount procedures) (.field .formalFirst item))) (.number 1))))
+        (.group <| .ite (.eq (.field .formalCount item) (.number 0))
+          (.eq (.field .formalFirst item) (.number 0))
+          (.andThen (.inRange (.field .formalFirst item) (.number 1) (.field .parameterCount procedures))
+            (.le (.field .formalCount item)
+              (.natAdd (.group (.natSub (.field .parameterCount procedures) (.field .formalFirst item))) (.number 1))))))
 
 def appendFormalBody : Expr .metadata := .extendFormal (.variable "procedures") (.variable "item")
 def appendBody : Expr .metadata := .extendSignature (.variable "procedures") (.variable "item")
@@ -243,7 +245,7 @@ def Expr.scoped (locals : List (String × Ty)) : Expr ty → Bool
   | .signature a b | .parameter a b | .natSub a b | .natAdd a b
   | .kindEq a b | .ne a b | .modeEq a b | .guarded a b | .eq a b | .le a b | .gt a b | .andThen a b | .orElse a b
   | .extendFormal a b | .extendSignature a b => a.scoped locals && b.scoped locals
-  | .ite c a b | .elsif c a b => c.scoped locals && a.scoped locals && b.scoped locals
+  | .ite c a b | .elsif c a b | .inRange c a b => c.scoped locals && a.scoped locals && b.scoped locals
   | .forAllSignatures name procedures body | .forAllParameters name procedures body =>
       procedures.scoped locals && body.scoped ((name, .number) :: locals)
 
@@ -251,7 +253,7 @@ def Expr.scoped (locals : List (String × Ty)) : Expr ty → Bool
 turn it into a name. The aggregate constructors also select their base fields. -/
 def Expr.prefix : Expr ty → Bool
   | .variable _ | .function _ | .app _ _ | .field _ _ | .signature _ _ | .parameter _ _ => true
-  | .integerKind | .kindEq _ _ | .input | .guarded _ _ | .ne _ _ | .modeEq _ _ | .number _ | .natSub _ _ | .natAdd _ _ | .eq _ _ | .le _ _ | .gt _ _ |
+  | .integerKind | .kindEq _ _ | .input | .guarded _ _ | .ne _ _ | .modeEq _ _ | .number _ | .natSub _ _ | .natAdd _ _ | .eq _ _ | .le _ _ | .gt _ _ | .inRange _ _ _ |
     .andThen _ _ | .orElse _ _ | .not _ | .group _ | .ite _ _ _ | .elsif _ _ _ |
     .forAllSignatures _ _ _ | .forAllParameters _ _ _ | .extendFormal _ _ | .extendSignature _ _ => false
 
@@ -265,7 +267,7 @@ def Expr.simple : Expr ty → Bool
   | value => value.primary
 
 def Expr.relation : Expr ty → Bool
-  | .kindEq _ _ | .ne _ _ | .modeEq _ _ | .eq _ _ | .le _ _ | .gt _ _ => true
+  | .kindEq _ _ | .ne _ _ | .modeEq _ _ | .eq _ _ | .le _ _ | .gt _ _ | .inRange _ _ _ => true
   | value => value.simple
 
 def Expr.expression : Expr ty → Bool
@@ -299,6 +301,7 @@ def Expr.wellFormed : Expr ty → Bool
       procedures.prefix && procedures.wellFormed && index.expression && index.wellFormed
   | .natSub a b | .natAdd a b => a.simple && b.primary && a.wellFormed && b.wellFormed
   | .kindEq a b | .ne a b | .modeEq a b | .eq a b | .le a b | .gt a b => a.simple && b.simple && a.wellFormed && b.wellFormed
+  | .inRange n lo hi => n.simple && lo.simple && hi.simple && n.wellFormed && lo.wellFormed && hi.wellFormed
   | .not value => value.primary && value.wellFormed
   | .andThen a b => a.andLeft && b.relation && a.wellFormed && b.wellFormed
   | .orElse a b => a.orLeft && b.relation && a.wellFormed && b.wellFormed

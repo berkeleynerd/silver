@@ -9,7 +9,7 @@ open Predicate
 
 def procedureSourceEntry (frame : ParserState) (first after : Nat) : ProcedureBindings.Signature :=
   ⟨first, after, frame.firstProcedureParameter,
-    frame.procedures.parameters.length - frame.firstProcedureParameter + 1⟩
+    frame.procedures.parameters.length - frame.firstProcedureParameter + 1, {}⟩
 
 def procedureSourceStart (text : Source) (frame : ParserState) (arguments : Bool) : ParserState :=
   let bound := procedureInputFrame text (functionLocals text frame arguments)

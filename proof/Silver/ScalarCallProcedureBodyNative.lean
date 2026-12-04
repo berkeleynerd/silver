@@ -88,7 +88,7 @@ def Ending.install (e : Ending) (i : Input) : ParserState :=
     position := e.following
     procedures := ProcedureBindings.append i.frame.procedures
       ⟨i.first, i.after, i.frame.firstProcedureParameter,
-        i.frame.procedures.parameters.length - i.frame.firstProcedureParameter + 1⟩
+        i.frame.procedures.parameters.length - i.frame.firstProcedureParameter + 1, {}⟩
     «hiding» := hideName i.text i.outer.hiding i.first i.after
     assignedInFunctions := i.outer.assignedInFunctions || e.result.assigned
     subtypeNames := {i.outer.subtypeNames with hiddenCalls := i.outer.subtypeNames.hiddenCalls.add i.text i.first i.after}}

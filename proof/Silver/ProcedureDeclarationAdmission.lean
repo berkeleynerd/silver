@@ -33,7 +33,7 @@ def procedureBodyAt (text : Source) (outer frame : ParserState) (first after : N
   {outer with
     position := following
     procedures := ProcedureBindings.append frame.procedures ⟨first, after, frame.firstProcedureParameter,
-      frame.procedures.parameters.length - frame.firstProcedureParameter + 1⟩
+      frame.procedures.parameters.length - frame.firstProcedureParameter + 1, {}⟩
     «hiding» := hideName text outer.hiding first after
     assignedInFunctions := outer.assignedInFunctions || bodyResult.assigned
     subtypeNames := {outer.subtypeNames with hiddenCalls := outer.subtypeNames.hiddenCalls.add text first after}}

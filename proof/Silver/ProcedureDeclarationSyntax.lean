@@ -640,7 +640,7 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .procedureFormal first after scalarKind bounds typeId parameterMode =>
       ⟨first.eval calls locals, after.eval calls locals, scalarKind.eval calls locals, bounds.eval calls locals, parameterMode.eval calls locals, typeId.eval calls locals⟩
   | .procedureSignature first after formalFirst count =>
-      ⟨first.eval calls locals, after.eval calls locals, formalFirst.eval calls locals, count.eval calls locals⟩
+      ⟨first.eval calls locals, after.eval calls locals, formalFirst.eval calls locals, count.eval calls locals, {}⟩
   | .procedureStepResult state closed => ⟨state.eval calls locals, closed.eval calls locals⟩
   | .appendProcedureBoolean frame parameter =>
       let before := frame.eval calls locals

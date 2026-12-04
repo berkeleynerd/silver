@@ -64,9 +64,9 @@ structure BodyFinishImports (calls : Calls) (text : Source) (outer frame : Parse
       Named.equalName text first after parts.endFirst parts.endAfter
   append : bodyRejected modelCalls text outer first after parts = false →
     calls .appendProcedure frame.procedures ⟨first, after, frame.firstProcedureParameter,
-      frame.procedures.parameters.length - frame.firstProcedureParameter + 1⟩ =
+      frame.procedures.parameters.length - frame.firstProcedureParameter + 1, {}⟩ =
     ProcedureBindings.append frame.procedures ⟨first, after, frame.firstProcedureParameter,
-      frame.procedures.parameters.length - frame.firstProcedureParameter + 1⟩
+      frame.procedures.parameters.length - frame.firstProcedureParameter + 1, {}⟩
   hide : bodyRejected modelCalls text outer first after parts = false →
     calls .hideName text outer.hiding first after = hideName text outer.hiding first after
   nameIs : bodyRejected modelCalls text outer first after parts = false → ∀ operation : Names.Operation,

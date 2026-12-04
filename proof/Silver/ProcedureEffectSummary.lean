@@ -14,6 +14,9 @@ structure Summary where
   rejectsInvalid : Bool
   deriving DecidableEq, Repr
 
+def ofMetadata (effects : ProcedureBindings.EffectSummary) : Summary :=
+  ⟨effects.outputOnInvalid, effects.rejectsInvalid⟩
+
 structure Summary.Describes (summary : Summary) (valid : Bool) (events : List Effect) : Prop where
   noOutput : valid = false → summary.outputOnInvalid = false → Predicate.NoOutput events
   rejected : valid = false → summary.rejectsInvalid = true → Effect.reject ∈ events
