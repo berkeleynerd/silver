@@ -670,7 +670,9 @@ def Field.get : Field a b → a.meaning → b.meaning
 
 inductive Expr : Ty → Type
   | nativeBinding : Expr .number → Expr .number → Expr .number → Expr .number → Expr .truth → Expr .truth → Expr .truth → Expr .integer → Expr .integer → Expr .binding
-  | nativeValue : Expr .number → Expr .number → Expr .number → Expr .number → Expr .truth → Expr .truth → Expr .truth → Expr .number → Expr .number → Expr .interval → Expr .interval → Expr .value
+  | nativeValue (after valueFirst minimumLength staticLength : Expr .number)
+      (dynamicSeen nonliteralSeen emptyValue : Expr .truth) (reference operands : Expr .number)
+      (firstIndex lastIndex : Expr .interval) (includeNoReads : Bool := false) : Expr .value
   | nativeResult : Expr .number → Expr .number → Expr .number → Expr .number → Expr .truth → Expr .truth → Expr .interval → Expr .interval → Expr .result
   | nativeScan : Expr .number → Expr .number → Expr .number → Expr .number → Expr .number → Expr .number → Expr .truth → Expr .truth → Expr .truth → Expr .truth → Expr .interval → Expr .interval → Expr .scan
   | nativeScanAtom : Expr .scan → Expr .number → Expr .number → Expr .number → Expr .number → Expr .number → Expr .interval → Expr .interval → Expr .truth → Expr .truth → Expr .scan
@@ -822,7 +824,7 @@ inductive Expr : Ty → Type
   | statePosition : Expr .state → Expr .number → Expr .state
   | stateTarget : Expr .state → Expr .number → Expr .number → Expr .state
   | stateCapacity : Expr .state → Expr .number → Expr .number → Expr .state
-  | stateDynamic : Expr .state → Expr .number → Expr .number → Expr .state
+  | stateDynamic (bound : Expr .state) (first after : Expr .number) (incoming : Expr .state) : Expr .state
   | stateBinding : Expr .state → Expr .number → Expr .binding → Expr .state
   | someForm : Expr .source → Expr .truth
   | firstForm (arguments : Bool) : Expr .source → Expr .truth
@@ -885,7 +887,11 @@ def updated (base : List String) (fields : List (String × List String)) : List 
 one ordinary Ada call, without changing the meaning of argument evaluation. -/
 def Expr.render : Expr ty → List String
   | .nativeBinding a b c d e f isCharacter first last => aggregate [("first",a.render),("after",b.render),("value_first",c.render), ("static_length",d.render),("dynamic",e.render),("mutable",f.render), ("is_character",isCharacter.render),("first_index",first.render),("last_index",last.render)]
-  | .nativeValue a b m c d n e r operands first last => aggregate [("after",a.render),("value_first",b.render), ("minimum_length",m.render),("static_length",c.render),("dynamic_seen",d.render), ("nonliteral_seen",n.render),("empty_value",e.render),("reference",r.render), ("operands",operands.render),("first_index",first.render),("last_index",last.render)]
+  | .nativeValue a b m c d n e r operands first last includeNoReads =>
+      aggregate ([("after",a.render),("value_first",b.render),("minimum_length",m.render),("static_length",c.render),
+        ("dynamic_seen",d.render),("nonliteral_seen",n.render),("empty_value",e.render),("reference",r.render),
+        ("operands",operands.render),("first_index",first.render),("last_index",last.render)] ++
+        if includeNoReads then [("reads", ["scalar_expressions", ".", "no_reads"])] else [])
   | .nativeResult a m b c d e first last => aggregate [("after",a.render),("minimum_length",m.render), ("static_length",b.render),("dynamic_count",c.render),("named_seen",d.render),("empty_value",e.render), ("first_index",first.render),("last_index",last.render)]
   | .nativeScan p m l d o depth named need complete empty first last => aggregate [("position",p.render), ("minimum_length",m.render),("static_length",l.render),("dynamic_count",d.render),("operands",o.render), ("depth",depth.render),("named_seen",named.render),("need_operand",need.render), ("complete",complete.render),("empty_value",empty.render),("first_index",first.render),("last_index",last.render)]
   | .nativeScanAtom s p m l d o first last n e => updated s.render [("position",p.render),("minimum_length",m.render), ("static_length",l.render),("dynamic_count",d.render),("operands",o.render), ("first_index",first.render),("last_index",last.render), ("named_seen",n.render),("empty_value",e.render),("need_operand",["false"])]
@@ -912,8 +918,7 @@ def Expr.render : Expr ty → List String
   | .lexTokenAt a b c d => call "token_at" [a.render, b.render, c.render, d.render]
   | .lexNormalize a => call "normalized" [a.render]
   | .lexAllowed a => call "allowed_source" [a.render]
-  | .operation op => ["names", ".", match op with
-      | .output => "output_call" | .partialOutput => "partial_output_call" | .argument => "argument_call" | .validity => "validity_call" | .reject => "reject_call"]
+  | .operation op => ["names", ".", Names.Native.operationName op]
   | .number n => [toString n]
   | .character n => ["'" ++ String.singleton (Char.ofNat n) ++ "'"]
   | .truth b => [if b then "true" else "false"]
@@ -1092,7 +1097,10 @@ def Expr.render : Expr ty → List String
   | .statePosition s p => updated s.render [("position",p.render)]
   | .stateTarget s p t => updated s.render [("position",p.render),("target",t.render)]
   | .stateCapacity s p c => updated s.render [("position",p.render),("capacity",c.render)]
-  | .stateDynamic s a b => updated s.render [("dynamic_first",a.render),("dynamic_after",b.render)]
+  | .stateDynamic bound first after incoming => updated bound.render
+      [("dynamic_first", first.render), ("dynamic_after", after.render),
+       ("direct_uses", ["("] ++ incoming.render ++
+         [".", "direct_uses", "with", "delta", "names", ".", Names.Native.operationName .argument, "=>", "true", ")"])]
   | .stateBinding s p info => updated s.render [("position",p.render),("names",
       aggregate [("count", s.render ++ [".", "names", ".", "count", "+", "1"]),
         ("items", (["("] ++ s.render ++ [".","names",".","items","with","delta"] ++
@@ -1113,7 +1121,7 @@ def firstFlag (text : Source) (member : Source → Form → Bool) (flag : Form �
 
 def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .nativeBinding a b c d e f isCharacter first last => ⟨a.eval calls locals, b.eval calls locals, c.eval calls locals, d.eval calls locals, e.eval calls locals, f.eval calls locals, isCharacter.eval calls locals, first.eval calls locals, last.eval calls locals⟩
-  | .nativeValue a b m c d n e r operands first last => ⟨a.eval calls locals, b.eval calls locals, m.eval calls locals, c.eval calls locals, d.eval calls locals, n.eval calls locals, e.eval calls locals, r.eval calls locals, operands.eval calls locals, first.eval calls locals, last.eval calls locals⟩
+  | .nativeValue a b m c d n e r operands first last _ => ⟨a.eval calls locals, b.eval calls locals, m.eval calls locals, c.eval calls locals, d.eval calls locals, n.eval calls locals, e.eval calls locals, r.eval calls locals, operands.eval calls locals, first.eval calls locals, last.eval calls locals⟩
   | .nativeResult a m b c d e first last => ⟨a.eval calls locals, m.eval calls locals, b.eval calls locals, c.eval calls locals, d.eval calls locals, e.eval calls locals, first.eval calls locals, last.eval calls locals⟩
   | .nativeScan p m l d o depth named need complete empty first last => ⟨p.eval calls locals, m.eval calls locals, l.eval calls locals, d.eval calls locals, o.eval calls locals, depth.eval calls locals, named.eval calls locals, need.eval calls locals, complete.eval calls locals, empty.eval calls locals, first.eval calls locals, last.eval calls locals⟩
   | .nativeScanAtom s p m l d o first last n e => {(s.eval calls locals) with position := p.eval calls locals, minimumLength := m.eval calls locals, staticLength := l.eval calls locals, dynamicCount := d.eval calls locals, operands := o.eval calls locals, firstIndex := first.eval calls locals, lastIndex := last.eval calls locals, namedSeen := n.eval calls locals, emptyValue := e.eval calls locals, needOperand := false}
@@ -1295,7 +1303,9 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .statePosition s p => {(s.eval calls locals) with position := p.eval calls locals}
   | .stateTarget s p t => {(s.eval calls locals) with position := p.eval calls locals, target := t.eval calls locals}
   | .stateCapacity s p c => {(s.eval calls locals) with position := p.eval calls locals, capacity := c.eval calls locals}
-  | .stateDynamic s a b => {(s.eval calls locals) with dynamicFirst := a.eval calls locals, dynamicAfter := b.eval calls locals}
+  | .stateDynamic bound first after incoming => {(bound.eval calls locals) with
+      dynamicFirst := first.eval calls locals, dynamicAfter := after.eval calls locals,
+      directUses := (incoming.eval calls locals).directUses.set .argument true}
   | .stateBinding s p info =>
       {(s.eval calls locals) with position := p.eval calls locals, names := (s.eval calls locals).names ++ [info.eval calls locals]}
   | .someForm source => allForms.any (calls.function .formMember (source.eval calls locals))
@@ -1758,7 +1768,7 @@ def argumentBody : Expr .state :=
       (.eq following (.number 0))) (.ne (.count (.field .stateNames state)) (.number 0))) .invalid
       (.stateDynamic (.app (.app (.app (.app (.app (.app (.function .addBinding) state) first) after)
         (.nativeValue following (.number 0) (.number 0) (.number 0) (.truth true) (.truth true) (.truth false) (.number 0) (.number 1)
-          (.singleton (.integerNumber 1)) (.interval (.integerNumber 0) .maximumLength))) (.truth false)) following) first after)
+          (.singleton (.integerNumber 1)) (.interval (.integerNumber 0) .maximumLength) (includeNoReads := true))) (.truth false)) following) first after state)
 
 def declarationsBody : Expr .state :=
   (.ite (.eq (.field .statePosition (.variable "state")) (.number 0)) (.invalid) (.elsif (.ne (.app (.app (.app (.function .takeToken) (.variable "text")) (.field .statePosition (.variable "state"))) (.token (.fixed "begin" true))) (.number 0)) (.variable "state") (.elsif (.eq (.field .statePosition (.app (.app (.app (.function .declaration) (.variable "text")) (.variable "state")) (.variable "arguments"))) (.number 0)) (.invalid) (.app (.app (.app (.function .declarations) (.variable "text")) (.app (.app (.app (.function .declaration) (.variable "text")) (.variable "state")) (.variable "arguments"))) (.variable "arguments")))))
@@ -1973,7 +1983,7 @@ def Expr.prefix : Expr ty → Bool
 these checks prevent a flattened tree from changing precedence or association. -/
 def Expr.primary : Expr ty → Bool
   | .nativeBinding _ _ _ _ _ _ _ _ _ => true
-  | .nativeValue _ _ _ _ _ _ _ _ _ _ _ => true
+  | .nativeValue _ _ _ _ _ _ _ _ _ _ _ _ => true
   | .nativeResult _ _ _ _ _ _ _ _ => true
   | .nativeScan _ _ _ _ _ _ _ _ _ _ _ _ => true
   | .nativeScanAtom _ _ _ _ _ _ _ _ _ _ => true
@@ -2008,7 +2018,7 @@ def Expr.primary : Expr ty → Bool
   | .invalidResult | .invalidScan | .binding _ _ _ _ _ _ | .value _ _ _ _ _ _ _ _
   | .result _ _ _ _ _ _ | .scan _ _ _ _ _ _ _ _ _ _ | .scanDepth _ _ _
   | .scanAtom _ _ _ _ _ _ _ _ | .scanNeed _ _ | .scanComplete _ | .statePosition _ _
-  | .stateTarget _ _ _ | .stateCapacity _ _ _ | .stateDynamic _ _ _ | .stateBinding _ _ _ => true
+  | .stateTarget _ _ _ | .stateCapacity _ _ _ | .stateDynamic _ _ _ _ | .stateBinding _ _ _ => true
   | _ => false
 
 def Expr.term : Expr ty → Bool
@@ -2087,7 +2097,7 @@ def Expr.qualifierDefaultSpine : Expr ty → Nat → Bool
 
 def Expr.wellFormed : Expr ty → Bool
   | .nativeBinding a b c d e f isCharacter first last => a.wellFormed && b.wellFormed && c.wellFormed && d.wellFormed && e.wellFormed && f.wellFormed && isCharacter.wellFormed && first.wellFormed && last.wellFormed
-  | .nativeValue a b m c d n e r operands first last => a.wellFormed && b.wellFormed && m.wellFormed && c.wellFormed && d.wellFormed && n.wellFormed && e.wellFormed && r.wellFormed && operands.wellFormed && first.wellFormed && last.wellFormed
+  | .nativeValue a b m c d n e r operands first last _ => a.wellFormed && b.wellFormed && m.wellFormed && c.wellFormed && d.wellFormed && n.wellFormed && e.wellFormed && r.wellFormed && operands.wellFormed && first.wellFormed && last.wellFormed
   | .nativeResult a m b c d e first last => a.wellFormed && m.wellFormed && b.wellFormed && c.wellFormed && d.wellFormed && e.wellFormed && first.wellFormed && last.wellFormed
   | .nativeScan p m l d o depth named need complete empty first last => p.wellFormed && m.wellFormed && l.wellFormed && d.wellFormed && o.wellFormed && depth.wellFormed && named.wellFormed && need.wellFormed && complete.wellFormed && empty.wellFormed && first.wellFormed && last.wellFormed
   | .nativeScanAtom s p m l d o first last n e => s.wellFormed && p.wellFormed && m.wellFormed && l.wellFormed && d.wellFormed && o.wellFormed && first.wellFormed && last.wellFormed && n.wellFormed && e.wellFormed
@@ -2206,7 +2216,9 @@ def Expr.wellFormed : Expr ty → Bool
   | .statePosition s p => s.wellFormed && p.wellFormed
   | .stateTarget s p t => s.wellFormed && p.wellFormed && t.wellFormed
   | .stateCapacity s p c => s.wellFormed && p.wellFormed && c.wellFormed
-  | .stateDynamic s a b => s.wellFormed && a.wellFormed && b.wellFormed
+  | .stateDynamic bound first after incoming =>
+      bound.wellFormed && bound.expression && first.wellFormed && first.expression &&
+        after.wellFormed && after.expression && incoming.wellFormed && incoming.prefix
   | .stateBinding s p info => s.wellFormed && s.prefix && p.wellFormed && info.wellFormed
   | .someForm source => source.wellFormed
   | .firstForm _ source => source.wellFormed
@@ -2276,6 +2288,16 @@ abbrev WellFormedTrees : Prop :=
 theorem checked_precedence : WellFormedTrees := by decide +kernel
 
 namespace PrecedenceChecks
+
+private theorem argument_delta_operands :
+    let state : Expr .state := .ite (.truth true) .initial .invalid
+    let offset : Expr .number := .ite (.truth true) (.number 1) (.number 2)
+    (Expr.stateDynamic state (.number 1) (.number 2) .initial).wellFormed = false ∧
+    (Expr.stateDynamic (.group state) (.number 1) (.number 2) .initial).wellFormed = true ∧
+    (Expr.stateDynamic .initial offset (.number 2) .initial).wellFormed = false ∧
+    (Expr.stateDynamic .initial (.number 1) offset .initial).wellFormed = false ∧
+    (Expr.stateDynamic .initial (.number 1) (.number 2) (.group state)).wellFormed = false := by
+  decide +kernel
 
 private theorem selected_prefixes :
     (Expr.field .statePosition (.group .initial)).wellFormed = false ∧
@@ -2383,7 +2405,7 @@ def Scope.contains (scope : Scope) (name : String) (ty : Ty) : Bool :=
 
 def Expr.scoped (scope : Scope) : Expr ty → Bool
   | .nativeBinding a b c d e f isCharacter first last => a.scoped scope && b.scoped scope && c.scoped scope && d.scoped scope && e.scoped scope && f.scoped scope && isCharacter.scoped scope && first.scoped scope && last.scoped scope
-  | .nativeValue a b m c d n e r operands first last => a.scoped scope && b.scoped scope && m.scoped scope && c.scoped scope && d.scoped scope && n.scoped scope && e.scoped scope && r.scoped scope && operands.scoped scope && first.scoped scope && last.scoped scope
+  | .nativeValue a b m c d n e r operands first last _ => a.scoped scope && b.scoped scope && m.scoped scope && c.scoped scope && d.scoped scope && n.scoped scope && e.scoped scope && r.scoped scope && operands.scoped scope && first.scoped scope && last.scoped scope
   | .nativeResult a m b c d e first last => a.scoped scope && m.scoped scope && b.scoped scope && c.scoped scope && d.scoped scope && e.scoped scope && first.scoped scope && last.scoped scope
   | .nativeScan p m l d o depth named need complete empty first last => p.scoped scope && m.scoped scope && l.scoped scope && d.scoped scope && o.scoped scope && depth.scoped scope && named.scoped scope && need.scoped scope && complete.scoped scope && empty.scoped scope && first.scoped scope && last.scoped scope
   | .nativeScanAtom s p m l d o first last n e => s.scoped scope && p.scoped scope && m.scoped scope && l.scoped scope && d.scoped scope && o.scoped scope && first.scoped scope && last.scoped scope && n.scoped scope && e.scoped scope
@@ -2495,7 +2517,8 @@ def Expr.scoped (scope : Scope) : Expr ty → Bool
   | .statePosition s p => s.scoped scope && p.scoped scope
   | .stateTarget s p t => s.scoped scope && p.scoped scope && t.scoped scope
   | .stateCapacity s p c => s.scoped scope && p.scoped scope && c.scoped scope
-  | .stateDynamic s a b => s.scoped scope && a.scoped scope && b.scoped scope
+  | .stateDynamic bound first after incoming =>
+      bound.scoped scope && first.scoped scope && after.scoped scope && incoming.scoped scope
   | .stateBinding s p info => s.scoped scope && p.scoped scope && info.scoped scope
   | .someForm source => source.scoped scope
   | .firstForm _ source => source.scoped scope

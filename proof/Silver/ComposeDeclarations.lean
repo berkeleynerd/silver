@@ -382,7 +382,7 @@ inductive ArgumentAt (text : Source) : ParserState → Source → ParserState �
       ArgumentAt text state fallback
         {addBinding state parts.first parts.after
           ⟨parts.following, 0, 0, 0, true, true, false, 0, 1, .singleton 1, ⟨0, maxSourceLength⟩⟩ false parts.following with
-          dynamicFirst := parts.first, dynamicAfter := parts.after}
+          dynamicFirst := parts.first, dynamicAfter := parts.after, directUses := state.directUses.set .argument true}
 
 theorem argument_complete {text fallback : Source} {state next : ParserState}
     (parsed : ArgumentAt text state fallback next) : argumentAt text state = next := by
@@ -397,7 +397,7 @@ theorem argument_sound (text : Source) (state : ParserState)
       if !newNameAllowed text state parts.first parts.after true ||
           decide (parts.following = 0 ∨ state.names.length ≠ 0) then invalidState
       else {addBinding state parts.first parts.after ⟨parts.following, 0, 0, 0, true, true, false, 0, 1, .singleton 1, ⟨0, maxSourceLength⟩⟩ false parts.following with
-        dynamicFirst := parts.first, dynamicAfter := parts.after} := by
+        dynamicFirst := parts.first, dynamicAfter := parts.after, directUses := state.directUses.set .argument true} := by
     simp only [argumentAt, partsEq]
   by_cases allowed : newNameAllowed text state parts.first parts.after true = true
   · by_cases following : parts.following = 0
@@ -419,6 +419,39 @@ theorem argument_sound (text : Source) (state : ParserState)
         exact .argument partsEq allowed following source (valueEq.symm ▸ parsed)
       · simp [observed, empty, invalidState] at accepted
   · simp [observed, allowed, invalidState] at accepted
+
+theorem ArgumentAt.directUses {text fallback : Source} {state next : ParserState}
+    (parsed : ArgumentAt text state fallback next) :
+    next.directUses = state.directUses.set .argument true := by
+  cases parsed
+  rfl
+
+theorem argumentAt_directUses {text : Source} {state : ParserState}
+    (accepted : (argumentAt text state).position ≠ 0) :
+    (argumentAt text state).directUses = state.directUses.set .argument true := by
+  obtain ⟨_, parsed⟩ := argument_sound text state accepted
+  exact parsed.directUses
+
+theorem argumentAt_invalid_of_zero {text : Source} {state : ParserState}
+    (rejected : (argumentAt text state).position = 0) : argumentAt text state = invalidState := by
+  unfold argumentAt at rejected ⊢
+  generalize argumentParts text state = parts at rejected ⊢
+  dsimp only at rejected ⊢
+  split
+  · rfl
+  · rename_i guard
+    rw [ite_eq_right guard] at rejected
+    change parts.following = 0 at rejected
+    exact (guard (by simp [rejected])).elim
+
+/-- Acquiring an argument in a frame that already records output retains both operations. -/
+example :
+    let prefixText := "with Silver_Arguments;"
+    let text := (prefixText ++ " A : constant String := Silver_Arguments.First_Or_Default (\"\");").toList.map Char.toNat
+    let before : ParserState := {position := prefixText.length + 1, directUses := {output := true}}
+    let next := argumentAt text before
+    next.position = text.length + 1 ∧ next.directUses = {output := true, argument := true} := by
+  decide +kernel
 
 def argumentDeclaration : Bindings.Declaration := ⟨1, false, [.argument]⟩
 def argumentShape : Bindings.Shape := put emptyShape 1 (some ⟨.argument, false⟩)
