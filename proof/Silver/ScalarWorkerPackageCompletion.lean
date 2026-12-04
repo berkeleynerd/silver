@@ -535,14 +535,14 @@ private theorem ordinary_equal {file : OriginalFile} (lib : PhysicalLibrary) {le
         have scanner : bodyScan a text h h.catalog ready = bodyScan c text h h.catalog ready := same.1
         rw [scanner]
         let out := bodyScan c text h h.catalog ready
-        have ret : checkedReturn a text h.catalog h (completionContextOf c.primitives ready) out =
-            checkedReturn c text h.catalog h (completionContextOf c.primitives ready) out := by
+        have ret : checkedReturn a text h.catalog h (completionContextOf c.primitives ready (decide (h.item.kind = .procedure))) out =
+            checkedReturn c text h.catalog h (completionContextOf c.primitives ready (decide (h.item.kind = .procedure))) out := by
           unfold checkedReturn
           by_cases failed : out.scan.position = 0
           · simp only [failed, ↓reduceIte]
           · simp only [failed, ↓reduceIte]
-            rw [show a.returned text (completionContextOf c.primitives ready) out.scan (mark h) h.catalog =
-              c.returned text (completionContextOf c.primitives ready) out.scan (mark h) h.catalog from same.2 failed]
+            rw [show a.returned text (completionContextOf c.primitives ready (decide (h.item.kind = .procedure))) out.scan (mark h) h.catalog =
+              c.returned text (completionContextOf c.primitives ready (decide (h.item.kind = .procedure))) out.scan (mark h) h.catalog from same.2 failed]
             rfl
         rw [ret]
         rfl
@@ -601,10 +601,10 @@ private theorem next_writes {text globals info expression calls}
   have inTable : info.completed < h.signature.info.routines.length := by
     rw [show h.signature.info.routines.length = info.routines.length from (readSignature_tables text globals info).lengths.2]
     exact room
-  let updated := {h.item with bodyAfter := arm.following, mayRead := arm.reads, mayWrite := arm.writes, assigned := arm.assigned}
-  have newRow : (arm.install h globals).info.routineAt (info.completed + 1) = updated := by
-    change (h.signature.info.routines.set (info.completed + 1 - 1) updated).getD (info.completed + 1 - 1) {} = updated
-    simp only [Nat.add_one_sub_one, List.getD_eq_getElem?_getD, List.getElem?_set_self inTable, Option.getD_some]
+  have newRow : (arm.install h globals).info.routineAt (info.completed + 1) = arm.routine h :=
+    arm.installed_routine h globals (by
+      change info.completed + 1 - 1 < h.signature.info.routines.length
+      simpa only [Nat.add_one_sub_one] using inTable)
   intro i positive within fn
   change i ≤ (arm.install h globals).info.completed at within
   rw [count] at within
