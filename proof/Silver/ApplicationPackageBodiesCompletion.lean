@@ -23,8 +23,8 @@ structure CompletionCalls where
   signatureAt : Source → ParserState → PackageBindings.Metadata → Bool → SignatureResult
   routineFrame : Source → ParserState → PackageBindings.Metadata → Nat → Nat → ParserState
   objectAt : Source → ParserState → PackageBindings.Metadata → Bool → ObjectResult
-  contextOf : ScanResult → ParseContext
-  bodyOf : ScanResult → BodyScan
+  contextFor : ScanResult → Bool → ParseContext
+  bodyFor : ScanResult → Bool → BodyScan
   initialFlow : ParseContext → ActiveFlow
   stateReads : Source → ParseContext → PackageBindings.Metadata → Nat → Nat → PackageBindings.StateSet
   actualAfter : Source → ParseContext → Nat → ActiveFlow → FunctionBindings.Formal → Nat
@@ -33,6 +33,12 @@ structure CompletionCalls where
   applicationTail : Source → ParseContext → ApplicationScan → PackageBindings.Metadata →
     BodyStop → Bool → FunctionBindings.Metadata → ProcedureBindings.Metadata → ApplicationScan
   functionReturnAfter : Source → ParseContext → BodyScan → FunctionTypeResult → Nat
+
+def CompletionCalls.contextOf (calls : CompletionCalls) (scan : ScanResult) : ParseContext :=
+  calls.contextFor scan false
+
+def CompletionCalls.bodyOf (calls : CompletionCalls) (scan : ScanResult) : BodyScan :=
+  calls.bodyFor scan false
 
 structure CompletionResult where
   globals : ParserState
@@ -118,18 +124,18 @@ def appendOutputs (calls : CompletionCalls) (text : Source) (info : PackageBindi
   | index :: rest, frame => (appendOutput calls text (info.parameterAt index) frame).bind
       (appendOutputs calls text info rest)
 
-def completionContextOf (calls : CompletionCalls) (state : InitializationFrame) : ParseContext :=
-  {calls.contextOf ⟨state.frame, state.initialized, false⟩ with declarationCount := 0}
+def completionContextOf (calls : CompletionCalls) (state : InitializationFrame) (procedureEffects := false) : ParseContext :=
+  {calls.contextFor ⟨state.frame, state.initialized, false⟩ procedureEffects with declarationCount := 0}
 
 def completionInput (calls : CompletionCalls) (item : PackageBindings.Routine)
     (state : InitializationFrame) : ApplicationScan :=
-  {scan := calls.bodyOf ⟨state.frame, state.initialized, false⟩
+  {scan := calls.bodyFor ⟨state.frame, state.initialized, false⟩ (decide (item.kind = .procedure))
    allowProcedureCalls := decide (item.kind = .procedure)
    reads := state.reads}
 
 def completionDispatch (calls : CompletionCalls) (text : Source) (info : PackageBindings.Metadata)
     (item : PackageBindings.Routine) (state : InitializationFrame) : ApplicationScan :=
-  calls.applicationTail text (completionContextOf calls state) (completionInput calls item state) info
+  calls.applicationTail text (completionContextOf calls state (decide (item.kind = .procedure))) (completionInput calls item state) info
     (if item.kind = .function then .returnOnly else .endOnly)
     (decide (item.kind = .procedure) && !state.initialized) {} {}
 
@@ -171,7 +177,7 @@ def uncheckedCompletionBody (calls : CompletionCalls) (text : Source) (globals :
   let result := completionDispatch calls text info item state
   if result.scan.position = 0 then completionFailed info
   else
-    match completionReturn calls text (completionContextOf calls state) info item result with
+    match completionReturn calls text (completionContextOf calls state (decide (item.kind = .procedure))) info item result with
     | none => completionFailed info
     | some returned => completionFooter calls text globals info index item returned
 
