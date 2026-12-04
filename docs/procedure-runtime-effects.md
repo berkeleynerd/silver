@@ -352,3 +352,25 @@ now-required Main dependencies. Fixture repair `81aadb4406` preserved the genuin
 producer suites; the corrected cohort passed all 124 methods in
 `20261204T110057-86efe26cf135`. These are focused results, not the pending
 complete native/Lean and original-sample replay checkpoints.
+
+
+## Independent repair review — 2026-12-04
+
+The [fresh independent repair review](reviews/review-procedure-effects-repairs-81aadb4406.md)
+examined native target `81aadb4406`. It confirmed the six original implementation
+repairs and independently matched all 97 Main and three package runtime
+inventories to their source. It found an inherited allowance for a nonexistent
+Main postcondition in both auditors, tracked as [#490](https://github.com/berkeleynerd/silver/issues/490),
+and three required full-auditor regression gaps under #485, #486 and #487.
+The pinned producer and 185 retained Main reports support the new finding; no
+new producer, compiler or proof run was part of that static review.
+
+The response adds the Main POST rejection in both claim and assumption positions,
+coherent full-report/SARIF witness controls, and full-route caller/order negatives.
+Those repairs and final validation remain pending. The active native proof keeps
+its earlier exact inputs until it finishes, preserving its work and caches.
+
+Adapter callers passed `20261204T112932-f9d6ba400003`: structural guards, flow
+readers and body libraries, with a fresh 83,279-declaration audit. Commit
+`0add32220f` also retains the source-requirement corrections. Authoritative
+source extraction and physical/public endpoint completion are still required.
