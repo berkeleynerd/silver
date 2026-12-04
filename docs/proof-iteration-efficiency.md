@@ -1,5 +1,22 @@
 # Proof iteration efficiency
 
+## Nested expression-function portfolio observation — 2026-12-03
+
+The owner-approved [PR #466 review response](reviews/review-c266f90cd0-gemini-response.md)
+adds Backlog [#475](https://github.com/berkeleynerd/silver/issues/475) under
+[#373](https://github.com/berkeleynerd/silver/issues/373). Gemini reports that an
+admitted two-call nested expression-function chain makes CVC5/Z3 expensive while
+Alt-Ergo succeeds. The implementing team has not reproduced its probes or
+obtained their artifacts. This suggests a bounded sequential-portfolio latency
+question, not a demonstrated whole-portfolio proof failure.
+
+The issue records the reported shape, existing linear-chain evidence and a
+future complete-route measurement boundary. No experiment, portfolio/budget
+change or additional #466 merge gate is selected. Application worker allocation
+remains #432, whose scope excludes solver policy. The five November 29
+workstreams below and this follow-up remain Backlog; the current language
+delivery and Ravenscar/Jorvik order are unchanged.
+
 ## Build and proof performance tracking — 2026-11-29
 
 The owner approved reopening [#373](https://github.com/berkeleynerd/silver/issues/373)

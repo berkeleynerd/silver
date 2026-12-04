@@ -1,5 +1,14 @@
 # Scalar functions: producer and report capacity
 
+The [#444 successor account](scalar-expression-calls-report-capacity.md) extends
+these historical counts to nested typed actuals, ordinary operator chains and
+expression-function bodies. Its independent actual-conversion charge replaces
+the comparison-free argument below; its result reservation also covers `is`.
+Its [December 3 checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
+retains the earlier successful checks. The repaired checkpoint also covers
+sequential procedure-output assignments on both execution paths.
+[External-review response](reviews/review-c266f90cd0-gemini-response.md)
+
 Feature-local account for [#298](https://github.com/berkeleynerd/silver/issues/298),
 2026-11-07. The
 [bounded capacity/policy review](reviews/review-scalar-function-capacity-20261107.md)

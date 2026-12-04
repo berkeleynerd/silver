@@ -4,6 +4,7 @@ public import Silver.PredicateArrayBodyNative
 public import Silver.PredicateScalarBodyHelpers
 public import Silver.ArrayBindingsNativeEquations
 public import Silver.SourceDeclarations
+public import Silver.ScalarArrayAssignmentNative
 
 @[expose] public section
 
@@ -122,8 +123,9 @@ noncomputable def totalizeTarget (target : TargetCall) : TargetCall := by
   exact fun text context position => if TargetDomain text context position then
     target text context position else modelTarget text context position
 
-/-- These are equations of the checked source trees, with no equality to the
-mathematical indexed assignment assumed. -/
+/-- Conditional equations of the retained abstract model, with no equality to
+the mathematical indexed assignment assumed. Current catalogue-aware runtime
+source checks are separate below. -/
 structure DefinitionEquations (imports : Imports) (calls : Calls) : Prop where
   target : ∀ text context position, TargetDomain text context position →
     calls.target text context position = targetEval (totalize imports) text context position
@@ -300,10 +302,8 @@ def targetImpl : List String := expectedTokens
   "(Text : String; Context : Body_Context; Position : Literal_Position) return Array_Bindings.Binding_Count"
 def targetSpec : List String := targetImpl ++ expectedTokens
   "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Context (Text, Context) and then Position <= Text'Last + 1, Post => Array_Target'Result <= Context.Array_Names.Count"
-def assignmentImpl : List String := expectedTokens
-  "(Text : String; Context : Body_Context; Scan : Body_Scan) return Body_Scan"
-def assignmentSpec : List String := assignmentImpl ++ expectedTokens
-  "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan), Post => Valid_Body (Text, Context, Array_Assignment_Body'Result) and then (Array_Assignment_Body'Result.Position = 0 or else Array_Assignment_Body'Result.Position > Scan.Position)"
+abbrev assignmentImpl := ScalarFunctions.Occurrence.Mixed.ArrayWriteNative.signature
+abbrev assignmentSpec := assignmentImpl ++ ScalarFunctions.Occurrence.Mixed.ArrayWriteNative.integerAspects
 
 def throughEnd (name : String) : List String → Option (List String)
   | [] => none
@@ -332,11 +332,11 @@ def ordinaryFunction (name : String) (tokens : List String) : Option (List Strin
   | _ => none
 
 structure Checked (tokens : List String) : Prop where
-  precedence : WellFormedTrees
+  precedence : targetBody.expressionBody = true
   target_body : qualifiedExpressionBody "array_target" tokens = some targetBody.render
   target_spec : functionHeader "array_target" ";" tokens = some targetSpec
   target_impl : functionHeader "array_target" "is" tokens = some targetImpl
-  assignment_body : ordinaryFunction "array_assignment_body" tokens = some assignmentRender
+  assignment_body : Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "array_assignment_body" tokens = some ScalarFunctions.Occurrence.Mixed.ArrayWriteNative.integerTree.render
   assignment_spec : functionHeader "array_assignment_body" ";" tokens = some assignmentSpec
   assignment_impl : functionHeader "array_assignment_body" "is" tokens = some assignmentImpl
 

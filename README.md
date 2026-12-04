@@ -5,6 +5,14 @@ and Silver assurance a property of language membership. Developers write
 ordinary Ada/SPARK source without contracts or proof annotations. The governing
 requirements are in [oracle.md](oracle.md).
 
+The [scalar expression-call extension](docs/scalar-expression-calls.md) supports
+ordinary operator spelling, nested calls, call initializers and bounded
+expression-function bodies. Its [delivery checkpoint](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
+records complete Linux x86-64 native and Lean/actual-source assurance, applicable
+regression coverage and independent review on the final implementation inputs.
+Earlier capability records retain their original validation scope.
+[language.md](language.md) specifies the current rules.
+
 Before 1.0, Silver is one evolving language. We prioritize foundational
 correctness, useful capabilities and a fast proof loop. Intentional language
 changes are documented together with their proofs and examples; historical

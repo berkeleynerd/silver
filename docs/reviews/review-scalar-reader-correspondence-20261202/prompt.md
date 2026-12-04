@@ -1,0 +1,20 @@
+Review one unresolved proof-design integration problem in Silver #444 / draft PR #466. Owner authorized Claude Fable 5.2 Max proof-design review. Read-only assessment; do not implement, build, run proofs/tests/experiments, or communicate on GitHub. Only Read/Glob/Grep tools are available. Give a concrete minimal strategy, not a broad audit or new proof framework. Read AGENTS.md and oracle.md, then the indicated modules. This is an isolated snapshot; do not infer completion from draft code.
+
+Scope: old ScalarExpressionNativeEquations and ScalarExpressionSourceChecks still describe helper functions Read_Expression/Read_Group/Read_Atom/etc formerly in src/silver_scalar_expressions.adb. #444 has relocated/replaced them with full expression/read-effect machinery in src/silver_output_profile.adb. The new native model tableReadStep uses checkedNestedStep/precedence; the old expressionEquation and source assertions no longer match. A complete Lean check therefore correctly fails. This is mandatory unfinished source correspondence, not optional pin cleanup. Current native Ada repairs pass complete-helper focused checks, but complete assurance remains pending.
+
+Existing replacements to inspect:
+- ScalarExpressionNativeModel/Definitions/Denotations/Equations, ScalarExpressionSourceChecks/SourceBridge and their imports/consumers (ComposeSourceBridge, PredicateSourceBridge, ApplicationPackageDeclarationsValueImports, ApplicationPackageEffectsImports, PredicateFlowReaderLibraries, PredicateLoopHelpers, ComposeArrayImportMeaning).
+- ScalarOutputReaderSyntax/Bodies/Source/SourceChecks, ScalarOutputAtomSource, ScalarOutputSignedSource, ScalarOutputGroupSource, ScalarOutputConsumerSourceChecks, ScalarOutputIntegerPhases.
+- ScalarInitializerPackageNoCallsReader, NoCallsAtom, NoCallsInteger/Expression/Group/Phases: actual flat no-call reader mapping on package declaration domains.
+- ScalarCallNativeInputMeaning, ScalarCallReachedReaders/Depth, ScalarCallReachedDeclarations and ScalarControlApplicationRebinding.
+- ScalarInitializerMainExpression, ScalarExpressionFunctionPackageInvocation: new physical callbacks joined to source-ordered semantic prefixes through declaration agreement.
+
+Another agent owns Condition_Model/Condition_Tail typed source reconstruction, including exact native failure flows and Model_Union_Reads; do not design a duplicate condition framework. Package and Main semantic histories are being closed separately. This review concerns the remaining legacy scalar source bridge and its live import consumers.
+
+Oracle constraints: no sorry/axioms, narrowing declared helper domains, suppression, hidden annotated application source, or pin-only correspondence. Every currently admitted composition needs actual source/semantic/automatic-discharge coverage. Do not silently add a premise equivalent to the desired model equality. Physical sources include arrays, names/masks, elaboration/staticness, read policies and failures. An old pure model may remain only if its role and lack of physical correspondence are explicit and the live endpoints are actually rewired. Treat 8 CPUs/64GB as the host allocation; suggest no experiments now. This is a single-developer local side project: avoid artifact-attestation or corruption-hardening proposals.
+
+Deliver:
+1. A precise diagnosis of which old premises/statements are genuinely invalid versus merely over-broad imports, with file references.
+2. The smallest sound replacement wiring, naming owned files and concrete theorem signatures/adapter boundaries where useful. Identify which existing checked arguments can be reused, and any missing full-domain proof.
+3. Any tempting shortcuts that would silently lose a source or domain guarantee, and focused validation order before the final complete checkpoint.
+4. Whether old source bridge consumers can be retained soundly behind a small actual-reader adapter, or need replacement; justify using current code. Distinguish demonstrated facts from design hypotheses. No implementation, experiments or new issue filing.

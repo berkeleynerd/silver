@@ -63,6 +63,22 @@ theorem OriginalBodies.normalized {imports : Imports} (meaning : Meaning imports
     exact meaning.condition_execution domain (readers .relation) (contracts.bounded domain .relation)
       ((Condition.body_denotation imports (readers .relation) initial _).mp (bodies.condition initial domain))
 
+/-- An interpreted execution of the static reader's original four bodies.
+The current and inherited physical interfaces each construct these equations
+from the source bodies and the native cursor contracts. -/
+structure CheckedReaders where
+  readers : ReaderStage → Reader
+  bodies : BodyReads readers
+
+def CheckedReaders.condition (family : CheckedReaders) : Reader := family.readers .condition
+
+theorem CheckedReaders.condition_source (family : CheckedReaders)
+    {tokens : List String} (checked : SourceChecks.Checked tokens) (text : Source) (frame : ParserState)
+    (position : Nat) (domain : SourceChecks.Domain text frame position)
+    (accepted : (family.condition text frame position).after ≠ 0) :
+    ExactAt (ExpressionAt text frame .condition) frame position (family.condition text frame position) :=
+  family.bodies.source_expression checked text frame .condition position domain accepted
+
 /-- An actual source library uses the original imports selected by the object
 declaration library. Native safety contracts remain explicit and separate from
 the semantic result equality derived below. -/
@@ -73,6 +89,11 @@ structure Library (objects : ObjectLibraries) where
 
 theorem Library.bodyReads {objects : ObjectLibraries} (library : Library objects) : BodyReads library.readers :=
   library.bodies.normalized (ofObjects_meaning objects) library.contracts
+
+def Library.checkedReaders {objects : ObjectLibraries} (library : Library objects) : CheckedReaders :=
+  ⟨library.readers, library.bodyReads⟩
+
+instance {objects : ObjectLibraries} : CoeOut (Library objects) CheckedReaders := ⟨Library.checkedReaders⟩
 
 theorem Library.scalar_empty {objects : ObjectLibraries} (library : Library objects) (initial : Relation.Frame)
     (domain : SourceChecks.Domain initial.text initial.state initial.position) (which : Relation.ScalarLocal) :

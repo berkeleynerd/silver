@@ -9,26 +9,23 @@ public import Silver.ApplicationPackageUnitNativeImports
 
 @[expose] public section
 
-/-! The original application wrapper and its complete procedure/function
-callees share one source interpretation. Source extraction remains parameterized
-here so focused interface checking does not rebuild the authoritative profile
-certificate. The actual-source companion supplies the exact certified tokens.
-The interpretation contains native equations/contracts and literal call
-libraries, never semantic acceptance, body validity or successful checking. -/
+/-! Package wrapper and declaration interfaces shared with the retained package
+model. Its completion and Main libraries supply their own executable equations.
+The current packed source and physical calls are assembled separately. -/
 namespace Silver.ApplicationPackageSourceBridge
 open Compose Compose.Expressions ApplicationPackageDeclarations ApplicationPackageBodies
 
-structure Checked (specification implementation scalarSpec packageSpec : List String) : Prop where
+/-- Source gates shared by the wrapper and declaration readers. The actual package
+completion, Main and statement gates live in ApplicationPackageSourceActual. -/
+structure SharedChecks (specification implementation scalarSpec packageSpec : List String) : Prop where
   admission : ApplicationAdmission.Native.SourceChecks.Checked specification implementation
   object : ObjectSourceChecks.Checked implementation scalarSpec
   signature : ReaderSourceChecks.SignatureChecked implementation packageSpec
   append : ReaderSourceChecks.AppendChecked implementation scalarSpec
   specification : ReaderSourceChecks.SpecificationChecked implementation packageSpec
-  bodies : ApplicationPackageBodies.SourceChecks.Checked implementation
-  main : ApplicationPackageMain.Native.SourceChecks.Checked implementation
 
 structure InterpretedSource (specification implementation scalarSpec packageSpec : List String) where
-  source : Checked specification implementation scalarSpec packageSpec
+  source : SharedChecks specification implementation scalarSpec packageSpec
   completion : ApplicationPackageCompletion.Library
   main : ApplicationPackageMain.BodyLibraries
   budget : ApplicationAdmission.Charge.Library
@@ -106,17 +103,44 @@ theorem specification_call (source : InterpretedSource specification implementat
       returned = (source.calls reader mainOther other).packageSpecification text info :=
   specification_imported_reader_exec source.completion.objects reader procedures backing prior text valid info returned
 
-/-- Object and Signature are the exact imported callees of Specification and
-Completion. The native assertion dictionary and inactive formal backing remain
-arbitrary; the full source-checked Append contract provides its update. -/
+/-- Package specification declarations and private state declarations both
+select the global branch of the original object reader. -/
 theorem object_call (source : InterpretedSource specification implementation scalarSpec packageSpec)
-    (reader : BooleanElaboration.Native.Reader) {text : Source} (valid : ValidText text)
-    (frame : ParserState) (framed : ReaderFrame text frame) (info : PackageBindings.Metadata)
-    (localObject : Bool) (prior : ApplicationNative.Locals) :
-    ObjectNative.body.eval (source.completion.objects.object reader).get
-      (ObjectNative.inputLocals prior text frame info localObject) =
-      objectStep (modelObjectCalls reader) text frame info localObject :=
-  source.completion.objects.object_meaning reader valid frame framed info localObject prior
+    (reader : BooleanElaboration.Native.Reader) (other : ScalarFunctions.Initializers.PackageObjectNative.Calls)
+    {text : Source} (valid : ValidText text) (frame : ParserState) (framed : ReaderFrame text frame)
+    (info : PackageBindings.Metadata) :
+    ScalarFunctions.Initializers.PackageObjectNative.run {other with base := (source.completion.objects.object reader).raw}
+      text frame info false ScalarFunctions.Initializers.PackageNoCalls.noFunctions =
+      ⟨objectStep (modelObjectCalls reader) text frame info false, PackageBindings.emptyStateSet⟩ := by
+  rw [source.completion.global_object_at, source.completion.object_at reader valid frame framed info false]
+
+/-- The physical Integer call inside that global branch supplies both
+fields of the recovered scalar value on its full native call domain. -/
+theorem object_integer_call (source : InterpretedSource specification implementation scalarSpec packageSpec)
+    (reader : BooleanElaboration.Native.Reader) :
+    ∃ physical : ScalarExpression.Native.OutputReader.FlatReader.Physical,
+      ∀ {text : Source} {names : ScalarExpression.Environment} {first after p : Nat},
+        ValidText text → ScalarExpression.ValidEnvironment text names → ScalarExpression.ValidMask text first after →
+        p ≤ text.length + 1 → physical.expressionAt (ScalarExpression.Native.valueFrame names first after {} [] true) text p true .allElements =
+          ⟨(source.completion.objects.object reader).raw.scalar text p names first after, ScalarReadEffects.noReads⟩ :=
+  ScalarFunctions.Initializers.PackageObjectNative.global_integers source.completion.objects.scalar
+    source.completion.objects.scalarSource.definitions
+
+/-- The ordinary local-declaration walker passes its explicit catalogue to
+Package_Object_At and receives the returned state reads with the frame. -/
+theorem local_object_call (source : InterpretedSource specification implementation scalarSpec packageSpec)
+    (file : ScalarFunctions.Occurrence.OriginalFile) (length : file.prefixBytes.length ≤ maxSourceLength)
+    (reader : BooleanElaboration.Native.Reader) (cells : ArrayBindings.InitializerCells.Storage)
+    (other : ScalarFunctions.ExpressionFunctions.PackageNative.OrdinaryCalls) (frame : ParserState)
+    (info : PackageBindings.Metadata) (catalog : ScalarFunctions.Visibility.Catalog) :
+    let calls := ScalarFunctions.Initializers.PackagePhysical.calls file reader cells
+    let value := (ScalarFunctions.Initializers.PackagePhysical.withObjects file length reader cells other).object
+      file.prefixBytes frame info true catalog
+    (⟨value.result, value.reads⟩ : ScalarFunctions.Initializers.PackageObjectNative.Result) =
+      ((ScalarFunctions.Initializers.PackageObjectNative.parsed calls
+        (ScalarFunctions.Initializers.PackageObjectNative.initial calls file.prefixBytes frame info true catalog)).map
+        (ScalarFunctions.Initializers.PackageObjectNative.finish calls)).getD {} :=
+  ScalarFunctions.Initializers.PackageObjectNative.completion_local source.source.object file length reader cells other frame info catalog
 
 theorem signature_call (source : InterpretedSource specification implementation scalarSpec packageSpec)
     (assertions : SignatureNative.Calls) (procedures : ApplicationPackageProcedure.ProcedureCalls)
@@ -129,6 +153,7 @@ theorem signature_call (source : InterpretedSource specification implementation 
       (fun store => source.completion.signature.call text outer info completing = SignatureNative.projectResult store) :=
   source.completion.signature.native assertions procedures backing prior valid outer framed info completing
 
+/-- Execution of the completion tree selected by this model library. -/
 theorem completion_call (source : InterpretedSource specification implementation scalarSpec packageSpec)
     (reader : BooleanElaboration.Native.Reader) (locals : ApplicationNative.Locals)
     (valid : ValidText (locals .source "text"))

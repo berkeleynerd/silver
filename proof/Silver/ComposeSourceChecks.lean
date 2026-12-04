@@ -75,7 +75,7 @@ theorem actual_string_helpers : StringHelperTranslation := by
   exact candidate_string_helpers
 
 theorem actual_boolean_declaration :
-    BooleanDeclarationNative.SourceChecks.Checked Source.outputBodyTokens := by
+    BooleanDeclarationTranslationFor Source.outputBodyTokens := by
   rw [Output.SourceBridge.actual_complete_shape.2.1]
   exact candidate_boolean_declaration
 

@@ -1,0 +1,269 @@
+{
+  "raw-nonmember": {
+    "run_id": "20261130T232837-e928a1700f1f",
+    "outcome": "success",
+    "duration_seconds": 9.741606081,
+    "scope": "Experimental native producer observation; no compiler-wide or Lean assurance claim",
+    "cpu_affinity": [
+      5
+    ],
+    "arguments": [
+      "gnatprove",
+      "-P",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/expression-functions-464-producer/package-main-task/input/program.gpr",
+      "--subdirs=explore/expression-main",
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=continue",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000",
+      "--no-loop-unrolling",
+      "--no-inlining",
+      "--debug-save-vcs"
+    ],
+    "tools": {
+      "alr": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alr/bin/alr",
+        "sha256": "2e2b8de009b793ad2aed10096e162649bbcc5b0711e3c21785ebe8a1261c5d64",
+        "version": "alr 2.1.1\n",
+        "version_sha256": "bc69cbe3b96c2a756c94be2d0a337991bcd628c1cc5601f7cbeeadef8dc16d6d"
+      },
+      "alt-ergo": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/alt-ergo",
+        "sha256": "b21825912f28802662caee0005e4ea761a5087ce8c21f4dae510ae21bcc34189",
+        "version": "Alt-Ergo version 2.6.1\n",
+        "version_sha256": "c8d12ab43af43ab9747a4d676c4001682865614eb10f9079b16043a872c0801c"
+      },
+      "cvc5": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/cvc5",
+        "sha256": "eb2f46a6bc5fb8a3c81b3387fecb0e68ef5ed1a0c0c5908557254ceb8091b232",
+        "version": "This is cvc5 version 1.3.2 [git 86cecd8 on branch HEAD]\ncompiled with GCC version 11.4.0\non Dec 12 2025 19:02:38\n\nCopyright (c) 2009-2025 by the authors and their institutional\naffiliations listed at https://cvc5.github.io/people.html\n\ncvc5 is open-source and is covered by the BSD license (modified).\n\nTHIS SOFTWARE IS PROVIDED AS-IS, WITHOUT ANY WARRANTIES.\nUSE AT YOUR OWN RISK.\n\nThis version of cvc5 is linked against the following non-(L)GPL'ed\nthird party libraries.\n\n  CaDiCaL - Simplified Satisfiability Solver\n  See https://github.com/arminbiere/cadical for copyright information.\n\n  Editline Library\n  See https://thrysoee.dk/editline\n  for copyright information.\n\n  SymFPU - The Symbolic Floating Point Unit\n  See https://github.com/martin-cs/symfpu/tree/CVC4 for copyright information.\n\nThis version of cvc5 is linked against the following third party\nlibraries covered by the LGPLv3 license.\nSee licenses/lgpl-3.0.txt for more information.\n\n  GMP - Gnu Multi Precision Arithmetic Library\n  See http://gmplib.org for copyright information.\n\n  LibPoly polynomial library\n  See https://github.com/SRI-CSL/libpoly for copyright and\n  licensing information.\n\ncvc5 is statically linked against these libraries. To recompile\nthis version of cvc5 with different versions of these libraries\nfollow the instructions on https://github.com/cvc5/cvc5/blob/main/INSTALL.md\n\nSee the file COPYING (distributed with the source code, and with\nall binaries) for the full cvc5 copyright, licensing, and (lack of)\nwarranty information.\n\n",
+        "version_sha256": "3442c8075b17209e60a2c33d8c8f6b077dc85df64ed55157fb764093b203bd5e"
+      },
+      "gcc": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/toolchains/gnat_native_16.1.0_9f74f58a/bin/gcc",
+        "sha256": "238f4adafcb1425c84da6519068fdfcf33e57e406fc793e2958a9238789900de",
+        "version": "gcc (GNAT-FSF-builds) 16.1.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "version_sha256": "6808b84b61eeddc8bcedf3687cec4875007df49c9c5ceface588062e8926764b"
+      },
+      "gnat2why": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/gnat2why",
+        "sha256": "343682de485bb151e1817615acebab5b185504efdf2b082f1647cd41a14241f1"
+      },
+      "gnatls": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/toolchains/gnat_native_16.1.0_9f74f58a/bin/gnatls",
+        "sha256": "cdd3e2c74ca7d1f1e395d25523c3e233b206a880e4064e822f8015044d1715e2",
+        "version": "GNATLS 16.1.0\nCopyright (C) 1992-2025, Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "version_sha256": "ab3b70e7381b9f2a7ad8112030afdebfefff21d59eddacc17fe1c6dd2ab3627c"
+      },
+      "gnatprove": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/bin/gnatprove",
+        "sha256": "544e6da2eedc24ce87d9200d44f61e8e789726466e81e68bf8935489d7f5323e",
+        "version": "FSF 16.1.0\nWhy3 for gnatprove version 1.8.2+git\n/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/alt-ergo: Alt-Ergo version 2.6.1\n/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/cvc5: This is cvc5 version 1.3.2 [git 86cecd8 on branch HEAD]\n/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/z3: Z3 version 4.15.4 - 64 bit\n",
+        "version_sha256": "2cea4f6a22a504ad9ac84cc33d8c50dc57c01407446c50700b7c68a92c5a93b9"
+      },
+      "gnatwhy3": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/gnatwhy3",
+        "sha256": "7c8c302f65a98e66159f6514045f4c2634aab5c556eea0a7d6fd1f39dc35a368"
+      },
+      "gprbuild": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/toolchains/gprbuild_26.0.1_e3f27f25/bin/gprbuild",
+        "sha256": "aff9fde5ca766d5497da9dec185cb8b96878206a0d02512aa5685e1e56d0a4d3",
+        "version": "GPRBUILD 26.0.0 (2026-04-15) (x86_64-pc-linux-gnu)\nCopyright (C) 2004-2026, AdaCore\nThis is free software; see the source for copying conditions.\nThere is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "version_sha256": "1b8e012ae0c0a5ec3979231f67666ff60523da207d7548048a7f276a32feb61f"
+      },
+      "python": {
+        "path": "/usr/bin/python3.14",
+        "sha256": "81d98c05d0d5ac32bc02a56e9354e7826556f94fbb2df9d399083ef38dbd1068",
+        "version": "3.14.8 (main, Oct  2 2026, 02:30:18) [GCC 14.2.0]",
+        "version_sha256": "486ab0abbd03b74c2361dfa1021fc022a3628d5600fb99894c954a6dea1495f0"
+      },
+      "why3server": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/why3server",
+        "sha256": "143e182d167d3e290c974770d0b84b5f59cf70bf331de5208a36bd650b386a80"
+      },
+      "z3": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/z3",
+        "sha256": "44c00197fc576e02775a493dad255a20bb41fa5b4c47378a5f9d090cbc1a25c5",
+        "version": "Z3 version 4.15.4 - 64 bit\n",
+        "version_sha256": "413a7dacad50549f54aad3c8fa0b904a5d591385069bfe5919cec9d7d460a5ba"
+      }
+    },
+    "inputs": {
+      "ops.ads": "15a97d03a0b26301f4411a7f466af8452d66ec12e9b6a4ac97834bbe43f57dbb",
+      "main.adb": "2a5a970bfc274e7e8607954ab876c72078e5cfcdddf6202d3dae6fd75df6a06f",
+      "program.gpr": "d16e84f5f11bc21e9870924e04c3d95de2ad28df682efbcae0032b4672462fb8",
+      "bundle.adb": "ebe22b89e7a906c2503bde0a10240441b4cf2ee481d1c88be203cda77d29f6fd",
+      "ops.adb": "a073e5f18967a56974ffe8fd77518be96f0157759813827b307e38169b70a61e"
+    }
+  },
+  "admitted": {
+    "run_id": "20261130T233042-f290d042986c",
+    "outcome": "success",
+    "duration_seconds": 6.082292783,
+    "scope": "Experimental native producer observation; no compiler-wide or Lean assurance claim",
+    "cpu_affinity": [
+      5
+    ],
+    "arguments": [
+      "gnatprove",
+      "-P",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/expression-functions-464-producer/package-main-task-silver/input/program.gpr",
+      "--subdirs=explore/expression-main",
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=continue",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000",
+      "--no-loop-unrolling",
+      "--no-inlining",
+      "--debug-save-vcs"
+    ],
+    "tools": {
+      "alr": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alr/bin/alr",
+        "sha256": "2e2b8de009b793ad2aed10096e162649bbcc5b0711e3c21785ebe8a1261c5d64",
+        "version": "alr 2.1.1\n",
+        "version_sha256": "bc69cbe3b96c2a756c94be2d0a337991bcd628c1cc5601f7cbeeadef8dc16d6d"
+      },
+      "alt-ergo": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/alt-ergo",
+        "sha256": "b21825912f28802662caee0005e4ea761a5087ce8c21f4dae510ae21bcc34189",
+        "version": "Alt-Ergo version 2.6.1\n",
+        "version_sha256": "c8d12ab43af43ab9747a4d676c4001682865614eb10f9079b16043a872c0801c"
+      },
+      "cvc5": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/cvc5",
+        "sha256": "eb2f46a6bc5fb8a3c81b3387fecb0e68ef5ed1a0c0c5908557254ceb8091b232",
+        "version": "This is cvc5 version 1.3.2 [git 86cecd8 on branch HEAD]\ncompiled with GCC version 11.4.0\non Dec 12 2025 19:02:38\n\nCopyright (c) 2009-2025 by the authors and their institutional\naffiliations listed at https://cvc5.github.io/people.html\n\ncvc5 is open-source and is covered by the BSD license (modified).\n\nTHIS SOFTWARE IS PROVIDED AS-IS, WITHOUT ANY WARRANTIES.\nUSE AT YOUR OWN RISK.\n\nThis version of cvc5 is linked against the following non-(L)GPL'ed\nthird party libraries.\n\n  CaDiCaL - Simplified Satisfiability Solver\n  See https://github.com/arminbiere/cadical for copyright information.\n\n  Editline Library\n  See https://thrysoee.dk/editline\n  for copyright information.\n\n  SymFPU - The Symbolic Floating Point Unit\n  See https://github.com/martin-cs/symfpu/tree/CVC4 for copyright information.\n\nThis version of cvc5 is linked against the following third party\nlibraries covered by the LGPLv3 license.\nSee licenses/lgpl-3.0.txt for more information.\n\n  GMP - Gnu Multi Precision Arithmetic Library\n  See http://gmplib.org for copyright information.\n\n  LibPoly polynomial library\n  See https://github.com/SRI-CSL/libpoly for copyright and\n  licensing information.\n\ncvc5 is statically linked against these libraries. To recompile\nthis version of cvc5 with different versions of these libraries\nfollow the instructions on https://github.com/cvc5/cvc5/blob/main/INSTALL.md\n\nSee the file COPYING (distributed with the source code, and with\nall binaries) for the full cvc5 copyright, licensing, and (lack of)\nwarranty information.\n\n",
+        "version_sha256": "3442c8075b17209e60a2c33d8c8f6b077dc85df64ed55157fb764093b203bd5e"
+      },
+      "gcc": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/toolchains/gnat_native_16.1.0_9f74f58a/bin/gcc",
+        "sha256": "238f4adafcb1425c84da6519068fdfcf33e57e406fc793e2958a9238789900de",
+        "version": "gcc (GNAT-FSF-builds) 16.1.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "version_sha256": "6808b84b61eeddc8bcedf3687cec4875007df49c9c5ceface588062e8926764b"
+      },
+      "gnat2why": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/gnat2why",
+        "sha256": "343682de485bb151e1817615acebab5b185504efdf2b082f1647cd41a14241f1"
+      },
+      "gnatls": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/toolchains/gnat_native_16.1.0_9f74f58a/bin/gnatls",
+        "sha256": "cdd3e2c74ca7d1f1e395d25523c3e233b206a880e4064e822f8015044d1715e2",
+        "version": "GNATLS 16.1.0\nCopyright (C) 1992-2025, Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "version_sha256": "ab3b70e7381b9f2a7ad8112030afdebfefff21d59eddacc17fe1c6dd2ab3627c"
+      },
+      "gnatprove": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/bin/gnatprove",
+        "sha256": "544e6da2eedc24ce87d9200d44f61e8e789726466e81e68bf8935489d7f5323e",
+        "version": "FSF 16.1.0\nWhy3 for gnatprove version 1.8.2+git\n/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/alt-ergo: Alt-Ergo version 2.6.1\n/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/cvc5: This is cvc5 version 1.3.2 [git 86cecd8 on branch HEAD]\n/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/z3: Z3 version 4.15.4 - 64 bit\n",
+        "version_sha256": "2cea4f6a22a504ad9ac84cc33d8c50dc57c01407446c50700b7c68a92c5a93b9"
+      },
+      "gnatwhy3": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/gnatwhy3",
+        "sha256": "7c8c302f65a98e66159f6514045f4c2634aab5c556eea0a7d6fd1f39dc35a368"
+      },
+      "gprbuild": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/toolchains/gprbuild_26.0.1_e3f27f25/bin/gprbuild",
+        "sha256": "aff9fde5ca766d5497da9dec185cb8b96878206a0d02512aa5685e1e56d0a4d3",
+        "version": "GPRBUILD 26.0.0 (2026-04-15) (x86_64-pc-linux-gnu)\nCopyright (C) 2004-2026, AdaCore\nThis is free software; see the source for copying conditions.\nThere is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "version_sha256": "1b8e012ae0c0a5ec3979231f67666ff60523da207d7548048a7f276a32feb61f"
+      },
+      "python": {
+        "path": "/usr/bin/python3.14",
+        "sha256": "81d98c05d0d5ac32bc02a56e9354e7826556f94fbb2df9d399083ef38dbd1068",
+        "version": "3.14.8 (main, Oct  2 2026, 02:30:18) [GCC 14.2.0]",
+        "version_sha256": "486ab0abbd03b74c2361dfa1021fc022a3628d5600fb99894c954a6dea1495f0"
+      },
+      "why3server": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/why3server",
+        "sha256": "143e182d167d3e290c974770d0b84b5f59cf70bf331de5208a36bd650b386a80"
+      },
+      "z3": {
+        "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/packages-416-proof-timeout/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/z3",
+        "sha256": "44c00197fc576e02775a493dad255a20bb41fa5b4c47378a5f9d090cbc1a25c5",
+        "version": "Z3 version 4.15.4 - 64 bit\n",
+        "version_sha256": "413a7dacad50549f54aad3c8fa0b904a5d591385069bfe5919cec9d7d460a5ba"
+      }
+    },
+    "inputs": {
+      "ops.ads": "15a97d03a0b26301f4411a7f466af8452d66ec12e9b6a4ac97834bbe43f57dbb",
+      "main.adb": "0cd9bb93f8cef86d035c138a8b01d8298105e99dc373891ee4b1bbe73f65660e",
+      "program.gpr": "d16e84f5f11bc21e9870924e04c3d95de2ad28df682efbcae0032b4672462fb8",
+      "ops.adb": "a073e5f18967a56974ffe8fd77518be96f0157759813827b307e38169b70a61e"
+    }
+  },
+  "admission": {
+    "command": [
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+      "check",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/expression-functions-464-producer/package-main-task-silver/input/main.adb"
+    ],
+    "stdout": "Accepted: silver.\n",
+    "stderr": "",
+    "returncode": 0,
+    "binary_sha256": "6594bfcb2e05fb4f25877731fc9f126eae9694303462cc5e8d0706c731d68053",
+    "delivery_commit": "deae95dbcc9cb945559b9ac1ec0884152f873513"
+  },
+  "delivery_tool_comparison": {
+    "alr": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alr/bin/alr",
+      "matches": true
+    },
+    "alt-ergo": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/alt-ergo",
+      "matches": true
+    },
+    "cvc5": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/cvc5",
+      "matches": true
+    },
+    "gcc": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/toolchains/gnat_native_16.1.0_9f74f58a/bin/gcc",
+      "matches": true
+    },
+    "gnat2why": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/gnat2why",
+      "matches": true
+    },
+    "gnatls": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/toolchains/gnat_native_16.1.0_9f74f58a/bin/gnatls",
+      "matches": true
+    },
+    "gnatprove": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/bin/gnatprove",
+      "matches": true
+    },
+    "gnatwhy3": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/gnatwhy3",
+      "matches": true
+    },
+    "gprbuild": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/toolchains/gprbuild_26.0.1_e3f27f25/bin/gprbuild",
+      "matches": true
+    },
+    "python": {
+      "path": "/usr/bin/python3.14",
+      "matches": true
+    },
+    "why3server": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/why3server",
+      "matches": true
+    },
+    "z3": {
+      "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.tools/linux-x86_64/alire/cache/releases/gnatprove_16.1.0_82528bef/libexec/spark/bin/z3",
+      "matches": true
+    }
+  }
+}

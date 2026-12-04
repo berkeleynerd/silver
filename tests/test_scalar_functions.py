@@ -1,4 +1,4 @@
-"""Closed scalar functions, full formal domains and assignment-only calls."""
+"""Closed scalar functions, full formal domains and typed expression calls."""
 from pathlib import Path
 import tempfile
 import unittest
@@ -67,7 +67,6 @@ class ScalarFunctionTests(unittest.TestCase):
             b'function F(X:in Integer)return Integer is begin return X;end Other;',
             b'function F(X:in Integer;x:in Integer)return Integer is begin return X;end F;',
             b'function F(X:in Integer)return Integer;',
-            b'function F(X:in Integer)return Integer is(X);',
         ):
             with self.subTest(declaration=declaration):
                 self.check(program(declaration, b'null;'), 2)
@@ -95,22 +94,26 @@ class ScalarFunctionTests(unittest.TestCase):
             with self.subTest(body=body):
                 self.check(program(declarations, body), 2)
 
-    def test_calls_are_whole_scalar_assignment_rhs_only(self) -> None:
+    def test_calls_compose_at_typed_expression_positions(self) -> None:
         declarations = IDENTITY + BOOLEAN + (
             b'R:Integer:=0;B:Boolean:=False;A:array(1..1)of Integer:=(1=>0);')
         for body in (
-            b'R:=(Id(1));', b'R:=(Id(1)+1);', b'R:=Id(Id(1));',
+            b'R:=(Id(1));', b'R:=Id(Id(1));',
             b'if Flip(True) then null;end if;',
             b'if Id(1)=1 then null;end if;', b'B:=not Flip(True);',
             b"Silver_IO.Put_Line(Integer'Image(Id(1)));",
             b'A(1):=Id(1);', b'for I in 1..Id(2) loop null;end loop;',
         ):
             with self.subTest(body=body):
-                self.check(program(declarations, body), 2)
+                self.check(program(declarations, body))
+        # The full Integer result remains unsafe for an added one, even when
+        # the particular actual and function body would return one.
+        self.check(program(declarations, b'R:=(Id(1)+1);'), 2)
         for initializer in (b'R:Integer:=Id(1);', b'B:Boolean:=Flip(True);'):
-            self.check(program(IDENTITY + BOOLEAN + initializer, b'null;'), 2)
+            self.check(program(IDENTITY + BOOLEAN + initializer, b'null;'))
         self.check(program(IDENTITY + b'function F(X:in Integer)return Integer is '
-                           b'begin return Id(X);end F;', b'null;'), 2)
+                           b'begin return Id(X);end F;', b'null;'))
+        self.check(program(b'function F(X:in Integer)return Integer is(X);', b'null;'))
 
     def test_full_formal_domain_is_checked_even_if_unused(self) -> None:
         unsafe = b'function F(X:in Integer)return Integer is begin return (X+1);end F;'
@@ -209,12 +212,14 @@ class ScalarFunctionTests(unittest.TestCase):
                 b'K:constant Integer:=A;begin A:=X;return K;end F;')
         self.check_full_route(program(body, b'null;'), kind='assigned', functions=('F',))
         for locals_ in (b'A:Integer:=X;', b'B:Boolean:=X=0;', b'A:Integer:=Outer;',
-                        b'A:Integer:=Id(0);', b'X:Integer:=0;',
+                        b'X:Integer:=0;',
                         b'subtype S is Integer range 0..9;A:S:=0;'):
             with self.subTest(locals=locals_):
                 self.check(program(b'Outer:Integer:=0;' + IDENTITY +
                                    b'function F(X:in Integer)return Integer is ' + locals_ +
                                    b'begin return X;end F;', b'null;'), 2)
+        self.check(program(IDENTITY + b'function F(X:in Integer)return Integer is '
+                           b'A:Integer:=Id(0);begin return A;end F;', b'null;'))
 
     def test_functions_cannot_capture_or_perform_effects(self) -> None:
         prefix = b'Outer:Integer:=0;function F(X:in Integer)return Integer is '

@@ -1,0 +1,141 @@
+{
+  "started_at": "2026-12-02T13:46:14.569543+00:00",
+  "finished_at": "2026-12-02T14:17:17.395039+00:00",
+  "elapsed_seconds": 1862.8255013399976,
+  "returncode": 0,
+  "activation": {
+    "model": "claude-fable-5-2",
+    "effort": "max"
+  },
+  "observed_models": [
+    "claude-fable-5-2"
+  ],
+  "tool_counts": {
+    "Grep": 52,
+    "Read": 95,
+    "Glob": 5
+  },
+  "successful_result": true,
+  "failure": null,
+  "result": {
+    "duration_api_ms": 1838912,
+    "stop_reason": "end_turn",
+    "session_id": "503803f7-3437-4622-96c2-c4d4543089f8",
+    "total_cost_usd": 22.493925400000002,
+    "usage": {
+      "input_tokens": 162,
+      "cache_creation_input_tokens": 713238,
+      "cache_read_input_tokens": 15804836,
+      "output_tokens": 166017,
+      "output_tokens_details": {
+        "thinking_tokens": 134910
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 713238,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 19332,
+          "cache_read_input_tokens": 355856,
+          "cache_creation_input_tokens": 4681,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4681
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-2": {
+        "inputTokens": 5282,
+        "outputTokens": 194647,
+        "cacheReadInputTokens": 16161107,
+        "cacheCreationInputTokens": 715414,
+        "webSearchRequests": 0,
+        "costUSD": 22.493925400000002,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 134910,
+        "cacheCreationEphemeral5mInputTokens": 2176,
+        "cacheCreationEphemeral1hInputTokens": 713238,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 154,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "# Review: physical scalar-reader source/contract connection (Silver #444/#470, `7baa9fd2ad`)\n\nRead-only review (Read, Glob, Grep). Nothing was built, proved or run; every statement comes from reading statements and bindings, and inferences are marked. Lean paths are under `proof/Silver/`; `adb:` means `src/silver_output_profile.adb`.\n\n## Answer\n\nThe connection is a genuine derivation. I found no desired-result premise, no renamed equivalence and no omitted recursive callee, and every call site passes the same workers their actual arguments.\n\nHowever, the two premise structures cannot both hold as stated. Two return clauses assert Ada result-subtype facts for argument values outside the Ada argument types, and the checked bodies copy those values into the result. Until two domain predicates are tightened, `PhysicalSource.library` and `PhysicalLibrary` deliver their conclusions vacuously. The repair is two conjuncts and two leaf lemmas, not an execution model.\n\n## Findings\n\n### F1 \u2014 High \u2014 Body equations contradict typed-result contracts outside the Ada argument types\n\nStatus: derived by reading; I did not compile a derivation of `False`.\n\n`Typed` interprets the result subtype, not a postcondition (`ScalarOutputReaderContractMeaning.lean:54-56`). It holds for the Ada function only when the arguments have their Ada types. Two argument components are left at unconstrained Lean types.\n\n**F1a: flow cells on no-user-calls frames**\n- **Domain:** `FrameDomain` constrains `f.facts` only when `role \u2260 .noUserCalls` (`ScalarCallConditionNativeIntegerContracts.lean:48-57`). `ActiveFlow.values` is an unconstrained `List Integer.Interval` (`PredicateFlowStorage.lean:13-15`).\n- **Equation:** `Execution.integer` (`ScalarCallPhysicalSource.lean:93`) gives `IntegerBodies.atom` (`ScalarCallPhysicalSourceInteger.lean:52-55`) on every such frame. The scalar branch returns `normalize (bindingAt f.names f.facts \u2026).bounds` (`ScalarOutputAtomSource.lean:90-93`, `ScalarFlowReader.lean:17-21`). `normalize` only canonicalises empty intervals (`IntegerIntervals.lean:57`).\n- **Contract:** `NativeContracts.integer` (`ScalarCallPhysicalSource.lean:107`) gives `VerifiedOn` on the same frames (`ScalarOutputReaderContractMeaning.lean:113-114`). `Verified.position .atom` asserts `out.Typed` (`:57-60`), hence `bounds.Bounded` (`ScalarPrecedenceResults.lean:15-16`).\n- **Witness:** text `x`, one binding spanning `[1,2)`, default catalogue, zero masks, empty array table, `declarationCount = 0`, `f.facts.values = [\u27e80, 2147483648\u27e9]`. The atom at `p = 1` has an out-of-range bound that the contract says is in range.\n- **Ada:** no conflict. The `Read_Atom` postcondition says nothing about `Bounds` (`adb:1321-1324`); the body reads `Facts.Values`, typed `Scalars.Interval` (`adb:1362`).\n- **Affected:** `PhysicalSource.library` (`ScalarCallPhysicalSource.lean:157-158`) and the draft `actualLibrary`. `PhysicalLibrary` is not reached by this instance, because its Integer clauses require `ValidFlow`.\n\n**F1b: package metadata in the catalogue, all roles**\n- **Domain:** `Workers.Inputs.valid` (`ScalarCallConditionNativeWorkers.lean:83-88`) and `FrameDomain` constrain `catalog.library` only by `completed \u2264 routines.length`. The existing `Metadata.Typed` (`PackageBindings.lean:270-278`) is not required.\n- **Equation:** `Execution.user` (`ScalarCallPhysicalSource.lean:94-98`) and `BodyEquations.user` (`ScalarCallPhysicalLibrary.lean:53-55`). A package call returns the routine's `resultBounds` verbatim (`ScalarOutputCallEffects.lean:118-124`, `ScalarCallSourceFormals.lean:13-17`); the only guard is non-emptiness.\n- **Contract:** `NativeContracts.user` asserts `v.Typed` (`ScalarCallPhysicalSource.lean:109-111`); `ReturnContracts.userType` asserts `ResultType` (`ScalarCallPhysicalLibrary.lean:76-77`).\n- **Witness:** any valid configuration with a successful package-function call, with that routine's `resultBounds` replaced by a nonempty out-of-range interval. Inference: I did not expand `routineLookupModel`; resolution is by name (`ScalarCallFunctionHeadNative.lean:54-85`).\n- **Affected:** this pair is inside `PhysicalLibrary` (`ScalarCallPhysicalLibrary.lean:86-88`), so that structure and `PackedReaders` are uninhabited as stated. `packed_catalogue_operands`, `packed_catalogue_input` and `PackedReaders.admitted` (`ScalarInitializerPackedContext.lean:49-92`) hold vacuously.\n\nThis is an over-wide Lean domain, not a semantic-answer assumption or a misreading of the Ada. It departs from `docs/trusted-boundary.md:1564-1569`, which keeps equations inside native domains including machine types.\n\n**Repair:**\n1. Add to `FrameDomain`, unconditionally: `f.facts.count \u2264 maxBindings \u2227 f.facts.model.scalars.Bounded`. This is the form already used at `PredicateNativeScalarHelpers.lean:516-519`. `frame_domain` gets it from `ValidFlow`; `default_frame_contracts` from the empty flow.\n2. Add `catalog.library.Typed` to `Workers.Inputs.valid` and `FrameDomain`. Other consumers already carry it (`ScalarProcedureCallNativeArguments.lean:27`, `ScalarInitializerMainStatementEntry.lean:31`).\n3. Pin both by proof: `UserCall.returned` is `Typed` under the repaired validity, and the scalar branch of `AtomSource.Value.eval` is `Typed` on the repaired `FrameDomain`.\n\n### F2 \u2014 Medium \u2014 The new provider has no inhabitant, and the per-context `ToolContract` model does not supply one\n\n- **What changed:** `model_tool_contract` quantifies over `context` (`ScalarInitializerPackedToolAssurance.lean:17`). A context `r.context \u2026` exists only if `PackedReaders` is inhabited. The previous library had a constructed inhabitant, `Library.canonical` (`ScalarInitializerStaticBooleanReaders.lean:201-203`); the new path substitutes `r.physical` and constructs no `r`.\n- **Is an unconditional joint provider required?** No. After F1, each clause is a checked-body denotation or a GNATprove-verified postcondition on the Ada domain. A Lean inhabitant for the user-call roles would re-prove GNATprove.\n- **Why it is still a concrete gap:** the missing witness let F1 through. The \"jointly inhabited\" wording at `docs/assurance.md:1324-1326` and `docs/trusted-boundary.md:1539-1540` must not be extended to this endpoint.\n- **Minimal missing witness (recommended, not blocking):** generalise `defaultPrimaryDomain` (`ScalarInitializerFlatDomains.lean:148-149`) from `TableFrame` to no-user-call `FrameDomain` frames. With `canonical_bodies`, `canonical_returns` and `canonical_refines` (`ScalarInitializerFlatWitness.lean:43-92`), that inhabits the Integer triple for the role `PackedReaders.defaults` uses. It fails today on F1a.\n\n### F3 \u2014 Low \u2014 Three clauses are not gated by the routine they interpret\n\n- **`NativeContracts.primitive`** (`ScalarCallPhysicalSource.lean:120`) has no token antecedent and is not a forward contract. It is the meaning of the scalar-helper primitives (`PredicateNativeScalarHelpers.lean:489-503`), derived elsewhere by `scalar_primitives` (`PredicateNativeLibraries.lean:92-119`). It is inhabited and independent of the source program. Derive it or move it under `Execution`.\n- **`StringExecution.step`** (`ScalarCallPhysicalSource.lean:80-84`) inlines `Literal_At` through `ValueAtom.read`. Its antecedent omits `LiteralSource.Checked`, which is in scope at `bodyEquations`. Add the antecedent.\n- **`Execution.user`** denotes the `Read_Many_Inputs` counted loop directly. The verified Static equality to `Input_Tail_Model` (`adb:7344-7346`) gates only `NativeContracts.user`. `modelTail_loop` (`ScalarCallInputTailSource.lean:60-70`) proves the two agree, so this is classification only against `docs/trusted-boundary.md:1504-1506`. Inference: inherited from the earlier user-call bridge.\n\n### F4 \u2014 Info \u2014 `file` and its floor are vestigial in the two source equations\n\n`Execution.user` and `ConditionExecution.relation` quantify `file`, but their right-hand sides use only `file.prefixBytes` (`ScalarCallReachedInputs.lean:10-13`, `ScalarCallOriginalReading.lean:159`). `.single a.text` has floor 1, so the user equation is assumed at every `p \u2265 1`. This creates no inconsistency. The packed floor is enforced only by the `started` hypotheses of the library theorems.\n\n### No finding\n\n- **`Selected`** applies to the single declared tree; no alternative renderings are quantified.\n- **Facade selection:** every field is an existing checked record over `Source.outputBodyTokens`. The draft itself is unvalidated.\n- **Unsound constructs:** no `axiom`, `sorry`, `Classical.choose` or `native_decide` in the physical family.\n\n## What is established\n\n- **Same tokens.** `Sources`, `Execution` and `NativeContracts` share one `tokens`. Each clause is an implication from that routine's own unique declaration (`SourceDeclarations.lean:48-123`) to a statement about the worker field of that name.\n- **Domains.** Integer clauses cover both signs, all read modes, cursors 0 to length+1, rejected values, Bounded interval cells and default frames. Condition and tail clauses cover their full Ada preconditions. String clauses cover the whole state domain, but only for the `Read_String_In_Flow` argument tuple. The only over-wide points are F1.\n- **Shared workers and arguments.** I compared `callFrame`, `integerAt`, `userAt`, `inputCalls` and `relationCalls` (`ScalarCallPhysicalLibrary.lean:20-44`) against the Ada sites:\n\n  | Site | Ada lines |\n  |---|---|\n  | `Read_Scalar_In_Flow` body | `adb:4631-4634` |\n  | `Relation_Model` operands | `adb:5471-5513` |\n  | `Read_String_In_Flow` body | `adb:4694-4700` |\n  | `Indexed_At`, `Image_At` Integer reads | `adb:2024-2050`, `adb:2336-2340` |\n  | `Read_Atom` user call | `adb:1369-1370` |\n  | Subscripts with `No_Elements` | `adb:1288-1293`, `adb:5131-5134` |\n\n- **Induction.** `physical_readers_from_relations` (`ScalarCallPhysicalReaders.lean:36-71`) is a strong induction. `RelationsFromIntegers` is derived in `RelationBodies.from_integers`. `InvocationFacts` never mentions the workers.\n- **Records.** Integer equality is on the full `FullResult`, and `readers` returns the full condition result. Nominal arrays go through `nominalMasked` and `arrayActualAfter`.\n\n## What `actualSources` and `library` mean\n\n- `actualSources` would establish that all 17 check records hold on the one complete token stream. It says nothing about any function.\n- `library s exec native` only projects `exec` and `native` onto the application domain. All content is in the parameters.\n\n## What remains a documented assumption\n\n- **`Execution`:** restricted-Ada interpretation. Each checked body equals its tree evaluation, with shared callees as worker fields and non-recursive helpers as Lean reference functions. That second part is coarser than the older per-library bridges and should be stated in the docs.\n- **`NativeContracts`:** the verified forward contracts and result subtypes \u2014 progress, typed results, read validity, and Static equalities between executables and ghost models.\n- **Binding:** the link between a worker field and the routine of that name is carried by these hypotheses.\n\n## Consumer requirements\n\n1. Instantiate both shells from one `library` value, and derive `PackedReaders.defaults` from the same `exec` and `native` via `default_frame_contracts`. No in-tree theorem does this yet.\n2. Supply `InvocationFacts`: `Tables` plus `storage`, with `s.cells` the actual `Initials` argument. `packedSite` makes this `rfl`; the single-file shell must match.\n3. Show `file.first \u2264 p` at every reached call. Cursor 0 and pre-floor cursors are outside the library theorems.\n4. Show `count = f.count` at every condition call (`ScalarCallConditionNativeWorkers.lean:110-111`).\n5. Supply `SameDeclarations` for the catalogue variants.\n6. Use `w.strings a f` only for `Read_String_In_Flow`. Direct `Expression_At` calls with other tuples (`adb:4197-4229`) need their own family.\n7. After F1, supply `catalog.library.Typed` at each site.\n8. Keep `Execution` and `NativeContracts` as explicit hypotheses in the final theorems.\n\n## Limits\n\n- F1 is not machine-confirmed.\n- I compared preconditions and call arguments, not token strings against Ada text.\n- Not expanded: `IntegerNative.reached_call`, `flat_expression`, `noncall_projection`, `ReachedContext`, `routineLookupModel`, `CharacterAtom.read`.\n- The `Valid_Context` / `Valid_Flow` comparison between Ada and Lean was partial.\n- The audit for Ada types missing from Lean domains covered flow, cells, names, arrays, local functions, subtypes, library, masks and watch. Other components are by inference.\n- The Main consumers and the draft's elaboration were not reviewed.",
+    "ttft_ms": 2126,
+    "type": "result",
+    "duration_ms": 1860845,
+    "uuid": "c69754eb-c898-4390-b60d-ea98695e30c2",
+    "ttft_stream_ms": 1465,
+    "time_to_request_ms": 140,
+    "first_content_frame_ms": 1465,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "model_usage_since_last_result": {
+      "claude-fable-5-2": {
+        "inputTokens": 5282,
+        "outputTokens": 194647,
+        "cacheReadInputTokens": 16161107,
+        "cacheCreationInputTokens": 715414,
+        "webSearchRequests": 0,
+        "costUSD": 22.493925400000002,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 134910,
+        "cacheCreationEphemeral5mInputTokens": 2176,
+        "cacheCreationEphemeral1hInputTokens": 713238,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "credential_expires_at": "2026-12-09T03:05:29.622Z",
+    "written_at": "2026-12-02T14:17:16.866Z"
+  }
+}

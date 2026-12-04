@@ -64,13 +64,15 @@ class ScalarProcedureTests(unittest.TestCase):
         self.check_full_route(program(prefix + b'X:=0;Y:=1;X:=Y;Y:=X;end P;', b'null;'),
                               kind='assigned', procedures={'P': ('X', 'Y')})
 
-    def test_prefix_cannot_read_any_output_or_call_a_function(self) -> None:
+    def test_prefix_calls_cannot_read_any_output(self) -> None:
         identity = b'function Id(N:in Integer)return Integer is begin return N;end Id;'
         prefix = identity + b'procedure P(X:out Integer;Y:out Integer)is begin '
         for body in (b'X:=X;Y:=0;', b'X:=Y;Y:=0;', b'X:=0;Y:=X;',
-                     b'X:=Id(0);Y:=0;'):
+                     b'X:=Id(X);Y:=0;', b'X:=Id(Y);Y:=0;', b'X:=0;Y:=Id(X);'):
             with self.subTest(body=body):
                 self.check(program(prefix + body + b'end P;', b'null;'), 2)
+        self.check_full_route(program(prefix + b'X:=Id(0);Y:=Id(1);end P;', b'null;'),
+                              kind='assigned', functions=('Id',), procedures={'P': ('X', 'Y')})
         # An unavailable formal must still hide the identically named outer object.
         self.check(program(b'X:Integer:=7;' + RESET.replace(b'X:=0;', b'X:=X;'),
                            b'null;'), 2)

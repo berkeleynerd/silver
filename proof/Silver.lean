@@ -1,11 +1,15 @@
 module
 
 public import Silver.ApplicationUnits
-public import Silver.ApplicationPackageOriginalSourceAssurance
+public import Silver.ApplicationPackageSourceActual
+-- Conditional package model and its concrete library instance.
 public import Silver.ApplicationPackageModelImports
 public import Silver.PackageDefinitions
+-- Current admitted-language source and physical worker endpoints.
+public import Silver.ScalarExpressionCurrentSourceEndpoints
 
 public import Silver.Source
+-- Retained conditional model lemmas; not the current scanner interpretation.
 public import Silver.PredicateCorrespondence
 public import Silver.PredicateNativeSourceBridge
 public import Silver.PathFactsSourceBridge

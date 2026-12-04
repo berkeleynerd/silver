@@ -28,90 +28,36 @@ theorem tableReadFuel_correspondence {text : Source} {names : Environment}
   induction fuel generalizing position allowSign arrayReads initials elaborating with
   | zero => rfl
   | succ fuel ih =>
-      have firstBounds := skip_bounds text position bound
-      rw [tableReadFuel]
-      simp only [tableReadStep, ArrayGrammar.parseFuel]
-      split
-      · rfl
-      · rename_i validFirst
-        by_cases group : Cursor.byteAt text (skip text position) = 40
-        · simp only [group, ne_eq, not_true_eq_false, ↓reduceIte, tableGroupStep]
-          have innerBounds := skip_bounds text (skip text position + 1) (by omega)
-          split
-          · rfl
-          · rename_i validInner
-            split
-            · simp only [tableUnaryStep, unaryStep]
-              have nextBounds := skip_bounds text (skip text (skip text position + 1) + 1) (by omega)
-              split
-              · rw [literal_table_correspondence arrays initials elaborating, close_table_correspondence arrays initials elaborating]
-              · rw [ih initialsValid elaborating _ _ arrayReads nextBounds.2, unary_table_correspondence arrays initials elaborating, close_table_correspondence arrays initials elaborating]
-            · simp only [tableCompoundStep, compoundStep, ih initialsValid elaborating _ _ arrayReads innerBounds.2]
-              cases leftFound : ArrayGrammar.parseFuel fuel text (skip text (skip text position + 1)) names arrays
-                  maskFirst maskAfter true arrayReads with
-              | none => simp [ArrayGrammar.summarize, invalid, skip]
-              | some left =>
-                  have leftBounds := ArrayGrammar.parseFuel_bounds innerBounds.2 leftFound
-                  have nextBounds := skip_bounds text left.after leftBounds.2
-                  by_cases rejected : (ArrayGrammar.summarize names arrays initials elaborating (some left)).after = 0
-                  · rw [summarizeTable_zero arrays initials elaborating rejected]
-                    simp only [show skip text invalid.after = 0 from by simp [skip, invalid],
-                      ↓reduceIte, true_or]
-                    dsimp only [Bind.bind, Option.bind]
-                    split
-                    · rfl
-                    · split
-                      · rw [parenthesized_table_correspondence arrays initials elaborating names left _ (by omega) (by omega), rejected]
-                        rfl
-                      · split
-                        · rfl
-                        · rename_i supported
-                          have operatorBounds := binaryAfter_bounds supported
-                          cases rightFound : ArrayGrammar.parseFuel fuel text (binaryAfter text (skip text left.after)) names arrays
-                              maskFirst maskAfter false arrayReads with
-                          | none => rfl
-                          | some right =>
-                              have rightBounds := ArrayGrammar.parseFuel_bounds (by omega) rightFound
-                              change invalid = ArrayGrammar.summarize names arrays initials elaborating (close text (binary left right _))
-                              rw [← close_table_correspondence arrays initials elaborating, ← binary_table_correspondence arrays initials elaborating names left right _
-                                (by omega) (by omega), summarizeTable_zero arrays initials elaborating rejected,
-                                binary_invalid_left, close_invalid]
-                  · obtain ⟨original, bounds, same, originalPositive, leavesBound, inferred, summarized⟩ :=
-                      ArrayGrammar.summarize_success rejected
-                    have originalEq : original = left := by simpa using same.symm
-                    subst original
-                    have summarizedAfter : (ArrayGrammar.summarize names arrays initials elaborating (some left)).after = left.after := by rw [summarized]
-                    rw [summarizedAfter]
-                    dsimp only [Bind.bind, Option.bind]
-                    split
-                    · rfl
-                    · split
-                      · rw [parenthesized_table_correspondence arrays initials elaborating names left _ (by omega) (by omega)]
-                        simp only [rejected, ↓reduceIte]
-                      · split
-                        · rfl
-                        · rename_i supported
-                          have operatorBounds := binaryAfter_bounds supported
-                          rw [ih initialsValid elaborating _ _ arrayReads operatorBounds.2]
-                          cases rightFound : ArrayGrammar.parseFuel fuel text (binaryAfter text (skip text left.after)) names arrays
-                              maskFirst maskAfter false arrayReads with
-                          | none => simp [ArrayGrammar.summarize, binary_invalid_right, close_invalid]
-                          | some right =>
-                              have rightBounds := ArrayGrammar.parseFuel_bounds (by omega) rightFound
-                              change closeResult text (binaryResult (ArrayGrammar.summarize names arrays initials elaborating (some left))
-                                (ArrayGrammar.summarize names arrays initials elaborating (some right)) _) = _
-                              rw [binary_table_correspondence arrays initials elaborating names left right _ (by omega) (by omega),
-                                close_table_correspondence arrays initials elaborating]
-        · simp only [group, ne_eq, not_false_eq_true, ↓reduceIte]
-          change tableAtomStep (@tableReadFuel fuel) text (skip text position) names maskFirst maskAfter
-              allowSign arrays initials elaborating arrayReads =
-            ArrayGrammar.summarize names arrays initials elaborating
-              (tableAtomSyntax fuel text (skip text position) names arrays maskFirst maskAfter allowSign arrayReads)
-          apply tableAtomStep_correspondence valid metadata initialsValid fuel (skip text position)
-            maskFirst maskAfter allowSign elaborating arrayReads (by omega) (by omega)
-            (table_skip_idempotent text position) (@tableReadFuel fuel)
-          intro next advanced nextBound
-          exact ih (by simp [ArrayBindings.ValidInitials]) false next true .noElements nextBound
+      let syntaxChild := fun (mode : ArrayReadMode) q =>
+        ArrayGrammar.parseFuel fuel text q names arrays maskFirst maskAfter true mode
+      let syntaxAtom := ArrayGrammar.tableAtom text names arrays maskFirst maskAfter syntaxChild arrayReads
+      have children (mode : ArrayReadMode) : Precedence.SourceBounds text (fun q v => syntaxChild mode q = some v) :=
+        fun _ _ b h => ArrayGrammar.parseFuel_bounds b h
+      let nativeAtom := fun q =>
+        let first := skip text q
+        if first = 0 ∨ first > text.length then invalid else
+          tableAtomStep (@tableReadFuel fuel) text first names maskFirst maskAfter false arrays initials elaborating arrayReads
+      rw [table_summary]
+      simp only [tableReadFuel, tableReadStep, ArrayGrammar.parseFuel, Precedence.readNested]
+      apply checkedNestedStep_summary names (ArrayBindings.viewRanges arrays.items initials elaborating (ranges names))
+        (atom := nativeAtom)
+        (child := fun q => tableReadFuel fuel text q names maskFirst maskAfter true arrays initials elaborating arrayReads)
+        (atomSyntax := syntaxAtom) (childSyntax := syntaxChild arrayReads)
+        (ArrayGrammar.tableAtom_bounds children arrayReads) (children arrayReads) _ _ bound allowSign
+      · intro q within
+        dsimp only
+        rw [← table_summary]
+        unfold nativeAtom syntaxAtom ArrayGrammar.tableAtom
+        dsimp only
+        split
+        · rfl
+        · rename_i good
+          exact tableAtomStep_correspondence valid metadata initialsValid fuel (skip text q)
+            maskFirst maskAfter false elaborating arrayReads (by omega) (by omega)
+            (table_skip_idempotent text q) (@tableReadFuel fuel)
+            (fun next _ b => ih (by simp [ArrayBindings.ValidInitials]) false next true .noElements b)
+      · intro q within
+        simpa only [table_summary] using ih initialsValid elaborating q true arrayReads within
 
 theorem tableReadFuel_eq_read {text : Source} {names : Environment}
     (valid : ValidEnvironment text names) {arrays : ArrayBindings.Table}

@@ -80,17 +80,6 @@ theorem scalarAtom_skip_not_dot {text names maskFirst maskAfter allowSign positi
   change Cursor.byteAt text (QualifiedNames.skip text (QualifiedNames.skip text position)) ≠ 46 at found
   rwa [QualifiedNames.skip_idempotent] at found
 
-private theorem scalarSyntax_boundary {text names maskFirst maskAfter allowSign position value limit}
-    (source : ScalarExpression.SyntaxAt text names maskFirst maskAfter allowSign position value) :
-    NameBoundary text position limit := by
-  apply NameBoundary.ofByte
-  cases source with
-  | atom _ _ _ atom => exact scalarAtom_skip_not_dot atom
-  | signed opened | unary opened | grouped opened | binary opened =>
-      have starts := opened.2.2.1
-      change Cursor.byteAt text (skipAt text position) = 40 at starts
-      omega
-
 theorem ActualNameFreeTrace.scalarOperator {text : Source}
     {position finish limit targetFirst targetAfter : Nat}
     (trace : ActualNameFreeTrace text limit targetFirst targetAfter position)
@@ -182,9 +171,201 @@ theorem integerMentions_binary {left right result : ScalarExpression.Parsed} {op
   unfold ScalarExpression.binary at source
   repeat' first | split at source | (cases source <;> simp [integerMentions, leftFree, rightFree])
 
-/-- The lexical scanner follows every scalar expression production. Each
-binding read is excluded using lookup identity, and the resulting trace starts
-at the actual expression end, ready for the enclosing grammar. -/
+open ScalarExpression.Precedence
+
+/-- A grammar fragment supplies the token boundary needed by a preceding word
+and advances the name scanner over exactly the original source span. -/
+structure ScalarTraceGrammar (text : Source) (limit targetFirst targetAfter target : Nat)
+    (syntaxAt : Nat → ScalarExpression.Parsed → Prop) : Prop where
+  bounds : SourceBounds text syntaxAt
+  first : ∀ {p v}, syntaxAt p v → Cursor.byteAt text (ScalarExpression.skip text p) ≠ 46
+  traverse : ∀ {p v}, syntaxAt p v → p ≤ text.length + 1 → v.after ≤ limit →
+    ActualNameFreeTrace text limit targetFirst targetAfter p →
+    integerMentions target v.expression = false ∧ ActualNameFreeTrace text limit targetFirst targetAfter v.after
+
+theorem precedenceExpression_first {text : Source} {Primary : Nat → ScalarExpression.Parsed → Prop}
+    (first : ∀ {p v}, Primary p v → Cursor.byteAt text (ScalarExpression.skip text p) ≠ 46)
+    {sign p v} (reading : ScalarExpression.Precedence.ExpressionAt text Primary sign p v) :
+    Cursor.byteAt text (ScalarExpression.skip text p) ≠ 46 := by
+  have factor {p v} (source : ScalarExpression.Precedence.FactorAt text Primary p v) :
+      Cursor.byteAt text (ScalarExpression.skip text p) ≠ 46 := by
+    cases source with
+    | primary _ item => exact first item
+    | absolute word _ => obtain ⟨_, spelling⟩ := word.identifier; exact identifier_not_dot spelling
+  cases reading with
+  | expression head _ =>
+    cases head with
+    | ordinary _ _ _ item =>
+      cases item with
+      | term h _ =>
+        simpa only [show ScalarExpression.skip = QualifiedNames.skip from rfl, QualifiedNames.skip_idempotent] using factor h
+    | minimum _ _ minus _ _ => omega
+    | signed _ _ permission _ _ => change ScalarExpression.Sign _ at permission; rcases permission with plus | minus <;> omega
+
+namespace ScalarTraceGrammar
+
+variable {text : Source} {limit targetFirst targetAfter target : Nat}
+variable {Atom Group Primary Operand : Nat → ScalarExpression.Parsed → Prop}
+
+private theorem symbol_span {p byte q : Nat} (token : ScalarExpression.SymbolAt text p byte q)
+    (bounded : p ≤ text.length + 1) : p < q ∧ q ≤ text.length + 1 := by
+  obtain ⟨same, present⟩ := ScalarExpression.symbolAt_iff.mp token
+  rw [← same] at present ⊢
+  exact ScalarExpression.symbol_bounds bounded present
+
+theorem primary (atom : ScalarTraceGrammar text limit targetFirst targetAfter target Atom)
+    (group : ScalarTraceGrammar text limit targetFirst targetAfter target Group) :
+    ScalarTraceGrammar text limit targetFirst targetAfter target (PrimaryAt text Atom Group) where
+  bounds := PrimaryAt.bounds atom.bounds group.bounds
+  first := by
+    intro p v source
+    cases source with
+    | atom _ item => exact atom.first item
+    | grouped opening _ _ => have byte := opening.2.2.1; omega
+  traverse := by
+    intro p v source bounded last trace
+    cases source with
+    | atom _ item => exact atom.traverse item bounded last trace
+    | grouped opening item closing =>
+      have opened := symbol_span opening bounded
+      have inner := group.bounds _ _ opened.2 item
+      have closed := symbol_span closing inner.2
+      dsimp only at last ⊢
+      have afterOpen := trace.scalarSymbol opening (by unfold OrdinarySymbol; decide) bounded (by omega)
+      obtain ⟨free, afterInner⟩ := group.traverse item opened.2 (by omega) afterOpen
+      exact ⟨free, afterInner.scalarSymbol closing (by unfold OrdinarySymbol; decide) inner.2 last⟩
+
+theorem factor (primary : ScalarTraceGrammar text limit targetFirst targetAfter target Primary) :
+    ScalarTraceGrammar text limit targetFirst targetAfter target (FactorAt text Primary) where
+  bounds := FactorAt.bounds primary.bounds
+  first := by
+    intro p v source
+    cases source with
+    | primary _ item => exact primary.first item
+    | absolute word _ => obtain ⟨_, spelling⟩ := word.identifier; exact identifier_not_dot spelling
+  traverse := by
+    intro p v source bounded last trace
+    cases source with
+    | primary _ item => exact primary.traverse item bounded last trace
+    | absolute word item =>
+      obtain ⟨_, identifier⟩ := word.identifier
+      have first := ScalarExpression.skip_bounds text p bounded
+      have span := word.bounds
+      have inner := primary.bounds _ _ span.2 item
+      dsimp only at last ⊢
+      have afterWord := (trace.identifier (by omega) rfl (Nat.ne_of_gt word.positive)
+        identifier (by omega) (.ofByte (primary.first item))).2
+      exact primary.traverse item span.2 last afterWord
+
+theorem tail (child : ScalarTraceGrammar text limit targetFirst targetAfter target Operand)
+    {level left result} (reading : TailAt text level Operand left result)
+    (bounded : left.after ≤ text.length + 1) (last : result.after ≤ limit)
+    (free : integerMentions target left.expression = false)
+    (trace : ActualNameFreeTrace text limit targetFirst targetAfter left.after) :
+    integerMentions target result.expression = false ∧ ActualNameFreeTrace text limit targetFirst targetAfter result.after := by
+  induction reading with
+  | stop => exact ⟨free, trace⟩
+  | next token item join rest ih =>
+    have operator := ScalarExpression.binaryToken_bounds token.terminal
+    have span := child.bounds _ _ operator.2.2 item
+    have same := ScalarExpression.binary_result join
+    have next := rest.bounds child.bounds (by omega)
+    have afterOperator := trace.scalarOperator token.terminal bounded (by omega) (.ofByte (child.first item))
+    obtain ⟨rightFree, afterRight⟩ := child.traverse item operator.2.2 (by omega) afterOperator
+    apply ih (by omega) last (integerMentions_binary join free rightFree)
+    rwa [same]
+
+theorem term (primary : ScalarTraceGrammar text limit targetFirst targetAfter target Primary) :
+    ScalarTraceGrammar text limit targetFirst targetAfter target (TermAt text Primary) where
+  bounds := TermAt.bounds primary.bounds
+  first := by
+    intro p v source
+    cases source with
+    | term head _ => exact (factor primary).first head
+  traverse := by
+    intro p v source bounded last trace
+    cases source with
+    | term head rest =>
+      have factors := factor primary
+      have span := factors.bounds _ _ bounded head
+      have finalSpan := rest.bounds factors.bounds span.2
+      obtain ⟨free, afterHead⟩ := factors.traverse head bounded (by omega) trace
+      exact tail factors rest span.2 last free afterHead
+
+theorem signedTerm (primary : ScalarTraceGrammar text limit targetFirst targetAfter target Primary) (sign : Bool) :
+    ScalarTraceGrammar text limit targetFirst targetAfter target (SignedTermAt text Primary sign) where
+  bounds := SignedTermAt.bounds primary.bounds sign
+  first := by
+    intro p v source
+    cases source with
+    | ordinary _ _ _ item =>
+      simpa only [show ScalarExpression.skip = QualifiedNames.skip from rfl, QualifiedNames.skip_idempotent]
+        using (term primary).first item
+    | minimum _ _ minus _ _ => omega
+    | signed _ _ sign _ _ => change ScalarExpression.Sign _ at sign; rcases sign with plus | minus <;> omega
+  traverse := by
+    intro p v source bounded last trace
+    have first := ScalarExpression.skip_bounds text p bounded
+    cases source with
+    | ordinary nonzero _ _ item =>
+      have terms := term primary
+      have span := terms.bounds _ _ first.2 item
+      exact terms.traverse item first.2 last (trace.skipped nonzero (by change ScalarExpression.skip text p < limit; omega) bounded)
+    | minimum nonzero within minus number _ =>
+      have numberSpan := ScalarLiteral.integer_bounds number
+      have start := ScalarExpression.skip_bounds text (ScalarExpression.skip text p + 1) (by omega)
+      dsimp only at last ⊢
+      have signed := trace.scalarSymbol (⟨nonzero, within, minus, rfl⟩ : ScalarExpression.SymbolAt text p 45 _)
+        (by unfold OrdinarySymbol; decide) bounded (by omega)
+      exact ⟨rfl, signed.number (by omega) rfl number last⟩
+    | signed nonzero within permitted _ item =>
+      have terms := term primary
+      have start := ScalarExpression.skip_bounds text (ScalarExpression.skip text p + 1) (by omega)
+      have span := terms.bounds _ _ start.2 item
+      change ScalarExpression.Sign _ at permitted
+      simp only [ScalarExpression.unary] at last ⊢
+      have atSign := trace.skipped nonzero (by change ScalarExpression.skip text p < limit; omega) bounded
+      have signed := atSign.scalarSign (skipAt_idempotent _ _) permitted (by change ScalarExpression.skip text p < limit; omega)
+      have atTerm := signed.skipped (by change ScalarExpression.skip text (ScalarExpression.skip text p + 1) ≠ 0; omega)
+        (by change ScalarExpression.skip text (ScalarExpression.skip text p + 1) < limit; omega)
+        (by change ScalarExpression.skip text p + 1 ≤ text.length + 1; omega)
+      obtain ⟨free, afterTerm⟩ := terms.traverse item start.2 last atTerm
+      refine ⟨?_, afterTerm⟩
+      split <;> exact free
+
+theorem expression (primary : ScalarTraceGrammar text limit targetFirst targetAfter target Primary) (sign : Bool) :
+    ScalarTraceGrammar text limit targetFirst targetAfter target (ExpressionAt text Primary sign) where
+  bounds := ExpressionAt.bounds primary.bounds sign
+  first := by
+    intro p v source
+    cases source with
+    | expression head _ => exact (signedTerm primary sign).first head
+  traverse := by
+    intro p v source bounded last trace
+    cases source with
+    | expression head rest =>
+      have signed := signedTerm primary sign
+      have terms := term primary
+      have span := signed.bounds _ _ bounded head
+      have tailSpan := rest.bounds terms.bounds span.2
+      obtain ⟨free, afterHead⟩ := signed.traverse head bounded (by omega) trace
+      exact tail terms rest span.2 last free afterHead
+
+theorem nested {Mode : Type} {Atoms : AtomGrammar Mode}
+    (leaf : ∀ Child, (∀ m, ScalarTraceGrammar text limit targetFirst targetAfter target (Child m)) →
+      ∀ m, ScalarTraceGrammar text limit targetFirst targetAfter target (Atoms Child m))
+    (depth : Nat) : ∀ mode sign,
+      ScalarTraceGrammar text limit targetFirst targetAfter target (nestedDepth text Atoms depth mode sign) := by
+  induction depth with
+  | zero =>
+    intro mode sign
+    exact ⟨fun _ _ _ h => False.elim h, fun h => False.elim h, fun h => False.elim h⟩
+  | succ depth ih =>
+    intro mode sign
+    exact expression (primary (leaf _ (fun m => ih m true) mode) (ih mode true)) sign
+
+end ScalarTraceGrammar
+
 theorem ActualNameFreeTrace.scalarSyntax {text : Source} {names : ScalarExpression.Environment}
     {maskFirst maskAfter position target limit targetFirst targetAfter : Nat}
     {allowSign : Bool} {value : ScalarExpression.Parsed}
@@ -194,58 +375,12 @@ theorem ActualNameFreeTrace.scalarSyntax {text : Source} {names : ScalarExpressi
     (targetFound : ScalarExpression.lookup text names targetFirst targetAfter = target) :
     integerMentions target value.expression = false ∧
       ActualNameFreeTrace text limit targetFirst targetAfter value.after := by
-  induction source with
-  | @atom position allowSign value positive within _ atom =>
-      have first := ScalarExpression.skip_bounds text position positionBound
-      have progress := ScalarExpression.atom_bounds first.2 (ScalarExpression.atom_complete first.2 atom)
-      exact (trace.skipped positive (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) positionBound).scalarAtom atom first.2
-        finishBound targetFound
-  | @signed position value finish closed allowSign opened sign number closing =>
-      have start := ScalarExpression.opens_bounds positionBound opened
-      have numberBounds := ScalarLiteral.integer_bounds number
-      have next := ScalarExpression.skip_bounds text (ScalarExpression.inner text position + 1) (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
-      have closeSkip := ScalarExpression.skip_bounds text finish numberBounds.2.1
-      have closed := closing.2.2.2
-      have innerTrace := trace.scalarOpening opened positionBound (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
-      have signTrace := innerTrace.scalarSign (skipAt_idempotent _ _) sign (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
-      have afterNumber := signTrace.number (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) rfl number (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
-      exact ⟨rfl, afterNumber.scalarSymbol closing (by unfold OrdinarySymbol; decide) numberBounds.2.1 finishBound⟩
-  | @unary position closed allowSign value opened sign _ child closing ih =>
-      have start := ScalarExpression.opens_bounds positionBound opened
-      have next := ScalarExpression.skip_bounds text (ScalarExpression.inner text position + 1) (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
-      have childBounds := ScalarExpression.syntax_bounds next.2 child
-      have closeSkip := ScalarExpression.skip_bounds text value.after childBounds.2.2
-      have closed := closing.2.2.2
-      have innerTrace := trace.scalarOpening opened positionBound (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
-      have signTrace := innerTrace.scalarSign (skipAt_idempotent _ _) sign (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
-      have childTrace := signTrace.skipped (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
-      obtain ⟨free, afterChild⟩ := ih childTrace next.2 (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
-      refine ⟨?_, afterChild.scalarSymbol closing (by unfold OrdinarySymbol; decide) childBounds.2.2 finishBound⟩
-      simp only [ScalarExpression.unary]
-      split <;> exact free
-  | @grouped position closed allowSign value opened _ child closing ih =>
-      have start := ScalarExpression.opens_bounds positionBound opened
-      have childBounds := ScalarExpression.syntax_bounds (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) child
-      have closeSkip := ScalarExpression.skip_bounds text value.after childBounds.2.2
-      have closed := closing.2.2.2
-      obtain ⟨free, afterChild⟩ := ih (trace.scalarOpening opened positionBound (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega))
-        (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
-      exact ⟨free, afterChild.scalarSymbol closing (by unfold OrdinarySymbol; decide) childBounds.2.2 finishBound⟩
-  | @binary position closed operatorEnd allowSign left right combined opened _ leftSource _ _ operator rightSource combination closing ihl ihr =>
-      have start := ScalarExpression.opens_bounds positionBound opened
-      have leftBounds := ScalarExpression.syntax_bounds (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) leftSource
-      have operatorSkip := ScalarExpression.skip_bounds text left.after leftBounds.2.2
-      have operatorBounds := ScalarExpression.binaryToken_bounds operator
-      have rightBounds := ScalarExpression.syntax_bounds operatorBounds.2.2 rightSource
-      have same := ScalarExpression.binary_result combination
-      have closeSkip := ScalarExpression.skip_bounds text combined.after (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
-      have closed := closing.2.2.2
-      obtain ⟨leftFree, afterLeft⟩ := ihl (trace.scalarOpening opened positionBound (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega))
-        (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
-      obtain ⟨rightFree, afterRight⟩ := ihr (afterLeft.scalarOperator operator leftBounds.2.2 (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) (scalarSyntax_boundary rightSource))
-        operatorBounds.2.2 (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega)
-      refine ⟨by simpa only using integerMentions_binary combination leftFree rightFree, ?_⟩
-      rw [← same] at afterRight
-      exact afterRight.scalarSymbol closing (by unfold OrdinarySymbol; decide) (by (try dsimp only [ScalarExpression.inner] at *); (try simp only [skipAt_eq_scalarSkip] at *); omega) finishBound
+  obtain ⟨depth, reading⟩ := source
+  have atoms : ScalarTraceGrammar text limit targetFirst targetAfter target
+      (ScalarExpression.AtomAt text names maskFirst maskAfter false) :=
+    ⟨fun p v b h => ScalarExpression.atom_bounds b (ScalarExpression.atom_complete b h),
+     atom_not_dot, fun source bound finish tr => tr.scalarAtom source bound finish targetFound⟩
+  exact (ScalarTraceGrammar.nested (Atoms := fun _ (_ : Unit) => ScalarExpression.AtomAt text names maskFirst maskAfter false)
+    (fun _ _ _ => atoms) depth () allowSign).traverse reading positionBound finishBound trace
 
 end Silver.Predicate

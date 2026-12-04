@@ -1,6 +1,9 @@
 module
 
 public import Silver.ComposeSourceChecks
+public import Silver.ScalarOutputTextSourceChecks
+public import Silver.ScalarOutputTextReaderMeaning
+public import Silver.ScalarOutputGroupContextSourceChecks
 public import Silver.ComposeEquations
 public import Silver.ComposeArrayImportMeaning
 public import Silver.LexicalSourceBridge
@@ -29,10 +32,15 @@ open Silver.SourceBridge
 open Silver.Compose.Expressions
 
 structure CheckedSource : Prop where
+  initializationContext : ScalarFunctions.Initializers.ContextSource.Checked Source.outputBodyTokens
+  textAtoms : ScalarFunctions.Occurrence.Mixed.NativeText.Contracts.Checked Source.outputBodyTokens
+  textWorkers : ScalarFunctions.Occurrence.Mixed.NativeText.WorkerSource.ContractChecked Source.outputBodyTokens
+  literal : ScalarFunctions.Occurrence.Mixed.NativeText.LiteralSource.Checked Source.outputBodyTokens
+  argument : ScalarFunctions.Initializers.ArgumentSource.Checked Source.outputBodyTokens
   arrayMetadata : ArrayBindings.SourceChecks.CheckedSource
   procedureMetadata : ProcedureBindings.SourceChecks.CheckedSource
-  procedureDeclarations : ProcedureDeclarationNative.HighSourceChecks.Checked Source.outputBodyTokens
-  procedureDeclarationHelpers : ProcedureDeclarationNative.HelperSourceChecks.Checked Source.outputBodyTokens
+  procedureDeclarations : ProcedureDeclarationNative.HighSourceChecks.CurrentChecked Source.outputBodyTokens
+  procedureDeclarationHelpers : ProcedureDeclarationNative.HelperSourceChecks.CurrentChecked Source.outputBodyTokens
   imageLengths : Integer.Image.NativeSource.CheckedSource
   scalarExpressions : ScalarExpression.SourceChecks.CheckedSource
   names : Names.SourceBridge.CheckedSource
@@ -42,7 +50,7 @@ structure CheckedSource : Prop where
   stringHelpers : StringHelperTranslation
   arrayHelpers : ArrayHelperTranslation
   arrayTypeHelpers : ArrayTypeHelperTranslation
-  booleanDeclaration : BooleanDeclarationNative.SourceChecks.Checked Source.outputBodyTokens
+  booleanDeclaration : BooleanDeclarationTranslationFor Source.outputBodyTokens
   booleanArrayHelpers : BooleanArraySource.Checked Source.outputBodyTokens
   catalogue : HelperCatalogueTranslation
   tokens : TokenMapping
@@ -56,6 +64,11 @@ structure CheckedSource : Prop where
     (names.extend info).active = names.active ++ [info]
 
 theorem checked_source : CheckedSource where
+  initializationContext := ScalarFunctions.Initializers.ContextSource.actual_checked
+  textAtoms := ScalarFunctions.Occurrence.Mixed.NativeText.Contracts.actual_checked
+  textWorkers := ScalarFunctions.Occurrence.Mixed.NativeText.WorkerSource.actual_checked
+  literal := ScalarFunctions.Occurrence.Mixed.NativeText.LiteralSource.actual_checked
+  argument := ScalarFunctions.Initializers.ArgumentSource.actual_checked
   arrayMetadata := ArrayBindings.SourceChecks.checked_source
   procedureMetadata := ProcedureBindings.SourceChecks.checked_source
   procedureDeclarations := Silver.ProcedureDeclarationHighSourceChecks.checked_source
@@ -79,6 +92,21 @@ theorem checked_source : CheckedSource where
   arrayLength := Expressions.ArrayNames.active_length
   arrayLookup := Expressions.ArrayNames.active_get
   arrayExtension := Expressions.ArrayNames.extend_active
+
+/-- The current full-result String reader is interpreted from its own source
+bodies and the native executable-to-ghost contract. The older value-only helper
+interface below is not substituted for this catalogue/effect-aware result. -/
+theorem interpreted_text_expression
+    {calls : ScalarFunctions.Occurrence.Mixed.NativeText.WorkerSource.Calls}
+    {text : Source} {elaborating : Bool}
+    {read : Nat → ScalarFunctions.Occurrence.Mixed.NativeText.Atom}
+    (equations : ScalarFunctions.Occurrence.Mixed.NativeText.WorkerSource.Equations calls text elaborating read)
+    (returns : ScalarFunctions.Occurrence.Mixed.NativeText.WorkerSource.Returns calls text)
+    (p : Nat) (within : p ≤ text.length + 1) :
+    functionHeader "expression_at" ";" Source.outputBodyTokens =
+        some ScalarFunctions.Occurrence.Mixed.NativeText.WorkerSource.expressionSpecification ∧
+      calls.expression p = ScalarFunctions.Occurrence.Mixed.NativeText.expression text elaborating read p :=
+  checked_source.textWorkers.expression_meaning equations returns p within
 
 def NativeForm (form : Form) : Prop := form ∈ helperForms
 

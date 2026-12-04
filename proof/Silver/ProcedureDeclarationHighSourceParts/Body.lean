@@ -18,8 +18,9 @@ set_option maxHeartbeats 10000000
 namespace Silver.ProcedureDeclarationHighSourceCandidate.Parts
 
 theorem ordinary_0 :
-    let item := HighSourceChecks.ordinary.get ⟨0, by decide⟩
-    BooleanDeclarationNative.SourceChecks.ordinaryFunction item.1 Output.SourceShape.outputImplementation = some item.2 := by
+    BooleanDeclarationNative.SourceChecks.ordinaryFunction "procedure_body_at"
+      Output.SourceShape.outputImplementation =
+        some Silver.ScalarFunctions.Occurrence.Mixed.ProcedureBodyNative.bodyTokens := by
   decide +kernel
 
 theorem metadata_append_header :

@@ -70,8 +70,7 @@ theorem FunctionLocalsAt.local_analysis {text arguments state final integers boo
   have refinable : ScalarMetadata.refinable (ScalarExpression.bodyEnvironment final.scalarNames)
       final.scalarNames.length =
       ScalarExpression.mutability (ScalarExpression.bodyEnvironment final.scalarNames) := by
-    rw [← ScalarExpression.bodyEnvironment_length final.scalarNames]
-    exact ScalarMetadata.refinable_declarations _
+    exact ScalarMetadata.refinable_body_singletons _ (source.static elaborated)
   simp only [functionScalarAnalysis, ScalarMetadata.analysis, Integer.Analysis.ofDeclarations]
   rw [← ranges, ← mutable, static, refinable, ← mutable]
 

@@ -1,6 +1,8 @@
 module
 
+public import Silver.ScalarPrecedenceGroupRuns
 public import Silver.ScalarExpressionAdmission
+public import Silver.ScalarExpressionFullResult
 public import Silver.ScalarArrayGrammar
 public import Silver.ArrayBindingsNativeEquations
 
@@ -10,31 +12,6 @@ public import Silver.ArrayBindingsNativeEquations
 retain rejection and every intermediate interval check. Their relation to the
 independent AST reader, and to actual source bodies, are separate proofs. -/
 namespace Silver.ScalarExpression.Native
-
-def literalResult (number : ScalarLiteral.Result) (negative : Bool) : Result :=
-  let checked := Integer.checked (Integer.Interval.singleton (signedValue number.value negative))
-  if number.after = 0 ∨ checked.safe = false then invalid
-  else ⟨number.after, checked.bounds, 1, true⟩
-
-def unaryResult (operand : Result) (negative : Bool) : Result :=
-  let checked := if negative then Integer.checkedNegate operand.bounds else ⟨true, operand.bounds⟩
-  if operand.after = 0 ∨ checked.safe = false then invalid
-  else {operand with bounds := checked.bounds}
-
-def binaryResult (left right : Result) (operator : Nat) : Result :=
-  let checked := if operator = 43 then Integer.checkedAdd left.bounds right.bounds
-    else if operator = 45 then Integer.checkedSubtract left.bounds right.bounds
-    else if operator = 42 then Integer.checkedMultiply left.bounds right.bounds
-    else if operator = 47 then Integer.checkedDivide left.bounds right.bounds
-    else if operator = 109 then Integer.checkedModulo left.bounds right.bounds
-    else if operator = 114 then Integer.checkedRemainder left.bounds right.bounds
-    else ⟨false, Integer.Interval.empty⟩
-  if left.after = 0 ∨ right.after = 0 ∨ checked.safe = false ∨ left.operands > maxOperands - right.operands
-  then invalid else ⟨right.after, checked.bounds, left.operands + right.operands, left.isStatic && right.isStatic⟩
-
-def closeResult (text : Source) (value : Result) : Result :=
-  let after := symbol text value.after 41
-  if after = 0 then invalid else {value with after := after}
 
 def atomResult (text : Source) (position : Nat) (names : Environment)
     (maskFirst maskAfter : Nat) (allowSign : Bool) : Result :=
@@ -82,12 +59,17 @@ def groupStep (recurse : Reader) (text : Source) (position : Nat) (names : Envir
   then unaryStep recurse text first names maskFirst maskAfter
   else compoundStep recurse text names (recurse text first names maskFirst maskAfter true) maskFirst maskAfter
 
+/-- One expression level folds ordinary operators eagerly. Parentheses enter
+the signed child reader, while each atom chooses its own subscript mode. -/
+def checkedNestedStep (text : Source) (atom child : Nat → Result) (p : Nat) (sign : Bool) : Result :=
+  checkedExpression text (fun q =>
+    let opened := symbol text q 40
+    if opened = 0 then atom q else closeResult text (child opened)) p sign
+
 def readStep (recurse : Reader) (text : Source) (position : Nat) (names : Environment)
     (maskFirst maskAfter : Nat) (allowSign : Bool) : Result :=
-  let first := skip text position
-  if first = 0 ∨ first > text.length then invalid
-  else if Cursor.byteAt text first = 40 then groupStep recurse text first names maskFirst maskAfter
-  else atomResult text first names maskFirst maskAfter allowSign
+  checkedNestedStep text (fun q => atomResult text q names maskFirst maskAfter false)
+    (fun q => recurse text q names maskFirst maskAfter true) position allowSign
 
 def readFuel : Nat → Reader
   | 0 => fun _ _ _ _ _ _ => invalid
@@ -96,6 +78,7 @@ def readFuel : Nat → Reader
 structure ScalarCalls where
   checked : Int → Int → Integer.CheckResult
   negate : Integer.Interval → Integer.CheckResult
+  absolute : Integer.Interval → Integer.CheckResult
   add : Integer.Interval → Integer.Interval → Integer.CheckResult
   subtract : Integer.Interval → Integer.Interval → Integer.CheckResult
   multiply : Integer.Interval → Integer.Interval → Integer.CheckResult
@@ -107,6 +90,7 @@ structure ScalarCalls where
 def scalarModel : ScalarCalls where
   checked a b := Integer.checked ⟨a, b⟩
   negate := Integer.checkedNegate
+  absolute := Integer.checkedAbsolute
   add := Integer.checkedAdd
   subtract := Integer.checkedSubtract
   multiply := Integer.checkedMultiply
@@ -178,13 +162,10 @@ def arraysGroupStep (recurse : ArraysReader) (text : Source) (position : Nat) (n
 def arraysReadStep (recurse : ArraysReader) (text : Source) (position : Nat) (names : Environment)
     (maskFirst maskAfter : Nat) (allowSign : Bool) (arrays : ArrayBindings.Metadata)
     (initials : ArrayBindings.Initials) (elaborating : Bool) : Result :=
-  let first := skip text position
-  if first = 0 ∨ first > text.length then invalid
-  else if Cursor.byteAt text first = 40 then
-    arraysGroupStep (@recurse) text first names maskFirst maskAfter arrays initials elaborating
-  else arraysAtomStep (fun text position names maskFirst maskAfter allowSign =>
-    recurse text position names maskFirst maskAfter allowSign)
-    text first names maskFirst maskAfter allowSign arrays initials elaborating
+  checkedNestedStep text
+    (fun q => arraysAtomStep (fun text p names first after sign => recurse text p names first after sign)
+      text q names maskFirst maskAfter false arrays initials elaborating)
+    (fun q => recurse text q names maskFirst maskAfter true arrays initials elaborating) position allowSign
 
 def arraysReadFuel : Nat → ArraysReader
   | 0 => fun _ _ _ _ _ _ _ _ _ => invalid
@@ -265,13 +246,20 @@ def tableGroupStep (recurse : TableReader) (text : Source) (position : Nat) (nam
 def tableReadStep (recurse : TableReader) (text : Source) (position : Nat) (names : Environment)
     (maskFirst maskAfter : Nat) (allowSign : Bool) (arrays : ArrayBindings.Table)
     (initials : ArrayBindings.Initials) (elaborating : Bool) (arrayReads : ArrayReadMode) : Result :=
-  let first := skip text position
-  if first = 0 ∨ first > text.length then invalid
-  else if Cursor.byteAt text first = 40 then
-    tableGroupStep (@recurse) text first names maskFirst maskAfter arrays initials elaborating arrayReads
-  else tableAtomStep (@recurse) text first names maskFirst maskAfter allowSign arrays initials elaborating arrayReads
+  checkedNestedStep text (fun q =>
+    let first := skip text q
+    if first = 0 ∨ first > text.length then invalid else
+      tableAtomStep (@recurse) text first names maskFirst maskAfter false arrays initials elaborating arrayReads)
+    (fun q => recurse text q names maskFirst maskAfter true arrays initials elaborating arrayReads) position allowSign
+
+def collectOpenings (text : Source) (current : Precedence.OpeningRun) : Precedence.OpeningRun :=
+  if bounded : current.position ≤ text.length + 1 then
+    Precedence.openings text current.position current.additional bounded else current
 
 structure Calls where
+  unionReads : ScalarReadEffects.ReadEffect → ScalarReadEffects.ReadEffect → ScalarReadEffects.ReadEffect := ScalarReadEffects.unionReads
+  openingsModel : Source → Precedence.OpeningRun → Precedence.OpeningRun
+  readOpenings : Source → Nat → Precedence.OpeningRun
   lookupModel : Source → Environment → Nat → Nat → Nat → optParam Nat 0 → optParam Nat 0 → Nat
   lookup : Source → Environment → Nat → Nat → optParam Nat 0 → optParam Nat 0 → Nat
   readReference : Source → Nat → NameReference
@@ -300,6 +288,9 @@ structure Calls where
   lowercase : Nat → Nat
 
 def modelCalls : Calls where
+  unionReads := ScalarReadEffects.unionReads
+  openingsModel := collectOpenings
+  readOpenings := fun text position => collectOpenings text ⟨position, 0⟩
   lookupModel := @lookupFrom
   lookup := @ScalarExpression.lookup
   readReference := ScalarExpression.readReference
@@ -330,13 +321,6 @@ def modelCalls : Calls where
 
 theorem literal_correspondence (names : Environment) (number : ScalarLiteral.Result) (negative : Bool) :
     literalResult number negative = summarize names (literal number negative) := by
-  unfold literalResult literal
-  dsimp only
-  by_cases zero : number.after = 0
-  · simp [zero, summarize]
-  · simp only [zero, false_or, ↓reduceIte, summarize, leaves, maxOperands,
-      show ¬ 64 < 1 by decide, or_self, Integer.Expr.infer, Integer.accepted, isStatic]
-    cases checked : (Integer.checked (Integer.Interval.singleton (signedValue number.value negative))).safe <;>
-      simp
+  simpa only [scalar_summary] using literal_result_summary (ranges names) names number negative
 
 end Silver.ScalarExpression.Native

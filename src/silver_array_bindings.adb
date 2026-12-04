@@ -2,8 +2,8 @@ package body Silver_Array_Bindings with SPARK_Mode => On is
    use type Scalars.Wide;
    function Hull_Model
      (Values : Element_Array; First, Last : Element_Index) return Scalars.Interval is
-     (if First = Last then Scalars.Singleton (Values (First))
-      else Scalars.Join (Hull_Model (Values, First, Last - 1), Scalars.Singleton (Values (Last))));
+     (if First = Last then Cell_Bounds (Values (First))
+      else Scalars.Join (Hull_Model (Values, First, Last - 1), Cell_Bounds (Values (Last))));
 
    function Lookup_Model
      (Text : String; Names : Metadata; First, After : Literal_Position;
@@ -71,13 +71,13 @@ package body Silver_Array_Bindings with SPARK_Mode => On is
          declare
             First_Slot : constant Element_Index := Element_Slot (Item, Index.Lower);
             Last_Slot : constant Element_Index := Element_Slot (Item, Index.Upper);
-            Hull : Scalars.Interval := Scalars.Singleton (Values (First_Slot));
+            Hull : Scalars.Interval := Cell_Bounds (Values (First_Slot));
          begin
             for Slot in First_Slot + 1 .. Last_Slot loop
                pragma Loop_Invariant (not Scalars.Is_Empty (Hull));
                pragma Loop_Invariant
                  (Static => Hull = Hull_Model (Values, First_Slot, Slot - 1));
-               Hull := Scalars.Join (Hull, Scalars.Singleton (Values (Slot)));
+               Hull := Scalars.Join (Hull, Cell_Bounds (Values (Slot)));
             end loop;
             return Hull;
          end;

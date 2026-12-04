@@ -72,7 +72,7 @@ def integerReads : Integer.Expr → List Cell
   | .literal _ | .snapshot _ => []
   | .name identity => [.integer identity]
   | .indexed _ index => integerReads index
-  | .positive value | .negative value | .parenthesized value => integerReads value
+  | .positive value | .negative value | .absolute value | .parenthesized value => integerReads value
   | .add left right | .subtract left right | .multiply left right | .divide left right |
     .modulo left right | .remainder left right => integerReads left ++ integerReads right
 
@@ -83,6 +83,7 @@ def Renaming.integerExpr (mapping : Renaming) : Integer.Expr → Integer.Expr
   | .indexed array index => .indexed array (mapping.integerExpr index)
   | .positive value => .positive (mapping.integerExpr value)
   | .negative value => .negative (mapping.integerExpr value)
+  | .absolute value => .absolute (mapping.integerExpr value)
   | .parenthesized value => .parenthesized (mapping.integerExpr value)
   | .add left right => .add (mapping.integerExpr left) (mapping.integerExpr right)
   | .subtract left right => .subtract (mapping.integerExpr left) (mapping.integerExpr right)
@@ -99,7 +100,7 @@ theorem Renaming.integer_evaluate (mapping : Renaming) (expression : Integer.Exp
   | literal | snapshot => rfl
   | name identity => exact Value.integer.inj (same (.integer identity) (by simp [integerReads]))
   | indexed => simp [ScalarFunctions.scalarExpression, ScalarFunctions.frameExpression] at scalar
-  | positive value ih | negative value ih | parenthesized value ih =>
+  | positive value ih | negative value ih | absolute value ih | parenthesized value ih =>
       simp only [integerExpr, Integer.Expr.evaluate, ih scalar same]
   | add left right ihl ihr | subtract left right ihl ihr | multiply left right ihl ihr
   | divide left right ihl ihr | modulo left right ihl ihr | remainder left right ihl ihr =>
@@ -118,7 +119,7 @@ theorem Renaming.integer_checkedEvaluate (mapping : Renaming) (expression : Inte
       have value := Value.integer.inj (same (.integer identity) (by simp [integerReads]))
       simp only [integerExpr, Integer.Expr.checkedEvaluate, value]
   | indexed => simp [ScalarFunctions.scalarExpression, ScalarFunctions.frameExpression] at scalar
-  | positive value ih | negative value ih | parenthesized value ih =>
+  | positive value ih | negative value ih | absolute value ih | parenthesized value ih =>
       simp only [integerExpr, Integer.Expr.checkedEvaluate, ih scalar same]
   | add left right ihl ihr | subtract left right ihl ihr | multiply left right ihl ihr
   | divide left right ihl ihr | modulo left right ihl ihr | remainder left right ihl ihr =>

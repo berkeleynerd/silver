@@ -37,6 +37,8 @@ namespace Silver.Predicate.BooleanArrayBodyNative.SourceChecks
 
 /-- Boolean indexed assignment trees and verified runtime refinement contracts. -/
 theorem candidate_checked : Checked SourceShape.bodyTokens := by
-  constructor <;> decide +kernel
+  constructor
+  case component => constructor <;> decide +kernel
+  all_goals decide +kernel
 
 end Silver.Predicate.BooleanArrayBodyNative.SourceChecks

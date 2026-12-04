@@ -1,32 +1,27 @@
 module
 
-public import Silver.ProcedureDeclarationHelperSource
-public import Silver.ReviewedOutputShape
+public import Silver.ScalarCallOutputPrefixModelPart
 import all Init.Data.Repr
 
 @[expose] public section
 
-open Silver.SourceBridge
-open Silver.Compose.ProcedureDeclarationNative
+namespace Silver.ProcedureDeclarationHelperWholeSourceCandidate.Parts
+open Silver.SourceBridge Silver.ScalarFunctions.Occurrence.Mixed.OutputPrefix.Model
 
-set_option maxRecDepth 100000
+set_option maxRecDepth 300000
 set_option maxHeartbeats 10000000
 
-namespace Silver.ProcedureDeclarationHelperWholeSourceCandidate.Parts
+theorem prefixModelDeclaration :
+    functionHeader "procedure_prefix_model" ";" Output.SourceShape.outputImplementation = some declaration :=
+  Eq.trans (by decide +kernel) part_checked.modelSpec
 
-theorem headers_13 :
-    let item := HelperSourceChecks.headers.get ⟨13, by decide⟩
-    functionHeader item.1 item.2.1 Output.SourceShape.outputImplementation = some item.2.2 := by
-  decide +kernel
+theorem prefixModelImplementation :
+    functionHeader "procedure_prefix_model" "is" Output.SourceShape.outputImplementation = some signature :=
+  Eq.trans (by decide +kernel) part_checked.modelImpl
 
-theorem headers_14 :
-    let item := HelperSourceChecks.headers.get ⟨14, by decide⟩
-    functionHeader item.1 item.2.1 Output.SourceShape.outputImplementation = some item.2.2 := by
-  decide +kernel
-
-theorem expressions_4 :
-    let item := HelperSourceChecks.expressions.get ⟨4, by decide⟩
-    expressionDeclaration item.1 Output.SourceShape.outputImplementation = some (item.2.1, item.2.2) := by
-  decide +kernel
+theorem prefixModelBody :
+    expressionDeclaration "procedure_prefix_model" Output.SourceShape.outputImplementation =
+      some (implementation.render, []) :=
+  Eq.trans (by decide +kernel) part_checked.modelBody
 
 end Silver.ProcedureDeclarationHelperWholeSourceCandidate.Parts

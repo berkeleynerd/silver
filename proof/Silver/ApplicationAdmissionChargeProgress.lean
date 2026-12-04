@@ -63,17 +63,17 @@ theorem scanStep_contract (text : Source) (valid : ValidText text) (position rem
               by_cases empty : remaining = 0
               · simp only [empty, ↓reduceIte, StepContract]
                 rw [chargeTail]
-                simp only [firstZero, finished, characterPresent, isQuote, namePresent, chargedName, ne_eq, not_false_eq_true, ↓reduceIte]
+                simp only [firstZero, finished, characterPresent, isQuote, namePresent, workOperatorName, chargedName, ne_eq, not_false_eq_true, ↓reduceIte]
               · simp only [empty, ↓reduceIte, StepContract]
                 refine ⟨model_name_valid text _, Nat.sub_le _ _, decrease, ?_⟩
                 rw [chargeTail]
-                simp only [firstZero, finished, characterPresent, isQuote, namePresent, chargedName, empty, ne_eq, not_false_eq_true,
+                simp only [firstZero, finished, characterPresent, isQuote, namePresent, workOperatorName, chargedName, empty, ne_eq, not_false_eq_true,
                   decrease, ↓reduceIte, ↓reduceDIte]
             · rename_i unchargedName
               dsimp only [StepContract]
               refine ⟨model_name_valid text _, Nat.le_refl _, decrease, ?_⟩
               rw [chargeTail]
-              simp only [firstZero, finished, characterPresent, isQuote, namePresent, unchargedName, ne_eq, not_false_eq_true,
+              simp only [firstZero, finished, characterPresent, isQuote, namePresent, workOperatorName, unchargedName, ne_eq, not_false_eq_true,
                 Bool.false_eq_true, decrease, ↓reduceIte, ↓reduceDIte]
           · by_cases numberPresent : (ScalarLiteral.read text (skipAt text position)).after ≠ 0
             · have numberBounds := ScalarLiteral.integer_bounds (ScalarLiteral.read_sound firstBound numberPresent)

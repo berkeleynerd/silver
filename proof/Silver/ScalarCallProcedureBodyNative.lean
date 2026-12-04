@@ -1,0 +1,299 @@
+module
+
+public import Silver.ScalarExpressionFunctionSource
+public import Silver.ProcedureDeclarationHeaderMeaning
+public import Silver.ProcedureDeclarationHighEquations
+public import Silver.ComposeBooleanDeclarationSource
+
+@[expose] public section
+
+namespace Silver.ScalarFunctions.Occurrence.Mixed.ProcedureBodyNative
+open Predicate Compose SourceBridge
+
+/-- Procedure formals mask spellings throughout the closed routine body,
+including all its local initializers and written output-prefix operands. -/
+def closedCatalog (frame : ParserState) : Visibility.Catalog :=
+  let first := frame.firstProcedureParameter
+  let last := frame.procedures.parameters.length
+  let count := if 0 < first ∧ first ≤ last then last - first + 1 else 0
+  ⟨.closedLocal, frame.functions, {}, frame.subtypeNames,
+    (List.range' first count).map fun i =>
+      let formal := ProcedureBindings.parameter frame.procedures i
+      ⟨formal.first, formal.after⟩⟩
+
+/-- Exactly the source calls whose argument list or reader changed. The
+stop and original procedure metadata also reach both statement readers. -/
+structure Calls where
+  locals : Source → ParserState → Bool → Visibility.Catalog → ParserState
+  outputs : Source → ParserState → Nat → Visibility.Catalog → ParserState
+  bodyTail : Source → ParseContext → BodyScan → BodyStop → Visibility.Catalog → ProcedureBindings.Metadata → BodyScan
+  readBody : Source → ParseContext → BodyScan → BodyStop → Visibility.Catalog → ProcedureBindings.Metadata → BodyScan
+
+abbrev Input := ProcedureDeclarationNative.BodyInput
+
+structure Frame where
+  input : Input
+  catalog : Visibility.Catalog
+  locals : ParserState
+  bound : ParserState := invalidState
+  start : ParserState := invalidState
+  ready : ParserState := invalidState
+
+def Frame.initial (calls : Calls) (input : Input) : Frame :=
+  let c := closedCatalog input.frame
+  ⟨input, c, calls.locals input.text input.frame input.arguments c, invalidState, invalidState, invalidState⟩
+
+def Frame.bindInputs (s : Frame) : Frame := {s with bound := procedureInputFrame s.input.text s.locals}
+
+def Frame.prepare (calls : Calls) (s : Frame) : Frame :=
+  let start := {s.bound with position := fixedAfter s.input.text s.bound.position "begin" true}
+  {s with start := start, ready := calls.outputs s.input.text start s.locals.scalarNames.length s.catalog}
+
+def Frame.context (s : Frame) : ParseContext :=
+  {contextOf ⟨s.ready, false, false⟩ with declarationCount := s.locals.scalarNames.length}
+
+def Frame.initialized (s : Frame) : Bool := decide (s.ready.position > s.start.position)
+
+def Frame.scan (s : Frame) : BodyScan := bodyOf ⟨s.ready, s.initialized, false⟩
+
+structure Ending where
+  result : BodyScan
+  first : Nat
+  after : Nat
+  following : Nat
+
+def Frame.ending (calls : Calls) (s : Frame) : Ending :=
+  let result := if s.initialized then calls.bodyTail s.input.text s.context s.scan .endOnly s.catalog s.input.frame.procedures
+    else calls.readBody s.input.text s.context s.scan .endOnly s.catalog s.input.frame.procedures
+  let first := skipAt s.input.text (fixedAfter s.input.text result.position "end" true)
+  let after := nameAfter s.input.text first
+  ⟨result, first, after, fixedAfter s.input.text after ";" false⟩
+
+def Ending.Rejected (e : Ending) (i : Input) : Prop :=
+  e.result.position = 0 ∨ e.first = 0 ∨ e.after ≤ e.first ∨
+    Named.equalName i.text i.first i.after e.first e.after = false ∨ e.following ≤ i.outer.position
+
+instance (e : Ending) (i : Input) : Decidable (e.Rejected i) :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+theorem Ending.matched {e : Ending} {i : Input} (success : ¬e.Rejected i) :
+    e.result.position ≠ 0 ∧ e.first ≠ 0 ∧ e.first < e.after ∧
+      Named.equalName i.text i.first i.after e.first e.after = true ∧ i.outer.position < e.following := by
+  simp only [Rejected, not_or] at success
+  exact ⟨success.1, success.2.1, Nat.lt_of_not_ge success.2.2.1,
+    Bool.eq_true_of_ne_false success.2.2.2.1, Nat.lt_of_not_ge success.2.2.2.2⟩
+
+def Ending.install (e : Ending) (i : Input) : ParserState :=
+  {i.outer with
+    position := e.following
+    procedures := ProcedureBindings.append i.frame.procedures
+      ⟨i.first, i.after, i.frame.firstProcedureParameter,
+        i.frame.procedures.parameters.length - i.frame.firstProcedureParameter + 1⟩
+    «hiding» := hideName i.text i.outer.hiding i.first i.after
+    assignedInFunctions := i.outer.assignedInFunctions || e.result.assigned
+    subtypeNames := {i.outer.subtypeNames with hiddenCalls := i.outer.subtypeNames.hiddenCalls.add i.text i.first i.after}}
+
+inductive Guard | locals | bound | ready
+
+def Guard.render : Guard → List String
+  | .locals => expectedTokens "Locals.Position = 0"
+  | .bound => expectedTokens "Bound.Position = 0"
+  | .ready => expectedTokens "Ready.Position = 0"
+
+def Guard.position (s : Frame) : Guard → Nat
+  | .locals => s.locals.position
+  | .bound => s.bound.position
+  | .ready => s.ready.position
+
+inductive Tree
+  | invalid
+  | guard (test : Guard) (failure success : Tree)
+  | bindInputs (next : Tree)
+  | prepare (next : Tree)
+  | body
+
+def Tree.render : Tree → List String
+  | .invalid => expectedTokens "return Invalid_State;"
+  | .guard test failure success => expectedTokens "if" ++ test.render ++ expectedTokens "then" ++
+      failure.render ++ expectedTokens "end if;" ++ success.render
+  | .bindInputs next => expectedTokens "declare Bound : constant Parser_State := Procedure_Input_Frame (Text, Locals); begin" ++
+      next.render ++ expectedTokens "end;"
+  | .prepare next => expectedTokens "declare Start : constant Parser_State := (Bound with delta Position => Take_Token (Text, Bound.Position, Begin_Keyword)); Ready : constant Parser_State := Procedure_Prefix (Text, Start, Locals.Scalar_Names.Count, Catalog); begin" ++
+      next.render ++ expectedTokens "end;"
+  | .body =>
+      expectedTokens "declare Context : constant Body_Context := (Context_Of ((Ready, False, False)) with delta Declaration_Count => Locals.Scalar_Names.Count); Initialized : constant Boolean := Ready.Position > Start.Position; Scan : constant Body_Scan := Body_Of ((Ready, Initialized, False));" ++
+      expectedTokens "Body_Result : constant Body_Scan := (if Initialized then Body_Tail (Text, Context, Scan, End_Only, Catalog, Frame.Procedures) else Read_Body (Text, Context, Scan, End_Only, Catalog, Frame.Procedures)); End_First : constant Literal_Position := Skip_At (Text, Take_Token (Text, Body_Result.Position, End_Keyword)); End_After : constant Literal_Position := Name_After (Text, End_First); Following : constant Literal_Position := Take_Token (Text, End_After, Semicolon); begin" ++
+      expectedTokens "if Body_Result.Position = 0 or else End_First = 0 or else End_After <= End_First or else not Equal_Name (Text, First, After, End_First, End_After) or else Following <= Outer.Position then return Invalid_State; end if;" ++
+      expectedTokens "Lemma_Procedure_Metadata_Append (Text, Frame.Procedures, (First, After, Frame.First_Procedure_Parameter, Frame.Procedures.Parameter_Count - Frame.First_Procedure_Parameter + 1));" ++
+      expectedTokens "return (Outer with delta Position => Following, Procedures => Procedures.Append (Frame.Procedures, (First, After, Frame.First_Procedure_Parameter, Frame.Procedures.Parameter_Count - Frame.First_Procedure_Parameter + 1)), Hiding => Hide_Name (Text, Outer.Hiding, First, After), Assigned_In_Functions => Outer.Assigned_In_Functions or Body_Result.Assigned," ++
+      expectedTokens "Subtype_Names => (Outer.Subtype_Names with delta Hidden_Calls => (for Operation in Names.Operation_Kind => Outer.Subtype_Names.Hidden_Calls (Operation) or else Name_Is (Text, First, After, (case Operation is when Names.Output_Call => \"put_line\", when Names.Partial_Output_Call => \"put\", when Names.Argument_Call => \"first_or_default\", when Names.Validity_Call => \"input_is_valid\", when Names.Reject_Call => \"reject\"))))); end;"
+
+def Tree.eval (calls : Calls) (s : Frame) : Tree → ParserState
+  | .invalid => invalidState
+  | .guard test failure success => if test.position s = 0 then failure.eval calls s else success.eval calls s
+  | .bindInputs next => next.eval calls s.bindInputs
+  | .prepare next => next.eval calls (s.prepare calls)
+  | .body =>
+      let e := s.ending calls
+      if e.Rejected s.input then invalidState else e.install s.input
+
+def implementation : Tree := .guard .locals .invalid
+  (.bindInputs (.guard .bound .invalid (.prepare (.guard .ready .invalid .body))))
+
+def bodyTokens : List String := expectedTokens
+  "Catalog : constant Function_Catalog := Local_Catalog (Frame, Procedure_Body => True); Locals : constant Parser_State := Function_Locals (Text, Frame, Arguments, Catalog); begin" ++
+    implementation.render ++ expectedTokens "end Procedure_Body_At;"
+
+def signature : List String := expectedTokens
+  "(Text : String; Outer, Frame : Parser_State; First, After : Literal_Position; Arguments : Boolean) return Parser_State"
+
+def aspects : List String :=
+  expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_State (Text, Outer) and then Valid_State (Text, Frame) and then Outer.Procedures.Parameter_Count <= Frame.Procedures.Parameter_Count and then Frame.First_Procedure_Parameter > 0 and then Frame.First_Procedure_Parameter <= Frame.Procedures.Parameter_Count and then Frame.Procedures.Count < Procedures.Max_Procedures and then Valid_Name_State (Text, First, After) and then First > 0," ++
+  expectedTokens "Post => Valid_State (Text, Procedure_Body_At'Result) and then (Procedure_Body_At'Result.Position = 0 or else Procedure_Body_At'Result.Position > Outer.Position)"
+
+structure Checked (tokens : List String) : Prop where
+  declaration : functionHeader "procedure_body_at" ";" tokens = some (signature ++ aspects)
+  header : functionHeader "procedure_body_at" "is" tokens = some signature
+  body : BooleanDeclarationNative.SourceChecks.ordinaryFunction "procedure_body_at" tokens = some bodyTokens
+
+def declarationSignature : List String := expectedTokens
+  "(Text : String; State : Parser_State; Arguments : Boolean) return Parser_State"
+
+def declarationAspects : List String := expectedTokens
+  "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_State (Text, State), Post => Valid_State (Text, Procedure_Declaration_At'Result) and then (Procedure_Declaration_At'Result.Position = 0 or else Procedure_Declaration_At'Result.Position > State.Position)"
+
+structure DeclarationChecked (tokens : List String) : Prop where
+  declaration : functionHeader "procedure_declaration_at" ";" tokens = some (declarationSignature ++ declarationAspects)
+  header : functionHeader "procedure_declaration_at" "is" tokens = some declarationSignature
+  body : BooleanDeclarationNative.SourceChecks.ordinaryFunction "procedure_declaration_at" tokens =
+    some (ProcedureDeclarationNative.procedureDeclarationBody.render ++ expectedTokens "end Procedure_Declaration_At;")
+
+def run (calls : Calls) (input : Input) : ParserState := implementation.eval calls (Frame.initial calls input)
+
+/-- Complete raw branches of the original wrapper. Invalid inputs to the
+locals, input binding, output prefix or any closing guard return Invalid_State. -/
+theorem run_equation (calls : Calls) (input : Input) :
+    let initial := Frame.initial calls input
+    let bound := initial.bindInputs
+    let ready := bound.prepare calls
+    let ending := ready.ending calls
+    run calls input =
+      if initial.locals.position = 0 then invalidState else
+      if bound.bound.position = 0 then invalidState else
+      if ready.ready.position = 0 then invalidState else
+      if ending.Rejected input then invalidState else ending.install input := rfl
+
+theorem accepted {calls : Calls} {input : Input} (success : (run calls input).position ≠ 0) :
+    let initial := Frame.initial calls input
+    let bound := initial.bindInputs
+    let ready := bound.prepare calls
+    let ending := ready.ending calls
+    initial.locals.position ≠ 0 ∧ bound.bound.position ≠ 0 ∧ ready.ready.position ≠ 0 ∧
+      ¬ending.Rejected input ∧ run calls input = ending.install input := by
+  dsimp only
+  rw [run_equation] at success ⊢
+  split at success
+  · exact False.elim (success rfl)
+  · rename_i locals
+    rw [ite_eq_right locals]
+    split at success
+    · exact False.elim (success rfl)
+    · rename_i bound
+      rw [ite_eq_right bound]
+      split at success
+      · exact False.elim (success rfl)
+      · rename_i ready
+        rw [ite_eq_right ready]
+        split at success
+        · exact False.elim (success rfl)
+        · rename_i ending
+          exact ⟨locals, bound, ready, ending, ite_eq_right ending⟩
+
+/-- Interpretation of the original outer declaration tree keeps its entire
+ordinary parameter reader and calls this body at its actually derived header. -/
+def declarationCalls (calls : Calls) : ProcedureDeclarationNative.Calls
+  | .procedureBody => fun text outer frame first after arguments => run calls ⟨text, outer, frame, first, after, arguments⟩
+  | fn => ProcedureDeclarationNative.modelCalls fn
+
+def declaration (calls : Calls) (text : Source) (state : ParserState) (arguments : Bool) : ParserState :=
+  ProcedureDeclarationNative.procedureDeclarationBody.eval (declarationCalls calls)
+    (ProcedureDeclarationNative.DeclarationInput.locals ⟨text, state, arguments⟩)
+
+theorem declaration_equation (calls : Calls) (text : Source) (state : ParserState) (arguments : Bool) :
+    declaration calls text state arguments =
+      ProcedureDeclarationNative.declarationEquation (declarationCalls calls) text state arguments :=
+  ProcedureDeclarationNative.declaration_denotation _ _ _ _
+
+def inputAt (text : Source) (state : ParserState) (arguments : Bool) : Input :=
+  ⟨text, state, procedureHeaderFrame text state arguments, procedureNameFirst text state, procedureNameAfter text state, arguments⟩
+
+def writable (text : Source) (state : ParserState) (arguments : Bool) : Bool :=
+  let header := procedureHeaderParameters text state arguments
+  (header.procedures.parameters.drop (header.firstProcedureParameter - 1)).any (fun formal => formal.mode != .input)
+
+/-- The original declaration sends the exact frame produced by its written
+parameter suffix and is-token to this body, after checking for a writable formal. -/
+theorem declaration_at (calls : Calls) (text : Source) (state : ParserState) (arguments : Bool) :
+    declaration calls text state arguments =
+      if procedureHeaderRejected text state arguments then invalidState else
+      if (procedureHeaderParameters text state arguments).position = 0 then invalidState else
+      if (procedureHeaderFrame text state arguments).position = 0 ∨ !writable text state arguments then invalidState else
+      run calls (inputAt text state arguments) := by
+  rw [declaration_equation]
+  dsimp +instances only [ProcedureDeclarationNative.declarationEquation, ProcedureDeclarationNative.declarationParts,
+    ProcedureDeclarationNative.declarationInitial, ProcedureDeclarationNative.declarationRejected, declarationCalls,
+    ProcedureDeclarationNative.modelCalls, tokenAfter, procedureHeaderRejected, procedureHeaderParameters, procedureHeaderFrame,
+    procedureHeaderInitial, procedureNameAfter, procedureNameFirst, writable, inputAt]
+  simp only [decide_eq_true_eq, Bool.or_eq_true, Bool.not_eq_true', or_assoc]
+
+theorem declaration_stages {calls : Calls} {text : Source} {state : ParserState} {arguments : Bool}
+    (success : (declaration calls text state arguments).position ≠ 0) :
+    ¬procedureHeaderRejected text state arguments ∧ (procedureHeaderParameters text state arguments).position ≠ 0 ∧
+      (procedureHeaderFrame text state arguments).position ≠ 0 ∧ writable text state arguments = true ∧
+      declaration calls text state arguments = run calls (inputAt text state arguments) := by
+  rw [declaration_at] at success ⊢
+  split at success
+  · exact False.elim (success rfl)
+  · rename_i allowed
+    rw [ite_eq_right allowed]
+    split at success
+    · exact False.elim (success rfl)
+    · rename_i parameters
+      rw [ite_eq_right parameters]
+      split at success
+      · exact False.elim (success rfl)
+      · rename_i admitted
+        refine ⟨allowed, parameters, fun zero => admitted (.inl zero), ?_, ite_eq_right admitted⟩
+        exact Bool.eq_true_of_ne_false fun no => admitted (.inr (by simp only [no, Bool.not_false]))
+
+theorem declaration_header {calls : Calls} {text : Source} {state : ParserState} {arguments : Bool}
+    (valid : Expressions.ValidState text state) (success : (declaration calls text state arguments).position ≠ 0) :
+    ProcedureHeaderReady text state arguments ∧ (run calls (inputAt text state arguments)).position ≠ 0 := by
+  obtain ⟨allowed, parameters, _, _, equation⟩ := declaration_stages success
+  exact ⟨procedureHeader_ready_from_checks valid allowed parameters, equation ▸ success⟩
+
+/-- Both native signatures quantify over all declared SPARK inputs, including
+the calls that return Invalid_State. Only the body parser linkage changes. -/
+structure RawEquations (helpers : Calls) (native : ProcedureDeclarationNative.Calls) : Prop where
+  body : ∀ input : Input, FunctionBindings.Native.ValidText input.text →
+    ProcedureDeclarationNative.BodyDomain input.text input.outer input.frame input.first input.after →
+      native .procedureBody input.text input.outer input.frame input.first input.after input.arguments = run helpers input
+  outer : ∀ text, FunctionBindings.Native.ValidText text → ∀ state arguments,
+    FunctionDeclarationNative.StateInput text state →
+      native .procedureDeclaration text state arguments =
+        ProcedureDeclarationNative.procedureDeclarationBody.eval native
+          (ProcedureDeclarationNative.DeclarationInput.locals ⟨text, state, arguments⟩)
+
+def linked (helpers : Calls) : ProcedureDeclarationNative.Calls
+  | .procedureDeclaration => declaration helpers
+  | fn => declarationCalls helpers fn
+
+theorem linked_equations (helpers : Calls) : RawEquations helpers (linked helpers) where
+  body := by intro input _ _; rfl
+  outer := by
+    intro text _ state arguments _
+    change declaration helpers text state arguments = _
+    rw [declaration_equation, ProcedureDeclarationNative.declaration_denotation]
+    rfl
+
+end Silver.ScalarFunctions.Occurrence.Mixed.ProcedureBodyNative

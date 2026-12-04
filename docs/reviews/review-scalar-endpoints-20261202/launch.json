@@ -1,0 +1,40 @@
+{
+  "started_at": "2026-12-02T17:25:54.868450+00:00",
+  "pid": 803574,
+  "session_id": "48b3dbc1-ee4c-475a-acf5-818afc663111",
+  "command": [
+    "/home/agent/.local/bin/claude",
+    "--print",
+    "--model",
+    "claude-fable-5-2",
+    "--effort",
+    "max",
+    "--restricted",
+    "--safe-mode",
+    "--strict-mcp-config",
+    "--permission-mode",
+    "dontAsk",
+    "--permission-prompts",
+    "none",
+    "--tools",
+    "Read,Glob,Grep",
+    "--allowedTools",
+    "Read,Glob,Grep",
+    "--add-dir",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-expression-endpoints-444-20261202/inputs",
+    "--session-id",
+    "48b3dbc1-ee4c-475a-acf5-818afc663111",
+    "--input-format",
+    "stream-json",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--name",
+    "Silver444 assembled endpoints Fable52 Max"
+  ],
+  "selected_model": "claude-fable-5-2",
+  "selected_effort": "max",
+  "affinity": [
+    5
+  ]
+}

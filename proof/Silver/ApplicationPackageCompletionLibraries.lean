@@ -5,6 +5,7 @@ public import Silver.ApplicationPackageDeclarationsReaderImports
 public import Silver.ApplicationPackageDeclarationsObjectMeaning
 public import Silver.ApplicationPackageRoutineFrameImports
 public import Silver.ApplicationPackageCompletionBodyDomains
+public import Silver.ScalarInitializerPackageGlobalBridge
 
 @[expose] public section
 
@@ -54,6 +55,8 @@ structure Library where
 
 namespace Library
 
+/-- Value-only callbacks of the mathematical CompletionCalls interface. The
+catalogue-aware local loop uses PackagePhysical.withObjects. -/
 noncomputable def calls (library : Library) (reader : BooleanElaboration.Native.Reader) : CompletionCalls where
   validState := library.routine.calls.validState
   takeToken := library.objects.names.shared.composed.function .takeToken
@@ -118,12 +121,25 @@ theorem routine_frame (library : Library) (reader : BooleanElaboration.Native.Re
       (library.model reader).routineFrame text frame info index position :=
   library.routine.routine_frame valid frame framed info index position bounded
 
+/-- Equality between the value-only object model and its imported primitive
+interpretation. The local and global physical calls have separate results. -/
 theorem object_at (library : Library) (reader : BooleanElaboration.Native.Reader)
     {text : Source} (valid : ValidText text) (frame : ParserState) (framed : ReaderFrame text frame)
     (info : PackageBindings.Metadata) (localObject : Bool) :
     (library.calls reader).objectAt text frame info localObject =
       objectStep (modelObjectCalls reader) text frame info localObject :=
   library.objects.object_meaning reader valid frame framed info localObject library.prior
+
+/-- Both Package_Spec_At and the private-state loop of Package_Body_At omit
+Local and Catalog. The full source tree yields the value used by these callers
+and an empty mask, also when the declaration is rejected. -/
+theorem global_object_at (library : Library) (reader : BooleanElaboration.Native.Reader)
+    (other : ScalarFunctions.Initializers.PackageObjectNative.Calls) (text : Source) (frame : ParserState)
+    (info : PackageBindings.Metadata) :
+    ScalarFunctions.Initializers.PackageObjectNative.run {other with base := (library.objects.object reader).raw}
+      text frame info false ScalarFunctions.Initializers.PackageNoCalls.noFunctions =
+      ⟨(library.calls reader).objectAt text frame info false, PackageBindings.emptyStateSet⟩ :=
+  ScalarFunctions.Initializers.PackageObjectNative.global_callback (library.objects.object reader) other text frame info library.prior
 
 end Library
 end Silver.ApplicationPackageCompletion

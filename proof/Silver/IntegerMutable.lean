@@ -203,7 +203,7 @@ def Expr.isStatic (names : Mutability) : Expr → Bool
   | .snapshot _ => false
   | .name index => names index
   | .indexed _ _ => false
-  | .positive inner | .negative inner | .parenthesized inner => inner.isStatic names
+  | .positive inner | .negative inner | .absolute inner | .parenthesized inner => inner.isStatic names
   | .add left right | .subtract left right | .multiply left right
   | .divide left right | .modulo left right | .remainder left right =>
       left.isStatic names && right.isStatic names

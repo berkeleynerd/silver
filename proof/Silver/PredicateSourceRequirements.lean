@@ -9,9 +9,12 @@ public import Silver.PredicateXorSourceBridge
 public import Silver.PredicateScalarBodySource
 public import Silver.PredicateArrayBodySource
 public import Silver.PredicateCountedBoundSource
+public import Silver.ScalarControlCounted
+public import Silver.ScalarControlOrdinarySource
+public import Silver.ScalarInitializerSingleSyntax
 public import Silver.PredicateBodyWrappers
 public import Silver.PredicateBodyCandidates
-public import Silver.PredicateLoopCandidate
+public import Silver.ScalarWorkerOrdinaryLoopSource
 public import Silver.PredicateAdapterSourceCandidate
 public import Silver.PredicateAdapterEnvironment
 public import Silver.PredicateOuterCandidates
@@ -27,33 +30,11 @@ executed calls when domain-bounded helpers are mathematically totalized. -/
 namespace Silver.Predicate.SourceChecks
 open Silver.SourceBridge
 
-/-- Read a complete implementation through its named terminator. -/
-def throughEnd (name : String) : List String → Option (List String)
-  | [] => none
-  | "end" :: actual :: ";" :: rest =>
-      if actual == name then some ["end", actual, ";"]
-      else (throughEnd name (actual :: ";" :: rest)).map ("end" :: ·)
-  | token :: rest => (throughEnd name rest).map (token :: ·)
-
-def ordinaryFunctions (name : String) : List String → List (List String)
-  | [] => []
-  | "function" :: actual :: tokens =>
-      let later := ordinaryFunctions name (actual :: tokens)
-      if actual == name then
-        match headerEnd 0 tokens with
-        | some (header, "is") =>
-            match throughEnd name (tokens.drop (header.length + 1)) with
-            | some body => body :: later
-            | none => later
-        | _ => later
-      else later
-  | _ :: tokens => ordinaryFunctions name tokens
-
-/-- Unique complete function body; forward declarations are excluded. -/
-def ordinaryFunction (name : String) (tokens : List String) : Option (List String) :=
-  match ordinaryFunctions name tokens with
-  | [body] => some body
-  | _ => none
+/-- Shared exact extractor: forward declarations are excluded and the
+function must have a unique complete body with its named terminator. -/
+abbrev throughEnd := Compose.BooleanDeclarationNative.SourceChecks.throughEnd
+abbrev ordinaryFunctions := Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunctions
+abbrev ordinaryFunction := Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction
 
 
 def spec_tokens_spec_header : List String :=
@@ -92,49 +73,49 @@ def spec_is_word_token_spec_header : List String :=
 def spec_is_argument_form_impl_header : List String :=
   ["(", "form", ":", "form_kind", ")", "return", "boolean"]
 
-def body_basic_body_spec_header : List String :=
-  ["(", "text", ":", "string", ";", "context", ":", "body_context", ";", "scan", ":", "body_scan", ";", "catalog", ":", "functions", ".", "metadata", ";", "procedure_catalog", ":", "procedures", ".", "metadata", ")", "return", "body_scan", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "functions", ".", "valid_metadata", "(", "text", ",", "catalog", ")", "and", "then", "procedures", ".", "valid_metadata", "(", "text", ",", "procedure_catalog", ")", "and", "then", "valid_context", "(", "text", ",", "context", ")", "and", "then", "valid_body", "(", "text", ",", "context", ",", "scan", ")", ",", "post", "=>", "valid_body", "(", "text", ",", "context", ",", "basic_body", "'", "result", ")", "and", "then", "(", "basic_body", "'", "result", ".", "position", "=", "0", "or", "else", "basic_body", "'", "result", ".", "position", ">", "scan", ".", "position", ")"]
+def body_basic_body_impl_header : List String := SourceBridge.expectedTokens
+  "(Text : String; Context : Body_Context; Scan : Body_Scan; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata; Allow_Procedure_Calls : Boolean := True) return Body_Scan"
 
-def body_basic_body_impl_header : List String :=
-  ["(", "text", ":", "string", ";", "context", ":", "body_context", ";", "scan", ":", "body_scan", ";", "catalog", ":", "functions", ".", "metadata", ";", "procedure_catalog", ":", "procedures", ".", "metadata", ")", "return", "body_scan"]
+def body_basic_body_spec_header : List String :=
+  body_basic_body_impl_header ++ SourceBridge.expectedTokens "with Global => null," ++
+  ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.precondition ++ SourceBridge.expectedTokens "Post =>" ++
+  ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.progress "basic_body" ">"
 
 def body_statement_body_spec_header : List String :=
-  ["(", "text", ":", "string", ";", "context", ":", "body_context", ";", "scan", ":", "body_scan", ";", "catalog", ":", "functions", ".", "metadata", ";", "procedure_catalog", ":", "procedures", ".", "metadata", ")", "return", "body_scan", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "functions", ".", "valid_metadata", "(", "text", ",", "catalog", ")", "and", "then", "procedures", ".", "valid_metadata", "(", "text", ",", "procedure_catalog", ")", "and", "then", "valid_context", "(", "text", ",", "context", ")", "and", "then", "valid_body", "(", "text", ",", "context", ",", "scan", ")", ",", "post", "=>", "valid_body", "(", "text", ",", "context", ",", "statement_body", "'", "result", ")", "and", "then", "(", "statement_body", "'", "result", ".", "position", "=", "0", "or", "else", "statement_body", "'", "result", ".", "position", ">", "scan", ".", "position", ")", ",", "subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'", "last", "+", "1", ")", "-", "scan", ".", "position", ",", "decreases", "=>", "2", ")"]
+  ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.scannerSpec "statement_body" ">" "2"
 
 def body_statement_body_impl_header : List String :=
-  ["(", "text", ":", "string", ";", "context", ":", "body_context", ";", "scan", ":", "body_scan", ";", "catalog", ":", "functions", ".", "metadata", ";", "procedure_catalog", ":", "procedures", ".", "metadata", ")", "return", "body_scan"]
+  ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.signature false
 
 def body_loop_body_spec_header : List String :=
-  ["(", "text", ":", "string", ";", "context", ":", "body_context", ";", "scan", ":", "body_scan", ";", "catalog", ":", "functions", ".", "metadata", ";", "procedure_catalog", ":", "procedures", ".", "metadata", ")", "return", "body_scan", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "functions", ".", "valid_metadata", "(", "text", ",", "catalog", ")", "and", "then", "procedures", ".", "valid_metadata", "(", "text", ",", "procedure_catalog", ")", "and", "then", "valid_context", "(", "text", ",", "context", ")", "and", "then", "valid_body", "(", "text", ",", "context", ",", "scan", ")", ",", "post", "=>", "valid_body", "(", "text", ",", "context", ",", "loop_body", "'", "result", ")", "and", "then", "(", "loop_body", "'", "result", ".", "position", "=", "0", "or", "else", "loop_body", "'", "result", ".", "position", ">", "scan", ".", "position", ")", ",", "subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'", "last", "+", "1", ")", "-", "scan", ".", "position", ",", "decreases", "=>", "1", ")"]
+  ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.scannerSpec "loop_body" ">" "1"
 
 def body_loop_body_impl_header : List String :=
-  ["(", "text", ":", "string", ";", "context", ":", "body_context", ";", "scan", ":", "body_scan", ";", "catalog", ":", "functions", ".", "metadata", ";", "procedure_catalog", ":", "procedures", ".", "metadata", ")", "return", "body_scan"]
+  ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.signature false
 
 def body_conditional_body_spec_header : List String :=
-  ["(", "text", ":", "string", ";", "context", ":", "body_context", ";", "scan", ":", "body_scan", ";", "catalog", ":", "functions", ".", "metadata", ";", "procedure_catalog", ":", "procedures", ".", "metadata", ")", "return", "body_scan", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "functions", ".", "valid_metadata", "(", "text", ",", "catalog", ")", "and", "then", "procedures", ".", "valid_metadata", "(", "text", ",", "procedure_catalog", ")", "and", "then", "valid_context", "(", "text", ",", "context", ")", "and", "then", "valid_body", "(", "text", ",", "context", ",", "scan", ")", ",", "post", "=>", "valid_body", "(", "text", ",", "context", ",", "conditional_body", "'", "result", ")", "and", "then", "(", "conditional_body", "'", "result", ".", "position", "=", "0", "or", "else", "conditional_body", "'", "result", ".", "position", ">", "scan", ".", "position", ")", ",", "subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'", "last", "+", "1", ")", "-", "scan", ".", "position", ",", "decreases", "=>", "1", ")"]
+  ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.scannerSpec "conditional_body" ">" "1"
 
 def body_conditional_body_impl_header : List String :=
-  ["(", "text", ":", "string", ";", "context", ":", "body_context", ";", "scan", ":", "body_scan", ";", "catalog", ":", "functions", ".", "metadata", ";", "procedure_catalog", ":", "procedures", ".", "metadata", ")", "return", "body_scan"]
+  ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.signature false
 
 def body_alternative_body_spec_header : List String :=
-  ["(", "text", ":", "string", ";", "context", ":", "body_context", ";", "scan", ":", "body_scan", ";", "catalog", ":", "functions", ".", "metadata", ";", "procedure_catalog", ":", "procedures", ".", "metadata", ")", "return", "body_scan", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "functions", ".", "valid_metadata", "(", "text", ",", "catalog", ")", "and", "then", "procedures", ".", "valid_metadata", "(", "text", ",", "procedure_catalog", ")", "and", "then", "valid_context", "(", "text", ",", "context", ")", "and", "then", "valid_body", "(", "text", ",", "context", ",", "scan", ")", ",", "post", "=>", "valid_body", "(", "text", ",", "context", ",", "alternative_body", "'", "result", ")", "and", "then", "(", "alternative_body", "'", "result", ".", "position", "=", "0", "or", "else", "alternative_body", "'", "result", ".", "position", ">=", "scan", ".", "position", ")", ",", "subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'", "last", "+", "1", ")", "-", "scan", ".", "position", ",", "decreases", "=>", "1", ")"]
+  ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.scannerSpec "alternative_body" ">=" "1"
 
 def body_alternative_body_impl_header : List String :=
-  ["(", "text", ":", "string", ";", "context", ":", "body_context", ";", "scan", ":", "body_scan", ";", "catalog", ":", "functions", ".", "metadata", ";", "procedure_catalog", ":", "procedures", ".", "metadata", ")", "return", "body_scan"]
+  ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.signature false
 
 def body_body_tail_spec_header : List String :=
-  (Source.lexLine "(Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Functions.Valid_Metadata (Text, Catalog) and then Procedures.Valid_Metadata (Text, Procedure_Catalog) and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan), Post => (Runtime => Valid_Body (Text, Context, Body_Tail'Result) and then (Body_Tail'Result.Position = 0 or else Body_Tail'Result.Position >= Scan.Position), Static => Body_Tail'Result =").getD [] ++
-  (BodyNative.ScanExpr.tailModel .current .input).render ++ (Source.lexLine ") , Subprogram_Variant => (Decreases => (Text'Last + 1) - Scan.Position, Decreases => 4)").getD []
+  ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.tailSpec
 
 def body_body_tail_impl_header : List String :=
-  ["(", "text", ":", "string", ";", "context", ":", "body_context", ";", "scan", ":", "body_scan", ";", "stop", ":", "body_stop", ";", "catalog", ":", "functions", ".", "metadata", ";", "procedure_catalog", ":", "procedures", ".", "metadata", ")", "return", "body_scan"]
+  ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.signature true
 
 def body_read_body_spec_header : List String :=
-  (Source.lexLine "(Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Functions.Valid_Metadata (Text, Catalog) and then Procedures.Valid_Metadata (Text, Procedure_Catalog) and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan), Post => (Runtime => Valid_Body (Text, Context, Read_Body'Result) and then (Read_Body'Result.Position = 0 or else Read_Body'Result.Position > Scan.Position), Static => Read_Body'Result =").getD [] ++
-  BodyNative.readContractBody.render ++ (Source.lexLine ") , Subprogram_Variant => (Decreases => (Text'Last + 1) - Scan.Position, Decreases => 3)").getD []
+  ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.readSpec
 
 def body_read_body_impl_header : List String :=
-  ["(", "text", ":", "string", ";", "context", ":", "body_context", ";", "scan", ":", "body_scan", ";", "stop", ":", "body_stop", ";", "catalog", ":", "functions", ".", "metadata", ";", "procedure_catalog", ":", "procedures", ".", "metadata", ")", "return", "body_scan"]
+  ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.signature true
 
 def body_context_of_impl_header : List String :=
   ["(", "scan", ":", "scan_result", ")", "return", "body_context"]
@@ -239,7 +220,7 @@ def body_context_declaration : List String :=
   (Source.lexLine "record Context_First : Cursor := 1; Package_First, Package_After : Literal_Position := 0; Names : Binding_Environment; Scalar_Names : Scalar_Expressions.Environment; Array_Names : Array_Bindings.Metadata; Subtype_Hiding : Subtype_Visibility; Boolean_Names : Boolean_Environment; True_Hidden, False_Hidden, Elaborating, Pure, Integer_Hidden : Boolean; Mask_First, Mask_After : Literal_Position; Declaration_Count : Scalar_Expressions.Binding_Count; Dynamic_First, Dynamic_After : Literal_Position; end record").getD []
 
 def body_scan_declaration : List String :=
-  (Source.lexLine "(Count : Scalar_Expressions.Binding_Count) is record Facts : Scalar_Flow (Count); Position : Literal_Position; Target : Binding_Count; Capacity : Capacity_Value; Assigned, Output : Boolean; end record").getD []
+  (Source.lexLine "(Count : Scalar_Expressions.Binding_Count) is record Facts : Scalar_Flow (Count); Position : Literal_Position; Target : Binding_Count; Capacity : Capacity_Value; Assigned, Output : Boolean; Reads, Writes : Packages.State_Set := Packages.Empty_State_Set; end record").getD []
 
 def body_stop_declaration : List String :=
   ["(", "end_only", ",", "else_only", ",", "arm_boundary", ",", "return_only", ")"]
@@ -293,10 +274,10 @@ def valid_body_expression : List String :=
   (Source.lexLine "Scan.Position <= Text'Last + 1 and then Scan.Target <= Context.Names.Count and then Valid_Flow (Context, Scan.Facts)").getD []
 
 def body_body_tail_model_spec_header : List String :=
-  (Source.lexLine "(Text : String; Context : Body_Context; Scan : Body_Scan; Stop : Body_Stop; Catalog : Functions.Metadata; Procedure_Catalog : Procedures.Metadata) return Body_Scan with Ghost => Static, Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Functions.Valid_Metadata (Text, Catalog) and then Procedures.Valid_Metadata (Text, Procedure_Catalog) and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Scan), Post => Valid_Body (Text, Context, Body_Tail_Model'Result) and then (Body_Tail_Model'Result.Position = 0 or else Body_Tail_Model'Result.Position >= Scan.Position), Subprogram_Variant => (Decreases => (Text'Last + 1) - Scan.Position, Decreases => 3)").getD []
+  ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.tailModelSpec
 
 def valid_flow_expression : List String :=
-  (Source.lexLine "Facts.Count = Context.Scalar_Names.Count and then (for all Index in Facts.Values'Range => (if Context.Scalar_Names.Items (Index).Mutable then not Scalars.Is_Empty (Facts.Values (Index)) and then Included (Facts.Values (Index), Context.Scalar_Names.Items (Index).Declared_Bounds) elsif Index > Context.Declaration_Count then Included (Facts.Values (Index), Context.Scalar_Names.Items (Index).Bounds) else Facts.Values (Index) = Context.Scalar_Names.Items (Index).Bounds))").getD []
+  (Source.lexLine "Facts.Count = Context.Scalar_Names.Count and then (for all Index in Facts.Values'Range => (if Context.Scalar_Names.Items (Index).Mutable then not Scalars.Is_Empty (Facts.Values (Index)) and then Included (Facts.Values (Index), Context.Scalar_Names.Items (Index).Declared_Bounds) elsif Index > Context.Declaration_Count then Included (Facts.Values (Index), Context.Scalar_Names.Items (Index).Bounds) elsif Context.Scalar_Names.Items (Index).Bounds.Lower < Context.Scalar_Names.Items (Index).Bounds.Upper then not Scalars.Is_Empty (Facts.Values (Index)) and then Included (Facts.Values (Index), Context.Scalar_Names.Items (Index).Bounds) else Facts.Values (Index) = Context.Scalar_Names.Items (Index).Bounds))").getD []
 
 def included_expression : List String :=
   (Source.lexLine "Scalars.Is_Empty (Value) or else (not Scalars.Is_Empty (Bounds) and then Value.Lower >= Bounds.Lower and then Value.Upper <= Bounds.Upper)").getD []
@@ -323,24 +304,25 @@ structure Checked (specTokens bodyTokens : List String) : Prop where
   booleanArrayBodies : BooleanArrayBodyNative.SourceChecks.Checked bodyTokens
   scalarBodies : ScalarBodyNative.SourceChecks.Checked bodyTokens
   array_helpers : ArrayBodyNative.SourceChecks.Checked bodyTokens
-  counted_bound : CountedBoundNative.Checked bodyTokens
+  counted_bound : ScalarFunctions.Occurrence.Mixed.ControlNative.Counted.Checked bodyTokens
+  counted_noInline : CountedBoundNative.noInline bodyTokens = true
   bodyWrappers : BodyWrappers.Checked bodyTokens
   adapterWrappers : Adapter.Wrappers.Checked bodyTokens
   lemma_joined_flow_spec : procedureHeader "lemma_joined_flow" ";" bodyTokens = some lemma_joined_flow_spec
   lemma_joined_flow_impl : procedureHeader "lemma_joined_flow" "is" bodyTokens = some lemma_joined_flow_header
-  basic_body_body : ordinaryFunction "basic_body" bodyTokens = some (BasicNative.basicRender)
+  basic_body_body : ordinaryFunction "basic_body" bodyTokens = some ScalarFunctions.Occurrence.Mixed.Basic.basicBodyTokens
   statement_body_body : Source.expressionBody "statement_body" bodyTokens = some (BodyNative.statementRender)
-  loop_body_body : ordinaryFunction "loop_body" bodyTokens = some LoopNative.render
-  conditional_body_body : ordinaryFunction "conditional_body" bodyTokens = some (BodyNative.conditionalFunction.render "conditional_body")
-  alternative_body_body : ordinaryFunction "alternative_body" bodyTokens = some (BodyNative.alternativeFunction.render "alternative_body")
+  loop_body_body : ordinaryFunction "loop_body" bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.LoopSource.render ScalarFunctions.Occurrence.Mixed.ControlNative.Loop.Program.body)
+  conditional_body_body : ordinaryFunction "conditional_body" bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.conditionalFunction "conditional_body")
+  alternative_body_body : ordinaryFunction "alternative_body" bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.alternativeFunction "alternative_body")
   body_tail_model_body : Source.expressionBody "body_tail_model" bodyTokens = some BodyNative.tailModelBody.render
   body_tail_model_spec : functionHeader "body_tail_model" ";" bodyTokens = some body_body_tail_model_spec_header
   body_tail_model_impl : functionHeader "body_tail_model" "is" bodyTokens = some body_body_tail_impl_header
-  read_body_body : ordinaryFunction "read_body" bodyTokens = some (BodyNative.readFunction.render "read_body")
+  read_body_body : ordinaryFunction "read_body" bodyTokens = some (ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.functionTokens BodyNative.readFunction "read_body")
   context_of_body : Source.expressionBody "context_of" bodyTokens = some ((Adapter.contextExpr.render).drop 1).dropLast
   expand_body_body : Source.expressionBody "expand_body" bodyTokens = some ((Adapter.expandExpr.render).drop 1).dropLast
   at_body_stop_body : Source.expressionBody "at_body_stop" bodyTokens = some ((Adapter.atStopExpr.render).drop 1).dropLast
-  read_statements_body : ordinaryFunction "read_statements" bodyTokens = some (Adapter.adapterFunction.render)
+  read_statements_body : ordinaryFunction "read_statements" bodyTokens = some ScalarFunctions.Initializers.MainPhysical.Single.renderReadStatements
   tokens_body : Source.expressionBody "tokens" bodyTokens = some (Outer.tokensBody)
   scan_step_body : Source.expressionBody "scan_step" bodyTokens = some (Outer.scanStepBody.render)
   scan_suffix_body : Source.expressionBody "scan_suffix" bodyTokens = some (Outer.suffixBody.render)

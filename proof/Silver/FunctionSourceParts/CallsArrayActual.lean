@@ -27,9 +27,4 @@ theorem calls_arrayActual_body :
     Source.expressionBody "array_actual_after" Output.SourceShape.outputImplementation = some arrayActualBody.render := by
   decide +kernel
 
-theorem calls_actualAfter_body :
-    Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "actual_after" Output.SourceShape.outputImplementation =
-      some actualImplementation.render := by
-  decide +kernel
-
 end Silver.FunctionSourceCandidate.Parts

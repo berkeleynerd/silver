@@ -19,7 +19,7 @@ inductive Ty | number | truth | interval | result | comparison | arrow (a b : Ty
 inductive Function
   | isEmpty | contains | singleton | normalize | join | intersect
   | compare | complement | swap | below | above | refineTrue | refine
-  | inRange | checked | add | subtract | negate | productMinimum | productMaximum | multiply
+  | inRange | checked | add | subtract | negate | absolute | productMinimum | productMaximum | multiply
   | quotientMinimum | quotientMaximum | divide | modulo | remainderLimit | remainder
   deriving DecidableEq
 
@@ -29,7 +29,7 @@ def Function.name : Function → String
   | .compare => "compare" | .complement => "complement" | .swap => "swap"
   | .below => "below" | .above => "above" | .refineTrue => "refine_true" | .refine => "refine"
   | .inRange => "in_range" | .checked => "checked" | .add => "add" | .subtract => "subtract"
-  | .negate => "negate" | .productMinimum => "product_minimum"
+  | .negate => "negate" | .absolute => "absolute" | .productMinimum => "product_minimum"
   | .productMaximum => "product_maximum" | .multiply => "multiply"
   | .quotientMinimum => "quotient_minimum" | .quotientMaximum => "quotient_maximum"
   | .divide => "divide" | .modulo => "modulo" | .remainderLimit => "remainder_limit" | .remainder => "remainder"
@@ -48,7 +48,7 @@ def Function.type : Function → Ty
   | .inRange => .arrow .number .truth
   | .checked => .arrow .number (.arrow .number .result)
   | .add | .subtract | .multiply | .divide | .modulo | .remainder => .arrow .interval (.arrow .interval .result)
-  | .negate => .arrow .interval .result
+  | .negate | .absolute => .arrow .interval .result
   | .remainderLimit => .arrow .interval .number
   | .productMinimum | .productMaximum | .quotientMinimum | .quotientMaximum => .arrow .interval (.arrow .interval .number)
 
@@ -61,6 +61,7 @@ def Function.eval : (fn : Function) → fn.type.meaning
   | .refine => Interval.refine | .inRange => fun n => decide (InRange n)
   | .checked => fun a b => Silver.Integer.checked ⟨a,b⟩
   | .add => checkedAdd | .subtract => checkedSubtract | .negate => checkedNegate
+  | .absolute => checkedAbsolute
   | .productMinimum => fun a b => (a.multiply b).lower
   | .productMaximum => fun a b => (a.multiply b).upper | .multiply => checkedMultiply
   | .quotientMinimum => fun a b => if b.lower = 0 ∨ b.upper = 0 then 0 else (a.divide b).lower
@@ -80,6 +81,7 @@ def comparisonName : Comparison → String
   | .eq => "equal" | .ne => "unequal" | .lt => "less" | .le => "less_equal"
   | .gt => "greater" | .ge => "greater_equal"
 
+mutual
 inductive Expr : Ty → Type
   | number (value : Nat) : Expr .number
   | bound (value : BoundConstant) : Expr .number
@@ -118,9 +120,20 @@ inductive Expr : Ty → Type
   | empty : Expr .interval
   | invalid : Expr .result
   | unreachable : Expr .result
+  | declare (bindings : WideDeclarations ty) : Expr ty
+
+inductive WideDeclarations : Ty → Type
+  | constant (name : String) (value : Expr .number) (rest : WideDeclarations ty) : WideDeclarations ty
+  | result (body : Expr ty) : WideDeclarations ty
+end
 
 abbrev Locals := (ty : Ty) → String → ty.meaning
 abbrev Calls := (fn : Function) → fn.type.meaning
+def Locals.bindWide (locals : Locals) (name : String) (value : Int) : Locals
+  | .number, query => if query = name then value else locals .number query
+  | ty, query => locals ty query
+
+mutual
 def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .number n => n | .bound b => b.value | .truth b => b | .comparison c => c
   | .variable n => locals _ n | .function fn => calls fn
@@ -152,9 +165,16 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .result a b => ⟨a.eval calls locals,b.eval calls locals⟩
   | .empty => Interval.empty | .invalid => ⟨false,Interval.empty⟩
   | .unreachable => ⟨true,Interval.empty⟩
+  | .declare bindings => bindings.eval calls locals
+
+def WideDeclarations.eval (calls : Calls) (locals : Locals) : WideDeclarations ty → ty.meaning
+  | .constant name value rest => rest.eval calls (locals.bindWide name (value.eval calls locals))
+  | .result body => body.eval calls locals
+end
 
 def caseArm (op : Comparison) (value : List String) : List String :=
   ["when",comparisonName op,"=>"] ++ value
+mutual
 def Expr.render : Expr ty → List String
   | .number n => [toString n] | .bound b => b.render
   | .truth b => [if b then "true" else "false"] | .comparison c => [comparisonName c]
@@ -189,6 +209,12 @@ def Expr.render : Expr ty → List String
   | .interval a b => ["("] ++ a.render ++ [","] ++ b.render ++ [")"]
   | .result a b => ["("] ++ a.render ++ [","] ++ b.render ++ [")"]
   | .empty => ["empty"] | .invalid => ["invalid"] | .unreachable => ["unreachable"]
+  | .declare bindings => ["(", "declare"] ++ bindings.render ++ [")"]
+
+def WideDeclarations.render : WideDeclarations ty → List String
+  | .constant name value rest => [name, ":", "constant", "wide", ":="] ++ value.render ++ [";"] ++ rest.render
+  | .result body => ["begin"] ++ body.render
+end
 
 abbrev v (name : String) : Expr ty := .variable name
 abbrev f := Expr.function
@@ -238,6 +264,16 @@ def subtractBody : Expr .result := .ite (.orElse (ap (f .isEmpty) left) (ap (f .
   (app2 (f .checked) (.sub (wide (.lower left)) (wide (.upper right))) (.sub (wide (.upper left)) (wide (.lower right))))
 def negateBody : Expr .result := .ite (ap (f .isEmpty) (v "operand")) .unreachable
   (app2 (f .checked) (.neg (wide (.upper (v "operand")))) (.neg (wide (.lower (v "operand")))))
+def absoluteBody : Expr .result :=
+  let operand : Expr .interval := v "operand"
+  let low : Expr .number := v "low"
+  let high : Expr .number := v "high"
+  .ite (ap (f .isEmpty) operand) .unreachable
+    (.declare (.constant "low" (.abs (wide (.lower operand)))
+      (.constant "high" (.abs (wide (.upper operand)))
+        (.result (app2 (f .checked)
+          (.group (.ite (app2 (f .contains) operand (.number 0)) (.number 0) (.min "wide" low high)))
+          (.max "wide" low high))))))
 def productMinimumBody : Expr .number := .min "wide"
   (.min "wide" (.mul (wide (.lower left)) (wide (.lower right))) (.mul (wide (.lower left)) (wide (.upper right))))
   (.min "wide" (.mul (wide (.upper left)) (wide (.lower right))) (.mul (wide (.upper left)) (wide (.upper right))))
@@ -342,6 +378,7 @@ def Function.interpret (calls : Calls) : (fn : Function) → fn.type.meaning
   | .add => fun left right => addBody.eval calls ({left,right} : Context).locals
   | .subtract => fun left right => subtractBody.eval calls ({left,right} : Context).locals
   | .negate => fun operand => negateBody.eval calls ({operand} : Context).locals
+  | .absolute => fun operand => absoluteBody.eval calls ({operand} : Context).locals
   | .productMinimum => fun left right => productMinimumBody.eval calls ({left,right} : Context).locals
   | .productMaximum => fun left right => productMaximumBody.eval calls ({left,right} : Context).locals
   | .multiply => fun left right => multiplyBody.eval calls ({left,right} : Context).locals
@@ -356,7 +393,7 @@ def Function.rank : Function → Nat
   | .isEmpty | .contains | .singleton | .compare | .complement | .swap
   | .inRange | .productMinimum | .productMaximum | .quotientMinimum | .quotientMaximum | .remainderLimit => 0
   | .normalize | .checked => 1
-  | .join | .intersect | .add | .subtract | .negate | .multiply | .divide | .modulo | .remainder => 2
+  | .join | .intersect | .add | .subtract | .negate | .absolute | .multiply | .divide | .modulo | .remainder => 2
   | .below | .above => 3
   | .refineTrue => 4
   | .refine => 5
@@ -364,7 +401,7 @@ def Function.rank : Function → Nat
 def Expr.primary : Expr ty → Bool
   | .number _ | .bound _ | .truth _ | .comparison _ | .variable _ | .function _
   | .app _ _ | .lower _ | .upper _ | .convert _ _ | .min _ _ _ | .max _ _ _
-  | .group _ | .interval _ _ | .result _ _ | .empty | .invalid | .unreachable => true
+  | .group _ | .declare _ | .interval _ _ | .result _ _ | .empty | .invalid | .unreachable => true
   | _ => false
 
 def Expr.term : Expr ty → Bool
@@ -390,6 +427,7 @@ def Expr.isElsif : Expr ty → Bool | .elsif _ _ _ => true | _ => false
 def Expr.functionSpine : Expr ty → Bool
   | .function _ => true | .app fn _ => fn.functionSpine | _ => false
 
+mutual
 def Expr.wellFormed : Expr ty → Bool
   | .app fn argument => fn.wellFormed && argument.wellFormed && fn.functionSpine && argument.simple
   | .lower value | .upper value => value.wellFormed && value.primary
@@ -411,7 +449,13 @@ def Expr.wellFormed : Expr ty → Bool
       d.wellFormed && (d.andHead || d.orHead) && e.wellFormed && (e.andHead || e.orHead) && f.wellFormed && (f.andHead || f.orHead)
   | .interval lo hi => lo.wellFormed && lo.simple && hi.wellFormed && hi.simple
   | .result safe bounds => safe.wellFormed && safe.condition && bounds.wellFormed && bounds.simple
+  | .declare bindings => bindings.wellFormed
   | _ => true
+
+def WideDeclarations.wellFormed : WideDeclarations ty → Bool
+  | .constant _ value rest => value.wellFormed && value.simple && rest.wellFormed
+  | .result body => body.wellFormed && body.simple
+end
 
 abbrev WellFormedTrees : Prop :=
   isEmptyBody.wellFormed = true ∧ containsBody.wellFormed = true ∧ singletonBody.wellFormed = true ∧
@@ -420,6 +464,7 @@ abbrev WellFormedTrees : Prop :=
   belowBody.wellFormed = true ∧ aboveBody.wellFormed = true ∧ refineTrueBody.wellFormed = true ∧
   refineBody.wellFormed = true ∧ inRangeBody.wellFormed = true ∧ checkedBody.wellFormed = true ∧
   addBody.wellFormed = true ∧ subtractBody.wellFormed = true ∧ negateBody.wellFormed = true ∧
+  absoluteBody.wellFormed = true ∧
   productMinimumBody.wellFormed = true ∧ productMaximumBody.wellFormed = true ∧ multiplyBody.wellFormed = true ∧ quotientMinimumBody.wellFormed = true ∧
   quotientMaximumBody.wellFormed = true ∧ divideBody.wellFormed = true ∧ moduloBody.wellFormed = true ∧
   remainderLimitBody.wellFormed = true ∧ remainderBody.wellFormed = true

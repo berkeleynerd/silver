@@ -16,6 +16,7 @@ MAIN_RECORD_BYTES = 2048
 FLOW_RECORD_BYTES = 1024
 METADATA_BYTES = 65_536
 ARRAY_NOTE_BYTES = 512
+OPERATOR_LIMIT = 63
 
 
 def dense_source() -> bytes:
@@ -95,6 +96,13 @@ def maximal_image_advisory() -> dict:
                     'apart from a bound on its length [imprecise-image]')})
 
 
+def maximal_reassociation_advisory() -> dict:
+    data = maximal_image_advisory()
+    data.update(rule="operator-reassociation", message={"text":
+        "possible reassociation due to missing parentheses [operator-reassociation]"})
+    return data
+
+
 def embedded_record_bytes(data: dict) -> int:
     encoded = json.dumps(data, indent=2)
     # Four spaces at every line: a record inside the top-level section array.
@@ -114,7 +122,10 @@ def main_envelope() -> int:
               + 3 * (SOURCE_BYTES // 15) + SOURCE_BYTES // 2)
     image_warnings = 2 * (SOURCE_BYTES // 16)
     array_warnings = SOURCE_BYTES ** 2 // (4 * 24 * 8)
-    return (checks * MAIN_RECORD_BYTES + (2 * SOURCE_BYTES + image_warnings) * FLOW_RECORD_BYTES
+    # One marking warning per qualifying binary-child edge. Its fixed record
+    # has no entity-name payload, check_file or tracefile.
+    return (checks * MAIN_RECORD_BYTES
+            + (2 * SOURCE_BYTES + image_warnings + OPERATOR_LIMIT) * FLOW_RECORD_BYTES
             + 2 * SOURCE_BYTES + METADATA_BYTES + array_warnings * ARRAY_NOTE_BYTES)
 
 
@@ -126,14 +137,19 @@ def metadata_envelope() -> int:
 
 
 def subprogram_envelope() -> int:
-    # Functions and procedures share the source-bound entity budget. Procedure
-    # calls can be five bytes; writable actuals add a separate copy-back check.
+    # Functions and procedures share the source-bound entity budget. Each
+    # resolved call head owns two disjoint source bytes, including bare package
+    # functions and nested calls. Writable actuals keep their copy-back charge.
     # Named selectors add source bytes; each actual still reserves its own
     # opening delimiter and payload byte, so the same maxima cover #392.
     # Charge output initialization separately instead of relying on overlap
     # with the older flow allowance. See scalar-procedures-report-capacity.md.
     subprograms = SOURCE_BYTES // 32
-    calls = SOURCE_BYTES // 5
+    calls = SOURCE_BYTES // 2
+    # Charge Integer inputs independently: nested Boolean actuals can contain
+    # comparisons, so the old joint root/input charge alone no longer suffices.
+    # See docs/scalar-expression-calls-report-capacity.md.
+    input_conversions = SOURCE_BYTES // 2
     writable_actuals = SOURCE_BYTES // 2
     outputs = SOURCE_BYTES // 7
     # The two new dependence rules are mutually exclusive for each scalar
@@ -145,7 +161,8 @@ def subprogram_envelope() -> int:
             + writable_actuals * MAIN_RECORD_BYTES
             + outputs * FLOW_RECORD_BYTES + 2 * SOURCE_BYTES
             + writable_actuals * (FLOW_RECORD_BYTES + SOURCE_BYTES) + SOURCE_BYTES
-            + formal_advisories * FLOW_RECORD_BYTES + SOURCE_BYTES)
+            + formal_advisories * FLOW_RECORD_BYTES + SOURCE_BYTES
+            + input_conversions * MAIN_RECORD_BYTES)
 
 
 
@@ -160,9 +177,11 @@ def package_envelope() -> int:
     ordinary_prefixes = max(2 * name * (7 * (SOURCE_BYTES - 5 * name) + 189)
                             for name in range(1, SOURCE_BYTES // 5 + 1))
     metadata_prefixes = 40 * (SOURCE_BYTES ** 2 // (4 * 5 * 32))
-    extra_edges = (SOURCE_BYTES // 2 - SOURCE_BYTES // 5) * 3 * 256
+    # The common subprogram bound now includes the larger nested-call edge
+    # count. Each reassociation warning adds only its source filename prefix.
+    reassociation_prefixes = OPERATOR_LIMIT * (SOURCE_BYTES // 5)
     return (subprogram_envelope() + hidden + names + ordinary_prefixes
-            + metadata_prefixes + extra_edges + METADATA_BYTES)
+            + metadata_prefixes + reassociation_prefixes + METADATA_BYTES)
 
 
 def dense_report() -> str:
@@ -200,6 +219,7 @@ class CapacityEnvelopeTests(unittest.TestCase):
         self.assertLessEqual(embedded_record_bytes(maximal_retained_record(flow=True, runtime=True)),
                              FLOW_RECORD_BYTES)
         self.assertLessEqual(embedded_record_bytes(maximal_image_advisory()), FLOW_RECORD_BYTES)
+        self.assertLessEqual(embedded_record_bytes(maximal_reassociation_advisory()), FLOW_RECORD_BYTES)
         division = maximal_retained_record()
         division['rule'] = 'VC_DIVISION_CHECK'
         division['message']['text'] = 'division check proved'
@@ -211,9 +231,9 @@ class CapacityEnvelopeTests(unittest.TestCase):
         index = maximal_retained_record()
         index.update(rule="VC_INDEX_CHECK", message={"text": "index check proved"})
         self.assertLessEqual(embedded_record_bytes(index), MAIN_RECORD_BYTES)
-        self.assertEqual(main_envelope(), 31_822_336)
-        self.assertEqual(subprogram_envelope(), 49_279_744)
-        self.assertEqual(package_envelope(), 254_557_666)
+        self.assertEqual(main_envelope(), 31_886_848)
+        self.assertEqual(subprogram_envelope(), 54_482_432)
+        self.assertEqual(package_envelope(), 258_868_079)
         self.assertEqual(metadata_envelope(), 55_712)
         self.assertLessEqual(metadata_envelope(), METADATA_BYTES)
         specification = (ROOT / "src/silver_library_reports.ads").read_text()

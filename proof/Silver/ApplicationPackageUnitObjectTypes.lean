@@ -1,6 +1,6 @@
 module
 
-public import Silver.ApplicationPackageInitializerInventory
+public import Silver.ApplicationPackageObjectInventories
 public import Silver.ApplicationPackageDeclarationsMetadataTypes
 public import Silver.ApplicationPackageBodiesUnit
 public import Silver.ApplicationPackageObjectExtent

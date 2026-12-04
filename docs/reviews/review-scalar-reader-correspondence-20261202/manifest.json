@@ -1,0 +1,22 @@
+{
+  "activation.json.gz": {
+    "bytes": 846,
+    "sha256_uncompressed": "322532d3001bc1336762a9ab232779a939296fd5dbca68f9c7bb4e50fba68398",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-reader-correspondence-444-20261202/run/activation.json"
+  },
+  "exit.json.gz": {
+    "bytes": 19166,
+    "sha256_uncompressed": "137afbb3a44f5537100185d151d22369c7316e2ddbd3031f4364f6783db1fb3e",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-reader-correspondence-444-20261202/run/exit.json"
+  },
+  "launch.json.gz": {
+    "bytes": 939,
+    "sha256_uncompressed": "c5d3508d19fae21a83bba7331bcc68f9d20882732e0c51f37967ed392b69f416",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-reader-correspondence-444-20261202/run/launch.json"
+  },
+  "stream.jsonl.gz": {
+    "bytes": 3262937,
+    "sha256_uncompressed": "013dd62fa011af1c1e231370e2910645da597f9cfb02dfcb925a492aeaa0843c",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-reader-correspondence-444-20261202/run/stream.jsonl"
+  }
+}

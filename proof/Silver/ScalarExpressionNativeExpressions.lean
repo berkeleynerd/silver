@@ -11,7 +11,8 @@ namespace Silver.ScalarExpression.Native
 
 inductive Ty
   | number | integer | truth | source | environment | binding | interval | check | literal | result
-  | arrays | arrayBinding | initials | arrayTypes | arrayType | arrayReadMode | reference
+  | arrays | arrayBinding | initials | arrayTypes | arrayType | arrayReadMode | reference | openingRun
+  | fullResult | readEffect
   | arrow (domain codomain : Ty)
   deriving DecidableEq
 
@@ -21,7 +22,8 @@ inductive Ty
   | .check => Integer.CheckResult | .literal => ScalarLiteral.Result | .result => Result
   | .arrayTypes => ArrayBindings.TypeEnvironment | .arrayType => ArrayBindings.ArrayType | .arrayReadMode => ArrayReadMode
   | .arrays => ArrayBindings.Table | .arrayBinding => ArrayBindings.Binding | .initials => ArrayBindings.Initials
-  | .reference => NameReference
+  | .reference => NameReference | .openingRun => Precedence.OpeningRun
+  | .fullResult => FullResult | .readEffect => ScalarReadEffects.ReadEffect
   | .arrow a b => a.meaning → b.meaning
 
 def Ty.default : (ty : Ty) → ty.meaning
@@ -30,20 +32,23 @@ def Ty.default : (ty : Ty) → ty.meaning
   | .check => ⟨false, Integer.Interval.empty⟩ | .literal => ScalarLiteral.invalid | .result => invalid
   | .arrays => {} | .initials | .arrayTypes => [] | .arrayBinding => ArrayBindings.emptyBinding
   | .arrayType => ArrayBindings.emptyType | .arrayReadMode => .allElements
-  | .reference => {}
+  | .reference => {} | .openingRun => ⟨0, 0⟩
+  | .fullResult => fullInvalid | .readEffect => ScalarReadEffects.noReads
   | .arrow _ b => fun _ => b.default
 
 inductive Function
+  | unionReads
   | lookupModel | lookup | lookupDefault | readReference | skip | symbol | nameAfter | binaryAfter | nameIs | lowercase
-  | literalResult | unaryResult | binaryResult | closeResult
+  | literalResult | unaryResult | binaryResult | closeResult | openingsModel
   | readArrayAtom | readAtom | readUnary | readCompound | readGroup | readExpression | readExpressionDefault | readExpressionIndex
   | arrayLookup | arrayTypeLookup | arrayContains | arrayReadBounds | readArrayAttribute | scalarSingleton
-  | integerLiteral | equalName | scalarChecked | scalarNegate | scalarAdd | scalarSubtract | scalarMultiply | scalarDivide | scalarModulo | scalarRemainder | scalarNormalize
+  | integerLiteral | equalName | scalarChecked | scalarNegate | scalarAbsolute | scalarAdd | scalarSubtract | scalarMultiply | scalarDivide | scalarModulo | scalarRemainder | scalarNormalize
   deriving DecidableEq
 
 def Function.name : Function → List String
+  | .unionReads => ["union_reads"]
   | .lookupModel => ["lookup_model"] | .lookup | .lookupDefault => ["lookup"] | .skip => ["skip"]
-  | .readReference => ["read_reference"]
+  | .readReference => ["read_reference"] | .openingsModel => ["openings_model"]
   | .symbol => ["symbol"] | .nameAfter => ["name_after"]
   | .binaryAfter => ["binary_after"] | .nameIs => ["name_is"] | .lowercase => ["lowercase"]
   | .literalResult => ["literal_result"] | .unaryResult => ["unary_result"]
@@ -59,6 +64,7 @@ def Function.name : Function → List String
   | .readGroup => ["read_group"] | .readExpression | .readExpressionDefault | .readExpressionIndex => ["read_expression"]
   | .integerLiteral => ["silver_scalar_literals", ".", "read_integer"]
   | .equalName => ["equal_name"] | .scalarChecked => ["scalars", ".", "checked"]
+  | .scalarAbsolute => ["scalars", ".", "absolute"]
   | .scalarNegate => ["scalars", ".", "negate"] | .scalarAdd => ["scalars", ".", "add"]
   | .scalarSubtract => ["scalars", ".", "subtract"] | .scalarMultiply => ["scalars", ".", "multiply"]
   | .scalarDivide => ["scalars", ".", "divide"]
@@ -67,10 +73,12 @@ def Function.name : Function → List String
   | .scalarNormalize => ["scalars", ".", "normalize"]
 
 def Function.type : Function → Ty
+  | .unionReads => .arrow .readEffect (.arrow .readEffect .readEffect)
   | .lookupModel => .arrow .source (.arrow .environment (.arrow .number (.arrow .number (.arrow .number (.arrow .number (.arrow .number .number))))))
   | .lookup => .arrow .source (.arrow .environment (.arrow .number (.arrow .number (.arrow .number (.arrow .number .number)))))
   | .lookupDefault => .arrow .source (.arrow .environment (.arrow .number (.arrow .number .number)))
   | .readReference => .arrow .source (.arrow .number .reference)
+  | .openingsModel => .arrow .source (.arrow .openingRun .openingRun)
   | .skip | .nameAfter | .binaryAfter => .arrow .source (.arrow .number .number)
   | .nameIs => .arrow .source (.arrow .number (.arrow .number (.arrow .source .truth)))
   | .lowercase => .arrow .number .number
@@ -93,14 +101,15 @@ def Function.type : Function → Ty
   | .integerLiteral => .arrow .source (.arrow .number .literal)
   | .equalName => .arrow .source (.arrow .number (.arrow .number (.arrow .number (.arrow .number .truth))))
   | .scalarChecked => .arrow .integer (.arrow .integer .check)
-  | .scalarNegate => .arrow .interval .check
+  | .scalarNegate | .scalarAbsolute => .arrow .interval .check
   | .scalarAdd | .scalarSubtract | .scalarMultiply | .scalarDivide | .scalarModulo | .scalarRemainder => .arrow .interval (.arrow .interval .check)
   | .scalarNormalize => .arrow .interval .interval
 
 def Calls.get (calls : Calls) : (fn : Function) → fn.type.meaning
+  | .unionReads => calls.unionReads
   | .lookupModel => @calls.lookupModel | .lookup => @calls.lookup | .skip => calls.skip
   | .lookupDefault => fun text names first after => calls.lookup text names first after
-  | .readReference => calls.readReference
+  | .readReference => calls.readReference | .openingsModel => calls.openingsModel
   | .symbol => calls.symbol | .nameAfter => calls.nameAfter
   | .binaryAfter => calls.binaryAfter | .nameIs => calls.nameIs | .lowercase => calls.lowercase
   | .literalResult => calls.literalResult | .unaryResult => calls.unaryResult
@@ -116,15 +125,22 @@ def Calls.get (calls : Calls) : (fn : Function) → fn.type.meaning
   | .readExpressionIndex => fun text position names maskFirst maskAfter arrays arrayReads =>
       calls.readExpression text position names maskFirst maskAfter true arrays [] false arrayReads
   | .arrayLookup => calls.arrays.lookup | .arrayContains => calls.arrays.contains
-  | .arrayReadBounds => calls.arrays.readBounds
+  | .arrayReadBounds => calls.arrays.readSingletonBounds
   | .integerLiteral => calls.integerLiteral | .equalName => calls.equalName
   | .scalarChecked => calls.scalars.checked | .scalarNegate => calls.scalars.negate
+  | .scalarAbsolute => calls.scalars.absolute
   | .scalarAdd => calls.scalars.add | .scalarSubtract => calls.scalars.subtract
   | .scalarMultiply => calls.scalars.multiply | .scalarNormalize => calls.scalars.normalize
   | .scalarDivide => calls.scalars.divide | .scalarModulo => calls.scalars.modulo
   | .scalarRemainder => calls.scalars.remainder
 
 inductive Field : Ty → Ty → Type
+  | fullAfter : Field .fullResult .number
+  | fullBounds : Field .fullResult .interval
+  | fullOperands : Field .fullResult .number
+  | fullStatic : Field .fullResult .truth
+  | fullReads : Field .fullResult .readEffect
+  | openingPosition : Field .openingRun .number | openingAdditional : Field .openingRun .number
   | resultAfter : Field .result .number | literalAfter : Field .literal .number
   | bindingFirst : Field .binding .number | bindingAfter : Field .binding .number
   | bindingQualifierFirst : Field .binding .number | bindingQualifierAfter : Field .binding .number
@@ -141,6 +157,9 @@ inductive Field : Ty → Ty → Type
   | lower : Field .interval .integer | upper : Field .interval .integer
 
 def Field.name : Field a b → String
+  | .fullAfter => "after" | .fullBounds => "bounds" | .fullOperands => "operands"
+  | .fullStatic => "static" | .fullReads => "reads"
+  | .openingPosition => "position" | .openingAdditional => "additional"
   | .resultAfter | .literalAfter | .bindingAfter | .referenceAfter => "after"
   | .bindingFirst | .referenceFirst => "first"
   | .bindingQualifierFirst | .referenceQualifierFirst => "qualifier_first"
@@ -153,6 +172,10 @@ def Field.name : Field a b → String
   | .lower => "lower" | .upper => "upper"
 
 def Field.get : Field a b → a.meaning → b.meaning
+  | .fullAfter, value => value.after | .fullBounds, value => value.bounds
+  | .fullOperands, value => value.operands | .fullStatic, value => value.isStatic
+  | .fullReads, value => value.reads
+  | .openingPosition, run => run.position | .openingAdditional, run => run.additional
   | .resultAfter, value => value.after | .literalAfter, value => value.after
   | .bindingFirst, value => value.first | .bindingAfter, value => value.after
   | .bindingQualifierFirst, value => value.qualifierFirst | .bindingQualifierAfter, value => value.qualifierAfter
@@ -168,6 +191,11 @@ def Field.get : Field a b → a.meaning → b.meaning
   | .lower, value => value.lower | .upper, value => value.upper
 
 inductive Expr : Ty → Type
+  | fullResult : Expr .number → Expr .interval → Expr .number → Expr .truth → Expr .readEffect → Expr .fullResult
+  | fullDeltaAfter : Expr .fullResult → Expr .number → Expr .fullResult
+  | fullDeltaBounds : Expr .fullResult → Expr .interval → Expr .fullResult
+  | fullInvalid : Expr .fullResult
+  | noReads : Expr .readEffect
   | readMode (mode : ArrayReadMode) : Expr .arrayReadMode
   | modeEq : Expr .arrayReadMode → Expr .arrayReadMode → Expr .truth
   | wide : Expr .integer → Expr .integer
@@ -216,10 +244,12 @@ inductive Expr : Ty → Type
   | check : Expr .truth → Expr .interval → Expr .check
   | deltaAfter : Expr .result → Expr .number → Expr .result
   | deltaBounds : Expr .result → Expr .interval → Expr .result
+  | unaryCase : Expr .number → Expr .check → Expr .check → Expr .check → Expr .check → Expr .check
   | operatorCase : Expr .number → Expr .check → Expr .check → Expr .check → Expr .check → Expr .check → Expr .check → Expr .check → Expr .check
   | invalid : Expr .result
   | invalidCheck : Expr .check
   | reference : Expr .number → Expr .number → Expr .number → Expr .number → Expr .reference
+  | opening : Expr .number → Expr .number → Expr .openingRun
   | invalidReference : Expr .reference
 
 abbrev Locals := (ty : Ty) → String → ty.meaning
@@ -236,6 +266,10 @@ def ArrayReadMode.token : ArrayReadMode → String
   | .allElements => "all_elements" | .mutableElements => "mutable_elements" | .noElements => "no_elements"
 
 def Expr.render : Expr ty → List String
+  | .fullResult after bounds operands static reads => positional [after.render, bounds.render, operands.render, static.render, reads.render]
+  | .fullDeltaAfter value after => ["("] ++ value.render ++ ["with", "delta", "after", "=>"] ++ after.render ++ [")"]
+  | .fullDeltaBounds value bounds => ["("] ++ value.render ++ ["with", "delta", "bounds", "=>"] ++ bounds.render ++ [")"]
+  | .fullInvalid => ["invalid"] | .noReads => ["no_reads"]
   | .readMode mode => [ArrayReadMode.token mode]
   | .modeEq a b => a.render ++ ["="] ++ b.render
   | .wide value => ["scalars", ".", "wide", "("] ++ value.render ++ [")"]
@@ -287,6 +321,10 @@ def Expr.render : Expr ty → List String
   | .check safe bounds => positional [safe.render, bounds.render]
   | .deltaAfter value after => ["("] ++ value.render ++ ["with", "delta", "after", "=>"] ++ after.render ++ [")"]
   | .deltaBounds value bounds => ["("] ++ value.render ++ ["with", "delta", "bounds", "=>"] ++ bounds.render ++ [")"]
+  | .unaryCase operator positive negative absolute otherwise =>
+      ["case"] ++ operator.render ++ ["is", "when", "'+'", "=>"] ++ positive.render ++
+      [",", "when", "'-'", "=>"] ++ negative.render ++ [",", "when", "'a'", "=>"] ++ absolute.render ++
+      [",", "when", "others", "=>"] ++ otherwise.render
   | .operatorCase operator adding subtracting multiplying dividing modulo remainder otherwise =>
       ["case"] ++ operator.render ++ ["is", "when", "'+'", "=>"] ++ adding.render ++
       [",", "when", "'-'", "=>"] ++ subtracting.render ++ [",", "when", "'*'", "=>"] ++
@@ -296,10 +334,15 @@ def Expr.render : Expr ty → List String
       [",", "when", "others", "=>"] ++ otherwise.render
   | .reference first after qualifierFirst qualifierAfter =>
       positional [first.render, after.render, qualifierFirst.render, qualifierAfter.render]
+  | .opening position additional => positional [position.render, additional.render]
   | .invalidReference => ["invalid_reference"]
   | .invalid => ["invalid"] | .invalidCheck => ["scalars", ".", "invalid"]
 
 def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
+  | .fullResult after bounds operands static reads => ⟨⟨after.eval calls locals, bounds.eval calls locals, operands.eval calls locals, static.eval calls locals⟩, reads.eval calls locals⟩
+  | .fullDeltaAfter value after => {value.eval calls locals with after := after.eval calls locals}
+  | .fullDeltaBounds value bounds => {value.eval calls locals with bounds := bounds.eval calls locals}
+  | .fullInvalid => Native.fullInvalid | .noReads => ScalarReadEffects.noReads
   | .readMode mode => mode
   | .modeEq a b => decide (a.eval calls locals = b.eval calls locals)
   | .wide value | .scalarValue value => value.eval calls locals
@@ -341,6 +384,10 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .check safe bounds => ⟨safe.eval calls locals, bounds.eval calls locals⟩
   | .deltaAfter value after => {value.eval calls locals with after := after.eval calls locals}
   | .deltaBounds value bounds => {value.eval calls locals with bounds := bounds.eval calls locals}
+  | .unaryCase operator positive negative absolute otherwise =>
+      if operator.eval calls locals = 43 then positive.eval calls locals
+      else if operator.eval calls locals = 45 then negative.eval calls locals
+      else if operator.eval calls locals = 97 then absolute.eval calls locals else otherwise.eval calls locals
   | .operatorCase operator adding subtracting multiplying dividing modulo remainder otherwise =>
       if operator.eval calls locals = 43 then adding.eval calls locals
       else if operator.eval calls locals = 45 then subtracting.eval calls locals
@@ -350,6 +397,7 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
       else if operator.eval calls locals = 114 then remainder.eval calls locals else otherwise.eval calls locals
   | .reference first after qualifierFirst qualifierAfter =>
       ⟨first.eval calls locals, after.eval calls locals, qualifierFirst.eval calls locals, qualifierAfter.eval calls locals⟩
+  | .opening position additional => ⟨position.eval calls locals, additional.eval calls locals⟩
   | .invalidReference => {}
   | .invalid => ScalarExpression.invalid | .invalidCheck => ⟨false, Integer.Interval.empty⟩
 
@@ -374,6 +422,7 @@ structure Context where
   negative : Bool := false
   operator : Nat := 0
   item : Nat := 0
+  opening : Precedence.OpeningRun := ⟨0, 0⟩
   number : ScalarLiteral.Result := ScalarLiteral.invalid
   operand : Result := invalid
   value : Result := invalid
@@ -381,6 +430,7 @@ structure Context where
   right : Result := invalid
 
 def Context.locals (context : Context) : Locals
+  | .openingRun, "current" => context.opening
   | .arrayReadMode, "array_reads" => context.arrayReads | .truth, "range_query" => context.rangeQuery
   | .arrays, "arrays" => context.arrays | .initials, "initials" => context.initials
   | .truth, "elaborating" => context.elaborating | .number, "target" => context.target
@@ -651,9 +701,10 @@ def expressionBody : Expr .result :=
 /-- Rendering retains Ada precedence, homogeneous Boolean chains and explicit
 parentheses. This is checked independently for every body translated below. -/
 def Expr.primary : Expr ty → Bool
+  | .fullResult _ _ _ _ _ | .fullDeltaAfter _ _ | .fullDeltaBounds _ _ | .fullInvalid | .noReads => true
   | .readMode _ | .wide _ | .scalarValue _ | .intOne | .number _ | .word _ | .character _ | .characterVal _ | .truth _ | .variable _ | .function _ | .app _ _
   | .arrayArguments _ _ _ _ _ | .indexArguments _ _ _ | .field _ _ | .binding _ _ | .arrayBinding _ _ | .arrayType _ _ | .byteAt _ _ | .last _ | .maxOperands | .group _
-  | .reference _ _ _ _ | .invalidReference | .result _ _ _ _ | .check _ _ | .deltaAfter _ _ | .deltaBounds _ _ | .invalid | .invalidCheck => true
+  | .opening _ _ | .reference _ _ _ _ | .invalidReference | .result _ _ _ _ | .check _ _ | .deltaAfter _ _ | .deltaBounds _ _ | .invalid | .invalidCheck => true
   | _ => false
 
 def Expr.simple : Expr ty → Bool
@@ -678,12 +729,17 @@ def Expr.functionSpine : Expr ty → Bool
   | .function _ => true | .app fn _ => fn.functionSpine | _ => false
 
 def Expr.prefix : Expr ty → Bool
+  | .fullInvalid | .noReads => true
   | .variable _ | .function _ | .app _ _ | .field _ _ | .binding _ _ | .arrayBinding _ _
   | .arrayType _ _ | .byteAt _ _ | .arrayArguments _ _ _ _ _ | .indexArguments _ _ _
   | .invalid | .invalidCheck | .invalidReference => true
   | _ => false
 
 def Expr.wellFormed : Expr ty → Bool
+  | .fullResult after bounds operands static reads => after.wellFormed && after.simple && bounds.wellFormed && bounds.simple && operands.wellFormed && operands.simple && static.wellFormed && static.condition && reads.wellFormed && reads.simple
+  | .fullDeltaAfter value after => value.wellFormed && value.primary && after.wellFormed && after.simple
+  | .fullDeltaBounds value bounds => value.wellFormed && value.primary && bounds.wellFormed && bounds.simple
+  | .fullInvalid | .noReads => true
   | .character value => decide (32 ≤ value ∧ value ≤ 126 ∧ value ≠ 39 ∧ value ≠ 40)
   | .characterVal value => decide (value ≤ 255)
   | .app fn argument => fn.wellFormed && argument.wellFormed && fn.functionSpine && argument.condition
@@ -711,6 +767,7 @@ def Expr.wellFormed : Expr ty → Bool
   | .local _ _ value rest => value.wellFormed && value.simple && rest.wellFormed && (rest.isLocal || rest.primary)
   | .locals body => body.wellFormed && body.isLocal
   | .byteAt text position => text.wellFormed && text.prefix && position.wellFormed && position.simple
+  | .opening position additional => position.wellFormed && position.simple && additional.wellFormed && additional.simple
   | .result after bounds operands static => after.wellFormed && after.simple && bounds.wellFormed && bounds.simple &&
       operands.wellFormed && operands.simple && static.wellFormed && static.condition
   | .reference first after qualifierFirst qualifierAfter =>
@@ -719,6 +776,9 @@ def Expr.wellFormed : Expr ty → Bool
   | .check safe bounds => safe.wellFormed && safe.condition && bounds.wellFormed && bounds.simple
   | .deltaAfter value after => value.wellFormed && value.primary && after.wellFormed && after.simple
   | .deltaBounds value bounds => value.wellFormed && value.primary && bounds.wellFormed && bounds.simple
+  | .unaryCase operator positive negative absolute otherwise =>
+      operator.wellFormed && operator.simple && positive.wellFormed && positive.simple && negative.wellFormed &&
+        negative.simple && absolute.wellFormed && absolute.simple && otherwise.wellFormed && otherwise.simple
   | .operatorCase operator adding subtracting multiplying dividing modulo remainder otherwise => operator.wellFormed && operator.simple &&
       adding.wellFormed && adding.simple && subtracting.wellFormed && subtracting.simple &&
       multiplying.wellFormed && multiplying.simple && dividing.wellFormed && dividing.simple &&

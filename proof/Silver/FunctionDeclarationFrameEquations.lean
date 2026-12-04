@@ -4,7 +4,6 @@ public import Silver.FunctionDeclarationRecordTypes
 public import Silver.FunctionDeclarationImports
 public import Silver.FunctionDeclarationDomains
 public import Silver.FunctionDeclarationRecursion
-public import Silver.ArrayBindingsSourceBridge
 
 @[expose] public section
 
@@ -41,15 +40,6 @@ structure ScalarAppendMeaning (calls : Calls) : Prop where
 structure ArrayParameterImports (calls : Calls) : Prop where
   validType : ∀ item, ArrayBindings.Native.ArrayTypeType item →
     calls .validArrayType item = decide (ArrayBindings.ValidType item)
-
-/-- The shared array predicate is interpreted from its separately checked
-actual source, on bounded intervals including empty and otherwise invalid types. -/
-theorem array_parameter_imports {calls : Calls} (arrays : ArrayBindings.Native.Calls)
-    (source : ArrayBindings.SourceBridge.InterpretedSource arrays)
-    (linked : calls .validArrayType = arrays.validType) : ArrayParameterImports calls where
-  validType item typed := by
-    rw [linked]
-    exact (ArrayBindings.SourceBridge.interpreted_predicates arrays source).validType item typed
 
 theorem interpreted_appendArrayParameter (calls : Calls) (equations : FrameEquations calls)
     (arrays : ArrayParameterImports calls) (frame : ParserState) (first after typeId : Nat)

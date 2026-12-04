@@ -1,0 +1,40 @@
+{
+  "started_at": "2026-11-30T17:12:34.327993+00:00",
+  "pid": 1435058,
+  "session_id": "9c3d18de-db6c-4195-8036-79d03d3aaa3d",
+  "command": [
+    "/home/agent/.local/bin/claude",
+    "--print",
+    "--model",
+    "claude-fable-5-2",
+    "--effort",
+    "max",
+    "--restricted",
+    "--safe-mode",
+    "--strict-mcp-config",
+    "--permission-mode",
+    "dontAsk",
+    "--permission-prompts",
+    "none",
+    "--tools",
+    "Read,Glob,Grep",
+    "--allowedTools",
+    "Read,Glob,Grep",
+    "--add-dir",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/inputs",
+    "--session-id",
+    "9c3d18de-db6c-4195-8036-79d03d3aaa3d",
+    "--input-format",
+    "stream-json",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--name",
+    "Silver462 read effects Fable52 Max"
+  ],
+  "selected_model": "claude-fable-5-2",
+  "selected_effort": "max",
+  "affinity": [
+    5
+  ]
+}

@@ -23,45 +23,25 @@ theorem tableReadStep_congr {text : Source} {names : Environment}
         right text next names maskFirst maskAfter true arrays [] false .noElements) :
     tableReadStep (@left) text position names maskFirst maskAfter allowSign arrays initials elaborating arrayReads =
       tableReadStep (@right) text position names maskFirst maskAfter allowSign arrays initials elaborating arrayReads := by
-  have firstBounds := skip_bounds text position bound
-  simp only [tableReadStep]
+  apply checkedNestedStep_congr _ (fun next within => same next true within) bound allowSign
+  intro q _
+  dsimp only
   split
   · rfl
-  · rename_i validFirst
+  · simp only [tableAtomStep_dispatch]
     split
-    · simp only [tableGroupStep]
-      have innerBounds := skip_bounds text (skip text position + 1) (by omega)
-      split
-      · rfl
-      · rename_i validInner
-        split
-        · simp only [tableUnaryStep, unaryStep]
-          have nextBounds := skip_bounds text (skip text (skip text position + 1) + 1) (by omega)
-          rw [same _ false nextBounds.2]
-        · rw [same _ true innerBounds.2]
-          simp only [tableCompoundStep, compoundStep]
-          split
-          · rfl
-          · split
-            · rfl
-            · split
-              · rfl
-              · rename_i supported
-                rw [same _ false (binaryAfter_bounds supported).2]
-    · simp only [tableAtomStep_dispatch]
-      split
+    · rfl
+    · split
       · rfl
       · split
         · rfl
         · split
           · rfl
-          · split
+          · simp only [tableArrayAtomStep]
+            split
             · rfl
-            · simp only [tableArrayAtomStep]
-              split
-              · rfl
-              · rename_i opening
-                rw [indexSame _ (symbol_bounds (nameAfter_cursor_bound text _) (not_or.mp opening).1).2]
+            · rename_i opening
+              rw [indexSame _ (symbol_bounds (nameAfter_cursor_bound text _) (not_or.mp opening).1).2]
 
 theorem table_read_step {text : Source} {names : Environment}
     (valid : ValidEnvironment text names) {arrays : ArrayBindings.Table}
@@ -86,24 +66,40 @@ theorem table_read_step {text : Source} {names : Environment}
         _ next maskFirst maskAfter true .noElements nextBound (by omega))
   exact same.symm.trans equation
 
+private theorem tableAtom_empty (text : Source) (names : Environment) (maskFirst maskAfter : Nat)
+    (child : ArrayReadMode → Nat → Option Parsed) (mode : ArrayReadMode) (p : Nat) :
+    ArrayGrammar.tableAtom text names {} maskFirst maskAfter child mode p = atom text p names maskFirst maskAfter false := by
+  have skipped : atom text (skip text p) names maskFirst maskAfter false = atom text p names maskFirst maskAfter false := by
+    simp only [atom, table_skip_idempotent]
+  unfold ArrayGrammar.tableAtom
+  dsimp only
+  split
+  · rename_i bad
+    simp [atom, bad]
+  · rw [skipped]
+    cases ordinary : atom text p names maskFirst maskAfter false with
+    | some value => rfl
+    | none =>
+        simp [ArrayGrammar.attributeAtom, ArrayAttributes.parse, ArrayAttributes.selectedShape,
+          ArrayBindings.lookup, ArrayBindings.lookupFrom, ArrayBindings.lookupType, ArrayBindings.lookupTypeFrom]
+
 theorem table_parse_empty (fuel : Nat) (text : Source) (position : Nat) (names : Environment)
     (maskFirst maskAfter : Nat) (allowSign : Bool) (arrayReads : ArrayReadMode) :
     ArrayGrammar.parseFuel fuel text position names {} maskFirst maskAfter allowSign arrayReads =
       parseFuel fuel text position names maskFirst maskAfter allowSign := by
-  induction fuel generalizing position allowSign with
+  induction fuel generalizing position allowSign arrayReads with
   | zero => rfl
   | succ fuel ih =>
-      rw [ArrayGrammar.parseFuel, parseFuel]
-      dsimp only
-      split
-      · rfl
-      · split
-        · cases ordinary : atom text (skip text position) names maskFirst maskAfter allowSign with
-          | none =>
-              simp [ordinary, ArrayGrammar.attributeAtom, ArrayAttributes.parse, ArrayAttributes.selectedShape,
-                ArrayBindings.lookup, ArrayBindings.lookupFrom, ArrayBindings.lookupType, ArrayBindings.lookupTypeFrom]
-          | some value => simp [ordinary]
-        · simp only [ih]
+      let tableChild := fun mode q => ArrayGrammar.parseFuel fuel text q names {} maskFirst maskAfter true mode
+      let scalarChild := fun q => parseFuel fuel text q names maskFirst maskAfter true
+      change Precedence.readExpression text
+          (Precedence.readPrimary text (ArrayGrammar.tableAtom text names {} maskFirst maskAfter tableChild arrayReads)
+            (tableChild arrayReads)) position allowSign =
+        Precedence.readExpression text
+          (Precedence.readPrimary text (fun q => atom text q names maskFirst maskAfter false) scalarChild) position allowSign
+      have heads := funext (tableAtom_empty text names maskFirst maskAfter tableChild arrayReads)
+      have groups : tableChild arrayReads = scalarChild := funext (fun q => ih q true arrayReads)
+      rw [heads, groups]
 
 theorem table_read_empty (text : Source) (position : Nat) (names : Environment)
     (maskFirst maskAfter : Nat) (allowSign : Bool) (initials : ArrayBindings.Initials)

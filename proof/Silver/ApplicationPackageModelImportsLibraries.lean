@@ -88,7 +88,7 @@ def effects : ApplicationPackageEffects.Imports where
   packagePrimitives := shared.packagePrimitives
   packageEquations := shared.packageEquations
   scalars := objects.scalar
-  scalarSource := objects.scalarSource
+  scalarSource := ScalarExpression.HelperSourceBridge.model_interpreted
   booleans := BooleanBindings.SourceBridge.modelSource
   composed := shared.composed
   domain := shared.domain

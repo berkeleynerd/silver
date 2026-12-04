@@ -164,9 +164,9 @@ termination_by index
             have validName : ValidName text (skipAt text position) (nameAfter text (skipAt text position)) := by
               exact ⟨nameAdvance.1, nameAdvance.2, nameBound⟩
             rw [equations.nameIs text valid _ _ "mod" validName (by decide) (by decide),
-              equations.nameIs text valid _ _ "rem" validName (by decide) (by decide)]
-            change (if Named.nameIs text (skipAt text position) (nameAfter text (skipAt text position)) ("mod".toList.map Char.toNat) ||
-                Named.nameIs text (skipAt text position) (nameAfter text (skipAt text position)) ("rem".toList.map Char.toNat) then _ else _) = _
+              equations.nameIs text valid _ _ "rem" validName (by decide) (by decide),
+              equations.nameIs text valid _ _ "abs" validName (by decide) (by decide)]
+            change (if workOperatorName text (skipAt text position) (nameAfter text (skipAt text position)) then _ else _) = _
             split
             · by_cases empty : remaining = 0
               · simp only [empty, not_true_eq_false, decide_false, Bool.false_and, ↓reduceIte]

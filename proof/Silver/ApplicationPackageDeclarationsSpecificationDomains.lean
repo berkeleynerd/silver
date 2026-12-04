@@ -1,7 +1,7 @@
 module
 
 public import Silver.ApplicationPackageDeclarationsSignatureLoopImports
-public import Silver.ApplicationPackageDeclarationsObjectMeaning
+public import Silver.ApplicationPackageDeclarationsExecution
 public import Silver.ComposeSubtypeDeclarations
 
 @[expose] public section

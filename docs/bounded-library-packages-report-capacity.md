@@ -1,5 +1,14 @@
 # Bounded package retained-report capacity: integration ledger
 
+The [#444 successor account](scalar-expression-calls-report-capacity.md) extends
+this historical ledger for nested typed calls, ordinary operator chains and
+expression-function bodies. It preserves the hidden-output product and existing
+allocation, and supplies the revised actual-conversion and warning counts.
+Its [December 3 checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
+retains the earlier successful checks. The repaired checkpoint also covers
+sequential procedure-output assignments on both execution paths.
+[External-review response](reviews/review-c266f90cd0-gemini-response.md)
+
 2026-11-22, [#416](https://github.com/berkeleynerd/silver/issues/416).
 The package audit subthread derived this account; the integration lead checked
 the source-charge premises and independently recomputed both integer maxima and

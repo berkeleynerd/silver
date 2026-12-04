@@ -21,11 +21,11 @@ theorem context_of_candidate : contextExpr.render = context_ofCandidate := by
 
 
 def body_ofCandidate : List String :=
-  ["(", "count", "=>", "scan", ".", "state", ".", "scalar_names", ".", "count", ",", "facts", "=>", "initial_flow", "(", "context_of", "(", "scan", ")", ")", ",", "position", "=>", "scan", ".", "state", ".", "position", ",", "target", "=>", "scan", ".", "state", ".", "target", ",", "capacity", "=>", "scan", ".", "state", ".", "capacity", ",", "assigned", "=>", "scan", ".", "assigned", ",", "output", "=>", "scan", ".", "output", ")"]
+  ["(", "count", "=>", "scan", ".", "state", ".", "scalar_names", ".", "count", ",", "facts", "=>", "initial_flow", "(", "context_of", "(", "scan", ")", ")", ",", "position", "=>", "scan", ".", "state", ".", "position", ",", "target", "=>", "scan", ".", "state", ".", "target", ",", "capacity", "=>", "scan", ".", "state", ".", "capacity", ",", "assigned", "=>", "scan", ".", "assigned", ",", "output", "=>", "scan", ".", "output", ",", "reads", "=>", "packages", ".", "empty_state_set", ",", "writes", "=>", "packages", ".", "empty_state_set", ")"]
 
 theorem body_of_candidate : bodyExpr.render = body_ofCandidate := by
   unfold body_ofCandidate
-  simp only [bodyExpr, Expr.render, Field.name, record]
+  simp only [bodyExpr, entryFields, EntryFields.expression, Expr.render, Field.name, record]
   decide +kernel
 
 

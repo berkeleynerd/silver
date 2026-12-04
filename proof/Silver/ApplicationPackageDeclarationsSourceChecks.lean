@@ -1,9 +1,9 @@
 module
 
-public import Silver.ApplicationPackageDeclarationsObjectSourceCandidate
+public import Silver.ScalarInitializerPackageGlobalSourceChecks
 public import Silver.ApplicationPackageDeclarationsSignatureSourceCandidate
 public import Silver.ApplicationPackageDeclarationsSpecificationSourceCandidate
-public import Silver.ApplicationPackageBooleanInitializerCandidate
+public import Silver.ScalarInitializerNativeArrayReads
 public import Silver.OutputBodyCertificate
 public import Silver.PackageBindingsSpecCertificate
 public import Silver.ScalarExpressionSpecCertificate
@@ -21,51 +21,12 @@ set_option maxHeartbeats 10000000
 
 namespace BooleanInitializer
 
-theorem actual_checked : Checked Source.outputBodyTokens where
-  specification := by
-    refine Eq.trans ?_ candidate_checked.specification
-    decide +kernel
-  implementation := by
-    refine Eq.trans ?_ candidate_checked.implementation
-    decide +kernel
-  statements := by
-    refine Eq.trans ?_ candidate_checked.statements
-    decide +kernel
+/-- The package object and Boolean-array readers use the same complete
+Boolean initializer, including its model, output worker and catalogue. -/
+theorem actual_checked : ScalarFunctions.Initializers.NativeArrayReads.Checked Source.outputBodyTokens := by
+  constructor <;> decide +kernel
 
 end BooleanInitializer
-
-namespace ObjectSourceChecks
-
-theorem actual_checked : Checked Source.outputBodyTokens Source.scalarExpressionSpecTokens where
-  wellFormed := candidate_checked.wellFormed
-  bodyScopes := candidate_checked.bodyScopes
-  named := candidate_checked.named
-  bodySource := by
-    refine Eq.trans ?_ candidate_checked.bodySource
-    decide +kernel
-  headerSource := by
-    refine Eq.trans ?_ candidate_checked.headerSource
-    decide +kernel
-  objectType := by
-    refine Eq.trans ?_ candidate_checked.objectType
-    decide +kernel
-  invalidObject := by
-    refine Eq.trans ?_ candidate_checked.invalidObject
-    decide +kernel
-  constraintType := by
-    refine Eq.trans ?_ candidate_checked.constraintType
-    decide +kernel
-  staticType := by
-    refine Eq.trans ?_ candidate_checked.staticType
-    decide +kernel
-  scalarType := by
-    refine Eq.trans ?_ candidate_checked.scalarType
-    decide +kernel
-  scalarSpecialization := by
-    refine Eq.trans ?_ candidate_checked.scalarSpecialization
-    decide +kernel
-
-end ObjectSourceChecks
 
 namespace ReaderSourceChecks
 

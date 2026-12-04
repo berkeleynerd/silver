@@ -8,7 +8,7 @@ namespace Silver.ApplicationPackageDeclarations.ReaderSourceChecks
 namespace SpecificationTokens
 
 /- Original procedure updated for the unit-preservation contract in 1013fedd26.
-The appended Object header is unchanged. Actual-source binding is checked separately. -/
+The appended Object header includes its catalogue default and result read mask. -/
 def header : List String := [
   "procedure", "package_spec_at", "(", "text", ":", "string", ";", "info", ":", "in", "out", "packages",
   ".", "metadata", ";", "exports", ":", "out", "parser_state", ")", "with", "global", "=>", "null",
@@ -143,16 +143,18 @@ def endBody : List String := [
 ]
 
 def objectDeclaration : List String := [
-  "function", "package_object_at", "(", "text", ":", "string", ";", "frame", ":", "parser_state", ";", "info",
-  ":", "packages", ".", "metadata", ";", "local", ":", "boolean", ":=", "false", ")", "return",
-  "package_object_result", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=",
-  "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then",
-  "valid_state", "(", "text", ",", "frame", ")", ",", "post", "=>", "valid_state", "(", "text",
-  ",", "package_object_at", "'", "result", ".", "frame", ")", "and", "then", "package_object_at", "'", "result",
-  ".", "init_first", "<=", "text", "'", "last", "+", "1", "and", "then", "package_object_at", "'",
-  "result", ".", "init_after", "<=", "text", "'", "last", "+", "1", "and", "then", "(",
-  "package_object_at", "'", "result", ".", "frame", ".", "position", "=", "0", "or", "else", "package_object_at",
-  "'", "result", ".", "frame", ".", "position", ">", "frame", ".", "position", ")", "is"
+  "function", "package_object_at", "(", "text", ":", "string", ";", "frame", ":", "parser_state", ";", "info", ":", "packages", ".", "metadata",
+  ";", "local", ":", "boolean", ":=", "false", ";", "catalog", ":", "function_catalog", ":=", "no_functions", ")", "return", "package_object_result", "with",
+  "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length",
+  "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "frame", ")", "and", "then", "valid_function_catalog", "(",
+  "text", ",", "catalog", ")", ",", "post", "=>", "valid_state", "(", "text", ",", "package_object_at", "'", "result", ".", "frame",
+  ")", "and", "then", "packages", ".", "within", "(", "package_object_at", "'", "result", ".", "reads", ",", "catalog", ".", "library_info",
+  ".", "state_count", ")", "and", "then", "(", "if", "not", "local", "or", "else", "package_object_at", "'", "result", ".", "frame",
+  ".", "position", "=", "0", "then", "package_object_at", "'", "result", ".", "reads", "=", "packages", ".", "empty_state_set", ")", "and",
+  "then", "package_object_at", "'", "result", ".", "init_first", "<=", "text", "'", "last", "+", "1", "and", "then", "package_object_at", "'",
+  "result", ".", "init_after", "<=", "text", "'", "last", "+", "1", "and", "then", "(", "package_object_at", "'", "result", ".",
+  "frame", ".", "position", "=", "0", "or", "else", "package_object_at", "'", "result", ".", "frame", ".", "position", ">", "frame",
+  ".", "position", ")", "is"
 ]
 
 def iteration : List String :=

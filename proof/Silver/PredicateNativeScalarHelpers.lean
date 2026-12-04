@@ -1,6 +1,7 @@
 module
 
 public import Silver.PredicateNativeState
+public import Silver.ScalarExpressionFullResult
 public import Silver.PredicateFlowSourceBridge
 public import Silver.ScalarsNativeSourceBridge
 
@@ -17,6 +18,26 @@ open Silver.SourceBridge Compose Compose.Expressions
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000
 
+/-- The physically stored discriminant and read effect accompany both paths. -/
+structure FullCondition extends ConditionResult where
+  count : Nat
+  reads : ScalarReadEffects.ReadEffect
+
+inductive ReadOperand | left | right
+
+def ReadOperand.name : ReadOperand → String
+  | .left => "left"
+  | .right => "right"
+
+inductive ReadField
+  | empty
+  | union (first second : ReadOperand)
+
+def ReadField.render : ReadField → List String
+  | .empty => expectedTokens "Scalar_Expressions.No_Reads"
+  | .union first second => expectedTokens "Scalar_Expressions.Union_Reads (" ++
+      [first.name, ".", "reads", ",", second.name, ".", "reads", ")"]
+
 inductive Ty
   | number | value | truth | text | context | flow | result | condition
   | comparison | scalarComparison | interval | binding | names | reference
@@ -24,8 +45,8 @@ inductive Ty
 
 @[reducible] def Ty.meaning : Ty → Type
   | .number => Nat | .value => Int | .truth => Bool | .text => Source
-  | .context => Native.Context | .flow => ActiveFlow | .result => ScalarExpression.Result
-  | .condition => ConditionResult | .comparison => Comparison
+  | .context => Native.Context | .flow => ActiveFlow | .result => ScalarExpression.Native.FullResult
+  | .condition => FullCondition | .comparison => Comparison
   | .scalarComparison => Integer.Comparison | .interval => Integer.Interval
   | .binding => ScalarExpression.Binding | .names => ScalarExpression.Environment
   | .reference => ScalarExpression.NameReference
@@ -33,8 +54,8 @@ inductive Ty
 def Ty.default : (ty : Ty) → ty.meaning
   | .number => 0 | .value => 0 | .truth => false | .text => []
   | .context => {names := [], dynamicFirst := 0, dynamicAfter := 0} | .flow => ⟨PathFacts.Context.empty, []⟩
-  | .result => ScalarExpression.invalid
-  | .condition => Predicate.invalidCondition ⟨PathFacts.Context.empty, []⟩
+  | .result => ScalarExpression.Native.fullInvalid
+  | .condition => ⟨Predicate.invalidCondition ⟨PathFacts.Context.empty, []⟩, 0, ScalarReadEffects.noReads⟩
   | .comparison => .eq | .scalarComparison => .eq | .interval => Integer.Interval.empty
   | .binding => ScalarExpression.emptyBinding | .names => []
   | .reference => {}
@@ -55,6 +76,10 @@ structure Calls where
     ScalarExpression.Result → ScalarExpression.Result → Comparison → ConditionResult
 
 abbrev Locals := (ty : Ty) → String → ty.meaning
+
+def ReadField.eval (locals : Locals) : ReadField → ScalarReadEffects.ReadEffect
+  | .empty => ScalarReadEffects.noReads
+  | .union first second => ScalarReadEffects.unionReads (locals .result first.name).reads (locals .result second.name).reads
 
 def Locals.set (locals : Locals) (ty : Ty) (name : String) (value : ty.meaning) : Locals :=
   fun requested key => if same : ty = requested then
@@ -95,6 +120,7 @@ inductive Expr : Ty → Type
   | declarations : Expr .context → Expr .number
   | bindingAt : Expr .names → Expr .number → Expr .binding
   | mutable : Expr .binding → Expr .truth
+  | readsBounds : Expr .binding → Expr .number → Expr .number → Expr .truth
   | lower : Expr .interval → Expr .value
   | upper : Expr .interval → Expr .value
   | resultBounds : Expr .result → Expr .interval
@@ -118,7 +144,7 @@ inductive Expr : Ty → Type
       Expr .scalarComparison → Expr .scalarComparison
   | emptyPath : Expr .flow → Expr .flow
   | replace : Expr .flow → Expr .number → Expr .interval → Expr .flow
-  | condition : Expr .number → Expr .number → Expr .flow → Expr .flow → Expr .condition
+  | condition : Expr .number → Expr .number → ReadField → Expr .flow → Expr .flow → Expr .condition
   | skip : Expr .text → Expr .number → Expr .number
   | nameAfter : Expr .text → Expr .number → Expr .number
   | lookup : Expr .text → Expr .names → Expr .number → Expr .number → Expr .number
@@ -145,6 +171,8 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .declarations context => (context.eval calls locals).declarationCount
   | .bindingAt environment index => ScalarExpression.binding (environment.eval calls locals) (index.eval calls locals)
   | .mutable item => (item.eval calls locals).mutable
+  | .readsBounds item index declarationCountExpr =>
+      FlowSourceBridge.boundsGuard.eval (item.eval calls locals) (index.eval calls locals) (declarationCountExpr.eval calls locals)
   | .lower bounds => (bounds.eval calls locals).lower
   | .upper bounds => (bounds.eval calls locals).upper
   | .resultBounds result => (result.eval calls locals).bounds
@@ -168,7 +196,8 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
       | .gt => greater.eval calls locals | .ge => greaterEqual.eval calls locals
   | .emptyPath facts => {facts.eval calls locals with path := PathFacts.Context.empty}
   | .replace facts index bounds => (facts.eval calls locals).replace (index.eval calls locals) (bounds.eval calls locals)
-  | .condition _ after yes no => ⟨after.eval calls locals, yes.eval calls locals, no.eval calls locals⟩
+  | .condition size after reads yes no =>
+      ⟨⟨after.eval calls locals, yes.eval calls locals, no.eval calls locals⟩, size.eval calls locals, reads.eval locals⟩
   | .skip text position => calls.skip (text.eval calls locals) (position.eval calls locals)
   | .nameAfter text position => calls.nameAfter (text.eval calls locals) (position.eval calls locals)
   | .lookup text environment first after => calls.lookup (text.eval calls locals) (environment.eval calls locals)
@@ -190,9 +219,10 @@ condition aggregate. It checks the actual Count expression, not just equality
 of the two projected output lengths. Declaration wrappers retain their values. -/
 def Expr.Sized (calls : Calls) (locals : Locals) : Expr .condition → Prop
   | .variable name =>
-      (locals .condition name).whenTrue.count ≤ ScalarExpression.maxBindings ∧
-      (locals .condition name).whenFalse.count = (locals .condition name).whenTrue.count
-  | .condition size _ yes no => size.eval calls locals ≤ ScalarExpression.maxBindings ∧
+      (locals .condition name).count ≤ ScalarExpression.maxBindings ∧
+      (locals .condition name).whenTrue.count = (locals .condition name).count ∧
+      (locals .condition name).whenFalse.count = (locals .condition name).count
+  | .condition size _ _ yes no => size.eval calls locals ≤ ScalarExpression.maxBindings ∧
       (yes.eval calls locals).count = size.eval calls locals ∧
       (no.eval calls locals).count = size.eval calls locals
   | .ite testExpr yes no | .elsif testExpr yes no =>
@@ -219,6 +249,8 @@ def Expr.render : Expr ty → List String
   | .declarations context => context.render ++ [".", "declaration_count"]
   | .bindingAt environment index => environment.render ++ [".", "items", "("] ++ index.render ++ [")"]
   | .mutable item => item.render ++ [".", "mutable"]
+  | .readsBounds item index declarationCountExpr =>
+      ["reads_flow_bounds", "("] ++ item.render ++ [","] ++ index.render ++ [","] ++ declarationCountExpr.render ++ [")"]
   | .lower bounds => bounds.render ++ [".", "lower"]
   | .upper bounds => bounds.render ++ [".", "upper"]
   | .resultBounds result => result.render ++ [".", "bounds"]
@@ -249,8 +281,8 @@ def Expr.render : Expr ty → List String
   | .emptyPath facts => ["("] ++ facts.render ++ expectedTokens "with delta Path => Paths.Empty_Context)"
   | .replace facts index bounds => ["("] ++ facts.render ++ expectedTokens "with delta Values => (" ++
       facts.render ++ [".", "values", "with", "delta"] ++ index.render ++ ["=>"] ++ bounds.render ++ [")", ")"]
-  | .condition size after yes no => ["(", "count", "=>"] ++ size.render ++ [",", "after", "=>"] ++ after.render ++
-      [",", "when_true", "=>"] ++ yes.render ++ [",", "when_false", "=>"] ++ no.render ++ [")"]
+  | .condition size after reads yes no => ["(", "count", "=>"] ++ size.render ++ [",", "after", "=>"] ++ after.render ++
+      [",", "reads", "=>"] ++ reads.render ++ [",", "when_true", "=>"] ++ yes.render ++ [",", "when_false", "=>"] ++ no.render ++ [")"]
   | .skip text position => callTokens ["skip_at"] [text.render, position.render]
   | .nameAfter text position => callTokens ["name_after"] [text.render, position.render]
   | .lookup text environment first after => callTokens ["scalar_expressions", ".", "lookup"]
@@ -269,7 +301,7 @@ def Expr.render : Expr ty → List String
 
 def invalidBody : Expr .condition :=
   let facts : Expr .flow := .variable "facts"
-  .condition (.count facts) (.number 0) (.emptyPath facts) (.emptyPath facts)
+  .condition (.count facts) (.number 0) .empty (.emptyPath facts) (.emptyPath facts)
 
 def operatorBody : Expr .scalarComparison :=
   .operatorCase (.variable "operator") (.scalarComparison .eq) (.scalarComparison .ne)
@@ -296,7 +328,7 @@ def bareTargetBody : Expr .number :=
         (.qualifierFirst reference) (.qualifierAfter reference)) <|
     .group <| .ite (.andThen (.ne index (.number 0))
       (.andThen (.eq last (.variable "after"))
-        (.group (.orElse (.mutable (.bindingAt (.names context) index)) (.gt index (.declarations context))))))
+        (.readsBounds (.bindingAt (.names context) index) index (.declarations context))))
       index (.number 0)
 
 def refinedFlowBody : Expr .flow :=
@@ -331,7 +363,7 @@ def scalarConditionBody : Expr .condition :=
       (.group (.ite (candidate leftTarget right) convert (.scalarSwap convert))) <|
     .local "threshold" ["scalars", ".", "value"]
       (.group (.ite (candidate leftTarget right) (.lower (.resultBounds right)) (.lower (.resultBounds left)))) <|
-    .condition (.count facts) (.resultAfter right)
+    .condition (.count facts) (.resultAfter right) (.union .left .right)
       (.refinedFlow facts target selected threshold (.truth true))
       (.refinedFlow facts target selected threshold (.truth false))
 
@@ -345,6 +377,8 @@ structure Inputs where
   index : Nat := 0
   left : ScalarExpression.Result := ScalarExpression.invalid
   right : ScalarExpression.Result := ScalarExpression.invalid
+  leftReads : ScalarReadEffects.ReadEffect := ScalarReadEffects.noReads
+  rightReads : ScalarReadEffects.ReadEffect := ScalarReadEffects.noReads
   operator : Comparison := .eq
   scalarOperator : Integer.Comparison := .eq
   bounds : Integer.Interval := Integer.Interval.empty
@@ -359,8 +393,8 @@ def Inputs.locals (inputs : Inputs) : Locals
   | .number, "right_position" => inputs.rightPosition
   | .number, "after" => inputs.after
   | .number, "index" => inputs.index
-  | .result, "left" => inputs.left
-  | .result, "right" => inputs.right
+  | .result, "left" => ⟨inputs.left, inputs.leftReads⟩
+  | .result, "right" => ⟨inputs.right, inputs.rightReads⟩
   | .comparison, "operator" => inputs.operator
   | .scalarComparison, "operator" => inputs.scalarOperator
   | .interval, "bounds" => inputs.bounds
@@ -378,7 +412,7 @@ def bareTargetEquation (calls : Calls) (text : Source) (context : Native.Context
   let last := reference.after
   let index := calls.qualifiedLookup text context.scalarNames reference.first last reference.qualifierFirst reference.qualifierAfter
   if decide (index ≠ 0) && (decide (last = after) &&
-      ((ScalarExpression.binding context.scalarNames index).mutable || decide (index > context.declarationCount)))
+      ScalarMetadata.readsFlowBounds (ScalarExpression.binding context.scalarNames index) index context.declarationCount)
   then index else 0
 
 def refinedFlowEquation (calls : Calls) (facts : ActiveFlow) (index : Nat)
@@ -402,8 +436,29 @@ def scalarConditionEquation (calls : Calls) (text : Source) (context : Native.Co
   ⟨right.after, calls.refinedFlow facts target selected threshold true,
     calls.refinedFlow facts target selected threshold false⟩
 
+def fullScalarCondition (calls : Calls) (text : Source) (context : Native.Context)
+    (position rightPosition : Nat) (facts : ActiveFlow) (left right : ScalarExpression.Native.FullResult)
+    (operator : Comparison) : FullCondition :=
+  scalarConditionBody.eval calls
+    ({text, context, position, rightPosition, facts, left := left.toResult, right := right.toResult,
+      leftReads := left.reads, rightReads := right.reads, operator} : Inputs).locals
+
+theorem full_invalid_denotation (calls : Calls) (facts : ActiveFlow) :
+    invalidBody.eval calls ({facts} : Inputs).locals =
+      ⟨Predicate.invalidCondition facts, facts.count, ScalarReadEffects.noReads⟩ := rfl
+
+theorem full_scalar_denotation (calls : Calls) (text : Source) (context : Native.Context)
+    (position rightPosition : Nat) (facts : ActiveFlow) (left right : ScalarExpression.Native.FullResult)
+    (operator : Comparison) :
+    fullScalarCondition calls text context position rightPosition facts left right operator =
+      ⟨scalarConditionEquation calls text context position rightPosition facts left.toResult right.toResult operator,
+        facts.count, ScalarReadEffects.unionReads left.reads right.reads⟩ := by
+  simp only [fullScalarCondition, scalarConditionBody, Expr.eval, Inputs.locals, Locals.set, scalarConditionEquation,
+    ReadField.eval, ReadOperand.name]
+  simp only [reduceCtorEq, String.reduceEq, ↓reduceIte, ↓reduceDIte]
+
 theorem invalid_denotation (calls : Calls) (facts : ActiveFlow) :
-    invalidBody.eval calls ({facts} : Inputs).locals = Predicate.invalidCondition facts := rfl
+    (invalidBody.eval calls ({facts} : Inputs).locals).toConditionResult = Predicate.invalidCondition facts := rfl
 
 theorem operator_denotation (calls : Calls) (operator : Comparison) :
     operatorBody.eval calls ({operator} : Inputs).locals = operator.toInteger := by cases operator <;> rfl
@@ -426,7 +481,7 @@ theorem refinedFlow_denotation (calls : Calls) (facts : ActiveFlow) (index : Nat
 theorem scalarCondition_denotation (calls : Calls) (text : Source) (context : Native.Context)
     (position rightPosition : Nat) (facts : ActiveFlow) (left right : ScalarExpression.Result)
     (operator : Comparison) :
-    scalarConditionBody.eval calls ({text, context, position, rightPosition, facts, left, right, operator} : Inputs).locals =
+    (scalarConditionBody.eval calls ({text, context, position, rightPosition, facts, left, right, operator} : Inputs).locals).toConditionResult =
       scalarConditionEquation calls text context position rightPosition facts left right operator := by
   simp only [scalarConditionBody, Expr.eval, Inputs.locals, Locals.set, scalarConditionEquation]
   simp only [reduceCtorEq, String.reduceEq, ↓reduceIte, ↓reduceDIte]
@@ -449,7 +504,7 @@ structure PrimitiveMeaning (calls : Calls) : Prop where
 
 structure DefinitionEquations (calls : Calls) : Prop where
   invalid : ∀ facts, facts.count ≤ ScalarExpression.maxBindings →
-    calls.invalid facts = invalidBody.eval calls ({facts} : Inputs).locals
+    calls.invalid facts = (invalidBody.eval calls ({facts} : Inputs).locals).toConditionResult
   operator : ∀ operator, calls.operator operator = operatorBody.eval calls ({operator} : Inputs).locals
   refineKeep : ∀ (bounds : Integer.Interval) operator threshold truth, bounds.Bounded → Integer.InRange threshold →
     calls.refineKeep bounds operator threshold truth =
@@ -468,7 +523,7 @@ structure DefinitionEquations (calls : Calls) : Prop where
     left.after ≤ text.length + 1 → right.after ≤ text.length + 1 →
     ∀ operator, left.bounds.Bounded → right.bounds.Bounded →
     calls.scalarCondition text context position rightPosition facts left right operator =
-      scalarConditionBody.eval calls ({text, context, position, rightPosition, facts, left, right, operator} : Inputs).locals
+      (scalarConditionBody.eval calls ({text, context, position, rightPosition, facts, left, right, operator} : Inputs).locals).toConditionResult
 
 theorem invalid_meaning {calls : Calls} (definitions : DefinitionEquations calls) (facts : ActiveFlow)
     (capacity : facts.count ≤ ScalarExpression.maxBindings) :
@@ -695,6 +750,7 @@ theorem model_equations : DefinitionEquations modelCalls where
 theorem model_sized : SizedModels modelCalls := interpreted_sized model_primitives model_equations
 
 structure Checked (tokens : List String) : Prop where
+  boundsGuard : FlowSourceBridge.CheckedBoundsGuard tokens
   invalid : expressionDeclaration "invalid_condition" tokens =
     some (invalidBody.render.tail.dropLast, expectedTokens "with Ghost => Static")
   invalidHeader : functionHeader "invalid_condition" "is" tokens =
@@ -708,7 +764,7 @@ structure Checked (tokens : List String) : Prop where
     some (expectedTokens "(Bounds : Scalars.Interval; Operator : Scalars.Comparison; Threshold : Scalars.Value; Truth : Boolean) return Scalars.Interval")
   bareTarget : expressionDeclaration "bare_target" tokens = some (bareTargetBody.render, [])
   bareTargetHeader : functionHeader "bare_target" ";" tokens = some (expectedTokens
-    "(Text : String; Context : Body_Context; Position, After : Literal_Position) return Scalar_Expressions.Binding_Count with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Context (Text, Context) and then Position <= Text'Last + 1 and then After <= Text'Last + 1, Post => Bare_Target'Result <= Context.Scalar_Names.Count and then (Bare_Target'Result = 0 or else Context.Scalar_Names.Items (Bare_Target'Result).Mutable or else Bare_Target'Result > Context.Declaration_Count)")
+    "(Text : String; Context : Body_Context; Position, After : Literal_Position) return Scalar_Expressions.Binding_Count with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Context (Text, Context) and then Position <= Text'Last + 1 and then After <= Text'Last + 1, Post => Bare_Target'Result <= Context.Scalar_Names.Count and then (Bare_Target'Result = 0 or else Reads_Flow_Bounds (Context.Scalar_Names.Items (Bare_Target'Result), Bare_Target'Result, Context.Declaration_Count))")
   refinedFlow : expressionDeclaration "refined_flow" tokens =
     some (refinedFlowBody.render, expectedTokens "with Ghost => Static, Pre => Index <= Facts.Count")
   refinedFlowHeader : functionHeader "refined_flow" "is" tokens = some (expectedTokens
@@ -717,7 +773,24 @@ structure Checked (tokens : List String) : Prop where
   scalarConditionHeader : functionHeader "scalar_condition" ";" tokens = some (expectedTokens
     "(Text : String; Context : Body_Context; Position, Right_Position : Literal_Position; Facts : Scalar_Flow; Left, Right : Scalar_Expressions.Expression_Result; Operator : Paths.Comparison) return Condition_Result with Ghost => Static, Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Context (Text, Context) and then Valid_Flow (Context, Facts) and then Position <= Text'Last + 1 and then Right_Position <= Text'Last + 1 and then Left.After <= Text'Last + 1 and then Right.After <= Text'Last + 1")
   conditionType : Lexical.SourceBridge.discriminatedRecordDeclaration "condition_result" tokens = some (expectedTokens
-    "(Count : Scalar_Expressions.Binding_Count) is record After : Literal_Position; When_True, When_False : Scalar_Flow (Count); end record")
+    "(Count : Scalar_Expressions.Binding_Count) is record After : Literal_Position; When_True, When_False : Scalar_Flow (Count); Reads : Scalar_Expressions.Read_Effect; end record")
+
+/-- The source-selected full-record tree retains arbitrary effects from both
+physical operands. Existing value-only consumers can use its condition projection. -/
+theorem full_scalar_meaning {calls : Calls} (primitives : PrimitiveMeaning calls) (definitions : DefinitionEquations calls)
+    (text : Source) (tv : ValidText text) (context : Native.Context) (cv : ValidContext text context)
+    (p q : Nat) (pb : p ≤ text.length + 1) (qb : q ≤ text.length + 1) (facts : ActiveFlow)
+    (fv : ValidFlow context facts) (left right : ScalarExpression.Native.FullResult)
+    (lb : left.after ≤ text.length + 1) (rb : right.after ≤ text.length + 1) (op : Comparison)
+    (lt : left.bounds.Bounded) (rt : right.bounds.Bounded) :
+    fullScalarCondition calls text context p q facts left right op =
+      ⟨Predicate.scalarCondition text context.model p q facts left.toResult right.toResult op,
+        facts.count, ScalarReadEffects.unionReads left.reads right.reads⟩ := by
+  have value := scalarCondition_meaning primitives definitions text tv context cv p q pb qb facts fv
+    left.toResult right.toResult lb rb op lt rt
+  rw [definitions.scalarCondition text tv context cv p q pb qb facts fv left.toResult right.toResult lb rb op lt rt,
+    scalarCondition_denotation] at value
+  rw [full_scalar_denotation, value]
 
 theorem checked_correspondence (tokens : List String) (checked : Checked tokens)
     (calls : Calls) (primitives : PrimitiveMeaning calls) (definitions : DefinitionEquations calls) :

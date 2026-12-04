@@ -334,7 +334,7 @@ class LibraryPackageTests(unittest.TestCase):
                 self.check(main(), 2, specification=specification,
                            body=body.replace(b'begin return 1;', b'begin '+statement+b'return 1;'))
 
-    def test_package_function_calls_require_a_whole_assignment_rhs(self) -> None:
+    def test_package_function_calls_compose_with_returns_and_initializers(self) -> None:
         specification = (b'package P is pragma SPARK_Mode(On);'
                          b'function First return Integer;'
                          b'function Second return Integer;end P;')
@@ -343,10 +343,11 @@ class LibraryPackageTests(unittest.TestCase):
                 b'function Second return Integer is X:Integer:=0;'
                 b'begin X:=First;return X;end Second;end P;')
         self.check(main(), specification=specification, body=body)
-        self.check(main(), 2, specification=specification,
+        self.check(main(), specification=specification,
                    body=body.replace(b'X:=First;return X;', b'return First;'))
-        self.check(main(), 2, specification=specification,
+        self.check(main(), specification=specification,
                    body=body.replace(b'X:Integer:=0;', b'X:Integer:=First;'))
+        # First's entire declared Integer result must fit the arithmetic.
         self.check(main(), 2, specification=specification,
                    body=body.replace(b'X:=First;', b'X:=(First+1);'))
 

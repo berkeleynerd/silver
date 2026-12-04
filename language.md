@@ -1,5 +1,17 @@
 # Silver language specification
 
+The scalar expression-call, initializer and expression-function rules for
+[#444](https://github.com/berkeleynerd/silver/issues/444) are implemented within the
+rules below. The repaired Linux x86-64 checkpoint covers both
+Main-local and package procedures. Output assignments run in source order.
+Each expression reads the current runtime, including earlier output writes.
+The source proofs show that
+the final runtime equals the one obtained by evaluating all outputs in the
+initial frame and then installing their values. This equality carries the
+checked range and initialization facts into the body.
+[Capability and validation](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
+[External-review response](docs/reviews/review-c266f90cd0-gemini-response.md)
+
 The bounded-library-package fragment for [#416](https://github.com/berkeleynerd/silver/issues/416)
 is implemented within the rules below. The
 [November 30 repaired checkpoint](docs/bounded-library-packages.md#external-review-validation--2026-11-30)
@@ -278,7 +290,10 @@ constants or mutable objects, including earlier initialized array components.
 A Boolean initializer uses the condition grammar below and may read earlier
 initialized Boolean objects or Boolean-array components and existing Integer, String, Character, length and validity
 predicates. A Character initializer reads earlier Character objects or indexed
-fixed-bound Strings, or uses a printable Character literal. Forward, cyclic and self-initializer references are excluded. Each String
+fixed-bound Strings, or uses a printable Character literal. Typed Integer/Boolean
+calls are available in these expressions under the caller-frame rules below,
+including Image arguments, String slice endpoints and Character indexes.
+Forward, cyclic and self-initializer references are excluded. Each String
 initializer evaluates its literals, earlier names, slices, images and concatenations
 immediately; parenthesized subexpressions preserve their grouping. A name
 contributes the source object's current bytes:
@@ -294,6 +309,19 @@ body guards; later path facts cannot justify an earlier initializer.
 Initialization fixes each object's bounds. An initializer using only static-length
 values has a known fixed length and singleton inferred first and last bounds.
 Copies and slices retain their actual bounds, including inverted null ranges.
+During declaration elaboration, each String operand in source order must also
+leave nonempty inferred first- and last-index intervals for the accumulated
+prefix, until the first dynamic-input operand. This includes String comparisons
+inside Boolean initializers and operands inside parentheses. A definitely empty
+prefix takes both the next operand's first- and last-index intervals directly.
+Otherwise, a definitely nonempty prefix keeps its first-index interval; a possibly
+empty prefix joins that interval with the next operand's. In these latter two
+cases, the extreme last indices are the resulting first-index extremes plus the
+accumulated minimum and maximum lengths respectively, minus one; both must fit
+Integer. If the accumulated minimum length is zero, this computed last-index
+interval also includes the right operand's last-index interval. This conservative
+elaboration rule keeps inferred String bounds representable; it is a Silver
+restriction, not an Ada grouping rule.
 A dynamic initializer must have exactly one dynamic
 occurrence and no nonempty non-input contribution, since it executes before guards
 and must fit for every `d <= 4096`. Such an object and `D` share the symbolic
@@ -338,8 +366,15 @@ an elaboration and bound-lifetime argument for captured bounds.
 Integer, Boolean, Character and String values are distinct, with no implicit conversion.
 In particular, a one-byte String is not a Character.
 
-Declaration elaboration computes each exact initial value in order and checks
-that it lies within the declared range. Later initializers capture that value:
+At runtime, declaration elaboration computes each concrete initial value in
+source order. Admission checks an abstract interval containing every possible
+value against the declared range; Boolean information and String/array shape
+facts similarly contain the corresponding concrete snapshots. A call contributes
+its complete declared result interval, so its initializer need not infer a
+singleton. Copies and subsequent expressions propagate that interval without
+choosing a concrete execution or a range endpoint. Where the earlier inputs are
+singletons, call-free declarations retain their existing exact precision.
+Later initializers capture actual values:
 after `A : Integer range 0 .. 99 := 7`, `K : constant Integer := A` captures 7,
 and `S : String := Integer'Image (A)` captures ` 7`. A later assignment to A
 changes neither snapshot. Knowing the initial value does not make A or K
@@ -348,7 +383,10 @@ initializer are recursively static under Ada RM 4.9; mutable objects, loop
 indexes and constants initialized from them cannot supply an endpoint.
 Constants declared with a named subtype and a recursively Ada-static initializer
 remain Ada-static. An exact snapshot of a mutable object or an array component
-does not become static by using a named subtype.
+does not become static by using a named subtype. A call, or a value derived from
+a call, is never Ada-static, even when its inferred interval is a singleton.
+Routine locals are freshly initialized on every invocation. Admission intervals
+describe their possible values; they do not replace runtime initialization.
 
 A subtype name is metadata, never a scalar or String value, an assignment
 target, an iterable or an expression operand. Its declaration follows the
@@ -357,13 +395,15 @@ It can hide a use-visible operation, and a loop index or element can hide its
 spelling in the loop body. These rules do not create subtype conversions.
 
 ```text
-scalar_expression ::= scalar_unsigned | sign scalar_integer_literal
-scalar_unsigned   ::= scalar_integer_literal | scalar_name | scalar_group
+scalar_expression ::= [ sign ] scalar_term { adding_operator scalar_term }
+scalar_term       ::= scalar_factor { multiplying_operator scalar_factor }
+scalar_factor     ::= scalar_primary | "abs" scalar_primary
+scalar_primary    ::= scalar_integer_literal | scalar_name
+                    | "(" scalar_expression ")"
                     | indexed_integer_component | integer_array_bound_query
-scalar_group      ::= "(" scalar_unsigned ")"
-                    | "(" sign scalar_unsigned ")"
-                    | "(" scalar_unsigned scalar_operator scalar_unsigned ")"
-scalar_operator   ::= "+" | "-" | "*" | "/" | "mod" | "rem"
+                    | integer_function_call
+adding_operator   ::= "+" | "-"
+multiplying_operator ::= "*" | "/" | "mod" | "rem"
 sign              ::= "+" | "-"
 ```
 
@@ -372,34 +412,58 @@ Indexed Integer components follow the array rules below. Each scalar expression
 has one through sixty-four operands: literal/name leaves and, for each indexed
 read, one array-name operand plus every operand of its subscript. Each Integer-array
 bounds query is one operand and consumes no operator; its synthetic bound arithmetic
-does not consume the user operator budget. Binary operations
-are fully parenthesized; `1 + 2` is excluded and `(1 + 2)` is admitted. A sign
-outside a group can prefix only a numeral: `-1` is admitted, while negating a
-name requires `(-N)`. Signed operands of binary operations need their own
-groups: write `((-1) + 2)` or `(1 + (-2))`, not `(-1 + 2)` or `(1 + -2)`.
-Parentheses have no separate depth limit within the complete-source bound.
+does not consume the user operator budget. An Integer function application is one
+leaf of its enclosing scalar expression; each embedded Integer/String expression
+in an actual keeps its independent 64-operand limit. Boolean expressions retain
+their existing absence of a separate leaf limit. Descendant actual leaves are not charged to
+the enclosing expression again. Every arithmetic/concatenation operator in all
+nested actuals still counts once toward the source-wide 63-operator limit.
+There is no separate call-depth cap within the complete-source bound.
+Ordinary Ada precedence applies:
+`abs` consumes one primary; multiplying operators bind more tightly than adding
+operators; operators at the same level associate to the left. Parentheses
+preserve the explicitly grouped tree. Every intermediate on that tree must
+pass the interval check. The pinned GNAT/SPARK producer follows this textual
+association, as recorded in [the trusted boundary](docs/trusted-boundary.md#audit-of-the-boundary).
+
+A leading sign applies to the entire first multiplying term: `-5 mod 3` is
+`-2`, while `(-5) mod 3` is `1`. It may precede a name, group or `abs` factor.
+A sign on the right of a binary operator needs a group: `1 + (-2)` is admitted,
+while `1 + -2` and `1 * -2` are excluded. `abs -2` and `abs abs 2` need grouping
+around their signed or repeated unary operand. Parentheses have no separate
+depth limit within the complete-source bound.
 
 Scalar numerals use the decimal/based spelling and exponent rules described
 below for length literals, with magnitude at most 2147483648. This larger
 magnitude permits the directly signed minimum `-2147483648`; every resulting
-scalar value must still fit Integer. Thus `2147483648`, `+2147483648` and
-`(-(2147483648))` are excluded. The exponent remains nonnegative and at most
-4096, even for zero. `abs` and exponentiation as expression operators remain
-excluded. The binary `mod` and `rem` keywords are whole tokens, without case
-distinctions; `Model` and `Rem2` are names, not operator prefixes. The `/=`
+scalar value must still fit Integer. The directly signed minimum is a complete
+first term; to multiply or divide it, group it as `(-2147483648) / 2`.
+`2147483648`, `+2147483648`, `(-(2147483648))` and `-2147483648 / 2` are
+excluded because their unsigned intermediate is outside Integer. The exponent
+remains nonnegative and at most 4096, even for zero. Exponentiation as an
+expression operator remains excluded. The `abs`, `mod` and `rem` keywords are
+whole tokens, without case distinctions; `Absent`, `Model` and `Rem2` are names,
+not operator prefixes. The `/=`
 comparison is distinct from division.
 
-Admission propagates closed Integer intervals. During declaration elaboration,
-earlier objects contribute their exact initial values. In the executable body,
-constants retain singleton intervals. Mutable objects initially contribute their
+Admission propagates closed Integer intervals. During declaration checking,
+earlier objects contribute their initializer intervals, retaining exact values
+where the existing call-free rules infer singletons. In the executable body,
+constants retain their captured intervals, subject to selected guard refinement.
+Mutable objects initially contribute their
 declared ranges; assignments and selected scalar guards update their current
 read intervals as specified below. Loop indexes use their captured intervals,
 subject to selected guard refinement. Addition and subtraction use
 their endpoint bounds, multiplication uses the minimum and maximum of the four
-endpoint products, and negation reverses and negates the endpoints. Every
+endpoint products, and negation reverses and negates the endpoints. Absolute
+value preserves a nonnegative interval, reverses and negates a nonpositive
+interval, or yields `[0,max(-lower,upper)]` when the interval crosses zero.
+It rejects a nonempty interval containing Integer's minimum value. Every
 intermediate result must fit Integer for the entire inferred interval. The
 analysis does not exploit correlations such as two occurrences of the same
-index.
+index or repeated calls, including calls on the same actuals. An Integer call
+always contributes its full declared result interval, independently of literal
+actuals, body constants or earlier results.
 
 Division truncates toward zero. `rem` has the dividend's sign or is zero;
 `mod` has the divisor's sign or is zero, following Ada RM 4.5.5. For every
@@ -424,8 +488,8 @@ For nonempty operand intervals `[a,b]` and `[c,d]`:
 
 Every intermediate must still fit Integer. Quotient rejects intervals that can
 jointly reach `-2147483648 / (-1)`; `mod` and `rem` permit that pair and return
-zero. Mathematical magnitudes in the rule do not admit an application `abs`
-operator or widen application Integer. These are deliberately conservative
+zero. Mathematical magnitudes in the rule do not widen application Integer;
+an application `abs` must independently pass its interval check. These are deliberately conservative
 interval rules: no general operand correlation is used, and a safe runtime
 value alone does not establish admission. Selected guards may narrow the incoming
 interval before the operation; the operator rules themselves are unchanged.
@@ -438,15 +502,17 @@ require a nonempty RHS interval, including in empty loops and unreachable arms.
 Scalar comparisons admit `=`, `/=`, `<`, `<=`, `>` and `>=` between scalar
 expressions and compose with the existing short-circuit predicates. Both
 operands must pass the incoming expression check before refinement, including
-all static subexpressions. A comparison refines a bare visible mutable Integer
+all static subexpressions. A comparison refines a bare visible mutable or immutable Integer
 name, Integer formal name, loop-index name or loop-element name against an
 Ada-static nonempty singleton Integer expression, in either operand order. Refinement follows resolved binding
 identity, so shadowed names remain distinct. Parentheses around a whole condition
 preserve refinement; parentheses around the target scalar name, arithmetic
 targets and variable-to-variable comparisons do not refine. A nonstatic singleton,
 including an immutable snapshot copied from a mutable object or a singleton loop
-index, cannot supply the threshold. Immutable object constants keep their
-exact values and declaration-derived staticness.
+index, cannot supply the threshold. Immutable object snapshots may have
+nonsingleton intervals and refine under the same rules in Main, closed locals
+and package routines. Refinement changes analysis facts, never the captured
+value or writability; declaration-derived Ada-staticness remains separate.
 
 For each true or false outcome, intersect the target's current interval with
 the comparison constraint (complementing the operator for false, and swapping
@@ -503,7 +569,8 @@ copy. Assignment requires a visible mutable Boolean target and Boolean RHS,
 and changes only that target's value. Constants and Integer loop binders cannot
 be Boolean assignment targets, even in an empty loop or unreachable arm.
 
-A Boolean literal, stored Boolean name or Boolean-array component contributes the incoming scalar and
+A Boolean literal, stored Boolean name, Boolean-array component or Boolean
+function result contributes the incoming scalar and
 String/input facts unchanged to both outcomes. It retains no relationship with
 the predicate that computed its value. Consequently, saving `D /= 0` in a flag
 does not justify later division under that flag, even before a later write to D.
@@ -511,8 +578,10 @@ Saving an input-length or validity predicate likewise does not establish those
 facts when the stored flag is subsequently read. Boolean initialization and
 assignment preserve the existing Integer intervals, String bounds and input
 facts; evaluating their RHS still requires every reached expression to be safe.
-Declaration checks use the exact initialized values of earlier Integer objects
-and array components; body checks retain the existing flow and component rules.
+Declaration checks use the sound initializer intervals of earlier Integer
+objects and individual array components, preserving existing exact singleton
+precision. Body checks retain the existing flow and component rules. Opaque
+Boolean call results establish no argument, scalar, String-bound or validity fact.
 
 ### Small nonrecursive scalar functions
 
@@ -521,18 +590,23 @@ argument initialization in an argument shell. They use ordinary Ada syntax:
 
 ```text
 scalar_function ::= "function" name "(" formal { ";" formal } ")"
-                    "return" function_type "is" { function_local }
+                    "return" function_type "is" function_definition
+function_definition ::= { function_local }
                     "begin" { function_statement }
                     "return" function_result ";" "end" name ";"
+                  | "(" function_result ")" ";"
 formal          ::= name ":" "in" input_type
 input_type      ::= function_type | earlier_named_integer_array_type
 function_type   ::= integer_subtype_mark | "Boolean"
 function_call   ::= visible_earlier_function "(" scalar_association
                     { "," scalar_association } ")"
 scalar_association ::= [ formal_selector "=>" ] actual
-call_assignment ::= mutable_integer_name ":=" function_call ";"
-                  | mutable_boolean_name ":=" function_call ";"
+integer_function_call ::= function_call with an Integer result
+boolean_function_call ::= function_call with a Boolean result
 ```
+
+The package section extends these typed call categories to its qualified and
+zero-formal spellings, subject to the caller's existing visibility role.
 
 Each formal has exactly one name, explicit `in` and no default. There is at
 least one formal. Integer marks resolve to visible predefined Integer or an
@@ -546,10 +620,12 @@ source-derived binding capacities: even `X:in T;` consumes seven bytes and
 `X:in Boolean;` consumes thirteen, with the closing `)` replacing the final
 semicolon. Local objects, formals and loop binders consume disjoint source.
 
-A function has initialized local Integer/Boolean objects using the existing
-scalar declaration forms; `function_local` admits only those forms. Earlier
-local initializers supply exact values under the ordinary staticness rules.
-Initializers cannot read formals, outer objects or calls. Earlier visible named
+A block-bodied function has initialized local Integer/Boolean objects using the
+existing scalar declaration forms; `function_local` admits only those forms.
+Initializers may call earlier functions using literals, earlier locals and
+admitted type metadata. Their sound initializer intervals preserve the ordinary
+call-free singleton and staticness rules. Initializers cannot read formals,
+outer objects or package values/calls. Earlier visible named
 Integer-array type bounds queries remain available; queries on array formals
 become available only at body entry. Local range constraints
 use literals and earlier Ada-static local constants, or earlier named subtype
@@ -557,7 +633,7 @@ marks. Local subtype declarations, Strings, Characters and arrays are excluded.
 The closed local frame keeps this first function increment independent of outer
 elaboration and aggregate state; these exclusions are not Ada requirements.
 
-`function_statement` admits null, local scalar assignment, call assignment,
+`function_statement` admits null, local scalar assignment,
 conditionals and counted `for ... in` loops, recursively under the same
 restriction. Conditions use Boolean literals/names, Integer comparisons and
 Boolean logic; String/Character/String-length/validity predicates are excluded.
@@ -565,9 +641,16 @@ Integer-array bounds queries remain scalar atoms in Integer comparisons.
 There is exactly one return at the end of the outer function statement list,
 with no early or nested return. Zero preceding statements are allowed.
 `function_result` is an ordinary scalar expression for an Integer result or
-one of these pure conditions for a Boolean result. Function calls are excluded
-from return expressions. The terminal return rule makes return coverage explicit
+one of these pure conditions for a Boolean result, including typed calls and
+nested actuals. The terminal return rule makes return coverage explicit
 without a separate early-return flow analysis.
+
+An expression function uses the alternative `is (function_result);`, with the
+same signatures, result checks, scope, earlier-call ordering and full-domain
+requirements. It has no local declarations or statement sequence. Its expression
+is the actual Ada body proved and compiled; it is not rewritten to a hidden
+block body or assumed result oracle. Unused expression functions require the
+same complete safety and termination assurance as other bodies.
 
 A body can read its formals and locals and call already completed functions;
 it cannot read or write outer objects, perform output, acquire/query input or
@@ -578,9 +661,10 @@ readable. Main declaration names are distinct across functions and other
 objects/subtypes. Formal and local names are distinct within the function and
 cannot collide with earlier Integer-subtype or named Integer-array type names.
 This restriction reuses the ordered type environment rather than adding type
-shadowing. Local values
+shadowing. The complete formal slice hides matching outer names even when those
+formals are unavailable in a closed initializer. Local values
 and loop binders may hide earlier function names, preventing calls through those
-spellings. Each closing function name must match its opening name.
+spellings. Each block body's closing function name must match its opening name.
 
 Every body is checked over the full product of its declared formal domains,
 including an unused function. Integer formals enter with their full subtype
@@ -591,16 +675,23 @@ contributes the full declared component interval, independent of caller aggregat
 Their fixed bounds queries are static. Returned Integer intervals must be
 nonempty and contained
 in the declared result subtype, even in unreachable code. Each function becomes
-callable only after its complete body and matching closing name pass admission.
+callable only after its complete definition, including a matching closing name
+for a block body, passes admission.
 Earlier-only calls exclude both direct and indirect recursion; finite counted
 loops and that call ordering establish termination.
 
-A call occurs only as the complete RHS of an assignment to an existing mutable
-scalar Integer/Boolean object of the result kind. It cannot appear in an
-initializer, arithmetic, guard, output/Image, subscript, loop bound, return,
-array-cell assignment or another actual. This restriction keeps calls outside
-the current expression grammar. Integer actuals use existing scalar expressions;
-Boolean actuals use existing conditions in the caller's permitted scope. Array
+A typed call is an Integer scalar primary or Boolean condition primary in every
+existing executable position of that kind: scalar/array-cell assignment,
+arithmetic and grouping, relations and Boolean logic, Image/String consumers,
+String/array subscripts, legal slice endpoints, counted-loop bounds, returns,
+ordered output-prefix RHSs and nested scalar actuals. Declaration initializers
+use the same typed expressions under their separate frame and snapshot rules.
+Calls introduce no String/Character/array results or implicit conversions.
+Ada-static bounds, aggregate choices and guard thresholds still exclude calls,
+including calls with singleton result subtypes. Existing conditional-region
+slice restrictions remain in force.
+Integer actuals use scalar expressions and Boolean actuals use conditions in
+the caller's permitted scope, including nested typed calls. Array
 actuals are bare visible initialized named-array objects or enclosing array `in`
 formals with exactly the same positive declaration identity as the formal type.
 Equal bounds and components do not make distinct declarations interchangeable;
@@ -608,16 +699,25 @@ anonymous arrays cannot be actuals. Read-only repetition and forwarding to an
 earlier function are permitted.
 Actuals use the [scalar association rules](#named-scalar-argument-associations)
 and match every formal exactly once. All are checked
-against the same incoming state, before assignment: Boolean outcomes do not
+against the same incoming state at every nesting level, before assignment: Boolean outcomes do not
 refine later actuals, because Ada does not require an argument evaluation order.
 Integer actual intervals must be nonempty and contained in formal subtypes.
 
 An Integer call contributes exactly its declared result interval, regardless of
-the particular actual or function body. That interval must fit the destination's
-declared range and replaces its current read interval. Boolean call results carry
+the particular actual or function body. Each enclosing operation and consumer
+checks that full interval; a scalar assignment requires the resulting interval
+to fit the destination's declared range and replaces its current read interval.
+Boolean call results carry
 no facts about arguments, scalar ranges, String bounds or input validity.
 All other caller stores and facts are preserved. An actual can read the assignment
-target's incoming value. These rules permit calls inside existing Main branches,
+target's incoming value. Nested actual and transitive callee reads contribute
+to effect summaries and writable-alias checks, including hidden package state
+where the caller role permits it. Formal selector labels are not object reads.
+Recursive array-read restrictions apply inside every nested actual: an array
+subscript contains no component read, and a counted bound contains no
+constant-object or read-only-formal component read. Mutable component reads in
+counted bounds retain their existing rules.
+These rules permit calls inside existing Main branches,
 counted loops and constant Integer-array iteration.
 
 The complete 4,096-byte source bound remains shared by all declarations and
@@ -658,12 +758,13 @@ signature, frame and source-capacity rules bounded; they are not Ada rules.
 `output_initialization_prefix` consists of exactly one ordinary assignment for
 each `out` formal, in formal declaration order, immediately after `begin`.
 It is empty when there are no `out` formals; in that case at least one ordinary
-body statement is required, because Ada statement lists are nonempty. No null statement, call, condition,
+body statement is required, because Ada statement lists are nonempty. No null statement, standalone call, condition,
 loop or assignment to another target may intervene. Each RHS uses the existing
 Integer expression or pure Boolean condition grammar. It can read initialized
 locals and `in`/`in out` formals, including checked components and static bounds
 queries of array `in` formals, but no `out` formal, including one initialized
-earlier in this prefix. Function calls are excluded from prefix RHSs. All prefix
+earlier in this prefix. Typed calls are permitted, but their nested actuals
+cannot read any `out` formal. All prefix
 expressions are checked in the same pre-output frame; each Integer result must
 have a nonempty interval contained in its output formal's declared range.
 
@@ -676,11 +777,13 @@ the usual way. For example, an `out` formal of range `0 .. 9` initialized to `1`
 still needs a guard before an ordinary `(X + 1)` assignment back to X; an ordinary
 post-prefix `X := 1;` establishes the usual narrower flow fact.
 
-`procedure_statement` admits local scalar assignment, function-call assignment,
+`procedure_statement` admits local scalar assignment, including typed calls,
 procedure call, null, pure scalar/Boolean conditionals and counted loops,
 recursively. The frame is closed: no outer object reads or writes, output,
 input acquisition/query, Reject, local Strings/Characters/arrays or return
-statements. Local initializers cannot read formals, captured values or calls.
+statements. Local initializers may call earlier functions over literals, earlier
+locals and admitted type metadata; formals, outer objects and package values/calls
+remain unavailable in this closed initializer frame.
 `in` formals are immutable; `in out` and initialized `out` formals are mutable.
 Procedure bodies may call only earlier completely accepted subprograms.
 Function bodies keep their current scope and cannot call procedures in this
@@ -690,8 +793,9 @@ Case-insensitive name hiding and distinct-declaration rules apply across
 procedures, functions and other Main declarations. Formal/local names are
 distinct within a procedure and cannot collide with earlier Integer-subtype or
 named Integer-array type names.
-Unavailable output formals still hide identically named outer objects and
-operations while prefix RHSs are checked. Locals and loop binders can hide
+All unavailable formals still hide identically named outer objects and operations
+in closed initializers. Unavailable output formals retain that hiding throughout
+the prefix. Locals and loop binders can hide
 earlier callable names. Each closing procedure name matches its opening name.
 Every procedure, including an unused one, is checked over the full product of
 the declared `in` and `in out` domains; calls cannot narrow that obligation.
@@ -706,8 +810,9 @@ procedure are permitted. Every array component is checked over its full declared
 domain, including unused procedures. An `out` or `in out` actual is an existing
 mutable bare scalar name
 of the same kind; constants, immutable formals, loop indexes/elements, parenthesized
-names and array components cannot be writable actuals. No call can occur inside
-another actual. These restrictions make the initial copy-back and alias rule
+names and array components cannot be writable actuals. Scalar input actuals may
+contain nested typed function calls; procedures remain standalone statements.
+These restrictions make the copy-back and alias rule
 explicit without general lvalue or alias analysis.
 
 Check every input actual against the same incoming state. Integer `in` and
@@ -719,7 +824,8 @@ containment. These requirements apply even in unreachable arms or empty loops,
 preserving the existing nonempty-expression and frontend-acceptance rules.
 
 Writable targets must be pairwise distinct by kind and binding identity.
-A writable target cannot occur in another actual's read expression; its own
+A writable target cannot occur in another actual's read expression, including
+nested actuals and transitive callee reads; its own
 `in out` incoming read is permitted. This conservative rule excludes conflicting
 copy-back and avoids depending on an argument or copy-back evaluation order.
 All inputs are evaluated before caller updates. On return, each written Integer
@@ -829,15 +935,30 @@ name only an earlier completed routine, including in unreachable statements and
 empty loops. This source order gives a finite call chain without requiring a
 separate recursive-call proof.
 
+A function completion may use either its block body or the actual Ada
+expression-function alternative `function F (...) return R is (E);`. Existing
+zero-formal functions omit the formal list in either form. Expression bodies
+have no local declarations and retain matching specification signatures,
+completion order, result checks, visibility, state reads and full-domain
+assurance. Expression-function definitions in package specifications remain
+excluded; specifications retain their explicit signature/body-completion shape.
+
 Routine bodies use scalar local declarations, assignments, conditions, finite
 counted loops and the existing scalar return rules. They may refer to visible
 package constants, subtypes and private state. Capture and formal values are
 bound before local initialization. Each body is checked for every value in its
 state and formal declarations' complete domains, including bodies Main never
 calls. Initial state values or preceding calls do not narrow those body domains.
-Function calls occur only as a complete scalar assignment RHS, including calls
-to zero-formal package functions. Calls are excluded from return expressions,
-initializers, guards, arithmetic, output, loop bounds and other actuals.
+Typed function calls occur throughout the existing scalar expressions and pure
+conditions, including terminal returns, expression-function bodies, local
+initializers, guards, arithmetic, loop bounds, output-prefix RHSs and nested
+actuals. Main also permits them in its existing Image/String/Character and array
+consumers. An Integer result contributes its full declared interval; a Boolean
+result establishes no predicate facts. Calls, including zero-formal calls and
+singleton results, remain non-Ada-static. Package-routine local initializers may
+call earlier completed functions over the already bound formals and captured
+state; locals capture concrete values freshly on each invocation. This does not
+permit calls in package constant/private-state object elaboration.
 Functions may read private state, may not write it, and cannot call procedures,
 including stateless procedures. Procedures may write
 private state and writable formals under the same complete initialization and
@@ -847,6 +968,7 @@ and cannot read any `out` formal, including one initialized earlier in the prefi
 Ordinary body analysis then starts writable formals at their full declared ranges.
 
 The checker derives each routine's possible state reads and writes, including
+every call-bearing expression position, local initializers, nested actuals,
 transitive earlier calls and syntactically present dead arms and empty loops.
 Explicit actuals and implicit state accesses must satisfy the writable-alias
 rules: a writable location cannot alias another input or output involved in the
@@ -868,8 +990,9 @@ The package
 identifier cannot be hidden by a Main declaration or loop binder in this initial
 fragment. Existing closed Main-local callables may use qualified exported subtype marks,
 but cannot read package constant values, call package routines or capture state.
-Their closed initializer model remains unchanged; extending it to package values
-would need a separate constant-freezing and slot-mapping proof. Main itself and
+Their closed initializers may call earlier Main-local functions only over the
+already permitted literals, earlier locals and type metadata; formals, outer
+objects and package values/calls remain excluded there. Main itself and
 package routines may use those constants. Other existing Main constructs retain
 their rules.
 
@@ -1007,12 +1130,15 @@ integer_array_aggregate   ::= "(" scalar_expression "," scalar_expression
                               { "," scalar_expression } ")"
                             | "(" static_scalar_expression "=>" scalar_expression ")"
 indexed_integer_component ::= integer_array_name "(" scalar_index_expression ")"
-scalar_index_expression   ::= scalar_expression excluding indexed_integer_component
+scalar_index_expression   ::= scalar_expression excluding all Integer and Boolean
+                              array component reads recursively
 ```
 
 `scalar_index_expression` reuses `scalar_expression` and its recursive
-productions, omitting the `indexed_integer_component` alternative from
-`scalar_unsigned`.
+productions, excluding Integer and Boolean array component reads throughout the
+expression, including Boolean conditions in every nested function actual. This
+mode concerns actual expression reads, not component reads within an already
+checked callee body.
 
 Both index bounds must be Ada-static, fit Integer and form a nonempty range.
 Each anonymous object declaration creates its own Ada array type. Components use the
@@ -1045,9 +1171,11 @@ aggregate expansion are excluded. Extra parentheses around the entire aggregate
 are also outside this fragment: the bounded aggregate reader handles the two
 listed outer forms directly. Ada permits additional aggregate forms; these
 exclusions keep this initial reader and its correspondence argument small.
-Every component expression passes the usual
-Integer intermediate checks and evaluates to an exact initialized value within
-the declared component range.
+Every component expression passes the usual Integer intermediate checks and
+infers an interval wholly within the declared component range. The declaration
+analysis retains one interval per cell, preserving exact singleton cells even
+when a different cell has a nonsingleton call result. Runtime initialization
+stores that execution's actual values separately from these admission intervals.
 Expressions can read earlier declarations, including earlier array components;
 self, cyclic and forward references remain excluded. There are no side effects
 inside an initializer expression. Subsequent component writes do not change
@@ -1066,7 +1194,7 @@ A visible array component is an Integer atom wherever ordinary scalar
 expressions occur: later initializers, arithmetic, comparisons, Image, assignment
 values and, for mutable arrays only, counted-loop bounds. A subscript uses the existing scalar grammar with
 array reads excluded; therefore `A((I + 1))` is permitted when its interval is
-safe, but `A(B(I))` is outside this fragment. Static bounds queries are scalar index atoms,
+safe, but `A(B(I))` and `A(F(B(I)))` are outside this fragment. Static bounds queries are scalar index atoms,
 so `A(A'First)` is permitted and is not a nested component read. Every inferred
 subscript
 interval must be nonempty and lie inside the declared index range, including
@@ -1079,15 +1207,18 @@ Static illegal expressions remain excluded.
 The array name and all subscript operands count toward the enclosing scalar
 expression's 64-operand limit; arithmetic shares the existing 63-operator budget.
 
-Declaration elaboration reads the exact initialized component values. In the
+Declaration checking reads the retained per-cell initializer intervals,
+including exact singleton cells; runtime elaboration captures concrete values.
+In the
 body, every array read contributes the declared component interval, including
 reads from constant arrays. `of Integer` retains the full Integer interval;
 `of S` contributes S's declared range. Array elements receive no per-element flow refinement.
 This conservative body rule keeps array-cell facts independent of scalar guards,
 component writes and loop composition; tracking individual cell values through
 control flow is outside this fragment.
-An indexed read is never Ada-static; a constant initialized from `A(1)` is an
-exact snapshot but cannot supply a static range endpoint or guard threshold.
+An indexed read is never Ada-static; a constant initialized from `A(1)` is a
+snapshot, possibly abstracted by a nonsingleton interval, and cannot supply a
+static range endpoint or guard threshold.
 Scalar guards can establish a safe index interval, but a comparison of an array
 element does not narrow a later read of that element.
 
@@ -1159,6 +1290,8 @@ All expressions read the same incoming declaration store before the new array
 becomes visible. Earlier initialized Boolean objects and array components may
 supply values, alongside the existing condition forms. Each value is stored
 independently; later writes to a source object do not change these snapshots.
+Typed calls may occur in components; declaration analysis uses sound intervals
+and Boolean information, preserving exact call-free values where applicable.
 
 The component mark must resolve to predefined `Boolean`. An earlier named
 Integer subtype named `Boolean` instead selects the Integer-array rules. A
@@ -1169,7 +1302,7 @@ the existing source-derived descriptor and component-storage limits.
 
 A Boolean indexed read is `A(scalar_index_expression)` and may appear in any
 Boolean initializer, Boolean assignment RHS or condition. Its index contains
-no array read, has a nonempty inferred Integer interval and lies wholly within
+no array read, including inside nested call actuals, has a nonempty inferred Integer interval and lies wholly within
 A's declared bounds. The index rule applies in unreachable arms and empty
 loops as well: the pinned frontend can reject statically invalid subscripts
 there, and Silver uses one conservative rule for all such paths. The prefix
@@ -1202,8 +1335,9 @@ for_loop ::= "for" index_name "in" [ "reverse" ]
              statements "end" "loop" ";"
 ```
 
-A counted-loop bound cannot directly read a constant-array or read-only array
-formal component, including within a larger arithmetic expression. Static
+A counted-loop bound cannot read a constant-array or read-only array
+formal component, including within a larger arithmetic expression or any nested
+function actual. Static
 Integer-array bounds queries remain admitted. Mutable-array components, scalar
 snapshots taken in earlier declarations, and constant-array `for ... of` iteration
 remain admitted under their ordinary rules. This conservative Silver scope
@@ -1313,6 +1447,10 @@ scalar images and `Standard.Integer'Image` are excluded. It uses Ada's standard
 decimal bytes: a leading space for nonnegative values, a minus sign for negative
 values, then the decimal magnitude without leading zeroes. Zero is `" 0"`.
 No trimming, replacement formatting or hidden application source is involved.
+Typed Integer calls may appear at any nesting level in the argument. The
+declared result interval determines admission length bounds; runtime Image uses
+the actual returned value. A fixed String initializer still requires exact
+inferred length and first/last bounds, even when its Image argument contains a call.
 
 For value `v`, image length is one plus the number of decimal digits in `abs v`,
 with zero having one digit. Signed 32-bit images therefore have lengths 2 through
@@ -1412,10 +1550,10 @@ assignment of `"too long" & Integer'Image (I)` to a one-byte target is excluded.
 Names, types, mutability and static scalar legality remain checked everywhere.
 
 The source has at most **63 operators shared by String concatenation and scalar
-arithmetic**: every `&`, unary or binary `+`/`-`, `*`, `/`, `mod` and `rem` across declarations,
+arithmetic**: every `&`, unary or binary `+`/`-`, `*`, `/`, `abs`, `mod` and `rem` across declarations,
 range constraints, subscripts, slice endpoints, loop bounds, all statements and predicate
 operands in every arm counts. Operator characters in String/Character literals and comments and a numeric exponent's `+` do not count.
-Each whole `mod`/`rem` keyword counts once. Copies, parentheses, comparisons
+Each whole `abs`/`mod`/`rem` keyword counts once. Copies, parentheses, comparisons
 (including `/=`), Boolean logical operators and Image itself consume no operator
 budget. Boolean literal/name leaves do not create a separate Boolean operand
 limit; each embedded Integer, String or Character expression retains its own 64-leaf limit.
@@ -1437,7 +1575,6 @@ statements       ::= statement { statement }
 statement        ::= basic_statement | string_choice | for_loop | array_iteration
 basic_statements ::= basic_statement { basic_statement }
 basic_statement  ::= "null" ";"
-                   | call_assignment
                    | procedure_call
                    | reject_name ";"
                    | mutable_name ":=" expression ";"
@@ -1575,6 +1712,7 @@ boolean_factor   ::= primary | "not" primary
 primary          ::= validity_name
                    | visible_boolean_name | visible_boolean_literal
                    | visible_boolean_array_name "(" scalar_index_expression ")"
+                   | boolean_function_call
                    | "(" condition ")"
 comparison       ::= "=" | "/=" | "<" | "<=" | ">" | ">="
 length_operand   ::= integer_literal | name "'" "Length"
@@ -1736,11 +1874,11 @@ The catalogue uses these construct identifiers:
 | `integer_array_bound_query`, `integer_array_range` | Static First/Last/Length on visible fixed Integer-array types, objects and formals, and Range counted loops; Boolean arrays and explicit dimensions excluded. |
 | `boolean_array_object`, `boolean_array_read`, `boolean_array_assignment` | Explicitly initialized fixed-size Boolean arrays, typed indexed reads and mutable cell writes; stored flags retain no scalar or String/input facts. |
 | `integer_array_iteration` | Forward/reverse iteration over constant Integer arrays, with immutable nonstatic elements, declared component entry bounds and existing guard/statement compositions. |
-| `scalar_function`, `scalar_function_call` | Closed scalar-result functions with Integer/Boolean and read-only named Integer-array inputs, terminal return, earlier-only calls and whole scalar assignment RHS calls. |
+| `scalar_function`, `scalar_function_call` | Closed scalar-result functions with Integer/Boolean and read-only named Integer-array inputs, block or actual expression bodies, earlier-only typed calls throughout permitted expressions and snapshot initializers, full declared results and unchanged caller frames. |
 | `bounded_library_packages` | One original package specification/body plus Main, initialized private scalar state, ordered scalar routines, qualified exports and complete unit/entity assurance. |
 | `scalar_procedure`, `scalar_procedure_call` | Closed procedures with scalar modes and read-only named Integer-array inputs, leading scalar output initialization, earlier-only positional/named/mixed calls, nonaliasing writable scalar actuals and range-checked copy-back. |
 | `named_boolean_constant`, `named_boolean_variable`, `boolean_assignment`, `boolean_expression`, `boolean_comparison` | Initialized scalar Boolean objects, snapshot copies, assignment, logical expressions and Boolean equality/inequality under the visibility, evaluation and xor restrictions above; stored flags retain no scalar or String/input facts. |
-| `integer_comparison`, `scalar_guard_refinement`, `integer_image`, `for_loop` | Bare mutable/formal/index/element names against static thresholds, current read intervals with assignment replacement and branch hulls, standard decimal Image and scoped finite loops with captured bounds and mutable widening. |
+| `integer_comparison`, `scalar_guard_refinement`, `integer_image`, `for_loop` | Bare mutable/immutable object, formal, index and element names against static thresholds, current read intervals with assignment replacement and branch hulls, standard decimal Image and scoped finite loops with captured bounds and mutable widening. |
 | `expression_output`, `literal_output`, `named_output`, `concatenated_output` | Returning output calls with qualified or visible unqualified names and positional or `Item =>` actuals. |
 | `argument_initialization`, `input_guard`, `capacity_guard`, `argument_rejection` | First/unique immutable input with positional or `Default =>` literal, path-derived validity/capacity and returning rejection; existing calls follow the shared visibility rules. |
 | `string_equality`, `string_choice` | Nested predicates with nonempty statements, repeated `elsif`, optional `else` and path refinement. |
@@ -1844,6 +1982,16 @@ discharge requirements apply to their records. Successful
 Local dependencies may name only the identified subprograms' effect and
 absence-of-runtime-error claims; no authored function contract is introduced.
 
+Expression-function assurance must additionally cover the pinned producer's
+actual logical definitions, defining equalities, original-source context and
+every split primitive goal under the existing completion premise. Matching
+report counts or successful samples do not establish that correspondence or a
+universal solver/resource bound. Expression functions select no additional
+safety-check class or authored contract. The Linux
+delivery record covers these producer assumptions and the repaired source
+correspondence for ordered procedure-output assignments.
+[Delivery assurance](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
+
 All output policies classify finite lists of the exact `INEFFECTIVE` initializer
 advisory. Assignment-bearing policies also classify the exact `unused assignment`
 advisory. All output-capable policies also classify the exact `INEFFECTIVE` message
@@ -1856,7 +2004,7 @@ the four exact `INEFFECTIVE` messages naming the overwritten ghost outputs
 provenance and no suppression. Package reports use the corresponding original
 package file and source-owned package/routine identities; they cannot borrow Main
 locations or entities. Initializers still establish object bounds even when
-their bytes are unused. The warning list additionally permits the exact producer
+their bytes are unused. Main's warning list additionally permits the exact producer
 `imprecise-image` advisory, including its full message with exactly the producer's
 `Image`, `image` or `IMAGE` spelling and its producer state; it never
 discharges or removes a safety check. The [assurance policy](docs/assurance.md)
@@ -1864,8 +2012,19 @@ specifies its native/SARIF classification. It also permits the exact
 `array-initialization` message `initialization of an array in FOR loop is handled
 imprecisely [array-initialization]` with the same producer warning state. This
 withholds a flow initialization fact and replaces no initialization or safety
-obligation. Other warnings in the audited reports fail; naming conventions that
-make GNATprove omit an advisory do not change membership.
+obligation. Main and the selected package body also permit only the exact
+`operator-reassociation` message `possible reassociation due to missing
+parentheses [operator-reassociation]`. Its origin must be `main.adb` or that
+package's lowercase `.adb` filename, respectively, never a package `.ads`.
+It requires warning severity, trivial provenance, positive integer line and
+column, unknown status, no entity or justification fields, an empty suppression
+string and empty proof tree under the existing native field/projection policy
+and the evidence auditor's exact producer-field and matching SARIF diagnostic
+policy, detailed in the [trusted boundary](docs/trusted-boundary.md#audit-of-the-boundary).
+It contributes no discharged check and permits no authored suppression. Package
+reports exclude the Image and array-initialization notes. Other warnings in the
+audited reports fail; naming conventions that make GNATprove omit an advisory
+do not change membership.
 
 An identified local function or procedure may additionally carry the exact `UNUSED_VARIABLE`
 message `unused variable "NAME"` for an unused formal. It retains warning severity,

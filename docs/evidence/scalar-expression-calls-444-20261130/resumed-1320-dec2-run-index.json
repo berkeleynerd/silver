@@ -1,0 +1,311 @@
+{
+  "snapshot_utc": "2026-12-02T13:21:20.350854+00:00",
+  "scope": "Terminal attempts from the combined integration run starting 12:55:44 onward; active audits and regression excluded",
+  "runs": [
+    {
+      "run_id": "20261202T125544-73763f2be5a8",
+      "outcome": "success",
+      "finished_at": "2026-12-02T13:16:22.445803+00:00",
+      "duration_seconds": 1231.096449455,
+      "scope": [
+        "Silver.ScalarInitializerPackedSourceExecution",
+        "Silver.ScalarInitializerSingleToolAssurance",
+        "Silver.ScalarInitializerSelectedHeaderBounds",
+        "Silver.ScalarExecutableTextOperands",
+        "Silver.ScalarCallPhysicalReaders",
+        "Silver.ScalarCallConditionNativePhysicalRelations",
+        "Silver.ScalarCallConditionNativePhysicalText"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T125544-73763f2be5a8/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T125734-6f609a53c2d8",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:58:26.430095+00:00",
+      "duration_seconds": 45.533067193,
+      "scope": [
+        "Silver.ScalarInitializerPackedNativeCalls"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T125734-6f609a53c2d8/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T125906-3da2361775da",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T12:59:34.893472+00:00",
+      "duration_seconds": 22.162984758,
+      "scope": [
+        "Silver.ScalarExecutableScalarOperands"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarExecutableScalarOperands.lean:41:71:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarExecutableScalarOperands.lean:42:67:Application type mismatch: The argument"
+      ],
+      "evidence": "runs/20261202T125906-3da2361775da/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T125912-12122ef60305",
+      "outcome": "success",
+      "finished_at": "2026-12-02T12:59:45.200432+00:00",
+      "duration_seconds": 26.695143318,
+      "scope": [
+        "Silver.ScalarCallPhysicalReading"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T125912-12122ef60305/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T130034-2c79dd879207",
+      "outcome": "success",
+      "finished_at": "2026-12-02T13:01:09.915035+00:00",
+      "duration_seconds": 29.386522018,
+      "scope": [
+        "Silver.ScalarExecutableScalarOperands"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T130034-2c79dd879207/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T130401-d29b6314963f",
+      "outcome": "success",
+      "finished_at": "2026-12-02T13:04:39.471249+00:00",
+      "duration_seconds": 31.645643395,
+      "scope": [
+        "Silver.ScalarInitializerPackedSourceExecution"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T130401-d29b6314963f/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T130409-aa8a901b95d0",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T13:04:37.109997+00:00",
+      "duration_seconds": 21.406243168,
+      "scope": [
+        "Silver.ScalarExecutableControlSites"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarExecutableControlSites.lean:128:4:Dependent elimination failed: Failed to solve equation",
+        "lean:build:Silver/ScalarExecutableControlSites.lean:19:2:Tactic `split` failed: Could not split an `if` or `match` expression in the type"
+      ],
+      "evidence": "runs/20261202T130409-aa8a901b95d0/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T130539-c06d657c96ef",
+      "outcome": "success",
+      "finished_at": "2026-12-02T13:06:12.591061+00:00",
+      "duration_seconds": 27.979962717,
+      "scope": [
+        "Silver.ScalarExecutableControlSites"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T130539-c06d657c96ef/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T130636-02655c4f3b76",
+      "outcome": "success",
+      "finished_at": "2026-12-02T13:07:13.014654+00:00",
+      "duration_seconds": 30.842357279,
+      "scope": [
+        "Silver.ScalarExecutableTextAssignments",
+        "Silver.ScalarExecutableControlSites"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T130636-02655c4f3b76/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T130728-407ff49df6ce",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T13:07:50.824844+00:00",
+      "duration_seconds": 16.630175019,
+      "scope": [
+        "Silver.ScalarExecutableStatementBounds"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarExecutableStatementBounds.lean:11:64:Ambiguous term",
+        "lean:build:Silver/ScalarExecutableStatementBounds.lean:18:105:Ambiguous term",
+        "lean:build:Silver/ScalarExecutableStatementBounds.lean:40:21:Tactic `assumption` failed",
+        "lean:build:Silver/ScalarExecutableStatementBounds.lean:58:47:Invalid field notation: Type of",
+        "lean:build:Silver/ScalarExecutableStatementBounds.lean:79:4:declaration uses `sorry`",
+        "lean:build:Silver/ScalarExecutableStatementBounds.lean:88:8:declaration uses `sorry`"
+      ],
+      "evidence": "runs/20261202T130728-407ff49df6ce/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T130937-bb4ff92ee781",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T13:10:12.244536+00:00",
+      "duration_seconds": 27.656387299,
+      "scope": [
+        "Silver.ScalarExecutableBodySource"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarExecutableBodySource.lean:102:6:Tactic `contradiction` failed",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:104:28:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:105:4:Tactic `split` failed: Could not split an `if` or `match` expression in the type",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:109:16:unsolved goals",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:112:39:(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:113:2:(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:147:8:declaration uses `sorry`",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:151:56:Ambiguous term",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:158:28:unsolved goals",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:161:28:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:161:38:Type mismatch",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:162:6:`dsimp` made no progress",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:171:26:Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:171:60:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:173:6:`dsimp` made no progress",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:181:6:`dsimp` made no progress",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:192:4:`dsimp` made no progress",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:206:8:declaration uses `sorry`",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:62:60:Ambiguous term",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:65:16:declaration uses `sorry`",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:70:95:Ambiguous term",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:77:16:declaration uses `sorry`",
+        "lean:build:Silver/ScalarExecutableBodySource.lean:83:16:declaration uses `sorry`"
+      ],
+      "evidence": "runs/20261202T130937-bb4ff92ee781/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T131201-4b92a297dd96",
+      "outcome": "success",
+      "finished_at": "2026-12-02T13:12:36.330868+00:00",
+      "duration_seconds": 28.112406659,
+      "scope": [
+        "Silver.ScalarExecutableBodySource"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T131201-4b92a297dd96/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T131353-0b031652fd11",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T13:14:18.731140+00:00",
+      "duration_seconds": 19.439304532,
+      "scope": [
+        "Silver.ScalarExecutableBoundsRun"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarExecutableBoundsRun.lean:103:64:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarExecutableBoundsRun.lean:27:57:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarExecutableBoundsRun.lean:28:19:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarExecutableBoundsRun.lean:33:41:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarExecutableBoundsRun.lean:34:42:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarExecutableBoundsRun.lean:67:51:Invalid field `functions`: The environment does not contain `Silver.ScalarFunctions.Environment.functions`, so it is not possible to project the field `functions` from an expression",
+        "lean:build:Silver/ScalarExecutableBoundsRun.lean:69:30:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarExecutableBoundsRun.lean:72:51:Invalid field `functions`: The environment does not contain `Silver.ScalarFunctions.Environment.functions`, so it is not possible to project the field `functions` from an expression",
+        "lean:build:Silver/ScalarExecutableBoundsRun.lean:74:30:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarExecutableBoundsRun.lean:77:22:Invalid field `functions`: The environment does not contain `Silver.ScalarFunctions.Environment.functions`, so it is not possible to project the field `functions` from an expression",
+        "lean:build:Silver/ScalarExecutableBoundsRun.lean:84:46:Invalid field `functions`: The environment does not contain `Silver.ScalarFunctions.Environment.functions`, so it is not possible to project the field `functions` from an expression",
+        "lean:build:Silver/ScalarExecutableBoundsRun.lean:86:32:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarExecutableBoundsRun.lean:92:107:Application type mismatch: The argument"
+      ],
+      "evidence": "runs/20261202T131353-0b031652fd11/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T131540-9dff8307bc99",
+      "outcome": "success",
+      "finished_at": "2026-12-02T13:16:01.326727+00:00",
+      "duration_seconds": 13.758187675,
+      "scope": [
+        "/usr/bin/python3",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/scalar-regression-444-dec2/tmp/setup-native-managed.py"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T131540-9dff8307bc99/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T131646-4f405a047b39",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T13:17:15.389837+00:00",
+      "duration_seconds": 18.858334147,
+      "scope": [
+        "Silver.ScalarExecutableBlockBounds"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarExecutableBlockBounds.lean:31:35:invalid `\u25b8` notation, expected result type of cast is ",
+        "lean:build:Silver/ScalarExecutableBlockBounds.lean:31:3:Application type mismatch: The argument",
+        "lean:build:Silver/ScalarExecutableBlockBounds.lean:31:63:invalid `\u25b8` notation, expected result type of cast is ",
+        "lean:build:Silver/ScalarExecutableBlockBounds.lean:81:31:Invalid field `progress`: The environment does not contain `Silver.ScalarFunctions.Occurrence.Mixed.ControlBlocks.Walk.progress`, so it is not possible to project the field `progress` from an expression",
+        "lean:build:Silver/ScalarExecutableBlockBounds.lean:91:31:Invalid field `progress`: The environment does not contain `Silver.ScalarFunctions.Occurrence.Mixed.ControlBlocks.Walk.progress`, so it is not possible to project the field `progress` from an expression"
+      ],
+      "evidence": "runs/20261202T131646-4f405a047b39/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T131757-3f16c583b780",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T13:18:21.341120+00:00",
+      "duration_seconds": 17.510736117,
+      "scope": [
+        "Silver.ScalarExecutableBlockBounds"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarExecutableBlockBounds.lean:100:18:don't know how to synthesize implicit argument `static`",
+        "lean:build:Silver/ScalarExecutableBlockBounds.lean:100:49:don't know how to synthesize implicit argument `reference`",
+        "lean:build:Silver/ScalarExecutableBlockBounds.lean:100:9:failed to infer `have` declaration type"
+      ],
+      "evidence": "runs/20261202T131757-3f16c583b780/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T131856-6b1d31e2156d",
+      "outcome": "success",
+      "finished_at": "2026-12-02T13:19:38.172435+00:00",
+      "duration_seconds": 35.115438705,
+      "scope": [
+        "Silver.ScalarExecutableBlockBounds"
+      ],
+      "failure_keys": [],
+      "evidence": "runs/20261202T131856-6b1d31e2156d/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T131957-fed3f21d6f27",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T13:20:45.813858+00:00",
+      "duration_seconds": 41.732980562,
+      "scope": [
+        "Silver.ScalarExecutableMainBounds"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarExecutableMainBounds.lean:88:0:(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "lean:build:Silver/ScalarExecutableMainBounds.lean:92:0:(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "lean:build:Silver/ScalarExecutableMainBounds.lean:93:50:Unknown identifier `PackageNative.PrefixFacts`"
+      ],
+      "evidence": "runs/20261202T131957-fed3f21d6f27/events.jsonl.gz"
+    },
+    {
+      "run_id": "20261202T132027-d0c287370460",
+      "outcome": "failure",
+      "finished_at": "2026-12-02T13:20:55.786176+00:00",
+      "duration_seconds": 21.114208903,
+      "scope": [
+        "Silver.ScalarCallPhysicalLibrary"
+      ],
+      "failure_keys": [
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:103:16:declaration uses `sorry`",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:118:16:declaration uses `sorry`",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:130:21:Unknown identifier `h.toTables`",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:130:94:Unknown identifier `h`",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:139:24:Unknown identifier `h.toTables`",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:139:97:Unknown identifier `h`",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:146:19:Unknown identifier `h.toTables`",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:146:92:Unknown identifier `h`",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:157:43:Unknown identifier `h`",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:157:9:Tactic `rcases` failed: `x\u271d : ?m.22` is not an inductive datatype",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:170:13:Unknown identifier `h`",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:57:24:Invalid field notation: Type of",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:57:87:Invalid field notation: Type of",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:58:60:Invalid field notation: Type of",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:59:23:Invalid field notation: Type of",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:59:84:Invalid field notation: Type of",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:60:45:Invalid field notation: Type of",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:61:24:Invalid field notation: Type of",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:61:79:Invalid field notation: Type of",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:62:101:Invalid field notation: Type of",
+        "lean:build:Silver/ScalarCallPhysicalLibrary.lean:87:32:Invalid field `BodyEquations`: The environment does not contain `Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative.Reached.PhysicalWorkers.BodyEquations`, so it is not possible to project the field `BodyEquations` from an expression"
+      ],
+      "evidence": "runs/20261202T132027-d0c287370460/events.jsonl.gz"
+    }
+  ],
+  "checked_artifacts": 46
+}

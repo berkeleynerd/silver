@@ -1,6 +1,7 @@
 module
 
 public import Silver.ApplicationPackageSpecificationMetadataTypes
+public import Silver.ApplicationPackageDeclarationsSpecificationLoopImports
 public import Silver.ApplicationPackageDeclarationsSignatureStates
 public import Silver.ApplicationAdmissionNative
 
@@ -124,21 +125,6 @@ theorem SpecificationExec.retains_units {reader text info result}
 theorem readSpecification_units (reader : BooleanElaboration.Native.Reader) (text : Source) (info : Metadata) :
     (readSpecification reader text info).info.units = info.units :=
   (readSpecification_exec reader text info).retains_units
-
-/-- Native storage alone types the original empty metadata after its Units
-assignment. Layout, lexical acceptance and parsed declarations are unnecessary. -/
-theorem specification_seed_typed (sources : ApplicationUnits.Bundle) (represented : sources.Representable) :
-    ({units := sources.units} : Metadata).Typed := by
-  simpa [Metadata.Typed, NameSpan.Typed] using represented.2.2
-
-theorem specification_prefix_valid (sources : ApplicationUnits.Bundle) (valid : sources.Valid)
-    (kind : ApplicationUnits.UnitKind) : ValidText (sources.prefix kind) := by
-  have extent := sources.prefix_length valid kind
-  have bounds := sources.span_bounds valid kind
-  have capacity := valid.1.2.1
-  unfold ValidText
-  rw [extent]
-  constructor <;> omega
 
 /-- The native imported body has the same exact result and full output
 contract for arbitrary caller locals and table backing, on all original inputs. -/

@@ -18,12 +18,13 @@ def readingNames (names : Environment) (declarations : Nat) (flow : ActiveFlow) 
     (readingNames names declarations flow).length = names.length := by
   simp [readingNames]
 
-/-- Immutable declarations are copied literally. This premise is part of native
-Valid_Flow; it is separate from interval containment for refinable bindings. -/
+/-- The native flow must retain the original bounds for immutable prefix
+declarations which are ineligible for guard refinement. -/
 structure OverlayCompatible (names : Environment) (declarations : Nat) (flow : ActiveFlow) : Prop where
   count : flow.count = names.length
   immutable : ∀ index, 0 < index → index ≤ names.length →
     (binding names index).mutable = false → index ≤ declarations →
+    (binding names index).bounds.upper ≤ (binding names index).bounds.lower →
     flow.values.getD (index - 1) Integer.Interval.empty = (binding names index).bounds
 
 theorem readingNames_binding (names : Environment) (declarations : Nat) (flow : ActiveFlow)
@@ -56,15 +57,9 @@ theorem readingNames_bounds {names : Environment} {declarations : Nat} {flow : A
     split
     · rfl
     · rename_i unchanged
-      have mutable : (binding names (index + 1)).mutable = false := by
-        rw [item]
-        exact Bool.eq_false_iff.mpr (fun yes => unchanged (by simp only [yes, Bool.true_or]))
-      have declared : index + 1 ≤ declarations := by
-        by_cases inside : index + 1 ≤ declarations
-        · exact inside
-        · exact False.elim (unchanged (by
-            simp only [show declarations < index + 1 by omega, decide_true, Bool.or_true]))
-      have saved := compatible.immutable (index + 1) positive bounded mutable declared
+      have fixed := readsFlowBounds_fixed.mp (Bool.eq_false_iff.mpr unchanged)
+      rw [← item] at fixed
+      have saved := compatible.immutable (index + 1) positive bounded fixed.1 fixed.2.1 fixed.2.2
       simpa only [Nat.add_sub_cancel, item, value] using saved.symm
 
 theorem readingNames_ranges {names : Environment} {declarations : Nat} {flow : ActiveFlow}
@@ -92,7 +87,7 @@ theorem readingNames_staticness (names : Environment) (declarations : Nat) (flow
 theorem initial_compatible (names : Environment) (declarations : Nat) (path : PathFacts.Context) :
     OverlayCompatible names declarations (ActiveFlow.initial names path) where
   count := ActiveFlow.initial_count names path
-  immutable index positive bounded _ _ := by
+  immutable index positive bounded _ _ _ := by
     have within : index - 1 < names.length := by omega
     simp only [ActiveFlow.initial, binding, List.getD_eq_getElem?_getD,
       List.getElem?_map, List.getElem?_eq_getElem within, Option.map_some, Option.getD_some]

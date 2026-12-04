@@ -3,6 +3,7 @@ module
 public import Silver.PredicateBodyCorrespondence
 public import Silver.PathNativeModel
 public import Silver.PredicateOuterReadiness
+public import Silver.PredicateRawBody
 
 @[expose] public section
 
@@ -10,6 +11,7 @@ public import Silver.PredicateOuterReadiness
 body calls remain arbitrary; their equations are used only by adapter_unique. -/
 namespace Silver.Predicate.Adapter
 open Compose
+open ProcedureCallNative.BodyEquality
 
 set_option backward.dsimp.instances true
 set_option maxRecDepth 10000
@@ -377,7 +379,8 @@ def Expr.render : Expr α → List String
       ("dynamic_first", first.render), ("dynamic_after", after.render)]
   | .bodyValue count facts pos target capacity assigned output => record [("count", count.render), ("facts", facts.render),
       ("position", pos.render), ("target", target.render), ("capacity", capacity.render),
-      ("assigned", assigned.render), ("output", output.render)]
+      ("assigned", assigned.render), ("output", output.render),
+      ("reads", ["packages", ".", "empty_state_set"]), ("writes", ["packages", ".", "empty_state_set"])]
   | .stateValue originalExpr pos names scalarNames booleans first after target capacity =>
       ["("] ++ originalExpr.render ++ ["with", "delta"] ++
       List.intercalate [","] ([("position", pos.render), ("names", names.render),
@@ -416,10 +419,94 @@ def contextExpr : Expr Native.Context :=
     (.field .statePackageFirst (.field .scanState .scan))
     (.field .statePackageAfter (.field .scanState .scan))
 
-def bodyExpr : Expr BodyScan :=
-  .bodyValue (.nameCount (.field .stateScalarNames (.field .scanState .scan))) (.initialFlow (.contextOf .scan))
-    (.field .statePosition (.field .scanState .scan)) (.field .stateTarget (.field .scanState .scan))
-    (.field .stateCapacity (.field .scanState .scan)) (.field .scanAssigned .scan) (.field .scanOutput .scan)
+/-- The entry uses the same native operands in its record aggregate and
+extended return. Initial_Flow returns the complete physical flow. -/
+structure EntryFields where
+  count : Expr Nat
+  context : Expr Native.Context
+  position : Expr Nat
+  target : Expr Nat
+  capacity : Expr Nat
+  assigned : Expr Bool
+  output : Expr Bool
+
+def entryFields : EntryFields :=
+  ⟨.nameCount (.field .stateScalarNames (.field .scanState .scan)), .contextOf .scan,
+    .field .statePosition (.field .scanState .scan), .field .stateTarget (.field .scanState .scan),
+    .field .stateCapacity (.field .scanState .scan), .field .scanAssigned .scan, .field .scanOutput .scan⟩
+
+def EntryFields.expression (fields : EntryFields) : Expr BodyScan :=
+  .bodyValue fields.count (.initialFlow fields.context) fields.position fields.target
+    fields.capacity fields.assigned fields.output
+
+def bodyExpr : Expr BodyScan := entryFields.expression
+
+def EntryFields.raw (fields : EntryFields) (calls : BodyNative.Calls) (frame : Frame)
+    (initial : Native.Context → RawFlow) : RawBody :=
+  let read {α : Type} (tree : Expr α) := tree.eval calls frame
+    (initialFlowCall := fun context => (initial context).project)
+  ⟨read fields.position, read fields.target, read fields.capacity, initial (read fields.context),
+    read fields.assigned, read fields.output, emptyCells, emptyCells⟩
+
+inductive EntryAssignment
+  | facts (ctxExpr : Expr Native.Context)
+  | position (value : Expr Nat)
+  | target (value : Expr Nat)
+  | capacity (value : Expr Nat)
+  | assigned (value : Expr Bool)
+  | output (value : Expr Bool)
+
+def EntryAssignment.render (step : EntryAssignment) : List String :=
+  let (field, rhs) := match step with
+    | .facts ctxExpr => ("facts", (Expr.initialFlow ctxExpr).render)
+    | .position value => ("position", value.render)
+    | .target value => ("target", value.render)
+    | .capacity value => ("capacity", value.render)
+    | .assigned value => ("assigned", value.render)
+    | .output value => ("output", value.render)
+  ["result", ".", field, ":="] ++ rhs ++ [";"]
+
+def EntryAssignment.run (calls : BodyNative.Calls) (frame : Frame) (initial : Native.Context → RawFlow)
+    (result : RawBody) (step : EntryAssignment) : RawBody :=
+  let read {α : Type} (tree : Expr α) := tree.eval calls frame
+    (initialFlowCall := fun context => (initial context).project)
+  match step with
+  | .facts ctxExpr => {result with facts := initial (read ctxExpr)}
+  | .position value => {result with position := read value}
+  | .target value => {result with target := read value}
+  | .capacity value => {result with capacity := read value}
+  | .assigned value => {result with assigned := read value}
+  | .output value => {result with output := read value}
+
+def EntryFields.assignments (fields : EntryFields) : List EntryAssignment :=
+  [.facts fields.context, .position fields.position, .target fields.target, .capacity fields.capacity,
+   .assigned fields.assigned, .output fields.output]
+
+def entryImplementationTokens : List String :=
+  ["begin", "return", "result", ":", "body_scan", "("] ++ entryFields.count.render ++ [")", "do"] ++
+    entryFields.assignments.flatMap EntryAssignment.render ++ ["end", "return", ";", "end", "body_of", ";"]
+
+/-- The two masks receive their Body_Scan component defaults before the
+extended return executes. Its six assignments overwrite all other fields. -/
+def EntryFields.returned (fields : EntryFields) (calls : BodyNative.Calls) (frame : Frame)
+    (initial : Native.Context → RawFlow) (storage : RawBody) : RawBody :=
+  fields.assignments.foldl (EntryAssignment.run calls frame initial)
+    {storage with reads := emptyCells, writes := emptyCells}
+
+theorem entry_raw (fields : EntryFields) (calls : BodyNative.Calls) (frame : Frame)
+    (initial : Native.Context → RawFlow) (storage : RawBody) :
+    fields.returned calls frame initial storage = fields.raw calls frame initial ∧
+    (fields.raw calls frame initial).application true = ApplicationPackages.applicationOf
+      (fields.expression.eval calls frame (initialFlowCall := fun context => (initial context).project)) :=
+  ⟨rfl, rfl⟩
+
+def rawInitialFlow (context : Native.Context) : RawFlow :=
+  ⟨PathFacts.Native.initial (decide (context.dynamicFirst ≠ 0)), context.scalarNames.map (·.bounds)⟩
+
+theorem rawInitialFlow_project (context : Native.Context) :
+    (rawInitialFlow context).project = initialFlow context := by
+  simp only [RawFlow.project, rawInitialFlow, initial_model]
+  rfl
 
 def expandExpr : Expr ScanResult :=
   .scanValue (.stateValue .original (.field .bodyPosition .body) (.field .contextNames .context) (.field .contextScalarNames .context) (.field .contextBooleans .context)
@@ -465,7 +552,8 @@ theorem context_eval (calls : BodyNative.Calls) (frame : Frame) :
 
 theorem body_eval (calls : BodyNative.Calls) (frame : Frame) :
     bodyExpr.eval calls frame = bodyOf frame.scan := by
-  simp only [bodyExpr, Expr.eval, Field.eval, bodyOf, Adapter.contextOf, Predicate.contextOf]
+  simp only [bodyExpr, entryFields, EntryFields.expression, Expr.eval, Field.eval, bodyOf,
+    Adapter.contextOf, Predicate.contextOf]
   rfl
 
 /-- The count rendered in Body_Of_Model is exactly the count supplied by its
@@ -475,6 +563,19 @@ theorem body_count (calls : BodyNative.Calls) (frame : Frame) :
   rw [body_eval]
   simp only [BodyScan.count, bodyOf, ActiveFlow.initial_count, Predicate.contextOf,
     ScalarExpression.bodyEnvironment_length]
+
+theorem entry_application (calls : BodyNative.Calls) (frame : Frame) (storage : RawBody) :
+    (entryFields.returned calls frame rawInitialFlow storage).application true =
+      ApplicationPackages.applicationOf (Predicate.bodyOf frame.scan) ∧
+    (entryFields.returned calls frame rawInitialFlow storage).count = frame.scan.state.scalarNames.length := by
+  have phases := entry_raw entryFields calls frame rawInitialFlow storage
+  have initial : (fun context => (rawInitialFlow context).project) = initialFlow :=
+    funext rawInitialFlow_project
+  rw [initial] at phases
+  change _ ∧ _ = ApplicationPackages.applicationOf (bodyExpr.eval calls frame) at phases
+  rw [phases.1]
+  exact ⟨phases.2.trans (congrArg ApplicationPackages.applicationOf (body_eval calls frame)),
+    (congrArg ApplicationPackages.ApplicationScan.count phases.2).trans (body_count calls frame)⟩
 
 theorem expand_eval (calls : BodyNative.Calls) (frame : Frame) :
     expandExpr.eval calls frame = expand frame.context frame.body frame.original := rfl

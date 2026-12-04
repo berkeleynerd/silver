@@ -10,37 +10,46 @@ open Compose
 
 namespace ScalarMetadata
 
-/-- The scalar portion of the native flow contract. Path boundedness is
-independent; captured loop indexes may be empty, while mutable cells may not. -/
+/-- Valid_Flow requires a nonempty current value for writable cells and for
+immutable declaration snapshots with positive interval width. A captured
+lexical index retains the native allowance for an empty range. -/
+def NonemptySlot (names : ScalarExpression.Environment) (declarations index : Nat) : Prop :=
+  ScalarExpression.mutability names index = true ∨ index ≤ declarations ∧
+    (ScalarExpression.binding names index).bounds.lower < (ScalarExpression.binding names index).bounds.upper
+
 structure FlowReady (names : ScalarExpression.Environment) (declarations : Nat)
     (flow : ActiveFlow) : Prop where
   compatible : OverlayCompatible names declarations flow
   bounded : flow.model.scalars.Bounded
   contained : flow.model.scalars.Refines (flowBounds names)
-  mutableNonempty : ∀ index bounds, ScalarExpression.mutability names index = true →
+  nonempty : ∀ index bounds, NonemptySlot names declarations index →
     flow.model.scalars index = some bounds → bounds.isEmpty = false
+
+theorem FlowReady.mutableNonempty {names declarations flow} (ready : FlowReady names declarations flow)
+    (index bounds) (mutable : ScalarExpression.mutability names index = true) :
+    flow.model.scalars index = some bounds → bounds.isEmpty = false :=
+  ready.nonempty index bounds (.inl mutable)
 
 theorem FlowReady.withPath {names declarations flow} (ready : FlowReady names declarations flow)
     (path : PathFacts.Context) : FlowReady names declarations {flow with path := path} :=
   ⟨⟨ready.compatible.count, ready.compatible.immutable⟩,
-    ready.bounded, ready.contained, ready.mutableNonempty⟩
+    ready.bounded, ready.contained, ready.nonempty⟩
 
 theorem FlowReady.refine {names declarations flow} (ready : FlowReady names declarations flow)
     (target : Nat) (operator : Integer.Comparison) (threshold : Int) (truth : Bool)
-    (allowed : target = 0 ∨ (ScalarExpression.binding names target).mutable = true ∨ declarations < target) :
+    (allowed : target = 0 ∨ readsFlowBounds (ScalarExpression.binding names target) target declarations = true) :
     FlowReady names declarations (flow.refine target operator threshold truth) := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · apply overlayCompatible_of_preserved ready.compatible
       ((ActiveFlow.refine_count ..).trans ready.compatible.count)
-    intro index positive bounded mutable declared
+    intro index positive bounded mutable declared fixed
     rw [ActiveFlow.refine_model]
     apply Integer.Ranges.refineName_other
     intro same
-    rcases allowed with zero | mutableTarget | lexical
+    rcases allowed with zero | reads
     · omega
-    · rw [← same, mutable] at mutableTarget
+    · rw [← same, readsFlowBounds_fixed.mpr ⟨mutable, declared, fixed⟩] at reads
       contradiction
-    · omega
   · simpa only [ActiveFlow.refine_model] using Integer.Ranges.refineName_bounded
       (index := target) (operator := operator) (threshold := threshold) (truth := truth) ready.bounded
   · simpa only [ActiveFlow.refine_model] using Integer.Ranges.refineName_refines
@@ -55,7 +64,7 @@ theorem FlowReady.refine {names declarations flow} (ready : FlowReady names decl
     | some incoming =>
         obtain ⟨result, resultFound, nonempty⟩ := Integer.Ranges.refineName_nonempty
           (target := target) (operator := operator) (threshold := threshold) (truth := truth)
-          ⟨incoming, present, ready.mutableNonempty index incoming mutable present⟩
+          ⟨incoming, present, ready.nonempty index incoming mutable present⟩
         rw [resultFound] at found
         cases found
         exact nonempty
@@ -66,9 +75,9 @@ theorem FlowReady.join_context {names declarations left right elaborating}
   refine ⟨?_, ?_, ?_, ?_⟩
   · apply overlayCompatible_of_preserved a.compatible
       ((ActiveFlow.join_count _ _ (a.compatible.count.trans b.compatible.count.symm)).trans a.compatible.count)
-    intro index positive bounded mutable declared
-    have l := a.compatible.fixed_cell index positive bounded mutable declared
-    have r := b.compatible.fixed_cell index positive bounded mutable declared
+    intro index positive bounded mutable declared fixed
+    have l := a.compatible.fixed_cell index positive bounded mutable declared fixed
+    have r := b.compatible.fixed_cell index positive bounded mutable declared fixed
     rw [ActiveFlow.join_model]
     exact (Integer.Ranges.join_fixed l r (base.declarationsNonempty index positive declared)).trans l.symm
   · simpa only [ActiveFlow.join_model, Flow.join] using Integer.Ranges.join_bounded a.bounded b.bounded
@@ -81,8 +90,8 @@ theorem FlowReady.join_context {names declarations left right elaborating}
     · rename_i l r leftFound rightFound
       cases found
       obtain ⟨result, resultFound, nonempty⟩ := Integer.Ranges.join_nonempty
-        ⟨l, leftFound, a.mutableNonempty index l mutable leftFound⟩
-        ⟨r, rightFound, b.mutableNonempty index r mutable rightFound⟩
+        ⟨l, leftFound, a.nonempty index l mutable leftFound⟩
+        ⟨r, rightFound, b.nonempty index r mutable rightFound⟩
       have same : result = l.join r := by
         simpa only [Integer.Ranges.join, leftFound, rightFound, Option.some.injEq] using resultFound.symm
       simpa only [same] using nonempty
@@ -105,13 +114,13 @@ theorem invalidCondition_flowReady {context : ParseContext} {facts : ActiveFlow}
 
 private theorem bareTarget_allowed (text : Source) (context : ParseContext) (position after : Nat) :
     bareTarget text context position after = 0 ∨
-      (ScalarExpression.binding context.scalarNames (bareTarget text context position after)).mutable = true ∨
-      context.declarationCount < bareTarget text context position after := by
+      ScalarMetadata.readsFlowBounds (ScalarExpression.binding context.scalarNames (bareTarget text context position after))
+        (bareTarget text context position after) context.declarationCount = true := by
   unfold bareTarget
   try dsimp only
   split
   · rename_i selected
-    exact Or.inr (by simpa only [Bool.or_eq_true, decide_eq_true_eq] using selected.2.2)
+    exact Or.inr selected.2.2
   · exact Or.inl rfl
 
 theorem scalarCondition_flowReady {text context position rightPosition facts left right operator}

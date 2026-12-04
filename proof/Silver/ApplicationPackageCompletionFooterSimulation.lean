@@ -78,7 +78,7 @@ def bodyLocals (calls : CompletionCalls) (locals : Locals) : Locals :=
 local macro "reduce_body_locals" : tactic => `(tactic|
   (dsimp only [bodyLocals, bodyDeclarations, List.foldl, Declaration.eval, Declaration.names,
     contextOf, frame, input, Expr.eval, Updates.eval, Field.get, Field.set, modelFunctions]
-   simp [completionContext, initialization, Locals.set, applicationOf, completionInput, completionContextOf]))
+   simp [completionContext, initialization, Locals.set, applicationOf, applicationOfWithEffects, completionInput, completionContextOf]))
 
 theorem bodyLocals_scope (calls : CompletionCalls) (locals : Locals) :
     completionContext (bodyLocals calls locals) = completionContext locals := by reduce_body_locals

@@ -131,8 +131,7 @@ def specificationObjectRows (rows : List SpecificationItem) : List Specification
 /-- Every source prefix supplies the actual next elaboration store. The
 returned readings are ordered, evaluate raw original syntax, and retain the
 complete preappend fitting trace for every Integer/Boolean combination. -/
-theorem SpecificationInventories.ordered_values {objects : ObjectLibraries}
-    (library : BooleanElaboration.Native.SourceImports.Library objects)
+theorem SpecificationInventories.ordered_values (library : BooleanElaboration.Native.SourceImports.CheckedReaders)
     {tokens : List String} (checked : BooleanElaboration.Native.SourceChecks.Checked tokens)
     {text : Source} (textValid : ValidText text) {before : SpecificationState}
     {rows : List SpecificationItem} {exit : SpecificationExit}
@@ -287,8 +286,7 @@ theorem loadOrderedStates_eq {text : Source} (strings : Bindings.Values)
 /-- Private declarations continue the public actual store. Their source
 frames and RHSs remain the original StateObjects rows, including mixtures of
 Integer and Boolean declarations and reads of preceding private cells. -/
-theorem StateObjects.ordered_values {objects : ObjectLibraries}
-    (library : BooleanElaboration.Native.SourceImports.Library objects)
+theorem StateObjects.ordered_values (library : BooleanElaboration.Native.SourceImports.CheckedReaders)
     {tokens : List String} (checked : BooleanElaboration.Native.SourceChecks.Checked tokens)
     {calls : UnitCalls} {text : Source} {before after : UnitState} {rows : List StateObject}
     (textValid : ValidText text) (framed : ReaderFrame text before.globals)

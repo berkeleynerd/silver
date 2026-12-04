@@ -184,6 +184,11 @@ mutual
   decreasing_by all_goals subst_vars; all_goals first | exact Prod.Lex.left _ _ (by assumption) | exact Prod.Lex.right _ (by decide)
 end
 
+theorem relation_source_original_lookup {text context initials position facts condition result cell}
+    (source : RelationAt text context position facts condition result initials)
+    (row : OriginalRow context cell) (read : cell ∈ conditionReads condition) :
+    OriginalLookup text context cell := relation_resolves source cell row read
+
 theorem condition_source_original_lookup {text context initials position facts condition result cell}
     (source : ConditionAt text context position facts condition result initials)
     (row : OriginalRow context cell) (read : cell ∈ conditionReads condition) :

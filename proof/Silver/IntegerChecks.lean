@@ -19,6 +19,7 @@ inductive Obligation
   | stringIndex (base : Int) (length : Nat) (indices : Interval)
   | stringSlice (base : Int) (length : Nat) (lower upper : Interval)
   | negate (bounds : Interval)
+  | absolute (bounds : Interval)
   | add (left right : Interval)
   | subtract (left right : Interval)
   | multiply (left right : Interval)
@@ -36,6 +37,7 @@ def Obligation.discharge : Obligation → Bool
   | .stringIndex base length indices => StringIndexing.indexCheck base length indices
   | .stringSlice base length lower upper => StringIndexing.sliceCheck base length lower upper
   | .negate bounds => (checkedNegate bounds).safe
+  | .absolute bounds => (checkedAbsolute bounds).safe
   | .add left right => (checkedAdd left right).safe
   | .subtract left right => (checkedSubtract left right).safe
   | .multiply left right => (checkedMultiply left right).safe
@@ -54,6 +56,7 @@ def Obligation.Valid : Obligation → Prop
   | .stringSlice base length lower upper =>
       ∀ a b, lower.Contains a → upper.Contains b → StringIndexing.sliceValid base length a b
   | .negate bounds => ∀ value, bounds.Contains value → InRange (-value)
+  | .absolute bounds => ∀ value, bounds.Contains value → InRange (magnitude value)
   | .add left right => ∀ a b, left.Contains a → right.Contains b → InRange (a + b)
   | .subtract left right => ∀ a b, left.Contains a → right.Contains b → InRange (a - b)
   | .multiply left right => ∀ a b, left.Contains a → right.Contains b → InRange (a * b)
@@ -79,6 +82,7 @@ theorem Obligation.discharge_sound {obligation : Obligation} (proved : obligatio
   | stringIndex => exact fun _ within => StringIndexing.indexCheck_sound proved within
   | stringSlice => exact fun _ _ left right => StringIndexing.sliceCheck_sound proved left right
   | negate => exact fun _ within => (checkedNegate_sound proved within).2
+  | absolute => exact fun _ within => (checkedAbsolute_sound proved within).2
   | add => exact fun _ _ left right => (checkedAdd_sound proved left right).2
   | subtract => exact fun _ _ left right => (checkedSubtract_sound proved left right).2
   | multiply => exact fun _ _ left right => (checkedMultiply_sound proved left right).2
@@ -110,6 +114,7 @@ def Expr.obligations (ranges : Ranges) : Expr → List Obligation
           unaryObligation .range (arrayReadRange ranges array indices)]
   | .positive value | .parenthesized value => value.obligations ranges
   | .negative value => value.obligations ranges ++ [unaryObligation .negate (value.infer ranges)]
+  | .absolute value => value.obligations ranges ++ [unaryObligation .absolute (value.infer ranges)]
   | .add left right => left.obligations ranges ++ right.obligations ranges ++
       [binaryObligation .add (left.infer ranges) (right.infer ranges)]
   | .subtract left right => left.obligations ranges ++ right.obligations ranges ++
@@ -150,7 +155,7 @@ theorem Expr.obligations_exact (expression : Expr) (ranges : Ranges) :
               simp [infer, hi, hr, discharged, Obligation.discharge, unaryObligation,
                 arrayReadRange_index hr, arrayReadRange_checked hr]
   | positive _ ih | parenthesized _ ih => exact ih
-  | negative value ih =>
+  | negative value ih | absolute value ih =>
       simp only [obligations, discharged, List.all_append] at ih ⊢
       rw [ih]
       cases found : value.infer ranges <;>

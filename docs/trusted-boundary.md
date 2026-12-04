@@ -323,6 +323,22 @@ source-derived entity inventory, safety records, termination witnesses and
 local dependency policy are described in the
 [assurance argument](assurance.md#small-nonrecursive-scalar-functions).
 
+`--no-inlining` does not hide the defining equations of visible Ada expression
+functions. The [November 30 #464 producer account](reviews/review-expression-function-completion-boundary-20261130.md)
+records the original-expression return route, visible defining axioms and call
+post equalities, and the standard/refined package visibility distinction.
+Silver admission still uses complete declared result domains. Its Lean model
+does not model every Why hypothesis or prove a solver-search bound. The existing
+pinned-generation and portfolio-completion assumptions apply to each actual
+source occurrence and required check under the shipped limits. The
+[delivery checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
+covers the original-source producer checks and the subsequent sequential-output
+repair under these tool assumptions.
+The earlier matched exploratory expression/ordinary-body commands took 547.376/15.830
+seconds; one CVC5 attempt exhausted its allowance after 501.561 seconds before
+Z3 succeeded. These observations establish a possible search-cost increase,
+not a universal timing bound or a complete-capability validation result.
+
 The [producer/capacity account](scalar-functions-report-capacity.md) originally
 bounded the Main/local-function report at 33,149,440 bytes within its then-selected
 33,554,432-byte allocation. The #391 formal-advisory allowance is now covered
@@ -1109,10 +1125,20 @@ native field set, warning/trivial metadata, positive integer location, unknown
 status, empty tree and empty suppression string, together with the exact
 matching SARIF open/warning record and producer-generated external marker.
 Diagnostic multiset equality preserves repeated imported-spec occurrences.
-These advisories are counted separately and contribute no discharged checks;
-applications, other origins, source suppressions, justifications and failed or
-missing obligations receive no allowance. No arithmetic syntax, proof option or
-trusted dependency changes.
+These compiler advisories are counted separately and contribute no discharged
+checks. Other compiler origins, source suppressions, justifications and failed
+or missing obligations receive no allowance.
+
+The [ordinary-operator extension](scalar-expression-calls.md) separately admits
+this exact advisory in application reports owned by Main (`main.adb`) or the
+selected package body (its lowercase `.adb` filename). It adds ordinary
+Integer syntax under the same pinned association premise; proof switches and
+trusted dependencies remain unchanged. The native classifier uses the existing
+record-field and projection policy. The Python evidence auditor additionally
+requires the exact producer field set and matching native/SARIF diagnostic
+multisets. This application allowance contributes no discharged check and
+permits no failed obligation, authored suppression or justification. Package
+Image and array-initialization advisories retain their existing exclusions.
 
 ## Source identity and program proof evidence
 
@@ -1303,8 +1329,10 @@ these restrictions; the SPARK executable/ghost refinement shares the message
 classifier and does not independently prove that its acceptance is narrow enough.
 
 Package applications additionally audit the package root and all declared
-routines under a separate source-derived scope, with no runtime callee,
-package postcondition claim or nonempty warning list. Their formal,
+routines under a separate source-derived scope, with no runtime callee or
+package postcondition claim. Their warning list permits only the exact
+`operator-reassociation` advisory at the selected package's lowercase `.adb`
+origin under the policy below, never at its `.ads` origin. Their formal,
 termination and `out` initialization records must originate in `package.ads`;
 ordinary body advisories in `package.adb`; safety records may use either original
 package file. Main's optional package imports must name declared routines at
@@ -1326,7 +1354,21 @@ handled imprecisely [array-initialization]`. Both require their exact producer
 state: warning severity, trivial provenance, `main.adb`, positive location,
 unknown status, no entity or justification, empty suppression string and empty
 proof tree, with the corresponding SARIF classification. These notes withhold
-information and waive no check. Other diagnostics remain rejected.
+information and waive no check; neither is accepted in package reports.
+
+Main and the selected package body additionally permit only the exact
+`operator-reassociation` message `possible reassociation due to missing
+parentheses [operator-reassociation]`. The origin is `main.adb` or the selected
+package's lowercase `.adb`, respectively; package `.ads` origins are excluded.
+It retains warning severity, trivial provenance, positive integer line and
+column, unknown status, no `entity`, `justification`, `justified`, `annot_kind`
+or `justif_msg` field, an empty suppression string and an empty proof tree.
+The native field/projection policy and the evidence
+auditor's exact producer field set, matching native/SARIF diagnostic multisets,
+SARIF open/warning classification and producer-generated external marker remain
+required as described [above](#audit-of-the-boundary).
+This pinned-association advisory contributes no discharged check and permits
+no authored suppression or justification. Other diagnostics remain rejected.
 
 No-output sequences and static elimination can produce Main alone with or
 without length/range/index/overflow/division checks or advisories. The checker retains
@@ -1446,17 +1488,60 @@ these contracts do not constitute verification of libc or GNAT itself.
 
 ## Source correspondence and semantic assumptions
 
-For bounded packages, `ApplicationPackageOriginalSourceAssurance` is the
-three-original-unit endpoint. The reviewed version was conditional on a joint
+For the delivered bounded-package checkpoint, `ApplicationPackageOriginalSourceAssurance`
+is the three-original-unit endpoint. The reviewed version was conditional on a joint
 `Actual.Imports` interpretation and used model slots for several Silver-owned
 wrapper callees. The [external-review repair](reviews/review-f6b7e22223/README.md)
 adds the shared reader consistency construction and explicit native callee
 composition, and binds source-only tool operations to original source readings.
-These are project-owned correspondence obligations, not new frontend trust
-premises. The owner has withheld proof execution at this checkpoint; edited
-theorem source does not establish that those repairs have passed Lean. The
-existing frontend, generator, solver and executable-preservation premises remain
-separate from the obligations to be checked.
+These project-owned correspondence obligations passed the
+[November 30 complete source and Lean checkpoint](evidence/bounded-library-packages-416-20261129/external-review-validation/lean-source-complete/README.md).
+The earlier pause on proof execution was superseded by the owner's validation
+instruction. The existing frontend, generator, solver and executable-preservation
+premises remain separate from those checked obligations.
+
+For scalar calls in expressions, `SourceLibraries` and the worker-backed outer
+callee construction retain one family of physical Integer, condition and
+user-call workers. The derived `CurrentTools.Context` holds `Imports` and the
+static Boolean library. The source-library constructor interprets the selected
+Ada bodies and the return contracts on the native
+argument domain, including machine-bounded flow intervals and typed package
+metadata. `CurrentTools.model_tool_contract` constructs the modeled tool
+operations for each context supplied to it. The existence of the reader
+interpretation over the full native domain is a separate frontend and
+verified-contract premise. [Physical reader review and response](reviews/review-scalar-physical-library-20261202/README.md)
+
+The current expression-call language assembles its worker-backed single-file
+and packed endpoints in `ScalarExpressionSourceEndpoints`, with
+`ScalarExpressionCurrentSourceEndpoints` specializing the source gates to the
+actual compiler in `Silver.ScalarFunctions.Initializers.CurrentSource`.
+`CurrentSource.Correspondence` contains the predicate source checks and worker
+scanner interpretation. The `selected` and `single` theorems additionally return
+`CurrentSource.SingleSourceChecks`. Its five closed checks cover the
+Output_Profile selector body (`Single.Checked`), specification
+(`Single.SpecChecked`), routine metadata selectors (`Single.MetadataChecked`),
+profile source bridge (`Silver.SourceBridge.CheckedSource`) and native scalar
+specification (`Silver.Integer.NativeSourceChecks.CheckedSource`). The packed theorem returns
+`ApplicationPackageSourceBridge.Actual.CheckedSource`, including the current
+package completion, Main, statement and call gates. The repaired
+checkpoint checked the combined source interpretation and the equivalence
+between ordered and frozen output initialization at the body-entry runtime.
+[Delivery evidence](evidence/scalar-expression-calls-444-20261130/gemini-response/README.md)
+
+The
+[scanner-composition repair](reviews/review-scalar-endpoints-20261202/README.md)
+and [final review response](reviews/review-scalar-final-proof-20261203/README.md)
+retain the focused scopes and repairs.
+
+The retained `ApplicationPackageOriginalSourceAssurance` and
+`ApplicationPackageModelImports` modules now expose their conditional pipeline
+in `ApplicationPackageOriginal.Model`. Supplied `Imports` provides the completion
+and Main libraries and reader identities used by that model. Its shared wrapper
+and declaration source checks do not identify those libraries with the current
+physical package scanner. The historical bounded-package checkpoint and this
+conditional model therefore supply no substitute for the current packed source
+and execution connection. Neither endpoint family removes the physical worker
+execution/native-contract or external-tool premises described above.
 
 Handwritten modules fix the source bindings for the actual recognizer
 specifications/bodies, lexical and context/name helpers, bounded and scalar
@@ -1510,9 +1595,12 @@ the composed witness missing at `9b72d36`. Its helper equations remain reusable;
 the obsolete fixed-shell equations are separate from the new scanner. The current
 predicate interpretation combines independent concrete models for the integer,
 path, condition, basic statement, recursive body and outer-shell equations.
-`PredicateSourceChecks`, `PredicateSourceBridge` and `PredicateCorrespondence`
-join their checked source definitions and executable refinements to recognition
-and report-selector conclusions. The native models inhabit their range/progress
+`PredicateSourceChecks` carries the current source gates.
+`PredicateSourceBridge` and `PredicateCorrespondence` retain conditional
+recognition and report-selector conclusions for their stated older model
+equations; current source gates do not supply those equations. The admitted
+scalar-call language uses `ScalarExpressionCurrentSourceEndpoints` and its
+physical single-file and packed-package scanner connections. The native models inhabit their range/progress
 contracts as well as the raw equations. This establishes interface consistency;
 arbitrary-callee correspondence still has the Ada/frontend interpretation premise
 below. These equations are semantic interfaces, not project axioms or an

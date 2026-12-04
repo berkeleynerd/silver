@@ -2,7 +2,7 @@ module
 
 public import Silver.ApplicationPackageEffectsMeaning
 public import Silver.PackageBindingsSourceBridge
-public import Silver.ScalarExpressionSourceBridge
+public import Silver.ScalarExpressionHelperSourceBridge
 public import Silver.BooleanBindingsSourceBridge
 public import Silver.ProcedureNameFreeNative
 
@@ -19,7 +19,7 @@ structure Imports where
   packagePrimitives : PackageBindings.Native.Primitives packages
   packageEquations : PackageBindings.Native.Equations packages
   scalars : ScalarExpression.Native.Calls
-  scalarSource : ScalarExpression.SourceBridge.InterpretedSource scalars
+  scalarSource : ScalarExpression.HelperSourceBridge.InterpretedSource scalars
   booleans : BooleanBindings.SourceBridge.InterpretedSource
   composed : Compose.Expressions.Calls
   domain : StateDomain
@@ -43,7 +43,7 @@ theorem imported_primitives (imports : Imports) : PrimitiveMeaning (importedCall
     imports.packages imports.packagePrimitives imports.packageEquations
       (ApplicationPackageNames.metadataText text) name
   scalarLookup text valid names environment first after firstBound afterBound :=
-    ScalarExpression.SourceBridge.interpreted_lookup imports.scalars imports.scalarSource
+    ScalarExpression.HelperSourceBridge.interpreted_lookup imports.scalars imports.scalarSource
       text valid names environment first after firstBound afterBound
   booleanLookup text valid names environment first after firstBound afterBound :=
     imports.booleans.lookup_meaning text valid names environment first after firstBound afterBound

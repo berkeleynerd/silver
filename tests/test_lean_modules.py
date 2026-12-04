@@ -137,7 +137,10 @@ class LeanModuleTests(unittest.TestCase):
         self.assertEqual(self.objects("Independent"), before["Independent"])
 
     def test_legacy_audits_reject_private_axiom_behind_module_import(self) -> None:
-        self.project({
+        audit = (ROOT / "proof/Silver/Audit.lean").read_text()
+        imports = [line.split()[1] for line in audit.splitlines()
+                   if line.startswith("import Silver")]
+        modules = {
             "Silver/Provider.lean": (
                 'module\npublic theorem Silver.api : True := True.intro\n'
                 'private axiom OutsideSilver.hidden : False\n'),
@@ -145,13 +148,14 @@ class LeanModuleTests(unittest.TestCase):
                 'module\nimport Silver.Provider\n'
                 'public theorem Silver.consumer : True := Silver.api\n'),
             "Silver.lean": 'module\npublic import Silver.Consumer\n',
-            # The complete audit also imports this independent candidate.
-            "Silver/ComposeBooleanDeclarationCandidate.lean": 'module\n',
             "Silver/AxiomAudit.lean": (ROOT / "proof/Silver/AxiomAudit.lean").read_text(),
-            "Silver/Audit.lean": (ROOT / "proof/Silver/Audit.lean").read_text(),
-        })
-        self.assert_success(self.build("Silver", "Silver.ComposeBooleanDeclarationCandidate",
-                                       "Silver.AxiomAudit"))
+            "Silver/Audit.lean": audit,
+        }
+        # Only the independent audit leaves need empty modules in this fixture.
+        for name in imports:
+            modules.setdefault(name.replace(".", "/") + ".lean", "module\n")
+        self.project(modules)
+        self.assert_success(self.build(*imports))
         focused = self.host.proof / ".lake/silver-focused-audit.lean"
         focused.write_text("import Silver.Consumer\nimport Silver.AxiomAudit\n\n#silver_audit\n")
         for driver in ("Silver/Audit.lean", ".lake/silver-focused-audit.lean"):

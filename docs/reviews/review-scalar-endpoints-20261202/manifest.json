@@ -1,0 +1,74 @@
+{
+  "review_target": "6d588e1e80b63d30bd536dd8c8ff02bcff791082",
+  "managed_run_id": "20261202T172548-96db0d071f81",
+  "source_directory": "tmp/claude-expression-endpoints-444-20261202",
+  "archived_files": {
+    "activation.json": {
+      "bytes": 846,
+      "sha256": "322532d3001bc1336762a9ab232779a939296fd5dbca68f9c7bb4e50fba68398"
+    },
+    "launch.json": {
+      "bytes": 937,
+      "sha256": "f99290ab718fddafd229f389cbd255ca8fa187e4530ac02be41cb383566016fd"
+    },
+    "prompt.md": {
+      "bytes": 6040,
+      "sha256": "7a2f09e8e79ca4f0e37e6816512aa64cc79ee5b5f082fcab64ad66890a04e3ae"
+    },
+    "report.md": {
+      "bytes": 12048,
+      "sha256": "3cab69f37d773c783546d3abf77074e9207d97193ce9bec314e23b36f17d7553"
+    },
+    "result.json": {
+      "bytes": 2873,
+      "sha256": "52a10f3fedcfb26789bfbd38e67ef16dd6c97453f8f0de83deb0dc3540a25c12"
+    },
+    "README.md": {
+      "bytes": 10570,
+      "sha256": "fb2676ec4b64007c7446c9b3df8ad1cd2ead75405b733298cf5f3bac841ee321"
+    }
+  },
+  "source_artifacts": {
+    "run/report.md": {
+      "bytes": 12048,
+      "sha256": "3cab69f37d773c783546d3abf77074e9207d97193ce9bec314e23b36f17d7553"
+    },
+    "inputs/prompt.md": {
+      "bytes": 6040,
+      "sha256": "7a2f09e8e79ca4f0e37e6816512aa64cc79ee5b5f082fcab64ad66890a04e3ae"
+    },
+    "run/launch.json": {
+      "bytes": 937,
+      "sha256": "f99290ab718fddafd229f389cbd255ca8fa187e4530ac02be41cb383566016fd"
+    },
+    "run/activation.json": {
+      "bytes": 846,
+      "sha256": "322532d3001bc1336762a9ab232779a939296fd5dbca68f9c7bb4e50fba68398"
+    },
+    "run/exit.json": {
+      "bytes": 16134,
+      "sha256": "b009d5f0f642dd2af834a21c01897eb6cd85ec49a39343037df75c18449606eb"
+    },
+    "run/stream.jsonl": {
+      "bytes": 2825261,
+      "sha256": "c7c513d95693ed0a2088974a847de9814c3c1134d3ebe1e9723f79f0ca1f7019"
+    },
+    "run/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "managed.log": {
+      "bytes": 1332,
+      "sha256": "77750e8fb10264ec6200dbf9352167e36ccedf2e537c53456e20c4d365ea5b1d"
+    },
+    "managed.py": {
+      "bytes": 874,
+      "sha256": "7a092ddb643669a1586d08ef87dcc29dc5694a1c546f738aa0deb8a6646fa6c7"
+    },
+    "launch.py": {
+      "bytes": 3951,
+      "sha256": "e1d6556e83b41d94d28435db92c192112db298e204b0c8ec4bae978c72abc0ed"
+    }
+  },
+  "retention_note": "The 2.8-MB transcript is not copied. Hashes retain artifact identity; launch, activation and terminal metadata retain settings/result evidence."
+}

@@ -1,7 +1,6 @@
 module
 
 public import Silver.PredicateNativeSizing
-public import Silver.SourceDeclarations
 
 @[expose] public section
 
@@ -115,38 +114,9 @@ theorem model_refinement (legal : InputDomain) (chainLegal : ChainDomain) (calls
     Refinement legal chainLegal calls (modelOutputs calls) := by
   constructor <;> intros <;> rfl
 
-def expectedTokens (source : String) : List String := (Source.lexLine source).getD []
-
-def outputHeader : List String := expectedTokens
-  "(Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow; Result : out Condition_Result; Initials : Array_Bindings.Element_Array := Array_Bindings.Empty_Values)"
-
-def outputSpec (rhs : Expr .condition) (rank : Nat) : List String :=
-  outputHeader ++ expectedTokens
-    "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Position <= Text'Last + 1 and then Valid_Context (Text, Context) and then Valid_Flow (Context, Facts) and then Result.Count = Facts.Count, Post => (Runtime => Valid_Condition (Context, Result) and then (Result.After = 0 or else Result.After in Position + 1 .. Text'Last + 1), Static => Result =" ++
-  rhs.render ++ expectedTokens
-    ("), Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => " ++ toString rank ++ ")")
-
-def chainHeader : List String := expectedTokens
-  "(Text : String; Context : Body_Context; Result : in out Condition_Result; Incoming : Scalar_Flow; Initials : Array_Bindings.Element_Array := Array_Bindings.Empty_Values; Original_Start : Literal_Position)"
-
-def chainSpec : List String :=
-  chainHeader ++ expectedTokens
-    "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Result.After in 1 .. Text'Last + 1 and then Valid_Context (Text, Context) and then Valid_Condition (Context, Result) and then Valid_Flow (Context, Incoming) and then Incoming.Count = Result.Count and then Original_Start <= Text'Last + 1 and then Chain_Token (Text, Result.After) /= No_Chain, Post => (Runtime => Valid_Condition (Context, Result) and then (Result.After = 0 or else Result.After in Result.After'Old .. Text'Last + 1), Static => Result =" ++
-  chainRhs.render ++ expectedTokens
-    "), Subprogram_Variant => (Decreases => (Text'Last + 1) - Result.After, Decreases => 6)"
-
-structure Checked (tokens : List String) : Prop where
-  primarySpec : procedureHeader "read_primary_into" ";" tokens = some (outputSpec primaryRhs 1)
-  primaryBody : procedureHeader "read_primary_into" "is" tokens = some outputHeader
-  booleanFactorSpec : procedureHeader "read_boolean_factor_into" ";" tokens = some (outputSpec booleanFactorRhs 2)
-  booleanFactorBody : procedureHeader "read_boolean_factor_into" "is" tokens = some outputHeader
-  booleanRelationSpec : procedureHeader "read_boolean_relation_into" ";" tokens = some (outputSpec booleanRelationRhs 3)
-  booleanRelationBody : procedureHeader "read_boolean_relation_into" "is" tokens = some outputHeader
-  relationSpec : procedureHeader "read_relation_into" ";" tokens = some (outputSpec relationRhs 4)
-  relationBody : procedureHeader "read_relation_into" "is" tokens = some outputHeader
-  conditionSpec : procedureHeader "read_condition_into" ";" tokens = some (outputSpec conditionRhs 7)
-  conditionBody : procedureHeader "read_condition_into" "is" tokens = some outputHeader
-  chainSpec : procedureHeader "read_chain_into" ";" tokens = some chainSpec
-  chainBody : procedureHeader "read_chain_into" "is" tokens = some chainHeader
+/-! These parameterized, value-only refinements remain mathematical
+specializations. Current physical contracts, including read effects, catalogue
+and policy, are checked by `ConditionNative.Workers` and its authoritative
+source facade; obsolete procedure-header assertions are not retained here. -/
 
 end Silver.Predicate.Native.Workers

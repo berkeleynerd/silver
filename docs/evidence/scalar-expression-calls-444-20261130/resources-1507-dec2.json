@@ -1,0 +1,191 @@
+{
+  "utc": "2026-12-02T15:06:07Z",
+  "effective_cpus": 8,
+  "process_counts": {
+    "python3": 4,
+    "lake": 2,
+    "gnatprove": 2,
+    "why3server": 2,
+    "gprbuild": 2,
+    "gnat2why": 2,
+    "lean": 2,
+    "cvc5": 1
+  },
+  "processes": [
+    {
+      "pid": 395907,
+      "name": "python3",
+      "affinities": [
+        [
+          6
+        ]
+      ]
+    },
+    {
+      "pid": 396164,
+      "name": "lake",
+      "affinities": [
+        [
+          6
+        ]
+      ]
+    },
+    {
+      "pid": 549821,
+      "name": "python3",
+      "affinities": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "pid": 661435,
+      "name": "gnatprove",
+      "affinities": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "pid": 661478,
+      "name": "why3server",
+      "affinities": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "pid": 661479,
+      "name": "gprbuild",
+      "affinities": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "pid": 661643,
+      "name": "gnat2why",
+      "affinities": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "pid": 670417,
+      "name": "lean",
+      "affinities": [
+        [
+          6
+        ]
+      ]
+    },
+    {
+      "pid": 677051,
+      "name": "python3",
+      "affinities": [
+        [
+          7
+        ]
+      ]
+    },
+    {
+      "pid": 677153,
+      "name": "lake",
+      "affinities": [
+        [
+          7
+        ]
+      ]
+    },
+    {
+      "pid": 677369,
+      "name": "python3",
+      "affinities": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "pid": 677474,
+      "name": "gnatprove",
+      "affinities": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "pid": 677915,
+      "name": "why3server",
+      "affinities": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "pid": 677916,
+      "name": "gprbuild",
+      "affinities": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "pid": 680410,
+      "name": "gnat2why",
+      "affinities": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "pid": 682913,
+      "name": "cvc5",
+      "affinities": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "pid": 684278,
+      "name": "lean",
+      "affinities": [
+        [
+          7
+        ]
+      ]
+    }
+  ],
+  "exceptions": [],
+  "meminfo": [
+    "MemTotal:       65921240 kB",
+    "MemFree:        12270704 kB",
+    "MemAvailable:   48509728 kB",
+    "Buffers:           74968 kB"
+  ]
+}

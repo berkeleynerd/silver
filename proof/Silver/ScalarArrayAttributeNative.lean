@@ -27,13 +27,18 @@ def validTypeName : Ty → List String → Bool
   | .interval, name => name == ["scalars", ".", "interval"]
   | .check, name => name == ["scalars", ".", "check_result"]
   | .literal, name => name == ["silver_scalar_literals", ".", "literal_result"]
-  | .result, name => name == ["expression_result"]
+  | .result, name | .fullResult, name => name == ["expression_result"]
+  | .readEffect, name => name == ["read_effect"]
   | .reference, name => name == ["name_reference"]
   | _, _ => false
 
 end Imperative
 
 def Expr.scoped (scope : Imperative.Scope) : Expr ty → Bool
+  | .fullResult after bounds operands static reads => after.scoped scope && bounds.scoped scope && operands.scoped scope && static.scoped scope && reads.scoped scope
+  | .fullDeltaAfter value after => value.scoped scope && after.scoped scope
+  | .fullDeltaBounds value bounds => value.scoped scope && bounds.scoped scope
+  | .fullInvalid | .noReads => true
   | .variable (ty := ty) name => scope.contains name ty
   | .app fn argument => fn.scoped scope && argument.scoped scope
   | .arrayArguments fn arrays initials elaborating mode => fn.scoped scope &&
@@ -52,9 +57,12 @@ def Expr.scoped (scope : Imperative.Scope) : Expr ty → Bool
       after.scoped scope && bounds.scoped scope && operands.scoped scope && static.scoped scope
   | .reference first after qualifierFirst qualifierAfter =>
       first.scoped scope && after.scoped scope && qualifierFirst.scoped scope && qualifierAfter.scoped scope
+  | .opening position additional => position.scoped scope && additional.scoped scope
   | .check safe bounds => safe.scoped scope && bounds.scoped scope
   | .deltaAfter value after => value.scoped scope && after.scoped scope
   | .deltaBounds value bounds => value.scoped scope && bounds.scoped scope
+  | .unaryCase operator positive negative absolute otherwise =>
+      operator.scoped scope && positive.scoped scope && negative.scoped scope && absolute.scoped scope && otherwise.scoped scope
   | .operatorCase operator adding subtracting multiplying dividing modulo remainder otherwise =>
       operator.scoped scope && adding.scoped scope && subtracting.scoped scope &&
       multiplying.scoped scope && dividing.scoped scope && modulo.scoped scope &&

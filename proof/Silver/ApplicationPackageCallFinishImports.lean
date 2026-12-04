@@ -77,7 +77,7 @@ theorem reset_state (library : Library) (other : Calls) (text : Source) (valid :
     have span := (ApplicationPackageNames.Native.validName_domain named).2
     have first : (info.stateAt index).name.first ≤ text.length + 1 :=
       Nat.le_trans (Nat.le_of_lt span.2.1) span.2.2
-    have lookup := ScalarExpression.SourceBridge.interpreted_lookup library.effects.scalars
+    have lookup := ScalarExpression.HelperSourceBridge.interpreted_lookup library.effects.scalars
       library.effects.scalarSource text valid context.scalarNames domain.scalars
       (info.stateAt index).name.first (info.stateAt index).name.after first span.2.2
     change replaceScalar result (library.effects.scalars.lookup text context.scalarNames

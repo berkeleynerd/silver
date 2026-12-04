@@ -17,9 +17,48 @@
         "shared_arithmetic_concatenation_operator_budget": 63,
         "lexical_boundaries": "each original file has independent comment and string boundaries",
         "package_name": "ordinary nonreserved identifier; distinct from Main, runtime units, Ada, Interfaces, System, GNAT, standard_package_name_exclusions and runtime_filename_exclusions ignoring ASCII case",
-        "standard_package_name_exclusions": ["Boolean", "False", "True", "Integer", "Natural", "Positive", "Short_Short_Integer", "Short_Integer", "Long_Integer", "Long_Long_Integer", "Long_Long_Long_Integer", "Short_Float", "Float", "Long_Float", "Long_Long_Float", "Character", "Wide_Character", "Wide_Wide_Character", "String", "Wide_String", "Wide_Wide_String", "Duration", "Constraint_Error", "Program_Error", "Storage_Error", "Tasking_Error", "Numeric_Error", "ASCII"],
+        "standard_package_name_exclusions": [
+          "Boolean",
+          "False",
+          "True",
+          "Integer",
+          "Natural",
+          "Positive",
+          "Short_Short_Integer",
+          "Short_Integer",
+          "Long_Integer",
+          "Long_Long_Integer",
+          "Long_Long_Long_Integer",
+          "Short_Float",
+          "Float",
+          "Long_Float",
+          "Long_Long_Float",
+          "Character",
+          "Wide_Character",
+          "Wide_Wide_Character",
+          "String",
+          "Wide_String",
+          "Wide_Wide_String",
+          "Duration",
+          "Constraint_Error",
+          "Program_Error",
+          "Storage_Error",
+          "Tasking_Error",
+          "Numeric_Error",
+          "ASCII"
+        ],
         "package_name_exclusion_purpose": "Ada forbids library-unit homographs of Standard declarations, including pinned GNAT numeric types and ASCII; Standard itself and character image labels are not such declarations",
-        "runtime_filename_exclusions": ["Calendar", "Text_IO", "Directio", "Ioexcept", "Machcode", "Sequenio", "Unchconv", "Unchdeal", "Interfac"],
+        "runtime_filename_exclusions": [
+          "Calendar",
+          "Text_IO",
+          "Directio",
+          "Ioexcept",
+          "Machcode",
+          "Sequenio",
+          "Unchconv",
+          "Unchdeal",
+          "Interfac"
+        ],
         "runtime_filename_exclusion_purpose": "Silver/pinned-toolchain restriction: avoid predefined-file assumptions and shadowing Interfaces through lowercase package filenames; distinct canonical Ada names remain admitted",
         "runtime_operation_hiding": "application package identity hides same-named use-visible Put_Line, Put, First_Or_Default, Input_Is_Valid or Reject; qualified runtime calls remain available",
         "exports": "ordered initialized Integer/Boolean constants, static nonempty Integer subtypes and scalar routine signatures",
@@ -27,22 +66,22 @@
         "private_state": "initialized body-private Integer/Boolean scalar objects, before routine bodies",
         "object_constraints": "optional static nonempty Integer range contained in the visible scalar subtype",
         "initialization": "exact declaration-order values within declared domains; no calls or executable elaboration sequence",
-        "completions": "exact spec order, one body each; same name, kind, formal names, modes, subtype identities and result subtype",
+        "completions": "exact spec order, one block body or scalar expression-function completion each; same name, kind, formal names, modes, subtype identities and result subtype; expression-function definitions in specifications excluded",
         "zero_formal_declarations": "omit parentheses",
         "zero_formal_calls": "P.Read or P.Reset; empty parentheses excluded",
         "formal_domains": "entire declared Integer/Boolean or named Integer-subtype domains, including unused routines",
         "state_domains": "entire declared domains at routine entry, independent of elaboration or previous calls",
-        "local_initialization": "bind incoming formals and captured state before ordered scalar locals",
+        "local_initialization": "bind incoming formals and captured state before ordered scalar locals; earlier completed function calls permitted; fresh concrete snapshots per invocation, contained in admission intervals",
         "function_state": "read-only",
         "procedure_state": "writes permitted subject to initialization, range and writable-alias rules",
         "internal_calls": "unqualified calls to earlier completed routines; applies in dead arms and empty loops",
-        "effects": "source-derived transitive possible reads/writes, including dead arms and empty loops",
+        "effects": "source-derived transitive possible reads/writes from every expression, initializer and nested actual, including dead arms and empty loops; selector labels are not reads",
         "aliasing": "writable actuals and implicit state accesses cannot alias another input or output of the same call",
         "call_flow": "possibly written state regains its full declared range; retain justified read-only facts",
         "main_visibility": "qualified exported constants, subtype marks and calls; no direct private-state access or use clause for application package",
         "main_context": "grouped/separate/repeated references to one package; no unused IO import required for package-only calls",
         "main_package_hiding": false,
-        "routine_statements": "existing scalar local assignments, pure conditions, finite counted loops, earlier calls and typed function return",
+        "routine_statements": "existing scalar local assignments, pure conditions, finite counted loops, earlier calls and typed terminal returns; function expression-body alternative has no locals or statements",
         "package_io": false,
         "package_arrays": false,
         "character_string_package_values": false,
@@ -57,8 +96,8 @@
         "actual_association": "existing scalar positional, named or positional-prefix-then-named rules against exact declared formal names and modes",
         "minimum_routine_count": 1,
         "body_requirement": "at least one exported routine requires a body; Elaborate_Body is not an admitted author pragma",
-        "function_calls": "whole scalar assignment RHS only; no procedure calls from functions",
-        "output_initialization": "one leading assignment per out formal, checked in the common pre-output frame without any out-formal read",
+        "function_calls": "typed Integer/Boolean expressions throughout existing executable positions, local initializers and nested actuals; zero-formal calls omit parentheses; no procedure calls from functions",
+        "output_initialization": "one leading assignment per out formal, checked in the common pre-output frame; typed function calls permitted but no direct or nested read of any out formal, including an earlier initialized output",
         "closed_main_callable_package_values_or_calls": false,
         "closed_main_callable_exported_subtype_marks": true,
         "pragma_location": "one SPARK_Mode(On) immediately after is in each package unit and Main"
@@ -178,7 +217,7 @@
         "argument_initializer_position": "first and unique binding in argument-bearing forms only",
         "shared_name_environment": "String, Character, Integer and Boolean objects, named Integer subtypes and Integer/Boolean-array declarations; scoped loop indexes and Integer-array elements may hide them in bodies",
         "integer_type_hiding": "a String binding named Integer hides the Image type mark in its own initializer and later source",
-        "initializer_image_length": "non-input minimum and maximum must agree; Image captures exact initial values of earlier Integer objects and Integer-array components",
+        "initializer_image_length": "non-input minimum and maximum must agree; Image captures the actual returned or earlier scalar value, using sound initializer intervals and retaining exact call-free singleton precision",
         "fixed_initializer_bounds": "first and last endpoint intervals must each be singleton; actual slice/copy/concatenation lower bounds retained, including null bounds within the slice endpoint-separation limit"
       }
     },
@@ -368,7 +407,7 @@
         "unused_allowed": true,
         "shared_name_environment": "String, Character, Integer and Boolean objects, named Integer subtypes and Integer/Boolean-array declarations; scoped loop indexes and Integer-array elements may hide them in bodies",
         "integer_type_hiding": "a String binding named Integer hides the Image type mark in its own initializer and later source",
-        "initializer_image_length": "non-input minimum and maximum must agree; Image captures exact initial values of earlier Integer objects and Integer-array components",
+        "initializer_image_length": "non-input minimum and maximum must agree; Image captures the actual returned or earlier scalar value, using sound initializer intervals and retaining exact call-free singleton precision",
         "fixed_initializer_bounds": "first and last endpoint intervals must each be singleton; actual slice/copy/concatenation lower bounds retained, including null bounds within the slice endpoint-separation limit"
       }
     },
@@ -428,7 +467,7 @@
         "max_result_bytes": 4096,
         "static_references": "each static-length binding occurrence counted at its fixed length",
         "empty_operands_count": true,
-        "program_budget_counts": "all &, unary/binary + and -, *, /, mod and rem in declarations, indexes, slice endpoints, loop bounds, statements and predicates in every arm; numeric exponent signs and String/Character literal/comment bytes excluded",
+        "program_budget_counts": "all &, unary/binary + and -, *, /, abs, mod and rem in declarations, indexes, slice endpoints, loop bounds, statements and predicates in every arm; numeric exponent signs and String/Character literal/comment bytes excluded",
         "dynamic_references": "counted with multiplicity at the maximum reachable input length; invalid initializer length is zero",
         "positions": [
           "initializer",
@@ -442,6 +481,7 @@
         "empty_image": "no possible value; other operands retain their length contributions and resource checks",
         "operand_accounting": "literal/name/Image: one leaf; slice: prefix name plus every scalar endpoint leaf; empty and repeated operands count",
         "slice_lengths": "independent endpoint intervals [a,b] and [c,d] contribute [max(0,c-b+1), max(0,d-a+1)]",
+        "elaboration_prefix_bounds": "each written operand, including inside parentheses and Boolean-initializer comparisons, must leave nonempty first/last index intervals until a dynamic-input operand; a definitely empty prefix copies both right index intervals directly; otherwise a nonempty prefix keeps its first interval and a possibly empty prefix joins first intervals, then last-index extremes are first-index extremes plus accumulated minimum/maximum length minus one and must fit Integer, also joining the right last interval when accumulated minimum length is zero",
         "actual_bounds": "copies and slices retain actual bounds; concatenation retains a nonnull left operand first index, otherwise uses the right operand bounds"
       }
     },
@@ -498,7 +538,6 @@
           "string_assignment",
           "integer_assignment",
           "boolean_assignment",
-          "scalar_function_call",
           "scalar_procedure_call",
           "integer_array_assignment",
           "boolean_array_assignment",
@@ -547,7 +586,6 @@
           "string_assignment",
           "integer_assignment",
           "boolean_assignment",
-          "scalar_function_call",
           "scalar_procedure_call",
           "integer_array_assignment",
           "boolean_array_assignment",
@@ -596,11 +634,11 @@
         "constant": true,
         "initializer_required": true,
         "initializer": "boolean_expression",
-        "declaration_context": "ordered Main declarations or scalar function/procedure locals under closed initialization rules",
-        "visibility": "earlier initialized values and Boolean-array cells only; no self, forward or cyclic references; declarations hide predefined names in their own declaration",
+        "declaration_context": "ordered Main declarations or scalar function/procedure locals under their distinct closed Main-local or bound package-routine initializer rules",
+        "visibility": "earlier initialized values and Boolean-array cells or typed function results within the caller frame; no self, forward or cyclic references; declarations hide predefined names in their own declaration",
         "name_rules": "shared case-insensitive declaration uniqueness and reserved-name rules; Boolean object cannot be named Boolean; True and False remain legal names",
         "copy_semantics": "snapshot of the initialized Boolean value; no retained predicate provenance",
-        "stored_value_flow": "literal or name yields unchanged incoming scalar and String/input facts on both outcomes",
+        "stored_value_flow": "literal, stored name or Boolean call result yields unchanged incoming scalar and String/input facts on both outcomes",
         "unused_allowed": true
       }
     },
@@ -612,11 +650,11 @@
         "constant": false,
         "initializer_required": true,
         "initializer": "boolean_expression",
-        "declaration_context": "ordered Main declarations or scalar function/procedure locals under closed initialization rules",
-        "visibility": "earlier initialized values and Boolean-array cells only; no self, forward or cyclic references; declarations hide predefined names in their own declaration",
+        "declaration_context": "ordered Main declarations or scalar function/procedure locals under their distinct closed Main-local or bound package-routine initializer rules",
+        "visibility": "earlier initialized values and Boolean-array cells or typed function results within the caller frame; no self, forward or cyclic references; declarations hide predefined names in their own declaration",
         "name_rules": "shared case-insensitive declaration uniqueness and reserved-name rules; Boolean object cannot be named Boolean; True and False remain legal names",
         "copy_semantics": "snapshot of the initialized Boolean value; no retained predicate provenance",
-        "stored_value_flow": "literal or name yields unchanged incoming scalar and String/input facts on both outcomes",
+        "stored_value_flow": "literal, stored name or Boolean call result yields unchanged incoming scalar and String/input facts on both outcomes",
         "unused_allowed": true
       }
     },
@@ -640,7 +678,7 @@
         "component_type": "visible predefined Boolean; an earlier visible named Integer subtype Boolean remains an Integer component mark",
         "constant_optional": true,
         "initializer": "exact explicit component count; positional for length >= 2; sole-index static named association for length 1",
-        "initializer_values": "ordinary admitted conditions; every component checked independently in the declaration's incoming state with the new name masked",
+        "initializer_values": "ordinary admitted conditions including typed calls; every component checked independently in the incoming declaration abstraction with the new name masked; runtime stores concrete snapshots",
         "initializer_visibility": "earlier initialized declarations only; no self, forward, cyclic or sibling-component references",
         "copy_semantics": "snapshot of each initialized Boolean value; no saved predicate provenance or recovered scalar or String/input facts",
         "name_rules": "shared case-insensitive declaration uniqueness and reserved-name rules; Boolean array cannot be named Boolean; Integer, True and False remain legal names subject to ordinary hiding",
@@ -660,7 +698,7 @@
       "ada_kind": "indexed_component",
       "conditions": {
         "prefix": "visible initialized constant or mutable Boolean array object",
-        "index": "existing scalar expression grammar without any array reads",
+        "index": "existing scalar expression grammar without array reads, including inside every nested call actual",
         "index_safety": "nonempty incoming inferred interval contained in static array bounds, including dead arms and empty loops",
         "positions": "Boolean primaries in initializers, assignment RHSs and conditions, including Boolean-array components",
         "operands": "one array-name operand plus all index operands within existing 64-leaf limit",
@@ -701,7 +739,8 @@
           "boolean_array_read",
           "input_guard",
           "parenthesized_condition",
-          "immutable Boolean in formal in a function or procedure body"
+          "immutable Boolean in formal in a function or procedure body",
+          "scalar_function_call with Boolean result"
         ],
         "not": "one primary; repeated negation requires grouping",
         "relations": "existing safe String, Character, length and Integer comparisons, plus Boolean equality and inequality",
@@ -715,8 +754,8 @@
         "mixed_operators_require_parentheses": true,
         "eager_operand_safety": "each operand checked independently in original incoming scalar and String/input flow; both outcomes return that incoming flow",
         "short_circuit_operand_safety": "and then RHS uses left-true flow; or else RHS uses left-false flow",
-        "literal_and_name_flow": "literals, names and Boolean-array cells preserve incoming facts on both outcomes; no saved scalar, String-length or validity relationship",
-        "initializer_checks": "exact initialized earlier Integer and Integer-array component values; existing String/input initializer rules; stored Boolean cells supply no derived facts",
+        "literal_and_name_flow": "literals, stored names, Boolean-array cells and Boolean call results preserve incoming facts on both outcomes; no saved scalar, String-length or validity relationship",
+        "initializer_checks": "sound initializer intervals of earlier Integer objects and per-cell array values, retaining exact call-free singleton precision; existing String/input rules; stored Boolean cells and call results supply no derived facts",
         "body_checks": "existing scalar flow and declared Integer-array component intervals; checked Boolean cells preserve incoming facts",
         "operator_accounting": "Boolean logic and comparisons do not consume the shared 63 String/scalar arithmetic operators",
         "operand_accounting": "no separate Boolean leaf limit; each embedded scalar or String expression retains its 64-operand bound; each Boolean-array read or target counts its prefix plus index operands",
@@ -725,8 +764,7 @@
           "Boolean subtypes or range constraints",
           "Boolean Image",
           "Boolean ordering",
-          "general enumeration iteration",
-          "calls embedded in Boolean expressions; whole scalar assignment calls use scalar_function_call"
+          "general enumeration iteration"
         ],
         "xor_operands": "neither operand may contain xor; String/Character literals, comments and identifier substrings do not count; independent xor expressions remain permitted",
         "xor_scope_purpose": "avoid repeated formula multiplication in the pinned proof producer; not an Ada restriction"
@@ -762,7 +800,8 @@
           "boolean_name",
           "boolean_array_read",
           "boolean_comparison",
-          "character_comparison"
+          "character_comparison",
+          "boolean_function_call"
         ],
         "chains": [
           "and then",
@@ -777,12 +816,13 @@
           "parenthesized_condition",
           "boolean_literal",
           "boolean_name",
-          "boolean_array_read"
+          "boolean_array_read",
+          "boolean_function_call"
         ],
         "right_operand_path": "left true for and then; left false for or else; original incoming full flow for eager and/or/xor and Boolean equality/inequality",
         "boolean_literals": true,
         "eager_operators": true,
-        "scope_purpose": "short-circuit predicates retain reached-path facts; stored Boolean values and eager outcomes retain no derived scalar or String/input facts",
+        "scope_purpose": "short-circuit predicates retain reached-path facts; stored Boolean values, Boolean call results and eager outcomes retain no derived scalar or String/input facts",
         "xor_operands": "neither operand may contain xor; String/Character literals, comments and identifier substrings do not count; independent xor expressions remain permitted",
         "xor_scope_purpose": "avoid repeated formula multiplication in the pinned proof producer; not an Ada restriction"
       }
@@ -877,7 +917,7 @@
           "integer_expression"
         ],
         "initializer_required": true,
-        "initializer_visibility": "earlier initialized Integer constants or mutable objects, including Integer-array components; no self, forward or cyclic reference",
+        "initializer_visibility": "earlier initialized Integer objects and per-cell array intervals, plus visible earlier typed functions under the caller-frame rules; no self, forward or cyclic reference",
         "identifier_pattern": "[A-Za-z]([A-Za-z0-9]|_[A-Za-z0-9])*",
         "excluded_names": [
           "String",
@@ -892,7 +932,7 @@
         "all_declared_names_distinct_ignoring_case": true,
         "shared_name_environment": "String, Character, Integer and Boolean objects, named Integer subtypes and Integer-array types, Integer/Boolean arrays and scalar functions/procedures; scoped local/formal names and loop binders obey their hiding rules",
         "type_mark_visible": true,
-        "declaration_context": "every output shell after argument initialization when present, or a scalar function/procedure local declaration under its closed initialization rules",
+        "declaration_context": "every output shell after argument initialization when present, or scalar function/procedure locals; closed Main-local and bound package-routine initializer frames remain distinct",
         "count": "finite_within_complete_source_bound",
         "value_range": [
           -2147483648,
@@ -901,8 +941,9 @@
         "mutable": false,
         "unused_allowed": true,
         "range_constraint": "optional integer_range_constraint narrowing the subtype mark; initializer must lie in the declared range",
-        "initializer_semantics": "exact ordered elaboration; later writes do not change captured constants",
-        "ada_staticness": "constant subtype and initializer must be recursively Ada-static; a constant copied from a mutable object is not static"
+        "initializer_semantics": "source-ordered concrete snapshots contained in admission intervals; calls contribute full declared results; copies propagate intervals; exact call-free singleton precision retained",
+        "ada_staticness": "constant subtype and initializer must be recursively Ada-static; mutable-source/component snapshots and every call-derived value remain nonstatic, including singleton call results",
+        "guard_refinement": "bare immutable interval names refine uniformly in Main, closed locals and package routines; captured values and writability remain unchanged"
       }
     },
     {
@@ -915,7 +956,7 @@
           "integer_expression"
         ],
         "initializer_required": true,
-        "initializer_visibility": "earlier initialized Integer constants or mutable objects, including Integer-array components; no self, forward or cyclic reference",
+        "initializer_visibility": "earlier initialized Integer objects and per-cell array intervals, plus visible earlier typed functions under the caller-frame rules; no self, forward or cyclic reference",
         "identifier_pattern": "[A-Za-z]([A-Za-z0-9]|_[A-Za-z0-9])*",
         "excluded_names": [
           "String",
@@ -930,7 +971,7 @@
         "all_declared_names_distinct_ignoring_case": true,
         "shared_name_environment": "String, Character, Integer and Boolean objects, named Integer subtypes and Integer-array types, Integer/Boolean arrays and scalar functions/procedures; scoped local/formal names and loop binders obey their hiding rules",
         "type_mark_visible": true,
-        "declaration_context": "every output shell after argument initialization when present, or a scalar function/procedure local declaration under its closed initialization rules",
+        "declaration_context": "every output shell after argument initialization when present, or scalar function/procedure locals; closed Main-local and bound package-routine initializer frames remain distinct",
         "count": "finite_within_complete_source_bound",
         "value_range": [
           -2147483648,
@@ -939,9 +980,9 @@
         "mutable": true,
         "unused_allowed": true,
         "range_constraint": "optional integer_range_constraint narrowing the subtype mark; initializer must lie in the declared range",
-        "initializer_semantics": "exact ordered elaboration; later writes do not change captured constants",
+        "initializer_semantics": "source-ordered concrete snapshots contained in admission intervals; calls contribute full declared results; copies propagate intervals; exact call-free singleton precision retained",
         "ada_staticness": "mutable objects are never Ada-static",
-        "body_interval": "initial declared range; assignments and selected guards update current reads; loops widen mutables to declared ranges"
+        "body_interval": "initial declared range; assignments and selected guards update current reads; loops widen mutables to declared ranges; initializer intervals do not replace concrete runtime snapshots"
       }
     },
     {
@@ -1081,7 +1122,7 @@
         "component_type": "Integer or earlier visible named Integer subtype, including a subtype named Boolean",
         "constant_optional": true,
         "initializer": "exact explicit component count; positional for length >= 2; sole-index static named association for length 1",
-        "initializer_values": "ordered exact snapshots from earlier declarations; every intermediate fits Integer and every value lies in the declared component range",
+        "initializer_values": "source-ordered concrete snapshots contained in per-cell admission intervals; retain each exact singleton cell independently of nonsingleton call cells; every intermediate fits Integer and each interval lies in the component range",
         "body_read_interval": "declared component range for constant and mutable arrays; full Integer for of Integer",
         "array_reads_ada_static": false,
         "derived_total_element_capacity": "shared Integer/Boolean cell budget: floor(complete source byte count / 2), at most 2048; no compact expansion",
@@ -1107,9 +1148,9 @@
       "ada_kind": "indexed_component",
       "conditions": {
         "prefix": "visible initialized named or anonymous Integer-array object, or immutable named Integer-array in formal in a function or procedure body",
-        "index": "existing scalar expression grammar without component reads; static Integer-array bounds queries permitted",
+        "index": "existing scalar expression grammar with component reads excluded recursively, including inside every nested call actual; static Integer-array bounds queries permitted",
         "index_safety": "nonempty inferred interval contained in static array bounds, including dead arms and empty loops",
-        "positions": "ordinary scalar contexts; direct constant-object or read-only-formal component loop bounds excluded; bounds queries remain permitted",
+        "positions": "ordinary scalar contexts; constant-object or read-only-formal component loop bounds excluded even through nested actuals; mutable component bounds and static bounds queries remain permitted",
         "operands": "one array-name operand plus all index operands within existing 64-leaf limit",
         "ada_static": false,
         "element_guard_refinement": false,
@@ -1140,7 +1181,8 @@
           "scoped_for_element",
           "integer_array_read",
           "integer_array_bound_query",
-          "immutable nonstatic Integer in formal in a function or procedure body"
+          "immutable nonstatic Integer in formal in a function or procedure body",
+          "scalar_function_call with Integer result"
         ],
         "min_operands": 1,
         "max_operands": 64,
@@ -1152,23 +1194,27 @@
           "mod",
           "rem"
         ],
-        "binary_operations_fully_parenthesized": true,
+        "binary_operations_fully_parenthesized": false,
+        "precedence": "Ada: abs primary, multiplying term, adding expression; same-level operators associate left under the pinned producer",
         "unary_operators": [
           "+",
-          "-"
+          "-",
+          "abs"
         ],
-        "ungrouped_sign_operand": "scalar numeral only",
-        "grouped_sign_operand": "one unsigned numeral/name or grouped expression; no ungrouped repeated signs",
-        "binary_operand_signs": "each signed operand must be grouped, as in ((-1) + 2) or (1 + (-2))",
+        "ungrouped_sign_operand": "the whole first multiplying term, including a name, group or abs factor",
+        "absolute_value_operand": "one primary; a signed or repeated unary operand must be grouped",
+        "binary_operand_signs": "a sign on a binary right operand requires parentheses, as in 1 + (-2)",
         "parenthesis_depth": "limited only by complete source size",
         "program_operator_budget": 63,
         "value_range": [
           -2147483648,
           2147483647
         ],
-        "interval_arithmetic": "endpoint addition/subtraction/negation, four-corner product and truncating quotient hulls, singleton-exact modulus/remainder and conservative signed magnitude bounds; every intermediate fits Integer",
+        "interval_arithmetic": "endpoint addition/subtraction/negation and checked absolute-value hull, four-corner product and truncating quotient hulls, singleton-exact modulus/remainder and conservative signed magnitude bounds; every intermediate fits Integer",
         "divisor_interval": "must exclude zero before empty-operand propagation",
         "empty_operand_identities": "if either operand interval is empty, reject multiplication when either interval contains zero and mod/rem when the divisor interval contains 1 or -1; divisor-zero rejection comes first; prevents pinned frontend static-fold failures",
+        "absolute_value_overflow": "a nonempty interval containing minimum Integer is excluded",
+        "signed_minimum": "the directly signed minimum literal is a complete first term; group it before a multiplying operator",
         "division_overflow": "minimum Integer divided by minus one is excluded; mod and rem permit that pair with exact result zero",
         "modulo_interval": "singleton-exact; otherwise [0, divisor upper - 1] for positive divisors or [divisor lower + 1, 0] for negative divisors",
         "remainder_interval": "singleton-exact; otherwise dividend-sign bounds clipped by max(abs(divisor endpoints)) - 1",
@@ -1193,7 +1239,8 @@
         "conversions": false,
         "division": true,
         "mutable_integer_values": true,
-        "mutable_body_interval": "initial declared range, then current assignment/guard flow; constants retain exact captured values and declaration-derived staticness"
+        "mutable_body_interval": "initial declared range, then current assignment/guard flow; immutable objects retain captured intervals under selected guard refinement and keep separate declaration-derived staticness",
+        "operand_accounting": "one function application is one enclosing scalar leaf; each embedded Integer/String expression in an actual retains its independent 64-operand cap; no separate Boolean leaf limit; all nested arithmetic is charged once to the source-wide operator budget; no separate call-depth cap"
       }
     },
     {
@@ -1223,8 +1270,8 @@
       "ada_kind": "flow_analysis",
       "conditions": {
         "grammar_change": false,
-        "target": "bare visible mutable Integer name, Integer formal name, loop-index name or loop-element name, resolved by binding identity",
-        "threshold": "Ada-static nonempty singleton Integer expression in either operand order; nonstatic snapshots, singleton indexes and singleton elements are not thresholds",
+        "target": "bare visible mutable or immutable Integer object name, Integer formal name, loop-index name or loop-element name, resolved by binding identity",
+        "threshold": "Ada-static nonempty singleton Integer expression in either operand order; nonstatic snapshots, calls including singleton results, singleton indexes and singleton elements are not thresholds",
         "operators": [
           "=",
           "/=",
@@ -1237,7 +1284,7 @@
         "parentheses": "whole-condition grouping preserves refinement; parenthesized scalar targets do not refine",
         "outcomes": "comparison intersection for true; complemented comparison for false; swap operator for reversed operands; retain incoming interval if refinement is empty",
         "interval_holes": "closed interval hull only; disequality removes an endpoint but retains interior holes",
-        "immutable_declarations": "Integer object constants preserve exact snapshot values and Ada staticness; they are never refinement targets",
+        "immutable_declarations": "immutable Integer interval objects refine uniformly in Main, closed locals and package routines; analysis refinement changes neither concrete snapshots nor writability or declaration-derived Ada staticness",
         "other_comparisons": "checked without expression inversion, variable relations or scalar refinement",
         "short_circuit": "and then RHS gets left-true flow; or else RHS gets left-false; not swaps outcomes; all nested scalar/Image reads use reached flow",
         "branch_join": "componentwise scalar hulls; elsif receives previous false flow; omitted else contributes false flow",
@@ -1281,7 +1328,7 @@
         "other_scalar_images": false,
         "expanded_standard_prefix": false,
         "source_rewriting": false,
-        "snapshots": "declaration initializers capture exact earlier scalar values; body Image reads use current scalar flow, including within reached short-circuit String expressions; no persistent relation to later live Images"
+        "snapshots": "initializers capture actual call results or earlier concrete scalar values; admission uses sound initializer intervals and requires exact String shape; body Image reads use reached scalar flow; no persistent relation to later live Images"
       }
     },
     {
@@ -1347,7 +1394,7 @@
         "nested": true,
         "index_immutable": true,
         "index_scope": "body only; own name hidden in both bounds, including outer homonyms; restore only the scoped index on exit",
-        "bound_visibility": "initialized Integer objects and mutable-array components, static Integer-array bounds queries, and differently named enclosing indexes and elements; direct constant-object or read-only-formal component reads excluded",
+        "bound_visibility": "initialized Integer objects and mutable-array components, static Integer-array bounds queries, typed function results and differently named enclosing indexes and elements; constant-object or read-only-formal component reads excluded recursively through nested actuals",
         "identifier_pattern": "[A-Za-z]([A-Za-z0-9]|_[A-Za-z0-9])*",
         "excluded_names": [
           "Silver_IO"
@@ -1518,7 +1565,7 @@
         "acceptance": "for inferred lower [a,b], upper [c,d], prefix B..E: a>d, or a>=B and d<=E",
         "null_slice": "every slice null when a>d; inverted bounds retained even outside prefix bounds",
         "endpoint_separation": "b-c <= 2147483647, computed in wide arithmetic before every consumer; avoids signed endpoint subtraction overflow in pinned native equality",
-        "guarded_endpoints": "both endpoints Ada-static inside if/elsif/else regions including conditions, or after any and/or/xor token since the preceding semicolon; tokens in comments and String/Character literals ignored; prevents conditional frontend slice failures",
+        "guarded_endpoints": "both endpoints Ada-static inside if/elsif/else regions including conditions and argument-shell guards, or after any and/or/xor token since the preceding semicolon; tokens in comments and String/Character literals ignored; calls remain nonstatic even with singleton results; prevents conditional frontend slice failures",
         "length_interval": "max(0,c-b+1)..max(0,d-a+1), computed with wide arithmetic",
         "max_operands": 64,
         "operand_accounting": "one String prefix plus every leaf of both endpoint expressions",
@@ -1536,7 +1583,7 @@
     },
     {
       "id": "scalar_function",
-      "ada_kind": "subprogram_body",
+      "ada_kind": "subprogram_body_or_expression_function_declaration",
       "conditions": {
         "declaration_context": "ordered Main declarations in either output shell, after argument initialization when present",
         "formal_list": "nonempty; exactly one name per formal; explicit in; no default",
@@ -1545,16 +1592,16 @@
           "earlier visible named Integer subtype",
           "visible predefined Boolean"
         ],
-        "locals": "initialized Integer/Boolean scalar constants or variables; earlier exact local snapshots and visible type bounds queries; no formal, captured-object or call reads during initialization",
-        "body": "zero or more null statements, local scalar assignments, earlier-function call assignments, pure scalar/Boolean conditions and finite counted loops, followed by one typed terminal return",
+        "locals": "block bodies only: initialized Integer/Boolean scalar constants or variables; earlier-function calls over literals, earlier locals and visible type metadata; no formal, outer-object or package value/call reads in closed Main-local initializers",
+        "body": "block body: zero or more null statements, local scalar assignments, pure scalar/Boolean conditions and finite counted loops, followed by one typed terminal return; typed calls throughout permitted expressions",
         "formal_domain": "full product of declared subtype domains, independently of actual callers, including unused functions",
         "integer_formal_flow": "immutable, nonstatic, full declared entry interval; bare-name guards refine; mutable loop widening preserves entry formal facts",
         "return": "Integer interval nonempty and contained in result subtype; Boolean condition safe without retained predicate facts",
-        "visibility": "case-insensitive distinct Main declarations; formal/local names distinct and cannot collide with earlier Integer-subtype or named Integer-array type names; preserve outer hiding; local values and loop binders may hide earlier functions",
+        "visibility": "case-insensitive distinct Main declarations; formal/local names distinct and cannot collide with earlier Integer-subtype or named Integer-array type names; full formal slice hides outer names even in closed initializers; locals and loop binders may hide callees",
         "calls": "only earlier completely accepted functions; no self, forward or recursive calls",
         "effects": "no outer object reads or writes, output, input acquisition/query or Reject",
-        "scope_purpose": "closed bodies with scalar results and terminal returns establish total pure function composition without captures, early-return analysis or general expression calls",
-        "budgets": "4096 complete source bytes; existing 64 expression operands and source-wide 63 arithmetic/concatenation operators across all bodies; pooled source-derived signature/formal storage",
+        "scope_purpose": "closed bodies and actual scalar expression-function definitions compose over full declared domains without captures, early returns or source rewriting",
+        "budgets": "4096 complete source bytes; each function application one enclosing scalar leaf with independent actual-expression caps of 64; source-wide 63 arithmetic/concatenation operators across all bodies and nested actuals; pooled source-derived signature/formal storage",
         "explicit_in_purpose": "one-name Integer formals consume at least seven disjoint bytes and Boolean formals thirteen, preserving existing binding capacities",
         "excluded": [
           "zero-formal functions",
@@ -1570,36 +1617,39 @@
           "author contracts or annotations"
         ],
         "array_in_formal_type": "earlier visible named constrained Integer-array type; scalar/array formals may mix; results remain Integer/Boolean",
-        "array_formal_domain": "every component independently ranges over its full declared interval; reads are nonstatic; fixed bounds queries are static; no array or component writes"
+        "array_formal_domain": "every component independently ranges over its full declared interval; reads are nonstatic; fixed bounds queries are static; no array or component writes",
+        "body_forms": [
+          "block_body_with_terminal_return",
+          "expression_function_is_parenthesized_result"
+        ],
+        "expression_body": "actual Ada is (typed result); no locals or statements; same signatures, visibility, earlier-only ordering, full-domain safety/result checks and mandatory termination, including unused definitions"
       }
     },
     {
       "id": "scalar_function_call",
-      "ada_kind": "assignment_statement",
+      "ada_kind": "function_call",
       "conditions": {
-        "position": "whole RHS of assignment to an existing mutable scalar Integer/Boolean object; result kind matches target",
+        "position": "typed Integer scalar or Boolean condition primary at every existing executable position, nested scalar actual and permitted declaration initializer; enclosing kind, bounds and scope checks remain",
         "callee": "visible earlier completely accepted function, not hidden by a local value or loop binder",
-        "actuals": "positional, named in arbitrary order, or positional prefix followed by named suffix; exactly one actual per formal; scalar Integer expressions, Boolean conditions or bare matching named-array actuals in caller scope; no nested calls",
+        "actuals": "positional, named in arbitrary order, or positional prefix followed by named suffix; exactly one actual per formal; scalar Integer expressions or Boolean conditions with nested typed calls, or bare matching named-array actuals in caller scope",
         "selectors": "callee formal names, case-insensitive; unknown, duplicate or missing selectors and positional-after-named are rejected; labels are not caller reads",
-        "actual_state": "all actuals checked independently in the same incoming state; Boolean outcomes do not refine other actuals",
+        "actual_state": "all actuals checked independently in the same incoming state at every nesting level; no actual ordering or Boolean outcome refines another actual",
         "integer_actual": "nonempty interval contained in formal subtype",
-        "integer_result": "declared result subtype interval must fit target declared bounds and replaces target flow interval",
+        "integer_result": "exactly the complete declared result subtype interval, regardless of literal actuals or body constants; every enclosing operation and destination checks that interval",
         "boolean_result": "no retained argument, scalar, String-bound or input-validity facts",
-        "frame": "read all actuals before destination update; preserve every other caller store and fact",
-        "composition": "Main sequences, branches, counted loops and constant Integer-array iteration; pure scalar function bodies and scalar procedure bodies may call earlier functions",
+        "frame": "read all explicit and nested actuals and transitive callee state before destination update; preserve every other caller store and fact",
+        "composition": "Main expressions and declaration initializers, branches, counted loops and constant Integer-array iteration; earlier calls in permitted closed Main-local and package-routine frames",
         "excluded_positions": [
-          "initializer",
-          "arithmetic",
-          "condition",
-          "output/Image",
-          "subscript",
-          "loop bound",
-          "return expression",
-          "array-element assignment",
-          "other actual"
+          "Ada-static bounds, aggregate choices and guard thresholds",
+          "package constant/private-state object elaboration",
+          "initializer operands unavailable in the closed Main-local frame"
         ],
-        "scope_purpose": "keep calls outside existing expression grammar and respect Ada argument-evaluation freedom",
-        "array_actual": "bare visible initialized named-array object or enclosing array in formal with exactly the same positive source type-declaration identity; equal shape is insufficient; anonymous arrays excluded; repeated read-only inputs and earlier-callee forwarding permitted"
+        "scope_purpose": "typed source expression composition with unchanged declared domains, caller visibility, recursive array-read modes and Ada argument-evaluation freedom",
+        "array_actual": "bare visible initialized named-array object or enclosing array in formal with exactly the same positive source type-declaration identity; equal shape is insufficient; anonymous arrays excluded; repeated read-only inputs and earlier-callee forwarding permitted",
+        "ada_static": false,
+        "operand_accounting": "one function application is one enclosing scalar leaf; each embedded Integer/String expression in an actual retains its independent 64-operand cap; no separate Boolean leaf limit; nested operators count once globally; no separate call-depth cap",
+        "array_read_modes": "propagate restrictions through every nested actual: no component read in an array subscript; no constant-object/read-only-formal component read in a counted bound; mutable component bounds remain permitted",
+        "effects": "include nested actual reads and transitive callee reads at every position, including dead arms and empty loops; selector labels are not object reads"
       }
     },
     {
@@ -1613,16 +1663,16 @@
           "earlier visible named Integer subtype",
           "visible predefined Boolean"
         ],
-        "locals": "initialized Integer/Boolean scalar constants or variables; visible type bounds queries permitted; no formal, captured-object or call reads during initialization",
+        "locals": "initialized Integer/Boolean scalar constants or variables; earlier-function calls over literals, earlier locals and visible type metadata; no formal, outer-object or package value/call reads in closed Main-local initializers",
         "output_initialization": "one unconditional assignment per out formal immediately after begin, in formal declaration order, before ordinary statements",
-        "prefix_inputs": "initialized locals and scalar in/in out formals or checked array in components/static bounds queries in the same frozen pre-output frame; no out reads or function calls",
+        "prefix_inputs": "initialized locals and scalar in/in out formals or checked array in components/static bounds queries, including nested typed function calls, in the same pre-output frame; every out formal remains unreadable throughout the complete prefix",
         "body_entry": "every writable Integer formal has its full declared range; narrower prefix output intervals are not retained",
-        "body": "local scalar assignments, earlier-function call assignments, earlier-procedure call statements, null, pure scalar/Boolean conditions and finite counted loops; no return statements; at least one ordinary statement when there are no out-prefix assignments",
+        "body": "local scalar assignments with typed calls, earlier-procedure call statements, null, pure scalar/Boolean conditions and finite counted loops; no return statements; at least one ordinary statement when there are no out-prefix assignments",
         "formal_domain": "full product of declared in and in out subtype domains, independently of actual callers, including unused procedures",
-        "visibility": "case-insensitive distinct Main declarations; formal/local names distinct and cannot collide with earlier Integer-subtype or named Integer-array type names; unavailable out formals still hide outer names; local values and loop binders may hide callees",
+        "visibility": "case-insensitive distinct Main declarations; formal/local names distinct and cannot collide with earlier Integer-subtype or named Integer-array type names; full formal slice hides outer names even in closed initializers; out formals remain hidden/unreadable throughout the prefix; locals and loop binders may hide callees",
         "calls": "only earlier completely accepted functions and procedures; functions cannot call procedures in this fragment",
         "effects": "only explicit writable actuals change at the caller; no outer capture, I/O, input acquisition/query or Reject in a procedure",
-        "budgets": "4096 complete source bytes; existing 64 expression operands and source-wide 63 arithmetic/concatenation operators across all bodies; pooled source-derived signature/formal storage",
+        "budgets": "4096 complete source bytes; each function application one enclosing scalar leaf with independent actual-expression caps of 64; source-wide 63 arithmetic/concatenation operators across all bodies and nested actuals; pooled source-derived signature/formal storage",
         "initialization_purpose": "a source-written prefix establishes initialized body state without general path-dependent definite-assignment analysis; full-range entry reuses the complete-domain frame rule",
         "excluded": [
           "zero-formal or input-only procedures",
@@ -1646,13 +1696,13 @@
       "conditions": {
         "position": "standalone statement in Main or an admitted scalar procedure body, including branches and finite loops",
         "callee": "visible earlier completely accepted procedure, not hidden by a local value or loop binder",
-        "actuals": "positional, named in arbitrary order, or positional prefix followed by named suffix; exactly one actual per formal; scalar in actuals use Integer expressions or Boolean conditions and array in actuals use bare matching named-array names; no nested calls",
+        "actuals": "positional, named in arbitrary order, or positional prefix followed by named suffix; exactly one actual per formal; scalar in actuals use Integer expressions or Boolean conditions with nested typed function calls; array in actuals remain bare matching named-array names",
         "selectors": "callee formal names, case-insensitive; unknown, duplicate or missing selectors and positional-after-named are rejected; labels are not caller reads",
         "writable_actuals": "existing mutable bare Integer/Boolean names of the matching kind; no constants, immutable formals, loop binders or array components",
         "actual_state": "all input actuals checked independently in the same incoming state; Boolean outcomes do not refine other actuals",
         "integer_input": "in and in out actual intervals are nonempty and contained in their formal subtype",
         "integer_copyback": "each out/in out formal entire declared range is contained in the actual object declared range",
-        "aliasing": "writable targets are pairwise distinct by kind and binding identity; no writable target occurs in another actual read expression",
+        "aliasing": "writable targets are pairwise distinct by kind and binding identity; no writable target occurs in another actual read expression, including nested actuals or transitive callee state reads; selector labels are not reads",
         "flow_after_call": "replace each written Integer target interval with its formal declared range; Boolean outputs carry no retained predicate facts",
         "frame": "evaluate all inputs before copy-back; update only writable targets; preserve all other stores and facts; disjointness makes copy-back order independent",
         "scope_purpose": "make multiple caller updates and copy-in/copy-out checks explicit without alias-sensitive or relational output summaries",

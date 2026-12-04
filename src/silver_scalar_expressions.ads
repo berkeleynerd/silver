@@ -1,7 +1,10 @@
+with Silver_Scalar_Literals;
 with Silver_Profile;
 with Silver_Output_Lexical;
 with Silver_Scalars;
 with Silver_Array_Bindings;
+with Silver_Package_Bindings;
+with Silver_Function_Bindings;
 
 package Silver_Scalar_Expressions with SPARK_Mode => On is
    use Silver_Profile;
@@ -82,13 +85,88 @@ package Silver_Scalar_Expressions with SPARK_Mode => On is
          and then (for all Index in Binding_Index =>
            Body_Environment'Result.Items (Index) = Body_Binding (Names.Items (Index)));
 
+   --  State identity follows the defining private declaration; the optional
+   --  watched object is a writable actual in the unchanged caller frame.
+   package Packages renames Silver_Package_Bindings;
+   package Functions renames Silver_Function_Bindings;
+   use type Packages.Name_Span;
+   use type Packages.State_Set;
+   use type Functions.Scalar_Kind;
+   type Watched_Object (Present : Boolean := False) is record
+      case Present is
+         when True =>
+            Definition : Packages.Name_Span;
+            Kind : Functions.Scalar_Kind;
+         when False => null;
+      end case;
+   end record;
+   No_Watched_Object : constant Watched_Object := (Present => False);
+
+   function State_Matches
+     (Item : Packages.State_Declaration; Object : Watched_Object) return Boolean is
+     (Object.Present and then Item.Name = Object.Definition and then Item.Kind = Object.Kind)
+     with Global => null;
+
+   --  First exact match in declaration order, including for raw tables
+   --  with duplicate spans. An absent watch has no corresponding state.
+   function Private_State_Of
+     (Info : Packages.Metadata; Object : Watched_Object) return Packages.State_Id
+     with Global => null,
+       Post => (Runtime => Private_State_Of'Result <= Info.State_Count,
+         Static => (if Private_State_Of'Result = 0 then
+           (for all State in 1 .. Info.State_Count =>
+             not State_Matches (Info.States (State), Object))
+         else State_Matches (Info.States (Private_State_Of'Result), Object)
+           and then (for all Earlier in 1 .. Private_State_Of'Result - 1 =>
+             not State_Matches (Info.States (Earlier), Object))));
+
+   type Read_Effect is record
+      State_Reads : Packages.State_Set;
+      Watched_Object : Boolean;
+   end record;
+   No_Reads : constant Read_Effect := (Packages.Empty_State_Set, False);
+   function Union_Reads (Left, Right : Read_Effect) return Read_Effect is
+     ((Packages.Union (Left.State_Reads, Right.State_Reads),
+       Left.Watched_Object or Right.Watched_Object))
+     with Global => null,
+       Post => (Static => Union_Reads'Result.Watched_Object = (Left.Watched_Object or Right.Watched_Object)
+         and then (for all State in Packages.State_Index =>
+           Union_Reads'Result.State_Reads (State) =
+             (Left.State_Reads (State) or Right.State_Reads (State))));
+
+   function Callee_Reads
+     (Info : Packages.Metadata; Watch : Watched_Object; May_Read : Packages.State_Set)
+      return Read_Effect is
+     (declare State : constant Packages.State_Id := Private_State_Of (Info, Watch);
+      begin (May_Read, State /= 0 and then May_Read (State)))
+     with Global => null,
+       Post => (Static => Callee_Reads'Result.State_Reads = May_Read
+         and then Callee_Reads'Result.Watched_Object =
+           (declare State : constant Packages.State_Id := Private_State_Of (Info, Watch);
+            begin State /= 0 and then May_Read (State)));
+
+   function Object_Read
+     (Info : Packages.Metadata; Watch : Watched_Object; Definition : Packages.Name_Span;
+      Kind : Functions.Scalar_Kind; Qualified : Boolean) return Read_Effect
+     with Global => null,
+       Post => (Static => Packages.Within (Object_Read'Result.State_Reads, Info.State_Count)
+         and then (for all State in Packages.State_Index =>
+           Object_Read'Result.State_Reads (State) =
+             (not Qualified and then State = Private_State_Of (Info, (True, Definition, Kind))))
+         and then Object_Read'Result.Watched_Object =
+           (not Qualified and then Watch = (True, Definition, Kind))
+         and then (declare State : constant Packages.State_Id := Private_State_Of (Info, Watch);
+           begin (if State /= 0 then
+             Object_Read'Result.Watched_Object = Object_Read'Result.State_Reads (State))));
+
    type Expression_Result is record
       After : Literal_Position;
       Bounds : Silver_Scalars.Interval;
       Operands : Operand_Count;
       Static : Boolean;
+      Reads : Read_Effect;
    end record;
-   Invalid : constant Expression_Result := (0, Silver_Scalars.Empty, 0, False);
+   Invalid : constant Expression_Result := (0, Silver_Scalars.Empty, 0, False, No_Reads);
    type Name_Reference is record
       First, After, Qualifier_First, Qualifier_After : Literal_Position := 0;
    end record;
@@ -122,30 +200,67 @@ package Silver_Scalar_Expressions with SPARK_Mode => On is
          and then Position <= Text'Last + 1 and then Valid_Environment (Text, Names)
          and then Valid_Name_State (Text, Mask_First, Mask_After)
          and then Silver_Array_Bindings.Valid_Metadata (Text, Arrays),
-       Post => Read_Array_Attribute'Result.After = 0
+       Post => (Runtime => Read_Array_Attribute'Result.After = 0
          or else (Read_Array_Attribute'Result.After in Position + 1 .. Text'Last + 1
            and then not Silver_Scalars.Is_Empty (Read_Array_Attribute'Result.Bounds)
            and then Read_Array_Attribute'Result.Operands = 1
-           and then Read_Array_Attribute'Result.Static);
-   --  Unary signs on literals may be bare; every other unary or binary
-   --  operation is explicitly parenthesized. The mask
-   --  excludes a newly declared loop index from its own bounds, as Ada requires.
-   function Read_Expression
-     (Text : String; Position : Literal_Position; Names : Environment;
-      Mask_First : Literal_Position := 0; Mask_After : Literal_Position := 0;
-      Allow_Sign : Boolean := True;
-      Arrays : Silver_Array_Bindings.Metadata := Silver_Array_Bindings.Empty_Metadata;
-      Initials : Silver_Array_Bindings.Element_Array := Silver_Array_Bindings.Empty_Values;
-      Elaborating : Boolean := False;
-      Array_Reads : Array_Read_Mode := All_Elements)
-      return Expression_Result
+           and then Read_Array_Attribute'Result.Static),
+         Static => (if Read_Array_Attribute'Result.After = 0 then Read_Array_Attribute'Result = Invalid
+           else Read_Array_Attribute'Result.Reads = No_Reads));
+
+   --  Consecutive openings cost source bytes but no operators. Keep their
+   --  count in one frame, including when some enclosing groups have tails.
+   type Opening_Run is record
+      Position : Cursor;
+      Additional : Natural range 0 .. Max_Source_Length;
+   end record;
+
+   function Openings_Model (Text : String; Current : Opening_Run) return Opening_Run
+     with Ghost => Static, Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Current.Position <= Text'Last + 1 and then Current.Additional < Current.Position,
+       Post => Openings_Model'Result.Position in Current.Position .. Text'Last + 1
+         and then Openings_Model'Result.Additional in Current.Additional ..
+           Current.Additional + (Openings_Model'Result.Position - Current.Position),
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Current.Position);
+   function Read_Openings (Text : String; Position : Cursor) return Opening_Run
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
-         and then Position <= Text'Last + 1 and then Valid_Environment (Text, Names)
-         and then Valid_Name_State (Text, Mask_First, Mask_After)
-         and then Silver_Array_Bindings.Valid_Metadata (Text, Arrays),
-       Post => Read_Expression'Result.After = 0
-         or else (Read_Expression'Result.After in Position + 1 .. Text'Last + 1
-           and then Read_Expression'Result.Operands > 0),
-       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 3);
+         and then Position <= Text'Last + 1,
+       Post => (Runtime => Read_Openings'Result.Position in Position .. Text'Last + 1
+           and then Read_Openings'Result.Additional <= Read_Openings'Result.Position - Position,
+         Static => Read_Openings'Result = Openings_Model (Text, (Position, 0)));
+
+   function Literal_Result
+     (Number : Silver_Scalar_Literals.Literal_Result; Negative : Boolean)
+      return Expression_Result
+     with Post => (Runtime => Literal_Result'Result.After = 0
+       or else (Literal_Result'Result.After = Number.After
+         and then Literal_Result'Result.Operands = 1),
+         Static => (if Literal_Result'Result.After = 0 then Literal_Result'Result = Invalid
+           else Literal_Result'Result.Reads = No_Reads));
+   function Unary_Result (Operand : Expression_Result; Operator : Character)
+      return Expression_Result
+     with Post => (Runtime => Unary_Result'Result.After = 0
+       or else (Unary_Result'Result.After = Operand.After
+         and then Unary_Result'Result.Operands = Operand.Operands),
+         Static => (if Unary_Result'Result.After = 0 then Unary_Result'Result = Invalid
+           else Unary_Result'Result.Reads = Operand.Reads));
+   function Binary_Result
+     (Left, Right : Expression_Result; Operator : Character) return Expression_Result
+     with Post => (Runtime => Binary_Result'Result.After = 0
+       or else (Binary_Result'Result.After = Right.After
+         and then Binary_Result'Result.Operands >= Left.Operands
+         and then Binary_Result'Result.Operands >= Right.Operands),
+         Static => (if Binary_Result'Result.After = 0 then Binary_Result'Result = Invalid
+           else Binary_Result'Result.Reads = Union_Reads (Left.Reads, Right.Reads)));
+   function Close_Result (Text : String; Value : Expression_Result) return Expression_Result
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Value.After <= Text'Last + 1,
+       Post => (Runtime => Close_Result'Result.After = 0
+         or else (Close_Result'Result.After in Value.After + 1 .. Text'Last + 1
+           and then Close_Result'Result.Operands = Value.Operands),
+         Static => (if Close_Result'Result.After = 0 then Close_Result'Result = Invalid
+           else Close_Result'Result.Reads = Value.Reads));
 end Silver_Scalar_Expressions;

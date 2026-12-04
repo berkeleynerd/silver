@@ -1,0 +1,140 @@
+{
+  "started_at": "2026-11-30T22:33:15.813791+00:00",
+  "finished_at": "2026-11-30T22:49:03.936551+00:00",
+  "elapsed_seconds": 948.1227688510007,
+  "returncode": 0,
+  "activation": {
+    "model": "claude-fable-5-2",
+    "effort": "max"
+  },
+  "observed_models": [
+    "claude-fable-5-2"
+  ],
+  "tool_counts": {
+    "Grep": 27,
+    "Read": 49,
+    "Glob": 8
+  },
+  "successful_result": true,
+  "failure": null,
+  "result": {
+    "duration_api_ms": 939839,
+    "stop_reason": "end_turn",
+    "session_id": "ef3cdb02-2b85-44ff-848f-d45b8cbc7ed8",
+    "total_cost_usd": 12.4604616,
+    "usage": {
+      "input_tokens": 124,
+      "cache_creation_input_tokens": 402557,
+      "cache_read_input_tokens": 11892588,
+      "output_tokens": 91001,
+      "output_tokens_details": {
+        "thinking_tokens": 74772
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 402557,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 6670,
+          "cache_read_input_tokens": 400574,
+          "cache_creation_input_tokens": 5206,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5206
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-2": {
+        "inputTokens": 124,
+        "outputTokens": 91001,
+        "cacheReadInputTokens": 11892588,
+        "cacheCreationInputTokens": 402557,
+        "webSearchRequests": 0,
+        "costUSD": 12.4604616,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 74772,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 402557,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 85,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "# Review: read-effect and package-function locality chain (#444 / draft PR #466)\n\n## Verdict\n\n**No false theorem, circular premise or wrong identity found in the reviewed helper chain.** The collector, frame identity, footprint coverage, operand and nested-call locality, coherence and prefix APIs are sound as stated for their declared domains.\n\nThey are not yet connected to actual package expression functions or the writable-alias check. Two things should change now because they are cheap today and expensive later (F1, F2); the rest are honestly open joins, listed separately.\n\n**Target:** `e8f58dd39677c4aa338d2c8bab342bca1e7608f5`, read-only, Read/Glob/Grep only. I read AGENTS.md, oracle.md, the language.md sections on functions, procedures, packages and named associations, both design docs, all listed Lean files, and the native declarations and bodies named below. Nothing was built, proved or run; \"passes\" below is your stated evidence, not mine.\n\n## Findings\n\n### F1 \u2014 Medium: `PackageFunction.LocalOn` is weaker than the locality block-bodied routines consume\n\n- **Where:** `ScalarExpressionFunctionBody.lean:154-156` (definition), `:185`, `:219-246`; `ScalarCallReadEffectCalls.lean:105-141`. Compare `PackageLowering.lean:121-125` and `PackageDefinitions.lean:100-125`.\n- **Reasoning:** `LocalOn` is conditional on `schema.Fits first`, `schema.Fits second` and `ArgumentsFit`. `SharedEnvironment.LocalOn.functions` is unconditional, and `RoutineDefinition.execute_local` requires it of every earlier callee. The only adapter is library \u2192 prefix (`ofLibrary`).\n- **Example:** routine 1 is `function E (X : in T) return T is (X + S);`, routine 2 is a block-bodied function or procedure with `V := E (X);`. That is admitted (language.md 916-918, 935-944). Routine 2 executes through `SharedEnvironment` and `summaryBody` (`ScalarCallSelectedBodies.lean:61-67`), so E must sit in that environment with unconditional locality. `Prefix.Valid` cannot supply it.\n- **Impact:** none on current claims. For delivery, this composition cannot close without re-threading the chain.\n- **Repair:** delete the three premises. Every existing proof already discards them (`:185` is `intro left right _ _ inputs _ same`; `bodies_agree` only passes them through). The expression-body case does not need them either: seeds are constants, and `complete_agrees` uses `Fits` only to feed `packageLocalOn`. A reverse adapter (`run` \u2192 `functions` via `getD`) is then about ten lines.\n- **Caveat:** I could not determine which route you intend for block bodies. If they will be rebuilt over `Prefix.bodies`, record that and the current form suffices.\n\n### F2 \u2014 Low, but indispensable: coherence speaks about a different read than the native check consults\n\n- **Where:** `ScalarCallReadEffectCoherence.lean:12-13, 149-158`; `ScalarReadEffects.lean:93-97`; native `silver_output_profile.adb:7624-7629, 7654-7655, 7724-7730`.\n- **Reasoning:** `complete_coherent` equates the watched bit with the mask bit of the same watched read. The native private-state branch tests `not Sibling.Reads (Writable.State)`, where `Sibling.Reads` came from the `Ordinary_Input` (unwatched) read. Bridging needs `stateReads` to be watch-independent at `complete` level. Only the leaf lemma `objectRead_watch_independent` exists; it is not lifted through `bindingRead`, `calleeRead` or `complete`.\n- **Impact:** \"coherence passes\" is true but does not yet reach the code path it justifies.\n- **Repair:** one structural lemma mirroring the coherence file, giving `(complete {ctx with watch := w} t e).stateReads = (complete ctx t e).stateReads`. Then state the corollary actually used: the watched bit under `some w` equals the unwatched mask at `privateStateOf lib (some w)`.\n\n### F3 \u2014 Low: `PackageHeader.function` ignores seed reads\n\n- **Where:** `ScalarExpressionFunctionPackage.lean:133-141`.\n- **Reasoning:** `reads` covers only the body, and `specification` is an arbitrary `List LocalInitializer`. Locality is false for a seed with a global layout that reads a private cell.\n- **Impact:** no theorem is wrong, because no `LocalOn` theorem for `function` exists yet. The eventual one must restrict seeds.\n- **Repair:** fix seeds to `(specificationSeeds rows).map ConstantSeed.initializer`. Those are snapshots and literals at `constantLayout` (`ApplicationPackageConstantSeeds.lean:30-36`), so `initializeLocals_agreement` applies with an empty read set.\n\n## Answers to the hard questions\n\n1. **Frame identity: sound.** `stateIndex_private` uses `privateStateOf_unique` for both hit and absence, with first-match on both sides and no uniqueness assumption. Identity is defining span plus kind; current slots only select a row and are never used as private IDs. Qualified rows give `none` and `noReads`. One small join remains: native passes the reference's qualifier (`adb:1355-1357, 5195-5197`), Lean uses the row's. They agree on a hit by both lookup models (`silver_scalar_expressions.adb:18-26`, `adb:605-612`).\n2. **Collector: complete and flat.** It covers scalar and Boolean names, Image, Character index, slice, replace, all three comparisons, Boolean-array subscripts, callee `May_Read` and every written actual. Omitting array and text storage is justified: state and writable actuals are scalar only, and locality excludes arrays by shape and holds text in `base`. Exact equality with the native mask needs the constructive table (`materialize`); `PayloadFacts` gives uniqueness and root coverage only, not closure.\n3. **Induction: acyclic.** The body closes over `prior`, and `appendRoutine_valid` needs the new function's locality from `prior.Valid`. The evaluator is the original `evaluateAt (expressionActualOps caller)` used by `CheckedInteger`/`CheckedBoolean.evaluate`. Argument order, `none` results, both short-circuit operands and same-`SharedState` frames all compose.\n4. **Adapter and append/empty cases: correct.** Procedure slots (`none`) are vacuous. The expression body can satisfy locality over its admitted domain, given F3 and the open checks below. No such proof exists at this target.\n5. **Shape join: valid and sufficient, and it cannot come from `PayloadFacts`.** `ExpressionActual.Readable (.integer _)` is `True`, so `Readable` does not exclude `.indexed`. It needs a grammar-level invariant by the same depth induction as `depth_original`, from an empty `ctx.arrayTable`, callee formals with `typeId = 0` (`adb:1109-1113`), and leaf-condition shape. It must cover every nested entry, not just the root.\n6. **Watch independence: honest open join, not a false design.** The Lean grammars take no watch, so parsing, values and flows are independent by construction. What remains is F2 plus the certificate requirement in the next section.\n\n## Indispensable open integration checks (confirmed)\n\n- **Reader certificate for every watch.** The relocated `Output_Profile` certificate must relate native `(After, Reads)` to `(parse, complete \u27e8names, catalog, w\u27e9)` for all `w`, not only `Ordinary_Input`. `Valid_Read_Effect` (`adb:1125-1135`) says nothing about `Watched_Object` for a non-state watch, so the local-target branch (`adb:7657-7662`) rests entirely on this. It also discharges `Value.After = Sibling.After`.\n- **`OutputReadEffects.Checked` has no instance** at this target (`ScalarOutputCallEffects.lean:148-152`).\n- **Prefix\u2013metadata alignment for routines.** `Prefix.Matches` covers locals only, and `readPackage` takes `prior` free. Three facts are needed, preserved across `finish`:\n  - `prior.routines.length = info.completed`; otherwise Lean and `Valid_Function_Head` (`adb:1030-1037`) disagree on self and forward calls.\n  - Per-slot kind, `firstFormal` and signature agreement.\n  - `f.reads \u2286 info.effectCells (routineAt (i+1)).mayRead`, which is exactly the `earlier` premise at `ScalarCallReadEffectFootprints.lean:134`.\n- **One routine-index space** shared by `Prefix.routines`, summary-library entries and native routine ids, with expression functions present in all three.\n- **Concrete grammars.** `Readers.Original` is still a hypothesis on an abstract `grammars` family in `readPackage_*`. `packageFunction_sound` still assumes `names`, `entry`, `load`, `domains` and `schemaValid`.\n- **Exact native mask equality.** `Value.Reads.State_Reads` (`adb:10629`) must equal `(bodyReads body).stateReads`, including canonical masks, which needs `Routine.Typed` for `mayRead`.\n\n## Not validated\n\n- Lean type-checking and axiom status, and GNATprove status of any native contract.\n- The grammar combinators (`objects`, `elements`, `primaries`, `InheritedAt`), the Lean `routineFrame`, and the summary-library path.\n- A line-level audit of the native text and condition readers. I confirmed watch threading through the integer chain, `Boolean_Component`, `Read_Boolean_Leaf`, `Read_Function_Input`, `Read_Input_Step` and `Read_User_Call`; for the rest only by grep.\n- That pooled coordinates keep spans disjoint across units. I inferred it from `unitLayout` and comments.\n\n`complete_agrees`, `complete_covered`, `complete_coherent`, `appendRoutine_valid` and `ofLibrary_valid` have no callers at this target. They are proved helper scope, not feature completion or source correspondence.",
+    "ttft_ms": 3519,
+    "type": "result",
+    "duration_ms": 946019,
+    "uuid": "7b4adc61-2037-45be-ba36-9ea9e15e03a0",
+    "ttft_stream_ms": 2963,
+    "time_to_request_ms": 2293,
+    "first_content_frame_ms": 2970,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "model_usage_since_last_result": {
+      "claude-fable-5-2": {
+        "inputTokens": 124,
+        "outputTokens": 91001,
+        "cacheReadInputTokens": 11892588,
+        "cacheCreationInputTokens": 402557,
+        "webSearchRequests": 0,
+        "costUSD": 12.4604616,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 74772,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 402557,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "credential_expires_at": "2026-12-09T03:05:29.622Z"
+  }
+}

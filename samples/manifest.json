@@ -2888,7 +2888,6 @@
         "named_integer_subtype",
         "scalar_function",
         "scalar_function_call",
-        "named_integer_variable",
         "integer_expression",
         "integer_image",
         "string_concatenation",
@@ -2896,11 +2895,12 @@
         "statement_sequence"
       ],
       "application_functions": [
-        "Subtract"
+        "Subtract",
+        "Keep"
       ],
       "specification": "../language.md#named-scalar-argument-associations",
       "expected": {
-        "stdout": "Positional: 2\nNamed, reordered: 2\nMixed: 2\nReversed values:-2\n",
+        "stdout": "Positional: 2\nNamed, reordered: 2\nMixed: 2\nReversed values:-2\nNested: 2\n",
         "stderr": "",
         "exit_status": 0
       }
@@ -3251,6 +3251,31 @@
       },
       "expected": {
         "stdout": "initially empty\nqueue full\n 11\n 22\n 33\nqueue empty\nfinally empty\n",
+        "stderr": "",
+        "exit_status": 0
+      }
+    },
+    {
+      "source": "rosetta_function_definition.adb",
+      "capabilities": [
+        "main_procedure",
+        "spark_mode_on",
+        "runtime_context",
+        "named_integer_subtype",
+        "scalar_function",
+        "scalar_function_call",
+        "integer_expression",
+        "integer_image",
+        "string_concatenation",
+        "expression_output",
+        "statement_sequence"
+      ],
+      "application_functions": [
+        "Multiply"
+      ],
+      "specification": "../language.md#small-nonrecursive-scalar-functions",
+      "expected": {
+        "stdout": " 42\n-42\n 42\n 0\n-1000000\n",
         "stderr": "",
         "exit_status": 0
       }

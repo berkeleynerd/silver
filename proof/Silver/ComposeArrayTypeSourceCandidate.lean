@@ -1,5 +1,6 @@
 module
 
+public import Silver.ComposeBoundIntegerReaderSource
 public import Silver.ComposeArrayTypeNative
 public import Silver.SourceDeclarations
 public import Silver.NativeTypeSpanSourceParts
@@ -30,7 +31,7 @@ abbrev ArrayTypeHelperTranslationFor (tokens : List String) : Prop :=
   functionHeader "array_type_declaration_at" "is" tokens = some (expectedTokens
     "(Text : String; State : Parser_State; Arguments : Boolean) return Parser_State") ∧
   BooleanDeclarationNative.SourceChecks.ordinaryFunction "array_type_declaration_at" tokens =
-    some Expressions.arrayTypeDeclarationBody.render
+    some BoundIntegerReader.arrayType.2
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 10000000
@@ -58,8 +59,8 @@ private theorem checked_type_declaration_headers :
 
 private theorem checked_type_declaration_body :
     BooleanDeclarationNative.SourceChecks.ordinaryFunction "array_type_declaration_at" Output.SourceShape.outputImplementation =
-      some Expressions.arrayTypeDeclarationBody.render := by
-  simp only [Expressions.arrayTypeDeclarationBody, StringNative.Body.render,
+      some BoundIntegerReader.arrayType.2 := by
+  simp only [BoundIntegerReader.arrayType, Expressions.arrayTypeDeclarationBody, StringNative.Body.render,
     StringNative.Command.list, List.foldr, StringNative.guard,
     StringNative.Command.render, StringNative.Command.renderElse]
   decide +kernel

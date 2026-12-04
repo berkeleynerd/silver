@@ -1,65 +1,47 @@
 module
 
-public import Silver.ApplicationPackageDeclarationsObjectNative
-public import Silver.ComposeBooleanDeclarationSource
+public import Silver.ScalarInitializerPackageObjectSource
+public import Silver.ScalarOutputReaderSource
 
 @[expose] public section
 
-/-! Complete original Object syntax and the scalar-call default specialization.
-The candidate below is a focused witness; authoritative certified token streams
-must separately satisfy this same predicate at integration. -/
 namespace Silver.ApplicationPackageDeclarations.ObjectSourceChecks
-open Silver.SourceBridge
+open SourceBridge ScalarFunctions.Initializers
 
 abbrev ordinaryFunction := Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction
+abbrev objectHeader := PackageObjectNative.headerTokens
 
-def objectHeader : List String := expectedTokens "(Text : String; Frame : Parser_State; Info : Packages.Metadata;\n      Local : Boolean := False) return Package_Object_Result\n     with Global => null,\n       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length\n         and then Valid_State (Text, Frame),\n       Post => Valid_State (Text, Package_Object_At'Result.Frame)\n         and then Package_Object_At'Result.Init_First <= Text'Last + 1\n         and then Package_Object_At'Result.Init_After <= Text'Last + 1\n         and then (Package_Object_At'Result.Frame.Position = 0\n           or else Package_Object_At'Result.Frame.Position > Frame.Position)"
+def constraintRecord := expectedTokens "record After : Literal_Position; Bounds : Scalars.Interval; end record"
+def staticRecord := expectedTokens "record After : Literal_Position := 0; Value : Boolean := False; end record"
+def scalarRecord := expectedTokens "record After : Literal_Position; Bounds : Silver_Scalars.Interval; Operands : Operand_Count; Static : Boolean; Reads : Read_Effect; end record"
 
-def objectRecord : List String := expectedTokens "record\n      Frame : Parser_State := Invalid_State;\n      Name : Packages.Name_Span := Packages.No_Name;\n      Mark : Package_Type_Result := Invalid_Package_Type;\n      Init_First, Init_After : Literal_Position := 0;\n      Initial_Bounds : Scalars.Interval := Scalars.Empty;\n      Constant_Object, Boolean_Value : Boolean := False;\n   end record"
+def integerDeclaration : List String :=
+  ScalarExpression.Native.OutputReader.Helper.expression.header ++
+  expectedTokens "with Global => null, Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then" ++
+  expectedTokens "Position <= Text'Last + 1 and then Valid_Read_Inputs (Text, Exec_Context, Facts, Catalog) and then" ++
+  expectedTokens "Scalar_Expressions.Valid_Environment (Text, Names) and then Valid_Name_State (Text, Mask_First, Mask_After) and" ++
+  expectedTokens "then Silver_Array_Bindings.Valid_Metadata (Text, Arrays), Static => Same_Read_Tables (Exec_Context, Catalog," ++
+  expectedTokens "Names, Arrays, Elaborating, Declaration_Count)), Post => (Runtime => Read_Integer_Expression'Result.After = 0 or" ++
+  expectedTokens "else (Read_Integer_Expression'Result.After in Position + 1 .. Text'Last + 1 and then" ++
+  expectedTokens "Read_Integer_Expression'Result.Operands > 0), Static => Valid_Result_Reads (Catalog, Watch," ++
+  expectedTokens "Read_Integer_Expression'Result.After, Read_Integer_Expression'Result.Reads)), Subprogram_Variant => (Decreases =>" ++
+  expectedTokens "(Text'Last + 1) - Position, Decreases => 20)"
 
-def constraintRecord : List String := expectedTokens "record\n      After : Literal_Position;\n      Bounds : Scalars.Interval;\n   end record"
-
-def staticRecord : List String := expectedTokens "record\n      After : Literal_Position := 0;\n      Value : Boolean := False;\n   end record"
-
-def scalarRecord : List String :=
-  expectedTokens "record" ++
-  expectedTokens "After : Literal_Position;" ++
-  expectedTokens "Bounds : Silver_Scalars.Interval;" ++
-  expectedTokens "Operands : Operand_Count;" ++
-  expectedTokens "Static : Boolean;" ++
-  expectedTokens "end record"
-
-def scalarHeader : List String :=
-  expectedTokens "(Text : String; Position : Literal_Position; Names : Environment;" ++
-  expectedTokens "Mask_First : Literal_Position := 0; Mask_After : Literal_Position := 0;" ++
-  expectedTokens "Allow_Sign : Boolean := True;" ++
-  expectedTokens "Arrays : Silver_Array_Bindings.Metadata := Silver_Array_Bindings.Empty_Metadata;" ++
-  expectedTokens "Initials : Silver_Array_Bindings.Element_Array := Silver_Array_Bindings.Empty_Values;" ++
-  expectedTokens "Elaborating : Boolean := False;" ++
-  expectedTokens "Array_Reads : Array_Read_Mode := All_Elements)" ++
-  expectedTokens "return Expression_Result" ++
-  expectedTokens "with Global => null," ++
-  expectedTokens "Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length" ++
-  expectedTokens "and then Position <= Text'Last + 1 and then Valid_Environment (Text, Names)" ++
-  expectedTokens "and then Valid_Name_State (Text, Mask_First, Mask_After)" ++
-  expectedTokens "and then Silver_Array_Bindings.Valid_Metadata (Text, Arrays)," ++
-  expectedTokens "Post => Read_Expression'Result.After = 0" ++
-  expectedTokens "or else (Read_Expression'Result.After in Position + 1 .. Text'Last + 1" ++
-  expectedTokens "and then Read_Expression'Result.Operands > 0)," ++
-  expectedTokens "Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 3)"
-
+/-- Each stage consumes its predecessor's typed frame. The same tree renders
+Package_Object_At and executes its rejection and return paths with the original
+Local and Catalog arguments. The global Integer branch omits the remaining
+arguments of Output_Profile.Read_Integer_Expression. -/
 structure Checked (profile scalarSpec : List String) : Prop where
-  wellFormed : ObjectNative.body.wellFormed ObjectNative.functionNames = true
-  bodyScopes : ObjectNative.body.scoped ObjectNative.scope = true
-  named : ObjectNative.body.namedCorrect ObjectNative.functionParameters = true
-  bodySource : ordinaryFunction "package_object_at" profile = some (ObjectNative.body.render ObjectNative.functionNames)
-  headerSource : functionHeader "package_object_at" "is" profile = some objectHeader
-  objectType : Silver.Lexical.SourceBridge.recordDeclaration "package_object_result" profile = some objectRecord
-  invalidObject : Source.declaration "invalid_package_object" profile = some
-    (expectedTokens "constant Package_Object_Result := (others => <>)")
+  object : PackageObjectNative.Checked profile
+  stages : ∀ calls text frame info localObject catalog,
+    PackageObjectNative.run calls text frame info localObject catalog =
+      ((PackageObjectNative.parsed calls (PackageObjectNative.initial calls text frame info localObject catalog)).map
+        (PackageObjectNative.finish calls)).getD {}
   constraintType : Silver.Lexical.SourceBridge.recordDeclaration "scalar_constraint_result" profile = some constraintRecord
   staticType : Silver.Lexical.SourceBridge.recordDeclaration "static_boolean_result" profile = some staticRecord
   scalarType : Silver.Lexical.SourceBridge.recordDeclaration "expression_result" scalarSpec = some scalarRecord
-  scalarSpecialization : functionHeader "read_expression" ";" scalarSpec = some scalarHeader
+  scalarDeclaration : functionHeader "read_integer_expression" ";" profile = some integerDeclaration
+  scalarSpecialization : functionHeader "read_integer_expression" "is" profile =
+    some ScalarExpression.Native.OutputReader.Helper.expression.header
 
 end Silver.ApplicationPackageDeclarations.ObjectSourceChecks

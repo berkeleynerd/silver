@@ -1,5 +1,106 @@
 # Session memory
 
+## 2026-12-04 — Scalar-expression review repair delivered for owner review
+
+The owner-authorized repair to [PR #466](https://github.com/berkeleynerd/silver/pull/466)
+now covers the actual sequential output assignments in both procedure paths,
+all five closed single-file source checks, and the expression-function and
+report-policy corrections. The complete incremental Linux Lean/source audit
+and the independently reconciled regression inventory cover implementation
+`b8d8e04727`. The native input comparison preserves the applicable
+earlier compiler proof.
+[Response and validation](reviews/review-c266f90cd0-gemini-response.md)
+
+The feature merge remains the owner's decision. The portfolio-latency
+investigation [#475](https://github.com/berkeleynerd/silver/issues/475)
+stays Backlog under #373. CLI memory was disabled and was not updated.
+
+## 2026-12-03 — Repair Gemini's scalar-expression review findings
+
+After receiving the external review of PR #466 at `c266f90cd0` and the
+implementing assessment, the owner instructed **“Proceed.”** Repair the
+sequential-output correspondence gap in both Main-local and package procedure
+paths, reconcile specification/report-policy and current-status wording, add
+the five targeted regression controls and retain the single endpoint's existing
+source gates. Findings [#472](https://github.com/berkeleynerd/silver/issues/472),
+[#473](https://github.com/berkeleynerd/silver/issues/473) and
+[#474](https://github.com/berkeleynerd/silver/issues/474) remain part of the
+already-authorized #444 / #465 delivery. PR #466 returns to draft while these
+repairs and their validation are outstanding.
+
+The [response](reviews/review-c266f90cd0-gemini-response.md) records the proof
+scope, test batch and validation order. Establish focused full-domain success,
+independent proof review and complete incremental Lean/source/module/axiom
+assurance; reconcile affected tests and retain native evidence only when its
+inputs still match. No Oracle, admitted-domain or tool-contract weakening,
+unnecessary cold rebuild or solver-policy change is authorized. The broader
+premise-witness project stays deferred; the solver-portfolio observation is
+Backlog [#475](https://github.com/berkeleynerd/silver/issues/475) under #373.
+Feature merge remains a separate owner decision. The eight-CPU allocation and
+stop-Worca instruction remain; CLI memory was not updated.
+
+## 2026-12-03 — Scalar expression delivery for owner review
+
+The owner instructed the team to proceed through validation and a reviewable
+PR for the scalar expression batch authorized on November 30. The delivery
+includes ordinary checked Integer operators, nested typed scalar calls,
+declaration initializers and bounded expression functions. The Linux
+assurance and regression reviews are complete. The implementation is on
+PR #466 for the owner's separate merge decision. The existing Ravenscar and
+Jorvik order remains recorded in the roadmap. CLI memory was disabled.
+[PR #466](https://github.com/berkeleynerd/silver/pull/466)
+[Delivery scope and evidence](scalar-expression-calls.md#delivery-assurance-and-validation)
+[Roadmap](../roadmap.md#near-term-feature-queue)
+
+## 2026-12-02 — Diagnose solver limits and repair contracts first
+
+The owner requested a summary of native solver timeout/memory failures and
+agreed to **repair missing contract facts first**. The owner noted that a
+4 GB per-solver allowance is reasonable with the host's eight-CPU, 64 GB
+allocation. Retain the existing limits for the first repaired-helper comparison;
+then evaluate a focused 4,000 MiB (`--memlimit=4000`) comparison if a complete helper still hits
+its memory cap. This records the agreed order and resource preference, not a
+completed experiment or a global/application proof-policy change.
+
+The [diagnosis and focused results](evidence/scalar-expression-calls-444-20261130/resources-20261202/README.md)
+distinguish per-solver limits, unknown results and unrecorded historical host
+memory. Continue #444 / PR #466, preserving all admitted domains and required
+obligations. The eight-CPU allocation, stop-Worca instruction and separate
+feature merge decision remain. CLI memory was not updated.
+
+## 2026-11-30 — Resume scalar-expression delivery after the service restart
+
+The owner instructed **“Please proceed.”** after the saved restart checkpoint.
+Resume the authorized #444 / PR #466 implementation, focused contracts,
+source-correspondence work and final delivery validation. The final native
+helper success remains retained; it does not need an identical rerun. Reconcile
+the saved proof/evidence commits and disposition the completed call-effects
+review before enabling the affected call paths.
+
+The restarted Linux host reports eight CPUs, with allowed guest CPUs 0–7 and
+no stale managed reservations. Use the existing managed runners and affinity
+within that shared allocation. The feature remains incomplete; merge still
+requires a separate owner instruction. Worca remains stopped. CLI memory was
+not updated.
+
+## 2026-11-30 — Pause scalar-expression work for an sbx service restart
+
+The owner requested a safe pause for an sbx service restart and explicitly
+selected **“Let the proof finish”** for the active native helper check
+`20261130T173909-fceac5e5128f`. Start no new implementation or validation while
+draining that run. Save its actual terminal outcome, commit the current work,
+preserve the warm caches and managed evidence, and leave the workers idle until
+the owner resumes. This does not authorize a feature merge or change the
+remaining #444 assurance requirements.
+
+The local restart packet is `.silver/restart-checkpoints/20261130-444/README.md`
+in the repository root, outside `tmp/` on the persistent host mount. It records
+the worktrees, verified and unverified proof branches, source snapshots, scratch
+archives, supplementary Git bundle and next checks. The root checkout has
+unrelated local changes and must not be reset. Keep the worktrees and their warm
+caches in place, and recheck managed runs and the eight-CPU allocation after
+restart. The stop-Worca instruction remains. CLI memory was not updated.
+
 ## 2026-11-30 — Scalar expression calls and ordinary operators selected
 
 After the planning cleanup merged, the owner asked which proposal to select
@@ -8,6 +109,12 @@ first, accepted the recommendation of
 **“Proceed.”** This authorizes its capability planning, implementation, focused
 checks, complete native and Lean/actual-source assurance, relevant Rosetta
 samples and independent review, through a reviewable delivery PR.
+
+The owner additionally authorized **Claude Fable 5.2 Max** reviews of proof
+designs. The lead requested a read-only review of nested call interpretation,
+initializer snapshots and original-source correspondence before the dependent
+implementation. This adds an independent design opinion; it does not replace
+the focused contracts, complete assurance or final implementation review.
 
 The batch covers scalar calls in executable expression positions and nested
 actuals, ordinary operator spelling, unary signs and Integer `abs`. Main/local

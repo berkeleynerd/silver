@@ -42,8 +42,11 @@ private theorem cell_contained (context : ParseContext) (facts : ActiveFlow) (in
       split at checked
       · intro value within
         exact Integer.Interval.included_sound (by rwa [← includedCheck_model]) within
-      · have same := of_decide_eq_true checked
-        exact fun value within => same ▸ within
+      · split at checked
+        · intro value within
+          exact Integer.Interval.included_sound (by rw [← includedCheck_model]; exact (Bool.and_eq_true_iff.mp checked).2) within
+        · have same := of_decide_eq_true checked
+          exact fun value within => same ▸ within
 
 /-- Follows the Ada expression on every allocated flow cell. The zero-count
 case and initially empty immutable captures use the same proof. -/
@@ -53,9 +56,9 @@ theorem flow_import_domain (context : Predicate.Native.Context) (facts : ActiveF
   obtain ⟨extent, cells⟩ := (flowValidCheck_meaning _ _).mp checked
   change facts.count = context.scalarNames.length at extent
   refine ⟨storage.path, ⟨extent, ?_⟩, ?_, ?_, ?_⟩
-  · intro index positive bounded immutable declared
+  · intro index positive bounded immutable declared fixed
     have accepted := cells index positive (by simpa only [extent] using bounded)
-    simpa [flowCellCheck, Predicate.Native.Context.model, immutable, Nat.not_lt.mpr declared] using accepted
+    simpa [flowCellCheck, Predicate.Native.Context.model, immutable, Nat.not_lt.mpr declared, Int.not_lt.mpr fixed] using accepted
   · intro index bounds found
     exact storage.intervals bounds (stored_range found).1
   · intro index target found
@@ -76,14 +79,76 @@ theorem flow_import_domain (context : Predicate.Native.Context) (facts : ActiveF
         List.getElem?_eq_getElem inside]
       rfl
     exact ⟨_, get, cell_contained context.model facts index (cells index positive (by simpa only [extent] using bounded))⟩
-  · intro index bounds mutable found
-    simp only [ScalarExpression.mutability, Bool.and_eq_true, decide_eq_true_eq] at mutable
-    obtain ⟨⟨positive, bounded⟩, writable⟩ := mutable
-    have accepted := cells index positive (by simpa only [extent] using bounded)
-    simp only [flowCellCheck, Predicate.Native.Context.model, writable, ↓reduceIte, Bool.and_eq_true,
-      Bool.not_eq_true'] at accepted
+  · intro index bounds needed found
+    have positive : 0 < index := by
+      by_cases zero : index = 0
+      · simp [zero, ActiveFlow.model] at found
+      · exact Nat.pos_of_ne_zero zero
+    have inside : index ≤ facts.count := by
+      by_cases fits : index ≤ facts.count
+      · exact fits
+      · have absent : facts.model.scalars index = none := ActiveFlow.ranges_outside facts.values index (Or.inr (Nat.lt_of_not_ge fits))
+        exact False.elim (by rw [absent] at found; contradiction)
+    have accepted := cells index positive inside
+    change flowCellCheck context.model facts index = true at accepted
     rw [← (stored_range found).2]
-    exact accepted.1
+    cases writable : (ScalarExpression.binding context.scalarNames index).mutable with
+    | true =>
+      simp only [flowCellCheck, Predicate.Native.Context.model, writable, ↓reduceIte, Bool.and_eq_true, Bool.not_eq_true'] at accepted
+      exact accepted.1
+    | false =>
+      rcases needed with mutable | ⟨declared, wide⟩
+      · simp only [ScalarExpression.mutability, writable, Bool.and_false, Bool.false_eq_true] at mutable
+      · simp only [flowCellCheck, Predicate.Native.Context.model, writable, Bool.false_eq_true, ↓reduceIte,
+          Nat.not_lt.mpr declared, wide, Bool.and_eq_true, Bool.not_eq_true'] at accepted
+        exact accepted.1
+
+private theorem included_of_contains {value bounds : Integer.Interval}
+    (inside : ∀ x, value.Contains x → bounds.Contains x) : includedCheck value bounds = true := by
+  rw [includedCheck_model]
+  by_cases empty : value.upper < value.lower
+  · simp [Integer.Interval.included, Integer.Interval.isEmpty, empty]
+  · have ordered := Int.le_of_not_gt empty
+    have low := inside value.lower ⟨Int.le_refl _, ordered⟩
+    have high := inside value.upper ⟨ordered, Int.le_refl _⟩
+    simp only [Integer.Interval.included, Integer.Interval.isEmpty, empty, decide_false, Bool.false_or,
+      decide_eq_true_eq]
+    exact ⟨low.1, high.2⟩
+
+/-- Every abstractly valid flow also passes the actual per-slot test, including
+immutable proper intervals, exact singleton declarations and empty loop ranges. -/
+theorem flow_model_accepts (context : Predicate.Native.Context) (facts : ActiveFlow)
+    (valid : Predicate.Native.ValidFlow context facts) : flowValidCheck context.model facts = true := by
+  have ready := valid.2
+  have count := ready.compatible.count
+  refine (flowValidCheck_meaning _ _).mpr ⟨count, ?_⟩
+  intro index positive active
+  have bounded : index ≤ context.scalarNames.length := count ▸ active
+  obtain ⟨current, found, inside⟩ := ready.contained index _ (ScalarMetadata.flowBounds_active _ _ positive bounded)
+  have get := (stored_range found).2
+  subst current
+  have incl := included_of_contains inside
+  cases writable : (ScalarExpression.binding context.scalarNames index).mutable with
+  | true =>
+      have mutableSlot : ScalarExpression.mutability context.scalarNames index = true := by
+        simp [ScalarExpression.mutability, positive, bounded, writable]
+      have live := ready.mutableNonempty index _ mutableSlot found
+      simpa [flowCellCheck, Predicate.Native.Context.model, writable] using And.intro live incl
+  | false =>
+      by_cases lexical : context.declarationCount < index
+      · simpa [flowCellCheck, Predicate.Native.Context.model, writable, lexical] using incl
+      · have declared := Nat.le_of_not_gt lexical
+        by_cases wide : (ScalarExpression.binding context.scalarNames index).bounds.lower <
+            (ScalarExpression.binding context.scalarNames index).bounds.upper
+        · have live := ready.nonempty index _ (.inr ⟨declared, wide⟩) found
+          simpa [flowCellCheck, Predicate.Native.Context.model, writable, lexical, wide] using And.intro live incl
+        · have exactCell := ready.compatible.immutable index positive bounded writable declared (Int.le_of_not_gt wide)
+          simpa [flowCellCheck, Predicate.Native.Context.model, writable, lexical, wide] using exactCell
+
+theorem flow_import_domain_iff (context : Predicate.Native.Context) (facts : ActiveFlow)
+    (storage : FlowStorage facts) :
+    flowValidCheck context.model facts = true ↔ Predicate.Native.ValidFlow context facts :=
+  ⟨flow_import_domain context facts storage, flow_model_accepts context facts⟩
 
 theorem body_import_domain (text : Source) (context : Predicate.Native.Context) (scan : BodyScan)
     (storage : FlowStorage scan.facts) (checked : bodyValidCheck text context.model scan = true) :

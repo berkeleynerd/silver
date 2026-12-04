@@ -1,0 +1,330 @@
+[
+  {
+    "run_id": "20261202T045310-d2a9003428ca",
+    "task": "#444",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallConditionNativeModelFragmentTrial"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2"
+    },
+    "outcome": "success",
+    "duration_seconds": 779.736563534,
+    "failure_keys": []
+  },
+  {
+    "run_id": "20261202T045343-52208a14e2db",
+    "task": "#444",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarControlGuardNames",
+      "Silver.ScalarExpressionFunctionPackageUnitPrefix"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410"
+    },
+    "outcome": "failure",
+    "duration_seconds": 597.732695686,
+    "failure_keys": [
+      "lean:build:Silver/ScalarExpressionFunctionPackageUnitPrefix.lean:50:8:Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "lean:build:Silver/ScalarExpressionFunctionPackageUnitPrefix.lean:53:82:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarExpressionFunctionPackageUnitPrefix.lean:55:4:Type mismatch: After simplification, term",
+      "lean:build:Silver/ScalarExpressionFunctionPackageUnitPrefix.lean:57:44:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarExpressionFunctionPackageUnitPrefix.lean:58:8:Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    ]
+  },
+  {
+    "run_id": "20261202T045357-0084e2e305c2",
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ApplicationPackageDeclarationsObjectSourceCandidate",
+      "Silver.ApplicationPackageDeclarationsSpecificationSourceCandidate"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "outcome": "success",
+    "duration_seconds": 230.824658897,
+    "failure_keys": []
+  },
+  {
+    "run_id": "20261202T045832-1bb8ed1ccc6c",
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerPackageGlobalBridge"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "outcome": "failure",
+    "duration_seconds": 1282.82159655,
+    "failure_keys": [
+      "lean:build:Silver/ScalarInitializerPackageGlobalBridge.lean:19:60:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarInitializerPackageGlobalBridge.lean:21:36:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarInitializerPackageGlobalBridge.lean:22:35:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarInitializerPackageGlobalBridge.lean:25:54:Application type mismatch: The argument",
+      "lean:build:Silver/ScalarInitializerPackageGlobalBridge.lean:28:71:Application type mismatch: The argument"
+    ]
+  },
+  {
+    "run_id": "20261202T050522-1d12044ba227",
+    "task": "#444",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarControlGuardNames",
+      "Silver.ScalarExpressionFunctionPackageUnitPrefix"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410"
+    },
+    "outcome": "success",
+    "duration_seconds": 27.175942008,
+    "failure_keys": []
+  },
+  {
+    "run_id": "20261202T050745-2712a3a769a6",
+    "task": "#444",
+    "kind": "lean",
+    "scope": [
+      "Silver.PredicateNativeScalarHelpers",
+      "Silver.PredicateStructuralGuards"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2"
+    },
+    "outcome": "failure",
+    "duration_seconds": 39.660502789,
+    "failure_keys": [
+      "lean:build:Silver/PredicateStructuralGuards.lean:162:2:Missing cases:",
+      "lean:build:Silver/PredicateStructuralGuards.lean:176:2:Missing cases:",
+      "lean:build:Silver/PredicateStructuralGuards.lean:209:2:Missing cases:",
+      "lean:build:Silver/PredicateStructuralGuards.lean:270:51:Tactic `decide` failed for proposition"
+    ]
+  },
+  {
+    "run_id": "20261202T050926-19cb110e3c54",
+    "task": "#444",
+    "kind": "lean",
+    "scope": [
+      "Silver.PredicateNativeScalarHelpers",
+      "Silver.PredicateStructuralGuards"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2"
+    },
+    "outcome": "failure",
+    "duration_seconds": 14.60215077,
+    "failure_keys": [
+      "lean:build:Silver/PredicateStructuralGuards.lean:220:28:Invalid pattern: Not enough arguments to `declarations`; expected 1 explicit argument",
+      "lean:build:Silver/PredicateStructuralGuards.lean:273:51:Tactic `decide` failed for proposition",
+      "lean:build:Silver/PredicateStructuralGuards.lean:283:67:Tactic `decide` failed for proposition",
+      "lean:build:Silver/PredicateStructuralGuards.lean:293:61:Tactic `decide` failed for proposition",
+      "lean:build:Silver/PredicateStructuralGuards.lean:307:86:Tactic `decide` failed for proposition"
+    ]
+  },
+  {
+    "run_id": "20261202T050953-7c835656e010",
+    "task": "#444",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerApplicationExecution"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "outcome": "failure",
+    "duration_seconds": 822.857408782,
+    "failure_keys": [
+      "lean:build:Silver/ApplicationPackageDeclarationsSpecificationBranchImports.lean:109:15:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+      "lean:build:Silver/ApplicationPackageDeclarationsSpecificationBranchImports.lean:110:49:Unknown identifier `ObjectNative.body.eval`",
+      "lean:build:Silver/ApplicationPackageDeclarationsSpecificationBranchImports.lean:115:2:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+      "lean:build:Silver/ApplicationPackageDeclarationsSpecificationBranchImports.lean:120:23:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+      "lean:build:Silver/ApplicationPackageDeclarationsSpecificationBranchImports.lean:122:8:Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+      "lean:build:Silver/ApplicationPackageDeclarationsSpecificationBranchImports.lean:123:2:No goals to be solved",
+      "lean:build:Silver/ScalarExpressionSourceChecks.lean:172:12:Tactic `decide` proved that the proposition",
+      "lean:build:Silver/ScalarExpressionSourceChecks.lean:24:52:Tactic `decide` proved that the proposition",
+      "lean:build:Silver/ScalarExpressionSourceChecks.lean:56:4:Tactic `decide` proved that the proposition",
+      "lean:build:Silver/ScalarExpressionSourceChecks.lean:57:4:Tactic `decide` proved that the proposition",
+      "lean:build:Silver/ScalarExpressionSourceChecks.lean:89:49:Tactic `decide` proved that the proposition"
+    ]
+  },
+  {
+    "run_id": "20261202T051037-7e070ae86455",
+    "task": "#444",
+    "kind": "lean",
+    "scope": [
+      "Silver.PredicateNativeScalarHelpers",
+      "Silver.PredicateStructuralGuards"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2"
+    },
+    "outcome": "success",
+    "duration_seconds": 23.378021487,
+    "failure_keys": []
+  },
+  {
+    "run_id": "20261202T051538-a70e11e8a81d",
+    "task": "#444",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallConditionNativeCharacter"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2"
+    },
+    "outcome": "failure",
+    "duration_seconds": 42.235074756,
+    "failure_keys": [
+      "lean:build:Silver/ScalarCallConditionNativeCharacter.lean:24:62:Unknown identifier `characterRead`",
+      "lean:build:Silver/ScalarCallConditionNativeCharacter.lean:26:2:Unknown identifier `characterRead`",
+      "lean:build:Silver/ScalarCallConditionNativeCharacter.lean:65:92:unsolved goals"
+    ]
+  },
+  {
+    "run_id": "20261202T051730-f593f74df3f3",
+    "task": "#444",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarCallConditionNativeCharacterFragmentTrial"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2"
+    },
+    "outcome": "success",
+    "duration_seconds": 199.701630924,
+    "failure_keys": []
+  },
+  {
+    "run_id": "20261202T052116-2b6131c01a2a",
+    "task": "#463",
+    "kind": "lean",
+    "scope": [
+      "Silver.ApplicationPackageDeclarationsObjectSourceCandidate",
+      "Silver.ScalarInitializerPackageGlobalBridge"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/initializer-cells-463"
+    },
+    "outcome": "success",
+    "duration_seconds": 236.456782887,
+    "failure_keys": []
+  },
+  {
+    "run_id": "20261202T052136-f1e230e68c31",
+    "task": "#444",
+    "kind": "lean",
+    "scope": [
+      "Silver.PredicateNativeSourceChecks",
+      "Silver.ScalarCallConditionNativeModelContractCandidate"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410"
+    },
+    "outcome": "success",
+    "duration_seconds": 328.300572001,
+    "failure_keys": []
+  },
+  {
+    "run_id": "20261202T052422-2107823b4027",
+    "task": "#444",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerApplicationProgram"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "outcome": "failure",
+    "duration_seconds": 18.286089156,
+    "failure_keys": [
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:100:43:Unknown identifier `unit_total`",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:122:2:'change' tactic failed, pattern",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:139:73:Unknown identifier `bodyLength`",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:145:21:Ambiguous term",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:166:18:Ambiguous term",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:173:71:Unknown identifier `bodyLength`",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:178:77:Unknown identifier `bodyLength`",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:180:10:unexpected identifier; expected prec",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:182:63:unexpected identifier; expected ':'",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:184:90:unexpected identifier; expected ':'",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:191:101:unsolved goals",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:205:71:don't know how to synthesize placeholder for argument `text`",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:205:73:don't know how to synthesize placeholder for argument `exports`",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:205:75:don't know how to synthesize placeholder for argument `info`",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:211:10:unexpected token 'prefix'; expected '\u27e9'",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:211:16:unexpected token ','; expected ':'",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:221:19:unexpected token ','; expected ':'",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:40:109:unsolved goals",
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:42:11:Unknown identifier `PackageNative.packageHeader`"
+    ]
+  },
+  {
+    "run_id": "20261202T052557-eb976b234a0b",
+    "task": "#444",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerApplicationProgram"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "outcome": "failure",
+    "duration_seconds": 25.642865646,
+    "failure_keys": [
+      "lean:build:Silver/ScalarInitializerApplicationProgram.lean:223:8:invalid `\u25b8` notation, expected result type of cast is "
+    ]
+  },
+  {
+    "run_id": "20261202T052651-e86141cff791",
+    "task": "#444",
+    "kind": "lean",
+    "scope": [
+      "Silver.ScalarInitializerApplicationProgram"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/expression-function-source-464"
+    },
+    "outcome": "success",
+    "duration_seconds": 34.212729796,
+    "failure_keys": []
+  },
+  {
+    "run_id": "20261202T052757-ea1bb1854f56",
+    "task": "#444",
+    "kind": "lean",
+    "scope": [
+      "Silver.PredicateScalarGuardMeaning",
+      "Silver.ScalarCallConditionNativeBooleanLeaf",
+      "Silver.ScalarCallConditionNativeScalarFields"
+    ],
+    "worktree": {
+      "original": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2",
+      "resolved": "/home/canto/src/github.com/berkeleynerd/silver/tmp/condition-routing-444-dec2"
+    },
+    "outcome": "failure",
+    "duration_seconds": 17.537300607,
+    "failure_keys": [
+      "lean:build:Silver/PredicateScalarGuardMeaning.lean:155:41:Type mismatch"
+    ]
+  }
+]

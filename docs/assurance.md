@@ -82,18 +82,18 @@ native callees on successful and rejected paths, with their reached-state
 preconditions; the complete audit includes the concrete `Actual.modelImports`
 witness and `model_imports_nonempty` theorem.
 
-The [current capability checkpoint](bounded-library-packages.md#external-review-validation--2026-11-30)
+The [November 30 capability checkpoint](bounded-library-packages.md#external-review-validation--2026-11-30)
 separates complete proof evidence, regression applicability and readiness.
 The [earlier reconciliation](bounded-library-packages.md#final-delivery-reconciliation--2026-11-29)
 and its `bfe6f52743` closing verdict retain their original input scope. Examples
 exercise the universal/source argument below and do not replace it.
-`ApplicationPackageOriginalSourceAssurance` connects accepted native `Analyze`
-execution on the original specification/body/Main Bundle to source-derived
+On those recorded inputs, `ApplicationPackageOriginalSourceAssurance` connected
+accepted native `Analyze` execution on the original specification/body/Main Bundle to source-derived
 declaration and routine inventories, checked effects, initialization and runtime
-safety. It constructs the authoritative-source interpretation internally from
+safety. It constructed the authoritative-source interpretation internally from
 the native import meanings, preserving the same Bundle through parsing,
-generation, proof and build. The source witness carries syntax and reader
-relations; semantic checking and discharge are derived conclusions.
+generation, proof and build. The source witness carried syntax and reader
+relations. Semantic checking and discharge followed from those relations.
 
 The [assembled-chain review](reviews/review-packages-final-chain-43d569b217.md)
 identified two missing joins, repaired and independently reviewed in the
@@ -125,8 +125,41 @@ generation and build operations on the original Bundle, with one artifact whose
 execution agrees with every original reading. The separate closed import model
 establishes joint inhabitation of the package reader/library assumptions. Neither
 model verifies GNATprove or GNAT or removes the external-tool premises above.
-The package source endpoint and both models are imported by the whole-project
-root and covered by the [complete audit](evidence/bounded-library-packages-416-20261129/external-review-validation/lean-source-complete/README.md).
+That checkpoint's package source endpoint and both models were covered by its
+[complete audit](evidence/bounded-library-packages-416-20261129/external-review-validation/lean-source-complete/README.md).
+The current `ApplicationPackageOriginalSourceAssurance` and
+`ApplicationPackageModelImports` modules expose the retained pipeline in
+`ApplicationPackageOriginal.Model`. Its `Imports` supplies completion/Main
+libraries and reader identities. The physical package scanner is covered by
+the current source endpoint in the next paragraph.
+
+For the current expression-call language, `ScalarExpressionSourceEndpoints`
+assembles the worker-backed single-file and packed pipelines, and
+`ScalarExpressionCurrentSourceEndpoints` specializes their source gates to the
+actual compiler. Its namespace is
+`Silver.ScalarFunctions.Initializers.CurrentSource`.
+`CurrentSource.Correspondence` contains the predicate source checks and worker
+scanner interpretation. The `selected` and `single` theorems additionally return
+`CurrentSource.SingleSourceChecks`. Its five closed checks cover the
+Output_Profile selector body (`Single.Checked`), specification
+(`Single.SpecChecked`), routine metadata selectors (`Single.MetadataChecked`),
+profile source bridge (`Silver.SourceBridge.CheckedSource`) and native scalar
+specification (`Silver.Integer.NativeSourceChecks.CheckedSource`). The packed theorem returns
+`ApplicationPackageSourceBridge.Actual.CheckedSource`, pinning the current
+package declarations, completions, Main, statements and calls alongside the
+worker interpretation and checked execution on the same Bundle. The
+[delivery checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
+records validation of these current endpoints separately from the historical
+package checkpoint and retained model theorems.
+
+For the scalar calls in expressions delivered in [#444](scalar-expression-calls.md#delivery-assurance-and-validation), the package
+tool model has a separate consistency theorem. For each supplied compilation
+context, `CurrentTools.model_tool_contract` constructs operations satisfying
+its `ToolContract`. `PackedReaders.ofSource` takes the workers that interpret
+the selected scalar declarations and their native return contracts. The proof
+of the tool model assumes that reader interpretation for its context. A
+construction of a `PhysicalLibrary` for all raw worker arguments remains a
+separate claim. [Physical reader review and response](reviews/review-scalar-physical-library-20261202/README.md)
 
 ## Small nonrecursive scalar functions
 
@@ -143,8 +176,10 @@ establish that every definition, including an unused one, returns within its
 declared result type for every fitting tuple of formal arguments. The body
 executes in its own initialized local/formal frame and has no effects. Calls
 resolve only to earlier definitions; their argument expressions use the same
-incoming caller state. Integer calls expose their declared result interval,
-while Boolean calls export no predicate facts. Finite counted loops and the
+incoming caller state. For admission and the Lean call model, Integer calls
+expose their declared result interval, while Boolean calls export no predicate
+facts. This describes the information Silver uses to admit callers, not the
+complete hypotheses in a native solver task. Finite counted loops and the
 ordered definition construction retain termination without recursion.
 
 `Definition.obligations` includes local initializer, body and terminal-return
@@ -181,6 +216,22 @@ report envelope within the existing allocation. Its
 [bounded review](reviews/review-scalar-function-capacity-20261107.md) does not
 replace complete compiler proof or the final Lean/source audit.
 
+The [expression-call delivery](scalar-expression-calls.md) adds
+expression-function source forms under #464. The pinned producer can expose a
+visible expression body's defining equation and import earlier definitions
+transitively, even with `--no-inlining`. Those hypotheses are separate from
+Silver's declared-result abstraction and from required check records. An
+external Main calling a package-body completion uses its standard post and the
+producer's refinement mask; callers inside the package body may see the
+refinement. The [producer review and response](reviews/review-expression-function-producer-20261130.md)
+distinguish those source rules from the captured solver tasks and retain the
+observed search-cost increase. The [delivery checkpoint](scalar-expression-calls.md#delivery-assurance-and-validation)
+records original-source reading, full-domain body checks, complete modeled
+producer/check coverage and integrated endpoint validation. The existing explicit
+physical-tool completion premise below still applies. Matching normalized
+schemas do not permit
+substituting one physical task's success for another's.
+
 ## Small nonrecursive scalar procedures
 
 The [procedure delivery](scalar-procedures.md#delivery-assurance-and-validation)
@@ -196,6 +247,21 @@ only initialized locals and input-bearing formals. The source bridge must connec
 the actual sequential assignments to their common pre-output frame; it cannot
 replace those assignments with arbitrary initialized output values. Ordinary
 body checking starts writable Integer formals at their full declared ranges.
+
+For call-bearing prefixes, `OutputPrefix.execute` evaluates each original row
+in the current runtime, writes the matched formal immediately, and passes that
+runtime to the next row. Main-local `SourceAt.sequential_eq` derives equality
+with the checked frozen evaluation from the accepted row/slot sequence and
+source-derived read scope, including nested actuals and Integer-array cells.
+`ProcedureAt.outputAssignments` consumes this equality in `invocation`, while
+`LocalProcedure.run` uses the sequential executor. Package
+`Initialization.Original.enter_eq_frozen` derives the corresponding complete
+runtime equality from the reached source layout. `Initialization.enter` uses
+sequential execution, and both invocation entry and locality consume the
+equality. The original declarations supply these facts for every fitting
+invocation, including procedures that are never called. The external tool
+contract keeps its existing premises.
+[Review and validation](reviews/review-c266f90cd0-gemini-response.md)
 
 Calls check all inputs in the same incoming caller state. Every writable actual
 is a bare mutable scalar, and its declared range contains the complete formal
@@ -457,9 +523,10 @@ complete-shape checks to authoritative output tokens through
 the scalar-only subscript reader, array-aware RHS reader, flow overlay and
 indexed-assignment helpers; `ScalarExpressionSourceBridge` includes the indexed
 read helper bridge. `PredicateSourceChecks` requires authoritative complete
-source shapes, and `PredicateSourceBridge` combines those checks with executable
-refinements. The parsed meaning and retained obligations feed `Current` through
-the existing correspondence chain. A matching source pin or focused model proof
+source shapes. Current catalogue-aware assignments and scanners are connected
+through `ScalarExpressionCurrentSourceEndpoints`; the older equations retained
+in `PredicateSourceBridge` are conditional model lemmas. The parsed meaning and
+retained obligations feed `Current` through the current physical source reading. A matching source pin or focused model proof
 alone does not establish these actual-source conclusions; the frontend and
 interpretation premises described below still apply.
 
@@ -839,11 +906,15 @@ behind the interpreted-source premises without removing those premises or
 changing the endpoint statements. Exact token/source checks, applicable semantic
 equations and ordinary correspondence review remain required.
 [PredicateSourceBridge.lean](../proof/Silver/PredicateSourceBridge.lean)'s
-`checked_source` and `actual_source_correspondence` retain explicit
-`InterpretedSource` dependencies. `executable_correspondence` additionally
-requires `ExecutableRefinement`, whose public wrapper equalities require native
-verification. Neither matching pins nor inhabited model equations establish
-those executable facts.
+`checked_source` carries the current token checks. Its retained
+`interpreted_correspondence` and `executable_correspondence` theorems concern
+the older predicate model and require that model's explicit `InterpretedSource`
+equations; the latter also requires `ExecutableRefinement`. Current token
+checks do not establish those older equations. The admitted scalar-call
+language instead uses the single and packed physical-worker endpoints in
+`ScalarExpressionCurrentSourceEndpoints`, with the current assignment and
+scanner source checks and the applicable native contracts. Neither matching
+pins nor inhabited model equations establish executable correspondence.
 
 Obligation generation follows admission's exact intermediate flow:
 `Condition.obligations_exact`, `simple_obligations_exact` and
@@ -1157,10 +1228,12 @@ required correspondence. The checked chain has these distinct parts:
    `IntegerLiteralSourceBridge` and `PathFactsSourceBridge` interpret the checked
    integer parser and path algebra. Predicate native/basic/body/outer equation
    modules connect actual recursive scanners, tables and selectors to the
-   mathematical parser. `PredicateSourceChecks` checks their source definitions;
-   `PredicateSourceBridge` combines those checks and executable refinements;
-   `PredicateCorrespondence` supplies arbitrary-callee recognition and selector
-   conclusions. Concrete models independently inhabit the equation and native
+   mathematical parser. `PredicateSourceChecks` checks current source definitions.
+   `PredicateSourceBridge` and `PredicateCorrespondence` retain conditional
+   recognition and selector conclusions for their stated older model equations.
+   The current catalogue-aware scanner and selector path is
+   `ScalarExpressionCurrentSourceEndpoints`, whose physical workers are shared
+   by declaration, assignment, ordinary-control and packed-package callers. Concrete models independently inhabit the equation and native
    range/progress interfaces. `Form_Result` uses identity normalization and the
    specified source-length/allowed-character checks at that call site; their
    denotations remain part of the Ada/frontend interpretation premise.
@@ -1491,7 +1564,8 @@ template and provenance restrictions in both auditors.
 For a bounded package application, the same audit additionally selects a
 package scope from the original specification/body. That scope owns the package
 root and every source-declared routine, including unused ones; it admits no
-runtime callee, package postcondition claim or nonempty warning list.
+runtime callee or package postcondition claim. Its warning list permits only
+the exact source-owned operator-reassociation advisory described below.
 Initialization, termination and formal-advisory records bind the declaration
 file (`package.ads`); ordinary body advisories bind `package.adb`, and proved
 safety records may originate in either original package file. Main may import
@@ -1507,6 +1581,15 @@ above. The native auditor derives inventories from the actual source analysis;
 the Python auditor receives independent source inventories. The package mutation
 tests exercise both paths. Indexed `~1.spark` filenames identify report artifacts
 and never replace the original `.ads`/`.adb` diagnostic origins.
+
+The application warning policies also admit the exact pinned
+`operator-reassociation` message for the report's own `main.adb` or selected
+package-body file. This portability advisory reflects GNAT's textual arithmetic
+association; it contributes no discharged checks. The
+[trusted-boundary account](trusted-boundary.md#audit-of-the-boundary) distinguishes
+the native record-field/projection checks from the Python auditor's exact field
+set and matching native/SARIF multisets. Source suppression, justification and
+missing or failed checks remain forbidden. Runtime policies are unchanged.
 
 The Main warning list also permits the pinned `imprecise-image` advisory
 described in the [Image producer record](for-loops-integers-image.md). Its full

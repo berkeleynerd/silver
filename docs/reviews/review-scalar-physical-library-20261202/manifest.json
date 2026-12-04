@@ -1,0 +1,37 @@
+{
+  "activation.json": {
+    "bytes": 846,
+    "sha256": "322532d3001bc1336762a9ab232779a939296fd5dbca68f9c7bb4e50fba68398",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-physical-library-444-20261202/run/activation.json"
+  },
+  "exit.json": {
+    "bytes": 16730,
+    "sha256": "1dabdcbd5c4700e8991e555a8c10d9a7fd9c19dc4c138f19778a03bc36135e5a",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-physical-library-444-20261202/run/exit.json"
+  },
+  "launch.json": {
+    "bytes": 937,
+    "sha256": "f5301b057d427a49a53449e36c1ecbbb93813c3c1f040b0f74fc97bbd444fcd9",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-physical-library-444-20261202/run/launch.json"
+  },
+  "prompt.md": {
+    "bytes": 5940,
+    "sha256": "b6c0490c7154506a5424231b49d622f5889e84817f3340a39aeb338a7e3d4718",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-physical-library-444-20261202/inputs/prompt.md"
+  },
+  "report.md": {
+    "bytes": 12634,
+    "sha256": "6c465c8146da637f0a583e62bf2acadc69efe6772ce8ea843f29ac48ea1aff29",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-physical-library-444-20261202/run/report.md"
+  },
+  "source-facade-draft.lean": {
+    "bytes": 2096,
+    "sha256": "0c4d767cea7793791c9efdb4f629b6ab3bfb26df1176edd096afe43f32c1cbca",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-physical-library-444-20261202/inputs/source-facade-draft.lean"
+  },
+  "stream.jsonl.gz": {
+    "bytes_uncompressed": 3696992,
+    "sha256_uncompressed": "cc4406926e6e49766e0c62ae8778600f3a47958982d5ccc1ab433e723a652e93",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-physical-library-444-20261202/run/stream.jsonl"
+  }
+}

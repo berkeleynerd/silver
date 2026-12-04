@@ -6,9 +6,9 @@ import all Init.Data.Repr
 @[expose] public section
 
 /-! Exact Charge_Unit fragment from frozen Output_Profile SHA256
-f91894e7a0f7088abd621313e731b71424fd031783faa5d8b9a2f3a180f699da.
+93c19462656fac3566e665438537cd9a2de87f9ef7213bd007b371ccbf1af1f3.
 Fragment SHA256 (without trailing newline):
-ab3b7cec5ffc69fc4ecd685d9d69d13179812fd242250d8d240c2fb76217da89.
+99886e0ddad52e326928dd0fcc4fabacd500b0e9cd14898f5eadd69916708600.
 The actual whole-source extraction is a separate checkpoint. -/
 namespace Silver.ApplicationAdmission.Charge.SourceChecks
 
@@ -35,6 +35,7 @@ def candidateTokens : List String := [
   ";", "position", ":=", "quoted", ".", "after", ";", "elsif", "after_name", "/=", "0", "then",
   "charge", ":=", "name_is", "(", "text", ",", "first", ",", "after_name", ",", "\"mod\"", ")",
   "or", "else", "name_is", "(", "text", ",", "first", ",", "after_name", ",", "\"rem\"", ")",
+  "or", "else", "name_is", "(", "text", ",", "first", ",", "after_name", ",", "\"abs\"", ")",
   ";", "position", ":=", "after_name", ";", "elsif", "number", ".", "after", "/=", "0", "then",
   "position", ":=", "number", ".", "after", ";", "elsif", "text", "(", "first", ")", "=",
   "'/'", "and", "then", "first", "<", "text", "'", "last", "and", "then", "text", "(",

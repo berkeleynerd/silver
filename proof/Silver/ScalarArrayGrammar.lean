@@ -22,54 +22,36 @@ def attributeAtom (text : Source) (position : Nat) (names : Environment)
   let query ← ArrayAttributes.parse text position names arrays maskFirst maskAfter
   some ⟨query.after, .literal (query.query.bounds query.shape).lower⟩
 
-def parseFuel : Nat → Source → Nat → Environment → ArrayBindings.Table →
-    Nat → Nat → Bool → ArrayReadMode → Option Parsed
-  | 0, _, _, _, _, _, _, _, _ => none
-  | fuel + 1, text, position, names, arrays, maskFirst, maskAfter, allowSign, arrayReads =>
-      let first := skip text position
-      if first = 0 ∨ first > text.length then none
-      else if Cursor.byteAt text first ≠ 40 then
-        let ordinary := ScalarExpression.atom text first names maskFirst maskAfter allowSign
-        if ordinary.isSome then ordinary else
-          let after := nameAfter text first
-          if symbol text after 39 ≠ 0 then
-            attributeAtom text first names arrays maskFirst maskAfter
-          else
-            let target := ArrayBindings.lookup text arrays.items first after
-            if arrayReads = .noElements ∨
-                (arrayReads = .mutableElements ∧ (ArrayBindings.binding arrays.items target).mutable = false) ∨
-                after = 0 ∨ target = 0 ∨
-                (ArrayBindings.binding arrays.items target).isBoolean = true ∨
-                lookup text names first after ≠ 0 ∨
-                Cursor.byteAt text first = 43 ∨ Cursor.byteAt text first = 45 ∨
-                (ScalarLiteral.read text first).after ≠ 0 ∨
-                (maskFirst ≠ 0 ∧ Named.equalName text maskFirst maskAfter first after = true) then none
-            else
-              let opened := symbol text after 40
-              if opened = 0 then none else do
-                let index ← parseFuel fuel text opened names arrays maskFirst maskAfter true .noElements
-                let closed := symbol text index.after 41
-                if closed ≤ first then none
-                else some ⟨closed, .indexed (ArrayBindings.binding arrays.items target).viewDescriptor index.expression⟩
+def tableAtom (text : Source) (names : Environment) (arrays : ArrayBindings.Table) (maskFirst maskAfter : Nat)
+    (child : ArrayReadMode → Nat → Option Parsed) (arrayReads : ArrayReadMode) (position : Nat) : Option Parsed :=
+  let first := skip text position
+  if first = 0 ∨ first > text.length then none else
+    let ordinary := ScalarExpression.atom text first names maskFirst maskAfter false
+    if ordinary.isSome then ordinary else
+      let after := nameAfter text first
+      if symbol text after 39 ≠ 0 then
+        attributeAtom text first names arrays maskFirst maskAfter
       else
-        let inner := skip text (first + 1)
-        if inner > text.length then none
-        else if Cursor.byteAt text inner = 43 ∨ Cursor.byteAt text inner = 45 then
-          let next := skip text (inner + 1)
-          let number := ScalarLiteral.read text next
-          close text (if number.after ≠ 0 then literal number (Cursor.byteAt text inner == 45)
-            else (parseFuel fuel text next names arrays maskFirst maskAfter false arrayReads).map
-              fun value => unary value (Cursor.byteAt text inner == 45))
-        else do
-          let left ← parseFuel fuel text inner names arrays maskFirst maskAfter true arrayReads
-          let next := skip text left.after
-          if next = 0 ∨ next > text.length then none
-          else if Cursor.byteAt text next = 41 then
-            some ⟨next + 1, .parenthesized left.expression⟩
-          else if binaryAfter text next = 0 then none
-          else
-            let right ← parseFuel fuel text (binaryAfter text next) names arrays maskFirst maskAfter false arrayReads
-            close text (binary left right (lowercase (Cursor.byteAt text next)))
+        let target := ArrayBindings.lookup text arrays.items first after
+        if arrayReads = .noElements ∨
+            (arrayReads = .mutableElements ∧ (ArrayBindings.binding arrays.items target).mutable = false) ∨
+            after = 0 ∨ target = 0 ∨
+            (ArrayBindings.binding arrays.items target).isBoolean = true ∨
+            lookup text names first after ≠ 0 ∨
+            Cursor.byteAt text first = 43 ∨ Cursor.byteAt text first = 45 ∨
+            (ScalarLiteral.read text first).after ≠ 0 ∨
+            (maskFirst ≠ 0 ∧ Named.equalName text maskFirst maskAfter first after = true) then none
+        else
+          let opened := symbol text after 40
+          if opened = 0 then none else do
+            let index ← child .noElements opened
+            let closed := symbol text index.after 41
+            if closed ≤ first then none
+            else some ⟨closed, .indexed (ArrayBindings.binding arrays.items target).viewDescriptor index.expression⟩
+
+def parseFuel (fuel : Nat) (text : Source) (position : Nat) (names : Environment) (arrays : ArrayBindings.Table)
+    (maskFirst maskAfter : Nat) (allowSign : Bool) (mode : ArrayReadMode) : Option Parsed :=
+  Precedence.readNested text (fun _ => tableAtom text names arrays maskFirst maskAfter) fuel mode allowSign position
 
 def summarize (names : Environment) (arrays : ArrayBindings.Table)
     (initials : ArrayBindings.Initials) (elaborating : Bool) (parsed : Option Parsed) : Result :=
@@ -141,7 +123,7 @@ theorem read_zero (text : Source) (names : Environment) (arrays : ArrayBindings.
     (maskFirst maskAfter : Nat) (allowSign : Bool) (initials : ArrayBindings.Initials)
     (elaborating : Bool) (arrayReads : ArrayReadMode) :
     read text 0 names arrays maskFirst maskAfter allowSign initials elaborating arrayReads = invalid := by
-  simp [read, parseFuel, skip, summarize]
+  simp [read, parseFuel, summarize]
 
 end ArrayGrammar
 end Silver.ScalarExpression

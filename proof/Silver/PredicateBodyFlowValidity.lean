@@ -26,7 +26,7 @@ theorem FlowReady.replace {names declarations flow}
   refine ⟨?_, ?_, ?_, ?_⟩
   · apply overlayCompatible_of_preserved ready.compatible
       ((ActiveFlow.replace_count ..).trans ready.compatible.count)
-    intro other otherPositive otherBound immutable declared
+    intro other otherPositive otherBound immutable declared _fixed
     have different : other ≠ index := by
       intro same
       subst other
@@ -58,7 +58,7 @@ theorem FlowReady.replace {names declarations flow}
       simp only [Integer.put, ↓reduceIte, Option.some.injEq] at found
       subst value
       exact nonempty
-    · apply ready.mutableNonempty other value isMutable
+    · apply ready.nonempty other value isMutable
       simpa only [Integer.put, same, ↓reduceIte] using found
 
 end ScalarMetadata

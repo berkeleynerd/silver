@@ -129,39 +129,9 @@ theorem arrayAtom_complete {fuel : Nat} {text : Source} {names : Environment} {a
         show after ≠ 0 by omega, targetEq, targetGood, integerKind, noScalar, notSign, numberEquation, unmasked,
         openEquation.1, openEquation.2, indexEquation, closeEquation.1, Nat.not_le.mpr later]
 
-inductive ArraysSyntaxAt (text : Source) (names : Environment) (arrays : ArrayBindings.Metadata) (maskFirst maskAfter : Nat) :
-    Bool → Nat → Parsed → Prop
-  | atom {position : Nat} {allowSign : Bool} {value : Parsed} :
-      skip text position ≠ 0 → skip text position ≤ text.length →
-      Cursor.byteAt text (skip text position) ≠ 40 →
-      ArrayAtomAt text names arrays maskFirst maskAfter allowSign (skip text position) value →
-      ArraysSyntaxAt text names arrays maskFirst maskAfter allowSign position value
-  | signed {position value finish closed : Nat} {allowSign : Bool} :
-      Opens text position → Sign (Cursor.byteAt text (inner text position)) →
-      ScalarLiteral.IntegerAt text (skip text (inner text position + 1)) value finish →
-      SymbolAt text finish 41 closed →
-      ArraysSyntaxAt text names arrays maskFirst maskAfter allowSign position
-        ⟨closed, .literal (signedValue value (Cursor.byteAt text (inner text position) == 45))⟩
-  | unary {position closed : Nat} {allowSign : Bool} {value : Parsed} :
-      Opens text position → Sign (Cursor.byteAt text (inner text position)) →
-      NoIntegerAt text (skip text (inner text position + 1)) →
-      ArraysSyntaxAt text names arrays maskFirst maskAfter false (skip text (inner text position + 1)) value →
-      SymbolAt text value.after 41 closed →
-      ArraysSyntaxAt text names arrays maskFirst maskAfter allowSign position
-        ⟨closed, (unary value (Cursor.byteAt text (inner text position) == 45)).expression⟩
-  | grouped {position closed : Nat} {allowSign : Bool} {value : Parsed} :
-      Opens text position → ¬ Sign (Cursor.byteAt text (inner text position)) →
-      ArraysSyntaxAt text names arrays maskFirst maskAfter true (inner text position) value →
-      SymbolAt text value.after 41 closed →
-      ArraysSyntaxAt text names arrays maskFirst maskAfter allowSign position ⟨closed, .parenthesized value.expression⟩
-  | binary {position closed operatorEnd : Nat} {allowSign : Bool} {left right combined : Parsed} :
-      Opens text position → ¬ Sign (Cursor.byteAt text (inner text position)) →
-      ArraysSyntaxAt text names arrays maskFirst maskAfter true (inner text position) left →
-      skip text left.after ≠ 0 → skip text left.after ≤ text.length →
-      BinaryTokenAt text (skip text left.after) operatorEnd →
-      ArraysSyntaxAt text names arrays maskFirst maskAfter false operatorEnd right →
-      binary left right (lowercase (Cursor.byteAt text (skip text left.after))) = some combined →
-      SymbolAt text combined.after 41 closed →
-      ArraysSyntaxAt text names arrays maskFirst maskAfter allowSign position {combined with after := closed}
+def ArraysSyntaxAt (text : Source) (names : Environment) (arrays : ArrayBindings.Metadata)
+    (maskFirst maskAfter : Nat) (allowSign : Bool) (position : Nat) (value : Parsed) : Prop :=
+  ∃ depth, Precedence.nestedDepth (Mode := Unit) text
+    (fun _ _ => ArrayAtomAt text names arrays maskFirst maskAfter false) depth () allowSign position value
 
 end Silver.ScalarExpression

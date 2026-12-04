@@ -1,0 +1,900 @@
+{
+  "observed_at": "2026-12-02T13:54:18.209179+00:00",
+  "expected_cpu_sets": {
+    "105214": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "395907": [
+      6
+    ],
+    "549821": [
+      5
+    ],
+    "588966": [
+      7
+    ]
+  },
+  "scope": "Native complete audit, delivery source audit, full regression and Claude review descendants; observation only, other coordinated agents excluded. Processes may exit during sampling.",
+  "threads": [
+    {
+      "pid": 105214,
+      "tid": 105214,
+      "name": "python3",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 105293,
+      "tid": 105293,
+      "name": "alr",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 105296,
+      "tid": 105296,
+      "name": "gnatprove",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 105712,
+      "tid": 105712,
+      "name": "why3server",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 105713,
+      "tid": 105713,
+      "name": "gprbuild",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 105713,
+      "tid": 105714,
+      "name": "gprbuild",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 213430,
+      "tid": 213430,
+      "name": "gnat2why",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 395907,
+      "tid": 395907,
+      "name": "python3",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 396164,
+      "name": "lake",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 396165,
+      "name": "lake",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 396166,
+      "name": "lake",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 396167,
+      "name": "lake",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 396239,
+      "name": "lake",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 396270,
+      "name": "lake",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 396271,
+      "name": "lake",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 396164,
+      "tid": 567441,
+      "name": "lake",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 452026,
+      "tid": 452026,
+      "name": "spark_semaphore",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 452272,
+      "tid": 452272,
+      "name": "spark_semaphore",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 454549,
+      "tid": 454549,
+      "name": "spark_semaphore",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 469547,
+      "tid": 469547,
+      "name": "spark_semaphore",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 469705,
+      "tid": 469705,
+      "name": "spark_semaphore",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 475847,
+      "tid": 475847,
+      "name": "spark_semaphore",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 484555,
+      "tid": 484555,
+      "name": "spark_semaphore",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 485758,
+      "tid": 485758,
+      "name": "spark_semaphore",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 490751,
+      "tid": 490751,
+      "name": "spark_semaphore",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 549821,
+      "tid": 549821,
+      "name": "python3",
+      "run_root": 549821,
+      "affinity": [
+        5
+      ]
+    },
+    {
+      "pid": 549838,
+      "tid": 549838,
+      "name": "python3",
+      "run_root": 549821,
+      "affinity": [
+        5
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 567440,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 567443,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 567444,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 567445,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 567446,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 567463,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 567464,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 567465,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 567466,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 567467,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 567468,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 567469,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 567470,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 568378,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569402,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569403,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569404,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569405,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569406,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569407,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569408,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569409,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569410,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569411,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569412,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569413,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569414,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569415,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569416,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 567440,
+      "tid": 569417,
+      "name": "lean",
+      "run_root": 395907,
+      "affinity": [
+        6
+      ]
+    },
+    {
+      "pid": 577796,
+      "tid": 577796,
+      "name": "spark_memcached",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 577798,
+      "tid": 577798,
+      "name": "gnatwhy3",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 588966,
+      "tid": 588966,
+      "name": "claude",
+      "run_root": 588966,
+      "affinity": [
+        7
+      ]
+    },
+    {
+      "pid": 588966,
+      "tid": 588968,
+      "name": "claude",
+      "run_root": 588966,
+      "affinity": [
+        7
+      ]
+    },
+    {
+      "pid": 588966,
+      "tid": 588970,
+      "name": "claude",
+      "run_root": 588966,
+      "affinity": [
+        7
+      ]
+    },
+    {
+      "pid": 588966,
+      "tid": 588971,
+      "name": "claude",
+      "run_root": 588966,
+      "affinity": [
+        7
+      ]
+    },
+    {
+      "pid": 588966,
+      "tid": 588978,
+      "name": "claude",
+      "run_root": 588966,
+      "affinity": [
+        7
+      ]
+    },
+    {
+      "pid": 588966,
+      "tid": 589005,
+      "name": "claude",
+      "run_root": 588966,
+      "affinity": [
+        7
+      ]
+    },
+    {
+      "pid": 588966,
+      "tid": 594806,
+      "name": "claude",
+      "run_root": 588966,
+      "affinity": [
+        7
+      ]
+    },
+    {
+      "pid": 588966,
+      "tid": 595035,
+      "name": "claude",
+      "run_root": 588966,
+      "affinity": [
+        7
+      ]
+    },
+    {
+      "pid": 594192,
+      "tid": 594192,
+      "name": "spark_memcached",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 594196,
+      "tid": 594196,
+      "name": "alt-ergo",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 594307,
+      "tid": 594307,
+      "name": "spark_memcached",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 594308,
+      "tid": 594308,
+      "name": "alt-ergo",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 594940,
+      "tid": 594940,
+      "name": "spark_memcached",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 594941,
+      "tid": 594941,
+      "name": "alt-ergo",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 594943,
+      "tid": 594943,
+      "name": "silver",
+      "run_root": 549821,
+      "affinity": [
+        5
+      ]
+    },
+    {
+      "pid": 594944,
+      "tid": 594944,
+      "name": "sh",
+      "run_root": 549821,
+      "affinity": [
+        5
+      ]
+    },
+    {
+      "pid": 594945,
+      "tid": 594945,
+      "name": "alr",
+      "run_root": 549821,
+      "affinity": [
+        5
+      ]
+    },
+    {
+      "pid": 594948,
+      "tid": 594948,
+      "name": "gnatprove",
+      "run_root": 549821,
+      "affinity": [
+        5
+      ]
+    },
+    {
+      "pid": 595000,
+      "tid": 595000,
+      "name": "why3server",
+      "run_root": 549821,
+      "affinity": [
+        5
+      ]
+    },
+    {
+      "pid": 595001,
+      "tid": 595001,
+      "name": "gprbuild",
+      "run_root": 549821,
+      "affinity": [
+        5
+      ]
+    },
+    {
+      "pid": 595001,
+      "tid": 595002,
+      "name": "gprbuild",
+      "run_root": 549821,
+      "affinity": [
+        5
+      ]
+    },
+    {
+      "pid": 595021,
+      "tid": 595021,
+      "name": "spark_memcached",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 595022,
+      "tid": 595022,
+      "name": "alt-ergo",
+      "run_root": 105214,
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "pid": 595062,
+      "tid": 595062,
+      "name": "gnat2why",
+      "run_root": 549821,
+      "affinity": [
+        5
+      ]
+    },
+    {
+      "pid": 595063,
+      "tid": 595063,
+      "name": "spark_semaphore",
+      "run_root": 549821,
+      "affinity": [
+        5
+      ]
+    },
+    {
+      "pid": 595064,
+      "tid": 595064,
+      "name": "gnatwhy3",
+      "run_root": 549821,
+      "affinity": [
+        5
+      ]
+    },
+    {
+      "pid": 595065,
+      "tid": 595065,
+      "name": "spark_semaphore",
+      "run_root": 549821,
+      "affinity": [
+        5
+      ]
+    },
+    {
+      "pid": 595066,
+      "tid": 595066,
+      "name": "gnatwhy3",
+      "run_root": 549821,
+      "affinity": [
+        5
+      ]
+    },
+    {
+      "pid": 595073,
+      "tid": 595073,
+      "name": "cvc5",
+      "run_root": 549821,
+      "affinity": [
+        5
+      ]
+    }
+  ],
+  "exceptions": [],
+  "memory": {
+    "MemTotal": "65921240 kB",
+    "MemAvailable": "51461496 kB",
+    "SwapTotal": "0 kB",
+    "SwapFree": "0 kB"
+  }
+}

@@ -1,15 +1,13 @@
 module
 
 public import Silver.ScalarExpressionNativeAlgebra
+public import Silver.ScalarOutputIntegerGroups
 
 @[expose] public section
 
 namespace Silver.ScalarExpression.Native
 
 set_option linter.unusedSimpArgs false
-
-theorem close_invalid (text : Source) : closeResult text invalid = invalid := by
-  simp [closeResult, invalid, symbol, skip]
 
 theorem close_correspondence (text : Source) (names : Environment) (parsed : Option Parsed) :
     closeResult text (summarize names parsed) = summarize names (close text parsed) := by
@@ -72,11 +70,48 @@ theorem summarize_zero {names : Environment} {parsed : Option Parsed}
         | none => rfl
         | some bounds => simp only [ite_eq_right good, found] at zero; omega
 
-theorem binary_invalid_left (right : Result) (operator : Nat) :
-    binaryResult invalid right operator = invalid := by simp [binaryResult, invalid]
+theorem checkedExpression_congr {text left right} (same : OutputReader.Agree text left right)
+    {p : Nat} (bounded : p ≤ text.length + 1) (sign : Bool) :
+    checkedExpression text left p sign = checkedExpression text right p sign := by
+  unfold checkedExpression
+  dsimp only
+  rw [OutputReader.signed_congr same sign bounded]
+  split
+  · rfl
+  · exact checkedTail_right_congr (OutputReader.term_congr same) _ _
 
-theorem binary_invalid_right (left : Result) (operator : Nat) :
-    binaryResult left invalid operator = invalid := by simp [binaryResult, invalid]
+theorem checkedNestedStep_congr {text atom otherAtom child otherChild}
+    (atoms : OutputReader.Agree text atom otherAtom)
+    (children : OutputReader.Agree text child otherChild)
+    {p : Nat} (bounded : p ≤ text.length + 1) (sign : Bool) :
+    checkedNestedStep text atom child p sign = checkedNestedStep text otherAtom otherChild p sign := by
+  apply checkedExpression_congr _ bounded sign
+  intro q within
+  dsimp only
+  split
+  · exact atoms q within
+  · rename_i opened
+    rw [children _ (symbol_bounds within opened).2]
+
+theorem checkedNestedStep_summary {text : Source} (names : Environment) (rangesAt : Integer.Ranges)
+    {atom child : Nat → Result} {atomSyntax childSyntax : Nat → Option Parsed}
+    (atomSpan : Precedence.SourceBounds text (fun q v => atomSyntax q = some v))
+    (childSpan : Precedence.SourceBounds text (fun q v => childSyntax q = some v))
+    (atoms : OutputReader.Agree text atom (fun q => summarizeIn names rangesAt (atomSyntax q)))
+    (children : OutputReader.Agree text child (fun q => summarizeIn names rangesAt (childSyntax q)))
+    {p : Nat} (bounded : p ≤ text.length + 1) (sign : Bool) :
+    checkedNestedStep text atom child p sign =
+      summarizeIn names rangesAt (Precedence.readExpression text (Precedence.readPrimary text atomSyntax childSyntax) p sign) := by
+  rw [← checked_expression_summary names rangesAt (Precedence.readPrimary_bounds atomSpan childSpan) p bounded sign]
+  apply checkedExpression_congr _ bounded sign
+  intro q within
+  unfold Precedence.readPrimary
+  dsimp only
+  split
+  · exact atoms q within
+  · rename_i opened
+    rw [children _ (symbol_bounds within opened).2]
+    exact close_group_summary rangesAt text names _
 
 theorem readFuel_correspondence {text : Source} {names : Environment}
     (valid : ValidEnvironment text names) (fuel position maskFirst maskAfter : Nat)
@@ -86,86 +121,23 @@ theorem readFuel_correspondence {text : Source} {names : Environment}
   induction fuel generalizing position allowSign with
   | zero => rfl
   | succ fuel ih =>
-      have firstBounds := skip_bounds text position bound
-      simp only [readFuel, readStep, parseFuel]
-      split
-      · rfl
-      · rename_i validFirst
-        by_cases group : Cursor.byteAt text (skip text position) = 40
-        · simp only [group, ne_eq, not_true_eq_false, ↓reduceIte, groupStep]
-          have innerBounds := skip_bounds text (skip text position + 1) (by omega)
-          split
-          · rfl
-          · rename_i validInner
-            split
-            · simp only [unaryStep]
-              have nextBounds := skip_bounds text (skip text (skip text position + 1) + 1) (by omega)
-              split
-              · rw [literal_correspondence, close_correspondence]
-              · rw [ih _ _ nextBounds.2, unary_correspondence, close_correspondence]
-            · simp only [compoundStep, ih _ _ innerBounds.2]
-              cases leftFound : parseFuel fuel text (skip text (skip text position + 1)) names
-                  maskFirst maskAfter true with
-              | none => simp [summarize, invalid, skip]
-              | some left =>
-                  have leftBounds := parseFuel_bounds innerBounds.2 leftFound
-                  have nextBounds := skip_bounds text left.after leftBounds.2
-                  by_cases rejected : (summarize names (some left)).after = 0
-                  · rw [summarize_zero rejected]
-                    simp only [show skip text invalid.after = 0 from by simp [skip, invalid],
-                      ↓reduceIte, true_or]
-                    dsimp only [Bind.bind, Option.bind]
-                    split
-                    · rfl
-                    · split
-                      · rw [parenthesized_correspondence names left _ (by omega) (by omega), rejected]
-                        rfl
-                      · split
-                        · rfl
-                        · rename_i supported
-                          have operatorBounds := binaryAfter_bounds supported
-                          cases rightFound : parseFuel fuel text (binaryAfter text (skip text left.after)) names
-                              maskFirst maskAfter false with
-                          | none => rfl
-                          | some right =>
-                              have rightBounds := parseFuel_bounds (by omega) rightFound
-                              change invalid = summarize names (close text (binary left right _))
-                              rw [← close_correspondence, ← binary_correspondence names left right _
-                                (by omega) (by omega), summarize_zero rejected,
-                                binary_invalid_left, close_invalid]
-                  · obtain ⟨original, bounds, same, originalPositive, leavesBound, inferred, summarized⟩ :=
-                      summarize_success rejected
-                    have originalEq : original = left := by simpa using same.symm
-                    subst original
-                    have summarizedAfter : (summarize names (some left)).after = left.after := by rw [summarized]
-                    rw [summarizedAfter]
-                    dsimp only [Bind.bind, Option.bind]
-                    split
-                    · rfl
-                    · split
-                      · rw [parenthesized_correspondence names left _ (by omega) (by omega)]
-                        simp only [rejected, ↓reduceIte]
-                      · split
-                        · rfl
-                        · rename_i supported
-                          have operatorBounds := binaryAfter_bounds supported
-                          rw [ih _ _ operatorBounds.2]
-                          cases rightFound : parseFuel fuel text (binaryAfter text (skip text left.after)) names
-                              maskFirst maskAfter false with
-                          | none => simp [summarize, binary_invalid_right, close_invalid]
-                          | some right =>
-                              have rightBounds := parseFuel_bounds (by omega) rightFound
-                              change closeResult text (binaryResult (summarize names (some left))
-                                (summarize names (some right)) _) = _
-                              rw [binary_correspondence names left right _ (by omega) (by omega),
-                                close_correspondence]
-        · simp only [group, ne_eq, not_false_eq_true, ↓reduceIte]
-          exact atom_correspondence valid ..
+      rw [scalar_summary]
+      simp only [readFuel, readStep, parseFuel, Precedence.readNested]
+      apply checkedNestedStep_summary names (ranges names)
+        (atom := fun q => atomResult text q names maskFirst maskAfter false)
+        (child := fun q => readFuel fuel text q names maskFirst maskAfter true)
+        (atomSyntax := fun q => atom text q names maskFirst maskAfter false)
+        (childSyntax := fun q => parseFuel fuel text q names maskFirst maskAfter true)
+        (fun _ _ b h => atom_bounds b h) (fun _ _ b h => parseFuel_bounds b h) _ _ bound allowSign
+      · intro q _
+        simpa only [← scalar_summary] using atom_correspondence valid q maskFirst maskAfter false
+      · intro q b
+        simpa only [← scalar_summary] using ih q true b
 
 theorem parseFuel_zero (fuel : Nat) (text : Source) (names : Environment)
     (maskFirst maskAfter : Nat) (allowSign : Bool) :
     parseFuel fuel text 0 names maskFirst maskAfter allowSign = none := by
-  cases fuel <;> simp [parseFuel, skip]
+  simp [parseFuel]
 
 theorem readFuel_eq_read {text : Source} {names : Environment}
     (valid : ValidEnvironment text names) (fuel position maskFirst maskAfter : Nat)
@@ -209,40 +181,9 @@ theorem read_step {text : Source} {names : Environment}
   rw [show text.length + 2 = (text.length + 1) + 1 from rfl, readFuel] at equation
   have same : readStep (readFuel (text.length + 1)) text position names maskFirst maskAfter allowSign =
       readStep scalarReader text position names maskFirst maskAfter allowSign := by
-    have firstBounds := skip_bounds text position bound
-    unfold scalarReader
-    simp only [readStep]
-    split
-    · rfl
-    · rename_i validFirst
-      split
-      · simp only [groupStep]
-        have innerBounds := skip_bounds text (skip text position + 1) (by omega)
-        split
-        · rfl
-        · rename_i validInner
-          split
-          · simp only [unaryStep]
-            have nextBounds := skip_bounds text (skip text (skip text position + 1) + 1) (by omega)
-            rw [readFuel_large valid _ _ maskFirst maskAfter false nextBounds.2 (by omega)]
-          · rw [readFuel_large valid _ _ maskFirst maskAfter true innerBounds.2 (by omega)]
-            simp only [compoundStep]
-            have leftBound : (read text (skip text (skip text position + 1)) names maskFirst maskAfter true).after
-                ≤ text.length + 1 := by
-              by_cases zero : (read text (skip text (skip text position + 1)) names maskFirst maskAfter true).after = 0
-              · omega
-              · exact (read_bounds innerBounds.2 zero).2.1
-            have nextBounds := skip_bounds text _ leftBound
-            split
-            · rfl
-            · split
-              · rfl
-              · split
-                · rfl
-                · rename_i supported
-                  have operatorBounds := binaryAfter_bounds supported
-                  rw [readFuel_large valid _ _ maskFirst maskAfter false operatorBounds.2 (by omega)]
-      · rfl
+    apply checkedNestedStep_congr (fun _ _ => rfl) _ bound allowSign
+    intro q within
+    exact readFuel_large valid _ q maskFirst maskAfter true within (by omega)
   exact same.symm.trans equation
 
 end Silver.ScalarExpression.Native

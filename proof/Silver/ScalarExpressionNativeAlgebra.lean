@@ -11,73 +11,13 @@ set_option linter.unusedSimpArgs false
 theorem unary_correspondence (names : Environment) (parsed : Option Parsed) (negative : Bool) :
     unaryResult (summarize names parsed) negative =
       summarize names (parsed.map fun value => unary value negative) := by
-  cases parsed with
-  | none => simp [summarize, unaryResult, invalid]
-  | some value =>
-      by_cases zero : value.after = 0
-      · cases negative <;> simp [summarize, zero, unary, unaryResult, invalid]
-      · by_cases tooMany : maxOperands < leaves value.expression
-        · cases negative <;> simp [summarize, unary, leaves, tooMany, unaryResult, invalid]
-        · cases inferred : value.expression.infer (ranges names) with
-          | none =>
-              cases negative <;> simp [summarize, unary, leaves, zero, tooMany,
-                Integer.Expr.infer, inferred, unaryResult, invalid]
-          | some bounds =>
-              cases negative
-              · simp [summarize, unary, leaves, zero, tooMany, Integer.Expr.infer,
-                  inferred, isStatic, unaryResult]
-              · cases checked : (Integer.checkedNegate bounds).safe <;>
-                  simp [summarize, unary, leaves, zero, tooMany, Integer.Expr.infer,
-                    inferred, isStatic, unaryResult, Integer.accepted, checked]
+  simpa only [scalar_summary] using sign_result_summary (ranges names) names parsed negative
 
 theorem binary_correspondence (names : Environment) (left right : Parsed) (operator : Nat)
     (leftPositive : left.after ≠ 0) (rightPositive : right.after ≠ 0) :
     binaryResult (summarize names (some left)) (summarize names (some right)) operator =
       summarize names (binary left right operator) := by
-  by_cases unsupported : operator ≠ 43 ∧ operator ≠ 45 ∧ operator ≠ 42 ∧
-      operator ≠ 47 ∧ operator ≠ 109 ∧ operator ≠ 114
-  · simp [binaryResult, binary, unsupported.1, unsupported.2.1, unsupported.2.2.1,
-      unsupported.2.2.2.1, unsupported.2.2.2.2.1, unsupported.2.2.2.2.2, summarize]
-  · have supported : operator = 43 ∨ operator = 45 ∨ operator = 42 ∨
-        operator = 47 ∨ operator = 109 ∨ operator = 114 := by omega
-    rcases supported with rfl | rfl | rfl | rfl | rfl | rfl <;>
-      simp only [binaryResult, binary, Nat.reduceEqDiff, ↓reduceIte, summarize, leaves,
-        Integer.Expr.infer, isStatic]
-    all_goals
-      have leftLeaves := leaves_positive left.expression
-      have rightLeaves := leaves_positive right.expression
-      by_cases leftLarge : maxOperands < leaves left.expression
-      · have totalLarge : maxOperands < leaves left.expression + leaves right.expression := by omega
-        simp [leftLarge, totalLarge, invalid]
-      · by_cases rightLarge : maxOperands < leaves right.expression
-        · have totalLarge : maxOperands < leaves left.expression + leaves right.expression := by omega
-          simp [rightLarge, totalLarge, invalid]
-        · simp only [leftPositive, rightPositive, leftLarge, rightLarge, false_or, ↓reduceIte]
-          cases leftInferred : left.expression.infer (ranges names) with
-          | none => simp [invalid]
-          | some leftBounds =>
-              cases rightInferred : right.expression.infer (ranges names) with
-              | none => simp [invalid]
-              | some rightBounds =>
-                  simp only [leftPositive, rightPositive, false_or, Option.bind_some, Integer.accepted]
-                  have resource : (leaves left.expression > maxOperands - leaves right.expression) =
-                      (maxOperands < leaves left.expression + leaves right.expression) := by
-                    apply propext
-                    omega
-                  simp only [resource]
-                  first
-                  | cases checked : (Integer.checkedAdd leftBounds rightBounds).safe <;>
-                      simp [checked] <;> split <;> rfl
-                  | cases checked : (Integer.checkedSubtract leftBounds rightBounds).safe <;>
-                      simp [checked] <;> split <;> rfl
-                  | cases checked : (Integer.checkedMultiply leftBounds rightBounds).safe <;>
-                      simp [checked] <;> split <;> rfl
-                  | cases checked : (Integer.checkedDivide leftBounds rightBounds).safe <;>
-                      simp [checked] <;> split <;> rfl
-                  | cases checked : (Integer.checkedModulo leftBounds rightBounds).safe <;>
-                      simp [checked] <;> split <;> rfl
-                  | cases checked : (Integer.checkedRemainder leftBounds rightBounds).safe <;>
-                      simp [checked] <;> split <;> rfl
+  simpa only [scalar_summary] using binary_result_summary (ranges names) names left right operator leftPositive rightPositive
 
 theorem checked_bounded_normalize {bounds : Integer.Interval} (bounded : bounds.Bounded) :
     Integer.checked bounds = ⟨true, bounds.normalize⟩ := by

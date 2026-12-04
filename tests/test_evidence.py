@@ -1481,7 +1481,7 @@ class OperatorReassociationAdvisoryTests(unittest.TestCase):
         with self.assertRaisesRegex(EvidenceError, "no SPARK coverage"):
             self.audit()
 
-    def test_reassociation_rejects_applications_and_unreviewed_origin_pairs(self) -> None:
+    def test_reassociation_binds_application_and_compiler_origins(self) -> None:
         for kind, target in product(("static", "argument", "assigned", "selected"), ("main", "library")):
             with self.subTest(kind=kind, target=target):
                 self.prepare_reassociation_advisories()
@@ -1492,8 +1492,11 @@ class OperatorReassociationAdvisoryTests(unittest.TestCase):
                     for report in self.reports.values():
                         report["warn_error"] = []
                 self.reports["main"] = main
-                with self.assertRaisesRegex(EvidenceError, "unexpected operator-reassociation advisory"):
-                    self.audit(application_kind=kind)
+                if target == "main":
+                    self.assertEqual(self.audit(application_kind=kind)["operator_reassociation_advisories"], 1)
+                else:
+                    with self.assertRaisesRegex(EvidenceError, "unexpected operator-reassociation advisory"):
+                        self.audit(application_kind=kind)
         for unit, file in (("silver_io", "silver_io.adb"),
                            ("silver_function_bindings", "silver_library_reports.adb"),
                            ("silver_library_reports", "silver_function_bindings.ads"),
@@ -1928,6 +1931,8 @@ class PackageReportEvidenceTests(unittest.TestCase):
                         "locations": [{"physicalLocation": {
                             "artifactLocation": {"uri": record["file"]},
                             "region": {"startLine": record["line"], "startColumn": record["col"]}}}]})
+                    if section == "warn_error" and record.get("suppressed") == "":
+                        diagnostics[-1]["suppressions"] = [{"kind": "external"}]
         (self.path / "gnatprove.out").write_text(
             f"Total {flow + proof} {flow} {proof} . .\n" + "\n".join(summary) + "\n")
         self.sarif["runs"][0]["results"] = diagnostics

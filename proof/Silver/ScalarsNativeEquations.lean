@@ -25,6 +25,9 @@ theorem Function.model_denotation (fn : Function) : Function.interpret Function.
   case checked =>
     simp only [Silver.Integer.checked, Interval.isEmpty, Interval.Bounded, decide_eq_true_eq]
     rfl
+  case absolute =>
+    simp only [absoluteBody, Expr.eval, WideDeclarations.eval, Locals.bindWide, Context.locals,
+      Function.eval, checkedAbsolute, Interval.absolute, magnitude, decide_eq_true_eq] <;> rfl
   case multiply =>
     simp only [multiplyBody, Expr.eval, Context.locals, Function.eval, checkedMultiply,
       decide_eq_true_eq, Bool.or_eq_true, Int.ofNat_zero]
@@ -109,6 +112,9 @@ theorem Function.interpret_eq (calls : Calls) (fn : Function)
         simp only [Function.interpret, subtractBody, Expr.eval, prior .isEmpty (by decide), prior .checked (by decide)] <;> rfl
     | negate =>
         simp only [Function.interpret, negateBody, Expr.eval, prior .isEmpty (by decide), prior .checked (by decide)] <;> rfl
+    | absolute =>
+        simp only [Function.interpret, absoluteBody, Expr.eval, WideDeclarations.eval,
+          prior .isEmpty (by decide), prior .contains (by decide), prior .checked (by decide)] <;> rfl
     | quotientMinimum | quotientMaximum | remainderLimit => rfl
     | productMinimum =>
         rfl

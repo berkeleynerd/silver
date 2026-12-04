@@ -48,6 +48,7 @@ inductive Expr
   | indexed (array : ArrayDescriptor) (index : Expr)
   | positive (value : Expr)
   | negative (value : Expr)
+  | absolute (value : Expr)
   | parenthesized (value : Expr)
   | add (left right : Expr)
   | subtract (left right : Expr)
@@ -63,6 +64,7 @@ def Expr.evaluate (values : Store) : Expr → Int
   | .indexed array index => array.project values (index.evaluate values)
   | .positive value | .parenthesized value => value.evaluate values
   | .negative value => -value.evaluate values
+  | .absolute value => magnitude (value.evaluate values)
   | .add left right => left.evaluate values + right.evaluate values
   | .subtract left right => left.evaluate values - right.evaluate values
   | .multiply left right => left.evaluate values * right.evaluate values
@@ -138,6 +140,7 @@ def Expr.infer (ranges : Ranges) : Expr → Option Interval
   | .indexed array index => (index.infer ranges).bind fun bounds => arrayReadRange ranges array bounds
   | .positive value | .parenthesized value => value.infer ranges
   | .negative value => (value.infer ranges).bind fun bounds => accepted (checkedNegate bounds)
+  | .absolute value => (value.infer ranges).bind fun bounds => accepted (checkedAbsolute bounds)
   | .add left right => (left.infer ranges).bind fun a =>
       (right.infer ranges).bind fun b => accepted (checkedAdd a b)
   | .subtract left right => (left.infer ranges).bind fun a =>
@@ -159,6 +162,7 @@ def Expr.Safe (values : Store) : Expr → Prop
       InRange (array.project values (index.evaluate values))
   | .positive value | .parenthesized value => value.Safe values
   | .negative value => value.Safe values ∧ InRange (-value.evaluate values)
+  | .absolute value => value.Safe values ∧ InRange (magnitude (value.evaluate values))
   | .add left right => left.Safe values ∧ right.Safe values ∧
       InRange (left.evaluate values + right.evaluate values)
   | .subtract left right => left.Safe values ∧ right.Safe values ∧
@@ -181,7 +185,7 @@ theorem Expr.safe_value {values : Store} {expression : Expr}
   | literal | snapshot | name => exact safe
   | indexed => exact safe.2.2
   | positive _ ih | parenthesized _ ih => exact ih safe
-  | negative => exact safe.2
+  | negative | absolute => exact safe.2
   | add | subtract | multiply => exact safe.2.2
   | divide | modulo | remainder => exact safe.2.2.2
 
@@ -200,10 +204,11 @@ theorem Expr.infer_bounded {ranges : Ranges} {expression : Expr} {bounds : Inter
       obtain ⟨indices, _, read⟩ := found
       exact arrayReadRange_bounded read
   | positive _ ih | parenthesized _ ih => exact ih found
-  | negative value _ =>
+  | negative value _ | absolute value _ =>
       simp only [infer, Option.bind_eq_some_iff] at found
       obtain ⟨interval, _, accepted⟩ := found
-      rw [← ((accepted_iff _ _).mp accepted).2]; exact checkedNegate_bounded _
+      rw [← ((accepted_iff _ _).mp accepted).2]
+      first | exact checkedNegate_bounded _ | exact checkedAbsolute_bounded _
   | add left right _ _ | subtract left right _ _ | multiply left right _ _
   | divide left right _ _ | modulo left right _ _ | remainder left right _ _ =>
       simp only [infer, Option.bind_eq_some_iff] at found
@@ -245,6 +250,13 @@ theorem Expr.infer_sound {ranges : Ranges} {expression : Expr} {bounds : Interva
       have childSound := ih child
       have sound := checkedNegate_sound result.1 childSound.1
       exact ⟨by simpa only [result.2, evaluate] using sound.1, childSound.2, sound.2⟩
+  | absolute value ih =>
+      simp only [infer, Option.bind_eq_some_iff] at found
+      obtain ⟨interval, child, accepted⟩ := found
+      have result := (accepted_iff _ _).mp accepted
+      have childSound := ih child
+      have sound := checkedAbsolute_sound result.1 childSound.1
+      exact ⟨by simpa only [result.2, evaluate] using sound.1, childSound.2, sound.2⟩
   | add left right ihl ihr | subtract left right ihl ihr | multiply left right ihl ihr
   | divide left right ihl ihr | modulo left right ihl ihr | remainder left right ihl ihr =>
       simp only [infer, Option.bind_eq_some_iff] at found
@@ -275,6 +287,7 @@ def Expr.checkedEvaluate (values : Store) : Expr → Option Int
       if array.bounds.Contains value then checkedValue (array.project values value) else none
   | .positive value | .parenthesized value => value.checkedEvaluate values
   | .negative value => (value.checkedEvaluate values).bind fun result => checkedValue (-result)
+  | .absolute value => (value.checkedEvaluate values).bind fun result => checkedValue (magnitude result)
   | .add left right => (left.checkedEvaluate values).bind fun a =>
       (right.checkedEvaluate values).bind fun b => checkedValue (a + b)
   | .subtract left right => (left.checkedEvaluate values).bind fun a =>
@@ -302,7 +315,7 @@ theorem Expr.checkedEvaluate_agrees {expression : Expr} {values : Store}
       simp only [checkedEvaluate, ih safe.1, Option.bind_some, safe.2.1,
         checkedValue, safe.2.2, ↓reduceIte, evaluate]
   | positive _ ih | parenthesized _ ih => exact ih safe
-  | negative _ ih =>
+  | negative _ ih | absolute _ ih =>
       simp only [checkedEvaluate, ih safe.1, Option.bind_some, checkedValue, safe.2, ↓reduceIte, evaluate]
   | add _ _ ihl ihr | subtract _ _ ihl ihr | multiply _ _ ihl ihr =>
       simp only [checkedEvaluate, ihl safe.1, ihr safe.2.1, Option.bind_some,

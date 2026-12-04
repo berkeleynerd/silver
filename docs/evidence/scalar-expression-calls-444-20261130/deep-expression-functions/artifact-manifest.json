@@ -1,0 +1,311 @@
+{
+  "archive": "producer-artifacts.tar.gz",
+  "archive_sha256": "89f689e5a1fe91101060f0957cc551b825f7a349abea2d53866bec4f261aa70e",
+  "members": {
+    "inspect_reports.py": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/inspect_reports.py",
+      "bytes": 8400,
+      "sha256": "c82779fb6aa9ad2e0f421504f5118ab0d1e4e1d433f5b741dafd6ee6d0830bb8"
+    },
+    "sample_guard.py": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/sample_guard.py",
+      "bytes": 3027,
+      "sha256": "3b047774c7a9d6c5343b40052cce4b14267ba63455dc2644c4a9f6e97434f90f"
+    },
+    "fixture-inventory.json": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/fixture-inventory.json",
+      "bytes": 20773,
+      "sha256": "03d018c32a66571e54e5a88541706cc601148be745a358f6837dd64a335ac70e"
+    },
+    "report-inventory.json": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/report-inventory.json",
+      "bytes": 260630,
+      "sha256": "2cc768a996d51a7388157f96a2d9ca2267c4453a4ca538883753358725334a01"
+    },
+    "expr08/input/main.adb": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/expr08/input/main.adb",
+      "bytes": 929,
+      "sha256": "63e76bf7354cacca6fcb1649826c2ffefba7866c5850b1c0e020e5dbfda9f1e6"
+    },
+    "expr08/input/program.gpr": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/expr08/input/program.gpr",
+      "bytes": 427,
+      "sha256": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb"
+    },
+    "expr08/managed/events.jsonl": {
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T160008-6fb0f3c78c1c/events.jsonl",
+      "bytes": 16396,
+      "sha256": "3524eb88ac78ba4656d5097ec4f71714c6a4d95898c34cac91bb7720fa01b200"
+    },
+    "expr08/managed/native.log": {
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T160008-6fb0f3c78c1c/native.log",
+      "bytes": 1934,
+      "sha256": "f31dcb253bfb4fbf3d91557992a23edb5f9c60d9337e55ba0ddedae589c9374f"
+    },
+    "expr08/reports/main~1.spark": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/expr08/work/obj/explore/multiplication-chain/gnatprove/main~1.spark",
+      "bytes": 29673,
+      "sha256": "3f3bd0ff6b6cb99ad1135d2a74221e19227bda60e6e655184866210527a94efa"
+    },
+    "expr08/reports/gnatprove.sarif": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/expr08/work/obj/explore/multiplication-chain/gnatprove/gnatprove.sarif",
+      "bytes": 37470,
+      "sha256": "5efafc818fc9aeeee9b2fdac5b5e2118ba0ce285c73d7161139de5a8bde2a8c6"
+    },
+    "expr08/reports/gnatprove.out": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/expr08/work/obj/explore/multiplication-chain/gnatprove/gnatprove.out",
+      "bytes": 3031,
+      "sha256": "35a9abc3934fe347c2da3b7f7667903ac4e0f8bbd4f5e807069aa161bc72eaf8"
+    },
+    "expr16/input/main.adb": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/expr16/input/main.adb",
+      "bytes": 1511,
+      "sha256": "eb44009573681890d89e74bac4ed3d648463f5e1936dd4158ea37275b5f42027"
+    },
+    "expr16/input/program.gpr": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/expr16/input/program.gpr",
+      "bytes": 427,
+      "sha256": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb"
+    },
+    "expr16/managed/events.jsonl": {
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T160058-cced9e695d88/events.jsonl",
+      "bytes": 16397,
+      "sha256": "b0dc5ad53183d52c848aa35ade61c102497b57678d5f75922a8a04eb9ea6f67c"
+    },
+    "expr16/managed/native.log": {
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T160058-cced9e695d88/native.log",
+      "bytes": 3229,
+      "sha256": "9a5ae2d779cee142c90fe7775ce54262df916061c65d4ab1bcf2c1769f0562bd"
+    },
+    "expr16/reports/main~1.spark": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/expr16/work/obj/explore/multiplication-chain/gnatprove/main~1.spark",
+      "bytes": 56199,
+      "sha256": "044010b0f904a643332547146b6bcf508105bba2a4f1d4b245fb6e4e4b3897e7"
+    },
+    "expr16/reports/gnatprove.sarif": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/expr16/work/obj/explore/multiplication-chain/gnatprove/gnatprove.sarif",
+      "bytes": 42227,
+      "sha256": "daa5fdbfd50224973d5d9e994c6e922adfedc9a70d5bb5ba674c701cd17004a2"
+    },
+    "expr16/reports/gnatprove.out": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/expr16/work/obj/explore/multiplication-chain/gnatprove/gnatprove.out",
+      "bytes": 4053,
+      "sha256": "ac1ac60176f7c9fd4be46c8f4fc569317614610565849952f5ae0a116a143989"
+    },
+    "expr30/input/main.adb": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/expr30/input/main.adb",
+      "bytes": 2533,
+      "sha256": "32251ce7cddf270830150cdaf23fd90ac3195a793a2ee93cf68fa73df26f6def"
+    },
+    "expr30/input/program.gpr": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/expr30/input/program.gpr",
+      "bytes": 427,
+      "sha256": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb"
+    },
+    "expr30/managed/events.jsonl": {
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T160222-a6570de5fe03/events.jsonl",
+      "bytes": 16397,
+      "sha256": "26d7380ad28eccb16153bc3dc445b9eac817aef7c9a0054bd02b29d0b0323105"
+    },
+    "expr30/managed/native.log": {
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T160222-a6570de5fe03/native.log",
+      "bytes": 5497,
+      "sha256": "b7b7ed55d517b506b60dc56d694513ef6043315bbf3702de88eae73d2e450d07"
+    },
+    "expr30/reports/main~1.spark": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/expr30/work/obj/explore/multiplication-chain/gnatprove/main~1.spark",
+      "bytes": 102625,
+      "sha256": "8d9a24f40b8bf115e6d0121cea15eb2849e90180c9e432936af2f40537fcfb8a"
+    },
+    "expr30/reports/gnatprove.sarif": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/expr30/work/obj/explore/multiplication-chain/gnatprove/gnatprove.sarif",
+      "bytes": 50557,
+      "sha256": "8351925b11a4ef3011eea8c3efe6b12497a209e7167ec33801d2a364e3368d18"
+    },
+    "expr30/reports/gnatprove.out": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/expr30/work/obj/explore/multiplication-chain/gnatprove/gnatprove.out",
+      "bytes": 5817,
+      "sha256": "a3b28af3e9a40cc206faed1fd9b8241ab6df7230033b2c7618e5acc7617140af"
+    },
+    "block30/input/main.adb": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/block30/input/main.adb",
+      "bytes": 3262,
+      "sha256": "fc6c9e51de892d28960a0366045dcfe75a9f68935cefd1b7cc4ff2d0541f2f98"
+    },
+    "block30/input/program.gpr": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/block30/input/program.gpr",
+      "bytes": 427,
+      "sha256": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb"
+    },
+    "block30/managed/events.jsonl": {
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T160355-24f8430b90c9/events.jsonl",
+      "bytes": 16409,
+      "sha256": "2336ddc4ffa5a0c97b1462ea5f58c7894326b340b2d7238dfc7b9955d1944fe2"
+    },
+    "block30/managed/native.log": {
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T160355-24f8430b90c9/native.log",
+      "bytes": 5503,
+      "sha256": "abfff0b9cfb77f47b1e8094d70d431277b77c47bb352e794047085233d755334"
+    },
+    "block30/reports/main~1.spark": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/block30/work/obj/explore/multiplication-chain/gnatprove/main~1.spark",
+      "bytes": 102630,
+      "sha256": "b7154858ab6d0741d675c0534843f37b388fdb3a52543006e5cc44c9062c2430"
+    },
+    "block30/reports/gnatprove.sarif": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/block30/work/obj/explore/multiplication-chain/gnatprove/gnatprove.sarif",
+      "bytes": 50563,
+      "sha256": "96679b4034abf017d5664bcbdfe1c7d5884dea224ec199e4eb64cbd83c151e9d"
+    },
+    "block30/reports/gnatprove.out": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/block30/work/obj/explore/multiplication-chain/gnatprove/gnatprove.out",
+      "bytes": 5819,
+      "sha256": "804643727f2de8bd9ef185ea8d611556a9cd4b662913de63f7bef8ef31f3f22a"
+    },
+    "guard-expr/input/main.adb": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-expr/input/main.adb",
+      "bytes": 2619,
+      "sha256": "ba930612d907ee60f6fec52d3300b0b04d9d191696cd548b7cb22368bbc73faf"
+    },
+    "guard-expr/input/program.gpr": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-expr/input/program.gpr",
+      "bytes": 427,
+      "sha256": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb"
+    },
+    "guard-expr/managed/events.jsonl": {
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T160508-d7351cbeb268/events.jsonl",
+      "bytes": 16446,
+      "sha256": "146b3327637b44529b6e02faaec7ddf777c28b87fb58b8a90131ff0419b58537"
+    },
+    "guard-expr/managed/native.log": {
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T160508-d7351cbeb268/native.log",
+      "bytes": 5602,
+      "sha256": "895448ab5bc988f6bdc4c879221632b6ecad0413d9df36d76d2d433566a626f5"
+    },
+    "guard-expr/reports/main~1.spark": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-expr/work/obj/explore/multiplication-chain/gnatprove/main~1.spark",
+      "bytes": 105146,
+      "sha256": "6a464092074e48993389039426f39f4bc314eabb9a13b2fb289d91b444795009"
+    },
+    "guard-expr/reports/gnatprove.sarif": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-expr/work/obj/explore/multiplication-chain/gnatprove/gnatprove.sarif",
+      "bytes": 51101,
+      "sha256": "65e88da79b51e7684a473802777cd48865128e4d8f78b6c24f79bf9765253ee6"
+    },
+    "guard-expr/reports/gnatprove.out": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-expr/work/obj/explore/multiplication-chain/gnatprove/gnatprove.out",
+      "bytes": 5989,
+      "sha256": "60edb5bf54bb24d196e3e876860c0cd0befee620f44172183324543264853def"
+    },
+    "guard-expr/translation/main__guarded.gnat-json": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-expr/work/obj/explore/multiplication-chain/gnatprove/main__guarded.gnat-json",
+      "bytes": 373584,
+      "sha256": "a6acb3fc801af9d3ab6e8d91ee05f15adfdcaec7622ca5dbff74805a687afcb3"
+    },
+    "guard-expr/translation/main__guarded/why3session.xml": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-expr/work/obj/explore/multiplication-chain/gnatprove/main__guarded/why3session.xml",
+      "bytes": 1587,
+      "sha256": "fffb10d98e4b15c937380b9a67a8cb68a619a0cd61a31e927ea038c667e3b7a4"
+    },
+    "guard-expr/translation/main__guarded/why3shapes": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-expr/work/obj/explore/multiplication-chain/gnatprove/main__guarded/why3shapes",
+      "bytes": 2011,
+      "sha256": "14d98d30365cb0a23fb82b3fda9e98778ae3e962d8b48a9422acec2330e72c57"
+    },
+    "guard-block/input/main.adb": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-block/input/main.adb",
+      "bytes": 3352,
+      "sha256": "5bc5a23043746b265875e858d30215d58eafcd36151e3f666f0915a9051736d6"
+    },
+    "guard-block/input/program.gpr": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-block/input/program.gpr",
+      "bytes": 427,
+      "sha256": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb"
+    },
+    "guard-block/managed/events.jsonl": {
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T161457-cabab0bcb4b9/events.jsonl",
+      "bytes": 16457,
+      "sha256": "f962ce7648492951366fcaae580db3459b27e7f5ae10cd617b209b6ac6f7a364"
+    },
+    "guard-block/managed/native.log": {
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T161457-cabab0bcb4b9/native.log",
+      "bytes": 5606,
+      "sha256": "090bc941ee1793dd64bc9f163bd38be90cc88e24d54f173b9107aa6bcc38a0b2"
+    },
+    "guard-block/reports/main~1.spark": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-block/work/obj/explore/multiplication-chain/gnatprove/main~1.spark",
+      "bytes": 104793,
+      "sha256": "910c7dc28cbf8c741bc4039537e9f8cd03abfec474ce8c1124bcd07afe4a626d"
+    },
+    "guard-block/reports/gnatprove.sarif": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-block/work/obj/explore/multiplication-chain/gnatprove/gnatprove.sarif",
+      "bytes": 51105,
+      "sha256": "cd419087492f903d8939017ebab7c1c572981196072182edb02fae21bb718282"
+    },
+    "guard-block/reports/gnatprove.out": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-block/work/obj/explore/multiplication-chain/gnatprove/gnatprove.out",
+      "bytes": 5823,
+      "sha256": "f6b6ff38f97d5217291057598920b6c4ba2718a170562eb90bb5083a7b2c3fad"
+    },
+    "guard-block/translation/main__guarded.gnat-json": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-block/work/obj/explore/multiplication-chain/gnatprove/main__guarded.gnat-json",
+      "bytes": 44046,
+      "sha256": "32f1fb16f3c833d9730468f71c7aaa9710e70b4239b60f492d239541eed63894"
+    },
+    "guard-block/translation/main__guarded/why3session.xml": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-block/work/obj/explore/multiplication-chain/gnatprove/main__guarded/why3session.xml",
+      "bytes": 1397,
+      "sha256": "a3ef808cbbb7a6ec85cfa6a2a5e32de631dea793f2557c24b0fa14d27a8c19de"
+    },
+    "guard-block/translation/main__guarded/why3shapes": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-block/work/obj/explore/multiplication-chain/gnatprove/main__guarded/why3shapes",
+      "bytes": 2114,
+      "sha256": "39f62cb503b4aeb8f2c309dd102d824d8ca7cee9dc85ca633c7b192c150e60eb"
+    },
+    "formal-neutral/input/main.adb": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/formal-neutral/input/main.adb",
+      "bytes": 313,
+      "sha256": "caefa89b89725ef1852324358277600ddee192dba88c3b7163cac3e3c81aa45f"
+    },
+    "formal-neutral/input/program.gpr": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/formal-neutral/input/program.gpr",
+      "bytes": 427,
+      "sha256": "d4f8cdfccf9a269c312e734f1924af3fbc3baf8d35d89a581532630a544db8bb"
+    },
+    "formal-neutral/managed/events.jsonl": {
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T161553-8a16a28906e7/events.jsonl",
+      "bytes": 16488,
+      "sha256": "0c7adc7b18869e3aa7438b2e421dbdcddbd31cdbfd3233aa15abc6ebaa5bdd62"
+    },
+    "formal-neutral/managed/native.log": {
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261130T161553-8a16a28906e7/native.log",
+      "bytes": 973,
+      "sha256": "e93ab93f19388ce3849732feec4c22274eacd3ad6294dfbc8f6b526c3f22e5cb"
+    },
+    "formal-neutral/reports/main~1.spark": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/formal-neutral/work/obj/explore/multiplication-chain/gnatprove/main~1.spark",
+      "bytes": 3297,
+      "sha256": "258adf6412dc4d2c91b4a25c11c5f4b19d77403dad6049455af5efb354f383d7"
+    },
+    "formal-neutral/reports/gnatprove.sarif": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/formal-neutral/work/obj/explore/multiplication-chain/gnatprove/gnatprove.sarif",
+      "bytes": 33305,
+      "sha256": "aa7e6c19629fb2d3df0ab76e1a09a0cc5597910fe5332092aae04588f7f51b0a"
+    },
+    "formal-neutral/reports/gnatprove.out": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/formal-neutral/work/obj/explore/multiplication-chain/gnatprove/gnatprove.out",
+      "bytes": 2012,
+      "sha256": "2674ea923d3ef427fed1bff5f5a5b66ac70520d471018708fa913a9709bce3c6"
+    },
+    "guard-expr/diagnostics/upper-overflow.smt2": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-expr/diagnostics/cvc5-904d196756c24a0bbe2f49f1736461fe649895c0530323210bf68a9936e88636.smt2.gz",
+      "bytes": 17768,
+      "sha256": "904d196756c24a0bbe2f49f1736461fe649895c0530323210bf68a9936e88636"
+    },
+    "guard-expr/diagnostics/process-samples.jsonl": {
+      "source": "tmp/expression-functions-464-producer/multiplication-chain-20261130/guard-expr/diagnostics/process-samples.jsonl",
+      "bytes": 2109,
+      "sha256": "97534970132c0a52c84c5e384a47093ecf89ac72b186c89438375ececf684035"
+    }
+  }
+}

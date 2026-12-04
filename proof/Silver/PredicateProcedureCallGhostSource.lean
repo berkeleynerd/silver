@@ -2,42 +2,70 @@ module
 
 public import Silver.PredicateProcedureCallEquations
 public import Silver.ComposeBooleanDeclarationSource
-public import Silver.PathNativeModel
+public import Silver.PredicateRawBody
+public import Silver.SourceDeclarations
 
 @[expose] public section
 
-/-! The bounded Static identity helper added to Procedure_Updates. Its source
-call retains both complete model applications. Erasure introduces no equation,
-successful-state hypothesis or assumption about the recursive callees. -/
+/-! The native Static identity helper compares every field of Body_Scan,
+including dormant path bounds and both fixed private-state masks. -/
 namespace Silver.Predicate.ProcedureCallNative.BodyEquality
 open Silver.SourceBridge
 
-/-- Retain dormant native path bounds as well as every constrained vector cell.
-Using ActiveFlow here would lose Lower/Upper when Valid_Reachable is false. -/
-structure RawFlow where
-  path : PathFacts.Native.Context
-  values : List Integer.Interval
+inductive Side | left | right
+
+def Side.name : Side → String
+  | .left => "left"
+  | .right => "right"
+
+def Side.cells (left right : StateCells) : Side → StateCells
+  | .left => left
+  | .right => right
+
+structure StateComparison where
+  lhs : Side
+  rhs : Side
+
+def StateComparison.render (test : StateComparison) : List String :=
+  expectedTokens "for all Index in Packages.State_Index =>" ++
+    [test.lhs.name, "(", "index", ")", "=", test.rhs.name, "(", "index", ")"]
+
+def StateComparison.eval (test : StateComparison) (left right : StateCells) : Bool :=
+  (List.finRange PackageBindings.maxStates).all fun i =>
+    decide ((test.lhs.cells left right).get i = (test.rhs.cells left right).get i)
+
+def stateComparison : StateComparison := ⟨.left, .right⟩
+
+theorem stateComparison_meaning (left right : StateCells) :
+    stateComparison.eval left right = decide (left = right) := by
+  apply Bool.eq_iff_iff.mpr
+  simp only [StateComparison.eval, stateComparison, Side.cells, List.all_eq_true, decide_eq_true_eq]
+  constructor
+  · intro bits
+    apply Vector.ext
+    intro i bound
+    exact of_decide_eq_true (bits ⟨i, bound⟩ (List.mem_finRange _))
+  · rintro rfl i _
+    simp
+
+inductive Mask | reads | writes
   deriving DecidableEq
 
-def RawFlow.count (flow : RawFlow) : Nat := flow.values.length
-def RawFlow.project (flow : RawFlow) : ActiveFlow := ⟨flow.path.model, flow.values⟩
+def Mask.name : Mask → String
+  | .reads => "reads"
+  | .writes => "writes"
 
-structure RawBody where
-  position : Nat
-  target : Nat
-  capacity : Nat
-  facts : RawFlow
-  assigned : Bool
-  output : Bool
-  deriving DecidableEq
+def Mask.cells (body : RawBody) : Mask → StateCells
+  | .reads => body.reads
+  | .writes => body.writes
 
-def RawBody.count (body : RawBody) : Nat := body.facts.count
-def RawBody.project (body : RawBody) : BodyScan :=
-  ⟨body.position, body.target, body.capacity, body.facts.project, body.assigned, body.output⟩
+def Mask.testTokens (field : Mask) : List String :=
+  ["same_state_set", "(", "left", ".", field.name, ",", "right", ".", field.name, ")"]
 
-theorem projected_count (body : RawBody) : body.project.count = body.count := rfl
+def Mask.test (field : Mask) (left right : RawBody) : Bool :=
+  stateComparison.eval (field.cells left) (field.cells right)
 
-inductive Clause | count | facts | position | target | capacity | assigned | output
+inductive Clause | count | facts | position | target | capacity | assigned | output | mask (field : Mask)
   deriving DecidableEq
 
 def Clause.render : Clause → List String
@@ -48,6 +76,7 @@ def Clause.render : Clause → List String
   | .capacity => expectedTokens "Left.Capacity = Right.Capacity"
   | .assigned => expectedTokens "Left.Assigned = Right.Assigned"
   | .output => expectedTokens "Left.Output = Right.Output"
+  | .mask field => field.testTokens
 
 /-- Same_Flow is the existing native Logical_Equal callee, whose complete
 contracts and implementation remain independently verified. Its raw storage
@@ -61,8 +90,9 @@ def Clause.eval (sameFlow : RawFlow → RawFlow → Bool)
   | .capacity => decide (left.capacity = right.capacity)
   | .assigned => decide (left.assigned = right.assigned)
   | .output => decide (left.output = right.output)
+  | .mask field => field.test left right
 
-def clauses : List Clause := [.count, .facts, .position, .target, .capacity, .assigned, .output]
+def clauses : List Clause := [.count, .facts, .position, .target, .capacity, .assigned, .output, .mask .reads, .mask .writes]
 def rendered : List String := (clauses.map Clause.render |>.intersperse ["and", "then"]).flatten
 def eval (sameFlow : RawFlow → RawFlow → Bool) (left right : RawBody) : Bool :=
   clauses.all (Clause.eval sameFlow left right)
@@ -94,9 +124,9 @@ theorem meaning (sameFlow : RawFlow → RawFlow → Bool)
     (left right : RawBody) : eval sameFlow left right = decide (left = right) := by
   apply Bool.eq_iff_iff.mpr
   simp only [eval, clauses, List.all_cons, List.all_nil, Bool.and_true,
-    Bool.and_eq_true, Clause.eval, flowMeaning, decide_eq_true_eq]
+    Bool.and_eq_true, Clause.eval, flowMeaning, Mask.test, Mask.cells, stateComparison_meaning, decide_eq_true_eq]
   constructor
-  · rintro ⟨_, facts, position, target, capacity, assigned, output⟩
+  · rintro ⟨_, facts, position, target, capacity, assigned, output, reads, writes⟩
     cases left
     cases right
     simp_all
@@ -123,13 +153,18 @@ theorem projection_preserved (left right : RawBody)
   rw [meaning modelSameFlow modelSameFlow_meaning] at same
   exact congrArg RawBody.project (of_decide_eq_true same)
 
+theorem application_preserved (left right : RawBody) (allowProcedureCalls : Bool)
+    (same : eval modelSameFlow left right = true) :
+    left.application allowProcedureCalls = right.application allowProcedureCalls := by
+  rw [meaning modelSameFlow modelSameFlow_meaning] at same
+  exact congrArg (fun body : RawBody => body.application allowProcedureCalls) (of_decide_eq_true same)
+
 /-- Regression for the exact noninjective path projection: both native Count=0
 records project identically, but their dormant native bounds remain unequal. -/
-theorem dormant_bounds_distinguished :
-    let left : RawBody := ⟨0, 0, 0, ⟨⟨0, 0, false, false, true⟩, []⟩, false, false⟩
-    let right : RawBody := ⟨0, 0, 0, ⟨⟨1, 1, false, false, true⟩, []⟩, false, false⟩
-    left.project = right.project ∧ eval modelSameFlow left right = false := by
-  decide +kernel
+theorem dormant_bounds_distinguished (reads writes : StateCells) :
+    let left : RawBody := ⟨0, 0, 0, ⟨⟨0, 0, false, false, true⟩, []⟩, false, false, reads, writes⟩
+    let right : RawBody := ⟨0, 0, 0, ⟨⟨1, 1, false, false, true⟩, []⟩, false, false, reads, writes⟩
+    left.project = right.project ∧ eval modelSameFlow left right = false := ⟨rfl, rfl⟩
 
 /-- The native vector has exactly 1 .. Count cells. This storage view retains
 arbitrary functions only to enumerate those cells; no outside cell is native. -/
@@ -165,20 +200,20 @@ theorem RawStorage.active_ext (left right : RawStorage) (size : left.count = rig
 has exactly 1 .. Count bounds. The list representation includes every such cell;
 the count is derived from this store, not assumed positive or independently lost. -/
 def fromStorage (facts : RawStorage) (position target capacity : Nat)
-    (assigned output : Bool) : RawBody :=
-  ⟨position, target, capacity, facts.active, assigned, output⟩
+    (assigned output : Bool) (reads writes : StateCells) : RawBody :=
+  ⟨position, target, capacity, facts.active, assigned, output, reads, writes⟩
 
 theorem fromStorage_count (facts : RawStorage) (position target capacity : Nat)
-    (assigned output : Bool) :
-    (fromStorage facts position target capacity assigned output).count = facts.count :=
+    (assigned output : Bool) (reads writes : StateCells) :
+    (fromStorage facts position target capacity assigned output reads writes).count = facts.count :=
   facts.active_count
 
 theorem fromStorage_ext (left right : RawStorage) (size : left.count = right.count)
     (path : left.path = right.path)
     (cells : ∀ index, 1 ≤ index → index ≤ left.count → left.values index = right.values index)
-    (position target capacity : Nat) (assigned output : Bool) :
-    fromStorage left position target capacity assigned output =
-      fromStorage right position target capacity assigned output := by
+    (position target capacity : Nat) (assigned output : Bool) (reads writes : StateCells) :
+    fromStorage left position target capacity assigned output reads writes =
+      fromStorage right position target capacity assigned output reads writes := by
   unfold fromStorage
   rw [RawStorage.active_ext left right size path cells]
 
@@ -230,8 +265,29 @@ def sameBodyAspects : List String := expectedTokens
   "with Ghost => Static, Global => null, Annotate => (GNATprove, Logical_Equal)"
 def lemmaHeader : List String := expectedTokens
   "(Left, Right : Body_Scan) with Ghost => Static, Global => null, Pre => Left = Right, Post => Same_Body (Left, Right) and then Left = Right"
-def lemmaBody : List String := expectedTokens
-  "begin Lemma_Flow_Equality (Left.Facts, Right.Facts); end Lemma_Body_Equality;"
+
+inductive LemmaStep | flow | assertMask (field : Mask)
+
+def LemmaStep.render : LemmaStep → List String
+  | .flow => expectedTokens "Lemma_Flow_Equality (Left.Facts, Right.Facts);"
+  | .assertMask field => expectedTokens "pragma Assert (Static =>" ++ field.testTokens ++ [")", ";"]
+
+def LemmaStep.obligation (left right : RawBody) : LemmaStep → Prop
+  | .flow => left.facts = right.facts
+  | .assertMask field => field.test left right = true
+
+def lemmaSteps : List LemmaStep := [.flow, .assertMask .reads, .assertMask .writes]
+def lemmaBody : List String :=
+  ["begin"] ++ lemmaSteps.flatMap LemmaStep.render ++ ["end", "lemma_body_equality", ";"]
+
+theorem lemma_contract (left right : RawBody) (equal : left = right) :
+    (∀ step ∈ lemmaSteps, step.obligation left right) ∧ eval modelSameFlow left right = true ∧ left = right := by
+  refine ⟨?_, model_contract left right equal⟩
+  subst right
+  intro step _
+  cases step with
+  | flow => rfl
+  | assertMask field => simp [LemmaStep.obligation, Mask.test, stateComparison_meaning]
 
 /-- Retain the complete named procedure body; no token or assertion is erased
 by extraction. Only the checked Ghost aspect authorizes runtime erasure. -/
@@ -258,5 +314,63 @@ structure Checked (tokens : List String) : Prop where
   sameBody : expressionDeclaration "same_body" tokens = some (rendered, sameBodyAspects)
   lemmaHeader : procedureHeader "lemma_body_equality" "is" tokens = some lemmaHeader
   lemmaBody : ordinaryBody tokens = some lemmaBody
+
+namespace Application
+
+structure Raw where
+  scan : RawBody
+  allowProcedureCalls : Bool := true
+
+def Raw.project (value : Raw) : ApplicationPackages.ApplicationScan :=
+  value.scan.application value.allowProcedureCalls
+
+inductive BodyOperand | input | component | invalid (arg : BodyOperand)
+
+def BodyOperand.render : BodyOperand → List String
+  | .input => ["scan"]
+  | .component => ["value", ".", "scan"]
+  | .invalid arg => ["invalid_body", "("] ++ arg.render ++ [")"]
+
+def BodyOperand.eval (invalidBodyCall : RawBody → RawBody) (scan : RawBody) (value : Raw) : BodyOperand → RawBody
+  | .input => scan
+  | .component => value.scan
+  | .invalid arg => invalidBodyCall (arg.eval invalidBodyCall scan value)
+
+inductive Construction | aggregate (arg : BodyOperand) | update (arg : BodyOperand)
+
+def Construction.render : Construction → List String
+  | .aggregate arg =>
+      ["count", "=>"] ++ arg.render ++ [".", "count", ",", "scan", "=>"] ++ arg.render ++
+        [",", "others", "=>", "<", ">"]
+  | .update arg => ["value", "with", "delta", "scan", "=>"] ++ arg.render
+
+def Construction.eval (invalidBodyCall : RawBody → RawBody) (scan : RawBody) (value : Raw) : Construction → Raw
+  | .aggregate arg => ⟨arg.eval invalidBodyCall scan value, true⟩
+  | .update arg => {value with scan := arg.eval invalidBodyCall scan value}
+
+def lift : Construction := .aggregate .input
+def fail : Construction := .update (.invalid .component)
+
+/-- Application_Of preserves an arbitrary incoming body's masks. Its
+discriminant is the retained body's count. Invalid_Application changes the
+body through Invalid_Body and preserves the procedure-call flag. -/
+theorem projected (scan : RawBody) (value : Raw) :
+    (lift.eval RawBody.invalid scan value).project =
+      ApplicationPackages.applicationOfWithEffects scan.project scan.reads.toList scan.writes.toList ∧
+    (lift.eval RawBody.invalid scan value).project.count = scan.count ∧
+    (fail.eval RawBody.invalid scan value).project = ApplicationPackages.invalidApplication value.project :=
+  ⟨rfl, rfl, application_invalid value.scan value.allowProcedureCalls⟩
+
+structure Checked (tokens : List String) : Prop where
+  declaration : Lexical.SourceBridge.discriminatedRecordDeclaration "application_scan" tokens = some (expectedTokens
+    "(Count : Scalar_Expressions.Binding_Count) is record Scan : Body_Scan (Count); Allow_Procedure_Calls : Boolean := True; end record")
+  liftHeader : functionHeader "application_of" "is" tokens = some (expectedTokens
+    "(Scan : Body_Scan) return Application_Scan")
+  liftBody : expressionDeclaration "application_of" tokens = some (lift.render, [])
+  failHeader : functionHeader "invalid_application" "is" tokens = some (expectedTokens
+    "(Value : Application_Scan) return Application_Scan")
+  failBody : expressionDeclaration "invalid_application" tokens = some (fail.render, [])
+
+end Application
 
 end Silver.Predicate.ProcedureCallNative.BodyEquality

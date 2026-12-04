@@ -1,0 +1,115 @@
+[
+  {
+    "run_id": "20261202T092757-db75446e719c",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallConditionNativeStringGeometry"
+    ],
+    "outcome": "failure",
+    "duration_seconds": 15.036849413,
+    "started_at": "2026-12-02T09:28:03.230661+00:00",
+    "finished_at": "2026-12-02T09:28:18.267303+00:00"
+  },
+  {
+    "run_id": "20261202T093023-f5f6477e5688",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallConditionNativeStringGeometry"
+    ],
+    "outcome": "failure",
+    "duration_seconds": 16.086593649,
+    "started_at": "2026-12-02T09:30:29.787770+00:00",
+    "finished_at": "2026-12-02T09:30:45.874433+00:00"
+  },
+  {
+    "run_id": "20261202T093155-3d73d7a1adc0",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallConditionNativeStringGeometry"
+    ],
+    "outcome": "failure",
+    "duration_seconds": 17.503297198,
+    "started_at": "2026-12-02T09:32:01.133920+00:00",
+    "finished_at": "2026-12-02T09:32:18.637277+00:00"
+  },
+  {
+    "run_id": "20261202T093259-02102b1747a6",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarInitializerApplicationExecution",
+      "Silver.StaticBooleanSourceCandidate"
+    ],
+    "outcome": "success",
+    "duration_seconds": 34.788122426,
+    "started_at": "2026-12-02T09:33:05.886478+00:00",
+    "finished_at": "2026-12-02T09:33:40.674781+00:00"
+  },
+  {
+    "run_id": "20261202T093903-589978150547",
+    "task": "#444",
+    "scope": [
+      "Silver.ApplicationPackageCallsValidityCandidate",
+      "Silver.StaticBooleanActualSource"
+    ],
+    "outcome": "success",
+    "duration_seconds": 198.327619308,
+    "started_at": "2026-12-02T09:39:08.860664+00:00",
+    "finished_at": "2026-12-02T09:42:27.188489+00:00"
+  },
+  {
+    "run_id": "20261202T093905-0dbe6f144319",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallConditionNativeStringGeometry"
+    ],
+    "outcome": "success",
+    "duration_seconds": 25.801564835,
+    "started_at": "2026-12-02T09:39:14.078101+00:00",
+    "finished_at": "2026-12-02T09:39:39.880252+00:00"
+  },
+  {
+    "run_id": "20261202T094015-2da869dd07b2",
+    "task": "#444",
+    "scope": [
+      "compiler"
+    ],
+    "outcome": "success",
+    "duration_seconds": 19.584849566,
+    "started_at": "2026-12-02T09:40:20.854544+00:00",
+    "finished_at": "2026-12-02T09:40:40.439337+00:00"
+  },
+  {
+    "run_id": "20261202T094130-879e46d201a6",
+    "task": "#444",
+    "scope": [
+      "compiler",
+      "silver_catalogue"
+    ],
+    "outcome": "success",
+    "duration_seconds": 63.477958315,
+    "started_at": "2026-12-02T09:41:37.053168+00:00",
+    "finished_at": "2026-12-02T09:42:40.419939+00:00"
+  },
+  {
+    "run_id": "20261202T094257-a12cf13ba077",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallConditionNativeStringWalk"
+    ],
+    "outcome": "failure",
+    "duration_seconds": 15.590283743,
+    "started_at": "2026-12-02T09:43:03.395860+00:00",
+    "finished_at": "2026-12-02T09:43:18.986236+00:00"
+  },
+  {
+    "run_id": "20261202T094354-b3ccc9338e4c",
+    "task": "#444",
+    "scope": [
+      "Silver.ScalarCallConditionNativeStringWalk"
+    ],
+    "outcome": "failure",
+    "duration_seconds": 16.258292253,
+    "started_at": "2026-12-02T09:43:59.628368+00:00",
+    "finished_at": "2026-12-02T09:44:15.886727+00:00"
+  }
+]

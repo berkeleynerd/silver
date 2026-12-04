@@ -1,6 +1,6 @@
 module
 
-public import Silver.ApplicationPackageSpecificationSeeds
+public import Silver.ApplicationPackageSpecificationSeedSelection
 public import Silver.ApplicationPackageRoutineSeedRanges
 public import Silver.ApplicationPackageExportRows
 

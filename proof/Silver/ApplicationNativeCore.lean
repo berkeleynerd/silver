@@ -1094,6 +1094,7 @@ inductive Expr (Fn : Ty → Type) : Ty → Type
   | le : Expr Fn .number → Expr Fn .number → Expr Fn .truth
   | gt : Expr Fn .number → Expr Fn .number → Expr Fn .truth
   | ge : Expr Fn .number → Expr Fn .number → Expr Fn .truth
+  | intLt : Expr Fn .integer → Expr Fn .integer → Expr Fn .truth
   | intLe : Expr Fn .integer → Expr Fn .integer → Expr Fn .truth
   | intGe : Expr Fn .integer → Expr Fn .integer → Expr Fn .truth
   | intNe : Expr Fn .integer → Expr Fn .integer → Expr Fn .truth
@@ -1242,7 +1243,7 @@ def Expr.render (names : FunctionNames Fn) : Expr Fn ty → List String
   | .truthNe left right | .kindNe left right | .intervalNe left right
   | .ne left right | .modeNe left right | .unitMapNe left right | .stateSetNe left right | .intNe left right => left.render names ++ ["/="] ++ right.render names
   | .inRange value first last => value.render names ++ ["in"] ++ first.render names ++ [".."] ++ last.render names
-  | .lt left right => left.render names ++ ["<"] ++ right.render names
+  | .lt left right | .intLt left right => left.render names ++ ["<"] ++ right.render names
   | .le left right | .intLe left right => left.render names ++ ["<="] ++ right.render names
   | .gt left right => left.render names ++ [">"] ++ right.render names
   | .ge left right | .intGe left right => left.render names ++ [">="] ++ right.render names
@@ -1354,6 +1355,7 @@ def Expr.eval (calls : Calls Fn) (locals : Locals) : Expr Fn ty → ty.meaning
   | .le left right => decide (left.eval calls locals ≤ right.eval calls locals)
   | .gt left right => decide (left.eval calls locals > right.eval calls locals)
   | .ge left right => decide (left.eval calls locals ≥ right.eval calls locals)
+  | .intLt left right => decide (left.eval calls locals < right.eval calls locals)
   | .intLe left right => decide (left.eval calls locals ≤ right.eval calls locals)
   | .intGe left right => decide (left.eval calls locals ≥ right.eval calls locals)
   | .intNe left right => decide (left.eval calls locals ≠ right.eval calls locals)

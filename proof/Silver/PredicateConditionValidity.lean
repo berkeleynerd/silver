@@ -89,31 +89,31 @@ theorem ConditionMeaning.compatible {context facts condition result initials}
       ScalarMetadata.OverlayCompatible context.scalarNames context.declarationCount result.whenFalse := by
   have preserved : ∀ index, 0 < index → index ≤ context.scalarNames.length →
       (ScalarExpression.binding context.scalarNames index).mutable = false → index ≤ context.declarationCount →
+      (ScalarExpression.binding context.scalarNames index).bounds.upper ≤ (ScalarExpression.binding context.scalarNames index).bounds.lower →
       ∀ truth, (condition.refine context.names.shape context.analysis (context.flow facts initials) truth).scalars index =
         (context.flow facts initials).scalars index := by
-    intro index positive bounded mutable declared truth
+    intro index positive bounded mutable declared fixed truth
     have readonly : context.analysis.refinable index = false := by
       simp only [ParseContext.analysis, ArrayViews.analysis, ArrayFlow.analysis, ArrayBindings.integerRefinability,
         ArrayBindings.refinability_scalar _ _ (Nat.le_trans bounded base.size),
         ScalarMetadata.analysis, ScalarMetadata.refinable,
-        mutable, Bool.false_or, show ¬context.declarationCount < index by omega,
-        decide_false, Bool.and_false]
+        ScalarMetadata.readsFlowBounds_fixed.mpr ⟨mutable, declared, fixed⟩, Bool.and_false]
     have cell : (context.flow facts initials).scalars index = some (ScalarExpression.binding context.scalarNames index).bounds := by
       rw [context.flow_scalar facts (Nat.le_trans bounded base.size) initials]
-      exact compatible.fixed_cell index positive bounded mutable declared
+      exact compatible.fixed_cell index positive bounded mutable declared fixed
     exact (condition.refine_preserves_fixed readonly cell
       (base.declarationsNonempty index positive declared)).trans cell.symm
   constructor
   · apply ScalarMetadata.overlayCompatible_of_preserved compatible trueCount
-    intro index positive bounded mutable declared
+    intro index positive bounded mutable declared fixed
     rw [← context.flow_scalar result.whenTrue (Nat.le_trans bounded base.size) initials, meaning.whenTrue,
       ← context.flow_scalar facts (Nat.le_trans bounded base.size) initials]
-    exact preserved index positive bounded mutable declared true
+    exact preserved index positive bounded mutable declared fixed true
   · apply ScalarMetadata.overlayCompatible_of_preserved compatible falseCount
-    intro index positive bounded mutable declared
+    intro index positive bounded mutable declared fixed
     rw [← context.flow_scalar result.whenFalse (Nat.le_trans bounded base.size) initials, meaning.whenFalse,
       ← context.flow_scalar facts (Nat.le_trans bounded base.size) initials]
-    exact preserved index positive bounded mutable declared false
+    exact preserved index positive bounded mutable declared fixed false
 
 theorem booleanArray_reading_meaning {text context position facts condition after initials}
     (base : ScalarMetadata.ContextReady context.scalarNames context.declarationCount context.elaborating)

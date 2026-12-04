@@ -14,17 +14,19 @@ procedure Main is
       return (Left - Right);
    end Subtract;
 
-   Result : Difference := 0;
+   function Keep (Value : in Difference) return Difference is (Value);
 begin
-   Result := Subtract (5, 3);
-   Silver_IO.Put_Line ("Positional:" & Integer'Image (Result));
+   Silver_IO.Put_Line ("Positional:" & Integer'Image (Subtract (5, 3)));
 
-   Result := Subtract (Right => 3, Left => 5);
-   Silver_IO.Put_Line ("Named, reordered:" & Integer'Image (Result));
+   Silver_IO.Put_Line
+     ("Named, reordered:" & Integer'Image (Subtract (Right => 3, Left => 5)));
 
-   Result := Subtract (5, Right => 3);
-   Silver_IO.Put_Line ("Mixed:" & Integer'Image (Result));
+   Silver_IO.Put_Line ("Mixed:" & Integer'Image (Subtract (5, Right => 3)));
 
-   Result := Subtract (Right => 5, Left => 3);
-   Silver_IO.Put_Line ("Reversed values:" & Integer'Image (Result));
+   Silver_IO.Put_Line
+     ("Reversed values:" & Integer'Image (Subtract (Right => 5, Left => 3)));
+
+   -- The inner function's entire Difference range fits Keep's formal.
+   Silver_IO.Put_Line
+     ("Nested:" & Integer'Image (Keep (Value => Subtract (Left => 5, Right => 3))));
 end Main;

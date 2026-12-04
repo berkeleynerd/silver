@@ -2,6 +2,7 @@ module
 
 public import Silver.ApplicationPackageExpressionEffects
 public import Silver.PackageReadMentions
+import Silver.ScalarPrecedenceProperties
 
 @[expose] public section
 
@@ -43,6 +44,17 @@ private theorem binary_reads {left right combined : ScalarExpression.Parsed} {op
   unfold ScalarExpression.binary at source
   repeat' first | split at source | (cases source <;> rfl)
 
+private theorem read_lookup_closed (target : Nat) (resolved : Prop) :
+    ScalarExpression.Precedence.ClosedProperty
+      (fun expression => .integer target ∈ Packages.integerReads expression → resolved) where
+  literal _ := by simp [Packages.integerReads]
+  grouped _ found := found
+  absolute _ found := found
+  signed _ sign found := by cases sign <;> exact found
+  binary left right joined := by
+    rw [binary_reads joined]
+    exact fun read => (List.mem_append.mp read).elim left right
+
 theorem scalar_source_original_lookup {text : Source} {names : ScalarExpression.Environment}
     {arrays : ArrayBindings.Table} {mode : ScalarExpression.ArrayReadMode}
     {maskFirst maskAfter position target : Nat} {allowSign : Bool} {value : ScalarExpression.Parsed}
@@ -53,17 +65,15 @@ theorem scalar_source_original_lookup {text : Source} {names : ScalarExpression.
     (read : .integer target ∈ Packages.integerReads value.expression) :
     ScalarExpression.lookup text names (ScalarExpression.binding names target).first
       (ScalarExpression.binding names target).after = target := by
-  induction source with
-  | ordinary _ _ _ atom => exact atom_original_lookup atom bare firstPositive ordered read
-  | shape | signed => simp [Packages.integerReads] at read
-  | indexed _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ih => exact ih read
-  | unary _ _ _ _ _ ih =>
-      simp only [ScalarExpression.unary] at read
-      split at read <;> exact ih read
-  | grouped _ _ _ _ ih => exact ih read
-  | binary _ _ _ _ _ _ _ combination _ ihl ihr =>
-      rw [binary_reads combination] at read
-      exact (List.mem_append.mp read).elim ihl ihr
+  obtain ⟨depth, grammar⟩ := source
+  refine ScalarExpression.Precedence.nestedDepth_preserves (read_lookup_closed target _) ?_
+    depth mode allowSign position value grammar read
+  intro _ children _ _ _ leaf
+  cases leaf with
+  | ordinary _ _ atom => exact atom_original_lookup atom bare firstPositive ordered
+  | shape => simp [Packages.integerReads]
+  | @indexed _ _ _ opened _ index _ _ _ _ _ _ _ _ _ _ _ _ _ _ child _ _ =>
+      exact children .noElements opened index child
 
 /-- Complete scalar syntax supplies the lookup premise of the source-effect
 bridge. Only the original row's native name/kind/span facts remain for the

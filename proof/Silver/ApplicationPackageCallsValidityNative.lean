@@ -54,7 +54,9 @@ def flowCellExpression : E .truth := .group (.ite (.field .scalarMutable binding
   (.andThen (.not (call1 .empty cell)) (call2 .included cell (.field .scalarDeclaredBounds binding)))
   (.elsif (.gt index (.field .contextDeclarationCount context))
     (call2 .included cell (.field .scalarBounds binding))
-    (.intervalEq cell (.field .scalarBounds binding))))
+    (.elsif (.intLt (.field .lower (.field .scalarBounds binding)) (.field .upper (.field .scalarBounds binding)))
+      (.andThen (.not (call1 .empty cell)) (call2 .included cell (.field .scalarBounds binding)))
+      (.intervalEq cell (.field .scalarBounds binding)))))
 
 def flowExpression : E .truth := .andThen
   (.eq (.property .flowCount facts) (.field .scalarCount (.field .contextScalarNames context)))

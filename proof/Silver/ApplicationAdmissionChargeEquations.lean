@@ -24,8 +24,8 @@ def selectStep (calls : Expressions.Calls) (locals : Locals) : Transfer :=
     if value.after = 0 then .returned locals
     else decrementStep (locals.set .number "position" value.after)
   else if locals .number "after_name" ≠ 0 then
-    let charge := calls.function .nameIs (locals .source "text") (locals .number "first") (locals .number "after_name") "mod" ||
-      calls.function .nameIs (locals .source "text") (locals .number "first") (locals .number "after_name") "rem"
+    let wordIs := calls.function .nameIs (locals .source "text") (locals .number "first") (locals .number "after_name")
+    let charge := (wordIs "mod" || wordIs "rem") || wordIs "abs"
     decrementStep ((locals.set .truth "charge" charge).set .number "position" (locals .number "after_name"))
   else if (locals .scalarLiteral "number").after ≠ 0 then
     decrementStep (locals.set .number "position" (locals .scalarLiteral "number").after)
@@ -89,7 +89,8 @@ def selected (calls : Expressions.Calls) (text : Source) (first afterCharacter a
     let value := calls.function .literal text first
     if value.after = 0 then .returned ⟨remaining, false⟩ else .next value.after remaining
   else if afterName ≠ 0 then
-    charged afterName remaining (calls.function .nameIs text first afterName "mod" || calls.function .nameIs text first afterName "rem")
+    let wordIs := calls.function .nameIs text first afterName
+    charged afterName remaining ((wordIs "mod" || wordIs "rem") || wordIs "abs")
   else if number.after ≠ 0 then .next number.after remaining
   else if Cursor.byteAt text first = 47 ∧ first < text.length ∧ Cursor.byteAt text (first + 1) = 61 then
     .next (first + 2) remaining

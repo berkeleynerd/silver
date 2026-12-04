@@ -39,17 +39,54 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Selected next, 2026-11-30: scalar expression calls and ordinary operators
+**Reviewable delivery after external-review repairs, 2026-12-04 — scalar expression calls and ordinary operators
 [#444](https://github.com/berkeleynerd/silver/issues/444).** The owner
 [authorized this batch](docs/session-memory.md#2026-11-30--scalar-expression-calls-and-ordinary-operators-selected)
-after the planning cleanup. It covers calls in executable scalar expression
-positions and nested actuals, ordinary operator spelling, unary signs and
-Integer `abs`, with Main/local initializer calls and expression-function bodies
-explicitly retained in the plan. Establish elaboration/value semantics and the
-pinned producer's operator behavior before choosing the implementation; current
-support remains as specified in language.md. The capability plan and meaningful
-increment issues precede implementation, followed by one shared complete
-validation and independent review checkpoint.
+through [PR #460](https://github.com/berkeleynerd/silver/pull/460) after the planning
+cleanup. [Milestone 29](https://github.com/berkeleynerd/silver/milestone/29),
+**Scalar expression calls and ordinary operators**, contains the
+[bounded capability record](docs/scalar-expression-calls.md) and all five increments
+below, recorded together before implementation. It covers typed executable
+expression calls and nested actuals, ordinary Integer spelling/signs/`abs`,
+Main/local initializer calls and expression-function bodies. Tau function and
+Named parameters improve existing Rosetta mappings. Function definition adds
+one faithful sample/assessment mapping, taking Stage 1 from 93 to 94 mappings.
+The repaired checkpoint covers source-ordered procedure outputs (#472),
+expression-function assurance wording (#473), the existing reassociation
+advisory policy (#474), and five additional regression identities. The
+owner's separate merge decision remains open on PR #466. The performance
+follow-up #475 is Backlog under #373.
+[Delivery and validation](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
+[Gemini review response](docs/reviews/review-c266f90cd0-gemini-response.md)
+
+| Order | Delivery increment | Issue |
+| --- | --- | --- |
+| 1 | Ordinary Integer operators, checked precedence and pinned producer behavior | [#461](https://github.com/berkeleynerd/silver/issues/461) |
+| 2 | Typed expression calls at every selected executable position, including output prefixes and transitive effects | [#462](https://github.com/berkeleynerd/silver/issues/462) |
+| 3a | Main/routine initializer calls, concrete snapshots and abstract declaration values | [#463](https://github.com/berkeleynerd/silver/issues/463) |
+| 3b | Bounded scalar expression-function declarations and source/producer correspondence | [#464](https://github.com/berkeleynerd/silver/issues/464) |
+| 4 | Shared complete assurance, Rosetta samples, independent critical review and delivery reconciliation | [#465](https://github.com/berkeleynerd/silver/issues/465) |
+
+The dependency order is #461 → #462 → #463/#464 → #465, with one shared final
+checkpoint after focused complete-contract and relevant full-domain Lean checks.
+The endpoint review follow-through [#470](https://github.com/berkeleynerd/silver/issues/470)
+is included in the final checkpoint. Canonical source readings and complete
+ordered check inventories feed the physical tool pipeline.
+The precise Rosetta mapping is tracked by [stage issue #471](https://github.com/berkeleynerd/silver/issues/471)
+for `scalar-expression-calls`. Function definition adds one mapping, and Tau
+function and Named parameters improve existing mappings. The final assurance
+and delivery checkpoint establishes this identifier's Stage 1 placement.
+Broader function, package and array identifiers have their own scope.
+The [first producer round](docs/scalar-expression-calls.md#first-producer-round-and-association-decision--2026-11-30)
+selected checked left-associated same-level chains under the retained pinned
+GNAT/SPARK premise and narrow application advisory classification. The final
+checkpoint covers their semantic/source/discharge proofs and the initializer
+concrete-store/abstract-interval invariant, retaining legacy singleton precision,
+staticness, String shape requirements and body widening. Recursive array-read
+and operand-budget restrictions and compatible package expression bodies remain
+explicit in the delivered rules. Closed Main-local frame expansion
+remains #446, package object elaboration restrictions remain, and the existing
+4096/64/63 source/expression/operator limits are unchanged.
 
 This one batch precedes protected objects #417. The remaining Ravenscar sequence
 below then resumes, followed immediately by Jorvik reassessment #422. The other
@@ -70,11 +107,12 @@ review found no consequential findings, and the owner
 [authorized the merge](docs/session-memory.md#2026-11-30--merge-language-planning-coverage).
 The issue closes through the completion commit in PR #459.
 
-These proposals create no new milestone or implementation batch. The remaining
-Ravenscar/Jorvik order below is preserved, as are capacity/performance
-authorizations. Future choices about expression, effect, String, array-capacity
-and input rules remain explicit in the scoped issues; no next language
-implementation is selected by this cleanup.
+The cleanup itself created no implementation batch; the subsequent #444
+selection above is the current milestone. Other inventory proposals remain
+Backlog. The remaining Ravenscar/Jorvik order below is preserved, as are
+capacity/performance authorizations. Future choices about effect, String,
+array-capacity and input rules remain explicit in the scoped issues; the cleanup
+alone selected no language implementation.
 
 **Delivered language capability, 2026-11-21.** The owner selected
 [#410](https://github.com/berkeleynerd/silver/issues/410) on 2026-11-21, in
@@ -190,6 +228,14 @@ Deferred #381/#382 and #398 remain outside this queue; PR #385 stays held and
 Worca remains stopped. No other feature proposal is removed by this priority.
 
 ### Build and proof performance tracking — 2026-11-29
+
+**December 3 follow-up:** the owner-approved #466 review response records
+[#475](https://github.com/berkeleynerd/silver/issues/475) under #373 for the
+reported latency of a nested expression-function shape in the sequential
+application prover portfolio. It remains Backlog, alongside the five original
+workstreams below. No experiment, solver-policy change or additional feature
+merge gate is selected. The [observation and scope](docs/proof-iteration-efficiency.md#nested-expression-function-portfolio-observation--2026-12-03)
+distinguish this question from #432's worker-allocation work.
 
 The owner approved reopening [#373](https://github.com/berkeleynerd/silver/issues/373)
 as the ongoing performance umbrella. Its November 21 reduced delivery, closed

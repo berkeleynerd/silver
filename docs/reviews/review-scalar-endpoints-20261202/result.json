@@ -1,0 +1,100 @@
+{
+  "started_at": "2026-12-02T17:25:54.868450+00:00",
+  "finished_at": "2026-12-02T17:45:55.164602+00:00",
+  "elapsed_seconds": 1200.2457528980012,
+  "returncode": 0,
+  "activation": {
+    "model": "claude-fable-5-2",
+    "effort": "max"
+  },
+  "observed_models": [
+    "claude-fable-5-2"
+  ],
+  "tool_counts": {
+    "Read": 107,
+    "Glob": 11,
+    "Grep": 45
+  },
+  "successful_result": true,
+  "failure": null,
+  "result": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "terminal_reason": "completed",
+    "stop_reason": "end_turn",
+    "session_id": "48b3dbc1-ee4c-475a-acf5-818afc663111",
+    "num_turns": 165,
+    "duration_ms": 1198611,
+    "duration_api_ms": 1174263,
+    "total_cost_usd": 15.945033000000002,
+    "usage": {
+      "input_tokens": 156,
+      "cache_creation_input_tokens": 525969,
+      "cache_read_input_tokens": 12264150,
+      "output_tokens": 96171,
+      "output_tokens_details": {
+        "thinking_tokens": 66236
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 525969,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-2": {
+        "inputTokens": 12382,
+        "outputTokens": 122507,
+        "cacheReadInputTokens": 12619365,
+        "cacheCreationInputTokens": 526601,
+        "webSearchRequests": 0,
+        "costUSD": 15.945033000000002,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 66236,
+        "cacheCreationEphemeral5mInputTokens": 632,
+        "cacheCreationEphemeral1hInputTokens": 525969,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "uuid": "9cabf0fb-b34f-4922-99de-1cc98648ae51",
+    "written_at": "2026-12-02T17:45:54.625Z"
+  },
+  "retention_note": "Extracted from launcher exit.json; report text is retained separately verbatim. Per-iteration usage, duplicated result text and credential-expiry metadata are omitted. usage and modelUsage counters are preserved separately as reported; no reconciliation is inferred."
+}

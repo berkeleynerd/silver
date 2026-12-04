@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarExpressionNativeArrayAlgebra
+public import Silver.ScalarExpressionNativeRecursion
 
 @[expose] public section
 
@@ -18,12 +19,13 @@ theorem summarizeArrays_readsOnly {names : Environment} {value : Parsed}
     apply Integer.Expr.infer_readsOnly reads
     intro index inside
     exact ArrayBindings.ranges_scalar (ArrayBindings.integerNames arrays) initials elaborating (ranges names) (by omega)
-  simp only [summarizeArrays, summarize, same]
+  simp only [metadata_summary, scalar_summary, summarizeIn, same]
 
 theorem summarizeArrays_nil (names : Environment) (initials : ArrayBindings.Initials)
     (elaborating : Bool) (parsed : Option Parsed) :
     summarizeArrays names [] initials elaborating parsed = summarize names parsed := by
-  cases parsed <;> simp only [summarizeArrays, summarize, ArrayBindings.integerRanges, ArrayBindings.integerNames, List.filter_nil, ArrayBindings.ranges_nil]
+  simp only [metadata_summary, scalar_summary, ArrayBindings.integerRanges, ArrayBindings.integerNames,
+    List.filter_nil, ArrayBindings.ranges_nil]
 
 theorem indexed_summary_correspondence {text : Source} {names : Environment}
     {arrays : ArrayBindings.Metadata} {initials : ArrayBindings.Initials} {target : Nat}

@@ -399,6 +399,12 @@ def valueAt (text : Source) (position : Nat) (names : BindingEnvironment)
 positions. Integer arithmetic and String concatenation use one proof-work budget. -/
 def maxConcatenations : Nat := 63
 
+/-- Reserved operator words consume one slot after the scanner has recognized
+the entire identifier. -/
+def workOperatorName (text : Source) (first after : Nat) : Bool :=
+  let wordIs (word : String) := Named.nameIs text first after (word.toList.map Char.toNat)
+  (wordIs "mod" || wordIs "rem") || wordIs "abs"
+
 /-- Count only operator tokens: trivia skips comments and a quoted literal is
 consumed whole, including doubled quotes. Identifiers are consumed whole before
 numerals, so a suffix such as `1E` cannot hide the `+` following `N1E`.
@@ -421,7 +427,7 @@ def workTail (text : Source) (position remaining : Nat) : Bool :=
       workTail text quoted.after remaining
     else false
   else if afterName ≠ 0 then
-    if Named.nameIs text first afterName ("mod".toList.map Char.toNat) || Named.nameIs text first afterName ("rem".toList.map Char.toNat) then
+    if workOperatorName text first afterName then
       if remaining = 0 then false
       else if _advancing : text.length + 1 - afterName < text.length + 1 - position then
         workTail text afterName (remaining - 1)

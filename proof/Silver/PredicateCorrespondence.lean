@@ -7,8 +7,10 @@ public import Silver.Current
 @[expose] public section
 namespace Silver.Predicate.SourceBridge
 
-/-! The actual recognizer's equations and wrapper contracts compose with unique
-source meaning, checked execution, report routing and every modeled obligation.
+/-! Conditional equations and wrapper contracts for the retained predicate
+model compose with its source meaning, execution, reports and obligations.
+These lemmas do not identify the current catalogue-aware recognizer; that
+connection is supplied by ScalarExpressionCurrentSourceEndpoints.
 Complete external generation and pinned-solver completion remain explicit in the
 existing ToolContract; proof success does not define membership. -/
 

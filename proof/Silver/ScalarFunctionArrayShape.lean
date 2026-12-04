@@ -18,7 +18,7 @@ def frameExpression (arrays : List (Nat × Integer.ArrayDescriptor)) : Integer.E
   | .literal _ | .snapshot _ | .name _ => true
   | .indexed array index =>
       arrays.any (fun input => input.2 == array) && !index.hasArray && frameExpression arrays index
-  | .positive value | .negative value | .parenthesized value => frameExpression arrays value
+  | .positive value | .negative value | .absolute value | .parenthesized value => frameExpression arrays value
   | .add left right | .subtract left right | .multiply left right | .divide left right |
     .modulo left right | .remainder left right => frameExpression arrays left && frameExpression arrays right
 

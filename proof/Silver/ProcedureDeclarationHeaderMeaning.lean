@@ -157,13 +157,16 @@ structure ProcedureHeaderReady (text : Source) (state : ParserState) (arguments 
       (procedureHeaderFrame text state arguments).arrayNames.types =
     ProcedureBindings.catalogSignatures state.procedures state.arrayNames.types
 
-theorem procedureHeader_ready {text state arguments}
-    (valid : ValidState text state) (stages : ProcedureHeaderStages text state arguments) :
+/-- The written name guard and parameter parse determine the closed header
+before either the old or the occurrence-aware body reader is invoked. -/
+theorem procedureHeader_ready_from_checks {text state arguments}
+    (valid : ValidState text state) (allowedHeader : ¬procedureHeaderRejected text state arguments)
+    (parameters : (procedureHeaderParameters text state arguments).position ≠ 0) :
     ProcedureHeaderReady text state arguments := by
   let initial := procedureHeaderInitial text state
   let header := procedureHeaderParameters text state arguments
   let frame := procedureHeaderFrame text state arguments
-  have admitted := stages.allowed
+  have admitted := allowedHeader
   simp only [procedureHeaderRejected, not_or, Bool.not_eq_true'] at admitted
   have allowed : newNameAllowed text state (procedureNameFirst text state) (procedureNameAfter text state) arguments = true :=
     Bool.eq_true_of_ne_false admitted.2.2.2.1
@@ -179,10 +182,10 @@ theorem procedureHeader_ready {text state arguments}
   have headerValid : ValidState text header := procedureParametersModel_state_valid initialValid
   have frameValid : ValidState text frame := model_state_position_valid text header headerValid _
     (fixedAfter_result_bound text _ "is" true (by decide))
-  have fields : ProcedureParameterFields initial header := procedureParametersAt_fields stages.parameters
+  have fields : ProcedureParameterFields initial header := procedureParametersAt_fields parameters
   have headerInfo : ProcedureParameterExtension text initial header :=
     (procedureParametersAt_valid text initial arguments initialValid.procedures initialValid.2.2.2.2.2.2.2.1 initialValid.arrayTypes).resolve_left
-      stages.parameters
+      parameters
   have closed : ClosedFunctionState frame := by
     change ClosedFunctionState {header with position := frame.position}
     rw [fields]
@@ -230,6 +233,11 @@ theorem procedureHeader_ready {text state arguments}
     rw [catalog, headerInfo.arrayTypes]
     exact ProcedureBindings.catalogSignatures_append_parameters state.procedures more valid.procedures
   exact ⟨frameValid, closed, emptyIntegers, emptyBooleans, headerInfo.arrayTypes, firstPositive, signature, headerInfo.functions, suffix, catalogPrefix⟩
+
+theorem procedureHeader_ready {text state arguments}
+    (valid : ValidState text state) (stages : ProcedureHeaderStages text state arguments) :
+    ProcedureHeaderReady text state arguments :=
+  procedureHeader_ready_from_checks valid stages.allowed stages.parameters
 
 private theorem procedure_formalModels_parameter_mem (catalog : ProcedureBindings.Metadata)
     (first count index : Nat) (types : ArrayBindings.TypeEnvironment) (lower : first ≤ index) (upper : index < first + count) :

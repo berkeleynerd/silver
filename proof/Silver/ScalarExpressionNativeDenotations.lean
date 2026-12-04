@@ -74,7 +74,7 @@ def arrayAtomEquation (calls : Calls) (text : Source) (position : Nat) (names : 
     let closed := calls.symbol text subscript.after 41
     if closed ≤ position ∨ subscript.operands = maxOperands ∨
         calls.arrays.contains (ArrayBindings.binding arrays.items target) subscript.bounds = false then invalid
-    else ⟨closed, calls.arrays.readBounds arrays initials elaborating target subscript.bounds,
+    else ⟨closed, calls.arrays.readSingletonBounds arrays initials elaborating target subscript.bounds,
       subscript.operands + 1, false⟩
 
 def atomEquation (calls : Calls) (text : Source) (position : Nat) (names : Environment)

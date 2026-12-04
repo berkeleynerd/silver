@@ -5,13 +5,14 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tests.test_shared_bindings import SharedBindingsTests, output, program
+from tests import test_shared_bindings as shared
+from tests.test_shared_bindings import output, program
 
 
 class IntegerLoopsTests(unittest.TestCase):
-    check = SharedBindingsTests.check
-    compile = SharedBindingsTests.compile
-    run_program = SharedBindingsTests.run_program
+    check = shared.SharedBindingsTests.check
+    compile = shared.SharedBindingsTests.compile
+    run_program = shared.SharedBindingsTests.run_program
 
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory(prefix='silver integer loops-')
@@ -22,12 +23,12 @@ class IntegerLoopsTests(unittest.TestCase):
         good = [b'0', b'+1', b'-1', b'(-2147483648)', b'-2_147_483_648',
                 b'2147483647', b'16#7FFF_FFFF#', b'(-16#80000000#)',
                 b'2:1:E+10', b'0E4096', b'((2 * 3) + (-4))',
-                b'((1))', b'(+3)', b'(-(-3))']
+                b'((1))', b'(+3)', b'(-(-3))', b'1 + 2', b'abs 1']
         bad = [b'2147483648', b'-2147483649', b'(+2147483648)',
                b'(2147483647 + 1)', b'(-2147483648 - 1)', b'(-(-2147483648))',
                b'((2147483647 + 1) - 1)', b'(46341 * 46341)', b'2E31',
                b'0E4097', b'2E-1', b'16#FF:', b'1__0', b'1_',
-               b'1 + 2', b'(1 + -1)', b'(- -1)', b'(+ +1)', b'abs 1']
+               b'(1 + -1)', b'(- -1)', b'(+ +1)']
         for value, status in [(value, 0) for value in good] + [(value, 2) for value in bad]:
             with self.subTest(value=value):
                 self.check(program(b'N:constant Integer:=' + value + b';', b'null;'), status)

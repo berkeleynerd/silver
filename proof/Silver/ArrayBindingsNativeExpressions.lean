@@ -1,6 +1,6 @@
 module
 
-public import Silver.ArrayBindingsRead
+public import Silver.ScalarInitializerCellIntervals
 public import Silver.ArrayBindingsMetadata
 
 @[expose] public section
@@ -10,26 +10,47 @@ Every recursive/helper call remains arbitrary until its domain-restricted
 source equation is used. -/
 namespace Silver.ArrayBindings.Native
 
+/-- Every physical element has the two endpoints stored by Element_Array.
+Valid_Environment examines the metadata and used count in this same record. -/
+structure CellEnvironment where
+  table : Table := {}
+  used : Nat := 0
+  values : InitializerCells.Storage := fun _ => .singleton 0
+
+def singletonStorage (values : Initials) : InitializerCells.Storage :=
+  InitializerCells.ofList (values.map Integer.Interval.singleton)
+
+def CellEnvironment.ofInitials (environment : Env) : CellEnvironment :=
+  ⟨environment.table, environment.used, singletonStorage environment.values⟩
+
+def CellEnvironment.Valid (text : Source) (environment : CellEnvironment) : Prop :=
+  ValidTable text environment.table ∧ ∀ item ∈ environment.table.items, item.viewSlot = 0 →
+    item.offset + item.length ≤ environment.used
+
+instance (text : Source) (environment : CellEnvironment) : Decidable (CellEnvironment.Valid text environment) :=
+  inferInstanceAs (Decidable (_ ∧ ∀ item ∈ environment.table.items, _ → _))
+
 inductive Ty | number | integer | truth | source | binding | metadata | initials | interval | environment | arrayType | types
   | arrow (domain codomain : Ty)
   deriving DecidableEq
 @[reducible] def Ty.meaning : Ty → Type
   | .number => Nat | .integer => Int | .truth => Bool | .source => Source
-  | .binding => Binding | .metadata => Table | .initials => Initials | .interval => Integer.Interval
-  | .environment => Env | .arrayType => ArrayType | .types => TypeEnvironment
+  | .binding => Binding | .metadata => Table | .initials => InitializerCells.Storage | .interval => Integer.Interval
+  | .environment => CellEnvironment | .arrayType => ArrayType | .types => TypeEnvironment
   | .arrow a b => a.meaning → b.meaning
 
 def Ty.default : (ty : Ty) → ty.meaning
   | .number => 0 | .integer => 0 | .truth => false | .source => [] | .binding => emptyBinding
-  | .metadata => {} | .initials => [] | .interval => Integer.Interval.empty
+  | .metadata => {} | .initials => fun _ => .singleton 0 | .interval => Integer.Interval.empty
   | .environment => {} | .arrayType => emptyType | .types => []
   | .arrow _ b => fun _ => b.default
 
 structure Calls where
   lookupModel : Source → Table → Nat → Nat → Nat → Nat
   lookup : Source → Table → Nat → Nat → Nat
-  hullModel : Initials → Nat → Nat → Integer.Interval
-  readBounds : Table → Initials → Bool → Nat → Integer.Interval → Integer.Interval
+  cellBounds : Integer.Interval → Integer.Interval
+  hullModel : InitializerCells.Storage → Nat → Nat → Integer.Interval
+  readBounds : Table → InitializerCells.Storage → Bool → Nat → Integer.Interval → Integer.Interval
   contains : Binding → Integer.Interval → Bool
   elementSlot : Binding → Int → Nat
   equalName : Source → Nat → Nat → Nat → Nat → Bool
@@ -39,18 +60,22 @@ structure Calls where
   validNameState : Source → Nat → Nat → Bool
   validBinding : Binding → Bool
   validMetadata : Source → Table → Bool
-  validEnvironment : Source → Env → Bool
+  validCellEnvironment : Source → CellEnvironment → Bool
   lookupTypeModel : Source → TypeEnvironment → Nat → Nat → Nat → Nat
   lookupType : Source → TypeEnvironment → Nat → Nat → Nat
   validType : ArrayType → Bool
   validTypes : Source → TypeEnvironment → Bool
 
-inductive Function | lookupModel | hullModel | equalName | isEmpty | singleton | join
+def Calls.validEnvironment (calls : Calls) (text : Source) (environment : Env) : Bool :=
+  calls.validCellEnvironment text (.ofInitials environment)
+
+inductive Function | lookupModel | cellBounds | hullModel | elementSlot | equalName | isEmpty | singleton | join
   | validNameState | validBinding | validMetadata | lookupTypeModel | validType | validTypes
   deriving DecidableEq
 
 def Function.name : Function → List String
   | .lookupModel => ["lookup_model"] | .hullModel => ["hull_model"] | .equalName => ["equal_name"]
+  | .cellBounds => ["cell_bounds"] | .elementSlot => ["element_slot"]
   | .isEmpty => ["scalars", ".", "is_empty"] | .singleton => ["scalars", ".", "singleton"]
   | .join => ["scalars", ".", "join"]
   | .validNameState => ["valid_name_state"] | .validBinding => ["valid_binding"]
@@ -58,6 +83,7 @@ def Function.name : Function → List String
   | .lookupTypeModel => ["lookup_type_model"] | .validType => ["valid_type"] | .validTypes => ["valid_types"]
 def Function.type : Function → Ty
   | .lookupModel => .arrow .source (.arrow .metadata (.arrow .number (.arrow .number (.arrow .number .number))))
+  | .cellBounds => .arrow .interval .interval | .elementSlot => .arrow .binding (.arrow .integer .number)
   | .hullModel => .arrow .initials (.arrow .number (.arrow .number .interval))
   | .equalName => .arrow .source (.arrow .number (.arrow .number (.arrow .number (.arrow .number .truth))))
   | .isEmpty => .arrow .interval .truth | .singleton => .arrow .integer .interval
@@ -70,6 +96,7 @@ def Function.type : Function → Ty
   | .validTypes => .arrow .source (.arrow .types .truth)
 def Calls.get (calls : Calls) : (fn : Function) → fn.type.meaning
   | .lookupModel => calls.lookupModel | .hullModel => calls.hullModel | .equalName => calls.equalName
+  | .cellBounds => calls.cellBounds | .elementSlot => calls.elementSlot
   | .isEmpty => calls.isEmpty | .singleton => calls.singleton | .join => calls.join
   | .validNameState => calls.validNameState | .validBinding => calls.validBinding
   | .validMetadata => calls.validMetadata
@@ -115,7 +142,10 @@ inductive Expr : Ty → Type
   | field : Field a b → Expr a → Expr b
   | binding : Expr .metadata → Expr .number → Expr .binding
   | arrayType : Expr .types → Expr .number → Expr .arrayType
-  | initial : Expr .initials → Expr .number → Expr .integer
+  | initial : Expr .initials → Expr .number → Expr .interval
+  | valueMin : Expr .integer → Expr .integer → Expr .integer
+  | valueMax : Expr .integer → Expr .integer → Expr .integer
+  | endpoints : Expr .integer → Expr .integer → Expr .interval
   | wideNat : Expr .number → Expr .integer
   | wideInt : Expr .integer → Expr .integer
   | elementIndex : Expr .integer → Expr .number
@@ -158,7 +188,10 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .field projection value => projection.get (value.eval calls locals)
   | .binding names index => ArrayBindings.binding (names.eval calls locals).items (index.eval calls locals)
   | .arrayType types index => ArrayBindings.arrayType (types.eval calls locals) (index.eval calls locals)
-  | .initial values index => initialValue (values.eval calls locals) (index.eval calls locals)
+  | .initial values index => (values.eval calls locals) (index.eval calls locals)
+  | .valueMin a b => min (a.eval calls locals) (b.eval calls locals)
+  | .valueMax a b => max (a.eval calls locals) (b.eval calls locals)
+  | .endpoints a b => ⟨a.eval calls locals, b.eval calls locals⟩
   | .wideNat value => Int.ofNat (value.eval calls locals) | .wideInt value => value.eval calls locals
   | .elementIndex value => (value.eval calls locals).toNat
   | .natSub a b => a.eval calls locals - b.eval calls locals
@@ -197,6 +230,9 @@ def Expr.render : Expr ty → List String
   | .field projection value => value.render ++ [".", projection.name]
   | .binding names index | .arrayType names index => names.render ++ [".", "items", "("] ++ index.render ++ [")"]
   | .initial values index => values.render ++ ["("] ++ index.render ++ [")"]
+  | .valueMin a b => ["scalars", ".", "value", "'", "min", "("] ++ a.render ++ [","] ++ b.render ++ [")"]
+  | .valueMax a b => ["scalars", ".", "value", "'", "max", "("] ++ a.render ++ [","] ++ b.render ++ [")"]
+  | .endpoints a b => ["("] ++ a.render ++ [","] ++ b.render ++ [")"]
   | .wideNat value | .wideInt value => ["scalars", ".", "wide", "("] ++ value.render ++ [")"]
   | .elementIndex value => ["element_index", "("] ++ value.render ++ [")"]
   | .natSub a b | .intSub a b => a.render ++ ["-"] ++ b.render
@@ -239,14 +275,22 @@ def lookupBody : Expr .number :=
       (.field .after (.binding names index)) first after) index
       (apply5 (.function .lookupModel) text names first after (.natSub index (.number 1))))
 
+/-- The native expression normalizes both raw endpoints using the scalar
+type's Min and Max attributes, including reversed and singleton cells. -/
+def cellBoundsBody : Expr .interval :=
+  let cell : Expr .interval := .variable "cell"
+  let lower := Expr.field .lower cell
+  let upper := Expr.field .upper cell
+  .endpoints (.valueMin lower upper) (.valueMax lower upper)
+
 def hullBody : Expr .interval :=
   let values : Expr .initials := .variable "values"
   let first : Expr .number := .variable "first"
   let last : Expr .number := .variable "last"
-  .ite (.eq first last) (.app (.function .singleton) (.initial values first))
+  .ite (.eq first last) (.app (.function .cellBounds) (.initial values first))
     (apply2 (.function .join)
       (apply3 (.function .hullModel) values first (.natSub last (.number 1)))
-      (.app (.function .singleton) (.initial values last)))
+      (.app (.function .cellBounds) (.initial values last)))
 
 def containsBody : Expr .truth :=
   let item : Expr .binding := .variable "item"
@@ -342,7 +386,8 @@ structure Context where
   names : Table := {}
   types : TypeEnvironment := []
   typeItem : ArrayType := emptyType
-  values : Initials := []
+  values : InitializerCells.Storage := fun _ => .singleton 0
+  cell : Integer.Interval := .empty
   item : Binding := emptyBinding
   indices : Integer.Interval := Integer.Interval.empty
   first : Nat := 0
@@ -350,7 +395,7 @@ structure Context where
   index : Nat := 0
   indexValue : Int := 0
   last : Nat := 0
-  environment : Env := {}
+  environment : CellEnvironment := {}
 
 def Context.locals (context : Context) : Locals
   | .source, "text" => context.text
@@ -358,6 +403,7 @@ def Context.locals (context : Context) : Locals
   | .types, "types" => context.types | .arrayType, "item" => context.typeItem
   | .initials, "values" => context.values
   | .binding, "item" => context.item
+  | .interval, "cell" => context.cell
   | .interval, "index" => context.indices
   | .number, "first" => context.first | .number, "after" => context.after
   | .number, "index" => context.index | .number, "last" => context.last
@@ -371,6 +417,7 @@ def Expr.scoped (locals : List (String × Ty)) : Expr ty → Bool
   | .app fn arg => fn.scoped locals && arg.scoped locals
   | .field _ value | .wideNat value | .wideInt value | .elementIndex value
   | .not value | .group value => value.scoped locals
+  | .valueMin a b | .valueMax a b | .endpoints a b
   | .arrayType a b | .binding a b | .initial a b | .natSub a b | .natAdd a b | .intSub a b | .intAdd a b
   | .ne a b | .boolEq a b | .intervalEq a b | .intLt a b | .eq a b | .le a b | .ge a b | .gt a b | .intEq a b | .intLe a b | .intGe a b
   | .andThen a b | .orElse a b | .guarded a b => a.scoped locals && b.scoped locals
@@ -386,6 +433,7 @@ def Expr.prefix : Expr ty → Bool
 
 def Expr.primary : Expr ty → Bool
   | .number _ | .variable _ | .function _ | .app _ _ | .field _ _
+  | .valueMin _ _ | .valueMax _ _ | .endpoints _ _
   | .arrayType _ _ | .binding _ _ | .initial _ _ | .wideNat _ | .wideInt _ | .elementIndex _
   | .intOne | .maxElements | .group _ => true
   | _ => false
@@ -427,6 +475,7 @@ def Expr.wellFormed : Expr ty → Bool
   | .field _ value => value.prefix && value.wellFormed
   | .arrayType names index | .binding names index | .initial names index =>
       names.prefix && names.wellFormed && index.expression && index.wellFormed
+  | .valueMin a b | .valueMax a b | .endpoints a b => a.expression && b.expression && a.wellFormed && b.wellFormed
   | .wideNat value | .wideInt value | .elementIndex value => value.expression && value.wellFormed
   | .natSub a b | .natAdd a b | .intSub a b | .intAdd a b => a.simple && b.primary && a.wellFormed && b.wellFormed
   | .ne a b | .boolEq a b | .intervalEq a b | .intLt a b | .eq a b | .le a b | .ge a b | .gt a b | .intEq a b | .intLe a b | .intGe a b =>
@@ -447,6 +496,7 @@ def WellFormedTrees : Prop :=
   (validTypesBody.wellFormed && validTypesBody.scoped [("text", .source), ("types", .types)]) = true ∧
   (lookupBody.wellFormed && lookupBody.scoped [("text", .source), ("names", .metadata), ("first", .number),
     ("after", .number), ("index", .number)]) = true ∧
+  (cellBoundsBody.wellFormed && cellBoundsBody.scoped [("cell", .interval)]) = true ∧
   (hullBody.wellFormed && hullBody.scoped [("values", .initials), ("first", .number), ("last", .number)]) = true ∧
   (containsBody.wellFormed && containsBody.scoped [("item", .binding), ("index", .interval)]) = true ∧
   (elementSlotBody.wellFormed && elementSlotBody.scoped [("item", .binding), ("index", .integer)]) = true ∧
@@ -454,7 +504,7 @@ def WellFormedTrees : Prop :=
   (validMetadataBody.wellFormed && validMetadataBody.scoped [("text", .source), ("names", .metadata)]) = true ∧
   (validEnvironmentBody.wellFormed && validEnvironmentBody.scoped [("text", .source), ("names", .environment)]) = true
 
-instance : Decidable WellFormedTrees := inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _))
+instance : Decidable WellFormedTrees := inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _))
 
 theorem trees_wellFormed : WellFormedTrees := by decide +kernel
 

@@ -1,0 +1,47 @@
+{
+  "inputs/prompt.md": {
+    "bytes": 5790,
+    "sha256_uncompressed": "977255d28691eb59718cb403851699a0cdb8b725981742590ee0dc90524c257d",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-read-locality-444-20261130/inputs/prompt.md"
+  },
+  "launch.py": {
+    "bytes": 3945,
+    "sha256_uncompressed": "ac2eb3261d99cf1c38353f0531eceba236048fcdf146f96d19ddbfa8948d6431",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-read-locality-444-20261130/launch.py"
+  },
+  "managed.py": {
+    "bytes": 898,
+    "sha256_uncompressed": "dbfa18abfc86ffba47a3b10f357b699a1376b60472062a6ad956446234a79ce6",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-read-locality-444-20261130/managed.py"
+  },
+  "run/activation.json": {
+    "bytes": 807,
+    "sha256_uncompressed": "12620df85fc873dac70ff81fbca273eac6b49e9f5fa84a2db6296283b5644512",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-read-locality-444-20261130/run/activation.json"
+  },
+  "run/exit.json": {
+    "bytes": 13159,
+    "sha256_uncompressed": "44b1fa186216519fec24b001653cfb322f3d835468e18c0d0f28ec1690ce9839",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-read-locality-444-20261130/run/exit.json"
+  },
+  "run/launch.json": {
+    "bytes": 924,
+    "sha256_uncompressed": "57ae550113d372ff65e6bf64548d98bfb2b7b3674d398f36174b2201b2585b73",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-read-locality-444-20261130/run/launch.json"
+  },
+  "run/report.md": {
+    "bytes": 9226,
+    "sha256_uncompressed": "7b651a057359e2e8424a95493544aadf6fa190dd3a3100201bf51cc755ac49c1",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-read-locality-444-20261130/run/report.md"
+  },
+  "run/stderr.log.gz": {
+    "bytes": 0,
+    "sha256_uncompressed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-read-locality-444-20261130/run/stderr.log"
+  },
+  "run/stream.jsonl.gz": {
+    "bytes": 2190238,
+    "sha256_uncompressed": "2841d589313cacac4850e36f7340f7890b2b9490e23a1a6aa6857e0886e123b5",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-read-locality-444-20261130/run/stream.jsonl"
+  }
+}

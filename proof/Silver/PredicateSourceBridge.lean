@@ -12,9 +12,10 @@ public import Silver.ComposeModel
 
 @[expose] public section
 
-/-! Actual-source correspondence for the complete predicate statement scanner.
-The source/frontend interpretation consists of checked typed equations, exact
-callee wiring and native contracts, never scanner equality. Native functions are
+/-! Current source gates and retained conditional predicate-model lemmas.
+The admitted expression language uses ScalarExpressionCurrentSourceEndpoints.
+The older Implementation.Definitions below are explicit model assumptions;
+the current source gates do not establish those older equations. Native functions are
 partial on those contracts; BasicNative.totalize and BodyNative.totalize retain
 every legal call and choose model values only outside the executable domain.
 GNATprove establishes call legality using the source-checked preconditions,
@@ -54,7 +55,10 @@ save/join annotations in the checked source are erased only under the native
 frontend and complete native verification premises, including Lemma_Joined_Flow
 and its call preconditions. Worker-only equality helpers have exact Static,
 purity and Logical_Equal source checks; their annotations and
-Lemma_Condition_Equality still require complete native verification. -/
+Lemma_Condition_Equality still require complete native verification.
+
+Conditional interpretation of the retained predicate model. This record is
+not the source interpretation of the current catalogue-aware scanners. -/
 structure InterpretedSource (calls : Implementation.Calls) : Prop where
   helpers : Compose.SourceBridge.InterpretedSource calls.outer.helpers
   definitions : Implementation.Definitions calls
@@ -96,12 +100,6 @@ theorem executable_correspondence (calls : Implementation.Calls) (source : Inter
   obtain ⟨member, args, assigned, writes⟩ := interpreted_correspondence calls source text
   exact ⟨(refinement.member text).trans member, (refinement.arguments text).trans args,
     (refinement.assignment text).trans assigned, (refinement.output text).trans writes⟩
-
-theorem actual_source_correspondence : CheckedSource ∧
-    ∀ calls, InterpretedSource calls → ∀ text,
-      calls.outer.member text = accepts text ∧ calls.outer.arguments text = hasArguments text ∧
-      calls.outer.assignment text = hasAssignment text ∧ calls.outer.output text = hasOutput text :=
-  ⟨checked_source, interpreted_correspondence⟩
 
 /-- No extra assumptions are needed to inhabit the complete interpretation,
 including its literal, path, predicate, basic, recursive-body and outer calls. -/

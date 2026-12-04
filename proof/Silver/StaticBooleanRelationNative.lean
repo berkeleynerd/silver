@@ -127,7 +127,7 @@ def Expr.render : Expr α → List String
   | .resultValue result => result.render ++ [".", "value"]
   | .comparisonOperator value => value.render ++ [".", "operator"]
   | .empty value => call ["scalars", ".", "is_empty"] [value.render]
-  | .readScalar cursor => call ["scalar_expressions", ".", "read_expression"]
+  | .readScalar cursor => call ["read_integer_expression"]
       [["text"], cursor.render, ["frame", ".", "scalar_names"], ["elaborating", "=>", "true"]]
   | .readComparison cursor => call ["scalar_comparison_at"] [["text"], cursor.render]
   | .factor cursor => call ["static_boolean_factor"] [["text"], ["frame"], cursor.render]

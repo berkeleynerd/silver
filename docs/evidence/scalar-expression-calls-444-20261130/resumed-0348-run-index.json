@@ -1,0 +1,356 @@
+[
+  {
+    "run_id": "20261202T032623-73776fed69b2",
+    "scope": [
+      "Silver.ScalarControlPackageHistory"
+    ],
+    "kind": "lean",
+    "task": "#462",
+    "outcome": "failure",
+    "returncode": 1,
+    "duration_seconds": 20.529300934,
+    "started_at": "2026-12-02T03:26:28.804455+00:00",
+    "finished_at": "2026-12-02T03:26:49.333837+00:00"
+  },
+  {
+    "run_id": "20261202T032640-4dc8b2254bf0",
+    "scope": [
+      "Silver.ScalarCallConditionNativeWorkers"
+    ],
+    "kind": "lean",
+    "task": "#444",
+    "outcome": "failure",
+    "returncode": 1,
+    "duration_seconds": 12.802206591,
+    "started_at": "2026-12-02T03:26:49.318866+00:00",
+    "finished_at": "2026-12-02T03:27:02.121244+00:00"
+  },
+  {
+    "run_id": "20261202T032640-934bc9038a98",
+    "scope": [
+      "Silver.ScalarInitializerPackedExecution",
+      "Silver.ScalarInitializerSingleExecution"
+    ],
+    "kind": "lean",
+    "task": "#463",
+    "outcome": "failure",
+    "returncode": 1,
+    "duration_seconds": 41.520570202,
+    "started_at": "2026-12-02T03:26:45.183963+00:00",
+    "finished_at": "2026-12-02T03:27:26.704579+00:00"
+  },
+  {
+    "run_id": "20261202T032748-82f09360ce5b",
+    "scope": [
+      "Silver.ScalarControlPackageHistory"
+    ],
+    "kind": "lean",
+    "task": "#462",
+    "outcome": "failure",
+    "returncode": 1,
+    "duration_seconds": 16.891510385,
+    "started_at": "2026-12-02T03:27:53.478498+00:00",
+    "finished_at": "2026-12-02T03:28:10.370078+00:00"
+  },
+  {
+    "run_id": "20261202T032758-baa07287a458",
+    "scope": [
+      "Silver.ScalarInitializerPackedExecution",
+      "Silver.ScalarInitializerSingleExecution"
+    ],
+    "kind": "lean",
+    "task": "#463",
+    "outcome": "success",
+    "returncode": null,
+    "duration_seconds": 23.851296481,
+    "started_at": "2026-12-02T03:28:03.275694+00:00",
+    "finished_at": "2026-12-02T03:28:27.127171+00:00"
+  },
+  {
+    "run_id": "20261202T032843-79f6d0ccef27",
+    "scope": [
+      "Silver.ScalarCallConditionNativeWorkers"
+    ],
+    "kind": "lean",
+    "task": "#444",
+    "outcome": "success",
+    "returncode": null,
+    "duration_seconds": 21.932989541,
+    "started_at": "2026-12-02T03:28:48.385049+00:00",
+    "finished_at": "2026-12-02T03:29:10.318233+00:00"
+  },
+  {
+    "run_id": "20261202T032856-d2cec6191cd5",
+    "scope": [
+      "Silver.ScalarControlPackageHistory"
+    ],
+    "kind": "lean",
+    "task": "#462",
+    "outcome": "success",
+    "returncode": null,
+    "duration_seconds": 24.630707256,
+    "started_at": "2026-12-02T03:29:01.827544+00:00",
+    "finished_at": "2026-12-02T03:29:26.458422+00:00"
+  },
+  {
+    "run_id": "20261202T033002-e00fadd8add6",
+    "scope": [
+      "Silver.ScalarCallConditionNativeChain",
+      "Silver.ScalarControlPackageMaskWidth",
+      "Silver.ScalarExpressionFunctionPackageExpressionDomain"
+    ],
+    "kind": "lean",
+    "task": "#444",
+    "outcome": "success",
+    "returncode": null,
+    "duration_seconds": 34.222852162,
+    "started_at": "2026-12-02T03:30:07.396958+00:00",
+    "finished_at": "2026-12-02T03:30:41.619961+00:00"
+  },
+  {
+    "run_id": "20261202T033025-906026b1c477",
+    "scope": [
+      "Silver.ScalarCallConditionNativeSlots"
+    ],
+    "kind": "lean",
+    "task": "#444",
+    "outcome": "failure",
+    "returncode": 1,
+    "duration_seconds": 16.399910358,
+    "started_at": "2026-12-02T03:30:30.010400+00:00",
+    "finished_at": "2026-12-02T03:30:46.410423+00:00"
+  },
+  {
+    "run_id": "20261202T033030-46cee0b4eb07",
+    "scope": [
+      "Silver.ScalarControlPackageHistory",
+      "Silver.ScalarControlPackageInstalled"
+    ],
+    "kind": "lean",
+    "task": "#462",
+    "outcome": "success",
+    "returncode": null,
+    "duration_seconds": 24.89343198,
+    "started_at": "2026-12-02T03:30:34.224000+00:00",
+    "finished_at": "2026-12-02T03:30:59.117671+00:00"
+  },
+  {
+    "run_id": "20261202T033106-ceed571b8917",
+    "scope": [
+      "Silver.ScalarCallConditionNativeSlots",
+      "Silver.ScalarCallConditionNativeWorkerFragmentTrial"
+    ],
+    "kind": "lean",
+    "task": "#444",
+    "outcome": "success",
+    "returncode": null,
+    "duration_seconds": 187.633367593,
+    "started_at": "2026-12-02T03:31:10.952444+00:00",
+    "finished_at": "2026-12-02T03:34:18.586041+00:00"
+  },
+  {
+    "run_id": "20261202T033200-2ca182ca1699",
+    "scope": [
+      "Silver.ScalarControlPackageHistory",
+      "Silver.ScalarExpressionFunctionPackageExpressionDomain",
+      "Silver.ScalarInitializerSingleExecution"
+    ],
+    "kind": "lean",
+    "task": "#444",
+    "outcome": "success",
+    "returncode": null,
+    "duration_seconds": 54.809112008,
+    "started_at": "2026-12-02T03:32:04.965735+00:00",
+    "finished_at": "2026-12-02T03:32:59.775101+00:00"
+  },
+  {
+    "run_id": "20261202T033318-610078057db7",
+    "scope": [
+      "Silver.ScalarInitializerSourceDispatchFinalTrial",
+      "Silver.ScalarInitializerSourcePackedFinalTrial",
+      "Silver.ScalarInitializerSourceSingleFinalTrial"
+    ],
+    "kind": "lean",
+    "task": "#463",
+    "outcome": "failure",
+    "returncode": 1,
+    "duration_seconds": 348.757071525,
+    "started_at": "2026-12-02T03:33:22.983157+00:00",
+    "finished_at": "2026-12-02T03:39:11.740334+00:00"
+  },
+  {
+    "run_id": "20261202T033337-3ff4190c9846",
+    "scope": [
+      "Silver.ScalarControlPackageLocalObject"
+    ],
+    "kind": "lean",
+    "task": "#462",
+    "outcome": "failure",
+    "returncode": 1,
+    "duration_seconds": 14.430101058,
+    "started_at": "2026-12-02T03:33:41.818326+00:00",
+    "finished_at": "2026-12-02T03:33:56.248539+00:00"
+  },
+  {
+    "run_id": "20261202T033529-7172c978530e",
+    "scope": [
+      "Silver.ScalarControlPackageLocalObject"
+    ],
+    "kind": "lean",
+    "task": "#462",
+    "outcome": "failure",
+    "returncode": 1,
+    "duration_seconds": 14.882007851,
+    "started_at": "2026-12-02T03:35:34.032785+00:00",
+    "finished_at": "2026-12-02T03:35:48.914855+00:00"
+  },
+  {
+    "run_id": "20261202T033649-6d8ed79d9ceb",
+    "scope": [
+      "Silver.ScalarControlPackageReachedFrame"
+    ],
+    "kind": "lean",
+    "task": "#462",
+    "outcome": "success",
+    "returncode": null,
+    "duration_seconds": 30.332210771,
+    "started_at": "2026-12-02T03:36:54.339295+00:00",
+    "finished_at": "2026-12-02T03:37:24.671733+00:00"
+  },
+  {
+    "run_id": "20261202T033705-e32465390d58",
+    "scope": [
+      "Silver.ScalarExpressionFunctionPackageRoutineHistory"
+    ],
+    "kind": "lean",
+    "task": "#444",
+    "outcome": "failure",
+    "returncode": 1,
+    "duration_seconds": 26.970119824,
+    "started_at": "2026-12-02T03:37:10.163865+00:00",
+    "finished_at": "2026-12-02T03:37:37.134064+00:00"
+  },
+  {
+    "run_id": "20261202T033745-fc794cce5c79",
+    "scope": [
+      "Silver.ScalarExpressionFunctionPackageRoutineHistory"
+    ],
+    "kind": "lean",
+    "task": "#444",
+    "outcome": "failure",
+    "returncode": 1,
+    "duration_seconds": 14.542580033,
+    "started_at": "2026-12-02T03:37:50.960160+00:00",
+    "finished_at": "2026-12-02T03:38:05.502778+00:00"
+  },
+  {
+    "run_id": "20261202T033847-fdc56bd68935",
+    "scope": [
+      "Silver.ScalarControlPackageReachedFrame",
+      "Silver.ScalarExpressionFunctionPackageRoutineHistory"
+    ],
+    "kind": "lean",
+    "task": "#444",
+    "outcome": "success",
+    "returncode": null,
+    "duration_seconds": 29.124525274,
+    "started_at": "2026-12-02T03:38:51.692432+00:00",
+    "finished_at": "2026-12-02T03:39:20.817138+00:00"
+  },
+  {
+    "run_id": "20261202T033933-908b2fce7692",
+    "scope": [
+      "Silver.ScalarExpressionFunctionPackageRoutineFrames"
+    ],
+    "kind": "lean",
+    "task": "#444",
+    "outcome": "failure",
+    "returncode": 1,
+    "duration_seconds": 15.638927108,
+    "started_at": "2026-12-02T03:39:38.398066+00:00",
+    "finished_at": "2026-12-02T03:39:54.037125+00:00"
+  },
+  {
+    "run_id": "20261202T034020-4d77ae04170e",
+    "scope": [
+      "Silver.ScalarCallConditionNativeSlots",
+      "Silver.ScalarExpressionFunctionPackageRoutineFrames"
+    ],
+    "kind": "lean",
+    "task": "#444",
+    "outcome": "success",
+    "returncode": null,
+    "duration_seconds": 26.748241478,
+    "started_at": "2026-12-02T03:40:26.268036+00:00",
+    "finished_at": "2026-12-02T03:40:53.016454+00:00"
+  },
+  {
+    "run_id": "20261202T034112-759e2e5da1ef",
+    "scope": [
+      "Silver.ScalarExpressionFunctionPackageInitialFrame",
+      "Silver.ScalarExpressionFunctionPackageInterface"
+    ],
+    "kind": "lean",
+    "task": "#462",
+    "outcome": "failure",
+    "returncode": 1,
+    "duration_seconds": 20.98805885,
+    "started_at": "2026-12-02T03:41:23.428045+00:00",
+    "finished_at": "2026-12-02T03:41:44.416182+00:00"
+  },
+  {
+    "run_id": "20261202T034236-677ceb00f26c",
+    "scope": [
+      "Silver.ScalarExpressionFunctionPackageInitialFrame",
+      "Silver.ScalarExpressionFunctionPackageInterface"
+    ],
+    "kind": "lean",
+    "task": "#462",
+    "outcome": "success",
+    "returncode": null,
+    "duration_seconds": 31.888531976,
+    "started_at": "2026-12-02T03:42:41.883249+00:00",
+    "finished_at": "2026-12-02T03:43:13.771963+00:00"
+  },
+  {
+    "run_id": "20261202T034251-3f62b92fd190",
+    "scope": [
+      "Silver.ScalarInitializerDispatchSourceCheckTrial",
+      "Silver.ScalarInitializerPackedSourceCheckTrial",
+      "Silver.ScalarInitializerSingleSourceCheckTrial"
+    ],
+    "kind": "lean",
+    "task": "#463",
+    "outcome": "failure",
+    "returncode": 1,
+    "duration_seconds": 94.158446989,
+    "started_at": "2026-12-02T03:42:56.973129+00:00",
+    "finished_at": "2026-12-02T03:44:31.131646+00:00"
+  },
+  {
+    "run_id": "20261202T034412-1de75e40b9d0",
+    "scope": [
+      "Silver.ScalarExpressionFunctionPackageUnitFrames"
+    ],
+    "kind": "lean",
+    "task": "#444",
+    "outcome": "failure",
+    "returncode": 1,
+    "duration_seconds": 27.431557434,
+    "started_at": "2026-12-02T03:44:18.217009+00:00",
+    "finished_at": "2026-12-02T03:44:45.648642+00:00"
+  },
+  {
+    "run_id": "20261202T034528-a737f425f814",
+    "scope": [
+      "Silver.ScalarExpressionFunctionPackageUnitFrames"
+    ],
+    "kind": "lean",
+    "task": "#444",
+    "outcome": "success",
+    "returncode": null,
+    "duration_seconds": 28.812219746,
+    "started_at": "2026-12-02T03:45:34.468452+00:00",
+    "finished_at": "2026-12-02T03:46:03.280719+00:00"
+  }
+]

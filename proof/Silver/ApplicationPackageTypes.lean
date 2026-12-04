@@ -21,10 +21,19 @@ structure ApplicationScan where
 
 def ApplicationScan.count (value : ApplicationScan) : Nat := value.scan.count
 
-def applicationOf (scan : Predicate.BodyScan) : ApplicationScan := {scan}
+/-- Application_Of copies the complete incoming Body_Scan, including its masks. -/
+def applicationOfWithEffects (scan : Predicate.BodyScan) (reads writes : PackageBindings.StateSet) : ApplicationScan :=
+  {scan, reads, writes}
+
+/-- The initial Body_Of scan uses its two default empty state sets. -/
+def applicationOf (scan : Predicate.BodyScan) : ApplicationScan :=
+  applicationOfWithEffects scan PackageBindings.emptyStateSet PackageBindings.emptyStateSet
 
 def invalidApplication (value : ApplicationScan) : ApplicationScan :=
-  {value with scan := Predicate.invalidBody value.scan}
+  {value with
+    scan := Predicate.invalidBody value.scan
+    reads := PackageBindings.emptyStateSet
+    writes := PackageBindings.emptyStateSet}
 
 structure PackageActual where
   first : Nat := 0
@@ -51,10 +60,10 @@ def ApplicationCall.count (value : ApplicationCall) : Nat := value.result.count
     (invalidApplication value).allowProcedureCalls = value.allowProcedureCalls := rfl
 
 @[simp] theorem invalidApplication_reads (value : ApplicationScan) :
-    (invalidApplication value).reads = value.reads := rfl
+    (invalidApplication value).reads = PackageBindings.emptyStateSet := rfl
 
 @[simp] theorem invalidApplication_writes (value : ApplicationScan) :
-    (invalidApplication value).writes = value.writes := rfl
+    (invalidApplication value).writes = PackageBindings.emptyStateSet := rfl
 
 @[simp] theorem invalidApplication_position (value : ApplicationScan) :
     (invalidApplication value).scan.position = 0 := rfl

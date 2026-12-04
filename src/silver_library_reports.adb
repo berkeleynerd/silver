@@ -39,6 +39,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    Atom_image_message_lower : constant String := "references to the \""image\"" attribute are handled in an imprecise way, so nothing will be known about the evaluation of the attribute reference apart from a bound on its length [imprecise-image]";
    Atom_image_message_upper : constant String := "references to the \""IMAGE\"" attribute are handled in an imprecise way, so nothing will be known about the evaluation of the attribute reference apart from a bound on its length [imprecise-image]";
    Atom_array_initialization : constant String := "array-initialization";
+   Atom_operator_reassociation : constant String := "operator-reassociation";
+   Atom_operator_reassociation_message : constant String :=
+     "possible reassociation due to missing parentheses [operator-reassociation]";
    Atom_array_initialization_message : constant String := "initialization of an array in FOR loop is handled imprecisely [array-initialization]";
    Atom_unknown : constant String := "unknown";
    Unused_Formal_Prefix : constant String := """unused variable \""";
@@ -1878,7 +1881,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              Source => Source, Functions => Functions, Procedures => Procedures, Context => Context), Procedures.Parameter_Count) =
           Kind - Initialization_Witness_Base
       elsif Kind = Main_Advisories then
-        not Application_Metadata.Owns_Package (Context) and then String_Equal (Text, Field_Spec (Text, Item, JSON_severity), Atom_warning)
+        (not Application_Metadata.Owns_Package (Context)
+          or else String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_operator_reassociation))
+        and then String_Equal (Text, Field_Spec (Text, Item, JSON_severity), Atom_warning)
         and then String_Equal (Text, Field_Spec (Text, Item, JSON_how_proved), Atom_trivial)
         and then String_Equal (Text, Field_Spec (Text, Item, JSON_file), Application_Metadata.Implementation_File (Source, Context))
         and then Positive_Number (Text, Field_Spec (Text, Item, JSON_line))
@@ -1890,7 +1895,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
            or else
              (String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_array_initialization)
               and then String_Equal (Text, Field_Spec
-                (Text, Field_Spec (Text, Item, JSON_message), JSON_text), Atom_array_initialization_message)))
+                (Text, Field_Spec (Text, Item, JSON_message), JSON_text), Atom_array_initialization_message))
+           or else
+             (String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_operator_reassociation)
+              and then String_Equal (Text, Field_Spec
+                (Text, Field_Spec (Text, Item, JSON_message), JSON_text), Atom_operator_reassociation_message)))
         and then String_Equal (Text, Field_Spec
           (Text, Field_Spec (Text, Item, JSON_unproved_status), JSON_status), Atom_unknown)
         and then Empty_Object_Spec (Text, Field_Spec (Text, Item, JSON_check_tree))
@@ -2007,7 +2016,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              Kind - Initialization_Witness_Base;
       end if;
       if Kind = Main_Advisories then
-         return not Application_Metadata.Owns_Package (Context) and then String_Equal (Text, Field (Text, Item, JSON_severity), Atom_warning)
+         return (not Application_Metadata.Owns_Package (Context)
+          or else String_Equal (Text, Field (Text, Item, JSON_rule), Atom_operator_reassociation))
+        and then String_Equal (Text, Field (Text, Item, JSON_severity), Atom_warning)
         and then String_Equal (Text, Field (Text, Item, JSON_how_proved), Atom_trivial)
         and then String_Equal (Text, Field (Text, Item, JSON_file), Application_Metadata.Implementation_File (Source, Context))
         and then Positive_Number (Text, Field (Text, Item, JSON_line))
@@ -2019,7 +2030,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
            or else
              (String_Equal (Text, Field (Text, Item, JSON_rule), Atom_array_initialization)
               and then String_Equal (Text, Field
-                (Text, Field (Text, Item, JSON_message), JSON_text), Atom_array_initialization_message)))
+                (Text, Field (Text, Item, JSON_message), JSON_text), Atom_array_initialization_message))
+           or else
+             (String_Equal (Text, Field (Text, Item, JSON_rule), Atom_operator_reassociation)
+              and then String_Equal (Text, Field
+                (Text, Field (Text, Item, JSON_message), JSON_text), Atom_operator_reassociation_message)))
         and then String_Equal (Text, Field
           (Text, Field (Text, Item, JSON_unproved_status), JSON_status), Atom_unknown)
         and then Empty_Object (Text, Field (Text, Item, JSON_check_tree))
@@ -3132,7 +3147,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              Source => Source, Functions => Functions, Procedures => Procedures, Context => Context), Procedures.Parameter_Count) =
           Kind - Initialization_Witness_Base
       elsif Kind = Main_Advisories then
-        not Application_Metadata.Owns_Package (Context) and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_severity), Atom_warning)
+        (not Application_Metadata.Owns_Package (Context)
+          or else Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_operator_reassociation))
+        and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_severity), Atom_warning)
         and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_how_proved), Atom_trivial)
         and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_file), Application_Metadata.Implementation_File (Source, Context))
         and then Raw_Positive_Number (Text, Raw_Field (Text, Item, JSON_line))
@@ -3144,7 +3161,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
            or else
              (Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_array_initialization)
               and then Raw_String_Equal (Text, Raw_Field
-                (Text, Raw_Field (Text, Item, JSON_message), JSON_text), Atom_array_initialization_message)))
+                (Text, Raw_Field (Text, Item, JSON_message), JSON_text), Atom_array_initialization_message))
+           or else
+             (Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_operator_reassociation)
+              and then Raw_String_Equal (Text, Raw_Field
+                (Text, Raw_Field (Text, Item, JSON_message), JSON_text), Atom_operator_reassociation_message)))
         and then Raw_String_Equal (Text, Raw_Field
           (Text, Raw_Field (Text, Item, JSON_unproved_status), JSON_status), Atom_unknown)
         and then Raw_Empty_Object (Text, Raw_Field (Text, Item, JSON_check_tree))
@@ -4829,6 +4850,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
            (Raw, Raw_Field (Raw, L, JSON_rule), Text, Field_Spec (Text, R, JSON_rule), Atom_imprecise_image);
          Mixed_String_Congruence
            (Raw, Raw_Field (Raw, L, JSON_rule), Text, Field_Spec (Text, R, JSON_rule), Atom_array_initialization);
+         Mixed_String_Congruence
+           (Raw, Raw_Field (Raw, L, JSON_rule), Text, Field_Spec (Text, R, JSON_rule), Atom_operator_reassociation);
+         Mixed_String_Congruence
+           (Raw, Raw_Field (Raw, Raw_Field (Raw, L, JSON_message), JSON_text),
+            Text, Field_Spec (Text, Field_Spec (Text, R, JSON_message), JSON_text), Atom_operator_reassociation_message);
          Mixed_String_Congruence
            (Raw, Raw_Field (Raw, Raw_Field (Raw, L, JSON_message), JSON_text),
             Text, Field_Spec (Text, Field_Spec (Text, R, JSON_message), JSON_text), Atom_array_initialization_message);

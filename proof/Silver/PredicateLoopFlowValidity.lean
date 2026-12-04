@@ -34,7 +34,7 @@ theorem FlowReady.widen {text : Source} {names : Environment} {declarations : Na
   refine ⟨?_, ?_, ?_, ?_⟩
   · apply overlayCompatible_of_preserved ready.compatible
       ((ActiveFlow.widen_count names flow ready.compatible.count).trans ready.compatible.count)
-    intro index positive bounded immutable _declared
+    intro index positive bounded immutable _declared _fixed
     rw [model]
     simp only [analysis, Integer.Analysis.widen, bodyEnvironment_mutability, mutability, positive, bounded, and_self,
       decide_true, Bool.true_and, immutable, Bool.false_eq_true, ↓reduceIte]
@@ -42,15 +42,19 @@ theorem FlowReady.widen {text : Source} {names : Environment} {declarations : Na
     exact Integer.Analysis.widen_bounded ready.bounded (environment_ranges_bounded (bodyEnvironment_valid environment))
   · rw [model]
     exact Integer.Analysis.widen_refines ready.contained
-  · intro index bounds mutable found
+  · intro index bounds needed found
     rw [model] at found
     change (if mutability (bodyEnvironment names) index then (ranges (bodyEnvironment names)) index else flow.model.scalars index) = some bounds at found
-    simp only [bodyEnvironment_mutability, mutable, ↓reduceIte] at found
-    obtain ⟨incoming, present, included⟩ := ready.contained index bounds found
-    have nonempty := ready.mutableNonempty index incoming mutable present
-    apply Integer.Interval.contains_nonempty (included incoming.lower ?_)
-    simp only [Integer.Interval.isEmpty, decide_eq_false_iff_not] at nonempty
-    exact ⟨Int.le_refl _, by omega⟩
+    rw [bodyEnvironment_mutability] at found
+    split at found
+    · rename_i mutable
+      obtain ⟨incoming, present, included⟩ := ready.contained index bounds found
+      have nonempty := ready.mutableNonempty index incoming mutable present
+      apply Integer.Interval.contains_nonempty (included incoming.lower ?_)
+      simp only [Integer.Interval.isEmpty, decide_eq_false_iff_not] at nonempty
+      exact ⟨Int.le_refl _, by omega⟩
+
+    · exact ready.nonempty index bounds needed found
 
 theorem ContextReady.append_immutable {names : Environment} {declarations : Nat} {elaborating : Bool}
     (base : ContextReady names declarations elaborating) (item : Binding) (immutable : item.mutable = false)
@@ -87,15 +91,15 @@ theorem FlowReady.append_immutable {names : Environment} {declarations : Nat} {f
   have count := ready.compatible.count
   refine ⟨?_, ?_, ?_, ?_⟩
   · refine ⟨by simp only [ActiveFlow.append_count, count, List.length_append, List.length_singleton], ?_⟩
-    intro index positive _bounded isImmutable declared
+    intro index positive _bounded isImmutable declared fixed
     have oldBound := Nat.le_trans declared base.count
-    rw [binding_append_old names item index positive oldBound] at isImmutable ⊢
+    rw [binding_append_old names item index positive oldBound] at isImmutable fixed ⊢
     have within : index - 1 < flow.values.length := by
       change flow.values.length = names.length at count
       omega
     simpa only [ActiveFlow.append, List.getD_eq_getElem?_getD,
       List.getElem?_append_left within] using
-      ready.compatible.immutable index positive oldBound isImmutable declared
+      ready.compatible.immutable index positive oldBound isImmutable declared fixed
   · rw [model]
     exact Integer.Ranges.put_bounded ready.bounded typed
   · rw [model]
@@ -103,15 +107,24 @@ theorem FlowReady.append_immutable {names : Environment} {declarations : Nat} {f
       (flowBounds (names ++ [item]))
     rw [flowBounds_append_immutable names item immutable, count]
     exact Integer.Ranges.put_refines ready.contained
-  · intro index bounds mutable found
-    rw [mutability_append] at mutable
+  · intro index bounds needed found
+    have positive : 0 < index := by
+      by_cases zero : index = 0
+      · simp [zero, ActiveFlow.model] at found
+      · exact Nat.pos_of_ne_zero zero
     rw [model] at found
     change Integer.put flow.model.scalars (flow.count + 1) (some item.bounds) index = some bounds at found
-    by_cases fresh : index = names.length + 1
-    · simp only [Integer.put, fresh, ↓reduceIte, immutable, Bool.false_eq_true] at mutable
-    · apply ready.mutableNonempty index bounds
-      · simpa only [Integer.put, fresh, ↓reduceIte] using mutable
-      · simpa only [Integer.put, count, fresh, ↓reduceIte] using found
+    have old : index ≠ names.length + 1 := by
+      intro fresh
+      rcases needed with writable | declared
+      · simp only [mutability_append, Integer.put, fresh, ↓reduceIte, immutable, Bool.false_eq_true] at writable
+      · have := base.count
+        omega
+    have original : NonemptySlot names declarations index := by
+      rcases needed with writable | ⟨declared, wide⟩
+      · exact Or.inl (by simpa only [mutability_append, Integer.put, old, ↓reduceIte] using writable)
+      · exact Or.inr ⟨declared, by simpa only [binding_append_old names item index positive (Nat.le_trans declared base.count)] using wide⟩
+    exact ready.nonempty index bounds original (by simpa only [Integer.put, count, old, ↓reduceIte] using found)
 
 end ScalarMetadata
 

@@ -1,0 +1,62 @@
+{
+  "inputs/prepare-effects.py": {
+    "bytes": 3404,
+    "sha256": "1845aa825a745f32ac68102b23ed351555400b410f787833e4a2bac8c39005bd",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/inputs/prepare-effects.py"
+  },
+  "inputs/prompt.md": {
+    "bytes": 5075,
+    "sha256": "1055a3ab9f1f9057322749c2264db8f43a4dc064cdae182b443241f60bff640c",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/inputs/prompt.md"
+  },
+  "inputs/typed-catalog.ada": {
+    "bytes": 12561,
+    "sha256": "27149bef142bf810a63f77dd9267abaee06fca44da7df7b26b62b594a541754a",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/inputs/typed-catalog.ada"
+  },
+  "inputs/typed-input.ada": {
+    "bytes": 16523,
+    "sha256": "dec035d79e6d632c8adcdf419954b6a32eb285cfc621804e26002353b0bb8f82",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/inputs/typed-input.ada"
+  },
+  "launch.py": {
+    "bytes": 3944,
+    "sha256": "b68eb06d7dc757eddb592a7d93d815b39e916f6053790d8120d2d4610c812ce8",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/launch.py"
+  },
+  "managed.py": {
+    "bytes": 889,
+    "sha256": "0162654e59d0de676f7cdda47c383e63b99227a680869223139190c90e1c6fc7",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/managed.py"
+  },
+  "run/activation.json": {
+    "bytes": 807,
+    "sha256": "12620df85fc873dac70ff81fbca273eac6b49e9f5fa84a2db6296283b5644512",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/run/activation.json"
+  },
+  "run/exit.json": {
+    "bytes": 18834,
+    "sha256": "907a85009e3e1874214e3fcf9a70a67ea313b9dbe3d644406facaa3fcea79df5",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/run/exit.json"
+  },
+  "run/launch.json": {
+    "bytes": 923,
+    "sha256": "24ccd6c4d43a64e14432a4634ae940c14921265f395ddcb9993ca7e9b1a1a684",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/run/launch.json"
+  },
+  "run/report.md": {
+    "bytes": 14780,
+    "sha256": "cd8d7d921b7bdccb1e372e6c6b75d107e5431c633599720b5a80b8eb6a740d5d",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/run/report.md"
+  },
+  "run/stderr.log.gz": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/run/stderr.log"
+  },
+  "run/stream.jsonl.gz": {
+    "bytes": 2667306,
+    "sha256": "1f164dd795b7bf0386fdc7a0418a71cee49de129365738f0bea39a7032b78e24",
+    "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/claude-call-effects-462-20261130/run/stream.jsonl"
+  }
+}

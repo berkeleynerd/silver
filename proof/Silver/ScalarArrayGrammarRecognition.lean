@@ -9,102 +9,61 @@ Cursor and interval facts are derived here; correspondence with the executable
 Ada reader is established separately by the native source equations. -/
 namespace Silver.ScalarExpression.ArrayGrammar
 
+theorem tableAtom_bounds {text : Source} {names : Environment} {arrays : ArrayBindings.Table}
+    {maskFirst maskAfter : Nat} {child : ArrayReadMode → Nat → Option Parsed}
+    (children : ∀ mode, Precedence.SourceBounds text (fun p v => child mode p = some v))
+    (mode : ArrayReadMode) :
+    Precedence.SourceBounds text (fun p v => tableAtom text names arrays maskFirst maskAfter child mode p = some v) := by
+  intro position value bound found
+  have first := skip_bounds text position bound
+  unfold tableAtom at found
+  dsimp only at found
+  split at found
+  · cases found
+  · rename_i valid
+    split at found
+    · have atom := ScalarExpression.atom_bounds first.2 found
+      exact ⟨by omega, atom.2⟩
+    · split at found
+      · unfold attributeAtom at found
+        obtain ⟨query, parsed, same⟩ := Option.bind_eq_some_iff.mp found
+        cases same
+        have queryBounds := ArrayAttributes.parse_bounds first.2 parsed
+        dsimp only
+        exact ⟨by omega, queryBounds.2⟩
+      · split at found
+        · cases found
+        · rename_i allowed
+          split at found
+          · cases found
+          · rename_i opened
+            have namedBounds := ArrayAttributes.nameAfter_bounds
+              (show nameAfter text (skip text position) ≠ 0 by omega)
+            have opening := symbol_bounds namedBounds.2 opened
+            obtain ⟨index, parsed, found⟩ := Option.bind_eq_some_iff.mp found
+            have indexBounds := children .noElements _ _ opening.2 parsed
+            split at found
+            · cases found
+            · rename_i closed
+              cases found
+              have closing := symbol_bounds indexBounds.2
+                (show symbol text index.after 41 ≠ 0 by omega)
+              dsimp only
+              exact ⟨by omega, closing.2⟩
+
 theorem parseFuel_bounds {fuel : Nat} {text : Source} {position maskFirst maskAfter : Nat}
     {names : Environment} {arrays : ArrayBindings.Table} {allowSign : Bool} {arrayReads : ArrayReadMode} {value : Parsed}
     (bound : position ≤ text.length + 1)
     (found : parseFuel fuel text position names arrays maskFirst maskAfter allowSign arrayReads = some value) :
-    position < value.after ∧ value.after ≤ text.length + 1 := by
-  induction fuel generalizing position allowSign arrayReads value with
-  | zero => cases found
-  | succ fuel ih =>
-      have first := skip_bounds text position bound
-      rw [parseFuel] at found
-      dsimp only at found
-      split at found
-      · cases found
-      · rename_i valid
-        split at found
-        · split at found
-          · have atom := ScalarExpression.atom_bounds first.2 found
-            exact ⟨by omega, atom.2⟩
-          · split at found
-            · unfold attributeAtom at found
-              obtain ⟨query, parsed, same⟩ := Option.bind_eq_some_iff.mp found
-              cases same
-              have queryBounds := ArrayAttributes.parse_bounds first.2 parsed
-              dsimp only
-              exact ⟨by omega, queryBounds.2⟩
-            · split at found
-              · cases found
-              · rename_i allowed
-                split at found
-                · cases found
-                · rename_i opened
-                  have namedBounds := ArrayAttributes.nameAfter_bounds
-                    (show nameAfter text (skip text position) ≠ 0 by omega)
-                  have opening := symbol_bounds namedBounds.2 opened
-                  obtain ⟨index, parsed, found⟩ := Option.bind_eq_some_iff.mp found
-                  have indexBounds := ih opening.2 parsed
-                  split at found
-                  · cases found
-                  · rename_i closed
-                    cases found
-                    have closing := symbol_bounds indexBounds.2
-                      (show symbol text index.after 41 ≠ 0 by omega)
-                    dsimp only
-                    exact ⟨by omega, closing.2⟩
-        · have inner := skip_bounds text (skip text position + 1) (by omega)
-          split at found
-          · cases found
-          · rename_i innerValid
-            split at found
-            · have next := skip_bounds text (skip text (skip text position + 1) + 1) (by omega)
-              obtain ⟨original, originalFound, closeGood, rfl⟩ := close_result found
-              have originalBounds : position < original.after ∧ original.after ≤ text.length + 1 := by
-                split at originalFound
-                · obtain ⟨numberGood, rfl⟩ := literal_result originalFound
-                  have number := ScalarLiteral.integer_bounds (ScalarLiteral.read_sound next.2 numberGood)
-                  dsimp only
-                  exact ⟨by omega, number.2.1⟩
-                · simp only [Option.map_eq_some_iff] at originalFound
-                  obtain ⟨child, childFound, rfl⟩ := originalFound
-                  have childBounds := ih next.2 childFound
-                  exact ⟨by simpa only [unary] using Nat.lt_of_le_of_lt (by omega) childBounds.1,
-                    childBounds.2⟩
-              have closing := symbol_bounds originalBounds.2 closeGood
-              dsimp only
-              exact ⟨by omega, closing.2⟩
-            · change (Option.bind _ _) = some value at found
-              simp only [Option.bind_eq_some_iff] at found
-              obtain ⟨left, leftFound, found⟩ := found
-              have leftBounds := ih inner.2 leftFound
-              have next := skip_bounds text left.after leftBounds.2
-              split at found
-              · cases found
-              · rename_i nextValid
-                split at found
-                · cases found
-                  dsimp only
-                  exact ⟨by omega, by omega⟩
-                · split at found
-                  · cases found
-                  · rename_i operator
-                    have operatorBounds := binaryAfter_bounds operator
-                    change (Option.bind _ _) = some value at found
-                    simp only [Option.bind_eq_some_iff] at found
-                    obtain ⟨right, rightFound, found⟩ := found
-                    have rightBounds := ih operatorBounds.2 rightFound
-                    obtain ⟨original, originalFound, closeGood, rfl⟩ := close_result found
-                    have same := binary_result originalFound
-                    have closing := symbol_bounds (by omega : original.after ≤ text.length + 1) closeGood
-                    dsimp only
-                    exact ⟨by omega, closing.2⟩
+    position < value.after ∧ value.after ≤ text.length + 1 :=
+  Precedence.readNested_bounds (fun _ _ children => tableAtom_bounds children)
+    fuel arrayReads allowSign position value bound found
 
 theorem parseFuel_zero (fuel : Nat) (text : Source) (names : Environment)
     (arrays : ArrayBindings.Table) (maskFirst maskAfter : Nat)
     (allowSign : Bool) (arrayReads : ArrayReadMode) :
     parseFuel fuel text 0 names arrays maskFirst maskAfter allowSign arrayReads = none := by
-  cases fuel <;> simp [parseFuel, skip]
+  simp [parseFuel]
 
 structure At (text : Source) (names : Environment) (position : Nat)
     (expression : Integer.Expr) (result : Result)

@@ -124,8 +124,7 @@ theorem prefix_analysis {source form values}
       (ScalarExpression.bodyEnvironment (prefixScan source form).state.scalarNames)
       (prefixScan source form).state.scalarNames.length =
       ScalarExpression.mutability (ScalarExpression.bodyEnvironment (prefixScan source form).state.scalarNames) := by
-    rw [← ScalarExpression.bodyEnvironment_length (prefixScan source form).state.scalarNames]
-    exact ScalarMetadata.refinable_declarations _
+    exact ScalarMetadata.refinable_body_singletons _ (prefix_scalar_checked trace).2.1
   simp only [contextOf, ParseContext.analysis, ArrayViews.analysis_stored stored,
     ScalarMetadata.analysis, Integer.Analysis.ofDeclarations]
   congr 1

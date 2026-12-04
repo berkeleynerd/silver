@@ -44,7 +44,8 @@ theorem actual_meaning {text context position facts formal actual after}
       have nominal := reading.matches arraysReady
       have cells := arraysReady.componentRanges (body named) reading.member
         (fun zero => named (reading.sameType.symm.trans zero)) facts
-      exact ⟨trivial, by simp [formalType, named, ScalarFunctions.Actual.check, nominal, cells]⟩
+      exact ⟨trivial, by simp [formalType, named, ScalarFunctions.Actual.check, nominal,
+        NamedArrayParameters.componentIntervalsFit_of_full cells]⟩
 
 private theorem checkActuals_entries {context : ParseContext} {facts : ActiveFlow}
     {catalog : FunctionBindings.Metadata} {entries : List (ScalarAssociations.Entry ScalarFunctions.Actual)}

@@ -39,8 +39,10 @@ theorem scanStep_imports (calls : Expressions.Calls) (equations : RawHelperEquat
             have advance := model_name_advances text (skipAt text position) present
             have nameValid : ValidName text (skipAt text position) (nameAfter text (skipAt text position)) :=
               ⟨advance.1, advance.2, model_name_valid text _⟩
+            dsimp only
             rw [equations.nameIs text valid _ _ "mod" nameValid (by decide) (by decide),
-              equations.nameIs text valid _ _ "rem" nameValid (by decide) (by decide)]
+              equations.nameIs text valid _ _ "rem" nameValid (by decide) (by decide),
+              equations.nameIs text valid _ _ "abs" nameValid (by decide) (by decide)]
           · rfl
 
 end Silver.ApplicationAdmission.Charge

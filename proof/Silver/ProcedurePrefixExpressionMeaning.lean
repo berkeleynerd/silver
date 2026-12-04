@@ -26,7 +26,7 @@ private theorem integerMentions_readsOnly {expression : Integer.Expr} {count ide
       simp only [integerMentions, beq_eq_false_iff_ne]
       omega
   | indexed => exact False.elim source
-  | positive _ ih | negative _ ih | parenthesized _ ih => exact ih source
+  | positive _ ih | negative _ ih | absolute _ ih | parenthesized _ ih => exact ih source
   | add _ _ ihl ihr | subtract _ _ ihl ihr | multiply _ _ ihl ihr
   | divide _ _ ihl ihr | modulo _ _ ihl ihr | remainder _ _ ihl ihr =>
       exact Bool.or_eq_false_iff.mpr ⟨ihl source.1, ihr source.2⟩
@@ -36,19 +36,23 @@ private theorem prefix_syntax_read_absent {text names arrays maskFirst maskAfter
     (identity : Nat) (outside : names.length < identity)
     (apart : ∀ item ∈ arrays.items, ¬item.viewDescriptor.ContainsCell identity) :
     integerMentions identity parsed.expression = false := by
-  induction source with
-  | ordinary _ _ _ atom => exact integerMentions_readsOnly (ScalarExpression.atom_readsOnly atom) outside
-  | shape | signed => rfl
-  | @indexed _ position _ _ after target _ _ _ _ _ _ _ _ _ _ _ _ resolved positive _ _ _ _ _ _ _ ih =>
-      have bounded := ArrayBindings.lookup_bound text arrays.items (ScalarExpression.skip text position) after
-      rw [resolved] at bounded
-      have separate := apart _ (ArrayBindings.binding_mem (Nat.pos_of_ne_zero positive) bounded)
-      simp only [integerMentions, separate, decide_false, Bool.false_or, ih]
-  | unary _ _ _ _ _ ih =>
-      simp only [ScalarExpression.unary]
-      split <;> exact ih
-  | grouped _ _ _ _ ih => exact ih
-  | binary _ _ _ _ _ _ _ combined _ ihl ihr => simpa only using integerMentions_binary combined ihl ihr
+  have closed : ScalarExpression.Precedence.ClosedProperty (fun e => integerMentions identity e = false) :=
+    { literal := fun _ => rfl
+      grouped := fun _ free => free
+      absolute := fun _ free => free
+      signed := fun _ sign free => by cases sign <;> exact free
+      binary := fun left right joined => integerMentions_binary joined left right }
+  obtain ⟨depth, reading⟩ := source
+  refine ScalarExpression.Precedence.nestedDepth_preserves closed ?_ depth mode allowSign position parsed reading
+  intro _ children _ p _ leaf
+  cases leaf with
+  | ordinary _ _ atom => exact integerMentions_readsOnly (ScalarExpression.atom_readsOnly atom) outside
+  | shape => rfl
+  | @indexed _ after target opened _ index _ _ _ _ _ _ _ _ resolved positive _ _ _ _ child _ _ =>
+    have bounded := ArrayBindings.lookup_bound text arrays.items (ScalarExpression.skip text p) after
+    rw [resolved] at bounded
+    have separate := apart _ (ArrayBindings.binding_mem (Nat.pos_of_ne_zero positive) bounded)
+    exact Bool.or_eq_false_iff.mpr ⟨decide_eq_false separate, children .noElements opened index child⟩
 
 theorem prefix_scalar_read_absent {text} {context : ParseContext}
     {position facts expression result maskFirst maskAfter allowSign initials mode}

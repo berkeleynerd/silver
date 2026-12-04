@@ -109,6 +109,33 @@ def IntervalExpr.render : IntervalExpr → List String
   | .ifMutable yes no => expectedTokens "(if Context.Scalar_Names.Items (Index).Mutable then" ++
       yes.render ++ ["else"] ++ no.render ++ [")"]
 
+/-- The three tests in the scalar binding selector use original metadata.
+The current flow interval is consulted only after the selector succeeds. -/
+inductive BoundsGuard
+  | mutable | lexical | wide | orElse (left right : BoundsGuard)
+
+def BoundsGuard.eval (item : Binding) (index declarations : Nat) : BoundsGuard → Bool
+  | .mutable => item.mutable
+  | .lexical => decide (index > declarations)
+  | .wide => decide (item.bounds.lower < item.bounds.upper)
+  | .orElse left right => left.eval item index declarations || right.eval item index declarations
+
+def BoundsGuard.render : BoundsGuard → List String
+  | .mutable => expectedTokens "Item.Mutable"
+  | .lexical => expectedTokens "Index > Declaration_Count"
+  | .wide => expectedTokens "Item.Bounds.Lower < Item.Bounds.Upper"
+  | .orElse left right => left.render ++ ["or", "else"] ++ right.render
+
+def boundsGuard : BoundsGuard := .orElse (.orElse .mutable .lexical) .wide
+
+theorem boundsGuard_meaning (item : Binding) (index declarations : Nat) :
+    boundsGuard.eval item index declarations = ScalarMetadata.readsFlowBounds item index declarations := rfl
+
+def CheckedBoundsGuard (tokens : List String) : Prop :=
+  functionHeader "reads_flow_bounds" "is" tokens = some (expectedTokens
+    "(Item : Scalar_Expressions.Binding; Index : Scalar_Expressions.Binding_Index; Declaration_Count : Scalar_Expressions.Binding_Count) return Boolean") ∧
+  expressionDeclaration "reads_flow_bounds" tokens = some (boundsGuard.render, [])
+
 inductive ReadingExpr
   | original | withBounds | ifActiveRefinable (yes no : ReadingExpr)
   deriving DecidableEq
@@ -118,15 +145,30 @@ def ReadingExpr.eval (locals : Locals) : ReadingExpr → Binding
   | .withBounds => {locals.context.names.items locals.index with bounds := locals.facts.values locals.index}
   | .ifActiveRefinable yes no =>
       if locals.index ≤ locals.facts.count ∧
-          ((locals.context.names.items locals.index).mutable = true ∨ locals.context.declarations < locals.index)
+          boundsGuard.eval (locals.context.names.items locals.index) locals.index locals.context.declarations = true
       then yes.eval locals else no.eval locals
 
-def ReadingExpr.render : ReadingExpr → List String
-  | .original => expectedTokens "Context.Scalar_Names.Items (Index)"
-  | .withBounds => expectedTokens "(Context.Scalar_Names.Items (Index) with delta Bounds => Facts.Values (Index))"
+/-- The flat helper takes these two fields as parameters. Its lookup and the
+materialized body-context overlay use the same condition and binding update. -/
+inductive ReadingInputs | context | flat
+
+def ReadingInputs.names : ReadingInputs → List String
+  | .context => expectedTokens "Context.Scalar_Names"
+  | .flat => ["names"]
+
+def ReadingInputs.declarations : ReadingInputs → List String
+  | .context => expectedTokens "Context.Declaration_Count"
+  | .flat => ["declaration_count"]
+
+def ReadingExpr.renderWith (inputs : ReadingInputs) : ReadingExpr → List String
+  | .original => inputs.names ++ expectedTokens ".Items (Index)"
+  | .withBounds => ["("] ++ inputs.names ++ expectedTokens ".Items (Index) with delta Bounds => Facts.Values (Index))"
   | .ifActiveRefinable yes no =>
-      expectedTokens "(if Index <= Facts.Count and then (Context.Scalar_Names.Items (Index).Mutable or else Index > Context.Declaration_Count) then" ++
-      yes.render ++ ["else"] ++ no.render ++ [")"]
+      expectedTokens "(if Index <= Facts.Count and then Reads_Flow_Bounds (" ++ inputs.names ++
+      expectedTokens ".Items (Index), Index," ++ inputs.declarations ++ [")", "then"] ++
+      yes.renderWith inputs ++ ["else"] ++ no.renderWith inputs ++ [")"]
+
+def ReadingExpr.render := ReadingExpr.renderWith .context
 
 def initialCount : CountExpr := .context
 def initialPathExpr : PathExpr := .initial
@@ -310,7 +352,7 @@ theorem reading_storage_active (context : Context) (facts : FlowStorage)
       flowLocals, EnvironmentSourceBridge.Storage.active, ScalarMetadata.readingNames,
       List.getElem_ofFn, ScalarMetadata.readingBinding,
       value]
-    simp only [active, true_and, Bool.or_eq_true, decide_eq_true_eq]
+    simp only [active, true_and, boundsGuard_meaning]
 
 theorem widened_storage_active (context : Context) (facts : FlowStorage)
     (same : facts.count = context.names.count) :
@@ -506,11 +548,12 @@ def widenedHeader : List String :=
   widenedValue.render ++ [")"]
 
 def readingHeader : List String :=
-  expectedTokens "(Context : Body_Context; Facts : Scalar_Flow) return Scalar_Expressions.Environment with Global => null, Pre => Facts.Count = Context.Scalar_Names.Count, Post => Reading_Names'Result.Count =" ++
+  expectedTokens "(Context : Body_Context; Facts : Scalar_Flow) return Scalar_Expressions.Environment with Ghost => Static, Global => null, Pre => Facts.Count = Context.Scalar_Names.Count, Post => Reading_Names'Result.Count =" ++
   readingCount.render ++ expectedTokens "and then (for all Index in Scalar_Expressions.Binding_Index => Reading_Names'Result.Items (Index) =" ++
-  readingItem.render ++ [")"]
+  readingItem.render ++ expectedTokens ") and then (for all Index in Scalar_Expressions.Binding_Index => Reading_Names'Result.Items (Index) = Scalar_Binding_At (Context.Scalar_Names, Facts, Context.Declaration_Count, Index))"
 
 structure Checked (tokens : List String) : Prop where
+  bounds : CheckedBoundsGuard tokens
   initial : functionHeader "initial_flow" ";" tokens = some initialHeader
   joined : functionHeader "joined" ";" tokens = some joinedHeader
   joinInto : procedureHeader "join_into" ";" tokens = some joinIntoHeader

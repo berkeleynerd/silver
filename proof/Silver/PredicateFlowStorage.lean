@@ -177,26 +177,55 @@ open ScalarExpression
 def staticness (names : Environment) : Integer.Mutability := fun index =>
   decide (0 < index ∧ index ≤ names.length) && (binding names index).isStatic
 
-def refinable (names : Environment) (declarations : Nat) : Integer.Mutability := fun index =>
-  decide (0 < index ∧ index ≤ names.length) &&
-    ((binding names index).mutable || decide (declarations < index))
+/-- A guard may narrow a mutable object, a lexical index, or an immutable
+declaration whose initial value is known only within a nonsingleton interval. -/
+def readsFlowBounds (item : Binding) (index declarations : Nat) : Bool :=
+  item.mutable || decide (declarations < index) || decide (item.bounds.lower < item.bounds.upper)
 
-/-- Base body metadata already widens mutable bindings to their declared
-intervals. Immutable declarations retain snapshots and indexes retain captured
-bounds; their current narrowed reads are stored separately. -/
+theorem readsFlowBounds_fixed {item : Binding} {index declarations : Nat} :
+    readsFlowBounds item index declarations = false ↔
+      item.mutable = false ∧ index ≤ declarations ∧ item.bounds.upper ≤ item.bounds.lower := by
+  simp only [readsFlowBounds, Bool.or_eq_false_iff, decide_eq_false_iff_not, Nat.not_lt, Int.not_lt, and_assoc]
+
+def refinable (names : Environment) (declarations : Nat) : Integer.Mutability := fun index =>
+  decide (0 < index ∧ index ≤ names.length) && readsFlowBounds (binding names index) index declarations
+
+/-- Mutability controls writes. Refinability selects the current interval for
+reads, independently of the declaration's Ada staticness. -/
 def analysis (names : Environment) (declarations : Nat) : Integer.Analysis :=
   ⟨ranges names, mutability names, staticness names, refinable names declarations⟩
 
-theorem refinable_declarations (names : Environment) :
+theorem refinable_declarations (names : Environment)
+    (fixed : ∀ index, 0 < index → index ≤ names.length → (binding names index).mutable = false →
+      (binding names index).bounds.upper ≤ (binding names index).bounds.lower) :
     refinable names names.length = mutability names := by
   funext index
   by_cases active : 0 < index ∧ index ≤ names.length
-  · simp only [refinable, mutability, active,
-      show ¬names.length < index by omega, decide_false, Bool.or_false]
+  · cases mutable : (binding names index).mutable with
+    | true => simp only [refinable, mutability, readsFlowBounds, mutable, Bool.true_or]
+    | false =>
+      have exactBounds := (readsFlowBounds_fixed (item := binding names index)).mpr
+        ⟨mutable, active.2, fixed index active.1 active.2 mutable⟩
+      simp only [refinable, mutability, exactBounds, mutable]
   · simp only [refinable, mutability, active, decide_false, Bool.false_and]
 
+theorem refinable_body_singletons (names : Environment)
+    (snapshots : ∀ item ∈ names, item.bounds.lower = item.bounds.upper) :
+    refinable (bodyEnvironment names) names.length = mutability (bodyEnvironment names) := by
+  rw [← bodyEnvironment_length names]
+  apply refinable_declarations
+  intro index positive bounded immutable
+  rw [bodyEnvironment_length] at bounded
+  have within : index - 1 < names.length := by omega
+  have member : binding names index ∈ names := by
+    simp only [binding, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem within, Option.getD_some]
+    exact List.getElem_mem within
+  rw [bodyEnvironment_binding, bodyBinding_mutable] at immutable
+  simp only [bodyEnvironment_binding, bodyBinding, immutable, Bool.false_eq_true, ↓reduceIte]
+  exact Int.le_of_eq (snapshots _ member).symm
+
 def readingBinding (declarations index : Nat) (binding : Binding) (bounds : Integer.Interval) : Binding :=
-  if binding.mutable || decide (declarations < index) then {binding with bounds} else binding
+  if readsFlowBounds binding index declarations then {binding with bounds} else binding
 
 @[simp] theorem readingBinding_static (declarations index : Nat) (binding : Binding)
     (bounds : Integer.Interval) : (readingBinding declarations index binding bounds).isStatic = binding.isStatic := by
