@@ -52,6 +52,24 @@ theorem SelectedBody.execution {file info header arguments before library start 
   rw [SelectedBody.run, execution.elaborated]
   exact execution.ran
 
+/-- The argument declaration reads this invocation's validity. On invalid
+input its actual execution reaches Reject and performs no output operation. -/
+theorem SelectedBody.invalid_trace {file info header arguments before library start after kind}
+    (selected : SelectedBody file info header arguments before library start after kind)
+    (shell : arguments = true) {raw result} (invalid : Arguments.Runtime.inputIsValid raw = false)
+    (ran : selected.run raw = some result) :
+    Sequence.Effect.reject ∈ result.effects ∧ NoOutput result.effects := by
+  have chosen := selected.declarations.path.argumentFlag.trans shell
+  have input : (sourceMainInputs info.stateSchema selected.option raw).valid = false := by
+    cases option : selected.option with
+    | none =>
+      rw [option] at chosen
+      contradiction
+    | some fallback => exact invalid
+  obtain ⟨_, _, reached, executed⟩ := selected.execution raw
+  cases Option.some.inj (reached.symm.trans ran)
+  exact ⟨List.contains_iff_mem.mp (executed.rejected input), executed.invalidNoOutput input⟩
+
 theorem selectBody {file : OriginalFile} {info : PackageBindings.Metadata} {header arguments option final rows checks}
     (selected : SelectedDeclarations file info.stateSchema .empty {} info header arguments option final rows checks)
     {before : Stores} (fits : ∀ raw, header.facts.Fits (sourceMainInputs info.stateSchema option raw) before)

@@ -35,6 +35,11 @@ theorem DeclarationPath.chosen {file schema globals bits library header argument
   | direct => rfl
   | argument read _ => exact ⟨_, read⟩
 
+theorem DeclarationPath.argumentFlag {file schema globals bits library header arguments option final rows checks}
+    (path : DeclarationPath file schema globals bits library header arguments option final rows checks) :
+    option.isSome = arguments := by
+  cases path <;> rfl
+
 /-- The same source path elaborates in every fitting starting store,
 including arbitrary backing values in the header's unallocated text slots. -/
 structure SelectedDeclarations (file : OriginalFile) (schema : Packages.StateSchema) (globals : Integer.Analysis)

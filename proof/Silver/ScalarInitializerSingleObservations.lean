@@ -57,6 +57,13 @@ theorem specified (reading : SelectedCompilation budget text result) (environmen
     Sequence.TraceOutcome environment.output 0 (reading.runtime environment.arguments).effects (reading.observe environment) :=
   Sequence.effects_execution_specified _ _ _
 
+theorem invalid_arguments (reading : SelectedCompilation budget text result) (shell : result.arguments = true)
+    (environment : Sequence.Environment) (invalid : Arguments.Runtime.inputIsValid environment.arguments = false) :
+    let events := (reading.runtime environment.arguments).effects
+    Sequence.Effect.reject ∈ events ∧ NoOutput events ∧ reading.observe environment = ⟨1, []⟩ := by
+  have trace := reading.main.invalid_trace (reading.selection.arguments.symm.trans shell) invalid (reading.ran _)
+  exact ⟨trace.1, trace.2, noOutput_rejected_effects _ trace.2 trace.1 _ _⟩
+
 theorem healthy (reading : SelectedCompilation budget text result) (environment : Sequence.Environment) (ok : environment.Healthy) :
     let effects := (reading.runtime environment.arguments).effects
     reading.observe environment = ⟨Sequence.expectedEffectStatus effects, Sequence.intendedEffectBytes effects⟩ := by
