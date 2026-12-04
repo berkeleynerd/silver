@@ -1,0 +1,250 @@
+[
+  {
+    "label": "witness",
+    "run_id": "20261204T140920-cfec6ce92786",
+    "task": "#486",
+    "kind": "test",
+    "scope": [
+      "-k",
+      "ProcedureRuntimeEvidenceTests",
+      "-k",
+      "test_evidence."
+    ],
+    "prepared_fingerprint": "a5ca5748a7da6694f926294aed9dfb7aac4b52ff4dcfbf1a68741e3b8549f590",
+    "host": "linux-x86_64",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "workers": 4,
+    "selected_input_sha256": {
+      "src/silver_library_reports.adb": "9bff52b68658243c360739afa8aab25cb392cd378e1d34c822ae07b44ca1fb28",
+      "scripts/check_evidence.py": "ddb0e87489c24d9cfc21ca44ec2007e9958720d5a9d949f9f6b72c44b3d5bf03",
+      "tests/test_library_reports.py": "a07eab345ebdb7fc22504721f59227d7fa40edb8b380c83d0bcc6f0bedce63c0",
+      "tests/test_procedure_runtime_reports.py": "f3e25bab4eaed913239d7b862b6ef66bb63baa0f6a75f8b5b6ba185bda6b1daa",
+      ".silver/linux-x86_64/compiler/bin/silver": "fa7a3b0d8e6e3b0555751bb2d7038385a43eef36bae2dc6f25be89cea99809f1"
+    },
+    "input_record": "prepared",
+    "finished_at": "2026-12-04T14:09:45.117460+00:00",
+    "outcome": "success",
+    "duration_seconds": 18.689385333,
+    "test_methods": 92,
+    "unittest_seconds": 5.349,
+    "retained": {
+      "20261204T140920-cfec6ce92786/events.jsonl.gz": {
+        "raw_bytes": 558463,
+        "raw_sha256": "05f9125b954b799c8009f3784763c856b4cffaf33f9d7b5782633cc95e17bab8"
+      },
+      "20261204T140920-cfec6ce92786/native.log.gz": {
+        "raw_bytes": 15283,
+        "raw_sha256": "04f0be97d81984cba445633bb520c755ae49bc9862f1f1e57cc8e9c2b0d49d67"
+      }
+    }
+  },
+  {
+    "label": "build",
+    "run_id": "20261204T141155-d196e0015939",
+    "task": "#479",
+    "kind": "build",
+    "scope": [
+      "compiler"
+    ],
+    "prepared_fingerprint": "cc8ad4b09c7d445b44d73722961ab29a7f2be4d542f32dc3ecb363da2c96a627",
+    "host": "linux-x86_64",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "workers": 4,
+    "selected_input_sha256": {
+      "src/silver_library_reports.adb": "fea0ff27bb4902fc97aa9e34d2f96de15f45c01889016a710e04989bb5e738bd",
+      "scripts/check_evidence.py": "ddb0e87489c24d9cfc21ca44ec2007e9958720d5a9d949f9f6b72c44b3d5bf03"
+    },
+    "input_record": "prepared",
+    "finished_at": "2026-12-04T14:12:11.659365+00:00",
+    "outcome": "success",
+    "duration_seconds": 9.307210382,
+    "retained": {
+      "20261204T141155-d196e0015939/events.jsonl.gz": {
+        "raw_bytes": 463313,
+        "raw_sha256": "18b751e547dd95c70b1627a7abac93bca478fba84503324284c89132d4db594b"
+      },
+      "20261204T141155-d196e0015939/native.log.gz": {
+        "raw_bytes": 196,
+        "raw_sha256": "cb8989ed68e70de2b255c624a846d42361b30518e5455571a38042bc5bf96480"
+      }
+    }
+  },
+  {
+    "label": "combined-controls",
+    "run_id": "20261204T141307-841cdab3700d",
+    "task": "#479",
+    "kind": "test",
+    "scope": [
+      "-k",
+      "ProcedureRuntimeEvidenceTests",
+      "-k",
+      "ProcedureRuntimeNativeReportTests",
+      "-k",
+      "test_evidence.",
+      "-k",
+      "test_library_reports.LibraryReportTests"
+    ],
+    "prepared_fingerprint": "54ea8b919eb938d5e84d67a1d86ea34f3ae7647bd16bd515a772a61f5885de21",
+    "host": "linux-x86_64",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "workers": 4,
+    "selected_input_sha256": {
+      "src/silver_library_reports.adb": "fea0ff27bb4902fc97aa9e34d2f96de15f45c01889016a710e04989bb5e738bd",
+      "scripts/check_evidence.py": "8cbf154012812fa31240560caafd4b116dda8619ffec4e6446927f9e648fc3a1",
+      "tests/test_library_reports.py": "cd7495e74ac370bd09f8e1b18bfb91e51154a0c1fd4f1d39ecbcbdb7526bab52",
+      "tests/test_procedure_runtime_reports.py": "411d110437cdb5e8d579cc4dfa779d6c971afed5e602b949d78c46a10d15b211",
+      ".silver/linux-x86_64/compiler/bin/silver": "989d9440c8bb187fbcc5a5989571a2bf5c79d4fc6fcb7d193f5f61d7f9a507a7"
+    },
+    "input_record": "prepared",
+    "finished_at": "2026-12-04T14:14:07.441437+00:00",
+    "outcome": "success",
+    "duration_seconds": 52.922334459,
+    "test_methods": 140,
+    "unittest_seconds": 44.719,
+    "retained": {
+      "20261204T141307-841cdab3700d/events.jsonl.gz": {
+        "raw_bytes": 559167,
+        "raw_sha256": "c1842a687b617aace80eb2bbeffddf63cfbf3f7214d1106e7895ac8bb6151a77"
+      },
+      "20261204T141307-841cdab3700d/native.log.gz": {
+        "raw_bytes": 22974,
+        "raw_sha256": "e3b3feeef127136d23a908a4723a06ffd31297155cc1cd4f8ad52118db01011b"
+      }
+    }
+  },
+  {
+    "label": "assumption-scope",
+    "run_id": "20261204T141918-eeb30c6da499",
+    "task": "#491",
+    "kind": "prove",
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_library_reports.adb:1118"
+    ],
+    "prepared_fingerprint": "c1cd80f2ad0e69071d7c0a6c5661fefca23fce4952e9f9c744e2378a7ada0441",
+    "host": "linux-x86_64",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "workers": 4,
+    "selected_input_sha256": {
+      "src/silver_library_reports.adb": "fea0ff27bb4902fc97aa9e34d2f96de15f45c01889016a710e04989bb5e738bd",
+      "scripts/check_evidence.py": "8cbf154012812fa31240560caafd4b116dda8619ffec4e6446927f9e648fc3a1"
+    },
+    "input_record": "prepared",
+    "finished_at": "2026-12-04T14:19:57.833629+00:00",
+    "outcome": "success",
+    "duration_seconds": 33.140114962,
+    "focused_report": {
+      "entity_count": 1,
+      "flow_checks": 1,
+      "proof_checks": 0,
+      "subprograms": [
+        "Silver_Library_Reports.Assumption_Scope"
+      ]
+    },
+    "scope_options": [
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=error",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60"
+    ],
+    "ordinary_dependency_rules": 0,
+    "retained": {
+      "20261204T141918-eeb30c6da499/events.jsonl.gz": {
+        "raw_bytes": 466047,
+        "raw_sha256": "ac7cfd2d445ae03b12276c91e587ec2fb9f1fa02613b38b8ace56e87585b437c"
+      },
+      "20261204T141918-eeb30c6da499/native.log.gz": {
+        "raw_bytes": 5845,
+        "raw_sha256": "c542501e21437ab4525cfeda3c8f6b1723f921241d3cc80ebd0cdbe413022981"
+      },
+      "20261204T141918-eeb30c6da499/silver_library_reports.spark.gz": {
+        "raw_bytes": 25842,
+        "raw_sha256": "730b4cfd05603b7fb76507f5fd9c61d16cea3879f2aa7121a3a7d62dbd47ab90"
+      }
+    }
+  },
+  {
+    "label": "permitted-reference",
+    "run_id": "20261204T142216-679879a1cc51",
+    "task": "#491",
+    "kind": "prove",
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_library_reports.adb:1129"
+    ],
+    "prepared_fingerprint": "013df13ce5ab2648043b4191feb375b05663c7ca8da9a3f077bb401531bbe642",
+    "host": "linux-x86_64",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "workers": 4,
+    "selected_input_sha256": {
+      "src/silver_library_reports.adb": "fea0ff27bb4902fc97aa9e34d2f96de15f45c01889016a710e04989bb5e738bd",
+      "scripts/check_evidence.py": "8cbf154012812fa31240560caafd4b116dda8619ffec4e6446927f9e648fc3a1"
+    },
+    "input_record": "prepared",
+    "finished_at": "2026-12-04T14:23:08.324991+00:00",
+    "outcome": "success",
+    "duration_seconds": 45.486476137,
+    "focused_report": {
+      "entity_count": 1,
+      "flow_checks": 1,
+      "proof_checks": 1,
+      "subprograms": [
+        "Silver_Library_Reports.Permitted_Reference"
+      ]
+    },
+    "scope_options": [
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=error",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60"
+    ],
+    "ordinary_dependency_rules": 1,
+    "retained": {
+      "20261204T142216-679879a1cc51/events.jsonl.gz": {
+        "raw_bytes": 466050,
+        "raw_sha256": "a89ee02ec430a3087974ed431d2689e31f3ac4a30d12aa7f5411eaa29a76953b"
+      },
+      "20261204T142216-679879a1cc51/native.log.gz": {
+        "raw_bytes": 5916,
+        "raw_sha256": "0e53caf55a2488faf1d10c2ad3875b431e81864a0cda91b24acfbf44a5e996e6"
+      },
+      "20261204T142216-679879a1cc51/silver_library_reports.spark.gz": {
+        "raw_bytes": 30159,
+        "raw_sha256": "37251300eea906be779f5fe029a52f91a114f587f3d92d7040308455c5b4f1c7"
+      }
+    }
+  }
+]

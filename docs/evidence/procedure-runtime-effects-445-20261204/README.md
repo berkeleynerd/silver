@@ -1,5 +1,8 @@
 # Procedure effects: initial design and producer evidence
 
+The [application report repair checkpoint](report-repair-491/README.md)
+retains the combined #486/#491 auditor controls and initial native selectors.
+
 This packet supports the owner-authorized [#445 capability plan](../../procedure-runtime-effects.md).
 It is initial design and discovery evidence, not a completed language delivery.
 The native probes use source at `3146db733a`; the authorization/plan reached main

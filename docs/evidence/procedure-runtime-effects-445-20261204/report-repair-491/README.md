@@ -1,0 +1,49 @@
+# Application report repair checkpoint
+
+On December 4, 2026, the combined Ada and Python controls passed all 140
+selected methods on Linux x86-64. The #486 SARIF witness repair is
+`3cc7d95d904ab5a27c96c4e48e0cfb50eeb771e6`. The #491 application Effects
+predicate repair on top is `c4f23625a6d06f824678e1b1ca55f71087f1b663`.
+The latter and isolated repair `9b61853e773edb31aac1ac3fb993f63292c7683c`
+have the same Git tree, `c2ea15ffcfa44732178fec7870a6f5d3db5c20a9`.
+[Witness finding](https://github.com/berkeleynerd/silver/issues/486) · [Effects finding](https://github.com/berkeleynerd/silver/issues/491)
+
+| Check | Managed run | Terminal result |
+| --- | --- | --- |
+| Python witness controls before the Effects repair | `20261204T140920-cfec6ce92786` | 92/92 passed. [Log](20261204T140920-cfec6ce92786/native.log.gz) |
+| Rebuild of the native compiler | `20261204T141155-d196e0015939` | Passed with the combined commit's Ada report body. The build captured the preceding Python auditor. [Log](20261204T141155-d196e0015939/native.log.gz) |
+| Combined four test selections | `20261204T141307-841cdab3700d` | 81 evidence methods, 43 native library-report methods, 11 procedure evidence methods and five native procedure-report methods passed in 44.719 seconds of unittest time. [Log](20261204T141307-841cdab3700d/native.log.gz) |
+| `Assumption_Scope:1118` | `20261204T141918-eeb30c6da499` | All-mode analysis, one flow record and zero proof diagnostics. [SPARK report](20261204T141918-eeb30c6da499/silver_library_reports.spark.gz) |
+| `Permitted_Reference:1129` | `20261204T142216-679879a1cc51` | All-mode analysis, one flow and one proof diagnostic, both passed. [SPARK report](20261204T142216-679879a1cc51/silver_library_reports.spark.gz) |
+
+The combined test run captured all four changed files at the bytes in the
+combined commit. Its compiler executable had SHA-256
+`989d9440c8bb187fbcc5a5989571a2bf5c79d4fc6fcb7d193f5f61d7f9a507a7`.
+The Ada body SHA-256 in the rebuild, combined tests and both focused proofs
+is `fea0ff27bb4902fc97aa9e34d2f96de15f45c01889016a710e04989bb5e738bd`.
+The combined tests exercised the four genuine producer packets and changed
+the runtime assumption predicate under an Effects claim in original Main,
+local procedure and package procedure reports. Each proof used the standard
+level-2, 60-second portfolio on the full selected helper. The SPARK skip and
+`pragma_assume` arrays are empty. All five runs used four workers on guest
+CPUs 0–3. The manifest gives the captured source hashes, scopes and file
+digests for the original logs and managed events. [Run manifest](runs.json)
+
+At the 14:23 UTC checkpoint the next full-contract selector was
+`Reference_Policy` at `silver_library_reports.adb:1534`. In the warm
+`tmp/named-array-parameters-410` worktree, check the #491 managed status and
+the selector sequence's `tmp/procedure-effects-445/native-design/fea0ff27bb-report-selectors/results.json`
+before launching a selector. On the recorded allocation the command is
+
+```sh
+ulimit -s 16384
+export TMPDIR="$PWD/tmp/procedure-effects-445/native-design/tempfiles"
+taskset -c 0-3 python3 scripts/dev.py prove --task '#491' --jobs 4 \
+  --resource-reason "share host's eight-CPU allocation with concurrent focused Lean verification" \
+  --subprogram silver_library_reports.adb:1534
+```
+
+The remaining native work covers the executable, raw and mixed callers, the
+containing report unit, the projection and library consumers, and the complete
+compiler. Independent review of the combined repair and final integrated
+Lean/source and regression validation remain open.
