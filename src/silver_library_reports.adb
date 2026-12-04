@@ -5914,6 +5914,40 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Mixed_Report (Original, Projected, Audit_Of (Kind), Atom_Empty, Empty_Functions, Empty_Procedures, Context => Empty_Context);
    end Runtime_Projection_Correspondence;
 
+   procedure Dependency_Checks_Agree
+     (Text : String; Items, Entities : Span; Source : String;
+      Functions : Function_Metadata; Procedures : Procedure_Metadata;
+      Context : Application_Context; Kind : Audit_Kind)
+     with Ghost => Static, Global => null,
+       Pre => Text'First = 1 and then Text'Length <= Max_Report_Length,
+       Post => (Static =>
+         (for all Check in Main_Dependency_Check =>
+            (if Check_Required (Check, Kind, Context) then
+               Dependencies_OK (Text, Items, Entities, Source, Functions, Procedures,
+                                Context, Kind, Check) = (Check = All_Links))) =
+         (for all Check in Main_Dependency_Check =>
+            (if Check_Required (Check, Kind, Context) then
+               Dependencies_Spec (Text, Items, Entities, Source, Functions, Procedures,
+                                  Context, Kind, Check) = (Check = All_Links))))
+   is
+      pragma Annotate
+        (GNATprove, Hide_Info, "Expression_Function_Body", Dependencies_Spec);
+   begin
+      for Check in Main_Dependency_Check loop
+         pragma Assert
+           (Static => Dependencies_OK (Text, Items, Entities, Source, Functions, Procedures,
+                                       Context, Kind, Check) =
+                      Dependencies_Spec (Text, Items, Entities, Source, Functions, Procedures,
+                                         Context, Kind, Check));
+         pragma Loop_Invariant
+           (Static => (for all Done in Main_Dependency_Check'First .. Check =>
+              Dependencies_OK (Text, Items, Entities, Source, Functions, Procedures,
+                               Context, Kind, Done) =
+              Dependencies_Spec (Text, Items, Entities, Source, Functions, Procedures,
+                                 Context, Kind, Done)));
+      end loop;
+   end Dependency_Checks_Agree;
+
    function Audit_Normalized_Report (Text : String; Kind : Audit_Kind;
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
      with Pre => Text'First = 1,
@@ -5939,6 +5973,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
          Last : Offset;
          Tail : Offset;
          Object, Entities : Span;
+         Accepted : Boolean;
       begin
          Skip_Space (Text, Start);
          Last := Value_End (Text, Start);
@@ -5948,7 +5983,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
          if Tail /= Text'Length + 1 then return False; end if;
          Object := (Start, Last);
          Entities := Field (Text, Object, JSON_entities);
-         return String_Equal (Text, Field (Text, Object, JSON_progress), Atom_PROGRESS_PROOF)
+         Dependency_Checks_Agree (Text, Field (Text, Object, JSON_assumptions), Entities,
+                                  Source, Functions, Procedures, Context, Kind);
+         Accepted := String_Equal (Text, Field (Text, Object, JSON_progress), Atom_PROGRESS_PROOF)
            and then String_Equal (Text, Field (Text, Object, JSON_stop_reason), Atom_STOP_REASON_NONE)
            and then Empty_Array (Text, Field (Text, Object, JSON_skip_flow_proof))
            and then Empty_Array (Text, Field (Text, Object, JSON_skip_proof))
@@ -5980,6 +6017,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
                 (if Kind = IO_Body then Postconditions else Argument_Postconditions), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
               and then (if Kind = IO_Body then List_OK
                 (Text, Field (Text, Object, JSON_proof), Entities, Put_Postconditions, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context))));
+         --  Establish the object result on the parsed text before the
+         --  enclosing report policy rebases that text to its one-based copy.
+         pragma Assert
+           (Static => Accepted = Object_Policy
+              (Text, Object, Kind, Source, Functions, Procedures, Context));
+         return Accepted;
       end;
    end Audit_Normalized_Report;
 
