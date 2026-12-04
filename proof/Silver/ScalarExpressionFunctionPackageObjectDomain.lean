@@ -1,7 +1,7 @@
 module
 
 public import Silver.ScalarExpressionFunctionPackageUnitHistory
-public import Silver.ApplicationPackageUnitObjectTypes
+public import Silver.ApplicationPackageUnitDomains
 
 @[expose] public section
 
@@ -10,7 +10,7 @@ open Compose Compose.Expressions Predicate Packages PackageBindings ApplicationP
 open ApplicationPackageNames
 
 set_option backward.dsimp.instances true
-attribute [local irreducible] objectStep tokenAfter packageWord sparkPragmaAfter PackageBindings.sameName
+attribute [local irreducible] objectStep
 
 private theorem append_state_typed {info : Metadata} (typed : info.Typed)
     (item : PackageBindings.StateDeclaration) (itemTyped : item.Typed) (space : info.states.length ≠ maxStates) :
@@ -26,36 +26,14 @@ private theorem append_state_typed {info : Metadata} (typed : info.Typed)
     · obtain rfl := List.mem_singleton.mp added
       exact itemTyped
 
-/-- The original package header preserves all imported parser components and
-sets its two body-name cursors from bounded lexical readers. Its completion
-callback is irrelevant until the later routine phase. -/
+/-- The reached package-unit header installs its original body context and
+establishes the frame and metadata consumed by the object loop. -/
 theorem unit_entry_domain {reader expression routines text exports info entry}
     (valid : ValidText text) (framed : ReaderFrame text exports) (typed : info.Typed)
     (entered : startUnit (mixedUnitCalls reader expression routines) text exports info = .continued entry) :
     ReaderFrame text entry.globals ∧ entry.info.Typed := by
-  dsimp only [startUnit, mixedUnitCalls, unitReaders] at entered
-  split at entered
-  · contradiction
-  · split at entered
-    · contradiction
-    · cases entered
-      have pragmaBound (position : Nat) : ValidCursor text (sparkPragmaAfter text position) := by
-        unfold sparkPragmaAfter
-        exact fixedAfter_result_bound text _ ";" false (by decide)
-      refine ⟨framed.at_position (pragmaBound _), ?_⟩
-      refine ⟨typed.1, ?_, typed.2.2⟩
-      have word (position : Nat) (word : String) : ValidCursor text (packageWord text position word) := by
-        change packageWord text position word ≤ text.length + 1
-        unfold packageWord
-        dsimp only
-        split
-        · exact model_name_valid text _
-        · exact Nat.zero_le _
-      have first := model_skip_valid text _ (word (packageWord text (info.units .packageBody).first "package") "body")
-      have last := model_name_valid text (skipAt text (packageWord text (packageWord text (info.units .packageBody).first "package") "body"))
-      unfold NameSpan.Typed
-      exact ⟨Nat.le_trans first (Nat.add_le_add_right valid.2 1),
-        Nat.le_trans last (Nat.add_le_add_right valid.2 1)⟩
+  have domain := unitReaders_entry_domain reader (run expression routines) valid exports framed info typed entered
+  exact ⟨domain.frame, domain.metadata⟩
 
 theorem UnitHistory.entry_domain {reader expression routines sources specification result}
     (history : UnitHistory reader expression routines sources specification result)
