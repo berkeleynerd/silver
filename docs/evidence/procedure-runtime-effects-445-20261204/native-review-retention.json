@@ -1,0 +1,10 @@
+{
+  "review_target": "e27026366b335f9fd76f4a69679e5999536b146d",
+  "original_path": "tmp/procedure-effects-445-native-review/astra-report.md",
+  "original_sha256": "0267b3b038b8169b63400a5fc906ea4a5fffc799c5b3bfe3cb0ba945f01e13f4",
+  "retained_report": "docs/reviews/review-procedure-effects-native-e27026366b.md",
+  "transformation": "Frozen review-checkout file links normalized to immutable GitHub links; review text and live handoff link unchanged. Original retained locally.",
+  "reviewer_dispatch": "GPT-6.2 Astra / Max",
+  "runtime_settings_independently_observed": false,
+  "claude_review_performed": false
+}

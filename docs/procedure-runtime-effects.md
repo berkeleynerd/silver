@@ -295,3 +295,36 @@ header/direct-output lane uses 6–7. Counts and per-process threads are bounded
 by each grant. These are temporary concurrent allocations, not new defaults.
 Native processes use the 16 MiB stack and host-backed temporary storage. The
 final checkpoint will reassess the allocation when these focused lanes finish.
+
+
+## Independent native review and repair checkpoint — 2026-12-04
+
+The [independent native review](reviews/review-procedure-effects-native-e27026366b.md)
+examined `e27026366b` against the authorized base. GPT-6.2 Astra at Max was
+selected; runtime settings were not independently exposed. Claude's allocation
+was unavailable, so this is not a Claude review. It found three report-evidence
+blockers and three medium defects. The lead reproduced the first three Python
+mutations. No original-source admission or effect counterexample was found.
+The review does not replace complete native or Lean validation or the final
+independent proof/source review.
+
+| Finding | Tracking | Response at this checkpoint |
+| --- | --- | --- |
+| F1: runtime claim owner and eliminated Main | [#484](https://github.com/berkeleynerd/silver/issues/484) | Repair owner-specific dependency checks and prove genuine elimination remains accepted. |
+| F2: nonexistent runtime postcondition | [#485](https://github.com/berkeleynerd/silver/issues/485) | Reject application POST assumptions for validity and Reject. |
+| F3: mandatory runtime witness provenance/file | [#486](https://github.com/berkeleynerd/silver/issues/486) | Require prover evidence from the owning runtime specification. |
+| F4: overwrite advisory caller scope | [#487](https://github.com/berkeleynerd/silver/issues/487) | Check eligible owner/order for copy-back and private-state alternatives; preserve genuine scalar target names. |
+| F5: manifest sequence types | [#488](https://github.com/berkeleynerd/silver/issues/488) | `969c8f3ece` normalizes Main and package sequences; direct validator check passed. |
+| F6: broad source-backed inventory fallback | [#489](https://github.com/berkeleynerd/silver/issues/489) | `d1e8cc9d22` supplies all 97 Main and three package inventories and the maximum-expression audit; inventory checks passed. |
+
+All findings remain open until the repairs, applicable controls and shared
+validation are complete. The full manifest execution has not yet been replayed.
+The native auditor repair covers its bounded, raw and mixed representations
+and the independent Python auditor; historical generic fixtures retain their
+explicitly generic scope. No source parser is added to the sample runner.
+
+The whole report-unit attempt `20261204T101407-9b69a61910ad` has no terminal
+outcome. At 10:38 UTC its launcher, GNATprove and solver descendants were absent,
+and the log ended during flow/proof. Its termination cause was not established.
+It provides no passing checkpoint; retained logs and completed caches remain
+available. The repaired whole-unit check is required on the new inputs.
