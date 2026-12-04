@@ -101,7 +101,7 @@ theorem text_statement {file} (s : BasicStatement.Site file) (lib : PhysicalLibr
   have extent := name.source.extent bound
   have nameEnd : Position file t.position := Or.inr ⟨ending ▸ Nat.le_trans first (Nat.le_of_lt extent.1), ending ▸ extent.2⟩
   cases TextAssignment.Native.branch file.prefixBytes row t.position with
-  | character => exact char_arm s lib calls t.target t.position s.before.reads nameEnd
+  | character => exact char_arm s lib calls t.target t.position s.before.readEffect nameEnd
   | whole =>
     have same : actual.string (fixedAfter file.prefixBytes t.position ":=" false) =
         s.text.read.string (fixedAfter file.prefixBytes t.position ":=" false) :=

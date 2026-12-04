@@ -17,7 +17,7 @@ def TextSite (text : Source) (ctx : ParseContext) (rel : TextRelation) : Prop :=
 
 def HeaderConditionSites (text : Source) (ctx : ParseContext) : BooleanOperand → Prop
   | .existing c => match c with
-    | .inputValid => ctx.hasArguments = true
+    | .inputValid => ctx.argumentEffectsAllowed = true
     | .booleanLiteral _ | .booleanName _ => True
     | .lengthCompare _ left _ => ∃ info, ctx.names.get left = some info
     | _ => False
@@ -81,8 +81,8 @@ private theorem levelSites {file : OriginalFile} {ctx catalog mask model bodies 
   let args := fun f => prior.atFlow ctx mask model bodies f
   let ints := fun f => countedInteger (integerLevel file ctx catalog mask ctx.scalarNames (args f) mode)
   let leaf := reachedFlags file ctx catalog mask mode (fun f => (args f).input mode) (prior.integer .noElements) model bodies
-  let prim := conditionGroups (leaf.fallback (validityPrimary file.prefixBytes ctx)) (prior.condition mode)
-  have heads : SitesAt ctx (leaf.fallback (validityPrimary file.prefixBytes ctx)) := by
+  let prim := conditionGroups (leaf.fallback (validityPrimary file.prefixBytes ctx mask)) (prior.condition mode)
+  have heads : SitesAt ctx (leaf.fallback (validityPrimary file.prefixBytes ctx mask)) := by
     intro facts p r source
     rcases source with ordinary | ⟨_, _, arguments, _, rfl⟩
     · generalize termEq : r.original.value.term = term
