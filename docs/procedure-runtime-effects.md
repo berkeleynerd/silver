@@ -789,3 +789,33 @@ independent combined proof review and complete native/Lean/regression checkpoint
 remain pending at this checkpoint. #492 and #493 remain open. The native report,
 caller, catalogue and original-application results are recorded separately in
 the [native replay packet](evidence/procedure-runtime-effects-445-20261204/README.md#report-callers-catalogue-and-original-application-replay-on-december-4).
+
+## Independent combined proof review — 2026-12-04
+
+The [independent Astra Max review](reviews/review-procedure-effects-11821764cf.md)
+examined exact combined snapshot `11821764cf`: delivery `a8c1a03d00` outside
+`proof/`, with proof snapshot `7f21110c2a`. It accepts the inspected invocation,
+sequential output-prefix, initializer-observation and invalid-input arguments,
+subject to the outstanding source/public and complete checks. It found three
+required repairs, all accepted for this delivery:
+
+- [#494](https://github.com/berkeleynerd/silver/issues/494): the active worker
+  interpretation still uses the old dispatcher interface, and one source record
+  construction omits its required declaration equality. Main owns the caller
+  repair; both need successful elaboration through the public consumers.
+- [#495](https://github.com/berkeleynerd/silver/issues/495): the new basic guard
+  trees need recursive Ada grammar checks, and the completed-effects tree needs
+  a check that its local is unavailable in its own initializer. The five-file
+  repair `52f2ae327f` has independent source acceptance, including negative and
+  positive controls; its focused and consuming source checks remain pending.
+- [#496](https://github.com/berkeleynerd/silver/issues/496): Effects assumptions
+  must refer to callee Effects for owned and imported application procedures as
+  well as the runtime targets already covered by #491. Native/Python repair
+  `a3a06a4276` and paired controls await applicable verification and follow-up
+  acceptance. The unchanged Output_Profile containing-unit run continues.
+
+The review did not run proofs, solvers, builds or tests, and it did not claim
+complete validation. These findings remain open through delivery. No current
+incorrect native output was demonstrated, and no Oracle or admitted-domain
+change is part of the repairs. The initial report and later repair follow-ups
+retain their separate targets and evidence scopes.
