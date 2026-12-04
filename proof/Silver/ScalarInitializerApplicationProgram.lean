@@ -220,6 +220,18 @@ structure Program (imports : Imports) (reader : BooleanElaboration.Native.Reader
   emptyLocals : routines.locals = []
   selected : SelectedInvocation imports.main sources specification packageResult.info routines library answer
 
+/-- The physical package body returns the context-clause flag in the metadata
+field read by the package report. -/
+theorem Program.packageBodyIOLoaded {imports reader sources represented ambient answer}
+    (program : Program imports reader sources represented ambient answer) :
+    let clauses := Names.readContext (sources.prefix .packageBody) (sources.units .packageBody).first 0 0
+    (imports.readUnit reader (.packed sources .packageBody) (bodyLength represented) ambient
+      (sources.prefix .packageBody) program.specification.exports program.specification.info).info.ioLoaded =
+        (clauses.ioWith || clauses.argumentsWith) := by
+  dsimp only
+  rw [program.unitResult]
+  exact program.history.ioLoaded
+
 theorem Program.execute {imports reader sources represented ambient answer}
     (program : Program imports reader sources represented ambient answer) (raw : Arguments.Runtime.Arguments) :
     Invocation imports.main sources program.specification program.packageResult.info program.routines program.library answer raw :=

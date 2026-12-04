@@ -103,7 +103,7 @@ theorem declaration_target_bounds_equivalent
               (addBinding state parts.first parts.after parts.value.value.withNoReads
                 (decide (parts.constantAfter = 0)) parts.following).names.get
                   (state.names.length + 1) = some info := by
-            simp [addBinding, BindingEnvironment.get, ExpressionResult.value, info]
+            simp [addBinding, BindingEnvironment.get, ValueResult.withNoReads, ValueResult.withReads, ExpressionResult.value, info]
           obtain ⟨captured, result, capturedInfo, reading, capturedSelected, typed, bytes, exactBounds⟩ := capture
           have sameExpression := (expressionTail_unique source reading).1
           cases sameExpression
@@ -167,7 +167,7 @@ theorem declaration_target_bounds_equivalent
               mutable := decide (parts.constantAfter = 0), isCharacter := true,
               firstIndex := parts.value.firstIndex.lower, lastIndex := parts.value.lastIndex.lower}
           refine ⟨info, rfl, rfl, ?_, ?_⟩
-          · simp [addBinding, BindingEnvironment.get, info]
+          · simp [addBinding, BindingEnvironment.get, ValueResult.withNoReads, ValueResult.withReads, info]
           · have fields := character_metadata source
             have initializer :
                 (Expression.freezeImages [.character expression]
