@@ -1,0 +1,205 @@
+[
+  {
+    "run_id": "20261204T212251-48b5b46f9911",
+    "scope": [
+      "Silver.ProcedureDeclarationHeaderSource",
+      "Silver.ScalarExpressionCurrentSourceEndpoints"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "workers": 2,
+    "outcome": "interrupted",
+    "duration_seconds": 4163.764013887,
+    "utc": "2026-12-04T22:32:22.350871+00:00",
+    "phases": [],
+    "failure_keys": [],
+    "observed_lean_errors": [
+      "error: Silver/ScalarWorkerSingleAdapterSource.lean:31:76: Type mismatch",
+      "error: Silver/ScalarWorkerSingleAdapterSource.lean:43:49: Type mismatch"
+    ],
+    "interruption_reason": "Superseded ordered native source and disproved BodyEquality claim at ec337. All eight reusable line modules match native 4ec6211852 and candidate 1241713528. The static 588-module scope of the text-worker fragment also matches the final application projection. The run reported the SingleAdapterSource line31 and line43 type errors.",
+    "cache_artifacts_retained_on_host": 153,
+    "retention": [
+      {
+        "file": "runs/20261204T212251-48b5b46f9911/events.jsonl.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T212251-48b5b46f9911/events.jsonl",
+        "source_sha256": "8e3d9c223462c8bca3288d50b9ffce430a7942b09251b035f356f9cc4c582305",
+        "compressed_sha256": "bd964d6329d656cd26e6045f6ad355c405fd252d769a032e2dc644191dfc6ede",
+        "source_bytes": 317614
+      },
+      {
+        "file": "runs/20261204T212251-48b5b46f9911/lean-focused.log.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T212251-48b5b46f9911/reports/0/lean-focused.log",
+        "source_sha256": "f016862f83f71aa5066f806337c3c5787caba2156b34c4ea809d782603219f8a",
+        "compressed_sha256": "4dd3e5bf02edfb700284021c15e9abc26901d8b1560f11d73f03d939fef49740",
+        "source_bytes": 7771
+      },
+      {
+        "file": "runs/20261204T212251-48b5b46f9911/receipt.json.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/tmp/procedure-effects-445/worker-followup/original-source-leaf-boundary-501/receipt.json",
+        "source_sha256": "bec49d9d6406065553057b9f74dbfa1535ec127450db37915d74474d4c6c77f4",
+        "compressed_sha256": "deca23a64efc925088b14d9e7b66fa08faa74a75677ff18120a149877c4fc64d",
+        "source_bytes": 23342
+      },
+      {
+        "file": "runs/20261204T212251-48b5b46f9911/final-native-original-source-endpoints.log.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/tmp/procedure-effects-445/worker-followup/original-source-leaf-boundary-501/final-native-original-source-endpoints.log",
+        "source_sha256": "e124187f3d78cc301db4bc330c01bf5cee22199777d365239489325d9327f754",
+        "compressed_sha256": "4f9e2eec527da76ba748144ff1e6510590b59a7e37bf9c880595b5df7ef3256e",
+        "source_bytes": 8698
+      }
+    ]
+  },
+  {
+    "run_id": "20261204T223511-6d4d2d746e84",
+    "scope": [
+      "Silver.ApplicationPackageCompletionFooterSimulation",
+      "Silver.PredicateAdapter",
+      "Silver.PredicateBodyWrappers",
+      "Silver.PredicateNativeSourceChecks",
+      "Silver.PredicateProcedureCallGhostSource",
+      "Silver.ScalarWorkerSingleAdapterSource"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "workers": 2,
+    "outcome": "failure",
+    "duration_seconds": 26.600433662,
+    "utc": "2026-12-04T22:35:46.056397+00:00",
+    "phases": [
+      {
+        "elapsed_seconds": 14.224,
+        "event": "phase_finished",
+        "exit_code": 1,
+        "finished_at": "2026-12-04T22:35:46.044095+00:00",
+        "monotonic_ns": 263332727277780,
+        "phase": "build",
+        "run_id": "20261204T223511-6d4d2d746e84",
+        "started_at": "2026-12-04T22:35:31.820059+00:00",
+        "utc": "2026-12-04T22:35:46.044544+00:00"
+      }
+    ],
+    "failure_keys": [
+      "lean:build:Silver/PredicateProcedureCallGhostSource.lean:201:26:Insufficient number of fields for `\u27e8...\u27e9` constructor: Constructor `Silver.Predicate.ProcedureCallNative.BodyEquality.RawBody.mk` has 13 explicit field, but only 8 were provided",
+      "lean:build:Silver/PredicateProcedureCallGhostSource.lean:202:27:Insufficient number of fields for `\u27e8...\u27e9` constructor: Constructor `Silver.Predicate.ProcedureCallNative.BodyEquality.RawBody.mk` has 13 explicit field, but only 8 were provided"
+    ],
+    "observed_lean_errors": [
+      "error: Silver/PredicateProcedureCallGhostSource.lean:201:26: Insufficient number of fields for `\u27e8...\u27e9` constructor: Constructor `Silver.Predicate.ProcedureCallNative.BodyEquality.RawBody.mk` has 13 explicit field, but only 8 were provided",
+      "error: Silver/PredicateProcedureCallGhostSource.lean:202:27: Insufficient number of fields for `\u27e8...\u27e9` constructor: Constructor `Silver.Predicate.ProcedureCallNative.BodyEquality.RawBody.mk` has 13 explicit field, but only 8 were provided",
+      "error: build failed"
+    ],
+    "retention": [
+      {
+        "file": "runs/20261204T223511-6d4d2d746e84/events.jsonl.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T223511-6d4d2d746e84/events.jsonl",
+        "source_sha256": "508c2a21b44832fc83bd47f6ca73eb35a9169dccbd82ff22577808c1881ae07a",
+        "compressed_sha256": "e838d78022e083c08dfd1aec1aeb5d81323d02c6739855034bb1e9fa51662b27",
+        "source_bytes": 318402
+      },
+      {
+        "file": "runs/20261204T223511-6d4d2d746e84/lean-focused.log.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T223511-6d4d2d746e84/reports/0/lean-focused.log",
+        "source_sha256": "dea228fe15dd73924f903fa9afdb170a406cb73dd1ed8d38989adec42d28d506",
+        "compressed_sha256": "c77d001717acd8620c0253ab94295493e5b9ac74072fdfe24a46aeb63e4bf4e8",
+        "source_bytes": 2693
+      }
+    ]
+  },
+  {
+    "run_id": "20261204T223646-9614afe7dd4a",
+    "scope": [
+      "Silver.ApplicationPackageCompletionFooterSimulation",
+      "Silver.PredicateAdapter",
+      "Silver.PredicateBodyWrappers",
+      "Silver.PredicateNativeSourceChecks",
+      "Silver.PredicateProcedureCallGhostSource",
+      "Silver.ScalarWorkerSingleAdapterSource"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "workers": 2,
+    "outcome": "success",
+    "duration_seconds": 40.366587008,
+    "utc": "2026-12-04T22:37:34.169097+00:00",
+    "phases": [
+      {
+        "elapsed_seconds": 6.325,
+        "event": "phase_finished",
+        "exit_code": 0,
+        "finished_at": "2026-12-04T22:37:09.450865+00:00",
+        "monotonic_ns": 263416134203721,
+        "phase": "build",
+        "run_id": "20261204T223646-9614afe7dd4a",
+        "started_at": "2026-12-04T22:37:03.126399+00:00",
+        "utc": "2026-12-04T22:37:09.451468+00:00"
+      },
+      {
+        "elapsed_seconds": 5.764,
+        "event": "phase_finished",
+        "exit_code": 0,
+        "finished_at": "2026-12-04T22:37:20.565324+00:00",
+        "monotonic_ns": 263427248503624,
+        "phase": "audit",
+        "run_id": "20261204T223646-9614afe7dd4a",
+        "started_at": "2026-12-04T22:37:14.801614+00:00",
+        "utc": "2026-12-04T22:37:20.565771+00:00"
+      }
+    ],
+    "failure_keys": [],
+    "observed_lean_errors": [],
+    "audited_modules": 1411,
+    "audited_declarations": 109053,
+    "foundations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inputs_digest_sha256": "9ea0c8eff40b087b2a18e5c5bce6a8cc40428d5864ea7b78941e33bea2a64493",
+    "checked_commit": "13dca4dc76d341aa512b75bbcd318e705d1a8400",
+    "proof_tree": "fe9f78b58ae5e94c60d6260c71c98fa2c20c0401",
+    "source_files_compared": 2665,
+    "retention": [
+      {
+        "file": "runs/20261204T223646-9614afe7dd4a/events.jsonl.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T223646-9614afe7dd4a/events.jsonl",
+        "source_sha256": "ac0edccc40b270247cc46b5c1aa45f16f66c2b2639115bd17b77aba94dd75501",
+        "compressed_sha256": "721ae8ce3ee7fc239826ec880e94ed338d88ac82e0d3a1db6571ef7ae5fa7f0b",
+        "source_bytes": 319081
+      },
+      {
+        "file": "runs/20261204T223646-9614afe7dd4a/lean-focused.log.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T223646-9614afe7dd4a/lean-focused.log",
+        "source_sha256": "921356d1a1a14500efe284a2f025289e5244f04a35ef5d8e493d5f7dc28a9787",
+        "compressed_sha256": "143f5aac349d617a569fe240de97d33042e7a4331b14e6ea81ee76ddcdf9a69e",
+        "source_bytes": 71766
+      },
+      {
+        "file": "runs/20261204T223646-9614afe7dd4a/lean-focused-evidence.json.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T223646-9614afe7dd4a/lean-focused-evidence.json",
+        "source_sha256": "7b9962fc86fafb61a0de52dd1734f255f94665714c7ea4784ec3d2adb91ec0c2",
+        "compressed_sha256": "73ccbc73b6091665afcfd8e612ed6e9189f57f2da6ddfa277fc3964ba3b564ef",
+        "source_bytes": 2940774
+      },
+      {
+        "file": "runs/20261204T223646-9614afe7dd4a/body-equality-501-validated-model.json.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/tmp/procedure-effects-445/worker-followup/body-equality-501-validated-model.json",
+        "source_sha256": "ea3f86a6167b286cac2efbd8b20bf7f4fe291079a089b825eaa5451cef9d2900",
+        "compressed_sha256": "f7cbb2a52a07d3864c52e9587e4b83569d783cd56912f93b2f7b328c05c2fba1",
+        "source_bytes": 1362
+      },
+      {
+        "file": "runs/20261204T223646-9614afe7dd4a/body-equality-501-source-parity.json.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/tmp/procedure-effects-445/worker-followup/body-equality-501-source-parity.json",
+        "source_sha256": "95727aa10dcedf04718e06384526b8af46f4a3f92f052e64c3d466f62b0ac51e",
+        "compressed_sha256": "dc4eeac7d5860ecd96c864d9785db20c6e33860a484c1e0682166f69b92cf196",
+        "source_bytes": 5714
+      }
+    ]
+  }
+]

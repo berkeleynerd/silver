@@ -1206,3 +1206,38 @@ The active original runs retain their frozen inputs; the subsequent complete
 audit and final regression continuation wait for the repaired joined snapshot.
 Final native, Lean/source, regression applicability and independent repair
 acceptance remain required before support promotion.
+
+## Body-equality focused acceptance — 2026-12-04, 22:38 UTC
+
+The [independent repair review](reviews/review-body-equality-501-repair.md)
+accepts the complete read/body comparison, five ordered ghost steps,
+arbitrary-field application lift and corrected single-file statement caller.
+The final narrow candidate preserves the shared foundation files unchanged;
+its application theorem states the full record directly. The dormant-bound
+regression now covers arbitrary values of all five effect fields. No declared
+domain, public premise or source check was weakened.
+
+The [canonical native helper check](https://github.com/berkeleynerd/silver/blob/3e13be4ccb96c46eb89e3ff92a874ef1ecdf5508/docs/evidence/procedure-runtime-effects-445-20261204/body-read-equality-501/README.md)
+passed as `20261204T223313-cd9140f24188`: one complete entity, one flow check
+and eight proof checks in 41.51 seconds, including both new assertions and
+the original postcondition. Its native source is the reviewed `4ec6211852`,
+published byte-identically at `f583528426`, under unchanged canonical limits.
+The running original unit retains its own earlier source and unresolved roots.
+
+The [retained model-check attempts](evidence/procedure-runtime-effects-445-20261204/body-equality-501-model-attempts.json)
+record `20261204T223646-9614afe7dd4a` passing six focused model/caller targets
+at `13dca4dc76`: 1,411 modules, 109,053 declarations and only the three standard
+foundations. All 2,665 captured source hashes match that commit. The preceding
+`223511` attempt failed before audit because an old regression witness still
+supplied eight fields to the thirteen-field raw record; its corrected theorem
+and complete failed log are retained.
+
+Original-source attempt `20261204T212251-48b5b46f9911` remains interrupted,
+with its two actual single-file adapter type errors preserved. Before stopping,
+it completed all eight reusable line certificates (seven fresh, one cached)
+and the matching text-worker fragment, which took 713 seconds. The record
+retains its source/parity evidence, both log streams and the inventory of 153
+cache artifacts preserved on the host. This is retained useful compilation,
+not a successful original-source audit. The new original-source/caller run
+uses the checked repair; complete native and Lean assurance, final regression
+reconciliation and delivery acceptance remain outstanding.
