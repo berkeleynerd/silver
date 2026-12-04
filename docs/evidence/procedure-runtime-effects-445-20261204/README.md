@@ -139,3 +139,48 @@ against the manifest before deterministic compression. Compiled binaries,
 objects and incidental build files remain in the original host workspace;
 their hashes remain in the manifests. This is evidence retention, not a fresh
 proof run or a claim that the archives include the entire toolchain.
+
+## Report callers, catalogue and original application replay on December 4
+
+The following Linux focused checks ran on the native inputs of `38f095f583`
+using two workers on CPUs 0–1. Every selected owner has SPARK status `all`.
+Each refreshed Why3 root has its proved marker and the three raw SPARK
+reports contain zero unresolved checks. The receipt links the selected
+owners, coverage and verified host archives to their managed runs.
+[Focused contract receipts](native-containing-recovery/follow-on-contracts.json)
+
+| Selected coverage | Managed run | Flow | Proof | Fresh Why3 roots |
+| --- | --- | ---: | ---: | ---: |
+| Both report projection wrappers | [20261204T174745-a2866281e7d1](native-containing-recovery/20261204T174745-a2866281e7d1/silver_report_projection_audit.spark.gz) | 2 | 16 | 2 |
+| `Silver_Libraries.Check_Proof_Evidence` | [20261204T174844-ddd068d345b9](native-containing-recovery/20261204T174844-ddd068d345b9/silver_libraries.spark.gz) | 17 | 9 | 1 |
+| Catalogue unit including `Export_Constructs` and `Export_Compositions` | [20261204T175024-3769a45a0146](native-containing-recovery/20261204T175024-3769a45a0146/silver_catalogue.spark.gz) | 6 | 27 | 4 |
+
+Managed build `20261204T175321-6bf069a77707` found the compiler and Image
+adapter up to date. Its 2,692 input hashes and 12 tool identities match
+the successful Report unit capture. The compiler executable has SHA-256
+`989d9440c8bb187fbcc5a5989571a2bf5c79d4fc6fcb7d193f5f61d7f9a507a7`.
+Its emitted catalogue matches all 108,942 bytes of the tracked JSON.
+
+Application run `20261204T175338-023f6e77772f` passed the seven
+`ProcedureRuntimeEffectsTests.test_native_` methods in 89.199 seconds of
+unittest time and 98.38 seconds of managed time. The two-worker reservation
+used CPUs 0–1 and a 16 MiB stack. The tests compiled 10 original applications
+and audited 51 raw unit reports. They cover output order, writable copy-back,
+invalid arguments, returning rejection through local and package calls, the
+output-flush failure, three Rosetta examples and two tutorial programs.
+The run used the tutorial at `38f095f583`, SHA-256
+`aa2877b64a5cd190a7697eda68f4f98199e3de092e9705a39b94eb8e7ad06606`.
+
+Replaying the retained binaries reproduced the expected complete stdout for
+multiplication tables (689 bytes), Tau (699), logical operations (216),
+`helpers.adb` (29) and `helper-input.adb` (30). Each replay returned zero
+with empty stderr. The archive preserves original sources, application
+and runtime reports, producer inputs and available proof records from 56
+Image workspaces, the replay outputs and the managed logs. It contains
+1,034 hash-verified files. The manifest
+identifies all 1,505 observed files, including omitted binaries and
+intermediate objects, and the exact compiler and source inputs needed to
+reassess applicability after the proof join. The Output_Profile unit, complete
+native and Lean assurance, and the final regression inventory remained open
+at this checkpoint.
+[Application and build manifest](final-executable/manifest.json.gz) · [Original evidence archive](final-executable/application-evidence.tar.gz)
