@@ -150,8 +150,11 @@ complete implementation assurance.
   returning Reject. Verify every new example's actual output/status. Preserve
   the tutorial's historical macOS evidence separately from new Linux results.
 
-A candidate precise identifier is procedure-runtime-effects, for sequential
-procedure output, validity and rejection in this bounded fragment. Keep broad
+[Stage issue #483](https://github.com/berkeleynerd/silver/issues/483) tracks the
+precise identifier `procedure-runtime-effects`, for sequential procedure output,
+validity and rejection in this bounded fragment. Its current driver is grouped
+under broad procedures at Stage 5; the final render will place the delivered
+fragment separately. Keep broad
 procedures unsupported. At validated delivery update the catalogue, supported
 identifier, assessor description, task/source reviews and stage issue, render
 through the normal workflow and reconcile stage positions. Identify remaining

@@ -63,7 +63,8 @@ topology and declared domains; #446's local-to-package calls, new String
 interfaces and concurrent output are outside this batch. Multiplication tables
 and Tau are existing-mapping refactor drivers; Logical operations is a candidate
 new mapping subject to faithful source review and validation, not a promised
-count. After delivery, reassess the next unit while retaining the remaining
+count. [Stage issue #483](https://github.com/berkeleynerd/silver/issues/483) tracks
+that precise split from broad procedures and the eventual render. After delivery, reassess the next unit while retaining the remaining
 Ravenscar/Jorvik plan. Feature merge is a separate decision.
 
 **Complete on Linux and merged through PR #466, 2026-12-04 — scalar expression calls and ordinary operators
