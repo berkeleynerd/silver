@@ -116,7 +116,7 @@ theorem reachedInherited_valid {file : OriginalFile} {ctx : ParseContext} {initi
   have span := (reachedInherited file.prefixBytes ctx initials tv nv).bounds bounded source
   obtain ⟨c, result, original, _, rfl⟩ := source
   have meaning := (relation_valid normal nv base arrays compatible within original).1
-  exact ⟨span.1, span.2, PayloadFacts.atom rfl meaning.readable,
+  exact ⟨span.1, span.2, PayloadFacts.atom rfl (inherited_condition_readable ctx c meaning.readable),
     original_relation_branches normal nv base arrays compatible within original _⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed

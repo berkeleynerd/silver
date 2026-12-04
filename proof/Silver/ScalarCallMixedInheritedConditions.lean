@@ -88,6 +88,7 @@ theorem inheritedConditions_original {file : OriginalFile} {ctx : ParseContext} 
     (inheritedConditions stage file.prefixBytes ctx facts tv nv).Original (callerAt ctx) ExpressionActual.boolean := by
   rintro p value _ _ ⟨term, result, source, _, rfl⟩
   apply PayloadFacts.atom rfl
+  apply inherited_condition_readable ctx term
   cases stage with
   | primary => exact (primary_valid normal nv base arrays compatible path source).1.readable
   | relation => exact (relation_valid normal nv base arrays compatible path source).1.readable

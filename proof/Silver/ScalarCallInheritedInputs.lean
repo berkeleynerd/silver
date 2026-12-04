@@ -98,7 +98,7 @@ theorem InheritedAt.facts {file : OriginalFile} {ctx facts formal p input}
       | boolean condition =>
         have scalar : formal.typeId = 0 := by cases parsed.payload <;> assumption
         have meaning := actual_meaning normal nv base arrays compatible path parsed (fun h => (h scalar).elim)
-        exact meaning.1.2
+        exact inherited_condition_readable ctx condition meaning.1.2
 
 theorem InheritedAt.checked {file : OriginalFile} {ctx facts formal p input}
     (source : InheritedAt file.prefixBytes ctx facts formal p input)
