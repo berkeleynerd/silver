@@ -64,7 +64,7 @@ theorem scalar_row {file : OriginalFile} {bound info ctx before}
   have observed := integer_read stored scope layout matched path mask s.result.object.initFirst bounded reader cells
   rw [← raw] at observed
   have original : g.Original (scope.caller ctx before) ExpressionActual.integer :=
-    (stored.original scope layout ⟨s.first, s.last⟩ env pathBound).1
+    (stored.original scope layout ⟨s.first, s.last⟩ env pathBound rfl).1
   obtain ⟨value, checked, form, admitted, next⟩ := scalar_declaration scope g span stored rfl rfl
     (by funext a b; exact ApplicationPackageCalls.includedCheck_model a b)
     observed original earlier within starts bounded ends freshCell inside freshRow address read
@@ -131,7 +131,7 @@ theorem boolean_row {file : OriginalFile} {bound info ctx before}
     exact boolean_read stored scope layout matched path env pathBound s.result.object.initFirst
       (Nat.le_trans within.1 (Nat.le_of_lt starts)) bounded reader cells
   have original : g.Original (scope.caller ctx before) ExpressionActual.boolean :=
-    (stored.original scope layout ⟨0, 0⟩ env pathBound).2
+    (stored.original scope layout ⟨0, 0⟩ env pathBound rfl).2
   obtain ⟨value, checked, form, admitted, next⟩ := boolean_declaration scope g span stored localObject
     observed original earlier within starts bounded ends freshCell inside freshRow address read
   have shapes : PackageShape.GrammarShape g ReadEffects.Locality.booleanScalar := by

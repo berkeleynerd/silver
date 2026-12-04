@@ -93,7 +93,7 @@ theorem Stored.original {file : OriginalFile} {bound info ctx native before}
     (mask : PackageBindings.NameSpan)
     (env : ReachedContext (file := file) native (fun f => ArrayBindings.InitializerCells.flow native f before.cells)
       (s.earlier (initialState ctx.schema)) (initializerLengths file.prefixBytes native))
-    (within : ctx.path.Bounded) :
+    (within : ctx.path.Bounded) (closed : native.procedureEffects = false) :
     ((readers file native ctx s before mask).integer .allElements (initial ctx native)).Original
       (s.caller ctx before) ExpressionActual.integer ∧
     (conditionOperand ((readers file native ctx s before mask).condition .allElements) (initial ctx native)).Original
@@ -105,12 +105,16 @@ theorem Stored.original {file : OriginalFile} {bound info ctx native before}
   have compatible : ScalarMetadata.OverlayCompatible native.scalarNames native.declarationCount (initial ctx native) :=
     ScalarMetadata.initial_compatible ..
   have same := stored.reader s addresses
+  have validity : (callerAt native).validityAllowed = (s.caller ctx before).validityAllowed := by
+    change (native.hasArguments || native.procedureEffects) = ctx.hasArguments
+    rw [closed, Bool.or_false]
+    exact stored.arguments
   constructor
   · intro p value start bounded read
-    exact originalCaller same.arguments same.names same.bits
+    exact originalCaller validity same.names same.bits
       (family.integer .allElements _ compatible within start bounded read)
   · rintro p value start bounded ⟨reading, read, rfl⟩
-    exact originalCaller same.arguments same.names same.bits
+    exact originalCaller validity same.names same.bits
       ((family.condition .allElements) start bounded compatible within read).source
 
 /-- Native declaration invariants supply the reached reader's full domain.
