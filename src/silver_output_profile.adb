@@ -5915,7 +5915,7 @@ is
          pragma Assert (Static => Valid_Flow (Context, Result.When_True));
          pragma Assert (Static => Valid_Flow (Context, Result.When_False));
       else
-         Result.Reads := Scalar_Expressions.No_Reads;
+         --  Only a resolved runtime predicate contributes a validity read.
          Result.After := Call_After (Text, Context, Position, Names.Validity_Call, Policy.Mask);
          pragma Assert (Static => Same_Condition (Expected,
            (if Result.After = 0 then Invalid_Condition (Facts) else
