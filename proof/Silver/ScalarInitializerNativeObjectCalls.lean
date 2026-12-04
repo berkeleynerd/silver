@@ -2,7 +2,7 @@ module
 
 public import Silver.ScalarInitializerNativeArrayReads
 public import Silver.ScalarInitializerNativeTextGuards
-public import Silver.ScalarInitializerMainNativeSelection
+public import Silver.ScalarInitializerMainChoices
 
 @[expose] public section
 
