@@ -26,7 +26,7 @@ theorem integer_result (lib : PhysicalLibrary) {text names first after p} (size 
   rw [table_read_empty] at read
   exact read
 
-/-- Boolean_Initializer_After executes Read_Condition_Into on the normalized
+/-- Boolean_Initializer executes Read_Condition_Into on the normalized
 declaration context, No_Functions and Ordinary_Input. The out discriminant
 comes from the actual state's scalar table independently of the flow. -/
 def condition (w : PhysicalWorkers) (text : Source) (s : ParserState) (cells : Storage)

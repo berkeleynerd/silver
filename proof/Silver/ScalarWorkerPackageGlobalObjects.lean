@@ -26,6 +26,20 @@ def calls (w : PhysicalWorkers) (reader : BooleanElaboration.Native.Reader)
 def flag (w : PhysicalWorkers) (backing : PackageCompletion.ObjectStorage) : BooleanReader :=
   fun text state pos first after => (condition w text state (backing state).val pos first after).value.after
 
+/-- The nonlocal Package_Object_At arm calls Boolean_Initializer with the
+explicit No_Functions catalogue and consumes exactly its After field. The
+physical initializer's remaining result fields, including all observations,
+are deliberately discarded by this native caller. No empty-read assumption
+is needed; the prior object read set is preserved for every returned value. -/
+theorem booleanValue_full_initializer (w : PhysicalWorkers)
+    (reader : BooleanElaboration.Native.Reader) (backing : PackageCompletion.ObjectStorage)
+    (s : PackageObjectNative.Frame) (nonlocal : s.localObject = false) :
+    PackageObjectNative.booleanValue (calls w reader backing (flag w backing)) s =
+      ((condition w s.text s.result.object.frame (backing s.result.object.frame).val
+        s.result.object.initFirst s.first s.last).value.after, s.result.reads) := by
+  simp only [PackageObjectNative.booleanValue, nonlocal, Bool.false_eq_true, ↓reduceIte]
+  rfl
+
 def originalFlag (file : OriginalFile) (cells : Storage) : BooleanReader :=
   fun text state pos first after =>
     (CatalogOperands.condition file text (initializationContext state first after) pos
