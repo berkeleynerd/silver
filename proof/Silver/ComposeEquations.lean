@@ -64,7 +64,7 @@ set_option backward.dsimp.instances true in
   have echeck : nameCheck = fixedAfter text first "first_or_default" true :=
     interpreted_take calls equations.toRawHelperEquations text valid _ _ bfirst (by unfold ValidToken; decide)
   let hidden := (decide (first ≠ 0) && decide (after > first)) && decide (nameCheck = after)
-  let p4 := calls.names.operationAfter text p3 .argument hidden state.contextFirst state.packageFirst state.packageAfter
+  let p4 := calls.names.operationAfter text p3 .argument hidden state.contextFirst state.packageFirst state.packageAfter false
   have ep4 : p4 = Names.operationAfter text p3 .argument hidden state.contextFirst state.packageFirst state.packageAfter :=
     Names.interpreted_operation calls.names equations.names text valid p3 .argument hidden
       state.contextFirst state.packageFirst state.packageAfter bp3 stateValid.valid.unit

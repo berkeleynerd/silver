@@ -353,7 +353,7 @@ def Calls.get (calls : Calls) : (symbol : Function) → symbol.type.meaning
   | .normalize => calls.primitive.normalize
   | .allowed => calls.primitive.allowed
   | .contextAfter => calls.names.contextAfter
-  | .operationAfter => calls.names.operationAfter
+  | .operationAfter => fun t p op hidden c f a => calls.names.operationAfter t p op hidden c f a false
   | .associationAfter => calls.names.associationAfter
   | .callAfter => calls.function .callAfter
   | .skip => calls.function .skip
