@@ -202,7 +202,7 @@ theorem copyValuesInto_imperative (flow : ActiveFlow) (bounds : Integer.Interval
   simp only [ActiveFlow.count, List.replicate_succ', copyValuesInto_prefix, set_last, ActiveFlow.append]
 
 def freshInnerScan (scan : BodyScan) : BodyScan :=
-  ⟨0, 0, 0, ⟨PathFacts.Context.empty, List.replicate (scan.count + 1) Integer.Interval.empty⟩, false, false⟩
+  ⟨0, 0, 0, ⟨PathFacts.Context.empty, List.replicate (scan.count + 1) Integer.Interval.empty⟩, false, false, {}, {}, false⟩
 
 def enterScope (frame : Frame) : Frame :=
   {frame with inner := frame.context, innerScan := freshInnerScan frame.scan}

@@ -32,7 +32,8 @@ def SummaryRoutineEntry.Form (schema : StateSchema) (entry : SummaryRoutineEntry
   entry.routine.Form schema
 
 def SummaryRoutineEntry.extend (entry : SummaryRoutineEntry) (library : RoutineLibrary) : RoutineLibrary :=
-  ⟨library.environment.append entry.routine.definition, library.effects ++ [entry.summary]⟩
+  ⟨library.environment.append entry.routine.definition, library.effects ++ [entry.summary],
+    library.nextProcedure (entry.routine.definition.procedureEntry library.environment entry.effects)⟩
 
 def SummaryRoutineEntry.check (schema : StateSchema) (library : RoutineLibrary)
     (entry : SummaryRoutineEntry) : Option RoutineLibrary :=

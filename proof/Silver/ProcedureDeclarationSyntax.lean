@@ -1108,7 +1108,7 @@ structure Frame where
   parameter : FunctionBindings.Formal := FunctionBindings.emptyFormal
   resultType : FunctionTypeResult := ⟨0, .integer, .empty, 0⟩
   context : Predicate.Native.Context := {names := [], dynamicFirst := 0, dynamicAfter := 0}
-  scan : Predicate.BodyScan := ⟨0,0,0,⟨PathFacts.Context.empty, []⟩,false,false⟩
+  scan : Predicate.BodyScan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩
 
 def Frame.locals (frame : Frame) : Locals
   | .source, _ => frame.text
