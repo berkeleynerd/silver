@@ -39,7 +39,7 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Reviewable delivery after external-review repairs, 2026-12-04 — scalar expression calls and ordinary operators
+**Complete on Linux and merged through PR #466, 2026-12-04 — scalar expression calls and ordinary operators
 [#444](https://github.com/berkeleynerd/silver/issues/444).** The owner
 [authorized this batch](docs/session-memory.md#2026-11-30--scalar-expression-calls-and-ordinary-operators-selected)
 through [PR #460](https://github.com/berkeleynerd/silver/pull/460) after the planning
@@ -54,8 +54,9 @@ one faithful sample/assessment mapping, taking Stage 1 from 93 to 94 mappings.
 The repaired checkpoint covers source-ordered procedure outputs (#472),
 expression-function assurance wording (#473), the existing reassociation
 advisory policy (#474), and five additional regression identities. The
-owner's separate merge decision remains open on PR #466. The performance
-follow-up #475 is Backlog under #373.
+owner authorized the merge, completed as `a3951631f2`; all 14 milestone issues
+are closed and milestone 29 is complete. The performance follow-up #475 remains
+Backlog under #373.
 [Delivery and validation](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
 [Gemini review response](docs/reviews/review-c266f90cd0-gemini-response.md)
 
@@ -90,8 +91,10 @@ remains #446, package object elaboration restrictions remain, and the existing
 
 This one batch precedes protected objects #417. The remaining Ravenscar sequence
 below then resumes, followed immediately by Jorvik reassessment #422. The other
-inventory proposals and deferred performance experiments remain Backlog; no
-feature merge is authorized by this selection.
+inventory proposals and deferred performance experiments remain Backlog. The
+[December 4 instruction](docs/session-memory.md#2026-12-04--merge-scalar-expressions-and-promote-completed-outstanding-work)
+authorizes the completed delivery merge and outstanding-work reconciliation;
+it does not select the next implementation.
 
 **Planning cleanup complete, 2026-11-30 (PR #459): language planning coverage
 [#442](https://github.com/berkeleynerd/silver/issues/442).** The owner
@@ -1027,9 +1030,10 @@ owner approved deferring the full #119 derivation after an
 [independent assessment](docs/evidence/119-sequencing-assessment-20261024/README.md)
 put it at about 50% complete (range 40–65%) against its self-reported 85%, with
 the remaining half estimated at 200–415M tokens before any production package.
-Accepted #119 evidence is frozen at the R92 checkpoint `f1920759b1` in draft
-PR #121 (tag `evidence/119-r92-accepted-f1920759b1`); #119, its children and the
-open findings are deferred in Backlog, and PR #121 stays unmerged. #88–#94 keep
+Accepted #119 evidence is frozen at the R92 checkpoint `f1920759b1`, tagged
+`evidence/119-r92-accepted-f1920759b1`; #119, its children and the open findings
+are deferred in Backlog. PR #121, which carried that checkpoint, was closed
+without merging on 2026-11-12; its branch and tags are kept. #88–#94 keep
 their conditional authorization but form the later assurance-modes milestone
 (extended mode with a crude sound envelope for the silent hard limits; strict mode
 stays at 4,096 bytes until #119's rule exists). The paragraphs below record the

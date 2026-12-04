@@ -1,5 +1,33 @@
 # Session memory
 
+## 2026-12-04 — Merge scalar expressions and promote completed outstanding work
+
+The owner instructed **“Let's merge this unit of work. Afterward, ensure all
+mergeable outstaning work has been promoted to main.”** This authorizes merging
+the independently accepted scalar-expression delivery and promoting other
+completed outstanding work after checking its current applicability.
+
+[PR #466](https://github.com/berkeleynerd/silver/pull/466) merged at
+01:53:31 UTC as `a3951631f230d0d016e6073d0ff7bc5621d6cb8e`. Its tree is identical
+to the reviewed publication `d09b4ef706`; the implementation and validation
+remain those in the [Gemini response](reviews/review-c266f90cd0-gemini-response.md).
+The feature's 14 issues are closed and milestone 29 is complete. This instruction
+supersedes the separate feature-merge hold. It does not select a new language
+feature or amend the Oracle.
+
+The outstanding-work check found the historical PR #121 closure record in
+[PR #389](https://github.com/berkeleynerd/silver/pull/389), restored below with its
+November 12 scope, and the tutorial in
+[PR #376](https://github.com/berkeleynerd/silver/pull/376), which needs current
+language and stack wording before promotion. The superseded planning draft
+[PR #385](https://github.com/berkeleynerd/silver/pull/385) remains held; its accepted
+implementation already reached main through #406, with #381/#382 deferred.
+The assurance-modes draft
+[PR #147](https://github.com/berkeleynerd/silver/pull/147) remains unselected and
+requires a specific Oracle/milestone decision. Neither is an outstanding
+merge-ready implementation. Worca remains stopped. CLI memory was disabled and
+was not updated.
+
 ## 2026-12-04 — Scalar-expression review repair delivered for owner review
 
 The owner-authorized repair to [PR #466](https://github.com/berkeleynerd/silver/pull/466)
@@ -921,6 +949,41 @@ all required obligations and final regression coverage remain mandatory. Continu
 ordinary delivery records and reviewable publication under the existing scope.
 The separate worca experiment and milestone-24 work below remain preserved;
 this resumption does not take over those streams. CLI memory was not updated.
+
+## 2026-11-12 — Draft PR #121 closed without merging; #119's record stays at its tag
+
+Going through the work that remained unmerged, the owner asked for the
+disposition of the oldest open pull request,
+[PR #121](https://github.com/berkeleynerd/silver/pull/121). The planning agent
+recommended closing it without merging and keeping its branch and tags, and the
+owner said **“Let's close it.”**
+
+- **What changed.** PR #121 was closed on 2026-11-12 and was not merged. This
+  replaces only the words "stays draft" in the
+  [2026-10-24 entry](#2026-10-24--capacity-derivation-119-deferred-language-development-resumes);
+  its merge remains unauthorized.
+- **What is kept.** The accepted R92 checkpoint `f1920759b1` and its tag
+  `evidence/119-r92-accepted-f1920759b1`, the branch
+  `research/retained-tool-capacity`, the pause record
+  (`evidence/119-pause-20261024`) and the four paused author branches. Nothing
+  was deleted, and the pull request can be reopened.
+- **What does not change.** [#119](https://github.com/berkeleynerd/silver/issues/119)
+  stays deferred in Backlog with its children and findings; its completion
+  criteria and restart triggers are as recorded on 2026-10-24. The optional
+  bounded R93 cleanup session stays at the owner's discretion; if it runs, it
+  publishes as a new tag or by reopening the pull request.
+- **Why.** The pull request is a frozen research record, not work waiting to
+  merge. It holds documents and evidence only (5,446 files, about 458 MB), no
+  compiler, proof or script change. It is 1,144 commits behind `main` and
+  conflicts with it, and a restart of #119 builds its next round from the
+  tagged checkpoint.
+- **Correction to the 2026-10-24 record.** That entry says the uncommitted
+  worktree state from the pause remains in the host's `tmp/paused-backups/`
+  archive. On 2026-11-12 that folder is not on the host. Everything committed
+  is on GitHub and unaffected; work that existed only in the archive is to be
+  treated as lost unless a copy is found.
+
+CLI memory was updated.
 
 ## 2026-11-12 — Worca board experiment: the Ready rule is suspended; #377's record stays an exception
 

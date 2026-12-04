@@ -1,6 +1,6 @@
 # Scalar expression calls and ordinary operators
 
-**Validated on Linux x86-64 through the external-review repair, 2026-12-04.**
+**Complete on Linux x86-64 and merged through PR #466, 2026-12-04.**
 The owner selected [#444](https://github.com/berkeleynerd/silver/issues/444)
 after the language-planning cleanup and instructed **“Proceed.”** The
 [dated authorization](session-memory.md#2026-11-30--scalar-expression-calls-and-ordinary-operators-selected)
@@ -8,7 +8,11 @@ is on main through [PR #460](https://github.com/berkeleynerd/silver/pull/460),
 merge `91bc7c0074`. [Milestone 29](https://github.com/berkeleynerd/silver/milestone/29),
 **Scalar expression calls and ordinary operators**, is one delivery batch before
 protected objects #417. The remaining Ravenscar order and immediate Jorvik
-reassessment #422 then resume. Feature merge remains a separate owner decision.
+reassessment #422 then resume. The owner authorized the merge on December 4;
+PR #466 merged as `a3951631f2`, with the same tree as reviewed publication
+`d09b4ef706`. All 14 milestone issues are closed and milestone 29 is complete.
+The [merge instruction](session-memory.md#2026-12-04--merge-scalar-expressions-and-promote-completed-outstanding-work)
+also authorizes reconciliation of completed outstanding work.
 
 This record describes the delivered bounded change to the current language and
 its [delivery evidence](#delivery-assurance-and-validation).
