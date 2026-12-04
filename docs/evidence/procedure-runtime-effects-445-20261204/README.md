@@ -184,3 +184,28 @@ reassess applicability after the proof join. The Output_Profile unit, complete
 native and Lean assurance, and the final regression inventory remained open
 at this checkpoint.
 [Application and build manifest](final-executable/manifest.json.gz) · [Original evidence archive](final-executable/application-evidence.tar.gz)
+
+## Original application execution with the #496 compiler
+
+Linux build `20261204T195700-df501ee66da9` used the same 2,692 native
+input hashes and 12 tool identities as the repaired Report unit. The compiler
+SHA-256 was `dc177c6c4412e24b103e3e8904872dd0be16a8176580283f2703099e9746d6e7`.
+Its emitted catalogue matched all 108,942 bytes of `catalogue/silver.json`.
+The private validation snapshot `a305aa1154` combined the published native
+sources with the prepared Rosetta metadata. [Report unit](report-repair-496/README.md#repaired-report-containing-unit)
+
+Managed run `20261204T195718-cbc57f8ff105` passed all seven
+`ProcedureRuntimeEffectsTests.test_native_` methods in 86.286 seconds of
+unittest time. Both runs used four workers on CPUs 0, 1, 4 and 5, a 16 MiB
+stack and host-backed temporary storage. The tests compiled ten original
+programs and audited 51 application and runtime unit reports. The manifest
+identifies the 56 Image workspaces produced during the test.
+
+Replaying the retained native binaries returned zero with empty stderr and
+reproduced the expected 689 bytes for Multiplication tables, 699 for Tau
+function, 216 for Logical operations, 29 for `helpers.adb` and 30 for
+`helper-input.adb`. The archive contains the original sources, reports,
+sample and tutorial outputs, and managed logs. All 1,034 archive members
+were read back and checked against their hashes. The manifest also hashes
+the retained host binaries. The complete regression and project assurance
+checkpoints are still pending. [Build and application manifest](executable-496/manifest.json.gz) · [Original evidence archive](executable-496/application-evidence.tar.gz)
