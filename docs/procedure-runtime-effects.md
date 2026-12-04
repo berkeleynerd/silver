@@ -881,3 +881,21 @@ observation consumed by package reporting, and pass focused full-domain and
 source checks plus independent review. Neither a token-only change nor a new
 assumption completes this requirement. Native verification continues on its
 unchanged implementation while this proof repair proceeds.
+
+## Public integration diagnostics — 2026-12-04, 18:58 UTC
+
+The [two retained integration attempts](evidence/procedure-runtime-effects-445-20261204/joined-public-attempts.json)
+preserve their exact captured inputs, full diagnostics and failed outcomes.
+The first, `20261204T182106-2d34c6df17f2`, exposed the package-body context gap
+above along with stale worker interfaces, projections and source constructors.
+Its build took 1,477.4 seconds, including successful source dependencies that
+remain available for reuse. The narrower seven-target follow-up,
+`20261204T185109-17757dddb238`, failed after a 429.284-second build in the
+closed-procedure worker and packed-callee installation proofs. It did not
+produce a successful selected audit.
+
+Main is diagnosing those remaining obligations before another focused attempt,
+while the separate package-unit subthread repairs #497's semantic/source chain.
+Neither failed attempt changes the native implementation or justifies a weaker
+proof domain. The final source and whole-project checkpoints wait for the
+shared foundations to stabilize.
