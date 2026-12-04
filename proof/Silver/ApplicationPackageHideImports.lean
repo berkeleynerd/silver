@@ -45,7 +45,8 @@ theorem importedHideName_meaning (imports : ApplicationPackageImports.Imports)
     (by cases op <;> decide) (by cases op <;> decide)
   dsimp only [ApplicationPackageImports.nameIs] at ops
   unfold importedHideName FunctionVisibilityNative.evalMarks
-  simp only [fields, FunctionVisibilityNative.OperationMarks.eval, visibilityCalls, FunctionVisibilityNative.modelCalls, ops]
+  simp only [fields]
+  simp only [FunctionVisibilityNative.OperationMarks.eval, visibilityCalls, FunctionVisibilityNative.modelCalls, ops]
 
 def frameCalls (imports : ApplicationPackageImports.Imports) (validity : ValidityNative.Imports) : Calls Function
   | _, .validState => fun text state => ValidityNative.validStateBody.eval
