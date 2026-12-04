@@ -43,7 +43,37 @@ taskset -c 0-3 python3 scripts/dev.py prove --task '#491' --jobs 4 \
   --subprogram silver_library_reports.adb:1534
 ```
 
-The remaining native work covers the executable, raw and mixed callers, the
-containing report unit, the projection and library consumers, and the complete
-compiler. Independent review of the combined repair and final integrated
-Lean/source and regression validation remain open.
+At 14:23 UTC, native caller checks, independent repair review and the final
+integrated checks were still in progress.
+
+## Complete selected contracts at 14:50 UTC
+
+All 18 selected report helpers passed on the same Ada body. GNATprove
+analyzed each named subprogram in mode `all` and discharged all 31 flow
+and 291 proof diagnostics. The raw reports have empty `skip_flow_proof`,
+`skip_proof` and `pragma_assume` arrays. The coverage manifest records
+the ordinary modular dependency rules separately, along with every selector,
+run ID, solver outcome and retained artifact hash. [Full coverage manifest](focused-contracts.json)
+
+| Complete contract | Managed run | Flow checks | Proof checks |
+| --- | --- | ---: | ---: |
+| `Mixed_Dependencies_From:5518` | `20261204T143148-d52f4e1343f2` | 1 | 42 |
+| `Mixed_Dependencies:5574` | `20261204T143533-ee618fc51a45` | 1 | 33 |
+| `Dependency_Checks_Agree:5940` | `20261204T143755-e615391abe80` | 1 | 11 |
+| `Mixed_Object:5800` | `20261204T143852-c83f0ab8c61a` | 1 | 56 |
+| `Audit_Normalized_Report:5974` | `20261204T144431-2b9688d24e68` | 6 | 52 |
+| `Audit_Rebased_Report:6068` | `20261204T144834-32e03c2f1f4c` | 1 | 6 |
+| `Audit_Report:6079` | `20261204T144935-4c636d820f12` | 1 | 3 |
+
+The review accepted both report-policy repairs on the combined source at
+`1baf057332437fc705c4084de89a4efcb883f2e4`. The full-domain selections
+cover the bounded and raw policies, the dependency scanners, their mixed
+representation proof and the three report audit entry points.
+[Independent review](https://github.com/berkeleynerd/silver/blob/2969d3d30fd42ac55a545c2cae6d626a9dd1f53b/docs/reviews/review-procedure-report-repairs-1baf057332.md)
+
+The next focused native selector is `--unit silver_library_reports.adb`.
+Its managed run `20261204T145213-0f0542e9e5ee` started on the recorded
+report body with two workers on CPUs 0–1. The separate historical native
+workspace is preparing `--unit silver_output_profile.adb` on CPUs 2–3.
+The report projection and library callers, complete compiler/runtime and
+Lean/source assurance, and final application and regression replay remain open.
