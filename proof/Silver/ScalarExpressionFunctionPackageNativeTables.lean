@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarExpressionFunctionPackageNativeSuccessor
+public import Silver.ScalarCallPackageLibrary
 
 @[expose] public section
 
@@ -45,6 +46,38 @@ theorem arm_progress {text globals h expression calls arm}
     obtain ⟨progress, _, stored⟩ := checkedEnding_source closed
     rw [stored]
     exact ⟨progress, fun function => ordinary_function_read_only function returned⟩
+
+theorem ArmResult.installed_signature (arm : ArmResult) (h : PackageHeader) (globals : ParserState)
+    (room : h.index - 1 < h.signature.info.routines.length) :
+    let out := arm.install h globals
+    (out.info.routineAt out.info.completed).signature out.info = h.item.signature h.signature.info := by
+  dsimp only
+  rw [arm.installed_routine h globals room]
+  rfl
+
+/-- At the newly completed ordinal, the executable procedure entry has the
+signature, private footprint and runtime summary of the original footer. -/
+theorem ordinary_procedure_slot {c : OrdinaryCalls} {text globals returned arm} {h : PackageHeader}
+    {out : CompletionResult} {schema : StateSchema} {library : RoutineLibrary} {body : Mixed.PackageBody.Body}
+    (ending : checkedEnding c text globals h returned = some arm) (installed : out = arm.install h globals)
+    (room : h.index - 1 < h.signature.info.routines.length)
+    (position : out.info.completed = library.environment.signatures.length + 1)
+    (signature : body.signature = h.item.signature h.signature.info)
+    (effects : body.effects = (out.info.routineAt out.info.completed).effects out.info)
+    (summary : h.item.kind = .procedure → body.summary = ProcedureEffects.Summary.ofExit
+      returned.scan.outputOnInvalid returned.scan.facts.path) :
+    ProcedureSlot out.info (body.extend schema library) out.info.completed := by
+  subst out
+  intro isProcedure
+  have row := arm.installed_routine h globals room
+  have kind : h.item.kind = .procedure := (congrArg PackageBindings.Routine.kind row).symm.trans isProcedure
+  obtain ⟨sig, procedure⟩ : ∃ sig, body.signature = .procedure sig := by
+    rw [signature, PackageBindings.Routine.signature, kind]
+    exact ⟨_, rfl⟩
+  let entry : ProcedureEntry := ⟨sig, body.effects, body.summary, body.dispatch schema⟩
+  refine ⟨entry, ?_, procedure.symm.trans (signature.trans (arm.installed_signature h globals room).symm),
+    (summary kind).trans (installed_procedure_summary kind ending room), effects⟩
+  rw [position, body.extend_entry, Mixed.PackageBody.Body.procedureEntry, procedure]
 
 /-- The positive native exit installs the next ordinal and its summary on
 both arms. Even a block-bodied function must pass the write check at return. -/
