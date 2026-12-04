@@ -1,6 +1,7 @@
 """Procedure extraction preserves original calls, output and returning rejection."""
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 import re
@@ -9,10 +10,11 @@ import subprocess
 import tempfile
 import unittest
 
-from scripts.check_evidence import audit_reports
+from scripts.check_evidence import EvidenceError, audit_reports
 from tests import test_library_packages as packages
 from tests import test_partial_output as partial
 from tests import test_shared_bindings as shared
+from tests.test_procedure_runtime_reports import RUNTIME_UNITS, reassigned_advisory
 from tests.test_silver import HOST, ROOT, invoke
 
 
@@ -398,6 +400,41 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
         self.check_package(main(b'', b'null;', package=True), 2, specification=specification,
                            body=body.replace(b'with Silver_Arguments;', b''))
 
+    def test_native_writable_copy_back_names_match_real_scalar_destinations(self) -> None:
+        declarations = (b'Written_Count:Integer:=0;Succeeded:Boolean:=False;'
+                        b'function Identity(N:in Integer)return Integer is begin return N;end Identity;'
+                        b'procedure Earlier is begin null;end Earlier;'
+                        b'procedure Fill(Count:out Integer;Ready:out Boolean)is '
+                        b'begin Count:=7;Ready:=True;end Fill;')
+        statements = (b'Fill(Written_Count,Succeeded);Fill(Written_Count,Succeeded);'
+                      b'if Succeeded then Silver_IO.Put_Line(Integer\'Image(Written_Count));end if;')
+        procedures = {'Earlier': (), 'Fill': ('Count', 'Ready')}
+        formals = {'Identity': (('N', 'in'),), 'Earlier': (),
+                   'Fill': (('Count', 'out'), ('Ready', 'out'))}
+        runtime = {'owner': ('Put_Line',), 'procedures': {'Earlier': (), 'Fill': ()},
+                   'may_output': (), 'io_loaded': True}
+        executable = self.compile_original(main(declarations, statements), kind='assigned',
+            functions=('Identity',), procedures=procedures, formals=formals, runtime=runtime)
+        self.run_program(executable, b' 7\n')
+        report, = (executable.parent.parent / 'obj' / 'gnatprove').glob('main*.spark')
+        data = json.loads(report.read_bytes())
+        owners = {int(key): item['name'] for key, item in data['entities'].items()}
+        messages = {item['message']['text'] for item in data['flow']
+                    if item['rule'] == 'INEFFECTIVE' and item['how_proved'] == 'flow'
+                    and owners[item['entity']] == 'Main'}
+        for name in ('Written_Count', 'Succeeded'):
+            with self.subTest(destination=name):
+                self.assertIn(f'"{name}" is set by "Fill" but not used after the call', messages)
+
+        message = '"Written_Count" is set by "Fill" but not used after the call'
+        for owner in ('Main.Identity', 'Main.Earlier', 'Main.Fill'):
+            with self.subTest(owner=owner), reassigned_advisory(report.parent, 'main', message, owner) as (path, _):
+                with self.assertRaisesRegex(EvidenceError, 'unexpected flow diagnostic'):
+                    audit_reports(path, RUNTIME_UNITS | {'main'}, {'silver_output_libc', 'silver_runtime'},
+                        application_kind='assigned', application_functions=('Identity',),
+                        application_procedures=procedures, application_formals=formals,
+                        application_runtime=runtime, indexed_main=True)
+
     def test_native_zero_output_calls_and_repeated_output_keep_event_order(self) -> None:
         declarations = (b'procedure Empty is begin null;end Empty;'
                         b'procedure Show(N:in Integer)is begin '
@@ -496,6 +533,40 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
         for arguments in ((), (b'',), (b'abc',), (b'x' * 4096,)):
             self.run_program(executable, b'chosen 3\n 3\n', arguments)
         self.assert_invalid_arguments(executable)
+
+    def test_native_tutorial_helpers_and_returning_reject(self) -> None:
+        tutorial = (ROOT / 'docs' / 'tutorial.md').read_bytes()
+
+        def lesson(filename: bytes) -> bytes:
+            marker = b'cat > "$silver_lessons/' + filename + b'" <<\'ADA\'\n'
+            self.assertEqual(tutorial.count(marker), 1)
+            return tutorial.split(marker, 1)[1].split(b'\nADA\n', 1)[0] + b'\n'
+
+        helpers = self.compile_original(
+            lesson(b'helpers.adb'),
+            procedures={'Show': (), 'Heading': ()},
+            formals={'Show': (('Value', 'in'),), 'Heading': ()},
+            runtime={'owner': (),
+                     'procedures': {'Show': ('Put_Line',), 'Heading': ('Put_Line',)},
+                     'may_output': ('Show', 'Heading'), 'io_loaded': True})
+        self.run_program(helpers, b'Two values\nValue: 3\nValue:-4\n')
+
+        source = lesson(b'helper-input.adb')
+        guarded = self.compile_original(
+            source, kind='argument', procedures={'Report': ()}, formals={'Report': ()},
+            runtime={'owner': ('First_Or_Default', 'Input_Is_Valid', 'Put_Line'),
+                     'procedures': {'Report': ('Input_Is_Valid', 'Put_Line', 'Reject')},
+                     'may_output': ('Report',), 'io_loaded': True})
+        for arguments in ((), (b'Ada',)):
+            self.run_program(guarded, b'Input accepted\nMain continues\n', arguments)
+        self.assert_invalid_arguments(guarded)
+        # Returning Reject cannot protect an unconditional later output.
+        guarded_continuation = (b'   if Silver_Arguments.Input_Is_Valid then\n'
+                                b'      Silver_IO.Put_Line ("Main continues");\n'
+                                b'   end if;')
+        self.assertIn(guarded_continuation, source)
+        self.check(source.replace(guarded_continuation,
+                                  b'   Silver_IO.Put_Line ("Main continues");'), 2)
 
     def test_native_refactored_rosetta_samples_preserve_complete_outputs(self) -> None:
         multiplication = b'    ' + b''.join(f'{number:4d}'.encode() for number in range(1, 13)) + b'\n'
