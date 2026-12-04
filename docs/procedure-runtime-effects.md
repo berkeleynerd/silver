@@ -899,3 +899,35 @@ while the separate package-unit subthread repairs #497's semantic/source chain.
 Neither failed attempt changes the native implementation or justifies a weaker
 proof domain. The final source and whole-project checkpoints wait for the
 shared foundations to stabilize.
+
+## Worker and package-context focused repairs — 2026-12-04, 19:24 UTC
+
+The [retained focused attempts](evidence/procedure-runtime-effects-445-20261204/worker-package-focused-attempts.json)
+include two successful audits, their source identities and the preceding failed
+or interrupted attempts. The six-file worker repair `a1629c8745` passed
+`20261204T191141-b237e21f3ef9`: 1,538 modules and 109,800 declarations, with
+a 21.717-second build and 6.431-second fresh audit. It repairs the full procedure
+scan/cursor interface, pure-prefix observation, Integer operand fields and
+packed-callee optional-result argument. This check predates the package-context
+integration and is not a complete public-endpoint result.
+
+The nine-file package-context core `b3bdc9122d` passed
+`20261204T191255-fb4658b02673`: 329 modules and 31,391 declarations, with a
+9.542-second build and 6.804-second fresh audit. It covers the context-aware
+unit model, typed-tree simulation and totality, including early failure states.
+Both successful audits report only the standard three foundations. Captured
+source hashes match the respective repair commits; the receipts also check the
+workspace copies used by Lean. Interpreted import/domain checks, the original
+package-body source gate, outside callers and the combined public endpoints
+remain pending.
+
+The first package-core attempt failed on an unused simplification argument.
+The next hit two deterministic 200,000-heartbeat elaboration limits in
+`ApplicationPackageBodyEntry`; this was neither a native solver failure nor
+host memory exhaustion. Explicit cursor/context specialization and reduced
+unfolding repaired it without weakening the domain or adding an assumption.
+An initial interpreted-import attempt was deliberately interrupted after
+135.653 seconds to incorporate Main's already-checked namespace and structural
+prerequisites; its completed objects were retained for the matching continuation.
+These focused runs used guest CPUs 6–7, with two workers and two threads per
+Lean process, while the native jobs retained their other six CPUs.
