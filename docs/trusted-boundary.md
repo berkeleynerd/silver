@@ -1283,14 +1283,16 @@ emitted safety record must be proved/info `VC_RANGE_CHECK`, `VC_LENGTH_CHECK`,
 `VC_OVERFLOW_CHECK`, `VC_DIVISION_CHECK` or `VC_INDEX_CHECK`,
 with prover completion, filename `main.adb`, the exact Main or declared local
 subprogram entity and a positive location. Static
-folding may leave no safety checks. Static/assigned report shapes contain Main
-with neither, either or both of Put and Put_Line. Argument/selected shapes additionally
-permit Main with First_Or_Default and Reject, independently including or omitting
-Input_Is_Valid and each output operation, or Main
-alone after producer elimination. Every such runtime alternative additionally
-requires all declared local functions and procedures. A path can establish
-validity without a query; a shell need not output. Each permitted entity set is
-checked exactly. Every dependency must name an approved entity and claim;
+folding may leave no safety checks. All four kinds require Main and every
+declared local function and procedure. Runtime entities must be a subset of the
+unit's source-derived direct operations, combining Main's own operations with
+those of its owned procedures, including unused bodies. Static/assigned kinds
+can therefore retain a helper's Input_Is_Valid or Reject reference without a
+Main argument initializer. Producer elimination may remove runtime references;
+the claim-owner and required-Main rules below govern which subsets are accepted.
+A path can establish validity without a query; a shell need not output. Entity
+identity, uniqueness, source location and complete owned coverage are checked
+for every accepted subset. Every dependency must name an approved entity and claim;
 local subprogram dependencies permit only effects and absence-of-runtime-error
 claims, while the selected runtime permits its documented postconditions too.
 The `--no-inlining` route analyzes each local body over its full formal domain.

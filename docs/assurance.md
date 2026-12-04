@@ -1466,18 +1466,23 @@ the approved imports. No historical check total substitutes for coverage.
 the same grammar's selectors. The driver uses only the argument and assignment
 selectors to compute `Application_Kind`, then uses that kind consistently in
 report acceptance and build/publication prerequisites. `Uses_Output` currently
-has no driver consumer; each policy permits its recorded entity-set alternatives
-with neither, either or both `Put` and `Put_Line` entities. A genuine producer may omit a callee even
-when the source calls output.
+has no driver consumer. Each policy requires Main and every declared local
+subprogram. Its runtime entities are restricted to the unit's source-backed
+inventory: Main's own direct operations and the direct operations of its owned
+procedures, including unused bodies. Thus a static or assigned program may
+retain a helper's `Input_Is_Valid` or `Reject` reference without a Main argument
+initializer. A genuine producer may omit a runtime callee even when the source
+calls it. The procedure-effects rules below specify the claim-owner checks and
+which Main dependencies must survive together.
 All output shells use `Complete_Application_Proof`; only null retains
 `Complete_Null_Proof`.
 
 | Policy | Source composition | Expected call-report entities | Advisory allowance |
 | --- | --- | --- | --- |
-| Static | Static sequence without assignment | Main, optionally Put and/or Put_Line | Initializer, statically known predicate and exact ghost-output advisories |
-| Argument | Argument-input sequence without assignment | Main and argument callees, optionally Put and/or Put_Line; producer may eliminate calls | Same exact messages |
-| Assigned | Static sequence containing assignment | Main, optionally Put and/or Put_Line | Above plus exact unused-assignment advisory |
-| Selected | Argument-input sequence containing assignment | Main and argument callees, optionally Put and/or Put_Line; producer may eliminate calls | Above plus exact unused-assignment advisory |
+| Static | Static sequence without assignment | Main, every declared local subprogram and the source-backed runtime subset above | Initializer, statically known predicate and exact ghost-output advisories |
+| Argument | Argument-input sequence without assignment | Main, every declared local subprogram and the source-backed runtime subset above | Same exact messages |
+| Assigned | Static sequence containing assignment | Main, every declared local subprogram and the source-backed runtime subset above | Above plus exact unused-assignment advisory |
+| Selected | Argument-input sequence containing assignment | Main, every declared local subprogram and the source-backed runtime subset above | Above plus exact unused-assignment advisory |
 
 For the [scalar-function increment](scalar-functions.md), these runtime
 entity alternatives additionally require every source-declared local function.
