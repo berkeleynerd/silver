@@ -1,0 +1,217 @@
+{
+  "date": "2026-12-04",
+  "scope": "Recover and update PR #376 tutorial for current main; documentation only.",
+  "original_commit": "1af8e2982dc9eaa2bfa1f6a859143b26aa7ea6b6",
+  "historical_implementation_base": "e587e7bef570e71553f846cdac0ee9e272122ade",
+  "integration_base": "a3951631f230d0d016e6073d0ff7bc5621d6cb8e",
+  "current_binary_worktree_commit": "d09b4ef706a78af9721dbf3f9f7349e027174c77",
+  "governed_inputs_equal_between_integration_and_binary_worktree": {
+    "paths": [
+      "src",
+      "scripts",
+      "catalogue",
+      "proof",
+      "samples",
+      "silver.gpr",
+      "alire.toml"
+    ],
+    "git_diff_exit_status": 0
+  },
+  "recovered_artifacts": [
+    {
+      "path": "docs/tutorial.md",
+      "original_git_blob": "548a0b5dbaab360b970b8fddcc9463efe73bb7d5",
+      "original_sha256": "0c6df910b4a483064305b0d41db3c3410f0bf59e4b39bf083ac6ec76b3b9e972",
+      "recovered_bytes_unchanged": false
+    },
+    {
+      "path": "docs/evidence/tutorial-macos-20261105/README.md",
+      "original_git_blob": "7609f9407e01a6568c3232cc30a79d44fe3a2089",
+      "original_sha256": "527e0293794b2d3f2c59f744c02d47b6d7c9260cd908dd4a9809a1eff0965182",
+      "recovered_bytes_unchanged": false
+    },
+    {
+      "path": "docs/evidence/tutorial-macos-20261105/results.json",
+      "original_git_blob": "800bfd01a1ebfe505ef8e915c149618a53febfd2",
+      "original_sha256": "1301b5066c20c572a8fb2fee4bcf1d3ae9a549488c0f2794ff0627a54fec7e82",
+      "recovered_bytes_unchanged": true
+    },
+    {
+      "path": "docs/evidence/tutorial-macos-20261105/preview-result.json",
+      "original_git_blob": "2f0e46ed83c3f692fd8cc8ddadf5b64f6dc928f3",
+      "original_sha256": "8f086fcb7e480508bc4a90844b869757bf17618cc270d72e32b387b79bd8ed46",
+      "recovered_bytes_unchanged": true
+    }
+  ],
+  "current_sample_comparison": [
+    {
+      "source": "samples/hello_world.adb",
+      "sha256": "4afeb197991947076cf9d5a678d14ebdaa0ff8fd23339d54caf976a73c8984c7",
+      "unchanged_since_original_tutorial": true,
+      "in_current_manifest": true
+    },
+    {
+      "source": "samples/shared_bindings.adb",
+      "sha256": "a3ec2def1264fb07b0826a8d3b2e3336931b26c82c089591e35fe292ec19c7f6",
+      "unchanged_since_original_tutorial": true,
+      "in_current_manifest": true
+    },
+    {
+      "source": "samples/command_line_greeting.adb",
+      "sha256": "bde96907d4d27894bb3d116b482720f800f23a4e582b774672825cc18a949d27",
+      "unchanged_since_original_tutorial": true,
+      "in_current_manifest": true
+    },
+    {
+      "source": "samples/for_loop_step.adb",
+      "sha256": "dc8f33010a2b0a1bb77afc55a184a1f6b4e73d7bed1ca6e94ab0880c984a7e6c",
+      "unchanged_since_original_tutorial": true,
+      "in_current_manifest": true
+    },
+    {
+      "source": "samples/rosetta_loops_foreach.adb",
+      "sha256": "3abff9476e610fda1fc70ff7c5d8132814fb0e212355219ac4bc5b011b3dac29",
+      "unchanged_since_original_tutorial": true,
+      "in_current_manifest": true
+    },
+    {
+      "source": "samples/rosetta_sum_of_squares.adb",
+      "sha256": "4ed1a3253d0d6725e3c9f04d3c6730358bf856c6f1a57a6989c5858c833807c7",
+      "unchanged_since_original_tutorial": true,
+      "in_current_manifest": true
+    },
+    {
+      "source": "samples/rosetta_common_list_elements.adb",
+      "sha256": "bca79951d0d2396e727660b5bbaf1e537ae501a05093edf3eaf9ca66f6302c01",
+      "unchanged_since_original_tutorial": true,
+      "in_current_manifest": true
+    },
+    {
+      "source": "samples/for_loop_countdown.adb",
+      "sha256": "280a416fa5f040d1bf32f6230ca9d77e72a03602cbd7d2641ee2e8e7f74d9969",
+      "unchanged_since_original_tutorial": true,
+      "in_current_manifest": true
+    },
+    {
+      "source": "samples/input_branching.adb",
+      "sha256": "90d3c9ba7ad56eeff146781a7b5cb1783560d39a60a8fbfe531d8982b9df3cdb",
+      "unchanged_since_original_tutorial": true,
+      "in_current_manifest": true
+    },
+    {
+      "source": "samples/partial_output.adb",
+      "sha256": "8d754693539f6705ba4cf983063369be452c993d5243c64e305b84de4f1267f7",
+      "unchanged_since_original_tutorial": true,
+      "in_current_manifest": true
+    }
+  ],
+  "static_checks": {
+    "tutorial_local_links": 30,
+    "tutorial_anchors": 15,
+    "paired_fences": true,
+    "full_inline_listings_equal_current_samples": [
+      "samples/hello_world.adb",
+      "samples/shared_bindings.adb",
+      "samples/command_line_greeting.adb",
+      "samples/for_loop_step.adb",
+      "samples/rosetta_loops_foreach.adb"
+    ],
+    "sum_of_squares_declaration_fragment_lines_equal_sample": true,
+    "historical_summary_cases_matching_current_manifest_expectations": 9,
+    "extra_historical_case_not_in_manifest": "one quoted argument containing a space"
+  },
+  "fresh_linux_admission": {
+    "managed_run": "20261204T015757-389d477ad810",
+    "managed_log": "admission-20261204.log",
+    "outcome": "success",
+    "duration_seconds": 7.79088315,
+    "allocation": {
+      "workers": {
+        "actual": 8,
+        "automatic": 8,
+        "requested": null
+      }
+    },
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "platform": "linux-x86_64",
+    "binary_sha256": "57804eb6409be37e4f024ad5e715a395fe2c2c6d71eba68d35fd483209987f05",
+    "stack_bytes": 16777216,
+    "checks": [
+      {
+        "name": "counter",
+        "source_sha256": "b22b46f56b5ff94b1401cfb717d6768b332383a60e0cb4c201bec55725e1fc45",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/tutorial-promotion-20261204/tmp/tutorial-integration-20261204/counter.adb"
+        ],
+        "returncode": 0,
+        "stdout": "Accepted: silver.\n",
+        "stderr": "",
+        "expected_status": 0
+      },
+      {
+        "name": "characters",
+        "source_sha256": "a083fafb9a0c503df8aedb09cd82873e71834f37769036cd949118d5f956962f",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/tutorial-promotion-20261204/tmp/tutorial-integration-20261204/characters.adb"
+        ],
+        "returncode": 0,
+        "stdout": "Accepted: silver.\n",
+        "stderr": "",
+        "expected_status": 0
+      },
+      {
+        "name": "unguarded",
+        "source_sha256": "3f3c6e4646dde904f358c818b1be1e632c0659205be95555dc9e96f951ec1be1",
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+          "check",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/tutorial-promotion-20261204/tmp/tutorial-integration-20261204/unguarded.adb"
+        ],
+        "returncode": 2,
+        "stdout": "Rejected: source is outside the Silver catalogue.\n",
+        "stderr": "",
+        "expected_status": 2
+      }
+    ]
+  },
+  "evidence_reuse": {
+    "current_delivery": "../../scalar-expression-calls.md#delivery-assurance-and-validation",
+    "regression_closure": "../../reviews/review-scalar-regression-closure-20261203.md",
+    "basis": "The referenced checked-in samples remain byte-identical and are already in the accepted merged delivery inventory. No compiler, runtime, catalogue, proof, script or sample input changes. Hash equality alone does not validate a newer compiler. Tutorial-only counter and Character programs received fresh Linux membership checks, with expected behavior checked from their executable statements and separately retained historical Mac results."
+  },
+  "changes": [
+    "Update supported String/Character status after PR #307.",
+    "Describe ordinary Ada Integer precedence after PR #466.",
+    "Describe the complete-application source-byte limit.",
+    "Use automatic managed build allocation.",
+    "Request a 16 MiB soft stack limit while distinguishing Linux measurements from untested current macOS setup.",
+    "Keep the historical JSON summaries byte-identical and label their original report and unavailable Mac raw evidence."
+  ],
+  "limits": [
+    "No fresh macOS command, build, proof or execution.",
+    "No new compiler-wide native or Lean assurance run.",
+    "No new application compilation, proof or execution.",
+    "Original macOS raw logs, managed ledger, workspaces and executables are unavailable in this Linux checkout.",
+    "The December shell function and 16 MiB setting have not been rerun natively on macOS and are not a universal resource bound."
+  ],
+  "agent_settings": {
+    "role": "Delegated documentation integration and evidence collection",
+    "settings": "Inherited lead settings; live model and effort not independently exposed.",
+    "elapsed_agent_time_tokens_cost": "Unavailable.",
+    "independent_review": "Lead-owned; this worker does not claim independent review of its integration."
+  }
+}
