@@ -25,8 +25,8 @@ def exitFacts (ctx : ParseContext) (before inside : ActiveFlow) (bounds : Intege
   if bounds.isEmpty then before
   else {before.widen ctx.scalarNames with path := if definite then inside.path else before.path.join inside.path}
 
-/-- The outer scan receives the inner cursor, assignment/output flags and
-both static effect masks, even when the interval is empty. Its scalar values
+/-- The outer scan receives the inner cursor, assignment/output flags,
+read observations and write mask, even when the interval is empty. Its scalar values
 come from the outer entry or widened outer flow. -/
 def Site.afterBody {file} (s : Site file) (r : Result) (inside : ApplicationScan) : ApplicationScan :=
   {inside with
@@ -49,6 +49,10 @@ private theorem copyValues (values : List Integer.Interval) :
   simp only [List.getElem_map, List.getElem_range, List.getD_eq_getElem?_getD,
     List.getElem?_eq_getElem bound, Option.getD_some]
 
+theorem Checks.entered_readEffect {file} {s : Site file} {h r} (checked : Checks s h r) :
+    (s.enter r).readEffect = readEffect s h :=
+  (congrArg ApplicationScan.readEffect checked.input).trans (ApplicationScan.readEffect_withReadEffect ..)
+
 theorem Checks.entered {file} {s : Site file} {h r} (checked : Checks s h r)
     (count : s.before.scan.facts.count = s.ctx.scalarNames.length) :
     (s.enter r).scan.facts =
@@ -63,7 +67,8 @@ theorem Checks.entered {file} {s : Site file} {h r} (checked : Checks s h r)
   constructor
   · simp only [Site.enter, original, extent, copyValues, ActiveFlow.widen_path, ActiveFlow.append]
   · have permitted := congrArg ApplicationScan.allowProcedureCalls checked.input
-    have readMask := congrArg ApplicationScan.reads checked.input
+    have readMask := congrArg ScalarReadEffects.ReadEffect.stateReads checked.entered_readEffect
+    rw [readEffect_stateReads] at readMask
     have writeMask := congrArg ApplicationScan.writes checked.input
     exact ⟨permitted, readMask, writeMask⟩
 

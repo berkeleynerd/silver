@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarControlCounted
+public import Silver.ApplicationScanReads
 
 @[expose] public section
 
@@ -23,9 +24,8 @@ noncomputable def readBounds (file : OriginalFile) (ctx : ParseContext) (catalog
 def Bounds.opening (pair : Bounds) (text : Source) : Nat := fixedAfter text pair.high.after "loop" true
 
 def Bounds.input (pair : Bounds) (text : Source) (before : ApplicationScan) : ApplicationScan :=
-  {before with
-    scan := {before.scan with position := pair.opening text}
-    reads := stateUnion before.reads (stateUnion pair.low.reads.stateReads pair.high.reads.stateReads)}
+  ({before with scan := {before.scan with position := pair.opening text}}).withReadEffect
+    (ScalarReadEffects.unionReads before.readEffect (ScalarReadEffects.unionReads pair.low.reads pair.high.reads))
 
 structure Reading where
   lower : CheckedInteger
@@ -95,6 +95,17 @@ theorem Reading.At.header_facts {file : OriginalFile} {ctx catalog binder facts 
   refine ⟨⟨⟨p, source.low.source⟩, ⟨_, source.high.source⟩⟩, ?_, ?_⟩
   · simp only [Reading.header, Loops.Header.check, source.low.inferred, source.high.inferred, decide_true, Bool.true_and]
   · simp only [Bounds.input, Reading.header, Loops.Header.bounds, source.low.resultEq, source.high.resultEq,
-      ArrayWriteNative.resultOf, and_self]
+      ArrayWriteNative.resultOf, ApplicationScan.withReadEffect, ApplicationScan.readEffect, ScalarReadEffects.unionReads, and_self]
+
+/-- A counted header unions the incoming observations with the original
+lower and upper operand reads before entering the loop body. -/
+theorem Reading.At.read_effect {file : OriginalFile} {ctx catalog binder facts bodies lengths p pair r}
+    (source : Reading.At file ctx catalog binder facts bodies lengths p pair r) (before : ApplicationScan) :
+    (pair.input file.prefixBytes before).readEffect = ScalarReadEffects.unionReads before.readEffect
+      (ScalarReadEffects.unionReads
+        (ReadEffects.complete ⟨ctx, catalog, none⟩ (.integer r.lower.original.value.term) r.lower.original.value.entries)
+        (ReadEffects.complete ⟨ctx, catalog, none⟩ (.integer r.upper.original.value.term) r.upper.original.value.entries)) := by
+  simp only [Bounds.input, ApplicationScan.readEffect_withReadEffect, source.low.resultEq, source.high.resultEq,
+    ArrayWriteNative.resultOf]
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Counted
