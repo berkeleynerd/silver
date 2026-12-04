@@ -62,7 +62,7 @@ theorem declaration_imports (calls : Calls) (text : Source) (state : ParserState
   have modelParameters : modelCalls .procedureParameters = procedureParametersAt := rfl
   have modelBody : modelCalls .procedureBody = procedureBodyAt := rfl
   have modelTake : modelCalls .take = tokenAfter := rfl
-  simp only [modelParameters, modelBody, modelTake, decide_eq_true_eq, Bool.or_eq_true]
+  simp only [modelParameters, modelBody, modelTake]
   rw [declaration_parts_imports calls text state imports.toDeclarationLexical, rejectedSame]
   cases rejected : declarationRejected modelCalls text state arguments (declarationParts modelCalls text state) with
   | true => simp only [↓reduceIte]
@@ -76,15 +76,26 @@ theorem declaration_imports (calls : Calls) (text : Source) (state : ParserState
       have same : (if p.opening = 0 then initial else calls .procedureParameters text initial arguments) = header := by
         by_cases bare : p.opening = 0
         · simp only [header, ite_eq_left bare]
-        · simp only [header, ite_eq_right bare, tail.parameters bare]
+        · simp only [header, ite_eq_right bare]
+          exact tail.parameters bare
       rw [same]
+      change (if header.position = 0 then invalidState else
+          let start := calls .take text header.position (.fixed "is" true)
+          if start = 0 then invalidState else
+            calls .procedureBody text state {header with position := start} p.first p.after arguments) =
+        (if header.position = 0 then invalidState else
+          let start := fixedAfter text header.position "is" true
+          if start = 0 then invalidState else
+            procedureBodyAt text state {header with position := start} p.first p.after arguments)
       by_cases headerZero : header.position = 0
-      · simp only [headerZero, ↓reduceIte]
-      · simp only [headerZero, ↓reduceIte]
-        rw [tail.isToken headerZero]
+      · simp only [ite_eq_left headerZero]
+      · simp only [ite_eq_right headerZero]
+        have token : calls .take text header.position (.fixed "is" true) =
+            fixedAfter text header.position "is" true := tail.isToken headerZero
+        rw [token]
         by_cases rejectedBody : fixedAfter text header.position "is" true = 0
-        · simp only [tokenAfter, rejectedBody, ↓reduceIte]
-        · simp only [tokenAfter, rejectedBody, ↓reduceIte]
+        · simp only [ite_eq_left rejectedBody]
+        · simp only [ite_eq_right rejectedBody]
           exact tail.body headerZero rejectedBody
 
 end Silver.Compose.ProcedureDeclarationNative

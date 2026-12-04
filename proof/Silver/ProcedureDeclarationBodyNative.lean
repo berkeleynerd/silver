@@ -162,11 +162,17 @@ theorem body_denotation (calls : Calls) (text : Source) (outer frame : ParserSta
     (first after : Nat) (arguments : Bool) :
     procedureBodyBody.eval calls (BodyInput.locals ⟨text, outer, frame, first, after, arguments⟩) =
       bodyEquation calls text outer frame first after arguments := by
+  have count : (if decide (frame.firstProcedureParameter = 0) then 0 else
+      frame.procedures.parameters.length - frame.firstProcedureParameter + 1) = procedureFormalCount frame := by
+    simp only [procedureFormalCount, decide_eq_true_eq]
+  have bypass (yes no : ParserState) :
+      (if decide (procedureFormalCount frame = 0) then yes else no) =
+        (if procedureFormalCount frame = 0 then yes else no) := by simp only [decide_eq_true_eq]
   simp +instances only [procedureBodyBody, bodyEquation, bodyParts, bodyFinish, bodyRejected, bodyPrefix,
     ↓Command.eval, ↓Expr.eval, apply2, apply3, apply4, apply5, apply6,
     ↓local_set_here, ↓local_set_name, BodyInput.locals,
     Field.get, StateField.set, Token.shell, ShellToken.word, ShellToken.symbol,
-    procedureFormalCount, decide_eq_true_eq, Names.Operation.name, String.reduceEq, ne_eq, not_false_eq_true]
+    count, bypass, Names.Operation.name, String.reduceEq, ne_eq, not_false_eq_true]
 
 theorem body_model_equation (text : Source) (outer frame : ParserState)
     (first after : Nat) (arguments : Bool) :
