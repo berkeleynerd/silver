@@ -134,10 +134,11 @@ structure At (r : Readers) (file : OriginalFile) (s : ParserState) (before : Fac
       NativeInteger.Operand.fromSource (scope.caller ctx before) (NativeInteger.checkedOperand file s before ctx scope g)
   boolean : let h := booleanDeclarationParts file.prefixBytes s
     booleanDeclarationReady file.prefixBytes s arguments h = true →
-    (r.condition file.prefixBytes (booleanDeclarationContext s h) h.valueFirst (booleanDeclarationFacts s)
-      s.scalarNames.length before.cells catalog).1.after =
-        NativeBoolean.cursor (Mixed.checkBoolean (booleanDeclarationGrammar s g.booleans) (scope.caller ctx before)
-          (scope.earlier (Packages.initialState ctx.schema)) h.valueFirst (initializerFlow s h.first h.after before.cells))
+    let checked := Mixed.checkBoolean (booleanDeclarationGrammar s g.booleans) (scope.caller ctx before)
+      (scope.earlier (Packages.initialState ctx.schema)) h.valueFirst (initializerFlow s h.first h.after before.cells)
+    NativeBoolean.observed (r.condition file.prefixBytes (booleanDeclarationContext s h) h.valueFirst
+      (booleanDeclarationFacts s) s.scalarNames.length before.cells catalog) =
+        (NativeBoolean.cursor checked, NativeBoolean.queries checked)
   arrayInteger : let p := arrayDeclarationParts file.prefixBytes s
     let caller := scope.caller ctx before
     ArrayDeclarationReady file.prefixBytes s arguments p → arrayComponentsFirst file.prefixBytes s p ≠ 0 →
@@ -148,9 +149,10 @@ structure At (r : Readers) (file : OriginalFile) (s : ParserState) (before : Fac
   arrayBoolean : let p := arrayDeclarationParts file.prefixBytes s
     BooleanArrayDeclarationReady file.prefixBytes s arguments p → arrayComponentsFirst file.prefixBytes s p ≠ 0 →
     ∀ start, arrayComponentsFirst file.prefixBytes s p ≤ start → start ≤ file.prefixBytes.length + 1 →
-      NativeArrayReads.booleanModel r.conditionModel file.prefixBytes s before.cells start p.first p.after catalog =
-      NativeBoolean.cursor (Mixed.checkBoolean (arrayBooleanGrammar s p g.booleans) (scope.caller ctx before)
-        (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells))
+      let value := NativeArrayReads.booleanModel r.conditionModel file.prefixBytes s before.cells start p.first p.after catalog
+      let checked := Mixed.checkBoolean (arrayBooleanGrammar s p g.booleans) (scope.caller ctx before)
+        (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells)
+      (value.1, value.2.queriesValidity) = (NativeBoolean.cursor checked, NativeBoolean.queries checked)
   character : CharacterInstallation file.prefixBytes s arguments
     (NativeTextObjects.characterResult r.text file.prefixBytes s before.cells catalog)
     (if accepted .character then NativeTextObjects.characterValueOf (NativeTextObjects.operand file s before ctx scope .character g) else invalidValue.withNoReads)

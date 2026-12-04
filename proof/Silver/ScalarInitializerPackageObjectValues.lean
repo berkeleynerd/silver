@@ -19,8 +19,7 @@ theorem scalar_checked {calls : Calls} {s out : Frame} {caller : Caller}
     {candidate : Option Mixed.CheckedInteger}
     (empty : calls.base.empty = Integer.Interval.isEmpty)
     (included : calls.base.included = Integer.Interval.included)
-    (observed : (⟨(scalarValue calls s).after, (scalarValue calls s).bounds,
-      (scalarValue calls s).isStatic⟩ : NativeInteger.Operand) = NativeInteger.Operand.fromSource caller candidate)
+    (observed : NativeInteger.Operand.ofResult (scalarValue calls s) = NativeInteger.Operand.fromSource caller candidate)
     (read : scalarStep calls s = some out) :
     ∃ value, candidate = some value ∧
       (scalarValue calls s).after = value.original.after ∧
@@ -49,7 +48,7 @@ theorem scalar_checked {calls : Calls} {s out : Frame} {caller : Caller}
     have after := congrArg NativeInteger.Operand.after observed
     have bounds := congrArg NativeInteger.Operand.bounds observed
     have static := congrArg NativeInteger.Operand.isStatic observed
-    simp only [selected, NativeInteger.Operand.fromSource] at after bounds static
+    simp only [selected, NativeInteger.Operand.ofResult, NativeInteger.Operand.fromSource] at after bounds static
     have checks : (scalarValue calls s).bounds.isEmpty = false ∧
         (scalarValue calls s).bounds.included s.constraint.bounds = true := by
       rw [empty, included] at guard

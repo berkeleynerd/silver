@@ -36,7 +36,7 @@ attribute [local irreducible] reachedSource NativeInput.callsAt checkInteger che
 
 /-- Package_Object_At's Integer reader observes the physical catalogue, while
 the declaration evaluator uses the checked earlier bodies. Declaration equality
-and the stored row relation establish the same cursor, interval and static flag. -/
+and the stored rows give the same cursor, interval, static flag and validity query. -/
 theorem Stored.integerRead {file : OriginalFile} {bound info ctx native before}
     (stored : Stored bound info ctx native before) (s : Scope)
     (addresses : s.layout = ApplicationPackageFrameLayout.layout bound info native)
@@ -82,7 +82,7 @@ theorem Stored.booleanRead {file : OriginalFile} {bound info ctx native before}
     (conditionOperand ((readers file native ctx s before mask).condition .allElements) (initial ctx native))
     (s.earlier (initialState ctx.schema)) p
     (ArrayBindings.InitializerCells.flow native (initial ctx native) before.cells))
-  exact physical.trans ((stored.initialFlow s addresses) ▸ caller)
+  exact (congrArg Prod.fst physical).trans ((stored.initialFlow s addresses) ▸ caller)
 
 /-- Both grammars retain the original unit-relative sites and readable actuals
 under the stored source-identity caller. This is derived from reached readers,
