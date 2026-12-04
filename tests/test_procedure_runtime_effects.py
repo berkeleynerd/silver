@@ -514,6 +514,7 @@ class ProcedureRuntimeEffectsTests(unittest.TestCase):
         for filename, expected, functions, procedures, formals, runtime in cases:
             with self.subTest(sample=filename):
                 executable = self.compile_original((ROOT / 'samples' / filename).read_bytes(),
+                                                   kind='assigned' if filename == 'rosetta_tau_function.adb' else 'static',
                                                    functions=functions, procedures=procedures, formals=formals,
                                                    runtime=runtime)
                 self.run_program(executable, expected)
