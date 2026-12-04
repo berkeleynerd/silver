@@ -872,7 +872,7 @@ Integer Image of visible scalar expressions and calls. This does not introduce
 String formals or outer Main String capture. Functions, closed initializers and
 output-prefix expressions retain their existing effect-free restrictions.
 
-Every body, including an unused one, is checked over its full declared scalar,
+Every procedure body, including an unused one, is checked over its full declared scalar,
 array and private-state domains with both possible immutable input-validity
 values. The checker derives two conservative facts about each completed
 procedure: whether an invalid invocation may make any output call, and whether
@@ -890,9 +890,10 @@ loop bodies and later iterations retain all applicable output risks. Ordinary
 Boolean inputs or results carry no implicit argument-validity relation.
 
 Main's argument shell must still reject every invalid-input execution without
-any output call. A helper that prints unconditionally can therefore be called
-only where the caller excludes invalid input. A helper may instead use its own
-validity guard and Reject. Reject returns without establishing validity or
+any output call. A wrapper procedure may call an unconditionally printing helper
+and inherit its invalid-output risk. Main must then exclude invalid input on
+any path that reaches that risk, possibly through several wrappers. A helper
+may instead use its own validity guard and Reject. Reject returns without establishing validity or
 ending the sequence; output after it still needs the usual path justification.
 Output failure and rejection status remain sticky through later operations.
 A static program retains its existing raw-argument behavior; merely importing
