@@ -20,7 +20,8 @@ inductive Fn : Ty → Type
   | routineFrame : Fn (.arrow .source (.arrow .state (.arrow .metadata (.arrow .number (.arrow .number .state)))))
   | objectAt : Fn (.arrow .source (.arrow .state (.arrow .metadata (.arrow .truth .objectResult))))
   | contextOf : Fn (.arrow .scanResult .parseContext)
-  | bodyOf : Fn (.arrow .scanResult .bodyScan)
+  | contextFor : Fn (.arrow .scanResult (.arrow .truth .parseContext))
+  | bodyFor : Fn (.arrow .scanResult (.arrow .truth .bodyScan))
   | applicationOf : Fn (.arrow .bodyScan .appScan)
   | initialFlow : Fn (.arrow .parseContext .activeFlow)
   | stateReads : Fn (.arrow .source (.arrow .parseContext (.arrow .metadata (.arrow .number (.arrow .number .stateSet)))))
@@ -41,8 +42,8 @@ def functionNames : FunctionNames Fn
   | _, .sameName => ["packages", ".", "same_name"]
   | _, .routineFrame => ["routine_frame"]
   | _, .objectAt => ["package_object_at"]
-  | _, .contextOf => ["context_of"]
-  | _, .bodyOf => ["body_of"]
+  | _, .contextOf | _, .contextFor => ["context_of"]
+  | _, .bodyFor => ["body_of"]
   | _, .applicationOf => ["application_of"]
   | _, .initialFlow => ["initial_flow"]
   | _, .stateReads => ["state_reads"]
@@ -53,10 +54,11 @@ def functionNames : FunctionNames Fn
   | _, .emptyFunctions => ["functions", ".", "empty_metadata"]
   | _, .emptyProcedures => ["procedures", ".", "empty_metadata"]
 
-/-- Only this symbol permits named association here. The final source binding
-checks its fourth formal against the original Package_Object_At header. -/
+/-- Named associations use the declared formal positions at the original
+object reader and the procedure-mode body wrappers. -/
 def functionParameters : FunctionParameters Fn
   | _, .objectAt => ["text", "frame", "info", "local"]
+  | _, .contextFor | _, .bodyFor => ["scan", "procedure_effects"]
   | _, _ => []
 
 def modelFunctions (calls : ApplicationPackageBodies.CompletionCalls) : Calls Fn
@@ -69,7 +71,8 @@ def modelFunctions (calls : ApplicationPackageBodies.CompletionCalls) : Calls Fn
   | _, .routineFrame => calls.routineFrame
   | _, .objectAt => calls.objectAt
   | _, .contextOf => calls.contextOf
-  | _, .bodyOf => calls.bodyOf
+  | _, .contextFor => calls.contextFor
+  | _, .bodyFor => calls.bodyFor
   | _, .applicationOf => ApplicationPackages.applicationOf
   | _, .initialFlow => calls.initialFlow
   | _, .stateReads => calls.stateReads
@@ -207,13 +210,15 @@ def bodyDeclarations : List (Declaration Fn) := [
     name := "context"
     typeName := ["body_context"]
     constant := true
-    initial := some (.update (contextOf frame (.variable "initialized")) (.one .contextDeclarationCount (.number 0)))},
+    initial := some (.update (.namedApp "procedure_effects" (.app (.function .contextFor)
+      (.scanResult frame (.variable "initialized") (.truth false))) procedureRoutine)
+      (.one .contextDeclarationCount (.number 0)))},
   {
     type := .appScan
     name := "input"
     typeName := ["application_scan"]
-    initial := some (.app (.function .applicationOf) (.app (.function .bodyOf)
-      (.scanResult frame (.variable "initialized") (.truth false))))},
+    initial := some (.app (.function .applicationOf) (.namedApp "procedure_effects" (.app (.function .bodyFor)
+      (.scanResult frame (.variable "initialized") (.truth false))) procedureRoutine))},
   {
     type := .number
     name := "input_count"
@@ -252,10 +257,13 @@ def footerCommands : ApplicationPackageProcedure.Command Fn := .list [
   .assign (.variable "following") (token (.variable "last") (.symbol ";")),
   .choose (.orElse (.le (.variable "following") (.variable "original"))
     (.not (same (.variable "first") (.variable "last") (.field .routineBodyName item)))) fail .nothing,
-  .assign (.field .routineBodyAfter (.variable "item")) (.variable "following"),
+  .choose procedureRoutine (.list [
+    .primitive (.setRoutineEffects (.variable "item") result),
+    .primitive (.collectDirectUses (.variable "info") item)]) .nothing,
   .assign (.field .routineMayRead (.variable "item")) (.field .applicationReads result),
   .assign (.field .routineMayWrite (.variable "item")) (.field .applicationWrites result),
   .assign (.field .routineAssigned (.variable "item")) (.field .scanAssigned (.field .applicationScan result)),
+  .assign (.field .routineBodyAfter (.variable "item")) (.variable "following"),
   .assign (.index .routine (.variable "info") (.variable "index")) item,
   .assign (.field .infoCompleted (.variable "info")) (.variable "index"),
   .assign (.field .infoAssigned (.variable "info")) (.eagerOr (.field .infoAssigned info) (.field .routineAssigned item)),

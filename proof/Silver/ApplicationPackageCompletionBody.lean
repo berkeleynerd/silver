@@ -71,20 +71,17 @@ def footerStep (calls : CompletionCalls) (locals : Locals) : Outcome :=
       calls.sameName (locals .source "text") ⟨first, last⟩ (locals .routine "item").bodyName ≠ true then failed updated
   else
     let result := locals .appScan "result"
-    let item := {locals .routine "item" with
-      bodyAfter := following, mayRead := result.reads, mayWrite := result.writes, assigned := result.scan.assigned}
-    let info := locals .metadata "info"
-    let index := locals .number "index"
-    let info := {info with
-      routines := info.routines.set (index - 1) item, completed := index, assigned := info.assigned || item.assigned}
+    let routine := locals .routine "item"
+    let item := finishedItem routine following result
+    let info := finishedInfo (locals .metadata "info") (locals .number "index") item (completionEffects routine result)
     ⟨((updated.set .routine "item" item).set .metadata "info" info).set
       .state "globals" {locals .state "globals" with position := following}, false⟩
 
 local macro "reduce_completion_body" : tactic => `(tactic|
   (dsimp only [dispatchCommands, returnCommands, footerCommands, dispatchStep, dispatchInput, dispatched,
     returnStep, returnedScan, returnedAfter, footerStep, footerFirst, footerLast, footerFollowing,
-    fail, failed, ApplicationPackageProcedure.Command.list, List.foldr,
-    ApplicationPackageProcedure.Command.eval, Outcome.bind,
+    fail, failed, finishedItem, finishedInfo, completionEffects, ApplicationPackageProcedure.Command.list, List.foldr,
+    ApplicationPackageProcedure.Command.eval, Primitive.eval, Outcome.bind,
     Place.set, Place.expression, Expr.eval, Field.get, Field.set, Index.get, Index.set,
     modelFunctions, Locals.set, text, globals, info, item, frame, position, result, input, context,
     functionRoutine, procedureRoutine, token, skip, after, same, union, reads]
@@ -117,6 +114,14 @@ theorem footerCommands_meaning (calls : CompletionCalls) (fuel : Nat) (locals : 
       calls.sameName (locals .source "text") ⟨footerFirst calls locals, footerLast calls locals⟩
         (locals .routine "item").bodyName ≠ true
   · reduce_completion_body
-  · reduce_completion_body
+  · cases kind : (locals .routine "item").kind <;> reduce_completion_body
+    funext ty name
+    by_cases routine : Ty.routine = ty
+    · subst ty
+      by_cases named : name = "item" <;> simp [Locals.set, named]
+    · by_cases metadata : Ty.metadata = ty
+      · subst ty
+        by_cases named : name = "info" <;> simp [Locals.set, named]
+      · simp [Locals.set, routine, metadata]
 
 end Silver.ApplicationPackageCompletion.Native
