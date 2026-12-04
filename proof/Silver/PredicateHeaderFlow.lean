@@ -224,11 +224,17 @@ theorem bodyOf_compatible (scan : ScanResult) :
     ScalarMetadata.OverlayCompatible (contextOf scan).scalarNames (contextOf scan).declarationCount
       (bodyOf scan).facts := ScalarMetadata.initial_compatible ..
 
+theorem bodyFor_model (scan : ScanResult) (procedureEffects : Bool) :
+    (contextFor scan procedureEffects).flow (bodyFor scan procedureEffects).facts =
+      Flow.initial (contextFor scan procedureEffects).analysis
+        (initialFacts ((contextFor scan procedureEffects).hasArguments || procedureEffects)) := by
+  simp only [ParseContext.flow, bodyFor, ActiveFlow.initial_model, Flow.initial,
+    contextFor, ParseContext.analysis, ArrayViews.analysis, ArrayFlow.analysis, ScalarMetadata.analysis]
+  rfl
+
 theorem bodyOf_model (scan : ScanResult) :
     (contextOf scan).flow (bodyOf scan).facts =
       Flow.initial (contextOf scan).analysis (initialFacts (contextOf scan).hasArguments) := by
-  simp only [ParseContext.flow, bodyOf, bodyFor, Bool.or_false, ActiveFlow.initial_model, Flow.initial,
-    contextOf, contextFor, ParseContext.analysis, ArrayViews.analysis, ArrayFlow.analysis, ScalarMetadata.analysis]
-  rfl
+  simpa only [contextOf, bodyOf, Bool.or_false] using bodyFor_model scan false
 
 end Silver.Predicate

@@ -43,9 +43,9 @@ theorem state_bounds_from_final {text : PackageBindings.Text} {before final : Pa
 def CompletionFrames.bodySource {reader : BooleanElaboration.Native.Reader} {calls : CompletionCalls}
     {text : Source} {globals : ParserState} {info : PackageBindings.Metadata} {result : CompletionResult}
     (frames : CompletionFrames (declarationReaders reader calls) text globals info result) : Statement.Input :=
-  ⟨text, completionContextOf (declarationReaders reader calls) frames.outputs.body,
-    completionInput (declarationReaders reader calls) (frames.signature.info.routineAt (info.completed + 1))
-      frames.outputs.body, frames.signature.info, {}, {}⟩
+  let item := frames.signature.info.routineAt (info.completed + 1)
+  ⟨text, completionContextOf (declarationReaders reader calls) frames.outputs.body (decide (item.kind = .procedure)),
+    completionInput (declarationReaders reader calls) item frames.outputs.body, frames.signature.info, {}, {}⟩
 
 theorem CompletionFrames.body_closed {reader : BooleanElaboration.Native.Reader} {calls : CompletionCalls}
     {text : Source} {globals : ParserState} {info : PackageBindings.Metadata} {result : CompletionResult}
@@ -91,10 +91,11 @@ theorem CompletionFrames.body_initial_ranges {reader : BooleanElaboration.Native
     (frames : CompletionFrames (declarationReaders reader calls) text globals info result) :
     (frames.bodySource.context.flow frames.bodySource.input.scan.facts).scalars =
       frames.bodySource.context.analysis.declared := by
-  change ((contextOf ⟨frames.outputs.completed, frames.outputs.initialized.initialized, false⟩).flow
-    (bodyOf ⟨frames.outputs.completed, frames.outputs.initialized.initialized, false⟩).facts).scalars =
-      (contextOf ⟨frames.outputs.completed, frames.outputs.initialized.initialized, false⟩).analysis.declared
-  exact congrArg Flow.scalars (bodyOf_model _)
+  let scan : ScanResult := ⟨frames.outputs.completed, frames.outputs.initialized.initialized, false⟩
+  let procedureEffects := decide ((frames.signature.info.routineAt (info.completed + 1)).kind = .procedure)
+  change ((contextFor scan procedureEffects).flow (bodyFor scan procedureEffects).facts).scalars =
+    (contextFor scan procedureEffects).analysis.declared
+  exact congrArg Flow.scalars (bodyFor_model scan procedureEffects)
 
 theorem CompletionFrames.body_hidden {reader : BooleanElaboration.Native.Reader} {calls : CompletionCalls}
     {text : Source} {globals : ParserState} {info : PackageBindings.Metadata} {result : CompletionResult}
