@@ -3,6 +3,7 @@ with Silver_Output_Lexical;
 with Silver_Scalars;
 with Silver_Array_Bindings;
 with Silver_Function_Bindings;
+with Silver_Names;
 
 package Silver_Procedure_Bindings with SPARK_Mode => On is
    use Silver_Profile;
@@ -28,12 +29,20 @@ package Silver_Procedure_Bindings with SPARK_Mode => On is
    Empty_Formal : constant Formal :=
      (0, 0, Silver_Function_Bindings.Integer_Kind, Silver_Scalars.Empty, 0, Input);
    type Formal_Array is array (Formal_Index) of Formal;
+   --  Source uses include checked, unreachable statements. The two path facts
+   --  summarize only events of the returning invocation on invalid input.
+   type Effect_Summary is record
+      Direct_Uses, Transitive_Uses : Silver_Names.Operation_Set := Silver_Names.No_Operations;
+      Output_On_Invalid, Rejects_Invalid : Boolean := False;
+   end record;
+   No_Effects : constant Effect_Summary := (others => <>);
    type Signature is record
       First, After : Literal_Position;
       Formal_First : Formal_Count;
       Count : Formal_Count;
+      Effects : Effect_Summary := No_Effects;
    end record;
-   Empty_Signature : constant Signature := (0, 0, 0, 0);
+   Empty_Signature : constant Signature := (0, 0, 0, 0, No_Effects);
    type Signature_Array is array (Procedure_Index) of Signature;
    type Metadata is record
       Count : Procedure_Count;

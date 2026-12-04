@@ -6,6 +6,14 @@ package Silver_Names with SPARK_Mode => On is
    use Silver_Output_Lexical;
 
    type Operation_Kind is (Output_Call, Partial_Output_Call, Argument_Call, Validity_Call, Reject_Call);
+   type Operation_Set is array (Operation_Kind) of Boolean with Pack;
+   No_Operations : constant Operation_Set := (others => False);
+   function Union (Left, Right : Operation_Set) return Operation_Set is
+     (Left or Right) with Global => null;
+   function May_Output (Uses : Operation_Set) return Boolean is
+     (Uses (Output_Call) or Uses (Partial_Output_Call)) with Global => null;
+   function Requires_Arguments (Uses : Operation_Set) return Boolean is
+     (Uses (Validity_Call) or Uses (Reject_Call)) with Global => null;
 
    --  Runtime packages and an optional selected application package participate
    --  in context visibility. Application packages are never use-visible.

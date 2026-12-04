@@ -7622,7 +7622,7 @@ is
         when Local_Procedure => Locals.Items (Head.Local_Id),
         when Library_Procedure =>
           (declare Item : constant Packages.Routine := Catalog.Library_Info.Routines (Head.Library_Id);
-           begin (Item.Spec_Name.First, Item.Spec_Name.After, Item.Formal_First, Item.Count)))
+           begin (Item.Spec_Name.First, Item.Spec_Name.After, Item.Formal_First, Item.Count, Item.Effects)))
      with Global => null, Pre => Valid_Procedure_Head (Catalog, Locals, Head);
 
    function Procedure_Formal_Limit
@@ -9277,10 +9277,10 @@ is
                then return Invalid_State; end if;
                Lemma_Procedure_Metadata_Append
                  (Text, Frame.Procedures,
-                  (First, After, Frame.First_Procedure_Parameter, Count));
+                  (First, After, Frame.First_Procedure_Parameter, Count, Procedures.No_Effects));
                return (Outer with delta Position => Following,
                  Procedures => Procedures.Append (Frame.Procedures,
-                   (First, After, Frame.First_Procedure_Parameter, Count)),
+                   (First, After, Frame.First_Procedure_Parameter, Count, Procedures.No_Effects)),
                  Hiding => Hide_Name (Text, Outer.Hiding, First, After),
                  Assigned_In_Functions => Outer.Assigned_In_Functions or Body_Result.Assigned,
                  Subtype_Names => (Outer.Subtype_Names with delta Hidden_Calls =>
