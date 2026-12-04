@@ -377,6 +377,47 @@ class ProcedureRuntimeEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(EvidenceError, "unexpected selected runtime declaration"):
             self.audit("import_only")
 
+    def test_runtime_postcondition_sarif_preserves_owner_origin_and_classification(self):
+        directory = self.directories["single"]
+        path = directory / "gnatprove.sarif"
+        original = json.loads(path.read_bytes())
+        owners = ("Silver_IO.Put_Line", "Silver_IO.Put", "Silver_Arguments.First_Or_Default")
+        for owner in owners:
+            for field in ("owner", "uri", "kind", "level", "logical locations", "duplicate"):
+                with self.subTest(owner=owner, field=field):
+                    sarif = copy.deepcopy(original)
+                    results = sarif["runs"][0]["results"]
+                    witness, = (r for r in results if r["ruleId"] == "VC_POSTCONDITION"
+                                and r["locations"][0].get("logicalLocations") == [{"name": owner}])
+                    location = witness["locations"][0]
+                    if field == "owner":
+                        location["logicalLocations"] = [{"name": next(other for other in owners if other != owner)}]
+                    elif field == "uri":
+                        artifact = location["physicalLocation"]["artifactLocation"]
+                        artifact["uri"] = "other/" + artifact["uri"]
+                    elif field == "kind":
+                        witness["kind"] = "informational"
+                    elif field == "level":
+                        witness["level"] = "note"
+                    elif field == "logical locations":
+                        location["logicalLocations"].append({"name": owner})
+                    else:
+                        results.append(copy.deepcopy(witness))
+                    path.write_text(json.dumps(sarif))
+                    with self.assertRaisesRegex(EvidenceError, "required runtime postcondition"):
+                        self.audit("single")
+
+    def test_runtime_postcondition_sarif_matches_spark_owner_at_each_source_site(self):
+        directory = self.directories["single"]
+        path = directory / "silver_io.spark"
+        report = json.loads(path.read_bytes())
+        first, second = (record for record in report["proof"] if record["rule"] == "VC_POSTCONDITION")
+        self.assertNotEqual(first["entity"], second["entity"])
+        first["entity"], second["entity"] = second["entity"], first["entity"]
+        path.write_text(json.dumps(report))
+        with self.assertRaisesRegex(EvidenceError, "required runtime postcondition owner"):
+            self.audit("single")
+
 
 class ProcedureRuntimeNativeReportTests(unittest.TestCase):
     setUpClass = classmethod(native.LibraryReportTests.setUpClass.__func__)
