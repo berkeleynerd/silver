@@ -74,9 +74,13 @@ noncomputable def run (file : OriginalFile) (readFrame : ParserState) (count : N
           (nativeStep file readFrame frame formal count catalog bodies lengths)
 
 def formalWindow (frame : ParserState) : List ProcedureBindings.Formal :=
-  (List.range' frame.firstProcedureParameter
-    (frame.procedures.parameters.length + 1 - frame.firstProcedureParameter)).map
+  (List.range' (procedureFormalStart frame)
+    (frame.procedures.parameters.length + 1 - procedureFormalStart frame)).map
       (ProcedureBindings.parameter frame.procedures)
+
+theorem formalWindow_bare (frame : ParserState) (bare : frame.firstProcedureParameter = 0) :
+    formalWindow frame = [] := by
+  simp [formalWindow, procedureFormalStart, bare]
 
 inductive SourceAt (file : OriginalFile) (readFrame : ParserState) (count : Nat)
     (catalog : Visibility.Catalog) (bodies : Bodies) (lengths : ConditionGrammar file.prefixBytes) :
@@ -89,6 +93,12 @@ inductive SourceAt (file : OriginalFile) (readFrame : ParserState) (count : Nat)
       StepAt file readFrame frame formal count catalog bodies lengths input next →
       SourceAt file readFrame count catalog bodies lengths rest next rows final →
       SourceAt file readFrame count catalog bodies lengths (formal :: rest) frame (⟨frame, formal, input⟩ :: rows) final
+
+theorem SourceAt.bare {file : OriginalFile} {frame : ParserState} {count catalog bodies lengths} (present : frame.position ≠ 0)
+    (zero : frame.firstProcedureParameter = 0) :
+    SourceAt file frame count catalog bodies lengths (formalWindow frame) frame [] frame := by
+  rw [formalWindow_bare frame zero]
+  exact .done present
 
 theorem run_source {file readFrame count catalog bodies lengths formals frame}
     (accepted : (run file readFrame count catalog bodies lengths formals frame).position ≠ 0) :

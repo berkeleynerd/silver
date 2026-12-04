@@ -42,7 +42,7 @@ private theorem outputRun {file : OriginalFile} {frame count catalog a b lengths
 and installed in order. Later RHS expressions see the original formal window. -/
 theorem outputs_original {file : OriginalFile} {frame count catalog semantic}
     (same : SameDeclarations (CatalogDeclarations.lookup catalog frame.arrayNames.types) semantic)
-    (accepted : (outputs file file.prefixBytes frame count catalog).position ≠ 0) :
+    (accepted : (outputs file file.prefixBytes frame count catalog).position ≠ 0) (first : 0 < frame.firstProcedureParameter) :
     let c := procedurePrefixContext frame count
     ∃ rows, OutputPrefix.SourceAt file frame count catalog semantic (initializerLengths file.prefixBytes c)
       (OutputPrefix.formalWindow frame) frame rows (outputs file file.prefixBytes frame count catalog) := by
@@ -50,7 +50,7 @@ theorem outputs_original {file : OriginalFile} {frame count catalog semantic}
   have seen : outputs file file.prefixBytes frame count catalog = OutputPrefix.run file frame count catalog semantic
       (initializerLengths file.prefixBytes c) (OutputPrefix.formalWindow frame) frame := by
     unfold outputs
-    rw [show CatalogOperands.fileAt file file.prefixBytes = file from ite_eq_left rfl, OutputPrefix.prefix_eq_run]
+    rw [show CatalogOperands.fileAt file file.prefixBytes = file from ite_eq_left rfl, OutputPrefix.prefix_eq_run _ _ _ _ _ _ first]
     exact outputRun same _ _
   rw [seen] at accepted ⊢
   exact OutputPrefix.run_source accepted

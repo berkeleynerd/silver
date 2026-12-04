@@ -107,11 +107,11 @@ theorem outputRun_eq {lib : PhysicalLibrary} {file readFrame count catalog}
 theorem outputs_eq {lib : PhysicalLibrary} {file readFrame count catalog}
     (closed : (procedurePrefixContext readFrame count).hasArguments = false)
     (frame : (routineFrame file (procedurePrefixContext readFrame count) catalog (procedurePrefixFacts readFrame count)).Agreement lib)
-    (entered : Position file readFrame.position) :
+    (entered : Position file readFrame.position) (first : 0 < readFrame.firstProcedureParameter) :
     outputs lib.toPhysicalWorkers file file.prefixBytes readFrame count catalog =
       ClosedPhysical.outputs file file.prefixBytes readFrame count catalog := by
   dsimp only [outputs, ClosedPhysical.outputs]
-  rw [originalFile file, OutputPrefix.prefix_eq_run]
+  rw [originalFile file, OutputPrefix.prefix_eq_run _ _ _ _ _ _ first]
   exact outputRun_eq closed frame _ _ entered
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.Declaration

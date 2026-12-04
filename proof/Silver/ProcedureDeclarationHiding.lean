@@ -39,7 +39,7 @@ theorem procedureDeclarationAt_hiding_or_rejected {text : Source} {state : Parse
   · split
     · exact .inl rfl
     · rename_i headerGood
-      have unchanged := (procedureParametersModel_items text _ arguments).resolve_left headerGood
+      have unchanged := procedureHeader_items headerGood
       split
       · exact .inl rfl
       · exact procedureBodyAt_hiding_or_rejected correct unchanged

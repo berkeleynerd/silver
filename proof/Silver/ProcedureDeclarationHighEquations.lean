@@ -14,7 +14,6 @@ structure BodyDomain (text : Source) (outer frame : ParserState) (first after : 
   outerValid : FunctionDeclarationNative.StateInput text outer
   frameValid : FunctionDeclarationNative.StateInput text frame
   growth : outer.procedures.parameters.length ≤ frame.procedures.parameters.length
-  firstParameter : 0 < frame.firstProcedureParameter
   lastParameter : frame.firstProcedureParameter ≤ frame.procedures.parameters.length
   capacity : frame.procedures.items.length < ProcedureBindings.maxProcedures
   name : FunctionBindings.NameSpan text first after

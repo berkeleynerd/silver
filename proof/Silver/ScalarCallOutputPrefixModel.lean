@@ -140,6 +140,6 @@ theorem entry (file : OriginalFile) (frame : ParserState) (count : Nat)
     (catalog : Visibility.Catalog) (bodies : Bodies) (lengths : ConditionGrammar file.prefixBytes) :
     prefixImplementation.eval file frame count catalog bodies lengths =
       read file frame frame frame.firstProcedureParameter count catalog bodies lengths :=
-  prefix_eq_run file frame count catalog bodies lengths
+  prefix_eq_raw_run file frame count catalog bodies lengths
 
 end Silver.ScalarFunctions.Occurrence.Mixed.OutputPrefix.Model

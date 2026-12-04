@@ -64,11 +64,11 @@ theorem procedureStatementFrame {file : OriginalFile} {outer arguments scope rea
     (first : file.first ≤ (procedureHeaderFrame file.prefixBytes outer arguments).position)
     (source : StoredObjectsAt .closedLocal file arguments closedContext scope readers
       (procedureHeaderFrame file.prefixBytes outer arguments) emptyFacts rows)
-    (parameters : ProcedureInputFramesAt rows.control rows.control.firstProcedureParameter bound) :
+    (parameters : ProcedureInputFramesAt rows.control (procedureFormalStart rows.control) bound) :
     StatementFrame file (Ordinary.procedureStart file.prefixBytes bound) rows.control.scalarNames.length := by
   have fields := (parsed.bodyRanges source).fields
   have localValid := source.closedValid header.valid (parsed.emptyObjects.1 ▸ ScalarMetadata.headerReady_empty)
-  have positive : 0 < rows.control.firstProcedureParameter := by rw [fields]; exact header.firstPositive
+  have positive := procedureFormalStart_positive rows.control
   have position : bound.position = rows.control.position := by
     have kept := congrArg ParserState.position parameters.fields
     exact kept

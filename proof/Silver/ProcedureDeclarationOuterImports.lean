@@ -30,14 +30,14 @@ structure DeclarationTailImports (calls : Calls) (text : Source) (state : Parser
     (parts : DeclarationParts) : Prop where
   initial : declarationInitial calls text state parts = declarationInitial modelCalls text state parts
   parameters : let initial := declarationInitial modelCalls text state parts
-    calls .procedureParameters text initial arguments = procedureParametersAt text initial arguments
-  isToken : let header := procedureParametersAt text (declarationInitial modelCalls text state parts) arguments
+    parts.opening ≠ 0 → calls .procedureParameters text initial arguments = procedureParametersAt text initial arguments
+  isToken : let initial := declarationInitial modelCalls text state parts
+    let header := if parts.opening = 0 then initial else procedureParametersAt text initial arguments
     header.position ≠ 0 → calls .take text header.position (.fixed "is" true) = fixedAfter text header.position "is" true
-  body : let header := procedureParametersAt text (declarationInitial modelCalls text state parts) arguments
+  body : let initial := declarationInitial modelCalls text state parts
+    let header := if parts.opening = 0 then initial else procedureParametersAt text initial arguments
     let bodyStart := fixedAfter text header.position "is" true
     header.position ≠ 0 → bodyStart ≠ 0 →
-    (header.procedures.parameters.drop (header.firstProcedureParameter - 1)).any
-      (fun parameter => parameter.mode != .input) = true →
     calls .procedureBody text state {header with position := bodyStart} parts.first parts.after arguments =
       procedureBodyAt text state {header with position := bodyStart} parts.first parts.after arguments
 
@@ -69,19 +69,22 @@ theorem declaration_imports (calls : Calls) (text : Source) (state : ParserState
   | false =>
       simp only [Bool.false_eq_true, ↓reduceIte]
       have tail := imports.tail rejected
-      rw [tail.initial, tail.parameters]
-      dsimp only [tokenAfter]
-      by_cases headerZero :
-          (procedureParametersAt text (declarationInitial modelCalls text state (declarationParts modelCalls text state)) arguments).position = 0
+      rw [tail.initial]
+      let p := declarationParts modelCalls text state
+      let initial := declarationInitial modelCalls text state p
+      let header := if p.opening = 0 then initial else procedureParametersAt text initial arguments
+      have same : (if p.opening = 0 then initial else calls .procedureParameters text initial arguments) = header := by
+        by_cases bare : p.opening = 0
+        · simp only [header, if_pos bare]
+        · simp only [header, if_neg bare, tail.parameters bare]
+      rw [same]
+      by_cases headerZero : header.position = 0
       · simp only [headerZero, ↓reduceIte]
       · simp only [headerZero, ↓reduceIte]
         rw [tail.isToken headerZero]
-        split
-        · rfl
-        · rename_i accepted
-          apply tail.body headerZero (fun zero => accepted (.inl zero))
-          apply Bool.of_not_eq_false
-          intro none
-          exact accepted (.inr (by simp only [none, Bool.not_false]))
+        by_cases rejectedBody : fixedAfter text header.position "is" true = 0
+        · simp only [tokenAfter, rejectedBody, ↓reduceIte]
+        · simp only [tokenAfter, rejectedBody, ↓reduceIte]
+          exact tail.body headerZero rejectedBody
 
 end Silver.Compose.ProcedureDeclarationNative
