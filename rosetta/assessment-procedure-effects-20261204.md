@@ -1,7 +1,7 @@
 # Procedure effects: sample assessment
 
-**Preparation record, 2026-12-04. Application validation and final independent
-review are pending.** This assesses the task/source meaning of the samples in
+**Focused application validation recorded, 2026-12-04. Complete feature
+assurance and final independent review are pending.** This assesses the task/source meaning of the samples in
 [#445](https://github.com/berkeleynerd/silver/issues/445), not universal language
 assurance or a new supported count. [Stage #483](https://github.com/berkeleynerd/silver/issues/483)
 tracks the precise `procedure-runtime-effects` mapping and final rendering.
@@ -31,8 +31,9 @@ The expected byte sequence is calculated independently using Python's Boolean
 operations and inequality for xor. The source uses no stored validity relation,
 array, String signature or Boolean Image. Its proposed precise surface is
 `scalar-boolean-objects`, `put` and `procedure-runtime-effects`. Only this sample
-is a candidate increase to the current mapping count. Native application
-proof/build/execution and final metadata/support changes remain pending.
+is a candidate increase to the current mapping count. The focused original-source application proof/build/execution passed in
+`20261204T091038-26a2e1e85428`, including an independent expected-output
+comparison. Final metadata/support changes remain pending complete assurance.
 
 ## Multiplication tables — existing mapping
 
@@ -81,3 +82,17 @@ assessor's current-language text, the three task assessments and their previous
 review metadata, render the generated pages and reconcile stage issue fields.
 Broad procedures remain unsupported. Record the actual mapping gain and final
 validation references here before marking the preparation delivered.
+
+## Focused application evidence
+
+Run `20261204T091038-26a2e1e85428` passed all five procedure-effects native methods,
+including the three samples on their original author sources. Captured stdout
+replays contain 689 bytes for Multiplication tables, 699 for Tau and 216 for
+Logical operations, with status zero and empty stderr. Original-source hashes,
+executables, raw reports, producer models and test identities are retained in
+[the focused evidence packet](../docs/evidence/procedure-runtime-effects-445-20261204/README.md#first-combined-compiler-and-original-applications--2026-12-04).
+It identifies compiler sources `dcb90d3c24` and the exact tested snapshot.
+Subsequent driver/proof changes still need final evidence reconciliation.
+This establishes the focused samples' observed behavior and application audit;
+it does not finish universal source assurance, the final regression inventory,
+independent delivery review or Rosetta support/render updates.

@@ -81,3 +81,58 @@ The copy was made at planning main `4b0510812f`, which changes no governed input
 from that delivery. This is cache provenance; subsequent focused runners must
 synchronize their current sources, invalidate dependencies and freshly audit
 actual scope. It is not a new complete or kernel-replay result.
+
+## First combined compiler and original applications — 2026-12-04
+
+These are focused implementation results. They do not complete the compiler's
+native audit or the Lean/source assurance for #445. Later implementation changes
+must be reconciled against these exact inputs at the final checkpoint.
+
+The combined build `20261204T090747-caada799b379` passed in 12.78 s on worktree
+`f08765e65e`, with compiler sources `dcb90d3c24`. All 141 captured compiler source
+files match that implementation. It used seven managed workers on guest CPUs
+0–6 while a separate one-worker check used CPU 7, a 16 MiB stack and host-backed
+temporary storage. The executable and Image-adapter hashes, source identities
+and native log are in the [build manifest](combined-build-20261204T090747.json).
+The fresh executable's catalogue and checked-in JSON are byte-identical.
+
+The focused native cohort `20261204T090908-79f91070e5a8` passed ten existing
+stack/source-frontier methods and the source-aware native report/mutation test.
+Its remaining catalogue identity failed because one test assertion still
+expected the former argument-only query context. The test-only repair was
+`907e26b542`, integrated as `0c3e513ec9`; the single catalogue rerun
+`20261204T091219-fcc5beec3a46` passed. This was a stale assertion, not a mismatch
+between the emitted and tracked catalogues. Earlier admission evidence remains
+separately scoped; no full-suite coverage is claimed here.
+
+All five end-to-end methods passed in `20261204T091038-26a2e1e85428` on
+`9eda90e8f2`, using the same combined compiler. The managed duration was 64.82 s
+(the unittest body reported 57.98 s). They compiled seven original applications
+and audited all their selected application/runtime reports before executing
+valid and invalid input cases, returning rejection, zero-output calls, output
+ordering and an injected output-flush failure. Actual worker allocation was
+four on guest CPUs 0–3. Two separate Lean lanes subsequently occupied 4–5 and
+6–7; the shared reservation remained eight.
+
+The [application manifest](applications-20261204T091038.json) identifies each
+original program, test method, executable, report and retained Image-producer
+workspace. It hashes 1,085 original artifacts, including seven native executables,
+36 raw `.spark` reports and 40 original Image workspaces. The three sample
+replays returned status zero with empty stderr and these exact stdout lengths:
+
+| Sample | Bytes, including line endings | Mapping effect |
+| --- | --- | --- |
+| Multiplication tables | 689 | Existing task, helper refactor |
+| Tau function | 699 | Existing task, helper refactor |
+| Logical operations | 216 | Candidate new task; complete feature assurance still pending |
+
+The [build archive](combined-build-20261204T090747.tar.gz) and
+[application archive](applications-20261204T091038.tar.gz) preserve the selected
+original sources, raw reports, producer models, traces and logs byte-for-byte.
+Their [build retention index](combined-build-20261204T090747-retention.json) and
+[application retention index](applications-20261204T091038-retention.json)
+list every archived and omitted file. Each selected source hash was checked
+against the manifest before deterministic compression. Compiled binaries,
+objects and incidental build files remain in the original host workspace;
+their hashes remain in the manifests. This is evidence retention, not a fresh
+proof run or a claim that the archives include the entire toolchain.
