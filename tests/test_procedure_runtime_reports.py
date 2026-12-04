@@ -257,6 +257,15 @@ class ProcedureRuntimeEvidenceTests(unittest.TestCase):
         imported = next(e for e in report["entities"].values() if e["name"] == "Silver_Output_Libc.Flush")
         imported["sloc"][0]["file"] = "silver_io.ads"
         file.write_text(json.dumps(report))
+        with self.assertRaisesRegex(EvidenceError, r"unapproved external assumption dependency Silver_Output_Libc\.Flush"):
+            self.audit("import_only")
+        file.write_bytes(original)
+
+        file = directory / "silver_io.spark"
+        report = json.loads(file.read_bytes())
+        imported = next(e for e in report["entities"].values() if e["name"] == "Silver_Output_Libc.Flush")
+        imported["sloc"][0]["file"] = "silver_io.ads"
+        file.write_text(json.dumps(report))
         with self.assertRaisesRegex(EvidenceError, "unexpected selected runtime declaration"):
             self.audit("import_only")
 
