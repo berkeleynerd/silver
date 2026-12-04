@@ -68,3 +68,9 @@ The verified archive contains the original reports, journals, source,
 inputs and sessions for both selectors. Source correspondence and the
 complete native, executable and regression checks on the final inputs
 are separate delivery work. [Run and member hashes](repair-focus.json) · [Original focused evidence](repair-focus.tar.gz)
+
+The independent reviewer checked the inner equality argument, the caller
+assertions, the immutable Ada source, both managed journals and all Why3
+root and split-goal markers. It identified the outer state comparison, the
+opposite state implication and the array-parameter caller for final coverage.
+[Independent review](../../../reviews/review-parser-procedure-equality-c810515d87.md)
