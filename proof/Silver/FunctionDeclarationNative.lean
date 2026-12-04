@@ -1,7 +1,7 @@
 module
 
 public import Silver.FunctionDeclarationAdmission
-public import Silver.PredicateNativeState
+public import Silver.PredicateScanContext
 import all Init.Data.Repr
 
 @[expose] public section
@@ -216,22 +216,7 @@ def Function.name : Function → List String
 abbrev Calls := (fn : Function) → fn.type.meaning
 
 def nativeContextOf (scan : Predicate.ScanResult) : Predicate.Native.Context :=
-  { names := scan.state.names
-    contextFirst := scan.state.contextFirst
-    packageFirst := scan.state.packageFirst
-    packageAfter := scan.state.packageAfter
-    dynamicFirst := scan.state.dynamicFirst
-    dynamicAfter := scan.state.dynamicAfter
-    scalarNames := ScalarExpression.bodyEnvironment scan.state.scalarNames
-    declarationCount := scan.state.scalarNames.length
-    arrayNames := scan.state.arrayNames.names
-    arrayTypes := scan.state.arrayNames.types
-    subtypeHiding := scan.state.subtypeNames.hiddenCalls
-    booleanNames := scan.state.booleanNames
-    trueHidden := scan.state.subtypeNames.trueHidden || scan.state.hiding.trueHidden
-    falseHidden := scan.state.subtypeNames.falseHidden || scan.state.hiding.falseHidden
-    pure := scan.state.pure
-    integerHidden := scan.state.hiding.integerHidden }
+  Predicate.Native.Context.ofScan scan false
 
 theorem nativeContextOf_model (scan : Predicate.ScanResult) :
     (nativeContextOf scan).model = Predicate.contextOf scan := rfl

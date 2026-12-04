@@ -93,7 +93,8 @@ theorem FunctionBodySource.checked {text frame first after resultType arguments 
       ScalarExpression.bodyEnvironment_valid boundValid.2.2.2.2.2.1
     have count : context.booleanNames.length ≤ BooleanBindings.maxBindings := boundValid.booleans.1
     have path : scan.facts.path = entryContext := by
-      change initialFacts (decide (bound.dynamicFirst ≠ 0)) = entryContext
+      change initialFacts (decide (bound.dynamicFirst ≠ 0) || false) = entryContext
+      rw [Bool.or_false]
       simp only [boundNoArguments, ne_eq, not_true_eq_false, decide_false, initialFacts, Bool.false_eq_true, ↓reduceIte]
       rfl
     have bounded : scan.facts.path.Bounded := by
