@@ -7622,7 +7622,7 @@ is
         when Local_Procedure => Locals.Items (Head.Local_Id),
         when Library_Procedure =>
           (declare Item : constant Packages.Routine := Catalog.Library_Info.Routines (Head.Library_Id);
-           begin (Item.Spec_Name.First, Item.Spec_Name.After, Item.Formal_First, Item.Count)))
+           begin (Item.Spec_Name.First, Item.Spec_Name.After, Item.Formal_First, Item.Count, Item.Effects)))
      with Global => null, Pre => Valid_Procedure_Head (Catalog, Locals, Head);
 
    function Procedure_Formal_Limit
@@ -9094,9 +9094,9 @@ is
          and then Environment.Count < Procedures.Max_Procedures
          and then Item.First > 0
          and then Valid_Name_State (Text, Item.First, Item.After)
-         and then Item.Count > 0 and then Item.Formal_First > 0
-         and then Item.Formal_First <= Environment.Parameter_Count
-         and then Item.Count <= Environment.Parameter_Count - Item.Formal_First + 1,
+         and then (if Item.Count = 0 then Item.Formal_First = 0
+           else Item.Formal_First in 1 .. Environment.Parameter_Count
+             and then Item.Count <= Environment.Parameter_Count - Item.Formal_First + 1),
        Post => Procedures.Valid_Metadata (Text, Procedures.Append (Environment, Item))
    is
    begin
@@ -9228,7 +9228,6 @@ is
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Valid_State (Text, Outer) and then Valid_State (Text, Frame)
          and then Outer.Procedures.Parameter_Count <= Frame.Procedures.Parameter_Count
-         and then Frame.First_Procedure_Parameter > 0
          and then Frame.First_Procedure_Parameter <= Frame.Procedures.Parameter_Count
          and then Frame.Procedures.Count < Procedures.Max_Procedures
          and then Valid_Name_State (Text, First, After) and then First > 0,
@@ -9240,16 +9239,21 @@ is
       First, After : Literal_Position; Arguments : Boolean) return Parser_State is
       Catalog : constant Function_Catalog := Local_Catalog (Frame, Procedure_Body => True);
       Locals : constant Parser_State := Function_Locals (Text, Frame, Arguments, Catalog);
+      Count : constant Procedures.Formal_Count :=
+        (if Frame.First_Procedure_Parameter = 0 then 0
+         else Frame.Procedures.Parameter_Count - Frame.First_Procedure_Parameter + 1);
    begin
       if Locals.Position = 0 then return Invalid_State; end if;
-      declare Bound : constant Parser_State := Procedure_Input_Frame (Text, Locals);
+      declare Bound : constant Parser_State :=
+        (if Count = 0 then Locals else Procedure_Input_Frame (Text, Locals));
       begin
          if Bound.Position = 0 then return Invalid_State; end if;
          declare
             Start : constant Parser_State :=
               (Bound with delta Position => Take_Token (Text, Bound.Position, Begin_Keyword));
             Ready : constant Parser_State :=
-              Procedure_Prefix (Text, Start, Locals.Scalar_Names.Count, Catalog);
+              (if Count = 0 then Start
+               else Procedure_Prefix (Text, Start, Locals.Scalar_Names.Count, Catalog));
          begin
             if Ready.Position = 0 then return Invalid_State; end if;
             declare
@@ -9273,12 +9277,10 @@ is
                then return Invalid_State; end if;
                Lemma_Procedure_Metadata_Append
                  (Text, Frame.Procedures,
-                  (First, After, Frame.First_Procedure_Parameter,
-                   Frame.Procedures.Parameter_Count - Frame.First_Procedure_Parameter + 1));
+                  (First, After, Frame.First_Procedure_Parameter, Count, Procedures.No_Effects));
                return (Outer with delta Position => Following,
                  Procedures => Procedures.Append (Frame.Procedures,
-                   (First, After, Frame.First_Procedure_Parameter,
-                    Frame.Procedures.Parameter_Count - Frame.First_Procedure_Parameter + 1)),
+                   (First, After, Frame.First_Procedure_Parameter, Count, Procedures.No_Effects)),
                  Hiding => Hide_Name (Text, Outer.Hiding, First, After),
                  Assigned_In_Functions => Outer.Assigned_In_Functions or Body_Result.Assigned,
                  Subtype_Names => (Outer.Subtype_Names with delta Hidden_Calls =>
@@ -9302,14 +9304,14 @@ is
       After : constant Literal_Position := Name_After (Text, First);
       Open : constant Literal_Position := Take_Token (Text, After, Left_Parenthesis);
    begin
-      if Start = 0 or else Open = 0 or else State.Pure
+      if Start = 0 or else State.Pure
         or else not New_Name_Allowed (Text, State, First, After, Arguments)
         or else State.Procedures.Count = Procedures.Max_Procedures
-        or else State.Procedures.Parameter_Count = Procedures.Max_Formals
+        or else (Open /= 0 and then State.Procedures.Parameter_Count = Procedures.Max_Formals)
       then return Invalid_State; end if;
       declare
          Initial : constant Parser_State :=
-           (Initial_State with delta Position => Open, Pure => True,
+           (Initial_State with delta Position => (if Open = 0 then After else Open), Pure => True,
             Context_First => State.Context_First, Package_First => State.Package_First,
             Package_After => State.Package_After,
             Array_Names => (Array_Bindings.Empty_Environment with delta Names =>
@@ -9317,16 +9319,14 @@ is
             Subtype_Names => State.Subtype_Names, Functions => State.Functions,
             Procedures => State.Procedures,
             Hiding => Hide_Name (Text, Hidden_Outer (Text, State), First, After),
-            First_Procedure_Parameter => State.Procedures.Parameter_Count + 1);
-         Header : constant Parser_State := Procedure_Parameters_At (Text, Initial, Arguments);
+            First_Procedure_Parameter => (if Open = 0 then 0 else State.Procedures.Parameter_Count + 1));
+         Header : constant Parser_State :=
+           (if Open = 0 then Initial else Procedure_Parameters_At (Text, Initial, Arguments));
       begin
          if Header.Position = 0 then return Invalid_State; end if;
          declare Body_Start : constant Literal_Position := Take_Token (Text, Header.Position, Is_Keyword);
          begin
-            if Body_Start = 0 or else
-              not (for some Index in Header.First_Procedure_Parameter .. Header.Procedures.Parameter_Count =>
-                Header.Procedures.Parameters (Index).Mode /= Procedures.Input)
-            then return Invalid_State; end if;
+            if Body_Start = 0 then return Invalid_State; end if;
             return Procedure_Body_At (Text, State, (Header with delta Position => Body_Start),
                                       First, After, Arguments);
          end;
