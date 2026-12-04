@@ -115,7 +115,7 @@ theorem prefix_eq_run (file : OriginalFile) (frame : ParserState) (count : Nat)
     (first : 0 < frame.firstProcedureParameter) :
     prefixImplementation.eval file frame count catalog bodies lengths =
       run file frame count catalog bodies lengths (formalWindow frame) frame := by
-  simpa only [formalWindow, procedureFormalStart, if_neg (Nat.ne_of_gt first)] using
+  simpa only [formalWindow, procedureFormalStart, ite_eq_right (Nat.ne_of_gt first)] using
     prefix_eq_raw_run file frame count catalog bodies lengths
 
 end Silver.ScalarFunctions.Occurrence.Mixed.OutputPrefix

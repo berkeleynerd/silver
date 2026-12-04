@@ -48,10 +48,10 @@ theorem declaration_library_imports {calls : Calls} (source : InterpretedHelpers
     have parameters (_ : p.opening ≠ 0) := source_parameters source text tv initial arguments initialValid
     have headerValid : StateInput text header := by
       by_cases bare : p.opening = 0
-      · simpa only [header, if_pos bare] using initialValid
+      · simpa only [header, ite_eq_left bare] using initialValid
       · have info := source.traversal.parameters text tv initial arguments initialValid
         rw [parameters bare] at info
-        simpa only [header, if_neg bare] using info.1
+        simpa only [header, ite_eq_right bare] using info.1
     have bodyBound := fixedAfter_result_bound text header.position "is" true (by decide)
     refine ⟨initialSame, parameters, ?_, ?_⟩
     · dsimp only

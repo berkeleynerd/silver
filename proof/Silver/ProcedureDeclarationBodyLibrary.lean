@@ -145,10 +145,10 @@ theorem body_library_imports {calls : Calls} (source : InterpretedHelpers calls)
   have frameInfo (accepted : locals.position ≠ 0) :
       StateInput text bound ∧ (bound.position = 0 ∨ InputFramePost locals bound) := by
     by_cases bare : procedureFormalCount frame = 0
-    · have h : bound = locals := if_pos bare
+    · have h : bound = locals := ite_eq_left bare
       rw [h]
       exact ⟨localsValid, .inr ⟨rfl, rfl, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩⟩
-    · have h : bound = procedureInputFrame text locals := if_neg bare
+    · have h : bound = procedureInputFrame text locals := ite_eq_right bare
       have info := source.traversal.inputFrame text locals (frameDomain accepted bare)
       rw [frameMeaning accepted bare] at info
       rw [h]; exact info
@@ -175,9 +175,9 @@ theorem body_library_imports {calls : Calls} (source : InterpretedHelpers calls)
     have count := ((frameInfo localGood).2.resolve_left boundGood).scalars
     have readyInfo : StateInput text ready ∧ locals.scalarNames.length ≤ ready.scalarNames.length := by
       by_cases bare : procedureFormalCount frame = 0
-      · have h : ready = start := if_pos bare
+      · have h : ready = start := ite_eq_left bare
         rw [h]; exact ⟨startValid localGood, count⟩
-      · have h : ready = procedurePrefix text start locals.scalarNames.length := if_neg bare
+      · have h : ready = procedurePrefix text start locals.scalarNames.length := ite_eq_right bare
         have info := source.traversal.prefix text start locals.scalarNames.length (prefixDomain localGood boundGood bare)
         rw [prefixMeaning localGood boundGood bare] at info
         rw [h]

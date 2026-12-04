@@ -100,9 +100,9 @@ def declarationEquation (calls : Calls) (text : Source) (state : ParserState) (a
   if declarationRejected calls text state arguments parts then invalidState else
   let initial := declarationInitial calls text state parts
   let header := if parts.opening = 0 then initial else calls .procedureParameters text initial arguments
-  if decide (header.position = 0) then invalidState else
+  if header.position = 0 then invalidState else
   let bodyStart := calls .take text header.position (.fixed "is" true)
-  if decide (bodyStart = 0) then invalidState else
+  if bodyStart = 0 then invalidState else
     calls .procedureBody text state {header with position := bodyStart} parts.first parts.after arguments
 
 private theorem local_set_here (locals : Locals) (ty : Ty) (name : String) (value : ty.meaning) :

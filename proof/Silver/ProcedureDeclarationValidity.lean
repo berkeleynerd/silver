@@ -33,7 +33,7 @@ theorem procedureBodyAt_valid (text : Source) (outer frame : ParserState)
     refine ⟨span, ?_⟩
     by_cases bare : frame.firstProcedureParameter = 0
     · simp [procedureSourceEntry, procedureFormalCount, bare]
-    · simp only [procedureSourceEntry, procedureFormalCount, if_neg bare, Nat.add_one_ne_zero, ↓reduceIte]
+    · simp only [procedureSourceEntry, procedureFormalCount, ite_eq_right bare, Nat.add_one_ne_zero, ↓reduceIte]
       exact ⟨Nat.pos_of_ne_zero bare, firstBound, Nat.le_refl _⟩
   have extended := ProcedureBindings.append_valid metadata space signatureValid
   rcases outerValid with ⟨position, names, dynamic, target, capacity, scalars, arrays,
@@ -74,7 +74,8 @@ theorem procedureDeclarationAt_valid (text : Source) (state : ParserState) (argu
         simp only [procedureHeaderRejected, not_or, Bool.not_eq_true'] at facts
         have name := newNameAllowed_span text state _ _ arguments (Bool.eq_true_of_ne_false facts.2.2.1)
         obtain ⟨more, ext, _⟩ := pool.extension
-        apply procedureBodyAt_valid _ _ _ _ _ _ stateValid pool.metadata pool.bound
+        apply procedureBodyAt_valid text state (procedureHeaderFrame text state arguments)
+          (procedureNameFirst text state) (procedureNameAfter text state) arguments stateValid pool.metadata pool.bound
         · change (procedureHeaderParameters text state arguments).procedures.items.length < _
           rw [pool.items]; have room := metadata.1; omega
         · exact ⟨name.1, name.2, function_nameAfter_bound text _⟩

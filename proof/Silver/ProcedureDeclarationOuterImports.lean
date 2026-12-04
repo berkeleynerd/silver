@@ -75,8 +75,8 @@ theorem declaration_imports (calls : Calls) (text : Source) (state : ParserState
       let header := if p.opening = 0 then initial else procedureParametersAt text initial arguments
       have same : (if p.opening = 0 then initial else calls .procedureParameters text initial arguments) = header := by
         by_cases bare : p.opening = 0
-        · simp only [header, if_pos bare]
-        · simp only [header, if_neg bare, tail.parameters bare]
+        · simp only [header, ite_eq_left bare]
+        · simp only [header, ite_eq_right bare, tail.parameters bare]
       rw [same]
       by_cases headerZero : header.position = 0
       · simp only [headerZero, ↓reduceIte]

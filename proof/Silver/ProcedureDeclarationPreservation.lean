@@ -104,7 +104,7 @@ theorem procedureHeader_items {text state arguments}
   split
   · rfl
   · rename_i opened
-    exact (procedureParametersModel_items text _ arguments).resolve_left (by simpa only [if_neg opened] using accepted)
+    exact (procedureParametersModel_items text _ arguments).resolve_left (by simpa only [ite_eq_right opened, procedureParametersAt] using accepted)
 
 def ProcedureCountStep (before after : ParserState) : Prop :=
   after.position = 0 ∨ after.procedures.items.length = before.procedures.items.length + 1

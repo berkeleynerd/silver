@@ -140,7 +140,7 @@ theorem procedureHeader_pool {text state arguments}
     ProcedureHeaderPool text state arguments := by
   let initial := procedureHeaderInitial text state
   by_cases bare : procedureHeaderOpen text state = 0
-  · have h : procedureHeaderParameters text state arguments = initial := if_pos bare
+  · have h : procedureHeaderParameters text state arguments = initial := ite_eq_left bare
     refine ⟨by rw [h]; exact metadata, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · rw [h]; rfl
     · rw [h]; rfl
@@ -149,10 +149,10 @@ theorem procedureHeader_pool {text state arguments}
     · simp [h, initial, procedureHeaderInitial, bare]
     · simp [h, initial, procedureFormalStart, procedureHeaderInitial, bare]
     · exact ⟨[], by rw [h, List.append_nil]; rfl, by simp⟩
-  · have h : procedureHeaderParameters text state arguments = procedureParametersAt text initial arguments := if_neg bare
+  · have h : procedureHeaderParameters text state arguments = procedureParametersAt text initial arguments := ite_eq_right bare
     have parsed := (procedureParametersAt_valid text initial arguments metadata subtypes arrays).resolve_left (h ▸ accepted)
     have first : (procedureParametersAt text initial arguments).firstProcedureParameter =
-        state.procedures.parameters.length + 1 := parsed.firstParameter.trans (if_neg bare)
+        state.procedures.parameters.length + 1 := parsed.firstParameter.trans (ite_eq_right bare)
     refine ⟨h.symm ▸ parsed.valid, h.symm ▸ parsed.items, h.symm ▸ parsed.functions, h.symm ▸ parsed.arrayTypes,
       h.symm ▸ parsed.firstParameter, ?_, ?_, h.symm ▸ parsed.parameterPrefix⟩
     · rw [h, first]; exact parsed.grows

@@ -165,7 +165,7 @@ theorem procedureSourceEntry_formals {text frame first after}
   · have count : (procedureSourceEntry frame first after).count ≠ 0 := by
       simp [procedureSourceEntry, procedureFormalCount, bare]
     have bound : frame.firstProcedureParameter ≤ frame.procedures.parameters.length := (valid.window count).2.1
-    rw [procedureFormalStart_count frame bound, procedureFormalStart, if_neg bare]
+    rw [procedureFormalStart_count frame bound, procedureFormalStart, ite_eq_right bare]
     rfl
 
 theorem ProcedureInitializationSource.formals

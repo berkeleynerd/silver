@@ -203,8 +203,8 @@ theorem procedureHeader_ready_from_checks {text state arguments}
     (fixedAfter_result_bound text _ "is" true (by decide))
   have fields : ProcedureParameterFields initial header := by
     by_cases bare : procedureHeaderOpen text state = 0
-    · simp only [header, procedureHeaderParameters, if_pos bare]; rfl
-    · have h : header = procedureParametersAt text initial arguments := if_neg bare
+    · simp only [header, procedureHeaderParameters, ite_eq_left bare]; rfl
+    · have h : header = procedureParametersAt text initial arguments := ite_eq_right bare
       rw [h]; exact procedureParametersAt_fields (h ▸ parameters)
   have pool := procedureHeader_pool valid.procedures valid.2.2.2.2.2.2.2.1 valid.arrayTypes parameters
   have closed : ClosedFunctionState frame := by
@@ -227,7 +227,7 @@ theorem procedureHeader_ready_from_checks {text state arguments}
     refine ⟨span, ?_⟩
     by_cases bare : frame.firstProcedureParameter = 0
     · simp [procedureSourceEntry, procedureFormalCount, bare]
-    · simp only [procedureSourceEntry, procedureFormalCount, if_neg bare, Nat.add_one_ne_zero, ↓reduceIte]
+    · simp only [procedureSourceEntry, procedureFormalCount, ite_eq_right bare, Nat.add_one_ne_zero, ↓reduceIte]
       exact ⟨Nat.pos_of_ne_zero bare, pool.bound, Nat.le_refl _⟩
   obtain ⟨more, extended, known⟩ := pool.extension
   have suffix : ∀ formal ∈ frame.procedures.parameters.drop (procedureFormalStart frame - 1),
@@ -245,7 +245,7 @@ theorem procedureHeader_ready_from_checks {text state arguments}
     have catalog : header.procedures = {state.procedures with parameters := state.procedures.parameters ++ more} := by
       calc
         header.procedures = ⟨header.procedures.items, header.procedures.parameters⟩ := rfl
-        _ = _ := by rw [pool.items, extended]; rfl
+        _ = _ := by rw [pool.items, extended]
     change ProcedureBindings.catalogSignatures header.procedures header.arrayNames.types = _
     rw [catalog, pool.types]
     exact ProcedureBindings.catalogSignatures_append_parameters state.procedures more valid.procedures
@@ -275,7 +275,7 @@ theorem ProcedureHeaderReady.signature_valid {text state arguments}
     omega
   apply ready.known
   change ProcedureBindings.parameter frame.procedures i ∈ frame.procedures.parameters.drop (procedureFormalStart frame - 1)
-  rw [procedureFormalStart, if_neg (Nat.ne_of_gt positive)]
+  rw [procedureFormalStart, ite_eq_right (Nat.ne_of_gt positive)]
   apply List.mem_drop_iff_getElem.mpr
   refine ⟨i - frame.firstProcedureParameter, by omega, ?_⟩
   have same : frame.firstProcedureParameter - 1 + (i - frame.firstProcedureParameter) = i - 1 := by omega

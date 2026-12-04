@@ -142,8 +142,8 @@ theorem procedureBody_imports (calls : Calls) (text : Source) (outer frame : Par
     let ready := procedureSourceReady text frame arguments
     have inputSame : (if procedureFormalCount frame = 0 then locals else calls .procedureInputFrame text locals) = bound := by
       by_cases bare : procedureFormalCount frame = 0
-      · exact (if_pos bare).trans (if_pos bare).symm
-      · exact (if_neg bare).trans ((imports.inputFrame localsZero bare).trans (if_neg bare).symm)
+      · exact (ite_eq_left bare).trans (ite_eq_left bare).symm
+      · exact (ite_eq_right bare).trans ((imports.inputFrame localsZero bare).trans (ite_eq_right bare).symm)
     rw [inputSame]
     by_cases boundZero : bound.position = 0
     · simp only [boundZero, ↓reduceIte]
@@ -151,8 +151,8 @@ theorem procedureBody_imports (calls : Calls) (text : Source) (outer frame : Par
       rw (transparency := .default) [imports.beginToken localsZero boundZero]
       have prefixSame : (if procedureFormalCount frame = 0 then start else calls .procedurePrefix text start locals.scalarNames.length) = ready := by
         by_cases bare : procedureFormalCount frame = 0
-        · exact (if_pos bare).trans (if_pos bare).symm
-        · exact (if_neg bare).trans ((imports.prefixReady localsZero boundZero bare).trans (if_neg bare).symm)
+        · exact (ite_eq_left bare).trans (ite_eq_left bare).symm
+        · exact (ite_eq_right bare).trans ((imports.prefixReady localsZero boundZero bare).trans (ite_eq_right bare).symm)
       rw (transparency := .default) [prefixSame]
       change (if ready.position = 0 then invalidState else
         bodyFinish calls text outer frame first after (bodyParts calls text frame locals start ready)) =

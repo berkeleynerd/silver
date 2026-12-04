@@ -26,7 +26,7 @@ structure Checked (tokens : List String) : Prop where
   body : BooleanDeclarationNative.SourceChecks.ordinaryFunction "procedure_declaration_at" tokens =
     some (procedureDeclarationBody.render ++ ["end", "procedure_declaration_at", ";"])
 
-theorem scoped : procedureDeclarationBody.scoped [(.source, "text"), (.state, "state"), (.truth, "arguments")] = true := by
+theorem header_scoped : procedureDeclarationBody.scoped [(.source, "text"), (.state, "state"), (.truth, "arguments")] = true := by
   decide +kernel
 
 theorem wellFormed : procedureDeclarationBody.wellFormed = true := by decide +kernel
