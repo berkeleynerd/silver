@@ -565,3 +565,22 @@ native 0–3, packed-shell proofs 4, certified source 5, package proofs 6 and Ma
 proofs 7. A 13:44 UTC inspection of live threads found no affinity exceptions;
 approximately 56 GiB of memory remained available. Cache transfers between
 proof workspaces are recorded separately from the fresh rehash and axiom audit.
+
+
+## Independent report-acceptance review — 2026-12-04
+
+The [independent critical review](reviews/review-procedure-report-acceptance-7359502f7d.md)
+pins `7359502f7d` and its exact native/Python input hashes. It confirms the
+seven original counterexamples are repaired in code and independently accepts
+the quantified ghost helper's proof design. It found two additional medium
+policy defects: selected-runtime SPARK/SARIF witnesses need matching original
+owners, URIs and proved classifications; and an application Effects claim must
+not reference a runtime Post or AoRTE predicate that the pinned producer cannot
+emit in that position. Both corrections are required before acceptance.
+
+The review is static and read-only. It does not replace the outstanding
+complete native/Lean/source checkpoint or final application/sample replay.
+The low evidence-wording correction distinguishes empty skip/pragma-assume
+fields from the ordinary modular dependency rules actually recorded. No
+finding permits weakening source correspondence, obligation coverage or the
+original declared domains.
