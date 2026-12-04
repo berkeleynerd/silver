@@ -22,9 +22,18 @@ theorem procedureHeaderAdvances {text : Source} {outer : ParserState} {arguments
   simp only [procedureHeaderRejected, not_or, Bool.not_eq_true'] at allowed
   have token : outer.position < keyword ∧ keyword ≤ text.length + 1 := ApplicationPackageObjectRows.fixed_window (by decide) allowed.1
   have nameStarts : keyword ≤ first := (ScalarExpression.skip_bounds text keyword token.2).1
-  have name : first < last := (newNameAllowed_span text outer first last arguments (Bool.eq_true_of_ne_false allowed.2.2.2.1)).2
-  have mark : last < initial.position := (ApplicationPackageObjectRows.fixed_window (by decide) allowed.2.1).1
-  have formals : initial.position < h.position := (ProcedureDeclarationNative.parameters_forward text initial arguments).resolve_left parameters
+  have name : first < last := (newNameAllowed_span text outer first last arguments (Bool.eq_true_of_ne_false allowed.2.2.1)).2
+  have formals : last ≤ h.position := by
+    by_cases bare : procedureHeaderOpen text outer = 0
+    · simp only [h, procedureHeaderParameters, bare, ite_true, procedureHeaderInitial, last, Nat.le_refl]
+    · have openPos : last < procedureHeaderOpen text outer :=
+        (ApplicationPackageObjectRows.fixed_window (spelling := "(") (word := false) (by decide) bare).1
+      have selected : h = procedureParametersAt text initial arguments := ite_eq_right bare
+      have present : (procedureParametersAt text initial arguments).position ≠ 0 := selected ▸ parameters
+      have forward := (ProcedureDeclarationNative.parameters_forward text initial arguments).resolve_left present
+      have start : initial.position = procedureHeaderOpen text outer := ite_eq_right bare
+      rw [start] at forward
+      exact selected.symm ▸ Nat.le_of_lt (Nat.lt_trans openPos forward)
   have body : h.position < (procedureHeaderFrame text outer arguments).position :=
     (ApplicationPackageObjectRows.fixed_window (spelling := "is") (word := true) (by decide) bodyStart).1
   omega
@@ -81,6 +90,22 @@ theorem functionFrame {p : MainWalk.Program} {s : MainWalk.Cursor} (valid : p.fi
   rw [eq] at boundPos bodyPos returnPos
   exact ⟨rows, read, eq, first, parameterFrames_reading boundPos, bodyPos, returnPos⟩
 
+/-- A bare header skips the formal reader. Its zero sentinel selects the end of
+the existing pool, including when earlier routines have already used formals. -/
+theorem bindInputs_reading {text : Source} {header locals : ParserState}
+    (sameFirst : locals.firstProcedureParameter = header.firstProcedureParameter)
+    (localPos : locals.position ≠ 0)
+    (boundPos : (ProcedureBodyNative.bindInputs text header locals).position ≠ 0) :
+    ProcedureInputFramesAt locals (procedureFormalStart locals) (ProcedureBodyNative.bindInputs text header locals) := by
+  by_cases bare : procedureFormalCount header = 0
+  · rw [ProcedureBodyNative.bindInputs, ite_eq_left bare]
+    exact .bare localPos (sameFirst.trans ((procedureFormalCount_zero header).mp bare))
+  · have first : locals.firstProcedureParameter ≠ 0 := fun zero =>
+      bare ((procedureFormalCount_zero header).mpr (sameFirst.symm.trans zero))
+    rw [ProcedureBodyNative.bindInputs, ite_eq_right bare] at boundPos ⊢
+    rw [procedureFormalStart, ite_eq_right first]
+    exact procedureInputFrames_reading boundPos
+
 /-- The positive procedure declaration fixes its concrete locals, bound
 inputs, output prefix and selected statement result at the original header. -/
 theorem procedureFrame {p : MainWalk.Program} {s : MainWalk.Cursor} (valid : p.file.Valid)
@@ -94,16 +119,16 @@ theorem procedureFrame {p : MainWalk.Program} {s : MainWalk.Cursor} (valid : p.f
     ∃ rows : StoredBlock,
       readStoredObjects .closedLocal p.file p.arguments closedContext scope (storedReaders p.file closedContext scope) h emptyFacts = some rows ∧
       raw.locals = rows.control ∧ p.file.first ≤ h.position ∧
-      ProcedureInputFramesAt rows.control rows.control.firstProcedureParameter raw.bound ∧
-      p.procedure.outputs p.file.prefixBytes (Ordinary.procedureStart p.file.prefixBytes raw.bound) rows.control.scalarNames.length
+      ProcedureInputFramesAt rows.control (procedureFormalStart rows.control) raw.bound ∧
+      ProcedureBodyNative.prepareOutputs p.procedure p.file.prefixBytes h (Ordinary.procedureStart p.file.prefixBytes raw.bound) rows.control.scalarNames.length
         (ProcedureBodyNative.closedCatalog h) = raw.ready ∧
-      raw.ready.position ≠ 0 ∧ raw.result.position ≠ 0 := by
+      raw.ready.position ≠ 0 ∧ raw.result.scan.position ≠ 0 := by
   let h := procedureHeaderFrame p.file.prefixBytes s.parser p.arguments
   let raw := Ordinary.procedureReadings p.procedure p.file.prefixBytes s.parser p.arguments
   have observed : Ordinary.ProcedureObservations p.procedure p.file.prefixBytes s.parser p.arguments
       raw.locals raw.bound raw.ready raw.result := rfl
   obtain ⟨outerHeader, _⟩ := ProcedureBodyNative.declaration_header outer success
-  obtain ⟨allowed, parameters, began, _, _⟩ := ProcedureBodyNative.declaration_stages success
+  obtain ⟨allowed, parameters, began, _⟩ := ProcedureBodyNative.declaration_stages success
   have first := Nat.le_trans start (Nat.le_of_lt (procedureHeaderAdvances allowed parameters began))
   obtain ⟨localPos, boundPos, readyPos, bodyPos, _⟩ := observed.successfulEnding success
   obtain ⟨localRead, boundRead, outRead, _⟩ := observed.equations
@@ -115,9 +140,14 @@ theorem procedureFrame {p : MainWalk.Program} {s : MainWalk.Cursor} (valid : p.f
     (procedureHeader_matches table outerHeader) localStart
   have aligned : raw.locals = rows.control := localRead.symm.trans recovered
   rw [aligned] at boundRead outRead
-  have nativeBound : (procedureInputFrame p.file.prefixBytes rows.control).position ≠ 0 := by
-    rw [boundRead]
-    exact boundPos
-  exact ⟨rows, reading, aligned, first, boundRead ▸ procedureInputFrames_reading nativeBound, outRead, readyPos, bodyPos⟩
+  have parsed : ClosedHeaderAt p.file.prefixBytes s.parser p.arguments true h := .procedure parameters
+  have fields := (parsed.bodyRanges (readStoredObjects_source reading)).fields
+  have sameFirst : rows.control.firstProcedureParameter = h.firstProcedureParameter := by
+    have kept := congrArg ParserState.firstProcedureParameter fields
+    exact kept
+  have inputs : ProcedureInputFramesAt rows.control (procedureFormalStart rows.control) raw.bound := by
+    rw [← boundRead]
+    exact bindInputs_reading sameFirst (aligned ▸ localPos) (boundRead.symm ▸ boundPos)
+  exact ⟨rows, reading, aligned, first, inputs, outRead, readyPos, bodyPos⟩
 
 end Silver.ScalarFunctions.Initializers.ClosedPhysical

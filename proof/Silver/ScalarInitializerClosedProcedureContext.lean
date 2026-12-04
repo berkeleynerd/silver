@@ -60,11 +60,11 @@ theorem procedureModes {text outer arguments} (known : CallableTypesKnown outer)
 cursor. The other arm calls Body_Tail on exactly the same original state. -/
 theorem procedureBody {file : OriginalFile} {calls : ProcedureBodyNative.Calls} {outer arguments locals bound ready result}
     (seen : Ordinary.ProcedureObservations calls file.prefixBytes outer arguments locals bound ready result)
-    (tail : calls.bodyTail = body file false) (whole : calls.readBody = body file true) :
+    (tail : calls.bodyTail = procedureBodyScan file false) (whole : calls.readBody = procedureBodyScan file true) :
     let text := file.prefixBytes
     let h := procedureHeaderFrame text outer arguments
     let assigned := Ordinary.procedureInitialized text bound ready
-    body file (!assigned) text (procedurePrefixContext ready locals.scalarNames.length) (Ordinary.procedureScan text bound ready)
+    procedureBodyScan file (!assigned) text (ProcedureBodyNative.procedureContext ready locals.scalarNames.length) (Ordinary.procedureScan text bound ready)
       .endOnly (ProcedureBodyNative.closedCatalog h) h.procedures = result := by
   by_cases positive : (Ordinary.procedureStart file.prefixBytes bound).position < ready.position
   · have observed := seen.tailSelected positive
