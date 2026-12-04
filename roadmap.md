@@ -44,8 +44,10 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 [approved this developer-experience batch](docs/session-memory.md#2026-12-04--procedure-output-and-argument-effects-selected)
 after #466. [Milestone 30](https://github.com/berkeleynerd/silver/milestone/30)
 and the [capability plan](docs/procedure-runtime-effects.md) cover one complete
-sequential procedure-effects delivery before protected objects #417. The new
-forms are planned, not supported by this selection.
+sequential procedure-effects delivery before protected objects #417.
+Implementation is in [draft PR #482](https://github.com/berkeleynerd/silver/pull/482).
+Focused validation, actual-source proof integration and complete delivery
+assurance remain in progress; the new forms are not yet supported.
 
 | Order | Increment | Issue |
 | --- | --- | --- |

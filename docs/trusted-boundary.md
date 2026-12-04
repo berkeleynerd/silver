@@ -1295,6 +1295,24 @@ owner and formal spelling, `main.adb`, a positive location and no suppression
 or justification. No corresponding procedure termination record is required
 or supplied; `in out` formals require no output-initialization witness.
 
+The procedure runtime-effects extension separates per-unit direct runtime
+references from Main's own direct references and callee transitive effects.
+Unused owned procedures remain in the required application inventory with their
+resolved direct callees. Only the five admitted APIs with exact runtime-specification
+identities and positive locations are eligible. Native elimination may remove
+runtime references, including Main's, independently of retained owned bodies.
+If Main's own runtime claims survive, its source-written acquisition and direct
+Reject, where present, remain required. If those claims are all eliminated,
+only the independently source-backed owned-procedure subset may remain.
+Transitive effects do not grant additional runtime imports; package code cannot
+acquire input. Application reports supply no runtime implementation coverage.
+The separate four runtime reports cover all six selected runtime source files
+and require the Put, Put_Line and First_Or_Default postcondition witnesses,
+nonempty implementation proof/flow lists and original source identities. Both
+auditors retain these requirements even when summary totals are internally
+consistent. The [extension record](procedure-runtime-effects.md) tracks pending
+complete validation separately from retained producer observations.
+
 All output kinds permit finite lists of exact `INEFFECTIVE` initializer advisories:
 `initialization of "NAME" has no effect`, with the checked identifier grammar.
 Only assigned/selected kinds additionally permit the exact `unused assignment`
@@ -1310,8 +1328,22 @@ Repeated-output advisories are restricted to the exact `INEFFECTIVE` message
 `"NAME" is set by "OPERATION" but not used after the call`, where OPERATION is
 `Put` or `Put_Line` and NAME is one of
 `Written_Count`, `Flushed`, `Succeeded` or `Written_Bytes`. All provenance and
-suppression checks also apply to these eight messages. The exact `INEFFECTIVE`
-unused-copy-back message additionally permits a bare target identifier and the
+suppression checks also apply. Procedure runtime effects additionally allow
+these four ghost targets to name an eligible source-declared procedure with
+syntactic transitive output. The callee spelling is exactly its declaration's;
+Main may call local/imported routines, and a procedure may call an earlier
+owned routine in the same unit. Direct Put/Put_Line messages require the owner's
+own direct operation; an eligible procedure-call owner must be output-capable.
+Functions and package roots are excluded. A unit loading Silver_IO through its
+Silver_IO or Silver_Arguments context uses the four bare spellings; otherwise
+only the lowercase qualified `silver_io.*` spellings are accepted. These checks
+bind names and eligible scope/order, not exact source call sites or graph edges.
+
+The exact flow/warning `INEFFECTIVE` message `subprogram "NAME" has no effect`
+also requires its own declared procedure's exact name, positive declaration
+location in `main.adb` or the original package `.ads`, and no suppression,
+annotation or justification. It discharges no check.
+The exact `INEFFECTIVE` unused-copy-back message additionally permits a bare target identifier and the
 exact declared procedure callee in `"TARGET" is set by "PROCEDURE" but not used
 after the call`. It supplies no initialization or safety evidence.
 
@@ -1329,10 +1361,12 @@ these restrictions; the SPARK executable/ghost refinement shares the message
 classifier and does not independently prove that its acceptance is narrow enough.
 
 Package applications additionally audit the package root and all declared
-routines under a separate source-derived scope, with no runtime callee or
-package postcondition claim. Their warning list permits only the exact
-`operator-reassociation` advisory at the selected package's lowercase `.adb`
-origin under the policy below, never at its `.ads` origin. Their formal,
+routines under a separate source-derived scope. Procedure runtime effects allow
+only the runtime operations resolved in that original unit; package input
+acquisition and authored package postcondition claims remain excluded. Their
+warning list permits the exact Image and `operator-reassociation` advisories
+at the selected package's lowercase `.adb` origin under their existing field
+and provenance rules, never at its `.ads` origin. Their formal,
 termination and `out` initialization records must originate in `package.ads`;
 ordinary body advisories in `package.adb`; safety records may use either original
 package file. Main's optional package imports must name declared routines at
@@ -1354,7 +1388,9 @@ handled imprecisely [array-initialization]`. Both require their exact producer
 state: warning severity, trivial provenance, `main.adb`, positive location,
 unknown status, no entity or justification, empty suppression string and empty
 proof tree, with the corresponding SARIF classification. These notes withhold
-information and waive no check; neither is accepted in package reports.
+information and waive no check. Package bodies also permit the Image note with
+the same exact producer/SARIF state and their original `.adb` filename;
+array-initialization remains excluded from package reports.
 
 Main and the selected package body additionally permit only the exact
 `operator-reassociation` message `possible reassociation due to missing

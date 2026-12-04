@@ -9,9 +9,10 @@ developer-experience batch, ahead of protected objects #417. The
 [dated instruction](session-memory.md#2026-12-04--procedure-output-and-argument-effects-selected)
 authorizes implementation through a reviewable delivery PR; feature merge
 remains a separate owner decision. [Milestone 30](https://github.com/berkeleynerd/silver/milestone/30)
-contains the four increments below. The existing [language](../language.md) and
-[catalogue](../catalogue/silver.json) remain the current membership rules until
-implementation and complete assurance establish the additions.
+contains the four increments below. The [language draft](../language.md) and
+[catalogue](../catalogue/silver.json) describe this implementation branch. Their
+new forms remain unvalidated until the complete checkpoint; main retains the
+last delivered language in the meantime.
 
 The user-visible outcome is ordinary procedure extraction: a helper can accept
 inputs, print a bounded expression, inspect argument validity or reject input,

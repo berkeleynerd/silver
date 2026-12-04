@@ -60,7 +60,7 @@
           "Interfac"
         ],
         "runtime_filename_exclusion_purpose": "Silver/pinned-toolchain restriction: avoid predefined-file assumptions and shadowing Interfaces through lowercase package filenames; distinct canonical Ada names remain admitted",
-        "runtime_operation_hiding": "application package identity hides same-named use-visible Put_Line, Put, First_Or_Default, Input_Is_Valid or Reject; qualified runtime calls remain available",
+        "runtime_operation_hiding": "Visible declarations and the selected package name hide same-named use-visible operations. A qualified call requires a visible runtime package prefix.",
         "exports": "ordered initialized Integer/Boolean constants, static nonempty Integer subtypes and scalar routine signatures",
         "export_order": "constants and subtypes may be interspersed with routine specifications; references use only earlier visible declarations",
         "private_state": "initialized body-private Integer/Boolean scalar objects, before routine bodies",
@@ -81,8 +81,11 @@
         "main_visibility": "qualified exported constants, subtype marks and calls; no direct private-state access or use clause for application package",
         "main_context": "grouped/separate/repeated references to one package; no unused IO import required for package-only calls",
         "main_package_hiding": false,
-        "routine_statements": "existing scalar local assignments, pure conditions, finite counted loops, earlier calls and typed terminal returns; function expression-body alternative has no locals or statements",
-        "package_io": false,
+        "routine_statements": "Scalar assignments, conditions, finite counted loops and earlier calls. Procedures also admit procedure_runtime_effects after the output initialization prefix. Functions retain a typed terminal return or expression body.",
+        "package_io": true,
+        "package_body_context": "Optional with and use clauses for Silver_IO and Silver_Arguments before the package body. A use clause requires an earlier with of that package in the same unit.",
+        "package_spec_context": "The specification starts with its package declaration.",
+        "procedure_runtime_effects": "Only the ordinary statement region of a package procedure admits output, validity queries and returning Reject. Package functions retain their read-only scalar computation and private-state reads.",
         "package_arrays": false,
         "character_string_package_values": false,
         "private_parts_and_types": false,
@@ -141,9 +144,9 @@
         "grouped_packages": true,
         "context_order": "arbitrary subject to with-before-use",
         "repeated_clauses_and_packages": true,
-        "position": "context before procedure Main",
+        "position": "context before procedure Main or the selected package body",
         "local_use_declarations": false,
-        "scope_purpose": "exact shell packages select runtime dependencies and proof-report policy; use visibility is context-only",
+        "scope_purpose": "A physical unit uses its own context clauses. Resolved calls select that unit's application report inventory.",
         "count": "one_or_more_within_complete_source_bound"
       }
     },
@@ -257,9 +260,9 @@
         "grouped_packages": true,
         "context_order": "arbitrary subject to with-before-use",
         "repeated_clauses_and_packages": true,
-        "position": "context before procedure Main",
+        "position": "context before procedure Main or the selected package body",
         "local_use_declarations": false,
-        "scope_purpose": "exact shell packages select runtime dependencies and proof-report policy; use visibility is context-only",
+        "scope_purpose": "A physical unit uses its own context clauses. Resolved calls select that unit's application report inventory.",
         "count": "one_or_more_within_complete_source_bound"
       }
     },
@@ -293,7 +296,7 @@
         "unqualified_requires": "use clause for operation package and no local same-name binding",
         "parentheses": false,
         "arguments": [],
-        "context": "argument-input predicate primary",
+        "context": "Boolean predicate primary in the argument shell or the ordinary statement region of a local or package procedure",
         "count": "finite_within_complete_source_bound",
         "required": false
       }
@@ -310,7 +313,7 @@
         "exit_status": 1,
         "stdout": "",
         "count": "finite_within_complete_source_bound",
-        "positions": "basic statement in argument-input shell",
+        "positions": "basic statement in the argument shell or the ordinary statement region of a local or package procedure",
         "returns": true,
         "failure_status_sticky": true,
         "provides_validity_fact": false
@@ -547,7 +550,7 @@
         "minimum": 1,
         "count": "finite_within_complete_source_bound",
         "ordered": true,
-        "argument_rejection_context": "argument-input shell only"
+        "argument_rejection_context": "argument shell or the ordinary statement region of a local or package procedure"
       }
     },
     {
@@ -602,7 +605,7 @@
         "repeated_choices": true,
         "later_calls_after_detected_failure": true,
         "failure_status_sticky": true,
-        "argument_rejection_context": "argument-input shell only"
+        "argument_rejection_context": "argument shell or the ordinary statement region of a local or package procedure"
       }
     },
     {
@@ -1657,7 +1660,7 @@
       "ada_kind": "subprogram_body",
       "conditions": {
         "declaration_context": "ordered Main declarations in either output shell, after argument initialization when present",
-        "formal_list": "nonempty; exactly one name per formal; explicit in, out or in out; at least one writable formal; no default",
+        "formal_list": "Bare name for zero formals. Each nonempty formal list uses one name per formal, an explicit in, out or in out mode, and no default.",
         "formal_types": [
           "visible predefined Integer",
           "earlier visible named Integer subtype",
@@ -1667,15 +1670,14 @@
         "output_initialization": "one unconditional assignment per out formal immediately after begin, in formal declaration order, before ordinary statements",
         "prefix_inputs": "initialized locals and scalar in/in out formals or checked array in components/static bounds queries, including nested typed function calls, in the same pre-output frame; every out formal remains unreadable throughout the complete prefix",
         "body_entry": "every writable Integer formal has its full declared range; narrower prefix output intervals are not retained",
-        "body": "local scalar assignments with typed calls, earlier-procedure call statements, null, pure scalar/Boolean conditions and finite counted loops; no return statements; at least one ordinary statement when there are no out-prefix assignments",
+        "body": "Local scalar assignments and typed calls, earlier-procedure calls, null, scalar/Boolean conditions, finite counted loops and procedure_runtime_effects. At least one statement follows begin. An output initialization assignment counts as a statement.",
         "formal_domain": "full product of declared in and in out subtype domains, independently of actual callers, including unused procedures",
         "visibility": "case-insensitive distinct Main declarations; formal/local names distinct and cannot collide with earlier Integer-subtype or named Integer-array type names; full formal slice hides outer names even in closed initializers; out formals remain hidden/unreadable throughout the prefix; locals and loop binders may hide callees",
         "calls": "only earlier completely accepted functions and procedures; functions cannot call procedures in this fragment",
-        "effects": "only explicit writable actuals change at the caller; no outer capture, I/O, input acquisition/query or Reject in a procedure",
+        "effects": "Copy back explicit writable actuals and execute the resolved runtime effects of this invocation in source order. Main-local procedures retain their closed outer-object scope.",
         "budgets": "4096 complete source bytes; each function application one enclosing scalar leaf with independent actual-expression caps of 64; source-wide 63 arithmetic/concatenation operators across all bodies and nested actuals; pooled source-derived signature/formal storage",
         "initialization_purpose": "a source-written prefix establishes initialized body state without general path-dependent definite-assignment analysis; full-range entry reuses the complete-domain frame rule",
         "excluded": [
-          "zero-formal or input-only procedures",
           "default formals",
           "overloads",
           "forward declarations",
@@ -1691,10 +1693,26 @@
       }
     },
     {
+      "id": "procedure_runtime_effects",
+      "ada_kind": "procedure_call_or_function_call",
+      "conditions": {
+        "operations": ["Silver_IO.Put", "Silver_IO.Put_Line", "Silver_Arguments.Input_Is_Valid", "Silver_Arguments.Reject"],
+        "region": "Ordinary statements in a Main-local or package procedure after local initialization and the complete ordered output prefix.",
+        "output": "Use the existing bounded String expression grammar over visible values. Empty output still performs a flush.",
+        "invocation_domain": "Every fitting scalar, array and private-state input with either immutable argument-validity value, including unused procedures.",
+        "invalid_output": "A conservative upper bound on output calls during invalid invocations. A caller with a reachable invalid path inherits this risk.",
+        "invalid_rejection": "A true summary guarantees a new returning Reject for every invalid invocation. Reject preserves validity and the remaining statement sequence.",
+        "argument_shell": "A resolved call from Main to any transitive validity query or Reject requires the written First_Or_Default initializer, including calls in dead branches and empty loops.",
+        "call_order": "Local procedures call earlier local procedures. Package procedures call earlier package procedures. Main may call either.",
+        "runtime_context": "The physical unit must import each operation it uses. An unqualified name also requires use visibility and a qualified name requires a visible package prefix."
+      }
+    },
+    {
       "id": "scalar_procedure_call",
       "ada_kind": "procedure_call_statement",
       "conditions": {
         "position": "standalone statement in Main or an admitted scalar procedure body, including branches and finite loops",
+        "zero_formal_call": "a bare procedure name followed by semicolon, with no parentheses",
         "callee": "visible earlier completely accepted procedure, not hidden by a local value or loop binder",
         "actuals": "positional, named in arbitrary order, or positional prefix followed by named suffix; exactly one actual per formal; scalar in actuals use Integer expressions or Boolean conditions with nested typed function calls; array in actuals remain bare matching named-array names",
         "selectors": "callee formal names, case-insensitive; unknown, duplicate or missing selectors and positional-after-named are rejected; labels are not caller reads",
@@ -1703,8 +1721,8 @@
         "integer_input": "in and in out actual intervals are nonempty and contained in their formal subtype",
         "integer_copyback": "each out/in out formal entire declared range is contained in the actual object declared range",
         "aliasing": "writable targets are pairwise distinct by kind and binding identity; no writable target occurs in another actual read expression, including nested actuals or transitive callee state reads; selector labels are not reads",
-        "flow_after_call": "replace each written Integer target interval with its formal declared range; Boolean outputs carry no retained predicate facts",
-        "frame": "evaluate all inputs before copy-back; update only writable targets; preserve all other stores and facts; disjointness makes copy-back order independent",
+        "flow_after_call": "Replace each written Integer target interval with its formal declared range. Boolean outputs carry no validity or interval refinements. Apply the callee invalid-output and returning-rejection summary.",
+        "frame": "Evaluate the actuals and perform one invocation in the current immutable argument world. Copy back writable targets, account for package writes and preserve the order of output and rejection events.",
         "scope_purpose": "make multiple caller updates and copy-in/copy-out checks explicit without alias-sensitive or relational output summaries",
         "excluded_positions": [
           "function body",
@@ -1734,7 +1752,8 @@
     },
     {
       "name": "static_statements",
-      "context_is_exact_package_set": true,
+      "context_is_exact_package_set": false,
+      "optional_context": ["argument_context"],
       "context": [
         "runtime_context"
       ],
