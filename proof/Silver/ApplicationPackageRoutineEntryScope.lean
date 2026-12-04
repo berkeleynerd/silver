@@ -124,7 +124,7 @@ theorem CompletionFrames.body_scope {reader : BooleanElaboration.Native.Reader} 
     visible.declarations, visible.fields, frames.states_before_body initial⟩
   · rw [names]
     exact namesBoundsValid_empty.normal
-  · simp only [CompletionFrames.bodySource, completionContextOf, declarationReaders, contextOf,
+  · simp only [CompletionFrames.bodySource, completionContextOf, declarationReaders, contextFor,
       OutputFrames.body, closed.dynamicFirst, ne_eq, not_true_eq_false, decide_false]
   · rw [names]
     exact empty_names_shape
