@@ -138,7 +138,7 @@ theorem original_routine {reader : BooleanElaboration.Native.Reader}
     {readers : Readers} (equations : Equations (sourceReaders readers) NativeDomain)
     (tail : calls.applicationTail = (sourceReaders readers).statement.applicationTail)
     (actual : calls.actualAfter = Predicate.actualAfter)
-    (flow : calls.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts context.hasArguments))
+    (flow : calls.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts (context.hasArguments || context.procedureEffects)))
     (returned : calls.functionReturnAfter = functionReturnAfter) :
     ∃ source : RoutineCode frames readers, (source.entry specRows).Form frames.signature.info.stateSchema ∧
       ∃ initialized after,
