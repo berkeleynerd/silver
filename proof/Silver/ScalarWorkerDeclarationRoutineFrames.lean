@@ -113,6 +113,7 @@ theorem returnedAtTail (lib : PhysicalLibrary) {file state count} (valid : file.
 formal and only advances the parser carrying the output slots. -/
 theorem outputsAtFrame (lib : PhysicalLibrary) {file state count} (valid : file.Valid)
     (legal : Expressions.ValidText file.prefixBytes) (frame : ClosedPhysical.StatementFrame file state count)
+    (first : 0 < state.firstProcedureParameter)
     {cat : Visibility.Catalog} (library : cat.library = {})
     (locals : FunctionBindings.ValidMetadata file.prefixBytes cat.locals)
     (subtypes : IntegerSubtypes.ValidEnvironment file.prefixBytes cat.subtypes)
@@ -123,6 +124,6 @@ theorem outputsAtFrame (lib : PhysicalLibrary) {file state count} (valid : file.
     change decide (state.dynamicFirst ≠ 0) = false
     simp [frame.noArgument]
   exact outputs_eq closed (fromStatementFrame lib valid legal frame library locals subtypes formals (frame.native false).2)
-    (Or.inr ⟨frame.first, frame.valid.1⟩)
+    (Or.inr ⟨frame.first, frame.valid.1⟩) first
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.Declaration
