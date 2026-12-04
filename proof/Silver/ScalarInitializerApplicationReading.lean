@@ -83,6 +83,29 @@ noncomputable def runtime (reading : program.Reading) (raw : Arguments.Runtime.A
 theorem ran (reading : program.Reading) (raw : Arguments.Runtime.Arguments) :
     reading.main.run raw = some (reading.runtime raw) := (Option.some_get _).symm
 
+/-- The public argument flag comes from the same final declaration frame
+whose source-selected path supplies the runtime argument initializer. -/
+theorem argumentFlag (reading : program.Reading) :
+    answer.usesArguments = reading.main.option.isSome := by
+  have replay := reading.main.declarations.replay [] (reading.main.initialFit [])
+  have flag := replay.objects.prefixAtBegin.reader.arguments
+  have frame := congrArg (fun s : State => s.control.dynamicFirst) replay.physical
+  change reading.main.final.parser.dynamicFirst =
+    (packageDeclarations (bodyHelpers imports.main) sources program.specification.exports program.packageResult.info).control.dynamicFirst at frame
+  change decide (reading.main.final.parser.dynamicFirst ≠ 0) = reading.main.option.isSome at flag
+  rw [frame] at flag
+  rw [program.selected.2.2.1.returned]
+  exact flag
+
+/-- Invalid process input reaches a returning Reject without output, even
+when the external output environment is unhealthy. -/
+theorem invalid_trace (reading : program.Reading) (arguments : answer.usesArguments = true)
+    {raw : Arguments.Runtime.Arguments} (invalid : Arguments.Runtime.inputIsValid raw = false) :
+    Sequence.Effect.reject ∈ (reading.runtime raw).effects ∧ Predicate.NoOutput (reading.runtime raw).effects := by
+  have option : reading.main.option.isSome = true := reading.argumentFlag.symm.trans arguments
+  have selected := reading.main.declarations.path.argumentFlag.symm.trans option
+  exact reading.main.invalid_trace selected invalid (reading.ran raw)
+
 theorem effects_valid (reading : program.Reading) (raw : Arguments.Runtime.Arguments) :
     Sequence.EffectsValid (reading.runtime raw).effects := by
   obtain ⟨_, result, reached, executed⟩ := reading.main.execution raw
@@ -91,6 +114,14 @@ theorem effects_valid (reading : program.Reading) (raw : Arguments.Runtime.Argum
 
 noncomputable def observe (reading : program.Reading) (environment : Sequence.Environment) : Output.Runtime.ProcessResult :=
   Sequence.executeEffects environment.output 0 (reading.runtime environment.arguments).effects
+
+theorem invalid_observation (reading : program.Reading) (arguments : answer.usesArguments = true)
+    (environment : Sequence.Environment) (invalid : Arguments.Runtime.inputIsValid environment.arguments = false) :
+    Sequence.Effect.reject ∈ (reading.runtime environment.arguments).effects ∧
+      Predicate.NoOutput (reading.runtime environment.arguments).effects ∧
+      reading.observe environment = ⟨1, []⟩ := by
+  have trace := reading.invalid_trace arguments invalid
+  exact ⟨trace.1, trace.2, Predicate.noOutput_rejected_effects _ trace.2 trace.1 environment.output 0⟩
 
 theorem specified (reading : program.Reading) (environment : Sequence.Environment) :
     Sequence.TraceOutcome environment.output 0 (reading.runtime environment.arguments).effects (reading.observe environment) :=

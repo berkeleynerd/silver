@@ -15,7 +15,7 @@ open ApplicationPackageFormalStorage ApplicationPackageFrameLayout ApplicationPa
 structure ClosedPackageCode (code : RoutineCode) : Prop where
   declarations : ∀ d ∈ code.init.declarations, ClosedDeclaration d
   outputs : ∀ row ∈ code.init.outputs, ClosedInput row.input.value
-  statements : ClosedBlock code.statements
+  statements : ClosedBlock code.result.isNone code.statements
   returned : ∀ v, code.result = some v → ClosedInput v.value
 
 private theorem packageOutputsClosed {file info catalog static indices s rows out}
@@ -70,17 +70,24 @@ theorem packageInstallationClosed {file : OriginalFile} {length reader cells bas
   have outputs := packageOutputsClosed outputRead localClosed
   have ready := reached_frame size history started signed present source.localsRead source.outputsRead source.valid
   have frame := ready.closed_context
-  have closed : ClosedTextContext (context i.ready) := ⟨frame.pure, frame.noArguments, frame.noNames⟩
+  have closed : ClosedTextContext (bodyContext h i.ready) := ⟨frame.pure, frame.noArguments, frame.noNames⟩
   have block := source.source.original
   have model : ((bodyMachine file h i.ready (env.functions.bodies (initialState info.stateSchema))).native
-    (scope file h i.ready)).model = context i.ready :=
-    congrArg (fun c : ParseContext => {c with scalarNames := (context i.ready).scalarNames})
-      (ClosedPhysical.nativeContext_model (context i.ready) frame.noArguments)
-  refine ⟨declarations, outputs, blockClosed block.source (applicationBodySites (fun _ => rfl) model block.anchored) closed, ?_⟩
-  intro v someValue
-  have ending := source.source.returned
-  rw [someValue] at ending
-  cases ending with
-  | function _ found => exact returnClosed closed found.original.returned
+    (scope file h i.ready)).model = bodyContext h i.ready :=
+    congrArg (fun c : ParseContext => {c with scalarNames := (bodyContext h i.ready).scalarNames})
+      (ClosedPhysical.nativeContext_model (bodyContext h i.ready) frame.noArguments)
+  have mode : i.code.result.isNone = (bodyContext h i.ready).procedureEffects := by
+    have terminal := source.source.returned
+    cases terminal with
+    | function kind _ => simp [bodyContext, kind]
+    | procedure kind _ _ => simp [bodyContext, kind]
+  refine ⟨declarations, outputs, ?_, ?_⟩
+  · rw [mode]
+    exact blockClosed block.source (applicationBodySites (fun _ => rfl) model block.anchored) closed
+  · intro v someValue
+    have ending := source.source.returned
+    rw [someValue] at ending
+    cases ending with
+    | function _ found => exact returnClosed closed found.original.returned
 
 end Silver.ScalarFunctions.Occurrence.Mixed.Executable

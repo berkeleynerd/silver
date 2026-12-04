@@ -17,6 +17,13 @@ def optionalFrame (calls : ApplicationPackageMain.Calls) (text : Source) (before
     if bound.position ≠ 0 then bound else before
   else before
 
+/-- Failure of the optional argument declaration preserves the complete
+imported frame, including effects and callable metadata. -/
+theorem optionalFrame_failed {calls : ApplicationPackageMain.Calls} {text : Source}
+    {before : ParserState} (failed : (calls.argumentAt text before).position = 0) (enabled : Bool) :
+    optionalFrame calls text before enabled = before := by
+  cases enabled <;> simp [optionalFrame, failed]
+
 def argumentFrame (calls : Calls) (sources : ApplicationUnits.Bundle) (exports : ParserState) (info : PackageBindings.Metadata) : ParserState :=
   let text := textOf sources
   let initial := calls.helpers.importedFrame text exports info (mainStart calls.helpers sources info)

@@ -58,7 +58,8 @@ theorem SelectedBody.bodyBoundsAt {file info header arguments before library sta
     (main : SelectedBody file info header arguments before library start after kind)
     (empty : header.facts.texts = fun _ => none)
     (schema : info.stateSchema.Valid) (libraryTyped : library.environment.Typed info.stateSchema)
-    (localOn : library.environment.LocalOn library.effects) (assigned output : Bool)
+    (localOn : library.environment.LocalOn library.effects)
+    (procedures : library.ValidProcedures info.stateSchema) (assigned output : Bool)
     (selected : start = bodyEntry file (fromHeader file info.stateSchema .empty {} info arguments (Cursor.state header)) assigned output) :
     main.BodyBounds := by
   subst start
@@ -79,7 +80,7 @@ theorem SelectedBody.bodyBoundsAt {file info header arguments before library sta
     ⟨mainLayout .., fun s h valid => names.symm ▸ keep s h (names ▸ valid)⟩
   have initialInput := sourceMainInputs_fit schema .empty {} main.option raw
   have invocation : Executable.Invocation env info.stateSchema args.input :=
-    ⟨original.ready.functions, ⟨original.ready.procedures, libraryTyped, localOn.footprints⟩, schema, initialInput.printable,
+    ⟨original.ready.functions, ⟨original.ready.procedures, libraryTyped, localOn.footprints, procedures⟩, schema, initialInput.printable,
       initialInput.capacity⟩
   obtain ⟨result, bound, _⟩ := Executable.blockBounds main.original.source main.original.executableSites main.original.readers
     invocation objects main.original.calls main.original.binders rfl entered
@@ -89,7 +90,7 @@ attribute [local irreducible] fromHeader mainScan singleHeader Single.chosenScan
 
 theorem Single.Reading.bodyBounds {text form} (main : Single.Reading text form) : main.BodyBounds :=
   main.bodyBoundsAt rfl ⟨List.Pairwise.nil, fun _ absent => by cases absent⟩
-    (SharedEnvironment.empty_typed []) SharedEnvironment.empty_localOn
+    (SharedEnvironment.empty_typed []) SharedEnvironment.empty_localOn (RoutineLibrary.empty_validProcedures [])
     ((Single.chosenScan text form).assigned || (singleDeclarations text form).control.assignedInFunctions) false rfl
 
 attribute [local irreducible] packageDeclarations packageArguments packageHeader
@@ -101,12 +102,12 @@ theorem PackedReading.bodyBounds {other : ApplicationPackageMain.Calls} {sources
     main.BodyBounds := by
   let file := OriginalFile.packed sources .mainBody
   let header := packedHeaderCursor other sources exports info prior
-  let flag := packageArguments (bodyHelpers other) sources info
+  let flag := packageArguments (bodyHelpers other) sources exports info
   let read := packageDeclarations (bodyHelpers other) sources exports info
   let start := packageBody sources read
   have first : read = fromHeader file info.stateSchema .empty {} info flag (Cursor.state header) := by unfold read packageDeclarations; rfl
   exact @SelectedBody.bodyBoundsAt file info header flag (freshStores (publicValues exports)) library start
-    (mainScan file .application start info) .application main rfl schema previous.typed previous.localOn
+    (mainScan file .application start info) .application main rfl schema previous.typed previous.localOn previous.validProcedures
     read.control.assignedInFunctions false (congrArg (fun s => bodyEntry file s read.control.assignedInFunctions false) first)
 
 end Silver.ScalarFunctions.Initializers.MainPhysical
