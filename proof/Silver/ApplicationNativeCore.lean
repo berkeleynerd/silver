@@ -1381,9 +1381,10 @@ def Expr.eval (calls : Calls Fn) (locals : Locals) : Expr Fn ty → ty.meaning
   | .conditionalTrue condition yes => if condition.eval calls locals then yes.eval calls locals else true
   | .scanResult state assigned output => ⟨state.eval calls locals, assigned.eval calls locals, output.eval calls locals⟩
   | .analysisValue accepted info functions procedures arguments assigned output =>
-      ⟨accepted.eval calls locals, info.eval calls locals, functions.eval calls locals,
-        procedures.eval calls locals, arguments.eval calls locals, assigned.eval calls locals,
-        output.eval calls locals⟩
+      {accepted := accepted.eval calls locals, packageInfo := info.eval calls locals,
+       mainFunctions := functions.eval calls locals, mainProcedures := procedures.eval calls locals,
+       usesArguments := arguments.eval calls locals, usesAssignment := assigned.eval calls locals,
+       usesOutput := output.eval calls locals}
   | .contextHasDynamic context => (context.eval calls locals).hasArguments
   | .flowValuesFirst _ => 1
   | .intervalValue lower upper => ⟨lower.eval calls locals, upper.eval calls locals⟩

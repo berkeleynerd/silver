@@ -37,14 +37,16 @@ def headTokens : List String := [
   "context_clauses", ".", "after", ",", "procedure_keyword", ")", ",", "main_name", ")", ",", "is_keyword", ")", ")", ";",
   "if", "start", "=", "0", "then", "return", "invalid_analysis", ";", "end", "if", ";", "frame", ":=", "imported_frame",
   "(", "text", ",", "exports", ",", "info", ",", "start", ")", ";", "if", "context_clauses", ".", "arguments_with",
-  "then", "frame", ":=", "argument_at", "(", "text", ",", "frame", ")", ";", "end", "if", ";", "if",
-  "frame", ".", "position", "=", "0", "then", "return", "invalid_analysis", ";", "end", "if", ";"]
+  "then", "declare", "bound", ":", "constant", "parser_state", ":=", "argument_at", "(", "text", ",", "frame", ")", ";",
+  "begin", "if", "bound", ".", "position", "/=", "0", "then", "frame", ":=", "bound", ";", "end", "if",
+  ";", "end", ";", "end", "if", ";", "if", "frame", ".", "position", "=", "0", "then", "return",
+  "invalid_analysis", ";", "end", "if", ";"]
 set_option linter.unusedSimpArgs false in
 private theorem headEq : header.render = headTokens := by
   simp only [header, startHeader, optionalArgument, Command.list, List.foldr, Command.render.eq_1, Command.render.eq_2, Command.render.eq_3, Command.render.eq_4, Command.render.eq_5, Command.render.eq_6, Command.renderElse.eq_1, Command.renderElse.eq_2, Command.renderElse.eq_3, List.flatMap_cons, List.flatMap_nil, List.append_nil, ApplicationPackageBodies.Statements.Command.render.eq_11]
   decide +kernel
 def readerTokens : List String := [
-  "read_declarations", "(", "text", ",", "frame", ",", "context_clauses", ".", "arguments_with", ",", "info", ")"]
+  "read_declarations", "(", "text", ",", "frame", ",", "frame", ".", "dynamic_first", "/=", "0", ",", "info", ")"]
 set_option linter.unusedSimpArgs false in
 private theorem readerEq : read.render = readerTokens := by
   simp only [read, Call.render, List.flatMap_cons, List.flatMap_nil, List.append_nil, ApplicationPackageBodies.Statements.Command.render.eq_11]
@@ -86,29 +88,37 @@ set_option linter.unusedSimpArgs false in
 private theorem statementEq : tail.render = statementTokens := by
   simp only [tail, Call.render, List.flatMap_cons, List.flatMap_nil, List.append_nil, ApplicationPackageBodies.Statements.Command.render.eq_11]
   decide +kernel
+def ownerTokens : List String := [
+  "owner_uses", ":", "constant", "names", ".", "operation_set", ":=", "names", ".", "union", "(", "frame", ".", "direct_uses",
+  ",", "completed_effects", "(", "result", ".", "scan", ")", ".", "direct_uses", ")", ";"]
+
+private theorem ownerEq : footer.renderOwner = ownerTokens := by decide +kernel
+
 def endingsTokens : List String := [
   "following", ":=", "take_token", "(", "text", ",", "take_token", "(", "text", ",", "take_token", "(", "text", ",",
   "result", ".", "scan", ".", "position", ",", "end_keyword", ")", ",", "main_name", ")", ",", "semicolon", ")",
   ";", "if", "following", "=", "0", "or", "else", "skip_at", "(", "text", ",", "following", ")", "/=",
-  "text", "'", "last", "+", "1", "or", "else", "not", "paths", ".", "completed", "(", "result", ".",
-  "scan", ".", "facts", ".", "path", ")", "then", "return", "invalid_analysis", ";", "end", "if", ";", "return",
+  "text", "'", "last", "+", "1", "or", "else", "result", ".", "scan", ".", "output_on_invalid", "or", "else",
+  "not", "paths", ".", "completed", "(", "result", ".", "scan", ".", "facts", ".", "path", ")", "or",
+  "else", "(", "frame", ".", "dynamic_first", "=", "0", "and", "then", "names", ".", "requires_arguments", "(", "result",
+  ".", "scan", ".", "called_uses", ")", ")", "then", "return", "invalid_analysis", ";", "end", "if", ";", "return",
   "(", "accepted", "=>", "true", ",", "package_info", "=>", "info", ",", "main_functions", "=>", "frame", ".", "functions",
-  ",", "main_procedures", "=>", "frame", ".", "procedures", ",", "uses_arguments", "=>", "context_clauses", ".", "arguments_with", ",", "uses_assignment",
-  "=>", "result", ".", "scan", ".", "assigned", ",", "uses_output", "=>", "result", ".", "scan", ".", "output",
-  ")", ";"]
+  ",", "main_procedures", "=>", "frame", ".", "procedures", ",", "uses_arguments", "=>", "frame", ".", "dynamic_first", "/=", "0",
+  ",", "main_direct_uses", "=>", "procedures", ".", "unit_uses", "(", "owner_uses", ",", "frame", ".", "procedures", ")", ",",
+  "main_own_direct_uses", "=>", "owner_uses", ",", "main_io_loaded", "=>", "context_clauses", ".", "io_with", "or", "context_clauses", ".", "arguments_with", ",",
+  "uses_assignment", "=>", "result", ".", "scan", ".", "assigned", ",", "uses_output", "=>", "result", ".", "scan", ".",
+  "output", ")", ";"]
 set_option linter.unusedSimpArgs false in
-private theorem endingsEq : footer.render = endingsTokens := by
-  simp only [footer, bodyCommands, Command.list, List.foldr, Command.render.eq_1, Command.render.eq_2, Command.render.eq_3, Command.render.eq_4, Command.render.eq_5, Command.render.eq_6, Command.renderElse.eq_1, Command.renderElse.eq_2, Command.renderElse.eq_3, List.flatMap_cons, List.flatMap_nil, List.append_nil, ApplicationPackageBodies.Statements.Command.render.eq_11]
-  decide +kernel
+private theorem endingsEq : footer.render = endingsTokens := by decide +kernel
 
 def bodyTokens : List String :=
   decsTokens ++ ["begin"] ++ headTokens ++ ["frame", ":="] ++ readerTokens ++ [";"] ++
   beginningTokens ++ ["declare"] ++ inputsTokens ++ assertionsTokens ++
-  ["result", ":", "constant", "application_scan", ":="] ++ statementTokens ++ [";", "begin"] ++
+  ["result", ":", "constant", "application_scan", ":="] ++ statementTokens ++ [";"] ++ ownerTokens ++ ["begin"] ++
   endingsTokens ++ ["end", ";", "end", "package_main_at", ";"]
 
 theorem render_bodyTokens : render = bodyTokens := by
-  simp only [render, bodyTokens, decsEq, headEq, readerEq, beginningEq, inputsEq, assertionsEq, statementEq, endingsEq]
+  simp only [render, bodyTokens, decsEq, headEq, readerEq, beginningEq, inputsEq, assertionsEq, statementEq, ownerEq, endingsEq]
 
 end Silver.ScalarFunctions.Initializers.PackageMain.SourceTokens
 
