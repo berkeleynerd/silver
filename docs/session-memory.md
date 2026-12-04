@@ -31,7 +31,9 @@ implementation already reached main through #406, with #381/#382 deferred.
 The assurance-modes draft
 [PR #147](https://github.com/berkeleynerd/silver/pull/147) remains unselected and
 requires a specific Oracle/milestone decision. Neither is an outstanding
-merge-ready implementation. Worca remains stopped. CLI memory was disabled and
+merge-ready implementation. The [outstanding-PR assessment](reviews/review-outstanding-planning-20261204.md)
+and [independent closeout review](reviews/review-outstanding-promotion-20261204.md)
+record their scope and the recovered documentation. Worca remains stopped. CLI memory was disabled and
 was not updated.
 
 ## 2026-12-04 — Scalar-expression review repair delivered for owner review
