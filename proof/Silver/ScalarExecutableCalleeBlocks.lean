@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarExecutableBodySource
+public import Silver.ScalarExecutableCalleeOutput
 public import Silver.ScalarControlClosedSourceTrace
 public import Silver.ScalarCallRoutineReturn
 
@@ -9,14 +10,6 @@ public import Silver.ScalarCallRoutineReturn
 namespace Silver.ScalarFunctions.Occurrence.Mixed.Executable
 open Compose Predicate Initializers Packages ApplicationPackages ControlBlocks
 
-/-- Every written callee operand has safe object and actual bounds for
-any invocation state, including the separate evaluator of each nested call. -/
-theorem ClosedArgument.bounds {value} (closed : ClosedArgument value) (names store eval state) :
-    payloadBounds names store eval state value := by
-  cases value with
-  | boolean b => exact ClosedCondition.bounds closed names store eval state
-  | integer | array => trivial
-
 theorem ClosedInput.operandBounds {input} (closed : ClosedInput input) (names store eval state) :
     payloadBounds names store eval state input.term ∧
     ∀ e ∈ input.nested, ∀ arg ∈ e.written, ∀ nested,
@@ -24,10 +17,12 @@ theorem ClosedInput.operandBounds {input} (closed : ClosedInput input) (names st
   ⟨closed.1.bounds names store eval state, fun e member arg written nested =>
     (closed.2 e member arg written).bounds names store nested state⟩
 
-def ClosedStatement : Statements.Statement → Prop
+def ClosedStatement (procedureEffects : Bool) : Statements.Statement → Prop
   | .null => True
   | .assignment _ rhs => ClosedInput rhs.expression
-  | .reject | .output _ | .textAssignment _ | .arrayAssignment _ => False
+  | .reject => procedureEffects = true
+  | .output payload => procedureEffects = true ∧ ClosedOutput payload
+  | .textAssignment _ | .arrayAssignment _ => False
 
 def ClosedLoop : Loops.Header → Prop
   | .counted _ low high => ClosedInput (low.original.input ExpressionActual.integer).value ∧
@@ -36,46 +31,52 @@ def ClosedLoop : Loops.Header → Prop
 
 /-- Both branches and even an unentered loop body retain their source
 operands. A procedure's input-output actual names one writable scalar. -/
-def ClosedBlock : ControlBlocks.Block → Prop
+def ClosedBlock (procedureEffects : Bool) : ControlBlocks.Block → Prop
   | .empty => True
-  | .basic stmt rest => ClosedStatement stmt ∧ ClosedBlock rest
+  | .basic stmt rest => ClosedStatement procedureEffects stmt ∧ ClosedBlock procedureEffects rest
   | .procedure call rest =>
-      (∀ p v, ProcedureCall.Argument.expression p v ∈ call.payload.inputs → ClosedInput v.value) ∧ ClosedBlock rest
+      (∀ p v, ProcedureCall.Argument.expression p v ∈ call.payload.inputs → ClosedInput v.value) ∧
+        ClosedBlock procedureEffects rest
   | .conditional arm yes no rest => ClosedInput (arm.condition.original.input ExpressionActual.boolean).value ∧
-      ClosedBlock yes ∧ ClosedBlock no ∧ ClosedBlock rest
-  | .iteration _ _ header body rest => ClosedLoop header ∧ ClosedBlock body ∧ ClosedBlock rest
+      ClosedBlock procedureEffects yes ∧ ClosedBlock procedureEffects no ∧ ClosedBlock procedureEffects rest
+  | .iteration _ _ header body rest => ClosedLoop header ∧ ClosedBlock procedureEffects body ∧ ClosedBlock procedureEffects rest
 
 private theorem statementClosed {file ctx catalog bodies lengths before item after} (closed : ClosedTextContext ctx)
     (source : Statements.StepAt file ctx catalog bodies lengths before item after)
-    (sites : StatementSites file ctx item) : ClosedStatement item := by
+    (sites : StatementSites file ctx item) : ClosedStatement ctx.procedureEffects item := by
   cases source with
   | null => trivial
-  | reject h => exact Bool.noConfusion (closed.noArguments.symm.trans h.arguments)
+  | reject h =>
+    change ctx.procedureEffects = true
+    simpa only [ParseContext.argumentEffectsAllowed, closed.noArguments, Bool.false_or] using h.argumentEffectsAllowed
   | assignment => exact sites.closed closed
-  | output h _ _ _ => exact Bool.noConfusion (closed.pure.symm.trans h.impure)
+  | output h _ _ _ =>
+    exact ⟨by simpa only [ParseContext.outputAllowed, closed.pure, Bool.not_true, Bool.false_or] using h.outputAllowed,
+      closedOutput closed h sites⟩
   | textAssignment h _ =>
     obtain ⟨_, checked, _⟩ := h.checked
     obtain ⟨_, _, _, _, impure, _⟩ := TextAssignment.Payload.checked checked
     exact Bool.noConfusion (closed.pure.symm.trans impure)
   | arrayAssignment _ selected _ _ _ _ =>
-    simp only [basicKind, closed.pure, closed.noArguments, Bool.not_true, Bool.false_and, Bool.false_eq_true,
-      ite_false, ArrayWrite.Reading.kind] at selected
+    have denied : Basic.Guard.array.eval file.prefixBytes ctx before.scan = false := by
+      simp only [Basic.Guard.array, Basic.Guard.eval, closed.pure, Bool.not_true, Bool.false_and]
+    simp only [Basic.kind, denied, Bool.false_eq_true, ite_false, ArrayWrite.Reading.kind] at selected
     repeat' split at selected
     all_goals contradiction
 
 theorem blockClosed {file ctx catalog bodies layout lengths before code after}
     (source : Composition file ctx catalog bodies layout lengths before code after)
-    (sites : BlockSites file ctx code) (closed : ClosedTextContext ctx) : ClosedBlock code := by
+    (sites : BlockSites file ctx code) (closed : ClosedTextContext ctx) : ClosedBlock ctx.procedureEffects code := by
   induction source with
   | empty => trivial
   | basic head _ tail => exact ⟨statementClosed closed head sites.1, tail sites.2 closed⟩
   | procedure head _ tail =>
     exact ⟨fun p v member => (sites.1 _ member (argumentBounded head member)).closed closed, tail sites.2 closed⟩
-  | conditional _ _ _ _ _ _ _ yes no tail =>
+  | conditional _ _ _ _ _ _ _ _ yes no tail =>
     exact ⟨sites.1.closed closed, yes sites.2.1 closed, no sites.2.2.1 closed, tail sites.2.2.2 closed⟩
   | @iteration ctx inner lengths innerLengths before bodyInput bodyAfter joined after index header body rest
-      operands checked analysis names readers enters _ exits _ inside tail =>
-    refine ⟨?_, inside sites.2.2.1 (sites.1.2 closed), tail sites.2.2.2 closed⟩
+      operands checked analysis names readers enters _ exits _ _ inside tail =>
+    refine ⟨?_, sites.1.2.2 ▸ inside sites.2.2.1 (sites.1.2.1 closed), tail sites.2.2.2 closed⟩
     cases header with
     | counted => exact ⟨sites.2.1.1.closed closed, sites.2.1.2.closed closed⟩
     | range | array => trivial
