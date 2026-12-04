@@ -115,6 +115,21 @@ def mutations():
         gate["assumptions"].append({"arg": identities[target], "predicate": "CLAIM_POST"})
         yield "single", "main", target + " postcondition assumption", value, "unapproved claim"
 
+    for case, unit, caller, callee in (
+            ("single", "main", "Main", "Silver_Arguments.First_Or_Default"),
+            ("single", "main", "Main.Uncalled", "Silver_IO.Put_Line"),
+            ("package", "main", "Main", "Silver_Arguments.First_Or_Default"),
+            ("package", "device", "Device.Uncalled", "Silver_IO.Put_Line")):
+        for predicate in ("CLAIM_AORTE", "CLAIM_POST"):
+            value = read_report(case, unit)
+            names = {int(key): entity["name"] for key, entity in value["entities"].items()}
+            rule, = (entry for entry in value["assumptions"]
+                     if names[entry["claim"]["arg"]] == caller and entry["claim"]["predicate"] == "CLAIM_EFFECTS")
+            reference, = (item for item in rule["assumptions"] if names[item["arg"]] == callee)
+            assert reference["predicate"] == "CLAIM_EFFECTS"
+            reference["predicate"] = predicate
+            yield case, unit, f"{caller} effects depending on {callee} {predicate}", value, "effects assumptions"
+
     for case, unit in (("single", "main"), ("import_only", "device")):
         original = read_report(case, unit)
         index = next(i for i, r in enumerate(original["flow"]) if r["message"]["text"].startswith("subprogram"))

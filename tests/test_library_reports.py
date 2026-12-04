@@ -618,16 +618,17 @@ end Probe;
 
     def test_assignment_output_dependencies_have_approved_references(self) -> None:
         self.assertTrue(self.accepts(assignment_call_report(), kind="assignment"))
-        for predicate in ("CLAIM_AORTE", "CLAIM_POST", "CLAIM_EFFECTS", "CLAIM_ASSUME", "UNKNOWN"):
-            for where in ("claim", "assumptions"):
-                data = assignment_call_report()
-                reference = data["assumptions"][0][where]
-                if isinstance(reference, list):
-                    reference = reference[0]
-                reference["predicate"] = predicate
-                self.assertEqual(self.accepts(data, kind="assignment"),
-                                 predicate in ("CLAIM_AORTE", "CLAIM_EFFECTS")
-                                 or (predicate == "CLAIM_POST" and where == "assumptions"))
+        supported = {"CLAIM_EFFECTS": {"CLAIM_EFFECTS"},
+                     "CLAIM_AORTE": {"CLAIM_EFFECTS", "CLAIM_AORTE", "CLAIM_POST"}}
+        predicates = ("CLAIM_AORTE", "CLAIM_POST", "CLAIM_EFFECTS", "CLAIM_ASSUME", "UNKNOWN")
+        for claim in predicates:
+            for assumption in predicates:
+                with self.subTest(claim=claim, assumption=assumption):
+                    data = assignment_call_report()
+                    rule = data["assumptions"][0]
+                    rule["claim"]["predicate"] = claim
+                    rule["assumptions"][0]["predicate"] = assumption
+                    self.assertEqual(self.accepts(data, kind="assignment"), assumption in supported.get(claim, ()))
         for where in ("claim", "assumptions"):
             for arg in (0, 3, -1, "1", True):
                 data = assignment_call_report()

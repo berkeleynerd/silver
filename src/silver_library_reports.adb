@@ -1082,7 +1082,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       elsif Is_Local_Procedure (Name, Procedures) then Procedures.Items (Name - Procedure_Entity_Base).Effects.Direct_Uses
       else Names.No_Operations);
 
-   type Reference_Origin is (Library_Reference, Application_Claim, Application_Assumption);
+   type Reference_Origin is
+     (Library_Reference, Application_Claim, Application_Assumption, Application_Effects_Assumption);
    type Reference_Scope is record
       Origin : Reference_Origin := Library_Reference;
       Uses : Names.Operation_Set := (others => True);
@@ -1116,23 +1117,24 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    function Assumption_Scope
      (Owner : Entity_Kind; Kind : Audit_Kind; Check : Main_Dependency_Check;
-      Procedures : Procedure_Metadata; Context : Application_Context) return Reference_Scope is
+      Procedures : Procedure_Metadata; Context : Application_Context; Effects_Claim : Boolean) return Reference_Scope is
      (if Kind not in Application_Audit then Library_Scope
-      elsif Owner /= Main_Entity then (Application_Assumption, Caller_Uses (Owner, Procedures, Context))
-      elsif not Live_Main (Kind, Context) or else Check = Without_Main then
-        (Application_Assumption, Names.No_Operations)
-      else (Application_Assumption,
-        (for Op in Names.Operation_Kind => Context.Owner_Direct_Uses (Op)
-          and then (Check /= Without_Acquisition or else Op /= Names.Argument_Call)
-          and then (Check /= Without_Rejection or else Op /= Names.Reject_Call))));
+      else (Origin => (if Effects_Claim then Application_Effects_Assumption else Application_Assumption),
+            Uses => (if Owner /= Main_Entity then Caller_Uses (Owner, Procedures, Context)
+                     elsif not Live_Main (Kind, Context) or else Check = Without_Main then Names.No_Operations
+                     else (for Op in Names.Operation_Kind => Context.Owner_Direct_Uses (Op)
+                             and then (Check /= Without_Acquisition or else Op /= Names.Argument_Call)
+                             and then (Check /= Without_Rejection or else Op /= Names.Reject_Call)))));
 
    function Permitted_Reference
-     (Name : Entity_Kind; Scope : Reference_Scope; Is_Post : Boolean;
+     (Name : Entity_Kind; Scope : Reference_Scope; Is_Post, Is_Effects : Boolean;
       Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
      (Name /= Unknown
       and then (Scope.Origin /= Application_Claim or else Is_Application_Entity (Name, Functions, Procedures))
-      and then (if Scope.Origin = Application_Assumption and then
-        Name in Put_Line | Put | First_Or_Default | Input_Is_Valid | Reject then Scope.Uses (Runtime_Operation (Name)))
+      and then (if Scope.Origin in Application_Assumption | Application_Effects_Assumption and then
+        Name in Put_Line | Put | First_Or_Default | Input_Is_Valid | Reject then
+          Scope.Uses (Runtime_Operation (Name))
+          and then (Scope.Origin /= Application_Effects_Assumption or else Is_Effects))
       and then (if Is_Post then
         Name <= (if Application_Metadata.Owns_Package (Context) then Main_Entity - 1 else Main_Entity)
         and then (Scope.Origin = Library_Reference or else Name in Put_Line | Put | First_Or_Default)));
@@ -1540,11 +1542,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Scope : Reference_Scope := Library_Scope) return Boolean is
      (declare Predicate : constant Span := Field_Spec (Text, Reference, JSON_predicate);
               Is_Post : constant Boolean := String_Equal (Text, Predicate, Atom_CLAIM_POST);
-      begin (Is_Post or else String_Equal (Text, Predicate, Atom_CLAIM_AORTE)
-             or else String_Equal (Text, Predicate, Atom_CLAIM_EFFECTS))
+              Is_Effects : constant Boolean := String_Equal (Text, Predicate, Atom_CLAIM_EFFECTS);
+      begin (Is_Post or else Is_Effects or else String_Equal (Text, Predicate, Atom_CLAIM_AORTE))
         and then Permitted_Reference
           (Reference_Target_Spec (Text, Entities, Reference, Source, Functions, Procedures, Context),
-           Scope, Is_Post, Functions, Procedures, Context));
+           Scope, Is_Post, Is_Effects, Functions, Procedures, Context));
 
    function Reference_Target
      (Text : String; Entities, Reference : Span;
@@ -1567,12 +1569,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    is
       Predicate : constant Span := Field (Text, Reference, JSON_predicate);
       Is_Post : constant Boolean := String_Equal (Text, Predicate, Atom_CLAIM_POST);
+      Is_Effects : constant Boolean := String_Equal (Text, Predicate, Atom_CLAIM_EFFECTS);
    begin
-      return (Is_Post or else String_Equal (Text, Predicate, Atom_CLAIM_AORTE)
-               or else String_Equal (Text, Predicate, Atom_CLAIM_EFFECTS))
+      return (Is_Post or else Is_Effects or else String_Equal (Text, Predicate, Atom_CLAIM_AORTE))
         and then Permitted_Reference
           (Reference_Target (Text, Entities, Reference, Source, Functions, Procedures, Context),
-           Scope, Is_Post, Functions, Procedures, Context);
+           Scope, Is_Post, Is_Effects, Functions, Procedures, Context);
    end Reference_OK;
 
    --  This advisory describes an unused initialized value, not a failed safety
@@ -2407,12 +2409,15 @@ package body Silver_Library_Reports with SPARK_Mode => On is
            when Broken => False,
            when Finished => True,
            when Present =>
-             Reference_Policy (Text, Entities, Field_Spec (Text, M.Value, JSON_claim), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Claim_Scope (Kind))
-             and then List_Spec
-               (Text, Field_Spec (Text, M.Value, JSON_assumptions), Entities, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context,
-                 Scope => Assumption_Scope (Reference_Target_Spec (Text, Entities, Field_Spec (Text, M.Value, JSON_claim),
-                   Source, Functions, Procedures, Context), Kind, Check, Procedures, Context))
-             and then Dependencies_From (Text, Items, Entities, M.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check)));
+             (declare Claim : constant Span := Field_Spec (Text, M.Value, JSON_claim);
+              begin Reference_Policy (Text, Entities, Claim, Source, Functions, Procedures, Context, Claim_Scope (Kind))
+                and then List_Spec
+                  (Text, Field_Spec (Text, M.Value, JSON_assumptions), Entities, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context,
+                   Scope => Assumption_Scope
+                     (Reference_Target_Spec (Text, Entities, Claim, Source, Functions, Procedures, Context),
+                      Kind, Check, Procedures, Context,
+                      Effects_Claim => String_Equal (Text, Field_Spec (Text, Claim, JSON_predicate), Atom_CLAIM_EFFECTS)))
+                and then Dependencies_From (Text, Items, Entities, M.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check))));
 
    function Dependencies_Spec (Text : String; Items, Entities : Span;
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
@@ -2452,12 +2457,18 @@ package body Silver_Library_Reports with SPARK_Mode => On is
             when Broken => return False;
             when Finished => return True;
             when Present =>
-               if not Reference_OK (Text, Entities, Field (Text, M.Value, JSON_claim), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Claim_Scope (Kind))
-                 or else not List_OK
-                   (Text, Field (Text, M.Value, JSON_assumptions), Entities, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context,
-                 Scope => Assumption_Scope (Reference_Target (Text, Entities, Field (Text, M.Value, JSON_claim),
-                   Source, Functions, Procedures, Context), Kind, Check, Procedures, Context))
-               then return False; end if;
+               declare
+                  Claim : constant Span := Field (Text, M.Value, JSON_claim);
+               begin
+                  if not Reference_OK (Text, Entities, Claim, Source, Functions, Procedures, Context, Claim_Scope (Kind))
+                    or else not List_OK
+                      (Text, Field (Text, M.Value, JSON_assumptions), Entities, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context,
+                       Scope => Assumption_Scope
+                         (Reference_Target (Text, Entities, Claim, Source, Functions, Procedures, Context),
+                          Kind, Check, Procedures, Context,
+                          Effects_Claim => String_Equal (Text, Field (Text, Claim, JSON_predicate), Atom_CLAIM_EFFECTS)))
+                  then return False; end if;
+               end;
                P := M.Next;
          end case;
       end loop;
@@ -3153,11 +3164,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Scope : Reference_Scope := Library_Scope) return Boolean is
      (declare Predicate : constant Raw_Scan.Span := Raw_Field (Text, Reference, JSON_predicate);
               Is_Post : constant Boolean := Raw_String_Equal (Text, Predicate, Atom_CLAIM_POST);
-      begin (Is_Post or else Raw_String_Equal (Text, Predicate, Atom_CLAIM_AORTE)
-             or else Raw_String_Equal (Text, Predicate, Atom_CLAIM_EFFECTS))
+              Is_Effects : constant Boolean := Raw_String_Equal (Text, Predicate, Atom_CLAIM_EFFECTS);
+      begin (Is_Post or else Is_Effects or else Raw_String_Equal (Text, Predicate, Atom_CLAIM_AORTE))
         and then Permitted_Reference
           (Raw_Reference_Target (Text, Entities, Reference, Source, Functions, Procedures, Context),
-           Scope, Is_Post, Functions, Procedures, Context));
+           Scope, Is_Post, Is_Effects, Functions, Procedures, Context));
 
    function Raw_Output_Message
      (Text : Raw_Bytes.Sequence; Item : Raw_Scan.Span; Callee : String; IO_Loaded : Boolean) return Boolean is
@@ -3491,12 +3502,15 @@ package body Silver_Library_Reports with SPARK_Mode => On is
            when Raw_Scan.Broken => False,
            when Raw_Scan.Finished => True,
            when Raw_Scan.Present =>
-             Raw_Reference_Policy (Text, Entities, Raw_Field (Text, M.Value, JSON_claim), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Claim_Scope (Kind))
-             and then Raw_List_Spec
-               (Text, Raw_Field (Text, M.Value, JSON_assumptions), Entities, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context,
-                 Scope => Assumption_Scope (Raw_Reference_Target (Text, Entities, Raw_Field (Text, M.Value, JSON_claim),
-                   Source, Functions, Procedures, Context), Kind, Check, Procedures, Context))
-             and then Raw_Dependencies_From (Text, Items, Entities, M.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check)));
+             (declare Claim : constant Raw_Scan.Span := Raw_Field (Text, M.Value, JSON_claim);
+              begin Raw_Reference_Policy (Text, Entities, Claim, Source, Functions, Procedures, Context, Claim_Scope (Kind))
+                and then Raw_List_Spec
+                  (Text, Raw_Field (Text, M.Value, JSON_assumptions), Entities, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context,
+                   Scope => Assumption_Scope
+                     (Raw_Reference_Target (Text, Entities, Claim, Source, Functions, Procedures, Context),
+                      Kind, Check, Procedures, Context,
+                      Effects_Claim => Raw_String_Equal (Text, Raw_Field (Text, Claim, JSON_predicate), Atom_CLAIM_EFFECTS)))
+                and then Raw_Dependencies_From (Text, Items, Entities, M.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check))));
 
    function Raw_Dependencies_Spec (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span;
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
@@ -5529,21 +5543,30 @@ package body Silver_Library_Reports with SPARK_Mode => On is
          Window_Part (Raw, L, LM.Value, Projected, Observation_Span (R), Observation_Span (RM.Value));
          Content_Bounded (Raw, LM.Value, Text, RM.Value);
          Mixed_Preserved_Field (Raw, LM.Value, Text, RM.Value, JSON_claim);
-         Observe_Reference
-           (Raw, Raw_Field (Raw, LM.Value, JSON_claim), LE,
-            Text, Field_Spec (Text, RM.Value, JSON_claim), RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
-         Mixed_Reference_Congruence
-           (Raw, Raw_Field (Raw, LM.Value, JSON_claim), LE,
-            Text, Field_Spec (Text, RM.Value, JSON_claim), RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Claim_Scope (Kind));
-         Mixed_Preserved_Field (Raw, LM.Value, Text, RM.Value, JSON_assumptions);
-         Observe_Preserved_List
-           (Raw, Raw_Field (Raw, LM.Value, JSON_assumptions), LE,
-            Text, Field_Spec (Text, RM.Value, JSON_assumptions), RE, True, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
-         Mixed_List_Congruence
-           (Raw, Raw_Field (Raw, LM.Value, JSON_assumptions), LE,
-            Text, Field_Spec (Text, RM.Value, JSON_assumptions), RE, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context,
-                 Scope => Assumption_Scope (Reference_Target_Spec (Text, RE, Field_Spec (Text, RM.Value, JSON_claim),
-                   Source, Functions, Procedures, Context), Kind, Check, Procedures, Context));
+         declare
+            Left_Claim : constant Raw_Scan.Span := Raw_Field (Raw, LM.Value, JSON_claim);
+            Right_Claim : constant Span := Field_Spec (Text, RM.Value, JSON_claim);
+         begin
+            Observe_Reference
+              (Raw, Left_Claim, LE, Text, Right_Claim, RE, Source, Functions, Procedures, Context);
+            Mixed_Reference_Congruence
+              (Raw, Left_Claim, LE, Text, Right_Claim, RE, Source, Functions, Procedures, Context,
+               Scope => Claim_Scope (Kind));
+            Mixed_String_Congruence
+              (Raw, Raw_Field (Raw, Left_Claim, JSON_predicate),
+               Text, Field_Spec (Text, Right_Claim, JSON_predicate), Atom_CLAIM_EFFECTS);
+            Mixed_Preserved_Field (Raw, LM.Value, Text, RM.Value, JSON_assumptions);
+            Observe_Preserved_List
+              (Raw, Raw_Field (Raw, LM.Value, JSON_assumptions), LE,
+               Text, Field_Spec (Text, RM.Value, JSON_assumptions), RE, True, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
+            Mixed_List_Congruence
+              (Raw, Raw_Field (Raw, LM.Value, JSON_assumptions), LE,
+               Text, Field_Spec (Text, RM.Value, JSON_assumptions), RE, References, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context,
+               Scope => Assumption_Scope
+                 (Reference_Target_Spec (Text, RE, Right_Claim, Source, Functions, Procedures, Context),
+                  Kind, Check, Procedures, Context,
+                  Effects_Claim => String_Equal (Text, Field_Spec (Text, Right_Claim, JSON_predicate), Atom_CLAIM_EFFECTS)));
+         end;
          Mixed_Dependencies_From (Raw, L, LE, LM.Next, Text, R, RE, RM.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Kind => Kind, Check => Check);
       end if;
    end Mixed_Dependencies_From;

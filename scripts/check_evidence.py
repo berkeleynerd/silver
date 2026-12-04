@@ -818,6 +818,9 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                         require(claim_owner == root_name or claim_owner in inventory["callable_names"],
                                 "application: claim must belong to the original unit")
                     elif name in callees:
+                        require(entry["claim"]["predicate"] != "CLAIM_EFFECTS"
+                                or reference["predicate"] == "CLAIM_EFFECTS",
+                                "application: an effects claim requires runtime effects assumptions")
                         if claim_owner == "main" and not package_report:
                             permitted = runtime["owner"]
                             main_dependencies.add(name)
