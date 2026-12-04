@@ -19,22 +19,23 @@ namespace LeafLibraries
 
 def flowContext (context : ParseContext) : FlowSourceBridge.Context :=
   ⟨FlowSourceBridge.ofNames context.scalarNames, context.declarationCount,
-    if context.hasArguments then 1 else 0⟩
+    (if context.hasArguments then 1 else 0), context.procedureEffects⟩
 
 def initialFlow (library : LeafLibraries) (context : ParseContext) : ActiveFlow :=
   (library.flow.initial (flowContext context)).active
 
 theorem initial_meaning (library : LeafLibraries) (context : ParseContext)
     (bounded : context.scalarNames.length ≤ ScalarExpression.maxBindings) :
-    library.initialFlow context = ActiveFlow.initial context.scalarNames (initialFacts context.hasArguments) := by
+    library.initialFlow context = ActiveFlow.initial context.scalarNames (initialFacts (context.hasArguments || context.procedureEffects)) := by
   have legal : (flowContext context).InRange := bounded
   rw [initialFlow, FlowSourceBridge.interpreted_initial library.flow.flow library.flow.meaning
     library.flow.initial library.flow.initialSource _ legal]
   dsimp +instances only [flowContext]
   simp only [FlowSourceBridge.ofNames_active]
-  have path (arguments : Bool) :
-      FlowSourceBridge.initialPath (decide ((if arguments then (1 : Nat) else 0) ≠ 0)) = initialFacts arguments := by
-    cases arguments <;> rfl
+  have path (arguments effects : Bool) :
+      FlowSourceBridge.initialPath (decide ((if arguments then (1 : Nat) else 0) ≠ 0) || effects) =
+        initialFacts (arguments || effects) := by
+    cases arguments <;> cases effects <;> rfl
   rw [path]
 
 /-- The projected Initial_Flow agrees with the original native call for every
@@ -60,7 +61,7 @@ def model (other : CompletionCalls) : CompletionCalls :=
   {other with
     contextOf := Predicate.contextOf
     bodyOf := Predicate.bodyOf
-    initialFlow := fun context => ActiveFlow.initial context.scalarNames (initialFacts context.hasArguments)
+    initialFlow := fun context => ActiveFlow.initial context.scalarNames (initialFacts (context.hasArguments || context.procedureEffects))
     stateReads := ApplicationPackageEffects.stateReads ApplicationPackageEffects.modelCalls
     actualAfter := Predicate.actualAfter
     functionReturnAfter := Compose.functionReturnAfter}

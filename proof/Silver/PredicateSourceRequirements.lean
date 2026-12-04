@@ -118,10 +118,10 @@ def body_read_body_impl_header : List String :=
   ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary.signature true
 
 def body_context_of_impl_header : List String :=
-  ["(", "scan", ":", "scan_result", ")", "return", "body_context"]
+  expectedTokens "(Scan : Scan_Result; Procedure_Effects : Boolean := False) return Body_Context"
 
 def body_body_of_impl_header : List String :=
-  ["(", "scan", ":", "scan_result", ")", "return", "body_scan"]
+  Adapter.Wrappers.bodyHeader
 
 def body_expand_body_impl_header : List String :=
   ["(", "context", ":", "body_context", ";", "scan", ":", "body_scan", ";", "original", ":", "parser_state", ")", "return", "scan_result"]
@@ -217,10 +217,10 @@ def scan_result_declaration : List String :=
   ["record", "state", ":", "parser_state", ";", "assigned", ",", "output", ":", "boolean", ";", "end", "record"]
 
 def body_context_declaration : List String :=
-  (Source.lexLine "record Context_First : Cursor := 1; Package_First, Package_After : Literal_Position := 0; Names : Binding_Environment; Scalar_Names : Scalar_Expressions.Environment; Array_Names : Array_Bindings.Metadata; Subtype_Hiding : Subtype_Visibility; Boolean_Names : Boolean_Environment; True_Hidden, False_Hidden, Elaborating, Pure, Integer_Hidden : Boolean; Mask_First, Mask_After : Literal_Position; Declaration_Count : Scalar_Expressions.Binding_Count; Dynamic_First, Dynamic_After : Literal_Position; end record").getD []
+  (Source.lexLine "record Context_First : Cursor := 1; Package_First, Package_After : Literal_Position := 0; Names : Binding_Environment; Scalar_Names : Scalar_Expressions.Environment; Array_Names : Array_Bindings.Metadata; Subtype_Hiding : Subtype_Visibility; IO_Hidden, Arguments_Hidden, Procedure_Effects : Boolean; Boolean_Names : Boolean_Environment; True_Hidden, False_Hidden, Elaborating, Pure, Integer_Hidden : Boolean; Mask_First, Mask_After : Literal_Position; Declaration_Count : Scalar_Expressions.Binding_Count; Dynamic_First, Dynamic_After : Literal_Position; end record").getD []
 
 def body_scan_declaration : List String :=
-  (Source.lexLine "(Count : Scalar_Expressions.Binding_Count) is record Facts : Scalar_Flow (Count); Position : Literal_Position; Target : Binding_Count; Capacity : Capacity_Value; Assigned, Output : Boolean; Reads, Writes : Packages.State_Set := Packages.Empty_State_Set; end record").getD []
+  (Source.lexLine "(Count : Scalar_Expressions.Binding_Count) is record Facts : Scalar_Flow (Count); Position : Literal_Position; Target : Binding_Count; Capacity : Capacity_Value; Assigned, Output : Boolean; Reads : Scalar_Expressions.Read_Effect := Scalar_Expressions.No_Reads; Writes : Packages.State_Set := Packages.Empty_State_Set; Direct_Uses, Called_Uses : Names.Operation_Set := Names.No_Operations; Output_On_Invalid : Boolean := False; end record").getD []
 
 def body_stop_declaration : List String :=
   ["(", "end_only", ",", "else_only", ",", "arm_boundary", ",", "return_only", ")"]
