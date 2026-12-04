@@ -691,6 +691,13 @@ The draft capability remains incomplete. Focused checks, independent acceptance
 and the final source audit must cover both query values and arbitrary incoming
 operation masks before delivery; a query-false premise cannot replace this work.
 
+The subsequent [generic binding repair peer review](reviews/review-generic-binding-repair-0667a06a76.md)
+accepts the inspected full-operand model, typed source tree, text declaration
+equations and original-read recovery through `0667a06a76`. It identifies no
+new material generic finding. Its retained focused audit does not cover the
+complete physical adapters or actual-token aggregate; those checks, the
+public source endpoints and final independent acceptance remain outstanding.
+
 ## Packed source and initializer correspondence review — 2026-12-04
 
 The [independent packed-source review](reviews/review-packed-procedure-effects-577b6e5483.md)
