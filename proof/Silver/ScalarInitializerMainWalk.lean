@@ -26,7 +26,7 @@ structure Cursor where
   parser : ParserState
   facts : Facts
   functions : Prefix
-  procedures : ScalarProcedures.Environment
+  procedures : ScalarProcedures.LocalTable
 
 /-- Main selects these alternatives by running the original declarations on
 the physical array interval store of this cursor. Each zero result retains
@@ -174,8 +174,8 @@ inductive Step (p : Program) : Cursor → Cursor → Option Declaration → Opti
       p.choose s = some (.procedure next) →
       Ordinary.ProcedureAt d s.parser p.arguments s.functions s.procedures
         (procedureHeaderFrame d.file.prefixBytes s.parser p.arguments) lengths after →
-      Ordinary.ProcedureObservations p.procedure d.file.prefixBytes s.parser p.arguments d.locals.control d.bound d.ready after.scan →
-      Step p s {s with parser := next, procedures := d.append s.functions s.procedures} none
+      Ordinary.ProcedureObservations p.procedure d.file.prefixBytes s.parser p.arguments d.locals.control d.bound d.ready after →
+      Step p s {s with parser := next, procedures := d.append s.functions s.procedures after} none
         (MainDispatch.procedureChecks d p.arguments (procedureHeaderFrame d.file.prefixBytes s.parser p.arguments) s.functions)
   | expression {s body next} : ExpressionAt p s body →
       p.choose s = some (.function next) →

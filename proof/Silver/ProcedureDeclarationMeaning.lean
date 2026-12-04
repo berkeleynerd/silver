@@ -625,7 +625,8 @@ theorem ProcedureBodySource.checked {text frame first after arguments definition
     have base : ScalarMetadata.BaseReady context.scalarNames context.declarationCount :=
       frames.contextReady.toBaseReady
     have path : scan.facts.path = ScalarFunctions.entryContext := by
-      change initialFacts context.hasArguments = ScalarFunctions.entryContext
+      change initialFacts (context.hasArguments || false) = ScalarFunctions.entryContext
+      rw [Bool.or_false]
       exact (congrArg initialFacts noArguments).trans rfl
     have bounded : scan.facts.path.Bounded := by
       rw [path]
