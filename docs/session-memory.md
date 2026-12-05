@@ -1,5 +1,24 @@
 # Session memory
 
+## 2026-12-05 — Pause procedure-effects work after current tasks
+
+The owner instructed **“Let's pause work once the current agents complete their
+current tasks.”** Finish the current bounded agent tasks and already-running
+checks, retain their actual outcomes and save handoffs. Start no new repair
+stream, validation run or implementation unit. Productive in-flight jobs keep
+their inputs, caches and existing terminal observers; their completion does not
+authorize an automatic retry or a further checkpoint.
+
+[#445](https://github.com/berkeleynerd/silver/issues/445), its milestone 30
+increments and findings remain unfinished in
+[draft PR #482](https://github.com/berkeleynerd/silver/pull/482). The newly confirmed
+retained-package argument-world defect
+[#505](https://github.com/berkeleynerd/silver/issues/505) is recorded for the next
+session; its repair has not started. Resume implementation only on the owner's
+instruction. Feature merge remains a separate decision. The eight-CPU ceiling,
+Oracle requirements and stop-Worca instruction remain unchanged. CLI memory is
+disabled and was not updated.
+
 ## 2026-12-04 — Procedure output and argument effects selected
 
 After the scalar-expression delivery and outstanding-work promotion, the owner
