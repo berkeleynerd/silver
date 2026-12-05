@@ -21,7 +21,7 @@ theorem ProcedurePrefixAt.meaning {text readFrame declarationCount frame index a
     (compatible : ScalarMetadata.OverlayCompatible (procedurePrefixContext readFrame declarationCount).scalarNames
       declarationCount (procedurePrefixFacts readFrame declarationCount))
     (bounded : (procedurePrefixFacts readFrame declarationCount).path.Bounded) :
-    (∀ actual ∈ actuals, actual.Readable (procedurePrefixContext readFrame declarationCount).hasArguments
+    (∀ actual ∈ actuals, actual.Readable (procedurePrefixContext readFrame declarationCount).argumentEffectsAllowed
       (procedurePrefixContext readFrame declarationCount).names.shape
       (ArrayBindings.booleanAnalysis (procedurePrefixContext readFrame declarationCount).arrayNames
         (BooleanBindings.analysis (procedurePrefixContext readFrame declarationCount).booleanNames))) ∧
@@ -363,7 +363,7 @@ theorem ProcedurePrefixAt.sequential_eq_frozen {text readFrame declarationCount 
     readFrame.scalarNames.length readFrame.booleanNames.length integers booleans target member
   cases target with
   | integer identity bounds =>
-      refine ⟨by simpa only [targetCell, procedurePrefixContext, contextOf, ScalarExpression.bodyEnvironment_length] using outside, ?_⟩
+      refine ⟨by simpa only [targetCell, procedurePrefixContext, contextOf, contextFor, ScalarExpression.bodyEnvironment_length] using outside, ?_⟩
       intro item present
       have nonempty : readFrame.arrayNames.names ≠ [] := fun empty => by
         change item ∈ readFrame.arrayNames.names at present

@@ -28,7 +28,7 @@ theorem original_input {file : OriginalFile} (s : Sources file) {c : Site} {p f}
     (positive : (payloadBody.eval c (originalRead s) p f).after ≠ 0) :
     ∃ a, originalArgument s c p f = some a ∧ p < a.after ∧ a.after ≤ file.prefixBytes.length + 1 ∧
       payloadBody.eval c (originalRead s) p f =
-        {first := p, after := a.after, reads := (ReadEffects.complete ⟨c.ctx, c.catalog, none⟩ a.value.term a.value.nested).stateReads} := by
+        Actual.ofInput p (NativeInput.parsedResult ⟨c.ctx, c.catalog, none⟩ a) := by
   let value := c.input (originalRead s) p f NativeInput.ordinary
   obtain ⟨present, row⟩ := input_rows input positive
   have projection : value = NativeInput.projected ⟨c.ctx, c.catalog, none⟩ (originalArgument s c p f) :=
@@ -48,9 +48,7 @@ theorem original_input {file : OriginalFile} (s : Sources file) {c : Site} {p f}
       unfold originalArgument NativeInput.readAt at parsed
       exact parsed
     have span := grammar.bounds bounded ((grammar.recognizes _ _ _ bounded).mp read)
-    change payloadBody.eval c (originalRead s) p f = {first := p, after := value.after, reads := value.reads.stateReads} at row
-    rw [same] at row
-    exact ⟨a, rfl, span.1, span.2, row⟩
+    exact ⟨a, rfl, span.1, span.2, row.trans (congrArg (Actual.ofInput p) same)⟩
 
 theorem target_span {c : Site} {p f} (bounded : p ≤ c.text.bytes.length + 1) (present : (c.target p f).after ≠ 0) :
     p < (c.target p f).after ∧ (c.target p f).after ≤ c.text.bytes.length + 1 := by

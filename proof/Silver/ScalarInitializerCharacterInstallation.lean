@@ -34,8 +34,8 @@ theorem characterInstallation {file : OriginalFile} {ctx state before} {s : Scop
     (bound : state.position ≤ file.prefixBytes.length + 1) (arguments : Bool) :
     let native := NativeTextObjects.characterResult (readers file) file.prefixBytes state before.cells s.catalog
     let source := NativeTextObjects.characterValueOf (NativeTextObjects.operand file state before ctx s .character (storedReaders file ctx s state before))
-    NativeObjects.CharacterInstallation file.prefixBytes state arguments native.toValueResult
-      (if (NativeTextObjects.character (readers file) file.prefixBytes state before.cells arguments s.catalog).position ≠ 0 then source else invalidValue) := by
+    NativeObjects.CharacterInstallation file.prefixBytes state arguments native
+      (if (NativeTextObjects.character (readers file) file.prefixBytes state before.cells arguments s.catalog).position ≠ 0 then source else invalidValue.withNoReads) := by
   apply NativeObjects.CharacterInstallation.of_native
   intro allowed
   have positive : (NativeTextObjects.characterResult (readers file) file.prefixBytes state before.cells s.catalog).after ≠ 0 :=
@@ -47,8 +47,9 @@ theorem characterInstallation {file : OriginalFile} {ctx state before} {s : Scop
     exact characterAtZero _ _ _
   have name := newNameAllowed_span _ _ _ _ _ (characterName allowed)
   have earlier := TextKind.valueFirst_after .character bound name.2 valueStart
-  obtain ⟨v, estimate, read, _, fields⟩ := characterOperand original stored layout same (Nat.le_trans start (Nat.le_of_lt earlier)) positive
+  obtain ⟨v, estimate, read, _, reads, fields⟩ := characterOperand original stored layout same (Nat.le_trans start (Nat.le_of_lt earlier)) positive
   rw [read]
-  exact fields
+  have installed := congr (congrArg ValueResult.withReads fields) reads
+  exact installed
 
 end Silver.ScalarFunctions.Initializers.PhysicalText

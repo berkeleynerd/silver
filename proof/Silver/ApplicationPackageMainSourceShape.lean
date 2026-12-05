@@ -17,9 +17,18 @@ structure Meaning (implementation : List String) (calls : PackageMain.Calls) : P
   evaluation : ∀ locals : ApplicationNative.Locals,
     PackageMain.eval calls locals =
       PackageMain.result calls (locals .bundle "sources") (locals .state "exports") (locals .metadata "info")
+  acceptedReports : ∀ (info : PackageBindings.Metadata) (frame : Compose.ParserState)
+      (loaded : Bool) (out : ApplicationPackages.ApplicationScan) (op : Names.Operation),
+    let result := PackageMain.acceptedResult info frame loaded out
+    result.mainOwnDirectUses.get op = (frame.directUses.get op || out.completedEffects.directUses.get op) ∧
+      (result.mainDirectUses.get op = true ↔ result.mainOwnDirectUses.get op = true ∨
+        ∃ item ∈ frame.procedures.items, item.effects.directUses.get op = true) ∧
+      result.mainIOLoaded = loaded
 
 theorem checked_meaning {implementation : List String} (source : Checked implementation)
-    (calls : PackageMain.Calls) : Meaning implementation calls :=
-  ⟨source, PackageMain.eval_result calls⟩
+    (calls : PackageMain.Calls) : Meaning implementation calls := by
+  refine ⟨source, PackageMain.eval_result calls, ?_⟩
+  intro info frame loaded out op
+  exact ⟨Names.OperationSet.get_union .., ProcedureBindings.unitUses_member .., rfl⟩
 
 end Silver.ApplicationPackageMain.Native.SourceChecks

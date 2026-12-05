@@ -14,6 +14,10 @@ noncomputable def tested {file} (p : OriginalBody file) (scope : Scope) (state :
 noncomputable def positiveScan {file} (p : OriginalBody file) (scope : Scope) (state : Statement.Arms) :=
   Guard.branch scope.text state.value (tested p scope state)
 
+theorem positiveScan_permission {file} (p : OriginalBody file) (scope : Scope) (state : Statement.Arms) :
+    (positiveScan p scope state).allowProcedureCalls = state.value.allowProcedureCalls := by
+  simp only [positiveScan, Guard.branch, ApplicationScan.withReadEffect]
+
 structure Visit {file} (p : OriginalBody file) (child : Tail) (scope : Scope) (state : Statement.Arms)
     (arm : Statement.ReadArm) : Prop where
   condition : (tested p scope state).1.after ≠ 0

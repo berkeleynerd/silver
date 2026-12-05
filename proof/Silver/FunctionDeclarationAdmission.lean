@@ -31,14 +31,21 @@ def hiddenOuter (text : Source) (state : ParserState) : HiddenMarks :=
    state.hiding.booleanHidden || hiddenWord text state "boolean",
    state.hiding.characterHidden || hiddenWord text state "character",
    state.hiding.trueHidden || hiddenWord text state "true",
-   state.hiding.falseHidden || hiddenWord text state "false"⟩
+   state.hiding.falseHidden || hiddenWord text state "false",
+   state.hiding.ioHidden || hiddenWord text state "silver_io",
+   state.hiding.argumentsHidden || hiddenWord text state "silver_arguments",
+   Names.OperationSet.ofFunction fun op => state.hiding.hiddenCalls.get op || hiddenWord text state op.name⟩
 
 def hideName (text : Source) (flags : HiddenMarks) (first after : Nat) : HiddenMarks :=
   ⟨flags.integerHidden || nameIs text first after ("integer".toList.map Char.toNat),
    flags.booleanHidden || nameIs text first after ("boolean".toList.map Char.toNat),
    flags.characterHidden || nameIs text first after ("character".toList.map Char.toNat),
    flags.trueHidden || nameIs text first after ("true".toList.map Char.toNat),
-   flags.falseHidden || nameIs text first after ("false".toList.map Char.toNat)⟩
+   flags.falseHidden || nameIs text first after ("false".toList.map Char.toNat),
+   flags.ioHidden || nameIs text first after ("silver_io".toList.map Char.toNat),
+   flags.argumentsHidden || nameIs text first after ("silver_arguments".toList.map Char.toNat),
+   Names.OperationSet.ofFunction fun op => flags.hiddenCalls.get op ||
+     nameIs text first after (op.name.toList.map Char.toNat)⟩
 
 structure FunctionTypeResult where
   after : Nat

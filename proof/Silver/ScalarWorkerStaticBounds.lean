@@ -3,6 +3,7 @@ module
 public import Silver.ScalarCallPhysicalLibrary
 public import Silver.ComposeScalarDenotations
 public import Silver.ComposeArrayTypeDenotations
+public import Silver.ProcedureContextOperations
 public import Silver.ScalarInitializerNativeInteger
 
 @[expose] public section
@@ -124,6 +125,54 @@ theorem subtype_eq (lib : PhysicalLibrary) {text state arguments}
   simp only [Bool.decide_coe, Bool.decide_or, Bool.or_assoc]
   all_goals rfl
 
+/-- At a zero cursor the physical header supplies the complete invalid state.
+Otherwise qualified lookup receives both prefix flags from the declaration. -/
+theorem subtype_context_prefixes (lib : PhysicalLibrary) (text : Source) (scan : Predicate.ScanResult)
+    (arguments procedureEffects : Bool) (valid : ScalarExpression.Native.ValidText text)
+    (named : ScalarExpression.ValidEnvironment text scan.state.scalarNames)
+    (metadata : ArrayBindings.ValidTable text scan.state.arrayNames.table) :
+    let parts := subtypeDeclarationParts text scan.state
+    let updated := subtype lib.toPhysicalWorkers text scan.state arguments
+    let context := Predicate.contextFor {scan with state := updated} procedureEffects
+    if updated.position = 0 then
+      updated = invalidState ∧ context.ioHidden = false ∧ context.argumentsHidden = false
+    else
+      context.ioHidden = (scan.state.hiding.ioHidden ||
+        Named.nameIs text parts.first parts.after ("silver_io".toList.map Char.toNat)) ∧
+      context.argumentsHidden = (scan.state.hiding.argumentsHidden ||
+        Named.nameIs text parts.first parts.after ("silver_arguments".toList.map Char.toNat)) := by
+  rw [subtype_eq lib valid named metadata]
+  dsimp only
+  split
+  · rename_i zero
+    have canonical : subtypeDeclarationAt text scan.state arguments = invalidState := by
+      dsimp only [subtypeDeclarationAt] at zero ⊢
+      generalize subtypeDeclarationParts text scan.state = parts at zero ⊢
+      split at zero
+      · rename_i rejected
+        exact if_pos rejected
+      · rename_i allowed
+        change parts.following = 0 at zero
+        simp [zero] at allowed
+    exact ⟨canonical, congrArg (fun state : ParserState => state.hiding.ioHidden) canonical,
+      congrArg (fun state : ParserState => state.hiding.argumentsHidden) canonical⟩
+  · rename_i accepted
+    have stateEq := subtype_declaration_state (subtype_declaration_sound text scan.state arguments accepted)
+    exact ⟨congrArg (fun state : ParserState => state.hiding.ioHidden) stateEq,
+      congrArg (fun state : ParserState => state.hiding.argumentsHidden) stateEq⟩
+
+/-- Clearing the flag installed by this subtype would make the same
+qualified validity query visible at the same cursor. -/
+theorem subtype_hides_qualified_arguments :
+    let clause := "with Silver_Arguments; "
+    let text := (clause ++ "subtype Silver_Arguments is Integer range 0 .. 1; " ++
+      "Silver_Arguments.Input_Is_Valid").toList.map Char.toNat
+    let state := subtypeDeclarationAt text {initialState with position := clause.length + 1} false
+    let context := Predicate.contextFor {state := state} true
+    let visible := {context with argumentsHidden := false}
+    state.position ≠ 0 ∧ context.callAfter text state.position .validity = 0 ∧
+      visible.callAfter text state.position .validity = text.length + 1 := by decide +kernel
+
 /-- The same source constraint supplies the complete Integer declaration
 header; the initializer cursor is computed from its actual returned cursor. -/
 def integerHeader (w : PhysicalWorkers) (text : Source) (state : ParserState) : IntegerHeader :=
@@ -148,7 +197,7 @@ def integerDeclaration (w : PhysicalWorkers) (read : NativeInteger.Reader) (text
     (arguments : Bool) (catalog : Visibility.Catalog) : ParserState :=
   let h := integerHeader w text state
   let v := NativeInteger.initializer read text state cells h.valueFirst h.name.first h.name.after catalog
-  (NativeInteger.Frame.mk text state arguments h ⟨v.after, v.bounds, v.isStatic⟩).run
+  (NativeInteger.Frame.mk text state arguments h (NativeInteger.Operand.ofResult v)).run
 
 theorem integerDeclaration_eq (lib : PhysicalLibrary) (read : NativeInteger.Reader)
     {text state cells arguments catalog}

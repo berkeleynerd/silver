@@ -19,69 +19,74 @@ structure ProcedureInitializationSource (text : Source) (frame : ParserState) (a
   locals : FunctionLocalsAt text arguments frame integers booleans checks booleanChecks
     (functionLocals text frame arguments)
   inputs : ProcedureInputFramesAt (functionLocals text frame arguments)
-    (functionLocals text frame arguments).firstProcedureParameter
-    (procedureInputFrame text (functionLocals text frame arguments))
+    (procedureFormalStart (functionLocals text frame arguments))
+    (procedureSourceBound text frame arguments)
   prefixRead : ProcedurePrefixAt text (procedureSourceStart text frame arguments)
     (functionLocals text frame arguments).scalarNames.length (procedureSourceStart text frame arguments)
-    (procedureSourceStart text frame arguments).firstProcedureParameter actuals (procedureSourceReady text frame arguments)
+    (procedureFormalStart (procedureSourceStart text frame arguments)) actuals (procedureSourceReady text frame arguments)
 
 theorem procedureBodyAt_initialization {text outer frame first after arguments}
     (textValid : Expressions.ValidText text) (valid : Expressions.ValidState text frame)
-    (positive : 0 < frame.firstProcedureParameter)
     (accepted : (procedureBodyAt text outer frame first after arguments).position ≠ 0) :
     ∃ integers booleans checks booleanChecks actuals,
       ProcedureInitializationSource text frame arguments integers booleans checks booleanChecks actuals := by
   have stages := procedureBodyAt_stages accepted
   obtain ⟨integers, booleans, checks, booleanChecks, locals⟩ := functionLocals_reading textValid valid stages.locals
-  have inputs := procedureInputFrames_reading stages.inputs
-  have firstPositive : 0 < (functionLocals text frame arguments).firstProcedureParameter := by
-    rw [locals.preserves.firstProcedureParameter]
-    exact positive
-  have boundValid := inputs.valid (locals.valid valid) firstPositive
-  have names : Expressions.ValidNames text (procedureSourceStart text frame arguments).names := boundValid.2.1
-  obtain ⟨actuals, prefixRead⟩ := procedurePrefix_reading
-    (readFrame := procedureSourceStart text frame arguments) textValid names stages.prefixReady
-  exact ⟨integers, booleans, checks, booleanChecks, actuals, locals, inputs, prefixRead⟩
-
-def procedureNameFirst (text : Source) (state : ParserState) : Nat :=
-  skipAt text (fixedAfter text state.position "procedure" true)
-
-def procedureNameAfter (text : Source) (state : ParserState) : Nat := nameAfter text (procedureNameFirst text state)
-
-def procedureHeaderRejected (text : Source) (state : ParserState) (arguments : Bool) : Prop :=
-  fixedAfter text state.position "procedure" true = 0 ∨
-    fixedAfter text (procedureNameAfter text state) "(" false = 0 ∨ state.pure ∨
-    !newNameAllowed text state (procedureNameFirst text state) (procedureNameAfter text state) arguments ∨
-    state.procedures.items.length = ProcedureBindings.maxProcedures ∨
-    state.procedures.parameters.length = ProcedureBindings.maxFormals
-
-instance (text : Source) (state : ParserState) (arguments : Bool) :
-    Decidable (procedureHeaderRejected text state arguments) := inferInstanceAs (Decidable (_ ∨ _))
-
-def procedureHeaderInitial (text : Source) (state : ParserState) : ParserState :=
-  {initialState with
-    position := fixedAfter text (procedureNameAfter text state) "(" false, pure := true,
-    contextFirst := state.contextFirst, packageFirst := state.packageFirst,
-    packageAfter := state.packageAfter,
-    subtypeNames := state.subtypeNames, functions := state.functions, procedures := state.procedures,
-    arrayNames := {types := state.arrayNames.types},
-    «hiding» := hideName text (hiddenOuter text state) (procedureNameFirst text state) (procedureNameAfter text state),
-    firstProcedureParameter := state.procedures.parameters.length + 1}
-
-def procedureHeaderParameters (text : Source) (state : ParserState) (arguments : Bool) : ParserState :=
-  procedureParametersAt text (procedureHeaderInitial text state) arguments
-
-def procedureHeaderFrame (text : Source) (state : ParserState) (arguments : Bool) : ParserState :=
-  {procedureHeaderParameters text state arguments with
-    position := fixedAfter text (procedureHeaderParameters text state arguments).position "is" true}
+  let localFrame := functionLocals text frame arguments
+  let start := procedureSourceStart text frame arguments
+  have first := locals.preserves.firstProcedureParameter
+  by_cases bare : procedureFormalCount frame = 0
+  · have zero := (procedureFormalCount_zero frame).mp bare
+    have bound : procedureSourceBound text frame arguments = localFrame := ite_eq_left bare
+    have ready : procedureSourceReady text frame arguments = start := ite_eq_left bare
+    have startZero : start.firstProcedureParameter = 0 := by
+      change (procedureSourceBound text frame arguments).firstProcedureParameter = 0
+      rw [bound]; exact first.trans zero
+    refine ⟨integers, booleans, checks, booleanChecks, [], locals, ?_, ?_⟩
+    · rw [bound]
+      exact .bare stages.locals (first.trans zero)
+    · change ProcedurePrefixAt text start localFrame.scalarNames.length start
+        (procedureFormalStart start) [] (procedureSourceReady text frame arguments)
+      rw [ready]
+      apply ProcedurePrefixAt.done
+      · rw [← ready]
+        exact stages.prefixReady
+      · simp [procedureFormalStart, startZero]
+  · have nonzero : frame.firstProcedureParameter ≠ 0 := fun zero => bare ((procedureFormalCount_zero frame).mpr zero)
+    have localNonzero : localFrame.firstProcedureParameter ≠ 0 := fun zero => nonzero (first.symm.trans zero)
+    have bound : procedureSourceBound text frame arguments = procedureInputFrame text localFrame := ite_eq_right bare
+    have acceptedInputs : (procedureInputFrame text localFrame).position ≠ 0 := bound ▸ stages.inputs
+    have inputs : ProcedureInputFramesAt localFrame localFrame.firstProcedureParameter (procedureInputFrame text localFrame) :=
+      procedureInputFrames_reading acceptedInputs
+    have boundValid := inputs.valid (locals.valid valid) (Nat.pos_of_ne_zero localNonzero)
+    have startFirst : start.firstProcedureParameter = localFrame.firstProcedureParameter := by
+      change (procedureSourceBound text frame arguments).firstProcedureParameter = _
+      rw [bound, inputs.fields]
+    have startNonzero : start.firstProcedureParameter ≠ 0 := fun zero => localNonzero (startFirst.symm.trans zero)
+    have ready : procedureSourceReady text frame arguments = procedurePrefix text start localFrame.scalarNames.length := ite_eq_right bare
+    have names : Expressions.ValidNames text start.names := by
+      change Expressions.ValidNames text (procedureSourceBound text frame arguments).names
+      rw [bound]; exact boundValid.2.1
+    have prefixAccepted : (procedurePrefix text start localFrame.scalarNames.length).position ≠ 0 := by
+      rw [← ready]
+      exact stages.prefixReady
+    obtain ⟨actuals, prefixRead⟩ := procedurePrefix_reading (readFrame := start) (frame := start)
+      (index := start.firstProcedureParameter) (declarationCount := localFrame.scalarNames.length)
+      textValid names prefixAccepted
+    refine ⟨integers, booleans, checks, booleanChecks, actuals, locals, ?_, ?_⟩
+    · change ProcedureInputFramesAt localFrame (procedureFormalStart localFrame)
+        (procedureSourceBound text frame arguments)
+      rw [bound, procedureFormalStart, ite_eq_right localNonzero]
+      exact inputs
+    · change ProcedurePrefixAt text start localFrame.scalarNames.length start
+        (procedureFormalStart start) actuals (procedureSourceReady text frame arguments)
+      rw [ready, procedureFormalStart, ite_eq_right startNonzero]
+      exact prefixRead
 
 structure ProcedureHeaderStages (text : Source) (state : ParserState) (arguments : Bool) : Prop where
   allowed : ¬procedureHeaderRejected text state arguments
   parameters : (procedureHeaderParameters text state arguments).position ≠ 0
   bodyStart : (procedureHeaderFrame text state arguments).position ≠ 0
-  writable : ((procedureHeaderParameters text state arguments).procedures.parameters.drop
-    ((procedureHeaderParameters text state arguments).firstProcedureParameter - 1)).any
-      (fun parameter => parameter.mode != .input) = true
   body : (procedureBodyAt text state (procedureHeaderFrame text state arguments)
     (procedureNameFirst text state) (procedureNameAfter text state) arguments).position ≠ 0
   equation : procedureDeclarationAt text state arguments =
@@ -101,18 +106,8 @@ theorem procedureDeclarationAt_stages {text state arguments}
       split at accepted
       · exact False.elim (accepted rfl)
       · rename_i ready
-        refine ⟨allowed, parameters, fun zero => ready (.inl zero), ?_, accepted, ?_⟩
-        · apply Bool.of_not_eq_false
-          intro bad
-          apply ready
-          right
-          change (!((procedureHeaderParameters text state arguments).procedures.parameters.drop
-            ((procedureHeaderParameters text state arguments).firstProcedureParameter - 1)).any
-            (fun parameter => parameter.mode != .input)) = true
-          rw [bad]
-          rfl
-        · dsimp only [procedureDeclarationAt]
-          rw [ite_eq_right allowed, ite_eq_right parameters, ite_eq_right ready]
-          rfl
+        refine ⟨allowed, parameters, ready, accepted, ?_⟩
+        dsimp only [procedureDeclarationAt]
+        rw [ite_eq_right allowed, ite_eq_right parameters, ite_eq_right ready]
 
 end Silver.Compose

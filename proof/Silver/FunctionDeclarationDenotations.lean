@@ -66,7 +66,8 @@ theorem functionBody_model (text : Source) (outer frame : ParserState) (first af
   simp [functionBodyBody, Command.eval, Expr.eval, apply2, apply3, apply4, apply5, apply6,
     Frame.locals, Locals.set, modelCalls, Field.get, StateField.set, Token.shell,
     tokenAfter, ShellToken.word, ShellToken.symbol, functionBodyAt, Bool.or_eq_true, or_assoc, IntegerSubtypes.CallHiding.add,
-    Names.Operation.name, nativeContextOf, Predicate.Native.Context.model, Predicate.contextOf]
+    Names.Operation.name, nativeContextOf, Predicate.Native.Context.ofScan, Predicate.Native.Context.model,
+    Predicate.contextOf, Predicate.contextFor]
 
 /-- The generic body helper forwards both catalogs. The function body's source
 tree supplies empty procedure metadata, while its declaration frame retains the

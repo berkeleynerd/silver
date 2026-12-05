@@ -312,31 +312,33 @@ end Silver.Predicate.Native.ScalarHelpers
 namespace Silver.Predicate.Adapter
 
 def Expr.prefix : Expr α → Bool
-  | .scan | .body | .context | .original | .result | .position
+  | .procedureEffects | .fullResult | .fullBody | .scan | .body | .context | .original | .result | .position
   | .token | .stop | .field _ _ | .stopValue _ | .initial _ | .initialFlow _
   | .nameCount _ | .completed _ | .bodyEnvironment _ | .takeToken _ _ | .invalid
-  | .contextOf _ | .bodyOf _ | .expand _ _ _ | .read _ _ _ _ _ => true
-  | .truth _ | .number _ | .zero _ | .nonzero _ | .not _ | .or _ _ | .orElse _ _
+  | .contextOf _ | .bodyOf _ | .contextFor _ _ | .withOuter _ _ | .unionUses _ _
+  | .completedUses _ | .requiresArguments _ | .mainCatalog _ | .expand _ _ _ | .read _ _ _ _ _ => true
+  | .truth _ | .number _ | .zero _ | .nonzero _ | .not _ | .or _ _ | .orElse _ _ | .andThen _ _ | .group _
   | .tokenEqual _ | .choose _ _ _ | .contextValue ..
-  | .bodyValue _ _ _ _ _ _ _ | .stateValue _ _ _ _ _ _ _ _ _ | .scanValue _ _ _
+  | .bodyValue _ _ _ _ _ _ _ | .stateValue .. | .scanValue _ _ _
   | .bodyToken _ _ | .stopCase _ _ _ _ => false
 
 def Expr.primary : Expr α → Bool
-  | .scan | .body | .context | .truth _ | .number _ | .original
+  | .procedureEffects | .fullResult | .fullBody | .scan | .body | .context | .truth _ | .number _ | .original
   | .result | .position | .token | .stop | .field _ _ | .stopValue _
   | .choose _ _ _ | .initial _ | .initialFlow _ | .nameCount _ | .completed _
   | .bodyEnvironment _ | .contextValue ..
-  | .bodyValue _ _ _ _ _ _ _ | .stateValue _ _ _ _ _ _ _ _ _ | .scanValue _ _ _
+  | .bodyValue _ _ _ _ _ _ _ | .stateValue .. | .scanValue _ _ _
   | .bodyToken _ _ | .takeToken _ _ | .invalid | .contextOf _ | .bodyOf _
-  | .expand _ _ _ | .read _ _ _ _ _ | .stopCase _ _ _ _ => true
-  | .zero _ | .nonzero _ | .not _ | .or _ _ | .orElse _ _ | .tokenEqual _ => false
+  | .expand _ _ _ | .read _ _ _ _ _ | .contextFor _ _ | .withOuter _ _ | .unionUses _ _
+  | .completedUses _ | .requiresArguments _ | .mainCatalog _ | .group _ | .stopCase _ _ _ _ => true
+  | .zero _ | .nonzero _ | .not _ | .or _ _ | .orElse _ _ | .andThen _ _ | .tokenEqual _ => false
 
 def Expr.relation (value : Expr α) : Bool := value.primary || match value with
   | .zero _ | .nonzero _ | .not _ | .tokenEqual _ => true
   | _ => false
 
 def Expr.expression (value : Expr α) : Bool := value.relation || match value with
-  | .or _ _ | .orElse _ _ => true
+  | .or _ _ | .orElse _ _ | .andThen _ _ => true
   | _ => false
 
 /-- Ada permits nesting of the same logical operator; eager and short-circuit
@@ -349,35 +351,47 @@ def Expr.shortOrOperand (value : Expr α) : Bool := value.relation || match valu
   | .orElse _ _ => true
   | _ => false
 
+def Expr.shortAndOperand (value : Expr α) : Bool := value.relation || match value with
+  | .andThen _ _ => true
+  | _ => false
+
 def Expr.wellFormed : Expr α → Bool
-  | .scan | .body | .context | .truth _ | .number _ | .original
+  | .procedureEffects | .fullResult | .fullBody | .scan | .body | .context | .truth _ | .number _ | .original
   | .result | .position | .token | .stop | .tokenEqual _ | .stopValue _ | .invalid => true
   | .field _ value | .nameCount value => value.prefix && value.wellFormed
   | .zero value | .nonzero value | .not value =>
       value.primary && value.wellFormed
+  | .andThen left right => left.shortAndOperand && right.shortAndOperand && left.wellFormed && right.wellFormed
+  | .group value => value.expression && value.wellFormed
   | .orElse left right => left.shortOrOperand && right.shortOrOperand && left.wellFormed && right.wellFormed
   | .or left right => left.eagerOrOperand && right.eagerOrOperand && left.wellFormed && right.wellFormed
   | .choose test yes no => test.expression && yes.expression && no.expression &&
       test.wellFormed && yes.wellFormed && no.wellFormed
   | .initial value | .initialFlow value | .completed value | .bodyEnvironment value
+  | .completedUses value | .requiresArguments value | .mainCatalog value
   | .contextOf value | .bodyOf value => value.expression && value.wellFormed
-  | .contextValue names scalarNames arrayNames hidden booleans trueHidden falseHidden pure integerHidden elaborating maskFirst maskAfter count first after unitFirst packageFirst packageAfter =>
+  | .contextFor scanExpr mode => scanExpr.expression && mode.expression && scanExpr.wellFormed && mode.wellFormed
+  | .withOuter hidden outer => hidden.expression && outer.expression && hidden.wellFormed && outer.wellFormed
+  | .unionUses left right => left.expression && right.expression && left.wellFormed && right.wellFormed
+  | .contextValue names scalarNames arrayNames hidden booleans trueHidden falseHidden pure integerHidden elaborating maskFirst maskAfter count first after unitFirst packageFirst packageAfter ioHidden argumentsHidden effects =>
       names.expression && scalarNames.expression && arrayNames.expression && hidden.expression && booleans.expression &&
       trueHidden.expression && falseHidden.expression && pure.expression && integerHidden.expression && elaborating.expression && maskFirst.expression &&
       maskAfter.expression && count.expression && first.expression && after.expression &&
       unitFirst.expression && packageFirst.expression && packageAfter.expression &&
+      ioHidden.expression && argumentsHidden.expression && effects.expression &&
       names.wellFormed && scalarNames.wellFormed && arrayNames.wellFormed && hidden.wellFormed && booleans.wellFormed &&
       trueHidden.wellFormed && falseHidden.wellFormed && pure.wellFormed && integerHidden.wellFormed && elaborating.wellFormed && maskFirst.wellFormed &&
       maskAfter.wellFormed && count.wellFormed && first.wellFormed && after.wellFormed &&
-      unitFirst.wellFormed && packageFirst.wellFormed && packageAfter.wellFormed
+      unitFirst.wellFormed && packageFirst.wellFormed && packageAfter.wellFormed &&
+      ioHidden.wellFormed && argumentsHidden.wellFormed && effects.wellFormed
   | .bodyValue count facts pos target capacity assigned output =>
       count.expression && facts.expression && pos.expression && target.expression && capacity.expression &&
       assigned.expression && output.expression && count.wellFormed && facts.wellFormed && pos.wellFormed &&
       target.wellFormed && capacity.wellFormed && assigned.wellFormed && output.wellFormed
-  | .stateValue originalExpr pos names scalarNames booleans first after target capacity =>
-      originalExpr.expression && pos.expression && names.expression && scalarNames.expression &&
+  | .stateValue originalExpr pos uses names scalarNames booleans first after target capacity =>
+      originalExpr.expression && pos.expression && uses.expression && names.expression && scalarNames.expression &&
       booleans.expression && first.expression && after.expression && target.expression && capacity.expression &&
-      originalExpr.wellFormed && pos.wellFormed && names.wellFormed && scalarNames.wellFormed &&
+      originalExpr.wellFormed && pos.wellFormed && uses.wellFormed && names.wellFormed && scalarNames.wellFormed &&
       booleans.wellFormed && first.wellFormed && after.wellFormed && target.wellFormed && capacity.wellFormed
   | .scanValue state assigned output => state.expression && assigned.expression && output.expression &&
       state.wellFormed && assigned.wellFormed && output.wellFormed
@@ -428,7 +442,7 @@ theorem selected_prefixes :
     (Expr.field .bodyPosition (.choose atom .body .body)).wellFormed = false ∧
     (Expr.field .bodyPosition (.bodyToken .body .token)).wellFormed = false ∧
     (Expr.bodyToken (.choose atom .body .body) .token).wellFormed = false ∧
-    (Expr.field .bodyPosition (.read .context .body .stop (.field .stateFunctions (.field .scanState .scan)) (.field .stateProcedures (.field .scanState .scan)))).wellFormed = true ∧
+    (Expr.field .bodyPosition (.read .context .body .stop (.mainCatalog (.field .scanState .scan)) (.field .stateProcedures (.field .scanState .scan)))).wellFormed = true ∧
     (Expr.field .statePosition (.field .scanState .scan)).wellFormed = true := by decide +kernel
 
 theorem categories_and_nested_children :

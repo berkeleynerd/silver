@@ -105,7 +105,7 @@ complete checked body contract applies afresh to every iteration and keeps
 the caller's actual argument/rejection flags. -/
 theorem Header.run_sound {file : OriginalFile} {ctx inner : ParseContext}
     {schema : StateSchema} {layout : FrameLayout} {env : Statements.Environment} {reference : Frame}
-    {before after : Flow} {index identity : Nat} {header : Header}
+    {before after : Flow} {possibleOutput : Bool} {index identity : Nat} {header : Header}
     {body : Runtime → Option Runtime} {state : Runtime}
     (operands : header.Operands file ctx)
     (checked : header.check ctx (env.functions.bodies reference) before index = true)
@@ -116,11 +116,11 @@ theorem Header.run_sound {file : OriginalFile} {ctx inner : ParseContext}
     (names : inner.names.shape = ctx.names.shape)
     (bodySound : ∀ current, current.Fits inner layout schema (header.entry ctx before index) →
       ∃ result, body current = some result ∧ result.Fits inner layout schema after ∧
-        Progress inner.analysis layout current result)
+        Progress inner.analysis layout current result possibleOutput)
     (fits : state.Fits ctx layout schema before) :
     ∃ result, header.run ctx env layout index body state = some result ∧
       result.Fits ctx layout schema (header.exit ctx before after) ∧
-      Progress ctx.analysis layout state result := by
+      Progress ctx.analysis layout state result possibleOutput := by
   cases header with
   | counted reverse lower upper =>
     have both := Bool.and_eq_true_iff.mp checked

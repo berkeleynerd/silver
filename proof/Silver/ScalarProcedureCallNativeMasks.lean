@@ -60,7 +60,7 @@ private theorem finish_masks (c : Invocation) (parsed : Frame) (checked : Applic
   cases id : c.id with
   | localProcedure => rfl
   | libraryProcedure i =>
-    let initial : ApplicationScan := {checked with
+    let initial : ApplicationScan := {c.applyEffects checked with
       reads := stateUnion checked.reads ((Identity.libraryProcedure i).hiddenReads c.site.catalog.library)
       writes := stateUnion checked.writes parsed.writes}
     exact reset_fold_masks c.site parsed.writes (List.range' 1 c.site.catalog.library.states.length) initial

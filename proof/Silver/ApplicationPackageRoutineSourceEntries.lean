@@ -54,7 +54,7 @@ theorem original_entries {reader : BooleanElaboration.Native.Reader}
     {readers : Readers} (equations : Equations (sourceReaders readers) NativeDomain)
     (tail : calls.applicationTail = (sourceReaders readers).statement.applicationTail)
     (actual : calls.actualAfter = Predicate.actualAfter)
-    (flow : calls.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts context.hasArguments))
+    (flow : calls.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts (context.hasArguments || context.procedureEffects)))
     (returned : calls.functionReturnAfter = functionReturnAfter) :
     ∃ entries, RoutineEntriesAt reader calls text readers specRows rows entries ∧
       EntriesRelated (EntryCheckedAt before.info.stateSchema) rows entries := by

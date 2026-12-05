@@ -30,8 +30,8 @@ def Tree.render : Tree → List String
     expectedTokens "Constraint.Bounds, Constant_End = 0, 0, 0)); else if Local then declare Context : constant Body_Context := Initialization_Context" ++
     expectedTokens "(Result.Frame, First, Last); Value : Condition_Result (Context.Scalar_Names.Count); begin Read_Condition_Into (Text, Context," ++
     expectedTokens "Result.Init_First, Initial_Flow (Context), Value, Result.Frame.Array_Names.Values, (Catalog with delta Type_Names =>" ++
-    expectedTokens "Result.Frame.Subtype_Names)); After := Value.After; Result.Reads := Value.Reads.State_Reads; end; else After := Boolean_Initializer_After" ++
-    expectedTokens "(Text, Result.Frame, Result.Init_First, First, Last, No_Functions); end if; if After = 0 or else Result.Frame.Boolean_Names.Count =" ++
+    expectedTokens "Result.Frame.Subtype_Names)); After := Value.After; Result.Reads := Value.Reads.State_Reads; end; else After := Boolean_Initializer" ++
+    expectedTokens "(Text, Result.Frame, Result.Init_First, First, Last, No_Functions).After; end if; if After = 0 or else Result.Frame.Boolean_Names.Count =" ++
     expectedTokens "Max_Boolean_Bindings then return Invalid_Package_Object; end if; if not Local then Flag := Static_Boolean_At (Text, Result.Frame," ++
     expectedTokens "Result.Init_First); if Flag.After /= After then return Invalid_Package_Object; end if; Result.Boolean_Value := Flag.Value; end if;" ++
     expectedTokens "Result.Init_After := After; Result.Initial_Bounds := Scalars.Singleton (if Result.Boolean_Value then 1 else 0);" ++

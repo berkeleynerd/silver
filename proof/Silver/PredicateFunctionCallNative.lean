@@ -54,7 +54,7 @@ structure Frame where
   facts : ActiveFlow := ⟨PathFacts.Context.empty, []⟩
   catalog : Metadata := {}
   parameter : Formal := emptyFormal
-  scan : BodyScan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false⟩
+  scan : BodyScan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩
   first : Nat := 0
   last : Nat := 0
   ordinal : Nat := 0

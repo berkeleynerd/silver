@@ -37,7 +37,7 @@ def BooleanOperand.calls : BooleanOperand → List Key
   | .shortCircuit _ left right | .eager _ left right => left.calls ++ right.calls
 
 def BooleanOperand.Readable (caller : Caller) : BooleanOperand → Prop
-  | .existing condition => condition.Readable caller.hasArguments caller.shape caller.booleans
+  | .existing condition => condition.Readable caller.validityAllowed caller.shape caller.booleans
   | .call _ | .scalarCompare _ _ _ => True
   | .textCompare relation => relation.Readable caller
   | .indexed array _ => array.initialized caller.booleans = true

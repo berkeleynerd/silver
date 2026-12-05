@@ -17,26 +17,27 @@ theorem ordinaryProcedure {p : MainWalk.Program} {s : MainWalk.Cursor} (file : p
     (earlier : MainCatalog.ProcedureTable s.parser s.procedures)
     (localRead : p.procedure.locals = ClosedPhysical.locals p.file)
     (outputRead : p.procedure.outputs = ClosedPhysical.outputs p.file)
-    (tailRead : p.procedure.bodyTail = ClosedPhysical.body p.file false)
-    (wholeRead : p.procedure.readBody = ClosedPhysical.body p.file true)
+    (tailRead : p.procedure.bodyTail = ClosedPhysical.procedureBodyScan p.file false)
+    (wholeRead : p.procedure.readBody = ClosedPhysical.procedureBodyScan p.file true)
     (accepted : (ProcedureBodyNative.declaration p.procedure p.file.prefixBytes s.parser p.arguments).position ≠ 0) :
     ∃ (d : Ordinary.LocalProcedure), ∃ lengths after, d.file = p.file ∧
       Ordinary.ProcedureAt d s.parser p.arguments s.functions s.procedures
         (procedureHeaderFrame d.file.prefixBytes s.parser p.arguments) lengths after ∧
-      Ordinary.ProcedureObservations p.procedure d.file.prefixBytes s.parser p.arguments d.locals.control d.bound d.ready after.scan := by
+      Ordinary.ProcedureObservations p.procedure d.file.prefixBytes s.parser p.arguments d.locals.control d.bound d.ready after := by
   let text := p.file.prefixBytes
   let h := procedureHeaderFrame text s.parser p.arguments
   let cat := ProcedureBodyNative.closedCatalog h
-  let raw := Ordinary.procedureReadings p.procedure text s.parser p.arguments
   let semantic := (Ordinary.closedPrefix s.functions).bodies emptyFrame
   have header := (ProcedureBodyNative.declaration_header outer accepted).1
   have parsed : ClosedHeaderAt text s.parser p.arguments true h := .procedure (ProcedureBodyNative.declaration_stages accepted).2.1
   obtain ⟨rows, read, sameLocals, first, bindings, output, readyPos, bodyPos⟩ :=
     ClosedPhysical.procedureFrame file outer started safe table.locals localRead accepted
+  generalize rawEq : Ordinary.procedureReadings p.procedure p.file.prefixBytes s.parser p.arguments = raw
+    at sameLocals bindings output readyPos bodyPos
   let input := Ordinary.procedureStart text raw.bound
   let count := rows.control.scalarNames.length
   let inputCtx := procedurePrefixContext input count
-  let ctx := procedurePrefixContext raw.ready count
+  let ctx := ProcedureBodyNative.procedureContext raw.ready count
   let assigned := Ordinary.procedureInitialized text raw.bound raw.ready
   have source := readStoredObjects_source read
   have fields := (parsed.bodyRanges source).fields
@@ -45,60 +46,71 @@ theorem ordinaryProcedure {p : MainWalk.Program} {s : MainWalk.Cursor} (file : p
     have installed := congrArg (fun q : ParserState => q.arrayNames.types) bindings.fields
     have localTypes := congrArg (fun q : ParserState => q.arrayNames.types) fields
     exact installed.trans localTypes
-  have inputFormal : 0 < input.firstProcedureParameter := by
+  have inputFormal : input.firstProcedureParameter = h.firstProcedureParameter := by
     have installed := congrArg ParserState.firstProcedureParameter bindings.fields
     have localFirst := congrArg ParserState.firstProcedureParameter fields
-    have same : input.firstProcedureParameter = h.firstProcedureParameter := installed.trans localFirst
-    exact same ▸ header.firstPositive
-  have inputPure : input.pure = true := by
-    have hp : h.pure = true := Ordinary.header_pure parsed
-    have installed := congrArg ParserState.pure bindings.fields
-    have localPure := congrArg ParserState.pure fields
-    exact installed.trans (localPure.trans hp)
+    exact installed.trans localFirst
   have headerSame : SameDeclarations (CatalogDeclarations.lookup cat h.arrayNames.types) semantic := by
     rw [show semantic = s.functions.closed from Ordinary.closedPrefix_bodies ..]
     exact ClosedPhysical.closedMatched h true s.functions (ClosedPhysical.procedureHeader_matches table.locals header)
   have inputSame : SameDeclarations (CatalogDeclarations.lookup cat input.arrayNames.types) semantic := inputTypes ▸ headerSame
-  change p.procedure.outputs text input count cat = raw.ready at output
-  rw [outputRead] at output
-  obtain ⟨outputs, outSource⟩ := ClosedPhysical.outputs_original (file := p.file) inputSame (output ▸ readyPos)
-  rw [output] at outSource
-  have frame := ClosedPhysical.outputFrame outSource inputFrame inputFormal
+  have initialized : ∃ outputs, OutputPrefix.SourceAt p.file input count cat semantic (initializerLengths text inputCtx)
+      (OutputPrefix.formalWindow input) input outputs raw.ready := by
+    change ProcedureBodyNative.prepareOutputs p.procedure text h input count cat = raw.ready at output
+    by_cases bare : procedureFormalCount h = 0
+    · have same : input = raw.ready := by simpa only [ProcedureBodyNative.prepareOutputs, bare, ↓reduceIte] using output
+      refine ⟨[], ?_⟩
+      rw [← same]
+      exact OutputPrefix.SourceAt.bare (same ▸ readyPos) (inputFormal.trans ((procedureFormalCount_zero h).mp bare))
+    · have called : ClosedPhysical.outputs p.file text input count cat = raw.ready := by
+        simpa only [ProcedureBodyNative.prepareOutputs, ite_eq_right bare, outputRead] using output
+      have positive : 0 < input.firstProcedureParameter := Nat.pos_of_ne_zero fun zero =>
+        bare ((procedureFormalCount_zero h).mpr (inputFormal.symm.trans zero))
+      obtain ⟨outputs, source⟩ := ClosedPhysical.outputs_original (file := p.file) inputSame (called ▸ readyPos) positive
+      exact ⟨outputs, called ▸ source⟩
+  obtain ⟨outputs, outSource⟩ := initialized
+  have frame := ClosedPhysical.outputFrame outSource inputFrame
   have bodyTypes : raw.ready.arrayNames.types = h.arrayNames.types :=
     (congrArg (fun q : ParserState => q.arrayNames.types) outSource.fields).trans inputTypes
-  have pure : raw.ready.pure = true := (congrArg ParserState.pure outSource.fields).trans inputPure
   have bodySame : SameDeclarations (CatalogDeclarations.lookup cat raw.ready.arrayNames.types) semantic := bodyTypes ▸ headerSame
   have uses : Ordinary.ProcedureObservations p.procedure text s.parser p.arguments rows.control raw.bound raw.ready raw.result :=
-    Ordinary.ProcedureReadings.ext sameLocals rfl rfl rfl
+    rawEq.trans (Ordinary.ProcedureReadings.ext sameLocals rfl rfl rfl)
   have selected := ClosedPhysical.procedureBody (file := p.file) uses tailRead wholeRead
-  change ClosedPhysical.body p.file (!assigned) text ctx (bodyOf ⟨raw.ready, assigned, false⟩) .endOnly cat h.procedures = raw.result at selected
-  obtain ⟨after, code, observed, anchored, original, silent, _, calls, readers, _, _, _, _, _⟩ :=
-    ClosedPhysical.statements frame file pure (catalog := cat) rfl rfl header.valid.procedures bodySame assigned .endOnly (!assigned) (selected ▸ bodyPos)
+  change ClosedPhysical.procedureBodyScan p.file (!assigned) text ctx (bodyFor ⟨raw.ready, assigned, false⟩ true)
+    .endOnly cat h.procedures = raw.result at selected
+  obtain ⟨after, code, observed, anchored, original, _, calls, readers, _, _, _, _, _⟩ :=
+    ClosedPhysical.procedure_statements frame file (catalog := cat) rfl rfl header.valid.procedures
+      bodySame assigned .endOnly (!assigned) (selected ▸ bodyPos)
   let scope : ControlNative.Ordinary.Scope := ⟨text, ctx, cat, h.procedures⟩
-  have signatures : MainCatalog.ProcedureTable h s.procedures := earlier.trans header.catalogPrefix.symm
+  have previous : MainCatalog.ProcedureTable h s.procedures :=
+    earlier.header outer header (ProcedureBodyNative.declaration_stages accepted).2.1
   have lookups : scope.tables.Matches (Ordinary.procedureEnvironment s.functions s.procedures) := by
     apply ControlNative.ProcedureTables.Matches.closed rfl
     intro i positive within
-    change ScalarProcedures.lookup s.procedures.signatures i = some (ProcedureBindings.signatureModel h.procedures
-      (ProcedureBindings.signature h.procedures i) raw.ready.arrayNames.types)
+    change ∃ entry, s.procedures.entry i = some entry ∧
+      entry.signature = ProcedureBindings.signatureModel h.procedures (ProcedureBindings.signature h.procedures i) raw.ready.arrayNames.types ∧
+      entry.summary = ProcedureEffects.ofMetadata (ProcedureBindings.signature h.procedures i).effects
     rw [bodyTypes]
-    exact signatures.lookup positive within
-  have sameLengths : initializerLengths text ctx = initializerLengths text inputCtx :=
-    ClosedPhysical.closedLengths text frame.names inputFrame.names
-  change ControlBlocks.Composition p.file ctx cat semantic localLayout (initializerLengths text ctx)
-    (applicationOf (Ordinary.procedureScan text raw.bound raw.ready)) code after at original
-  change Statements.ReaderFacts p.file ctx cat semantic (initializerLengths text ctx) at readers
-  rw [sameLengths] at original readers
+    exact previous.lookup positive within
+  have sameLengths := ClosedPhysical.closedLengths text (a := ctx) (b := inputCtx) frame.names inputFrame.names
+  have bodySource := (congrArg (fun lengths => ControlBlocks.Composition p.file ctx cat semantic localLayout lengths
+    (applicationOf (Ordinary.procedureScan text raw.bound raw.ready)) code after) sameLengths).mp original
+  have bodyReaders := (congrArg (fun lengths => Statements.ReaderFacts p.file ctx cat semantic lengths) sameLengths).mp readers
   have inputs : (reachedSource p.file inputCtx cat NativeInput.ordinary.mask inputCtx.flow semantic
       (initializerLengths text inputCtx)).Valid inputCtx inputCtx.flow semantic := reachedDepth_valid (inputFrame.context file semantic) _
   have formals : procedureFormals rows.control = procedureFormals h := by
-    unfold procedureFormals
-    rw [fields]
+    have procedures := congrArg ParserState.procedures fields
+    have firstFormal := congrArg ParserState.firstProcedureParameter fields
+    have types := congrArg (fun q : ParserState => q.arrayNames.types) fields
+    change rows.control.procedures = h.procedures at procedures
+    change rows.control.firstProcedureParameter = h.firstProcedureParameter at firstFormal
+    change rows.control.arrayNames.types = h.arrayNames.types at types
+    simp only [procedureFormals, procedureFormalStart, procedures, firstFormal, types]
   let d : Ordinary.LocalProcedure := ⟨p.file, rows, raw.bound, raw.ready, outputs, code⟩
   refine ⟨d, initializerLengths text inputCtx, after, rfl,
-    ⟨file, parsed, header.valid, outer, first, header.firstPositive, read, bindings, inputFrame.valid, inputFrame.first, outSource,
-      inputs, original, silent, lookups.block calls, readers, ?_, rfl, anchored⟩,
-    Ordinary.ProcedureReadings.ext sameLocals rfl rfl (selected.symm.trans observed)⟩
+    ⟨file, parsed, header.valid, outer, first, read, bindings, inputFrame.valid, inputFrame.first, outSource,
+      inputs, bodySource, lookups.block calls, bodyReaders, ?_, rfl, anchored⟩,
+    rawEq.trans (Ordinary.ProcedureReadings.ext sameLocals rfl rfl (selected.symm.trans observed))⟩
   change ∀ formal ∈ procedureFormals rows.control, formal.mode = .input ∨ formal.domain.IsScalar
   rw [formals]
   exact ClosedPhysical.procedureModes table.known header

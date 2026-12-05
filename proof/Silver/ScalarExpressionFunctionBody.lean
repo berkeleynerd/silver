@@ -87,7 +87,7 @@ def localFrame (formals : List ScalarType) (arguments : List Value) : Frame :=
 
 def localCaller (formals : List ScalarType) : Caller :=
   ⟨false, Bindings.emptyShape, parameterAnalysis 0 formals (arrayAnalysis 1 formals .empty),
-    parameterBooleans 0 formals {}, fun _ => True⟩
+    parameterBooleans 0 formals {}, fun _ => True, false⟩
 
 def localFlow (formals : List ScalarType) : Predicate.Flow :=
   ⟨entryContext, (localCaller formals).analysis.declared⟩

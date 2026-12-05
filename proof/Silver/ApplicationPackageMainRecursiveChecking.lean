@@ -56,7 +56,7 @@ relations. The binder fact covers every nested scalar binder, so array-loop
 checking never assumes a no-alias certificate from the program author. -/
 structure MainChecked (environment : Applications.Environment) (source : Statement.Input)
     (result : ApplicationScan) (code : List Predicate.Statement) : Prop where
-  form : StatementsWellFormed source.context.hasArguments source.context.names.shape code
+  form : StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape code
     (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames))
   check : checkStatements source.context.names.shape source.context.analysis
     (source.context.flow source.input.scan.facts) code

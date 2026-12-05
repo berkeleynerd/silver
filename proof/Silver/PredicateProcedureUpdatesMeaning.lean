@@ -15,7 +15,7 @@ inductive ProcedureActualsMeaning (context : ParseContext) (incoming : Flow) :
   | nil {flow} : ProcedureActualsMeaning context incoming [] [] flow flow
   | input {domain : ScalarFunctions.ScalarType} {expression : ScalarFunctions.Actual}
       {formals actuals before after} :
-      expression.Readable context.hasArguments context.names.shape
+      expression.Readable context.argumentEffectsAllowed context.names.shape
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) →
       expression.check context.names.shape context.analysis incoming
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) domain = true →
@@ -23,7 +23,7 @@ inductive ProcedureActualsMeaning (context : ParseContext) (incoming : Flow) :
       ProcedureActualsMeaning context incoming (⟨.input, domain⟩ :: formals) (.value expression :: actuals) before after
   | output {domain : ScalarFunctions.ScalarType} {object : ScalarFunctions.Target}
       {formals actuals before after} :
-      (Actual.target object).Readable context.hasArguments context.names.shape
+      (Actual.target object).Readable context.argumentEffectsAllowed context.names.shape
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) →
       object.check context.analysis
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) domain = true →
@@ -31,7 +31,7 @@ inductive ProcedureActualsMeaning (context : ParseContext) (incoming : Flow) :
       ProcedureActualsMeaning context incoming (⟨.output, domain⟩ :: formals) (.target object :: actuals) before after
   | inputOutput {domain : ScalarFunctions.ScalarType} {object : ScalarFunctions.Target}
       {formals actuals before after} :
-      (Actual.target object).Readable context.hasArguments context.names.shape
+      (Actual.target object).Readable context.argumentEffectsAllowed context.names.shape
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) →
       (targetRead object).check context.names.shape context.analysis incoming
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) domain = true →
@@ -43,7 +43,7 @@ inductive ProcedureActualsMeaning (context : ParseContext) (incoming : Flow) :
 theorem ProcedureActualsMeaning.binding {context incoming formals actuals before after}
     (source : ProcedureActualsMeaning context incoming formals actuals before after) :
     ∃ bound, bindActuals formals actuals = some bound ∧
-      (∀ actual ∈ actuals, actual.Readable context.hasArguments context.names.shape
+      (∀ actual ∈ actuals, actual.Readable context.argumentEffectsAllowed context.names.shape
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames))) ∧
       ScalarFunctions.checkActuals context.names.shape context.analysis incoming
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames))

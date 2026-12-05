@@ -188,7 +188,7 @@ theorem ProcedurePrefixAt.reads_absent {text readFrame declarationCount frame in
 theorem ProcedurePrefixAt.scalarOnly {text readFrame declarationCount frame index actuals final}
     (source : ProcedurePrefixAt text readFrame declarationCount frame index actuals final)
     (closed : ClosedFunctionContext (procedurePrefixContext readFrame declarationCount) descriptors) :
-    actuals.all (ScalarFunctions.frameActual descriptors) = true := by
+    actuals.all (fun actual => ScalarFunctions.frameActual descriptors actual) = true := by
   induction source with
   | done => rfl
   | skip _ _ _ _ ih => exact ih

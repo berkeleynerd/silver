@@ -63,7 +63,7 @@ theorem accepted_procedure_flow {text : Source} {context : Predicate.Native.Cont
         (modelCalls.reference text position).after frame entries ∧
       FormalArgumentsAt text context input info frame (formalSlots item) arguments ∧
       ScalarProcedures.bindActuals ((item.formals info).map PackageBindings.Formal.semantic) arguments = some bound ∧
-      (ScalarProcedures.Call.mk callee arguments).Readable context.model.hasArguments context.names.shape
+      (ScalarProcedures.Call.mk callee arguments).Readable context.model.argumentEffectsAllowed context.names.shape
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
       Packages.checkProcedure ((completedEnvironment info).map Packages.RoutineEffects.signature)
         context.names.shape context.model.analysis (context.model.flow input.scan.facts)

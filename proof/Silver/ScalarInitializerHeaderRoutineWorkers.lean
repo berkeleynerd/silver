@@ -30,7 +30,7 @@ structure CursorWorkers (w : PhysicalWorkers) (p : MainWalk.Program) (s : MainWa
   procedure : ∀ {d : Ordinary.LocalProcedure} {next lengths after}, d.file = p.file → p.choose s = some (.procedure next) →
     ∀ source : Ordinary.ProcedureAt d s.parser p.arguments s.functions s.procedures
       (procedureHeaderFrame d.file.prefixBytes s.parser p.arguments) lengths after,
-    Ordinary.ProcedureObservations p.procedure d.file.prefixBytes s.parser p.arguments d.locals.control d.bound d.ready after.scan →
+    Ordinary.ProcedureObservations p.procedure d.file.prefixBytes s.parser p.arguments d.locals.control d.bound d.ready after →
       ClosedPhysical.ProcedureWorkers w source
   expression : ∀ {body}, ExpressionAt p s body → ExpressionWorkers w p.file s.parser p.arguments body
 

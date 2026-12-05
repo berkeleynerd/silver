@@ -16,9 +16,9 @@ def Conditional.readArm (c : Conditional) (test : Ordinary.Scope → Nat → Act
   let start := state.value.scan.position
   let raw := test scope start state.value.scan.facts
   if raw.1.after = 0 then none else
-    let entered := {state.value with
-      scan := {state.value.scan with position := fixedAfter scope.text raw.1.after "then" true, facts := c.taken.eval raw}
-      reads := c.effects.eval state.value raw}
+    let effects := state.value.withReadEffect (c.effects.eval state.value raw)
+    let entered := {effects with
+      scan := {state.value.scan with position := fixedAfter scope.text raw.1.after "then" true, facts := c.taken.eval raw}}
     if entered.scan.position ≤ start then none else
       let branch := c.arm.run child scope entered
       if branch.scan.position = 0 then none else some ⟨branch, state.yes, state.haveYes, c.next.eval raw, start⟩
@@ -96,7 +96,7 @@ def physical {file} (w : PhysicalWorkers) (p : Ordinary.OriginalBody file) : Imp
   bound := fun scope s => Loop.Program.boundWorker w (p.native scope) s
   basic := fun scope input =>
     let result := basicRead w (p.site scope input)
-    {input with scan := result.scan, reads := result.reads, writes := result.writes}
+    {result with allowProcedureCalls := input.allowProcedureCalls}
 
 noncomputable def original {file} (p : Ordinary.OriginalBody file) : Imports file where
   test := p.condition

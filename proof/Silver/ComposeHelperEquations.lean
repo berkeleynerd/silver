@@ -317,16 +317,16 @@ termination_by text.length + 1 - position
   rfl
 
 @[simp] theorem interpreted_addBinding (calls : Calls) (equations : RawHelperEquations calls (domain := domain))
-    (text : Source) (valid : ValidText text) (state : ParserState) (first after : Nat) (value : ValueResult)
+    (text : Source) (valid : ValidText text) (state : ParserState) (first after : Nat) (value : BindingValue)
     (mutable : Bool) (following : Nat) (stateValid : NativeState domain text state)
     (firstValid : ValidCursor text first) (afterValid : ValidCursor text after)
-    (valueValid : NativeValue text value) (followingValid : ValidCursor text following)
+    (valueValid : NativeValue text value.toValueResult) (followingValid : ValidCursor text following)
     (room : state.names.length < maxBindings)
     (bounds : fixedBoundsValid value.staticLength value.dynamicSeen false value.firstIndex.lower value.lastIndex.lower
       (state.names.length + 1) = true) :
     calls.function .addBinding state first after value mutable following = addBinding state first after value mutable following := by
   rw [equations.addBinding text valid state first after value mutable following stateValid firstValid afterValid valueValid followingValid room bounds]
-  rfl
+  exact addBindingBody_eval ..
 
 @[simp] theorem interpreted_characterDeclaration (calls : Calls)
     (equations : RawHelperEquations calls (domain := domain))
@@ -370,9 +370,11 @@ termination_by text.length + 1 - position
       (state_array_metadata context.valid) (state_array_initials context.valid)
   have efollowing : calls.function .takeToken text parts.value.after (.symbol ";") = parts.following :=
     interpreted_take calls equations text valid parts.value.after (.symbol ";") bv (by unfold ValidToken; decide)
-  rw [equations.characterDeclaration text valid state arguments context, characterDeclaration_denotation]
-  change characterDeclarationEquation calls text state arguments = _
-  dsimp only [characterDeclarationEquation]
+  rw [equations.characterDeclaration text valid state arguments context ScalarReadEffects.noReads, declarationReaders_empty]
+  apply Eq.trans (congrArg (textDeclarationGeometry state) ?_) (textDeclarationGeometry_character text state arguments)
+  rw [characterDeclaration_denotation]
+  change characterDeclarationEquation calls.geometryReaders text state arguments = _
+  dsimp only [characterDeclarationEquation, Calls.geometryReaders, ValueResult.withNoReads, ValueResult.withReads]
   rw [efirst, eafter, ecolon, econstant]
   simp only [decide_eq_true_eq]
   rw [etypeFirst, etype, estart, evalue, efollowing,
@@ -415,10 +417,10 @@ termination_by text.length + 1 - position
     simp only [show state.arrayNames.table.items = state.arrayNames.names from rfl]
     rw [nativeGuard]
     change (if characterDeclarationRejected text state arguments parts then invalidState
-      else calls.function .addBindingWithCharacter state parts.first parts.after parts.value
+      else calls.function .addBindingWithCharacter state parts.first parts.after parts.value.withNoReads
         (decide (parts.constantAfter = 0)) parts.following true) =
       (if characterDeclarationRejected text state arguments parts then invalidState
-      else addBinding state parts.first parts.after parts.value
+      else addBinding state parts.first parts.after parts.value.withNoReads
         (decide (parts.constantAfter = 0)) parts.following true)
     by_cases rejected : characterDeclarationRejected text state arguments parts = true
     · simp only [rejected, ↓reduceIte]
@@ -450,9 +452,9 @@ termination_by text.length + 1 - position
           parts.value.firstIndex.lower parts.value.lastIndex.lower (state.names.length + 1) = true := by
         rw [metadata.1, metadata.2.2.1, metadata.2.2.2.2.1, metadata.2.2.2.2.2]
         simp [fixedBoundsValid, Integer.Interval.singleton]
-      rw [equations.addBindingWithCharacter text valid state parts.first parts.after parts.value
+      rw [equations.addBindingWithCharacter text valid state parts.first parts.after parts.value.withNoReads
         (decide (parts.constantAfter = 0)) parts.following true context bf ba native bfollowing room bounds]
-      rfl
+      exact addBindingBody_eval ..
   · have rejected : newNameAllowed text state parts.first parts.after arguments = false := Bool.eq_false_iff.mpr allowed
     simp [rejected, characterDeclarationAt, characterDeclarationRejected, parts]
 
@@ -632,10 +634,12 @@ attribute [local irreducible] expressionAt
       spelling, isWord, ShellToken.word, first, after]
     all_goals rfl
   have parts : declarationParts text state = ⟨first, after, constant, value, following⟩ := rfl
-  rw [equations.stringDeclaration text valid state arguments stateValid,
-    stringDeclaration_denotation]
-  change stringDeclarationEquation calls text state arguments = _
-  dsimp only [stringDeclarationEquation]
+  rw [equations.stringDeclaration text valid state arguments stateValid ScalarReadEffects.noReads, declarationReaders_empty]
+  apply Eq.trans (congrArg (textDeclarationGeometry state) ?_) (textDeclarationGeometry_string text state arguments)
+  change stringDeclarationBody.eval (lexical calls.geometryReaders) (Context.locals {text,state,arguments}) = _
+  rw [stringDeclaration_denotation]
+  change stringDeclarationEquation calls.geometryReaders text state arguments = _
+  dsimp only [stringDeclarationEquation, Calls.geometryReaders, ExpressionResult.withNoReads]
   rw [efirst, eafter, ecolon, econstant]
   simp only [decide_eq_true_eq]
   rw [etype, eposition, hidden, evalue, efollowing, etypeFirst, etypeLookup]
@@ -651,7 +655,7 @@ attribute [local irreducible] expressionAt
           decide (value.lastIndex.lower ≠ value.lastIndex.upper))) ||
       !calls.function .fixedBoundsValid value.staticLength (decide (value.dynamicCount = 1)) false
         value.firstIndex.lower value.lastIndex.lower (state.names.length + 1)
-    then invalidState else calls.function .addBinding state first after value.value
+    then invalidState else calls.function .addBinding state first after value.value.withNoReads
       (decide (constant = 0)) following) = _
   rw [ename, efits, equations.scalarEmpty value.firstIndex bvalue.firstIndex,
     equations.scalarEmpty value.lastIndex bvalue.lastIndex, stringDeclarationAt, parts]
@@ -663,7 +667,7 @@ attribute [local irreducible] expressionAt
       bvalue.base.2.1 bvalue.firstIndex.1 bvalue.lastIndex.1 (by omega) (by omega)]
     by_cases safeBounds : fixedBoundsValid value.staticLength (decide (value.dynamicCount = 1)) false
         value.firstIndex.lower value.lastIndex.lower (state.names.length + 1) = true
-    · rw [interpreted_addBinding calls equations text valid state first after value.value _ following
+    · rw [interpreted_addBinding calls equations text valid state first after value.value.withNoReads _ following
         stateValid bfirst bafter convertedValid bfollowing room safeBounds]
       simp only [fixedDeclarationBounds, safeBounds, Bool.not_true, Bool.and_true,
         Bool.not_not, Bool.or_eq_true, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq, or_assoc]
@@ -832,8 +836,10 @@ attribute [local irreducible] expressionAt
       apply equations.nameIs text valid first after op.name nameValid <;> cases op <;> decide
     have trueName := equations.nameIs text valid first after "true" nameValid (by decide) (by decide)
     have falseName := equations.nameIs text valid first after "false" nameValid (by decide) (by decide)
+    have ioName := equations.nameIs text valid first after "silver_io" nameValid (by decide) (by decide)
+    have argumentsName := equations.nameIs text valid first after "silver_arguments" nameValid (by decide) (by decide)
     rw [own]
-    simp only [operations, trueName, falseName]
+    simp only [operations, trueName, falseName, ioName, argumentsName]
     dsimp only [subtypeDeclarationAt, subtypeDeclarationParts, addSubtypeBinding,
       IntegerSubtypes.append, IntegerSubtypes.CallHiding.add, IntegerSubtypes.CallHiding.get,
       spelling, isWord, ShellToken.word,

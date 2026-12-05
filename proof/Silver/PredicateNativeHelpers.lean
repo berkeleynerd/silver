@@ -57,11 +57,6 @@ structure HelperMeaning (calls : Calls) : Prop where
       BooleanBindings.lookup text names first after qualifierFirst qualifierAfter
   readReference : ∀ text, ValidText text → ∀ position, position ≤ text.length + 1 →
     calls.readReference text position = ScalarExpression.readReference text position
-  callAfter : ∀ text, ValidText text → ∀ names position operation scalarNames arrays hidden booleans contextFirst packageFirst packageAfter,
-    NativeNames text names → ScalarExpression.ValidEnvironment text scalarNames →
-    ArrayBindings.ValidTable text arrays → BooleanBindings.ValidEnvironment text booleans → position ≤ text.length + 1 →
-    Names.ValidContext text contextFirst packageFirst packageAfter →
-    calls.callAfter text names position operation scalarNames arrays hidden booleans contextFirst packageFirst packageAfter = Compose.callAfter text names position operation scalarNames arrays hidden booleans contextFirst packageFirst packageAfter
   take : ∀ text, ValidText text → ∀ position token, position ≤ text.length + 1 →
     calls.take text position token = takeModel text position token
   skip : ∀ text, ValidText text → ∀ position, position ≤ text.length + 1 →
@@ -385,17 +380,7 @@ theorem primary_normalized (contracts : Contracts calls) (text : Source) (tv : V
   rw [helpers.take text tv _ .rightParenthesis innerBound,
     booleanArray_meaning helpers defs text tv context cv position bounded facts fv,
     booleanAtom_meaning helpers defs text tv context cv position bounded]
-  have masked : (decide (context.maskFirst ≠ 0) && calls.nameIs text context.maskFirst context.maskAfter "input_is_valid") =
-      (decide (context.maskFirst ≠ 0) && Named.nameIs text context.maskFirst context.maskAfter ("input_is_valid".toList.map Char.toNat)) := by
-    by_cases zero : context.maskFirst = 0
-    · simp [zero]
-    · have valid : Compose.Expressions.ValidName text context.maskFirst context.maskAfter := by
-        rcases cv.mask with absent | present
-        · exact False.elim (zero absent.1)
-        · exact present
-      rw [helpers.nameIs text tv _ _ _ valid (by decide) (by decide)]
-  rw [masked, helpers.callAfter text tv context.names position .validity context.scalarNames context.arrayTable _ context.booleanNames context.contextFirst context.packageFirst context.packageAfter cv.nativeNames cv.2.2.1 cv.arrays cv.booleans bounded cv.unit,
-    helpers.assumeValid, helpers.assumeInvalid]
+  rw [helpers.assumeValid, helpers.assumeInvalid]
   simp only [helpers.invalidCondition facts (fv.count_le cv)]
   rfl
 
@@ -546,7 +531,6 @@ theorem model_helper_meaning : HelperMeaning modelCalls where
   booleanLookup := by intros; rfl
   booleanQualifiedLookup := by intros; rfl
   readReference := by intros; rfl
-  callAfter := by intros; rfl
   take := by intros; rfl
   skip := by intros; rfl
   name := by intros; rfl

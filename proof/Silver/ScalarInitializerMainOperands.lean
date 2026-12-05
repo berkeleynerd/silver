@@ -26,8 +26,8 @@ theorem stringInstallation {file : OriginalFile} {ctx state before} {s : Scope}
     (bound : state.position ≤ file.prefixBytes.length + 1) (arguments : Bool) :
     let native := NativeTextObjects.stringResult (readers file) file.prefixBytes state before.cells s.catalog
     let source := NativeTextObjects.stringValueOf (NativeTextObjects.operand file state before ctx s .string (storedReaders file ctx s state before))
-    NativeObjects.StringInstallation file.prefixBytes state arguments native.toExpressionResult
-      (if (NativeTextObjects.string (readers file) file.prefixBytes state before.cells arguments s.catalog).position ≠ 0 then source else invalidExpression) := by
+    NativeObjects.StringInstallation file.prefixBytes state arguments native
+      (if (NativeTextObjects.string (readers file) file.prefixBytes state before.cells arguments s.catalog).position ≠ 0 then source else NativeText.invalid) := by
   apply NativeObjects.StringInstallation.of_native
   intro allowed
   let c := textObjectContext file.prefixBytes state
@@ -56,18 +56,21 @@ theorem stringInstallation {file : OriginalFile} {ctx state before} {s : Scope}
   have earlier := TextKind.valueFirst_after .string bound name.2 present
   have bounded := TextKind.valueFirst_bound file.prefixBytes state .string
   rw [eq] at fits nonempty size
-  obtain ⟨v, estimate, parsed, checked, fields, _⟩ := StringReader.original (file := file) origin g bodies flow p rfl
+  obtain ⟨v, estimate, parsed, checked, fields, reads⟩ := StringReader.original (file := file) origin g bodies flow p rfl
     stored.texts.metadata stored.texts.count (textIntegerOriginal (s := s) original stored)
     (Nat.le_trans start (Nat.le_of_lt earlier)) bounded fits nonempty size
   have data := textGrammar_original bounded parsed
   have reached := (OperandReading.storedText stored layout v data.entries).symm.trans checked
-  have read : NativeTextObjects.operand file state before ctx s .string (storedReaders file ctx s state before) = some (v, estimate) := by
+  have read : NativeTextObjects.operand file state before ctx s .string (storedReaders file ctx s state before) = some ⟨v, estimate, textObjectReads file.prefixBytes state s.catalog v⟩ := by
     unfold NativeTextObjects.operand
     change ((textGrammar c g .string).read p).bind _ = _
     rw [parsed]
     simp [reached]
   rw [read]
-  exact congrArg NativeObjects.stringFields ((congrArg NativeText.Result.toExpressionResult eq).trans fields)
+  have storedFields := congrArg NativeObjects.stringFields ((congrArg NativeText.Result.toExpressionResult eq).trans fields)
+  have storedReads := (congrArg NativeText.Result.reads eq).trans reads
+  have installed := congr (congrArg NativeText.Result.mk storedFields) storedReads
+  exact installed
 
 noncomputable def objectReaders (file : OriginalFile) : NativeObjects.Readers :=
   CatalogOperands.readers file (readers file)

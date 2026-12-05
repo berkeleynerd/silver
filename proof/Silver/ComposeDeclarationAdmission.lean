@@ -2,6 +2,7 @@ module
 
 public import Silver.ComposeAtoms
 public import Silver.ComposeBindingBounds
+public import Silver.ComposeBindingValue
 public import Silver.PredicateConditionAdmission
 
 @[expose] public section
@@ -30,13 +31,33 @@ theorem newNameAllowed_span (text : Source) (state : ParserState)
   simp only [newNameAllowed, Bool.and_eq_true, decide_eq_true_eq] at allowed
   omega
 
-def addBinding (state : ParserState) (first after : Nat) (value : ValueResult)
+/-- Specialize the empty-query case definitionally for the geometry-only
+declaration readers. The pointwise law holds for every operation set. -/
+def bindingUses (uses : Names.OperationSet) (queried : Bool) : Names.OperationSet :=
+  if queried then uses.withValidityQuery true else uses
+
+theorem bindingUses_eq (uses : Names.OperationSet) (queried : Bool) :
+    bindingUses uses queried = uses.withValidityQuery queried := by
+  cases queried with
+  | true => rfl
+  | false => cases uses with | mk o p a v r => cases v <;> rfl
+
+def addBinding (state : ParserState) (first after : Nat) (value : BindingValue)
     (mutable : Bool) (following : Nat) (characterObject : Bool := false) : ParserState :=
-  {state with position := following, names := state.names ++
+  {state with
+    position := following
+    directUses := bindingUses state.directUses value.reads.queriesValidity
+    names := state.names ++
     [{first := first, after := after, valueFirst := value.valueFirst,
       staticLength := value.staticLength, dynamic := value.dynamicSeen, mutable := mutable,
       isCharacter := characterObject, firstIndex := value.firstIndex.lower,
       lastIndex := value.lastIndex.lower}]}
+
+theorem addBinding_directUses (state : ParserState) (first after : Nat) (value : BindingValue)
+    (mutable : Bool) (following : Nat) (characterObject : Bool) :
+    (addBinding state first after value mutable following characterObject).directUses =
+      state.directUses.withValidityQuery value.reads.queriesValidity :=
+  bindingUses_eq _ _
 
 structure DeclarationParts where
   first : Nat
@@ -96,7 +117,7 @@ def stringDeclarationAt (text : Source) (state : ParserState) (arguments : Bool)
       decide (parts.value.minimumLength ≠ parts.value.staticLength) ||
       !fixedDeclarationBounds parts.value (state.names.length + 1)
   then invalidState
-  else addBinding state parts.first parts.after parts.value.value (decide (parts.constantAfter = 0)) parts.following
+  else addBinding state parts.first parts.after parts.value.value.withNoReads (decide (parts.constantAfter = 0)) parts.following
 
 structure CharacterDeclarationParts where
   first : Nat
@@ -139,7 +160,7 @@ def characterDeclarationRejected (text : Source) (state : ParserState) (argument
 def characterDeclarationAt (text : Source) (state : ParserState) (arguments : Bool) : ParserState :=
   let parts := characterDeclarationParts text state
   if characterDeclarationRejected text state arguments parts then invalidState
-  else addBinding state parts.first parts.after parts.value (decide (parts.constantAfter = 0)) parts.following true
+  else addBinding state parts.first parts.after parts.value.withNoReads (decide (parts.constantAfter = 0)) parts.following true
 
 structure ScalarConstraintResult where
   after : Nat
@@ -201,7 +222,15 @@ def subtypeDeclarationParts (text : Source) (state : ParserState) : SubtypeDecla
   ⟨first, after, typeFirst, typeAfter, constraint, fixedAfter text constraint.after ";" false⟩
 
 def addSubtypeBinding (text : Source) (state : ParserState) (parts : SubtypeDeclarationParts) : ParserState :=
-  {state with position := parts.following, subtypeNames := IntegerSubtypes.append text state.subtypeNames {first := parts.first, after := parts.after, bounds := parts.constraint.bounds}}
+  {state with
+    position := parts.following
+    «hiding» := {state.hiding with
+      ioHidden := state.hiding.ioHidden ||
+        Named.nameIs text parts.first parts.after ("silver_io".toList.map Char.toNat)
+      argumentsHidden := state.hiding.argumentsHidden ||
+        Named.nameIs text parts.first parts.after ("silver_arguments".toList.map Char.toNat)}
+    subtypeNames := IntegerSubtypes.append text state.subtypeNames
+      {first := parts.first, after := parts.after, bounds := parts.constraint.bounds}}
 
 def arrayTypeAt (text : Source) (state : ParserState) (position : Nat) : Nat :=
   let first := skipAt text position
@@ -403,7 +432,9 @@ def booleanInitializerContext (state : ParserState) (maskFirst maskAfter : Nat) 
     declarationCount := state.scalarNames.length
     arrayNames := state.arrayNames.names
     arrayTypes := state.arrayNames.types
-    subtypeHiding := state.subtypeNames.hiddenCalls
+    subtypeHiding := state.subtypeNames.hiddenCalls.withOuter state.hiding.hiddenCalls
+    ioHidden := state.hiding.ioHidden
+    argumentsHidden := state.hiding.argumentsHidden
     booleanNames := state.booleanNames
     trueHidden := state.subtypeNames.trueHidden || state.hiding.trueHidden
     falseHidden := state.subtypeNames.falseHidden || state.hiding.falseHidden
@@ -532,7 +563,9 @@ def booleanDeclarationContext (state : ParserState) (parts : BooleanDeclarationP
     declarationCount := state.scalarNames.length
     arrayNames := state.arrayNames.names
     arrayTypes := state.arrayNames.types
-    subtypeHiding := state.subtypeNames.hiddenCalls
+    subtypeHiding := state.subtypeNames.hiddenCalls.withOuter state.hiding.hiddenCalls
+    ioHidden := state.hiding.ioHidden
+    argumentsHidden := state.hiding.argumentsHidden
     booleanNames := state.booleanNames
     trueHidden := state.subtypeNames.trueHidden || state.hiding.trueHidden
     falseHidden := state.subtypeNames.falseHidden || state.hiding.falseHidden

@@ -30,10 +30,10 @@ theorem ClosedHeaderAt.entry {file : OriginalFile} {outer arguments proc frame}
       rw [fields]
       exact StoredPrefix.empty rfl rfl rfl rfl rfl valid.arrayTypes valid.2.2.2.2.2.2.2.1 rfl rfl
   | procedure parsed =>
-    have fields := procedureParametersAt_fields parsed
+    have fields := procedureHeaderParameters_fields parsed
     constructor
     · exact fixedAfter_result_bound _ _ "is" true (by decide)
-    · change StoredPrefix _ _ {procedureParametersAt _ _ _ with position := _} _
+    · change StoredPrefix _ _ {procedureHeaderParameters _ _ _ with position := _} _
       rw [fields]
       exact StoredPrefix.empty rfl rfl rfl rfl rfl valid.arrayTypes valid.2.2.2.2.2.2.2.1 rfl rfl
 

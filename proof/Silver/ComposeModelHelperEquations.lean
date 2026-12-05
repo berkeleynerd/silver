@@ -24,7 +24,7 @@ attribute [local irreducible] ScalarExpression.ArrayGrammar.read
 private theorem model_argument_definition (text : Source) (state : ParserState) :
     modelCalls.function .argument text state = argumentBody.eval modelCalls (Context.locals {text,state}) := by
   dsimp +instances only [modelCalls, Names.modelCalls, argumentBody, lookupArrayType, Expr.eval, Context.locals,
-    Locals.set, Calls.get, Field.get, spelling, isWord]
+    Locals.set, Calls.get, Field.get, spelling, isWord, ValueResult.withNoReads, ValueResult.withReads]
   dsimp +instances only [argumentAt, argumentParts, argumentFirst, argumentAfter,
     argumentDefaultPosition, tokenAfter, ShellToken.symbol, ShellToken.word]
   simp [or_assoc]
@@ -64,15 +64,15 @@ private theorem model_definition_concatenatedFirst : ∀ text left right,
   simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq]
 
 private theorem model_definition_addBindingWithCharacter : ∀ text, ValidText text →
-    ∀ state first after value mutable following characterObject,
+    ∀ state first after (value : BindingValue) mutable following characterObject,
     NativeState .basic text state → ValidCursor text first → ValidCursor text after →
-    NativeValue text value → ValidCursor text following → state.names.length < maxBindings →
+    NativeValue text value.toValueResult → ValidCursor text following → state.names.length < maxBindings →
     fixedBoundsValid value.staticLength value.dynamicSeen characterObject value.firstIndex.lower value.lastIndex.lower
       (state.names.length + 1) = true →
     modelCalls.function .addBindingWithCharacter state first after value mutable following characterObject =
-      addBindingBody.eval modelCalls (Context.locals {text,state,first,after,value,mutable,following,characterObject}) := by
+      addBindingBody.eval modelCalls (Context.locals {text,state,first,after,bindingValue := value,mutable,following,characterObject}) := by
   intros
-  dsimp +instances only [modelCalls, Context.locals, lookupArrayType, Expr.eval, Field.get, addBindingBody, addBinding] <;> simp +instances
+  rw [addBindingBody_eval] <;> rfl
 
 private theorem model_definition_scalarLookup : ∀ text, ValidText text → ∀ names first after,
     ScalarExpression.ValidEnvironment text names → ValidCursor text first → ValidCursor text after →
@@ -250,14 +250,14 @@ private theorem model_definition_newName : ∀ text, ValidText text → ∀ stat
   simp only [Bool.decide_and, Bool.and_assoc]
   rfl
 
-private theorem model_definition_addBinding : ∀ text, ValidText text → ∀ state first after value mutable following,
-    NativeState .basic text state → ValidCursor text first → ValidCursor text after → NativeValue text value → ValidCursor text following → state.names.length < maxBindings →
+private theorem model_definition_addBinding : ∀ text, ValidText text → ∀ state first after (value : BindingValue) mutable following,
+    NativeState .basic text state → ValidCursor text first → ValidCursor text after → NativeValue text value.toValueResult → ValidCursor text following → state.names.length < maxBindings →
     fixedBoundsValid value.staticLength value.dynamicSeen false value.firstIndex.lower
       value.lastIndex.lower (state.names.length + 1) = true →
     modelCalls.function .addBinding state first after value mutable following =
-      addBindingBody.eval modelCalls (Context.locals {text,state,first,after,value,mutable,following}) := by
+      addBindingBody.eval modelCalls (Context.locals {text,state,first,after,bindingValue := value,mutable,following}) := by
   intros
-  dsimp +instances only [modelCalls, modelPrimitives, Context.locals, lookupArrayType, Expr.eval, Field.get, addBindingBody, spelling, isWord, addBinding] <;> simp +instances
+  rw [addBindingBody_eval] <;> rfl
 
 private theorem model_definition_stringDeclaration : ∀ text, ValidText text → ∀ state arguments,
     NativeState .basic text state → modelCalls.function .stringDeclaration text state arguments =
@@ -270,12 +270,37 @@ private theorem model_definition_stringDeclaration : ∀ text, ValidText text �
   dsimp +instances only [stringDeclarationEquation, modelCalls, stringDeclarationAt,
     declarationParts, declarationStringTypeHidden, declarationFirst, declarationAfter, declarationConstantAfter,
     declarationColonAfter, declarationValuePosition, declarationIntegerHidden,
-    ExpressionResult.value, fixedDeclarationBounds, spelling, isWord, ShellToken.word, ShellToken.symbol]
+    ExpressionResult.withNoReads, ExpressionResult.value, ValueResult.withNoReads, ValueResult.withReads,
+    fixedDeclarationBounds, spelling, isWord, ShellToken.word, ShellToken.symbol]
   simp only [Bool.not_and, Bool.or_eq_false_iff, Bool.not_eq_false', Bool.or_eq_true, Bool.and_eq_true,
     Bool.not_eq_true', Bool.decide_or, Bool.or_assoc, Bool.decide_and, Bool.and_assoc,
     decide_eq_true_eq]
   all_goals rfl
 
+
+/-- The canonical geometry result is identical for every possible native read
+effect. The successful source body installs the full operand before the
+historical API selects its observed fields. -/
+private theorem characterDeclaration_reads (text : Source) (state : ParserState) (arguments : Bool)
+    (reads : ScalarReadEffects.ReadEffect) :
+    textDeclarationGeometry state (StringNative.characterDeclarationBody.eval (modelCalls.declarationReaders reads)
+      (Context.locals {text,state,arguments})) = StringNative.characterDeclarationBody.eval modelCalls
+      (Context.locals {text,state,arguments}) := by
+  rw [characterDeclaration_denotation, characterDeclaration_denotation]
+  dsimp only [characterDeclarationEquation, Calls.declarationReaders, modelCalls, ValueResult.withNoReads, ValueResult.withReads]
+  rw [apply_ite (textDeclarationGeometry state), textDeclarationGeometry_invalid, textDeclarationGeometry_binding]
+  rfl
+
+private theorem stringDeclaration_reads (text : Source) (state : ParserState) (arguments : Bool)
+    (reads : ScalarReadEffects.ReadEffect) :
+    textDeclarationGeometry state (stringDeclarationBody.eval (modelCalls.declarationReaders reads)
+      (Context.locals {text,state,arguments})) = stringDeclarationBody.eval modelCalls (Context.locals {text,state,arguments}) := by
+  change textDeclarationGeometry state (stringDeclarationBody.eval (lexical (modelCalls.declarationReaders reads)) _) =
+    stringDeclarationBody.eval (lexical modelCalls) _
+  rw [stringDeclaration_denotation, stringDeclaration_denotation]
+  dsimp only [stringDeclarationEquation, Calls.declarationReaders, modelCalls, ExpressionResult.withNoReads]
+  rw [apply_ite (textDeclarationGeometry state), textDeclarationGeometry_invalid, textDeclarationGeometry_binding]
+  rfl
 
 private theorem model_definition_argument : ∀ text, ValidText text → ∀ state,
     NativeState .basic text state →
@@ -398,7 +423,8 @@ theorem model_helpers (ranges : RangeContracts modelCalls) :
     intro text left right _ _
     exact (model_concatenatedLast_denotation left right).symm
   characterDeclaration := by
-    intro text _ state arguments context
+    intro text _ state arguments context reads
+    rw [characterDeclaration_reads]
     exact (model_characterDeclaration_denotation text state arguments context.valid).symm
   concatenatedFirst := model_definition_concatenatedFirst
   addBindingWithCharacter := model_definition_addBindingWithCharacter
@@ -452,7 +478,10 @@ theorem model_helpers (ranges : RangeContracts modelCalls) :
   value := model_definition_value
   newName := model_definition_newName
   addBinding := model_definition_addBinding
-  stringDeclaration := model_definition_stringDeclaration
+  stringDeclaration := by
+    intro text valid state arguments ready reads
+    rw [stringDeclaration_reads]
+    exact model_definition_stringDeclaration text valid state arguments ready
   scalarConstraint := model_definition_scalarConstraint
   readReference := by intros; rfl
   subtypeLookupModel := model_definition_subtypeLookupModel

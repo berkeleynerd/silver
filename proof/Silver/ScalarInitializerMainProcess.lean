@@ -17,7 +17,7 @@ private theorem argumentCatalog {file : OriginalFile} {library header cursor fal
 before reading Main's remaining declarations. Its selected source bytes are
 available to every later initializer and to the final invocation. -/
 theorem withArgument {file : OriginalFile} {schema : Packages.StateSchema} (globals : Integer.Analysis) (bits : Boolean.Analysis)
-    {library calls header cursor fallback} {initial : Facts} {stores : Stores} {functions : Prefix} {procedures : ScalarProcedures.Environment}
+    {library calls header cursor fallback} {initial : Facts} {stores : Stores} {functions : Prefix} {procedures : ScalarProcedures.LocalTable}
     (valid : file.Valid) (schemaValid : schema.Valid) (raw : Arguments.Runtime.Arguments)
     (earlier : functions.Valid schema) (previous : procedures.Valid)
     (stored : StoredPrefix file (mainContext schema globals bits false) header initial)

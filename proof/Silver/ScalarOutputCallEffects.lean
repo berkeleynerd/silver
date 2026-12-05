@@ -57,7 +57,7 @@ inductive Effect
   | group (value : Effect)
 
 def Effect.render : Effect → List String
-  | .emptyStates watched => ["(", "packages", ".", "empty_state_set", ","] ++ watched.render ++ [")"]
+  | .emptyStates watched => ["(", "packages", ".", "empty_state_set", ","] ++ watched.render ++ [",", "false", ")"]
   | .input => ["input", ".", "reads"]
   | .object => ["scalar_expressions", ".", "object_read", "(", "catalog", ".", "library_info", ",", "watch",
       ",", "definition", ",", "kind", ",", "qualified", ")"]
@@ -68,7 +68,7 @@ def Effect.render : Effect → List String
   | .group value => ["("] ++ value.render ++ [")"]
 
 def Effect.eval (calls : Calls) (ctx : Context) : Effect → ReadEffect
-  | .emptyStates watched => ⟨emptyStateSet, watched.eval ctx⟩
+  | .emptyStates watched => ⟨emptyStateSet, watched.eval ctx, false⟩
   | .input => ctx.reads
   | .object => calls.objectRead ctx.catalog.library ctx.watch ctx.definition ctx.kind ctx.qualified
   | .callee =>
@@ -109,7 +109,7 @@ def modelCalls : Calls where
 theorem binding_denotation (calls : Calls) (ctx : Context) :
     bindingBody.eval calls ctx =
       if ctx.catalog.role = .noUserCalls ∨ ctx.catalog.role = .closedLocal then
-        ⟨emptyStateSet, !ctx.qualified && decide (ctx.watch = some (ctx.definition, ctx.kind))⟩
+        ⟨emptyStateSet, !ctx.qualified && decide (ctx.watch = some (ctx.definition, ctx.kind)), false⟩
       else calls.objectRead ctx.catalog.library ctx.watch ctx.definition ctx.kind ctx.qualified := by
   simp [bindingBody, Effect.eval, Test.eval]
 

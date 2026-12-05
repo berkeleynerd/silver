@@ -258,7 +258,7 @@ end SignatureTokens
 def signatureProfile : List String :=
   SignatureTokens.header ++ SignatureTokens.body ++ SignatureTokens.appendDeclaration
 
-/- Copied source fragment SHA-256 7763474a5523abfa17cac3c29a9b6c6e2d90b848de43bb972368088528c05116 -/
+/- Copied source fragment SHA-256 fbd6aeddf83ebb7f5a80f739db0e3cb178e7e7462e464350c7643d1966173635 -/
 def signaturePackages : List String := [
   "type", "routine", "is", "record", "kind", ":", "routine_kind", ":=", "procedure_routine", ";", "spec_name", ",",
   "body_name", ":", "name_span", ":=", "no_name", ";", "spec_first", ",", "spec_after", ":", "literal_position", ":=",
@@ -267,12 +267,13 @@ def signaturePackages : List String := [
   "silver_function_bindings", ".", "scalar_kind", ":=", "silver_function_bindings", ".", "integer_kind", ";", "result_bounds", ":", "silver_scalars", ".",
   "interval", ":=", "silver_scalars", ".", "empty", ";", "result_type_identity", ":", "type_id", ":=", "integer_type", ";",
   "spec_result_name", ",", "body_result_name", ":", "name_span", ":=", "no_name", ";", "may_read", ",", "may_write", ":",
-  "state_set", ":=", "empty_state_set", ";", "assigned", ":", "boolean", ":=", "false", ";", "end", "record",
-  ";", "type", "formal", "is", "record", "spec_name", ",", "body_name", ":", "name_span", ":=", "no_name",
-  ";", "spec_type_name", ",", "body_type_name", ":", "name_span", ":=", "no_name", ";", "kind", ":", "silver_function_bindings",
-  ".", "scalar_kind", ":=", "silver_function_bindings", ".", "integer_kind", ";", "bounds", ":", "silver_scalars", ".", "interval",
-  ":=", "silver_scalars", ".", "empty", ";", "type_identity", ":", "type_id", ":=", "integer_type", ";", "mode",
-  ":", "silver_procedure_bindings", ".", "parameter_mode", ":=", "silver_procedure_bindings", ".", "input", ";", "end", "record", ";"
+  "state_set", ":=", "empty_state_set", ";", "effects", ":", "silver_procedure_bindings", ".", "effect_summary", ":=", "silver_procedure_bindings", ".",
+  "no_effects", ";", "assigned", ":", "boolean", ":=", "false", ";", "end", "record", ";", "type",
+  "formal", "is", "record", "spec_name", ",", "body_name", ":", "name_span", ":=", "no_name", ";", "spec_type_name",
+  ",", "body_type_name", ":", "name_span", ":=", "no_name", ";", "kind", ":", "silver_function_bindings", ".", "scalar_kind",
+  ":=", "silver_function_bindings", ".", "integer_kind", ";", "bounds", ":", "silver_scalars", ".", "interval", ":=", "silver_scalars",
+  ".", "empty", ";", "type_identity", ":", "type_id", ":=", "integer_type", ";", "mode", ":", "silver_procedure_bindings",
+  ".", "parameter_mode", ":=", "silver_procedure_bindings", ".", "input", ";", "end", "record", ";"
 ]
 
 /- Copied source fragment SHA-256 f956db173017e9e078bc29a5a7a9281077083c03e260fe0431464f0310e833a5 -/

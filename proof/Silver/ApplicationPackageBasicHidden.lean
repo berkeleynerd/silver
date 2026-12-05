@@ -32,7 +32,7 @@ theorem package_basic_hidden_reading {calls : BasicCalls} {text : Source}
     let bools := ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)
     ∃ item, BasicCodeAt (basicReaders calls) packageNames
         ⟨text, context.model, input, info, {}, {}⟩ result item ∧
-      item.WellFormed context.model.hasArguments context.names.shape bools ∧
+      item.WellFormed context.model.argumentEffectsAllowed context.names.shape bools ∧
       Packages.checkPackageStatement (completedEnvironment info) (layout bound info context.model)
         context.model.analysis (context.model.flow input.scan.facts) bools item =
           some (context.model.flow result.scan.facts) ∧

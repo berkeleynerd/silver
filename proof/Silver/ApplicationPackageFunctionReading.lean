@@ -56,7 +56,7 @@ theorem function_assignment_reading {calls : BasicCalls} {text : Source}
       let item := info.routineAt callee
       ActualListAt modelCalls text context.model input info item (modelCalls.reference text start).after frame entries ∧
       FormalArgumentsAt text context input info frame (formalSlots item) (values.map ScalarProcedures.Actual.value) ∧
-      (∀ value ∈ values, value.Readable context.model.hasArguments context.names.shape booleans) ∧
+      (∀ value ∈ values, value.Readable context.model.argumentEffectsAllowed context.names.shape booleans) ∧
       Packages.checkFunction ((completedEnvironment info).map Packages.RoutineEffects.signature) context.names.shape
         context.model.analysis (context.model.flow input.scan.facts) booleans ⟨callee, values⟩ = some item.resultDomain ∧
       target.identity ≠ 0 ∧ target.check context.model.analysis booleans item.resultDomain = true ∧

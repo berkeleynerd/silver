@@ -40,7 +40,10 @@ def Site.entry (s : Site) (read : ReadInput) (id : Identity) (after first last :
 def Frame.install (before : Frame) (r : Written) : Frame :=
   {cursor := r.next, named := r.selection.named
    rows := fun slot => if slot = r.selection.formal then r.actual else before.rows slot
-   result := {before.result with reads := stateUnion before.result.reads r.actual.reads}
+   result := {before.result with
+     reads := stateUnion before.result.reads r.actual.reads
+     watchedObject := before.result.watchedObject || r.actual.watchedObject
+     queriesValidity := before.result.queriesValidity || r.actual.queriesValidity}
    writes := ApplicationPackageCalls.markState before.writes r.actual.state}
 
 def Site.parseRows (s : Site) (read : ReadInput) (id : Identity) (after first last : Nat)

@@ -30,4 +30,28 @@ theorem original_unit_call (imports : Imports) (reader : BooleanElaboration.Nati
         ApplicationPackageUnit.Native.observed out = imports.readUnit reader file length ambient text exports info :=
   ⟨ApplicationPackageBodies.SourceChecks.Current.actual_checked.unitBody, _, (unit_total imports reader file length (unitLocals ambient text exports info)).choose_spec, rfl⟩
 
+/-- The selected package-body procedure returns the packed program's metadata,
+including the I/O observation computed from this body's own context clauses. -/
+def Program.OriginalUnitIOLoaded {imports reader sources represented ambient answer}
+    (program : Program imports reader sources represented ambient answer) : Prop :=
+    let file := OriginalFile.packed sources .packageBody
+    let text := sources.prefix .packageBody
+    let calls := imports.unit reader file (bodyLength represented)
+    let locals := unitLocals ambient text program.specification.exports program.specification.info
+    let clauses := Names.readContext text (sources.units .packageBody).first 0 0
+    ApplicationPackageBodies.SourceChecks.ordinaryProcedure "package_body_at" Source.outputBodyTokens =
+      some (ApplicationPackageUnit.Native.body.render ApplicationPackageUnit.Native.functionNames) ∧
+      ∃ out, ApplicationPackageUnit.Native.body.eval (ApplicationPackageUnit.Native.modelFunctions calls)
+        (ApplicationPackageUnit.Native.modelProcedures calls) ((locals .source "text").length + 2) locals = some out ∧
+        ApplicationPackageUnit.Native.observed out = program.packageResult ∧
+        (ApplicationPackageUnit.Native.observed out).info.ioLoaded = (clauses.ioWith || clauses.argumentsWith)
+
+theorem Program.original_unit_ioLoaded {imports reader sources represented ambient answer}
+    (program : Program imports reader sources represented ambient answer) : program.OriginalUnitIOLoaded := by
+  obtain ⟨selected, out, ran, observed⟩ := original_unit_call imports reader (.packed sources .packageBody)
+    (bodyLength represented) ambient (sources.prefix .packageBody) program.specification.exports program.specification.info
+  refine ⟨selected, out, ran, observed.trans program.unitResult, ?_⟩
+  rw [observed]
+  exact program.packageBodyIOLoaded
+
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application

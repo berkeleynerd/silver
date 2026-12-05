@@ -80,6 +80,9 @@ def subtypeDeclarationEquation (calls : Calls) (text : Source) (state : ParserSt
       calls.function .nameIs text first after op.name
     { state with
       position := following
+      «hiding» := {state.hiding with
+        ioHidden := state.hiding.ioHidden || calls.function .nameIs text first after "silver_io"
+        argumentsHidden := state.hiding.argumentsHidden || calls.function .nameIs text first after "silver_arguments"}
       subtypeNames := {
         items := state.subtypeNames.items ++ [⟨first,after,constraint.bounds,0,0⟩]
         trueHidden := state.subtypeNames.trueHidden || calls.function .nameIs text first after "true"

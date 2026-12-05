@@ -129,7 +129,7 @@ theorem string_declaration_bounds {text arguments state next declaration input v
           rw [exactBounds] at actual
           first | exact actual.2.1.1 | exact actual.2.1.2.1
         · have endpoints := expressionAt_dynamicBounds source fixed
-          simp only [ExpressionResult.value, endpoints.1, endpoints.2, Integer.Interval.singleton]
+          simp only [ValueResult.withNoReads, ValueResult.withReads, ExpressionResult.value, endpoints.1, endpoints.2, Integer.Interval.singleton]
           decide
 
 theorem character_declaration_bounds {text arguments state next declaration}
@@ -139,7 +139,7 @@ theorem character_declaration_bounds {text arguments state next declaration}
   | declaration _ _ _ source =>
       apply namesBoundsValid_append metadata
       have fields := character_metadata source
-      simp [BindingInfo.BoundsValid, fixedBoundsValid, fields.1, fields.2.2.1,
+      simp [ValueResult.withNoReads, ValueResult.withReads, BindingInfo.BoundsValid, fixedBoundsValid, fields.1, fields.2.2.1,
         fields.2.2.2.2.1, fields.2.2.2.2.2, Integer.Interval.singleton, Integer.InRange,
         Integer.minValue, Integer.maxValue]
 
@@ -190,7 +190,7 @@ theorem string_declaration_capture {text arguments state next declaration}
           mutable := decide (parts.constantAfter = 0), isCharacter := false,
           firstIndex := parts.value.firstIndex.lower, lastIndex := parts.value.lastIndex.lower},
         source, ?_, rfl, ?_, ?_⟩
-      · simp [addBinding, BindingEnvironment.get, ExpressionResult.value]
+      · simp [addBinding, BindingEnvironment.get, ValueResult.withNoReads, ValueResult.withReads, ExpressionResult.value]
       · exact Expression.freezeImages_evaluate _ _ _ _
       · intro fixed
         have coefficients := expressionResult_coefficients bounded nonempty
@@ -219,7 +219,7 @@ theorem character_declaration_capture {text arguments state next declaration}
           mutable := decide (parts.constantAfter = 0), isCharacter := true,
           firstIndex := parts.value.firstIndex.lower, lastIndex := parts.value.lastIndex.lower},
         source, ?_, rfl, ?_, ?_⟩
-      · simp [addBinding, BindingEnvironment.get]
+      · simp [addBinding, BindingEnvironment.get, ValueResult.withNoReads, ValueResult.withReads]
       · have fields := character_metadata source
         simp [BindingInfo.objectBounds, fields.2.2.2.2.1, fields.2.2.2.2.2,
           Integer.Interval.singleton, Bounds.canonical]

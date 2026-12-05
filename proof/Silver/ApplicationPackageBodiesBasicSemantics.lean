@@ -26,7 +26,7 @@ theorem inherited_semantics {calls : BasicCalls} {s : Statement.Input}
     let result := applicationBasic (withInheritedBody calls) s.text s.context s.input s.info s.catalog s.procedures
     let bools := ArrayBindings.booleanAnalysis s.context.arrayNames (BooleanBindings.analysis s.context.booleanNames)
     ∃ item, BasicStepAt s.text s.context s.input.scan item result.scan s.catalog s.procedures ∧
-      item.WellFormed s.context.hasArguments s.context.names.shape bools ∧
+      item.WellFormed s.context.argumentEffectsAllowed s.context.names.shape bools ∧
       item.lower.check s.context.names.shape s.context.analysis (s.context.flow s.input.scan.facts) bools
         (catalogSignatures s.catalog s.context.arrayTypes) (ProcedureBindings.catalogSignatures s.procedures s.context.arrayTypes) =
           some (s.context.flow result.scan.facts) := by

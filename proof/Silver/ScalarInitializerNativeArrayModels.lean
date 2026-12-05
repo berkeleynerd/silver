@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarInitializerNativeArrayObjects
+public import Silver.ScalarInitializerDeclarationObservations
 
 @[expose] public section
 
@@ -24,15 +25,15 @@ def Kind.boundsActual : Kind → List String
 
 def Kind.readerDeclaration : Kind → List String
   | .integer => expectedTokens "Value : constant Scalar_Expressions.Expression_Result := Integer_Initializer (Text, Source_State, Position, Mask_First, Mask_After, Catalog);"
-  | .boolean => expectedTokens "Value_After : constant Literal_Position := Boolean_Initializer_Model (Text, Source_State, Position, Mask_First, Mask_After, Catalog);"
+  | .boolean => expectedTokens "Value : constant Input_Result := Boolean_Initializer_Model (Text, Source_State, Position, Mask_First, Mask_After, Catalog);"
 
 def Kind.cursor : Kind → List String
   | .integer => expectedTokens "Value.After"
-  | .boolean => ["value_after"]
+  | .boolean => expectedTokens "Value.After"
 
 def Kind.reject : Kind → List String
   | .integer => expectedTokens "Value.After = 0 or else Scalars.Is_Empty (Value.Bounds) or else Value.Bounds.Lower < Component_Bounds.Lower or else Value.Bounds.Upper > Component_Bounds.Upper"
-  | .boolean => expectedTokens "Value_After = 0"
+  | .boolean => expectedTokens "Value.After = 0"
 
 def Kind.cell : Kind → List String
   | .integer => expectedTokens "Value.Bounds"
@@ -43,16 +44,16 @@ def Kind.signature (k : Kind) := expectedTokens "(Text : String; Source_State, R
 
 def Kind.bodyTokens (k : Kind) := expectedTokens "if Position = 0 then Invalid_State elsif Parsed = Length then (Result_State with delta Position => Position) else" ++
   expectedTokens "(declare" ++ k.readerDeclaration ++ expectedTokens "begin (if" ++ k.reject ++ expectedTokens "then Invalid_State else" ++
-  expectedTokens "(declare Next_State : constant Parser_State := Put_Array_Value (Result_State," ++ k.cell ++ expectedTokens ");" ++
+  expectedTokens "(declare Next_State : constant Parser_State := Put_Array_Value (Result_State," ++ k.cell ++ expectedTokens ", Value.Reads.Queries_Validity);" ++
   expectedTokens "Next_Position : constant Literal_Position := (if Parsed + 1 < Length then Take_Token (Text," ++ k.cursor ++
   expectedTokens ", Comma) else" ++ k.cursor ++ expectedTokens "); begin" ++ [k.model] ++
   expectedTokens "(Text, Source_State, Next_State, Next_Position, Length, Parsed + 1," ++ k.boundsActual ++ expectedTokens "Mask_First, Mask_After, Catalog))))"
 
-def putBody := expectedTokens "State with delta Array_Names => (State.Array_Names with delta Used => State.Array_Names.Used + 1, Values =>" ++
+def putBody := expectedTokens "State with delta Direct_Uses => Names.With_Validity_Query (State.Direct_Uses, Queries_Validity), Array_Names => (State.Array_Names with delta Used => State.Array_Names.Used + 1, Values =>" ++
   expectedTokens "(State.Array_Names.Values with delta State.Array_Names.Used + 1 => Value))"
 
 structure Checked (tokens : List String) : Prop where
-  putHeader : functionHeader "put_array_value" "is" tokens = some (expectedTokens "(State : Parser_State; Value : Scalars.Interval) return Parser_State")
+  putHeader : functionHeader "put_array_value" "is" tokens = some (expectedTokens "(State : Parser_State; Value : Scalars.Interval; Queries_Validity : Boolean) return Parser_State")
   putExpression : expressionDeclaration "put_array_value" tokens = some (putBody, expectedTokens "with Global => null, Pre => State.Array_Names.Used < Array_Bindings.Max_Elements")
   integerHeader : functionHeader Kind.integer.model "is" tokens = some Kind.integer.signature
   integerModel : expressionDeclaration Kind.integer.model tokens = some (Kind.integer.bodyTokens, [])
@@ -64,17 +65,17 @@ branch writes the native placeholder pair. Both consume the full source
 reader before exposing a projected component. -/
 def integerValue (v : NativeInteger.Operand) (domain : Integer.Interval) : Option NativeArrayValues.Value :=
   if v.after = 0 ∨ v.bounds.isEmpty = true ∨ v.bounds.lower < domain.lower ∨ domain.upper < v.bounds.upper then none
-  else some ⟨v.after, v.bounds⟩
+  else some ⟨v.after, v.bounds, v.queriesValidity⟩
 
-def booleanValue (after : Nat) : Option NativeArrayValues.Value :=
-  if after = 0 then none else some ⟨after, .singleton 0⟩
+def booleanValue (after : Nat) (queries : Bool) : Option NativeArrayValues.Value :=
+  if after = 0 then none else some ⟨after, .singleton 0, queries⟩
 
 def usable (v : NativeArrayValues.Value) : Option NativeArrayValues.Value := if v.after = 0 then none else some v
 
 private theorem scan_step (text : Source) (read : Nat → Option NativeArrayValues.Value) (n p : Nat) (s : Pool)
     (positive : p ≠ 0) :
     scan text read (n + 1) p s = ((read p).bind usable).bind (fun v =>
-      scan text read n (aggregateNext text v.after n) (s.put v.cell)) := by
+      scan text read n (aggregateNext text v.after n) (s.put v.cell v.queriesValidity)) := by
   rw [scan, ite_eq_right positive]
   cases read p with
   | none => rfl
@@ -104,10 +105,10 @@ theorem scan_agrees {text : Source} {a b : Nat → Option NativeArrayValues.Valu
 comma preserves this limit, including a missing delimiter returning zero.
 The raw component reader is called only at a nonzero in-range cursor. -/
 theorem scan_supplied {text : Source} {read : Nat → Option NativeArrayValues.Value} (g : Mixed.Grammar text α)
-    (check : Component α → Option β) (encode : β → Integer.Interval) (n position : Nat) (s : Pool)
+    (check : Component α → Option β) (encode : β → Integer.Interval) (queries : Component α → Bool) (n position : Nat) (s : Pool)
     (start : position ≤ text.length + 1)
-    (same : position ≠ 0 → ∀ p, position ≤ p → p ≤ text.length + 1 → (read p).bind usable = (supplied g check encode p).bind usable) :
-    scan text read n position s = scan text (supplied g check encode) n position s := by
+    (same : position ≠ 0 → ∀ p, position ≤ p → p ≤ text.length + 1 → (read p).bind usable = (supplied g check encode queries p).bind usable) :
+    scan text read n position s = scan text (supplied g check encode queries) n position s := by
   let allowed := fun p => p ≤ text.length + 1 ∧ (p ≠ 0 → position ≠ 0 ∧ position ≤ p)
   apply scan_agrees_from (allowed := allowed) (fun p h active => same (h.2 active).1 p (h.2 active).2 h.1)
     _ n position s ⟨start, fun active => ⟨active, Nat.le_refl _⟩⟩
@@ -125,10 +126,10 @@ theorem scan_supplied {text : Source} {read : Nat → Option NativeArrayValues.V
       ⟨(reached.2 active).1, Nat.le_trans (reached.2 active).2
         (Nat.le_trans (Nat.le_of_lt extent.1) (aggregateNext_progress extent.2 nonzero))⟩⟩
 
-private theorem integer_cell (after : Nat) (b d : Integer.Interval) (static : Bool) :
-    (integerValue ⟨after, b, static⟩ d).bind usable =
+private theorem integer_cell (after : Nat) (b d : Integer.Interval) (static queried : Bool) :
+    (integerValue ⟨after, b, static, queried⟩ d).bind usable =
       (((if !b.isEmpty && b.included d then some b else none) : Option Integer.Interval).bind
-        (fun value => some ⟨after, value⟩)).bind usable := by
+        (fun value => some ⟨after, value, queried⟩)).bind usable := by
   have good : (!b.isEmpty && b.included d) = true ↔
       ¬ (b.isEmpty = true ∨ b.lower < d.lower ∨ d.upper < b.upper) := by
     cases empty : b.isEmpty <;> simp [Integer.Interval.included, empty, Int.not_lt]
@@ -145,7 +146,7 @@ private theorem integer_cell (after : Nat) (b d : Integer.Interval) (static : Bo
 theorem integer_operand {text : Source} (g : Mixed.Grammar text IntegerOperand) (caller : Caller)
     (bodies : Bodies) (flow : Flow) (d : Integer.Interval) (p : Nat) :
     (integerValue (NativeInteger.Operand.fromSource caller (Mixed.checkInteger g caller bodies p flow)) d).bind usable =
-      (supplied g (integerComponentCheck caller bodies flow d) id p).bind usable := by
+      (supplied g (integerComponentCheck caller bodies flow d) id (componentQueries .integer) p).bind usable := by
   simp only [Mixed.checkInteger, supplied, integerComponentCheck, captureInteger, Option.bind_eq_bind]
   cases found : g.read p with
   | none => rfl
@@ -155,11 +156,13 @@ theorem integer_operand {text : Source} (g : Mixed.Grammar text IntegerOperand) 
     | none => rfl
     | some b =>
       exact integer_cell v.after b d (v.value.term.isStatic caller.analysis.static)
+        (ReadEffects.queries (.integer v.value.term) v.value.entries)
 
 theorem boolean_operand {text : Source} (g : Mixed.Grammar text BooleanOperand) (caller : Caller)
     (bodies : Bodies) (flow : Flow) (p : Nat) :
-    (booleanValue (NativeBoolean.cursor (Mixed.checkBoolean g caller bodies p flow))).bind usable =
-      (supplied g (booleanComponentCheck caller bodies flow) (fun _ => .singleton 0) p).bind usable := by
+    (booleanValue (NativeBoolean.cursor (Mixed.checkBoolean g caller bodies p flow))
+      (NativeBoolean.queries (Mixed.checkBoolean g caller bodies p flow))).bind usable =
+      (supplied g (booleanComponentCheck caller bodies flow) (fun _ => .singleton 0) (componentQueries .boolean) p).bind usable := by
   simp only [Mixed.checkBoolean, supplied, booleanComponentCheck, Option.bind_eq_bind]
   cases found : g.read p with
   | none => rfl
@@ -168,7 +171,7 @@ theorem boolean_operand {text : Source} (g : Mixed.Grammar text BooleanOperand) 
     | none => simp only [Option.bind_some, Component.term, observed, Option.map_none, Option.bind_none]; rfl
     | some both =>
       by_cases empty : v.after = 0 <;>
-        simp only [Option.bind_some, Component.term, observed, Option.map_some, pure, NativeBoolean.cursor, booleanValue, usable,
+        simp only [Option.bind_some, Component.term, observed, Option.map_some, pure, NativeBoolean.cursor, NativeBoolean.queries, componentQueries, booleanValue, usable,
           empty, ↓reduceIte, Option.bind_none]
 
 end Silver.ScalarFunctions.Initializers.NativeArrayModels

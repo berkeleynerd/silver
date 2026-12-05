@@ -129,7 +129,7 @@ theorem main_procedure_source_statement {calls : BasicCalls} {text : Source}
     ∃ call : ScalarProcedures.Call,
       ProcedureCallAt text context input info input.scan.position call ∧
       let statement : Predicate.Statement := .procedureCall ⟨environment.packageProcedureId call.callee, call.actuals⟩
-      statement.WellFormed context.model.hasArguments context.names.shape booleans ∧
+      statement.WellFormed context.model.argumentEffectsAllowed context.names.shape booleans ∧
         statement.check context.names.shape context.model.analysis (context.model.flow input.scan.facts) booleans
           environment.functionSignatures environment.procedureSignatures = some (context.model.flow result.scan.facts) ∧
         discharged (statement.obligations context.names.shape context.model.analysis (context.model.flow input.scan.facts)

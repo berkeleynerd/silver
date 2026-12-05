@@ -35,6 +35,9 @@ structure Context where
   contextFirst : Nat := 1
   packageFirst : Nat := 0
   packageAfter : Nat := 0
+  ioHidden : Bool := false
+  argumentsHidden : Bool := false
+  procedureEffects : Bool := false
   deriving DecidableEq, Repr
 
 def Context.model (context : Context) : ParseContext :=
@@ -42,7 +45,8 @@ def Context.model (context : Context) : ParseContext :=
     context.declarationCount, context.arrayNames, context.subtypeHiding, context.booleanNames,
     context.trueHidden, context.falseHidden, context.elaborating, context.maskFirst, context.maskAfter,
     context.pure, context.integerHidden, context.arrayTypes,
-    context.contextFirst, context.packageFirst, context.packageAfter⟩
+    context.contextFirst, context.packageFirst, context.packageAfter,
+    context.ioHidden, context.argumentsHidden, context.procedureEffects⟩
 
 structure Scan where
   state : ParserState
@@ -53,15 +57,17 @@ structure Scan where
 def contextOf (scan : Scan) : Context :=
   ⟨scan.state.names, scan.state.dynamicFirst, scan.state.dynamicAfter,
     ScalarExpression.bodyEnvironment scan.state.scalarNames, scan.state.scalarNames.length,
-    scan.state.arrayNames.names, scan.state.subtypeNames.hiddenCalls, scan.state.booleanNames,
+    scan.state.arrayNames.names, (scan.state.subtypeNames.hiddenCalls.withOuter scan.state.hiding.hiddenCalls), scan.state.booleanNames,
     scan.state.subtypeNames.trueHidden || scan.state.hiding.trueHidden,
     scan.state.subtypeNames.falseHidden || scan.state.hiding.falseHidden, false, 0, 0,
     scan.state.pure, scan.state.hiding.integerHidden, scan.state.arrayNames.types,
-    scan.state.contextFirst, scan.state.packageFirst, scan.state.packageAfter⟩
+    scan.state.contextFirst, scan.state.packageFirst, scan.state.packageAfter,
+    scan.state.hiding.ioHidden, scan.state.hiding.argumentsHidden, false⟩
 
 def initialFlow (context : Context) : ActiveFlow :=
   ActiveFlow.initial context.scalarNames
-    (if context.dynamicFirst ≠ 0 then PathFacts.Context.initial maxSourceLength
+    (if context.procedureEffects then PathFacts.Context.initial maxSourceLength
+      else if context.dynamicFirst ≠ 0 then PathFacts.Context.initial maxSourceLength
       else ⟨some ⟨0, 0⟩, false, false⟩)
 
 inductive Token | colon | constantKeyword | booleanName | assignment | semicolon
@@ -221,6 +227,13 @@ def Expr.eval (imports : Imports) (frame : Frame) : Expr α → α
 def call (name : List String) (arguments : List (List String)) : List String :=
   name ++ ["("] ++ List.flatten (arguments.intersperse [","]) ++ [")"]
 
+/-- The Ada record aggregate writes the declaration fields in source order. -/
+def renderBooleanBinding (position directUses first after mutable : List String) : List String :=
+  ["(", "state", "with", "delta", "position", "=>"] ++ position ++ directUses ++
+  [",", "boolean_names", "=>", "(", "count", "=>", "state", ".", "boolean_names", ".", "count", "+", "1", ",",
+    "items", "=>", "(", "state", ".", "boolean_names", ".", "items", "with", "delta", "state", ".", "boolean_names", ".", "count", "+", "1", "=>", "("] ++
+  first ++ [","] ++ after ++ [","] ++ mutable ++ [",", "0", ",", "0", ",", "false", ",", "false", ")", ")", ")", ")"]
+
 def Expr.render : Expr α → List String
   | .local name => [name.name]
   | .statePosition => ["state", ".", "position"]
@@ -263,10 +276,7 @@ def Expr.render : Expr α → List String
   | .group value => ["("] ++ value.render ++ [")"]
   | .invalid => ["invalid_state"]
   | .addBoolean position first after mutable =>
-      ["(", "state", "with", "delta", "position", "=>"] ++ position.render ++
-      [",", "boolean_names", "=>", "(", "count", "=>", "state", ".", "boolean_names", ".", "count", "+", "1", ",",
-        "items", "=>", "(", "state", ".", "boolean_names", ".", "items", "with", "delta", "state", ".", "boolean_names", ".", "count", "+", "1", "=>", "("] ++
-      first.render ++ [","] ++ after.render ++ [","] ++ mutable.render ++ [",", "0", ",", "0", ",", "false", ",", "false", ")", ")", ")", ")"]
+      renderBooleanBinding position.render [] first.render after.render mutable.render
 
 def Expr.primary : Expr α → Bool
   | .local _ | .statePosition | .booleanCount | .scalarCount | .maxBooleans |
@@ -355,38 +365,61 @@ inductive Command
   | setFollowing : Expr Nat → Command → Command
   | returned : Expr ParserState → Command
 
-def Command.eval (imports : Imports) (frame : Frame) : Command → ParserState
-  | .letNat name value next => next.eval imports (frame.withLocal name (value.eval imports frame))
-  | .letContext value next => next.eval imports {frame with context := value.eval imports frame}
-  | .declareValue count next => next.eval imports {frame with valueCount := count.eval imports frame}
-  | .declareFollowing next | .beginBody next => next.eval imports frame
-  | .guard test next => if test.eval imports frame then imports.invalid else next.eval imports frame
-  | .setScalars value next => next.eval imports {frame with context := {frame.context with scalarNames := value.eval imports frame}}
-  | .setElaborating value next => next.eval imports {frame with context := {frame.context with elaborating := value.eval imports frame}}
-  | .setMaskFirst value next => next.eval imports {frame with context := {frame.context with maskFirst := value.eval imports frame}}
-  | .setMaskAfter value next => next.eval imports {frame with context := {frame.context with maskAfter := value.eval imports frame}}
-  | .readCondition position facts initialValues next =>
-      next.eval imports {frame with
-        value := imports.conditionInto frame.text frame.context
-          (position.eval imports frame) (facts.eval imports frame) frame.valueCount (initialValues.eval imports frame)}
-  | .setFollowing value next => next.eval imports (frame.withLocal .following (value.eval imports frame))
-  | .returned value => value.eval imports frame
+/-- The lexical commands and guards are shared. The successful return can
+observe the same condition result produced by the reached initializer. -/
+structure ConditionUse (α : Type) where
+  read : Frame → Nat → ActiveFlow → ArrayBindings.Initials → ConditionResult × α
+  returned : α → Frame → Expr ParserState → ParserState
 
-def Command.render : Command → List String
-  | .letNat name value next => [name.name, ":", "constant", "literal_position", ":="] ++ value.render ++ [";"] ++ next.render
-  | .letContext value next => ["context", ":", "body_context", ":="] ++ value.render ++ [";"] ++ next.render
-  | .declareValue count next => ["value", ":", "condition_result", "("] ++ count.render ++ [")", ";"] ++ next.render
-  | .declareFollowing next => ["following", ":", "literal_position", ";"] ++ next.render
-  | .beginBody next => ["begin"] ++ next.render
-  | .guard test next => ["if"] ++ test.render ++ ["then", "return", "invalid_state", ";", "end", "if", ";"] ++ next.render
-  | .setScalars value next => ["context", ".", "scalar_names", ":="] ++ value.render ++ [";"] ++ next.render
-  | .setElaborating value next => ["context", ".", "elaborating", ":="] ++ value.render ++ [";"] ++ next.render
-  | .setMaskFirst value next => ["context", ".", "mask_first", ":="] ++ value.render ++ [";"] ++ next.render
-  | .setMaskAfter value next => ["context", ".", "mask_after", ":="] ++ value.render ++ [";"] ++ next.render
-  | .readCondition position facts initialValues next => call ["read_condition_into"]
-      [["text"], ["context"], position.render, facts.render, ["value"], initialValues.render] ++ [";"] ++ next.render
-  | .setFollowing value next => ["following", ":="] ++ value.render ++ [";"] ++ next.render
-  | .returned value => ["return"] ++ value.render ++ [";"]
+def Command.evalWith (imports : Imports) (handlers : ConditionUse α) (observation : α) (frame : Frame) : Command → ParserState
+  | .letNat name value next => next.evalWith imports handlers observation (frame.withLocal name (value.eval imports frame))
+  | .letContext value next => next.evalWith imports handlers observation {frame with context := value.eval imports frame}
+  | .declareValue count next => next.evalWith imports handlers observation {frame with valueCount := count.eval imports frame}
+  | .declareFollowing next | .beginBody next => next.evalWith imports handlers observation frame
+  | .guard test next => if test.eval imports frame then imports.invalid else next.evalWith imports handlers observation frame
+  | .setScalars value next => next.evalWith imports handlers observation {frame with context := {frame.context with scalarNames := value.eval imports frame}}
+  | .setElaborating value next => next.evalWith imports handlers observation {frame with context := {frame.context with elaborating := value.eval imports frame}}
+  | .setMaskFirst value next => next.evalWith imports handlers observation {frame with context := {frame.context with maskFirst := value.eval imports frame}}
+  | .setMaskAfter value next => next.evalWith imports handlers observation {frame with context := {frame.context with maskAfter := value.eval imports frame}}
+  | .readCondition position facts initialValues next =>
+      let result := handlers.read frame (position.eval imports frame) (facts.eval imports frame)
+        (initialValues.eval imports frame)
+      next.evalWith imports handlers result.2 {frame with value := result.1}
+  | .setFollowing value next => next.evalWith imports handlers observation (frame.withLocal .following (value.eval imports frame))
+  | .returned value => handlers.returned observation frame value
+
+def Command.eval (imports : Imports) (frame : Frame) (command : Command) : ParserState :=
+  command.evalWith imports
+    { read := fun before p facts initials =>
+        (imports.conditionInto before.text before.context p facts before.valueCount initials, ())
+      returned := fun _ before value => value.eval imports before }
+    () frame
+
+structure ConditionSyntax where
+  read : Expr Nat → Expr ActiveFlow → Expr ArrayBindings.Initials → List String
+  returned : Expr ParserState → List String
+
+def Command.renderWith (syntaxOf : ConditionSyntax) : Command → List String
+  | .letNat name value next => [name.name, ":", "constant", "literal_position", ":="] ++ value.render ++ [";"] ++ next.renderWith syntaxOf
+  | .letContext value next => ["context", ":", "body_context", ":="] ++ value.render ++ [";"] ++ next.renderWith syntaxOf
+  | .declareValue count next => ["value", ":", "condition_result", "("] ++ count.render ++ [")", ";"] ++ next.renderWith syntaxOf
+  | .declareFollowing next => ["following", ":", "literal_position", ";"] ++ next.renderWith syntaxOf
+  | .beginBody next => ["begin"] ++ next.renderWith syntaxOf
+  | .guard test next => ["if"] ++ test.render ++ ["then", "return", "invalid_state", ";", "end", "if", ";"] ++ next.renderWith syntaxOf
+  | .setScalars value next => ["context", ".", "scalar_names", ":="] ++ value.render ++ [";"] ++ next.renderWith syntaxOf
+  | .setElaborating value next => ["context", ".", "elaborating", ":="] ++ value.render ++ [";"] ++ next.renderWith syntaxOf
+  | .setMaskFirst value next => ["context", ".", "mask_first", ":="] ++ value.render ++ [";"] ++ next.renderWith syntaxOf
+  | .setMaskAfter value next => ["context", ".", "mask_after", ":="] ++ value.render ++ [";"] ++ next.renderWith syntaxOf
+  | .readCondition position facts initialValues next =>
+      syntaxOf.read position facts initialValues ++ [";"] ++ next.renderWith syntaxOf
+  | .setFollowing value next => ["following", ":="] ++ value.render ++ [";"] ++ next.renderWith syntaxOf
+  | .returned value => ["return"] ++ syntaxOf.returned value ++ [";"]
+
+def Command.render (command : Command) : List String :=
+  command.renderWith
+    { read := fun position facts initialValues => call ["read_condition_into"]
+        [["text"], ["context"], position.render, facts.render, ["value"], initialValues.render]
+      returned := Expr.render }
 
 def Command.wellFormed : Command → Bool
   | .letNat _ value next | .letContext value next | .declareValue value next | .setScalars value next |
@@ -506,7 +539,7 @@ def equation (imports : Imports) (text : Source) (state : ParserState) (argument
 
 theorem denotation (imports : Imports) (text : Source) (state : ParserState) (arguments : Bool) :
     body.eval imports {text, state, arguments} = equation imports text state arguments := by
-  dsimp +instances only [body, Command.eval, Expr.eval, Frame.withLocal,
+  dsimp +instances only [body, Command.eval, Command.evalWith, Expr.eval, Frame.withLocal,
     rejected, equation, parts, reject, elaborationContext, Mark.hidden]
   simp only [reduceCtorEq, ↓reduceIte, decide_eq_true_eq]
 

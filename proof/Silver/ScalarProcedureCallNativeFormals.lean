@@ -32,7 +32,7 @@ def signature (catalog : Visibility.Catalog) (locals : ProcedureBindings.Metadat
   | some (.localProcedure id, _) => ProcedureBindings.signature locals id
   | some (.libraryProcedure id, _) =>
     let item := catalog.library.routineAt id
-    ⟨item.specName.first, item.specName.after, item.formalFirst, item.count⟩
+    ⟨item.specName.first, item.specName.after, item.formalFirst, item.count, item.effectSummary⟩
 
 def formalLimit (catalog : Visibility.Catalog) (locals : ProcedureBindings.Metadata) : Head → Nat
   | some (.localProcedure _, _) => locals.parameters.length
@@ -99,7 +99,7 @@ structure FormalsChecked (tokens : List String) : Prop where
     "case Head.Origin is when Local_Procedure => Catalog.Role in Main_Unit | Closed_Local and then Head.Local_Id <= Locals.Count, when Library_Procedure => Catalog.Role in Main_Unit | Package_Routine and then Head.Library_Id <= Catalog.Library_Info.Completed and then Catalog.Library_Info.Routines (Head.Library_Id).Kind = Packages.Procedure_Routine, when No_Procedure => False", [])
   sigHeader : functionHeader "procedure_signature" "is" tokens = some (catalogArguments ++ expectedTokens "return Procedures.Signature")
   sigBody : expressionDeclaration "procedure_signature" tokens = some (expectedTokens
-    "case Head.Origin is when No_Procedure => Procedures.Empty_Signature, when Local_Procedure => Locals.Items (Head.Local_Id), when Library_Procedure => (declare Item : constant Packages.Routine := Catalog.Library_Info.Routines (Head.Library_Id); begin (Item.Spec_Name.First, Item.Spec_Name.After, Item.Formal_First, Item.Count))", validPre)
+    "case Head.Origin is when No_Procedure => Procedures.Empty_Signature, when Local_Procedure => Locals.Items (Head.Local_Id), when Library_Procedure => (declare Item : constant Packages.Routine := Catalog.Library_Info.Routines (Head.Library_Id); begin (Item.Spec_Name.First, Item.Spec_Name.After, Item.Formal_First, Item.Count, Item.Effects))", validPre)
   limitHeader : functionHeader "procedure_formal_limit" "is" tokens = some (catalogArguments ++ expectedTokens "return Procedures.Formal_Count")
   limitBody : expressionDeclaration "procedure_formal_limit" tokens = some (expectedTokens
     "if Head.Origin = Local_Procedure then Locals.Parameter_Count else Catalog.Library_Info.Parameter_Count", validPre)

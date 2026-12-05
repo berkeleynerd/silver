@@ -80,7 +80,7 @@ theorem ordinary_row {base expression routines text before rows result} {offset 
     ∃ arm locals ready returned, enteredLocals routines text h h.catalog {frame := h.frame} = some locals ∧
       installOutputs routines text h h.catalog (begun routines text locals) = some ready ∧
       routines.primitives.validState text ready.frame = true ∧
-      checkedReturn routines text h.catalog h (completionContextOf routines.primitives ready) (bodyScan routines text h h.catalog ready) = some returned ∧
+      checkedReturn routines text h.catalog h (completionContextOf routines.primitives ready (decide (h.item.kind = .procedure))) (bodyScan routines text h h.catalog ready) = some returned ∧
       checkedEnding routines text row.before.globals h returned = some arm ∧ row.result = arm.install h row.before.globals := by
   obtain ⟨_, native, advances⟩ := (source_history history).2 offset row atRow
   have positive : (run expression routines text row.before.globals row.before.info).globals.position ≠ 0 := by

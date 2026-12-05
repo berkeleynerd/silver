@@ -97,8 +97,8 @@ theorem ObjectElaboration.mainInvocation {file schema globals bits option raw in
   · have strings := fit.texts.shape
     rw [prefixRows.texts.names, (TextNames.ofBindings_describes prefixRows.texts.metadata).shape_eq] at strings
     exact strings
-  · change (Predicate.initialFacts (decide (result.control.dynamicFirst ≠ 0))).Allows _ _ false
-    rw [prefixRows.reader.arguments]
+  · change (Predicate.initialFacts (decide (result.control.dynamicFirst ≠ 0) || false)).Allows _ _ false
+    rw [Bool.or_false, prefixRows.reader.arguments]
     exact mainPath schema option raw
   · change Integer.Fits (ArrayBindings.viewRanges result.control.arrayNames.names [] false
       (ActiveFlow.initial (ScalarExpression.bodyEnvironment result.control.scalarNames) _).model.scalars) _

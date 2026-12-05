@@ -19,7 +19,7 @@ theorem header_tables {file : OriginalFile} {globals : ParserState} {info : Meta
     (room : info.completed < info.routines.length) (s : InitializationFrame) :
     let h := packageHeader file.prefixBytes globals info
     let static := env.functions.bodies (initialState info.stateSchema)
-    SameDeclarations (CatalogDeclarations.lookup h.catalog (context s).arrayTypes) static ∧
+    SameDeclarations (CatalogDeclarations.lookup h.catalog (bodyContext h s).arrayTypes) static ∧
       env.functions.StoredReads h.signature.info ∧ (scope file h s).tables.Matches env := by
   let h := packageHeader file.prefixBytes globals info
   have tables : CompletedTables info h.signature.info := readSignature_tables file.prefixBytes globals info
@@ -31,7 +31,7 @@ theorem header_tables {file : OriginalFile} {globals : ParserState} {info : Meta
     exact Nat.le_of_lt room
   have members : env.library.effects = ApplicationPackageCalls.completedEnvironment h.signature.info :=
     before.members.trans (completing_environment file.prefixBytes globals info).symm
-  refine ⟨CatalogDeclarations.sameDeclarations h.catalog (context s).arrayTypes env.functions ?_ ?_
+  refine ⟨CatalogDeclarations.sameDeclarations h.catalog (bodyContext h s).arrayTypes env.functions ?_ ?_
     (before.slots.transfer before.length tables) (before.length.trans count.symm) available _,
     before.reads.transfer before.length states tables, ?_⟩
   · rw [locals]
@@ -41,12 +41,17 @@ theorem header_tables {file : OriginalFile} {globals : ParserState} {info : Meta
   · constructor
     · intro bad
       simp only [Ordinary.Scope.tables, ProcedureTables.localScope, scope, PackageHeader.catalog, reduceCtorEq, or_self] at bad
-    · intro _ i positive within _
+    · intro _ i positive within kind
       have row := ApplicationPackageCalls.completedEnvironment_lookup h.signature.info i positive within available
       have effect : Packages.lookupRoutine env.library.effects i = some ⟨(h.signature.info.routineAt i).signature h.signature.info,
           (h.signature.info.routineAt i).effects h.signature.info⟩ := by rw [members]; exact row
       have signature := congrArg (Option.map RoutineEffects.signature) effect
-      refine ⟨?_, effect⟩
+      have earlier : i ≤ info.completed := by
+        rw [← count]
+        exact within
+      have slot : ProcedureSlot h.signature.info env.library i :=
+        before.procedureSlots.earlier tables states positive earlier rfl
+      refine ⟨?_, effect, slot kind⟩
       change Packages.lookupRoutine env.library.environment.signatures i =
         some ((h.signature.info.routineAt i).signature h.signature.info)
       rw [before.localOn.footprints.1]
@@ -56,28 +61,28 @@ theorem header_tables {file : OriginalFile} {globals : ParserState} {info : Meta
 body. All other catalogues retain their native lookup. -/
 noncomputable def bodyMachine (file : OriginalFile) (h : PackageHeader) (s : InitializationFrame) (static : Bodies) :
     ControlNative.Ordinary.OriginalBody file :=
-  let c := context s
+  let c := bodyContext h s
   let raw := machine file c h.catalog (fun cat => CatalogDeclarations.lookup cat c.arrayTypes)
   machine file c h.catalog (ControlNative.Ordinary.atCatalog raw.sources.bodies h.catalog static)
 
 structure BlockAt (file : OriginalFile) (h : PackageHeader) (s : InitializationFrame)
     (static : Bodies) (env : Statements.Environment) (after : ApplicationScan) (code : Block) : Prop where
-  source : Composition file (context s) h.catalog static (layout file.prefixBytes.length h.signature.info (context s))
-    (initializerLengths file.prefixBytes (context s)) (input h s) code after
+  source : Composition file (bodyContext h s) h.catalog static (layout file.prefixBytes.length h.signature.info (bodyContext h s))
+    (initializerLengths file.prefixBytes (bodyContext h s)) (input h s) code after
   anchored : Application.SourceTrace (bodyMachine file h s static) (scope file h s) (input h s) after code
   shape : code.PackageShape
-  silent : code.Silent
-  binders : code.LocalBinders (layout file.prefixBytes.length h.signature.info (context s))
+  silent : h.item.kind = .function → code.Silent
+  binders : code.LocalBinders (layout file.prefixBytes.length h.signature.info (bodyContext h s))
   noProcedures : h.item.kind = .function → code.NoProcedures
   calls : code.CallsMatch env
-  covered : Included (code.footprint (layout file.prefixBytes.length h.signature.info (context s)) env.functions)
+  covered : Included (code.footprint (layout file.prefixBytes.length h.signature.info (bodyContext h s)) env.functions)
     (scanEffects h.signature.info after)
   incoming : Included (scanEffects h.signature.info (input h s)) (scanEffects h.signature.info after)
-  readers : Statements.ReaderFacts file (context s) h.catalog static (initializerLengths file.prefixBytes (context s))
-  arrays : (context s).ArraysReady file.prefixBytes
+  readers : Statements.ReaderFacts file (bodyContext h s) h.catalog static (initializerLengths file.prefixBytes (bodyContext h s))
+  arrays : (bodyContext h s).ArraysReady file.prefixBytes
   started : file.first ≤ after.scan.position
   bounded : after.scan.position ≤ file.prefixBytes.length + 1
-  compatible : ScalarMetadata.OverlayCompatible (context s).scalarNames (context s).declarationCount after.scan.facts
+  compatible : ScalarMetadata.OverlayCompatible (bodyContext h s).scalarNames (bodyContext h s).declarationCount after.scan.facts
   path : after.scan.facts.path.Bounded
 
 /-- Both package routine kinds call the ranked reader on this header's real
@@ -87,15 +92,15 @@ theorem block_at {file : OriginalFile} {globals info s} {env : Statements.Enviro
     (before : PrefixFacts info env.functions env.library) (locals : env.functions.locals = [])
     (room : info.completed < info.routines.length) (frame : Frame file (packageHeader file.prefixBytes globals info) s)
     (stop : BodyStop) (required : Bool)
-    (accepted : (tail file file.prefixBytes (context s) (input (packageHeader file.prefixBytes globals info) s) stop required
+    (accepted : (tail file file.prefixBytes (bodyContext (packageHeader file.prefixBytes globals info) s) (input (packageHeader file.prefixBytes globals info) s) stop required
       (packageHeader file.prefixBytes globals info).catalog {}).scan.position ≠ 0) :
     let h := packageHeader file.prefixBytes globals info
-    let after := tail file file.prefixBytes (context s) (input h s) stop required h.catalog {}
+    let after := tail file file.prefixBytes (bodyContext h s) (input h s) stop required h.catalog {}
     (∃ code, BlockAt file h s (env.functions.bodies (initialState info.stateSchema)) env after code) ∧
       atBodyStop file.prefixBytes after.scan.position stop = true ∧
       (required = true → s.frame.position < after.scan.position) := by
   let h := packageHeader file.prefixBytes globals info
-  let c := context s
+  let c := bodyContext h s
   let sc := scope file h s
   let first := input h s
   let raw := machine file c h.catalog (fun cat => CatalogDeclarations.lookup cat c.arrayTypes)
@@ -113,7 +118,7 @@ theorem block_at {file : OriginalFile} {globals info s} {env : Statements.Enviro
   have inputs := frame.entry valid tables
   obtain ⟨code, anchored, recovered⟩ := Application.body_source p (frame.family tables) inputs frame.prior success
   obtain ⟨source, traits, trace⟩ := recovered
-  have covered := trace.coverage (Application.footprint_frame inputs rfl frame.closed_context stored)
+  have covered := trace.coverage (Application.footprint_frame inputs rfl frame.closed_body_context stored)
   have calls := procs.block traits.2.2.2
   obtain ⟨scan, stopped, advanced⟩ := Application.body_reading p (frame.family tables) inputs frame.prior success
   have result := scan.entry
@@ -123,8 +128,9 @@ theorem block_at {file : OriginalFile} {globals info s} {env : Statements.Enviro
   rw [lookup] at source readers
   change (∃ code, BlockAt file h s static env _ code) ∧ _
   rw [physical]
-  refine ⟨⟨code, source, anchored, trace.package_shape frame.closed_context (fun c => PackageReaderShapes.lengths file.prefixBytes c),
-    source.silent frame.closed_context.pure frame.closed_context.noArguments traits.1,
+  refine ⟨⟨code, source, anchored, trace.package_shape frame.closed_body_context (fun c => PackageReaderShapes.lengths file.prefixBytes c),
+    (fun kind => source.silent frame.closed_body_context.pure frame.closed_body_context.noArguments
+      (by change decide (h.item.kind = .procedure) = false; simp [kind]) traits.1),
     traits.2.1, ?_, calls, covered.block, covered.prior, readers, inputs.arrays, result.started, result.bounded,
     result.compatible, result.path⟩, stopped, advanced⟩
   intro kind

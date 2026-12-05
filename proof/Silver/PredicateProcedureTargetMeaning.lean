@@ -60,7 +60,7 @@ private theorem flow_scalar_getD {context : ParseContext} {facts : ActiveFlow} {
 contract, and checks copy-in only for an in-out formal. -/
 structure ProcedureTargetMeaning (context : ParseContext) (incoming : ActiveFlow)
     (parameter : ProcedureBindings.Formal) (target : ProcedureActualResult) : Prop where
-  readable : (Actual.target (procedureTargetIdentity context target)).Readable context.hasArguments context.names.shape
+  readable : (Actual.target (procedureTargetIdentity context target)).Readable context.argumentEffectsAllowed context.names.shape
     (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames))
   checked : (procedureTargetIdentity context target).check context.analysis
     (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames))

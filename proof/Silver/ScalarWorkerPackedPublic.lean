@@ -33,13 +33,13 @@ theorem packed_main_invoke (lib : PhysicalLibrary) (other : ApplicationPackageMa
         ambient sources specification.exports info =
       PackageMain.invoke (MainPhysical.packedCalls other sources specification.exports info) ambient sources specification.exports info := by
   apply packed_main_calls lib _ other valid specified specFrame units typed complete locals prefixReady ambient
-  intro helpers arg present
+  intro arg present
   let file : OriginalFile := .packed sources .mainBody
   have physical : CatalogOperands.fileAt file (textOf sources) = file := ite_eq_left (packedText valid).symm
   refine Eq.trans ?_ (MainPhysical.declared_eq (bodyHelpers other) valid
-    (MainPhysical.packedTail other sources specification.exports info) specification.exports info present).symm
+    (MainPhysical.packedTail other sources specification.exports info) specification.exports info (specificationArgumentAbsent specified) present).symm
   unfold packedDeclares
   rw [physical]
-  exact Declaration.packed_read lib (bodyHelpers other) valid specified specFrame typed complete locals prefixReady present
+  exact Declaration.packed_read lib (bodyHelpers other) (MainPhysical.packedTail other sources specification.exports info) valid specified specFrame typed complete locals prefixReady present
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner

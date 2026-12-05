@@ -108,12 +108,14 @@ theorem procedure_domain {file} {s : Sources file} {site id p out layout}
     · change ReaderDomain c.site.ctx (run c (originalRead s)).scan.facts
       rw [t.call.finished]
       have legal := explicitDomain context t
+      have merged : ReaderDomain c.site.ctx (c.applyEffects t.checked).scan.facts :=
+        legal.withPath (path := (ProcedureEffects.ofMetadata c.item.effects).afterCall t.checked.scan.facts.path) legal.path
       cases id : c.id with
       | localProcedure =>
-        simpa only [Invocation.finish, id] using legal
+        simpa only [Invocation.finish, id] using merged
       | libraryProcedure i =>
         have all := finishedMutable t caller id
-        let base : ApplicationScan := {t.checked with
+        let base : ApplicationScan := {c.applyEffects t.checked with
           reads := stateUnion t.checked.reads (c.id.hiddenReads c.site.catalog.library)
           writes := stateUnion t.checked.writes t.parsed.writes}
         have done := foldResets (holds := fun scan => ReaderDomain c.site.ctx scan.scan.facts)
@@ -121,7 +123,7 @@ theorem procedure_domain {file} {s : Sources file} {site id p out layout}
           (fun j member => by
             obtain ⟨offset, bound, same⟩ := List.mem_range'.mp member
             simp only [Nat.one_mul] at same
-            omega) base legal
+            omega) base merged
         simpa only [Invocation.finish, id, base] using done
 
 private theorem oneResetFlow {site : ProcedureCallNative.Site} (visible : VisibleMutable site)
@@ -163,13 +165,15 @@ theorem procedure_flowReady {file} {s : Sources file} {site id p out layout}
     have initial := t.call.traversal.scan.trans (atOpening t.call.opening)
     have startReady : t.parsed.result.scan.FlowReady c.site.ctx := by rw [initial]; exact ready
     have explicit := args.checkedFlow (fun _ member => context.bounds t.call.opening member) startReady t.call.guardFold
+    have merged : (c.applyEffects t.checked).scan.FlowReady c.site.ctx :=
+      ScalarMetadata.FlowReady.withPath explicit ((ProcedureEffects.ofMetadata c.item.effects).afterCall t.checked.scan.facts.path)
     rw [t.semicolon]
     change (run c (originalRead s)).scan.FlowReady c.site.ctx
     rw [t.call.finished]
     cases id : c.id with
-    | localProcedure => simpa only [BodyScan.FlowReady, Invocation.finish, id] using explicit
+    | localProcedure => simpa only [BodyScan.FlowReady, Invocation.finish, id] using merged
     | libraryProcedure i =>
-      let start : ApplicationScan := {t.checked with
+      let start : ApplicationScan := {c.applyEffects t.checked with
         reads := stateUnion t.checked.reads (c.id.hiddenReads c.site.catalog.library)
         writes := stateUnion t.checked.writes t.parsed.writes}
       have done := foldResets (holds := fun scan => scan.scan.FlowReady c.site.ctx)
@@ -177,7 +181,7 @@ theorem procedure_flowReady {file} {s : Sources file} {site id p out layout}
         (List.range' 1 c.site.catalog.library.states.length) (fun j member => by
           obtain ⟨offset, bound, same⟩ := List.mem_range'.mp member
           simp only [Nat.one_mul] at same
-          omega) start explicit
+          omega) start merged
       simpa only [BodyScan.FlowReady, Invocation.finish, id, start] using done
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative

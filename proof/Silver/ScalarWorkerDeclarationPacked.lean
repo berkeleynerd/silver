@@ -12,18 +12,12 @@ open Packages ApplicationPackages ApplicationPackageMain ApplicationPackageDecla
 attribute [local irreducible] mainStart contextClauses ApplicationPackageFrames.importedFrame argumentAt
   WorkerScanner.readDeclarations MainPhysical.readDeclarations fromHeader closedBody
 
-private theorem argumentFrame_eq (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle)
-    (exports : ParserState) (info : PackageBindings.Metadata) :
-    argumentFrame (DeclarationLibraries.model other) sources exports info =
-      (if packageArguments other sources info then argumentAt (textOf sources) (packageHeader other sources exports info)
-       else packageHeader other sources exports info) := rfl
-
-attribute [local irreducible] argumentFrame packageHeader DeclarationLibraries.model
+attribute [local irreducible] PackageMain.argumentFrame packageHeader DeclarationLibraries.model
 
 /-- Package_Main_At calls the declaration reader on the actual imported
 specification frame or its written argument successor. Both share the
 original pool prefix and completed package metadata. -/
-theorem packed_read (lib : PhysicalLibrary) (other : ApplicationPackageMain.Calls)
+theorem packed_read (lib : PhysicalLibrary) (other : ApplicationPackageMain.Calls) (body : Tail)
     {sources : ApplicationUnits.Bundle} (valid : sources.Valid)
     {reader : BooleanElaboration.Native.Reader} {specification : SpecificationResult}
     (specified : readSpecification reader (sources.prefix .packageSpecification) {units := sources.units} = specification)
@@ -31,22 +25,20 @@ theorem packed_read (lib : PhysicalLibrary) (other : ApplicationPackageMain.Call
     (typed : info.Typed)
     (complete : PackageBindings.completeMetadata (ApplicationPackageNames.metadataText (textOf sources)) info = true)
     {prior : Prefix} {library : RoutineLibrary} (locals : prior.locals = []) (prefixReady : PackageNative.PrefixFacts info prior library)
-    (present : (argumentFrame (DeclarationLibraries.model other) sources specification.exports info).position ≠ 0) :
+    (present : (PackageMain.argumentFrame (physicalPackageCalls other sources body) sources specification.exports info).position ≠ 0) :
     let file := OriginalFile.packed sources .mainBody
-    let helpers := DeclarationLibraries.model other
-    let arg := argumentFrame helpers sources specification.exports info
+    let arg := PackageMain.argumentFrame (physicalPackageCalls other sources body) sources specification.exports info
     (WorkerScanner.readDeclarations lib.toPhysicalWorkers (closedBody lib.toPhysicalWorkers) file
-      ⟨arg, (importedFacts arg).cells⟩ (contextClauses helpers sources info).argumentsWith info).control =
+      ⟨arg, (importedFacts arg).cells⟩ (decide (arg.dynamicFirst ≠ 0)) info).control =
         (packageDeclarations other sources specification.exports info).control := by
   let file := OriginalFile.packed sources .mainBody
   let h := packageHeader other sources specification.exports info
-  let flag := packageArguments other sources info
+  let flag := packageArguments other sources specification.exports info
   let s : MainWalk.Cursor := ⟨h, importedFacts h, prior, .empty⟩
-  let helpers := DeclarationLibraries.model other
-  let arg := argumentFrame helpers sources specification.exports info
+  let arg := PackageMain.argumentFrame (physicalPackageCalls other sources body) sources specification.exports info
   have bytes : file.prefixBytes = textOf sources := packedText valid
   have chosenEq : arg = (if flag then argumentAt file.prefixBytes h else h) :=
-    (argumentFrame_eq other sources specification.exports info).trans
+    (packageArgumentFrame_eq other sources body specification.exports info).trans
       (congrArg (fun text => if flag then argumentAt text h else h) bytes.symm)
   have chosen : (if flag then argumentAt file.prefixBytes h else h).position ≠ 0 := by rw [← chosenEq]; exact present
   have positive : h.position ≠ 0 := headerPositive (text := file.prefixBytes) (s := h) (arguments := flag) chosen
@@ -61,11 +53,13 @@ theorem packed_read (lib : PhysicalLibrary) (other : ApplicationPackageMain.Call
   have workers := originalReaders lib (file := file) (info := info) valid legal (Nat.le_of_eq full) typed (completed_function_writes complete)
   have phy := afterHeader (lib := lib) (body := closedBody lib.toPhysicalWorkers) (file := file) (s := s) (info := info)
     (stores := freshStores (publicValues specification.exports)) valid legal (info.stateSchema_valid typed (Bool.and_eq_true_iff.mp complete).1)
-    workers flag seed.1 prefixReady.valid ScalarProcedures.Environment.empty_valid
+    workers flag seed.1 prefixReady.valid ScalarProcedures.LocalTable.empty_valid
     (fun _ => importedFrame domain locals prefixReady.slots prefixReady.length (Nat.le_of_eq full)
       (headerStart other sources specification.exports info positive) (headerOrigins other sources specification.exports info complete))
     (fun _ => importedFits _ _ seed.2) (fun _ _ _ => (by decide : (Integer.Interval.singleton 0).Bounded)) chosen
   have canonical := fromHeader_readDeclarations file info (Cursor.state s) flag chosen
+  dsimp only
+  rw [packageArgumentFlag_eq other sources body specification.exports info (specificationArgumentAbsent specified)]
   change (WorkerScanner.readDeclarations _ _ file ⟨arg, (importedFacts arg).cells⟩ flag info).control =
     (fromHeader file info.stateSchema .empty {} info flag (Cursor.state s)).control
   rw [chosenEq]

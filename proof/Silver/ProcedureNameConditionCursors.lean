@@ -52,7 +52,8 @@ theorem primary_source_bound {text context position facts condition result initi
   | boolean _ _ _ _ _ atom =>
       cases atom with
       | name reference _ | literal reference _ _ _ => exact reference_after_bounded reference
-  | valid => exact Compose.Expressions.model_callAfter_valid text _ _ _ positionBound _ _ _ _ _
+  | valid _ _ _ _ _ accepted =>
+      exact ((context.callAfter_range text position .validity {} positionBound).resolve_left accepted).2
 
 theorem booleanFactor_source_bound {text context position facts condition result initials}
     (source : BooleanFactorAt text context position facts condition result initials)
@@ -141,7 +142,8 @@ theorem primary_source_advance {text context position facts condition result ini
       | name reference _ | literal reference _ _ _ =>
           have advance := reference_source_advance reference positionBound
           exact advance
-  | valid _ _ _ _ _ accepted => exact Compose.Expressions.model_callAfter_advances text _ _ _ positionBound accepted
+  | valid _ _ _ _ _ accepted =>
+      exact ((context.callAfter_range text position .validity {} positionBound).resolve_left accepted).1
 
 theorem booleanFactor_source_advance {text context position facts condition result initials}
     (source : BooleanFactorAt text context position facts condition result initials)

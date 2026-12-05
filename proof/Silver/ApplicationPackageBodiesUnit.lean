@@ -12,6 +12,7 @@ open Compose ApplicationPackageDeclarations
 open ApplicationAdmission (BodyResult)
 
 structure UnitCalls where
+  readContext : Source → Nat → Names.Context
   validState : Source → ParserState → Bool
   packageWord : Source → Nat → String → Nat
   skipAt : Source → Nat → Nat
@@ -38,14 +39,32 @@ inductive UnitStep
 
 def startUnit (calls : UnitCalls) (text : Source) (exports : ParserState)
     (info : PackageBindings.Metadata) : UnitStep :=
+  let bodyFirst := (info.units .packageBody).first
+  let clauses := calls.readContext text bodyFirst
   let first := calls.skipAt text (calls.packageWord text
-    (calls.packageWord text (info.units .packageBody).first "package") "body")
+    (calls.packageWord text clauses.after "package") "body")
   let last := calls.nameAfter text first
   if !calls.sameName text ⟨first, last⟩ ⟨info.nameFirst, info.nameAfter⟩ then .returned ⟨info, false⟩
   else
-    let info := {info with bodyNameFirst := first, bodyNameAfter := last}
-    let globals := {exports with position := calls.sparkPragmaAfter text (calls.takeToken text last (.word "is"))}
+    let info := {info with ioLoaded := clauses.ioWith || clauses.argumentsWith, bodyNameFirst := first, bodyNameAfter := last}
+    let globals := {exports with contextFirst := bodyFirst, position := calls.sparkPragmaAfter text (calls.takeToken text last (.word "is"))}
     if globals.position = 0 then .returned ⟨info, false⟩ else .continued ⟨globals, info, .objects⟩
+
+/-- Only a matching body name installs the report observation. Every continued
+unit uses the same physical first position to anchor its declaration frame. -/
+theorem startUnit_context {calls : UnitCalls} {text : Source} {exports : ParserState}
+    {info : PackageBindings.Metadata} {state : UnitState}
+    (entered : startUnit calls text exports info = .continued state) :
+    let first := (info.units .packageBody).first
+    let clauses := calls.readContext text first
+    state.globals.contextFirst = first ∧ state.info.ioLoaded = (clauses.ioWith || clauses.argumentsWith) := by
+  dsimp only [startUnit] at entered
+  split at entered
+  · contradiction
+  · split at entered
+    · contradiction
+    · cases entered
+      exact ⟨rfl, rfl⟩
 
 def stateDeclaration (object : ObjectResult) : PackageBindings.StateDeclaration :=
   {

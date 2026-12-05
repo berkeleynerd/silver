@@ -23,33 +23,71 @@ noncomputable def physicalPackageCalls (other : ApplicationPackageMain.Calls) (s
 
 attribute [local irreducible] mainStart contextClauses ApplicationPackageFrames.importedFrame argumentAt readDeclarations
 
-private theorem argument_eq (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle) (body : Tail)
+/-- On both physical outcomes the declaration scanner receives the selected
+argument binding, or exactly the original imported frame if acquisition failed. -/
+theorem packageArgumentFrame_eq (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle) (body : Tail)
     (exports : ParserState) (info : PackageBindings.Metadata) :
-    argumentFrame (physicalPackageCalls other sources body).helpers sources exports info =
-      (if packageArguments other sources info then argumentAt (textOf sources) (packageHeader other sources exports info)
-        else packageHeader other sources exports info) := rfl
+    PackageMain.argumentFrame (physicalPackageCalls other sources body) sources exports info =
+      (if packageArguments other sources exports info then argumentAt (textOf sources) (packageHeader other sources exports info)
+        else packageHeader other sources exports info) := by
+  let initial := packageHeader other sources exports info
+  let bound := argumentAt (textOf sources) initial
+  let enabled := (contextClauses (DeclarationLibraries.model other) sources info).argumentsWith
+  change (if enabled then (if bound.position ≠ 0 then bound else initial) else initial) =
+    (if enabled && decide (bound.position ≠ 0) then bound else initial)
+  cases enabled <;> by_cases present : bound.position ≠ 0 <;> simp [present]
 
-private theorem arguments_eq (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle) (body : Tail)
+private theorem argumentFirst {text : Source} {state : ParserState} (positive : (argumentAt text state).position ≠ 0) :
+    (argumentAt text state).dynamicFirst ≠ 0 := by
+  have first {after fallback} (parsed : ArgumentAt text state fallback after) : after.dynamicFirst ≠ 0 := by
+    cases parsed with
+    | argument _ allowed _ _ _ => exact Nat.ne_of_gt (newNameAllowed_span _ _ _ _ _ allowed).1
+  obtain ⟨_, parsed⟩ := argument_sound text state positive
+  exact first parsed
+
+/-- The specification exports have no process argument. Only the successful
+native optional binding can enable argument-sensitive declaration calls. -/
+theorem packageArgumentFlag_eq (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle) (body : Tail)
+    (exports : ParserState) (info : PackageBindings.Metadata) (absent : exports.dynamicFirst = 0) :
+    decide ((PackageMain.argumentFrame (physicalPackageCalls other sources body) sources exports info).dynamicFirst ≠ 0) =
+      packageArguments other sources exports info := by
+  have none : (packageHeader other sources exports info).dynamicFirst = 0 := by
+    unfold packageHeader ApplicationPackageFrames.importedFrame
+    dsimp only
+    split
+    · exact absent
+    · rfl
+  rw [packageArgumentFrame_eq]
+  cases selected : packageArguments other sources exports info with
+  | false =>
+    change decide ((packageHeader other sources exports info).dynamicFirst ≠ 0) = false
+    exact decide_eq_false (fun present => present none)
+  | true =>
+    have positive : (argumentAt (textOf sources) (packageHeader other sources exports info)).position ≠ 0 :=
+      of_decide_eq_true (Bool.and_eq_true_iff.mp selected).2
+    exact decide_eq_true (argumentFirst positive)
+
+private theorem ioLoaded_eq (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle) (body : Tail)
     (info : PackageBindings.Metadata) :
-    (contextClauses (physicalPackageCalls other sources body).helpers sources info).argumentsWith =
-      packageArguments other sources info := rfl
+    let context := contextClauses (physicalPackageCalls other sources body).helpers sources info
+    (context.ioWith || context.argumentsWith) = packageIOLoaded other sources info := rfl
 
 attribute [local irreducible] packageHeader packageArguments
 
 theorem declared_eq (other : ApplicationPackageMain.Calls) {sources : ApplicationUnits.Bundle} (valid : sources.Valid)
-    (body : Tail) (exports : ParserState) (info : PackageBindings.Metadata)
-    (present : (argumentFrame (physicalPackageCalls other sources body).helpers sources exports info).position ≠ 0) :
+    (body : Tail) (exports : ParserState) (info : PackageBindings.Metadata) (absent : exports.dynamicFirst = 0)
+    (present : (PackageMain.argumentFrame (physicalPackageCalls other sources body) sources exports info).position ≠ 0) :
     PackageMain.declared (physicalPackageCalls other sources body) sources exports info = (packageDeclarations other sources exports info).control := by
   let f := OriginalFile.packed sources .mainBody
   let h := packageHeader other sources exports info
-  let flag := packageArguments other sources info
+  let flag := packageArguments other sources exports info
   let state : State := ⟨h, (importedFacts h).cells⟩
   have bytes : f.prefixBytes = textOf sources := packedText valid
-  rw [argument_eq, ← bytes] at present
+  rw [packageArgumentFrame_eq, ← bytes] at present
   have eq := fromHeader_readDeclarations f info state flag present
   have physical : CatalogOperands.fileAt f (textOf sources) = f := ite_eq_left bytes.symm
-  unfold PackageMain.declared
-  rw [argument_eq, arguments_eq]
+  dsimp only [PackageMain.declared]
+  rw [packageArgumentFlag_eq other sources body exports info absent, packageArgumentFrame_eq]
   change (readDeclarations (CatalogOperands.fileAt f (textOf sources))
     ⟨if flag then argumentAt (textOf sources) h else h, _⟩ flag info).control = _
   rw [physical, ← bytes]
@@ -61,11 +99,11 @@ def packageBody (sources : ApplicationUnits.Bundle) (read : State) : ScanResult 
 attribute [local irreducible] packageDeclarations PackageMain.declared
 
 theorem entered_eq (other : ApplicationPackageMain.Calls) {sources : ApplicationUnits.Bundle} (valid : sources.Valid)
-    (body : Tail) (exports : ParserState) (info : PackageBindings.Metadata)
-    (present : (argumentFrame (physicalPackageCalls other sources body).helpers sources exports info).position ≠ 0) :
+    (body : Tail) (exports : ParserState) (info : PackageBindings.Metadata) (absent : exports.dynamicFirst = 0)
+    (present : (PackageMain.argumentFrame (physicalPackageCalls other sources body) sources exports info).position ≠ 0) :
     PackageMain.entered (physicalPackageCalls other sources body) sources exports info = (packageBody sources (packageDeclarations other sources exports info)).state := by
   unfold PackageMain.entered packageBody bodyEntry
-  rw [declared_eq other valid body exports info present, packedText valid]
+  rw [declared_eq other valid body exports info absent present, packedText valid]
   rfl
 
 def bodyHelpers (other : ApplicationPackageMain.Calls) : ApplicationPackageMain.Calls :=
@@ -82,7 +120,7 @@ attribute [local irreducible] physicalPackageCalls PackageMain.entered PackageMa
 /-- The native header, declaration scanner and footer depend only on
 the packed unit and the incoming native locals. -/
 theorem acceptedPackageFrame (other : ApplicationPackageMain.Calls) {sources : ApplicationUnits.Bundle}
-    (valid : sources.Valid) (body : Tail) (exports : ParserState) (info : PackageBindings.Metadata)
+    (valid : sources.Valid) (body : Tail) (exports : ParserState) (info : PackageBindings.Metadata) (absent : exports.dynamicFirst = 0)
     (ambient : ApplicationNative.Locals)
     (accepted : (PackageMain.invoke (physicalPackageCalls (bodyHelpers other) sources body) ambient sources exports info).accepted = true) :
     let f := OriginalFile.packed sources .mainBody
@@ -92,12 +130,12 @@ theorem acceptedPackageFrame (other : ApplicationPackageMain.Calls) {sources : A
     let out := body f.prefixBytes (contextOf start) (applicationOf (bodyOf start)) .endOnly true (mainCatalog start.state info) start.state.procedures
     PackageMain.entered calls sources exports info = start.state ∧
       PackageMain.scanned calls (textOf sources) info (PackageMain.entered calls sources exports info) = out ∧
-      PackageMain.Completed calls f.prefixBytes info start.state (packageArguments (bodyHelpers other) sources info) out
+      PackageMain.Completed calls f.prefixBytes info start.state (packageIOLoaded (bodyHelpers other) sources info) out
         (PackageMain.invoke calls ambient sources exports info) ∧
       read.control.position ≠ 0 := by
   rw [PackageMain.invoke_result] at accepted
   obtain ⟨arg, started⟩ := PackageMain.entry_of_acceptance accepted
-  have entry := entered_eq (bodyHelpers other) valid body exports info arg
+  have entry := entered_eq (bodyHelpers other) valid body exports info absent arg
   have bytes := packedText valid
   let read := packageDeclarations (bodyHelpers other) sources exports info
   have positive : read.control.position ≠ 0 := by
@@ -112,7 +150,7 @@ theorem acceptedPackageFrame (other : ApplicationPackageMain.Calls) {sources : A
     rw [entry, bytes, scanned_eq]
     rfl
   refine ⟨entry, scan, ?_, positive⟩
-  rw [PackageMain.invoke_result, ← scan, ← entry, ← arguments_eq (bodyHelpers other) sources body, bytes]
+  rw [PackageMain.invoke_result, ← scan, ← entry, ← ioLoaded_eq (bodyHelpers other) sources body, bytes]
   exact PackageMain.completion accepted
 
 /-- Instantiating the parsed Package_Main_At on its actual sources establishes
@@ -135,13 +173,14 @@ theorem acceptedPackage (other : ApplicationPackageMain.Calls) {sources : Applic
     let out := body f.prefixBytes (contextOf start) (applicationOf (bodyOf start)) .endOnly true (mainCatalog start.state info) start.state.procedures
     PackageMain.entered calls sources specification.exports info = start.state ∧
       PackageMain.scanned calls (textOf sources) info (PackageMain.entered calls sources specification.exports info) = out ∧
-      PackageMain.Completed calls f.prefixBytes info start.state (packageArguments (bodyHelpers other) sources info) out
+      PackageMain.Completed calls f.prefixBytes info start.state (packageIOLoaded (bodyHelpers other) sources info) out
         (PackageMain.invoke calls ambient sources specification.exports info) ∧
-      ∃ option final rows checks, ChosenArgument f.prefixBytes h (packageArguments (bodyHelpers other) sources info) option ∧
+      ∃ option final rows checks, ChosenArgument f.prefixBytes h (packageArguments (bodyHelpers other) sources specification.exports info) option ∧
         AtBegin (originalMain f info.stateSchema .empty {} option info) (sourceMainInputs info.stateSchema option raw)
           (importedFacts h) (freshStores (publicValues specification.exports)) read final rows checks prior.routines ∧
         PackageNative.PrefixFacts info final.functions library := by
-  obtain ⟨entry, scan, finished, positive⟩ := acceptedPackageFrame other valid body specification.exports info ambient accepted
+  have absent := specificationArgumentAbsent specified
+  obtain ⟨entry, scan, finished, positive⟩ := acceptedPackageFrame other valid body specification.exports info absent ambient accepted
   exact ⟨entry, scan, finished, sourcePackage (bodyHelpers other) valid specified framed typed complete locals previous raw positive⟩
 
 end Silver.ScalarFunctions.Initializers.MainPhysical

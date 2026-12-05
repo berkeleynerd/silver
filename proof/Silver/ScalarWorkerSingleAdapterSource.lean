@@ -26,8 +26,8 @@ def singleAdapterEval (w : PhysicalWorkers) (call : Single.BodyCall)
   let stop := call.stop.eval BodyNative.modelCalls entered
   let catalog := mainCatalog (call.catalogState.eval BodyNative.modelCalls entered) {}
   let procedures := call.procedures.eval BodyNative.modelCalls entered
-  let result := (WorkerScanner.statementTail w .ordinary (.single text) root text root.model
-    (applicationOf before) stop true catalog procedures).scan
+  let result := WorkerScanner.statementTail w .ordinary (.single text) root text root.model
+    (applicationOf before) stop true catalog procedures
   Adapter.adapterFunction.returned.eval BodyNative.modelCalls {entered with result}
 
 structure SingleAdapterInterpretation (tokens : List String) (w : PhysicalWorkers) : Prop where

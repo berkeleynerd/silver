@@ -86,12 +86,12 @@ theorem completionReturn_scan {calls : CompletionCalls} {text : Source} {context
 theorem uncheckedCompletionBody_congr (actual model : CompletionCalls) (text : Source) (globals : ParserState)
     (info : PackageBindings.Metadata) (index : Nat) (item : PackageBindings.Routine) (state : InitializationFrame)
     (dispatchEq : completionDispatch actual text info item state = completionDispatch model text info item state)
-    (contextEq : completionContextOf actual state = completionContextOf model state)
-    (returnEq : completionReturn actual text (completionContextOf model state) info item
+    (contextEq : completionContextOf actual state (decide (item.kind = .procedure)) = completionContextOf model state (decide (item.kind = .procedure)))
+    (returnEq : completionReturn actual text (completionContextOf model state (decide (item.kind = .procedure))) info item
         (completionDispatch model text info item state) =
-      completionReturn model text (completionContextOf model state) info item
+      completionReturn model text (completionContextOf model state (decide (item.kind = .procedure))) info item
         (completionDispatch model text info item state))
-    (footerEq : ∀ returned, completionReturn model text (completionContextOf model state) info item
+    (footerEq : ∀ returned, completionReturn model text (completionContextOf model state (decide (item.kind = .procedure))) info item
         (completionDispatch model text info item state) = some returned →
       completionFooter actual text globals info index item returned =
         completionFooter model text globals info index item returned) :
@@ -102,7 +102,7 @@ theorem uncheckedCompletionBody_congr (actual model : CompletionCalls) (text : S
   split
   · rfl
   · rw [contextEq, returnEq]
-    cases returned : completionReturn model text (completionContextOf model state) info item
+    cases returned : completionReturn model text (completionContextOf model state (decide (item.kind = .procedure))) info item
         (completionDispatch model text info item state) with
     | none => rfl
     | some result => exact footerEq result returned
@@ -122,11 +122,15 @@ theorem completionBody_congr (actual model : CompletionCalls) (text : Source) (g
 
 namespace Library
 
-theorem completion_context (library : Library) (reader : BooleanElaboration.Native.Reader) (state : InitializationFrame) :
-    completionContextOf (library.calls reader) state = completionContextOf (library.model reader) state := by
-  dsimp only [completionContextOf]
-  rw [library.context_of]
-  rfl
+theorem completion_context (library : Library) (reader : BooleanElaboration.Native.Reader)
+    (state : InitializationFrame) (procedureEffects : Bool) :
+    completionContextOf (library.calls reader) state procedureEffects =
+      completionContextOf (library.model reader) state procedureEffects := by
+  let scan : ScanResult := ⟨state.frame, state.initialized, false⟩
+  have selected : (library.calls reader).contextFor scan procedureEffects =
+      (library.model reader).contextFor scan procedureEffects :=
+    library.leaves.flow.contextFor_meaning scan procedureEffects
+  exact congrArg (fun context : ParseContext => {context with declarationCount := 0}) selected
 
 theorem dispatch (library : Library) (reader : BooleanElaboration.Native.Reader)
     {text : Source} (info : PackageBindings.Metadata) (item : PackageBindings.Routine) (state : InitializationFrame)
@@ -136,13 +140,16 @@ theorem dispatch (library : Library) (reader : BooleanElaboration.Native.Reader)
   dsimp only [completionDispatch]
   rw [library.completion_context]
   dsimp only [completionInput]
-  rw [library.body_of reader _ framed.typed.scalarCount]
+  have body (mode : Bool) : (library.calls reader).bodyFor ⟨state.frame, state.initialized, false⟩ mode =
+      Predicate.bodyFor ⟨state.frame, state.initialized, false⟩ mode :=
+    library.leaves.flow.bodyFor_meaning _ mode framed.typed.scalarCount
+  rw [body]
   rfl
 
 theorem dispatch_scan (library : Library) (reader : BooleanElaboration.Native.Reader)
     {text : Source} (valid : ValidText text) (info : PackageBindings.Metadata) (typed : info.Typed)
     (item : PackageBindings.Routine) (state : InitializationFrame) (framed : ReaderFrame text state.frame) :
-    Recursive.ScanDomain text (nativeContext state).model
+    Recursive.ScanDomain text (routineContext item state).model
       (completionDispatch (library.model reader) text info item state).scan :=
   tail_scan library.recursive reader (LeafLibraries.model (library.calls reader)) valid info typed item state framed
     (if item.kind = .function then .returnOnly else .endOnly) (decide (item.kind = .procedure) && !state.initialized)
@@ -151,25 +158,25 @@ theorem return_of (library : Library) (reader : BooleanElaboration.Native.Reader
     {text : Source} (valid : ValidText text) (info : PackageBindings.Metadata)
     (item : PackageBindings.Routine) (typed : item.Typed) (state : InitializationFrame)
     (framed : ReaderFrame text state.frame) (result : ApplicationScan)
-    (legal : Recursive.ScanDomain text (nativeContext state).model result.scan) :
-    completionReturn (library.calls reader) text (nativeContext state).model info item result =
-      completionReturn (library.model reader) text (nativeContext state).model info item result := by
+    (legal : Recursive.ScanDomain text (routineContext item state).model result.scan) :
+    completionReturn (library.calls reader) text (routineContext item state).model info item result =
+      completionReturn (library.model reader) text (routineContext item state).model info item result := by
   have returned := return_domain state framed item typed result.scan legal
-  have afterBound := ApplicationPackageActual.ReturnLibrary.model_bound text valid (nativeContext state)
-    result.scan ⟨0, item.resultKind, item.resultBounds, 0⟩ (context_valid state framed)
+  have afterBound := ApplicationPackageActual.ReturnLibrary.model_bound text valid (routineContext item state)
+    result.scan ⟨0, item.resultKind, item.resultBounds, 0⟩ (context_valid state framed (decide (item.kind = .procedure)))
   apply completionReturn_congr
   · exact library.take reader valid _ legal.position _ (by unfold ValidToken; decide)
   · exact library.leaves.returns.projected_meaning text valid _ _ _ returned
-  · exact library.leaves.state_reads text valid _ (context_valid state framed) info _ _
+  · exact library.leaves.state_reads text valid _ (context_valid state framed (decide (item.kind = .procedure))) info _ _
       (fixedAfter_result_bound text _ "return" true (by decide)) afterBound
   · exact library.take reader valid _ afterBound _ (by unfold ValidToken; decide)
 
 theorem return_scan (library : Library) (reader : BooleanElaboration.Native.Reader)
     {text : Source} (state : InitializationFrame) (info : PackageBindings.Metadata)
     (item : PackageBindings.Routine) (result returned : ApplicationScan)
-    (legal : Recursive.ScanDomain text (nativeContext state).model result.scan)
-    (read : completionReturn (library.model reader) text (nativeContext state).model info item result = some returned) :
-    Recursive.ScanDomain text (nativeContext state).model returned.scan :=
+    (legal : Recursive.ScanDomain text (routineContext item state).model result.scan)
+    (read : completionReturn (library.model reader) text (routineContext item state).model info item result = some returned) :
+    Recursive.ScanDomain text (routineContext item state).model returned.scan :=
   completionReturn_scan legal (fixedAfter_result_bound text _ ";" false (by decide)) read
 
 theorem footer (library : Library) (reader : BooleanElaboration.Native.Reader)
@@ -194,7 +201,7 @@ theorem unchecked_body (library : Library) (reader : BooleanElaboration.Native.R
   have scan := library.dispatch_scan reader valid info typed item state framed
   apply uncheckedCompletionBody_congr
   · exact library.dispatch reader info item state framed
-  · exact library.completion_context reader state
+  · exact library.completion_context reader state _
   · exact library.return_of reader valid info item itemTyped state framed _ scan
   · intro returned parsed
     exact library.footer reader valid globals info index item returned

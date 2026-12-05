@@ -9,7 +9,7 @@ public import Silver.IntegerArraySnapshots
 retains its raw arithmetic and indexed expression, and all components read the
 same incoming environment before the new array name is introduced. -/
 namespace Silver.Compose
-open Expressions
+open _root_.Silver.Compose.Expressions
 
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 10000

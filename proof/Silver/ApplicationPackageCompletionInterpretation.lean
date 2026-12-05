@@ -127,9 +127,6 @@ theorem commands_meaning (calls : CompletionCalls) (fuel : Nat) (locals : Locals
   simp only [commands, eval_sequence, prefixEquation, localEquation, outputs, checkedBodyBlock_meaning,
     Option.bind_some, executeCommands]
 
-def initializedLocals (calls : CompletionCalls) (locals : Locals) : Locals :=
-  declarations.foldl (Declaration.eval (modelFunctions calls)) locals
-
 def execute (calls : CompletionCalls) (fuel : Nat) (locals : Locals) : Option Locals :=
   (executeCommands calls fuel (initializedLocals calls locals)).map Outcome.locals
 

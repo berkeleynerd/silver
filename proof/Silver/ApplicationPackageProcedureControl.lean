@@ -28,6 +28,8 @@ inductive Primitive (Fn : Ty → Type)
   | appendFormal : Place Fn .state → Expr Fn .nameSpan → Expr Fn .packageType → Expr Fn .mode → Primitive Fn
   | completion : Expr Fn .source → Place Fn .state → Place Fn .metadata → Primitive Fn
   | growState : Place Fn .metadata → Expr Fn .stateDeclaration → Primitive Fn
+  | setRoutineEffects : Place Fn .routine → Expr Fn .appScan → Primitive Fn
+  | collectDirectUses : Place Fn .metadata → Expr Fn .routine → Primitive Fn
 
 def grownMetadata (info : PackageBindings.Metadata) (value : PackageBindings.StateDeclaration) :
     PackageBindings.Metadata := {info with states := info.states ++ [value]}
@@ -57,6 +59,14 @@ def Primitive.eval (functions : Calls Fn) (procedures : ProcedureCalls) (locals 
   | .growState info value =>
       let current := info.expression.eval functions locals
       info.set functions locals (grownMetadata current (value.eval functions locals))
+  | .setRoutineEffects item result =>
+      let routine := item.expression.eval functions locals
+      let evaluated := result.eval functions locals
+      item.set functions locals {routine with effectSummary := evaluated.completedEffects}
+  | .collectDirectUses info item =>
+      let current := info.expression.eval functions locals
+      let direct := (item.eval functions locals).effectSummary.directUses
+      info.set functions locals {current with directUses := current.directUses.union direct}
 
 def Primitive.render (names : FunctionNames Fn) : Primitive Fn → List String
   | .signature text outer info completing header =>
@@ -74,6 +84,13 @@ def Primitive.render (names : FunctionNames Fn) : Primitive Fn → List String
       let slot : Expr Fn .stateDeclaration := .index .state info.expression count
       count.render names ++ [":="] ++ (Expr.add count (.number 1)).render names ++ [";"] ++
         slot.render names ++ [":="] ++ value.render names ++ [";"]
+  | .setRoutineEffects item result =>
+      item.expression.render names ++ [".", "effects", ":=", "completed_effects", "("] ++
+        result.render names ++ [".", "scan", ")", ";"]
+  | .collectDirectUses info item =>
+      let direct := info.expression.render names ++ [".", "direct_uses"]
+      direct ++ [":=", "names", ".", "union", "("] ++ direct ++ [","] ++
+        item.render names ++ [".", "effects", ".", "direct_uses", ")", ";"]
 
 def Primitive.allExpressions (test : {ty : Ty} → Expr Fn ty → Bool) : Primitive Fn → Bool
   | .signature text outer info completing header =>
@@ -81,12 +98,16 @@ def Primitive.allExpressions (test : {ty : Ty} → Expr Fn ty → Bool) : Primit
   | .appendFormal frame name mark mode => test frame.expression && test name && test mark && test mode
   | .completion text globals info => test text && test globals.expression && test info.expression
   | .growState info value => test info.expression && test value
+  | .setRoutineEffects item result => test item.expression && test result
+  | .collectDirectUses info item => test info.expression && test item
 
 def Primitive.writtenRoots : Primitive Fn → List String
   | .signature _ _ info _ header => [info.root, header.root]
   | .appendFormal frame _ _ _ => [frame.root]
   | .completion _ globals info => [globals.root, info.root]
   | .growState info _ => [info.root]
+  | .setRoutineEffects item _ => [item.root]
+  | .collectDirectUses info _ => [info.root]
 
 def Primitive.wellFormed (names : FunctionNames Fn) (primitive : Primitive Fn) : Bool :=
   primitive.allExpressions (fun value => value.expression && value.wellFormed names) &&

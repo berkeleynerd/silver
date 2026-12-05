@@ -12,7 +12,7 @@ theorem Runtime.write_progress {state : Runtime} {layout : FrameLayout} {analysi
     {booleans : Boolean.Analysis} {target : Target} {domain : ScalarType} (value : ScalarFunctions.Value)
     (unique : layout.Injective) (checked : target.check analysis booleans domain = true) :
     Progress analysis layout state (state.write layout target value) := by
-  refine ⟨rfl, rfl, ⟨[], (List.append_nil _).symm⟩, ?_⟩
+  refine Progress.ofAppend rfl rfl ⟨[], (List.append_nil _).symm⟩ ?_
   intro index fixed
   change ((state.shared.write (layout.place (ScalarProcedures.targetCell target)) value).view layout).integers index = _
   rw [state.shared.view_write_total unique (ScalarProcedures.targetCell target) value]
@@ -24,7 +24,7 @@ theorem Runtime.write_progress {state : Runtime} {layout : FrameLayout} {analysi
 theorem Runtime.emit_progress (state : Runtime) (layout : FrameLayout)
     (analysis : Integer.Analysis) (effect : Sequence.Effect) :
     Progress analysis layout state (state.emit effect) :=
-  ⟨rfl, rfl, ⟨[effect], rfl⟩, fun _ _ => rfl⟩
+  Progress.ofAppend rfl rfl ⟨[effect], rfl⟩ (fun _ _ => rfl)
 
 private theorem array_target {p : ArrayWrite.Payload} {caller : Caller} {flow : Flow}
     {bodies : Bodies} {state : State} {target : Target} {value : ScalarFunctions.Value}
@@ -77,7 +77,7 @@ theorem StepAt.progress {file ctx catalog static lengths before item after}
   | textAssignment =>
     obtain ⟨_, _, done⟩ := Option.map_eq_some_iff.mp ran
     cases done
-    exact ⟨rfl, rfl, ⟨[], (List.append_nil _).symm⟩, fun _ _ => rfl⟩
+    exact Progress.ofAppend rfl rfl ⟨[], (List.append_nil _).symm⟩ (fun _ _ => rfl)
   | output original names compatible within =>
     obtain ⟨effect, _, done⟩ := Option.map_eq_some_iff.mp ran
     cases done

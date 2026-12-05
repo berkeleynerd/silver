@@ -113,20 +113,22 @@ private theorem primary_reads {file s first last cells} (h : ConditionFrame file
   · have plain : openAt = 0 := Classical.not_not.mp grouped
     have arrays : booleanArrayAfter t c p f = 0 := by
       simp [booleanArrayAfter, h.classified.arrays, ArrayBindings.lookup, ArrayBindings.lookupFrom, c, t]
-    have dynamic : c.hasArguments = false := by change decide (s.dynamicFirst ≠ 0) = false; simp [h.dynamic]
+    have disabled : c.argumentEffectsAllowed = false := by
+      change (decide (s.dynamicFirst ≠ 0) || false) = false
+      simp [h.dynamic]
     have leaf := h.leaf_cursor lib p f
     have stat := primary_atom_static bound (t := t) (s := s) plain present
     have atom {after cond} (source : BooleanAtomAt t c p cond after) : after = (QualifiedNames.read t p).after := by
       cases source with
       | name parsed _ | literal parsed _ _ _ => exact congrArg QualifiedNames.Reference.after (QualifiedNames.read_complete parsed).symm
-    simp only [show fixedAfter t p "(" false = openAt from rfl, plain, ne_eq, not_true_eq_false, ↓reduceIte, arrays,
+    simp only [show fixedAfter t p "(" false = openAt from rfl, plain, ne_eq, not_true_eq_false, ↓reduceIte, maskedOperand_noName, arrays,
       show a.frame.context = c from rfl]
     change (booleanLeaf.eval _ a.frame p f).after = booleanAtomAfter t c p at leaf
     rw [leaf]
     by_cases used : booleanAtomAfter t c p ≠ 0
     · simp only [ite_eq_left used]
       exact .accepted rfl ((atom (booleanAtom_sound used).1.choose_spec).trans stat.symm) stored stored
-    · simp only [used, dynamic, Bool.not_false, ↓reduceIte]
+    · simp only [used, disabled, Bool.not_false, ↓reduceIte]
       exact .rejected rfl rfl
 
 private theorem factor_reads {file s first last cells} (h : ConditionFrame file s first last cells)

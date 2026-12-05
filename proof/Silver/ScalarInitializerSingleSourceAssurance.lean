@@ -13,23 +13,24 @@ public import Silver.ApplicationStringBoundsPaths
 namespace Silver.ScalarFunctions.Initializers.MainPhysical.Single
 open Compose Predicate Occurrence Packages
 
-/-- The six public selector results obtained from this one physical form
+/-- The public selector results obtained from this one physical form
 reader. The verified executable postconditions also identify this record. -/
 noncomputable def physicalResults (text : Source) : PublicResults :=
   let native := (physicalForms withinWorkBudget).bind withinWorkBudget
   ⟨Outer.memberBody.eval native text, Outer.argumentsBody.eval native text, Outer.assignmentBody.eval native text,
    Outer.outputBody.eval native text, metadataSelector.eval .functions native.formResult text,
-   metadataSelector.eval .procedures native.formResult text⟩
+   metadataSelector.eval .procedures native.formResult text,
+   ProcedureDirectUsesNative.select native.formResult text⟩
 
 theorem physicalContracts (text : Source) :
     PublicContracts ((physicalForms withinWorkBudget).bind withinWorkBudget) text (physicalResults text) :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 theorem PublicContracts.physical {text result} (publicCalls :
     PublicContracts ((physicalForms withinWorkBudget).bind withinWorkBudget) text result) :
     result = physicalResults text := by
   cases result
-  rcases publicCalls with ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+  rcases publicCalls with ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   rfl
 
 /-- The selected reading fixes Main's declaration and body checks once.
@@ -59,6 +60,10 @@ structure SelectedCompilation.SourceAssurance {budget text result}
     let effects := (reading.runtime environment.arguments).effects
     Sequence.TraceOutcome environment.output 0 effects (reading.observe environment) ∧
       (environment.Healthy → reading.observe environment = ⟨Sequence.expectedEffectStatus effects, Sequence.intendedEffectBytes effects⟩)
+  invalidArguments : result.arguments = true → ∀ environment : Sequence.Environment,
+    Arguments.Runtime.inputIsValid environment.arguments = false →
+    let events := (reading.runtime environment.arguments).effects
+    Sequence.Effect.reject ∈ events ∧ NoOutput events ∧ reading.observe environment = ⟨1, []⟩
 
 theorem SelectedCompilation.sourceAssurance {budget text result} (reading : SelectedCompilation budget text result) :
     reading.SourceAssurance := by
@@ -69,7 +74,7 @@ theorem SelectedCompilation.sourceAssurance {budget text result} (reading : Sele
   refine ⟨fun other => other.unique reading, reading.main.fragment, reading.discharge, reading.main.headerBounds,
     reading.workerReads, reading.main.declarations.closedCallees, reading.main.bodyBounds,
     Applications.StringPathBounds.of_checks beginning.objects.prefixAtBegin.texts.count inventory
-      (fun check member => reading.main.fragment _ (inventory check member)), ?_, ?_⟩
+      (fun check member => reading.main.fragment _ (inventory check member)), ?_, ?_, reading.invalid_arguments⟩
   · intro raw
     obtain ⟨stores, answer, reached, executed⟩ := reading.main.execution raw
     cases Option.some.inj (reached.symm.trans (reading.ran raw))

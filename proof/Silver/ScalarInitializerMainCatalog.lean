@@ -73,24 +73,24 @@ private theorem functionTypes (text : Source) (s : ParserState) (args : Bool) (k
   have header := parametersModel_callable_types_known text _ args initial
   exact ⟨header.functions, header.procedures⟩
 
-private theorem procedureTypes (text : Source) (s : ParserState) (args : Bool) (known : CallableTypesKnown s) :
-    CallableTypesKnown (procedureHeaderFrame text s args) := by
-  have initial : CallableTypesKnown (procedureHeaderInitial text s) := ⟨known.functions, known.procedures⟩
-  have header := procedureParametersModel_callable_types_known text _ args initial
-  exact ⟨header.functions, header.procedures⟩
-
 private theorem procedure {text library state prior arguments calls} (frame : At text library state prior)
     (valid : Expressions.ValidState text state) (ok : (ProcedureBodyNative.declaration calls text state arguments).position ≠ 0) :
     At text library (ProcedureBodyNative.declaration calls text state arguments) prior := by
   have ready := (ProcedureBodyNative.declaration_header valid ok).1
-  obtain ⟨_, _, _, _, entered⟩ := ProcedureBodyNative.declaration_stages ok
-  have done := ProcedureBodyNative.accepted (entered ▸ ok)
-  rw [entered, done.2.2.2.2]
-  refine ⟨⟨frame.locals.firsts, frame.locals.signatures⟩, frame.metadata, ⟨frame.known.functions, ?_⟩, frame.slots, frame.count, frame.within⟩
-  intro formal member
-  have bound := (procedureTypes text state arguments frame.known).procedures formal member
-  change formal.typeId ≤ state.arrayNames.types.length
-  simpa only [ready.arrayTypes] using bound
+  have known := procedureHeader_callable_types_known (text := text) (arguments := arguments) frame.known
+  have footer (result : ApplicationPackages.ApplicationScan) :
+      At text library ((Ordinary.procedureEnding text result).install (ProcedureBodyNative.inputAt text state arguments)) prior := by
+    refine ⟨⟨frame.locals.firsts, frame.locals.signatures⟩, frame.metadata,
+      ⟨frame.known.functions, ?_⟩, frame.slots, frame.count, frame.within⟩
+    intro formal member
+    change formal.typeId ≤ state.arrayNames.types.length
+    simpa only [ready.arrayTypes] using known.procedures formal member
+  let read := Ordinary.procedureReadings calls text state arguments
+  have seen : Ordinary.ProcedureObservations calls text state arguments
+      read.locals read.bound read.ready read.result := rfl
+  obtain ⟨_, _, _, _, _, _, _, _, installed⟩ := seen.successfulEnding ok
+  rw [installed]
+  exact footer read.result
 
 private theorem installFunction {text library state prior arguments next} (frame : At text library state prior)
     (header : FunctionHeaderReady text state arguments) (body : Occurrence.Body)

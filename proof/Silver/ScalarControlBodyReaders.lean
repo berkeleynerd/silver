@@ -107,7 +107,8 @@ theorem basic {file s bodies} (same : Agree (file := file) s bodies) (ctx catalo
     funext k
     cases k with
     | null | reject => rfl
-    | output | put => exact congrArg (fun read => OutputStatement.arm _ file.prefixBytes ctx catalog read before) (output (same catalog))
+    | output => exact congrArg (fun read => OutputStatement.arm .putLine file.prefixBytes ctx catalog read before) (output (same catalog))
+    | put => exact congrArg (fun read => OutputStatement.arm .put file.prefixBytes ctx catalog read before) (output (same catalog))
     | arrayAssignment | booleanArrayAssignment => simp only [BasicStatement.Site.arms, site, other, array same]
     | scalarAssignment | booleanAssignment => simp only [BasicStatement.Site.arms, site, other, scalar same]
     | assignment =>

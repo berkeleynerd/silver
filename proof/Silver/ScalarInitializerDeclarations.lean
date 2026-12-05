@@ -85,7 +85,7 @@ def Scope.caller (scope : Scope) (ctx : EntryContext) (facts : Facts) : Caller :
     ⟨viewField ints ctx.globals.declared facts.scalars.declared, viewField ints ctx.globals.mutable facts.scalars.mutable,
      viewField ints ctx.globals.static facts.scalars.static, viewField ints ctx.globals.refinable facts.scalars.refinable⟩,
     ⟨viewField bools ctx.globalBooleans.initialized facts.booleans.initialized,
-     viewField bools ctx.globalBooleans.mutable facts.booleans.mutable⟩, fun _ => True⟩
+     viewField bools ctx.globalBooleans.mutable facts.booleans.mutable⟩, fun _ => True, ctx.hasArguments⟩
 
 def Scope.flow (scope : Scope) (ctx : EntryContext) (facts : Facts) : Predicate.Flow :=
   ⟨ctx.path, (SharedRanges.mk ctx.globalRanges facts.captured).view scope.layout⟩
@@ -107,7 +107,7 @@ def Scope.checker (s : Scope) (ctx : EntryContext) (caller : Caller) : Checker :
 
 /-- Evaluation consults the written operands and executable bodies. Only the
 static check uses the caller's abstract facts. -/
-def evaluationCaller : Caller := ⟨false, Bindings.emptyShape, .empty, {}, fun _ => True⟩
+def evaluationCaller : Caller := ⟨false, Bindings.emptyShape, .empty, {}, fun _ => True, false⟩
 
 def Scope.evaluator (s : Scope) (globals : Frame) : Evaluator :=
   evaluateAt (expressionActualOps evaluationCaller) s.entries (s.earlier globals)

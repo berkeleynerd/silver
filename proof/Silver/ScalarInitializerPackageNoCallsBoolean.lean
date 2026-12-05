@@ -8,7 +8,7 @@ public import Silver.ScalarInitializerSourceScalar
 namespace Silver.ScalarFunctions.Initializers.PackageNoCalls
 open Occurrence Occurrence.Mixed Compose Predicate PackageBindings
 
-/-- Boolean_Initializer_After receives the normalized declaring mask in the
+/-- Boolean_Initializer receives the normalized declaring mask in the
 body context. Its ordinary input policy supplies a second, empty name mask. -/
 theorem initializer_context (state : ParserState) {first after : Nat} (positive : 0 < first)
     (ordered : first < after) :

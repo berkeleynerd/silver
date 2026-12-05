@@ -13,6 +13,9 @@ structure Caller where
   booleans : Boolean.Analysis
   /-- The program state at this call supplies the private package objects. -/
   stateInvariant : State → Prop := fun _ => True
+  /-- Permission to query the validity of the invocation's argument world.
+  A procedure may have this permission without owning a dynamic String. -/
+  validityAllowed : Bool := hasArguments
 
 def Caller.Allows (caller : Caller) (flow : Predicate.Flow) (state : State) : Prop :=
   caller.stateInvariant state ∧ Bindings.Fits caller.shape state.input state.values ∧
@@ -37,7 +40,7 @@ inductive Operand
   | call (key : Key)
 
 def Operand.Readable (caller : Caller) : Operand → Prop
-  | .existing actual => actual.Readable caller.hasArguments caller.shape caller.booleans
+  | .existing actual => actual.Readable caller.validityAllowed caller.shape caller.booleans
   | .call _ => True
 
 def operandOps (caller : Caller) : Operations Operand where

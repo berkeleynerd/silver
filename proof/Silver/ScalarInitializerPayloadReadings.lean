@@ -111,7 +111,7 @@ theorem depthEntries {P : ExpressionActual → Prop} (file : OriginalFile) (ctx 
     refine ⟨integer, ?_⟩
     intro mode
     let leaf := reachedFlags file ctx catalog mask mode (fun f => (args f).input mode) (old.integer .noElements) model bodies
-    have prim : ConditionEntries (WrittenArguments P) (leaf.fallback (validityPrimary file.prefixBytes ctx)) := by
+    have prim : ConditionEntries (WrittenArguments P) (leaf.fallback (validityPrimary file.prefixBytes ctx mask)) := by
       intro f p r b written
       rcases written with selected | ⟨_, _, _, _, rfl⟩
       · exact flagEntries (inputs f mode) (prior.1 .noElements f) b selected.1
@@ -119,7 +119,7 @@ theorem depthEntries {P : ExpressionActual → Prop} (file : OriginalFile) (ctx 
     apply reachedChainEntries
     intro f p r b written
     let options := fun kind => match kind with
-      | RelationKind.boolean => conditionComparisons (conditionFactors (conditionGroups (leaf.fallback (validityPrimary file.prefixBytes ctx)) (old.condition mode)))
+      | RelationKind.boolean => conditionComparisons (conditionFactors (conditionGroups (leaf.fallback (validityPrimary file.prefixBytes ctx mask)) (old.condition mode)))
       | .integer => reachedScalar ctx (ints mode) model bodies
       | .string => reachedText ctx (ints mode) .string model bodies
       | .character => reachedText ctx (ints mode) .character model bodies

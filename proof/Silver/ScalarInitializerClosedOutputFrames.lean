@@ -37,7 +37,8 @@ private theorem outputFrameRows {file readFrame frame count catalog bodies lengt
 
 theorem outputFrame {file frame count catalog bodies lengths rows final}
     (source : OutputPrefix.SourceAt file frame count catalog bodies lengths (OutputPrefix.formalWindow frame) frame rows final)
-    (prior : StatementFrame file frame count) (first : 0 < frame.firstProcedureParameter) : StatementFrame file final count := by
+    (prior : StatementFrame file frame count) : StatementFrame file final count := by
+  have first := procedureFormalStart_positive frame
   apply outputFrameRows source prior
   intro formal member
   obtain ⟨i, slot, rfl⟩ := List.mem_map.mp member

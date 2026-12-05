@@ -182,9 +182,9 @@ end
 theorem body_inference {earlier : EffectEnvironment} {layout : FrameLayout}
     {analysis : Integer.Analysis} {before after : Predicate.Flow} {booleans : Boolean.Analysis}
     {statements : List Predicate.Statement}
-    (scalar : ScalarProcedures.scalarStatements statements = true)
+    {validityAllowed : Bool} (scalar : ScalarProcedures.frameStatements [] statements validityAllowed = true)
     (checked : checkPackageStatements earlier layout analysis before booleans statements = some after) :
-    ∃ effects, inferBodyEffects earlier layout statements = some effects := by
+    ∃ effects, inferBodyEffects earlier layout statements validityAllowed = some effects := by
   simpa only [inferBodyEffects, scalar, ite_true] using statements_inference checked
 
 /-- Extra native capture cells preserve their incoming values unless the

@@ -111,7 +111,7 @@ theorem body_imports_total (library : ApplicationPackageCompletion.Library)
       if start.returned then _ else _ at entered
     rw [continuing] at entered
     simp only [Bool.false_eq_true, ↓reduceIte] at entered
-    rw [library.unit_start reader valid _ _ cursor] at entered
+    rw [library.unit_start reader valid _ _ ((typed.2.2.1 .packageBody).1) cursor] at entered
     have domain := unit_start_domain reader _ valid _ framed _ typed entered
     exact ⟨textAt, domain.frame, domain.metadata⟩
   change ∃ after, ((start.bind fun started =>

@@ -20,8 +20,22 @@ theorem metadata_selected {budget text form} (table : RoutineTable)
       cases uniqueForm found accepted
     exact (ite_eq_right direct).trans (ite_eq_left accepted)
 
-private theorem footerTables (text : Source) (state : ParserState) (body : BodyScan) :
-    let last := footerWords.foldl (fixedStep text) (expandBody state body)
+theorem direct_uses_selected {budget text form}
+    (accepted : (formResult budget text form).state.position ≠ 0) :
+    ProcedureDirectUsesNative.select (formResult budget) text =
+      ProcedureDirectUsesNative.selectedUses (formResult budget text form).state := by
+  funext includeLocal
+  cases form with
+  | direct =>
+    exact ite_eq_left accepted
+  | argument =>
+    have direct : ¬(formResult budget text .direct).state.position ≠ 0 := by
+      intro found
+      cases uniqueForm found accepted
+    exact (ite_eq_right direct).trans (ite_eq_left accepted)
+
+private theorem footerTables (text : Source) (state : ParserState) (body : BodyScan) (queriesValidity : Bool) :
+    let last := footerWords.foldl (fixedStep text) (expandBody state body queriesValidity)
     last.state.functions = state.functions ∧ last.state.procedures = state.procedures := ⟨rfl, rfl⟩
 
 attribute [local irreducible] singleDeclarations mainScan
@@ -34,18 +48,21 @@ theorem Completed.tables {budget text form}
     (formResult budget text form).state.functions = (singleDeclarations text form).control.functions ∧
     (formResult budget text form).state.procedures = (singleDeclarations text form).control.procedures := by
   rw [done.returned]
-  exact footerTables text (start text form).state _
+  exact footerTables text (start text form).state _ _
 
 structure CompileSelection (budget : Source → Bool) (text : Source) (result : PublicResults)
     (form : Predicate.Form) : Prop where
   accepted : (formResult budget text form).state.position ≠ 0
   unique : ∀ other, (formResult budget text other).state.position ≠ 0 → other = form
-  context : (Names.readContext text).argumentsWith = form.hasArguments
+  context : (Names.readContext text).ioWith = true ∧
+    (form.hasArguments = true → (Names.readContext text).argumentsWith = true)
   arguments : result.arguments = form.hasArguments
   assigned : result.assigned = (formResult budget text form).assigned
   output : result.output = (formResult budget text form).output
   functions : result.functions = (singleDeclarations text form).control.functions
   procedures : result.procedures = (singleDeclarations text form).control.procedures
+  directUses : result.directUses =
+    ProcedureDirectUsesNative.selectedUses (formResult budget text form).state
 
 theorem selected_compile {readers budget valid text result}
     (source : FormEquations readers budget valid) (publicResults : PublicContracts (readers.bind budget) text result)
@@ -74,10 +91,15 @@ theorem selected_compile {readers budget valid text result}
   have tables := (sourceFooter (entered ▸ positive))
   rw [← entered] at tables
   obtain ⟨functions, procedures⟩ := tables.tables
+  have uses : result.directUses = ProcedureDirectUsesNative.select (formResult budget) text := by
+    have same : readers.formResult = formResult budget :=
+      funext (fun original => funext (source.readForm original))
+    exact publicResults.directUses.trans (congrArg (fun read => ProcedureDirectUsesNative.select read text) same)
   exact ⟨form, positive, fun _ other => uniqueForm other positive, acceptedContext positive,
     a.trans args, b.trans assigned, c.trans output,
     funcs.trans ((metadata_selected .functions positive).trans functions),
-    procs.trans ((metadata_selected .procedures positive).trans procedures)⟩
+    procs.trans ((metadata_selected .procedures positive).trans procedures),
+    uses.trans (direct_uses_selected positive)⟩
 
 /-- The public selectors, original source reading and execution for every
 process argument on the same single-unit Main. -/

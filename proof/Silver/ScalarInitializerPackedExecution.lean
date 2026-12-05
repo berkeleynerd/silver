@@ -45,11 +45,11 @@ theorem packedExecution (other : ApplicationPackageMain.Calls) {sources : Applic
     let start := packageBody sources read
     let calls := packedCalls other sources specification.exports info
     let out := mainScan file .application start info
-    let args := packageArguments (bodyHelpers other) sources info
+    let args := packageArguments (bodyHelpers other) sources specification.exports info
     let h := packageHeader (bodyHelpers other) sources specification.exports info
     PackageMain.entered calls sources specification.exports info = start.state ∧
       PackageMain.scanned calls (textOf sources) info (PackageMain.entered calls sources specification.exports info) = out ∧
-      PackageMain.Completed calls file.prefixBytes info start.state args out (PackageMain.invoke calls ambient sources specification.exports info) ∧
+      PackageMain.Completed calls file.prefixBytes info start.state (packageIOLoaded (bodyHelpers other) sources info) out (PackageMain.invoke calls ambient sources specification.exports info) ∧
       ∃ option final rows checks code stores result, ChosenArgument file.prefixBytes h args option ∧
         PackageNative.PrefixFacts info final.functions library ∧
         AtBegin (originalMain file info.stateSchema .empty {} option info) (sourceMainInputs info.stateSchema option raw)
@@ -72,7 +72,8 @@ theorem packedExecution (other : ApplicationPackageMain.Calls) {sources : Applic
   have earlier := metadata_states_before_main metadata
   rw [units] at earlier
   obtain ⟨code, stores, result, run⟩ := atBegin.run valid typed (info.stateSchema_valid typed metadata) earlier library
-    previous.members previous.typed previous.localOn .application read.control.assignedInFunctions false ok reached
+    previous.members previous.typed previous.localOn previous.validProcedures previous.procedureSlots
+    .application read.control.assignedInFunctions false ok reached doneBody.quiet
   exact ⟨entry, scan, doneBody, option, final, rows, checks, code, stores, result, chosen, prefixReady, atBegin, run⟩
 
 end Silver.ScalarFunctions.Initializers.MainPhysical

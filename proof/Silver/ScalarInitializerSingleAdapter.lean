@@ -11,13 +11,13 @@ public import Silver.ComposeModelCalls
 namespace Silver.ScalarFunctions.Initializers.MainPhysical.Single
 open Predicate Compose Occurrence Occurrence.Mixed ApplicationPackages
 
-noncomputable def BodyCall.eval (call : BodyCall) (frame : Adapter.Frame) : BodyScan :=
+noncomputable def BodyCall.eval (call : BodyCall) (frame : Adapter.Frame) : ApplicationScan :=
   let root := call.context.eval BodyNative.modelCalls frame
   let before := call.before.eval BodyNative.modelCalls frame
   let stop := call.stop.eval BodyNative.modelCalls frame
   let catalog := mainCatalog (call.catalogState.eval BodyNative.modelCalls frame) {}
   let procedures := call.procedures.eval BodyNative.modelCalls frame
-  (statementTail .ordinary (.single frame.text) root frame.text root.model (applicationOf before) stop true catalog procedures).scan
+  statementTail .ordinary (.single frame.text) root frame.text root.model (applicationOf before) stop true catalog procedures
 
 noncomputable def evalReadStatements (frame : Adapter.Frame) : ScanResult :=
   let entered := {frame with context := Adapter.adapterFunction.context.eval BodyNative.modelCalls frame}
@@ -30,11 +30,14 @@ noncomputable def readStatements (text : Source) (scan : ScanResult) (token : Sh
 theorem readEnd (text : Source) (start : ScanResult) :
     let out := mainScan (.single text) .ordinary start {}
     readStatements text start (.word "end") =
-      (if out.scan.position = 0 ∨ !completed out.scan.facts.path then invalidScan else expandBody start.state out.scan) := by
+      (if out.scan.position = 0 ∨ out.scan.outputOnInvalid ∨ !completed out.scan.facts.path ∨
+          (start.state.dynamicFirst = 0 ∧ out.scan.calledUses.requiresArguments) then invalidScan
+       else expandBody start.state out.scan out.queriesValidity) := by
   let out := mainScan (.single text) .ordinary start {}
-  change (if decide (out.scan.position = 0) || !completed out.scan.facts.path then invalidScan else
-      Adapter.expand (Adapter.contextOf start) out.scan start.state) = _
-  simp only [Bool.or_eq_true, decide_eq_true_eq, Adapter.expand_model]
+  change (if decide (out.scan.position = 0) || out.scan.outputOnInvalid || !completed out.scan.facts.path ||
+      (decide (start.state.dynamicFirst = 0) && out.scan.calledUses.requiresArguments) then invalidScan
+    else Adapter.expand (Adapter.contextOf start) out.scan start.state out.queriesValidity) = _
+  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, Adapter.expand_model, or_assoc]
   rfl
 
 /-- The optional library parameter of Read_Declarations defaults to the

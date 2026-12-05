@@ -106,12 +106,9 @@ def primaryEquation (calls : Calls) (text : Source) (context : Context) (positio
     ⟨calls.booleanArray text context position facts, facts, facts⟩
   else if calls.booleanAtom text context position ≠ 0 then
     ⟨calls.booleanAtom text context position, facts, facts⟩
-  else if context.dynamicFirst = 0 then calls.invalidCondition facts
+  else if (decide (context.dynamicFirst = 0) && !context.procedureEffects) then calls.invalidCondition facts
   else
-    let afterCall := calls.callAfter text context.names position .validity context.scalarNames context.arrayTable
-      (context.subtypeHiding.get .validity ||
-        (decide (context.maskFirst ≠ 0) && calls.nameIs text context.maskFirst context.maskAfter "input_is_valid"))
-      context.booleanNames context.contextFirst context.packageFirst context.packageAfter
+    let afterCall := context.model.callAfter text position .validity
     if afterCall = 0 then calls.invalidCondition facts else
       ⟨afterCall, {facts with path := calls.assumeValid facts.path},
         {facts with path := calls.assumeInvalid facts.path}⟩

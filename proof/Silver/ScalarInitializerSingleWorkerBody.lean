@@ -40,7 +40,8 @@ theorem SelectedCompilation.statementWorkers {budget text result} (selected : Se
   have beginning := selected.main.declarations.replay [] (selected.main.initialFit [])
   have typed : ({} : PackageBindings.Metadata).Typed := by simp [PackageBindings.Metadata.Typed, PackageBindings.NameSpan.Typed]
   have fr : StatementFrame file entry {} := beginning.statementFrame typed (fun _ absent => by cases absent) assigned false
-  obtain ⟨same, _⟩ := beginning.statementTables .empty rfl SharedEnvironment.empty_localOn (initialState []) assigned false
+  obtain ⟨same, _⟩ := beginning.statementTables .empty rfl SharedEnvironment.empty_localOn
+    (ExpressionFunctions.PackageNative.PrefixFacts.initial {} rfl).procedureSlots (initialState []) assigned false
   have matched : SameDeclarations (CatalogDeclarations.lookup scope.catalog scope.ctx.arrayTypes) (tables scope.catalog) := by
     rw [show tables scope.catalog = static from ControlNative.Ordinary.atCatalog_selected ..]; exact same
   have equality : mainScan file .ordinary entry {} = machine.ordinary_scan scope first .endOnly true := by

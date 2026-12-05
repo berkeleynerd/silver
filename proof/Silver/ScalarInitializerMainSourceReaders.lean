@@ -14,7 +14,7 @@ noncomputable def functionCalls (file : OriginalFile) : FunctionBodyNative.Calls
   ⟨ClosedPhysical.locals file, ClosedPhysical.body file false, ClosedPhysical.returned file, expression file⟩
 
 noncomputable def procedureCalls (file : OriginalFile) : ProcedureBodyNative.Calls :=
-  ⟨ClosedPhysical.locals file, ClosedPhysical.outputs file, ClosedPhysical.body file false, ClosedPhysical.body file true⟩
+  ⟨ClosedPhysical.locals file, ClosedPhysical.outputs file, ClosedPhysical.procedureBodyScan file false, ClosedPhysical.procedureBodyScan file true⟩
 
 noncomputable def declarationCalls (file : OriginalFile) : MainDispatch.Calls :=
   calls (PhysicalText.objectReaders file) emptyFacts.cells (functionCalls file) (procedureCalls file)

@@ -76,7 +76,8 @@ theorem model_characterDeclaration_denotation (text : Source) (state : ParserSta
     characterDeclarationBody.eval modelCalls (Context.locals {text,state,arguments}) =
       characterDeclarationAt text state arguments := by
   rw [characterDeclaration_denotation]
-  dsimp only [characterDeclarationEquation, modelCalls, spelling, isWord, ShellToken.word, ShellToken.symbol]
+  dsimp only [characterDeclarationEquation, modelCalls, ValueResult.withNoReads, ValueResult.withReads,
+    spelling, isWord, ShellToken.word, ShellToken.symbol]
   simp only [decide_eq_true_eq]
   have guard := characterDeclaration_progress_guard text state arguments stateValid
   dsimp only [characterDeclarationParts, declarationFirst, declarationAfter,

@@ -54,7 +54,7 @@ noncomputable def reachedLevel (file : OriginalFile) (ctx : ParseContext) (catal
   let ints := fun mode facts => countedInteger (integerLevel file ctx catalog mask ctx.scalarNames (args facts) mode)
   let conds := fun mode =>
     let leaf := reachedFlags file ctx catalog mask mode (fun f => (args f).input mode) (previous.integer .noElements) model bodies
-    let primary := conditionGroups (leaf.fallback (validityPrimary file.prefixBytes ctx)) (previous.condition mode)
+    let primary := conditionGroups (leaf.fallback (validityPrimary file.prefixBytes ctx mask)) (previous.condition mode)
     conditionChain <| ConditionGrammar.selected (relationKind file ctx catalog mask) fun kind => match kind with
       | .boolean => conditionComparisons (conditionFactors primary)
       | .integer => reachedScalar ctx (ints mode) model bodies
@@ -90,7 +90,7 @@ theorem reachedLevel_valid {file : OriginalFile} {ctx catalog mask model bodies 
   let inputs := fun f => (args f).input mode
   let indices := previous.integer .noElements
   let leaves := reachedFlags file ctx catalog mask mode inputs indices model bodies
-  let fallback := leaves.fallback (validityPrimary file.prefixBytes ctx)
+  let fallback := leaves.fallback (validityPrimary file.prefixBytes ctx mask)
   let groups := conditionGroups fallback (previous.condition mode)
   let options := fun kind => match kind with
     | RelationKind.boolean => conditionComparisons (conditionFactors groups)

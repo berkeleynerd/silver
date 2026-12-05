@@ -100,7 +100,7 @@ theorem procedure_statement_reading {calls : BasicCalls} {text : Source}
         (∀ slot ∈ slots, context.model.analysis.declared slot =
           some (ScalarExpression.binding context.scalarNames slot).declaredBounds) →
         let statement : Predicate.Statement := .procedureCall ⟨callee, arguments⟩
-        statement.WellFormed context.model.hasArguments Bindings.emptyShape booleans ∧
+        statement.WellFormed context.model.argumentEffectsAllowed Bindings.emptyShape booleans ∧
           Packages.checkPackageStatement (completedEnvironment info) layout context.model.analysis
             (context.model.flow input.scan.facts) booleans statement = some (context.model.flow result.scan.facts) ∧
           discharged (Packages.packageStatementObligations (completedEnvironment info) layout context.model.analysis
@@ -108,7 +108,7 @@ theorem procedure_statement_reading {calls : BasicCalls} {text : Source}
       (slots = [] → ∀ environment : Applications.Environment,
         environment.packages.signatures = (completedEnvironment info).map Packages.RoutineEffects.signature →
         let statement : Predicate.Statement := .procedureCall ⟨environment.packageProcedureId callee, arguments⟩
-        statement.WellFormed context.model.hasArguments context.names.shape booleans ∧
+        statement.WellFormed context.model.argumentEffectsAllowed context.names.shape booleans ∧
           statement.check context.names.shape context.model.analysis (context.model.flow input.scan.facts) booleans
             environment.functionSignatures environment.procedureSignatures = some (context.model.flow result.scan.facts) ∧
           discharged (statement.obligations context.names.shape context.model.analysis (context.model.flow input.scan.facts)

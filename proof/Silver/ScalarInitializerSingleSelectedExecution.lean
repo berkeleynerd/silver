@@ -40,7 +40,8 @@ theorem selectedCompileExecution {readers budget valid text result}
   let assigned := (chosenScan text form).assigned || (singleDeclarations text form).control.assignedInFunctions
   obtain ⟨main, _, _, _, _⟩ := selectBody (info := {}) declarations (fun _ => emptyFacts_fits _)
     True.intro typed schema (fun _ absent => by cases absent) .empty members
-    (SharedEnvironment.empty_typed []) SharedEnvironment.empty_localOn .ordinary assigned false footer.body footer.path
+    (SharedEnvironment.empty_typed []) SharedEnvironment.empty_localOn (RoutineLibrary.empty_validProcedures [])
+    (ExpressionFunctions.PackageNative.PrefixFacts.initial {} rfl).procedureSlots .ordinary assigned false footer.body footer.path footer.quiet
   have beginning := main.declarations.replay [] (main.initialFit [])
   have functions := congrArg (fun s : MainPhysical.State => s.control.functions) beginning.physical
   have procedures := congrArg (fun s : MainPhysical.State => s.control.procedures) beginning.physical

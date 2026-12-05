@@ -76,7 +76,7 @@ theorem RoutineDefinition.phased_execution_sound {schema : StateSchema} {environ
     simpa only [invocationFrame_globals] using globalsFit
   have initialAllowed : (definition.bodyEntry initial.body).Allows true 0 false
       ((invocationFrame globals definition.inputs inputs definition.initializers).view definition.layout).integers :=
-    ⟨ScalarFunctions.entryContext_allows false, initialRanges⟩
+    ⟨definition.bodyEntry_valid_empty _ false, initialRanges⟩
   have body := package_statements_sound effects library valid form.layout form.binders form.body checks.2.1
     initialGlobals (entryDeclared.fits initialRanges) initialAllowed
   have returned := ScalarFunctions.checkActuals_sound

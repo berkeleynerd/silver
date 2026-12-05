@@ -42,33 +42,34 @@ theorem declaration_library_imports {calls : Calls} (source : InterpretedHelpers
         source.links.hideName, FunctionVisibilityNative.hideName_meaning source.ordinarySource.visibility
           source.ordinarySource.visibilityPrimitives source.ordinarySource.visibilityEquations text tv _ _ _ admitted.name]
       rfl
-    have parameters := source_parameters source text tv _ arguments initialValid
-    have headerInfo := source.traversal.parameters text tv _ arguments initialValid
-    rw [parameters] at headerInfo
-    let header := procedureParametersAt text (declarationInitial modelCalls text state (declarationParts modelCalls text state)) arguments
-    have headerValid : StateInput text header := headerInfo.1
+    let p := declarationParts modelCalls text state
+    let initial := declarationInitial modelCalls text state p
+    let header := if p.opening = 0 then initial else procedureParametersAt text initial arguments
+    have parameters (_ : p.opening ≠ 0) := source_parameters source text tv initial arguments initialValid
+    have headerValid : StateInput text header := by
+      by_cases bare : p.opening = 0
+      · simpa only [header, ite_eq_left bare] using initialValid
+      · have info := source.traversal.parameters text tv initial arguments initialValid
+        rw [parameters bare] at info
+        simpa only [header, ite_eq_right bare] using info.1
     have bodyBound := fixedAfter_result_bound text header.position "is" true (by decide)
     refine ⟨initialSame, parameters, ?_, ?_⟩
     · dsimp only
       intro _
       exact lexical.take text tv _ _ _ headerValid.2.base.1 (native_token_valid .isKeyword)
     · dsimp only
-      intro headerGood _ _
-      have headerMore := headerInfo.2.resolve_left headerGood
+      intro headerGood _
+      have accepted : (procedureHeaderParameters text state arguments).position ≠ 0 := headerGood
+      have pool := procedureHeader_pool valid.2.base.procedures valid.2.base.2.2.2.2.2.2.2.1 valid.2.base.arrayTypes accepted
+      obtain ⟨more, ext, _⟩ := pool.extension
       have input : BodyDomain text state {header with position := fixedAfter text header.position "is" true}
-          (declarationParts modelCalls text state).first (declarationParts modelCalls text state).after := by
+          p.first p.after := by
         refine ⟨valid, FunctionDeclarationNative.StateInput.withPosition tv headerValid _ bodyBound,
-          ?_, ?_, ?_, ?_, admitted.name⟩
-        · exact Nat.le_of_lt headerMore.parameters
-        · change 0 < header.firstProcedureParameter
-          rw [headerMore.firstParameter]
-          exact Nat.succ_pos _
-        · change header.firstProcedureParameter ≤ header.procedures.parameters.length
-          rw [headerMore.firstParameter]
-          exact headerMore.parameters
-        · change header.procedures.items.length < ProcedureBindings.maxProcedures
-          rw [headerMore.procedures]
-          exact admitted.itemSpace
+          ?_, pool.bound, ?_, admitted.name⟩
+        · change state.procedures.parameters.length ≤ (procedureHeaderParameters text state arguments).procedures.parameters.length
+          rw [ext, List.length_append]; omega
+        · change (procedureHeaderParameters text state arguments).procedures.items.length < ProcedureBindings.maxProcedures
+          rw [pool.items]; exact admitted.itemSpace
       exact interpreted_body calls equations text tv state _ _ _ arguments input
         (body_library_imports source links.toBodyLinks text tv state _ _ _ arguments input)
 

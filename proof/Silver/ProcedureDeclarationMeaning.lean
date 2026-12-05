@@ -45,7 +45,7 @@ structure ProcedureInitializationReady (text : Source) (frame : ParserState) (ar
   inputClosed : ClosedFunctionContext (procedurePrefixContext (procedureSourceStart text frame arguments)
       (functionLocals text frame arguments).scalarNames.length)
     (procedureInstalledDescriptors (procedureSourceStart text frame arguments))
-  positive : 0 < (procedureSourceStart text frame arguments).firstProcedureParameter
+  positive : 0 < procedureFormalStart (procedureSourceStart text frame arguments)
   inputReady : ScalarMetadata.HeaderReady (procedureSourceStart text frame arguments).scalarNames
   inputCount : (functionLocals text frame arguments).scalarNames.length ≤
     (procedureSourceStart text frame arguments).scalarNames.length
@@ -64,29 +64,20 @@ structure ProcedureInitializationReady (text : Source) (frame : ParserState) (ar
 
 theorem ProcedureInitializationSource.valid {text frame arguments integers booleans checks booleanChecks actuals}
     (source : ProcedureInitializationSource text frame arguments integers booleans checks booleanChecks actuals)
-    (valid : ValidState text frame) (positive : 0 < frame.firstProcedureParameter) :
+    (valid : ValidState text frame) :
     ValidState text (procedureSourceReady text frame arguments) := by
-  have firstPositive : 0 < (functionLocals text frame arguments).firstProcedureParameter := by
-    rw [source.locals.preserves.firstProcedureParameter]
-    exact positive
-  have inputValid := source.inputs.valid (source.locals.valid valid) firstPositive
+  have inputValid := source.inputs.valid (source.locals.valid valid) (procedureFormalStart_positive _)
   have startValid : ValidState text (procedureSourceStart text frame arguments) :=
     model_state_position_valid text _ inputValid _ (fixedAfter_result_bound text _ "begin" true (by decide))
-  have inputFields := source.inputs.fields
-  have startPositive : 0 < (procedureSourceStart text frame arguments).firstProcedureParameter := by
-    change 0 < (procedureInputFrame text (functionLocals text frame arguments)).firstProcedureParameter
-    rw [inputFields]
-    exact firstPositive
-  exact source.prefixRead.valid startValid startPositive
+  exact source.prefixRead.valid startValid (procedureFormalStart_positive _)
 
 theorem ProcedureInitializationSource.framesReady {text frame arguments integers booleans checks booleanChecks actuals}
     (source : ProcedureInitializationSource text frame arguments integers booleans checks booleanChecks actuals)
     (valid : ValidState text frame) (closed : ClosedFunctionState frame)
-    (emptyIntegers : frame.scalarNames = []) (emptyBooleans : frame.booleanNames = [])
-    (positive : 0 < frame.firstProcedureParameter) :
+    (emptyIntegers : frame.scalarNames = []) (emptyBooleans : frame.booleanNames = []) :
     ProcedureInitializationReady text frame arguments integers booleans checks booleanChecks := by
   let localFrame := functionLocals text frame arguments
-  let bound := procedureInputFrame text localFrame
+  let bound := procedureSourceBound text frame arguments
   let start := procedureSourceStart text frame arguments
   let final := procedureSourceReady text frame arguments
   have localValid : ValidState text localFrame := source.locals.valid valid
@@ -94,9 +85,7 @@ theorem ProcedureInitializationSource.framesReady {text frame arguments integers
   have localReady : ScalarMetadata.HeaderReady localFrame.scalarNames := source.locals.headerReady (by
     rw [emptyIntegers]
     exact ScalarMetadata.headerReady_empty)
-  have firstPositive : 0 < localFrame.firstProcedureParameter := by
-    rw [source.locals.preserves.firstProcedureParameter]
-    exact positive
+  have firstPositive := procedureFormalStart_positive localFrame
   have boundValid : ValidState text bound := source.inputs.valid localValid firstPositive
   have boundReady : ScalarMetadata.HeaderReady bound.scalarNames :=
     source.inputs.headerReady localValid firstPositive localReady
@@ -117,10 +106,7 @@ theorem ProcedureInitializationSource.framesReady {text frame arguments integers
       simp only [boundNoArguments, ne_eq, not_true_eq_false, decide_false]
     · intro item member
       exact ⟨(kinds item member).1, (kinds item member).2, List.mem_map.mpr ⟨item, member, rfl⟩⟩
-  have startPositive : 0 < start.firstProcedureParameter := by
-    change 0 < bound.firstProcedureParameter
-    rw [boundFields]
-    exact firstPositive
+  have startPositive := procedureFormalStart_positive start
   have finalValid : ValidState text final := source.prefixRead.valid startValid startPositive
   have finalReady : ScalarMetadata.HeaderReady final.scalarNames :=
     source.prefixRead.headerReady startValid startPositive boundReady
@@ -166,33 +152,52 @@ theorem ProcedureInitializationSource.startTypes
   change (functionLocals text frame arguments).arrayNames.types = frame.arrayNames.types
   rw [source.locals.preserves.arrayNames]
 
+/-- The semantic end-of-pool cursor and the physical signature decode exactly
+the same formal list, including the 0/0 signature following an occupied pool. -/
+theorem procedureSourceEntry_formals {text frame first after}
+    (valid : ProcedureBindings.ValidSignature text frame.procedures (procedureSourceEntry frame first after)) :
+    ProcedureBindings.formalModels frame.procedures (procedureFormalStart frame)
+      (frame.procedures.parameters.length + 1 - procedureFormalStart frame) frame.arrayNames.types =
+      (ProcedureBindings.signatureModel frame.procedures (procedureSourceEntry frame first after) frame.arrayNames.types).formals := by
+  by_cases bare : frame.firstProcedureParameter = 0
+  · simp [procedureFormalStart, procedureFormalCount, procedureSourceEntry, ProcedureBindings.signatureModel,
+      bare, ProcedureBindings.formalModels]
+  · have count : (procedureSourceEntry frame first after).count ≠ 0 := by
+      simp [procedureSourceEntry, procedureFormalCount, bare]
+    have bound : frame.firstProcedureParameter ≤ frame.procedures.parameters.length := (valid.window count).2.1
+    rw [procedureFormalStart_count frame bound, procedureFormalStart, ite_eq_right bare]
+    rfl
+
 theorem ProcedureInitializationSource.formals
     {text frame first after arguments integers booleans checks booleanChecks actuals}
     (source : ProcedureInitializationSource text frame arguments integers booleans checks booleanChecks actuals)
     (signatureValid : ProcedureBindings.ValidSignature text frame.procedures (procedureSourceEntry frame first after)) :
     ProcedureBindings.formalModels (procedureSourceStart text frame arguments).procedures
-      (procedureSourceStart text frame arguments).firstProcedureParameter
+      (procedureFormalStart (procedureSourceStart text frame arguments))
       ((procedureSourceStart text frame arguments).procedures.parameters.length + 1 -
-        (procedureSourceStart text frame arguments).firstProcedureParameter)
+        procedureFormalStart (procedureSourceStart text frame arguments))
       (procedureSourceStart text frame arguments).arrayNames.types =
       (ProcedureBindings.signatureModel frame.procedures (procedureSourceEntry frame first after) frame.arrayNames.types).formals := by
   have metadata := congrArg ParserState.procedures source.start_fields
-  change (procedureSourceStart text frame arguments).procedures =
-    (functionLocals text frame arguments).procedures at metadata
-  have parameterStart := congrArg ParserState.firstProcedureParameter source.start_fields
-  change (procedureSourceStart text frame arguments).firstProcedureParameter =
-    (functionLocals text frame arguments).firstProcedureParameter at parameterStart
-  rw [metadata, parameterStart, source.startTypes, source.locals.preserves.procedures,
+  have first := congrArg ParserState.firstProcedureParameter source.start_fields
+  change (procedureSourceStart text frame arguments).procedures = (functionLocals text frame arguments).procedures at metadata
+  change (procedureSourceStart text frame arguments).firstProcedureParameter = (functionLocals text frame arguments).firstProcedureParameter at first
+  simp only [procedureFormalStart, metadata, first, source.startTypes, source.locals.preserves.procedures,
     source.locals.preserves.firstProcedureParameter]
-  have formalCount : frame.procedures.parameters.length + 1 - frame.firstProcedureParameter =
-      frame.procedures.parameters.length - frame.firstProcedureParameter + 1 := by
-    have firstBound : frame.firstProcedureParameter ≤ frame.procedures.parameters.length := signatureValid.2.2.2.1
-    omega
-  change ProcedureBindings.formalModels frame.procedures frame.firstProcedureParameter
-      (frame.procedures.parameters.length + 1 - frame.firstProcedureParameter) frame.arrayNames.types =
-    ProcedureBindings.formalModels frame.procedures frame.firstProcedureParameter
-      (frame.procedures.parameters.length - frame.firstProcedureParameter + 1) frame.arrayNames.types
-  rw [formalCount]
+  exact procedureSourceEntry_formals signatureValid
+
+private theorem ProcedureInitializationSource.localFormals
+    {text frame first after arguments integers booleans checks booleanChecks actuals}
+    (source : ProcedureInitializationSource text frame arguments integers booleans checks booleanChecks actuals)
+    (signatureValid : ProcedureBindings.ValidSignature text frame.procedures (procedureSourceEntry frame first after)) :
+    let locals := functionLocals text frame arguments
+    ProcedureBindings.formalModels locals.procedures (procedureFormalStart locals)
+      (locals.procedures.parameters.length + 1 - procedureFormalStart locals) locals.arrayNames.types =
+      (ProcedureBindings.signatureModel frame.procedures (procedureSourceEntry frame first after) frame.arrayNames.types).formals := by
+  dsimp only
+  simp only [procedureFormalStart, source.locals.preserves.procedures, source.locals.preserves.firstProcedureParameter,
+    source.locals.preserves.arrayNames]
+  exact procedureSourceEntry_formals signatureValid
 
 theorem ProcedureInitializationSource.descriptors
     {text frame first after arguments integers booleans checks booleanChecks actuals}
@@ -202,23 +207,10 @@ theorem ProcedureInitializationSource.descriptors
     procedureInstalledDescriptors (procedureSourceStart text frame arguments) =
       ScalarFunctions.formalArrays 1 (ScalarProcedures.inputTypes
         (ProcedureBindings.signatureModel frame.procedures (procedureSourceEntry frame first after) frame.arrayNames.types).formals) := by
-  let locals := functionLocals text frame arguments
   have localClosed := source.locals.closed closed
-  have localTypes := congrArg ArrayBindings.Env.types source.locals.preserves.arrayNames
-  have count : locals.procedures.parameters.length + 1 - locals.firstProcedureParameter =
-      frame.procedures.parameters.length - frame.firstProcedureParameter + 1 := by
-    rw [source.locals.preserves.procedures, source.locals.preserves.firstProcedureParameter]
-    have firstBound : frame.firstProcedureParameter ≤ frame.procedures.parameters.length := signatureValid.2.2.2.1
-    omega
   have descriptors := source.inputs.arrayDescriptors
-  rw [count, source.locals.preserves.procedures, source.locals.preserves.firstProcedureParameter,
-    localTypes, localClosed.noArrays] at descriptors
-  change (procedureInputFrame text (functionLocals text frame arguments)).arrayNames.names.map
-      (fun item => (item.typeId, item.viewDescriptor)) =
-    ScalarFunctions.formalArrays 1 (ScalarProcedures.inputTypes
-      (ProcedureBindings.formalModels frame.procedures frame.firstProcedureParameter
-        (frame.procedures.parameters.length - frame.firstProcedureParameter + 1) frame.arrayNames.types))
-  simpa only [List.map_nil, List.nil_append, List.length_nil, Nat.zero_add] using descriptors
+  rw [source.localFormals signatureValid, localClosed.noArrays] at descriptors
+  simpa only [procedureInstalledDescriptors, procedureSourceStart, List.map_nil, List.nil_append, List.length_nil, Nat.zero_add] using descriptors
 
 /-- The fixed prefix-reading frame has exactly the local declarations followed
 by input-capable formals, with separate scalar-store indexes. -/
@@ -247,27 +239,15 @@ theorem ProcedureInitializationSource.input_analyses
     simpa only [emptyBooleans, List.length_nil, Nat.zero_add] using source.locals.boolean_length
   have analyses := source.inputs.analyses localFrame.scalarNames.length (Nat.le_refl _)
   have lengths := source.inputs.lengths
-  have formalCount : localFrame.procedures.parameters.length + 1 - localFrame.firstProcedureParameter =
-      frame.procedures.parameters.length - frame.firstProcedureParameter + 1 := by
-    rw [source.locals.preserves.procedures, source.locals.preserves.firstProcedureParameter]
-    have firstBound : frame.firstProcedureParameter ≤ frame.procedures.parameters.length := signatureValid.2.2.2.1
-    omega
-  have localTypes := congrArg ArrayBindings.Env.types source.locals.preserves.arrayNames
   have localClosed := source.locals.closed closed
-  have firstPositive : 0 < localFrame.firstProcedureParameter := by
-    rw [source.locals.preserves.firstProcedureParameter]
-    exact signatureValid.2.2.1
-  have hybrid := source.inputs.arrayAnalysis (source.locals.valid valid) firstPositive localFrame.scalarNames.length (Nat.le_refl _)
-  rw [formalCount, source.locals.preserves.procedures, source.locals.preserves.firstProcedureParameter,
-    localTypes, localClosed.noArrays] at hybrid
+  have hybrid := source.inputs.arrayAnalysis (source.locals.valid valid) (procedureFormalStart_positive _) localFrame.scalarNames.length (Nat.le_refl _)
+  rw [source.localFormals signatureValid, localClosed.noArrays] at hybrid
   simp only [List.length_nil, Nat.zero_add, ArrayViews.analysis_nil] at hybrid
   rw [source.locals.local_analysis valid emptyIntegers closed.stored, scalarCount] at hybrid
-  rw [formalCount, source.locals.preserves.procedures, source.locals.preserves.firstProcedureParameter,
-    localTypes, source.locals.local_analysis valid emptyIntegers closed.stored,
+  rw [source.localFormals signatureValid, source.locals.local_analysis valid emptyIntegers closed.stored,
     source.locals.local_boolean_analysis valid emptyBooleans closed.noArrays,
     scalarCount, booleanCount] at analyses
-  rw [formalCount, source.locals.preserves.procedures, source.locals.preserves.firstProcedureParameter,
-    localTypes, scalarCount, booleanCount] at lengths
+  rw [source.localFormals signatureValid, scalarCount, booleanCount] at lengths
   dsimp only
   rw [scalarCount]
   exact ⟨hybrid, analyses.2, lengths.1, lengths.2⟩
@@ -295,7 +275,7 @@ theorem ProcedureInitializationSource.output_analyses
         (ScalarProcedures.parameterBooleans booleans.length (ScalarProcedures.inputFormals formals)
           (booleanBodyAnalysis booleans)) := by
   have input := source.input_analyses valid closed emptyIntegers emptyBooleans signatureValid
-  have ready := source.framesReady valid closed emptyIntegers emptyBooleans signatureValid.2.2.1
+  have ready := source.framesReady valid closed emptyIntegers emptyBooleans
   have result := source.prefixRead.analyses ready.inputValid ready.positive (functionLocals text frame arguments).scalarNames.length
     source.inputs.grows.1
   rw [source.formals signatureValid, input.1, input.2.1, input.2.2.1, input.2.2.2] at result
@@ -321,7 +301,7 @@ theorem ProcedureInitializationSource.prefix_checked
   let declarations := (functionLocals text frame arguments).scalarNames.length
   let context := procedurePrefixContext start declarations
   let facts := procedurePrefixFacts start declarations
-  have frames := source.framesReady valid closed emptyIntegers emptyBooleans signatureValid.2.2.1
+  have frames := source.framesReady valid closed emptyIntegers emptyBooleans
   have input := source.input_analyses valid closed emptyIntegers emptyBooleans signatureValid
   have contextClosed := frames.inputClosed
   rw [source.descriptors closed signatureValid] at contextClosed
@@ -364,9 +344,10 @@ theorem ProcedureInitializationSource.prefix_checked
     rfl
   refine ⟨?_, ?_, source.prefixRead.scalarOnly contextClosed⟩
   · have readable := checked.1
-    change ∀ actual ∈ actuals, actual.Readable context.hasArguments context.names.shape
+    change ∀ actual ∈ actuals, actual.Readable context.argumentEffectsAllowed context.names.shape
       (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) at readable
-    rw [noArguments, shape, booleansAnalysis] at readable
+    rw [ParseContext.argumentEffectsAllowed, noArguments, Bool.false_or,
+      show context.procedureEffects = false from rfl, shape, booleansAnalysis] at readable
     exact readable
   · have checkedActuals := checked.2
     change ScalarFunctions.checkActuals context.names.shape context.analysis (context.flow facts)
@@ -469,13 +450,12 @@ theorem ProcedureBodySource.functionCount {text frame first after arguments defi
 
 theorem procedureBodyAt_source {text outer frame first after arguments}
     (textValid : ValidText text) (valid : ValidState text frame)
-    (positive : 0 < frame.firstProcedureParameter)
     (accepted : (procedureBodyAt text outer frame first after arguments).position ≠ 0) :
     ∃ definition, ProcedureBodySource text frame first after arguments definition := by
   have stages := procedureBodyAt_stages accepted
   obtain ⟨integers, booleans, checks, booleanChecks, actuals, initialization⟩ :=
-    procedureBodyAt_initialization textValid valid positive accepted
-  have ready := initialization.valid valid positive
+    procedureBodyAt_initialization textValid valid accepted
+  have ready := initialization.valid valid
   have names : ValidNames text (procedureSourceContext text frame arguments).names := ready.2.1
   have cursor : (procedureSourceScan text frame arguments).position ≤ text.length + 1 := ready.1
   cases initialized : procedureSourceInitialized text frame arguments with
@@ -521,7 +501,7 @@ theorem procedureDeclarationAt_source {text state arguments}
     ∃ definition, ProcedureDeclarationSource text state arguments definition := by
   have stages := procedureDeclarationAt_stages accepted
   have ready := procedureHeader_ready valid stages
-  obtain ⟨definition, source⟩ := procedureBodyAt_source textValid ready.valid ready.firstPositive stages.body
+  obtain ⟨definition, source⟩ := procedureBodyAt_source textValid ready.valid stages.body
   exact ⟨definition, .parsed accepted source⟩
 
 theorem ProcedureDeclarationSource.catalog {text state arguments definition}
@@ -545,8 +525,7 @@ theorem ProcedureDeclarationSource.functionCatalog {text state arguments definit
     catalogSignatures (procedureDeclarationAt text state arguments).functions (procedureDeclarationAt text state arguments).arrayNames.types =
       catalogSignatures state.functions state.arrayNames.types := by
   have stages := procedureDeclarationAt_stages source.accepted
-  rw [stages.equation, procedureBodyAt_installed stages.body]
-  rfl
+  simp only [stages.equation, procedureBodyAt_installed stages.body, procedureBodyInstalled]
 
 theorem ProcedureDeclarationSource.functionCount {text state arguments definition}
     (source : ProcedureDeclarationSource text state arguments definition) (valid : ValidState text state) :
@@ -571,7 +550,7 @@ theorem ProcedureBodySource.ready {text frame first after arguments definition}
     let definition := sourceProcedureDefinition
       (ProcedureBindings.signatureModel frame.procedures (procedureSourceEntry frame first after) frame.arrayNames.types)
       (catalogSignatures frame.functions frame.arrayNames.types).length integers booleans checks booleanChecks actuals (lowerStatements items)
-    have frames := initialization.framesReady valid closed emptyIntegers emptyBooleans signatureValid.2.2.1
+    have frames := initialization.framesReady valid closed emptyIntegers emptyBooleans
     have prefixChecked := initialization.prefix_checked valid closed emptyIntegers emptyBooleans signatureValid
       (catalogSignatures frame.functions frame.arrayNames.types).length (lowerStatements items)
     have localCheck : definition.localCheck = true :=
@@ -583,7 +562,8 @@ theorem ProcedureBodySource.ready {text frame first after arguments definition}
     have scalar : definition.scalarOnly = true := by
       change (integers.all (fun item => ScalarFunctions.scalarExpression item.value) &&
         booleans.all (fun item => ScalarFunctions.scalarCondition item.value) &&
-        actuals.all (ScalarFunctions.frameActual (ScalarFunctions.formalArrays 1 (ScalarProcedures.inputTypes definition.signature.formals))) &&
+        actuals.all (fun actual => ScalarFunctions.frameActual
+          (ScalarFunctions.formalArrays 1 (ScalarProcedures.inputTypes definition.signature.formals)) actual) &&
         ScalarProcedures.frameStatements (ScalarFunctions.formalArrays 1 (ScalarProcedures.inputTypes definition.signature.formals))
           (lowerStatements items)) = true
       have bodyShape : ScalarProcedures.frameStatements (ScalarFunctions.formalArrays 1
@@ -629,7 +609,7 @@ theorem ProcedureBodySource.checked {text frame first after arguments definition
     let context := procedureSourceContext text frame arguments
     let scan := procedureSourceScan text frame arguments
     let final := procedureSourceFinal text frame arguments
-    have frames := initialization.framesReady valid closed emptyIntegers emptyBooleans signatureValid.2.2.1
+    have frames := initialization.framesReady valid closed emptyIntegers emptyBooleans
     have contextClosed := frames.contextClosed
     rw [initialization.descriptors closed signatureValid] at contextClosed
     have noArguments : context.hasArguments = false := contextClosed.noArguments
@@ -647,12 +627,13 @@ theorem ProcedureBodySource.checked {text frame first after arguments definition
     have base : ScalarMetadata.BaseReady context.scalarNames context.declarationCount :=
       frames.contextReady.toBaseReady
     have path : scan.facts.path = ScalarFunctions.entryContext := by
-      change initialFacts context.hasArguments = ScalarFunctions.entryContext
+      change initialFacts (context.hasArguments || false) = ScalarFunctions.entryContext
+      rw [Bool.or_false]
       exact (congrArg initialFacts noArguments).trans rfl
     have bounded : scan.facts.path.Bounded := by
       rw [path]
       simp [ScalarFunctions.entryContext, PathFacts.Context.Bounded, PathFacts.Region.Bounded]
-    have meaning : SourceStatementsWellFormed context.hasArguments context.names.shape items
+    have meaning : SourceStatementsWellFormed context.argumentEffectsAllowed context.names.shape items
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
         checkStatements (signatures := catalogSignatures frame.functions frame.arrayNames.types)
           (procedures := ProcedureBindings.catalogSignatures frame.procedures frame.arrayNames.types)
@@ -690,7 +671,8 @@ theorem ProcedureBodySource.checked {text frame first after arguments definition
     have formed : definition.WellFormed := by
       refine ⟨semanticSignature, frames.initializersChecked.booleanDeclarations, prefixChecked.1,
         definition.outputReads_readable (fun formal member => (semanticSignature formal member).1), ?_⟩
-      simpa only [noArguments, shape, booleansAnalysis, definition, sourceProcedureDefinition] using
+      simpa only [ParseContext.argumentEffectsAllowed, noArguments, Bool.false_or, show context.procedureEffects = false from rfl,
+        shape, booleansAnalysis, definition, sourceProcedureDefinition] using
         lowerStatements_wellFormed meaning.1
     refine ⟨formed, context.flow final.facts, (definition.check_iff _ _ _).mpr ⟨sourceReady, ?_⟩⟩
     simpa only [shape, analysis, entry, booleansAnalysis, definition,

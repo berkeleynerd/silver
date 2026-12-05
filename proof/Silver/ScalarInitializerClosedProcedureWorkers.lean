@@ -19,7 +19,7 @@ structure ProcedureWorkers (w : PhysicalWorkers) {d outer arguments prior earlie
 
 theorem procedureWorkers {d outer arguments prior earlier lengths after} (physical : PhysicalLibrary)
     (source : Ordinary.ProcedureAt d outer arguments prior earlier (procedureHeaderFrame d.file.prefixBytes outer arguments) lengths after)
-    (observed : Ordinary.ProcedureObservations (procedureCalls d.file) d.file.prefixBytes outer arguments d.locals.control d.bound d.ready after.scan)
+    (observed : Ordinary.ProcedureObservations (procedureCalls d.file) d.file.prefixBytes outer arguments d.locals.control d.bound d.ready after)
     (legal : Expressions.ValidText d.file.prefixBytes) {schema : Packages.StateSchema} (safe : prior.Valid schema)
     (matched : prior.Matches outer)
     (accepted : (ProcedureBodyNative.declaration (procedureCalls d.file) d.file.prefixBytes outer arguments).position ≠ 0) :
@@ -46,8 +46,8 @@ theorem procedureWorkers {d outer arguments prior earlier lengths after} (physic
   have bodyMatched : SameDeclarations (CatalogDeclarations.lookup cat d.ready.arrayNames.types) static := bodyTypes ▸ same
   have formals := RoutineCatalogNative.procedure_formals_typed legal header.valid
   have body := procedureBody (file := d.file) observed rfl rfl
-  have done := workerBody source.statementFrame physical source.fileValid legal (cat := cat) rfl rfl
-    header.valid.functions header.valid.2.2.2.2.2.2.2.1 formals header.valid.procedures bodyMatched assigned body
+  have done := workerBodyScan source.statementFrame physical source.fileValid legal (cat := cat) rfl rfl
+    header.valid.functions header.valid.2.2.2.2.2.2.2.1 formals header.valid.procedures bodyMatched assigned true body
     (observed.successfulEnding accepted).2.2.2.1 source.anchored
   refine ⟨Single.closedLocalWorkers physical source.fileValid legal source.headerRead source.outerValid source.headerValid source.first
     safe source.declarations, ?_, done.1⟩
@@ -58,8 +58,8 @@ theorem procedureWorkers {d outer arguments prior earlier lengths after} (physic
     cases absent
   have family := Single.emptyBodyWorkerFamily physical (file := d.file) (nativeContext cin) cat rfl source.fileValid legal rfl sizes
     header.valid.functions header.valid.2.2.2.2.2.2.2.1 formals same
-  have native := source.inputStatementFrame.native false
-  have workers := family cin.scalarNames (procedurePrefixFacts d.inputStart count) native.1 native.2
+  have workers := family cin.scalarNames (procedurePrefixFacts d.inputStart count)
+    (source.inputStatementFrame.native false).1 source.inputStatementFrame.prefixFlow
   have closed : cin.hasArguments = false := by
     change decide (d.inputStart.dynamicFirst ≠ 0) = false
     simp [source.inputStatementFrame.noArgument]

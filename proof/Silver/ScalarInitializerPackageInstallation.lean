@@ -36,7 +36,7 @@ theorem scalar_stored {bound info ctx before} {calls : Calls} {s out : Frame}
     have flag : row.isStatic = (!row.mutable && rhs.isStatic caller.analysis.static) := by
       simp only [row, static, ne_eq, decide_not]
     have next := stored.integer row rhs caller inside fresh localRow flag
-    simpa only [row, initializationContext, contextOf, List.length_append, List.length_singleton] using next
+    simpa only [row, initializationContext, contextOf, contextFor, List.length_append, List.length_singleton] using next
 
 /-- Boolean local installation retains the actual runtime initializer in its
 semantic row. The native Boolean_Value field is a placeholder for locals and
@@ -59,6 +59,6 @@ theorem boolean_stored {bound info ctx before} {calls : Calls} {s out : Frame}
     let row : BooleanBindings.Binding := ⟨s.first, s.last, decide (s.constantEnd = 0),
       0, 0, false, s.result.object.booleanValue⟩
     have next := stored.boolean row rhs caller inside fresh localRow
-    simpa only [row, initializationContext, contextOf] using next
+    simpa only [row, initializationContext, contextOf, contextFor] using next
 
 end Silver.ScalarFunctions.Initializers.PackageObjectNative

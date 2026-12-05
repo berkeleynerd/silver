@@ -16,7 +16,9 @@ theorem Program.Reading.observations_of_bodies {imports reader sources represent
     (locals : Ordinary.LocalBodyAgreement (.packed sources .mainBody))
     (body : MainBlockAgreement (.packed sources .mainBody))
     (one : first.Reading) (two : second.Reading) :
-    one.checks = two.checks ∧ ∀ environment, one.observe environment = two.observe environment :=
+    one.checks = two.checks ∧
+      (∀ raw, (one.runtime raw).effects = (two.runtime raw).effects) ∧
+      ∀ environment, one.observe environment = two.observe environment :=
   observations_of_readers routines (fun a b => SelectedBody.agree_of_bodies locals body a b) one two
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application

@@ -49,9 +49,9 @@ def BooleanTree.render (form : BooleanForm) : BooleanTree → List String
       expectedTokens "or else Value.After <= Scan.Position then Invalid_Body_Model (Scan)") ++ next.render form
   | .store => match form with
       | .executable => expectedTokens "return (Scan with delta Position => Value.After, Assigned => True," ++
-      expectedTokens "Reads => Packages.Union (Scan.Reads, Packages.Union (Component.Reads.State_Reads, Value.Reads.State_Reads)));" ++
+      expectedTokens "Reads => Scalar_Expressions.Union_Reads (Scan.Reads, Scalar_Expressions.Union_Reads (Component.Reads, Value.Reads)));" ++
       expectedTokens "end Boolean_Array_Assignment_Body;" | .model => expectedTokens "else (Scan with delta Position => Value.After, Assigned => True," ++
-      expectedTokens "Reads => Packages.Union (Scan.Reads, Packages.Union (Component.Reads.State_Reads, Value.Reads.State_Reads))))"
+      expectedTokens "Reads => Scalar_Expressions.Union_Reads (Scan.Reads, Scalar_Expressions.Union_Reads (Component.Reads, Value.Reads))))"
 
 def BooleanTree.eval (i : Input) (r : Readers i.text) (target : Nat) (component : NativeInput.Result)
     (value : ConditionResult × ReadEffect) : BooleanTree → ApplicationScan

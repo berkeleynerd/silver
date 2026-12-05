@@ -179,13 +179,14 @@ private theorem parameterTargetRange (i b : Nat) (formals : List ScalarProcedure
 in the readable-input group, while an out-only value lies in the subsequent
 output group; both have their source-declared subtype at the final body cursor. -/
 theorem SourceAt.outputTargetRange {file locals bound position catalog static lengths rows final}
-    (inputs : ProcedureInputFramesAt locals locals.firstProcedureParameter bound)
+    (inputs : ProcedureInputFramesAt locals (procedureFormalStart locals) bound)
     (outputs : SourceAt file {bound with position} locals.scalarNames.length catalog static lengths
       (formalWindow bound) {bound with position} rows final)
-    (valid : Expressions.ValidState file.prefixBytes locals) (first : 0 < locals.firstProcedureParameter)
+    (valid : Expressions.ValidState file.prefixBytes locals)
     {id bounds} (member : Target.integer id bounds ∈ ScalarProcedures.outputTargets locals.scalarNames.length
       locals.booleanNames.length bound.scalarNames.length bound.booleanNames.length (Initializers.procedureFormals locals)) :
     (procedurePrefixContext final locals.scalarNames.length).analysis.declared id = some bounds := by
+  have first := procedureFormalStart_positive locals
   let fs := Initializers.procedureFormals locals
   let count := locals.scalarNames.length
   have same : Initializers.procedureFormals bound = fs := by

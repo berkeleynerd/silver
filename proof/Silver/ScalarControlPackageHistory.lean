@@ -22,14 +22,14 @@ theorem ordinary_installed_domain {file : OriginalFile} {length reader cells bas
     (outputRead : let c := ordinaryCalls file length reader cells base; let h := packageHeader file.prefixBytes globals info
       installOutputs c file.prefixBytes h h.catalog (begun c file.prefixBytes locals) = some s)
     (ret : let c := ordinaryCalls file length reader cells base; let h := packageHeader file.prefixBytes globals info
-      checkedReturn c file.prefixBytes h.catalog h (completionContextOf c.primitives s) (bodyScan c file.prefixBytes h h.catalog s) = some returned)
+      checkedReturn c file.prefixBytes h.catalog h (completionContextOf c.primitives s (decide (h.item.kind = .procedure))) (bodyScan c file.prefixBytes h h.catalog s) = some returned)
     (endRead : checkedEnding (ordinaryCalls file length reader cells base) file.prefixBytes globals
       (packageHeader file.prefixBytes globals info) returned = some arm) :
     let out := arm.install (packageHeader file.prefixBytes globals info) globals
     out.info.Typed ∧ globals.position < arm.following ∧ arm.following ≤ file.prefixBytes.length + 1 := by
   let h := packageHeader file.prefixBytes globals info
   let c := ordinaryCalls file length reader cells base
-  have returnedRead : checkedReturn c file.prefixBytes h.catalog h (context s) (scanned file h s) = some returned := ret
+  have returnedRead : checkedReturn c file.prefixBytes h.catalog h (bodyContext h s) (scanned file h s) = some returned := ret
   have localWidth := locals_width (enteredLocals_source localRead) List.length_replicate
   have outputWidth := installed_width outputRead (show (begun c file.prefixBytes locals).reads.length = maxStates from localWidth)
   have present := (ending_includes frame.typed.2.2.2.2.1 returnedRead endRead).1

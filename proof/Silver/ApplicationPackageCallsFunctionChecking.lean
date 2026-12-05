@@ -14,7 +14,7 @@ theorem FormalArgumentsAt.function_inputs {text context input info frame slots a
     (source : FormalArgumentsAt text context input info frame slots arguments)
     (modes : ∀ slot ∈ slots, (info.parameterAt slot).mode = .input) :
     ∃ values, arguments = values.map ScalarProcedures.Actual.value ∧
-      (∀ value ∈ values, value.Readable context.model.hasArguments context.names.shape
+      (∀ value ∈ values, value.Readable context.model.argumentEffectsAllowed context.names.shape
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames))) ∧
       ScalarFunctions.checkActuals context.names.shape context.model.analysis (context.model.flow input.scan.facts)
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames))
@@ -50,7 +50,7 @@ theorem accepted_function_checks {text : Source} {context : Predicate.Native.Con
       let item := info.routineAt callee
       ActualListAt modelCalls text context.model input info item (modelCalls.reference text position).after frame entries ∧
       FormalArgumentsAt text context input info frame (formalSlots item) (values.map ScalarProcedures.Actual.value) ∧
-      (∀ value ∈ values, value.Readable context.model.hasArguments context.names.shape
+      (∀ value ∈ values, value.Readable context.model.argumentEffectsAllowed context.names.shape
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames))) ∧
       Packages.checkFunction ((completedEnvironment info).map Packages.RoutineEffects.signature) context.names.shape
         context.model.analysis (context.model.flow input.scan.facts)

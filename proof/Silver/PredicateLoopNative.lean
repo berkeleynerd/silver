@@ -152,13 +152,14 @@ def Test.render : Test → List String
   | .empty => ["scalars", "."] ++ call "is_empty" [["index_bounds"]]
   | .definite => ["definite"]
 
-/-- The five ordinary fields copied across the distinct scan discriminants. -/
-inductive ScanField | position | target | capacity | assigned | output
+/-- Ordinary fields and procedure effects copied across the distinct scan discriminants. -/
+inductive ScanField | position | target | capacity | assigned | output | directUses | calledUses | outputOnInvalid
   deriving DecidableEq
 
 def ScanField.name : ScanField → String
   | .position => "position" | .target => "target" | .capacity => "capacity"
   | .assigned => "assigned" | .output => "output"
+  | .directUses => "direct_uses" | .calledUses => "called_uses" | .outputOnInvalid => "output_on_invalid"
 
 def ScanField.copy (source target : BodyScan) : ScanField → BodyScan
   | .position => {target with position := source.position}
@@ -166,6 +167,9 @@ def ScanField.copy (source target : BodyScan) : ScanField → BodyScan
   | .capacity => {target with capacity := source.capacity}
   | .assigned => {target with assigned := source.assigned}
   | .output => {target with output := source.output}
+  | .directUses => {target with directUses := source.directUses}
+  | .calledUses => {target with calledUses := source.calledUses}
+  | .outputOnInvalid => {target with outputOnInvalid := source.outputOnInvalid}
 
 /-- Increasing-index array assignment, represented on the remaining active
 suffixes. Each step copies exactly the current source cell; no target suffix
@@ -202,7 +206,7 @@ theorem copyValuesInto_imperative (flow : ActiveFlow) (bounds : Integer.Interval
   simp only [ActiveFlow.count, List.replicate_succ', copyValuesInto_prefix, set_last, ActiveFlow.append]
 
 def freshInnerScan (scan : BodyScan) : BodyScan :=
-  ⟨0, 0, 0, ⟨PathFacts.Context.empty, List.replicate (scan.count + 1) Integer.Interval.empty⟩, false, false⟩
+  ⟨0, 0, 0, ⟨PathFacts.Context.empty, List.replicate (scan.count + 1) Integer.Interval.empty⟩, false, false, {}, {}, false⟩
 
 def enterScope (frame : Frame) : Frame :=
   {frame with inner := frame.context, innerScan := freshInnerScan frame.scan}
@@ -470,10 +474,12 @@ def commands : Command := .list [guard .invalidName,
   .scope (.list [.update .inner,
     .update (.copyToInner .position), .update (.copyToInner .target), .update (.copyToInner .capacity),
     .update (.copyToInner .assigned), .update (.copyToInner .output),
+    .update (.copyToInner .directUses), .update (.copyToInner .calledUses), .update (.copyToInner .outputOnInvalid),
     .update .innerPath, .update .clearInnerValues, .update .copyInnerValues, .update .indexValue,
     .update .readBody, guard .innerNonadvancing,
     .update (.copyFromInner .position), .update (.copyFromInner .target), .update (.copyFromInner .capacity),
     .update (.copyFromInner .assigned), .update (.copyFromInner .output),
+    .update (.copyFromInner .directUses), .update (.copyFromInner .calledUses), .update (.copyFromInner .outputOnInvalid),
     .choose .empty (.update .restoreFacts) (.choose .definite (.update .bodyPath) (.update .joinFacts))]),
   .update (.token (.word "end")), .update (.token (.word "loop")), .update (.token (.symbol ";")),
   guard .nonadvancing, .result]
@@ -545,10 +551,12 @@ private def tailCommands : Command := .list [
   .scope (.list [.update .inner,
     .update (.copyToInner .position), .update (.copyToInner .target), .update (.copyToInner .capacity),
     .update (.copyToInner .assigned), .update (.copyToInner .output),
+    .update (.copyToInner .directUses), .update (.copyToInner .calledUses), .update (.copyToInner .outputOnInvalid),
     .update .innerPath, .update .clearInnerValues, .update .copyInnerValues, .update .indexValue,
     .update .readBody, guard .innerNonadvancing,
     .update (.copyFromInner .position), .update (.copyFromInner .target), .update (.copyFromInner .capacity),
     .update (.copyFromInner .assigned), .update (.copyFromInner .output),
+    .update (.copyFromInner .directUses), .update (.copyFromInner .calledUses), .update (.copyFromInner .outputOnInvalid),
     .choose .empty (.update .restoreFacts) (.choose .definite (.update .bodyPath) (.update .joinFacts))]),
   .update (.token (.word "end")), .update (.token (.word "loop")), .update (.token (.symbol ";")),
   guard .nonadvancing, .result]

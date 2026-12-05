@@ -33,6 +33,15 @@ def CallHiding.get (flags : CallHiding) : Names.Operation → Bool
   | .output => flags.output | .partialOutput => flags.partialOutput
   | .argument => flags.argument | .validity => flags.validity | .reject => flags.reject
 
+/-- A declaration in an enclosing scope can hide an unqualified operation
+independently of later subtype names. -/
+def CallHiding.withOuter (flags : CallHiding) (outer : Names.OperationSet) : CallHiding :=
+  ⟨flags.output || outer.output, flags.partialOutput || outer.partialOutput, flags.argument || outer.argument,
+   flags.validity || outer.validity, flags.reject || outer.reject⟩
+
+theorem CallHiding.get_withOuter (flags : CallHiding) (outer : Names.OperationSet) (op : Names.Operation) :
+    (flags.withOuter outer).get op = (flags.get op || outer.get op) := by cases op <;> rfl
+
 def CallHiding.add (flags : CallHiding) (text : Source) (first after : Nat) : CallHiding :=
   let matchesOperation (operation : Names.Operation) :=
     Named.nameIs text first after (operation.name.toList.map Char.toNat)

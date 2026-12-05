@@ -18,7 +18,7 @@ def singleStart (position contextFirst : Nat) : Cursor :=
 
 theorem single_ready (bytes : Source) (calls : MainDispatch.Calls) (position contextFirst : Nat) :
     Ready (mainProgram (.single bytes) [] .empty {} none {} calls) (singleStart position contextFirst) :=
-  ⟨singleMainStoredPrefix bytes position contextFirst [] .empty {}, Prefix.empty_valid [], ScalarProcedures.Environment.empty_valid⟩
+  ⟨singleMainStoredPrefix bytes position contextFirst [] .empty {}, Prefix.empty_valid [], ScalarProcedures.LocalTable.empty_valid⟩
 
 theorem argumentFollowing_bound {text : Source} {header cursor fallback}
     (source : ArgumentAt text header fallback cursor) : cursor.position ≤ text.length + 1 := by
@@ -66,7 +66,7 @@ Carry its actual selected argument and stored bytes through every later
 object, type, ordinary function, expression function, and local procedure. -/
 theorem afterArgument {file : OriginalFile} {schema : StateSchema} (globals : Integer.Analysis) (bits : Boolean.Analysis)
     {library : PackageBindings.Metadata} {calls : MainDispatch.Calls} {header cursor : ParserState} {fallback : Source}
-    {initial : Facts} {stores : Stores} {functions : Prefix} {procedures : ScalarProcedures.Environment} {final rows checks}
+    {initial : Facts} {stores : Stores} {functions : Prefix} {procedures : ScalarProcedures.LocalTable} {final rows checks}
     (valid : file.Valid) (schemaValid : schema.Valid) (raw : Arguments.Runtime.Arguments)
     (earlier : functions.Valid schema) (previous : procedures.Valid)
     (stored : StoredPrefix file (mainContext schema globals bits false) header initial)

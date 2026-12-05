@@ -142,14 +142,29 @@ private theorem reset_fold (c : Site) (bits : StateSet) (indices : List Nat) (re
   | nil => rfl
   | cons state more ih => rw [List.foldl_cons, List.foldl_cons, ih, reset_source]
 
+private theorem reset_afterFlow (c : Invocation) (names : ScalarExpression.Environment) (slots : List Nat)
+    (flow : Flow) :
+    ApplicationPackageCalls.resetSlotsFlow names slots (c.afterFlow flow) =
+      c.afterFlow (ApplicationPackageCalls.resetSlotsFlow names slots flow) := by
+  induction slots generalizing flow with
+  | nil => rfl
+  | cons slot more ih => exact ih (ApplicationPackageCalls.resetSlotFlow names flow slot)
+
+theorem Invocation.applyEffects_flow (c : Invocation) (checked : ApplicationScan) :
+    c.site.ctx.flow (c.applyEffects checked).scan.facts = c.afterFlow (c.site.ctx.flow checked.scan.facts) := by
+  simp only [Invocation.applyEffects, ProcedureEffects.CallTransfer.fields]
+  rfl
+
 theorem library_reset {c : Invocation} {parsed checked} {id}
     (selected : c.id = .libraryProcedure id) (body : c.site.ctx.elaborating = false)
     (capacity : c.site.ctx.scalarNames.length ≤ ArrayBindings.scalarLimit)
     (count : checked.scan.count = c.site.ctx.scalarNames.length) :
     c.site.ctx.flow (c.finish parsed checked).scan.facts =
-      ApplicationPackageCalls.resetSlotsFlow c.site.ctx.scalarNames (c.resetSlots parsed) (c.site.ctx.flow checked.scan.facts) := by
+      c.afterFlow (ApplicationPackageCalls.resetSlotsFlow c.site.ctx.scalarNames (c.resetSlots parsed)
+        (c.site.ctx.flow checked.scan.facts)) := by
+  rw [← reset_afterFlow]
   let info := c.site.catalog.library
-  let initial : ApplicationCall := {result := {checked with
+  let initial : ApplicationCall := {result := {c.applyEffects checked with
     reads := stateUnion checked.reads (c.id.hiddenReads info)
     writes := stateUnion checked.writes parsed.writes}}
   let indices := (List.range info.states.length).map (· + 1)
@@ -166,6 +181,7 @@ theorem library_reset {c : Invocation} {parsed checked} {id}
   dsimp only
   rw [selected, range]
   change c.site.ctx.flow ((indices.foldl (c.site.resetState parsed.writes) _).scan.facts) = _
-  simpa only [initial, selected, Identity.hiddenReads, info, indices, Invocation.resetSlots] using meaning
+  simpa only [initial, selected, Identity.hiddenReads, info, indices, Invocation.resetSlots,
+    Invocation.applyEffects_flow] using meaning
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ProcedureCallNative

@@ -22,7 +22,14 @@ def RoutineDefinition.entryRanges (schema : StateSchema) (definition : RoutineDe
   ⟨schema.integerRanges, inputRangesFrom Integer.emptyRanges definition.inputs⟩
 
 def RoutineDefinition.bodyEntry (definition : RoutineDefinition) (ranges : SharedRanges) : Flow :=
-  ⟨ScalarFunctions.entryContext, ranges.view definition.layout⟩
+  ⟨Predicate.initialFacts definition.signature.procedureSignature.isSome, ranges.view definition.layout⟩
+
+theorem RoutineDefinition.bodyEntry_valid_empty (definition : RoutineDefinition) (ranges : SharedRanges)
+    (rejected : Bool) : (definition.bodyEntry ranges).path.Allows true 0 rejected := by
+  change (Predicate.initialFacts definition.signature.procedureSignature.isSome).Allows true 0 rejected
+  cases definition.signature.procedureSignature.isSome with
+  | false => exact ScalarFunctions.entryContext_allows rejected
+  | true => exact PathFacts.Context.initial_valid (Nat.zero_le _) rejected
 
 def RoutineDefinition.declaredRanges (schema : StateSchema) (definition : RoutineDefinition) : SharedRanges :=
   initializerDomains (definition.entryRanges schema) definition.initializers
@@ -36,7 +43,7 @@ structure RoutineDefinition.Form (schema : StateSchema) (context : RoutineContex
   layout : definition.layout.Context schema context.analysis
   declared : context.analysis.declared = (definition.declaredRanges schema).view definition.layout
   binders : StatementsLocalBinders definition.layout definition.body
-  body : Predicate.StatementsWellFormed false Bindings.emptyShape definition.body context.booleans
+  body : Predicate.StatementsWellFormed definition.signature.procedureSignature.isSome Bindings.emptyShape definition.body context.booleans
   results : ∀ actual ∈ definition.results, actual.Readable false Bindings.emptyShape context.booleans
 
 def RoutineDefinition.check (schema : StateSchema) (earlier : EffectEnvironment)
@@ -107,7 +114,7 @@ theorem RoutineDefinition.execution_sound {schema : StateSchema} {environment : 
     simpa only [invocationFrame_globals] using globalsFit
   have initialAllowed : (definition.bodyEntry initial).Allows true 0 false
       ((invocationFrame globals definition.inputs inputs definition.initializers).view definition.layout).integers :=
-    ⟨ScalarFunctions.entryContext_allows false, initialRanges⟩
+    ⟨definition.bodyEntry_valid_empty _ false, initialRanges⟩
   have body := package_statements_sound effects library valid form.layout form.binders form.body checks.2.1
     initialGlobals (entryDeclared.fits initialRanges) initialAllowed
   have returned := ScalarFunctions.checkActuals_sound
