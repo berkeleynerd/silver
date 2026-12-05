@@ -49,6 +49,11 @@ Implementation is in [draft PR #482](https://github.com/berkeleynerd/silver/pull
 Focused validation, actual-source proof integration and complete delivery
 assurance remain in progress; the new forms are not yet supported.
 
+**Pause requested, 2026-12-05.** Finish only current agent tasks and in-flight
+checks, then retain the unfinished delivery and resume on the owner's instruction.
+The [pause decision](docs/session-memory.md#2026-12-05--pause-procedure-effects-work-after-current-tasks)
+preserves the separate feature-merge decision for draft PR #482.
+
 | Order | Increment | Issue |
 | --- | --- | --- |
 | 1 | Local zero-/input-only signatures, output expressions and revised storage bounds | [#477](https://github.com/berkeleynerd/silver/issues/477) |
