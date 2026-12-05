@@ -1,0 +1,308 @@
+{
+  "candidate": "ed4e0a7bdceddf1e7151c18ee614605632011de2",
+  "platform": "linux-x86_64",
+  "runs": {
+    "20261204T212251-48b5b46f9911": {
+      "configuration_and_runner_files_checked": 13,
+      "modules": {
+        "Silver.ScalarOutputTextWorkerFragment": {
+          "changed_inputs": [
+            "proof/Silver/ComposeDeclarationAdmission.lean",
+            "proof/Silver/ComposeEvaluation.lean",
+            "proof/Silver/ComposeExpressions.lean",
+            "proof/Silver/ComposeSubtypeDeclarations.lean"
+          ],
+          "embedded_sources": [],
+          "import_setup_sha256": "6a0e1f8e2adb2d833481eff3f7b06e78546a3304ba853ab26642a16e4770eb35",
+          "imported_modules_including_self": 588,
+          "source_dependencies_match": false
+        }
+      },
+      "snapshot": "ec337d9df78f3fb09882779893a4e621ef1a7d1c",
+      "tools_checked": {
+        ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d",
+        ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+      }
+    },
+    "20261204T223827-d88289ea728e": {
+      "configuration_and_runner_files_checked": 13,
+      "modules": {
+        "Silver.ComposeArrayDeclarationSource": {
+          "changed_inputs": [
+            "proof/Silver/ComposeDeclarationAdmission.lean",
+            "proof/Silver/ComposeExpressions.lean"
+          ],
+          "embedded_sources": [],
+          "import_setup_sha256": "7fc3aa2a73c05aa890cf6abeeadec2dd12e01087d3aa3fbd1fca1bd45fa29461",
+          "imported_modules_including_self": 130,
+          "source_dependencies_match": false
+        },
+        "Silver.ComposeBindingSource": {
+          "changed_inputs": [
+            "proof/Silver/ComposeDeclarationAdmission.lean",
+            "proof/Silver/ComposeExpressions.lean"
+          ],
+          "embedded_sources": [],
+          "import_setup_sha256": "fce82826e9c4e8ebf62c7555b71d91798e2519c34bfaafb53b02955a9eeabdce",
+          "imported_modules_including_self": 127,
+          "source_dependencies_match": false
+        },
+        "Silver.ComposeCatalogueSourceCandidate": {
+          "changed_inputs": [
+            "proof/Silver/ComposeDeclarationAdmission.lean",
+            "proof/Silver/ComposeExpressions.lean"
+          ],
+          "embedded_sources": [],
+          "import_setup_sha256": "bff35f03d0842a98a814bf21356fbf92330d368ef421e0954043f90b2d8529b5",
+          "imported_modules_including_self": 137,
+          "source_dependencies_match": false
+        },
+        "Silver.ComposeExpressionHeaderSourcePart": {
+          "changed_inputs": [
+            "proof/Silver/ComposeDeclarationAdmission.lean",
+            "proof/Silver/ComposeExpressions.lean",
+            "proof/Silver/ComposeSubtypeDeclarations.lean"
+          ],
+          "embedded_sources": [],
+          "import_setup_sha256": "07b85df1fc7cbd8acda77fe54b3dea9d0fc2089a6f51acbdd4be71d07694201f",
+          "imported_modules_including_self": 566,
+          "source_dependencies_match": false
+        },
+        "Silver.ComposeResultRecords": {
+          "changed_inputs": [
+            "proof/Silver/ComposeDeclarationAdmission.lean",
+            "proof/Silver/ComposeExpressions.lean",
+            "proof/Silver/ComposeSubtypeDeclarations.lean"
+          ],
+          "embedded_sources": [],
+          "import_setup_sha256": "e7531c2095ee180bb474a52e14eddf90b9396d51f1ebabd636eb8e8b5836ca21",
+          "imported_modules_including_self": 558,
+          "source_dependencies_match": false
+        },
+        "Silver.ComposeScalarTypeSourcePart": {
+          "changed_inputs": [
+            "proof/Silver/ComposeDeclarationAdmission.lean",
+            "proof/Silver/ComposeExpressions.lean"
+          ],
+          "embedded_sources": [],
+          "import_setup_sha256": "4d87e088072beb37e3c7cb7fccbcb7272221d9f21fb6d32d7234e8b19ce3d445",
+          "imported_modules_including_self": 128,
+          "source_dependencies_match": false
+        },
+        "Silver.ComposeWorkBudgetSource": {
+          "changed_inputs": [
+            "proof/Silver/ComposeDeclarationAdmission.lean",
+            "proof/Silver/ComposeExpressions.lean"
+          ],
+          "embedded_sources": [],
+          "import_setup_sha256": "72d7890940b88354e2a960ba0454de968f4036d24521cfbb1ff1b23d0c55c235",
+          "imported_modules_including_self": 128,
+          "source_dependencies_match": false
+        },
+        "Silver.NativeTypeSpanSourceParts": {
+          "changed_inputs": [],
+          "embedded_sources": [],
+          "import_setup_sha256": "0433390fffd706eb3497b11636d36296849a21a759203dde920c4aa806f085a6",
+          "imported_modules_including_self": 7,
+          "source_dependencies_match": true
+        },
+        "Silver.OutputBodyCertificate": {
+          "changed_inputs": [],
+          "embedded_sources": [
+            "src/silver_output_profile.adb"
+          ],
+          "import_setup_sha256": "634b20e55444ba10ea02e1969ef9286c1eb45d3cc5b074e48edbbc10af2656c4",
+          "imported_modules_including_self": 16,
+          "source_dependencies_match": true
+        },
+        "Silver.OutputBodyLines0": {
+          "changed_inputs": [],
+          "embedded_sources": [
+            "src/silver_output_profile.adb"
+          ],
+          "import_setup_sha256": "9d7980d5bc1eb3b8c803ea6f6dd026f7679c1dd07149c2d4aed1d4f94cd49757",
+          "imported_modules_including_self": 6,
+          "source_dependencies_match": true
+        },
+        "Silver.OutputBodyLines1": {
+          "changed_inputs": [],
+          "embedded_sources": [
+            "src/silver_output_profile.adb"
+          ],
+          "import_setup_sha256": "db405343a7b868573de2549f8b34ba5cb3cea932abd8895a9d336d55ca2eabb9",
+          "imported_modules_including_self": 6,
+          "source_dependencies_match": true
+        },
+        "Silver.OutputBodyLines2": {
+          "changed_inputs": [],
+          "embedded_sources": [
+            "src/silver_output_profile.adb"
+          ],
+          "import_setup_sha256": "d17decc4b56cb9d051d0dd44761e61277ee4911ab865ae313699dac2c20e2b50",
+          "imported_modules_including_self": 6,
+          "source_dependencies_match": true
+        },
+        "Silver.OutputBodyLines3": {
+          "changed_inputs": [],
+          "embedded_sources": [
+            "src/silver_output_profile.adb"
+          ],
+          "import_setup_sha256": "05705b2bc4ab41fdb53e61adbfed652bc66fee404f50847d3d159f31715e0136",
+          "imported_modules_including_self": 6,
+          "source_dependencies_match": true
+        },
+        "Silver.OutputBodyLines4": {
+          "changed_inputs": [],
+          "embedded_sources": [
+            "src/silver_output_profile.adb"
+          ],
+          "import_setup_sha256": "4fd9d8be72be6dd465e2f4b98015185524b08b44ac8ee60d11b0259be698f76a",
+          "imported_modules_including_self": 6,
+          "source_dependencies_match": true
+        },
+        "Silver.OutputBodyLines5": {
+          "changed_inputs": [],
+          "embedded_sources": [
+            "src/silver_output_profile.adb"
+          ],
+          "import_setup_sha256": "83fd2751826595716cb0a95d7ef62e9252f929f617f34c1456cf5bde3b192ef2",
+          "imported_modules_including_self": 6,
+          "source_dependencies_match": true
+        },
+        "Silver.OutputBodyLines6": {
+          "changed_inputs": [],
+          "embedded_sources": [
+            "src/silver_output_profile.adb"
+          ],
+          "import_setup_sha256": "95b951db61c4cb8074ed56ab10a707bd47742f6474b2a43c54632b16f6c88814",
+          "imported_modules_including_self": 6,
+          "source_dependencies_match": true
+        },
+        "Silver.OutputBodyLines7": {
+          "changed_inputs": [],
+          "embedded_sources": [
+            "src/silver_output_profile.adb"
+          ],
+          "import_setup_sha256": "e86a48d81bd67edc46ac0e66635d4a2493b8adf0342915af95fafd0825b8563a",
+          "imported_modules_including_self": 6,
+          "source_dependencies_match": true
+        },
+        "Silver.OutputProfileBodySource": {
+          "changed_inputs": [],
+          "embedded_sources": [
+            "src/silver_output_profile.adb"
+          ],
+          "import_setup_sha256": "ed6a974205d6f5883a60750484d26927d5a96cb346242d61461b4b6527740e02",
+          "imported_modules_including_self": 1,
+          "source_dependencies_match": true
+        },
+        "Silver.OutputSourceBridge": {
+          "changed_inputs": [],
+          "embedded_sources": [
+            "src/silver_io.adb",
+            "src/silver_io.ads",
+            "src/silver_output_lexical.adb",
+            "src/silver_output_lexical.ads",
+            "src/silver_output_libc.ads",
+            "src/silver_output_profile.adb",
+            "src/silver_output_profile.ads",
+            "src/silver_profile.adb",
+            "src/silver_profile.ads"
+          ],
+          "import_setup_sha256": "fcfdfaeba72dfebc9e71d2c035426a7bf77d70509a9f4b11ccd0fe95f79d6e0f",
+          "imported_modules_including_self": 48,
+          "source_dependencies_match": true
+        },
+        "Silver.PredicateCharacterSourceCandidate": {
+          "changed_inputs": [
+            "proof/Silver/ComposeDeclarationAdmission.lean",
+            "proof/Silver/ComposeExpressions.lean",
+            "proof/Silver/ComposeSubtypeDeclarations.lean"
+          ],
+          "embedded_sources": [
+            "src/silver_scalar_expressions.ads",
+            "src/silver_scalars.ads"
+          ],
+          "import_setup_sha256": "91a1fccb7605410f8f1575b5d41f4a423df043c9297d0b1f43ab3ae0c3e0f78d",
+          "imported_modules_including_self": 624,
+          "source_dependencies_match": false
+        },
+        "Silver.PredicateProcedureCallWholeSourceParts.BodyEquality": {
+          "changed_inputs": [
+            "proof/Silver/ComposeDeclarationAdmission.lean",
+            "proof/Silver/ComposeExpressions.lean",
+            "proof/Silver/ComposeHelperEquations.lean",
+            "proof/Silver/ComposeScalarDenotations.lean",
+            "proof/Silver/ComposeSubtypeDeclarations.lean"
+          ],
+          "embedded_sources": [
+            "src/silver_output_profile.adb",
+            "src/silver_scalar_expressions.ads"
+          ],
+          "import_setup_sha256": "0bba1b9e469fa48b0210a90bbb0babbb0c5147a40545d4ef8771adf76a0430a1",
+          "imported_modules_including_self": 306,
+          "source_dependencies_match": false
+        },
+        "Silver.PredicateSourceShape": {
+          "changed_inputs": [],
+          "embedded_sources": [],
+          "import_setup_sha256": "2f07cfeb780ac3a3bd739b8b964ab1f7ef71357a0f4a90d052c2cd4d366681da",
+          "imported_modules_including_self": 2,
+          "source_dependencies_match": true
+        },
+        "Silver.ReviewedOutputShape": {
+          "changed_inputs": [],
+          "embedded_sources": [],
+          "import_setup_sha256": "17325f1e44cbaff8fa19ebae701acd32700e26b277b680e6c1ba2ca7d58b61fb",
+          "imported_modules_including_self": 1,
+          "source_dependencies_match": true
+        },
+        "Silver.ScalarCallConditionNativeLowerSourceChecks": {
+          "changed_inputs": [
+            "proof/Silver/ComposeDeclarationAdmission.lean",
+            "proof/Silver/ComposeExpressions.lean",
+            "proof/Silver/ComposeSubtypeDeclarations.lean"
+          ],
+          "embedded_sources": [
+            "src/silver_output_profile.adb"
+          ],
+          "import_setup_sha256": "48aaf62721c8ec132c5120bc3480564c0bd97273e57d5adc5c7a4a5e48b045a3",
+          "imported_modules_including_self": 621,
+          "source_dependencies_match": false
+        },
+        "Silver.ScalarCallConditionNativeSourceChecks": {
+          "changed_inputs": [
+            "proof/Silver/ComposeDeclarationAdmission.lean",
+            "proof/Silver/ComposeExpressions.lean",
+            "proof/Silver/ComposeSubtypeDeclarations.lean"
+          ],
+          "embedded_sources": [
+            "src/silver_output_profile.adb",
+            "src/silver_scalar_expressions.adb",
+            "src/silver_scalar_expressions.ads"
+          ],
+          "import_setup_sha256": "7057ad06c9a3ce4490c9bcbf0f54d095d07b8a4e2f97eeed3521709362eac8cd",
+          "imported_modules_including_self": 578,
+          "source_dependencies_match": false
+        },
+        "Silver.ScalarOutputTextContractsFragment": {
+          "changed_inputs": [
+            "proof/Silver/ComposeDeclarationAdmission.lean",
+            "proof/Silver/ComposeExpressions.lean",
+            "proof/Silver/ComposeSubtypeDeclarations.lean"
+          ],
+          "embedded_sources": [],
+          "import_setup_sha256": "39fb0307a8f55ea3411159b228e1a5bcce5bf671792612fd5efb89935d53d76c",
+          "imported_modules_including_self": 563,
+          "source_dependencies_match": false
+        }
+      },
+      "snapshot": "13dca4dc76d341aa512b75bbcd318e705d1a8400",
+      "tools_checked": {
+        ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d",
+        ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+      }
+    }
+  },
+  "scope": "Applicability of retained module compilation only. Recompute against final inputs and run the required source and axiom audits."
+}

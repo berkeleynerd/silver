@@ -1294,3 +1294,76 @@ parser/declaration source gates before public and whole-project validation.
 Those checks, the complete native audit, final test/compiler applicability and
 combined delivery acceptance remain outstanding. #502 stays open until the
 completing commit reaches main; feature merge remains a separate owner decision.
+
+## Focused record repairs and remaining runtime-name models — 2026-12-05
+
+The [retained four-attempt packet](evidence/procedure-runtime-effects-445-20261204/parser-source-model-attempts.json)
+records the original-source interruption, one failed focused attempt and two
+successful focused checks. Each compressed artifact has both compressed and
+original-content hashes; the wrapper and managed logs remain separate streams.
+The captured inputs match the named immutable commits.
+
+| Focused check | Run | Commit | Audited modules / declarations |
+| --- | --- | --- | --- |
+| Full retained Sequence chain, checked-argument record and declaration-token witness | `20261204T235328-0fb3bbf172ec` | `9e0ca21fa4` | 628 / 55,606 |
+| Analysis record, accepted package result and final admission guard | `20261204T235527-9bc33893da53` | `fdcc21d653` | 1,266 / 110,343 |
+
+Both audits permit only `propext`, `Classical.choice` and `Quot.sound` and used
+two workers/threads on guest CPUs 6–7. The first focused attempt failed on a
+let-bound distinguishing witness and excessive definitional reduction of a
+fixed-width mask. Commit `9e0ca21fa4` changes only the two proof terms, exposing
+the let and selecting the required definitions explicitly; the theorem
+statements and domains are unchanged. No resource limit was raised.
+
+The [independent analysis-record review](reviews/review-analysis-record-fdcc21d653.md)
+accepts the complete 67-token `Analysis_Result` declaration and invalid default,
+including both Main operation sets and `Main_IO_Loaded`. Its model and actual
+package-Main producer already retained those fields. The repair adds explicit
+accepted-result, final-guard and invalid-result laws and the original record
+witness. It remains a #479/#480 correction, with actual-source/public validation
+outstanding.
+
+The [runtime-name review](reviews/review-compose-runtime-names-ab844752e7.md)
+identified two further semantic blockers. In
+[#503](https://github.com/berkeleynerd/silver/issues/503), the native successful
+subtype declaration updates runtime-package prefix hiding, while the Compose
+model omitted it. `subtype Silver_Arguments is Integer range 0 .. 1;` with
+`Arguments => False` distinguishes the two results. `Silver_IO` is globally
+forbidden and is not the reachable witness. The
+[base repair check](evidence/procedure-runtime-effects-445-20261204/subtype-base-503.json)
+passed five model/tree targets at `ed4e0a7bdc`: 163 modules and 24,552 declarations,
+including the reachable declaration and an arbitrary complete-state equation.
+Broader source/caller validation and independent repair acceptance remain.
+
+In [#504](https://github.com/berkeleynerd/silver/issues/504), the retained
+no-user-calls primary theorem omits the current operand mask and disagrees with
+the physical validity reader when procedure effects permit queries without
+Main argument acquisition. Qualified-prefix hiding supplies another distinction.
+The old Compose `Call_After` body/header expectations also require reconciliation
+with the current context-aware lookup. The initial independent reviewer is now
+authoring this separate repair and cannot independently accept that implementation.
+A fresh reviewer must assess the combined result before integrated validation.
+Neither finding claims an admitted runtime counterexample or authorizes a
+narrower language/domain.
+
+Run `223827` ended interrupted at 23:50:39 UTC with wrapper status 130 and its
+lease released. It retains four actual errors: the checked-argument record,
+old call renderer, subtype declaration renderer and parser-state record. The
+remaining workers depended on the superseded semantic definitions. Eighteen
+completed modules and earlier line certificates were retained in 442 cache
+artifact entries; the incomplete predicate source candidate is not a success.
+The [intermediate applicability comparison](evidence/procedure-runtime-effects-445-20261204/compiled-applicability-ed4e0a7bdc.json)
+finds 14 of 26 compilation scopes unchanged at `ed4e0a7bdc`, including the eight
+line modules and ordered certificate. The body-equality source chapter and
+earlier text-worker fragment now have changed dependencies and require
+revalidation. Applicability must be checked again against the final #504 join.
+
+The original full regression's 64-part dynamic String case passed in about
+2 hours 21 minutes within its three-hour deadline. The suite remains active.
+After its actual terminal, the final native build, compiler/adapter comparison
+and seven original-application methods may proceed on unchanged native inputs
+while proof repairs continue. The 40 proof/source-sensitive controls remain
+gated on the final proof donor; every later delta still requires independent
+applicability review. Complete native, actual-source/public and whole-project
+Lean assurance, final regression reconciliation and delivery acceptance remain
+pending. No feature support or merge is promoted by these focused successes.
