@@ -51,7 +51,7 @@ theorem form_reading_sound {source : Source} {form : Form}
       have bad : (!completed (rawBody source form).facts.path) = true := by
         cases h : completed (rawBody source form).facts.path <;> simp_all
       simp only [rawBody] at bad
-      rw [ite_eq_left (Or.inr bad)] at bodyPositive
+      rw [ite_eq_left (Or.inr (Or.inr (Or.inl bad)))] at bodyPositive
       exact False.elim (bodyPositive rfl)
   obtain ⟨events, headRead⟩ := tokens_sound source form.helper form.prefix initialScan prefixPositive
   have ranges := scanTokens_ranges source form.helper form.prefix initialScan ⟨domain.1, domain.2.1⟩ (initial_ranges source)
@@ -121,7 +121,10 @@ theorem form_reading_valid {source : Source} {form : Form} {events : List Event}
     (Sequence.tokens_kinds parsed.header)
     (by simpa only [initialState, empty_names_shape, List.append_nil] using stream [] trivial)
     (body_nonempty parsed.statements)
-    (by rw [context, ← arguments, ← prefix_boolean_analysis ⟨domain.1, domain.2.1⟩ booleanTrace]; exact bodyValid.1)
+    (by
+      rw [context, ← arguments, ← prefix_boolean_analysis ⟨domain.1, domain.2.1⟩ booleanTrace]
+      simpa only [ParseContext.argumentEffectsAllowed,
+        show (contextOf (prefixScan source form)).procedureEffects = false from rfl, Bool.or_false] using bodyValid.1)
     (by
       refine ⟨(contextOf (prefixScan source form)).flow (rawBody source form).facts, ?_, parsed.completed⟩
       rw [context, ← arguments, ← prefix_analysis scalarTrace, ← bodyOf_model, ← prefix_boolean_analysis ⟨domain.1, domain.2.1⟩ booleanTrace]

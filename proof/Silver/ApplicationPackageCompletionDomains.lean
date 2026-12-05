@@ -20,30 +20,33 @@ set_option backward.dsimp.instances true
 
 /-- The original Context_Of record, with Completion's original declaration
 prefix reset. Its dynamic-name fields are retained rather than reconstructed. -/
-def nativeContext (state : InitializationFrame) : Predicate.Native.Context :=
-  {Adapter.contextOf ⟨state.frame, state.initialized, false⟩ with declarationCount := 0}
+def nativeContext (state : InitializationFrame) (procedureEffects := false) : Predicate.Native.Context :=
+  {Adapter.contextFor ⟨state.frame, state.initialized, false⟩ procedureEffects with declarationCount := 0}
 
 theorem context_model (reader : BooleanElaboration.Native.Reader) (calls : CompletionCalls)
-    (state : InitializationFrame) :
-    (nativeContext state).model = completionContextOf (declarationReaders reader calls) state := rfl
+    (state : InitializationFrame) (procedureEffects := false) :
+    (nativeContext state procedureEffects).model =
+      completionContextOf (declarationReaders reader calls) state procedureEffects := rfl
 
 theorem context_valid {text : Source} (state : InitializationFrame)
-    (framed : ReaderFrame text state.frame) : Predicate.Native.ValidContext text (nativeContext state) :=
+    (framed : ReaderFrame text state.frame) (procedureEffects := false) :
+    Predicate.Native.ValidContext text (nativeContext state procedureEffects) :=
   FunctionDeclarationNative.body_context_valid text state.frame 0 framed.native (Nat.zero_le _)
 
 theorem body_domain {text : Source} (state : InitializationFrame)
-    (framed : ReaderFrame text state.frame) :
-    Recursive.ScanDomain text (nativeContext state).model
-      (Predicate.bodyOf ⟨state.frame, state.initialized, false⟩) := by
+    (framed : ReaderFrame text state.frame) (procedureEffects := false) :
+    Recursive.ScanDomain text (nativeContext state procedureEffects).model
+      (Predicate.bodyFor ⟨state.frame, state.initialized, false⟩ procedureEffects) := by
   have initial := FunctionDeclarationNative.body_initial_valid text state.frame 0 framed.native
-  exact ⟨initial.1, initial.2.1, initial.2.2.1, initial.2.2.2⟩
+  exact ⟨initial.1, initial.2.1, Adapter.initialFacts_bounded _,
+    functionFrame_flowReady 0 framed.native.base framed.native.ready _⟩
 
 theorem initial_flow_valid {text : Source} (state : InitializationFrame)
     (framed : ReaderFrame text state.frame) :
     Predicate.Native.ValidFlow (nativeContext state)
       (ActiveFlow.initial (nativeContext state).scalarNames
-        (initialFacts (nativeContext state).model.hasArguments)) :=
-  (FunctionDeclarationNative.body_initial_valid text state.frame 0 framed.native).2.2
+        (initialFacts ((nativeContext state).model.hasArguments || (nativeContext state).model.procedureEffects))) :=
+  ⟨Adapter.initialFacts_bounded _, functionFrame_flowReady 0 framed.native.base framed.native.ready _⟩
 
 /-- The Signature output metadata is typed even on partial failure. The
 subsequent Routine_Frame invocation uses the original globals and the bounded

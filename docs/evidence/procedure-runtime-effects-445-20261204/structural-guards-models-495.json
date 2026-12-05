@@ -1,0 +1,73 @@
+{
+  "run_id": "20261204T184102-686a9b8c973c",
+  "outcome": "success",
+  "implementation_commit": "52f2ae327f0a4838cfcaf696e06b63c4b2d474b6",
+  "targets": [
+    "Silver.ScalarOutputBasicDispatch",
+    "Silver.ProcedureCompletedEffects"
+  ],
+  "audited_modules": 553,
+  "audited_declarations": 49767,
+  "elapsed_seconds": 102.369,
+  "phases": [
+    {
+      "phase": "build",
+      "started_at": "2026-12-04T18:41:24.896937+00:00",
+      "finished_at": "2026-12-04T18:42:35.991344+00:00",
+      "elapsed_seconds": 71.094,
+      "exit_code": 0
+    },
+    {
+      "phase": "audit",
+      "started_at": "2026-12-04T18:42:37.356972+00:00",
+      "finished_at": "2026-12-04T18:42:41.983446+00:00",
+      "elapsed_seconds": 4.627,
+      "exit_code": 0
+    }
+  ],
+  "cpu_affinity": [
+    4,
+    5
+  ],
+  "workers": 2,
+  "threads_per_process": 2,
+  "source_and_mirror_hashes": {
+    "proof/Silver/ScalarProcedureBasicSource.lean": "b95618d5aa742d66e82909d54002a2ee45e27f3a5acd95c13ea2d163693aa1c6",
+    "proof/Silver/ScalarOutputBasicDispatch.lean": "a19e8fd72d77d99812fe1e2412d94961fcd34e5cecfe5de8a215e5d7e0da5eca",
+    "proof/Silver/ScalarOutputConsumerSourceChecks.lean": "0f384caf0fe5e0ab413ab6c59970fe0b5e2d04afc8677c8ac4b16688ff02cf43",
+    "proof/Silver/ProcedureCompletedEffects.lean": "669daf332db631f3b0fd4e42f3db7e312f764a2df294de396d12cfd0e4079ad3",
+    "proof/Silver/ProcedureCompletedEffectsSource.lean": "ac7fdd682055c5a5d14c3e0325fdd980273ebea41ded6c79d09e3d1747713c5b"
+  },
+  "retention": [
+    {
+      "file": "runs/20261204T184102-686a9b8c973c/events.jsonl.gz",
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T184102-686a9b8c973c/events.jsonl",
+      "source_sha256": "ddd95695e337d59629ad2c6d2214f135ab759cc5aecb406e20b6dde59c99abee",
+      "compressed_sha256": "2e0dae17bf84caab679b22187c8b2999d2a81417b27c8bbfd932998dd23ce13b",
+      "source_bytes": 317985
+    },
+    {
+      "file": "runs/20261204T184102-686a9b8c973c/lean-focused.log.gz",
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T184102-686a9b8c973c/lean-focused.log",
+      "source_sha256": "e081326e8fddc79f9daafbb0014b04ecfa369e6e2792b25ce5029f83ecd11b1b",
+      "compressed_sha256": "5152eacee4799594e712f7c5d79ec4d4a17763a334372df1edbd461fc2dd8fcb",
+      "source_bytes": 27187
+    },
+    {
+      "file": "runs/20261204T184102-686a9b8c973c/lean-focused-evidence.json.gz",
+      "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T184102-686a9b8c973c/lean-focused-evidence.json",
+      "source_sha256": "810de32ccc605e0070544e02ff1db24d85c791fb5ad3450e7771e869e2bcfe0d",
+      "compressed_sha256": "a534e5267bd38ead23ff11927cc16f10211f721be58f0b9f3e4d111a08e7ac2d",
+      "source_bytes": 23275
+    }
+  ],
+  "cache_seed": {
+    "file": "structural-guards-cache-seed.json.gz",
+    "source_sha256": "893c2923a86fc870e5fd8eeb512b9404ab6a6ffb4f875aeaac3ada258442c7f3",
+    "compressed_sha256": "18798d41d84114a89f61e5cc682e743055f2ec082e1e2a6b0e9dde923d7c5f34",
+    "matching_source_modules": 548,
+    "artifacts": 8220,
+    "source_head": "e824eb481ddb92881621ece35e6b9b2f9fb0a24e"
+  },
+  "remaining": "Original-source check constructors and public aggregation must be checked in Main; complete validation remains pending."
+}

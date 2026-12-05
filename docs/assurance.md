@@ -1466,18 +1466,23 @@ the approved imports. No historical check total substitutes for coverage.
 the same grammar's selectors. The driver uses only the argument and assignment
 selectors to compute `Application_Kind`, then uses that kind consistently in
 report acceptance and build/publication prerequisites. `Uses_Output` currently
-has no driver consumer; each policy permits its recorded entity-set alternatives
-with neither, either or both `Put` and `Put_Line` entities. A genuine producer may omit a callee even
-when the source calls output.
+has no driver consumer. Each policy requires Main and every declared local
+subprogram. Its runtime entities are restricted to the unit's source-backed
+inventory: Main's own direct operations and the direct operations of its owned
+procedures, including unused bodies. Thus a static or assigned program may
+retain a helper's `Input_Is_Valid` or `Reject` reference without a Main argument
+initializer. A genuine producer may omit a runtime callee even when the source
+calls it. The procedure-effects rules below specify the claim-owner checks and
+which Main dependencies must survive together.
 All output shells use `Complete_Application_Proof`; only null retains
 `Complete_Null_Proof`.
 
 | Policy | Source composition | Expected call-report entities | Advisory allowance |
 | --- | --- | --- | --- |
-| Static | Static sequence without assignment | Main, optionally Put and/or Put_Line | Initializer, statically known predicate and exact ghost-output advisories |
-| Argument | Argument-input sequence without assignment | Main and argument callees, optionally Put and/or Put_Line; producer may eliminate calls | Same exact messages |
-| Assigned | Static sequence containing assignment | Main, optionally Put and/or Put_Line | Above plus exact unused-assignment advisory |
-| Selected | Argument-input sequence containing assignment | Main and argument callees, optionally Put and/or Put_Line; producer may eliminate calls | Above plus exact unused-assignment advisory |
+| Static | Static sequence without assignment | Main, every declared local subprogram and the source-backed runtime subset above | Initializer, statically known predicate and exact ghost-output advisories |
+| Argument | Argument-input sequence without assignment | Main, every declared local subprogram and the source-backed runtime subset above | Same exact messages |
+| Assigned | Static sequence containing assignment | Main, every declared local subprogram and the source-backed runtime subset above | Above plus exact unused-assignment advisory |
+| Selected | Argument-input sequence containing assignment | Main, every declared local subprogram and the source-backed runtime subset above | Above plus exact unused-assignment advisory |
 
 For the [scalar-function increment](scalar-functions.md), these runtime
 entity alternatives additionally require every source-declared local function.
@@ -1536,7 +1541,29 @@ and complete report domain still constrain production. These diagnostics do not
 waive safety checks. Repeated output permits exactly `"NAME" is set by
 "OPERATION" but not used after the call`, with OPERATION either `Put` or
 `Put_Line` and NAME one of `Written_Count`,
-`Flushed`, `Succeeded` or `Written_Bytes`. Other messages remain rejected. Some legal names make GNATprove omit an advisory.
+`Flushed`, `Succeeded` or `Written_Bytes`. For procedure runtime effects, the
+same four targets may identify the exact declaration-case name of an eligible
+source-declared procedure whose syntactic transitive uses include output.
+Main may name local/imported procedures; an owned procedure may name only an
+earlier owned procedure in the same unit. The owner must itself be output-capable.
+Direct Put/Put_Line messages require the owner's own resolved direct operation.
+Functions and package roots cannot own these runtime-output messages.
+
+The original owning unit selects target spelling. If its frontend loads
+Silver_IO through `with Silver_IO` or `with Silver_Arguments`, only the exact
+bare ghost spellings are permitted. Otherwise only lowercase qualified
+`silver_io.written_count`, `silver_io.flushed`, `silver_io.succeeded` and
+`silver_io.written_bytes` are permitted. These checks authenticate source-owned
+names and eligible call scope/order, not an exact call-site/edge table; complete
+producer obligation generation remains a documented premise. Existing
+writable-formal and private-state unused-write rules remain separate.
+
+The exact `INEFFECTIVE` message `subprogram "NAME" has no effect` is accepted
+only for its own source-declared procedure, with exact name spelling, warning
+severity, flow provenance and a positive declaration location in `main.adb` or
+the original package `.ads`. Suppression, annotation and justification are
+rejected. It supplies no initialization, termination or safety evidence.
+Other messages remain rejected. Some legal names make GNATprove omit an advisory.
 
 Identified local functions and procedures additionally permit `UNUSED_VARIABLE` with exactly
 `unused variable "NAME"`, warning severity and flow provenance. The name obeys
@@ -1563,9 +1590,12 @@ template and provenance restrictions in both auditors.
 
 For a bounded package application, the same audit additionally selects a
 package scope from the original specification/body. That scope owns the package
-root and every source-declared routine, including unused ones; it admits no
-runtime callee or package postcondition claim. Its warning list permits only
-the exact source-owned operator-reassociation advisory described below.
+root and every source-declared routine, including unused ones. Package procedures
+may reference the runtime operations resolved in that original unit; package
+acquisition and authored package postcondition claims remain excluded. Its
+warning list permits the exact source-owned Image and operator-reassociation
+advisories under their existing field/provenance rules, with the package body's
+original `.adb` origin; the array-initialization note remains Main-only.
 Initialization, termination and formal-advisory records bind the declaration
 file (`package.ads`); ordinary body advisories bind `package.adb`, and proved
 safety records may originate in either original package file. Main may import
@@ -1581,6 +1611,31 @@ above. The native auditor derives inventories from the actual source analysis;
 the Python auditor receives independent source inventories. The package mutation
 tests exercise both paths. Indexed `~1.spark` filenames identify report artifacts
 and never replace the original `.ads`/`.adb` diagnostic origins.
+
+For the procedure runtime-effects extension, the application runtime inventory
+is derived separately for each physical unit from Main's own direct operations
+and every owned procedure's direct operations, including unused declarations.
+Only the five admitted runtime operations with their original runtime-specification
+identities may occur. Transitive calls do not import runtime entities into the
+caller. Producer elimination may remove references; it cannot justify an
+undeclared operation, replace a required source-owned declaration, or supply
+runtime implementation coverage in an application report. Package routines never
+acquire input. Main's argument-initializer and rejection requirements use Main's
+own operations separately from those of local helpers. When Main's own runtime
+claims survive producer elimination, its source-written acquisition and direct
+Reject, where present, remain required. When all of Main's runtime claims are
+eliminated, only the independently source-backed owned-procedure subset may
+remain.
+
+The selected runtime audit still requires its four exact reports covering six
+source files, nonempty implementation flow/proof lists and the proved
+VC_POSTCONDITION witnesses for Silver_IO.Put, Silver_IO.Put_Line and
+Silver_Arguments.First_Or_Default, with their original source/owner identities.
+These mandatory witnesses do not depend on a redundant summary total. The
+procedure report regression controls remove required witnesses while updating
+summary metadata, as well as varying source names, owners, operations and
+provenance. Complete native/source proof validation of the extension remains
+pending in [the capability record](procedure-runtime-effects.md).
 
 The application warning policies also admit the exact pinned
 `operator-reassociation` message for the report's own `main.adb` or selected

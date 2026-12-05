@@ -31,7 +31,7 @@ theorem original_package_entries {reader : BooleanElaboration.Native.Reader} {co
     {readers : Readers} (equations : Equations (sourceReaders readers) NativeDomain)
     (tail : completion.applicationTail = (sourceReaders readers).statement.applicationTail)
     (actual : completion.actualAfter = Predicate.actualAfter)
-    (flow : completion.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts context.hasArguments))
+    (flow : completion.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts (context.hasArguments || context.procedureEffects)))
     (returned : completion.functionReturnAfter = functionReturnAfter) :
     ∃ entries, RoutineEntriesAt reader completion (sources.prefix .packageBody) readers specRows
         parsed.history.rows entries ∧

@@ -270,7 +270,7 @@ private theorem branch_meaning {text context scan keyword condition}
     (nv : Compose.Expressions.ValidNames text context.names)
     (compatible : ScalarMetadata.OverlayCompatible context.scalarNames context.declarationCount scan.facts)
     (bounded : scan.facts.path.Bounded) (parsed : BranchAt text context scan keyword condition) :
-    condition.Grammatical ∧ condition.Readable context.hasArguments context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
+    condition.Grammatical ∧ condition.Readable context.argumentEffectsAllowed context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
     condition.checkBounds context.names.shape context.analysis (context.flow scan.facts) (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) = true ∧
     (context.flow (branchStart text context scan keyword).1.facts) =
       condition.refine context.names.shape context.analysis (context.flow scan.facts) true ∧
@@ -308,7 +308,7 @@ mutual
       (nv : Compose.Expressions.ValidNames text context.names)
       (compatible : ScalarMetadata.OverlayCompatible context.scalarNames context.declarationCount scan.facts)
       (bounded : scan.facts.path.Bounded) (parsed : StatementAt (catalog := catalog) (procedures := procedures) text context scan item result) :
-      item.WellFormed context.hasArguments context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
+      item.WellFormed context.argumentEffectsAllowed context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
       item.lower.check (signatures := catalogSignatures catalog context.arrayTypes) (procedures := ProcedureBindings.catalogSignatures procedures context.arrayTypes) context.names.shape context.analysis (context.flow scan.facts) (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) = some (context.flow result.facts) ∧
       result.facts.path.Bounded := by
     cases parsed with
@@ -332,7 +332,7 @@ mutual
       (compatible : ScalarMetadata.OverlayCompatible context.scalarNames context.declarationCount scan.facts)
       (bounded : scan.facts.path.Bounded) (parsed : LoopAt (catalog := catalog) (procedures := procedures) text context scan lower upper body result) :
       (SourceStatement.forLoop (context.scalarNames.length + 1) (loopHeader text context scan).reverse
-        lower upper body).WellFormed context.hasArguments context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
+        lower upper body).WellFormed context.argumentEffectsAllowed context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
       (SourceStatement.forLoop (context.scalarNames.length + 1) (loopHeader text context scan).reverse
         lower upper body).lower.check (signatures := catalogSignatures catalog context.arrayTypes) (procedures := ProcedureBindings.catalogSignatures procedures context.arrayTypes) context.names.shape context.analysis (context.flow scan.facts) (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) =
           some (context.flow result.facts) ∧ result.facts.path.Bounded := by
@@ -380,7 +380,7 @@ mutual
       (bounded : scan.facts.path.Bounded) (parsed : ArrayLoopAt (catalog := catalog) (procedures := procedures) text context scan body result) :
       (SourceStatement.arrayLoop (context.scalarNames.length + 1) (loopHeader text context scan).reverse
         (ArrayBindings.binding context.arrayNames (loopArrayTarget text context scan)).viewDescriptor body).WellFormed
-          context.hasArguments context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
+          context.argumentEffectsAllowed context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
       (SourceStatement.arrayLoop (context.scalarNames.length + 1) (loopHeader text context scan).reverse
         (ArrayBindings.binding context.arrayNames (loopArrayTarget text context scan)).viewDescriptor body).lower.check (signatures := catalogSignatures catalog context.arrayTypes) (procedures := ProcedureBindings.catalogSignatures procedures context.arrayTypes)
           context.names.shape context.analysis (context.flow scan.facts) (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) = some (context.flow result.facts) ∧
@@ -442,7 +442,7 @@ mutual
       (nv : Compose.Expressions.ValidNames text context.names)
       (compatible : ScalarMetadata.OverlayCompatible context.scalarNames context.declarationCount scan.facts)
       (bounded : scan.facts.path.Bounded) (parsed : ChoiceAt (catalog := catalog) (procedures := procedures) text context scan condition yes tail result) :
-      (SourceStatement.choice condition yes tail).WellFormed context.hasArguments context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
+      (SourceStatement.choice condition yes tail).WellFormed context.argumentEffectsAllowed context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
       (SourceStatement.choice condition yes tail).lower.check (signatures := catalogSignatures catalog context.arrayTypes) (procedures := ProcedureBindings.catalogSignatures procedures context.arrayTypes) context.names.shape context.analysis (context.flow scan.facts) (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) =
         some (context.flow result.facts) ∧ result.facts.path.Bounded := by
     cases parsed with
@@ -484,7 +484,7 @@ mutual
       (nv : Compose.Expressions.ValidNames text context.names)
       (compatible : ScalarMetadata.OverlayCompatible context.scalarNames context.declarationCount scan.facts)
       (bounded : scan.facts.path.Bounded) (parsed : AlternativeAt (catalog := catalog) (procedures := procedures) text context scan tail result) :
-      tail.WellFormed context.hasArguments context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
+      tail.WellFormed context.argumentEffectsAllowed context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
       checkStatements (signatures := catalogSignatures catalog context.arrayTypes) (procedures := ProcedureBindings.catalogSignatures procedures context.arrayTypes) context.names.shape context.analysis (context.flow scan.facts) tail.lower (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) = some (context.flow result.facts) ∧
       result.facts.path.Bounded := by
     cases parsed with
@@ -532,7 +532,7 @@ mutual
       (nv : Compose.Expressions.ValidNames text context.names)
       (compatible : ScalarMetadata.OverlayCompatible context.scalarNames context.declarationCount scan.facts)
       (bounded : scan.facts.path.Bounded) (parsed : BodyTailAt (catalog := catalog) (procedures := procedures) text context stop scan items result) :
-      SourceStatementsWellFormed context.hasArguments context.names.shape items (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
+      SourceStatementsWellFormed context.argumentEffectsAllowed context.names.shape items (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
       checkStatements (signatures := catalogSignatures catalog context.arrayTypes) (procedures := ProcedureBindings.catalogSignatures procedures context.arrayTypes) context.names.shape context.analysis (context.flow scan.facts) (lowerStatements items) (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) =
         some (context.flow result.facts) ∧ result.facts.path.Bounded := by
     cases parsed with
@@ -561,7 +561,7 @@ mutual
       (nv : Compose.Expressions.ValidNames text context.names)
       (compatible : ScalarMetadata.OverlayCompatible context.scalarNames context.declarationCount scan.facts)
       (bounded : scan.facts.path.Bounded) (parsed : BodyAt (catalog := catalog) (procedures := procedures) text context scan stop items result) :
-      SourceStatementsWellFormed context.hasArguments context.names.shape items (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
+      SourceStatementsWellFormed context.argumentEffectsAllowed context.names.shape items (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
       checkStatements (signatures := catalogSignatures catalog context.arrayTypes) (procedures := ProcedureBindings.catalogSignatures procedures context.arrayTypes) context.names.shape context.analysis (context.flow scan.facts) (lowerStatements items) (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) =
         some (context.flow result.facts) ∧ result.facts.path.Bounded := by
     cases parsed with
@@ -596,7 +596,7 @@ theorem basic_source_scalar {text context scan item result}
     (closed : ClosedFunctionContext context frame)
     (parsed : BasicAt (catalog := catalog) text context scan item result) :
     ScalarFunctions.pureStatement item.lower = true ∧
-      ScalarFunctions.frameStatement frame item.lower = true := by
+      ScalarFunctions.frameStatement frame item.lower context.procedureEffects = true := by
   have kinds := basicKind_closed (text := text) (scan := scan) closed
   cases parsed.payload with
   | null => simp only [SourceStatement.lower, ScalarFunctions.pureStatement,
@@ -626,7 +626,7 @@ mutual
       (closed : ClosedFunctionContext context frame)
       (parsed : StatementAt (catalog := catalog) (procedures := {}) text context scan item result) :
       ScalarFunctions.pureStatement item.lower = true ∧
-        ScalarFunctions.frameStatement frame item.lower = true := by
+        ScalarFunctions.frameStatement frame item.lower context.procedureEffects = true := by
     cases parsed with
     | basic _ _ _ reading _ => exact basic_source_scalar closed reading.empty_primitive
     | choice _ _ reading _ => exact choice_source_scalar closed reading
@@ -643,7 +643,7 @@ mutual
       ScalarFunctions.pureStatement (SourceStatement.forLoop (context.scalarNames.length + 1)
         (loopHeader text context scan).reverse lower upper body).lower = true ∧
       ScalarFunctions.frameStatement frame (SourceStatement.forLoop (context.scalarNames.length + 1)
-        (loopHeader text context scan).reverse lower upper body).lower = true := by
+        (loopHeader text context scan).reverse lower upper body).lower context.procedureEffects = true := by
     cases parsed with
     | loop _ _ boundsRead _ bodyRead _ _ _ =>
         have good := body_source_scalar (closed.loopInner _) bodyRead
@@ -658,7 +658,7 @@ mutual
       (closed : ClosedFunctionContext context frame)
       (parsed : ChoiceAt (catalog := catalog) (procedures := {}) text context scan condition yes tail result) :
       ScalarFunctions.pureStatement (SourceStatement.choice condition yes tail).lower = true ∧
-        ScalarFunctions.frameStatement frame (SourceStatement.choice condition yes tail).lower = true := by
+        ScalarFunctions.frameStatement frame (SourceStatement.choice condition yes tail).lower context.procedureEffects = true := by
     cases parsed with
     | choice conditionRead _ yesRead _ noRead _ _ _ =>
         have yesGood := body_source_scalar closed yesRead
@@ -672,7 +672,7 @@ mutual
       (closed : ClosedFunctionContext context frame)
       (parsed : AlternativeAt (catalog := catalog) (procedures := {}) text context scan tail result) :
       ScalarFunctions.pureStatements tail.lower = true ∧
-        ScalarFunctions.frameStatements frame tail.lower = true := by
+        ScalarFunctions.frameStatements frame tail.lower context.procedureEffects = true := by
     cases parsed with
     | absent => simp only [SourceAlternative.lower, ScalarFunctions.pureStatements,
         ScalarFunctions.frameStatements, and_self]
@@ -691,7 +691,7 @@ mutual
       (closed : ClosedFunctionContext context frame)
       (parsed : BodyTailAt (catalog := catalog) (procedures := {}) text context stop scan items result) :
       ScalarFunctions.pureStatements (lowerStatements items) = true ∧
-        ScalarFunctions.frameStatements frame (lowerStatements items) = true := by
+        ScalarFunctions.frameStatements frame (lowerStatements items) context.procedureEffects = true := by
     cases parsed with
     | done => simp only [lowerStatements, ScalarFunctions.pureStatements,
         ScalarFunctions.frameStatements, and_self]
@@ -706,7 +706,7 @@ mutual
       (closed : ClosedFunctionContext context frame)
       (parsed : BodyAt (catalog := catalog) (procedures := {}) text context scan stop items result) :
       ScalarFunctions.pureStatements (lowerStatements items) = true ∧
-        ScalarFunctions.frameStatements frame (lowerStatements items) = true := by
+        ScalarFunctions.frameStatements frame (lowerStatements items) context.procedureEffects = true := by
     cases parsed with
     | cons itemRead _ restRead _ =>
         have first := statement_source_scalar closed itemRead

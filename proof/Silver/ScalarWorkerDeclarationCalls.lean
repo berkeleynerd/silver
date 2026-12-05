@@ -15,7 +15,7 @@ open Compose Predicate Occurrence Occurrence.Mixed ConditionNative ConditionNati
 /-- Closed statement interpretation shared with the original function and
 procedure declaration wrappers. -/
 abbrev ClosedBody := OriginalFile → Bool → Source → ParseContext → BodyScan → BodyStop →
-  Visibility.Catalog → ProcedureBindings.Metadata → BodyScan
+  Visibility.Catalog → ProcedureBindings.Metadata → ApplicationPackages.ApplicationScan
 
 namespace Declaration
 
@@ -59,7 +59,8 @@ def outputs (w : PhysicalWorkers) (invocation : OriginalFile) (text : Source) (f
   outputRun w (CatalogOperands.fileAt invocation text) frame count catalog (OutputPrefix.formalWindow frame) frame
 
 def functions (w : PhysicalWorkers) (body : ClosedBody) (file : OriginalFile) : FunctionBodyNative.Calls :=
-  ⟨closedLocals w file, body file false, returned w file, expression w file⟩
+  ⟨closedLocals w file, (fun text ctx scan stop catalog procedures =>
+    (body file false text ctx scan stop catalog procedures).scan), returned w file, expression w file⟩
 
 def procedures (w : PhysicalWorkers) (body : ClosedBody) (file : OriginalFile) : ProcedureBodyNative.Calls :=
   ⟨closedLocals w file, outputs w file, body file false, body file true⟩

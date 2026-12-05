@@ -1,38 +1,38 @@
 with Silver_IO;
 procedure Main is
    pragma SPARK_Mode (On);
-   Product : Integer range 1 .. 144 := 1;
+   subtype Cell_Value is Integer range 1 .. 144;
+
+   procedure Show (Value : in Cell_Value) is
+   begin
+      if Value < 10 then
+         Silver_IO.Put ("  ");
+      elsif Value < 100 then
+         Silver_IO.Put (" ");
+      end if;
+      Silver_IO.Put (Integer'Image (Value));
+   end Show;
+
+   procedure End_Row is
+   begin
+      Silver_IO.Put_Line ("");
+   end End_Row;
+
 begin
    Silver_IO.Put ("    ");
    for Column in 1 .. 12 loop
-      if Column < 10 then
-         Silver_IO.Put ("  ");
-      else
-         Silver_IO.Put (" ");
-      end if;
-      Silver_IO.Put (Integer'Image (Column));
+      Show (Column);
    end loop;
-   Silver_IO.Put_Line ("");
+   End_Row;
    for Row in 1 .. 12 loop
-      if Row < 10 then
-         Silver_IO.Put ("  ");
-      else
-         Silver_IO.Put (" ");
-      end if;
-      Silver_IO.Put (Integer'Image (Row));
+      Show (Row);
       for Column in 1 .. 12 loop
          if Column < Row then
             Silver_IO.Put ("    ");
          else
-            Product := (Row * Column);
-            if Product < 10 then
-               Silver_IO.Put ("  ");
-            elsif Product < 100 then
-               Silver_IO.Put (" ");
-            end if;
-            Silver_IO.Put (Integer'Image (Product));
+            Show (Row * Column);
          end if;
       end loop;
-      Silver_IO.Put_Line ("");
+      End_Row;
    end loop;
 end Main;

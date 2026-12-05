@@ -97,6 +97,15 @@ theorem procedureParametersModel_items (text : Source) (state : ParserState) (ar
 termination_by Predicate.remainingAt text state.position
 decreasing_by assumption
 
+theorem procedureHeader_items {text state arguments}
+    (accepted : (procedureHeaderParameters text state arguments).position ≠ 0) :
+    (procedureHeaderParameters text state arguments).procedures.items = state.procedures.items := by
+  unfold procedureHeaderParameters at accepted ⊢
+  split
+  · rfl
+  · rename_i opened
+    exact (procedureParametersModel_items text _ arguments).resolve_left (by simpa only [ite_eq_right opened, procedureParametersAt] using accepted)
+
 def ProcedureCountStep (before after : ParserState) : Prop :=
   after.position = 0 ∨ after.procedures.items.length = before.procedures.items.length + 1
 
@@ -123,7 +132,7 @@ theorem procedureDeclarationAt_count_or_rejected (text : Source) (state : Parser
   · split
     · exact .inl rfl
     · rename_i headerGood
-      have unchanged := (procedureParametersModel_items text _ arguments).resolve_left headerGood
+      have unchanged := procedureHeader_items headerGood
       split
       · exact .inl rfl
       · refine Or.imp_right ?_ (procedureBodyAt_count_or_rejected ..)

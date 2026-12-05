@@ -1021,11 +1021,17 @@ in `silver_library_reports.adb`, where `F` is `Raw_List_Spec`, `List_Spec`, `Ini
 `Initialization_Index_Model`, `Raw_Initialization_Index`, `Diagnostic_Message`,
 `Raw_Diagnostic_Message`, `Output_Message`, `Raw_Output_Message`,
 `Formal_Advisory_Message`, `Raw_Formal_Advisory_Message`, `Object_Policy`,
-`Raw_Object_Policy`, `Application_Metadata.Valid` or
+`Raw_Object_Policy`, `Dependencies_Spec`, `Raw_Dependencies_Spec`,
+`Application_Metadata.Valid` or
 `Application_Metadata.Owned_Views_Match`. The last two qualified forms keep the
 metadata guards abstract while `Audit_Normalized_Report` uses their identical
 arguments in its executable guard and `Object_Policy`. Their definitions remain
-proved in the metadata unit. The record classifiers
+proved in the metadata unit. `Mixed_Object` hides the raw and normalized
+dependency predicate bodies locally while consuming the proved
+`Mixed_Dependencies` equality; `Audit_Normalized_Report` hides the normalized
+body while consuming the complete `Dependencies_OK` result contract. These
+controls change proof expansion, not guards, contracts or accepted reports.
+The record classifiers
 use their existing proved helper equalities without expanding the quantified
 message checks, nested witness policies or recursive initialization-index search.
 The runtime and text-model diagnostic branches share `Diagnostic_Message` over
@@ -1277,14 +1283,16 @@ emitted safety record must be proved/info `VC_RANGE_CHECK`, `VC_LENGTH_CHECK`,
 `VC_OVERFLOW_CHECK`, `VC_DIVISION_CHECK` or `VC_INDEX_CHECK`,
 with prover completion, filename `main.adb`, the exact Main or declared local
 subprogram entity and a positive location. Static
-folding may leave no safety checks. Static/assigned report shapes contain Main
-with neither, either or both of Put and Put_Line. Argument/selected shapes additionally
-permit Main with First_Or_Default and Reject, independently including or omitting
-Input_Is_Valid and each output operation, or Main
-alone after producer elimination. Every such runtime alternative additionally
-requires all declared local functions and procedures. A path can establish
-validity without a query; a shell need not output. Each permitted entity set is
-checked exactly. Every dependency must name an approved entity and claim;
+folding may leave no safety checks. All four kinds require Main and every
+declared local function and procedure. Runtime entities must be a subset of the
+unit's source-derived direct operations, combining Main's own operations with
+those of its owned procedures, including unused bodies. Static/assigned kinds
+can therefore retain a helper's Input_Is_Valid or Reject reference without a
+Main argument initializer. Producer elimination may remove runtime references;
+the claim-owner and required-Main rules below govern which subsets are accepted.
+A path can establish validity without a query; a shell need not output. Entity
+identity, uniqueness, source location and complete owned coverage are checked
+for every accepted subset. Every dependency must name an approved entity and claim;
 local subprogram dependencies permit only effects and absence-of-runtime-error
 claims, while the selected runtime permits its documented postconditions too.
 The `--no-inlining` route analyzes each local body over its full formal domain.
@@ -1294,6 +1302,24 @@ flow/info record `initialization of "NAME" proved`, with its exact declared
 owner and formal spelling, `main.adb`, a positive location and no suppression
 or justification. No corresponding procedure termination record is required
 or supplied; `in out` formals require no output-initialization witness.
+
+The procedure runtime-effects extension separates per-unit direct runtime
+references from Main's own direct references and callee transitive effects.
+Unused owned procedures remain in the required application inventory with their
+resolved direct callees. Only the five admitted APIs with exact runtime-specification
+identities and positive locations are eligible. Native elimination may remove
+runtime references, including Main's, independently of retained owned bodies.
+If Main's own runtime claims survive, its source-written acquisition and direct
+Reject, where present, remain required. If those claims are all eliminated,
+only the independently source-backed owned-procedure subset may remain.
+Transitive effects do not grant additional runtime imports; package code cannot
+acquire input. Application reports supply no runtime implementation coverage.
+The separate four runtime reports cover all six selected runtime source files
+and require the Put, Put_Line and First_Or_Default postcondition witnesses,
+nonempty implementation proof/flow lists and original source identities. Both
+auditors retain these requirements even when summary totals are internally
+consistent. The [extension record](procedure-runtime-effects.md) tracks pending
+complete validation separately from retained producer observations.
 
 All output kinds permit finite lists of exact `INEFFECTIVE` initializer advisories:
 `initialization of "NAME" has no effect`, with the checked identifier grammar.
@@ -1310,8 +1336,22 @@ Repeated-output advisories are restricted to the exact `INEFFECTIVE` message
 `"NAME" is set by "OPERATION" but not used after the call`, where OPERATION is
 `Put` or `Put_Line` and NAME is one of
 `Written_Count`, `Flushed`, `Succeeded` or `Written_Bytes`. All provenance and
-suppression checks also apply to these eight messages. The exact `INEFFECTIVE`
-unused-copy-back message additionally permits a bare target identifier and the
+suppression checks also apply. Procedure runtime effects additionally allow
+these four ghost targets to name an eligible source-declared procedure with
+syntactic transitive output. The callee spelling is exactly its declaration's;
+Main may call local/imported routines, and a procedure may call an earlier
+owned routine in the same unit. Direct Put/Put_Line messages require the owner's
+own direct operation; an eligible procedure-call owner must be output-capable.
+Functions and package roots are excluded. A unit loading Silver_IO through its
+Silver_IO or Silver_Arguments context uses the four bare spellings; otherwise
+only the lowercase qualified `silver_io.*` spellings are accepted. These checks
+bind names and eligible scope/order, not exact source call sites or graph edges.
+
+The exact flow/warning `INEFFECTIVE` message `subprogram "NAME" has no effect`
+also requires its own declared procedure's exact name, positive declaration
+location in `main.adb` or the original package `.ads`, and no suppression,
+annotation or justification. It discharges no check.
+The exact `INEFFECTIVE` unused-copy-back message additionally permits a bare target identifier and the
 exact declared procedure callee in `"TARGET" is set by "PROCEDURE" but not used
 after the call`. It supplies no initialization or safety evidence.
 
@@ -1329,10 +1369,12 @@ these restrictions; the SPARK executable/ghost refinement shares the message
 classifier and does not independently prove that its acceptance is narrow enough.
 
 Package applications additionally audit the package root and all declared
-routines under a separate source-derived scope, with no runtime callee or
-package postcondition claim. Their warning list permits only the exact
-`operator-reassociation` advisory at the selected package's lowercase `.adb`
-origin under the policy below, never at its `.ads` origin. Their formal,
+routines under a separate source-derived scope. Procedure runtime effects allow
+only the runtime operations resolved in that original unit; package input
+acquisition and authored package postcondition claims remain excluded. Their
+warning list permits the exact Image and `operator-reassociation` advisories
+at the selected package's lowercase `.adb` origin under their existing field
+and provenance rules, never at its `.ads` origin. Their formal,
 termination and `out` initialization records must originate in `package.ads`;
 ordinary body advisories in `package.adb`; safety records may use either original
 package file. Main's optional package imports must name declared routines at
@@ -1354,7 +1396,9 @@ handled imprecisely [array-initialization]`. Both require their exact producer
 state: warning severity, trivial provenance, `main.adb`, positive location,
 unknown status, no entity or justification, empty suppression string and empty
 proof tree, with the corresponding SARIF classification. These notes withhold
-information and waive no check; neither is accepted in package reports.
+information and waive no check. Package bodies also permit the Image note with
+the same exact producer/SARIF state and their original `.adb` filename;
+array-initialization remains excluded from package reports.
 
 Main and the selected package body additionally permit only the exact
 `operator-reassociation` message `possible reassociation due to missing

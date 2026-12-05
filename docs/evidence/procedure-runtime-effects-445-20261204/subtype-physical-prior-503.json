@@ -1,0 +1,69 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261205T000236-267aac822959",
+      "commit": "41af6f0270e12982affb8ac9f91148a6b529bdbb",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 1221.811366943,
+      "cpu_affinity": [
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        },
+        "workers": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        }
+      },
+      "targets": [
+        "Silver.ComposeHelperEquations",
+        "Silver.ComposeModelLegal",
+        "Silver.ComposeSubtypeModelEquations",
+        "Silver.PredicateScanContext",
+        "Silver.ScalarWorkerStaticBounds"
+      ],
+      "input_files_matched_to_commit": 2667,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261205T000236-267aac822959/wrapper.log.gz",
+          "content_sha256": "b9a5c415408c60713e23fc22fde542768a68d844210295f81108c75d1cdc56ba",
+          "gzip_sha256": "2dfcde2c2a3723d002f7472bbb4de8d1569f663449f80983082e62a298a4a960"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261205T000236-267aac822959/lean-focused.log.gz",
+          "content_sha256": "a3cf8a2c4964569f115b29a995c6a7c57257f293173978dca62c769855ec5808",
+          "gzip_sha256": "7949b6506ebf10cb11f355524e67fa062a367f80779f5a08aab6327457b46139"
+        },
+        "events.jsonl": {
+          "path": "runs/20261205T000236-267aac822959/events.jsonl.gz",
+          "content_sha256": "b6f273140b27652cd58b54c6b23ed35e9a298e6cf142371996f09e3532457f30",
+          "gzip_sha256": "e3f235ee5dd20033773595dab5a3a1f74ea14514428b94feae9aa1f277a4720a"
+        }
+      },
+      "errors": [
+        "error: Silver/ScalarWorkerStaticBounds.lean:131:52: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+        "error: Silver/ScalarWorkerStaticBounds.lean:132:46: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+        "error: Silver/ScalarWorkerStaticBounds.lean:133:52: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+        "error: Silver/ScalarWorkerStaticBounds.lean:134:46: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+        "error: Silver/ScalarWorkerStaticBounds.lean:135:54: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+        "error: Silver/ScalarWorkerStaticBounds.lean:136:40: expected structure",
+        "error: Silver/ScalarWorkerStaticBounds.lean:137:24: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+        "error: Silver/ScalarWorkerStaticBounds.lean:139:31: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+        "error: Silver/ScalarWorkerStaticBounds.lean:140:95: unsolved goals"
+      ]
+    }
+  ]
+}

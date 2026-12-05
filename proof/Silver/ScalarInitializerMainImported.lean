@@ -66,8 +66,6 @@ theorem importedFrame {file : OriginalFile} {info : PackageBindings.Metadata} {s
       ⟨state, importedFacts state, prior, .empty⟩ := by
   refine ⟨⟨entry.native.base, MainCatalog.entry file.prefixBytes entry.functions entry.procedures locals slots count within, ?_⟩,
     first, origins⟩
-  unfold MainCatalog.ProcedureTable
-  rw [entry.procedures]
-  rfl
+  constructor <;> rw [entry.procedures] <;> rfl
 
 end Silver.ScalarFunctions.Initializers.MainPhysical

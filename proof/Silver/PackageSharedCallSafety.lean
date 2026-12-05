@@ -158,7 +158,8 @@ theorem shared_function_assignment_agrees {schema : StateSchema} {environment : 
     {update : ScalarFunctions.Assignment}
     (signatures : environment.signatures = earlier.map RoutineEffects.signature)
     (library : environment.Typed schema) (globalsFit : schema.Fits state.globals)
-    (readable : update.call.Readable false Bindings.emptyShape booleans)
+    {validityAllowed : Bool}
+    (readable : update.call.Readable validityAllowed Bindings.emptyShape booleans)
     (allowed : before.Allows true 0 false (state.view layout).integers)
     (checked : checkFunctionAssignment earlier analysis before booleans update = some after) :
     checkedSharedFunctionAssignment environment layout state update =
@@ -182,7 +183,8 @@ theorem shared_function_assignment_sound {schema : StateSchema} {environment : S
     (context : layout.Context schema analysis)
     (globalsFit : schema.Fits state.globals)
     (declared : Integer.Fits analysis.declared (state.view layout).integers)
-    (readable : update.call.Readable false Bindings.emptyShape booleans)
+    {validityAllowed : Bool}
+    (readable : update.call.Readable validityAllowed Bindings.emptyShape booleans)
     (allowed : before.Allows true 0 false (state.view layout).integers)
     (checked : checkFunctionAssignment earlier analysis before booleans update = some after) :
     SharedStepSound schema layout analysis after state (state.functionAssignment environment layout update)
@@ -217,7 +219,8 @@ theorem shared_procedure_call_sound {schema : StateSchema} {environment : Shared
     (context : layout.Context schema analysis)
     (globalsFit : schema.Fits state.globals)
     (declared : Integer.Fits analysis.declared (state.view layout).integers)
-    (readable : call.Readable false Bindings.emptyShape booleans)
+    {validityAllowed : Bool}
+    (readable : call.Readable validityAllowed Bindings.emptyShape booleans)
     (allowed : before.Allows true 0 false (state.view layout).integers)
     (checked : checkProcedureCall earlier layout analysis before booleans call = some after) :
     SharedStepSound schema layout analysis after state (state.procedureCall environment layout call)

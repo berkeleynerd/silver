@@ -148,6 +148,7 @@ def Declaration.validType : Ty → List String → Bool
       ["packages", ".", "state_count_type"], ["packages", ".", "type_id"]])
   | .truth, spelling => spelling == ["boolean"]
   | .source, spelling => spelling == ["string"]
+  | .contextClauses, spelling => spelling == ["names", ".", "context_result"]
   | .conditionResult, spelling => spelling == ["condition_result"]
   | .activeFlow, spelling => spelling == ["scalar_flow"]
   | .interval, spelling => spelling == ["scalars", ".", "interval"]

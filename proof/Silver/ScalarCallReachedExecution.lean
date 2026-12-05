@@ -11,7 +11,7 @@ open Packages PackageBindings
 
 def callerAt (ctx : Predicate.ParseContext) : Caller :=
   ⟨ctx.hasArguments, ctx.names.shape, ctx.analysis, ArrayBindings.booleanAnalysis ctx.arrayNames
-    (BooleanBindings.analysis ctx.booleanNames), fun _ => True⟩
+    (BooleanBindings.analysis ctx.booleanNames), fun _ => True, ctx.argumentEffectsAllowed⟩
 
 structure CheckedReading where
   original : WrittenCall ReadExpression

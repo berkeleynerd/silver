@@ -14,6 +14,45 @@ set_option backward.dsimp.instances true
 inductive Operation | output | partialOutput | argument | validity | reject
   deriving DecidableEq, Repr
 
+/-- The packed Ada operation set has one Boolean for each resolved runtime
+operation. This inventory includes syntactic uses on unreachable paths. -/
+structure OperationSet where
+  output : Bool := false
+  partialOutput : Bool := false
+  argument : Bool := false
+  validity : Bool := false
+  reject : Bool := false
+  deriving DecidableEq, Repr
+
+def OperationSet.get (uses : OperationSet) : Operation → Bool
+  | .output => uses.output
+  | .partialOutput => uses.partialOutput
+  | .argument => uses.argument
+  | .validity => uses.validity
+  | .reject => uses.reject
+
+def OperationSet.ofFunction (f : Operation → Bool) : OperationSet :=
+  ⟨f .output, f .partialOutput, f .argument, f .validity, f .reject⟩
+
+def OperationSet.union (left right : OperationSet) : OperationSet :=
+  ofFunction fun op => left.get op || right.get op
+
+theorem OperationSet.get_union (left right : OperationSet) (op : Operation) :
+    (left.union right).get op = (left.get op || right.get op) := by cases op <;> rfl
+
+def OperationSet.set (uses : OperationSet) (op : Operation) (value : Bool) : OperationSet :=
+  ofFunction fun key => if key = op then value else uses.get key
+
+theorem OperationSet.get_set (uses : OperationSet) (op key : Operation) (value : Bool) :
+    (uses.set op value).get key = (if key = op then value else uses.get key) := by cases key <;> rfl
+
+def OperationSet.withValidityQuery (uses : OperationSet) (queried : Bool) : OperationSet :=
+  uses.set .validity (uses.validity || queried)
+
+def OperationSet.mayOutput (uses : OperationSet) : Bool := uses.output || uses.partialOutput
+
+def OperationSet.requiresArguments (uses : OperationSet) : Bool := uses.validity || uses.reject
+
 def Operation.name : Operation → String
   | .output => "put_line" | .partialOutput => "put" | .argument => "first_or_default"
   | .validity => "input_is_valid" | .reject => "reject"
@@ -230,10 +269,11 @@ def readContext (text : Source) (contextFirst : Nat := 1)
 
 def contextAfter (text : Source) (arguments : Bool) : Nat :=
   let context := readContext text
-  if context.ioWith && (context.argumentsWith == arguments) then context.after else 0
+  if context.ioWith && (!arguments || context.argumentsWith) then context.after else 0
 
 def operationAfter (text : Source) (position : Nat) (operation : Operation) (hidden : Bool)
-    (contextFirst : Nat := 1) (packageFirst : Nat := 0) (packageAfter : Nat := 0) : Nat :=
+    (contextFirst : Nat := 1) (packageFirst : Nat := 0) (packageAfter : Nat := 0)
+    (prefixHidden : Bool := false) : Nat :=
   let context := readContext text contextFirst packageFirst packageAfter
   let visible := if operation = .output ∨ operation = .partialOutput then context.ioWith else context.argumentsWith
   let used := if operation = .output ∨ operation = .partialOutput then context.ioUse else context.argumentsUse
@@ -242,9 +282,17 @@ def operationAfter (text : Source) (position : Nat) (operation : Operation) (hid
   let qualified := take text (take text position
     (if operation = .output ∨ operation = .partialOutput then "silver_io" else "silver_arguments") true) "." false
   if context.after = 0 ∨ !visible then 0
-  else if qualified ≠ 0 then take text qualified operation.name true
+  else if qualified ≠ 0 then (if prefixHidden then 0 else take text qualified operation.name true)
   else if used && !hidden && !packageHides then take text position operation.name true
   else 0
+
+theorem operationAfter_hidden_prefix (text : Source) (position : Nat)
+    (operation : Operation) (hidden : Bool) (contextFirst packageFirst packageAfter : Nat)
+    (qualified : take text (take text position
+      (if operation = .output ∨ operation = .partialOutput then "silver_io" else "silver_arguments") true)
+      "." false ≠ 0) :
+    operationAfter text position operation hidden contextFirst packageFirst packageAfter true = 0 := by
+  simp [operationAfter, qualified]
 
 /-- A directly visible application package hides every homographic use-visible
 runtime operation. This applies at the shared reader, including its direct
@@ -335,10 +383,10 @@ theorem contextAfter_bound (text : Source) (arguments : Bool) :
 
 theorem operationAfter_range (text : Source) (position : Nat) (operation : Operation) (hidden : Bool)
     (contextFirst packageFirst packageAfter : Nat)
-    (bound : position ≤ text.length + 1) :
-    operationAfter text position operation hidden contextFirst packageFirst packageAfter = 0 ∨
-      (position < operationAfter text position operation hidden contextFirst packageFirst packageAfter ∧
-        operationAfter text position operation hidden contextFirst packageFirst packageAfter ≤ text.length + 1) := by
+    (bound : position ≤ text.length + 1) (prefixHidden : Bool := false) :
+    operationAfter text position operation hidden contextFirst packageFirst packageAfter prefixHidden = 0 ∨
+      (position < operationAfter text position operation hidden contextFirst packageFirst packageAfter prefixHidden ∧
+        operationAfter text position operation hidden contextFirst packageFirst packageAfter prefixHidden ≤ text.length + 1) := by
   have packageName : 0 < (if operation = .output ∨ operation = .partialOutput then "silver_io" else "silver_arguments").toList.length := by
     cases operation <;> decide
   have operationName : 0 < operation.name.toList.length := by cases operation <;> decide
@@ -352,9 +400,9 @@ theorem operationAfter_range (text : Source) (position : Nat) (operation : Opera
 
 theorem operationAfter_bound (text : Source) (position : Nat) (operation : Operation) (hidden : Bool)
     (contextFirst packageFirst packageAfter : Nat)
-    (bound : position ≤ text.length + 1) :
-    operationAfter text position operation hidden contextFirst packageFirst packageAfter ≤ text.length + 1 := by
-  rcases operationAfter_range text position operation hidden contextFirst packageFirst packageAfter bound with zero | good
+    (bound : position ≤ text.length + 1) (prefixHidden : Bool := false) :
+    operationAfter text position operation hidden contextFirst packageFirst packageAfter prefixHidden ≤ text.length + 1 := by
+  rcases operationAfter_range text position operation hidden contextFirst packageFirst packageAfter bound prefixHidden with zero | good
   · rw [zero]; omega
   · exact good.2
 

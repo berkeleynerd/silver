@@ -33,7 +33,7 @@ structure Callables (p : MainWalk.Program) (s : MainWalk.Cursor) : Prop where
     ∃ (d : Ordinary.LocalProcedure), ∃ lengths after, d.file = p.file ∧
       Ordinary.ProcedureAt d s.parser p.arguments s.functions s.procedures
         (procedureHeaderFrame d.file.prefixBytes s.parser p.arguments) lengths after ∧
-      Ordinary.ProcedureObservations p.procedure d.file.prefixBytes s.parser p.arguments d.locals.control d.bound d.ready after.scan
+      Ordinary.ProcedureObservations p.procedure d.file.prefixBytes s.parser p.arguments d.locals.control d.bound d.ready after
 
 theorem selectedStep {r p s} (input : OperandInputs r p s) (routines : Callables p s)
     (count : s.parser.scalarNames.length ≤ ArrayBindings.scalarLimit)

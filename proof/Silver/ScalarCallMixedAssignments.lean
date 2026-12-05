@@ -1,5 +1,7 @@
 module
 
+public import Silver.ApplicationScanReads
+
 public import Silver.ScalarCallReachedDepth
 public import Silver.PredicateBasicReadings
 public import Silver.ApplicationPackageTypes
@@ -141,11 +143,11 @@ them on failure. A successful Boolean assignment retains the incoming facts. -/
 def Rhs.finish (text : Source) (ctx : ParseContext) (catalog : Visibility.Catalog) (input : ApplicationScan) (rhs : Rhs) : ApplicationScan :=
   let result := rhs.scan text ctx input.scan
   let effects : ReadEffects.Context := ⟨ctx, catalog, none⟩
-  if result.position = 0 then {input with scan := result, reads := emptyStateSet, writes := emptyStateSet}
+  if result.position = 0 then {invalidApplication input with scan := result}
   else
-    {input with
+    let written := input.withReadEffect (unionReads input.readEffect (ReadEffects.complete effects rhs.expression.term rhs.expression.nested))
+    {written with
       scan := result
-      reads := stateUnion input.reads (ReadEffects.complete effects rhs.expression.term rhs.expression.nested).stateReads
       writes := stateUnion input.writes (writeReads text effects input.scan.position rhs).stateReads}
 
 theorem At.source_and_check {file ctx r model bodies scan rhs} (source : At file ctx r model bodies scan rhs)

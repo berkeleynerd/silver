@@ -120,7 +120,8 @@ def same_flow_expression : List String :=
 def same_state_set_header : List String := expectedTokens "(Left, Right : Packages.State_Set) return Boolean"
 def same_state_set_expression : List String := expectedTokens "for all Index in Packages.State_Index => Left (Index) = Right (Index)"
 def same_read_effect_header : List String := expectedTokens "(Left, Right : Scalar_Expressions.Read_Effect) return Boolean"
-def same_read_effect_expression : List String := expectedTokens "Left.Watched_Object = Right.Watched_Object and then Same_State_Set (Left.State_Reads, Right.State_Reads)"
+def same_read_effect_expression : List String := expectedTokens
+  "Left.Watched_Object = Right.Watched_Object and then Left.Queries_Validity = Right.Queries_Validity and then Same_State_Set (Left.State_Reads, Right.State_Reads)"
 
 def same_condition_header : List String :=
   ["(", "left", ",", "right", ":", "condition_result", ")", "return", "boolean"]

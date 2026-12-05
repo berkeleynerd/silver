@@ -9,13 +9,18 @@ open Predicate
 
 def procedureSourceEntry (frame : ParserState) (first after : Nat) : ProcedureBindings.Signature :=
   ⟨first, after, frame.firstProcedureParameter,
-    frame.procedures.parameters.length - frame.firstProcedureParameter + 1⟩
+    procedureFormalCount frame, {}⟩
+
+def procedureSourceBound (text : Source) (frame : ParserState) (arguments : Bool) : ParserState :=
+  let locals := functionLocals text frame arguments
+  if procedureFormalCount frame = 0 then locals else procedureInputFrame text locals
 
 def procedureSourceStart (text : Source) (frame : ParserState) (arguments : Bool) : ParserState :=
-  let bound := procedureInputFrame text (functionLocals text frame arguments)
+  let bound := procedureSourceBound text frame arguments
   {bound with position := fixedAfter text bound.position "begin" true}
 
 def procedureSourceReady (text : Source) (frame : ParserState) (arguments : Bool) : ParserState :=
+  if procedureFormalCount frame = 0 then procedureSourceStart text frame arguments else
   procedurePrefix text (procedureSourceStart text frame arguments)
     (functionLocals text frame arguments).scalarNames.length
 
@@ -67,7 +72,7 @@ def procedureBodyInstalled (text : Source) (outer frame : ParserState) (first af
 theorem procedureBodyAt_equation (text : Source) (outer frame : ParserState) (first after : Nat)
     (arguments : Bool) : procedureBodyAt text outer frame first after arguments =
     if (functionLocals text frame arguments).position = 0 then invalidState else
-    if (procedureInputFrame text (functionLocals text frame arguments)).position = 0 then invalidState else
+    if (procedureSourceBound text frame arguments).position = 0 then invalidState else
     if (procedureSourceReady text frame arguments).position = 0 then invalidState else
     if procedureBodyRejected text outer frame first after arguments then invalidState else
       procedureBodyInstalled text outer frame first after arguments := rfl
@@ -75,7 +80,7 @@ theorem procedureBodyAt_equation (text : Source) (outer frame : ParserState) (fi
 structure ProcedureBodyStages (text : Source) (outer frame : ParserState) (first after : Nat)
     (arguments : Bool) : Prop where
   locals : (functionLocals text frame arguments).position ≠ 0
-  inputs : (procedureInputFrame text (functionLocals text frame arguments)).position ≠ 0
+  inputs : (procedureSourceBound text frame arguments).position ≠ 0
   prefixReady : (procedureSourceReady text frame arguments).position ≠ 0
   body : (procedureSourceFinal text frame arguments).position ≠ 0
   closingPositive : procedureClosingFirst text frame arguments ≠ 0

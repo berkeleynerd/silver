@@ -11,6 +11,8 @@ The final definition fold must establish callee locality from earlier bodies. -/
 namespace Silver.Packages
 open ScalarFunctions (Frame Value Actual)
 
+variable {validityAllowed : Bool}
+
 def EqualOn (cells : List Cell) (first second : Frame) : Prop :=
   ∀ cell ∈ cells, readCell second cell = readCell first cell
 
@@ -66,7 +68,7 @@ theorem SharedAgreement.integer_evaluate {cells : List Cell} {first second : Sha
 
 theorem SharedAgreement.condition_evaluate {cells : List Cell} {first second : SharedState}
     (same : SharedAgreement cells first second) (layout : FrameLayout) (expression : Predicate.Condition)
-    (scalar : ScalarFunctions.scalarCondition expression = true)
+    (scalar : ScalarFunctions.frameCondition [] expression validityAllowed = true)
     (covered : ∀ cell ∈ globalCells layout (conditionReads expression), cell ∈ cells) :
     expression.evaluate Bindings.emptyValues [] true (second.view layout).integers (second.view layout).booleans =
       expression.evaluate Bindings.emptyValues [] true (first.view layout).integers (first.view layout).booleans := by
@@ -75,14 +77,14 @@ theorem SharedAgreement.condition_evaluate {cells : List Cell} {first second : S
 
 theorem SharedAgreement.actual_evaluate {cells : List Cell} {first second : SharedState}
     (same : SharedAgreement cells first second) (layout : FrameLayout) (actual : Actual)
-    (scalar : ScalarFunctions.scalarActual actual = true)
+    (scalar : ScalarFunctions.frameActual [] actual validityAllowed = true)
     (covered : ∀ cell ∈ globalCells layout (actualReads actual), cell ∈ cells) :
     actual.evaluate (scalarState (second.view layout)) = actual.evaluate (scalarState (first.view layout)) := by
   simpa using Renaming.identity.actual_evaluate actual scalar (same.view layout _ covered)
 
 theorem SharedAgreement.actuals_evaluate {cells : List Cell} {first second : SharedState}
     (same : SharedAgreement cells first second) (layout : FrameLayout) (actuals : List Actual)
-    (scalar : ∀ actual ∈ actuals, ScalarFunctions.scalarActual actual = true)
+    (scalar : ∀ actual ∈ actuals, ScalarFunctions.frameActual [] actual validityAllowed = true)
     (covered : ∀ cell ∈ globalCells layout (actualsReads actuals), cell ∈ cells) :
     second.actuals layout actuals = first.actuals layout actuals := by
   apply List.map_congr_left
@@ -158,8 +160,8 @@ theorem copySharedOutputs_agreement {cells : List Cell} {first second : SharedSt
 
 theorem procedure_inputs_scalar {signatures : List RoutineSignature} {call : ScalarProcedures.Call}
     {resolved : ScalarProcedures.ResolvedCall} (found : resolveProcedure signatures call = some resolved)
-    (scalar : ∀ actual ∈ call.actuals, ScalarProcedures.scalarActual actual = true) :
-    ∀ actual ∈ resolved.actuals.inputs, ScalarFunctions.scalarActual actual = true := by
+    (scalar : ∀ actual ∈ call.actuals, ScalarProcedures.frameActual [] actual validityAllowed = true) :
+    ∀ actual ∈ resolved.actuals.inputs, ScalarFunctions.frameActual [] actual validityAllowed = true := by
   simp only [resolveProcedure, Option.bind_eq_some_iff] at found
   obtain ⟨routine, _, found⟩ := found
   cases routine with
@@ -168,7 +170,7 @@ theorem procedure_inputs_scalar {signatures : List RoutineSignature} {call : Sca
       obtain ⟨bindings, bound, equal⟩ := Option.map_eq_some_iff.mp found
       cases equal
       apply ScalarProcedures.bindActuals_inputs_property
-        (property := fun actual => ScalarFunctions.scalarActual actual = true) (boundEq := bound)
+        (property := fun actual => ScalarFunctions.frameActual [] actual validityAllowed = true) (boundEq := bound)
       · intro value member
         exact scalar _ member
       · intro target _
@@ -179,7 +181,7 @@ theorem SharedState.procedureCall_agreement {environment : SharedEnvironment} {e
     (same : SharedAgreement cells first second) (layout : FrameLayout) (call : ScalarProcedures.Call)
     {effects : Effects} (inferred : inferStatementEffects earlier layout (.procedureCall call) = some effects)
     (included : effects.CapturedIn cells)
-    (scalar : ∀ actual ∈ call.actuals, ScalarProcedures.scalarActual actual = true) :
+    (scalar : ∀ actual ∈ call.actuals, ScalarProcedures.frameActual [] actual validityAllowed = true) :
     SharedAgreement cells (first.procedureCall environment layout call)
       (second.procedureCall environment layout call) := by
   simp only [inferStatementEffects, Option.bind_eq_some_iff, Option.map_eq_some_iff] at inferred
@@ -226,7 +228,7 @@ mutual
       (previous : environment.LocalOn earlier) (layout : FrameLayout) {cells : List Cell}
       {first second : SharedState} (same : SharedAgreement cells first second)
       (statement : Predicate.Statement) {effects : Effects}
-      (scalar : ScalarProcedures.scalarStatement statement = true)
+      (scalar : ScalarProcedures.frameStatement [] statement validityAllowed = true)
       (inferred : inferStatementEffects earlier layout statement = some effects)
       (included : effects.CapturedIn cells) :
       SharedAgreement cells (executeSharedStatement environment layout first statement)
@@ -237,7 +239,7 @@ mutual
         all_goals try contradiction
         simpa only [executeSharedStatement] using same
     | scalarAssign update =>
-        simp only [ScalarProcedures.scalarStatement, ScalarProcedures.frameStatement] at scalar
+        simp only [ScalarProcedures.frameStatement] at scalar
         simp only [inferStatementEffects] at inferred
         cases Option.some.inj inferred
         have value := same.integer_evaluate layout update.value scalar
@@ -245,7 +247,7 @@ mutual
         simp only [executeSharedStatement, value]
         exact same.write _ _
     | booleanAssign update =>
-        simp only [ScalarProcedures.scalarStatement, ScalarProcedures.frameStatement] at scalar
+        simp only [ScalarProcedures.frameStatement] at scalar
         simp only [inferStatementEffects] at inferred
         cases Option.some.inj inferred
         have value := same.condition_evaluate layout update.value scalar
@@ -253,7 +255,7 @@ mutual
         simp only [executeSharedStatement, value]
         exact same.write _ _
     | callAssign update =>
-        simp only [ScalarProcedures.scalarStatement, ScalarProcedures.frameStatement] at scalar
+        simp only [ScalarProcedures.frameStatement] at scalar
         simp only [inferStatementEffects, Option.bind_eq_some_iff] at inferred
         obtain ⟨routine, known, returned⟩ := inferred
         cases kind : routine.signature with
@@ -261,7 +263,7 @@ mutual
         | function signature =>
             simp only [kind] at returned
             cases Option.some.inj returned
-            have args : ∀ actual ∈ update.call.actuals, ScalarFunctions.scalarActual actual = true :=
+            have args : ∀ actual ∈ update.call.actuals, ScalarFunctions.frameActual [] actual validityAllowed = true :=
               List.all_eq_true.mp scalar
             have inputs := same.actuals_evaluate layout update.call.actuals args
               (fun cell member => included.left cell (Or.inl member))
@@ -270,14 +272,14 @@ mutual
             simp only [executeSharedStatement, SharedState.functionAssignment, inputs, value]
             exact same.write _ _
     | procedureCall call =>
-        simp only [ScalarProcedures.scalarStatement, ScalarProcedures.frameStatement] at scalar
+        simp only [ScalarProcedures.frameStatement] at scalar
         simp only [executeSharedStatement]
         exact SharedState.procedureCall_agreement previous same layout call inferred included (List.all_eq_true.mp scalar)
     | arrayAssign | booleanArrayAssign | reject | arrayLoop => simp [inferStatementEffects] at inferred
     | choice condition yes no =>
-        simp only [ScalarProcedures.scalarStatement, ScalarProcedures.frameStatement] at scalar
-        change (ScalarFunctions.scalarCondition condition && ScalarProcedures.scalarStatements yes &&
-          ScalarProcedures.scalarStatements no) = true at scalar
+        simp only [ScalarProcedures.frameStatement] at scalar
+        change (ScalarFunctions.frameCondition [] condition validityAllowed && ScalarProcedures.frameStatements [] yes validityAllowed &&
+          ScalarProcedures.frameStatements [] no validityAllowed) = true at scalar
         have checks := Bool.and_eq_true_iff.mp scalar
         have firstChecks := Bool.and_eq_true_iff.mp checks.1
         simp only [inferStatementEffects, Option.bind_eq_some_iff, Option.map_eq_some_iff] at inferred
@@ -289,9 +291,9 @@ mutual
         · exact executeSharedStatements_agreement previous layout same yes firstChecks.2 leftFound included.right.left
         · exact executeSharedStatements_agreement previous layout same no checks.2 rightFound included.right.right
     | forLoop index reverse lower upper body =>
-        simp only [ScalarProcedures.scalarStatement, ScalarProcedures.frameStatement] at scalar
+        simp only [ScalarProcedures.frameStatement] at scalar
         change (ScalarFunctions.scalarExpression lower && ScalarFunctions.scalarExpression upper &&
-          ScalarProcedures.scalarStatements body) = true at scalar
+          ScalarProcedures.frameStatements [] body validityAllowed) = true at scalar
         have checks := Bool.and_eq_true_iff.mp scalar
         have bounds := Bool.and_eq_true_iff.mp checks.1
         simp only [inferStatementEffects] at inferred
@@ -314,7 +316,7 @@ mutual
       (previous : environment.LocalOn earlier) (layout : FrameLayout) {cells : List Cell}
       {first second : SharedState} (same : SharedAgreement cells first second)
       (statements : List Predicate.Statement) {effects : Effects}
-      (scalar : ScalarProcedures.scalarStatements statements = true)
+      (scalar : ScalarProcedures.frameStatements [] statements validityAllowed = true)
       (inferred : inferStatementsEffects earlier layout statements = some effects)
       (included : effects.CapturedIn cells) :
       SharedAgreement cells (executeSharedStatements environment layout first statements)
@@ -322,8 +324,8 @@ mutual
     cases statements with
     | nil => simpa only [executeSharedStatements] using same
     | cons statement rest =>
-        simp only [ScalarProcedures.scalarStatements, ScalarProcedures.frameStatements] at scalar
-        change (ScalarProcedures.scalarStatement statement && ScalarProcedures.scalarStatements rest) = true at scalar
+        simp only [ScalarProcedures.frameStatements] at scalar
+        change (ScalarProcedures.frameStatement [] statement validityAllowed && ScalarProcedures.frameStatements [] rest validityAllowed) = true at scalar
         have checks := Bool.and_eq_true_iff.mp scalar
         simp only [inferStatementsEffects, Option.bind_eq_some_iff, Option.map_eq_some_iff] at inferred
         obtain ⟨head, headFound, following, followingFound, rfl⟩ := inferred

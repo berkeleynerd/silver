@@ -11,29 +11,34 @@ open Compose Predicate ConditionNative.Reached PackageBindings ApplicationPackag
 open Initializers.MainPhysical.WorkerScanner ScalarExpression.Native
 
 /-- Both loop implementations evaluate the operands at the incoming flow,
-before widening. Their source performs the two unions in this order. -/
+before widening. Their source unions every read-effect field in this order. -/
 inductive ReadMask
   | incoming | low | high | union (left right : ReadMask)
 
-def ReadMask.eval (before : ApplicationScan) (bounds : Counted.Bounds) : ReadMask → StateSet
-  | .incoming => before.reads
-  | .low => bounds.low.reads.stateReads
-  | .high => bounds.high.reads.stateReads
-  | .union a b => stateUnion (a.eval before bounds) (b.eval before bounds)
+def ReadMask.eval (before : ApplicationScan) (bounds : Counted.Bounds) : ReadMask → ScalarReadEffects.ReadEffect
+  | .incoming => before.readEffect
+  | .low => bounds.low.reads
+  | .high => bounds.high.reads
+  | .union a b => ScalarReadEffects.unionReads (a.eval before bounds) (b.eval before bounds)
 
 def ReadMask.render (result : List String) : ReadMask → List String
   | .incoming => result ++ [".", "reads"]
-  | .low => ["low", ".", "reads", ".", "state_reads"]
-  | .high => ["high", ".", "reads", ".", "state_reads"]
-  | .union a b => ["packages", ".", "union", "("] ++ a.render result ++ [","] ++ b.render result ++ [")"]
+  | .low => ["low", ".", "reads"]
+  | .high => ["high", ".", "reads"]
+  | .union a b => ["scalar_expressions", ".", "union_reads", "("] ++ a.render result ++ [","] ++ b.render result ++ [")"]
 
-inductive MaskField | reads | writes
+inductive MaskField | reads | writes | directUses | calledUses | outputOnInvalid
 
-def MaskField.name : MaskField → String | .reads => "reads" | .writes => "writes"
+def MaskField.name : MaskField → String
+  | .reads => "reads" | .writes => "writes" | .directUses => "direct_uses"
+  | .calledUses => "called_uses" | .outputOnInvalid => "output_on_invalid"
 
 def MaskField.copy (source target : ApplicationScan) : MaskField → ApplicationScan
-  | .reads => {target with reads := source.reads}
+  | .reads => target.withReadEffect source.readEffect
   | .writes => {target with writes := source.writes}
+  | .directUses => {target with scan := {target.scan with directUses := source.scan.directUses}}
+  | .calledUses => {target with scan := {target.scan with calledUses := source.scan.calledUses}}
+  | .outputOnInvalid => {target with scan := {target.scan with outputOnInvalid := source.scan.outputOnInvalid}}
 
 def copyMasks (fields : List MaskField) (source target : ApplicationScan) : ApplicationScan :=
   fields.foldl (fun result field => field.copy source result) target
@@ -65,7 +70,7 @@ def Header.eval {file} (form : Scanner) (s : Site file) (bound : Nat → FullRes
     let low := bound (loopLowerPosition file.prefixBytes s.before.scan)
     let high := bound (Counted.upperStart file.prefixBytes low.after)
     let pair : Counted.Bounds := ⟨low, high⟩
-    let input := {s.positioned (fixedAfter file.prefixBytes high.after "loop" true) with reads := mask.eval s.before pair}
+    let input := (s.positioned (fixedAfter file.prefixBytes high.after "loop" true)).withReadEffect (mask.eval s.before pair)
     finish ⟨input, Integer.loopBounds low.bounds high.bounds, Integer.loopDefinite low.bounds high.bounds⟩
 
 structure Body where
@@ -76,21 +81,34 @@ structure Body where
   footer : List ShellToken
 
 def body : Body :=
-  ⟨header, [.reads, .writes], .endOnly, [.reads, .writes], [.word "end", .word "loop", .symbol ";"]⟩
+  ⟨header, [.reads, .writes, .directUses, .calledUses, .outputOnInvalid], .endOnly, [.reads, .writes, .directUses, .calledUses, .outputOnInvalid], [.word "end", .word "loop", .symbol ";"]⟩
 
 def boundWorker {file} (w : PhysicalWorkers) (ctx : Predicate.Native.Context) (s : Site file) : Nat → FullResult :=
   w.integerAt (bodyInputs file.prefixBytes ctx s.catalog ⟨s.binder, Counted.mode, none⟩) s.before.scan.facts
 
 def Body.child {file form} (tree : Body) (s : Site file) (r : Result) (calls : ChildCalls form) : ApplicationScan :=
   let frame := s.enter r
-  let inside := copyMasks tree.enterMasks r.input {frame with reads := emptyStateSet, writes := emptyStateSet}
+  let inside := copyMasks tree.enterMasks r.input {frame with
+    reads := emptyStateSet
+    writes := emptyStateSet
+    watchedObject := false
+    queriesValidity := false
+    scan := {frame.scan with directUses := {}, calledUses := {}, outputOnInvalid := false}}
   match calls with
   | .ordinary read => read (s.inner r) inside tree.childStop
   | .application read _ => read (s.inner r) inside tree.childStop true
 
 def Body.close {file} (tree : Body) (s : Site file) (r : Result) (inside : ApplicationScan) : ApplicationScan :=
   let frame := s.afterBody r inside
-  let output := copyMasks tree.exitMasks inside {frame with reads := r.input.reads, writes := r.input.writes}
+  let output := copyMasks tree.exitMasks inside {frame with
+    reads := r.input.reads
+    writes := r.input.writes
+    watchedObject := r.input.watchedObject
+    queriesValidity := r.input.queriesValidity
+    scan := {frame.scan with
+      directUses := r.input.scan.directUses
+      calledUses := r.input.scan.calledUses
+      outputOnInvalid := r.input.scan.outputOnInvalid}}
   tree.footer.foldl (Ordinary.token file.prefixBytes) output
 
 def Body.execute {file} (tree : Body) (form : Scanner) (s : Site file) (bound : Nat → FullResult)

@@ -13,6 +13,7 @@ set_option backward.dsimp.instances true
 def unit (library : ObjectLibraries) (reader : BooleanElaboration.Native.Reader)
     (prior : ApplicationNative.Locals) (other : UnitCalls) : UnitCalls :=
   {other with
+    readContext := fun text first => library.names.shared.composed.names.readContext text first 0 0
     packageWord := ApplicationPackageNames.Native.readWord library.names.header.names
     skipAt := library.names.shared.composed.function .skip
     nameAfter := library.names.shared.composed.function .nameAfter
@@ -37,21 +38,27 @@ private theorem pragma_bound (text : Source) (position : Nat) :
     ValidCursor text (ApplicationPackageNames.sparkPragmaAfter text position) :=
   fixedAfter_result_bound _ _ ";" false (by decide)
 
+attribute [local irreducible] Names.readContext ApplicationPackageNames.packageWord ApplicationPackageNames.sparkPragmaAfter
+
 /-- Original Package_Body prefix on its declared unit-start domain. Metadata
 need not be valid or complete: name comparison retains the native rejection. -/
 theorem unit_start (library : ObjectLibraries) (reader : BooleanElaboration.Native.Reader)
     (prior : ApplicationNative.Locals) (other : UnitCalls) {text : Source} (valid : ValidText text)
     (exports : ParserState) (info : PackageBindings.Metadata)
+    (positive : 1 ≤ (info.units .packageBody).first)
     (start : ValidCursor text (info.units .packageBody).first) :
     startUnit (library.unit reader prior other) text exports info =
       startUnit (unitModel reader other) text exports info := by
-  let packageEnd := ApplicationPackageNames.packageWord text (info.units .packageBody).first "package"
+  let clauses := Names.readContext text (info.units .packageBody).first 0 0
+  let packageEnd := ApplicationPackageNames.packageWord text clauses.after "package"
   let bodyEnd := ApplicationPackageNames.packageWord text packageEnd "body"
   let first := Compose.skipAt text bodyEnd
   let last := Compose.nameAfter text first
   let isEnd := fixedAfter text last (spelling (.word "is")) (isWord (.word "is"))
   have readers := ApplicationPackageNames.Native.imported_readers library.names.shared library.names.header
-  have packageEq := readers.word text valid (info.units .packageBody).first start "package" (by decide) (by decide)
+  have ctx := Names.interpreted_read _ library.names.shared.inherited.names text valid
+    (info.units .packageBody).first 0 0 ⟨positive, start, Or.inl ⟨rfl, rfl⟩⟩
+  have packageEq := readers.word text valid clauses.after (Names.readContext_bound text (info.units .packageBody).first 0 0) "package" (by decide) (by decide)
   have bodyEq := readers.word text valid packageEnd (word_bound ..) "body" (by decide) (by decide)
   have skipEq := interpreted_skip _ library.names.shared.inherited text valid bodyEnd (word_bound ..)
   have firstBound : ValidCursor text first := model_skip_valid text bodyEnd (word_bound ..)
@@ -62,30 +69,31 @@ theorem unit_start (library : ObjectLibraries) (reader : BooleanElaboration.Nati
   have isBound : ValidCursor text isEnd := fixedAfter_result_bound _ _ "is" true (by decide)
   have pragmaEq := readers.pragmaAfter text valid isEnd isBound
   dsimp +instances only [startUnit, unit, unitModel, unitReaders]
-  rw [packageEq, bodyEq, skipEq, nameEq, ApplicationPackageImports.sameName_meaning, tokenEq, pragmaEq]
+  rw [ctx, packageEq, bodyEq, skipEq, nameEq, ApplicationPackageImports.sameName_meaning, tokenEq, pragmaEq]
   rfl
 
-private theorem start_framed (calls : UnitCalls) {text : Source}
-    (bounded : ∀ position, ValidCursor text (calls.sparkPragmaAfter text position))
-    {exports : ParserState} (framed : ReaderFrame text exports)
+/-- A successful original header installs its own bounded context cursor in
+the exported declaration environment. -/
+theorem unit_start_framed (reader : BooleanElaboration.Native.Reader) (other : UnitCalls)
+    {text : Source} {exports : ParserState} (framed : ReaderFrame text exports)
     (info : PackageBindings.Metadata) {state : UnitState}
-    (started : startUnit calls text exports info = .continued state) :
+    (started : startUnit (unitModel reader other) text exports info = .continued state) :
     ReaderFrame text state.globals := by
-  dsimp only [startUnit] at started
+  change startUnit (unitReaders reader other.completionAt) text exports info = .continued state at started
+  obtain ⟨positive, bounded⟩ := unitReaders_context_bounds (reader := reader)
+    (completion := other.completionAt) (info := info) started
+  dsimp only [startUnit, unitReaders] at started
   split at started
   · contradiction
   · split at started
     · contradiction
     · cases started
-      exact framed.at_position (bounded _)
-
-/-- Successful prefix execution supplies the exact next reader domain. -/
-theorem unit_start_framed (reader : BooleanElaboration.Native.Reader) (other : UnitCalls)
-    {text : Source} {exports : ParserState} (framed : ReaderFrame text exports)
-    (info : PackageBindings.Metadata) {state : UnitState}
-    (started : startUnit (unitModel reader other) text exports info = .continued state) :
-    ReaderFrame text state.globals :=
-  start_framed _ (fun _ => pragma_bound ..) framed info started
+      refine ⟨⟨positive, framed.typed.capacity, framed.typed.namesCount, framed.typed.names,
+        framed.typed.scalarCount, framed.typed.scalars, framed.typed.subtypeCount, framed.typed.subtypes,
+        framed.typed.booleanCount, framed.typed.firstParameter, framed.typed.firstProcedureParameter⟩, ?_⟩
+      have original := framed.valid
+      simp only [ApplicationPackageFrames.stateValid, Bool.and_eq_true, decide_eq_true_eq, and_assoc] at original ⊢
+      exact ⟨pragma_bound .., bounded, original.2.2⟩
 
 /-- Every non-Completion unit step interprets its actual lexical/Object calls.
 The Completion callback is retained identically for its separate full proof. -/

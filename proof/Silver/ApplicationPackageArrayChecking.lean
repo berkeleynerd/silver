@@ -34,7 +34,7 @@ theorem array_source_checked {calls : Calls} {source : Input} {iteration : Itera
       (innerInput source iteration (widened (loopHeaderReaders calls) source iteration)) .endOnly body
       (loopResult (loopHeaderReaders calls) source iteration))
     (nonempty : body ≠ [])
-    (wellFormed : StatementsWellFormed source.context.hasArguments source.context.names.shape body
+    (wellFormed : StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape body
       (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames)))
     (binders : ∀ array : Integer.ArrayDescriptor,
       (∀ index, index ≤ ArrayBindings.scalarLimit → ¬array.ContainsCell index) →
@@ -50,7 +50,7 @@ theorem array_source_checked {calls : Calls} {source : Input} {iteration : Itera
     let item : Predicate.Statement := .arrayLoop (source.context.scalarNames.length + 1)
       (loopHeader source.text source.context source.input.scan).reverse array body
     ArrayCodeAt (loopHeaderReaders calls) source child iteration body ∧
-      StatementsWellFormed source.context.hasArguments source.context.names.shape [item]
+      StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape [item]
         (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames)) ∧
       checkStatements source.context.names.shape source.context.analysis (source.context.flow source.input.scan.facts)
         [item] (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames))

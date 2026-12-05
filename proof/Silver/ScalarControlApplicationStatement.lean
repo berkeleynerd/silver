@@ -58,7 +58,7 @@ theorem tail_success {step scope input stop required} (accepted : (tail step sco
 
 noncomputable def basic {file} (p : OriginalBody file) (scope : Scope) (before : ApplicationScan) : ApplicationScan :=
   let raw := (p.site scope before).read
-  {before with scan := raw.scan, reads := raw.reads, writes := raw.writes}
+  {raw with allowProcedureCalls := before.allowProcedureCalls}
 
 theorem basic_wrapper {file} (p : OriginalBody file) (scope : Scope) (before : ApplicationScan) :
     basic p scope before = Basic.ApplicationAction.basic.run

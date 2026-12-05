@@ -136,7 +136,7 @@ theorem characterDeclaration {lib file state cells catalog} (h : Operands lib fi
     (entered : file.first ≤ state.position) (bounded : state.position ≤ file.prefixBytes.length + 1) (arguments : Bool) :
     NativeTextObjects.character (textReaders lib.toPhysicalWorkers state) file.prefixBytes state cells arguments catalog =
       NativeTextObjects.character (PhysicalText.readers file) file.prefixBytes state cells arguments catalog := by
-  exact congrArg (fun v : Atom => NativeTextObjects.finishCharacter file.prefixBytes state arguments v.toValueResult)
+  exact congrArg (fun v : Atom => NativeTextObjects.finishCharacter file.prefixBytes state arguments v)
     (characterInitializer h entered bounded)
 
 /-- Compare the physical Expression_At result, including endpoint and read
@@ -183,7 +183,7 @@ theorem stringDeclaration {lib file state cells catalog} (h : Operands lib file 
     (entered : file.first ≤ state.position) (bounded : state.position ≤ file.prefixBytes.length + 1) (arguments : Bool) :
     NativeTextObjects.string (textReaders lib.toPhysicalWorkers state) file.prefixBytes state cells arguments catalog =
       NativeTextObjects.string (PhysicalText.readers file) file.prefixBytes state cells arguments catalog := by
-  exact congrArg (fun v : NativeText.Result => NativeTextObjects.finishString file.prefixBytes state arguments v.toExpressionResult)
+  exact congrArg (fun v : NativeText.Result => NativeTextObjects.finishString file.prefixBytes state arguments v)
     (stringInitializer h entered bounded)
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.Declaration

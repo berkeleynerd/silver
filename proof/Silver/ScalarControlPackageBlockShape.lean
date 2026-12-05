@@ -27,7 +27,7 @@ private theorem basic_package_shape {file ctx catalog bodies lengths before item
     (source : Statements.StepAt file ctx catalog bodies lengths before item after) : item.PackageShape := by
   cases source with
   | null => trivial
-  | reject head => exact False.elim (Bool.false_ne_true (closed.noArguments.symm.trans head.arguments))
+  | reject => trivial
   | arrayAssignment _ _ original _ _ _ =>
     have named := original.present
     simp [arrayTarget, closed.noArrays, ArrayBindings.lookup, ArrayBindings.lookupFrom] at named
@@ -35,7 +35,9 @@ private theorem basic_package_shape {file ctx catalog bodies lengths before item
     obtain ⟨_, checked, _⟩ := original.checked
     obtain ⟨_, _, _, _, impure, _⟩ := TextAssignment.Payload.checked checked
     exact False.elim (Bool.false_ne_true (impure.symm.trans closed.pure))
-  | output original _ _ _ => exact False.elim (Bool.false_ne_true (original.impure.symm.trans closed.pure))
+  | output original _ _ _ =>
+    exact PackageReaderShapes.text_grammar ((PackageReaderShapes.source closed.noArrays lengthShape).integer _ _)
+      original.operand.2.2
   | assignment _ _ original _ _ _ _ _ _ =>
     cases original with
     | integer _ parsed _ => exact (PackageReaderShapes.source closed.noArrays lengthShape).integer _ _ parsed

@@ -24,6 +24,11 @@ inductive ProcedureInputFramesAt : ParserState → Nat → ParserState → Prop
       ProcedureInputFramesAt (appendProcedureParameter frame (ProcedureBindings.parameter frame.procedures index))
         (index + 1) final → ProcedureInputFramesAt frame index final
 
+theorem ProcedureInputFramesAt.bare {frame : ParserState} (present : frame.position ≠ 0)
+    (zero : frame.firstProcedureParameter = 0) : ProcedureInputFramesAt frame (procedureFormalStart frame) frame := by
+  apply ProcedureInputFramesAt.done present
+  simp [procedureFormalStart, zero]
+
 theorem procedureInputFrames_reading_or_rejected (frame : ParserState) (index : Nat) :
     (procedureInputFrameModel frame index).position = 0 ∨
       ProcedureInputFramesAt frame index (procedureInputFrameModel frame index) := by

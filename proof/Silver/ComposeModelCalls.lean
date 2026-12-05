@@ -21,6 +21,8 @@ def modelCalls : Calls where
         indexedAt text position names scalarNames arrays initials elaborating element contextFirst
     | .characterValue => fun text position names scalarNames arrays initials elaborating =>
         characterAt text position names scalarNames arrays initials elaborating
+    | .characterOperand => fun text position names scalarNames arrays initials elaborating =>
+        (characterAt text position names scalarNames arrays initials elaborating).withNoReads
     | .concatenatedFirst => concatenatedFirst
     | .concatenatedLast => concatenatedLast
     | .characterDeclaration => characterDeclarationAt
@@ -104,6 +106,8 @@ def modelCalls : Calls where
     | .comparison => comparisonAt
     | .tail => fun text names scan scalarNames integerHidden arrays initials elaborating contextFirst => expressionTail text names scan scalarNames integerHidden arrays initials elaborating contextFirst
     | .expression => fun text position names scalarNames integerHidden arrays initials elaborating contextFirst => expressionAt text position names scalarNames integerHidden arrays initials elaborating contextFirst
+    | .stringOperand => fun text position names scalarNames integerHidden arrays initials elaborating contextFirst =>
+        (expressionAt text position names scalarNames integerHidden arrays initials elaborating contextFirst).withNoReads
     | .target => targetAt
     | .dynamic => dynamicAt
     | .assignmentValue => assignmentAt

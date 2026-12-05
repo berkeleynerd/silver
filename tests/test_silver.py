@@ -83,7 +83,7 @@ class SilverIntegrationTests(unittest.TestCase):
                          "scalar_integer_literal", "named_integer_constant", "named_integer_variable",
                          "named_boolean_constant", "named_boolean_variable", "boolean_expression",
                          "boolean_assignment", "boolean_comparison", "scalar_function", "scalar_function_call",
-                         "scalar_procedure", "scalar_procedure_call",
+                         "scalar_procedure", "scalar_procedure_call", "procedure_runtime_effects",
                          "integer_range_constraint", "named_integer_subtype", "integer_assignment", "integer_expression",
                          "named_integer_array_type", "integer_array_object", "integer_array_read", "integer_array_assignment",
                          "integer_array_bound_query", "integer_array_range",
@@ -114,8 +114,8 @@ class SilverIntegrationTests(unittest.TestCase):
         self.assertIn("Silver/pinned-toolchain restriction",
                       packages["runtime_filename_exclusion_purpose"])
         self.assertEqual(packages["runtime_operation_hiding"],
-                         "application package identity hides same-named use-visible Put_Line, Put, "
-                         "First_Or_Default, Input_Is_Valid or Reject; qualified runtime calls remain available")
+                         "Visible declarations and the selected package name hide same-named "
+                         "use-visible operations. A qualified call requires a visible runtime package prefix.")
         self.assertEqual(packages["function_calls"],
                          "typed Integer/Boolean expressions throughout existing executable positions, "
                          "local initializers and nested actuals; zero-formal calls omit parentheses; "
@@ -124,7 +124,7 @@ class SilverIntegrationTests(unittest.TestCase):
         self.assertTrue(packages["closed_main_callable_exported_subtype_marks"])
         self.assertFalse(packages["additional_application_dependencies"])
         self.assertFalse(packages["package_arrays"])
-        self.assertFalse(packages["package_io"])
+        self.assertTrue(packages["package_io"])
         compositions = {item["name"]: item for item in catalogue["compositions"]}
         self.assertEqual(set(compositions), {"null", "static_statements", "argument_statements"})
         self.assertEqual(compositions["null"]["statements"], ["null_statement"])
@@ -173,7 +173,8 @@ class SilverIntegrationTests(unittest.TestCase):
                                          "scalar_procedure_call",
                                          "integer_array_assignment", "boolean_array_assignment", "expression_output",
                                          "string_choice", "argument_rejection", "for_loop", "integer_array_iteration"])
-        self.assertEqual(sequence["argument_rejection_context"], "argument-input shell only")
+        self.assertEqual(sequence["argument_rejection_context"],
+                         "argument shell or the ordinary statement region of a local or package procedure")
         self.assertFalse(sequence["output_required"])
         self.assertTrue(sequence["repeated_choices"])
         choice = constructs["string_choice"]["conditions"]
@@ -190,7 +191,10 @@ class SilverIntegrationTests(unittest.TestCase):
         for name, composition in compositions.items():
             if name == "null":
                 continue
-            self.assertTrue(composition["context_is_exact_package_set"])
+            self.assertEqual(composition["context_is_exact_package_set"],
+                             name == "argument_statements")
+            if name == "static_statements":
+                self.assertEqual(composition["optional_context"], ["argument_context"])
             declarations = composition["declaration_list"]
             self.assertEqual(declarations["items"],
                              ["named_string_constant", "named_string_variable", "named_integer_constant",
@@ -328,7 +332,9 @@ class SilverIntegrationTests(unittest.TestCase):
         self.assertEqual(capacity["condition"], "length_predicate")
         validity = constructs["input_guard"]["conditions"]
         self.assertEqual(constructs["input_guard"]["ada_kind"], "function_call")
-        self.assertEqual(validity["context"], "argument-input predicate primary")
+        self.assertEqual(validity["context"],
+                         "Boolean predicate primary in the argument shell or the ordinary "
+                         "statement region of a local or package procedure")
         self.assertFalse(validity["required"])
         self.assertEqual(validity["count"], "finite_within_complete_source_bound")
         self.assertEqual(constructs["string_literal"]["conditions"]["quote_escape"], '\"\"')

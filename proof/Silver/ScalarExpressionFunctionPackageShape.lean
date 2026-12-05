@@ -144,15 +144,16 @@ theorem materialized_shape {file : OriginalFile} {ctx catalog mask p kind call}
   refine ⟨?_, call_entries source children⟩
   cases kind <;> exact True.intro
 
-theorem existing_condition {condition : Predicate.Condition} (source : scalarCondition condition = true) :
+theorem existing_condition {condition : Predicate.Condition} {validityAllowed : Bool}
+    (source : frameCondition [] condition validityAllowed = true) :
     conditionScalar condition := by
   induction condition with
-  | booleanLiteral | booleanName => trivial
+  | inputValid | booleanLiteral | booleanName => trivial
   | scalarCompare => exact Bool.and_eq_true_iff.mp source
   | parenthesized _ ih | negated _ ih => exact ih source
   | andThen _ _ ihl ihr | orElse _ _ ihl ihr | eager _ _ _ ihl ihr | booleanCompare _ _ _ ihl ihr =>
     exact ⟨ihl (Bool.and_eq_true_iff.mp source).1, ihr (Bool.and_eq_true_iff.mp source).2⟩
-  | inputValid | booleanArrayRead | lengthCompare | stringCompare | characterCompare => contradiction
+  | booleanArrayRead | lengthCompare | stringCompare | characterCompare => contradiction
 
 theorem inherited_shape {text : Source} {ctx : Predicate.ParseContext} {facts}
     (closed : ClosedFunctionContext ctx) (tv : Compose.Expressions.ValidText text) (nv : Compose.Expressions.ValidNames text ctx.names) :

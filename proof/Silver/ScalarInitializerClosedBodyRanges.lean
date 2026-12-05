@@ -9,9 +9,15 @@ open Occurrence Compose Integer
 
 /-- Closed headers allow only local Integer and Boolean declarations. The
 native body table widens mutable Integer locals and keeps the captured bounds
-of immutable locals, including those initialized by calls. -/
+of immutable locals, including those initialized by calls. The validity
+bit accumulates queries from the original initializers. Every other
+operation bit retains its header value. -/
 structure ClosedDeclarationFrame (header state : ParserState) (facts : Facts) : Prop where
-  fields : state = {header with position := state.position, scalarNames := state.scalarNames, booleanNames := state.booleanNames}
+  fields : state = {header with
+    position := state.position
+    scalarNames := state.scalarNames
+    booleanNames := state.booleanNames
+    directUses := header.directUses.withValidityQuery state.directUses.validity}
   ranges : ScalarExpression.ranges (ScalarExpression.bodyEnvironment state.scalarNames) = facts.body
 
 theorem ClosedHeaderAt.emptyObjects {text outer arguments proc state}
@@ -24,9 +30,9 @@ theorem ClosedHeaderAt.emptyObjects {text outer arguments proc state}
     rw [parametersAt_fields parsed]
     exact ⟨rfl, rfl, rfl, rfl⟩
   | procedure parsed =>
-    change (procedureParametersAt _ _ _).scalarNames = _ ∧ (procedureParametersAt _ _ _).arrayNames.names = _ ∧
-      (procedureParametersAt _ _ _).names = _ ∧ (procedureParametersAt _ _ _).dynamicFirst = _
-    rw [procedureParametersAt_fields parsed]
+    change (procedureHeaderParameters _ _ _).scalarNames = _ ∧ (procedureHeaderParameters _ _ _).arrayNames.names = _ ∧
+      (procedureHeaderParameters _ _ _).names = _ ∧ (procedureHeaderParameters _ _ _).dynamicFirst = _
+    rw [procedureHeaderParameters_fields parsed]
     exact ⟨rfl, rfl, rfl, rfl⟩
 
 theorem closedReadKind {file arguments state before ctx s readers selected}
@@ -40,6 +46,31 @@ theorem closedReadKind {file arguments state before ctx s readers selected}
     · cases read; exact .inr ⟨_, rfl⟩
     · contradiction
 
+private theorem ClosedDeclarationFrame.declaredFields {header state facts}
+    (base : ClosedDeclarationFrame header state facts) (position : Nat)
+    (scalars : ScalarExpression.Environment) (bits : BooleanBindings.Environment) (query : Bool) :
+    {state with
+      position := position
+      scalarNames := scalars
+      booleanNames := bits
+      directUses := state.directUses.withValidityQuery query} =
+    {header with
+      position := position
+      scalarNames := scalars
+      booleanNames := bits
+      directUses := header.directUses.withValidityQuery (state.directUses.withValidityQuery query).validity} := by
+  have accumulated : (header.directUses.withValidityQuery state.directUses.validity).withValidityQuery query =
+      header.directUses.withValidityQuery (state.directUses.withValidityQuery query).validity := by
+    change {header.directUses with validity := (header.directUses.validity || state.directUses.validity) || query} =
+      {header.directUses with validity := header.directUses.validity || (state.directUses.validity || query)}
+    rw [Bool.or_assoc]
+  rw [← accumulated]
+  exact congrArg (fun q : ParserState => {q with
+    position := position
+    scalarNames := scalars
+    booleanNames := bits
+    directUses := q.directUses.withValidityQuery query}) base.fields
+
 private theorem ClosedDeclarationFrame.step {header file arguments state before ctx s readers selected}
     (base : ClosedDeclarationFrame header state before)
     (read : readStoredObject .closedLocal file arguments state before ctx s readers = some selected) :
@@ -47,10 +78,8 @@ private theorem ClosedDeclarationFrame.step {header file arguments state before 
       (selected.val.after file state s ctx before) := by
   rcases closedReadKind read with ⟨r, chosen⟩ | ⟨r, chosen⟩ <;> rw [chosen]
   · constructor
-    · exact congrArg (fun q : ParserState => {q with
-        position := r.following
-        scalarNames := state.scalarNames ++ [r.head.binding (s.caller ctx before) r.value]
-        booleanNames := state.booleanNames}) base.fields
+    · exact base.declaredFields r.following (state.scalarNames ++ [r.head.binding (s.caller ctx before) r.value])
+        state.booleanNames (ReadEffects.queries (.integer r.value.original.value.term) r.value.original.value.entries)
     · change ScalarExpression.ranges (ScalarExpression.bodyEnvironment
           (state.scalarNames ++ [r.head.binding (s.caller ctx before) r.value])) =
         put before.body (state.scalarNames.length + 1)
@@ -61,10 +90,8 @@ private theorem ClosedDeclarationFrame.step {header file arguments state before 
       rw [base.ranges, ScalarExpression.bodyEnvironment_length]
       rfl
   · constructor
-    · exact congrArg (fun q : ParserState => {q with
-        position := r.following
-        scalarNames := state.scalarNames
-        booleanNames := (r.nextState file state).booleanNames}) base.fields
+    · exact base.declaredFields r.following state.scalarNames (r.nextState file state).booleanNames
+        (NativeBoolean.queries (some r.value))
     · exact base.ranges
 
 theorem StoredObjectsAt.closedFrame {header file arguments ctx s readers state before result}
@@ -78,7 +105,10 @@ theorem ClosedHeaderAt.bodyRanges {file : OriginalFile} {arguments outer proc he
     (parsed : ClosedHeaderAt file.prefixBytes outer arguments proc header)
     (source : StoredObjectsAt .closedLocal file arguments closedContext s readers header emptyFacts result) :
     ClosedDeclarationFrame header result.control result.facts := by
-  apply source.closedFrame ⟨rfl, ?_⟩
+  have initial : header.directUses.withValidityQuery header.directUses.validity = header.directUses := by
+    change {header.directUses with validity := header.directUses.validity || header.directUses.validity} = _
+    rw [Bool.or_self]
+  apply source.closedFrame ⟨by rw [initial], ?_⟩
   rw [parsed.emptyObjects.1]
   funext i
   simp [ScalarExpression.bodyEnvironment, ScalarExpression.ranges, emptyFacts, initialFacts, emptyRanges] <;> omega

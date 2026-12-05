@@ -1,0 +1,16 @@
+{
+  "snapshot_commit": "dbe8e83b3b0957ec3ac88d29b73b7d28cedad16e",
+  "base_commit": "95d4d2514e667262b76d22ab8c3e30c549ee1787",
+  "unchanged_main_head": "95d4d2514e667262b76d22ab8c3e30c549ee1787",
+  "captured_drafts_equal_d0": {
+    "proof/Silver/ScalarInitializerPackedExecutionBounds.lean": "4452968fcd5c194aa823f30296143a6ebde6a973041d166b5572be4d2a0e18b6",
+    "proof/Silver/ScalarInitializerPackedImportModel.lean": "6720d844b97328474751933bd1350dd0d627d5ce3c7b599a37162c15e194b6b6",
+    "proof/Silver/ScalarInitializerSingleSourceAssurance.lean": "de0b182ce40710ed07ab2cfabb59c1c556f6cde8a02d7757e7fba77b1e69737d",
+    "proof/Silver/ScalarInitializerSingleToolReading.lean": "44c45972b3549f22e3bd548fdafe0a46aa9673d8bee9b367c338a9fe923be774",
+    "proof/Silver/ScalarWorkerDeclarationSingle.lean": "3dec402c052dd0b99ad84c6daf02beaa2835cc7729d4e6d036430dac60aa8d54",
+    "proof/Silver/ScalarWorkerDispatchSource.lean": "576c570c65947c84928d51d274560b423bac056bddc89f6ae29f6d974b23fba4",
+    "proof/Silver/ScalarWorkerPackageCompletion.lean": "51529fd6d423aaad1f18c10fb4f471fb95465f57427205f78d1406d26131b9a5"
+  },
+  "active_focused_run": "20261204T203013-0df7d04dcb9d",
+  "note": "Isolated Git index captured seven tracked drafts. Live worktree/index and active proof inputs unchanged."
+}

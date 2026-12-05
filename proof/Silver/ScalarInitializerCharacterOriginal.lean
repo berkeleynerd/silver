@@ -39,8 +39,9 @@ theorem characterOperand {file : OriginalFile} {ctx state before} {s : Scope}
     (positive : (NativeTextObjects.characterResult (readers file) file.prefixBytes state before.cells s.catalog).after ≠ 0) :
     let g := storedReaders file ctx s state before
     let native := NativeTextObjects.characterResult (readers file) file.prefixBytes state before.cells s.catalog
-    ∃ v estimate, NativeTextObjects.operand file state before ctx s .character g = some (v, estimate) ∧
-      native.after = v.after ∧ NativeObjects.characterFields native.toValueResult =
+    ∃ v estimate, NativeTextObjects.operand file state before ctx s .character g = some ⟨v, estimate, textObjectReads file.prefixBytes state s.catalog v⟩ ∧
+      native.after = v.after ∧ native.reads = textObjectReads file.prefixBytes state s.catalog v ∧
+        NativeObjects.characterFields native.toValueResult =
         NativeObjects.characterFields (characterValue v.after v.value.term.term.nonliteral) := by
   let c := textObjectContext file.prefixBytes state
   let g := (storedReaders file ctx s state before).integers c ⟨0,0⟩
@@ -61,7 +62,7 @@ theorem characterOperand {file : OriginalFile} {ctx state before} {s : Scope}
     (checkAt (expressionActualOps (callerAt c)) v.value.entries bodies) flow).symm.trans row.inferred
   obtain ⟨estimate, accepted, _⟩ := Option.map_eq_some_iff.mp check
   have checked := (OperandReading.storedText stored layout v data.entries).symm.trans accepted
-  refine ⟨v, estimate, ?_, eq ▸ row.cursor, ?_⟩
+  refine ⟨v, estimate, ?_, eq ▸ row.cursor, eq ▸ row.mask, ?_⟩
   · change ((textGrammar c g .character).read p).bind _ = _
     rw [parsed]
     simp [checked]

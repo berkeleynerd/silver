@@ -172,13 +172,13 @@ theorem inferStatementEffects_loop {earlier : EffectEnvironment} {layout : Frame
 /-- The public body inference rejects every expression and statement form not
 selected for package scalar bodies before exposing its summary. -/
 def inferBodyEffects (earlier : EffectEnvironment) (layout : FrameLayout)
-    (body : List Statement) : Option Effects :=
-  if ScalarProcedures.scalarStatements body then inferStatementsEffects earlier layout body else none
+    (body : List Statement) (validityAllowed : Bool := false) : Option Effects :=
+  if ScalarProcedures.frameStatements [] body validityAllowed then inferStatementsEffects earlier layout body else none
 
 theorem inferBodyEffects_scalar {earlier : EffectEnvironment} {layout : FrameLayout}
-    {body : List Statement} {effects : Effects}
-    (inferred : inferBodyEffects earlier layout body = some effects) :
-    ScalarProcedures.scalarStatements body = true := by
+    {body : List Statement} {effects : Effects} {validityAllowed : Bool}
+    (inferred : inferBodyEffects earlier layout body validityAllowed = some effects) :
+    ScalarProcedures.frameStatements [] body validityAllowed = true := by
   unfold inferBodyEffects at inferred
   split at inferred
   · assumption

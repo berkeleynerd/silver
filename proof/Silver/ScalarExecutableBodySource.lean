@@ -78,7 +78,7 @@ private theorem loopAt {file} {p : OriginalBody file} (physical : PhysicalLength
     (read : (p.loopSite scope before).header = some header) (inside : AtScope p (p.innerScope scope before r) body) :
     AtScope p scope (.iteration ((p.loopSite scope before).inner r) (scope.ctx.scalarNames.length + 1) header body .empty) := by
   intro model
-  exact ⟨⟨rfl, fun closed => ⟨closed.pure, closed.noArguments, closed.noNames⟩⟩,
+  exact ⟨⟨rfl, (fun closed => ⟨closed.pure, closed.noArguments, closed.noNames⟩), rfl⟩,
     loopSites (physical _) read, inside (p.loop_model model _), trivial⟩
 
 private theorem ordinaryGuard {file} {p : OriginalBody file} (physical : PhysicalLengths p) {calls scope before word} {key : Ordinary.Invocation} {node}

@@ -1,0 +1,272 @@
+[
+  {
+    "run_id": "20261204T171145-e5e291220714",
+    "state": "success",
+    "scope": [
+      "Silver.ComposeEquations",
+      "Silver.ComposeModelHelperEquations",
+      "Silver.ComposeModelLegal",
+      "Silver.ScalarInitializerSourceTextDeclarations"
+    ],
+    "elapsed_seconds": 228.533,
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "audited_modules": 429,
+    "audit_declarations": 43816
+  },
+  {
+    "run_id": "20261204T171607-40e03e213296",
+    "state": "failure",
+    "scope": [
+      "Silver.ScalarInitializerArgumentSource",
+      "Silver.ScalarInitializerNativeObjectCalls",
+      "Silver.ScalarInitializerNativeTextGuards",
+      "Silver.ScalarInitializerTextBindingSource"
+    ],
+    "elapsed_seconds": 867.351,
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ]
+  },
+  {
+    "run_id": "20261204T171855-0d9eda8e44b0",
+    "state": "success",
+    "scope": [
+      "Silver.ComposeBooleanDeclarationNative",
+      "Silver.ScalarInitializerClosedBodyRanges",
+      "Silver.ScalarInitializerSourceBoolean",
+      "Silver.ScalarInitializerSourceScalar"
+    ],
+    "elapsed_seconds": 28.465,
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "audited_modules": 518,
+    "audit_declarations": 43886
+  },
+  {
+    "run_id": "20261204T172316-25db1d2d1d16",
+    "state": "success",
+    "scope": [
+      "Silver.ScalarInitializerNativeBoolean",
+      "Silver.ScalarInitializerNativeInteger"
+    ],
+    "elapsed_seconds": 35.122,
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "audited_modules": 842,
+    "audit_declarations": 67405
+  },
+  {
+    "run_id": "20261204T170150-02dbbedf3ed1",
+    "state": "interrupted",
+    "scope": [
+      "Silver.ScalarInitializerNativeArrayModels",
+      "Silver.ScalarInitializerNativeArrayValues"
+    ],
+    "elapsed_seconds": 1479.294,
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ]
+  },
+  {
+    "run_id": "20261204T172707-86e2c8045bef",
+    "state": "success",
+    "scope": [
+      "Silver.ScalarInitializerNativeArrayValues",
+      "Silver.ScalarInitializerSourceArrayPrefix"
+    ],
+    "elapsed_seconds": 30.783,
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ],
+    "audited_modules": 380,
+    "audit_declarations": 37411
+  },
+  {
+    "run_id": "20261204T173102-f51e54e0771f",
+    "state": "success",
+    "scope": [
+      "Silver.ScalarInitializerArgumentSource",
+      "Silver.ScalarInitializerNativeObjectCalls",
+      "Silver.ScalarInitializerNativeTextGuards",
+      "Silver.ScalarInitializerTextBindingSource"
+    ],
+    "elapsed_seconds": 59.364,
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "audited_modules": 907,
+    "audit_declarations": 165511
+  },
+  {
+    "run_id": "20261204T172919-4f4d14fc4c7a",
+    "state": "interrupted",
+    "scope": [
+      "Silver.ScalarInitializerArrayObjectSource",
+      "Silver.ScalarInitializerArrayWorkers",
+      "Silver.ScalarInitializerNativeArrayModels",
+      "Silver.ScalarInitializerNativeArrayReads"
+    ],
+    "elapsed_seconds": 481.525,
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ]
+  },
+  {
+    "run_id": "20261204T173902-c0b8e427f6b9",
+    "state": "failure",
+    "scope": [
+      "Silver.ScalarInitializerArrayObjectSource",
+      "Silver.ScalarInitializerArrayWorkers",
+      "Silver.ScalarInitializerNativeArrayModels",
+      "Silver.ScalarInitializerNativeArrayReads"
+    ],
+    "elapsed_seconds": 963.841,
+    "workers": 1,
+    "cpu_affinity": [
+      5
+    ]
+  },
+  {
+    "run_id": "20261204T173956-eab95d0e13fe",
+    "state": "success",
+    "scope": [
+      "Silver.ScalarCallConditionNativeRouted",
+      "Silver.ScalarInitializerCharacterInstallation",
+      "Silver.ScalarInitializerMainOperands"
+    ],
+    "elapsed_seconds": 88.745,
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "audited_modules": 951,
+    "audit_declarations": 77476
+  },
+  {
+    "run_id": "20261204T174319-f7a5da080297",
+    "state": "success",
+    "scope": [
+      "Silver.ScalarWorkerDeclarationText"
+    ],
+    "elapsed_seconds": 73.811,
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "audited_modules": 1003,
+    "audit_declarations": 79611
+  },
+  {
+    "run_id": "20261204T175436-52788002a2eb",
+    "state": "success",
+    "scope": [
+      "Silver.ApplicationPackageRoutineResults",
+      "Silver.ApplicationPackageRoutineSourceChecking",
+      "Silver.PackagePhasedRoutineSafety",
+      "Silver.PackageRoutineSafety",
+      "Silver.ScalarInitializerPrimitiveSourceChecks"
+    ],
+    "elapsed_seconds": 42.862,
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "audited_modules": 1146,
+    "audit_declarations": 186509
+  },
+  {
+    "run_id": "20261204T175630-39b37bc84e19",
+    "state": "success",
+    "scope": [
+      "Silver.ScalarInitializerArrayObjectSource",
+      "Silver.ScalarInitializerArrayWorkers",
+      "Silver.ScalarInitializerNativeArrayModels",
+      "Silver.ScalarInitializerNativeArrayReads"
+    ],
+    "elapsed_seconds": 36.167,
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "audited_modules": 854,
+    "audit_declarations": 67868
+  },
+  {
+    "run_id": "20261204T180057-ffb40730e901",
+    "state": "failure",
+    "scope": [
+      "Silver.ScalarInitializerCatalogOperands",
+      "Silver.ScalarInitializerNativeObjectCalls",
+      "Silver.ScalarInitializerOperandReading",
+      "Silver.ScalarInitializerPackageObjectValues",
+      "Silver.ScalarInitializerPackageReaders",
+      "Silver.ScalarInitializerStoredOperandReading",
+      "Silver.ScalarWorkerDeclarationArrays",
+      "Silver.ScalarWorkerDeclarationOperands"
+    ],
+    "elapsed_seconds": 900.827,
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      6,
+      7
+    ]
+  },
+  {
+    "run_id": "20261204T181719-edf61d6a5524",
+    "state": "success",
+    "scope": [
+      "Silver.ScalarInitializerCatalogOperands",
+      "Silver.ScalarInitializerNativeObjectCalls",
+      "Silver.ScalarInitializerOperandReading",
+      "Silver.ScalarInitializerPackageObjectValues",
+      "Silver.ScalarInitializerPackageReaders",
+      "Silver.ScalarInitializerStoredOperandReading",
+      "Silver.ScalarWorkerDeclarationArrays",
+      "Silver.ScalarWorkerDeclarationOperands"
+    ],
+    "elapsed_seconds": 56.192,
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "audited_modules": 1112,
+    "audit_declarations": 97984
+  },
+  {
+    "run_id": "20261204T175738-6bb2b9e2088a",
+    "state": "success",
+    "scope": [
+      "Silver.ComposeBooleanArraySourceCandidate",
+      "Silver.OutputSourceBridge"
+    ],
+    "elapsed_seconds": 2520.804,
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "audited_modules": 891,
+    "audit_declarations": 160712
+  }
+]

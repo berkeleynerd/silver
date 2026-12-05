@@ -70,7 +70,8 @@ theorem boolean_assignment_sound {schema : StateSchema} {layout : FrameLayout}
     (globalsFit : schema.Fits state.globals)
     (declared : Integer.Fits analysis.declared (state.view layout).integers)
     (allowed : before.Allows true 0 false (state.view layout).integers)
-    (readable : update.value.Readable false Bindings.emptyShape booleans)
+    {validityAllowed : Bool}
+    (readable : update.value.Readable validityAllowed Bindings.emptyShape booleans)
     (checked : update.value.checkBounds Bindings.emptyShape analysis before booleans = true) :
     SharedStepSound schema layout analysis before state
       (state.write (layout.place (.boolean update.target))

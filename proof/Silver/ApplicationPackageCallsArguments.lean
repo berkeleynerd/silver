@@ -16,7 +16,7 @@ inductive ArgumentAt (text : Source) (context : Predicate.Native.Context) (input
     (parameter : PackageBindings.Formal) (row : PackageActual) : ScalarProcedures.Actual → Prop
   | value {actual} : parameter.mode = .input →
       ActualAt text context.model row.first input.scan.facts (inputFormal parameter) actual row.after →
-      actual.Readable context.model.hasArguments context.names.shape
+      actual.Readable context.model.argumentEffectsAllowed context.names.shape
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) →
       actual.check context.names.shape context.model.analysis (context.model.flow input.scan.facts)
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames))

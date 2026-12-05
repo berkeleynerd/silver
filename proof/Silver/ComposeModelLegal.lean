@@ -140,19 +140,19 @@ private theorem model_legal_newName : ∀ text, ValidText text → ∀ state fir
   · intro nonzero _ _ _ _
     exact Nat.succ_le_of_lt (Nat.pos_of_ne_zero nonzero)
 
-private theorem model_legal_addBinding : ∀ text, ValidText text → ∀ state first after value mutable following,
-    NativeState .basic text state → ValidCursor text first → ValidCursor text after → NativeValue text value → ValidCursor text following → state.names.length < maxBindings →
+private theorem model_legal_addBinding : ∀ text, ValidText text → ∀ state first after (value : BindingValue) mutable following,
+    NativeState .basic text state → ValidCursor text first → ValidCursor text after → NativeValue text value.toValueResult → ValidCursor text following → state.names.length < maxBindings →
     fixedBoundsValid value.staticLength value.dynamicSeen false value.firstIndex.lower
       value.lastIndex.lower (state.names.length + 1) = true →
-    addBindingBody.Legal modelCalls (Context.locals {text,state,first,after,value,mutable,following}) := by
+    addBindingBody.Legal modelCalls (Context.locals {text,state,first,after,bindingValue := value,mutable,following}) := by
   intros
   dsimp +instances only [addBindingBody, Expr.Legal] <;> simp +instances
 
 private theorem model_legal_stringDeclaration : ∀ text, ValidText text → ∀ state arguments,
-    NativeState .basic text state →
-    stringDeclarationBody.Legal modelCalls (Context.locals {text,state,arguments}) := by
-  intros
-  generalize modelCalls = calls
+    NativeState .basic text state → ∀ reads : ScalarReadEffects.ReadEffect,
+    stringDeclarationBody.Legal (modelCalls.declarationReaders reads) (Context.locals {text,state,arguments}) := by
+  intro text _ state arguments _ reads
+  generalize modelCalls.declarationReaders reads = calls
   generalize Context.locals _ = locals
   dsimp +instances only [stringDeclarationBody, lookupArrayType, Expr.Legal, Function.isLexical]
   simp only [and_self, implies_true, ite_self]
@@ -206,7 +206,7 @@ private theorem model_legal_argument : ∀ text, ValidText text → ∀ state,
   intros
   generalize modelCalls = calls
   generalize Context.locals _ = locals
-  dsimp +instances only [argumentBody, lookupArrayType, Expr.Legal, Function.isLexical]
+  dsimp +instances only [argumentBody, lookupArrayType, Expr.Legal, Function.isLexical, Expr.hasExplicitNoReads]
   simp only [and_self, implies_true, ite_self]
 
 private theorem model_legal_declarations : ∀ text, ValidText text → ∀ state arguments,

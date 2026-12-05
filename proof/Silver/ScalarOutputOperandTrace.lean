@@ -9,10 +9,6 @@ namespace Silver.ScalarFunctions.Occurrence.Mixed.OutputStatement
 open Compose Initializers Predicate ScalarReadEffects
 open ScalarExpression (SymbolAt)
 
-def textReads (origin : ReadEffects.Context) (v : Parsed TextReading) : ReadEffect :=
-  unionReads (ReadEffects.text origin v.value.term.term)
-    (ReadEffects.collect (v.value.entries.map (ReadEffects.arguments origin)))
-
 theorem textReads_concat (origin : ReadEffects.Context) (left right : Parsed TextReading) :
     textReads origin (left.binary TextReading.concatenate right) =
       unionReads (textReads origin left) (textReads origin right) := by

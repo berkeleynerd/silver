@@ -154,8 +154,9 @@ theorem MainInventory.runtime_flow {text : Source} {arguments : Bool}
   have fit := (inventory.runtime_integers source domain arrays).2.2
   have dynamic := (declarations_fields source.strings).2.2.1
   constructor
-  · simpa only [Predicate.contextOf, Predicate.bodyOf, ParseContext.flow, ActiveFlow.initial,
-      Predicate.initialFacts, booleanDeclarationFacts, decide_eq_true_eq, dynamic] using allowed
+  · change (initialFacts (decide (final.dynamicFirst ≠ 0) || false)).Allows valid input.length rejected
+    simpa only [Bool.or_false, initialFacts, booleanDeclarationFacts, ActiveFlow.initial,
+      decide_eq_true_eq, dynamic] using allowed
   · have initial := congrArg Flow.scalars (ActiveFlow.initial_model
       (ScalarExpression.bodyEnvironment final.scalarNames)
       (initialFacts (decide (final.dynamicFirst ≠ 0))))

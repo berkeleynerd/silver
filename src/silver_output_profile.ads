@@ -1,6 +1,7 @@
 with Silver_Profile;
 with Silver_Function_Bindings;
 with Silver_Procedure_Bindings;
+with Silver_Names;
 with Silver_Application_Units;
 with Silver_Package_Bindings;
 
@@ -9,6 +10,7 @@ package Silver_Output_Profile
 is
    use type Silver_Function_Bindings.Metadata;
    use type Silver_Procedure_Bindings.Metadata;
+   use type Silver_Names.Operation_Set;
    use type Silver_Application_Units.Span_Array;
    Max_Source_Length : constant Positive := 4_096;
    Max_Expression_Operands : constant Positive := 64;
@@ -73,6 +75,14 @@ is
      with Global => null,
        Post => (Static => Local_Procedures'Result = Procedure_Model (Source));
 
+   --  The physical Main unit includes even uncalled local procedures. An
+   --  owner-specific report check can select Main's own declarations and statements.
+   function Direct_Uses_Model (Source : String; Include_Local_Procedures : Boolean := True) return Silver_Names.Operation_Set
+     with Ghost => Static, Global => null;
+   function Direct_Uses (Source : String; Include_Local_Procedures : Boolean := True) return Silver_Names.Operation_Set
+     with Global => null,
+       Post => (Static => Direct_Uses'Result = Direct_Uses_Model (Source, Include_Local_Procedures));
+
    function Is_Member (Source : String) return Boolean
      with Ghost => Static, Global => null;
    function Has_Arguments (Source : String) return Boolean
@@ -111,6 +121,8 @@ is
         Silver_Function_Bindings.Empty_Metadata;
       Main_Procedures : Silver_Procedure_Bindings.Metadata :=
         Silver_Procedure_Bindings.Empty_Metadata;
+      Main_Direct_Uses, Main_Own_Direct_Uses : Silver_Names.Operation_Set := Silver_Names.No_Operations;
+      Main_IO_Loaded : Boolean := False;
       Uses_Arguments, Uses_Assignment, Uses_Output : Boolean := False;
    end record;
    Invalid_Analysis : constant Analysis_Result := (others => <>);

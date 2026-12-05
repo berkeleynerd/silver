@@ -433,6 +433,32 @@ theorem subtype_declaration_hiding {text arguments state next} {otherNames : Lis
   cases reading
   exact IntegerSubtypes.hiding_append correct _
 
+/-- A successful subtype retains the rest of the parser state and the
+previous value of every hiding flag, including already hidden prefixes. -/
+theorem subtype_declaration_state {text arguments state next}
+    (reading : SubtypeDeclarationAt text arguments state next) :
+    let parts := subtypeDeclarationParts text state
+    next = {state with
+      position := parts.following
+      «hiding» := {state.hiding with
+        ioHidden := state.hiding.ioHidden ||
+          Named.nameIs text parts.first parts.after ("silver_io".toList.map Char.toNat)
+        argumentsHidden := state.hiding.argumentsHidden ||
+          Named.nameIs text parts.first parts.after ("silver_arguments".toList.map Char.toNat)}
+      subtypeNames := IntegerSubtypes.append text state.subtypeNames
+        {first := parts.first, after := parts.after, bounds := parts.constraint.bounds}} := by
+  cases reading with
+  | declaration partsEq _ _ =>
+    simp only [partsEq, addSubtypeBinding]
+
+/-- With no argument shell, a subtype can shadow the runtime package name.
+Its declaration succeeds through the terminating semicolon. -/
+theorem subtype_silver_arguments :
+    let text := "subtype Silver_Arguments is Integer range 0 .. 1;".toList.map Char.toNat
+    let result := subtypeDeclarationAt text initialState false
+    result.position = text.length + 1 ∧ result.hiding.argumentsHidden = true ∧
+      result.hiding.ioHidden = false := by decide +kernel
+
 theorem subtype_declaration_unique {text arguments state left right}
     (first : SubtypeDeclarationAt text arguments state left)
     (second : SubtypeDeclarationAt text arguments state right) : left = right :=

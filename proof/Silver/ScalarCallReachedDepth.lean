@@ -117,11 +117,11 @@ theorem reachedLevel_include {file : OriginalFile} {ctx catalog mask model bodie
     intro g q v start bound read
     exact ⟨flags_include ((inc.atFlow ctx mask model bodies g).1 mode) (inc.integer .noElements g) start bound read.1, read.2⟩
   let primary := fun (x : ReachedReaders file.prefixBytes) =>
-    conditionGroups ((leaf x).fallback (validityPrimary file.prefixBytes ctx)) (x.condition mode)
+    conditionGroups ((leaf x).fallback (validityPrimary file.prefixBytes ctx mask)) (x.condition mode)
   have primaries : (primary a).IncludesFrom (primary b) lower := by
     intro g q v start bound read
-    apply groups_include_at (a := (leaf a).fallback (validityPrimary file.prefixBytes ctx))
-      (b := (leaf b).fallback (validityPrimary file.prefixBytes ctx)) _ (forward.condition mode) start bound read
+    apply groups_include_at (a := (leaf a).fallback (validityPrimary file.prefixBytes ctx mask))
+      (b := (leaf b).fallback (validityPrimary file.prefixBytes ctx mask)) _ (forward.condition mode) start bound read
     intro g q v start bound read
     rcases read with good | ⟨absent, predefined⟩
     · exact Or.inl (leaves forward start bound good)

@@ -9,20 +9,39 @@ namespace Silver.ScalarFunctions.ExpressionFunctions.PackageNative
 open Compose Compose.Expressions Predicate Packages Occurrence Occurrence.Mixed SourceBridge
 open ApplicationPackageBodies ApplicationPackageDeclarations
 
-/-- These four fields are the values left by either branch before the common
-metadata update. Signature writes are retained even when a subsequent arm fails. -/
+/-- The ordinary procedure branch additionally writes the runtime summary.
+The other branches retain that field and the unit's direct-use inventory.
+Signature writes are retained even when a subsequent arm fails. -/
 structure ArmResult where
   following : Nat
   reads : PackageBindings.StateSet
   writes : PackageBindings.StateSet
   assigned : Bool
+  runtimeEffects : Option ProcedureBindings.EffectSummary := none
+
+def ArmResult.routine (a : ArmResult) (h : PackageHeader) : PackageBindings.Routine :=
+  {h.item with
+    bodyAfter := a.following
+    mayRead := a.reads
+    mayWrite := a.writes
+    assigned := a.assigned
+    effectSummary := a.runtimeEffects.getD h.item.effectSummary}
 
 def ArmResult.install (a : ArmResult) (h : PackageHeader) (globals : ParserState) : CompletionResult :=
-  let item := {h.item with bodyAfter := a.following, mayRead := a.reads, mayWrite := a.writes, assigned := a.assigned}
-  ⟨{globals with position := a.following}, finishedInfo h.signature.info h.index item⟩
+  let info := {h.signature.info with directUses := match a.runtimeEffects with
+    | none => h.signature.info.directUses
+    | some effects => h.signature.info.directUses.union effects.directUses}
+  ⟨{globals with position := a.following}, finishedInfo info h.index (a.routine h)⟩
+
+theorem ArmResult.installed_routine (a : ArmResult) (h : PackageHeader) (globals : ParserState)
+    (room : h.index - 1 < h.signature.info.routines.length) :
+    let out := a.install h globals
+    out.info.routineAt out.info.completed = a.routine h := by
+  change (h.signature.info.routines.set (h.index - 1) (a.routine h)).getD (h.index - 1) {} = a.routine h
+  simp only [List.getD_eq_getElem?_getD, List.getElem?_set_self room, Option.getD_some]
 
 def expressionResult (globals : ParserState) (v : NativeInput.Result) : Option ArmResult :=
-  if v.after ≤ globals.position then none else some ⟨v.after, v.reads.stateReads, PackageBindings.emptyStateSet, false⟩
+  if v.after ≤ globals.position then none else some ⟨v.after, v.reads.stateReads, PackageBindings.emptyStateSet, false, none⟩
 
 def complete (h : PackageHeader) (globals : ParserState) : Option ArmResult → CompletionResult
   | none => completionFailed h.signature.info
@@ -61,7 +80,7 @@ theorem eligible_dispatch {text globals before expression ordinary}
   simp only [dispatch, Nat.not_le_of_gt room, signed, formals, Bool.false_eq_true, frame, chosen, ↓reduceIte]
 
 private theorem expression_install (h : PackageHeader) (globals : ParserState) (after : Nat) (reads : PackageBindings.StateSet) :
-    ArmResult.install ⟨after, reads, PackageBindings.emptyStateSet, false⟩ h globals = h.finish globals after reads := rfl
+    ArmResult.install ⟨after, reads, PackageBindings.emptyStateSet, false, none⟩ h globals = h.finish globals after reads := rfl
 
 private theorem projected_some (h : PackageHeader) (body : CheckedBody) :
     NativeBody.projected ⟨h.context, h.catalog, none⟩ (some body) = ⟨body.after, h.bodyReads body⟩ := rfl

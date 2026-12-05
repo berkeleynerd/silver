@@ -87,10 +87,9 @@ theorem completionFooter_typed (calls : CompletionCalls) (text : Source) (global
   dsimp only
   split
   · exact typed
-  · have updated : ({item with
-        bodyAfter := calls.takeToken text
-          (calls.nameAfter text (calls.skipAt text (calls.takeToken text result.scan.position (.word "end")))) (.symbol ";")
-        mayRead := result.reads, mayWrite := result.writes, assigned := result.scan.assigned} : Routine).Typed := by
+  · have updated : (finishedItem item (calls.takeToken text
+        (calls.nameAfter text (calls.skipAt text (calls.takeToken text result.scan.position (.word "end"))))
+        (.symbol ";")) result).Typed := by
       rcases itemTyped with ⟨specName, bodyName, specResult, bodyResult, specFirst, specAfter, bodyFirst, _,
         formalFirst, count, bounds, identity, _, _⟩
       exact ⟨specName, bodyName, specResult, bodyResult, specFirst, specAfter, bodyFirst, bounded,
@@ -112,7 +111,7 @@ theorem completionBody_typed (calls : CompletionCalls) (text : Source) (globals 
     dsimp only [uncheckedCompletionBody]
     split
     · exact typed
-    · cases returned : completionReturn calls text (completionContextOf calls state) info item
+    · cases returned : completionReturn calls text (completionContextOf calls state (decide (item.kind = .procedure))) info item
           (completionDispatch calls text info item state) with
       | none => exact typed
       | some result => exact footer result (completionReturn_mask_width (dispatched valid) returned)

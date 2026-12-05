@@ -56,7 +56,7 @@ noncomputable def readStatements (w : PhysicalWorkers) (text : Source) (scan : S
   let stop := call.stop.eval BodyNative.modelCalls entered
   let catalog := mainCatalog (call.catalogState.eval BodyNative.modelCalls entered) {}
   let procedures := call.procedures.eval BodyNative.modelCalls entered
-  let result := (statementTail w .ordinary (.single text) root text root.model (applicationOf before) stop true catalog procedures).scan
+  let result := statementTail w .ordinary (.single text) root text root.model (applicationOf before) stop true catalog procedures
   Adapter.adapterFunction.returned.eval BodyNative.modelCalls {entered with result}
 
 attribute [local irreducible] statementTail MainPhysical.statementTail
@@ -64,11 +64,14 @@ attribute [local irreducible] statementTail MainPhysical.statementTail
 private theorem read_end (w : PhysicalWorkers) (text : Source) (start : ScanResult) :
     let out := mainScan w (.single text) .ordinary start {}
     readStatements w text start (.word "end") =
-      (if out.scan.position = 0 ∨ !completed out.scan.facts.path then invalidScan else expandBody start.state out.scan) := by
+      (if out.scan.position = 0 ∨ out.scan.outputOnInvalid ∨ !completed out.scan.facts.path ∨
+        (start.state.dynamicFirst = 0 ∧ out.scan.calledUses.requiresArguments) then invalidScan
+       else expandBody start.state out.scan out.queriesValidity) := by
   let out := mainScan w (.single text) .ordinary start {}
-  change (if decide (out.scan.position = 0) || !completed out.scan.facts.path then invalidScan else
-    Adapter.expand (Adapter.contextOf start) out.scan start.state) = _
-  simp only [Bool.or_eq_true, decide_eq_true_eq, Adapter.expand_model]
+  change (if decide (out.scan.position = 0) || out.scan.outputOnInvalid || !completed out.scan.facts.path ||
+      (decide (start.state.dynamicFirst = 0) && out.scan.calledUses.requiresArguments) then invalidScan else
+    Adapter.expand (Adapter.contextOf start) out.scan start.state out.queriesValidity) = _
+  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, Adapter.expand_model, or_assoc]
   rfl
 
 theorem read_statements (lib : PhysicalLibrary) {text : Source} (legal : Expressions.ValidText text) (form : Predicate.Form)

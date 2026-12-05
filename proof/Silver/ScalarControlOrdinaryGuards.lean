@@ -9,7 +9,7 @@ open Predicate Compose BodyNative ApplicationPackages ControlBlocks
 
 structure CheckedArm {file} (p : OriginalBody file) (scope : Scope) (before : ApplicationScan) (a : Arm) : Prop where
   returned : Successor p scope before a.joined
-  reading : ∀ finish : ApplicationScan, finish.scan.facts = a.joined.scan.facts →
+  reading : ∀ finish : ApplicationScan, branchState finish = branchState a.joined →
     p.Reading scope before.allowProcedureCalls before finish
 
 theorem checked_arm {file p run scope before} (sound : OriginalBody.SoundCalls (file := file) p run)
@@ -28,13 +28,13 @@ theorem checked_arm {file p run scope before} (sound : OriginalBody.SoundCalls (
   obtain ⟨start, equal, alternative⟩ := no.original
   rw [flag] at alternative
   have yesRead : p.Reading scope before.allowProcedureCalls a.positive a.yes := yes.original
-  have noRead : ∃ start, start.scan.facts = a.negative.scan.facts ∧ p.Reading scope before.allowProcedureCalls start a.no :=
+  have noRead : ∃ start, branchState start = branchState a.negative ∧ p.Reading scope before.allowProcedureCalls start a.no :=
     ⟨start, equal, alternative⟩
   refine ⟨⟨no.returned.bounded, ?_, no.returned.flag.trans flag, Nat.le_trans (Nat.le_of_lt advanced) no.returned.forward⟩, ?_⟩
   · exact ⟨joined_compatible entry.ready.scalars no.returned.facts.cells yes.returned.facts.cells,
       PathFacts.Context.join_bounded no.returned.facts.path yes.returned.facts.path⟩
   · intro final same
-    exact Arm.composed original.1 rfl yesRead noRead same (fun guard _ _ => p.choice_traits guard)
+    exact Arm.composed original.1 rfl rfl yesRead noRead same (fun guard _ _ => p.choice_traits guard)
 
 theorem conditional_result {file p run scope before} (sound : OriginalBody.SoundCalls (file := file) p run)
     (localFrame : p.Local scope) (entry : p.Entry scope before) (selected : Routine.Selected .conditional scope before)

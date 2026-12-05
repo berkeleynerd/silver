@@ -2,6 +2,7 @@ with Silver_Application_Units;
 with Silver_Function_Bindings;
 with Silver_Procedure_Bindings;
 with Silver_Package_Bindings;
+with Silver_Names;
 
 --  Source-derived report identities. These are views of admitted original
 --  declarations, never identities inferred from the producer's report.
@@ -21,10 +22,14 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
       Kind : Packages.Routine_Kind := Packages.Procedure_Routine;
       May_Write : Packages.State_Set := Packages.Empty_State_Set;
       Has_Explicit_Output : Boolean := False;
+      May_Output : Boolean := False;
    end record;
    type Routine_Array is array (Packages.Routine_Index) of Routine_Identity;
    type State_Names is array (Packages.State_Index) of Packages.Name_Span;
    type Context is record
+      --  The driver supplies these selectors from the admitted physical unit.
+      Direct_Uses, Owner_Direct_Uses : Silver_Names.Operation_Set := (others => True);
+      IO_Loaded : Boolean := True;
       Enabled : Boolean := False;
       Scope : Report_Scope := Main_Report;
       Package_Name : Packages.Name_Span := Packages.No_Name;
@@ -48,6 +53,9 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
 
    function View (Info : Packages.Metadata; Scope : Report_Scope) return Context is
      (Enabled => True, Scope => Scope,
+      Direct_Uses => (if Scope = Package_Report then Info.Direct_Uses else (others => True)),
+      Owner_Direct_Uses => (if Scope = Package_Report then Silver_Names.No_Operations else (others => True)),
+      IO_Loaded => Scope = Main_Report or else Info.IO_Loaded,
       Package_Name => (Info.Name_First, Info.Name_After),
       Source_Units => Info.Units,
       Routine_Count => Info.Routine_Count,
@@ -55,6 +63,7 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
         (Name => Info.Routines (I).Spec_Name,
          Kind => Info.Routines (I).Kind,
          May_Write => Info.Routines (I).May_Write,
+         May_Output => Silver_Names.May_Output (Info.Routines (I).Effects.Transitive_Uses),
          Has_Explicit_Output => Has_Explicit_Output (Info, Info.Routines (I)))),
       State_Count => Info.State_Count,
       States => (for I in Packages.State_Index => Info.States (I).Name))
@@ -147,8 +156,6 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
 
    --  Preserve the explicit formal pool and its slice indices. The reports
    --  need no implicit global captures or array/type-name interpretation.
-   --  Zero-formal signatures are intentionally allowed in these report views;
-   --  the old local-callable Valid_Metadata predicate is never assumed here.
    function Function_Parameters (Info : Packages.Metadata) return Functions.Formal_Array is
      (for I in Functions.Formal_Index =>
        (First => Info.Parameters (I).Spec_Name.First,
@@ -171,7 +178,7 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
      with Global => null;
    function Procedure_View (Item : Packages.Routine) return Procedures.Signature is
      (First => Item.Spec_Name.First, After => Item.Spec_Name.After,
-      Formal_First => Item.Formal_First, Count => Item.Count)
+      Formal_First => Item.Formal_First, Count => Item.Count, Effects => Item.Effects)
      with Global => null;
 
    function Function_Model

@@ -116,7 +116,7 @@ theorem output_initializer (library : Library) (reader : BooleanElaboration.Nati
       outputInitializer (library.model reader) text info formal state := by
   let first := tokenAfter text (Compose.nameAfter text (Compose.skipAt text state.frame.position)) (.symbol ":=")
   let context := nativeContext state
-  let facts := ActiveFlow.initial context.scalarNames (initialFacts context.model.hasArguments)
+  let facts := ActiveFlow.initial context.scalarNames (initialFacts (context.model.hasArguments || context.model.procedureEffects))
   let parameter : FunctionBindings.Formal := ⟨formal.bodyName.first, formal.bodyName.after, formal.kind, formal.bounds, 0⟩
   have firstBound : ValidCursor text first := fixedAfter_result_bound text _ ":=" false (by decide)
   have actualDomain : FunctionCallNative.ActualDomain text context first facts parameter :=
@@ -132,7 +132,7 @@ theorem output_initializer (library : Library) (reader : BooleanElaboration.Nati
   · exact library.take reader valid _ (function_nameAfter_bound text _) _ (by unfold ValidToken; decide)
   · exact library.context_of reader _
   · apply library.leaves.initial_meaning context.model
-    simpa only [context, nativeContext, Adapter.contextOf, Predicate.Native.Context.model,
+    simpa only [context, nativeContext, Adapter.contextFor, Predicate.Native.Context.model,
       ScalarExpression.bodyEnvironment_length] using framed.typed.scalarCount
   · exact library.leaves.returns.actual.projected_meaning text context first facts parameter actualDomain
   · exact library.leaves.state_reads text valid context (context_valid state framed) info first _ firstBound afterBound

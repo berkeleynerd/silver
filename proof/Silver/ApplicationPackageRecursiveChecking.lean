@@ -67,7 +67,7 @@ set_option backward.dsimp.instances true
 
 structure PackageChecked (bound : Nat) (source : Statement.Input)
     (result : ApplicationScan) (code : List Predicate.Statement) : Prop where
-  form : StatementsWellFormed source.context.hasArguments source.context.names.shape code
+  form : StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape code
     (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames))
   check : Packages.checkPackageStatements (ApplicationPackageCalls.completedEnvironment source.info)
     (layout bound source.info source.context) source.context.analysis (source.context.flow source.input.scan.facts)

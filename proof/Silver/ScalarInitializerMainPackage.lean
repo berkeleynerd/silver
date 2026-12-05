@@ -20,13 +20,20 @@ def packageHeader (other : ApplicationPackageMain.Calls) (sources : ApplicationU
     (info : PackageBindings.Metadata) : ParserState :=
   ApplicationPackageFrames.importedFrame (textOf sources) exports info (mainStart (DeclarationLibraries.model other) sources info)
 
-def packageArguments (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle) (info : PackageBindings.Metadata) : Bool :=
-  (contextClauses (DeclarationLibraries.model other) sources info).argumentsWith
+def packageArguments (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle)
+    (exports : ParserState) (info : PackageBindings.Metadata) : Bool :=
+  (contextClauses (DeclarationLibraries.model other) sources info).argumentsWith &&
+    decide ((argumentAt (textOf sources) (packageHeader other sources exports info)).position ≠ 0)
+
+def packageIOLoaded (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle)
+    (info : PackageBindings.Metadata) : Bool :=
+  let clauses := contextClauses (DeclarationLibraries.model other) sources info
+  clauses.ioWith || clauses.argumentsWith
 
 noncomputable def packageDeclarations (other : ApplicationPackageMain.Calls) (sources : ApplicationUnits.Bundle)
     (exports : ParserState) (info : PackageBindings.Metadata) : State :=
   let s := packageHeader other sources exports info
-  fromHeader (.packed sources .mainBody) info.stateSchema .empty {} info (packageArguments other sources info) ⟨s, (importedFacts s).cells⟩
+  fromHeader (.packed sources .mainBody) info.stateSchema .empty {} info (packageArguments other sources exports info) ⟨s, (importedFacts s).cells⟩
 
 theorem packedText {sources : ApplicationUnits.Bundle} (valid : sources.Valid) :
     (OriginalFile.packed sources .mainBody).prefixBytes = textOf sources := by
@@ -48,7 +55,8 @@ theorem AtBegin.packagePrefix {sources info option raw initial stores result fin
     (atBegin : AtBegin (originalMain (.packed sources .mainBody) info.stateSchema .empty {} option info)
       (sourceMainInputs info.stateSchema option raw) initial stores result final rows checks prior.routines)
     (before : PackageNative.PrefixFacts info prior library) : PackageNative.PrefixFacts info final.functions library := by
-  refine ⟨atBegin.ready.functions, ?_, ?_, atBegin.frame.functions.slots, before.members, before.typed, before.localOn, ?_⟩
+  refine ⟨atBegin.ready.functions, ?_, ?_, atBegin.frame.functions.slots, before.members, before.typed, before.localOn,
+    ?_, before.validProcedures, before.procedureSlots⟩
   · rw [atBegin.routines, before.length]
   · unfold Prefix.StoredReads
     rw [atBegin.routines]
@@ -76,6 +84,14 @@ theorem headerOrigins (other : ApplicationPackageMain.Calls) (sources : Applicat
   have name := PackageBindings.SourceBridge.validMetadata_name_and_main PackageBindings.Native.modelCalls
     PackageBindings.Native.model_primitives PackageBindings.Native.model_equations _ _ (Bool.and_eq_true_iff.mp complete).1
   exact imported_scalars_checked (Nat.ne_of_gt (ApplicationPackageNames.Native.validName_domain name.1).2.1)
+
+theorem specificationArgumentAbsent {sources : ApplicationUnits.Bundle} {reader : BooleanElaboration.Native.Reader}
+    {specification : SpecificationResult}
+    (specified : readSpecification reader (sources.prefix .packageSpecification) {units := sources.units} = specification) :
+    specification.exports.dynamicFirst = 0 := by
+  have spec := readSpecification_exec reader (sources.prefix .packageSpecification) {units := sources.units}
+  rw [specified] at spec
+  exact (specification_tables (reader := reader) rfl rfl spec).dynamicFirst
 
 theorem headerDomain (other : ApplicationPackageMain.Calls) {sources : ApplicationUnits.Bundle} (valid : sources.Valid)
     {reader : BooleanElaboration.Native.Reader} {specification : SpecificationResult}
@@ -118,7 +134,7 @@ theorem selectPackageDeclarations (other : ApplicationPackageMain.Calls) {source
     let h := packageHeader other sources specification.exports info
     let header : MainWalk.Cursor := ⟨h, importedFacts h, prior, .empty⟩
     ∃ option final rows checks,
-      SelectedDeclarations f info.stateSchema .empty {} info header (packageArguments other sources info) option final rows checks ∧
+      SelectedDeclarations f info.stateSchema .empty {} info header (packageArguments other sources specification.exports info) option final rows checks ∧
       (∀ raw, (importedFacts h).Fits (sourceMainInputs info.stateSchema option raw) (freshStores (publicValues specification.exports))) ∧
       PackageNative.PrefixFacts info final.functions library := by
   unfold packageDeclarations at accepted
@@ -127,7 +143,7 @@ theorem selectPackageDeclarations (other : ApplicationPackageMain.Calls) {source
   let s : MainWalk.Cursor := ⟨h, importedFacts h, prior, .empty⟩
   have textEq : file.prefixBytes = textOf sources := packedText valid
   have positive : h.position ≠ 0 := headerPresent (file := file) (schema := info.stateSchema) (globals := .empty) (bits := {})
-    (library := info) (arguments := packageArguments other sources info) (s := Cursor.state s) accepted
+    (library := info) (arguments := packageArguments other sources specification.exports info) (s := Cursor.state s) accepted
   have validated := (Bool.and_eq_true_iff.mp complete).1
   have spec := readSpecification_exec reader (sources.prefix .packageSpecification) {units := sources.units}
   rw [specified] at spec
@@ -140,8 +156,8 @@ theorem selectPackageDeclarations (other : ApplicationPackageMain.Calls) {source
   have full : info.completed = info.routines.length := (of_decide_eq_true (Bool.and_eq_true_iff.mp complete).2).2
   obtain ⟨option, final, rows, checks, selected⟩ := selectHeader (file := file) (schema := info.stateSchema) (globals := .empty)
     (bits := {}) (library := info) (s := s) valid (textEq ▸ textOf_valid valid) (info.stateSchema_valid typed validated)
-    (packageArguments other sources info) seed.1 prefixReady.valid
-    ScalarProcedures.Environment.empty_valid (fun _ => importedFrame domain locals prefixReady.slots prefixReady.length (Nat.le_of_eq full) starts origins)
+    (packageArguments other sources specification.exports info) seed.1 prefixReady.valid
+    ScalarProcedures.LocalTable.empty_valid (fun _ => importedFrame domain locals prefixReady.slots prefixReady.length (Nat.le_of_eq full) starts origins)
     (fun _ => importedFits _ _ seed.2) accepted
   have fit (raw) : (importedFacts h).Fits (sourceMainInputs info.stateSchema option raw) (freshStores (publicValues specification.exports)) :=
     importedFits _ _ seed.2
@@ -157,7 +173,7 @@ theorem sourcePackage (other : ApplicationPackageMain.Calls) {sources : Applicat
     (raw : Arguments.Runtime.Arguments) (accepted : (packageDeclarations other sources specification.exports info).control.position ≠ 0) :
     let f := OriginalFile.packed sources .mainBody
     let h := packageHeader other sources specification.exports info
-    ∃ option final rows checks, ChosenArgument f.prefixBytes h (packageArguments other sources info) option ∧
+    ∃ option final rows checks, ChosenArgument f.prefixBytes h (packageArguments other sources specification.exports info) option ∧
       AtBegin (originalMain f info.stateSchema .empty {} option info) (sourceMainInputs info.stateSchema option raw)
         (importedFacts h) (freshStores (publicValues specification.exports)) (packageDeclarations other sources specification.exports info)
         final rows checks prior.routines ∧ PackageNative.PrefixFacts info final.functions library := by

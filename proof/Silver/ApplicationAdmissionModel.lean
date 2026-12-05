@@ -23,6 +23,9 @@ structure AnalysisResult where
   usesArguments : Bool := false
   usesAssignment : Bool := false
   usesOutput : Bool := false
+  mainDirectUses : Names.OperationSet := {}
+  mainOwnDirectUses : Names.OperationSet := {}
+  mainIOLoaded : Bool := false
 
 def invalidAnalysis : AnalysisResult := {}
 

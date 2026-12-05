@@ -30,7 +30,7 @@ theorem basicStep_meaning {text context scan item result catalog procedures}
     (valid : FunctionBindings.ValidMetadata text catalog)
     (procedureValid : ProcedureBindings.ValidMetadata text procedures)
     (source : BasicStepAt text context scan item result catalog procedures) :
-    item.WellFormed context.hasArguments context.names.shape
+    item.WellFormed context.argumentEffectsAllowed context.names.shape
       (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
     item.lower.check context.names.shape context.analysis (context.flow scan.facts)
       (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames))

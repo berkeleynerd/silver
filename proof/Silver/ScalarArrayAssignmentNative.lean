@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarCallNativeInputMeaning
 public import Silver.ScalarOutputBasicDispatch
+public import Silver.ApplicationScanReads
 
 @[expose] public section
 
@@ -39,9 +40,8 @@ def Input.valueAt (i : Input) (r : Readers i.text) (subscript : FullResult) : Fu
   r.integer i.ctx (valueStart i.text subscript) i.scan.scan.facts i.catalog NativeInput.ordinary []
 
 def Input.install (i : Input) (after : Nat) (indexReads valueReads : ReadEffect) : ApplicationScan :=
-  { i.scan with
-    scan := { i.scan.scan with position := after, assigned := true }
-    reads := stateUnion i.scan.reads (stateUnion indexReads.stateReads valueReads.stateReads) }
+  let written := i.scan.withReadEffect (unionReads i.scan.readEffect (unionReads indexReads valueReads))
+  {written with scan := {i.scan.scan with position := after, assigned := true}}
 
 def targetRejected (i : Input) : Bool := decide (i.target = 0) || !i.item.mutable || i.item.isBoolean
 
@@ -91,7 +91,7 @@ def IntegerTree.render : IntegerTree → List String
       expectedTokens "or else Value.Bounds.Upper > Context.Array_Names.Items (Target).Component_Bounds.Upper" ++
       expectedTokens "then return Invalid_Body (Scan); end if;" ++ next.render
   | .store => expectedTokens "return (Scan with delta Position => Value.After, Assigned => True," ++
-      expectedTokens "Reads => Packages.Union (Scan.Reads, Packages.Union (Subscript.Reads.State_Reads, Value.Reads.State_Reads)));" ++
+      expectedTokens "Reads => Scalar_Expressions.Union_Reads (Scan.Reads, Scalar_Expressions.Union_Reads (Subscript.Reads, Value.Reads)));" ++
       expectedTokens "end Array_Assignment_Body;"
 
 def integerTree : IntegerTree := .target (.subscript (.value .store))

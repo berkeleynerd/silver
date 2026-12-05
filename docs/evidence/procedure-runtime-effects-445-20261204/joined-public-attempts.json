@@ -1,0 +1,122 @@
+[
+  {
+    "run_id": "20261204T182106-2d34c6df17f2",
+    "outcome": "failure",
+    "targets": [
+      "Silver.ScalarInitializerMainProcess",
+      "Silver.ScalarInitializerPackedCalleeInstallation",
+      "Silver.ScalarInitializerPackedImportModel",
+      "Silver.ScalarInitializerSingleToolReading",
+      "Silver.ScalarWorkerDispatchSource",
+      "Silver.ScalarWorkerPackageGlobalObjects",
+      "Silver.ScalarWorkerPackedPublic",
+      "Silver.ScalarWorkerSinglePublic"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "workers": 4,
+    "duration_seconds": 1489.266857912,
+    "phases": [
+      {
+        "elapsed_seconds": 1477.417,
+        "event": "phase_finished",
+        "exit_code": 1,
+        "finished_at": "2026-12-04T18:46:00.766175+00:00",
+        "monotonic_ns": 249550042893319,
+        "phase": "build",
+        "run_id": "20261204T182106-2d34c6df17f2",
+        "started_at": "2026-12-04T18:21:23.349245+00:00",
+        "utc": "2026-12-04T18:46:03.107131+00:00"
+      }
+    ],
+    "diagnostic_headers": [
+      "error: Silver/ScalarWorkerStaticBounds.lean:151:49: Insufficient number of fields for `\u27e8...\u27e9` constructor: Constructor `Silver.ScalarFunctions.Initializers.NativeInteger.Operand.mk` has 4 explicit field, but only 3 were provided",
+      "error: Silver/ScalarWorkerStaticBounds.lean:159:75: unsolved goals",
+      "error: Silver/PredicateStringActualInitializers.lean:105:58: unsolved goals",
+      "error: Silver/PredicateStringActualInitializers.lean:170:10: unsolved goals",
+      "error: Silver/ScalarInitializerClosedProcedureWorkers.lean:22:139: Application type mismatch: The argument",
+      "error: Silver/ScalarInitializerClosedProcedureWorkers.lean:26:58: unsolved goals",
+      "error: Silver/ScalarInitializerPackedCalleeInstallation.lean:82:4: Dependent elimination failed: Failed to solve equation",
+      "error: Silver/ComposeBooleanDeclarationMeaning.lean:13:15: Ambiguous namespace `Expressions`: it is interpreted as `_root_.Silver.Compose.Expressions` because this `open` occurs inside `namespace Silver.Compose.BooleanDeclarationNative`, while `_root_.Silver.Expressions` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.Silver.Compose.Expressions`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.",
+      "error: Silver/ApplicationPackageCurrentBodiesSource.lean:94:4: (kernel) application type mismatch",
+      "error: Silver/ApplicationPackageDeclarationsSourceChecks.lean:43:4: Tactic `decide` proved that the proposition"
+    ],
+    "retention": [
+      {
+        "file": "runs/20261204T182106-2d34c6df17f2/events.jsonl.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T182106-2d34c6df17f2/events.jsonl",
+        "source_sha256": "a353606f71ba48a6376a487a1e11dcf740c0970eb7a0f8fbe80ca7dff6cf239c",
+        "compressed_sha256": "213987d7829af32f0adbeb9d5f96e00d961b57a31c1dc2dfbc26b2cc441951bf",
+        "source_bytes": 320041
+      },
+      {
+        "file": "runs/20261204T182106-2d34c6df17f2/lean-focused.log.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T182106-2d34c6df17f2/reports/0/lean-focused.log",
+        "source_sha256": "1040a02265729d9cfbd7c8d06a767b2d2469265f2be1881b007310c4759dabef",
+        "compressed_sha256": "af51fe19e1debba6420187eaed08d11ca751ac431dded31dbf243016c08b68a7",
+        "source_bytes": 71665
+      }
+    ],
+    "disposition": "Failed selected build; successful dependency objects retained for managed rehash and fresh audit after repairs. No passing audit is claimed."
+  },
+  {
+    "run_id": "20261204T185109-17757dddb238",
+    "outcome": "failure",
+    "targets": [
+      "Silver.ComposeBooleanDeclarationMeaning",
+      "Silver.PredicateStringActualInitializers",
+      "Silver.ScalarInitializerClosedProcedureWorkers",
+      "Silver.ScalarInitializerHeaderRoutineWorkers",
+      "Silver.ScalarInitializerPackedCalleeInstallation",
+      "Silver.ScalarWorkerDispatchSource",
+      "Silver.ScalarWorkerStaticBounds"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "workers": 2,
+    "duration_seconds": 439.287998281,
+    "phases": [
+      {
+        "elapsed_seconds": 429.284,
+        "event": "phase_finished",
+        "exit_code": 1,
+        "finished_at": "2026-12-04T18:58:36.844878+00:00",
+        "monotonic_ns": 250303781112425,
+        "phase": "build",
+        "run_id": "20261204T185109-17757dddb238",
+        "started_at": "2026-12-04T18:51:27.560956+00:00",
+        "utc": "2026-12-04T18:58:36.845365+00:00"
+      }
+    ],
+    "diagnostic_headers": [
+      "error: Silver/ScalarInitializerClosedProcedureWorkers.lean:62:92: Application type mismatch: The argument",
+      "error: Silver/ScalarInitializerPackedCalleeInstallation.lean:83:22: unsolved goals",
+      "error: Silver/ScalarInitializerPackedCalleeInstallation.lean:84:25: unsolved goals",
+      "error: Silver/ScalarInitializerPackedCalleeInstallation.lean:83:44: This simp argument is unused:",
+      "error: Silver/ScalarInitializerPackedCalleeInstallation.lean:84:47: This simp argument is unused:"
+    ],
+    "retention": [
+      {
+        "file": "runs/20261204T185109-17757dddb238/events.jsonl.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T185109-17757dddb238/events.jsonl",
+        "source_sha256": "48d694b759a746991366bb024507242122fdbb681eae1eb4d057be619a132960",
+        "compressed_sha256": "a3203d83b553b83fd29be007386fcf243e547c643bb36525de8de0036408913b",
+        "source_bytes": 318610
+      },
+      {
+        "file": "runs/20261204T185109-17757dddb238/lean-focused.log.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T185109-17757dddb238/reports/0/lean-focused.log",
+        "source_sha256": "67bcc191d12d109292e1a642e3dd3337efed889838200ec7fa9300256d724ca9",
+        "compressed_sha256": "b0302e99c51db47c31ec9e35693e405c23bdbce6a0f333121b3648e7f337d864",
+        "source_bytes": 39266
+      }
+    ],
+    "disposition": "Failed selected build; successful dependency objects retained for managed rehash and fresh audit after repairs. No passing audit is claimed."
+  }
+]

@@ -1,0 +1,126 @@
+[
+  {
+    "run": "20261204T174745-a2866281e7d1",
+    "selector": "silver_report_projection_audit",
+    "unit": "silver_report_projection_audit",
+    "ended": "2026-12-04T17:48:24.559419+00:00",
+    "duration_seconds": 32.419963523,
+    "summary": {
+      "entity_count": 3,
+      "flow_checks": 2,
+      "proof_checks": 16
+    },
+    "fresh_proved_roots": 2,
+    "named_owners": {
+      "Silver_Report_Projection_Audit.Application": [
+        {
+          "name": "Silver_Report_Projection_Audit.Application",
+          "sloc": [
+            {
+              "column": 14,
+              "file": "silver_report_projection_audit.ads",
+              "line": 14
+            }
+          ],
+          "flow": 1,
+          "proof": 8
+        }
+      ],
+      "Silver_Report_Projection_Audit.Runtime": [
+        {
+          "name": "Silver_Report_Projection_Audit.Runtime",
+          "sloc": [
+            {
+              "column": 14,
+              "file": "silver_report_projection_audit.ads",
+              "line": 29
+            }
+          ],
+          "flow": 1,
+          "proof": 8
+        }
+      ]
+    },
+    "archive_members": 16,
+    "archive_sha256": "abdb102463aacade04704788c0a3e8aae5abc5d9bb50d14f5787b1fb3bb5a5ce"
+  },
+  {
+    "run": "20261204T174844-ddd068d345b9",
+    "selector": "--limit-subp=silver_libraries.ads:59",
+    "unit": "silver_libraries",
+    "ended": "2026-12-04T17:49:41.122327+00:00",
+    "duration_seconds": 49.112990052,
+    "summary": {
+      "entity_count": 1,
+      "flow_checks": 17,
+      "proof_checks": 9,
+      "subprograms": [
+        "Silver_Libraries.Check_Proof_Evidence"
+      ]
+    },
+    "fresh_proved_roots": 1,
+    "named_owners": {
+      "Silver_Libraries.Check_Proof_Evidence": [
+        {
+          "name": "Silver_Libraries.Check_Proof_Evidence",
+          "sloc": [
+            {
+              "column": 14,
+              "file": "silver_libraries.ads",
+              "line": 59
+            }
+          ],
+          "flow": 17,
+          "proof": 9
+        }
+      ]
+    },
+    "archive_members": 93,
+    "archive_sha256": "380b5fc694be8ec23db691af226c7c03c50b3891205d2ad3ae20f560ec7ed9ba"
+  },
+  {
+    "run": "20261204T175024-3769a45a0146",
+    "selector": "silver_catalogue",
+    "unit": "silver_catalogue",
+    "ended": "2026-12-04T17:51:52.885283+00:00",
+    "duration_seconds": 81.406593163,
+    "summary": {
+      "entity_count": 8,
+      "flow_checks": 6,
+      "proof_checks": 27
+    },
+    "fresh_proved_roots": 4,
+    "named_owners": {
+      "Silver_Catalogue.Export_Constructs": [
+        {
+          "name": "Silver_Catalogue.Export_Constructs",
+          "sloc": [
+            {
+              "column": 14,
+              "file": "silver_catalogue.adb",
+              "line": 38
+            }
+          ],
+          "flow": 1,
+          "proof": 0
+        }
+      ],
+      "Silver_Catalogue.Export_Compositions": [
+        {
+          "name": "Silver_Catalogue.Export_Compositions",
+          "sloc": [
+            {
+              "column": 14,
+              "file": "silver_catalogue.adb",
+              "line": 1781
+            }
+          ],
+          "flow": 1,
+          "proof": 0
+        }
+      ]
+    },
+    "archive_members": 22,
+    "archive_sha256": "a6301a548cfa9cbec1fcd19cc61c4440878be016a20c3476821277943fdc9fc9"
+  }
+]

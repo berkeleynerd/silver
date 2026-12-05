@@ -12,19 +12,26 @@ def definite : Loops.Header → Bool
   | .range _ bounds => Integer.loopDefinite (.singleton bounds.lower) (.singleton bounds.upper)
   | .array _ _ => true
 
-def reads {file} (s : Site file) : Loops.Header → StateSet
+/-- Counted bounds contribute both operand reads to the incoming scan.
+Array and range headers carry the incoming observations into the body. -/
+def readEffect {file} (s : Site file) : Loops.Header → ScalarReadEffects.ReadEffect
   | .counted _ lower upper =>
-    let effect := fun (v : CheckedInteger) => (ReadEffects.complete ⟨s.ctx, s.catalog, none⟩
-      (.integer v.original.value.term) v.original.value.entries).stateReads
-    stateUnion s.before.reads (stateUnion (effect lower) (effect upper))
-  | .range _ _ | .array _ _ => s.before.reads
+    let effect := fun (v : CheckedInteger) => ReadEffects.complete ⟨s.ctx, s.catalog, none⟩
+      (.integer v.original.value.term) v.original.value.entries
+    ScalarReadEffects.unionReads s.before.readEffect (ScalarReadEffects.unionReads (effect lower) (effect upper))
+  | .range _ _ | .array _ _ => s.before.readEffect
+
+def reads {file} (s : Site file) (header : Loops.Header) : StateSet := (readEffect s header).stateReads
+
+theorem readEffect_stateReads {file} (s : Site file) (header : Loops.Header) :
+    (readEffect s header).stateReads = reads s header := rfl
 
 structure Checks {file} (s : Site file) (header : Loops.Header) (out : Result) : Prop where
   operands : header.Operands file s.ctx
   checked : header.check s.ctx s.bodies (s.ctx.flow s.before.scan.facts) (s.ctx.scalarNames.length + 1) = true
   bounds : out.bounds = header.bounds
   definiteEq : out.definite = definite header
-  input : out.input = {s.positioned out.input.scan.position with reads := reads s header}
+  input : out.input = (s.positioned out.input.scan.position).withReadEffect (readEffect s header)
 
 theorem Site.space {file} {s : Site file} {scanner}
     (allowed : s.allowed scanner = true) (limit : s.ctx.scalarNames.length ≤ ScalarExpression.maxBindings) :
@@ -57,8 +64,8 @@ private theorem component_bounds (item : ArrayBindings.Binding) :
 
 attribute [local irreducible] Counted.readBounds loopFirst loopNameAfter loopArrayTarget loopRange ReadEffects.complete
 
-/-- The opening token keeps the complete outer scan. Only a counted header
-adds state reads, and both operands are checked before any body widening. -/
+/-- The opening token keeps the outer scan and the read effects of both
+counted operands. The bounds are checked before any body widening. -/
 theorem Selected.checks {file : OriginalFile} {s : Site file} {header out}
     (picked : Selected s header out) (body : s.ctx.elaborating = false)
     (arrays : s.ctx.ArraysReady file.prefixBytes)
@@ -76,10 +83,14 @@ theorem Selected.checks {file : OriginalFile} {s : Site file} {header out}
     obtain ⟨bounds, definiteEq⟩ := captured parsed.shape safe.2
     exact ⟨trivial, decide_eq_true safe.1, shape.trans bounds.symm, definiteEq.symm, rfl⟩
   | @counted r form noRange source =>
-    obtain ⟨operands, check, bounds, sure, mask, _⟩ := source.header_facts
+    obtain ⟨operands, check, bounds, sure, _, _⟩ := source.header_facts
       (loopReverse file.prefixBytes s.before.scan) (s.ctx.scalarNames.length + 1) s.before
     refine ⟨operands, check, bounds.symm, sure.symm, ?_⟩
-    simp only [Site.countedResult, Counted.Bounds.input, Site.positioned, Counted.Reading.header, reads] at mask ⊢
-    rw [mask]
+    have position : s.countedResult.input.scan.position = s.pair.opening file.prefixBytes := rfl
+    rw [position]
+    have effect := source.read_effect s.before
+    simp only [Site.countedResult, Counted.Bounds.input, Site.positioned, Counted.Reading.header, readEffect,
+      ApplicationScan.readEffect_withReadEffect] at effect ⊢
+    rw [effect]
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Loop

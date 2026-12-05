@@ -7,18 +7,6 @@ public import Silver.ScalarInitializerMainChoices
 namespace Silver.ScalarFunctions.Initializers.NativeInteger
 open Occurrence Predicate Compose SourceBridge
 
-/-- The three fields of the native Integer_Initializer result inspected by
-Scalar_Declaration_At. The original parsed expression remains available to
-the source row which carries its checks and runs it. -/
-structure Operand where
-  after : Nat
-  bounds : Integer.Interval
-  isStatic : Bool
-
-def Operand.fromSource (caller : Caller) : Option Mixed.CheckedInteger → Operand
-  | none => ⟨0, .empty, false⟩
-  | some value => ⟨value.original.after, value.bounds, value.original.value.term.isStatic caller.analysis.static⟩
-
 structure Frame where
   text : Source
   state : ParserState
@@ -32,6 +20,7 @@ def Frame.install (f : Frame) : ParserState :=
   let h := f.header
   {f.state with
     position := f.following
+    directUses := f.state.directUses.withValidityQuery f.value.queriesValidity
     scalarNames := f.state.scalarNames ++ [{
       first := h.name.first
       after := h.name.after
@@ -84,7 +73,8 @@ def bodyTokens : List String :=
   expectedTokens "Value : constant Scalar_Expressions.Expression_Result := Integer_Initializer (Text, State, Take_Token (Text, Constraint.After, Assignment), First, After, Catalog);" ++
   expectedTokens "Following : constant Literal_Position := Take_Token (Text, Value.After, Semicolon); begin (if" ++
   ((guards.map Guard.tokens).intersperse (expectedTokens "or else")).flatten ++
-  expectedTokens "then Invalid_State else (State with delta Position => Following, Scalar_Names => Scalar_Expressions.Append (State.Scalar_Names," ++
+  expectedTokens "then Invalid_State else (State with delta Position => Following, Direct_Uses => Names.With_Validity_Query (State.Direct_Uses, Value.Reads.Queries_Validity)," ++
+  expectedTokens "Scalar_Names => Scalar_Expressions.Append (State.Scalar_Names," ++
   expectedTokens "(First, After, Value.Bounds, Constant_After /= 0 and then Value.Static, Constraint.Bounds, Constant_After = 0, 0, 0))))"
 
 def initializerTokens : List String :=
@@ -135,7 +125,7 @@ def declaration (read : Reader) (text : Source) (state : ParserState) (cells : A
     ParserState :=
   let h := integerHeader text state
   let v := initializer read text state cells h.valueFirst h.name.first h.name.after catalog
-  (Frame.mk text state arguments h ⟨v.after, v.bounds, v.isStatic⟩).run
+  (Frame.mk text state arguments h (Operand.ofResult v)).run
 
 set_option maxHeartbeats 1000000 in
 private theorem passes (f : Frame) :

@@ -78,9 +78,13 @@ theorem invocation_outputs {file : OriginalFile} {length reader cells base globa
   have entry := output_entry size history started signed present decls
   obtain ⟨same, stored, _⟩ := header_tables (file := file) (globals := globals) prior noLocals room s
   obtain ⟨rows, evaluated, source, installed, reads, _⟩ := installed_sequence same outputs
-  have native := entry.entry valid (fun _ => static)
-  have readers : Statements.ReaderFacts file ctx h.catalog static (initializerLengths file.prefixBytes ctx) := native.readers
-  have checked := source.checked entry.first entry.valid.1 readers native.arrays entry.closed.arrayNames
+  have reached := entry.statementFrame.context valid static false
+  have readers : Statements.ReaderFacts file ctx h.catalog static (initializerLengths file.prefixBytes ctx) := by
+    refine ⟨?_, reached.scalars.toBaseReady, entry.valid.booleans.1, rfl⟩
+    unfold reachedSource
+    exact reachedDepth_valid reached _
+  have arrays : ctx.ArraysReady file.prefixBytes := entry.valid.arrays.1
+  have checked := source.checked entry.first entry.valid.1 readers arrays entry.closed.arrayNames
   have cover := source.coverage rfl rfl stored entry.typed.2.2.2.2.1
   rw [← reads] at cover
   refine ⟨rows, evaluated, source, installed, checked, cover.1, cover.2, ?_, ?_⟩
@@ -89,7 +93,7 @@ theorem invocation_outputs {file : OriginalFile} {length reader cells base globa
     obtain ⟨row, selected, included⟩ := List.mem_flatMap.mp member
     exact List.all_eq_true.mp (checked row selected).discharged obligation included
   · intro state fits
-    obtain ⟨_, values, ran, typed⟩ := source.execution entry.first entry.valid.1 readers native.arrays entry.closed.arrayNames
+    obtain ⟨_, values, ran, typed⟩ := source.execution entry.first entry.valid.1 readers arrays entry.closed.arrayNames
       (env.functions.bodies_declarations _ state.shared.globals)
       (fun _ _ hit _ => (Prefix.ready prior.valid).sound fits.globals hit _)
       (state := state.state (layout file.prefixBytes.length h.signature.info ctx))

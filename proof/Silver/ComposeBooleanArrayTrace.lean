@@ -247,7 +247,10 @@ theorem BooleanArrayValuesAt.valid {text state maskFirst maskAfter position leng
       intro value member
       rcases List.mem_cons.mp member with rfl | member
       · have meaning := boolean_initializer_meaning normal valid ready reading
-        exact ⟨meaning.grammatical, meaning.readable, meaning.checked⟩
+        exact ⟨meaning.grammatical, by
+          simpa only [ParseContext.argumentEffectsAllowed,
+            show (booleanInitializerContext state maskFirst maskAfter).procedureEffects = false from rfl,
+            Bool.or_false] using meaning.readable, meaning.checked⟩
       · exact ih value member
 
 theorem booleanArrayRawChecks_discharge (state : ParserState) (maskFirst maskAfter : Nat)

@@ -18,7 +18,8 @@ mutual
       (effects : environment.RespectsEffects earlier) (library : environment.Typed schema)
       (valid : schema.Valid) (context : layout.Context schema analysis)
       (binders : statementLocalBinders layout statement)
-      (wellFormed : statement.WellFormed false Bindings.emptyShape booleans)
+      {validityAllowed : Bool}
+      (wellFormed : statement.WellFormed validityAllowed Bindings.emptyShape booleans)
       (checked : checkPackageStatement earlier layout analysis before booleans statement = some after)
       (globalsFit : schema.Fits state.globals)
       (declared : Integer.Fits analysis.declared (state.view layout).integers)
@@ -169,7 +170,8 @@ mutual
       (effects : environment.RespectsEffects earlier) (library : environment.Typed schema)
       (valid : schema.Valid) (context : layout.Context schema analysis)
       (binders : StatementsLocalBinders layout statements)
-      (wellFormed : Predicate.StatementsWellFormed false Bindings.emptyShape statements booleans)
+      {validityAllowed : Bool}
+      (wellFormed : Predicate.StatementsWellFormed validityAllowed Bindings.emptyShape statements booleans)
       (checked : checkPackageStatements earlier layout analysis before booleans statements = some after)
       (globalsFit : schema.Fits state.globals)
       (declared : Integer.Fits analysis.declared (state.view layout).integers)

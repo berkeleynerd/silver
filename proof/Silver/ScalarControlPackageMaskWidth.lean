@@ -21,7 +21,10 @@ private theorem basic_width {file ctx catalog bodies lengths before item after}
     (prior : (masks before).Width) : (masks after).Width := by
   cases source with
   | null => exact prior
-  | reject source => exact False.elim (Bool.false_ne_true (closed.noArguments.symm.trans source.arguments))
+  | reject source =>
+    change after.reads.length = maxStates ∧ after.writes.length = maxStates
+    rw [source.stateMasks.1, source.stateMasks.2]
+    exact prior
   | arrayAssignment _ _ original _ _ _ =>
     have named := original.present
     simp [arrayTarget, closed.noArrays, ArrayBindings.lookup, ArrayBindings.lookupFrom] at named
@@ -29,7 +32,10 @@ private theorem basic_width {file ctx catalog bodies lengths before item after}
     obtain ⟨_, checked, _⟩ := original.checked
     obtain ⟨_, _, _, _, impure, _⟩ := TextAssignment.Payload.checked checked
     exact False.elim (Bool.false_ne_true (impure.symm.trans closed.pure))
-  | output original _ _ _ => exact False.elim (Bool.false_ne_true (original.impure.symm.trans closed.pure))
+  | output original _ _ _ =>
+    change after.reads.length = maxStates ∧ after.writes.length = maxStates
+    rw [original.checked.2.2.1, original.checked.2.2.2.1]
+    exact ⟨length_union .., prior.2⟩
   | @assignment rhs _ _ _ _ _ _ _ accepted progress =>
     let text := file.prefixBytes
     let raw := rhs.finish text ctx catalog before
@@ -78,7 +84,7 @@ open ExpressionFunctions ExpressionFunctions.PackageNative Initializers
 theorem scanned_width {file : OriginalFile} {h : PackageHeader} {s : InitializationFrame}
     (valid : file.Valid) (frame : Frame file h s) (width : s.reads.length = maxStates)
     (accepted : (scanned file h s).scan.position ≠ 0) : (scanned file h s).MaskWidth := by
-  let c := context s
+  let c := bodyContext h s
   let sc := scope file h s
   let static := fun cat => CatalogDeclarations.lookup cat c.arrayTypes
   let p := machine file c h.catalog static
@@ -92,7 +98,7 @@ theorem scanned_width {file : OriginalFile} {h : PackageHeader} {s : Initializat
   obtain ⟨result, _, _⟩ := Application.body_reading p (frame.family static) (frame.entry valid static) frame.prior present
   obtain ⟨_, _, _, trace⟩ := result.trace.decoded
   rw [atSite]
-  exact trace.width frame.closed_context ⟨width, List.length_replicate⟩
+  exact trace.width frame.closed_body_context ⟨width, List.length_replicate⟩
 
 private theorem union_length (a b : StateSet) : (stateUnion a b).length = maxStates := by
   simp only [stateUnion, List.length_map, List.length_range]

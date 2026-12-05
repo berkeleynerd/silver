@@ -65,7 +65,7 @@ theorem Program.Reading.mainStatementWorkers {imports reader sources represented
   rw [p.history.final_units] at earlier
   have began := reading.main.declarations.replay [] (reading.main.initialFit [])
   have framed : StatementFrame file start info := began.statementFrame typed earlier read.control.assignedInFunctions false
-  obtain ⟨same, _⟩ := began.statementTables p.library p.checked.members p.checked.localOn (initialState info.stateSchema)
+  obtain ⟨same, _⟩ := began.statementTables p.library p.checked.members p.checked.localOn p.checked.procedureSlots (initialState info.stateSchema)
     read.control.assignedInFunctions false
   have matched : SameDeclarations (CatalogDeclarations.lookup scope.catalog scope.ctx.arrayTypes) (tables scope.catalog) := by
     rw [show tables scope.catalog = static from ControlNative.Ordinary.atCatalog_selected ..]; exact same

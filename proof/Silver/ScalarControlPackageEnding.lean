@@ -13,7 +13,7 @@ open ExpressionFunctions ExpressionFunctions.PackageNative Initializers ControlB
 /-- The post-output native scan at the point where the actual completion
 selects its return or end stop and whether it requires another statement. -/
 noncomputable def scanned (file : OriginalFile) (h : PackageHeader) (s : InitializationFrame) : ApplicationScan :=
-  tail file file.prefixBytes (context s) (input h s) (if h.item.kind = .function then .returnOnly else .endOnly)
+  tail file file.prefixBytes (bodyContext h s) (input h s) (if h.item.kind = .function then .returnOnly else .endOnly)
     (decide (h.item.kind = .procedure) && !s.initialized) h.catalog {}
 
 theorem body_scan (file : OriginalFile) (reader : BooleanElaboration.Native.Reader) (base : OrdinaryCalls)
@@ -29,7 +29,7 @@ theorem ordinary_block {file : OriginalFile} {globals info s returned arm} {env 
     (before : PrefixFacts info env.functions env.library) (locals : env.functions.locals = [])
     (room : info.completed < info.routines.length) (frame : Frame file (packageHeader file.prefixBytes globals info) s)
     (read : let h := packageHeader file.prefixBytes globals info; let c := withControl file (sourceCalls reader base)
-      checkedReturn c file.prefixBytes h.catalog h (completionContextOf c.primitives s) (bodyScan c file.prefixBytes h h.catalog s) = some returned)
+      checkedReturn c file.prefixBytes h.catalog h (completionContextOf c.primitives s (decide (h.item.kind = .procedure))) (bodyScan c file.prefixBytes h h.catalog s) = some returned)
     (closed : checkedEnding (withControl file (sourceCalls reader base)) file.prefixBytes globals
       (packageHeader file.prefixBytes globals info) returned = some arm) :
     let h := packageHeader file.prefixBytes globals info
@@ -38,14 +38,14 @@ theorem ordinary_block {file : OriginalFile} {globals info s returned arm} {env 
     let static := env.functions.bodies (initialState info.stateSchema)
     let scan := scanned file h s
     ∃ code, BlockAt file h s static env scan code ∧
-      Included (code.footprint (layout file.prefixBytes.length h.signature.info (context s)) env.functions) effects ∧
+      Included (code.footprint (layout file.prefixBytes.length h.signature.info (bodyContext h s)) env.functions) effects ∧
       Included (scanEffects h.signature.info (input h s)) effects ∧
       (h.item.kind = .function → ∃ value, ResultAt file h s static env scan code arm value ∧
         ∀ cell ∈ resultCells file h s env.functions value, cell ∈ effects.reads) := by
   let h := packageHeader file.prefixBytes globals info
   let c := withControl file (sourceCalls reader base)
   let scan := scanned file h s
-  have terminal : checkedReturn c file.prefixBytes h.catalog h (context s) scan = some returned := read
+  have terminal : checkedReturn c file.prefixBytes h.catalog h (bodyContext h s) scan = some returned := read
   have capacity := frame.typed.2.2.2.2.1
   obtain ⟨present, kept⟩ := ending_includes capacity terminal closed
   obtain ⟨⟨code, body⟩, _, _⟩ := block_at valid before locals room frame

@@ -23,7 +23,8 @@ structure Context where
   state : Nat := 0
 
 inductive Test
-  | present | sameName | sameKind | leftWatched | rightWatched | stateNonzero | mayReadBit
+  | present | sameName | sameKind | leftWatched | rightWatched | leftQueries | rightQueries
+  | stateNonzero | mayReadBit | never
   | andThen (left right : Test)
   | eagerOr (left right : Test)
   | group (value : Test)
@@ -35,6 +36,9 @@ def Test.render : Test → List String
   | .sameKind => ["item", ".", "kind", "=", "object", ".", "kind"]
   | .leftWatched => ["left", ".", "watched_object"]
   | .rightWatched => ["right", ".", "watched_object"]
+  | .leftQueries => ["left", ".", "queries_validity"]
+  | .rightQueries => ["right", ".", "queries_validity"]
+  | .never => ["false"]
   | .stateNonzero => ["state", "/=", "0"]
   | .mayReadBit => ["may_read", "(", "state", ")"]
   | .andThen left right => left.render ++ ["and", "then"] ++ right.render
@@ -47,6 +51,9 @@ def Test.eval (ctx : Context) : Test → Bool
   | .sameKind => decide (ctx.item.kind = (ctx.watch.getD ({}, .integer)).2)
   | .leftWatched => ctx.left.watchedObject
   | .rightWatched => ctx.right.watchedObject
+  | .leftQueries => ctx.left.queriesValidity
+  | .rightQueries => ctx.right.queriesValidity
+  | .never => false
   | .stateNonzero => decide (ctx.state ≠ 0)
   | .mayReadBit => ctx.mayRead.get ctx.state
   | .andThen left right => left.eval ctx && right.eval ctx
@@ -54,7 +61,7 @@ def Test.eval (ctx : Context) : Test → Bool
   | .group value => value.eval ctx
 
 def Test.relation : Test → Bool
-  | .present | .sameName | .sameKind | .leftWatched | .rightWatched | .stateNonzero
+  | .present | .sameName | .sameKind | .leftWatched | .rightWatched | .leftQueries | .rightQueries | .never | .stateNonzero
   | .mayReadBit | .group _ => true
   | .andThen _ _ | .eagerOr _ _ => false
 
@@ -67,7 +74,7 @@ def Test.orChain (value : Test) : Bool := value.relation || match value with
   | _ => false
 
 def Test.wellFormed : Test → Bool
-  | .present | .sameName | .sameKind | .leftWatched | .rightWatched | .stateNonzero | .mayReadBit => true
+  | .present | .sameName | .sameKind | .leftWatched | .rightWatched | .leftQueries | .rightQueries | .never | .stateNonzero | .mayReadBit => true
   | .andThen left right => left.andChain && right.relation && left.wellFormed && right.wellFormed
   | .eagerOr left right => left.orChain && right.relation && left.wellFormed && right.wellFormed
   | .group value => value.wellFormed
@@ -94,25 +101,25 @@ def Mask.eval (ctx : Context) : Mask → StateSet
   | .union lhs rhs => stateUnion (lhs.eval ctx) (rhs.eval ctx)
 
 inductive Effect
-  | pair (mask : Mask) (watch : Test)
+  | aggregate (mask : Mask) (watch query : Test)
   | localState (body : Effect)
   deriving DecidableEq, Repr
 
 def Effect.render : Effect → List String
-  | .pair mask watch => ["("] ++ mask.render ++ [","] ++ watch.render ++ [")"]
+  | .aggregate mask watch query => ["("] ++ mask.render ++ [","] ++ watch.render ++ [","] ++ query.render ++ [")"]
   | .localState body => ["declare", "state", ":", "constant", "packages", ".", "state_id", ":=",
       "private_state_of", "(", "info", ",", "watch", ")", ";", "begin"] ++ body.render
 
 def Effect.eval (ctx : Context) : Effect → ReadEffect
-  | .pair mask watch => ⟨mask.eval ctx, watch.eval ctx⟩
+  | .aggregate mask watch query => ⟨mask.eval ctx, watch.eval ctx, query.eval ctx⟩
   | .localState body => body.eval {ctx with state := privateStateOf ctx.info ctx.watch}
 
 def Effect.wellFormed : Effect → Bool
-  | .pair _ watch => watch.wellFormed
+  | .aggregate _ watch query => watch.wellFormed && query.wellFormed
   | .localState body => body.wellFormed
 
-def unionBody : Effect := .pair (.union .left .right) unionWatch
-def calleeBody : Effect := .localState (.pair .mayRead calleeWatch)
+def unionBody : Effect := .aggregate (.union .left .right) unionWatch (.eagerOr .leftQueries .rightQueries)
+def calleeBody : Effect := .localState (.aggregate .mayRead calleeWatch .never)
 
 theorem checked_precedence : matchesBody.wellFormed = true ∧
     unionBody.wellFormed = true ∧ calleeBody.wellFormed = true := by decide

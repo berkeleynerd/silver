@@ -50,7 +50,9 @@ def Expr.Legal (calls : Calls) (locals : Locals) : Expr ty → Prop
   | .hiddenFlag x i => x.Legal calls locals ∧ i.Legal calls locals
   | .operationName x => x.Legal calls locals
   | .subtypeAppend a b c d e f g => a.Legal calls locals ∧ b.Legal calls locals ∧ c.Legal calls locals ∧ d.Legal calls locals ∧ e.Legal calls locals ∧ f.Legal calls locals ∧ g.Legal calls locals
-  | .stateSubtype a b c => a.Legal calls locals ∧ b.Legal calls locals ∧ c.Legal calls locals
+  | .stateSubtype state position ioName argumentsName names =>
+      state.Legal calls locals ∧ position.Legal calls locals ∧ ioName.Legal calls locals ∧
+      argumentsName.Legal calls locals ∧ names.Legal calls locals
   | .forOperations name body => ∀ operation, body.Legal calls (locals.set .operation name operation)
   | .arrayTypeCount a => a.Legal calls locals
   | .stateArrayType a b c d e f g h i => a.Legal calls locals ∧ b.Legal calls locals ∧ c.Legal calls locals ∧ d.Legal calls locals ∧ e.Legal calls locals ∧ f.Legal calls locals ∧ g.Legal calls locals ∧ h.Legal calls locals ∧ i.Legal calls locals
@@ -99,8 +101,10 @@ def Expr.Legal (calls : Calls) (locals : Locals) : Expr ty → Prop
   | .tokenIndex x i => x.Legal calls locals ∧ i.Legal calls locals
   | .ge a b => a.Legal calls locals ∧ b.Legal calls locals
   | .integerLe a b => a.Legal calls locals ∧ b.Legal calls locals
+  | .explicitNoReads v => v.hasExplicitNoReads = true ∧ v.Legal calls locals
+  | .bindingFields v | .resultFields v | .stringBinding v => v.Legal calls locals
   | .nativeBinding a b c d e f g h i => a.Legal calls locals ∧ b.Legal calls locals ∧ c.Legal calls locals ∧ d.Legal calls locals ∧ e.Legal calls locals ∧ f.Legal calls locals ∧ g.Legal calls locals ∧ h.Legal calls locals ∧ i.Legal calls locals
-  | .nativeValue a b c d e f g h i j k => a.Legal calls locals ∧ b.Legal calls locals ∧ c.Legal calls locals ∧ d.Legal calls locals ∧ e.Legal calls locals ∧ f.Legal calls locals ∧ g.Legal calls locals ∧ h.Legal calls locals ∧ i.Legal calls locals ∧ j.Legal calls locals ∧ k.Legal calls locals
+  | .nativeValue a b c d e f g h i j k _ => a.Legal calls locals ∧ b.Legal calls locals ∧ c.Legal calls locals ∧ d.Legal calls locals ∧ e.Legal calls locals ∧ f.Legal calls locals ∧ g.Legal calls locals ∧ h.Legal calls locals ∧ i.Legal calls locals ∧ j.Legal calls locals ∧ k.Legal calls locals
   | .nativeResult a b c d e f g h => a.Legal calls locals ∧ b.Legal calls locals ∧ c.Legal calls locals ∧ d.Legal calls locals ∧ e.Legal calls locals ∧ f.Legal calls locals ∧ g.Legal calls locals ∧ h.Legal calls locals
   | .nativeScan a b c d e f g h i j k l => a.Legal calls locals ∧ b.Legal calls locals ∧ c.Legal calls locals ∧ d.Legal calls locals ∧ e.Legal calls locals ∧ f.Legal calls locals ∧ g.Legal calls locals ∧ h.Legal calls locals ∧ i.Legal calls locals ∧ j.Legal calls locals ∧ k.Legal calls locals ∧ l.Legal calls locals
   | .nativeScanAtom a b c d e f g h i j => a.Legal calls locals ∧ b.Legal calls locals ∧ c.Legal calls locals ∧ d.Legal calls locals ∧ e.Legal calls locals ∧ f.Legal calls locals ∧ g.Legal calls locals ∧ h.Legal calls locals ∧ i.Legal calls locals ∧ j.Legal calls locals
@@ -127,8 +131,9 @@ def Expr.Legal (calls : Calls) (locals : Locals) : Expr ty → Prop
   | .statePosition s p => s.Legal calls locals ∧ p.Legal calls locals
   | .stateTarget s p t => s.Legal calls locals ∧ p.Legal calls locals ∧ t.Legal calls locals
   | .stateCapacity s p c => s.Legal calls locals ∧ p.Legal calls locals ∧ c.Legal calls locals
-  | .stateDynamic s a b => s.Legal calls locals ∧ a.Legal calls locals ∧ b.Legal calls locals
-  | .stateBinding s p info => s.Legal calls locals ∧ p.Legal calls locals ∧ info.Legal calls locals
+  | .stateDynamic bound first after incoming =>
+      bound.Legal calls locals ∧ first.Legal calls locals ∧ after.Legal calls locals ∧ incoming.Legal calls locals
+  | .stateBinding s p info v => s.Legal calls locals ∧ p.Legal calls locals ∧ info.Legal calls locals ∧ v.Legal calls locals
   | .someForm source => source.Legal calls locals
   | .firstForm _ source => source.Legal calls locals
   | .operation _ => True
@@ -417,13 +422,15 @@ theorem Expr.eval_lexical (calls : Calls) (meaning : Compose.Lexical.Meaning cal
     rw [h0, h1, h2, h3, h4, h5, h6]
     all_goals rfl
 
-  | .stateSubtype a b c, legal => by
+  | .stateSubtype state position ioName argumentsName names, legal => by
     dsimp only [Expr.Legal] at legal
-    have h0 := Expr.eval_lexical calls meaning locals a legal.1
-    have h1 := Expr.eval_lexical calls meaning locals b legal.2.1
-    have h2 := Expr.eval_lexical calls meaning locals c legal.2.2
+    have stateEq := Expr.eval_lexical calls meaning locals state legal.1
+    have positionEq := Expr.eval_lexical calls meaning locals position legal.2.1
+    have ioEq := Expr.eval_lexical calls meaning locals ioName legal.2.2.1
+    have argumentsEq := Expr.eval_lexical calls meaning locals argumentsName legal.2.2.2.1
+    have namesEq := Expr.eval_lexical calls meaning locals names legal.2.2.2.2
     dsimp only [Expr.eval, lexical]
-    rw [h0, h1, h2]
+    rw [stateEq, positionEq, ioEq, argumentsEq, namesEq]
     all_goals rfl
 
   | .forOperations name body, legal => by
@@ -760,6 +767,12 @@ theorem Expr.eval_lexical (calls : Calls) (meaning : Compose.Lexical.Meaning cal
     rw [h0, h1]
     all_goals rfl
 
+  | .explicitNoReads v, legal => congrArg ValueResult.withNoReads (Expr.eval_lexical calls meaning locals v legal.2)
+  | .bindingFields v, legal => congrArg (fun value : BindingValue => value.toValueResult) (Expr.eval_lexical calls meaning locals v legal)
+  | .resultFields v, legal => congrArg (fun value : TextResult => value.toExpressionResult)
+      (Expr.eval_lexical calls meaning locals v legal)
+  | .stringBinding v, legal => congrArg (fun value : TextResult => value.toExpressionResult.value.withReads value.reads)
+      (Expr.eval_lexical calls meaning locals v legal)
   | .nativeBinding a b c d e f g h i, legal => by
     dsimp only [Expr.Legal] at legal
     have h0 := Expr.eval_lexical calls meaning locals a legal.1
@@ -775,7 +788,7 @@ theorem Expr.eval_lexical (calls : Calls) (meaning : Compose.Lexical.Meaning cal
     rw [h0, h1, h2, h3, h4, h5, h6, h7, h8]
     all_goals rfl
 
-  | .nativeValue a b c d e f g h i j k, legal => by
+  | .nativeValue a b c d e f g h i j k _, legal => by
     dsimp only [Expr.Legal] at legal
     have h0 := Expr.eval_lexical calls meaning locals a legal.1
     have h1 := Expr.eval_lexical calls meaning locals b legal.2.1
@@ -1080,27 +1093,20 @@ theorem Expr.eval_lexical (calls : Calls) (meaning : Compose.Lexical.Meaning cal
     rw [h2]
     all_goals rfl
 
-  | .stateDynamic s a b, legal => by
+  | .stateDynamic bound first after incoming, legal => by
     dsimp only [Expr.Legal] at legal
-    have h0 := Expr.eval_lexical calls meaning locals s legal.1
-    have h1 := Expr.eval_lexical calls meaning locals a legal.2.1
-    have h2 := Expr.eval_lexical calls meaning locals b legal.2.2
-    dsimp only [Expr.eval, lexical]
-    rw [h0]
-    rw [h1]
-    rw [h2]
-    all_goals rfl
+    dsimp only [Expr.eval]
+    rw [Expr.eval_lexical calls meaning locals bound legal.1,
+      Expr.eval_lexical calls meaning locals first legal.2.1,
+      Expr.eval_lexical calls meaning locals after legal.2.2.1,
+      Expr.eval_lexical calls meaning locals incoming legal.2.2.2]
 
-  | .stateBinding s p info, legal => by
-    dsimp only [Expr.Legal] at legal
-    have h0 := Expr.eval_lexical calls meaning locals s legal.1
-    have h1 := Expr.eval_lexical calls meaning locals p legal.2.1
-    have h2 := Expr.eval_lexical calls meaning locals info legal.2.2
-    dsimp only [Expr.eval, lexical]
-    rw [h0]
-    rw [h1]
-    rw [h2]
-    all_goals rfl
+  | .stateBinding s p info v, legal => by
+    dsimp only [Expr.eval]
+    rw [Expr.eval_lexical calls meaning locals s legal.1,
+      Expr.eval_lexical calls meaning locals p legal.2.1,
+      Expr.eval_lexical calls meaning locals info legal.2.2.1,
+      Expr.eval_lexical calls meaning locals v legal.2.2.2]
 
   | .someForm source, legal => by
     dsimp only [Expr.Legal] at legal
@@ -1512,14 +1518,14 @@ structure LegalHelpers (calls : Calls) (domain : StateDomain := .basic) : Prop w
   newName : ∀ text, ValidText text → ∀ state first after arguments,
     NativeState domain text state → ValidCursor text first → ValidCursor text after →
     newNameBody.Legal calls (Context.locals {text,state,first,after,arguments})
-  addBinding : ∀ text, ValidText text → ∀ state first after value mutable following,
-    NativeState domain text state → ValidCursor text first → ValidCursor text after → NativeValue text value → ValidCursor text following → state.names.length < maxBindings →
+  addBinding : ∀ text, ValidText text → ∀ state first after (value : BindingValue) mutable following,
+    NativeState domain text state → ValidCursor text first → ValidCursor text after → NativeValue text value.toValueResult → ValidCursor text following → state.names.length < maxBindings →
     fixedBoundsValid value.staticLength value.dynamicSeen false value.firstIndex.lower
       value.lastIndex.lower (state.names.length + 1) = true →
-    addBindingBody.Legal calls (Context.locals {text,state,first,after,value,mutable,following})
+    addBindingBody.Legal calls (Context.locals {text,state,first,after,bindingValue := value,mutable,following})
   stringDeclaration : ∀ text, ValidText text → ∀ state arguments,
-    NativeState domain text state →
-    stringDeclarationBody.Legal calls (Context.locals {text,state,arguments})
+    NativeState domain text state → ∀ reads : ScalarReadEffects.ReadEffect,
+    stringDeclarationBody.Legal (calls.declarationReaders reads) (Context.locals {text,state,arguments})
   scalarConstraint : ∀ text, ValidText text → ∀ position scalarNames baseBounds arrays,
     ValidCursor text position → ScalarExpression.ValidEnvironment text scalarNames →
     baseBounds.Bounded → ArrayBindings.ValidTable text arrays →
@@ -1652,11 +1658,11 @@ theorem normalized_rawHelpers {domain : StateDomain} (calls : Calls)
     · apply StringNative.Body.eval_lexical calls meaning
       exact StringNative.concatenatedLastBody_legal calls
   characterDeclaration := by
-    intros
-    apply Eq.trans
-    · apply source.characterDeclaration <;> assumption
-    · apply StringNative.Body.eval_lexical calls meaning
-      exact StringNative.characterDeclarationBody_legal calls
+    intro text valid state arguments ready reads
+    apply (source.characterDeclaration text valid state arguments ready reads).trans
+    apply congrArg (textDeclarationGeometry state)
+    apply StringNative.Body.eval_lexical (calls.declarationReaders reads) meaning
+    exact StringNative.characterDeclarationBody_legal _
   addBindingWithCharacter := by
     intros
     apply Eq.trans
@@ -1772,11 +1778,11 @@ theorem normalized_rawHelpers {domain : StateDomain} (calls : Calls)
     · apply Expr.eval_lexical calls meaning
       apply legal.addBinding <;> assumption
   stringDeclaration := by
-    intros
-    apply Eq.trans
-    · apply source.stringDeclaration <;> assumption
-    · apply Expr.eval_lexical calls meaning
-      apply legal.stringDeclaration <;> assumption
+    intro text valid state arguments ready reads
+    apply (source.stringDeclaration text valid state arguments ready reads).trans
+    apply congrArg (textDeclarationGeometry state)
+    apply Expr.eval_lexical (calls.declarationReaders reads) meaning
+    exact legal.stringDeclaration text valid state arguments ready reads
   scalarConstraint := by
     intros
     apply Eq.trans

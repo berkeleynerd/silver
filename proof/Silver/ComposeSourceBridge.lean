@@ -160,6 +160,10 @@ structure InterpretedSource (calls : Expressions.Calls) : Prop where
     calls.primitive = Lexical.primitives helpers token ∧
       Lexical.InterpretedSource helpers token
   arrayImports : ArrayImportSource calls
+  /-- The two inherited text-declaration results are observations of the
+  declaration trees at every read effect. They retain the cursor and binding
+  metadata. The current physical declaration readers return the complete
+  state, including the operation mask from their actual operand. -/
   definitions : FunctionImportMeaning calls → ArrayImportMeaning calls →
     Expressions.RawHelperEquations calls calls Predicate.OuterReadiness.domain
   booleanDeclaration : BooleanDeclarationInterpretation calls

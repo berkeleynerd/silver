@@ -1,0 +1,115 @@
+{
+  "single": {
+    "run": "20261204T074007-47195560fd24",
+    "source_bytes": 769,
+    "terminal_event": "success",
+    "image_models": {
+      "main__echo.gnat-json": {
+        "sha256": "a29d79f87e748b2c88b16478920c4e346bd09113e0df9e5ab58fcd77d25f6494",
+        "applications": [
+          {
+            "outer": [
+              "Standard_String__Img",
+              "to_string"
+            ],
+            "inner": [
+              "Standard__integer",
+              "attr__ATTRIBUTE_IMAGE"
+            ],
+            "size": "12",
+            "operand_names": [
+              [
+                "n",
+                ""
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "application_records": {
+      "main~1.spark": {
+        "flow": 5,
+        "proof": 1,
+        "warn_error": 1
+      }
+    }
+  },
+  "package": {
+    "run": "20261204T074105-9a2504599f0c",
+    "source_bytes": 1033,
+    "terminal_event": "success",
+    "image_models": {
+      "device__echo.gnat-json": {
+        "sha256": "cf903482c185bdcd7754d4a4d13e52e010002d96a2e8543b334ad067255ed1df",
+        "applications": [
+          {
+            "outer": [
+              "Standard_String__Img",
+              "to_string"
+            ],
+            "inner": [
+              "Standard__integer",
+              "attr__ATTRIBUTE_IMAGE"
+            ],
+            "size": "12",
+            "operand_names": [
+              [
+                "n",
+                ""
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "application_records": {
+      "device~1.spark": {
+        "flow": 4,
+        "proof": 1,
+        "warn_error": 1
+      },
+      "main~1.spark": {
+        "flow": 0,
+        "proof": 0,
+        "warn_error": 0
+      }
+    }
+  },
+  "overwrites": {
+    "run": "20261204T074254-4552b4456625",
+    "source_bytes": 632,
+    "terminal_event": "success",
+    "image_models": {},
+    "application_records": {
+      "device~1.spark": {
+        "flow": 5,
+        "proof": 0,
+        "warn_error": 0
+      },
+      "main~1.spark": {
+        "flow": 12,
+        "proof": 0,
+        "warn_error": 0
+      }
+    }
+  },
+  "import_only": {
+    "run": "20261204T074800-e28bbf5188f7",
+    "source_bytes": 520,
+    "terminal_event": "success",
+    "image_models": {},
+    "application_records": {
+      "device~1.spark": {
+        "flow": 5,
+        "proof": 0,
+        "warn_error": 0
+      },
+      "main~1.spark": {
+        "flow": 4,
+        "proof": 0,
+        "warn_error": 0
+      }
+    }
+  }
+}

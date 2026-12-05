@@ -1,0 +1,646 @@
+{
+  "implementation": "c4f23625a6d06f824678e1b1ca55f71087f1b663",
+  "report_body_sha256": "fea0ff27bb4902fc97aa9e34d2f96de15f45c01889016a710e04989bb5e738bd",
+  "host": "linux-x86_64",
+  "workers_per_selector": 4,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "policy": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "selected_helpers": 18,
+  "flow_checks": 31,
+  "proof_checks": 291,
+  "records": [
+    {
+      "name": "Silver_Library_Reports.Assumption_Scope",
+      "declaration": 1118,
+      "run_id": "20261204T141918-eeb30c6da499",
+      "prepared_fingerprint": "c1cd80f2ad0e69071d7c0a6c5661fefca23fce4952e9f9c744e2378a7ada0441",
+      "started_at": "2026-12-04T14:19:24.716461+00:00",
+      "finished_at": "2026-12-04T14:19:57.833629+00:00",
+      "duration_seconds": 33.140114962,
+      "analysis": "all",
+      "flow_checks": 1,
+      "proof_checks": 0,
+      "ordinary_dependency_rules": 0,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {},
+      "retained_uncompressed_sha256": {
+        "20261204T141918-eeb30c6da499/events.jsonl.gz": "ac7cfd2d445ae03b12276c91e587ec2fb9f1fa02613b38b8ace56e87585b437c",
+        "20261204T141918-eeb30c6da499/native.log.gz": "c542501e21437ab4525cfeda3c8f6b1723f921241d3cc80ebd0cdbe413022981",
+        "20261204T141918-eeb30c6da499/silver_library_reports.spark.gz": "730b4cfd05603b7fb76507f5fd9c61d16cea3879f2aa7121a3a7d62dbd47ab90",
+        "20261204T141918-eeb30c6da499/gnatprove.out.gz": "d75e87b56b06bf2f3881629fe436d05d5bf053bed0a9bf59a0299f95636b1012"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Permitted_Reference",
+      "declaration": 1129,
+      "run_id": "20261204T142216-679879a1cc51",
+      "prepared_fingerprint": "013df13ce5ab2648043b4191feb375b05663c7ca8da9a3f077bb401531bbe642",
+      "started_at": "2026-12-04T14:22:22.862736+00:00",
+      "finished_at": "2026-12-04T14:23:08.324991+00:00",
+      "duration_seconds": 45.486476137,
+      "analysis": "all",
+      "flow_checks": 1,
+      "proof_checks": 1,
+      "ordinary_dependency_rules": 1,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 1
+        },
+        "Z3": {
+          "Valid": 1
+        },
+        "altergo": {
+          "High failure (signaled)": 1
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T142216-679879a1cc51/events.jsonl.gz": "a89ee02ec430a3087974ed431d2689e31f3ac4a30d12aa7f5411eaa29a76953b",
+        "20261204T142216-679879a1cc51/native.log.gz": "0e53caf55a2488faf1d10c2ad3875b431e81864a0cda91b24acfbf44a5e996e6",
+        "20261204T142216-679879a1cc51/silver_library_reports.spark.gz": "37251300eea906be779f5fe029a52f91a114f587f3d92d7040308455c5b4f1c7",
+        "20261204T142216-679879a1cc51/gnatprove.out.gz": "be8a32f759aeaad1608a08b1137921f091a82a4039093104884e55db5212dbfe"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Reference_Policy",
+      "declaration": 1534,
+      "run_id": "20261204T142308-525ea9630400",
+      "prepared_fingerprint": "2d7a02b3144830c9b18dfca3162f98d6a8cc83ac844a12bd7e9bc14576c582d5",
+      "started_at": "2026-12-04T14:23:15.258761+00:00",
+      "finished_at": "2026-12-04T14:23:50.034803+00:00",
+      "duration_seconds": 34.799094827,
+      "analysis": "all",
+      "flow_checks": 2,
+      "proof_checks": 6,
+      "ordinary_dependency_rules": 1,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 12
+        },
+        "Z3": {
+          "Valid": 12
+        },
+        "altergo": {
+          "Valid": 11,
+          "High failure (signaled)": 1
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T142308-525ea9630400/events.jsonl.gz": "14dc8babe889b15478c3372dc17af393da1217621fe4b69aa1d06f02ad4062f8",
+        "20261204T142308-525ea9630400/native.log.gz": "367638cde660168c1ad6d69fda8ee4a21c3c3d74f952a299f555fe0816999ac9",
+        "20261204T142308-525ea9630400/silver_library_reports.spark.gz": "61d2035dcb567fd870c207189b879b897d15c4d677dcb254858f747a07d97420",
+        "20261204T142308-525ea9630400/gnatprove.out.gz": "c03dc4624229c81b7e1f6bb59c3fd06faa7c9b88e729e74db5f5938d5a2dc1cc"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Reference_OK",
+      "declaration": 1563,
+      "run_id": "20261204T142350-6c25afcd0feb",
+      "prepared_fingerprint": "d4599212036d4bcfce4ad374de89560dc6d93827742847c2ca7ec4de2c40c1ab",
+      "started_at": "2026-12-04T14:23:56.868970+00:00",
+      "finished_at": "2026-12-04T14:24:33.878998+00:00",
+      "duration_seconds": 37.032855859,
+      "analysis": "all",
+      "flow_checks": 1,
+      "proof_checks": 8,
+      "ordinary_dependency_rules": 2,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 15,
+          "High failure (signaled)": 2
+        },
+        "Z3": {
+          "Valid": 17
+        },
+        "altergo": {
+          "Valid": 15,
+          "High failure (signaled)": 2
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T142350-6c25afcd0feb/events.jsonl.gz": "032ae8231bd206f1b04c5ccf4a5226ee8b17c4efb45494fb40f7c7a86551a9b5",
+        "20261204T142350-6c25afcd0feb/native.log.gz": "0470813ad55f555acdfd512ce285ecc8c06349fd0017ca64c309d2b1e2fad108",
+        "20261204T142350-6c25afcd0feb/silver_library_reports.spark.gz": "e312f23cc820eb62e5a7b9bc28f83fa0adc5df75b001bfcc1ca6ae9dc50f25b9",
+        "20261204T142350-6c25afcd0feb/gnatprove.out.gz": "9bdccc461c40808e522c41806d63e699104f1fdf47020e505f0799721f643608"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Raw_Reference_Policy",
+      "declaration": 3157,
+      "run_id": "20261204T142434-92eaf23a343d",
+      "prepared_fingerprint": "dea135fb7e9b2f64ba098832870816d2add2e1e3774912d4412f80b1bd89dbfe",
+      "started_at": "2026-12-04T14:24:40.866250+00:00",
+      "finished_at": "2026-12-04T14:25:15.732446+00:00",
+      "duration_seconds": 34.890999696,
+      "analysis": "all",
+      "flow_checks": 2,
+      "proof_checks": 0,
+      "ordinary_dependency_rules": 0,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {},
+      "retained_uncompressed_sha256": {
+        "20261204T142434-92eaf23a343d/events.jsonl.gz": "2393fd122e34d0b705af1034dbe4ed27c608b0e8fcef610b98303be32ba817bd",
+        "20261204T142434-92eaf23a343d/native.log.gz": "d40f7d6ccbce3a0d259ba630411fb1a61be531f42e392291bbb532a1d57fc489",
+        "20261204T142434-92eaf23a343d/silver_library_reports.spark.gz": "b8585f198cb4eb643158ed57384ebbcce09467a4db299b10772caed86e4b0527",
+        "20261204T142434-92eaf23a343d/gnatprove.out.gz": "389c032253da0de26f97bfa990ae2c5e266ac897fd3f466153116e260b77df27"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Mixed_Reference_Congruence",
+      "declaration": 5111,
+      "run_id": "20261204T142516-13d9369f9672",
+      "prepared_fingerprint": "34aaf7cb22d32a4b9c2d8cc9f3ecf7293734adf6bece9071574135713a82d13a",
+      "started_at": "2026-12-04T14:25:22.674366+00:00",
+      "finished_at": "2026-12-04T14:26:04.612104+00:00",
+      "duration_seconds": 41.961225697,
+      "analysis": "all",
+      "flow_checks": 1,
+      "proof_checks": 10,
+      "ordinary_dependency_rules": 3,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 31
+        },
+        "Z3": {
+          "Valid": 31
+        },
+        "altergo": {
+          "Valid": 28,
+          "High failure (signaled)": 3
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T142516-13d9369f9672/events.jsonl.gz": "e2d62f75055cad2ded649ed74893b5eb154f8dcfe990e09820012990886ffd56",
+        "20261204T142516-13d9369f9672/native.log.gz": "d3e353e533956c5e0d8c8a3a34fb30930ddb5d62bdcc65d4e8c0a9c74637286d",
+        "20261204T142516-13d9369f9672/silver_library_reports.spark.gz": "e28fbdb84e3280829c747908cfb60f0cb4882264d47b0c81b7aeb8588715e8f9",
+        "20261204T142516-13d9369f9672/gnatprove.out.gz": "1dacdf8603cf016a30e5aa095336f047f0222ff1087e0c8493d83ab0bb7e454d"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Dependencies_From",
+      "declaration": 2392,
+      "run_id": "20261204T142605-a23a66874486",
+      "prepared_fingerprint": "5fc17dc593a0184569d919b2bab5c4f523c39bfe1de7414c694e6ad95571b734",
+      "started_at": "2026-12-04T14:26:11.846233+00:00",
+      "finished_at": "2026-12-04T14:27:13.407831+00:00",
+      "duration_seconds": 61.584187795,
+      "analysis": "all",
+      "flow_checks": 2,
+      "proof_checks": 16,
+      "ordinary_dependency_rules": 1,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 36,
+          "High failure (signaled)": 1
+        },
+        "Z3": {
+          "Valid": 37
+        },
+        "altergo": {
+          "Valid": 34,
+          "High failure (signaled)": 3
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T142605-a23a66874486/events.jsonl.gz": "86cd0a289edca7be58ab8a31d033c970f85005a84e2a6c0fdd7e245a19067384",
+        "20261204T142605-a23a66874486/native.log.gz": "fbc593ba42c1efe04b1b3bcdc0f5e8678293830e1c894ad2cc4a6e4d303ffce3",
+        "20261204T142605-a23a66874486/silver_library_reports.spark.gz": "d22a3d7467fab6575a10d977127b58138d567984b9d6fabf9afba92c359741c6",
+        "20261204T142605-a23a66874486/gnatprove.out.gz": "0f5296ef1b142d4549daefc09472cd08526e0faf6b51c7bedf2da1468d9494b3"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Dependencies_Spec",
+      "declaration": 2422,
+      "run_id": "20261204T142713-4d64da60a6e9",
+      "prepared_fingerprint": "35c5540d21a4562816c7d67bf9a59ee7b3f71e84023b9a041e51a356bee94b41",
+      "started_at": "2026-12-04T14:27:20.413295+00:00",
+      "finished_at": "2026-12-04T14:27:57.663166+00:00",
+      "duration_seconds": 37.272709574,
+      "analysis": "all",
+      "flow_checks": 2,
+      "proof_checks": 5,
+      "ordinary_dependency_rules": 1,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 13
+        },
+        "Z3": {
+          "Valid": 13
+        },
+        "altergo": {
+          "Valid": 10,
+          "High failure (signaled)": 3
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T142713-4d64da60a6e9/events.jsonl.gz": "ab03ef0ec9e47090f195c3731b5a497ad3dc8132022ae8815309de8252f0497b",
+        "20261204T142713-4d64da60a6e9/native.log.gz": "97f0c56b206b3be767cdeadfb2c432480c6928ce2b6a228b6f1b6dd5d1c76ed8",
+        "20261204T142713-4d64da60a6e9/silver_library_reports.spark.gz": "d993732e31444dea5204baabc955d1b8e12f6d82c2950f3c7ae3c20b08fd6638",
+        "20261204T142713-4d64da60a6e9/gnatprove.out.gz": "57b897864c12aa3da8e42b244bff1dfa3439154104d314ffe259b0153b95cd32"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Raw_Dependencies_From",
+      "declaration": 3486,
+      "run_id": "20261204T142758-8be834aa03fd",
+      "prepared_fingerprint": "bb4da726ecdbf91868e53fe285278ec8783f384e0176b1373f30be0a68cd160d",
+      "started_at": "2026-12-04T14:28:04.332526+00:00",
+      "finished_at": "2026-12-04T14:28:44.032008+00:00",
+      "duration_seconds": 39.722014442,
+      "analysis": "all",
+      "flow_checks": 2,
+      "proof_checks": 13,
+      "ordinary_dependency_rules": 1,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 12
+        },
+        "Z3": {
+          "Valid": 12
+        },
+        "altergo": {
+          "High failure (signaled)": 3,
+          "Valid": 9
+        },
+        "Trivial": {
+          "Valid": 9
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T142758-8be834aa03fd/events.jsonl.gz": "47a5f17ce33d1823beae9a82017e973a6f59a062a87d318c5152daf4a6dd601d",
+        "20261204T142758-8be834aa03fd/native.log.gz": "e5dc8da36edfce4ee31c201b3f1fbabe8983d6ce62ae921c600d8712962e4db0",
+        "20261204T142758-8be834aa03fd/silver_library_reports.spark.gz": "42b00737c4ac0b293e4f99dfb300369deef189b574c483ad39b0d92f2d897e1f",
+        "20261204T142758-8be834aa03fd/gnatprove.out.gz": "2675fc02cefb172286bd092302a199fdcf79b1b14f24da0f3a56a3908660c1be"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Raw_Dependencies_Spec",
+      "declaration": 3515,
+      "run_id": "20261204T142844-162d1a147803",
+      "prepared_fingerprint": "220178ed697914f990b64a587d10b1e7953a5fbf181235d2897fae2d1bdde45a",
+      "started_at": "2026-12-04T14:28:51.187063+00:00",
+      "finished_at": "2026-12-04T14:29:24.822928+00:00",
+      "duration_seconds": 33.658328237,
+      "analysis": "all",
+      "flow_checks": 2,
+      "proof_checks": 6,
+      "ordinary_dependency_rules": 1,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 8
+        },
+        "Z3": {
+          "Valid": 8
+        },
+        "altergo": {
+          "Valid": 4,
+          "High failure (signaled)": 4
+        },
+        "Trivial": {
+          "Valid": 3
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T142844-162d1a147803/events.jsonl.gz": "8a132da574f8db5d4b82ac7ef62d7df38891bc0a8dfb890519d8598e1bf186b8",
+        "20261204T142844-162d1a147803/native.log.gz": "cccd27bd13aae21e24ef52b691993891eb7b89b5ea61904beb02c428a51a003d",
+        "20261204T142844-162d1a147803/silver_library_reports.spark.gz": "00dc1b015b90c6b34fb026b96eedda17c06760ef21736e145ff10fc0f2f234a2",
+        "20261204T142844-162d1a147803/gnatprove.out.gz": "13416b67121024f71e73f98ec4d7e6603d5464cdde2bea2dac8d2de9a7ce9bc8"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Dependencies_OK",
+      "declaration": 2435,
+      "run_id": "20261204T142925-2d5a549e0624",
+      "prepared_fingerprint": "8078561d1df7a59ee693ceae7d4578e120e0bc99471e1eecf839d97d83dc5ae6",
+      "started_at": "2026-12-04T14:29:31.576048+00:00",
+      "finished_at": "2026-12-04T14:31:48.420399+00:00",
+      "duration_seconds": 136.867155647,
+      "analysis": "all",
+      "flow_checks": 3,
+      "proof_checks": 23,
+      "ordinary_dependency_rules": 2,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 66,
+          "High failure (signaled)": 5
+        },
+        "Z3": {
+          "Valid": 71
+        },
+        "altergo": {
+          "Valid": 60,
+          "High failure (signaled)": 8,
+          "High failure (unrecognized prover answer)": 3
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T142925-2d5a549e0624/events.jsonl.gz": "e24bbd42d87d61d36e549473c3904c9431cb0134a72672688e31c7e235cc99db",
+        "20261204T142925-2d5a549e0624/native.log.gz": "248edd02f27363fc7e5eca255fd4d84d1ac60b46ec64c25409302cbcc7782690",
+        "20261204T142925-2d5a549e0624/silver_library_reports.spark.gz": "9015f7e7e4a48e88b6e24279f5b08ca3ccbb0fecd8fd1a9f3e5c7b5b38b04894",
+        "20261204T142925-2d5a549e0624/gnatprove.out.gz": "08ef1f25196321d632eb3632759f60dbc05ae8f7d2ebf13b72aa93b36c399778"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Mixed_Dependencies_From",
+      "declaration": 5518,
+      "run_id": "20261204T143148-d52f4e1343f2",
+      "prepared_fingerprint": "df03212d4b85c387ad4e2da7391bc8b8250886ab529a7a7566dbe19597c621bd",
+      "started_at": "2026-12-04T14:31:54.813325+00:00",
+      "finished_at": "2026-12-04T14:35:33.283789+00:00",
+      "duration_seconds": 218.492779746,
+      "analysis": "all",
+      "flow_checks": 1,
+      "proof_checks": 42,
+      "ordinary_dependency_rules": 3,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 142,
+          "High failure (signaled)": 4
+        },
+        "Z3": {
+          "Valid": 146
+        },
+        "altergo": {
+          "Valid": 141,
+          "High failure (signaled)": 3,
+          "High failure (unrecognized prover answer)": 2
+        },
+        "Trivial": {
+          "Valid": 18
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T143148-d52f4e1343f2/events.jsonl.gz": "70825dce946246e99edcd0cc5e991b59cd29ad57559ab6114a0142be6def2fa3",
+        "20261204T143148-d52f4e1343f2/native.log.gz": "3b510d8688bfd12dca331dc5476fdc0ffade3ef8a4bdddee69081032b70d8c21",
+        "20261204T143148-d52f4e1343f2/silver_library_reports.spark.gz": "0e41fe3ef53292af0c32f4b5018be023f2e9284476ecf5c533350b42539541f2",
+        "20261204T143148-d52f4e1343f2/gnatprove.out.gz": "53b2237f7f760b6b1232e28adecd88cf2882b1337d02de8126e42903a982d4d6"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Mixed_Dependencies",
+      "declaration": 5574,
+      "run_id": "20261204T143533-ee618fc51a45",
+      "prepared_fingerprint": "694fbcdbc732cc950d6142b57bf810d83faf370f37f78aa84a130a79fbcc4bcc",
+      "started_at": "2026-12-04T14:35:40.596177+00:00",
+      "finished_at": "2026-12-04T14:37:54.845109+00:00",
+      "duration_seconds": 134.271498062,
+      "analysis": "all",
+      "flow_checks": 1,
+      "proof_checks": 33,
+      "ordinary_dependency_rules": 3,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 80
+        },
+        "Z3": {
+          "Valid": 80
+        },
+        "altergo": {
+          "Valid": 74,
+          "High failure (signaled)": 6
+        },
+        "Trivial": {
+          "Valid": 6
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T143533-ee618fc51a45/events.jsonl.gz": "b3e740ee2ba0889b97c9dc62416880e65363a6231560c8e7e2d236e80c72d8f6",
+        "20261204T143533-ee618fc51a45/native.log.gz": "a471d80ea3729b6c98a2257c97758c7aea879a3d5601166f3a9bc31423dce2cd",
+        "20261204T143533-ee618fc51a45/silver_library_reports.spark.gz": "32c653c9e76b121edaa981375d0b285651e27a156fbf350be56705ebed414750",
+        "20261204T143533-ee618fc51a45/gnatprove.out.gz": "6026f573d63edcd62702a2cfaf0a43efc683088fad77b49656ce28c65b44e4f4"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Dependency_Checks_Agree",
+      "declaration": 5940,
+      "run_id": "20261204T143755-e615391abe80",
+      "prepared_fingerprint": "da930eb050d7d8589b8e3f263f7b0e1b85e1f1fd7e62e054df8e75b0f4691b8f",
+      "started_at": "2026-12-04T14:38:01.873301+00:00",
+      "finished_at": "2026-12-04T14:38:52.593187+00:00",
+      "duration_seconds": 50.742669128,
+      "analysis": "all",
+      "flow_checks": 1,
+      "proof_checks": 11,
+      "ordinary_dependency_rules": 3,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 34
+        },
+        "Z3": {
+          "Valid": 34
+        },
+        "altergo": {
+          "Valid": 33,
+          "High failure (signaled)": 1
+        },
+        "Trivial": {
+          "Valid": 2
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T143755-e615391abe80/events.jsonl.gz": "cbc69b02a7f498a5633cbd5a7b52b3af46197a4d3879c1e5526530062f7bcbda",
+        "20261204T143755-e615391abe80/native.log.gz": "eb1a5a581ba9cda1d6604296f9cb09a661db2f12690c28c158dd0bdd749c07d4",
+        "20261204T143755-e615391abe80/silver_library_reports.spark.gz": "be8b04cdb1952d403c028577dd13e8f8b23804df5ecb1798fef1620a1e6e3b43",
+        "20261204T143755-e615391abe80/gnatprove.out.gz": "67f541b5c5998d9c54dd7a54bb0ec0c938896f5787dbd5518232848a4f6f8ccd"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Mixed_Object",
+      "declaration": 5800,
+      "run_id": "20261204T143852-c83f0ab8c61a",
+      "prepared_fingerprint": "9ca64f8957a616104ef8d3e1f0f5f54cc23e56dfd304367e90cf874472b28491",
+      "started_at": "2026-12-04T14:38:59.523654+00:00",
+      "finished_at": "2026-12-04T14:44:31.400801+00:00",
+      "duration_seconds": 331.899618464,
+      "analysis": "all",
+      "flow_checks": 1,
+      "proof_checks": 56,
+      "ordinary_dependency_rules": 3,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 265
+        },
+        "Z3": {
+          "Valid": 265
+        },
+        "altergo": {
+          "Valid": 254,
+          "High failure (signaled)": 10,
+          "High failure (unrecognized prover answer)": 1
+        },
+        "Trivial": {
+          "Valid": 21
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T143852-c83f0ab8c61a/events.jsonl.gz": "eeb63b17d02d27b62281bfda7d26c1846a5f6fc83d605500aa3c4b6f58836709",
+        "20261204T143852-c83f0ab8c61a/native.log.gz": "41123318eda48f369949fa0b2f50f863dd5e9b9c30d14ba6f65b35d56c2f5c00",
+        "20261204T143852-c83f0ab8c61a/silver_library_reports.spark.gz": "edd0f95c89eb689725ef3cae240bd095d4c23f47127b15ba6ec69492c88d39a1",
+        "20261204T143852-c83f0ab8c61a/gnatprove.out.gz": "5a441edb0706761ec454ec014a6ba0b79c7231801727caa297ec386ee36ff016"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Audit_Normalized_Report",
+      "declaration": 5974,
+      "run_id": "20261204T144431-2b9688d24e68",
+      "prepared_fingerprint": "9e629a6caff6e6bea73841cd9391cd6839031a4af99f36001040022130cc3628",
+      "started_at": "2026-12-04T14:44:45.056740+00:00",
+      "finished_at": "2026-12-04T14:48:34.069430+00:00",
+      "duration_seconds": 229.035466033,
+      "analysis": "all",
+      "flow_checks": 6,
+      "proof_checks": 52,
+      "ordinary_dependency_rules": 2,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 111,
+          "High failure (signaled)": 20
+        },
+        "Z3": {
+          "Valid": 131
+        },
+        "altergo": {
+          "Valid": 110,
+          "High failure (signaled)": 17,
+          "High failure (unrecognized prover answer)": 4
+        },
+        "Trivial": {
+          "Valid": 3
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T144431-2b9688d24e68/events.jsonl.gz": "ae04922c50fd779b370ae3d323cadbb05262a41268c043cadf653b251e330bd8",
+        "20261204T144431-2b9688d24e68/native.log.gz": "04d3ea0a6d2ec15dd84f337df4c8ef39decb91ca275c8f67f80064a423195e7c",
+        "20261204T144431-2b9688d24e68/silver_library_reports.spark.gz": "3c76f3b6af79737653bf76521ba23d5d9366137ebd6b1b1873499b518777b81d",
+        "20261204T144431-2b9688d24e68/gnatprove.out.gz": "9181f69a27812f8b96ee580d0dd4f6c9703fc258a872371c573ecee737656b4e"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Audit_Rebased_Report",
+      "declaration": 6068,
+      "run_id": "20261204T144834-32e03c2f1f4c",
+      "prepared_fingerprint": "3324aeefedf813c8b1b76663931e17ae6761e0a4ab83bbff06885a23888b2032",
+      "started_at": "2026-12-04T14:48:40.577679+00:00",
+      "finished_at": "2026-12-04T14:49:35.158432+00:00",
+      "duration_seconds": 54.603593401,
+      "analysis": "all",
+      "flow_checks": 1,
+      "proof_checks": 6,
+      "ordinary_dependency_rules": 2,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 16
+        },
+        "Z3": {
+          "Valid": 16
+        },
+        "altergo": {
+          "Valid": 12,
+          "High failure (signaled)": 4
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T144834-32e03c2f1f4c/events.jsonl.gz": "6e329555bd3700eed5e5adc009dbc4c7439f05ce16aa1ea9a3ce7ab5e3bed4b1",
+        "20261204T144834-32e03c2f1f4c/native.log.gz": "2150a4c84c4d7aa3b0f645bbcbde3b101f4efa87afd8f92c58aac18b5e7ab507",
+        "20261204T144834-32e03c2f1f4c/silver_library_reports.spark.gz": "0efd1ddab3a5dde0c2d8e47d5ff30e8f1fcab3a1f3e5a1fb3b3aab40d7d5aa38",
+        "20261204T144834-32e03c2f1f4c/gnatprove.out.gz": "400d8040e2f937474be9218858a11c200fa3495350c71c9a64ea95fc786af8e2"
+      }
+    },
+    {
+      "name": "Silver_Library_Reports.Audit_Report",
+      "declaration": 6079,
+      "run_id": "20261204T144935-4c636d820f12",
+      "prepared_fingerprint": "4a7ff4c1aaff4ffee41b652ec394d5cab8ce99a82ccd93de825423fa9db6ee42",
+      "started_at": "2026-12-04T14:49:41.879984+00:00",
+      "finished_at": "2026-12-04T14:50:22.277245+00:00",
+      "duration_seconds": 40.420409389,
+      "analysis": "all",
+      "flow_checks": 1,
+      "proof_checks": 3,
+      "ordinary_dependency_rules": 2,
+      "skip_flow_proof": [],
+      "skip_proof": [],
+      "pragma_assume": [],
+      "prover_outcomes": {
+        "CVC5": {
+          "Valid": 9
+        },
+        "Z3": {
+          "Valid": 9
+        },
+        "altergo": {
+          "Valid": 4,
+          "High failure (signaled)": 5
+        }
+      },
+      "retained_uncompressed_sha256": {
+        "20261204T144935-4c636d820f12/events.jsonl.gz": "611da2b19f20ed04ddde395ad9ccb64cb94b690a067e7907274d21a8d2502499",
+        "20261204T144935-4c636d820f12/native.log.gz": "68b70dbbd6695526b2fd79c1bbdb38f290465a55366da9552ceadd7398ef1b2b",
+        "20261204T144935-4c636d820f12/silver_library_reports.spark.gz": "5e4a914037dc88931277f9ed62c63d8772f1b086ef8f2410ca6c13cd0c7fa606",
+        "20261204T144935-4c636d820f12/gnatprove.out.gz": "b2ed79387774021a7004e070dcef5c1e8b1b8486c735fa148c534e716da04959"
+      }
+    }
+  ]
+}

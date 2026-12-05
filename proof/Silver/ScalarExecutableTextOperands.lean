@@ -33,8 +33,9 @@ def OperandBounds (ctx : ParseContext) (static reached : Bodies) (store : TextSt
     TableBounds ctx static reached store state v.value.entries
 
 theorem textEntries {file : OriginalFile} {ctx : ParseContext} {g : Grammar file.prefixBytes IntegerOperand} {p v kind}
+    {P : Entry ExpressionActual → Prop}
     (original : (textGrammar ctx g kind).At p v) (bounded : p ≤ file.prefixBytes.length + 1)
-    (sites : EntryGrammar (HeaderEntry file.prefixBytes ctx.names) g) : EntriesAt (HeaderEntry file.prefixBytes ctx.names) v.value.entries := by
+    (sites : EntryGrammar P g) : EntriesAt P v.value.entries := by
   have parsed := textGrammar_original bounded (((textGrammar ctx g kind).recognizes bounded).mpr original)
   have parts := parsed.source.parts bounded
   rw [parsed.entries]
@@ -93,7 +94,7 @@ theorem outputBoundsAt {file : OriginalFile} {ctx catalog static reached store s
       payload.emit ctx reached state = some (payload.op.effect bytes) := by
   obtain ⟨start, bounded, original⟩ := source.operand
   obtain ⟨checks, checked, _⟩ := source.checked.1
-  obtain ⟨length, inferred, _, _, fits, _, _⟩ := payload.checked checked
+  obtain ⟨length, inferred, _, fits, _, _⟩ := payload.checked checked
   obtain ⟨_, permits⟩ := allowed.2.2
   obtain ⟨bytes, operand⟩ := runtime.operandAt original start bounded integers sites
     path allowed inferred (fun n within => Nat.le_trans within.2.2 (fitsLengthSummary_sound permits.1 within fits))

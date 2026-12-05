@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarInitializerSourceDeclarations
+public import Silver.ScalarInitializerDeclarationObservations
 public import Silver.ScalarInitializerReaderFlags
 public import Silver.ComposeScalarDeclarations
 public import Silver.PredicateBodyScanner
@@ -229,7 +230,11 @@ def readIntegerDeclaration (file : OriginalFile) (arguments : Bool) (state : Com
   else none
 
 def IntegerDeclarationRead.nextState (read : IntegerDeclarationRead) (caller : Caller) (state : Compose.ParserState) : Compose.ParserState :=
-  {state with position := read.following, scalarNames := state.scalarNames ++ [read.head.binding caller read.value]}
+  {state with
+    position := read.following
+    directUses := state.directUses.withValidityQuery
+      (ReadEffects.queries (.integer read.value.original.value.term) read.value.original.value.entries)
+    scalarNames := state.scalarNames ++ [read.head.binding caller read.value]}
 
 def IntegerDeclarationRead.row (file : OriginalFile) (state : Compose.ParserState) (s : Scope) (read : IntegerDeclarationRead) : Declaration :=
   originalInteger file ⟨state.position, read.following⟩ s (state.scalarNames.length + 1)

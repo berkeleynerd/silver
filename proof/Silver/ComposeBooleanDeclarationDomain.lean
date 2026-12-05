@@ -27,14 +27,16 @@ def toNative (context : BooleanDeclarationNative.Context) : Native.Context :=
     context.declarationCount, context.arrayNames, context.subtypeHiding, context.booleanNames,
     context.trueHidden, context.falseHidden, context.elaborating, context.maskFirst, context.maskAfter,
     context.pure, context.integerHidden, context.arrayTypes,
-    context.contextFirst, context.packageFirst, context.packageAfter⟩
+    context.contextFirst, context.packageFirst, context.packageAfter,
+    context.ioHidden, context.argumentsHidden, context.procedureEffects⟩
 
 def fromNative (context : Native.Context) : BooleanDeclarationNative.Context :=
   ⟨context.names, context.dynamicFirst, context.dynamicAfter, context.scalarNames,
     context.declarationCount, context.arrayNames, context.subtypeHiding, context.booleanNames,
     context.trueHidden, context.falseHidden, context.elaborating, context.maskFirst, context.maskAfter,
     context.pure, context.integerHidden, context.arrayTypes,
-    context.contextFirst, context.packageFirst, context.packageAfter⟩
+    context.contextFirst, context.packageFirst, context.packageAfter,
+    context.ioHidden, context.argumentsHidden, context.procedureEffects⟩
 
 @[simp] theorem toNative_model (context : BooleanDeclarationNative.Context) :
     (toNative context).model = context.model := rfl

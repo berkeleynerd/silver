@@ -64,7 +64,7 @@ theorem main_conditional_composed {readers : Readers} {environment : Application
         prior arm code)
     (otherwise : Statement.ElseCodeAt (sourceReaders readers).statement source
       (checkedChild environment (sourceReaders readers) source) state alternative)
-    (alternativeForm : StatementsWellFormed source.context.hasArguments source.context.names.shape alternative
+    (alternativeForm : StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape alternative
       (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames)))
     (alternativeCheck : checkStatements source.context.names.shape source.context.analysis
       (source.context.flow state.value.scan.facts) alternative

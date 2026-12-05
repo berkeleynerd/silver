@@ -9,7 +9,7 @@ public import Silver.ComposeStoredArrays
 @[expose] public section
 
 namespace Silver.Compose
-open Expressions
+open _root_.Silver.Compose.Expressions
 
 attribute [local irreducible] ScalarExpression.ArrayGrammar.read
 

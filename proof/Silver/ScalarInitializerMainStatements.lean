@@ -99,7 +99,8 @@ theorem AtBegin.blockAt {p args initial stores read final rows checks inherited}
     (source : AtBegin p args initial stores read final rows checks inherited) (valid : p.file.Valid)
     (typed : p.library.Typed) (earlier : ∀ state ∈ p.library.states, state.name.first < p.file.first)
     (library : RoutineLibrary) (members : library.effects = ApplicationPackageCalls.completedEnvironment p.library)
-    (localOn : library.environment.LocalOn library.effects) (kind : BodyKind) (assigned output : Bool)
+    (localOn : library.environment.LocalOn library.effects) (slots : PackageNative.ProcedureSlots p.library library)
+    (kind : BodyKind) (assigned output : Bool)
     (accepted : (mainScan p.file kind (bodyEntry p.file read assigned output) p.library).scan.position ≠ 0) :
     let start := bodyEntry p.file read assigned output
     let env : Statements.Environment := ⟨final.functions, final.procedures, library⟩
@@ -112,7 +113,7 @@ theorem AtBegin.blockAt {p args initial stores read final rows checks inherited}
   let tables := ControlNative.Ordinary.atCatalog raw.sources.bodies scope.catalog static
   let machine := statementMachine p.file (Adapter.contextOf start) tables
   let after := kind.invoke machine scope input .endOnly true
-  obtain ⟨same, matched⟩ := source.statementTables library members localOn (initialState p.library.stateSchema) assigned output
+  obtain ⟨same, matched⟩ := source.statementTables library members localOn slots (initialState p.library.stateSchema) assigned output
   have equal : mainScan p.file kind start p.library = after := by
     unfold mainScan statementTail
     rw [show CatalogOperands.fileAt p.file p.file.prefixBytes = p.file from ite_eq_left rfl]
@@ -145,8 +146,9 @@ theorem BlockAt.execute {file start info env after code kind} (block : BlockAt f
     let c := contextOf start
     (∃ checks, code.check c localLayout (env.functions.bodies (initialState info.stateSchema)) (c.flow (bodyOf start).facts) =
       some ⟨c.flow after.scan.facts, checks⟩ ∧ discharged checks = true) ∧
-    ∃ out, code.run c env localLayout runtime = some out ∧ out.Fits c localLayout info.stateSchema (c.flow after.scan.facts) :=
-  ⟨block.source.checked block.readers, block.source.executed block.readers prefixValid callable block.calls valid
-    (mainLayout ..) fit block.binders⟩
+    ∃ out, code.run c env localLayout runtime = some out ∧ out.Fits c localLayout info.stateSchema (c.flow after.scan.facts) ∧
+      Loops.Progress c.analysis localLayout runtime out after.scan.outputOnInvalid :=
+  ⟨block.source.checked block.readers, block.source.executedWithEffects block.readers prefixValid callable block.calls valid
+    (mainLayout ..) fit block.binders (fun quiet => quiet)⟩
 
 end Silver.ScalarFunctions.Initializers.MainPhysical

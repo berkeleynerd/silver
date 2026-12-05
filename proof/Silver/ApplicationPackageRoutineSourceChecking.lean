@@ -49,8 +49,15 @@ theorem original_results {reader : BooleanElaboration.Native.Reader} {calls : Co
   obtain ⟨read⟩ := completion_body_read frames.executed present
   cases kind : (frames.signature.info.routineAt (info.completed + 1)).kind with
   | function =>
+    have context : frames.bodySource.context = completionContextOf (declarationReaders reader calls) frames.outputs.body := by
+      change completionContextOf _ _ (decide ((frames.signature.info.routineAt (info.completed + 1)).kind = .procedure)) = _
+      rw [kind, show decide (PackageBindings.RoutineKind.function = .procedure) = false by decide]
+    have domain : NativeDomain
+        ⟨text, frames.bodySource.context, frames.dispatched, frames.signature.info, {}, {}⟩ := legal
+    have closed := frames.closed_context tables
+    rw [context] at domain closed ⊢
     obtain ⟨value, source, readable, scalar, checked, _, _⟩ :=
-      function_results read rfl returned legal (frames.closed_context tables) kind
+      function_results read rfl returned domain closed kind
     refine ⟨[value], .function kind source, ?_, ?_, checked⟩
     · intro seen member
       have same := List.mem_singleton.mp member
@@ -95,6 +102,16 @@ def RoutineCode.definition {reader calls text globals info result readers}
   body := source.body
   results := source.results
 
+/-- The body context and the semantic signature select the same procedure mode
+from the original completion's routine declaration. -/
+theorem RoutineCode.procedureEffects {reader calls text globals info result readers}
+    {frames : CompletionFrames (declarationReaders reader calls) text globals info result}
+    (source : RoutineCode frames readers) (specRows : List SpecificationItem) :
+    (source.definition specRows).signature.procedureSignature.isSome = frames.bodySource.context.procedureEffects := by
+  let item := frames.signature.info.routineAt (info.completed + 1)
+  change (item.signature frames.signature.info).procedureSignature.isSome = decide (item.kind = .procedure)
+  cases kind : item.kind <;> simp [PackageBindings.Routine.signature, kind, RoutineSignature.procedureSignature]
+
 def RoutineCode.phases {reader calls text globals info result readers}
     {frames : CompletionFrames (declarationReaders reader calls) text globals info result}
     (source : RoutineCode frames readers) (specRows : List SpecificationItem) : InitializerPhases :=
@@ -138,7 +155,7 @@ theorem original_routine {reader : BooleanElaboration.Native.Reader}
     {readers : Readers} (equations : Equations (sourceReaders readers) NativeDomain)
     (tail : calls.applicationTail = (sourceReaders readers).statement.applicationTail)
     (actual : calls.actualAfter = Predicate.actualAfter)
-    (flow : calls.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts context.hasArguments))
+    (flow : calls.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts (context.hasArguments || context.procedureEffects)))
     (returned : calls.functionReturnAfter = functionReturnAfter) :
     ∃ source : RoutineCode frames readers, (source.entry specRows).Form frames.signature.info.stateSchema ∧
       ∃ initialized after,
@@ -178,14 +195,20 @@ theorem original_routine {reader : BooleanElaboration.Native.Reader}
       ?_, bodyChecked.binders, ?_, resultReadable⟩
     · exact declaredEq.trans (congrArg (fun ranges : SharedRanges => ranges.view
         (layout text.length frames.signature.info frames.bodySource.context)) domainEq)
-    · change StatementsWellFormed false Bindings.emptyShape body
+    · rw [source.procedureEffects specRows]
+      change StatementsWellFormed frames.bodySource.context.procedureEffects Bindings.emptyShape body
         (ArrayBindings.booleanAnalysis frames.bodySource.context.arrayNames
           (BooleanBindings.analysis frames.bodySource.context.booleanNames))
-      simpa only [closed.noArguments, shape] using bodyChecked.form
+      simpa only [ParseContext.argumentEffectsAllowed, closed.noArguments, Bool.false_or, shape] using bodyChecked.form
   have entered : (source.definition specRows).bodyEntry initialized.body =
       frames.bodySource.context.flow frames.bodySource.input.scan.facts := by
     rw [frames.initial_flow tables]
-    exact congrArg (fun ranges => Flow.mk ScalarFunctions.entryContext ranges) declaredEq.symm
+    let item := frames.signature.info.routineAt (info.completed + 1)
+    have mode : (item.signature frames.signature.info).procedureSignature.isSome =
+        decide (item.kind = .procedure) := source.procedureEffects specRows
+    change Flow.mk (initialFacts (item.signature frames.signature.info).procedureSignature.isSome) _ = _
+    rw [mode]
+    exact congrArg (fun ranges => Flow.mk (initialFacts (decide (item.kind = .procedure))) ranges) declaredEq.symm
   have bodyCheck := bodyChecked.check
   change checkPackageStatements (ApplicationPackageCalls.completedEnvironment frames.signature.info)
     (source.definition specRows).layout source.context.analysis

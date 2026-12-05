@@ -39,7 +39,7 @@ theorem decoded_arm_source {calls : Calls} {source : Input} {prior : Arms} {read
     (bounded : prior.value.scan.facts.path.Bounded)
     (childSource : child (thenInput calls source prior (conditionFor calls source prior)) .arm body read.branch)
     (nonempty : body ≠ [])
-    (wellFormed : StatementsWellFormed source.context.hasArguments source.context.names.shape body
+    (wellFormed : StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape body
       (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames)))
     (checked : checker.check
       (source.context.flow (thenInput calls source prior (conditionFor calls source prior)).scan.facts) body =
@@ -74,12 +74,12 @@ theorem else_source_checked {calls : Calls} {source : Input} {child : ChildReadi
     (decode : elsePosition calls source state ≠ 0 →
       ∃ body, child (atPosition state.value (elsePosition calls source state)) .endOnly body
           (elseResult calls source state) ∧
-        StatementsWellFormed source.context.hasArguments source.context.names.shape body
+        StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape body
           (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames)) ∧
         checker.check (source.context.flow (atPosition state.value (elsePosition calls source state)).scan.facts) body =
           some (source.context.flow (elseResult calls source state).scan.facts)) :
     ∃ body, ElseCodeAt calls source child state body ∧
-      StatementsWellFormed source.context.hasArguments source.context.names.shape body
+      StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape body
         (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames)) ∧
       checker.check (source.context.flow state.value.scan.facts) body =
         some (source.context.flow (elseResult calls source state).scan.facts) := by

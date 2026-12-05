@@ -200,12 +200,12 @@ private theorem level {file : OriginalFile} {ctx catalog mask model bodies lengt
   intro facts p r source
   let leaves := reachedFlags file ctx catalog mask mode (fun f => (args f).input mode) (previous.integer .noElements) model bodies
   have leafIn : ConditionsIn ctx leaves := fun read => flagsIn (argsIn _ mode) (prior.integers .noElements _) read.1
-  have fallback : ConditionsIn ctx (leaves.fallback (validityPrimary file.prefixBytes ctx)) := by
+  have fallback : ConditionsIn ctx (leaves.fallback (validityPrimary file.prefixBytes ctx mask)) := by
     rintro facts p r (read | ⟨_, valid⟩)
     · exact leafIn read
     · obtain ⟨_, _, _, rfl⟩ := valid
       exact ⟨trivial, noEntries⟩
-  have primary : ConditionsIn ctx (conditionGroups (leaves.fallback (validityPrimary file.prefixBytes ctx))
+  have primary : ConditionsIn ctx (conditionGroups (leaves.fallback (validityPrimary file.prefixBytes ctx mask))
       (previous.condition mode)) := groupedIn fallback (prior.conditions mode)
   cases choice : relationKind file ctx catalog mask p
   all_goals simp only [ConditionGrammar.selected, choice] at source

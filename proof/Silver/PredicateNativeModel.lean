@@ -44,7 +44,6 @@ def modelCalls : Calls where
     Compose.characterAt text position names scalarNames arrays initials elaborating
   characterCondition := fun text context position facts initials => Predicate.characterCondition text context.model position facts initials
   xorFree := Predicate.xorFree
-  callAfter := fun text names position operation scalarNames arrays hidden booleans contextFirst packageFirst packageAfter => Compose.callAfter text names position operation scalarNames arrays hidden booleans contextFirst packageFirst packageAfter
   equalName := Named.equalName
   nameIs := fun text first after word => Named.nameIs text first after (word.toList.map Char.toNat)
   arrayLookup := fun text names => ArrayBindings.lookup text names.items
@@ -163,7 +162,8 @@ theorem model_primary_equation (text : Source) (context : Context) (position : N
         (model_fixed_advances text position "(" false bounded (by decide) found)
       simp [found, advanced]
     · simp only [found, ↓reduceIte]
-      simp [Context.model, ParseContext.validityHidden, ParseContext.arrayTable, Context.arrayTable]
+      cases args : context.dynamicFirst <;> cases effects : context.procedureEffects <;>
+        simp [Context.model, ParseContext.argumentEffectsAllowed, args, effects, maskedOperand_noName]
 
 theorem model_booleanFactor_equation (text : Source) (context : Context) (position : Nat)
     (facts : ActiveFlow) (initials : ArrayBindings.Initials) (bounded : position ≤ text.length + 1) :

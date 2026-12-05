@@ -1,0 +1,133 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261205T002607-d0e657dccbd1",
+      "commit": "ba5410e98ce463de465fb6ff7c01ed514798173d",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 15.509143663,
+      "cpu_affinity": [
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        },
+        "workers": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        }
+      },
+      "targets": [
+        "Silver.PredicateConditionAdmission",
+        "Silver.PredicateConditionReadings",
+        "Silver.PredicateConditionSound",
+        "Silver.PredicateConditionValidity",
+        "Silver.PredicateParseContext",
+        "Silver.ProcedureContextOperations"
+      ],
+      "input_files_matched_to_commit": 2668,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261205T002607-d0e657dccbd1/wrapper.log.gz",
+          "content_sha256": "d9951939651f32fb1298320186b1020b553699521d0b86bb7f986a9e22aeb2e6",
+          "gzip_sha256": "38ab9e2b6e4811b80d094d5c7680869bb17495591e94957e104946fb68256d3d"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261205T002607-d0e657dccbd1/lean-focused.log.gz",
+          "content_sha256": "18b7b550fbd57b73cb08672f70e76c854604017efea98c768eff02e2dbe720e7",
+          "gzip_sha256": "d22f643eede9663562835d335a2d52f2d295261a821fbadcf3276840787f516f"
+        },
+        "events.jsonl": {
+          "path": "runs/20261205T002607-d0e657dccbd1/events.jsonl.gz",
+          "content_sha256": "73f9aabc1aa93250824fbbe4401a5513e2fba129876b01535589d55550b0b623",
+          "gzip_sha256": "12706c2e2c65248e69464e3318294d879efcd5c6436d208d0943ffb0669ef7ba"
+        }
+      },
+      "errors": [
+        "error: Silver/ProcedureContextOperations.lean:124:16: This simp argument is unused:",
+        "error: Silver/ProcedureContextOperations.lean:124:19: This simp argument is unused:",
+        "error: Silver/ProcedureContextOperations.lean:124:25: This simp argument is unused:"
+      ]
+    },
+    {
+      "run": "20261205T002809-2cd546709a91",
+      "commit": "a150b41efc8915257bf8951ca2c6a276e7317cba",
+      "terminal": "success",
+      "wrapper_exit": 0,
+      "elapsed_seconds": 80.330952766,
+      "cpu_affinity": [
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        },
+        "workers": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        }
+      },
+      "targets": [
+        "Silver.PredicateConditionAdmission",
+        "Silver.PredicateConditionReadings",
+        "Silver.PredicateConditionSound",
+        "Silver.PredicateConditionValidity",
+        "Silver.PredicateParseContext",
+        "Silver.ProcedureContextOperations"
+      ],
+      "input_files_matched_to_commit": 2668,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261205T002809-2cd546709a91/wrapper.log.gz",
+          "content_sha256": "eacfb08748f5073c53292eb2f6757536611e252d3c2420bdb53ede41d36559fe",
+          "gzip_sha256": "d8311deec05a8fce5fb600daef612dc31695bab1172f666795fb438d7cba453d"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261205T002809-2cd546709a91/lean-focused.log.gz",
+          "content_sha256": "0330f01cbff09a75e48802caa7ac1c2023cba16228aea94567ba5e46fbb199d4",
+          "gzip_sha256": "331d949aa041cb924ea1a0ee93f0bab1d21afa9b77e3a9bfdc70cf74caede584"
+        },
+        "events.jsonl": {
+          "path": "runs/20261205T002809-2cd546709a91/events.jsonl.gz",
+          "content_sha256": "023f0166cb76c10f153f220fb322f39549923de65e2794f33e9fcc1b48ebc3fa",
+          "gzip_sha256": "7e76f60e1151825265b8d9f72f2e77935e57c7cbcb8b8341daf9fa7d2c0e49ca"
+        },
+        "lean-focused-evidence.json": {
+          "path": "runs/20261205T002809-2cd546709a91/lean-focused-evidence.json.gz",
+          "content_sha256": "70164c9e80377225a25808aae4b0c2d51de8024fbebc97ea208f117794428dfb",
+          "gzip_sha256": "a1c669e65acc829a4fe8be9dbe681e11e6dd3501702dc5ad18c6fee0fa3aaa88"
+        }
+      },
+      "errors": [],
+      "audit": "passed",
+      "audited_modules": 142,
+      "audited_declarations": 15538,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inputs_digest_sha256": "d6c94b52f6386f14f3de3907b9bdc41bd96d898889e84574e42a9cf8d117cecf"
+    }
+  ]
+}

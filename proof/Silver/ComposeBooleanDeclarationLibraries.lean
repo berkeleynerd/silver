@@ -110,6 +110,7 @@ theorem imports_meaning {imports composed condition}
   · dsimp only
     obtain ⟨library, initial, meaning, verified, linked⟩ := links.initial
     rw [linked, Adapter.Environment.initialCall_interpreted library meaning initial verified _ scalars.1]
+    simp only [Adapter.initialFlow, toNative, elaborationContext, modelImports, contextOf, Bool.or_false]
     change ActiveFlow.initial state.scalarNames (initialFacts (decide (state.dynamicFirst ≠ 0))) =
       booleanDeclarationFacts state
     simp only [initialFacts, booleanDeclarationFacts, decide_eq_true_eq]
@@ -152,9 +153,10 @@ theorem model_links : Links modelImports Compose.Expressions.modelCalls Native.m
     rw [Adapter.Environment.initialCall, FlowSourceBridge.initial_storage_active _ FlowSourceBridge.model_calls_meaning]
     simp only [Adapter.Environment.flowContext, FlowSourceBridge.ofNames_active, toNative]
     change initialFlow context = ActiveFlow.initial context.scalarNames
-      (FlowSourceBridge.initialPath (decide (context.dynamicFirst ≠ 0)))
-    by_cases active : context.dynamicFirst ≠ 0 <;>
-      simp [initialFlow, FlowSourceBridge.initialPath, active] <;> rfl
+      (FlowSourceBridge.initialPath (decide (context.dynamicFirst ≠ 0) || context.procedureEffects))
+    cases effects : context.procedureEffects <;>
+      by_cases active : context.dynamicFirst ≠ 0 <;>
+      simp [initialFlow, FlowSourceBridge.initialPath, active, effects] <;> rfl
   worker := by
     refine ⟨Native.Workers.modelOutputs Native.modelCalls,
       Native.Workers.model_refinement Native.workerInput Native.workerChainInput Native.modelCalls, ?_⟩

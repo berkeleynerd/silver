@@ -72,7 +72,7 @@ def appendHeader : List String :=
 
 def formalRecord : List String := expectedTokens "record Spec_Name, Body_Name : Name_Span := No_Name; Spec_Type_Name, Body_Type_Name : Name_Span := No_Name; Kind : Silver_Function_Bindings.Scalar_Kind := Silver_Function_Bindings.Integer_Kind; Bounds : Silver_Scalars.Interval := Silver_Scalars.Empty; Type_Identity : Type_Id := Integer_Type; Mode : Silver_Procedure_Bindings.Parameter_Mode := Silver_Procedure_Bindings.Input; end record"
 
-def routineRecord : List String := expectedTokens "record Kind : Routine_Kind := Procedure_Routine; Spec_Name, Body_Name : Name_Span := No_Name; Spec_First, Spec_After : Literal_Position := 0; Body_First, Body_After : Literal_Position := 0; Formal_First : Formal_Count_Type := 0; Count : Formal_Count_Type := 0; Result_Kind : Silver_Function_Bindings.Scalar_Kind := Silver_Function_Bindings.Integer_Kind; Result_Bounds : Silver_Scalars.Interval := Silver_Scalars.Empty; Result_Type_Identity : Type_Id := Integer_Type; Spec_Result_Name, Body_Result_Name : Name_Span := No_Name; May_Read, May_Write : State_Set := Empty_State_Set; Assigned : Boolean := False; end record"
+def routineRecord : List String := expectedTokens "record Kind : Routine_Kind := Procedure_Routine; Spec_Name, Body_Name : Name_Span := No_Name; Spec_First, Spec_After : Literal_Position := 0; Body_First, Body_After : Literal_Position := 0; Formal_First : Formal_Count_Type := 0; Count : Formal_Count_Type := 0; Result_Kind : Silver_Function_Bindings.Scalar_Kind := Silver_Function_Bindings.Integer_Kind; Result_Bounds : Silver_Scalars.Interval := Silver_Scalars.Empty; Result_Type_Identity : Type_Id := Integer_Type; Spec_Result_Name, Body_Result_Name : Name_Span := No_Name; May_Read, May_Write : State_Set := Empty_State_Set; Effects : Silver_Procedure_Bindings.Effect_Summary := Silver_Procedure_Bindings.No_Effects; Assigned : Boolean := False; end record"
 
 def exportItemRecord : List String := expectedTokens "record Name : Name_Span := No_Name; Kind : Export_Kind := Integer_Subtype; Bounds : Silver_Scalars.Interval := Silver_Scalars.Empty; Type_Name : Name_Span := No_Name; Type_Identity : Type_Id := Integer_Type; Initializer_First, Initializer_After : Literal_Position := 0; Boolean_Value : Boolean := False; end record"
 
@@ -84,6 +84,25 @@ structure SignatureChecked (profile packages : List String) : Prop where
   routineType : Silver.Lexical.SourceBridge.recordDeclaration "routine" packages = some routineRecord
   formalType : Silver.Lexical.SourceBridge.recordDeclaration "formal" packages = some formalRecord
   appendSource : procedureHeader "append_package_formal" "is" profile = some appendHeader
+
+def InitialRoutineEffects (info : PackageBindings.Metadata) (completing : Bool) : SignatureStart → Prop
+  | .returned result => result.info = info
+  | .ready state | .loop state => state.item.effectSummary =
+      if completing then (info.routineAt (info.completed + 1)).effectSummary else {}
+
+/-- A new specification starts with the native No_Effects value. The completion
+branch starts from the exact routine slot already in metadata. Rejections
+before either branch enters the formal loop preserve the original metadata. -/
+theorem SignatureChecked.initial_effects {profile packages} (source : SignatureChecked profile packages)
+    (calls : SignatureCalls) (text : Source) (outer : Compose.ParserState)
+    (info : PackageBindings.Metadata) (completing : Bool) :
+    Silver.Lexical.SourceBridge.recordDeclaration "routine" packages = some routineRecord ∧
+      "effects" ∈ ApplicationNative.PackageRecord.routine.fields ∧
+      InitialRoutineEffects info completing (signatureStart calls text outer info completing) := by
+  refine ⟨source.routineType, by decide, ?_⟩
+  cases completing <;> unfold signatureStart startSignatureBody <;>
+    simp only [Bool.false_eq_true, ↓reduceIte] <;>
+    repeat' first | rfl | split
 
 /-- Every execution of the selected signature body preserves Completed. In
 completion mode the routine table retains its length through partial failures. -/

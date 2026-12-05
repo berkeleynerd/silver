@@ -47,9 +47,9 @@ def read (text : Source) (ctx : ParseContext) (p : Nat) (integer : Nat → FullR
 
 /-- Retain every value/admission field and the full caller-state mask while
 comparing queries for different watched declarations. -/
-def unwatchedInteger (v : FullResult) : FullResult := ⟨v.toResult, ⟨v.reads.stateReads, false⟩⟩
+def unwatchedInteger (v : FullResult) : FullResult := ⟨v.toResult, v.reads.withoutWatch⟩
 
-def unwatchedAtom (v : Atom) : Atom := ⟨v.toValueResult, ⟨v.reads.stateReads, false⟩⟩
+def unwatchedAtom (v : Atom) : Atom := ⟨v.toValueResult, v.reads.withoutWatch⟩
 
 private theorem erase_if (test : Prop) [Decidable test] (yes no : Atom) :
     unwatchedAtom (if test then yes else no) = if test then unwatchedAtom yes else unwatchedAtom no := by
@@ -123,8 +123,8 @@ theorem erase_integer_watch (ctx : ReadEffects.Context) (watch : WatchedObject) 
     · cases found : v.value.term.infer (checkAt (expressionActualOps (callerAt ctx.names)) v.value.entries bodies) flow with
       | none => rfl
       | some bounds =>
-        exact congrArg (fun mask => (⟨⟨v.after, bounds, v.value.term.readCount, v.value.term.sourceStatic ctx.names.scalarNames⟩,
-          ⟨mask, false⟩⟩ : FullResult)) (ReadEffects.complete_watch ctx watch (.integer v.value.term) v.value.entries)
+        exact congrArg (fun reads => (⟨⟨v.after, bounds, v.value.term.readCount, v.value.term.sourceStatic ctx.names.scalarNames⟩,
+          reads⟩ : FullResult)) (ReadEffects.complete_unwatched ctx watch (.integer v.value.term) v.value.entries)
 
 noncomputable def reached (file : OriginalFile) (ctx : ParseContext) (catalog : Visibility.Catalog)
     (policy : NativeInput.Policy) (facts : ActiveFlow) (model : ActiveFlow → Flow) (bodies : Bodies)

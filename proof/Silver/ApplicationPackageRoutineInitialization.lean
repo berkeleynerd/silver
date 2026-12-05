@@ -608,7 +608,7 @@ theorem ValueCalls.boolean_initializer {text : Source} {base : ParserState} {out
   have readable : (booleanInitializer bound info base out condition).Readable := by
     refine ⟨meaning.grammatical, ?_⟩
     simpa only [LocalInitializer.Readable, booleanInitializer, ScalarFunctions.Actual.Readable,
-      booleanInitializerContext, noArguments, ne_eq, not_true_eq_false, decide_false,
+      ParseContext.argumentEffectsAllowed, booleanInitializerContext, noArguments, ne_eq, not_true_eq_false, decide_false,
       noStrings, empty_names_shape, noArrays, ArrayBindings.booleanAnalysis,
       ArrayBindings.booleanNames, List.filter_nil, List.any_nil, Bool.false_or,
       List.find?_nil] using meaning.readable
@@ -1103,7 +1103,7 @@ theorem OutputObject.initializer_checked {calls : CompletionCalls} {text : Sourc
     {info : PackageBindings.Metadata} {row : OutputObject} {value : ScalarFunctions.Actual}
     {ranges : SharedRanges}
     (context : calls.contextOf = Predicate.contextOf)
-    (flow : calls.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts context.hasArguments))
+    (flow : calls.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts (context.hasArguments || context.procedureEffects)))
     (framed : ReaderFrame text row.before.frame)
     (closed : ApplicationPackageRoutineClosedFrames.Closed row.before.frame)
     (source : ActualAt text (row.context calls) (row.valueFirst calls text)
@@ -1116,12 +1116,14 @@ theorem OutputObject.initializer_checked {calls : CompletionCalls} {text : Sourc
   have ctxEq : ctx = {Predicate.contextOf ⟨row.before.frame, false, false⟩ with declarationCount := 0} := by
     simp only [ctx, OutputObject.context, context]
   have noArguments : ctx.hasArguments = false := by
-    simp only [ctxEq, Predicate.contextOf, closed.dynamicFirst, ne_eq, not_true_eq_false, decide_false]
-  have noStrings : ctx.names = [] := by simpa only [ctxEq, Predicate.contextOf] using closed.names
-  have noArrays : ctx.arrayNames = [] := by simpa only [ctxEq, Predicate.contextOf] using closed.arrayNames
-  have pure : ctx.pure = true := by simpa only [ctxEq, Predicate.contextOf] using closed.pure
+    simp only [ctxEq, Predicate.contextOf, Predicate.contextFor, closed.dynamicFirst, ne_eq, not_true_eq_false, decide_false]
+  have noEffects : ctx.procedureEffects = false := by rw [ctxEq]; rfl
+  have noStrings : ctx.names = [] := by simpa only [ctxEq, Predicate.contextOf, Predicate.contextFor] using closed.names
+  have noArrays : ctx.arrayNames = [] := by simpa only [ctxEq, Predicate.contextOf, Predicate.contextFor] using closed.arrayNames
+  have pure : ctx.pure = true := by simpa only [ctxEq, Predicate.contextOf, Predicate.contextFor] using closed.pure
   have closedContext : ClosedFunctionContext ctx := ClosedFunctionContext.ofEmpty pure noArguments noStrings noArrays
   have scalar := actual_source_scalar closedContext source
+  rw [noEffects] at scalar
   have native := framed.native
   have full := native.ready.baseReady framed.typed.scalarCount
   have ready : ScalarMetadata.ContextReady ctx.scalarNames ctx.declarationCount ctx.elaborating := by
@@ -1131,19 +1133,19 @@ theorem OutputObject.initializer_checked {calls : CompletionCalls} {text : Sourc
     change index ≤ 0 at inside
     omega
   have normal : NamesNormal ctx.names := by
-    simpa only [ctxEq, Predicate.contextOf] using native.bounds.normal
+    simpa only [ctxEq, Predicate.contextOf, Predicate.contextFor] using native.bounds.normal
   have names : ValidNames text ctx.names := by
-    simpa only [ctxEq, Predicate.contextOf] using native.base.2.1
+    simpa only [ctxEq, Predicate.contextOf, Predicate.contextFor] using native.base.2.1
   have arrays : ctx.ArraysReady text := by
-    simpa only [ParseContext.ArraysReady, ParseContext.arrayTable, ctxEq, Predicate.contextOf,
+    simpa only [ParseContext.ArraysReady, ParseContext.arrayTable, ctxEq, Predicate.contextOf, Predicate.contextFor,
       ArrayBindings.Env.table] using native.base.arrays.1
   have compatible : ScalarMetadata.OverlayCompatible ctx.scalarNames ctx.declarationCount (calls.initialFlow ctx) := by
     rw [flow]
     exact ScalarMetadata.initial_compatible _ _ _
   have path : (calls.initialFlow ctx).path.Bounded := by
     rw [flow]
-    change (initialFacts ctx.hasArguments).Bounded
-    rw [noArguments]
+    change (initialFacts (ctx.hasArguments || ctx.procedureEffects)).Bounded
+    rw [noArguments, noEffects]
     exact Nat.zero_le _
   have meaning := actual_meaning normal names ready arrays compatible path source (fun impossible => False.elim (impossible rfl))
   have originalFlow : ctx.flow (calls.initialFlow ctx) =
@@ -1152,11 +1154,11 @@ theorem OutputObject.initializer_checked {calls : CompletionCalls} {text : Sourc
     simp only [ParseContext.flow, ActiveFlow.initial_model, noArrays, ArrayBindings.viewRanges,
       ArrayBindings.viewNames, List.map_nil, ArrayBindings.viewElaborating, List.any_nil,
       Bool.not_false, Bool.and_true, ArrayBindings.integerRanges, ArrayBindings.integerNames,
-      List.filter_nil, ArrayBindings.ranges_nil, noArguments]
+      List.filter_nil, ArrayBindings.ranges_nil, noArguments, noEffects]
     rfl
   have same : ranges.view (layout text.length info ctx) = ScalarExpression.ranges ctx.scalarNames :=
-    ScalarRangeRows.view_eq (by simpa only [ctxEq, Predicate.contextOf] using rows) bounded
-  have booleanNames : ctx.booleanNames = row.before.frame.booleanNames := by simp only [ctxEq, Predicate.contextOf]
+    ScalarRangeRows.view_eq (by simpa only [ctxEq, Predicate.contextOf, Predicate.contextFor] using rows) bounded
+  have booleanNames : ctx.booleanNames = row.before.frame.booleanNames := by simp only [ctxEq, Predicate.contextOf, Predicate.contextFor]
   have checked : value.check Bindings.emptyShape ctx.analysis
       ⟨ScalarFunctions.entryContext, ranges.view (layout text.length info ctx)⟩
       (BooleanBindings.analysis row.before.frame.booleanNames) (row.domain info) = true := by
@@ -1169,7 +1171,7 @@ theorem OutputObject.initializer_checked {calls : CompletionCalls} {text : Sourc
       List.find?_nil, booleanNames, OutputObject.formal, formalType, ne_eq, not_true_eq_false,
       ite_false, OutputObject.domain, BooleanBindings.analysis, kind] using actual
   refine ⟨?_, local_check_of_actual scalar ?_ checked⟩
-  · simpa only [LocalInitializer.Readable, OutputObject.initializer, noArguments, noStrings,
+  · simpa only [LocalInitializer.Readable, OutputObject.initializer, ParseContext.argumentEffectsAllowed, noArguments, noEffects, noStrings,
       empty_names_shape, noArrays, ArrayBindings.booleanAnalysis, ArrayBindings.booleanNames,
       List.filter_nil, List.any_nil, Bool.false_or, List.find?_nil, booleanNames,
       BooleanBindings.analysis] using meaning.1
@@ -1308,7 +1310,7 @@ theorem output_objects_initializers {calls : CompletionCalls} {text : Source} {i
     {indices : List Nat} {before after : InitializationFrame} {rows : List OutputObject} {ranges : SharedRanges}
     (textValid : ValidText text) (take : calls.takeToken = tokenAfter)
     (actual : calls.actualAfter = Predicate.actualAfter) (context : calls.contextOf = Predicate.contextOf)
-    (flow : calls.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts context.hasArguments))
+    (flow : calls.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts (context.hasArguments || context.procedureEffects)))
     (history : OutputObjects calls text info indices before rows after)
     (frames : ∀ row ∈ rows, ReaderFrame text row.before.frame ∧ ApplicationPackageRoutineClosedFrames.Closed row.before.frame)
     (targets : ∀ row ∈ rows,
@@ -1328,7 +1330,7 @@ theorem output_objects_initializers {calls : CompletionCalls} {text : Source} {i
     have framed := (frames row List.mem_cons_self).1
     have closed := (frames row List.mem_cons_self).2
     have names : ValidNames text (row.context calls).names := by
-      simpa only [OutputObject.context, context, Predicate.contextOf] using framed.native.base.2.1
+      simpa only [OutputObject.context, context, Predicate.contextOf, Predicate.contextFor] using framed.native.base.2.1
     obtain ⟨value, source⟩ := row.actual textValid take actual names output read
     obtain ⟨readable, middle, checked⟩ :=
       row.initializer_checked context flow framed closed source currentRows bounded
@@ -1500,7 +1502,7 @@ theorem body_declared_view {info : PackageBindings.Metadata} {ranges : SharedRan
     context.analysis.declared = ranges.view (layout bound info context) := by
   dsimp only
   rw [ScalarRangeRows.view_eq rows bounded]
-  simp only [ParseContext.analysis, Predicate.contextOf, noArrays, ArrayViews.analysis, ArrayBindings.viewNames,
+  simp only [ParseContext.analysis, Predicate.contextOf, Predicate.contextFor, noArrays, ArrayViews.analysis, ArrayBindings.viewNames,
     List.map_nil, ArrayFlow.analysis, ArrayFlow.ranges, ArrayBindings.integerRanges, ArrayBindings.integerNames,
     List.filter_nil, ArrayBindings.ranges_nil, ScalarMetadata.analysis]
 

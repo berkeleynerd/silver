@@ -113,12 +113,10 @@ mutual
         PrimaryAtCore text context initials position facts atom ⟨after, facts, facts⟩
     | valid {position facts} : position ≠ 0 → fixedAfter text position "(" false = 0 →
         booleanArrayAfter text context position facts = 0 →
-        booleanAtomAfter text context position = 0 → context.hasArguments = true →
-        callAfter text context.names position .validity context.scalarNames context.arrayTable
-          (context.validityHidden text) context.booleanNames context.contextFirst context.packageFirst context.packageAfter ≠ 0 →
+        booleanAtomAfter text context position = 0 → context.argumentEffectsAllowed = true →
+        context.callAfter text position .validity ≠ 0 →
         PrimaryAtCore text context initials position facts .inputValid
-          ⟨callAfter text context.names position .validity context.scalarNames context.arrayTable
-            (context.validityHidden text) context.booleanNames context.contextFirst context.packageFirst context.packageAfter,
+          ⟨context.callAfter text position .validity,
             {facts with path := facts.path.assumeValid}, {facts with path := facts.path.assumeInvalid}⟩
 
   inductive BooleanFactorAtCore (text : Source) (context : ParseContext) (initials : ArrayBindings.Initials) :
@@ -274,13 +272,13 @@ theorem primary_complete {text context position facts condition result initials}
       rw [readPrimary]
       simp [positive, opening, advanced, condition_complete inner, closed]
   | booleanArray positive noOpening afterEq nonzero atom =>
-      simp only [readPrimary, positive, noOpening, afterEq, nonzero, ne_eq,
+      simp only [readPrimary, maskedOperand_noName, positive, noOpening, afterEq, nonzero, ne_eq,
         not_true_eq_false, not_false_eq_true, ↓reduceIte]
   | boolean positive noOpening noArray afterEq nonzero atom =>
-      simp only [readPrimary, positive, noOpening, noArray, afterEq, nonzero, ne_eq,
+      simp only [readPrimary, maskedOperand_noName, positive, noOpening, noArray, afterEq, nonzero, ne_eq,
         not_true_eq_false, not_false_eq_true, ↓reduceIte]
   | valid positive noOpening noArray noAtom arguments accepted =>
-      simp only [readPrimary, positive, noOpening, noArray, noAtom, arguments, Bool.not_true, Bool.false_eq_true,
+      simp only [readPrimary, maskedOperand_noName, positive, noOpening, noArray, noAtom, arguments, Bool.not_true, Bool.false_eq_true,
         ne_eq, not_true_eq_false, ↓reduceIte, accepted]
 
 theorem booleanFactor_complete {text context position facts condition result initials}

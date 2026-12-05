@@ -10,7 +10,7 @@ open Compose Predicate PackageBindings ApplicationPackages ControlBlocks Procedu
 /-- Assignment reaches the text reader only after the procedure resolver
 declines that name. All other basic kinds enter their own branch directly. -/
 def Site.early {file} (s : Site file) : Prop :=
-  basicKind file.prefixBytes s.ctx.model s.before.scan = .assignment ∧ s.attempt.isSome = true
+  Basic.kind file.prefixBytes s.ctx.model s.before.scan = .assignment ∧ s.attempt.isSome = true
 
 noncomputable def Site.block {file} (s : Site file) : Option Block := by
   classical

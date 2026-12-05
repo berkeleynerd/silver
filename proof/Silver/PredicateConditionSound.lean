@@ -147,25 +147,24 @@ mutual
       · have noOpening : fixedAfter text position "(" false = 0 := by omega
         by_cases array : booleanArrayAfter text context position facts ≠ 0
         · obtain ⟨⟨condition, parsed⟩, bound⟩ := booleanArray_sound array
-          simp only [readPrimary, zero, noOpening, array, ne_eq, not_true_eq_false, not_false_eq_true, ↓reduceIte]
+          simp only [readPrimary, maskedOperand_noName, zero, noOpening, array, ne_eq, not_true_eq_false, not_false_eq_true, ↓reduceIte]
           exact ⟨⟨condition, .booleanArray zero noOpening rfl array parsed⟩, bound⟩
         · have noArray : booleanArrayAfter text context position facts = 0 := by omega
           by_cases atom : booleanAtomAfter text context position ≠ 0
           · obtain ⟨⟨condition, parsed⟩, bound⟩ := booleanAtom_sound atom
-            simp only [readPrimary, zero, noOpening, noArray, atom, ne_eq, not_true_eq_false, not_false_eq_true, ↓reduceIte]
+            simp only [readPrimary, maskedOperand_noName, zero, noOpening, noArray, atom, ne_eq, not_true_eq_false, not_false_eq_true, ↓reduceIte]
             exact ⟨⟨condition, .boolean zero noOpening noArray rfl atom parsed⟩, bound⟩
           · have noAtom : booleanAtomAfter text context position = 0 := by omega
-            have arguments : context.hasArguments = true := by
-              cases arguments : context.hasArguments with
+            have arguments : context.argumentEffectsAllowed = true := by
+              cases arguments : context.argumentEffectsAllowed with
               | false => simp [readPrimary, zero, noOpening, noArray, noAtom, arguments, invalidCondition] at accepted
               | true => rfl
-            have finalPositive : callAfter text context.names position .validity context.scalarNames context.arrayTable
-                (context.validityHidden text) context.booleanNames context.contextFirst context.packageFirst context.packageAfter ≠ 0 := by
+            have finalPositive : context.callAfter text position .validity ≠ 0 := by
               intro failed
               simp [readPrimary, zero, noOpening, noArray, noAtom, arguments, failed, invalidCondition] at accepted
             simp [readPrimary, zero, noOpening, noArray, noAtom, arguments, finalPositive]
             exact ⟨⟨.inputValid, .valid zero noOpening noArray noAtom arguments finalPositive⟩,
-              Names.operationAfter_bound text position .validity _ context.contextFirst context.packageFirst context.packageAfter bounded⟩
+              ((context.callAfter_range text position .validity {} bounded).resolve_left finalPositive).2⟩
   termination_by (remainingAt text position, 1)
   decreasing_by all_goals exact Prod.Lex.left _ _ (by assumption)
 

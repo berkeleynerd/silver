@@ -182,11 +182,11 @@ theorem integerDeclaration {lib file state cells catalog} (h : Operands lib file
       NativeInteger.declaration (CatalogOperands.integer file) file.prefixBytes state cells arguments catalog := by
   exact congrArg (fun v : ScalarExpression.Native.FullResult =>
     (NativeInteger.Frame.mk file.prefixBytes state arguments (integerHeader file.prefixBytes state)
-      ⟨v.after, v.bounds, v.isStatic⟩).run) (integerInitializer h entered bound)
+      (NativeInteger.Operand.ofResult v)).run) (integerInitializer h entered bound)
 
 
-/-- The Boolean command observes the returned cursor after its complete
-header guard. Its result discriminant is the pre-declaration scalar count. -/
+/-- The Boolean command reads the cursor and validity flag of one condition
+after its header guard. Its result discriminant is the pre-declaration scalar count. -/
 theorem booleanDeclaration {lib file state cells catalog} (h : Operands lib file state cells catalog)
     (entered : file.first ≤ state.position) (bound : state.position ≤ file.prefixBytes.length + 1) (arguments : Bool) :
     NativeBoolean.run (condition lib.toPhysicalWorkers state) file.prefixBytes state cells arguments catalog =
@@ -208,6 +208,6 @@ theorem booleanDeclaration {lib file state cells catalog} (h : Operands lib file
   rw [initializationContext_boolean name] at eq
   have count : (booleanDeclarationFacts state).count = state.scalarNames.length := by
     simp only [booleanDeclarationFacts, ActiveFlow.initial_count]
-  simpa only [conditionModel, count] using congrArg (fun v : ConditionResult × ScalarReadEffects.ReadEffect => v.1.after) eq
+  simpa only [conditionModel, count] using congrArg NativeBoolean.observed eq
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.Declaration

@@ -31,15 +31,14 @@ theorem arrayDeclaration {lib file state} {before : Facts} {ctx scope g catalog 
     have first := arrayComponentsFirst_extent bound stored.arrays.environment.1.1 stored.subtypes (Or.inl ready) positive
     have pos := Nat.le_trans entered (Nat.le_trans (Nat.le_of_lt first.1) past)
     have result := integerAt h p.first p.after q named (Or.inr pos) last
-    exact (congrArg (fun v : ScalarExpression.Native.FullResult =>
-      (⟨v.after, v.bounds, v.isStatic⟩ : NativeInteger.Operand)) result).trans
+    exact (congrArg NativeInteger.Operand.ofResult result).trans
       (original.arrayInteger ready positive q past last)
   · dsimp only
     intro ready positive q past last
     have first := arrayComponentsFirst_extent bound stored.arrays.environment.1.1 stored.subtypes (Or.inr ready) positive
     have pos := Nat.le_trans entered (Nat.le_trans (Nat.le_of_lt first.1) past)
     have result := booleanAt h p.first p.after q named pos last
-    exact (congrArg (fun v : ConditionResult × ScalarReadEffects.ReadEffect => v.1.after) result).trans
+    exact (congrArg NativeBoolean.observed result).trans
       (original.arrayBoolean ready positive q past last)
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.Declaration

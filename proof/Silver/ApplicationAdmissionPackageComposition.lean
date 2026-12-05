@@ -23,6 +23,23 @@ def checkedResult (callees : Callees) (sources : Bundle) (value : AnalysisResult
       !(callees.function _ .proceduresValid text value.mainProcedures) then invalidAnalysis
   else value
 
+/-- The final application guard either preserves the complete Main result,
+including both operation sets and the independent I/O context flag, or
+returns the default invalid record. -/
+theorem checkedResult_disposition (callees : Callees) (sources : Bundle) (value : AnalysisResult) :
+    let result := checkedResult callees sources value
+    (result.accepted = true → result = value) ∧
+      (result.accepted = false → result = invalidAnalysis) := by
+  dsimp only
+  unfold checkedResult
+  dsimp only
+  split
+  · simp [invalidAnalysis]
+  · rename_i passed
+    have accepted : value.accepted = true := by
+      cases flag : value.accepted <;> simp_all
+    simp [accepted]
+
 def afterUnit (callees : Callees) (sources : Bundle) (exports : ParserState) (body : BodyResult) :
     AnalysisResult :=
   let text := sources.pool.take sources.used

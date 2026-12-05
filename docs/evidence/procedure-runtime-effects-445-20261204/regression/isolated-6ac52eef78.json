@@ -1,0 +1,169 @@
+{
+  "run": "20261204T202354-e9f5ec42573c",
+  "host": "linux-x86_64",
+  "workers": 4,
+  "cpu_affinity": [
+    0,
+    1,
+    4,
+    5
+  ],
+  "stack_kib": 16384,
+  "source": {
+    "head": "6ac52eef783dfd7f9126b5e171d1b0d0557deda9",
+    "proof_donor": "d0e42408c69cb221c869316a831cad722a51a3a3",
+    "proof_tree": "3b9763f44b539ea24282b89c9434721eccbe4d09",
+    "native_source": "cf7f7cdac5e36ea97184b520da89bac91a5e5c8e",
+    "test_tree": "faa8372b074f29d838f658da942e07be56135374",
+    "rendered_files": 1784,
+    "render_receipt_sha256": "5fff3f738d9dea5691db6451a0de039906a02dc453fa21f476baa95e9cc4006b",
+    "test_count": 919,
+    "inventory_sha256": "ec50b7dfea2fbc53f0f469f7882d0660c3d469937c2a74ba63d6e96b6d918ef4",
+    "actual_compiler_sha256": "dc177c6c4412e24b103e3e8904872dd0be16a8176580283f2703099e9746d6e7"
+  },
+  "prepared_fingerprint": "2e9a1ec1f0f5dce6b25a2975806a50313de8334a143c0a049441d7f02ee28c13",
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "started": "2026-12-04T20:24:02.039628+00:00",
+  "finished": "2026-12-05T00:16:53.235593+00:00",
+  "managed_outcome": "failure",
+  "returncode": 1,
+  "duration_seconds": 13970.943136249,
+  "unittest": {
+    "methods": 919,
+    "seconds": 13961.877
+  },
+  "footer": "FAILED (failures=5)",
+  "counts": {
+    "passed": 915,
+    "failed": 4
+  },
+  "nonpassing": {
+    "test_lean_source.CompilerSourcePolicyTests.test_compose_candidate_has_no_authoritative_source_dependencies": {
+      "start_line": 394,
+      "outcome": "failed",
+      "markers": [
+        {
+          "line": 395,
+          "subtest": "test_compose_candidate_has_no_authoritative_source_dependencies (test_lean_source.CompilerSourcePolicyTests.test_compose_candidate_has_no_authoritative_source_dependencies) (module='Silver.NamesSpecCertificate') ... FAIL",
+          "status": "FAIL"
+        },
+        {
+          "line": 396,
+          "subtest": "test_compose_candidate_has_no_authoritative_source_dependencies (test_lean_source.CompilerSourcePolicyTests.test_compose_candidate_has_no_authoritative_source_dependencies) (module='Silver.NamesSpecSource') ... FAIL",
+          "status": "FAIL"
+        }
+      ]
+    },
+    "test_names_calls.NamesCallsTests.test_context_order_grouping_and_repetition_preserve_package_requirements": {
+      "start_line": 2781,
+      "outcome": "failed",
+      "markers": [
+        {
+          "line": 2781,
+          "status": "FAIL"
+        }
+      ]
+    },
+    "test_operator_reports.NativeOperatorReportTests.test_package_policy_does_not_accept_other_advisories": {
+      "start_line": 2793,
+      "outcome": "failed",
+      "markers": [
+        {
+          "line": 2793,
+          "status": "FAIL"
+        }
+      ]
+    },
+    "test_string_assignment.StringAssignmentTests.test_rejected_lengths_bindings_and_compositions": {
+      "start_line": 3196,
+      "outcome": "failed",
+      "markers": [
+        {
+          "line": 3197,
+          "subtest": "test_rejected_lengths_bindings_and_compositions (test_string_assignment.StringAssignmentTests.test_rejected_lengths_bindings_and_compositions) (length=161, source=b'with Silver_Arguments;with Silver_IO;procedure Main is pragma SPARK_Mode(On);Message:String:=\"Hello\";begin Message:=\"World\";Silver_IO.Put_Line(Message);end Main;') ... FAIL",
+          "status": "FAIL"
+        }
+      ]
+    }
+  },
+  "archive": "isolated-6ac52eef78.tar.gz",
+  "archive_sha256": "d5162c037327d3436155ee6a0e801ad64e58cafe3317e3bc943a29b548c7ea8e",
+  "members": {
+    "capture/effective-identity": {
+      "bytes": 204,
+      "sha256": "f56b777feccb55e2c1a27031c1ed8513c36dec10d58cc1469f4f65751b17d74a"
+    },
+    "capture/exit": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "capture/finished": {
+      "bytes": 21,
+      "sha256": "c5a68ab7ee9d9139dba9ba82ca3eafc2f600022451e17a84067696b64c2dd1b3"
+    },
+    "capture/isolation.json": {
+      "bytes": 1415,
+      "sha256": "8d9d468d6be47acf09e288e6697661ff15aa68c9087d9fc99484ab50ec25d3bd"
+    },
+    "capture/launcher-affinity": {
+      "bytes": 45,
+      "sha256": "5fbe583e01aec66a3be15472e086ef1c1bab00f66df98d39d7f2c135f363db2a"
+    },
+    "capture/regression.log": {
+      "bytes": 1860918,
+      "sha256": "ef0281fe9c8ef7426638ea1eecd823aaa247b857984cf3b74e1f8fd2395e5c9c"
+    },
+    "capture/stack-kib": {
+      "bytes": 6,
+      "sha256": "33f50728129313570f6b953c08b559d9cb5f673e981e647cee4dc10d6cd48e99"
+    },
+    "capture/started": {
+      "bytes": 21,
+      "sha256": "1b0c1a4ce462a7030200daa5945340d86af15ada10d00300ab8548b7b530f224"
+    },
+    "classified-identities.json": {
+      "bytes": 242037,
+      "sha256": "99e06781f4ef0b4a8e73cac85ede6f9d092f1d19e6c6a46439d6c167de3e89fa"
+    },
+    "launch.sh": {
+      "bytes": 1409,
+      "sha256": "e4149ee3e5fc93182ce21cd1be478c0cd15488ea081198c4fb1291eb1e261798"
+    },
+    "managed/events.jsonl": {
+      "bytes": 564631,
+      "sha256": "a88c869f19f2e72ee61a1ce123609900dc6aa9210fe6eafa7145cd403129f2de"
+    },
+    "managed/native.log": {
+      "bytes": 1860548,
+      "sha256": "700a7ebf5577fe61537cec3813c5c0fd956cec0886f7acc53225e84493ea2853"
+    },
+    "method-identities.txt": {
+      "bytes": 90452,
+      "sha256": "ec50b7dfea2fbc53f0f469f7882d0660c3d469937c2a74ba63d6e96b6d918ef4"
+    },
+    "preflight-status.json": {
+      "bytes": 39291,
+      "sha256": "de5a9fc36451a2d329500e0c1f645b41d066af5cbf9fe53d0cfc3b83ec2c0fb9"
+    },
+    "private-regression-tmp.py": {
+      "bytes": 2814,
+      "sha256": "04b1a6889c1d89d1b832a2d78f7b725f33e5440b6f15f2d0717dfc120fe9d3b4"
+    },
+    "snapshot.json": {
+      "bytes": 628,
+      "sha256": "38b0ec0b99906d0b91c8ef9182b6f2b98a98cdfd5125ce9a7323064061dfb356"
+    },
+    "verify-regression-identities.py": {
+      "bytes": 3705,
+      "sha256": "ce5e4bd1671bec16f3eb57ae66079d9222f62440c187c6c72b8ac480711521a3"
+    }
+  }
+}

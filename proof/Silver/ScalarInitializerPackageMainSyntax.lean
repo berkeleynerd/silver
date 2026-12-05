@@ -1,6 +1,6 @@
 module
 
-public import Silver.ApplicationPackageMainEquations
+public import Silver.ScalarInitializerPackageMainFooter
 public import Silver.ComposeBooleanDeclarationSource
 public import Silver.ScalarCallSummaryExecution
 
@@ -57,7 +57,7 @@ def Call.scoped (scope : ApplicationNative.Scope) : Call a → Bool
   | .app f a => f.scoped scope && a.scoped scope
 
 def read : Call ParserState :=
-  Call.readDeclarations |>.app (.value sourceText) |>.app (.value frame) |>.app (.value argumentsWith) |>.app (.value info)
+  Call.readDeclarations |>.app (.value sourceText) |>.app (.value frame) |>.app (.value boundArguments) |>.app (.value info)
 
 def tail : Call ApplicationScan :=
   let catalog := Call.mainCatalog |>.app (.value frame) |>.app (.value info)
@@ -72,7 +72,9 @@ def startHeader : Command := .list [
   .assign (.variable "frame") (.app (.app (.app (.app (.function .importedFrame) sourceText) exports) info) (.variable "start"))]
 
 def optionalArgument : Command := .list [
-  .choose argumentsWith (.assign (.variable "frame") (.app (.app (.function .argumentAt) sourceText) frame)) .nothing,
+  .choose argumentsWith (.block [⟨.parserState, ["bound"], true, some (.app (.app (.function .argumentAt) sourceText) frame), []⟩]
+    (.choose (.ne (.field .statePosition (.variable "bound")) (.number 0))
+      (.assign (.variable "frame") (.variable (ty := .state) "bound")) .nothing)) .nothing,
   .choose (.eq (.field .statePosition frame) (.number 0)) (.returned .invalidAnalysis) .nothing]
 
 def header := Command.sequence startHeader optionalArgument
@@ -83,20 +85,17 @@ def beginToken : Command := .list [
 
 def bodyInputs : List Declaration := bodyDeclarations.take 2
 
-def footer : Command := match bodyCommands with
-  | .block _ commands => commands
-  | _ => .nothing
-
 def render : List String :=
   mainDeclarations.flatMap Declaration.render ++ ["begin"] ++ header.render ++ ["frame", ":="] ++ read.render ++ [";"] ++
   beginToken.render ++ ["declare"] ++ bodyInputs.flatMap Declaration.render ++
   bodyAssertions.flatMap (fun test => (ApplicationPackageBodies.Statements.Command.staticAssert test).render assertionNames) ++
-  ["result", ":", "constant", "application_scan", ":="] ++ tail.render ++ [";", "begin"] ++ footer.render ++ ["end", ";", "end", "package_main_at", ";"]
+  ["result", ":", "constant", "application_scan", ":="] ++ tail.render ++ [";"] ++ footer.renderOwner ++
+    ["begin"] ++ footer.render ++ ["end", ";", "end", "package_main_at", ";"]
 
 def runBody (calls : Calls) (locals : Locals) : ApplicationAdmission.AnalysisResult :=
   let primitives := modelFunctions calls.helpers
   let inside := bodyInputs.foldl (ApplicationPackageMain.Native.Declaration.eval primitives) locals
-  footer.eval primitives (inside.set .appScan "result" (tail.eval calls inside)) (fun _ => ApplicationAdmission.invalidAnalysis)
+  footer.eval calls.helpers (inside.set .appScan "result" (tail.eval calls inside))
 
 def runRead (calls : Calls) (locals : Locals) : ApplicationAdmission.AnalysisResult :=
   let declared := locals.set .state "frame" (read.eval calls locals)
@@ -114,7 +113,7 @@ def checkedTree : Bool :=
     decide ("frame" ∈ outer.2.2) && read.scoped outer.2.1 && beginToken.wellFormed && beginToken.scoped outer.2.1 outer.2.2 &&
     bodyInputs.all Declaration.wellFormed && inner.1 && bodyAssertions.all (fun test =>
       (ApplicationPackageBodies.Statements.Command.staticAssert test).wellFormed assertionNames false && test.scoped inner.2.1) &&
-    tail.scoped inner.2.1 && footer.wellFormed && footer.scoped (inner.2.1.bind .appScan "result") inner.2.2
+    tail.scoped inner.2.1 && footer.scoped (inner.2.1.bind .appScan "result") inner.2.2
 
 theorem checked_tree : checkedTree = true := by decide +kernel
 

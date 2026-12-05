@@ -1,5 +1,6 @@
 module
 
+public import Silver.ApplicationScanEffectFields
 public import Silver.ApplicationPackageBodiesStatementValues
 public import Silver.ApplicationPackageProcedureControl
 
@@ -21,6 +22,7 @@ inductive Primitive (Fn : Ty → Type)
   | widenInto : Expr Fn .parseContext → Place Fn .activeFlow → Primitive Fn
   | appendScalar : Place Fn .scalars → Expr Fn .scalarBinding → Primitive Fn
   | clearValues : Place Fn .activeFlow → Primitive Fn
+  | copyEffect : ScanEffectField → Place Fn .appScan → Expr Fn .appScan → Primitive Fn
 
 variable {Fn : Ty → Type}
 
@@ -38,6 +40,8 @@ def Primitive.eval (calls : Calls Fn) (procedures : Procedures) (locals : Locals
   | .clearValues target =>
     let flow := target.expression.eval calls locals
     target.set calls locals {flow with values := List.replicate flow.count .empty}
+  | .copyEffect field target source =>
+    target.set calls locals (field.copy (source.eval calls locals) (target.expression.eval calls locals))
 
 def invocation (name : String) (arguments : List (List String)) : List String :=
   [name, "("] ++ List.intercalate [","] arguments ++ [")", ";"]
@@ -57,6 +61,9 @@ def Primitive.render (names : FunctionNames Fn) : Primitive Fn → List String
   | .clearValues target =>
     target.expression.render names ++ [".", "values", ":=", "(", "others", "=>", "scalars", ".", "empty", ")", ";"]
 
+  | .copyEffect field target source =>
+    field.render (source.render names ++ [".", "scan"]) (target.expression.render names ++ [".", "scan"])
+
 def Primitive.expressions (checks : {ty : Ty} → Expr Fn ty → Bool) : Primitive Fn → Bool
   | .readCondition text context start facts target =>
     checks text && checks context && checks start && checks facts && checks target.expression
@@ -65,9 +72,10 @@ def Primitive.expressions (checks : {ty : Ty} → Expr Fn ty → Bool) : Primiti
   | .widenInto context target => checks context && checks target.expression
   | .appendScalar target value => checks target.expression && checks value
   | .clearValues target => checks target.expression
+  | .copyEffect _ target source => checks target.expression && checks source
 
 def Primitive.written : Primitive Fn → Option String
-  | .readCondition _ _ _ _ target | .joinInto target _ | .widenInto _ target | .appendScalar target _ | .clearValues target =>
+  | .readCondition _ _ _ _ target | .joinInto target _ | .widenInto _ target | .appendScalar target _ | .clearValues target | .copyEffect _ target _ =>
     some target.root
   | .joinedLemma _ _ _ => none
 

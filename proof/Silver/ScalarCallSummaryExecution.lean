@@ -2,14 +2,12 @@ module
 
 public import Silver.ScalarCallSelectedBodies
 public import Silver.ScalarCallReachedExecution
+public import Silver.ScalarMainCatalog
 
 @[expose] public section
 
 namespace Silver.ScalarFunctions.Occurrence
 open PackageBindings Packages
-
-def mainCatalog (frame : Compose.ParserState) (info : Metadata) : Visibility.Catalog :=
-  ⟨.main, frame.functions, info, frame.subtypeNames, []⟩
 
 private theorem HeaderAt.identity_pos {text ctx catalog mask p kind header}
     (source : HeaderAt text ctx catalog mask p kind header) : 0 < header.callee.identity := by

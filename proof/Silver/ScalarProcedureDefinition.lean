@@ -12,34 +12,41 @@ namespace Silver.ScalarProcedures
 open Bindings Predicate
 open ScalarFunctions (ScalarType Frame State ArgumentsFit)
 
-def frameActual (arrays : List (Nat × Integer.ArrayDescriptor)) : Actual → Bool
-  | .value value => ScalarFunctions.frameActual arrays value
+def frameActual (arrays : List (Nat × Integer.ArrayDescriptor)) (actual : Actual)
+    (validityAllowed : Bool := false) : Bool :=
+  match actual with
+  | .value value => ScalarFunctions.frameActual arrays value validityAllowed
   | .target _ => true
 
-def scalarActual := frameActual []
+def scalarActual (actual : Actual) : Bool := frameActual [] actual
 
 mutual
-  def frameStatement (arrays : List (Nat × Integer.ArrayDescriptor)) : Statement → Bool
+  def frameStatement (arrays : List (Nat × Integer.ArrayDescriptor)) (item : Statement)
+      (validityAllowed : Bool := false) : Bool :=
+    match item with
     | .simple .null => true
     | .scalarAssign update => ScalarFunctions.frameExpression arrays update.value
-    | .callAssign update => update.call.actuals.all (ScalarFunctions.frameActual arrays)
-    | .procedureCall call => call.actuals.all (frameActual arrays)
-    | .booleanAssign update => ScalarFunctions.frameCondition arrays update.value
+    | .callAssign update => update.call.actuals.all (fun actual => ScalarFunctions.frameActual arrays actual validityAllowed)
+    | .procedureCall call => call.actuals.all (fun actual => frameActual arrays actual validityAllowed)
+    | .booleanAssign update => ScalarFunctions.frameCondition arrays update.value validityAllowed
     | .choice condition yes no =>
-        ScalarFunctions.frameCondition arrays condition && frameStatements arrays yes && frameStatements arrays no
+        ScalarFunctions.frameCondition arrays condition validityAllowed &&
+          frameStatements arrays yes validityAllowed && frameStatements arrays no validityAllowed
     | .forLoop _ _ lower upper body =>
         ScalarFunctions.frameExpression arrays lower && ScalarFunctions.frameExpression arrays upper &&
-          frameStatements arrays body
+          frameStatements arrays body validityAllowed
     | _ => false
-  termination_by item => sizeOf item
-  def frameStatements (arrays : List (Nat × Integer.ArrayDescriptor)) : List Statement → Bool
+  termination_by sizeOf item
+  def frameStatements (arrays : List (Nat × Integer.ArrayDescriptor)) (items : List Statement)
+      (validityAllowed : Bool := false) : Bool :=
+    match items with
     | [] => true
-    | item :: rest => frameStatement arrays item && frameStatements arrays rest
-  termination_by items => sizeOf items
+    | item :: rest => frameStatement arrays item validityAllowed && frameStatements arrays rest validityAllowed
+  termination_by sizeOf items
 end
 
-def scalarStatement := frameStatement []
-def scalarStatements := frameStatements []
+def scalarStatement (item : Statement) : Bool := frameStatement [] item
+def scalarStatements (items : List Statement) : Bool := frameStatements [] items
 
 structure Definition where
   signature : Signature
@@ -139,7 +146,7 @@ def Definition.scalarOnly (definition : Definition) : Bool :=
   let arrays := ScalarFunctions.formalArrays 1 (inputTypes definition.signature.formals)
   definition.integers.all (fun item => ScalarFunctions.scalarExpression item.value) &&
     definition.booleans.all (fun item => ScalarFunctions.scalarCondition item.value) &&
-    definition.initializers.all (ScalarFunctions.frameActual arrays) && frameStatements arrays definition.body
+    definition.initializers.all (fun actual => ScalarFunctions.frameActual arrays actual) && frameStatements arrays definition.body
 
 def Definition.ready (functions : ScalarFunctions.Signatures) (definition : Definition) : Bool :=
   definition.localCheck && definition.prefixCheck && definition.outputCheck && definition.scalarOnly &&

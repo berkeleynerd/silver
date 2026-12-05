@@ -99,6 +99,8 @@ structure BlockReading (file : OriginalFile) (scope : Scope) (static : Bodies)
     (before after : ApplicationScan) : Prop where
   decoded : ∃ code, Composition file scope.ctx scope.catalog static layout lengths before code after ∧ property code
 
+def branchState (s : ApplicationScan) : ActiveFlow × Bool := (s.scan.facts, s.scan.outputOnInvalid)
+
 def Arm.Original (file : OriginalFile) (scope : Scope) (static : Bodies) (a : Arm) : Prop :=
   ∃ guard, Control.Original file scope.ctx scope.catalog (fun f => scope.ctx.flow f) static a.tested guard ∧
     guard.thenInput = a.positive ∧ a.negative.scan.facts = guard.condition.whenFalse
@@ -122,18 +124,21 @@ theorem arm_original {file : OriginalFile} {calls scope static} {before : Applic
   exact ⟨guard, original, opening.trans yes.symm, (congrArg ConditionResult.whenFalse equal).symm⟩
 
 theorem Arm.composed {file scope static layout lengths property} {before result : ApplicationScan} {a : Arm}
-    (original : a.Original file scope static) (input : a.tested.scan.facts = before.scan.facts)
+    (original : a.Original file scope static) (input : branchState a.tested = branchState before)
+    (otherwise : a.negative.scan.outputOnInvalid = a.yes.scan.outputOnInvalid)
     (yes : BlockReading file scope static layout lengths property a.positive a.yes)
-    (no : ∃ start, start.scan.facts = a.negative.scan.facts ∧ BlockReading file scope static layout lengths property start a.no)
-    (closed : result.scan.facts = a.joined.scan.facts)
+    (no : ∃ start, branchState start = branchState a.negative ∧ BlockReading file scope static layout lengths property start a.no)
+    (closed : branchState result = branchState a.joined)
     (choice : ∀ g y n, property y → property n → property (.conditional g y n .empty)) :
     BlockReading file scope static layout lengths property before result := by
   obtain ⟨guard, checked, opened, falsePath⟩ := original
   obtain ⟨positive, yesSource, yesProp⟩ := yes.decoded
   obtain ⟨start, negativeStart, ⟨negative, noSource, noProp⟩⟩ := no
-  have joined := (congrArg (fun f : ActiveFlow => scope.ctx.flow f) closed).trans (a.join_flow scope.ctx)
+  have joined := (congrArg (fun f : ActiveFlow => scope.ctx.flow f) (congrArg Prod.fst closed)).trans (a.join_flow scope.ctx)
   rw [← opened] at yesSource
-  exact ⟨_, .conditional checked input yesSource noSource (negativeStart.trans falsePath) joined .empty,
+  exact ⟨_, .conditional checked (congrArg Prod.fst input) yesSource noSource ((congrArg Prod.fst negativeStart).trans falsePath) joined
+      ⟨(congrArg (fun s : ApplicationScan => s.scan.outputOnInvalid) checked.input).trans (congrArg Prod.snd input),
+        (congrArg Prod.snd negativeStart).trans otherwise, congrArg Prod.snd closed⟩ .empty,
     choice guard positive negative yesProp noProp⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary

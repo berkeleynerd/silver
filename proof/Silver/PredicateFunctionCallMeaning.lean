@@ -22,7 +22,7 @@ theorem actual_meaning {text context position facts formal actual after}
     (bounded : facts.path.Bounded)
     (parsed : ActualAt text context position facts formal actual after)
     (body : formal.typeId ≠ 0 → context.elaborating = false) :
-    actual.Readable context.hasArguments context.names.shape
+    actual.Readable context.argumentEffectsAllowed context.names.shape
       (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
     actual.check context.names.shape context.analysis (context.flow facts)
       (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames))
@@ -83,7 +83,7 @@ theorem actuals_meaning {text context facts catalog position first last actuals 
     (bounded : facts.path.Bounded)
     (parsed : ActualsAt text context facts catalog position first last actuals after)
     (body : context.elaborating = false) :
-    (∀ actual ∈ actuals, actual.Readable context.hasArguments context.names.shape
+    (∀ actual ∈ actuals, actual.Readable context.argumentEffectsAllowed context.names.shape
       (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames))) ∧
     ScalarFunctions.checkActuals context.names.shape context.analysis (context.flow facts)
       (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames))
@@ -109,7 +109,7 @@ theorem call_meaning {text context position facts catalog call result}
     (valid : FunctionBindings.ValidMetadata text catalog)
     (parsed : CallAt text context position facts catalog call result)
     (body : context.elaborating = false) :
-    call.Readable context.hasArguments context.names.shape
+    call.Readable context.argumentEffectsAllowed context.names.shape
       (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
     call.check (catalogSignatures catalog context.arrayTypes) context.names.shape context.analysis (context.flow facts)
       (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) =
@@ -173,13 +173,14 @@ mutual
   theorem primary_source_scalar {text context position facts condition result initials}
       (closed : ClosedFunctionContext context frame)
       (parsed : PrimaryAt text context position facts condition result initials) :
-      ScalarFunctions.frameCondition frame condition = true := by
+      ScalarFunctions.frameCondition frame condition context.procedureEffects = true := by
     cases parsed with
     | group _ _ _ inner _ =>
         have scalar := condition_source_scalar closed inner
         exact scalar
     | boolean _ _ _ _ _ atom => cases atom <;> rfl
-    | valid _ _ _ _ arguments _ => simp [closed.noArguments] at arguments
+    | valid _ _ _ _ arguments _ =>
+        simpa only [ParseContext.argumentEffectsAllowed, closed.noArguments, Bool.false_or] using arguments
     | booleanArray _ _ _ _ atom => exact (closed.noBooleanRead atom).elim
   termination_by (remainingAt text position, 1)
   decreasing_by all_goals subst_vars; all_goals exact Prod.Lex.left _ _ (by assumption)
@@ -187,7 +188,7 @@ mutual
   theorem booleanFactor_source_scalar {text context position facts condition result initials}
       (closed : ClosedFunctionContext context frame)
       (parsed : BooleanFactorAt text context position facts condition result initials) :
-      ScalarFunctions.frameCondition frame condition = true := by
+      ScalarFunctions.frameCondition frame condition context.procedureEffects = true := by
     cases parsed with
     | primary _ inner | negated _ _ inner =>
         have scalar := primary_source_scalar closed inner
@@ -198,7 +199,7 @@ mutual
   theorem booleanRelation_source_scalar {text context position facts condition result initials}
       (closed : ClosedFunctionContext context frame)
       (parsed : BooleanRelationAt text context position facts condition result initials) :
-      ScalarFunctions.frameCondition frame condition = true := by
+      ScalarFunctions.frameCondition frame condition context.procedureEffects = true := by
     cases parsed with
     | factor inner _ _ => exact booleanFactor_source_scalar closed inner
     | comparison left _ _ _ _ right _ =>
@@ -210,7 +211,7 @@ mutual
   theorem relation_source_scalar {text context position facts condition result initials}
       (closed : ClosedFunctionContext context frame)
       (parsed : RelationAt text context position facts condition result initials) :
-      ScalarFunctions.frameCondition frame condition = true := by
+      ScalarFunctions.frameCondition frame condition context.procedureEffects = true := by
     cases parsed with
     | booleanNot _ _ inner | pureBoolean _ _ _ _ _ inner =>
         exact booleanRelation_source_scalar closed inner
@@ -228,8 +229,8 @@ mutual
   theorem chain_source_scalar {text context condition result chained final finalResult facts initials originalStart}
       (closed : ClosedFunctionContext context frame)
       (parsed : ChainAt text context condition result chained final finalResult facts initials originalStart)
-      (scalar : ScalarFunctions.frameCondition frame condition = true) :
-      ScalarFunctions.frameCondition frame final = true := by
+      (scalar : ScalarFunctions.frameCondition frame condition context.procedureEffects = true) :
+      ScalarFunctions.frameCondition frame final context.procedureEffects = true := by
     cases parsed with
     | done => exact scalar
     | @next _ _ condition result chained operator right rightResult final finalResult _ _ _ _ _ _ _ rightRead _ _ _ rest =>
@@ -242,7 +243,7 @@ mutual
   theorem condition_source_scalar {text context position facts condition result initials}
       (closed : ClosedFunctionContext context frame)
       (parsed : ConditionAt text context position facts condition result initials) :
-      ScalarFunctions.frameCondition frame condition = true := by
+      ScalarFunctions.frameCondition frame condition context.procedureEffects = true := by
     cases parsed with
     | condition _ first _ _ tail =>
         exact chain_source_scalar closed tail (relation_source_scalar closed first)
@@ -253,7 +254,7 @@ end
 theorem actual_source_scalar {text context position facts formal actual after}
     (closed : ClosedFunctionContext context frame)
     (parsed : ActualAt text context position facts formal actual after) :
-    ScalarFunctions.frameActual frame actual = true := by
+    ScalarFunctions.frameActual frame actual context.procedureEffects = true := by
   cases parsed.payload with
   | integer _ _ source _ _ => exact closed.scalarExpression source
   | boolean _ _ source => exact condition_source_scalar closed source
@@ -265,7 +266,7 @@ theorem actual_source_scalar {text context position facts formal actual after}
 theorem actuals_source_scalar {text context facts catalog position first last actuals after}
     (closed : ClosedFunctionContext context frame)
     (parsed : ActualsAt text context facts catalog position first last actuals after) :
-    actuals.all (ScalarFunctions.frameActual frame) = true := by
+    actuals.all (fun actual => ScalarFunctions.frameActual frame actual context.procedureEffects) = true := by
   cases parsed with
   | actuals source =>
       have original := source.forall_payloads (fun _ _ _ _ payload => actual_source_scalar closed payload)

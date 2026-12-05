@@ -10,31 +10,19 @@ open Compose Compose.Expressions Predicate Occurrence Occurrence.Mixed Expressio
 open PackageNative ConditionNative ConditionNative.Reached ControlNative.PackageBody ApplicationPackageBodies
 open ApplicationPackageDeclarations ApplicationPackageRoutineSources
 
-/-- The ordinary source decoder reconstructs its native context from a
-closed body. Both actual dynamic-name offsets are zero at this installation. -/
-theorem packageNativeContext {file h s} (reached : ControlNative.PackageBody.Frame file h s) :
-    ClosedPhysical.nativeContext (context s) = ApplicationPackageCompletion.nativeContext s := by
-  have first := reached.closed.dynamicFirst
-  have after : s.frame.dynamicAfter = 0 := by
-    rcases reached.valid.2.2.1 with empty | written
-    · exact empty.2
-    · exact False.elim ((Nat.ne_of_gt written.1) first)
-  simp only [ClosedPhysical.nativeContext, context, procedurePrefixContext, Predicate.contextOf,
-    ApplicationPackageCompletion.nativeContext, Adapter.contextOf, first, after]
-
 noncomputable def packageReturnWorker (w : PhysicalWorkers) (file : OriginalFile) (h : PackageHeader)
     (s : InitializationFrame) (out : ApplicationPackages.ApplicationScan) : NativeInput.Result :=
-  let c := ApplicationPackageCompletion.nativeContext s
+  let c := ApplicationPackageCompletion.routineContext h.item s
   let args : Workers.Inputs := ⟨file.prefixBytes, c, ArrayBindings.InitializerCells.ofList [], h.catalog, NativeInput.ordinary⟩
   RoutineReturn.implementation.eval (w.inputCalls file args out.scan.facts) (mark h)
     (fixedAfter file.prefixBytes out.scan.position "return" true)
 
 def PackageReturnRead (w : PhysicalWorkers) (file : OriginalFile) (h : PackageHeader)
     (s : InitializationFrame) (out : ApplicationPackages.ApplicationScan) : Prop :=
-  packageReturnWorker w file h s out = ClosedPhysical.returned file file.prefixBytes (context s) out.scan (mark h) h.catalog
+  packageReturnWorker w file h s out = ClosedPhysical.returned file file.prefixBytes (bodyContext h s) out.scan (mark h) h.catalog
 
 private theorem packageReturnRead {file h s out w}
-    (reads : BodyReaders w file (ApplicationPackageCompletion.nativeContext s) h.catalog out.scan.facts)
+    (reads : BodyReaders w file (ApplicationPackageCompletion.routineContext h.item s) h.catalog out.scan.facts)
     (first : file.first ≤ out.scan.position) (limit : out.scan.position ≤ file.prefixBytes.length + 1) :
     PackageReturnRead w file h s out := by
   let q := fixedAfter file.prefixBytes out.scan.position "return" true
@@ -46,21 +34,44 @@ private theorem packageReturnRead {file h s out w}
   · have started := model_fixed_advances file.prefixBytes out.scan.position "return" true limit (by decide) absent
     have actual := reads NativeInput.ordinary (Or.inl ⟨rfl, rfl⟩) True.intro q (Nat.le_trans first (Nat.le_of_lt started))
       (fixedAfter_result_bound _ _ _ _ (by decide))
-    have model : (ApplicationPackageCompletion.nativeContext s).model = context s := rfl
+    have model : (ApplicationPackageCompletion.routineContext h.item s).model = bodyContext h s := rfl
     simp only [RoutineReturn.implementation, RoutineReturn.Tree.eval, show fixedAfter file.prefixBytes out.scan.position "return" true ≠ 0 from absent, ↓reduceIte]
     rw [← model]
     exact actual.2.2 (RoutineReturn.formal (mark h))
 
+/-- Project the actual native return reader onto the same parsed operand in
+the selected body context and the installed declaration tables. -/
+private theorem packageReturnValue {file h s out w static v}
+    (returned : PackageReturnRead w file h s out)
+    (same : SameDeclarations (CatalogDeclarations.lookup h.catalog (bodyContext h s).arrayTypes) static)
+    (read : RoutineReturn.read file (bodyContext h s) h.catalog out.scan static
+      (initializerLengths file.prefixBytes (bodyContext h s)) (mark h) = some v) :
+    packageReturnWorker w file h s out = NativeInput.parsedResult ⟨bodyContext h s, h.catalog, none⟩ v := by
+  let ctx := bodyContext h s
+  calc
+    packageReturnWorker w file h s out = ClosedPhysical.returned file file.prefixBytes ctx out.scan (mark h) h.catalog := returned
+    _ = RoutineReturn.native file ctx h.catalog out.scan static (initializerLengths file.prefixBytes ctx) (mark h) := by
+      unfold ClosedPhysical.returned
+      rw [show CatalogOperands.fileAt file file.prefixBytes = file from ite_eq_left rfl]
+      dsimp only [RoutineReturn.native]
+      rw [NativeInput.callsAt_declarations file ctx h.catalog NativeInput.ordinary out.scan.facts ctx.flow
+        (initializerLengths file.prefixBytes ctx) same]
+    _ = NativeInput.projected ⟨ctx, h.catalog, none⟩
+        (RoutineReturn.read file ctx h.catalog out.scan static (initializerLengths file.prefixBytes ctx) (mark h)) :=
+      RoutineReturn.native_projection
+    _ = NativeInput.parsedResult ⟨ctx, h.catalog, none⟩ v :=
+      congrArg (NativeInput.projected ⟨ctx, h.catalog, none⟩) read
+
 structure InstalledBodyWorkers (w : PhysicalWorkers) (file : OriginalFile) (h : PackageHeader)
     (i : Installation) (static : Bodies) : Prop where
-  flow : Predicate.Native.ValidFlow (ApplicationPackageCompletion.nativeContext i.ready) (scanned file h i.ready).scan.facts
+  flow : Predicate.Native.ValidFlow (ApplicationPackageCompletion.routineContext h.item i.ready) (scanned file h i.ready).scan.facts
   source : let out := scanned file h i.ready
     let machine := ControlNative.PackageBody.bodyMachine file h i.ready static
     ControlNative.SourceTree.CheckedTrace (ControlNative.Application.sourceStep machine)
       (ControlNative.Application.WorkerSite w machine) (.range (scope file h i.ready) (input h i.ready) out.scan.position) i.code.statements
   returned : h.item.kind = .function → PackageReturnRead w file h i.ready (scanned file h i.ready)
   value : ∀ v, i.code.result = some v → packageReturnWorker w file h i.ready (scanned file h i.ready) =
-    NativeInput.parsedResult ⟨context i.ready, h.catalog, none⟩ v
+    NativeInput.parsedResult ⟨bodyContext h i.ready, h.catalog, none⟩ v
 
 theorem installationBodyWorkers {file : OriginalFile} {length reader cells base globals info env out specText specEnd seeds i constants}
     (physical : PhysicalLibrary) (original : file.Valid) (size : ValidText file.prefixBytes)
@@ -80,9 +91,9 @@ theorem installationBodyWorkers {file : OriginalFile} {length reader cells base 
   let h := ExpressionFunctions.packageHeader file.prefixBytes globals info
   let s := i.ready
   let sc := scope file h s
-  let root := ApplicationPackageCompletion.nativeContext s
+  let root := ApplicationPackageCompletion.routineContext h.item s
   let static := env.functions.bodies (Packages.initialState info.stateSchema)
-  let raw := machine file (context s) h.catalog (fun cat => CatalogDeclarations.lookup cat (context s).arrayTypes)
+  let raw := machine file (bodyContext h s) h.catalog (fun cat => CatalogDeclarations.lookup cat (bodyContext h s).arrayTypes)
   let tables := ControlNative.Ordinary.atCatalog raw.sources.bodies h.catalog static
   let m := ControlNative.PackageBody.bodyMachine file h s static
   let term := scanned file h s
@@ -116,7 +127,8 @@ theorem installationBodyWorkers {file : OriginalFile} {length reader cells base 
       (.range sc (input h s) (ControlNative.Application.body m sc (input h s) stop required).scan.position) at result
   rw [← equal] at result
   have finalFlow : Predicate.Native.ValidFlow root term.scan.facts := ctx ▸ result.1
-  have returned := packageReturnRead (installed.bodyReaders root.scalarNames term.scan.facts installed.contextValid finalFlow)
+  have returned := packageReturnRead (h := h) (s := s) (out := term)
+    (installed.bodyReaders root.scalarNames term.scan.facts installed.contextValid finalFlow)
     source.source.original.started source.source.original.bounded
   refine ⟨finalFlow, result.2 _ source.source.original.anchored, fun _ => returned, ?_⟩
   intro v value
@@ -124,13 +136,7 @@ theorem installationBodyWorkers {file : OriginalFile} {length reader cells base 
   rw [value] at terminal
   cases terminal with
   | function _ chosen =>
-    have observed : ClosedPhysical.returned file file.prefixBytes (context s) term.scan (mark h) h.catalog =
-        RoutineReturn.native file (context s) h.catalog term.scan static (initializerLengths file.prefixBytes (context s)) (mark h) := by
-      unfold ClosedPhysical.returned
-      rw [show CatalogOperands.fileAt file file.prefixBytes = file from ite_eq_left rfl]
-      dsimp only [RoutineReturn.native]
-      rw [NativeInput.callsAt_declarations file (context s) h.catalog NativeInput.ordinary term.scan.facts (context s).flow
-        (initializerLengths file.prefixBytes (context s)) same]
-    exact returned.trans (observed.trans (RoutineReturn.native_projection.trans (congrArg _ chosen.original.returned)))
+    exact packageReturnValue (h := h) (s := s) (out := term) (static := static)
+      returned same chosen.original.returned
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application

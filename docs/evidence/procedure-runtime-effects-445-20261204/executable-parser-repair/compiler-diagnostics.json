@@ -1,0 +1,476 @@
+{
+  "object_instructions": 128081,
+  "object_changed_instruction_count": 866,
+  "object_changed_bytes": 917,
+  "object_checked_line_targets": {
+    "__gnat_rcheck_CE_Overflow_Check": 179,
+    "__gnat_rcheck_CE_Invalid_Data": 56,
+    "__gnat_rcheck_CE_Range_Check": 347,
+    "__gnat_rcheck_CE_Index_Check": 184,
+    "__gnat_rcheck_CE_Length_Check": 4,
+    "__gnat_rcheck_CE_Discriminant_Check": 96
+  },
+  "rodata": {
+    "locations": 968,
+    "deltas": {
+      "0": 285,
+      "20": 683
+    },
+    "widened": [
+      [
+        9993,
+        10013
+      ],
+      [
+        9994,
+        10014
+      ],
+      [
+        9995,
+        10015
+      ],
+      [
+        9996,
+        10016
+      ],
+      [
+        9997,
+        10017
+      ],
+      [
+        9999,
+        10019
+      ]
+    ],
+    "alignment_padding": [
+      [
+        45327,
+        45328,
+        1,
+        0
+      ],
+      [
+        45383,
+        45384,
+        1,
+        0
+      ],
+      [
+        45440,
+        45441,
+        0,
+        7
+      ],
+      [
+        45496,
+        45505,
+        0,
+        7
+      ],
+      [
+        45552,
+        45569,
+        0,
+        7
+      ],
+      [
+        45608,
+        45633,
+        0,
+        7
+      ]
+    ]
+  },
+  "object_text_relocations": 11670,
+  "rodata_references": 4298,
+  "changed_rodata_addends": {
+    "32": 352,
+    "3240": 4,
+    "41984": 4,
+    "8": 1,
+    "16": 1,
+    "24": 1
+  },
+  "changed_ada_string_bounds": [
+    {
+      "instruction": 389176,
+      "old_bounds_at": 544,
+      "new_bounds_at": 3784,
+      "old_message": "failed precondition from silver_output_profile.adb:9993",
+      "new_message": "failed precondition from silver_output_profile.adb:10013"
+    },
+    {
+      "instruction": 389222,
+      "old_bounds_at": 544,
+      "new_bounds_at": 3784,
+      "old_message": "failed precondition from silver_output_profile.adb:9993",
+      "new_message": "failed precondition from silver_output_profile.adb:10013"
+    },
+    {
+      "instruction": 389296,
+      "old_bounds_at": 544,
+      "new_bounds_at": 3784,
+      "old_message": "failed precondition from silver_output_profile.adb:9994",
+      "new_message": "failed precondition from silver_output_profile.adb:10014"
+    },
+    {
+      "instruction": 389391,
+      "old_bounds_at": 544,
+      "new_bounds_at": 3784,
+      "old_message": "failed precondition from silver_output_profile.adb:9994",
+      "new_message": "failed precondition from silver_output_profile.adb:10014"
+    },
+    {
+      "instruction": 389514,
+      "old_bounds_at": 3784,
+      "new_bounds_at": 45768,
+      "old_message": "failed postcondition from silver_output_profile.adb:9995",
+      "new_message": "failed postcondition from silver_output_profile.adb:10015"
+    },
+    {
+      "instruction": 389614,
+      "old_bounds_at": 3784,
+      "new_bounds_at": 45768,
+      "old_message": "failed postcondition from silver_output_profile.adb:9996",
+      "new_message": "failed postcondition from silver_output_profile.adb:10016"
+    },
+    {
+      "instruction": 389739,
+      "old_bounds_at": 3784,
+      "new_bounds_at": 45768,
+      "old_message": "failed postcondition from silver_output_profile.adb:9997",
+      "new_message": "failed postcondition from silver_output_profile.adb:10017"
+    },
+    {
+      "instruction": 389842,
+      "old_bounds_at": 3784,
+      "new_bounds_at": 45768,
+      "old_message": "failed postcondition from silver_output_profile.adb:9999",
+      "new_message": "failed postcondition from silver_output_profile.adb:10019"
+    }
+  ],
+  "symbol_differences": {
+    "moved_rodata_symbols": 62,
+    "renamed_local_functions": 155
+  },
+  "compiler_before": {
+    "bytes": 3575488,
+    "sha256": "dc177c6c4412e24b103e3e8904872dd0be16a8176580283f2703099e9746d6e7"
+  },
+  "compiler_after": {
+    "bytes": 3575488,
+    "sha256": "84006c13d4af34be7a2358765f6c05bfc8ba328a1d35407d9f0e027fef70c79d"
+  },
+  "object_before": {
+    "bytes": 1294696,
+    "sha256": "e5df29b4b897b895bfbbe231de0612993d02b8d3be34012fb6ac8a6561931aae"
+  },
+  "object_after": {
+    "bytes": 1294728,
+    "sha256": "78810138a5ef92b95bd53672d1c5282a8cd54f53c9a19c87098d92c985b2dcb6"
+  },
+  "old_object_source": {
+    "bytes": 699249,
+    "sha256": "1d937ec24517f79819e9b51f429d9d1edb07caeb8abc04bcb7ade658fcd52e8d"
+  },
+  "new_object_source": {
+    "bytes": 700592,
+    "sha256": "115f4dfaabb9543594b7594e36d6a73dc210ad88e7a7a9d88de9a7fa06af8e8a"
+  },
+  "linked_instructions": 295100,
+  "linked_changed_instruction_bytes": 6908,
+  "linked_diagnostic_line_instructions": 866,
+  "linked_rodata_address_instructions": 5311,
+  "jump_tables": [
+    {
+      "table_address": 1466752,
+      "new_address": 1466784,
+      "table_reference_instructions": [
+        1008012
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1008019
+      ],
+      "entry_count": 5
+    },
+    {
+      "table_address": 1466772,
+      "new_address": 1466804,
+      "table_reference_instructions": [
+        1008290
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1008297
+      ],
+      "entry_count": 5
+    },
+    {
+      "table_address": 1469648,
+      "new_address": 1469680,
+      "table_reference_instructions": [
+        1042689
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1042696
+      ],
+      "entry_count": 6
+    },
+    {
+      "table_address": 1469680,
+      "new_address": 1469712,
+      "table_reference_instructions": [
+        1044239
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1044246
+      ],
+      "entry_count": 6
+    },
+    {
+      "table_address": 1469728,
+      "new_address": 1469760,
+      "table_reference_instructions": [
+        1049832
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1049839
+      ],
+      "entry_count": 6
+    },
+    {
+      "table_address": 1471816,
+      "new_address": 1471848,
+      "table_reference_instructions": [
+        1125952
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1125963
+      ],
+      "entry_count": 6
+    },
+    {
+      "table_address": 1471968,
+      "new_address": 1472000,
+      "table_reference_instructions": [
+        1140564
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1140571
+      ],
+      "entry_count": 63
+    },
+    {
+      "table_address": 1472220,
+      "new_address": 1472252,
+      "table_reference_instructions": [
+        1141300
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1141307
+      ],
+      "entry_count": 63
+    },
+    {
+      "table_address": 1472944,
+      "new_address": 1472976,
+      "table_reference_instructions": [
+        1147510
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1147517
+      ],
+      "entry_count": 45
+    },
+    {
+      "table_address": 1473136,
+      "new_address": 1473168,
+      "table_reference_instructions": [
+        1149364
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1149374
+      ],
+      "entry_count": 13
+    },
+    {
+      "table_address": 1473644,
+      "new_address": 1473676,
+      "table_reference_instructions": [
+        1175100
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1175110
+      ],
+      "entry_count": 13
+    },
+    {
+      "table_address": 1474760,
+      "new_address": 1474792,
+      "table_reference_instructions": [
+        1209659
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1209669
+      ],
+      "entry_count": 13
+    },
+    {
+      "table_address": 1474812,
+      "new_address": 1474844,
+      "table_reference_instructions": [
+        1210069,
+        1211321
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1210136
+      ],
+      "entry_count": 21
+    },
+    {
+      "table_address": 1474896,
+      "new_address": 1474928,
+      "table_reference_instructions": [
+        1210046,
+        1211306
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1210400
+      ],
+      "entry_count": 39
+    },
+    {
+      "table_address": 1475052,
+      "new_address": 1475084,
+      "table_reference_instructions": [
+        1210619
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1210629
+      ],
+      "entry_count": 20
+    },
+    {
+      "table_address": 1475132,
+      "new_address": 1475164,
+      "table_reference_instructions": [
+        1212693
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1212728
+      ],
+      "entry_count": 6
+    },
+    {
+      "table_address": 1475156,
+      "new_address": 1475188,
+      "table_reference_instructions": [
+        1213364,
+        1213739
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1213461
+      ],
+      "entry_count": 48
+    },
+    {
+      "table_address": 1475348,
+      "new_address": 1475380,
+      "table_reference_instructions": [
+        1215940,
+        1216331
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1216034
+      ],
+      "entry_count": 48
+    },
+    {
+      "table_address": 1475544,
+      "new_address": 1475576,
+      "table_reference_instructions": [
+        1225596
+      ],
+      "lookup_candidates_in_referencing_function": [
+        1225606
+      ],
+      "entry_count": 13
+    }
+  ],
+  "appended_rodata_bytes": 32,
+  "binder_silver_output_profileB": {
+    "old": "fa136d4c",
+    "new": "ad812df3",
+    "linked_address": 1245412
+  },
+  "dynamic_relative_relocations_checked": 329,
+  "moved_relative_relocations": 99,
+  "changed_data_pointer_counts": {
+    ".data.rel.ro": 25,
+    ".data": 74
+  },
+  "eh_header_entries": 2988,
+  "frame_descriptions_checked": 2988,
+  "personality_slots": [
+    1618896
+  ],
+  "exception_table_relatives": {
+    "0x18b6d8": 126,
+    "0x18b6e0": 2,
+    "0x18ba30": 2,
+    "0x18ba48": 2,
+    "0x18bd48": 2,
+    "0x18bd88": 2,
+    "0x18bd98": 2
+  },
+  "coverage": "Two specific ordinary Linux/x86-64 Silver compiler executables; diagnostic message line numbers and the GNAT binder version are observable changes. Local compiler-generated symbol names and non-allocated debug records also differ. Independently built private compiler fixtures and the separate no-debug probe require their own assessment.",
+  "replay": {
+    "inputs": "Extract compiler-comparison.tar.gz and compiler-diagnostics.tar.gz into the same empty directory, then run sh verification/replay.sh there.",
+    "raw_compiler_comparison": {
+      "bytes": 5142852,
+      "sha256": "bf2d3d77d573b938be380870bdff20c009cd9754bf0583d61cf57784d14cbafe"
+    },
+    "verification_archive": {
+      "bytes": 168983,
+      "sha256": "26dfeb56d5c426b263c5208e98d1ce36372075e3f5f80a1162f64f5678f87937"
+    },
+    "verified_extracted_replay": true,
+    "source_witnesses": {
+      "before": "4250dbc02d0a11fa0aa6ddd41bdcac9a3dfbab7c:src/silver_output_profile.adb",
+      "after": "f583528426dbe91322c57d2d1561bfd5396831f5:src/silver_output_profile.adb"
+    },
+    "members": {
+      "verification/analyze-linked-compiler.py": {
+        "bytes": 15564,
+        "sha256": "2378fe5014b156dfa9c0db11247c73031ca1eefd38d6c30a757b8a6b7a07efa3"
+      },
+      "verification/analyze-native-diagnostics.py": {
+        "bytes": 10266,
+        "sha256": "4f894d8552a0b473278a382f56583825d251ff0dd9c99044cdbe4e3b7cda905e"
+      },
+      "verification/replay.sh": {
+        "bytes": 338,
+        "sha256": "dd8665b742074f61575567ec1ec4d9dec602c932fa1ce5e5c255ca357d45d63c"
+      },
+      "verification/results.json": {
+        "bytes": 10220,
+        "sha256": "ba3085e2b617b40bb657b895a5888b047efabab8b7327b9a89684226e4a0d42e"
+      },
+      "verification/source-after.adb": {
+        "bytes": 700592,
+        "sha256": "115f4dfaabb9543594b7594e36d6a73dc210ad88e7a7a9d88de9a7fa06af8e8a"
+      },
+      "verification/source-before.adb": {
+        "bytes": 699249,
+        "sha256": "1d937ec24517f79819e9b51f429d9d1edb07caeb8abc04bcb7ade658fcd52e8d"
+      }
+    },
+    "tool": {
+      "objdump_version": "GNU objdump (GNU Binutils for Debian) 2.44",
+      "objdump": {
+        "bytes": 396336,
+        "sha256": "bfe0ab3dcc2d5004e5be2a99db2d73270230267fa2a3823cc411e7693cb6581f"
+      },
+      "python_version": "3.14.8 (main, Oct  2 2026, 02:30:18) [GCC 14.2.0]"
+    }
+  }
+}

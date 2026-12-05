@@ -76,19 +76,6 @@ theorem executeCommands_observed (calls : CompletionCalls) (fuel : Nat) (locals 
   · simp only [Outcome.bind, observePrefix, ite_eq_right stop]
     exact localsAndBody_observed calls fuel _
 
-def originalLocals (locals : Locals) : Prop :=
-  locals .number "original" = (locals .state "globals").position ∧
-  locals .stateSet "reads" = PackageBindings.emptyStateSet ∧ locals .truth "initialized" = false
-
-theorem initialized_inputs (calls : CompletionCalls) (locals : Locals) :
-    originalLocals (initializedLocals calls locals) ∧
-    initializedLocals calls locals .source "text" = locals .source "text" ∧
-    initializedLocals calls locals .state "globals" = locals .state "globals" ∧
-    initializedLocals calls locals .metadata "info" = locals .metadata "info" := by
-  dsimp only [originalLocals, initializedLocals, declarations, List.foldl, Declaration.eval,
-    Declaration.names, Expr.eval, Field.get, globals]
-  simp [Locals.set]
-
 local macro "reduce_prefix_result" : tactic => `(tactic|
   (dsimp only [prefixStep, packageCompletionFuel, observePrefix, observed, initialization,
     completionContext, atOriginal, failed, completionFailed, remainingLocals, Locals.set]

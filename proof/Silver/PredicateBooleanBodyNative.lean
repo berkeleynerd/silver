@@ -27,7 +27,7 @@ structure Frame where
   text : Source
   context : Native.Context
   position : Nat := 0
-  scan : BodyScan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false⟩
+  scan : BodyScan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩
   first : Nat := 0
   after : Nat := 0
   target : Nat := 0

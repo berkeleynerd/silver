@@ -152,7 +152,9 @@ theorem boolean_declaration_frozen_valid {text state declaration checks finalSha
   have checked := (raw.freezeIntegers_checked (boolean_declaration_ranges_exact static stored)
     (boolean_declaration_ranges_fit static stored) meaning.checked).1
   refine ⟨raw.freezeIntegers_grammatical _ meaning.grammatical, ?_, ?_⟩
-  · exact Condition.readable_extends extension readable
+  · simpa only [ParseContext.argumentEffectsAllowed,
+      booleanDeclarationContext, Bool.or_false] using
+        Condition.readable_extends extension readable
   · exact (Condition.checkBounds_extends extension readable Integer.Analysis.empty _).trans checked
 
 end Silver.Compose

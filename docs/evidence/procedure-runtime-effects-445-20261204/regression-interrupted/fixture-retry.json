@@ -1,0 +1,78 @@
+{
+  "run": "20261204T202311-e6d27e23e8cf",
+  "outcome": "success",
+  "unit_test_seconds": 0.412,
+  "run_seconds": 10.122687761,
+  "snapshot": {
+    "head": "6ac52eef783dfd7f9126b5e171d1b0d0557deda9",
+    "proof_donor": "d0e42408c69cb221c869316a831cad722a51a3a3",
+    "proof_tree": "3b9763f44b539ea24282b89c9434721eccbe4d09",
+    "native_source": "cf7f7cdac5e36ea97184b520da89bac91a5e5c8e",
+    "test_tree": "faa8372b074f29d838f658da942e07be56135374",
+    "rendered_files": 1784,
+    "render_receipt_sha256": "5fff3f738d9dea5691db6451a0de039906a02dc453fa21f476baa95e9cc4006b",
+    "test_count": 919,
+    "inventory_sha256": "ec50b7dfea2fbc53f0f469f7882d0660c3d469937c2a74ba63d6e96b6d918ef4",
+    "actual_compiler_sha256": "dc177c6c4412e24b103e3e8904872dd0be16a8176580283f2703099e9746d6e7"
+  },
+  "archive": "fixture-retry.tar.gz",
+  "archive_sha256": "1c12fcde34a48a7106336677c250e8a3486f83a72c2c9ae1751091aad56218f3",
+  "members": {
+    "fixtures/effective-identity": {
+      "bytes": 204,
+      "sha256": "f56b777feccb55e2c1a27031c1ed8513c36dec10d58cc1469f4f65751b17d74a"
+    },
+    "fixtures/exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "fixtures/finished": {
+      "bytes": 21,
+      "sha256": "79f51b1d21486e023ddab47a1987b5ede9f0f2a99f1d05d6e93064d0cd0692d6"
+    },
+    "fixtures/isolation.json": {
+      "bytes": 1581,
+      "sha256": "325ac998cc4e8db22ecab830fa02aef7a5905faa6996a40720ebe0cefbd62342"
+    },
+    "fixtures/launcher-affinity": {
+      "bytes": 45,
+      "sha256": "e4477852fe3f77a59b07ee9f817525213e7c107df892254010bb7ff160647195"
+    },
+    "fixtures/regression.log": {
+      "bytes": 912,
+      "sha256": "fc8bbad8a5d0aa414b0b21997ca2ed0c8dfce724e07639ac83dc20a20d883bcf"
+    },
+    "fixtures/stack-kib": {
+      "bytes": 6,
+      "sha256": "33f50728129313570f6b953c08b559d9cb5f673e981e647cee4dc10d6cd48e99"
+    },
+    "fixtures/started": {
+      "bytes": 21,
+      "sha256": "917737f64151d13415d6cbc838a74f2a6938f7d7ec3d74e629a7b483eb73d683"
+    },
+    "managed/events.jsonl": {
+      "bytes": 565592,
+      "sha256": "f648448ebda2b63834ba7c60a22606f595428746040ea7e7dc971403fb8da26c"
+    },
+    "managed/native.log": {
+      "bytes": 678,
+      "sha256": "aee1c031e51f78c9b7b8b9c36ed6e520b96a6de92ab6037b37c502cf357bf8a8"
+    },
+    "preparation/launch.sh": {
+      "bytes": 1409,
+      "sha256": "e4149ee3e5fc93182ce21cd1be478c0cd15488ea081198c4fb1291eb1e261798"
+    },
+    "preparation/method-identities.txt": {
+      "bytes": 90452,
+      "sha256": "ec50b7dfea2fbc53f0f469f7882d0660c3d469937c2a74ba63d6e96b6d918ef4"
+    },
+    "preparation/preflight-status.json": {
+      "bytes": 39291,
+      "sha256": "de5a9fc36451a2d329500e0c1f645b41d066af5cbf9fe53d0cfc3b83ec2c0fb9"
+    },
+    "preparation/snapshot.json": {
+      "bytes": 628,
+      "sha256": "38b0ec0b99906d0b91c8ef9182b6f2b98a98cdfd5125ce9a7323064061dfb356"
+    }
+  }
+}

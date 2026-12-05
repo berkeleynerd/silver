@@ -33,6 +33,10 @@ theorem actual_checked : Checked Silver.Source.outputSpecTokens Silver.Source.ou
     all_goals decide +kernel
   record := by decide +kernel
   invalid := by decide +kernel
+  invalidReport := by
+    refine ⟨rfl, ?_⟩
+    intro op
+    cases op <;> exact ⟨rfl, rfl⟩
 
 structure CheckedSource : Prop where
   specification : Silver.Source.lex Silver.Source.outputProfileSpec = some Silver.Source.outputSpecTokens

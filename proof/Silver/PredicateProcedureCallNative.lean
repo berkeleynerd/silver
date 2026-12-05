@@ -289,7 +289,7 @@ structure Frame where
   position : Nat := 0
   facts : ActiveFlow := ⟨PathFacts.Context.empty, []⟩
   incoming : ActiveFlow := ⟨PathFacts.Context.empty, []⟩
-  scan : BodyScan := ⟨0,0,0,⟨PathFacts.Context.empty, []⟩,false,false⟩
+  scan : BodyScan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩
   catalog : ProcedureBindings.Metadata := {}
   parameter : ProcedureBindings.Formal := ProcedureBindings.emptyFormal
   first : Nat := 0

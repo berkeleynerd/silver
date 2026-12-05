@@ -57,17 +57,26 @@ noncomputable def effects (reading : Reading text) (raw : Arguments.Runtime.Argu
 noncomputable def observe (reading : Reading text) (environment : Sequence.Environment) : Output.Runtime.ProcessResult :=
   Sequence.executeEffects environment.output 0 (reading.effects environment.arguments)
 
+noncomputable def usesArguments : Reading text → Bool
+  | .nullMain _ => false
+  | .output _ _ _ => (physicalResults text).arguments
+
 /-- The output selector's physical declaration and bounds-aware body belong
 to the same reading that supplies the process trace. The null grammar has only
 its single null statement. -/
-def SourceAssurance : Reading text → Prop
-  | .nullMain _ => True
-  | .output _ _ program => program.SourceAssurance
+structure SourceAssurance (reading : Reading text) : Prop where
+  original : match reading with
+    | .nullMain _ => True
+    | .output _ _ program => program.SourceAssurance
+  invalidArguments : reading.usesArguments = true → ∀ environment : Sequence.Environment,
+    Arguments.Runtime.inputIsValid environment.arguments = false →
+    let events := reading.effects environment.arguments
+    Sequence.Effect.reject ∈ events ∧ NoOutput events ∧ reading.observe environment = ⟨1, []⟩
 
 theorem sourceAssurance (reading : Reading text) : reading.SourceAssurance := by
   cases reading with
-  | nullMain => trivial
-  | output _ _ program => exact program.sourceAssurance
+  | nullMain => exact ⟨True.intro, fun shell => False.elim (Bool.noConfusion shell)⟩
+  | output _ _ program => exact ⟨program.sourceAssurance, program.invalid_arguments⟩
 
 /-- A null-profile reading has no scalar calls. In the output branch the
 same worker interpretation is used by the selected physical form and its callees. -/

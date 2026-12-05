@@ -31,7 +31,7 @@ def dispatch (file : OriginalFile) (ctx : Predicate.Native.Context) (catalog : V
   Basic.dispatchBody ctx catalog scalar before (arms (siteAt file ctx catalog locals before) read other)
 
 theorem dispatch_returned {file ctx catalog locals before scalar read other result}
-    (present : before.scan.position ≠ 0) (selected : basicKind file.prefixBytes ctx.model before.scan = .assignment)
+    (present : before.scan.position ≠ 0) (selected : Basic.kind file.prefixBytes ctx.model before.scan = .assignment)
     (early : attempt (siteAt file ctx catalog locals before) read = some result) :
     dispatch file ctx catalog locals before scalar read other = result := by
   simp only [dispatch, Basic.dispatchBody, present, ↓reduceIte, Basic.selected_kind, selected, arms, early]

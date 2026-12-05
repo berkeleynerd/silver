@@ -17,6 +17,7 @@ with Silver_Report_Projection_Audit;
 with Silver_Application_Units;
 with Silver_Package_Bindings;
 with Silver_Application_Report_Metadata;
+with Silver_Names;
 
 procedure Silver with SPARK_Mode => On is
    use Ada.Text_IO;
@@ -141,9 +142,6 @@ procedure Silver with SPARK_Mode => On is
          Package_Name : constant String :=
            (if Package_Mode then Lower_Name (Source
              (Analysis.Package_Info.Name_First .. Analysis.Package_Info.Name_After - 1)) else "");
-         Main_Context : constant Package_Reports.Context :=
-           (if Package_Mode then Package_Reports.For_Main (Analysis.Package_Info)
-            else Package_Reports.Empty_Context);
          Package_Context : constant Package_Reports.Context :=
            (if Package_Mode then Package_Reports.For_Package (Analysis.Package_Info)
             else Package_Reports.Empty_Context);
@@ -157,6 +155,16 @@ procedure Silver with SPARK_Mode => On is
          Procedures : constant Silver_Library_Reports.Procedure_Metadata :=
            (if Package_Mode then Analysis.Main_Procedures
             else Silver_Output_Profile.Local_Procedures (Source));
+         Main_Own_Uses : constant Silver_Names.Operation_Set :=
+           (if Package_Mode then Analysis.Main_Own_Direct_Uses
+            else Silver_Output_Profile.Direct_Uses (Source, Include_Local_Procedures => False));
+         Base_Main_Context : constant Package_Reports.Context :=
+           (if Package_Mode then Package_Reports.For_Main (Analysis.Package_Info) else Package_Reports.Empty_Context);
+         Main_Context : constant Package_Reports.Context :=
+           (Base_Main_Context with delta Owner_Direct_Uses => Main_Own_Uses,
+              Direct_Uses => (if Package_Mode then Analysis.Main_Direct_Uses
+                else Package_Reports.Procedures.Unit_Uses (Main_Own_Uses, Procedures)),
+              IO_Loaded => (if Package_Mode then Analysis.Main_IO_Loaded else Output_Mode));
          Argument_Mode : constant Boolean :=
            (if Package_Mode then Analysis.Uses_Arguments
             else Silver_Output_Profile.Uses_Arguments (Source));

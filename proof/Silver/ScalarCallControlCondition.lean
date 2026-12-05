@@ -4,6 +4,7 @@ public import Silver.ScalarCallAssignmentExecution
 public import Silver.ScalarCallExpressionObligations
 public import Silver.ScalarCallReadEffects
 public import Silver.ApplicationPackageBodiesStatementModel
+public import Silver.ApplicationScanReads
 
 @[expose] public section
 
@@ -21,9 +22,8 @@ def effects (ctx : ParseContext) (catalog : Visibility.Catalog) (value : Conditi
 
 def thenInput (text : Source) (ctx : ParseContext) (catalog : Visibility.Catalog) (before : ApplicationScan)
     (condition : ConditionReading) : ApplicationScan :=
-  {before with
-    scan := {before.scan with position := fixedAfter text condition.original.after "then" true, facts := condition.whenTrue}
-    reads := stateUnion before.reads (effects ctx catalog condition).stateReads}
+  let entered := before.withReadEffect (unionReads before.readEffect (effects ctx catalog condition))
+  {entered with scan := {before.scan with position := fixedAfter text condition.original.after "then" true, facts := condition.whenTrue}}
 
 def readArm (text : Source) (ctx : ParseContext) (catalog : Visibility.Catalog) (conditions : ConditionGrammar text)
     (before : ApplicationScan) : Option Arm := do
@@ -77,7 +77,7 @@ theorem Original.checked {file ctx catalog model bodies before arm} (source : Or
       arm.thenInput.reads = stateUnion before.reads (effects ctx catalog arm.condition).stateReads := by
   have facts := congrArg (fun s : ApplicationScan => s.scan.facts) source.input
   have reads := congrArg ApplicationScan.reads source.input
-  simp only [thenInput] at facts reads
+  simp only [thenInput, ApplicationScan.withReadEffect, ApplicationScan.readEffect, unionReads] at facts reads
   exact ⟨arm.condition.original.value.term.obligations_discharge
     (expressionCallObligations_complete (callerAt ctx) arm.condition.original.value.entries bodies) source.reading.branches.checked,
     facts, reads⟩

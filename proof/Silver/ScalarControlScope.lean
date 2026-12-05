@@ -9,11 +9,15 @@ open Predicate Packages ApplicationPackages
 
 theorem Statements.StepAt.silent {file ctx catalog bodies lengths before item after}
     (source : Statements.StepAt file ctx catalog bodies lengths before item after)
-    (pure : ctx.pure = true) (closed : ctx.hasArguments = false) : item.Silent := by
+    (pure : ctx.pure = true) (closed : ctx.hasArguments = false) (noEffects : ctx.procedureEffects = false) : item.Silent := by
   cases source with
   | null | assignment | arrayAssignment | textAssignment => trivial
-  | reject original => exact Bool.noConfusion (closed.symm.trans original.arguments)
-  | output original _ _ _ => exact Bool.noConfusion (pure.symm.trans original.impure)
+  | reject original =>
+    have denied : ctx.argumentEffectsAllowed = false := by simp [ParseContext.argumentEffectsAllowed, closed, noEffects]
+    exact Bool.noConfusion (denied.symm.trans original.argumentEffectsAllowed)
+  | output original _ _ _ =>
+    have denied : ctx.outputAllowed = false := by simp [ParseContext.outputAllowed, pure, noEffects]
+    exact Bool.noConfusion (denied.symm.trans original.outputAllowed)
 
 /-- A package function disables procedure calls before entering its statement
 scanner. A closed local function supplies the empty procedure table instead. -/
@@ -50,17 +54,18 @@ def Block.LoopScopes (ctx : ParseContext) : Block → Prop
 
 theorem Composition.silent {file ctx catalog bodies layout lengths before code after}
     (source : Composition file ctx catalog bodies layout lengths before code after)
-    (pure : ctx.pure = true) (closed : ctx.hasArguments = false) (scopes : code.LoopScopes ctx) : code.Silent := by
+    (pure : ctx.pure = true) (closed : ctx.hasArguments = false) (noEffects : ctx.procedureEffects = false) (scopes : code.LoopScopes ctx) : code.Silent := by
   induction source with
   | empty => trivial
-  | basic head tail ih => exact ⟨head.silent pure closed, ih pure closed scopes⟩
-  | procedure head tail ih => exact ih pure closed scopes
-  | conditional _ _ _ _ _ _ _ ihYes ihNo ihTail =>
-    exact ⟨ihYes pure closed scopes.1, ihNo pure closed scopes.2.1, ihTail pure closed scopes.2.2⟩
-  | iteration _ _ _ _ _ _ _ _ _ ihBody ihTail =>
+  | basic head tail ih => exact ⟨head.silent pure closed noEffects, ih pure closed noEffects scopes⟩
+  | procedure head tail ih => exact ih pure closed noEffects scopes
+  | conditional _ _ _ _ _ _ _ _ ihYes ihNo ihTail =>
+    exact ⟨ihYes pure closed noEffects scopes.1, ihNo pure closed noEffects scopes.2.1, ihTail pure closed noEffects scopes.2.2⟩
+  | iteration _ _ _ _ _ _ _ _ _ _ ihBody ihTail =>
     obtain ⟨row, copied⟩ := scopes.1
-    exact ⟨ihBody (by simpa only [copied] using pure) (by simpa only [copied] using closed) scopes.2.1,
-      ihTail pure closed scopes.2.2⟩
+    exact ⟨ihBody (by simpa only [copied] using pure) (by simpa only [copied] using closed)
+        (by simpa only [copied] using noEffects) scopes.2.1,
+      ihTail pure closed noEffects scopes.2.2⟩
 
 /-- Splice the native tail after the selected statement. The other arms and
 loop body keep their original contexts, source scans, and scope boundaries. -/
@@ -80,8 +85,8 @@ theorem Composition.append {file ctx catalog bodies layout lengths before first 
   | empty => exact tail
   | basic step _ ih => exact .basic step (ih tail)
   | procedure step _ ih => exact .procedure step (ih tail)
-  | conditional g e y n f j _ _ _ ih => exact .conditional g e y n f j (ih tail)
-  | iteration o h a n r e b x _ _ ih => exact .iteration o h a n r e b x (ih tail)
+  | conditional g e y n f j effects _ _ _ ih => exact .conditional g e y n f j effects (ih tail)
+  | iteration o h a n r e b x effects _ _ ih => exact .iteration o h a n r e b x effects (ih tail)
 
 theorem Block.LoopScopes.append {ctx : ParseContext} {first rest : Block}
     (a : first.LoopScopes ctx) (b : rest.LoopScopes ctx) : (first.append rest).LoopScopes ctx := by

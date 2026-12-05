@@ -38,6 +38,8 @@ structure Primitives (calls : Calls) : Prop where
 /-- Lookup's equation is its verified static postcondition. The other equations
 interpret the checked expression bodies, on the actual native input domains. -/
 structure Equations (calls : Calls) : Prop where
+  unitUses : ∀ owner procedures, MetadataType procedures → calls.unitUses owner procedures =
+    unitUsesBody.eval calls ({owner, procedures} : Context).locals
   lookupModel : ∀ text, ValidText text → ∀ procedures, ValidMetadata text procedures → ∀ first after index,
     first ≤ text.length + 1 → after ≤ text.length + 1 → index ≤ procedures.items.length →
     calls.lookupModel text procedures first after index =
@@ -53,6 +55,9 @@ structure Equations (calls : Calls) : Prop where
   append : ∀ procedures, MetadataType procedures → ∀ item, SignatureType item →
     procedures.items.length < maxProcedures →
     calls.append procedures item = appendBody.eval calls ({procedures,item} : Context).locals
+
+theorem unitUses_denotation (calls : Calls) (owner : Names.OperationSet) (procedures : Metadata) :
+    unitUsesBody.eval calls ({owner, procedures} : Context).locals = ProcedureBindings.unitUses owner procedures := rfl
 
 def lookupEquation (calls : Calls) (text : Source) (procedures : Metadata) (first after index : Nat) : Nat :=
   if first = 0 ∨ after ≤ first ∨ index = 0 then 0
@@ -149,19 +154,26 @@ theorem signature_test (calls : Calls) (primitives : Primitives calls)
     (text : Source) (valid : ValidText text) (procedures : Metadata) (item : Signature)
     (typed : SignatureType item) :
     (decide (item.first > 0) && calls.validNameState text item.first item.after &&
-      decide (item.count > 0) && decide (item.formalFirst > 0) &&
-      decide (item.formalFirst ≤ procedures.parameters.length) &&
-      decide (item.count ≤ procedures.parameters.length - item.formalFirst + 1)) = true ↔
+      (if decide (item.count = 0) then decide (item.formalFirst = 0)
+       else decide (1 ≤ item.formalFirst ∧ item.formalFirst ≤ procedures.parameters.length) &&
+         decide (item.count ≤ procedures.parameters.length - item.formalFirst + 1))) = true ↔
       ValidSignature text procedures item := by
   rw [primitives.validNameState text valid _ _ typed.1 typed.2.1]
-  unfold validNameState
-  simp only [Bool.and_eq_true, decide_eq_true_eq, ValidSignature]
-  constructor
-  · rintro ⟨⟨⟨⟨⟨positive, zero | span⟩, count⟩, first⟩, firstBound⟩, countBound⟩
-    · omega
-    · exact ⟨span, count, first, firstBound, countBound⟩
-  · rintro ⟨span, count, first, firstBound, countBound⟩
-    exact ⟨⟨⟨⟨⟨span.1, .inr span⟩, count⟩, first⟩, firstBound⟩, countBound⟩
+  by_cases zero : item.count = 0 <;>
+    simp only [zero, decide_true, decide_false, Bool.false_eq_true, ↓reduceIte,
+      Bool.and_eq_true, decide_eq_true_eq, ValidSignature, validNameState]
+  · constructor
+    · rintro ⟨⟨positive, absent | span⟩, first⟩
+      · omega
+      · exact ⟨span, first⟩
+    · rintro ⟨span, first⟩
+      exact ⟨⟨span.1, .inr span⟩, first⟩
+  · constructor
+    · rintro ⟨⟨positive, absent | span⟩, ⟨first, within⟩, count⟩
+      · omega
+      · exact ⟨span, first, within, count⟩
+    · rintro ⟨span, first, within, count⟩
+      exact ⟨⟨span.1, .inr span⟩, ⟨first, within⟩, count⟩
 
 theorem validMetadata_meaning (calls : Calls) (primitives : Primitives calls)
     (text : Source) (textValid : ValidText text) (procedures : Metadata)
@@ -205,6 +217,7 @@ theorem interpreted_validMetadata (calls : Calls) (primitives : Primitives calls
   exact validMetadata_meaning calls primitives text textValid procedures typed
 
 def modelCalls : Calls where
+  unitUses := ProcedureBindings.unitUses
   lookupModel := lookupFrom
   lookup := lookup
   equalName := Named.equalName
@@ -220,6 +233,7 @@ theorem model_primitives : Primitives modelCalls where
   isEmpty _ _ := rfl
 
 theorem model_equations : Equations modelCalls where
+  unitUses _ _ _ := rfl
   lookupModel text _ procedures _ first after index _ _ _ := by
     rw [lookup_denotation]
     cases index <;> simp [lookupEquation, modelCalls, lookupFrom]

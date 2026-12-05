@@ -146,15 +146,8 @@ def primaryBody : Expr .condition :=
         (.condition false (.field .flowCount facts) (.callBooleanArray text context position facts) facts facts)
       (.elsif (.ne (.callBooleanAtom text context position) (.number 0))
         (.condition false (.field .flowCount facts) (.callBooleanAtom text context position) facts facts)
-      (.elsif (.eq (.field .dynamicFirst context) (.number 0)) (.invalid facts)
-        (.declared "after_call" ["literal_position"]
-          (.callOperation text (.field .contextNames context) position (.operation .validity)
-            (.field .contextScalarNames context) (.field .contextArrays context)
-            (.group (.orElse (.subtypeHidden context (.operation .validity))
-              (.group (.andThen (.ne (.field .contextMaskFirst context) (.number 0))
-                (.callNameIs text (.field .contextMaskFirst context) (.field .contextMaskAfter context) .validityCallWord)))))
-            (.field .contextBooleans context) (.field .contextFirst context)
-            (.field .contextPackageFirst context) (.field .contextPackageAfter context)) <|
+      (.elsif (.andThen (.eq (.field .dynamicFirst context) (.number 0)) (.not (.field .procedureEffects context))) (.invalid facts)
+        (.declared "after_call" ["literal_position"] (.callOperation text context position (.operation .validity)) <|
           .group <| .ite (.eq afterCall (.number 0)) (.invalid facts)
             (.condition true (.field .flowCount facts) afterCall
               (.updatePath facts (.callAssumeValid path)) (.updatePath facts (.callAssumeInvalid path)))))))

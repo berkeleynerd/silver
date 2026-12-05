@@ -16,7 +16,7 @@ def analyzeHeader : List String := expectedTokens
   "(Sources : Units.Bundle) return Analysis_Result with Global => null, Post => (if Analyze_Application'Result.Accepted then Units.Valid (Sources) and then Analyze_Application'Result.Package_Info.Units = Sources.Units and then Packages.Complete_Metadata (Sources.Pool (1 .. Sources.Used), Analyze_Application'Result.Package_Info) and then Functions.Valid_Metadata (Sources.Pool (1 .. Sources.Used), Analyze_Application'Result.Main_Functions) and then Procedures.Valid_Metadata (Sources.Pool (1 .. Sources.Used), Analyze_Application'Result.Main_Procedures))"
 
 def analysisRecord : List String := expectedTokens
-  "record Accepted : Boolean := False; Package_Info : Silver_Package_Bindings.Metadata := Silver_Package_Bindings.Empty_Metadata; Main_Functions : Silver_Function_Bindings.Metadata := Silver_Function_Bindings.Empty_Metadata; Main_Procedures : Silver_Procedure_Bindings.Metadata := Silver_Procedure_Bindings.Empty_Metadata; Uses_Arguments, Uses_Assignment, Uses_Output : Boolean := False; end record"
+  "record Accepted : Boolean := False; Package_Info : Silver_Package_Bindings.Metadata := Silver_Package_Bindings.Empty_Metadata; Main_Functions : Silver_Function_Bindings.Metadata := Silver_Function_Bindings.Empty_Metadata; Main_Procedures : Silver_Procedure_Bindings.Metadata := Silver_Procedure_Bindings.Empty_Metadata; Main_Direct_Uses, Main_Own_Direct_Uses : Silver_Names.Operation_Set := Silver_Names.No_Operations; Main_IO_Loaded : Boolean := False; Uses_Arguments, Uses_Assignment, Uses_Output : Boolean := False; end record"
 
 def aliases : List (String × List String) := [
   ("analyze_model", analyzeModelBody.render functionNames),
@@ -40,5 +40,8 @@ structure Checked (specification implementation : List String) : Prop where
   record : Silver.Lexical.SourceBridge.recordDeclaration "analysis_result" specification = some analysisRecord
   invalid : Source.declaration "invalid_analysis" specification =
     some (expectedTokens "constant Analysis_Result := (others => <>)")
+  invalidReport : invalidAnalysis.mainIOLoaded = false ∧
+    ∀ op : Names.Operation, invalidAnalysis.mainDirectUses.get op = false ∧
+      invalidAnalysis.mainOwnDirectUses.get op = false
 
 end Silver.ApplicationAdmission.Native.SourceChecks

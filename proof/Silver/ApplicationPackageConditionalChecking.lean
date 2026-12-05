@@ -104,7 +104,7 @@ def DecodedArm (calls : Calls) (source : Input) (child : ChildReading)
       code.1 (conditionFor calls source prior) ∧
     child (thenInput calls source prior (conditionFor calls source prior)) .arm code.2 read.branch ∧
     code.2 ≠ [] ∧
-    StatementsWellFormed source.context.hasArguments source.context.names.shape code.2
+    StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape code.2
       (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames)) ∧
     ConditionMeaning source.context prior.value.scan.facts code.1 (conditionFor calls source prior) ∧
     checker.check (source.context.flow (conditionFor calls source prior).whenTrue) code.2 =
@@ -120,11 +120,11 @@ theorem arms_checked {calls : Calls} {source : Input} {child : ChildReading}
     (read : ArmsReading calls source before entries after)
     (joined : ∀ left right, calls.joinInto left right = left.join right)
     (decode : ∀ prior arm, (prior, arm) ∈ entries → ∃ code, DecodedArm calls source child checker prior arm code)
-    (alternativeWellFormed : StatementsWellFormed source.context.hasArguments source.context.names.shape alternative
+    (alternativeWellFormed : StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape alternative
       (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames)))
     (alternativeChecked : checker.check (source.context.flow after.value.scan.facts) alternative = some alternativeAfter) :
     ∃ codes finalFlow, ArmCodesAt calls source child entries codes ∧
-      StatementsWellFormed source.context.hasArguments source.context.names.shape (lowerArms codes alternative)
+      StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape (lowerArms codes alternative)
         (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames)) ∧
       checker.check (source.context.flow before.value.scan.facts) (lowerArms codes alternative) = some finalFlow ∧
       accumulated source.context before finalFlow = accumulated source.context after alternativeAfter := by
@@ -191,12 +191,12 @@ theorem conditional_checked {calls : Calls} {source : Input} {child : ChildReadi
     (joined : ∀ left right, calls.joinInto left right = left.join right)
     (tokens : ∀ scan token, (calls.bodyToken source.text source.context scan token).facts = scan.facts)
     (decode : ∀ prior arm, (prior, arm) ∈ entries → ∃ code, DecodedArm calls source child checker prior arm code)
-    (alternativeWellFormed : StatementsWellFormed source.context.hasArguments source.context.names.shape alternative
+    (alternativeWellFormed : StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape alternative
       (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames)))
     (alternativeChecked : checker.check (source.context.flow state.value.scan.facts) alternative =
       some (source.context.flow (elseResult calls source state).scan.facts)) :
     ∃ codes, ArmCodesAt calls source child entries codes ∧
-      StatementsWellFormed source.context.hasArguments source.context.names.shape (lowerArms codes alternative)
+      StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape (lowerArms codes alternative)
         (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames)) ∧
       checker.check (source.context.flow source.input.scan.facts) (lowerArms codes alternative) =
         some (source.context.flow result.scan.facts) := by

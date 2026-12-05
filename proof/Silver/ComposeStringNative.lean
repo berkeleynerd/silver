@@ -87,7 +87,7 @@ def Declaration.validType : Ty → List String → Bool
   | .interval, name => name == ["scalars", ".", "interval"]
   | .scalarResult, name => name == ["scalar_expressions", ".", "expression_result"]
   | .scalarConstraint, name => name == ["scalar_constraint_result"]
-  | .value, name => name == ["value_result"]
+  | .value, name | .bindingValue, name => name == ["value_result"]
   | .truth, name => name == ["boolean"]
   | _, _ => false
 
@@ -370,7 +370,8 @@ def characterDeclarationBody : Body .state :=
   let constantAfter : Expr .number := .variable "constant_after"
   let typeFirst : Expr .number := .variable "type_first"
   let typeAfter : Expr .number := .variable "type_after"
-  let value : Expr .value := .variable "value"
+  let operand : Expr .bindingValue := .variable "value"
+  let value := Expr.bindingFields operand
   let following : Expr .number := .variable "following"
   let take (p : Expr .number) (token : ShellToken) :=
     Expr.app (.app (.app (.function .takeToken) text) p) (.token token)
@@ -378,7 +379,7 @@ def characterDeclarationBody : Body .state :=
   let lookup (function : Expr (.arrow .number (.arrow .number .number))) :=
     Expr.ne (.app (.app function typeFirst) typeAfter) (.number 0)
   let add := Expr.app (.app (.app (.app (.app (.app (.function .addBindingWithCharacter) state)
-    first) after) value) (.eq constantAfter (.number 0))) following
+    first) after) operand) (.eq constantAfter (.number 0))) following
   ⟨"character_declaration_at", [
     constant .number "first" ["literal_position"] (skip (.field .statePosition state)),
     constant .number "after" ["literal_position"] (.app (.app (.function .nameAfter) text) first),
@@ -387,8 +388,8 @@ def characterDeclarationBody : Body .state :=
     constant .number "type_first" ["literal_position"]
       (skip (.group <| .ite (.ne constantAfter (.number 0)) constantAfter colonAfter)),
     constant .number "type_after" ["literal_position"] (take typeFirst (.word "character")),
-    constant .value "value" ["value_result"]
-      (.app (.app (.app (.app (.app (.app (.app (.function .characterValue) text)
+    constant .bindingValue "value" ["value_result"]
+      (.app (.app (.app (.app (.app (.app (.app (.function .characterOperand) text)
         (take typeAfter (.symbol ":="))) (.field .stateNames state)) (.field .stateScalarNames state))
         (.field .arrayNames (.field .stateArrayNames state)))
         (.field .arrayValues (.field .stateArrayNames state))) (.truth true)),

@@ -10,6 +10,44 @@ open Compose Compose.Expressions Predicate Packages Occurrence
 open ApplicationPackageDeclarations ApplicationPackageBodies ApplicationPackageRoutineSources
 open ApplicationPackageInitializers ApplicationPackageObjectRows ApplicationPackageFrameLayout
 
+/-- At a completed procedure ordinal, the executable entry carries the
+signature, runtime summary and private footprint stored in the native row. -/
+def ProcedureSlot (info : PackageBindings.Metadata) (library : RoutineLibrary) (id : Nat) : Prop :=
+  let row := info.routineAt id
+  row.kind = .procedure → ∃ entry, library.procedureAt id = some entry ∧
+    RoutineSignature.procedure entry.signature = row.signature info ∧
+    entry.summary = ProcedureEffects.ofMetadata row.effectSummary ∧ entry.effects = row.effects info
+
+def ProcedureSlots (info : PackageBindings.Metadata) (library : RoutineLibrary) : Prop :=
+  ∀ id, 0 < id → id ≤ info.completed → ProcedureSlot info library id
+
+theorem ProcedureSlots.earlier {before after : PackageBindings.Metadata} {old library : RoutineLibrary}
+    (prior : ProcedureSlots before old) (tables : CompletedTables before after) (states : after.states = before.states)
+    {id : Nat} (positive : 0 < id) (within : id ≤ before.completed)
+    (kept : library.procedureAt id = old.procedureAt id) : ProcedureSlot after library id := by
+  have different : id - 1 ≠ before.completed := by omega
+  have row : after.routineAt id = before.routineAt id := by
+    simp only [PackageBindings.Metadata.routineAt, List.getD_eq_getElem?_getD, tables.otherRoutines _ different]
+  intro kind
+  obtain ⟨entry, selected, signature, summary, effects⟩ := prior id positive within (by simpa only [row] using kind)
+  refine ⟨entry, kept.trans selected, ?_, ?_, ?_⟩
+  · rw [row, signature_stable tables.declared]
+    exact signature
+  · simpa only [row] using summary
+  · simpa only [row, PackageBindings.Routine.effects, PackageBindings.Metadata.effectCells,
+      PackageBindings.Metadata.stateAt, states] using effects
+
+theorem ProcedureSlots.successor {before after : PackageBindings.Metadata} {old library : RoutineLibrary}
+    (prior : ProcedureSlots before old) (tables : CompletedTables before after) (states : after.states = before.states)
+    (next : after.completed = before.completed + 1)
+    (kept : ∀ id, id ≤ before.completed → library.procedureAt id = old.procedureAt id)
+    (last : ProcedureSlot after library after.completed) : ProcedureSlots after library := by
+  intro id positive within
+  by_cases earlier : id ≤ before.completed
+  · exact prior.earlier tables states positive earlier (kept id earlier)
+  · have atLast : id = after.completed := by omega
+    simpa only [atLast] using last
+
 /-- The same completed ordinals are visible through scalar expression calls and
 through the shared package library used by ordinary statements. -/
 structure PrefixFacts (info : PackageBindings.Metadata) (p : Prefix) (library : RoutineLibrary) : Prop where
@@ -21,6 +59,8 @@ structure PrefixFacts (info : PackageBindings.Metadata) (p : Prefix) (library : 
   typed : library.environment.Typed info.stateSchema
   localOn : library.environment.LocalOn library.effects
   agrees : p.RunsIn info.stateSchema library
+  validProcedures : library.ValidProcedures info.stateSchema
+  procedureSlots : ProcedureSlots info library
 
 /-- Before the first original routine completion, neither callable view has
 an installed routine. Specification signatures may already be present; only
@@ -28,10 +68,13 @@ the source-derived completed count must be zero. -/
 theorem PrefixFacts.initial (info : PackageBindings.Metadata) (empty : info.completed = 0) :
     PrefixFacts info {} .empty := by
   refine ⟨Prefix.empty_valid _, ?_, Prefix.empty_storedReads _, Prefix.empty_packageSlots _,
-    ?_, SharedEnvironment.empty_typed _, SharedEnvironment.empty_localOn, Prefix.empty_runsIn _ _⟩
+    ?_, SharedEnvironment.empty_typed _, SharedEnvironment.empty_localOn, Prefix.empty_runsIn _ _,
+    RoutineLibrary.empty_validProcedures _, ?_⟩
   · exact empty.symm
   · simp only [RoutineLibrary.empty, ApplicationPackageCalls.completedEnvironment, empty,
       List.take_zero, List.map_nil]
+  · intro id positive within
+    omega
 
 noncomputable def readAt (file : OriginalFile) (globals : ParserState) (info : PackageBindings.Metadata)
     (p : Prefix) (calls : OrdinaryCalls) (valid : ValidText file.prefixBytes)
@@ -107,9 +150,31 @@ theorem expression_successor_read {file : OriginalFile} {globals : ParserState} 
   have size := signatures_length before.localOn before.members (Nat.le_of_lt room) before.length
   have agree := before.agrees.expression (f := f) size (fun frame fit args allowed => (values frame fit args allowed).1)
   refine ⟨expression_history_next original valid history started matched, body, start, close, parsed, source,
-    output, checks, signature, ⟨safe, count, reads, slots, members, typed, localOn, ?_⟩, values⟩
-  rw [schema]
-  exact agree
+    output, checks, signature, ⟨safe, count, reads, slots, members, typed, localOn, ?_, ?_, ?_⟩, values⟩
+  · rw [schema]
+    exact agree
+  · rw [schema]
+    intro id entry found
+    exact RoutineLibrary.nextProcedure_valid before.validProcedures (next := none) (fun _ bad => nomatch bad) found
+  · have eligible := selected_eligible chosen present
+    have fields := finish_package_fields eligible body.after (h.bodyReads body).stateReads
+    have installed : out = h.finish globals body.after (h.bodyReads body).stateReads := output
+    have tables : CompletedTables info out.info := by rw [installed]; exact fields.2.2.2.2
+    have next : out.info.completed = info.completed + 1 := by rw [installed]; exact fields.2.1
+    have lastRow : out.info.routineAt (info.completed + 1) = h.finishedItem body.after (h.bodyReads body).stateReads := by
+      rw [installed]
+      exact fields.2.2.2.1
+    apply before.procedureSlots.successor tables states next
+    · intro id earlier
+      have apart : id ≠ library.environment.signatures.length + 1 := by
+        rw [size, before.length]
+        omega
+      simp only [PackageFunction.extend, RoutineLibrary.nextProcedure, apart, ↓reduceIte]
+    · intro kind
+      rw [next, lastRow] at kind
+      change h.item.kind = .procedure at kind
+      have functionKind : h.item.kind = .function := chosen.1
+      exact nomatch functionKind.symm.trans kind
 
 /-- Recover the existing prefix facts and all fitting invocations. -/
 theorem expression_successor {file : OriginalFile} {globals : ParserState} {info : PackageBindings.Metadata}

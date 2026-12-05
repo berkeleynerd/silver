@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarInitializerSourceArrayHeaders
+public import Silver.ScalarCallValidityObservations
 
 @[expose] public section
 
@@ -21,7 +22,7 @@ abbrev ArrayOperandGrammar (text : Source) (α : Type) :=
 def arrayComponentGrammar (state : Compose.ParserState) (parts : Compose.ArrayDeclarationParts) (grammar : ArrayOperandGrammar text α) :=
   grammar (initializationContext state parts.first parts.after) ⟨parts.first, parts.after⟩
 
-/-- Boolean_Initializer_Model and Boolean_Initializer_After pass the
+/-- Boolean_Initializer_Model and Boolean_Initializer pass the
 declaration name in Initialization_Context and select Ordinary_Input. -/
 def arrayBooleanGrammar (state : Compose.ParserState) (parts : Compose.ArrayDeclarationParts)
     (grammar : ArrayOperandGrammar text BooleanOperand) :=
@@ -30,6 +31,16 @@ def arrayBooleanGrammar (state : Compose.ParserState) (parts : Compose.ArrayDecl
 inductive ArrayReading
   | integers (values : AggregateReading IntegerOperand Interval)
   | booleans (values : AggregateReading BooleanOperand Unit)
+
+/-- The native array loop observes this bit from each complete original
+component and its nested actuals. It is independent of scalar/private-state
+identities, as ReadEffects.complete_queries proves. -/
+def componentQueries (embed : α → ExpressionActual) (value : Component α) : Bool :=
+  ReadEffects.queries (embed value.term) value.parsed.value.entries
+
+def ArrayReading.queriesValidity : ArrayReading → Bool
+  | .integers values => values.rows.any (fun row => componentQueries .integer row.1)
+  | .booleans values => values.rows.any (fun row => componentQueries .boolean row.1)
 
 def arrayComponentsFirst (text : Source) (state : Compose.ParserState) (parts : Compose.ArrayDeclarationParts) :=
   Compose.arrayAggregatePosition text state parts parts.length

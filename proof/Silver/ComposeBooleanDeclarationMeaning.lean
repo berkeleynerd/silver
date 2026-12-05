@@ -10,7 +10,7 @@ The condition-reader premise is restricted to the exact initializer call after
 its executable guard. The downstream source bridge derives it from the native
 condition interpretation, including its full elaboration-domain preconditions. -/
 namespace Silver.Compose.BooleanDeclarationNative
-open Predicate Expressions
+open Predicate Silver.Compose.Expressions
 
 set_option backward.dsimp.instances true
 set_option maxRecDepth 10000

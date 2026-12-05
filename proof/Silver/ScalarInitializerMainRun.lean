@@ -23,6 +23,7 @@ structure Executed (file : OriginalFile) (start : ScanResult) (info : PackageBin
   input : result.input = args.input
   validInput : result.inputValid = args.valid
   rejected : args.valid = false → result.effects.contains .reject = true
+  invalidNoOutput : args.valid = false → NoOutput result.effects
 
 private theorem invalidRejected {path : PathFacts.Context} {valid rejected : Bool} {length : Nat}
     (allowed : path.Allows valid length rejected) (complete : completed path = true) (invalid : valid = false) : rejected = true := by
@@ -37,21 +38,22 @@ theorem AtBegin.runBlock {file : OriginalFile} {info : PackageBindings.Metadata}
     (source : AtBegin (originalMain file info.stateSchema .empty {} option info) (sourceMainInputs info.stateSchema option raw)
       initial before read final rows checks inherited) (schema : info.stateSchema.Valid)
     (library : RoutineLibrary) (libraryTyped : library.environment.Typed info.stateSchema)
-    (localOn : library.environment.LocalOn library.effects) (assigned output : Bool) {after code kind}
+    (localOn : library.environment.LocalOn library.effects) (procedures : library.ValidProcedures info.stateSchema)
+    (assigned output : Bool) {after code kind}
     (block : BlockAt file (bodyEntry file read assigned output) info ⟨final.functions, final.procedures, library⟩ after code kind)
-    (complete : completed after.scan.facts.path = true) :
+    (complete : completed after.scan.facts.path = true) (quiet : after.scan.outputOnInvalid = false) :
     let args := sourceMainInputs info.stateSchema option raw
     let start := bodyEntry file read assigned output
     let env : Statements.Environment := ⟨final.functions, final.procedures, library⟩
     ∃ stores result, Executed file start info args before rows checks env after code stores result kind := by
   let env : Statements.Environment := ⟨final.functions, final.procedures, library⟩
   obtain ⟨_, declarations, stores, elaborated, fit⟩ := source.enter schema assigned output
-  have callable : ProcedureCall.Callable env info.stateSchema := ⟨source.ready.procedures, libraryTyped, localOn.footprints⟩
-  obtain ⟨bodyChecks, result, ran, fitted⟩ := block.execute source.ready.functions callable schema fit
-  have progress := block.source.progress block.readers (mainLayout info.stateSchema _) block.binders ran
+  have callable : ProcedureCall.Callable env info.stateSchema := ⟨source.ready.procedures, libraryTyped, localOn.footprints, procedures⟩
+  obtain ⟨bodyChecks, result, ran, fitted, progress⟩ := block.execute source.ready.functions callable schema fit
   have path : after.scan.facts.path.Allows result.inputValid result.input.length (result.effects.contains .reject) := fitted.allowed.1
   exact ⟨stores, result, block, declarations, elaborated, bodyChecks, ran, fitted, progress.input, progress.inputValid,
-    fun invalid => invalidRejected path complete (progress.inputValid.trans invalid)⟩
+    (fun invalid => invalidRejected path complete (progress.inputValid.trans invalid)),
+    fun invalid => progress.extension.from_empty invalid quiet⟩
 
 theorem AtBegin.run {file : OriginalFile} {info : PackageBindings.Metadata} {option : Option Source} {raw : Arguments.Runtime.Arguments}
     {initial before read final rows checks inherited}
@@ -61,14 +63,16 @@ theorem AtBegin.run {file : OriginalFile} {info : PackageBindings.Metadata} {opt
     (earlier : ∀ state ∈ info.states, state.name.first < file.first) (library : RoutineLibrary)
     (members : library.effects = ApplicationPackageCalls.completedEnvironment info)
     (libraryTyped : library.environment.Typed info.stateSchema) (localOn : library.environment.LocalOn library.effects)
+    (procedures : library.ValidProcedures info.stateSchema) (slots : ExpressionFunctions.PackageNative.ProcedureSlots info library)
     (kind : BodyKind) (assigned output : Bool)
     (accepted : (mainScan file kind (bodyEntry file read assigned output) info).scan.position ≠ 0)
-    (complete : completed (mainScan file kind (bodyEntry file read assigned output) info).scan.facts.path = true) :
+    (complete : completed (mainScan file kind (bodyEntry file read assigned output) info).scan.facts.path = true)
+    (quiet : (mainScan file kind (bodyEntry file read assigned output) info).scan.outputOnInvalid = false) :
     let args := sourceMainInputs info.stateSchema option raw
     let start := bodyEntry file read assigned output
     let env : Statements.Environment := ⟨final.functions, final.procedures, library⟩
     ∃ code stores result, Executed file start info args before rows checks env (mainScan file kind start info) code stores result kind := by
-  obtain ⟨code, block⟩ := source.blockAt valid typed earlier library members localOn kind assigned output accepted
-  exact ⟨code, source.runBlock schema library libraryTyped localOn assigned output block complete⟩
+  obtain ⟨code, block⟩ := source.blockAt valid typed earlier library members localOn slots kind assigned output accepted
+  exact ⟨code, source.runBlock schema library libraryTyped localOn procedures assigned output block complete quiet⟩
 
 end Silver.ScalarFunctions.Initializers.MainPhysical

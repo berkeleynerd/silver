@@ -79,7 +79,7 @@ theorem CompletionFrames.source_initialization {reader : BooleanElaboration.Nati
     (origin : GlobalScalarOrigins specEnd.exports.scalarNames info.states globals.scalarNames)
     (separated : specText.length < globals.position)
     (actual : calls.actualAfter = Predicate.actualAfter)
-    (flow : calls.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts context.hasArguments)) :
+    (flow : calls.initialFlow = fun context => ActiveFlow.initial context.scalarNames (initialFacts (context.hasArguments || context.procedureEffects))) :
     let metadata := frames.signature.info
     let entry : SharedRanges := ⟨metadata.stateSchema.integerRanges,
       inputRangesFrom Integer.emptyRanges (routineInputs metadata (metadata.routineAt (info.completed + 1)))⟩
