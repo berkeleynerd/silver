@@ -1367,3 +1367,66 @@ gated on the final proof donor; every later delta still requires independent
 applicability review. Complete native, actual-source/public and whole-project
 Lean assurance, final regression reconciliation and delivery acceptance remain
 pending. No feature support or merge is promoted by these focused successes.
+
+## Runtime-context continuation — 2026-12-05
+
+The [first broader subtype check](evidence/procedure-runtime-effects-445-20261204/subtype-physical-prior-503.json)
+on `41af6f0270` ended with failure in `ScalarWorkerStaticBounds` at 00:23 UTC.
+Its newly added theorem used an unqualified result type, causing field-projection
+errors. The complete Compose helper equations and the preceding model targets
+built, but the failed invocation is not a successful focused audit. The packet
+retains the managed log, wrapper log, terminal outcome and all 2,667 captured
+input comparisons. The successor uses the explicit physical result type and
+accounts for canonical invalid state as well as successful prefix updates.
+
+The #504 repair also reaches condition readability: a closed package procedure
+frame can permit runtime effects, so `ClosedFunctionContext` alone cannot justify
+an effect-free validity expression. The repair must preserve the general frame
+result and derive effect-free specializations from the actual routine kind.
+Complete primary results, read effects, recursive operand masks and physical
+source contracts remain in the focused and independent review scope. No native
+source or supported-domain reduction is part of this repair.
+
+The [#502 parser-record focus](evidence/procedure-runtime-effects-445-20261204/parser-record-502.json)
+passed at `c5be72471a`, run `20261205T002410-566ead7ff201`: 10 modules and
+538 declarations, with only the three standard foundations. Both the complete
+reviewed record and character-token witness are covered; the original Ada
+binding and initial/invalid aggregate gates remain pending. The 2,668 captured
+inputs match the immutable donor. The
+[first #504 lower-layer attempt](evidence/procedure-runtime-effects-445-20261204/lookup-lower-first-504.json)
+failed because a new local identifier used Lean's reserved keyword `prefix`.
+That failed attempt is retained separately from its corrected successor;
+it supplies no successful audit credit.
+
+## Regression terminal and final-native applications — 2026-12-05
+
+The [isolated full-suite record](evidence/procedure-runtime-effects-445-20261204/regression/isolated-6ac52eef78.json)
+preserves the actual terminal at 00:16:53 UTC: 919 distinct methods, 915 passing
+and four failing. Unittest reports five failures because the source-dependency
+method has two failing subtests. The four methods cover the candidate's
+authoritative-source dependency, argument-context imports, a package advisory
+fixture and String-assignment context imports. The last failure is an obsolete
+expectation that a plain unused `Silver_Arguments` import must be rejected;
+the selected language explicitly permits it without acquiring arguments.
+Corrections must retain the negative query/rejection/acquisition controls and
+pass their reruns. The 17-member archive, wrapper status and complete identity
+inventory were independently checked against their hashes. This remains a
+failed full run, not final regression coverage.
+
+The [rebuilt application packet](evidence/procedure-runtime-effects-445-20261204/executable-parser-repair/execution.json)
+records build `20261205T001742-01c7f3e05083` and application retry
+`20261205T002040-21835df03729` on `a7ffe5a784`. All seven application methods
+passed in 97.344 seconds, with ten native program workspaces, 51 unit reports
+and 56 Image workspaces. They used four workers on CPUs 0, 1, 4 and 5 and a
+16 MiB stack. The first attempt failed during setup because its evidence
+directory did not exist; its seven setup errors and logs remain separate.
+Root verified the successful terminal, all 1,034 application-archive member
+hashes, and the 16 setup/retry and 23 compiler-comparison artifact hashes.
+
+The Image adapter and 42 of 44 compiler object files match the earlier full-suite
+build. `silver_output_profile.o` and the binder object differ, so executable
+applicability still needs its explicit comparison and independent acceptance.
+The final proof-sensitive controls now include at least 41 methods and remain
+gated on the stable proof donor. Later proof-only changes require reviewed
+applicability; complete native, source/public Lean, whole-project audit and final
+delivery acceptance are still pending.
