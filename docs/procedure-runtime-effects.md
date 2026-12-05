@@ -1501,3 +1501,16 @@ through [PR #506](https://github.com/berkeleynerd/silver/pull/506). Current chec
 retain their frozen inputs and terminal observers. No new repair or validation
 run starts, including #505. Draft PR #482 preserves the authored checkpoint;
 new language support, complete assurance and feature merge remain pending.
+
+The [last in-flight Lean batch](evidence/procedure-runtime-effects-445-20261204/closed-frame-grammar-504-paused.json)
+ended with failure on frozen `dab7b06d6f`, run
+`20261205T003850-f6cd2c554525`, after 586.98 seconds. All 2,669 captured inputs
+match that donor. The six failed modules are `PredicateQualifiedValidity`,
+`ProcedureNameConditionCursors`, `PredicateNativeModel`,
+`ComposeBooleanArrayTrace`, `PredicateFunctionCallMeaning` and
+`PackageDefinitions`. The later `57ea92b57f` addresses only the first three and
+has not been rerun. The remaining errors concern two changed frame conclusions
+and the package signature's routine-kind projection, in addition to #505's
+semantic repair. These are retained elaboration/type diagnostics, not a passed
+audit or observed resource-exhaustion failure. No new validation run was launched
+after the pause request.
