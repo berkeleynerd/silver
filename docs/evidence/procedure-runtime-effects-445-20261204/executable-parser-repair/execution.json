@@ -1,0 +1,235 @@
+{
+  "application_head": "a7ffe5a7843d59df38d1c3e3402167c83d26247c",
+  "source_snapshot": "comparison/native-application-snapshot.json",
+  "host": "linux-x86_64",
+  "build": "20261205T001742-01c7f3e05083",
+  "emitted_catalogue": {
+    "sha256": "711fa470fd1562d1384cd3f8b7e9aa8dd74008456f8411acbd43419fdf9bf121",
+    "bytes": 108942
+  },
+  "compiler": {
+    "sha256": "84006c13d4af34be7a2358765f6c05bfc8ba328a1d35407d9f0e027fef70c79d",
+    "bytes": 3575488
+  },
+  "initial_application_setup": {
+    "run": "20261205T001806-88b300f71ec6",
+    "outcome": "failure",
+    "setup_errors": 7,
+    "diagnostic": "Every method failed in setUp before a compiler invocation because the configured evidence directory did not exist.",
+    "evidence": {
+      "archive": "setup-and-retry.tar.gz",
+      "bytes": 170465,
+      "sha256": "a577848374f5e9c0ea79b89f4bba161f9c6ec8dfbc82d338c59f6a949cb83c2c",
+      "members": {
+        "original/applications.exit": {
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "original/applications.log": {
+          "bytes": 6843,
+          "sha256": "5efb85ae91e4c2510d2f52af9a8bc0475183f896b3bf86d637d782e986a57f28"
+        },
+        "original/events.jsonl": {
+          "bytes": 565864,
+          "sha256": "7a88c29cf3499ff797076703b7a4604437766fdd1bfe8ae7ea06bd3b774673ac"
+        },
+        "original/finished": {
+          "bytes": 21,
+          "sha256": "c20ee6a229b6ba26d934677fb6874316197ec4e5f8977df5eeccadec811ba7cb"
+        },
+        "original/head": {
+          "bytes": 41,
+          "sha256": "cddd86c005b00f1313a12c93ad29ff2ffa3d372942fb67830213e730b8951e6b"
+        },
+        "original/launcher-affinity": {
+          "bytes": 45,
+          "sha256": "3aa26ed5526e285e4042f7df231894de42d5e35929b7f564e486dc9bb5e8edb1"
+        },
+        "original/native-binary-comparison.json": {
+          "bytes": 152758,
+          "sha256": "c92e303ae3fbda3bdbdb35e8b710982aabc70d3a5c1b6cceff645d5b215bd9fe"
+        },
+        "original/native.log": {
+          "bytes": 6348,
+          "sha256": "8335ae9b422b4b031b0c491ca6bd253313af66e2180c34bc2a7777b20f608de3"
+        },
+        "original/original-workspaces.json": {
+          "bytes": 8849,
+          "sha256": "8c5ed606d44190c0505de24ff29927705976b4e8abd460e2ed36f94aaee38d15"
+        },
+        "original/receipt.json": {
+          "bytes": 1196,
+          "sha256": "77d8700c83f950f0d3f89ce36a5d48ee7cbdccf51a42f467759fcc8d12922241"
+        },
+        "original/replay.sh": {
+          "bytes": 2026,
+          "sha256": "3b75a88da64b43dfca3f5aa5efc979300c481a35512e0f42587fc84da5150f32"
+        },
+        "retry/applications.exit": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "retry/finished": {
+          "bytes": 21,
+          "sha256": "e3f1e878dc5fcfbacba8792a8dc868c65ea72e1109839f79cd9d911ce443594e"
+        },
+        "retry/retry-original-apps.sh": {
+          "bytes": 1207,
+          "sha256": "d6514493fd611efb6aa0845b9dc54304ce1c0cc386a764afc8bd1e7958085282"
+        },
+        "retry/retry-preflight.json": {
+          "bytes": 40030,
+          "sha256": "4e37f9c3befc02b91e8e7e790db86262b85f99c921076bdd256de47a7123120c"
+        },
+        "retry/retry-started": {
+          "bytes": 21,
+          "sha256": "019acabccb1fb40b7a364c73c1a044d722535efccb4821d2c01a229fa5b47c13"
+        }
+      }
+    }
+  },
+  "original_application_retry": {
+    "run": "20261205T002040-21835df03729",
+    "outcome": "success",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "stack_kib": 16384,
+    "methods": 7,
+    "programs": 10,
+    "unit_reports": 51,
+    "image_workspaces": 56,
+    "retained": 1034,
+    "all_local_hashes": 1505,
+    "manifest": {
+      "bytes": 44389,
+      "sha256": "1b671988c4c765413c4273bbfff0936a7f1d844bcc33617f5f8bea068b725325"
+    },
+    "archive": {
+      "sha256": "5727a274aaed461fb15e9f2276e56d26f2052621cdb70c2d621122b1105275d1",
+      "bytes": 4125004
+    }
+  },
+  "same_path_object_comparison": {
+    "baseline_run": "20261204T202354-e9f5ec42573c",
+    "baseline_head": "6ac52eef783dfd7f9126b5e171d1b0d0557deda9",
+    "compiled_head": "a7ffe5a7843d59df38d1c3e3402167c83d26247c",
+    "objects_checked": 44,
+    "object_differences": {
+      "silver_output_profile.o": [
+        "e5df29b4b897b895bfbbe231de0612993d02b8d3be34012fb6ac8a6561931aae",
+        "78810138a5ef92b95bd53672d1c5282a8cd54f53c9a19c87098d92c985b2dcb6"
+      ],
+      "b__silver.o": [
+        "7fe1904767b9958c263ed2f03ce71c7015bb56463f38e0ce6e6527f823e6c102",
+        "c7573823c8f7027c3819304c02f4f685e5032ad64756e922411fc5820ca169e4"
+      ]
+    },
+    "installed_image_adapter": "e61ba88f87df8f966784c3c88a29d9589dec0106f72a917df7f63ae8e9706ded",
+    "adapter_byte_identical": true,
+    "evidence": {
+      "archive": "compiler-comparison.tar.gz",
+      "bytes": 5142852,
+      "sha256": "bf2d3d77d573b938be380870bdff20c009cd9754bf0583d61cf57784d14cbafe",
+      "members": {
+        "after/bin/silver": {
+          "bytes": 3575488,
+          "sha256": "84006c13d4af34be7a2358765f6c05bfc8ba328a1d35407d9f0e027fef70c79d"
+        },
+        "after/bin/silver_image_adapter": {
+          "bytes": 2019560,
+          "sha256": "e61ba88f87df8f966784c3c88a29d9589dec0106f72a917df7f63ae8e9706ded"
+        },
+        "after/obj/b__silver.adb": {
+          "bytes": 18603,
+          "sha256": "10dfa190f285dfdc202a68942c8d4c49c490beb7eab83a254d5baeec96637807"
+        },
+        "after/obj/b__silver.ads": {
+          "bytes": 31405,
+          "sha256": "515562f9373ca3843c8517b56b40664714a08fcf89785749294892338de14075"
+        },
+        "after/obj/b__silver.ali": {
+          "bytes": 15077,
+          "sha256": "17be34fbe15a6000e9661f93779f093d06bd89a60bf90482a23219030d0f64b0"
+        },
+        "after/obj/b__silver.o": {
+          "bytes": 73232,
+          "sha256": "c7573823c8f7027c3819304c02f4f685e5032ad64756e922411fc5820ca169e4"
+        },
+        "after/obj/silver_output_profile.ali": {
+          "bytes": 586000,
+          "sha256": "4b1eb31c8c8c1add160b6a071b4f8e42fc18d97faeb3dddb6d5928170f7937a8"
+        },
+        "after/obj/silver_output_profile.o": {
+          "bytes": 1294728,
+          "sha256": "78810138a5ef92b95bd53672d1c5282a8cd54f53c9a19c87098d92c985b2dcb6"
+        },
+        "before/bin/silver": {
+          "bytes": 3575488,
+          "sha256": "dc177c6c4412e24b103e3e8904872dd0be16a8176580283f2703099e9746d6e7"
+        },
+        "before/bin/silver_image_adapter": {
+          "bytes": 2019560,
+          "sha256": "e61ba88f87df8f966784c3c88a29d9589dec0106f72a917df7f63ae8e9706ded"
+        },
+        "before/obj/b__silver.adb": {
+          "bytes": 18603,
+          "sha256": "10dfa190f285dfdc202a68942c8d4c49c490beb7eab83a254d5baeec96637807"
+        },
+        "before/obj/b__silver.ads": {
+          "bytes": 31405,
+          "sha256": "c4cdd9d63b1e0524c3535481f8bd3d1dc0d1e8c0c872b3a5aff15a2314d527a5"
+        },
+        "before/obj/b__silver.ali": {
+          "bytes": 15077,
+          "sha256": "5674945de31da2ef64cceb120de2922bb91907b596e6bfcb2e8107ced3a0cac9"
+        },
+        "before/obj/b__silver.o": {
+          "bytes": 73232,
+          "sha256": "7fe1904767b9958c263ed2f03ce71c7015bb56463f38e0ce6e6527f823e6c102"
+        },
+        "before/obj/silver_output_profile.ali": {
+          "bytes": 585287,
+          "sha256": "ee78886180b341cd6729eedd1ad41d4a4cc961c0d697358763989b56a443497f"
+        },
+        "before/obj/silver_output_profile.o": {
+          "bytes": 1294696,
+          "sha256": "e5df29b4b897b895bfbbe231de0612993d02b8d3be34012fb6ac8a6561931aae"
+        },
+        "comparison/b__silver.adb.diff": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "comparison/b__silver.ads.diff": {
+          "bytes": 817,
+          "sha256": "a7ad412031cb6f9d5b7935d4bd536932c9d528cd2729e163e8c98dd08fe2a1f1"
+        },
+        "comparison/build-hashes": {
+          "bytes": 508,
+          "sha256": "725ce3538987e2a56a9ae35e48150f0227c42b7f5de5f67f29b8495089c35122"
+        },
+        "comparison/compare-rebuilt-compiler.py": {
+          "bytes": 5741,
+          "sha256": "1eb7f8b3be502afca0656b2e8e424b25de1905e8ea12ed819d2b26b370d8ba63"
+        },
+        "comparison/inputs.json": {
+          "bytes": 5353,
+          "sha256": "4a9deb35000abf43d499f7e7c30cfb8d214ac97966d19f04b6454a5a3b9166bb"
+        },
+        "comparison/native-application-snapshot.json": {
+          "bytes": 3229,
+          "sha256": "d12b7f2841b43a7a288aa51ffd92df246e40c2d08654eccd77c32adc01572bef"
+        },
+        "comparison/native-binary-comparison.json": {
+          "bytes": 152758,
+          "sha256": "c92e303ae3fbda3bdbdb35e8b710982aabc70d3a5c1b6cceff645d5b215bd9fe"
+        }
+      }
+    }
+  },
+  "scope": "Original executable application evidence on the app-only snapshot. The installed compiler changed. Final regression selection and proof-source applicability need their separate checks."
+}
