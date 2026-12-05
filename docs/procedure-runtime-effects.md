@@ -1430,3 +1430,74 @@ The final proof-sensitive controls now include at least 41 methods and remain
 gated on the stable proof donor. Later proof-only changes require reviewed
 applicability; complete native, source/public Lean, whole-project audit and final
 delivery acceptance are still pending.
+
+## Bounded lookup and original-source checks — 2026-12-05
+
+The [corrected lookup/condition focus](evidence/procedure-runtime-effects-445-20261204/lookup-primary-warnings-and-success-504.json)
+passed six targets at `a150b41efc`, run `20261205T002809-2cd546709a91`:
+142 modules and 15,538 declarations. It covers context extraction, projected
+lookup, condition admission, readings, soundness and validity. The preceding
+attempt failed on three unused simplifier arguments under warnings-as-errors;
+both attempts retain their exact outcomes and captured inputs.
+
+The [bounded original-source focus](evidence/procedure-runtime-effects-445-20261204/parser-defaults-subtype-lookup-503.json)
+passed at `76525ea73d`, run `20261205T003109-7bba5c212d8b`: 147 modules and
+98,312 declarations. Its four targets cover the parser record/defaults,
+independent typed operation-lookup candidate, original lookup source and subtype
+source equality. Both audits use only `propext`, `Classical.choice` and
+`Quot.sound`; each packet matches all 2,668 captured inputs to its immutable
+donor. The source focus used six workers/threads on CPUs 0, 1, 4, 5, 6 and 7
+after the application lease released. The original native proof retains CPUs
+2 and 3.
+
+These successes predate the broader closed-frame/package repair. Its combined
+review target is `5a6772647a`, followed by `dab7b06d6f`, which adds the standalone
+qualified-validity witness to the complete audit imports. A fresh GPT-6.2 Astra
+reviewer at selected Max effort is inspecting the combined change independently
+of its authors. Complete focused contracts, independent repair acceptance and
+final original-source/public/whole-project validation remain required. No
+public endpoint or complete capability acceptance follows from the two bounded
+successes above.
+
+## Independent context review and requested pause — 2026-12-05
+
+The [fresh independent review](reviews/review-procedure-context-5a6772647a.md)
+accepts the subtype-state, complete-lookup, validity-read and routine-kind-index
+designs at `5a6772647a` with the Audit-import correction `dab7b06d6f`, subject to
+their remaining focused checks. It identifies blocker
+[#505](https://github.com/berkeleynerd/silver/issues/505): retained package
+execution discards the caller's argument world and evaluates validity-sensitive
+Boolean assignments, guards and actuals at `true`. For a mutable package Boolean
+`G`, `G := Silver_Arguments.Input_Is_Valid;` therefore writes the wrong value
+on an invalid input world. The checked retained evaluator makes the same error.
+The separate current physical package executor uses the actual world; the review
+does not claim that the compiled program misbehaves. The retained source claim
+still requires repair through execution, installed/nested calls, application
+adapters, copied outputs, private state and locality. No domain reduction or
+fixed-validity premise is permitted.
+
+The reviewer selected GPT-6.2 Astra at Max and inspected the source for
+5 minutes 38 seconds, excluding report writing; independent runtime settings
+and token/cost telemetry were unavailable. Main Proof independently corroborated
+the world-erasure path. Integrated verification remains held. The later
+three-file `57ea92b57f` corrects witness elaboration, a lookup-bound derivation
+and a parenthesis; it is committed but unvalidated and outside that review's
+accepted scope. It contains no #505 semantic repair.
+
+The [installed-compiler comparison](evidence/procedure-runtime-effects-445-20261204/executable-parser-repair/compiler-diagnostics.json)
+accounts for all changed instructions and allocated data in the retained old
+and rebuilt compiler pair. It distinguishes shifted diagnostic locations and
+data references from executable behavior; it does not cover separately built
+fixture compilers or establish final per-test applicability. The
+[proposed final control inventory](evidence/procedure-runtime-effects-445-20261204/regression/proposed-final-controls.json)
+now has 56 distinct methods: the earlier 40, the additional String-assignment
+failure, and 15 further private-fixture consumers. The seven successful
+application methods are disjoint. The new String-assignment fixture correction
+at `34d7db08f0` still needs its managed rerun, and the final selection needs
+independent reconciliation against the eventual proof donor.
+
+The owner requested a pause after current agent tasks finish, recorded on main
+through [PR #506](https://github.com/berkeleynerd/silver/pull/506). Current checks
+retain their frozen inputs and terminal observers. No new repair or validation
+run starts, including #505. Draft PR #482 preserves the authored checkpoint;
+new language support, complete assurance and feature merge remain pending.
