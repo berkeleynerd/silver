@@ -180,7 +180,8 @@ mutual
         exact scalar
     | boolean _ _ _ _ _ atom => cases atom <;> rfl
     | valid _ _ _ _ arguments _ =>
-        simpa only [ParseContext.argumentEffectsAllowed, closed.noArguments, Bool.false_or] using arguments
+        simpa only [ScalarFunctions.frameCondition, ParseContext.argumentEffectsAllowed,
+          closed.noArguments, Bool.false_or] using arguments
     | booleanArray _ _ _ _ atom => exact (closed.noBooleanRead atom).elim
   termination_by (remainingAt text position, 1)
   decreasing_by all_goals subst_vars; all_goals exact Prod.Lex.left _ _ (by assumption)
