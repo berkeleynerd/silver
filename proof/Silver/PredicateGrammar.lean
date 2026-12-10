@@ -123,8 +123,7 @@ theorem form_reading_valid {source : Source} {form : Form} {events : List Event}
     (body_nonempty parsed.statements)
     (by
       rw [context, ← arguments, ← prefix_boolean_analysis ⟨domain.1, domain.2.1⟩ booleanTrace]
-      simpa only [ParseContext.argumentEffectsAllowed,
-        show (contextOf (prefixScan source form)).procedureEffects = false from rfl, Bool.or_false] using bodyValid.1)
+      simpa only [ParseContext.argumentEffectsAllowed, contextOf, contextFor, Bool.or_false] using bodyValid.1)
     (by
       refine ⟨(contextOf (prefixScan source form)).flow (rawBody source form).facts, ?_, parsed.completed⟩
       rw [context, ← arguments, ← prefix_analysis scalarTrace, ← bodyOf_model, ← prefix_boolean_analysis ⟨domain.1, domain.2.1⟩ booleanTrace]
