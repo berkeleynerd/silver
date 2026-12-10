@@ -647,11 +647,13 @@ mutual
     cases parsed with
     | loop _ _ boundsRead _ bodyRead _ _ _ =>
         have good := body_source_scalar (closed.loopInner _) bodyRead
+        have bodyFrame : ScalarFunctions.frameStatements frame (lowerStatements body)
+            context.procedureEffects = true := good.2
         have boundsGood := boundsRead.source_frame closed
         exact ⟨by simpa only [SourceStatement.lower, ScalarFunctions.pureStatement] using good.1,
           by simp only [SourceStatement.lower, ScalarFunctions.frameStatement,
           boundsGood.1, boundsGood.2,
-          good.2, Bool.and_self]⟩
+          bodyFrame, Bool.and_self]⟩
   termination_by (bodyRemaining text scan, 1)
 
   theorem choice_source_scalar {text context scan condition yes tail result}
