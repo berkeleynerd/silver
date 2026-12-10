@@ -47,10 +47,10 @@ and the [capability plan](docs/procedure-runtime-effects.md) cover one complete
 sequential procedure-effects delivery before protected objects #417. The new
 forms are planned, not supported by this selection.
 
-**Pause requested, 2026-12-05.** Finish only current agent tasks and in-flight
-checks, then retain the unfinished delivery and resume on the owner's instruction.
-The [pause decision](docs/session-memory.md#2026-12-05--pause-procedure-effects-work-after-current-tasks)
-preserves the separate feature-merge decision for draft PR #482.
+**Resumed, 2026-12-10.** The owner resumed draft PR #482 after the host reboot.
+The next checkpoint covers retained package execution under the caller's actual
+argument validity, focused Lean repairs and the repaired native unit.
+[Resume decision](docs/session-memory.md#2026-12-10--resume-procedure-output-and-argument-effects).
 
 | Order | Increment | Issue |
 | --- | --- | --- |
