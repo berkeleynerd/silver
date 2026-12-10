@@ -1519,7 +1519,8 @@ after the pause request.
 
 The owner resumed #445 after the reboot. The native runner selected the repaired
 Output_Profile for its containing-unit check. Its December 5 predecessor ended
-with three unproved checks on the earlier source. [Resume decision on main](https://github.com/berkeleynerd/silver/commit/dcb6f177aa)
+with three unproved checks on the earlier source. The retained packet includes
+the raw report, source, and individual Why3 sessions. [Original native terminal](evidence/procedure-runtime-effects-445-20261204/native-containing-recovery/original-terminal.json) · [Resume decision on main](https://github.com/berkeleynerd/silver/commit/dcb6f177aa)
 
 On Linux, the five-target #504 check at `b289dac73e` passed over 242 modules and
 26,543 declarations. The concrete qualification witness checks both successful
