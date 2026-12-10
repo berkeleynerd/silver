@@ -6,6 +6,21 @@ public import Silver.PredicateConditionAdmission
 
 namespace Silver.Predicate
 
+private theorem validity_primary_at {text : Source} {context : ParseContext} {p : Nat}
+    (facts : ActiveFlow) (initials : ArrayBindings.Initials) (mask : PackageBindings.NameSpan)
+    (positive : p ≠ 0) (ungrouped : Compose.fixedAfter text p "(" false = 0)
+    (emptyArrays : context.arrayNames = []) (atom : booleanAtomAfter text context p = 0)
+    (allowed : context.argumentEffectsAllowed = true) :
+    readPrimary text context p facts initials mask =
+      let after := context.callAfter text p .validity mask
+      if after = 0 then invalidCondition facts
+      else ⟨after, {facts with path := facts.path.assumeValid}, {facts with path := facts.path.assumeInvalid}⟩ := by
+  have noArray : booleanArrayAfter text context p facts = 0 := by
+    simp [booleanArrayAfter, emptyArrays, ArrayBindings.lookup, ArrayBindings.lookupFrom]
+  rw [readPrimary]
+  simp only [positive, ungrouped, noArray, atom, maskedOperand_zero, allowed,
+    ne_eq, not_true_eq_false, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+
 /-- The two accepted calls refine the original flow in opposite directions.
 Hiding the runtime package or masking only its first identifier returns both
 invalid flows. The source positions are Ada's one-based half-open spans. -/
@@ -22,6 +37,8 @@ theorem qualified_validity_results (facts : ActiveFlow) (initials : ArrayBinding
     readPrimary queryText {procedureContext with maskFirst := 6, maskAfter := 22}
       24 facts initials = invalidCondition facts := by
   dsimp only
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> rw [readPrimary] <;> rfl
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+    rw [validity_primary_at facts initials _ (by decide) (by decide +kernel) rfl
+      (by decide +kernel) rfl] <;> rfl
 
 end Silver.Predicate
