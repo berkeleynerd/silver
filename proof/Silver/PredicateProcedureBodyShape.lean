@@ -89,6 +89,7 @@ mutual
     cases parsed with
     | loop _ _ boundsRead _ bodyRead _ _ _ =>
         have good := body_source_procedureScalar (closed_loopInner closed _) bodyRead
+        change ScalarProcedures.frameStatements frame (lowerStatements body) context.procedureEffects = true at good
         have boundsGood : ScalarFunctions.frameExpression frame lower = true ∧
             ScalarFunctions.frameExpression frame upper = true := by
           cases boundsRead with
