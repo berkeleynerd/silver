@@ -1514,3 +1514,25 @@ and the package signature's routine-kind projection, in addition to #505's
 semantic repair. These are retained elaboration/type diagnostics, not a passed
 audit or observed resource-exhaustion failure. No new validation run was launched
 after the pause request.
+
+## December 10 resumption and focused Lean results
+
+The owner resumed #445 after the reboot. The native runner selected the repaired
+Output_Profile for its containing-unit check. Its December 5 predecessor ended
+with three unproved checks on the earlier source. [Resume decision on main](https://github.com/berkeleynerd/silver/commit/dcb6f177aa)
+
+On Linux, the five-target #504 check at `b289dac73e` passed over 242 modules and
+26,543 declarations. The concrete qualification witness checks both successful
+calls at cursor 24, their end at 55, opposite flow refinements, and rejection
+for both masks and a hidden package. The function-frame and Boolean initializer
+proofs reduce the capability bit in the contexts constructed by their readers.
+The next check at `032d77f5fe` passed `PredicateGrammar` and `FunctionBodySource`
+over 357 modules and 29,907 declarations. Its proofs carry prefix hiding through
+the name scan and preserve the caller's procedure permission through a counted
+loop. Both focused audits reported only `propext`, `Classical.choice` and
+`Quot.sound`. The packet retains the five preceding unsuccessful attempts with
+their diagnostics, and matches each run's 2,669 captured inputs to its commit.
+[Focused run evidence](evidence/procedure-runtime-effects-445-20261204/focused-resume-504.json)
+
+The retained package-execution repair for #505, its independent review and
+the complete assurance checkpoints are in progress.
