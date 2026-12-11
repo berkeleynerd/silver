@@ -11372,12 +11372,14 @@ is
       pragma Assert (Static => Info.Units (Units.Main_Body).First <= Text'Last + 1);
       Context_Clauses : constant Names.Context_Result := Names.Read_Context
         (Text, Sources.Units (Units.Main_Body).First, Info.Name_First, Info.Name_After);
+      Declaration : Packages.Name_Span;
       Frame : Parser_State;
       Start, Following : Literal_Position;
    begin
       if not Same_Package_Spelling (Text, Info, Imported) or else Context_Clauses.After = 0 then return Invalid_Analysis; end if;
-      Start := Spark_Pragma_After (Text, Take_Token (Text, Take_Token (Text,
-        Take_Token (Text, Context_Clauses.After, Procedure_Keyword), Main_Name), Is_Keyword));
+      Declaration.First := Skip_At (Text, Take_Token (Text, Context_Clauses.After, Procedure_Keyword));
+      Declaration.After := Take_Token (Text, Declaration.First, Main_Name);
+      Start := Spark_Pragma_After (Text, Take_Token (Text, Declaration.After, Is_Keyword));
       if Start = 0 then return Invalid_Analysis; end if;
       Frame := Imported_Frame (Text, Exports, Info, Start);
       if Context_Clauses.Arguments_With then
@@ -11412,7 +11414,9 @@ is
            or else Result.Scan.Output_On_Invalid or else not Paths.Completed (Result.Scan.Facts.Path)
            or else (Frame.Dynamic_First = 0 and then Names.Requires_Arguments (Result.Scan.Called_Uses))
          then return Invalid_Analysis; end if;
-         return (Accepted => True, Package_Info => (Info with delta Main_Acquires_Protected => Result.Acquires_Protected),
+         return (Accepted => True, Package_Info =>
+           (if Info.Protected_Object = Packages.No_Name then Info else
+              (Info with delta Main_Name => Declaration, Main_Acquires_Protected => Result.Acquires_Protected)),
            Main_Functions => Frame.Functions, Main_Procedures => Frame.Procedures,
            Uses_Arguments => Frame.Dynamic_First /= 0,
            Main_Direct_Uses => Procedures.Unit_Uses (Owner_Uses, Frame.Procedures),
@@ -11470,6 +11474,8 @@ is
        Post => (if Analyze_Application'Result.Accepted then
          Units.Valid (Sources)
          and then Analyze_Application'Result.Package_Info.Units = Sources.Units
+         and then (if Analyze_Application'Result.Package_Info.Protected_Object /= Packages.No_Name then
+           Packages.Has_Main_Declaration (Sources.Pool (1 .. Sources.Used), Analyze_Application'Result.Package_Info))
          and then Packages.Complete_Metadata
            (Sources.Pool (1 .. Sources.Used), Analyze_Application'Result.Package_Info)
          and then Functions.Valid_Metadata
@@ -11497,6 +11503,8 @@ is
       then return Invalid_Analysis; end if;
       Result := Package_Main_At (Sources, Exports, Info);
       if not Result.Accepted or else Result.Package_Info.Units /= Sources.Units
+        or else (Result.Package_Info.Protected_Object /= Packages.No_Name
+          and then not Packages.Has_Main_Declaration (Sources.Pool (1 .. Sources.Used), Result.Package_Info))
         or else not Packages.Complete_Metadata (Sources.Pool (1 .. Sources.Used), Result.Package_Info)
         or else not Functions.Valid_Metadata (Sources.Pool (1 .. Sources.Used), Result.Main_Functions)
         or else not Procedures.Valid_Metadata (Sources.Pool (1 .. Sources.Used), Result.Main_Procedures)
