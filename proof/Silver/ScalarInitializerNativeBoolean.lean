@@ -25,7 +25,7 @@ def syntaxOf : BooleanDeclarationNative.ConditionSyntax where
   returned
     | .addBoolean position first after mutable =>
       BooleanDeclarationNative.renderBooleanBinding position.render
-        (expectedTokens ", Direct_Uses => Names.With_Validity_Query (State.Direct_Uses, Value.Reads.Queries_Validity)")
+        (expectedTokens ", Direct_Uses => Names.With_Validity_Query (State.Direct_Uses, Value.Reads.Queries_Validity), Direct_Callees => Packages.Union_Callees (State.Direct_Callees, Value.Reads.Direct_Callees)")
         first.render after.render mutable.render
     | _ => []
 
@@ -52,7 +52,8 @@ def imports (i : BooleanDeclarationNative.Imports) (reader : Reader)
     match observation, value with
     | some reads, .addBoolean position first after mutable =>
       let installed := (BooleanDeclarationNative.Expr.addBoolean position first after mutable).eval i frame
-      {installed with directUses := frame.state.directUses.withValidityQuery reads.queriesValidity}
+      {installed with directUses := frame.state.directUses.withValidityQuery reads.queriesValidity,
+        directCallees := PackageBindings.unionCallees frame.state.directCallees reads.directCallees}
     | _, _ => i.invalid
 
 def run (reader : Reader) (text : Source) (state : ParserState) (cells : ArrayBindings.InitializerCells.Storage)
@@ -60,12 +61,13 @@ def run (reader : Reader) (text : Source) (state : ParserState) (cells : ArrayBi
   let i := BooleanDeclarationNative.modelImports
   BooleanDeclarationNative.body.evalWith i (imports i reader cells catalog) none {text, state, arguments}
 
-def finish (text : Source) (state : ParserState) (arguments : Bool) (value : Nat × Bool) : ParserState :=
+def finish (text : Source) (state : ParserState) (arguments : Bool) (value : Nat × DeclarationEffects) : ParserState :=
   let parts := booleanDeclarationParts text state
   if !booleanDeclarationReady text state arguments parts then invalidState else
     let following := fixedAfter text value.1 ";" false
     if following ≤ state.position then invalidState else
-      {addBooleanBinding state parts following with directUses := state.directUses.withValidityQuery value.2}
+      {addBooleanBinding state parts following with directUses := state.directUses.withValidityQuery value.2.queriesValidity,
+        directCallees := PackageBindings.unionCallees state.directCallees value.2.directCallees}
 
 theorem run_eq (reader : Reader) (text : Source) (state : ParserState) (cells : ArrayBindings.InitializerCells.Storage)
     (arguments : Bool) (catalog : Visibility.Catalog) :
@@ -82,7 +84,8 @@ theorem run_eq (reader : Reader) (text : Source) (state : ParserState) (cells : 
            let following := i.take text value.1.after .semicolon
            if following ≤ state.position then i.invalid else
              {addBooleanBinding state p following with
-               directUses := state.directUses.withValidityQuery value.2.queriesValidity}) := by
+               directUses := state.directUses.withValidityQuery value.2.queriesValidity,
+               directCallees := PackageBindings.unionCallees state.directCallees value.2.directCallees}) := by
     dsimp +instances only [BooleanDeclarationNative.body, BooleanDeclarationNative.Command.evalWith,
       BooleanDeclarationNative.Expr.eval, BooleanDeclarationNative.Frame.withLocal, imports, addBooleanBinding,
       BooleanDeclarationNative.rejected, BooleanDeclarationNative.parts, BooleanDeclarationNative.reject,
@@ -93,7 +96,7 @@ theorem run_eq (reader : Reader) (text : Source) (state : ParserState) (cells : 
     BooleanDeclarationNative.model_context, observed, finish]
   rfl
 
-theorem finish_congr {text state arguments} {a b : Nat × Bool}
+theorem finish_congr {text state arguments} {a b : Nat × DeclarationEffects}
     (same : booleanDeclarationReady text state arguments (booleanDeclarationParts text state) = true → a = b) :
     finish text state arguments a = finish text state arguments b := by
   cases ready : booleanDeclarationReady text state arguments (booleanDeclarationParts text state) with
@@ -108,17 +111,18 @@ theorem projected (file : OriginalFile) (arguments : Bool) (state : ParserState)
     let parts := booleanDeclarationParts file.prefixBytes state
     let candidate := Mixed.checkBoolean (booleanDeclarationGrammar state g.booleans) (s.caller ctx facts)
       (s.earlier (Packages.initialState ctx.schema)) parts.valueFirst (initializerFlow state parts.first parts.after facts.cells)
-    finish file.prefixBytes state arguments (cursor candidate, queries candidate) = MainDispatch.project (fun r : BooleanDeclarationRead =>
+    finish file.prefixBytes state arguments (cursor candidate, effects candidate) = MainDispatch.project (fun r : BooleanDeclarationRead =>
       r.nextState file state) (readBooleanDeclaration file arguments state facts ctx s g.booleans) := by
   let text := file.prefixBytes
   let parts := booleanDeclarationParts text state
   let candidate := Mixed.checkBoolean (booleanDeclarationGrammar state g.booleans) (s.caller ctx facts)
     (s.earlier (Packages.initialState ctx.schema)) parts.valueFirst (initializerFlow state parts.first parts.after facts.cells)
-  change finish text state arguments (cursor candidate, queries candidate) = _
+  change finish text state arguments (cursor candidate, effects candidate) = _
   change (if !booleanDeclarationReady text state arguments parts then invalidState else
     let following := fixedAfter text (cursor candidate) ";" false
     if following ≤ state.position then invalidState else
-      {addBooleanBinding state parts following with directUses := state.directUses.withValidityQuery (queries candidate)}) =
+      {addBooleanBinding state parts following with directUses := state.directUses.withValidityQuery (queries candidate),
+        directCallees := PackageBindings.unionCallees state.directCallees (effects candidate).directCallees}) =
     MainDispatch.project _ (if booleanDeclarationReady text state arguments parts then candidate.bind _ else none)
   cases ready : booleanDeclarationReady text state arguments parts with
   | false => rfl

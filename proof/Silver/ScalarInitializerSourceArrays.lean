@@ -32,15 +32,20 @@ inductive ArrayReading
   | integers (values : AggregateReading IntegerOperand Interval)
   | booleans (values : AggregateReading BooleanOperand Unit)
 
-/-- The native array loop observes this bit from each complete original
-component and its nested actuals. It is independent of scalar/private-state
-identities, as ReadEffects.complete_queries proves. -/
-def componentQueries (embed : α → ExpressionActual) (value : Component α) : Bool :=
-  ReadEffects.queries (embed value.term) value.parsed.value.entries
+/-- Each original component and its nested actuals supply the declaration
+effects consumed by the physical array loop. -/
+def componentEffects (embed : α → ExpressionActual) (value : Component α) : DeclarationEffects :=
+  DeclarationEffects.ofSource (embed value.term) value.parsed.value.entries
 
-def ArrayReading.queriesValidity : ArrayReading → Bool
-  | .integers values => values.rows.any (fun row => componentQueries .integer row.1)
-  | .booleans values => values.rows.any (fun row => componentQueries .boolean row.1)
+def ArrayReading.effects : ArrayReading → List DeclarationEffects
+  | .integers values => values.rows.map fun row => componentEffects .integer row.1
+  | .booleans values => values.rows.map fun row => componentEffects .boolean row.1
+
+def ArrayReading.queriesValidity (read : ArrayReading) : Bool :=
+  read.effects.any DeclarationEffects.queriesValidity
+
+def DeclarationEffects.accumulate (callees : PackageBindings.RoutineSet) (effect : DeclarationEffects) :
+    PackageBindings.RoutineSet := PackageBindings.unionCallees callees effect.directCallees
 
 def arrayComponentsFirst (text : Source) (state : Compose.ParserState) (parts : Compose.ArrayDeclarationParts) :=
   Compose.arrayAggregatePosition text state parts parts.length

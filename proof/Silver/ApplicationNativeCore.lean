@@ -219,6 +219,9 @@ inductive Field : Ty → Ty → Type
   | stateFirstParameter : Field .state .number
   | stateFirstProcedureParameter : Field .state .number
   | stateAssignedInFunctions : Field .state .truth
+  | protectedObject : Field .metadata .nameSpan
+  | protectedStateCount : Field .metadata .number
+  | protectedRoutineCount : Field .metadata .number
   | infoNameFirst : Field .metadata .number
   | infoNameAfter : Field .metadata .number
   | infoIOLoaded : Field .metadata .truth
@@ -421,6 +424,9 @@ def Field.name : Field a b → String
   | .stateFirstParameter => "first_parameter"
   | .stateFirstProcedureParameter => "first_procedure_parameter"
   | .stateAssignedInFunctions => "assigned_in_functions"
+  | .protectedObject => "protected_object"
+  | .protectedStateCount => "protected_state_count"
+  | .protectedRoutineCount => "protected_routine_count"
   | .infoNameFirst => "name_first"
   | .infoNameAfter => "name_after"
   | .infoIOLoaded => "io_loaded"
@@ -623,6 +629,9 @@ def Field.get : Field a b → a.meaning → b.meaning
   | .stateFirstParameter, value => value.firstParameter
   | .stateFirstProcedureParameter, value => value.firstProcedureParameter
   | .stateAssignedInFunctions, value => value.assignedInFunctions
+  | .protectedObject, value => value.protectedObject
+  | .protectedStateCount, value => value.protectedStateCount
+  | .protectedRoutineCount, value => value.protectedRoutineCount
   | .infoNameFirst, value => value.nameFirst
   | .infoNameAfter, value => value.nameAfter
   | .infoIOLoaded, value => value.ioLoaded
@@ -828,6 +837,9 @@ def Field.set : Field a b → a.meaning → b.meaning → a.meaning
   | .stateFirstParameter, value, item => {value with firstParameter := item}
   | .stateFirstProcedureParameter, value, item => {value with firstProcedureParameter := item}
   | .stateAssignedInFunctions, value, item => {value with assignedInFunctions := item}
+  | .protectedObject, value, item => {value with protectedObject := item}
+  | .protectedStateCount, value, item => {value with protectedStateCount := item}
+  | .protectedRoutineCount, value, item => {value with protectedRoutineCount := item}
   | .infoNameFirst, value, item => {value with nameFirst := item}
   | .infoNameAfter, value, item => {value with nameAfter := item}
   | .infoIOLoaded, value, item => {value with ioLoaded := item}

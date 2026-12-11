@@ -159,15 +159,24 @@ theorem legalPackageNames_controls :
       packageNameAllowed (word.toList.map Char.toNat) ⟨1, word.toList.length + 1⟩) = true := by
   decide +kernel
 
-def packageNameFresh (text : Source) (info : PackageBindings.Metadata)
-    (name : PackageBindings.NameSpan) : Bool :=
-  PackageBindings.validName (metadataText text) name &&
-    !Named.forbiddenName text name.first name.after &&
+def scopedNameFresh (text : Source) (info : PackageBindings.Metadata)
+    (name : PackageBindings.NameSpan) (member : Bool) : Bool :=
+  PackageBindings.validName (metadataText text) name && !Named.forbiddenName text name.first name.after &&
     !PackageBindings.sameName (metadataText text) name ⟨info.nameFirst, info.nameAfter⟩ &&
-    decide (PackageBindings.lookupExport (metadataText text) info name = 0) &&
-    decide (PackageBindings.lookupState (metadataText text) info name = 0) &&
+    !PackageBindings.sameName (metadataText text) name info.protectedObject &&
+    (member || decide (PackageBindings.lookupExport (metadataText text) info name = 0)) &&
+    (List.range info.states.length).all (fun index =>
+      if decide (index + 1 ≤ info.protectedStateCount) = member then
+        !PackageBindings.sameName (metadataText text) name (info.stateAt (index + 1)).name
+      else true) &&
     (List.range info.routines.length).all (fun index =>
-      !PackageBindings.sameName (metadataText text) name (info.routineAt (index + 1)).specName)
+      if decide (index + 1 ≤ info.protectedRoutineCount) = member then
+        !PackageBindings.sameName (metadataText text) name (info.routineAt (index + 1)).specName
+      else true)
+
+/-- Ordinary declarations select the default package scope. -/
+abbrev packageNameFresh (text : Source) (info : PackageBindings.Metadata) (name : PackageBindings.NameSpan) :=
+  scopedNameFresh text info name false
 
 structure PackageTypeResult where
   name : PackageBindings.NameSpan := {}

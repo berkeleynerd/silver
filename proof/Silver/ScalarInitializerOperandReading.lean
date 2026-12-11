@@ -81,10 +81,10 @@ theorem integer {file : OriginalFile} (ctx : ParseContext) (catalog : Visibility
     | none => rfl
     | some b =>
       change NativeInteger.Operand.mk v.after b (v.value.term.sourceStatic ctx.scalarNames)
-          (ReadEffects.complete origin (.integer v.value.term) v.value.entries).queriesValidity =
+          (DeclarationEffects.ofReads (ReadEffects.complete origin (.integer v.value.term) v.value.entries)) =
         NativeInteger.Operand.mk v.after b (v.value.term.isStatic (ScalarMetadata.staticness ctx.scalarNames))
-          (ReadEffects.queries (.integer v.value.term) v.value.entries)
-      rw [ReadEffects.complete_queries, mixed_static ctx.scalarNames _ zero inferred]
+          (DeclarationEffects.ofSource (.integer v.value.term) v.value.entries)
+      rw [DeclarationEffects.complete, mixed_static ctx.scalarNames _ zero inferred]
 
 /-- The condition and nested actuals determine both its cursor and its
 validity observation, including calls inside short-circuited branches. -/
@@ -96,7 +96,7 @@ theorem boolean {file : OriginalFile} (ctx : ParseContext) (catalog : Visibility
     let g := (reachedSource file ctx catalog policy.mask model bodies lengths).condition policy.mode
     let checked := checkBoolean (conditionOperand g facts) (callerAt ctx) bodies p (model facts)
     NativeBoolean.observed ((NativeInput.callsAt file ctx catalog policy facts model bodies lengths).boolean p) =
-      (NativeBoolean.cursor checked, NativeBoolean.queries checked) := by
+      (NativeBoolean.cursor checked, NativeBoolean.effects checked) := by
   let family := reachedSource file ctx catalog policy.mask model bodies lengths
   let g := family.condition policy.mode
   have valid : family.Valid ctx model bodies := reachedDepth_valid env _
@@ -105,17 +105,17 @@ theorem boolean {file : OriginalFile} (ctx : ParseContext) (catalog : Visibility
     | none => (invalidCondition facts, ScalarReadEffects.noReads)
     | some r => (r.result, ReadEffects.complete origin (.boolean r.original.value.term) r.original.value.entries)
   let checked := checkBoolean (conditionOperand g facts) (callerAt ctx) bodies p (model facts)
-  change NativeBoolean.observed (result (g.read facts p)) = (NativeBoolean.cursor checked, NativeBoolean.queries checked)
+  change NativeBoolean.observed (result (g.read facts p)) = (NativeBoolean.cursor checked, NativeBoolean.effects checked)
   dsimp only [checked]
   cases found : g.read facts p with
   | none => simp only [checkBoolean, conditionOperand, found, Option.map_none, Option.bind_eq_bind, Option.bind_none]; rfl
   | some reading =>
     have branches := (valid.condition policy.mode start bound compatible within ((g.recognizes bound).mp found)).branches.checked
     simp only [checkBoolean, conditionOperand, found, Option.map_some, Option.bind_eq_bind, Option.bind_some, branches]
-    change (reading.result.after, (ReadEffects.complete origin (.boolean reading.original.value.term)
-        reading.original.value.entries).queriesValidity) =
-      (reading.original.after, ReadEffects.queries (.boolean reading.original.value.term) reading.original.value.entries)
-    rw [ReadEffects.complete_queries]
+    change (reading.result.after, DeclarationEffects.ofReads (ReadEffects.complete origin (.boolean reading.original.value.term)
+        reading.original.value.entries)) =
+      (reading.original.after, DeclarationEffects.ofSource (.boolean reading.original.value.term) reading.original.value.entries)
+    rw [DeclarationEffects.complete]
     rfl
 
 end Silver.ScalarFunctions.Initializers.OperandReading

@@ -67,7 +67,7 @@ def object (readInteger : NativeInteger.Reader) (readBoolean : ModelReader) (tex
   if p.isBoolean then
     NativeArrayObjects.declaration text s cells p (decide (BooleanArrayDeclarationReady text s arguments p))
       (fun start => let value := booleanModel readBoolean text s cells start p.first p.after catalog
-        booleanValue value.1 value.2.queriesValidity) first
+        booleanValue value.1 (DeclarationEffects.ofReads value.2)) first
   else
     NativeArrayObjects.declaration text s cells p (decide (ArrayDeclarationReady text s arguments p))
       (fun start => integerValue (integerRaw readInteger text s cells start p.first p.after catalog) p.componentBounds) first
@@ -81,16 +81,16 @@ theorem declaration_agrees {text s cells p ready} {left right : Nat → Option N
 private theorem declaration_supplied {text : Source} {s : ParserState} {cells : ArrayBindings.InitializerCells.Storage}
     {p : ArrayDeclarationParts} {ready : Bool} {read : Nat → Option NativeArrayValues.Value}
     (g : Mixed.Grammar text α) (check : Component α → Option β) (encode : β → Integer.Interval)
-    (queries : Component α → Bool) (bounded : p.position ≤ text.length + 1)
+    (effects : Component α → DeclarationEffects) (bounded : p.position ≤ text.length + 1)
     (same : ready = true → arrayComponentsFirst text s p ≠ 0 →
       ∀ start, arrayComponentsFirst text s p ≤ start → start ≤ text.length + 1 →
-        (read start).bind usable = (NativeArrayValues.supplied g check encode queries start).bind usable) :
+        (read start).bind usable = (NativeArrayValues.supplied g check encode effects start).bind usable) :
     NativeArrayObjects.declaration text s cells p ready read =
-      NativeArrayObjects.declaration text s cells p ready (NativeArrayValues.supplied g check encode queries) := by
+      NativeArrayObjects.declaration text s cells p ready (NativeArrayValues.supplied g check encode effects) := by
   unfold NativeArrayObjects.declaration
   cases ready with
   | false => rfl
-  | true => rw [scan_supplied g check encode queries _ _ _ (arrayComponentsFirst_bound _ _ _ bounded) (same rfl)]
+  | true => rw [scan_supplied g check encode effects _ _ _ (arrayComponentsFirst_bound _ _ _ bounded) (same rfl)]
 
 attribute [local irreducible] fixedAfter scalarTypeAt arrayTypeAt ScalarExpression.ArrayGrammar.read
 
@@ -118,7 +118,7 @@ theorem source {ri rb} (file : OriginalFile) (arguments : Bool) (s : ParserState
         let value := booleanModel rb file.prefixBytes s before.cells start p.first p.after catalog
         let checked := Mixed.checkBoolean (arrayBooleanGrammar s p g.booleans) (scope.caller ctx before)
           (scope.earlier (Packages.initialState ctx.schema)) start (initializerFlow s p.first p.after before.cells)
-        (value.1, value.2.queriesValidity) = (NativeBoolean.cursor checked, NativeBoolean.queries checked)) :
+        (value.1, DeclarationEffects.ofReads value.2) = (NativeBoolean.cursor checked, NativeBoolean.effects checked)) :
     object ri rb file.prefixBytes s before.cells (arrayDeclarationParts file.prefixBytes s) arguments catalog =
       NativeArrayObjects.project (NativeArrayObjects.readingState file s before.cells)
         (readArrayDeclaration file arguments s before ctx scope g.integers g.booleans) := by
@@ -129,7 +129,7 @@ theorem source {ri rb} (file : OriginalFile) (arguments : Bool) (s : ParserState
   · apply declaration_supplied _ _ _ _ bounded
     intro passed first start lower within
     have observed := booleans (of_decide_eq_true passed) first start lower within
-    exact (congrArg (fun value : Nat × Bool => (booleanValue value.1 value.2).bind usable)
+    exact (congrArg (fun value : Nat × DeclarationEffects => (booleanValue value.1 value.2).bind usable)
       observed).trans (boolean_operand _ _ _ _ _)
   · apply declaration_supplied _ _ _ _ bounded
     intro passed first start lower within
