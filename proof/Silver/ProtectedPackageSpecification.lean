@@ -50,7 +50,7 @@ private theorem continue_bound {reader text before state next}
   simp only [ApplicationPackageFrames.stateValid, Bool.and_eq_true, decide_eq_true_eq, and_assoc] at valid
   exact ⟨Nat.lt_of_not_ge ok.1, valid.1⟩
 
-private theorem package_step_progress {reader text state next}
+theorem package_step_progress {reader text state next}
     (step : packageStep reader text state = .next next) :
     state.exports.position < next.exports.position ∧ next.exports.position ≤ text.length + 1 := by
   dsimp only [packageStep] at step
