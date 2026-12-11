@@ -37,6 +37,17 @@ theorem actual_protected_metadata_helpers : CheckedSource ∧
   ⟨checked_source, fun calls primitives equations =>
     ⟨interpreted_stateUnit calls equations, interpreted_hasMainDeclaration calls primitives equations⟩⟩
 
+/-- Routine-indexed callee rows use the original Routine_Index bound. The two
+array-valued helpers can be interpreted on every input independently of the
+source validity or reachability of a call. -/
+theorem actual_callee_sets : CheckedSource ∧ ∀ calls, Equations calls →
+    (∀ left right, calls.unionCallees left right = unionCallees left right) ∧
+    (∀ set count, calls.withinCallees set count = withinCallees set count) := by
+  refine ⟨checked_source, ?_⟩
+  intro calls equations
+  exact ⟨fun left right => (equations.unionCallees left right).trans (unionCallees_denotation calls left right),
+    interpreted_withinCallees calls equations⟩
+
 /-- The true-result projections exported by Valid_Metadata follow from its
 source-interpreted body over the same unrestricted text and metadata domain. -/
 theorem validMetadata_name_and_main (calls : Calls) (primitives : Primitives calls)
