@@ -84,6 +84,20 @@ package Silver_Package_Bindings with SPARK_Mode => On is
    end record;
    type Formal_Array is array (Formal_Index) of Formal;
 
+   --  Declaration IDs distinguish protected selectors from same-named ordinary
+   --  routines. A row contains only calls written in its owner's source.
+   type Routine_Set is array (Routine_Index) of Boolean with Pack;
+   Empty_Routine_Set : constant Routine_Set := (others => False);
+   function Union_Callees (Left, Right : Routine_Set) return Routine_Set is
+     (for I in Routine_Index => Left (I) or Right (I))
+     with Global => null,
+       Post => (for all I in Routine_Index =>
+         Union_Callees'Result (I) = (Left (I) or Right (I)));
+   function Within_Callees (Calls : Routine_Set; Count : Routine_Count_Type)
+      return Boolean is
+     (for all I in Routine_Index => (if I > Count then not Calls (I)))
+     with Global => null;
+
    type Routine_Kind is (Function_Routine, Procedure_Routine);
    type Routine is record
       Kind : Routine_Kind := Procedure_Routine;
@@ -101,6 +115,7 @@ package Silver_Package_Bindings with SPARK_Mode => On is
       Effects : Silver_Procedure_Bindings.Effect_Summary := Silver_Procedure_Bindings.No_Effects;
       Assigned : Boolean := False;
       Acquires_Protected : Boolean := False;
+      Direct_Callees : Routine_Set := Empty_Routine_Set;
    end record;
    type Routine_Array is array (Routine_Index) of Routine;
 
@@ -116,6 +131,7 @@ package Silver_Package_Bindings with SPARK_Mode => On is
       Protected_Routine_Count : Routine_Count_Type := 0;
       Main_Name : Name_Span := No_Name;
       Main_Acquires_Protected : Boolean := False;
+      Main_Direct_Callees : Routine_Set := Empty_Routine_Set;
       Units : Silver_Application_Units.Span_Array := (others => (1, 1));
       Export_Count : Export_Count_Type := 0;
       Exports : Export_Array := (others => (others => <>));

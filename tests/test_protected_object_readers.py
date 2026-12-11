@@ -1,10 +1,12 @@
 """Admission controls for original protected declarations, operations and callers."""
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
+from scripts.platforms import alire_command, tool_environment
 from tests.test_library_packages import main
-from tests.test_silver import invoke
+from tests.test_silver import HOST, ROOT, invoke
 
 
 SPEC = (b"package P is pragma SPARK_Mode(On);subtype Small is Integer range 0..2;"
@@ -136,3 +138,65 @@ class ProtectedObjectReaderTests(unittest.TestCase):
         self.check(specification=spec, body=body, statements=b"X:=P.Probe;")
         self.check(False, specification=spec, body=body.replace(b"begin V:=2;", b"begin V:=Box.Read;"),
                    statements=b"X:=P.Probe;")
+
+
+class ProtectedCallGraphTests(unittest.TestCase):
+    def test_original_call_owners_and_resolved_direct_edges(self):
+        specification = (
+            b"package P is pragma SPARK_Mode(On);"
+            b"protected Box is procedure Step;function Read return Integer;"
+            b"private N:Integer:=0;end Box;"
+            b"function Read return Integer;function Echo(V:in Integer)return Integer;"
+            b"function Wrap return Integer;procedure Step;procedure Dead;"
+            b"procedure Fetch(V:out Integer);function Flag return Boolean;procedure Initialize;end P;"
+        )
+        body = (
+            b"package body P is pragma SPARK_Mode(On);protected body Box is "
+            b"procedure Step is begin N:=0;end Step;function Read return Integer is begin return N;end Read;end Box;"
+            b"function Read return Integer is (7);function Echo(V:in Integer)return Integer is (V);"
+            b"function Wrap return Integer is (Echo(Read));procedure Step is begin Box.Step;end Step;"
+            b"procedure Dead is begin if False then Step;end if;end Dead;"
+            b"procedure Fetch(V:out Integer)is begin V:=Box.Read;end Fetch;"
+            b"function Flag return Boolean is (True);procedure Initialize is X:Integer:=Read;begin null;end Initialize;end P;"
+        )
+        # IDs follow the source declarations. The protected operations own 1, 2.
+        package_edges = {1: [], 2: [], 3: [], 4: [], 5: [3, 4],
+                         6: [1], 7: [6], 8: [2], 9: [], 10: [3]}
+        cases = [
+            (main(), []),
+            (main(b"X:Integer:=P.Wrap;", b"P.Fetch(X);"), [5, 8]),
+            (main(b"X:Integer:=0;", b"if False then P.Dead;P.Box.Step;end if;X:=P.Box.Read;"), [1, 2, 7]),
+            (main(b"procedure Local is begin null;end Local;", b"Local;"), []),
+            (main(statements=b"if False and then P.Flag then P.Step;end if;"
+                             b"for I in 2..1 loop P.Dead;end loop;"), [6, 7, 9]),
+            (main(statements=b"Silver_IO.Put_Line(Integer'Image(P.Echo(P.Read)));"), [3, 4]),
+            (main(b"A:array(1..2)of Integer:=(P.Echo(1),P.Read);"
+                  b"B:array(1..2)of Boolean:=(P.Flag,False);"), [3, 4, 9]),
+        ]
+        with tempfile.TemporaryDirectory(prefix="silver-protected-calls-") as temporary:
+            directory = Path(temporary)
+            project = directory / "probe.gpr"
+            project.write_text(f'''with "{ROOT / 'silver.gpr'}";
+project Probe is
+   for Source_Dirs use ("{ROOT / 'tests'}");
+   for Object_Dir use "obj";
+   for Exec_Dir use ".";
+   for Main use ("protected_call_graph_probe.adb");
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnata", "-gnato");
+   end Compiler;
+end Probe;
+''')
+            build = subprocess.run(alire_command(HOST, "exec", "--", "gprbuild", "-P", project,
+                                                 "-j1", "-p", "-XSILVER_HOST=" + HOST.key),
+                                   cwd=HOST.context, env=tool_environment(HOST),
+                                   capture_output=True, text=True, timeout=120)
+            self.assertEqual(build.returncode, 0, build.stdout + build.stderr)
+            for source, main_edges in cases:
+                with self.subTest(main_source=source):
+                    result = subprocess.run([directory / "protected_call_graph_probe", specification, body, source],
+                                            capture_output=True, text=True, timeout=120)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    rows = [list(map(int, line.split())) for line in result.stdout.splitlines()]
+                    self.assertEqual(rows, [[owner, *callees] for owner, callees in
+                                            {0: main_edges, **package_edges}.items()])
