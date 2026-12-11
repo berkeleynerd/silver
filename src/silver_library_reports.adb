@@ -1230,7 +1230,10 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    function Coordinate_Value (Text : String; Item : Span) return Coordinate is
      (if Valid (Text, Item) and then Item.Last - Item.First < 5 then
-        Decimal_Value (Text (Item.First .. Item.Last)) else 0)
+        (declare Digits_Text : constant String (1 .. (Item.Last - Item.First) + 1) :=
+           Text (Item.First .. Item.Last);
+         begin Decimal_Value (Digits_Text))
+      else 0)
      with Pre => Text'First = 1 and then Text'Length <= Max_Report_Length;
 
    function Declaration_Position
@@ -3926,14 +3929,27 @@ package body Silver_Library_Reports with SPARK_Mode => On is
        Post => Raw_Coordinate_Value (Raw, L) = Coordinate_Value (Text, R)
    is
    begin
-      if Mixed_Content (Raw, L, Text, R) and then R.Last - R.First < 5 then
-         declare
-            Size : constant Positive := (R.Last - R.First) + 1;
-            Native : constant String (1 .. Size) := Text (R.First .. R.Last);
-         begin
-            Raw_Scan.Matching_Windows (Raw, L.First, Native, Raw_Scan.Window (Raw, L.First, Size));
-         end;
+      if L = Raw_Scan.Missing or else L = Raw_Scan.Malformed then
+         pragma Assert (not Raw_Scan.Valid (Raw, L) and then not Valid (Text, R));
+         return;
       end if;
+      pragma Assert (Mixed_Content (Raw, L, Text, R));
+      pragma Assert (Raw_Scan.Valid (Raw, L) and then Valid (Text, R));
+      pragma Assert (L.Last - L.First = To_Big_Integer (R.Last - R.First));
+      if R.Last - R.First >= 5 then return; end if;
+      declare
+         Size : constant Positive := (R.Last - R.First) + 1;
+         Native : constant String (1 .. Size) := Text (R.First .. R.Last);
+      begin
+         for I in Native'Range loop
+            pragma Assert (R.First + (I - 1) in R.First .. R.Last);
+            pragma Assert (Raw_Bytes.Get (Raw, L.First + To_Big_Integer (I - 1)) =
+              Text (R.First + (I - 1)));
+            pragma Loop_Invariant (for all K in 1 .. I =>
+              Raw_Bytes.Get (Raw, L.First + To_Big_Integer (K - 1)) = Native (K));
+         end loop;
+         Raw_Scan.Matching_Windows (Raw, L.First, Native, Raw_Scan.Window (Raw, L.First, Size));
+      end;
    end Mixed_Coordinate;
 
    procedure Mixed_Basic_Tests
