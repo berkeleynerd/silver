@@ -352,22 +352,26 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
    --  as arrays. Tokens inside a quoted Silver literal cannot act as brackets,
    --  commas or AST tags. Node numbers and the check number vary between runs.
    type Mark is (Left_Array, Right_Array, Left_Object, Right_Object, Comma, Node_Number, Assert_Tag, Location_Tag,
-                 Main_File, Line_Number, Label_Tag, Annotation, Goal, Other);
+                 Main_File, Line_Number, Label_Tag, Annotation, Other);
    type Marks is array (Positive range <>) of Mark;
    Pattern : constant Marks :=
      (Left_Array, Assert_Tag, Comma, Node_Number, Comma, Node_Number, Comma,
       Left_Array, Location_Tag, Comma, Node_Number, Comma, Node_Number, Comma,
       Left_Array, Main_File, Comma, Line_Number, Right_Array, Comma,
-      Left_Array, Label_Tag, Comma, Node_Number, Comma, Node_Number, Comma,
-      Left_Array, Annotation, Comma, Goal, Right_Array);
+      Left_Array, Label_Tag, Comma, Node_Number, Comma, Node_Number, Comma, Left_Array);
    subtype Field_Number is Natural range 0 .. 10;
    type Model_Scan is record
       Depth : Silver_Image_Model.Byte_Count := 0;
       Theory_Field, Function_Field, Identifier_Field, Name_Field : Field_Number := 0;
       Theory_Tag, Main_Theory, Function_Tag, Identifier_Tag, Name_Tag, Def : Boolean := False;
       Theory_Goals : Natural range 0 .. 2 := 0;
+      Theory_Invalid : Boolean := False;
       Matched : Natural range 0 .. Pattern'Last - 1 := 0;
       Loc_Line : Natural := 0;
+      Main_Location : Boolean := False;
+      Labels_Depth : Silver_Image_Model.Byte_Count := 0;
+      Label_Goals : Natural range 0 .. 2 := 0;
+      Has_Annotation, Invalid_Goal : Boolean := False;
       Found, Failed : Boolean := False;
       Quoted, Escaped, Digits_Pending : Boolean := False;
       Token : Word;
@@ -391,26 +395,33 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
    end Decimal;
 
    function Ceiling_Goal
-     (Item : Word; Source : String; Info : Packages.Metadata; Label_Line : Natural) return Boolean
+     (Item : Word; Source : String; Info : Packages.Metadata; Label_Line : Natural;
+      Registered : out Boolean) return Boolean
      with Side_Effects;
    function Ceiling_Goal
-     (Item : Word; Source : String; Info : Packages.Metadata; Label_Line : Natural) return Boolean
+     (Item : Word; Source : String; Info : Packages.Metadata; Label_Line : Natural;
+      Registered : out Boolean) return Boolean
    is
       Prefix : constant String := "GP_Check:";
-      Check : constant String := ":VC_CEILING_PRIORITY_PROTOCOL:main.adb:";
-      P, Start, Line, Column, Id : Natural;
+      Kind : constant String := ":VC_CEILING_PRIORITY_PROTOCOL:";
+      File : constant String := "main.adb:";
+      P, Start, Line, Column : Natural;
       OK : Boolean;
    begin
-      if Item.Long or else Item.Last <= Prefix'Length or else Item.Data (1 .. Prefix'Length) /= Prefix then
+      Registered := False;
+      if Item.Last <= Prefix'Length or else Item.Data (1 .. Prefix'Length) /= Prefix then
          return False;
       end if;
       Start := Prefix'Length + 1;
       P := Start;
       while P <= Item.Last and then Item.Data (P) in '0' .. '9' loop P := P + 1; end loop;
-      OK := Decimal (Item.Data (Start .. P - 1), Id);
-      if not OK or else P + Check'Length > Item.Last
-        or else Item.Data (P .. P + Check'Length - 1) /= Check then return False; end if;
-      P := P + Check'Length;
+      if P = Start or else P + Kind'Length - 1 > Item.Last
+        or else Item.Data (P .. P + Kind'Length - 1) /= Kind then return False; end if;
+      Registered := True;
+      P := P + Kind'Length;
+      if Item.Long or else P + File'Length > Item.Last
+        or else Item.Data (P .. P + File'Length - 1) /= File then return False; end if;
+      P := P + File'Length;
       Start := P;
       while P <= Item.Last and then Item.Data (P) in '0' .. '9' loop P := P + 1; end loop;
       OK := Decimal (Item.Data (Start .. P - 1), Line);
@@ -434,7 +445,8 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
          Scan.Depth := Scan.Depth + 1;
          case Scan.Depth is
             when 3 =>
-               Scan.Theory_Field := 0; Scan.Theory_Tag := False; Scan.Main_Theory := False; Scan.Theory_Goals := 0;
+               Scan.Theory_Field := 0; Scan.Theory_Tag := False; Scan.Main_Theory := False;
+               Scan.Theory_Goals := 0; Scan.Theory_Invalid := False;
             when 5 =>
                Scan.Function_Field := 0; Scan.Function_Tag := False; Scan.Identifier_Tag := False;
                Scan.Name_Tag := False; Scan.Def := False;
@@ -444,9 +456,12 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
          end case;
       elsif M in Right_Array | Right_Object then
          if Scan.Depth = 0 then Scan.Failed := True; return; end if;
-         if Scan.Depth = 3 and then Scan.Theory_Tag and then Scan.Main_Theory and then Scan.Theory_Goals /= 0 then
-            Scan.Failed := Scan.Failed or else Scan.Found or else Scan.Theory_Goals > 1;
-            Scan.Found := True;
+         if Scan.Depth = 3 and then Scan.Theory_Tag and then Scan.Main_Theory then
+            Scan.Failed := Scan.Failed or else Scan.Theory_Invalid;
+            if Scan.Theory_Goals /= 0 then
+               Scan.Failed := Scan.Failed or else Scan.Found or else Scan.Theory_Goals > 1;
+               Scan.Found := True;
+            end if;
          end if;
          Scan.Depth := Scan.Depth - 1;
       elsif M = Comma then
@@ -486,22 +501,57 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
 
    procedure Event
      (Scan : in out Model_Scan; M : Mark; Source : String; Info : Packages.Metadata) is
+      use type Silver_Image_Model.Byte_Count;
       Expected : constant Mark := Pattern (Scan.Matched + 1);
       Fits : Boolean := M = Expected;
    begin
       Scope_Event (Scan, M);
-      if Expected = Line_Number and then M = Node_Number then
-         Fits := Number (Scan.Token, Packages.Max_Source_Length + 1, Scan.Loc_Line);
-      elsif Expected = Goal and then M = Other and then Scan.Quoted then
-         Fits := Ceiling_Goal (Scan.Token, Source, Info, Scan.Loc_Line);
+      if Scan.Labels_Depth /= 0 then
+         --  Why labels are a set. GNAT may emit the GP_Check name before
+         --  or after vc:annotation. Count only members of this label list.
+         if M = Right_Array and then Scan.Depth < Scan.Labels_Depth then
+            if Scan.Has_Annotation then
+               Scan.Theory_Invalid := Scan.Theory_Invalid or else Scan.Invalid_Goal;
+               Scan.Theory_Goals := Natural'Min (2, Scan.Theory_Goals + Scan.Label_Goals);
+            end if;
+            Scan.Labels_Depth := 0;
+         elsif Scan.Depth = Scan.Labels_Depth and then Scan.Quoted then
+            if M = Annotation then
+               Scan.Has_Annotation := True;
+            else
+               declare
+                  Registered, Located : Boolean;
+               begin
+                  Located := Ceiling_Goal (Scan.Token, Source, Info, Scan.Loc_Line, Registered);
+                  if Registered then
+                     Scan.Invalid_Goal := Scan.Invalid_Goal or else not (Scan.Main_Location and Located);
+                     Scan.Label_Goals := Natural'Min (2, Scan.Label_Goals + 1);
+                  end if;
+               end;
+            end if;
+         end if;
+         return;
+      elsif Expected = Main_File and then Scan.Quoted then
+         Scan.Main_Location := M = Main_File;
+         Fits := True;
+      elsif Expected = Line_Number and then M = Node_Number then
+         declare
+            Valid_Line : Boolean;
+         begin
+            Valid_Line := Number (Scan.Token, Packages.Max_Source_Length + 1, Scan.Loc_Line);
+            Scan.Main_Location := Scan.Main_Location and then Valid_Line;
+            Fits := True;
+         end;
       end if;
       if Fits then
          if Scan.Matched = Pattern'Last - 1 then
             if Scan.Theory_Tag and then Scan.Theory_Field = 3 and then Scan.Function_Tag
               and then Scan.Function_Field = 9 and then Scan.Identifier_Tag and then Scan.Name_Tag and then Scan.Def
-              and then Scan.Theory_Goals < 2
             then
-               Scan.Theory_Goals := Scan.Theory_Goals + 1;
+               Scan.Labels_Depth := Scan.Depth;
+               Scan.Label_Goals := 0;
+               Scan.Has_Annotation := False;
+               Scan.Invalid_Goal := False;
             end if;
             Scan.Matched := 0;
          else

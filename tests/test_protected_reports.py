@@ -239,6 +239,26 @@ class ProtectedReports(unittest.TestCase):
                 with self.assertRaisesRegex(EvidenceError, "missing or duplicate protected declaration evidence"):
                     self.audit(path)
 
+    def test_why_label_set_requires_one_registered_annotated_ceiling(self):
+        for labels, accepted in ((["goal", "other", "annotation"], True),
+                                 (["annotation", "goal", "goal"], False),
+                                 (["other", "goal"], False)):
+            with self.subTest(labels=labels):
+                path = self.reports("getter")
+                model = path / "main.gnat-json"
+                text = model.read_text()
+                goal = re.search(r"GP_Check:\d+:VC_CEILING_PRIORITY_PROTOCOL:main\.adb:\d+:\d+", text)[0]
+                original = json.dumps(["vc:annotation", goal], separators=(",", ":"))
+                self.assertEqual(text.count(original), 1)
+                values = {"goal": goal, "annotation": "vc:annotation", "other": "unrelated"}
+                replacement = json.dumps([values[label] for label in labels], separators=(",", ":"))
+                model.write_text(text.replace(original, replacement))
+                if accepted:
+                    self.assertEqual(self.audit(path)["units"], 6)
+                else:
+                    with self.assertRaisesRegex(EvidenceError, "work order and call closure disagree"):
+                        self.audit(path)
+
     def test_independent_registered_edge_and_owner_evidence(self):
         for change in ("absent_phase1", "truncated", "lost_owner", "alter_one_copy",
                        "alter_both_copies", "missing_work_order", "incorrect_origin"):
