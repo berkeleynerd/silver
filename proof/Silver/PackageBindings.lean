@@ -77,6 +77,18 @@ structure Formal where
   mode : Mode := .input
   deriving DecidableEq, Repr
 
+abbrev RoutineSet := List Bool
+
+def emptyRoutineSet : RoutineSet := List.replicate maxRoutines false
+
+def RoutineSet.get (set : RoutineSet) (identity : Nat) : Bool := set.getD (identity - 1) false
+
+def unionCallees (left right : RoutineSet) : RoutineSet :=
+  (List.range maxRoutines).map fun index => RoutineSet.get left (index + 1) || RoutineSet.get right (index + 1)
+
+def withinCallees (set : RoutineSet) (count : Nat) : Bool :=
+  (List.range maxRoutines).all fun index => if index + 1 > count then !(RoutineSet.get set (index + 1)) else true
+
 inductive RoutineKind | function | procedure
   deriving DecidableEq, Repr
 
@@ -99,6 +111,7 @@ structure Routine where
   mayWrite : StateSet := emptyStateSet
   effectSummary : ProcedureBindings.EffectSummary := {}
   acquiresProtected : Bool := false
+  directCallees : RoutineSet := emptyRoutineSet
   assigned : Bool := false
   deriving DecidableEq, Repr
 
@@ -117,6 +130,7 @@ structure Metadata where
   protectedRoutineCount : Nat := 0
   mainName : NameSpan := {}
   mainAcquiresProtected : Bool := false
+  mainDirectCallees : RoutineSet := emptyRoutineSet
   units : UnitKind → UnitSpan := fun _ => ⟨1, 1⟩
   exports : List ExportDeclaration := []
   states : List StateDeclaration := []
@@ -182,6 +196,7 @@ def protectedHeaderValid (text : Text) (info : Metadata) : Bool :=
   (decide (info.protectedObject = absent) ||
     (validName text info.protectedObject && inUnit info.protectedObject spec)) &&
   (decide (info.mainName = absent) || hasMainDeclaration text info) &&
+  withinCallees info.mainDirectCallees info.completed &&
   (!info.mainAcquiresProtected || decide (info.mainName ≠ absent)) &&
   decide (info.protectedStateCount ≤ info.states.length ∧ info.protectedRoutineCount ≤ info.routines.length) &&
   (if info.protectedObject = absent then
@@ -223,10 +238,11 @@ def routineValid (text : Text) (info : Metadata) (index : Nat) : Bool :=
     (if item.count = 0 then decide (item.formalFirst = 0) else
       decide (0 < item.formalFirst ∧ item.formalFirst ≤ info.parameters.length ∧
         item.count ≤ info.parameters.length - item.formalFirst + 1)) &&
+    withinCallees item.directCallees (if index ≤ info.completed then index - 1 else 0) &&
     (if index ≤ info.protectedRoutineCount then
       decide (info.protectedObject.after ≤ item.specFirst ∧ item.specAfter ≤ info.protectedSpecEnd.first) &&
       within item.mayRead info.protectedStateCount && within item.mayWrite info.protectedStateCount &&
-      !item.acquiresProtected &&
+      decide (item.directCallees = emptyRoutineSet) && !item.acquiresProtected &&
       (if index ≤ info.completed then
         decide (info.protectedBodyName.after ≤ item.bodyFirst ∧ item.bodyAfter ≤ info.protectedBodyEnd.first)
        else true)
@@ -324,7 +340,8 @@ def Routine.Typed (item : Routine) : Prop :=
     item.specFirst ≤ maxSourceLength + 1 ∧ item.specAfter ≤ maxSourceLength + 1 ∧
     item.bodyFirst ≤ maxSourceLength + 1 ∧ item.bodyAfter ≤ maxSourceLength + 1 ∧
     item.formalFirst ≤ maxFormals ∧ item.count ≤ maxFormals ∧ item.resultBounds.Bounded ∧
-    item.resultTypeIdentity ≤ maxExports + 1 ∧ item.mayRead.length = maxStates ∧ item.mayWrite.length = maxStates
+    item.resultTypeIdentity ≤ maxExports + 1 ∧ item.mayRead.length = maxStates ∧ item.mayWrite.length = maxStates ∧
+    item.directCallees.length = maxRoutines
 
 def Metadata.Typed (info : Metadata) : Prop :=
   (NameSpan.mk info.nameFirst info.nameAfter).Typed ∧
@@ -337,7 +354,7 @@ def Metadata.Typed (info : Metadata) : Prop :=
     (∀ item ∈ info.routines, item.Typed) ∧ (∀ item ∈ info.parameters, item.Typed) ∧
     info.protectedObject.Typed ∧ info.protectedSpecEnd.Typed ∧ info.protectedBodyName.Typed ∧
     info.protectedBodyEnd.Typed ∧ info.mainName.Typed ∧ info.protectedStateCount ≤ maxStates ∧
-    info.protectedRoutineCount ≤ maxRoutines
+    info.protectedRoutineCount ≤ maxRoutines ∧ info.mainDirectCallees.length = maxRoutines
 
 /-- Declaration identity uses its original state-order index, independent of
 where a visible native frame happens to store the declaration at a given phase. -/
