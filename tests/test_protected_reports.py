@@ -1,0 +1,199 @@
+"""Audit the original protected-call controls and their source-bound witnesses."""
+import copy
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import re
+import tempfile
+import unittest
+
+from scripts.check_evidence import EvidenceError, audit_reports
+
+FIXTURE = Path(__file__).resolve().parents[1] / "docs/evidence/protected-call-reports-511-20261211"
+CASES = json.loads((FIXTURE / "cases.json").read_text())
+UNITS = {"main", "protected_example", "silver_io", "silver_arguments", "silver_output_libc", "silver_runtime"}
+IMPORTS = {"silver_output_libc", "silver_runtime"}
+CEILING = "VC_CEILING_PRIORITY_PROTOCOL"
+
+
+def blob(digest):
+    value = gzip.decompress((FIXTURE / "blobs" / (digest + ".gz")).read_bytes())
+    if hashlib.sha256(value).hexdigest() != digest:
+        raise ValueError(f"corrupt protected fixture {digest}")
+    return value
+
+
+def source_inventory(case):
+    sources = {p: blob(d).decode("ascii").expandtabs().splitlines()
+               for p, d in CASES[case]["sources"].items()}
+    package, singleton = "Protected_Example", "Protected_Example.Counter"
+    step = "Increment" if case == "production_same_name" else "Step"
+    procedures = {step: (), "Snapshot": ("Result",)}
+    if case in ("production_chain", "production_dead_chain"):
+        procedures["Later"] = ()
+    formals = {name: () for name in procedures}
+    formals["Snapshot"] = (("Result", "out"),)
+    spec, body, main = (sources[name] for name in ("protected_example.ads", "protected_example.adb", "main.adb"))
+
+    def spec_site(needle, nth=0):
+        return [(n, line.index(needle) + 1) for n, line in enumerate(spec, 1) if needle in line][nth]
+
+    declarations = {
+        "Main": next((n, line.index("Main") + 1) for n, line in enumerate(main, 1)
+                     if re.search(r"procedure\s+Main\s+is", line)),
+        package: spec_site(package), singleton: spec_site("Counter"),
+        singleton + ".Read": spec_site("Read"), singleton + ".Increment": spec_site("Increment"),
+        package + "." + step: spec_site(step, int(step == "Increment")),
+        package + ".Snapshot": spec_site("Snapshot"),
+    }
+    calls = {package + "." + step: (singleton + ".Increment",), package + ".Snapshot": (singleton + ".Read",)}
+    if "Later" in procedures:
+        declarations[package + ".Later"] = spec_site("Later")
+        calls[package + ".Later"] = (package + "." + step,)
+    names = {singleton + ".Read", singleton + ".Increment", *(package + "." + proc for proc in procedures)}
+    calls["Main"] = tuple(sorted(name for name in names if name in "\n".join(main)))
+    bounds = {}
+    for name in ("Increment", "Read"):
+        first = next((n, 1) for n, line in enumerate(body, 1)
+                     if line.lstrip().startswith(("procedure " + name, "function " + name)))
+        after = next((n, len(line) + 1) for n, line in enumerate(body, 1) if "end " + name + ";" in line)
+        bounds[singleton + "." + name] = (first, after)
+    initializer = next((n, line.rindex("0") + 1) for n, line in enumerate(spec, 1) if ":=" in line)
+    return dict(application_kind="assigned", indexed_main=True, indexed_packages=True,
+                application_package=dict(name=package, assigned=True, functions=(), procedures=procedures,
+                    formals=formals, states=(), writes={n: () for n in procedures},
+                    runtime=dict(owner=(), procedures={n: () for n in procedures}, may_output=(), io_loaded=False),
+                    protected=dict(name="Counter", functions=("Read",), procedures={"Increment": ()},
+                        formals={"Read": (), "Increment": ()}, states=("Value",), declarations=declarations,
+                        calls=calls, bodies=bounds, integer_initializer_sites=(initializer,))),
+                application_runtime=dict(owner=("Put_Line",), procedures={}, may_output=(), io_loaded=True))
+
+
+class ProtectedReports(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+
+    def reports(self, case):
+        path = Path(self.directory.name) / case
+        for filename, digest in CASES[case]["reports"].items():
+            file = path / filename
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(blob(digest))
+        return path
+
+    def audit(self, path):
+        return audit_reports(path, UNITS, IMPORTS, **source_inventory(path.name))
+
+    def test_all_original_report_sets(self):
+        for name in CASES:
+            with self.subTest(name=name):
+                self.assertEqual(self.audit(self.reports(name))["units"], 6)
+
+    def test_missing_ceiling_with_consistent_sarif_and_summary(self):
+        path = self.reports("getter")
+        spark_path = path / "main~1.spark"
+        spark = json.loads(spark_path.read_text())
+        self.assertEqual([r["rule"] for r in spark["proof"]], [CEILING])
+        spark["proof"] = []
+        spark_path.write_text(json.dumps(spark))
+        sarif_path = path / "gnatprove.sarif"
+        sarif = json.loads(sarif_path.read_text())
+        run = sarif["runs"][0]
+        run["results"] = [r for r in run["results"] if r["ruleId"] != CEILING]
+        self.assertEqual(run["invocations"][0]["exitCode"], 0)
+        sarif_path.write_text(json.dumps(sarif))
+        original = (path / "gnatprove.out").read_text()
+        legitimate_zero = blob(CASES["unused"]["reports"]["gnatprove.out"]).decode()
+        for label in ("Concurrency", "Total"):
+            pattern = rf"^{label} +[ .0-9].*$"
+            original = re.sub(pattern, re.search(pattern, legitimate_zero, re.M)[0], original, count=1, flags=re.M)
+        (path / "gnatprove.out").write_text(original)
+        with self.assertRaisesRegex(EvidenceError, "missing or duplicate protected ceiling"):
+            self.audit(path)
+
+    def test_unexpected_duplicate_and_corrupt_ceiling(self):
+        for case, change in [("getter", "duplicate"), ("unused", "unexpected"), ("getter", "message"),
+                ("getter", "entity"), ("getter", "file"), ("getter", "line"), ("getter", "col"),
+                ("getter", "how_proved"), ("getter", "severity"), ("getter", "unproved_status"),
+                ("getter", "suppressed")]:
+            with self.subTest(change=change):
+                path = self.reports(case)
+                report = json.loads((path / "main~1.spark").read_text())
+                record = json.loads(blob(CASES["getter"]["reports"]["main~1.spark"]))["proof"][0]
+                if change in ("duplicate", "unexpected"):
+                    report["proof"].append(record)
+                else:
+                    record[change] = {"message": {"text": 'ceiling priority protocol is respected for "Other.Counter"'},
+                        "entity": 2, "file": "protected_example.ads", "line": 3, "col": 12,
+                        "how_proved": "flow", "severity": "high", "unproved_status": {"status": "unproved"},
+                        "suppressed": ""}[change]
+                    report["proof"] = [record]
+                (path / "main~1.spark").write_text(json.dumps(report))
+                with self.assertRaises(EvidenceError):
+                    self.audit(path)
+
+    def test_owner_coverage_termination_and_initialization(self):
+        for change in ("missing_object", "duplicate_object", "missing_unused_action", "alias",
+                       "termination", "initialization", "wrong_numeric_owner", "unresolved_flow"):
+            with self.subTest(change=change):
+                path = self.reports("production_same_name" if change == "alias" else "unused")
+                file = path / "protected_example~1.spark"
+                report = json.loads(file.read_text())
+                entities = report["entities"]
+                ids = {entity["name"]: key for key, entity in entities.items()}
+                prefix = "Protected_Example."
+                root, op, get = (ids[prefix + name] for name in ("Counter", "Counter.Increment", "Counter.Read"))
+                if change in ("missing_object", "missing_unused_action"):
+                    k = root if change == "missing_object" else op
+                    del report["spark"][k]
+                    del entities[k]
+                elif change == "duplicate_object":
+                    entities[" 99"] = copy.deepcopy(entities[root])
+                    report["spark"][" 99"] = "all"
+                elif change == "alias":
+                    wrapper = int(ids[prefix + "Increment"])
+                    claim = next(c for c in report["assumptions"] if c["claim"]["arg"] == wrapper)
+                    claim["assumptions"][0]["arg"] = wrapper
+                elif change == "wrong_numeric_owner":
+                    report["proof"][0]["entity"] = int(get)
+                elif change == "unresolved_flow":
+                    failed = copy.deepcopy(report["flow"][0])
+                    failed.update(rule="CONCURRENT_ACCESS", severity="high")
+                    report["flow"].append(failed)
+                else:
+                    rule = "SUBPROGRAM_TERMINATION" if change == "termination" else "UNINITIALIZED"
+                    report["flow"] = [x for x in report["flow"] if x["rule"] != rule]
+                file.write_text(json.dumps(report))
+                with self.assertRaises(EvidenceError):
+                    self.audit(path)
+
+    def test_independent_registered_edge_and_owner_evidence(self):
+        for change in ("absent_phase1", "truncated", "lost_owner", "alter_one_copy",
+                       "alter_both_copies", "missing_work_order", "incorrect_origin"):
+            with self.subTest(change=change):
+                path = self.reports("production_chain")
+                first, final = path / "phase1/protected_example~1.ali", path / "protected_example~1.ali"
+                if change == "absent_phase1":
+                    first.unlink()
+                elif change == "missing_work_order":
+                    (path / "main.gnat-json").unlink()
+                else:
+                    text = first.read_text()
+                    original = "GG EK_DIRECT_CALLS protected_example__later 1 protected_example__step"
+                    new = {"truncated": text.replace("GG EK_END_MARKER", ""),
+                           "lost_owner": text.replace(original + "\n", ""),
+                           "alter_one_copy": text.replace(original, original.replace("1 protected_example__step", "0")),
+                           "alter_both_copies": text.replace(original, original.replace("1 protected_example__step", "0")),
+                           "incorrect_origin": text.replace("U protected_example%b", "U other%b")}[change]
+                    self.assertNotEqual(text, new)
+                    first.write_text(new)
+                    if change != "alter_one_copy":
+                        final.write_text(new)
+                with self.assertRaises(EvidenceError):
+                    self.audit(path)
+
+
+if __name__ == "__main__":
+    unittest.main()
