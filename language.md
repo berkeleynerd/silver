@@ -1,11 +1,13 @@
 # Silver language specification
 
-**Development branch: procedure runtime effects (#445) are being implemented.**
-The additions below describe this branch's intended membership rules; their
-complete native, Lean/actual-source and regression assurance is still pending.
-The [capability record](docs/procedure-runtime-effects.md) distinguishes this
-work from the completed deliveries below. Do not treat this branch as a
-validated release of the new forms.
+The procedure runtime-effects rules for
+[#445](https://github.com/berkeleynerd/silver/issues/445) are supported on the
+reviewed implementation in [PR #482](https://github.com/berkeleynerd/silver/pull/482).
+The [delivery account](docs/procedure-runtime-effects.md#delivery-assurance-and-validation)
+records complete Linux x86-64 native and Lean/actual-source assurance, applicable
+regression and application validation, and independent acceptance. The rules
+below cover sequential local/package procedure effects; feature merge remains
+the owner's separate decision.
 
 The scalar expression-call, initializer and expression-function rules for
 [#444](https://github.com/berkeleynerd/silver/issues/444) are implemented within the

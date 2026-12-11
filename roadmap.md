@@ -39,20 +39,19 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Selected next, 2026-12-04 — procedure output and argument effects
-[#445](https://github.com/berkeleynerd/silver/issues/445).** The owner
-[approved this developer-experience batch](docs/session-memory.md#2026-12-04--procedure-output-and-argument-effects-selected)
-after #466. [Milestone 30](https://github.com/berkeleynerd/silver/milestone/30)
-and the [capability plan](docs/procedure-runtime-effects.md) cover one complete
-sequential procedure-effects delivery before protected objects #417.
-Implementation is in [draft PR #482](https://github.com/berkeleynerd/silver/pull/482).
-Focused validation, actual-source proof integration and complete delivery
-assurance remain in progress; the new forms are not yet supported.
-
-**Pause requested, 2026-12-05.** Finish only current agent tasks and in-flight
-checks, then retain the unfinished delivery and resume on the owner's instruction.
-The [pause decision](docs/session-memory.md#2026-12-05--pause-procedure-effects-work-after-current-tasks)
-preserves the separate feature-merge decision for draft PR #482.
+**Complete on Linux for reviewable delivery, 2026-12-11 — procedure output
+and argument effects [#445](https://github.com/berkeleynerd/silver/issues/445).**
+The owner [selected this batch](docs/session-memory.md#2026-12-04--procedure-output-and-argument-effects-selected)
+after #466 and [resumed it after the December 5 pause](https://github.com/berkeleynerd/silver/commit/dcb6f177aa).
+[Milestone 30](https://github.com/berkeleynerd/silver/milestone/30) and
+[PR #482](https://github.com/berkeleynerd/silver/pull/482) cover the complete
+sequential procedure-effects fragment before protected objects #417.
+The [delivery account](docs/procedure-runtime-effects.md#delivery-assurance-and-validation)
+records complete native and Lean/actual-source assurance, all 919 regression
+method identities, original application/tutorial validation and independent
+acceptance of candidate `582016eece`. All findings #484–#505 have accepted repair
+dispositions. Feature merge remains the owner's separate decision; no next
+implementation batch is selected here.
 
 | Order | Increment | Issue |
 | --- | --- | --- |
@@ -61,16 +60,16 @@ preserves the separate feature-merge decision for draft PR #482.
 | 3 | Package runtime calls, original contexts, report policy and transitive effects | [#479](https://github.com/berkeleynerd/silver/issues/479) |
 | 4 | Shared complete assurance, regression inventory, Rosetta, tutorial and delivery | [#480](https://github.com/berkeleynerd/silver/issues/480) |
 
-The dependency order is #477 → #478 → #479 → #480; pinned producer/context
-research can precede package implementation. Focused complete-helper checks and
-review precede one shared final assurance checkpoint. Preserve the existing call
-topology and declared domains; #446's local-to-package calls, new String
-interfaces and concurrent output are outside this batch. Multiplication tables
-and Tau are existing-mapping refactor drivers; Logical operations is a candidate
-new mapping subject to faithful source review and validation, not a promised
-count. [Stage issue #483](https://github.com/berkeleynerd/silver/issues/483) tracks
-that precise split from broad procedures and the eventual render. After delivery, reassess the next unit while retaining the remaining
-Ravenscar/Jorvik plan. Feature merge is a separate decision.
+The completed dependency order is #477 → #478 → #479 → #480, with focused
+complete-helper checks and independent review before the shared assurance
+checkpoint. The existing call topology and declared domains are preserved;
+#446's local-to-package calls, new String interfaces and concurrent output stay
+outside this batch. Multiplication tables and Tau retain their existing mappings
+with extracted helpers. Logical operations adds one validated mapping: Stage 1
+grows from 94 to 95 and Logical operations moves from Stage 5 to Stage 1.
+[Stage issue #483](https://github.com/berkeleynerd/silver/issues/483) tracks the
+precise `procedure-runtime-effects` split from broad procedures and its reviewed
+render. Reassess the next unit while retaining the remaining Ravenscar/Jorvik plan.
 
 **Complete on Linux and merged through PR #466, 2026-12-04 — scalar expression calls and ordinary operators
 [#444](https://github.com/berkeleynerd/silver/issues/444).** The owner

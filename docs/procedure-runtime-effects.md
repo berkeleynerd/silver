@@ -2,17 +2,23 @@
 
 ## Selection and current status
 
-**Selected for implementation, 2026-12-04; not yet supported.** After #444's
-scalar-expression delivery, the owner approved
-[#445](https://github.com/berkeleynerd/silver/issues/445) as the next
-developer-experience batch, ahead of protected objects #417. The
-[dated instruction](session-memory.md#2026-12-04--procedure-output-and-argument-effects-selected)
-authorizes implementation through a reviewable delivery PR; feature merge
+**Complete on Linux for reviewable delivery, 2026-12-11.** The bounded
+procedure runtime-effects fragment is supported on reviewed candidate
+`582016eece` in [PR #482](https://github.com/berkeleynerd/silver/pull/482).
+The [delivery assurance](#delivery-assurance-and-validation) below records the
+complete checkpoint and independent acceptance. All 22 findings #484–#505 have
+accepted repair dispositions. Earlier checkpoint sections retain their original
+inputs, failures and then-pending work.
+
+After #444's scalar-expression delivery, the owner
+[selected #445](session-memory.md#2026-12-04--procedure-output-and-argument-effects-selected)
+ahead of protected objects #417, then
+[resumed it after the pause](https://github.com/berkeleynerd/silver/commit/dcb6f177aa).
+The authorization extends through a reviewable delivery PR; feature merge
 remains a separate owner decision. [Milestone 30](https://github.com/berkeleynerd/silver/milestone/30)
-contains the four increments below. The [language draft](../language.md) and
-[catalogue](../catalogue/silver.json) describe this implementation branch. Their
-new forms remain unvalidated until the complete checkpoint; main retains the
-last delivered language in the meantime.
+contains the four completed implementation/assurance increments below. The
+[language](../language.md) and [catalogue](../catalogue/silver.json) describe the
+reviewed fragment. No broader procedure or tasking support is claimed.
 
 The user-visible outcome is ordinary procedure extraction: a helper can accept
 inputs, print a bounded expression, inspect argument validity or reject input,
@@ -152,14 +158,13 @@ complete implementation assurance.
 
 [Stage issue #483](https://github.com/berkeleynerd/silver/issues/483) tracks the
 precise identifier `procedure-runtime-effects`, for sequential procedure output,
-validity and rejection in this bounded fragment. Its current driver is grouped
-under broad procedures at Stage 5; the final render will place the delivered
-fragment separately. Keep broad
-procedures unsupported. At validated delivery update the catalogue, supported
-identifier, assessor description, task/source reviews and stage issue, render
-through the normal workflow and reconcile stage positions. Identify remaining
-forms with scoped issue links or reasoned limits; no blanket completion of
-procedures or tasking is implied.
+validity and rejection in this bounded fragment. The reviewed catalogue,
+supported identifier, assessor description, task/source records and render agree.
+Logical operations moves from Stage 5 to Stage 1 and increases Stage 1 from 94
+to 95 mappings; Multiplication tables and Tau remain existing Stage 1 mappings.
+The [sample assessment](../rosetta/assessment-procedure-effects-20261204.md)
+records task fidelity and exact render evidence. Broad procedures remain
+unsupported; the remaining forms below retain their scoped dispositions.
 
 ## Remaining forms and dispositions
 
@@ -180,13 +185,13 @@ and review findings before closing #445.
 | Additional argument acquisition, executable package elaboration and runtime contexts on package specifications | Deliberately excluded. One source-written Main acquisition supplies the immutable argument world; effects begin in ordinary bodies after declaration/prefix initialization. |
 | General mutable outer capture, grouped/default/overloaded formal signatures, recursion, general while loops and local `use`/renaming | Retain the explicit bounded frame, one-name signature, earlier-only termination and context-only visibility rules. General forms need separate designs; they are not required to extract an input-only or zero-formal procedure. |
 
-The new Rosetta mapping is limited to the selected Logical operations candidate
-if its validation succeeds. The optional Leonardo numbers candidate is not a
-completion requirement; Short-circuit evaluation's printing functions and Two
-sum's returned array remain outside this procedure-effects fragment. Existing
-Multiplication tables and Tau mappings retain their whole task domains.
+The new Rosetta mapping is Logical operations. The optional Leonardo numbers
+candidate was not selected for this delivery; Short-circuit evaluation's printing
+functions and Two sum's returned array remain outside this procedure-effects
+fragment. Existing Multiplication tables and Tau mappings retain their whole
+task domains.
 
-## Validation and execution plan
+## Original validation and execution plan
 
 Use the existing managed runners and eight-CPU guest allocation (0–7 on this
 host), including actual process/thread affinity. Preserve warm caches and exact
@@ -212,6 +217,77 @@ inputs and scope still match. No cold build, kernel replay or unrelated expensiv
 rerun is selected by habit. Independent critical review covers all effect/source
 joins and invalid-input/failed-output outcomes. Feature support and final issue
 closure wait for that evidence; publication is a reviewable PR.
+
+## Delivery assurance and validation
+
+The [independent delivery review](evidence/procedure-runtime-effects-445-20261204/delivery/final-delivery-review.md)
+accepts candidate `582016eecea2194f9de16a3a5b88e9bfebcebe8a`, signed at 02:37 UTC
+on December 11. It checks the implementation, repaired proof donor `c54005c848`,
+regression applicability, original applications/tutorial and exact Rosetta render.
+All findings [#484](https://github.com/berkeleynerd/silver/issues/484)–[#505](https://github.com/berkeleynerd/silver/issues/505)
+have accepted repair dispositions. The review retains the mapping from each
+finding to its repairs and evidence; issue closure follows publication and merge.
+
+- **Complete native:** Linux x86-64 run `20261210T234044-0433087b24bf` passed
+  with 2,171 flow and 20,286 proof checks: **22,457 checks**, across 81 units and
+  1,436 entities. The source auditor reproduced the complete classifications;
+  source/tool inputs, raw reports and provenance were independently matched.
+  The run used level 2, all units/checks, warnings/checks as errors, cvc5/Z3/Alt-Ergo,
+  a 60-second timeout, four workers on CPUs 0–3 and a 16 MiB stack. The forced
+  project pass retained sessions and cached results; cache hits were not measured.
+  The repaired Output_Profile containing unit and all changed-helper/caller
+  contracts have separate successful focused evidence. [Native receipt](evidence/procedure-runtime-effects-445-20261204/native-project/run.json)
+- **Complete Lean and actual source:** Linux x86-64 run
+  `20261211T011330-276caae658ab` completed the incremental `Silver.Audit` build
+  and fresh warning-as-error audit at 02:35:20 UTC on December 11. Pinned Lean
+  4.34.1 covered **2,563 modules and 265,021 declarations**, including private
+  and generated declarations. The audit reported exactly `propext`,
+  `Classical.choice` and `Quot.sound`. Four Lake workers and four threads per
+  Lean process ran on CPUs 4–7. This was an incremental build, with
+  `clean_build = false` and `kernel_recheck = null`. Independent comparison
+  matched captured inputs, generated certificates, complete module coverage and
+  all 15,370 compiled objects/sidecars. [Complete Lean receipt](evidence/procedure-runtime-effects-445-20261204/delivery/record/retained-composewhole1-500.json)
+- **All regression methods:** the original 919-method invocation retains its
+  historical result of 915 passes and four failures. Independent reconciliation
+  accounts for the complete final inventory as **855 applicable original passes,
+  seven disjoint application-method passes, and 57 exact-candidate control passes**.
+  The last run, `20261211T010359-e1dc2647d707`, passed at candidate `582016eece`,
+  including the repaired Compose independence and legacy audit-driver controls.
+  The review checks method identities and changed compiler/fixture dependencies;
+  the original full run is not represented as a passing rerun.
+  [Final control receipt](evidence/procedure-runtime-effects-445-20261204/regression/controls-582016eece.json)
+- **Applications, tutorial and Rosetta:** retained run
+  `20261205T002040-21835df03729` passed the seven application methods. Its original
+  sources, proof/build reports, executables and outputs match the final sample
+  and tutorial bytes. Logical operations covers all four Boolean pairs,
+  Multiplication tables preserves its 13-line 12-by-12 upper triangle, and Tau
+  preserves all 100 inputs. The two tutorial lessons cover ordinary printing
+  and returning rejection. The reviewer matched all 1,784 rendered file hashes
+  and the twelve-method renderer fixture result. [Sample assessment](../rosetta/assessment-procedure-effects-20261204.md)
+
+The public selected/single/packed theorems retain their source-reader,
+interpretation and external-tool premises. Procedure execution produces values,
+private writes and ordered events from one invocation under the caller's actual
+immutable argument world. Every invalid argument-shell execution rejects, makes
+no output call, returns status 1 and emits no bytes. Reject returns to later
+statements; a failed output retains failure status. The retained scalar package
+grammar itself has an empty event trace, while the physical local/package bodies
+supply event-bearing execution. The #505 witness distinguishes valid and invalid
+private writes and copy-back while preserving an unrelated sentinel.
+
+The [accepted capacity account](procedure-runtime-effects-report-capacity.md)
+uses the 29-byte shortest procedure and 141 local slots under the shared
+4,096-byte source bound. Its per-report bound is 264,041,915 bytes, leaving
+4,393,541 bytes in the existing 256 MiB buffer. No declared input domain was
+narrowed and the Oracle was not amended. The remaining forms table above limits
+this delivery explicitly.
+
+This batch ran from the December 4 selection through the December 11 acceptance,
+including the December 5–10 owner pause; overlapping checks are not summed into
+elapsed delivery time. Earlier sections and the linked receipts preserve failed,
+interrupted and repaired attempts. The independent review records the actual
+reviewer setting and available usage evidence. Feature merge remains the owner's
+separate decision; macOS validation is independent of this Linux checkpoint.
 
 ## Initial design and producer evidence
 
@@ -1535,5 +1611,6 @@ loop. Both focused audits reported only `propext`, `Classical.choice` and
 their diagnostics, and matches each run's 2,669 captured inputs to its commit.
 [Focused run evidence](evidence/procedure-runtime-effects-445-20261204/focused-resume-504.json)
 
-The retained package-execution repair for #505, its independent review and
-the complete assurance checkpoints are in progress.
+At this focused checkpoint, the retained package-execution repair for #505,
+its independent review and the complete assurance checkpoints were in progress.
+The completed delivery account above supersedes that status.

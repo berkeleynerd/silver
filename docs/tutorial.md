@@ -560,8 +560,10 @@ and the other restrictions.
 
 ## 12 Extract a procedure that prints
 
-**This lesson is being added with [#445](procedure-runtime-effects.md); its
-Linux compile/run checks and complete feature assurance are pending.**
+The [#445 delivery account](procedure-runtime-effects.md#delivery-assurance-and-validation)
+records successful Linux proof, build and execution of both lessons below,
+including their output and status, alongside complete feature assurance and
+independent delivery acceptance. Earlier macOS evidence retains its original scope.
 
 A procedure can give a repeated action a name. Its inputs are ordinary values;
 the caller does not need to supply an artificial output parameter just so the

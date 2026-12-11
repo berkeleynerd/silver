@@ -13,12 +13,14 @@ regression coverage and independent review on the final implementation inputs.
 Earlier capability records retain their original validation scope.
 [language.md](language.md) specifies the current rules.
 
-**Current development branch:** [procedure runtime effects](docs/procedure-runtime-effects.md)
-are being implemented in [draft PR #482](https://github.com/berkeleynerd/silver/pull/482).
-Zero-argument and input-only helpers can perform existing output, query input
-validity and return after Reject through local/package procedure call chains.
-Their complete assurance and application validation are still pending; the
-prior delivered capability above retains its own evidence scope.
+[Procedure runtime effects](docs/procedure-runtime-effects.md#delivery-assurance-and-validation)
+are supported on the reviewed implementation in
+[PR #482](https://github.com/berkeleynerd/silver/pull/482). Zero-argument and
+input-only helpers can perform existing output, query input validity and return
+after Reject through local/package procedure call chains. Complete Linux x86-64
+native and Lean/actual-source assurance, applicable regression and application
+validation, and independent delivery review passed. Feature merge remains the
+owner's separate decision.
 
 Before 1.0, Silver is one evolving language. We prioritize foundational
 correctness, useful capabilities and a fast proof loop. Intentional language
@@ -286,7 +288,7 @@ through proof and compilation. [Include a file](samples/rosetta_include_a_file/m
 and [Queue/Definition](samples/rosetta_queue_definition/main.adb) are the two
 selected Rosetta mappings; the private counter is a composition sample.
 Private types, package arrays and broader packages remain excluded.
-Procedure output and argument effects are part of the pending #445 extension
+Procedure output and argument effects are covered by the reviewed #445 extension
 above; it does not admit effectful functions or executable package elaboration.
 The [November 30 repaired checkpoint](docs/bounded-library-packages.md#external-review-validation--2026-11-30)
 records complete Linux x86_64 native and Lean/actual-source assurance, a current
@@ -354,7 +356,7 @@ classify the exact unused-assignment advisory. All sequence policies classify
 two exact statically known predicate advisories and four exact overwritten ghost-output
 messages for each of Put and Put_Line. Local subprograms also permit the exact
 unused-formal advisory, and unused-copy-back advisories name a declared procedure.
-The pending procedure-effects extension adds source-owned no-effect procedure
+The procedure-effects extension adds source-owned no-effect procedure
 advisories and runtime ghost overwrites through eligible procedure calls, with
 per-unit runtime inventories and exact producer spellings/origins. Required
 runtime postcondition witnesses remain independently mandatory.

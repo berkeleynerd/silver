@@ -1,10 +1,15 @@
 # Procedure effects: retained-report capacity
 
-**Proposed successor account, 2026-12-04.** The capability is not yet supported;
-implementation, canonical proof and independent final review remain pending.
-The [capability plan](procedure-runtime-effects.md) and [producer packet](evidence/procedure-runtime-effects-445-20261204/README.md) record their scope.
+**Validated delivery account, 2026-12-11.** The source-derived envelope below
+was independently recomputed and accepted for candidate `582016eece`, including
+the joint hidden-write and filename-prefix maxima. Complete native and
+Lean/actual-source assurance passed. The [delivery account](procedure-runtime-effects.md#delivery-assurance-and-validation),
+[final review](evidence/procedure-runtime-effects-445-20261204/delivery/final-delivery-review.md)
+and [producer packet](evidence/procedure-runtime-effects-445-20261204/README.md)
+record the exact evidence. The derivation below retains its original design
+instructions; the historical attempts remain in the capability record.
 
- S=4096, shared by all selected units; shared arithmetic/concatenation operator budget is 63. Current independently reviewed #444 individual retained package/Main report envelope is 258,868,079 bytes. The implemented shared buffer is 268,435,456 bytes. The following successor bound leaves 4,393,541 bytes under that buffer, subject to the listed pinned producer checks and independent review.
+ S=4096, shared by all selected units; shared arithmetic/concatenation operator budget is 63. Current independently reviewed #444 individual retained package/Main report envelope is 258,868,079 bytes. The implemented shared buffer is 268,435,456 bytes. The accepted successor bound leaves 4,393,541 bytes under that buffer; the final review covers the listed producer checks and calculation.
 
 ## Procedure inventory
 
@@ -50,4 +55,4 @@ The separate components, derived from the same original sources, are:
 
 The two prefix maxima occur respectively at P=419 and P=416. The old package allowance for ordinary proof/flow record prefixes and fixed schemas remains; additionally charging the 63 package concatenation prefixes does not assume they occupied the old scalar package branch. For a single file, use the old 54,482,432 and add 93,184, 148,480, 72,960, 5*(S/2)*(768+32), 2*5*S, and optionally the independent 65,536 fixed external metadata reserve: 63,095,552 bytes. All values are below the selected whole-unit storage limit.
 
-Review checks include exact producer assignment/call set origins and proof-context applicability, source grammar bounds (including mixed local/package declarations), and the same schema maxima/independent integer maxima in `tests/test_capacity.py`. No allocation, source-limit or worker-policy change is needed if this derivation is confirmed. Original raw report and trace files remain complete. The projected-size calculation gives no bound on raw proof-tree size, solver context, stack or elapsed time.
+Review checks include exact producer assignment/call set origins and proof-context applicability, source grammar bounds (including mixed local/package declarations), and the same schema maxima/independent integer maxima in `tests/test_capacity.py`. The accepted derivation needs no allocation, source-limit or worker-policy change. Original raw report and trace files remain complete. The projected-size calculation gives no bound on raw proof-tree size, solver context, stack or elapsed time.

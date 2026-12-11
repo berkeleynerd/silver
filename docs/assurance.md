@@ -1634,8 +1634,14 @@ Silver_Arguments.First_Or_Default, with their original source/owner identities.
 These mandatory witnesses do not depend on a redundant summary total. The
 procedure report regression controls remove required witnesses while updating
 summary metadata, as well as varying source names, owners, operations and
-provenance. Complete native/source proof validation of the extension remains
-pending in [the capability record](procedure-runtime-effects.md).
+provenance. The [delivery account](procedure-runtime-effects.md#delivery-assurance-and-validation)
+records complete Linux x86-64 native and Lean/actual-source validation and
+independent acceptance of the extension. The native audit discharged 22,457
+checks; the complete incremental Lean build and fresh audit covered 2,563 modules
+and 265,021 declarations, with only `propext`, `Classical.choice` and `Quot.sound`.
+The selected/single/packed source endpoints retain their source-reader,
+interpretation and external-tool premises. This checkpoint used neither a clean
+Lean build nor independent kernel replay.
 
 The application warning policies also admit the exact pinned
 `operator-reassociation` message for the report's own `main.adb` or selected

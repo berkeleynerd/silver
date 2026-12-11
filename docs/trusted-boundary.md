@@ -1318,8 +1318,13 @@ The separate four runtime reports cover all six selected runtime source files
 and require the Put, Put_Line and First_Or_Default postcondition witnesses,
 nonempty implementation proof/flow lists and original source identities. Both
 auditors retain these requirements even when summary totals are internally
-consistent. The [extension record](procedure-runtime-effects.md) tracks pending
-complete validation separately from retained producer observations.
+consistent. The [extension delivery record](procedure-runtime-effects.md#delivery-assurance-and-validation)
+links complete Linux x86-64 native and Lean/actual-source assurance, regression
+applicability and independent acceptance. Procedure values, private writes and
+ordered events come from one invocation under the caller's actual immutable
+argument world. Public source endpoints retain their source-reader,
+interpretation and external-tool premises; the checkpoint adds no trusted
+assumption. Retained producer observations keep their original scope.
 
 All output kinds permit finite lists of exact `INEFFECTIVE` initializer advisories:
 `initialization of "NAME" has no effect`, with the checked identifier grammar.

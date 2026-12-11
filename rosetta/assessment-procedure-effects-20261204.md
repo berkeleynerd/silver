@@ -1,10 +1,12 @@
 # Procedure effects: sample assessment
 
-**Private delivery preparation, 2026-12-04.** The three original samples passed
-the focused application runs below. Complete feature assurance and final
-independent review are pending. The stage issue tracks publication of the
-precise `procedure-runtime-effects` mapping. The capability record specifies
-the implementation and assurance requirements. [Feature #445](https://github.com/berkeleynerd/silver/issues/445) · [Stage #483](https://github.com/berkeleynerd/silver/issues/483) · [Capability record](../docs/procedure-runtime-effects.md)
+**Validated for reviewable delivery, 2026-12-11.** The three original samples,
+tutorial, complete Linux native and Lean/actual-source assurance, and exact render
+have independent delivery acceptance at candidate `582016eece`. The
+[final review](../docs/evidence/procedure-runtime-effects-445-20261204/delivery/final-delivery-review.md)
+and [capability delivery account](../docs/procedure-runtime-effects.md#delivery-assurance-and-validation)
+record exact inputs and applicability. Feature merge remains the owner's separate
+decision. The stage issue tracks the precise `procedure-runtime-effects` mapping. [Feature #445](https://github.com/berkeleynerd/silver/issues/445) · [Stage #483](https://github.com/berkeleynerd/silver/issues/483) · [Capability record](../docs/procedure-runtime-effects.md)
 
 The delivery lead compared the captured primary tasks, source changes and
 independent expected-output calculations in
@@ -13,7 +15,7 @@ assessment was Astra Extra High for coordination and consequential judgment.
 Runtime-confirmed model, effort and cost telemetry were unavailable for that
 review. The evidence below identifies the separate execution runs.
 
-## Logical operations — one new mapping in the preparation
+## Logical operations — one new validated mapping
 
 The [captured task](l/logical-operations/task.wiki), revision 412885, asks for a
 routine taking two Boolean values and printing their and/or results and not of
@@ -70,7 +72,7 @@ The revised coverage record retains the complete nested review history.
 
 ## Delivery follow-through
 
-The private coverage draft adds `procedure-runtime-effects` and revises the
+The reviewed coverage adds `procedure-runtime-effects` and revises the
 assessor's language description and the three source records. Broad procedures
 remain outside this delivery. Short-circuit evaluation requires printing
 Boolean functions, and Two sum requires a returned index array.
@@ -80,10 +82,13 @@ These metadata edits were prepared in a harness turn recorded as
 model, effort and captured revision remain on each task. The review object
 distinguishes this reconciliation from the earlier task/source review.
 
-The final checkpoint must cover the generated Rosetta bytes in the managed
-tests and retain matching original-source proof, build, report and execution
-evidence. Publication and stage-issue disposition follow complete assurance
-and independent delivery review.
+The accepted final checkpoint covers the exact generated Rosetta bytes and
+retains matching original-source proof, build, report and execution evidence.
+The independent reviewer matched all 1,784 rendered hashes to the candidate and
+checked the twelve-method renderer fixture terminal. The seven application
+methods passed in `20261205T002040-21835df03729`; their sources and outputs match
+the candidate. The final 919-method inventory combines 855 applicable original
+passes, those seven passes and 57 exact-candidate control passes. [Final controls](../docs/evidence/procedure-runtime-effects-445-20261204/regression/controls-582016eece.json)
 
 ## Focused application evidence
 
@@ -102,14 +107,14 @@ bytes respectively, with status zero and empty stderr. The retained archive
 includes the original sources, reports, executables and outputs. That compiler
 precedes the #496 auditor repair. [Application run and archive](../docs/evidence/procedure-runtime-effects-445-20261204/README.md#report-callers-catalogue-and-original-application-replay-on-december-4)
 
-## Private render and fixture results
+## Reviewed render and fixture results
 
 Linux run `20261204T195241-c4196922e3a9` rendered all 1,782 cached tasks
 from metadata commit `543a7db6f6`. It retained the input manifest and the
 hashes of the 1,782 task pages, progression and root listing. The cached
 manifest stayed byte-identical.
 
-Stage 1 grows from 94 mappings to 95 in this preparation. Logical operations
+Stage 1 grows from 94 mappings to 95 in the accepted render. Logical operations
 moves from Stage 5 to Stage 1. Multiplication tables and Tau function remain
 in Stage 1. Short-circuit evaluation and Two sum remain in Stage 5. Across
 the 1,576 ranked candidates and 44 stages, every other task keeps its stage
@@ -121,5 +126,6 @@ Managed run `20261204T195303-2242a142c56b` passed all twelve
 `test_rosetta.py` methods in 7.257 seconds of unittest time. These include
 rendering the full assessment set under two hash seeds. The render and
 fixtures each ran on one worker pinned to guest CPU 6. Their results cover
-the prepared metadata and generated pages. Complete feature assurance,
-independent delivery acceptance and publication remain pending.
+the reviewed metadata and generated pages. Complete feature assurance and
+independent delivery acceptance are recorded above; the retained December 4
+runs keep their original input scope.
