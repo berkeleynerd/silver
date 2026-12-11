@@ -52,6 +52,14 @@ def source_inventory(case):
         declarations[package + ".Later"] = spec_site("Later")
         calls[package + ".Later"] = (package + "." + step,)
     names = {singleton + ".Read", singleton + ".Increment", *(package + "." + proc for proc in procedures)}
+    ordinary_functions = ()
+    if case == "production_other_checks":
+        ordinary_functions = ("Seed",)
+        name = package + ".Seed"
+        formals["Seed"] = ()
+        declarations[name] = spec_site("Seed")
+        calls[name] = ()
+        names.add(name)
     calls["Main"] = tuple(sorted(name for name in names if name in "\n".join(main)))
     bounds = {}
     for name in ("Increment", "Read"):
@@ -61,7 +69,7 @@ def source_inventory(case):
         bounds[singleton + "." + name] = (first, after)
     initializer = next((n, line.rindex("0") + 1) for n, line in enumerate(spec, 1) if ":=" in line)
     return dict(application_kind="assigned", indexed_main=True, indexed_packages=True,
-                application_package=dict(name=package, assigned=True, functions=(), procedures=procedures,
+                application_package=dict(name=package, assigned=True, functions=ordinary_functions, procedures=procedures,
                     formals=formals, states=(), writes={n: () for n in procedures},
                     runtime=dict(owner=(), procedures={n: () for n in procedures}, may_output=(), io_loaded=False),
                     protected=dict(name="Counter", functions=("Read",), procedures={"Increment": ()},
@@ -90,6 +98,16 @@ class ProtectedReports(unittest.TestCase):
         for name in CASES:
             with self.subTest(name=name):
                 self.assertEqual(self.audit(self.reports(name))["units"], 6)
+
+    def test_populated_main_work_orders_with_and_without_a_ceiling(self):
+        for name, expected in (("production_other_checks", 0), ("production_ceiling_other_checks", 1)):
+            with self.subTest(case=name):
+                path = self.reports(name)
+                self.assertTrue((path / "main.gnat-json").is_file())
+                report = json.loads((path / "main~1.spark").read_text())
+                self.assertCountEqual([r["rule"] for r in report["proof"]],
+                                      ["VC_OVERFLOW_CHECK", "VC_DIVISION_CHECK"] + [CEILING] * expected)
+                self.assertEqual(self.audit(path)["units"], 6)
 
     def test_missing_ceiling_with_consistent_sarif_and_summary(self):
         path = self.reports("getter")
