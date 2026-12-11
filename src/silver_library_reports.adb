@@ -1240,6 +1240,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       return Digits_Text;
    end Coordinate_Digits;
 
+   function Same_Coordinate_Digits (Left, Right : String) return Boolean is
+     (Left'First = Right'First and then Left'Last = Right'Last and then Left = Right)
+     with Ghost => Static, Global => null,
+       Annotate => (GNATprove, Logical_Equal);
+
    function Coordinate_Value (Text : String; Item : Span) return Coordinate is
      (if Valid (Text, Item) and then Item.Last - Item.First < 5 then
         Decimal_Value (Coordinate_Digits (Text, Item)) else 0)
@@ -3948,8 +3953,10 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       if R.Last - R.First >= 5 then return; end if;
       declare
          Native : constant String := Coordinate_Digits (Text, R);
+         Original : constant String := Raw_Scan.Window (Raw, L.First, Native'Length);
       begin
-         Raw_Scan.Matching_Windows (Raw, L.First, Native, Raw_Scan.Window (Raw, L.First, Native'Length));
+         Raw_Scan.Matching_Windows (Raw, L.First, Native, Original);
+         pragma Assert (Same_Coordinate_Digits (Native, Original));
       end;
    end Mixed_Coordinate;
 

@@ -112,6 +112,14 @@ class ProtectedReports(unittest.TestCase):
                 self.assertCountEqual([r["rule"] for r in report["proof"]],
                                       ["VC_OVERFLOW_CHECK", "VC_DIVISION_CHECK"] + [CEILING] * expected)
                 self.assertEqual(self.audit(path)["units"], 6)
+                # The independent auditor compares the emitted SPARK records
+                # with SARIF and the separate coverage summary from this run.
+                for missing in ("VC_OVERFLOW_CHECK", "VC_DIVISION_CHECK"):
+                    with self.subTest(missing=missing):
+                        changed = dict(report, proof=[r for r in report["proof"] if r["rule"] != missing])
+                        (path / "main~1.spark").write_text(json.dumps(changed))
+                        with self.assertRaisesRegex(EvidenceError, "coverage disagree|check totals disagree"):
+                            ProtectedReports.audit(self, path)
 
     def test_missing_ceiling_with_consistent_sarif_and_summary(self):
         path = self.reports("getter")
