@@ -1,44 +1,13 @@
 module
 
 public import Silver.ApplicationPackageDeclarationsSignatureDomains
+public import Silver.ApplicationPackageSignatureCursorBounds
 
 @[expose] public section
 namespace Silver.ApplicationPackageDeclarations
 open Compose Compose.Expressions ApplicationPackageNames ApplicationPackageFrames
 
 set_option backward.dsimp.instances true
-
-/-- Signature's suffix after selecting the routine row and result type. This
-factorization changes no branch or metadata update in the original model. -/
-def signatureAfterType (calls : SignatureCalls) (text : Source) (outer : ParserState)
-    (completing : Bool) (state : SignatureState) (item : PackageBindings.Routine)
-    (mark : PackageTypeResult) : SignatureResult :=
-  if item.kind = .function ∧ mark.after = 0 then rejectedSignature state.info else
-  if completing && decide (item.kind = .function) &&
-      decide (item.resultKind ≠ mark.kind ∨ item.resultTypeIdentity ≠ mark.identity ∨ item.resultBounds ≠ mark.bounds) then
-    rejectedSignature state.info
-  else
-  let item := if item.kind = .function then
-      if completing then {item with bodyResultName := mark.name}
-      else {item with resultKind := mark.kind, resultBounds := mark.bounds, resultTypeIdentity := mark.identity, specResultName := mark.name}
-    else item
-  let position := if item.kind = .function then mark.after else state.header.position
-  let following := calls.take text position (if completing then .word "is" else .symbol ";")
-  let header := {state.header with position := following}
-  if decide (following ≤ outer.position) || !calls.stateValid text header then rejectedSignature state.info else
-  let item := if completing then item else {item with specAfter := following}
-  let info := if completing then {state.info with routines := state.info.routines.set (state.routineId - 1) item}
-    else {state.info with routines := state.info.routines ++ [item]}
-  ⟨info,header⟩
-
-theorem finishSignature_afterType (calls : SignatureCalls) (text : Source) (outer : ParserState)
-    (completing : Bool) (state : SignatureState) :
-    finishSignature calls text outer completing state =
-      if completing && decide (state.formalCount ≠ state.item.count) then rejectedSignature state.info else
-      let item := if completing then state.item else {state.item with count := state.formalCount, formalFirst := state.formalStart}
-      let mark := if item.kind = .function then
-        calls.typeAt text state.header state.info (calls.take text state.header.position (.word "return")) else {}
-      signatureAfterType calls text outer completing state item mark := rfl
 
 namespace NameLibraries
 
