@@ -15,12 +15,15 @@ examples include a protected-object implementation. [Task](s/singleton/task.wiki
 [Ada implementation](s/singleton/ada-4.ada) ·
 [Sample](../samples/rosetta_singleton) · [Delivery test](../tests/test_protected_objects.py)
 
-The three original sample units match the 1,317-byte Singleton case in the
-Linux producer packet. It proved, built, bound and ran under the selected
-configuration. The delivery test exercises the public Silver compiler,
-checks the original unit snapshots and configuration, then compares the
-executable's output byte for byte. Its result on the integrated compiler
-and the universal assurance belong in the delivery record. [Producer evidence](../docs/evidence/protected-objects-508-20261211/README.md)
+The original three units match the 1,317-byte Singleton case in the Linux
+producer packet. The integrated Silver compiler at `909cd48f25` admitted,
+proved, built and bound the same units in managed run
+`20261211T053011-9885859372d3`. The Singleton test compared each source
+snapshot and the Ravenscar configuration byte for byte and checked all three
+output lines. In the same run the separate mailbox test failed during report
+auditing. Stage #515 remains open through feature assurance and review.
+[Producer evidence](../docs/evidence/protected-objects-508-20261211/README.md) ·
+[Integrated test results](https://github.com/berkeleynerd/silver/issues/511#issuecomment-7611092031)
 
 The five captured assessments tagged `tasking` still require additional
 facilities. Atomic updates requires three concurrent workers. Checkpoint
