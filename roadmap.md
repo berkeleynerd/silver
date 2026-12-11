@@ -39,9 +39,9 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Planned, 2026-12-11 — library-level protected objects
-[#417](https://github.com/berkeleynerd/silver/issues/417).** The owner requested
-tracking for the entire feature. Its four sub-issues are in
+**Selected, 2026-12-11 — library-level protected objects
+[#417](https://github.com/berkeleynerd/silver/issues/417).** The owner authorized
+delivery of the full protected-object increment. Its four sub-issues are in
 [milestone 28](https://github.com/berkeleynerd/silver/milestone/28), in dependency order.
 
 | Order | Deliverable | Issue |
@@ -52,8 +52,8 @@ tracking for the entire feature. Its four sub-issues are in
 | 4 | Verify the composed feature, review the evidence, deliver applicable samples and reconcile every parent criterion | [#511](https://github.com/berkeleynerd/silver/issues/511) |
 
 The [capability plan](docs/ravenscar-tasking-plan.md#protected-object-delivery)
-defines the closure boundary. The parent and children are in Backlog pending
-implementation selection. The later Ravenscar increments retain their order below.
+defines the closure boundary. Start with #508 and carry the complete feature
+through a reviewed delivery PR. The later Ravenscar increments retain their order below.
 
 **Merged after Linux validation, 2026-12-11 — procedure output
 and argument effects [#445](https://github.com/berkeleynerd/silver/issues/445).**

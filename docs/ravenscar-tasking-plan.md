@@ -4,7 +4,8 @@
 
 **Sequencing on 2026-12-11.** Procedure effects merged in
 [PR #482](https://github.com/berkeleynerd/silver/pull/482). The owner requested
-sub-issues covering the entire protected-object increment. The
+sub-issues covering the entire protected-object increment and subsequently
+authorized delivery of all four through a reviewed PR. The
 [roadmap](../roadmap.md#near-term-feature-queue) records their order.
 
 **Selection on 2026-12-04.** Bounded packages and the #444 scalar-expression
