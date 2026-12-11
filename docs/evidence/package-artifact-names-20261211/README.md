@@ -28,3 +28,14 @@ in six reports. Native build `20261211T043242-4ee8efe9f039` bound and linked
 the program; execution `20261211T043355-c173dd9fd7f8` printed ` 9` followed
 by a newline. This producer control used a hand-built GPR. The delivery
 regression exercises the compiler-generated workspace and both auditors.
+
+At candidate `542e01875f`, managed build `20261211T043740-c53f6eb8b6aa`
+produced the repaired compiler on Linux x86-64. Managed regression
+`20261211T043920-f2ae29e4c0aa` passed all four selected tests. It included
+the 248-character reproducer, a package logically named `Pkg_Unit`, the
+ordinary counter, both report auditors and report-mutation controls. The
+three-unit compile tests compared each snapshot to the original source,
+verified the package's GPR naming clauses, counted six reports and checked
+the linked program's exact output. An earlier test launcher supplied case
+names as positional arguments to discovery and exited before executing a
+test (`20261211T043838-5765de98c471`).

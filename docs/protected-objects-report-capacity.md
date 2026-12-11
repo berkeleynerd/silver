@@ -41,16 +41,19 @@ both owners, their source coordinates and their respective declaration order.
 [Native package pools](../src/silver_package_bindings.ads) · [Current scope adapter](../src/silver_application_report_metadata.ads)
 
 Those inequalities bound report text. Filesystem components also have an
-independent physical limit. The existing driver uses the author package stem
+independent physical limit. The released PR #482 driver uses the author package stem
 for its caller-selected siblings and for the generated indexed report. With
 `NAME_MAX = 255` on the Linux validation filesystem, a 248-byte stem makes
 252-byte `.ads` and `.adb` components but a 256-byte `~1.spark` component.
 A concrete specimen replaces every `Counter` in the shipped package counter
 with `P` followed by 247 lowercase `a` characters and renames both siblings
 to the lowercase stem. The units measure 658, 829 and 1,479 bytes in spec,
-body, Main order. #509 must account for generated artifact names, including
-trace and intermediate suffixes, in the physical selection/proof/bind route.
-The per-entity Why model filename has its own 64-byte producer bound.
+body, Main order. The #514 repair bounds the physical package stem at 64
+bytes, using `pkg_unit` for longer names in the private workspace. For those
+inputs each artifact prefix is shorter than its allocated logical-name charge.
+The original sibling names and logical entity qualifiers still include the full
+package identifier. The per-entity Why model filename has its own 64-byte
+producer bound. [Filename regression](evidence/package-artifact-names-20261211/README.md)
 [Sample](../samples/package_counter) · [Driver](../src/silver.adb) · [Per-entity and per-unit filename constructors][why-filenames]
 
 ## Producer and audit

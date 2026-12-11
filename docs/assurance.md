@@ -1609,8 +1609,13 @@ Both require the exact unqualified specification spelling of the procedure.
 Explicit writable-formal copy-back is the separate bare-target case described
 above. The native auditor derives inventories from the actual source analysis;
 the Python auditor receives independent source inventories. The package mutation
-tests exercise both paths. Indexed `~1.spark` filenames identify report artifacts
-and never replace the original `.ads`/`.adb` diagnostic origins.
+tests exercise both paths. A package name longer than 64 ASCII bytes maps to
+the workspace stem `pkg_unit` for its two byte-identical source snapshots,
+indexed report and coverage summary. The GPR names the full Ada unit at index
+one. Both auditors check entity names against that logical unit and locations
+against the selected snapshots. Source line and column coordinates carry across
+the byte copies. Shorter names, including `Pkg_Unit`, use their lowercase stem.
+[Indexed package filename regression](evidence/package-artifact-names-20261211/README.md)
 
 For the procedure runtime-effects extension, the application runtime inventory
 is derived separately for each physical unit from Main's own direct operations
