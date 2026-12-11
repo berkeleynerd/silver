@@ -1,0 +1,37 @@
+{
+  "managed_run_count": 22,
+  "managed_duration_seconds": 370.993309382,
+  "final_author_source_bytes": {
+    "counter-production-io": 1338,
+    "mailbox-production-in-io": 2467,
+    "singleton-production-in-io": 1317
+  },
+  "final_owned_entities": {
+    "counter-production-io": {
+      "silver_output_libc.spark": 4,
+      "silver_io.spark": 3,
+      "silver_runtime.spark": 4,
+      "protected_example~1.spark": 6,
+      "silver_arguments.spark": 5,
+      "main~1.spark": 1
+    },
+    "mailbox-production-in-io": {
+      "silver_output_libc.spark": 4,
+      "silver_io.spark": 3,
+      "silver_runtime.spark": 4,
+      "protected_example~1.spark": 8,
+      "silver_arguments.spark": 5,
+      "main~1.spark": 1
+    },
+    "singleton-production-in-io": {
+      "silver_output_libc.spark": 4,
+      "silver_io.spark": 3,
+      "silver_runtime.spark": 4,
+      "protected_example~1.spark": 6,
+      "silver_arguments.spark": 5,
+      "main~1.spark": 1
+    }
+  },
+  "proof_build_identity_comparisons": 7,
+  "managed_execution_run": "20261211T042805-fd3a8ae8e48b"
+}

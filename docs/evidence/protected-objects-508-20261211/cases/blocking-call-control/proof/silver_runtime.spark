@@ -1,0 +1,86 @@
+{
+  "assumptions": [
+  ],
+  "entities": {
+    " 1": {
+      "name": "Silver_Runtime",
+      "sloc": [
+        {
+          "column": 9,
+          "file": "silver_runtime.ads",
+          "line": 3
+        }
+      ]
+    },
+    " 2": {
+      "name": "Silver_Runtime.Argument_Count",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_runtime.ads",
+          "line": 10
+        }
+      ]
+    },
+    " 3": {
+      "name": "Silver_Runtime.Argument",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_runtime.ads",
+          "line": 15
+        }
+      ]
+    },
+    " 4": {
+      "name": "Silver_Runtime.Set_Exit_Status",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_runtime.ads",
+          "line": 21
+        }
+      ]
+    }
+  },
+  "flow": [
+  ],
+  "pragma_assume": [
+  ],
+  "progress": "PROGRESS_PROOF",
+  "proof": [
+  ],
+  "skip_flow_proof": [
+  ],
+  "skip_proof": [
+  ],
+  "spark": {
+    " 1": "all",
+    " 2": "spec",
+    " 3": "spec",
+    " 4": "spec"
+  },
+  "stop_reason": "STOP_REASON_NONE",
+  "timings": {
+    " 2": {
+      "gnat2why.vc_generation": 4.41000011051074E-04
+    },
+    " 3": {
+      "gnat2why.vc_generation": 6.19999991613440E-05
+    },
+    " 4": {
+      "gnat2why.vc_generation": 3.40000005962793E-05
+    },
+    "global": {
+      "flow analysis": 2.84000008832663E-04,
+      "globals (advanced)": 1.94540005177259E-02,
+      "globals (basic)": 1.36369997635484E-02,
+      "init_why_sections": 4.38999995822087E-04,
+      "marking": 5.54999976884574E-04,
+      "properties (advanced)": 3.40000005962793E-05,
+      "translation of standard": 1.53899996075779E-03
+    }
+  },
+  "warn_error": [
+  ]
+}
