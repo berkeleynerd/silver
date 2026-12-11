@@ -257,57 +257,7 @@ freshly elaborated object. The counter saturates at two. Its wrapper takes the
 lock once per `Step`. The Main call after the wrapper exercises saturation and
 the observed result is two.
 
-```ada
--- metering.ads
-package Metering is
-   pragma SPARK_Mode (On);
-   protected Counter is
-      procedure Step;
-      function Read return Integer;
-   private
-      Value : Integer range 0 .. 2 := 0;
-   end Counter;
-   procedure Twice;
-end Metering;
-```
-
-```ada
--- metering.adb
-package body Metering is
-   pragma SPARK_Mode (On);
-   protected body Counter is
-      procedure Step is
-      begin
-         if Value < 2 then
-            Value := Value + 1;
-         end if;
-      end Step;
-      function Read return Integer is
-      begin
-         return Value;
-      end Read;
-   end Counter;
-   procedure Twice is
-   begin
-      Counter.Step;
-      Counter.Step;
-   end Twice;
-end Metering;
-```
-
-```ada
--- main.adb
-with Metering, Silver_IO;
-procedure Main is
-   pragma SPARK_Mode (On);
-   Captured : Integer := 0;
-begin
-   Metering.Twice;
-   Metering.Counter.Step;
-   Captured := Metering.Counter.Read;
-   Silver_IO.Put_Line (Integer'Image (Captured));
-end Main;
-```
+[metering.ads](../samples/protected_counter/metering.ads) · [metering.adb](../samples/protected_counter/metering.adb) · [main.adb](../samples/protected_counter/main.adb)
 
 The mailbox offers one full-domain Integer slot. An offer to an occupied
 mailbox leaves the first value intact and reports `False`. A take returns the
@@ -315,78 +265,7 @@ previous occupancy and either the stored value or zero for an empty mailbox.
 Both outputs describe the same protected action. A separate `Occupied` getter
 captures the occupancy at its own call.
 
-```ada
--- channel.ads
-package Channel is
-   pragma SPARK_Mode (On);
-   protected Box is
-      procedure Offer (Item : in Integer; Stored : out Boolean);
-      procedure Take (Item : out Integer; Found : out Boolean);
-      function Occupied return Boolean;
-   private
-      Value : Integer := 0;
-      Full : Boolean := False;
-   end Box;
-end Channel;
-```
-
-```ada
--- channel.adb
-package body Channel is
-   pragma SPARK_Mode (On);
-   protected body Box is
-      procedure Offer (Item : in Integer; Stored : out Boolean) is
-      begin
-         Stored := not Full;
-         if not Full then
-            Value := Item;
-            Full := True;
-         end if;
-      end Offer;
-      procedure Take (Item : out Integer; Found : out Boolean) is
-      begin
-         Item := 0;
-         Found := Full;
-         if Full then
-            Item := Value;
-            Full := False;
-         end if;
-      end Take;
-      function Occupied return Boolean is
-      begin
-         return Full;
-      end Occupied;
-   end Box;
-end Channel;
-```
-
-```ada
--- main.adb
-with Channel, Silver_IO;
-procedure Main is
-   pragma SPARK_Mode (On);
-   Status : Boolean := False;
-   Item : Integer := 0;
-begin
-   Channel.Box.Offer (17, Status);
-   if Status then
-      Channel.Box.Offer (99, Status);
-      if not Status then
-         Channel.Box.Take (Item, Status);
-         if Status then
-            Silver_IO.Put_Line (Integer'Image (Item));
-         end if;
-      end if;
-   end if;
-   Status := Channel.Box.Occupied;
-   if not Status then
-      Channel.Box.Take (Item, Status);
-      if not Status then
-         Silver_IO.Put_Line (Integer'Image (Item));
-      end if;
-   end if;
-end Main;
-```
+[channel.ads](../samples/protected_mailbox/channel.ads) · [channel.adb](../samples/protected_mailbox/channel.adb) · [main.adb](../samples/protected_mailbox/main.adb)
 
 The mailbox driver prints ` 17` then ` 0` with a line feed after each on the
 successful-output path. The occupied offer, full take, getter, and empty take each
