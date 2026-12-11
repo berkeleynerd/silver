@@ -1,0 +1,600 @@
+{
+  "candidate": "582016eecea2194f9de16a3a5b88e9bfebcebe8a",
+  "candidate_tree": "d1443f7257c58df64e4bc0792d4bcb6638b1040f",
+  "proof_commit": "c54005c848eea3c7a59e11be119f6cd6a821359f",
+  "platform": "linux-x86_64",
+  "complete_run": "20261211T011330-276caae658ab",
+  "repaired_focused_run": "20261211T003357-5415de8a5600",
+  "predecessor_complete_run": "20261211T002918-0101a456b862",
+  "predecessor_public_source_run": "20261210T224747-f66cbef8bada",
+  "final_source_comparison": "composewhole1-candidate-manifest.json",
+  "raw_file_paths": "Each terminal receipt gives paths relative to its directory and SHA-256 digests of the compressed and original bytes.",
+  "run_totals": {
+    "all": {
+      "failure": 24,
+      "success": 18
+    },
+    "newly_published": {
+      "failure": 19,
+      "success": 16
+    },
+    "previously_published_receipt": "../../focused-resume-504.json",
+    "new_compressed_files": 121,
+    "previously_published_compressed_files": 23
+  },
+  "terminal_receipts": [
+    {
+      "path": "../../focused-resume-504.json",
+      "sha256": "1eab5ad88b3d96970636dcd83beec9e544984af7c8d1b16d57815c4f3fc86d59",
+      "run_count": 7
+    },
+    {
+      "path": "retained-composefocus1-500.json",
+      "sha256": "5ab6fe322498abece80c667f0c77d5068b7dc70ec87e323d937981762f9645f8",
+      "run_count": 1
+    },
+    {
+      "path": "retained-composewhole1-500.json",
+      "sha256": "f5a0710d030c7409477ee7f0e5631154cf6dbf3cd230f82463e7862aa376e16e",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-focused-505.json",
+      "sha256": "c6004c89e76ffbc384c57adc750f23fc30821529127e63151ca5d6d29437a2c5",
+      "run_count": 12
+    },
+    {
+      "path": "retained-world-publicglobal1-505.json",
+      "sha256": "0076fbe6286ff2c96108c065a850f200d56e37ce95f2cf2e6c67414ef3d02435",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-publicrepairs1-505.json",
+      "sha256": "0adee0cbd26d79b03175312e5c627d2573318e762b8264cd7b36e9bf72872c3e",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-publicrepairs2-505.json",
+      "sha256": "1969d732d518f3dd72c64e03a39ad92f0136ce780f8b28e73d04641ec987d916",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-publicsource1-505.json",
+      "sha256": "a697b9e8dc20ab85031ddcedde105357ecc44a58e90b45ff9b0aef95d7b45cbe",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-publicsource2-505.json",
+      "sha256": "82c5336ffb6f582522f60b21d0d979d2024054908072224e3354b20225b11230",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-publicsource3-505.json",
+      "sha256": "4ab21ddbf89bb85523d1714142c20c1e1bed52f57192f6d616a23a49d8ce8cd6",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-publicsource4-505.json",
+      "sha256": "498320b9986283da878a595a81e6761b5982fe021da313a640fe9cbc23e20aa7",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-selectorfocus1-505.json",
+      "sha256": "0980bf75b6e958042663ed2d5bc303c43e9d1952d904a10e4b5764e10963a555",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-selectorfocus2-505.json",
+      "sha256": "3c155d8a6cba0ef87859eaae4fe427d02dc6457255d7e06e5150b9b9e4a4e4bc",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-selectorfocus3-505.json",
+      "sha256": "6a6347676b73321b9bf3d089975f359a6bc7f036c712de3dbe62040970be97ca",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-upperapp2-505.json",
+      "sha256": "07a2364ab9d80bf72fdf1137d8c5c0bfe66b71401e4cc59c9cd1c886e6e009aa",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-upperapp3-505.json",
+      "sha256": "f4510524da18396b4543941267646bf9eb23d18ff277e18ec2c0c0c3d740498c",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-upperapp4-505.json",
+      "sha256": "f30791e8ee9368d347d2491e3bde927d1f9b171b437eb7efa75659aef7fda30f",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-upperapp5-505.json",
+      "sha256": "5a798b69369981dc36f73d7a0b7f4431532581d62e871212d4461e1e5988cd5c",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-upperapp6-505.json",
+      "sha256": "642c4aaa05bcbd839b2d3135eec8d147cb171d94a791308e9915d1da00857848",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-wholecallers1-505.json",
+      "sha256": "65ebd24c3700de777c45d4a7a512ae8c32c50d562c45c36bb723366456746727",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-wholecallers2-505.json",
+      "sha256": "b64560c2db75168ec99196a8476ad43353e4e8a44aee9cfbb6bf51e98b371a9e",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-wholeproject1-505.json",
+      "sha256": "46b3729403b1ff27014752790f52600be39fa3d56ab832e792bd712569711646",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-wholeproject2-505.json",
+      "sha256": "2cd06eb3ef0836ffbeb2408165f032a2db41ca361e0a0046e6af0a685c4e40b4",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-wholerepairs1-505.json",
+      "sha256": "96ebb39c0dd5e7abba8d83efd367623b4ce2a980d004866dfd5e873e33fec0cf",
+      "run_count": 1
+    },
+    {
+      "path": "retained-world-wholerepairs2-505.json",
+      "sha256": "a871e84b070fdf0ec230cb2f131d65ea5c3bf08d24338fef0e438e5a969a2c34",
+      "run_count": 1
+    }
+  ],
+  "verification_stages": [
+    {
+      "first_run": "20261210T134721-31a2b8cc204e",
+      "last_run": "20261210T135538-727b8de46668",
+      "run_count": 7,
+      "description": "Original #504 context and closed-frame grammar checks, retained in the earlier evidence directory."
+    },
+    {
+      "first_run": "20261210T135640-d96c8ff613e8",
+      "last_run": "20261210T142830-249a5997ae6b",
+      "run_count": 17,
+      "description": "Retained-world model and application repairs through the checked upper callers."
+    },
+    {
+      "first_run": "20261210T143007-9a2c972dc80b",
+      "last_run": "20261210T202622-9983ec3afbb9",
+      "run_count": 6,
+      "description": "Original public/source failures, focused repairs and the first passing 18-target run."
+    },
+    {
+      "first_run": "20261210T203015-3f204a9e7f94",
+      "last_run": "20261210T224625-651e7dd1d43a",
+      "run_count": 8,
+      "description": "Whole-project failures, focused caller and selector repairs, and the passing four-caller run."
+    },
+    {
+      "first_run": "20261210T224747-f66cbef8bada",
+      "last_run": "20261211T002918-0101a456b862",
+      "run_count": 2,
+      "description": "The repaired selectors passed the 18 public targets and complete predecessor audit on 9ebdabf10b."
+    },
+    {
+      "first_run": "20261211T003357-5415de8a5600",
+      "last_run": "20261211T011330-276caae658ab",
+      "run_count": 2,
+      "description": "After the regression review found the Compose source dependency, c54005c848 passed six focused targets and the full audit."
+    }
+  ],
+  "run_history": [
+    {
+      "run": "20261210T134721-31a2b8cc204e",
+      "issue": "#504",
+      "source_commit": "36cc3cc748158a68ef6e8aab2970bb4e3f1c31ab",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "../../focused-resume-504.json"
+    },
+    {
+      "run": "20261210T134938-4102dfbc1ad1",
+      "issue": "#504",
+      "source_commit": "7210dc9e12426f631ea9a4854c962c42c0ac4f3a",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "../../focused-resume-504.json"
+    },
+    {
+      "run": "20261210T135024-017e440c7770",
+      "issue": "#504",
+      "source_commit": "b289dac73e5606f1a1220b0ad3e0de0382a266bc",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "../../focused-resume-504.json"
+    },
+    {
+      "run": "20261210T135137-61687a304ac1",
+      "issue": "#504",
+      "source_commit": "b289dac73e5606f1a1220b0ad3e0de0382a266bc",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "../../focused-resume-504.json"
+    },
+    {
+      "run": "20261210T135302-2e2973da3c68",
+      "issue": "#504",
+      "source_commit": "1eaa9af10cf9235dae6a1a8a6994a59663a9ce18",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "../../focused-resume-504.json"
+    },
+    {
+      "run": "20261210T135432-9187e945fcaf",
+      "issue": "#504",
+      "source_commit": "56c2c348c4dfe4ef79acc2e73220005c4b804604",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "../../focused-resume-504.json"
+    },
+    {
+      "run": "20261210T135538-727b8de46668",
+      "issue": "#504",
+      "source_commit": "032d77f5fe2176ff8caa238a2cde607e3fcf89c3",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "../../focused-resume-504.json"
+    },
+    {
+      "run": "20261210T135640-d96c8ff613e8",
+      "issue": "#505",
+      "source_commit": "b9a53cbe0d2b7eaf6905cacbff6c81bade0a0182",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "retained-world-focused-505.json"
+    },
+    {
+      "run": "20261210T135731-ecee39d038dd",
+      "issue": "#505",
+      "source_commit": "76268f488af64f104acf9fe3b2b428c6d6732e96",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "retained-world-focused-505.json"
+    },
+    {
+      "run": "20261210T135929-51a9aca79ace",
+      "issue": "#505",
+      "source_commit": "22bc65928d0601994c06db226666d1b7f27bd579",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-focused-505.json"
+    },
+    {
+      "run": "20261210T140121-bf2cbc5847ae",
+      "issue": "#505",
+      "source_commit": "281af72074fcd5852527019550583660e0c952d7",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-focused-505.json"
+    },
+    {
+      "run": "20261210T140227-f8ae90f8ec11",
+      "issue": "#505",
+      "source_commit": "dee28a85105b04fcd8a99e68a284cf719bef606a",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-focused-505.json"
+    },
+    {
+      "run": "20261210T140312-5ae15444654f",
+      "issue": "#505",
+      "source_commit": "b33d440a0f27dc54d35374e2fe2a0e4cc50205a7",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-focused-505.json"
+    },
+    {
+      "run": "20261210T140413-7c62f3b1e2ad",
+      "issue": "#505",
+      "source_commit": "aac996337b4d1bb2fbd3c71670698170762b9252",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-focused-505.json"
+    },
+    {
+      "run": "20261210T140500-329222531f2a",
+      "issue": "#505",
+      "source_commit": "971235c8013d522925e16556fd0fa8b5bf2b4649",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-focused-505.json"
+    },
+    {
+      "run": "20261210T140546-b5780d58ce91",
+      "issue": "#505",
+      "source_commit": "152fa04b65267cb2f626da3381ce4d74639dba7b",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-focused-505.json"
+    },
+    {
+      "run": "20261210T140634-0a144250b759",
+      "issue": "#505",
+      "source_commit": "90a80747eb43bea293608b385f75c0192f8055fd",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "retained-world-focused-505.json"
+    },
+    {
+      "run": "20261210T140730-8384aa440072",
+      "issue": "#505",
+      "source_commit": "091441e78edcb073ba150ec482959ccaab6f6abb",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-focused-505.json"
+    },
+    {
+      "run": "20261210T142023-80773dfc049c",
+      "issue": "#505",
+      "source_commit": "6b4de34e1a15e7c1d9f009dc3d20fc3689a771fe",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "retained-world-focused-505.json"
+    },
+    {
+      "run": "20261210T142202-1ff1868344e8",
+      "issue": "#505",
+      "source_commit": "6b4de34e1a15e7c1d9f009dc3d20fc3689a771fe",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-upperapp2-505.json"
+    },
+    {
+      "run": "20261210T142502-f86c0b0e8c6d",
+      "issue": "#505",
+      "source_commit": "baf91fe062d4b6bad027cfb5181b519b369cac23",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-upperapp3-505.json"
+    },
+    {
+      "run": "20261210T142615-4406152189fb",
+      "issue": "#505",
+      "source_commit": "c1c4e65523876b1199c6596a63221cb4f6ae25ae",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-upperapp4-505.json"
+    },
+    {
+      "run": "20261210T142716-c288317e8e33",
+      "issue": "#505",
+      "source_commit": "feca03c697fd4675c617d1b9dab4f56ffd3048fc",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-upperapp5-505.json"
+    },
+    {
+      "run": "20261210T142830-249a5997ae6b",
+      "issue": "#505",
+      "source_commit": "7731c6eaddb71fbd3823fece8b81134d8e56133e",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "retained-world-upperapp6-505.json"
+    },
+    {
+      "run": "20261210T143007-9a2c972dc80b",
+      "issue": "#505",
+      "source_commit": "7731c6eaddb71fbd3823fece8b81134d8e56133e",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-publicsource1-505.json"
+    },
+    {
+      "run": "20261210T180025-ea3aa7c502c5",
+      "issue": "#505",
+      "source_commit": "765bb7e69841e3e1c21aaab06ddd1ec8d10ea946",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "retained-world-publicrepairs1-505.json"
+    },
+    {
+      "run": "20261210T180818-e4f18ecbc4e3",
+      "issue": "#505",
+      "source_commit": "765bb7e69841e3e1c21aaab06ddd1ec8d10ea946",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "retained-world-publicrepairs2-505.json"
+    },
+    {
+      "run": "20261210T202055-f29d9b53a0ce",
+      "issue": "#505",
+      "source_commit": "765bb7e69841e3e1c21aaab06ddd1ec8d10ea946",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-publicsource2-505.json"
+    },
+    {
+      "run": "20261210T202447-626e5fad45f0",
+      "issue": "#505",
+      "source_commit": "077ada7568f39cbe35756d46886f19b385b9927c",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "retained-world-publicglobal1-505.json"
+    },
+    {
+      "run": "20261210T202622-9983ec3afbb9",
+      "issue": "#505",
+      "source_commit": "077ada7568f39cbe35756d46886f19b385b9927c",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "retained-world-publicsource3-505.json"
+    },
+    {
+      "run": "20261210T203015-3f204a9e7f94",
+      "issue": "#505",
+      "source_commit": "077ada7568f39cbe35756d46886f19b385b9927c",
+      "terminal": "failure",
+      "scope": "complete",
+      "receipt": "retained-world-wholeproject1-505.json"
+    },
+    {
+      "run": "20261210T210332-64dd1576f97d",
+      "issue": "#505",
+      "source_commit": "6ad6302725b1af46729bf8cfca89bb62f8dd06ee",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-wholerepairs1-505.json"
+    },
+    {
+      "run": "20261210T210531-8559d9763822",
+      "issue": "#505",
+      "source_commit": "601a2b987e58cd18aa0d6aab6f7293b6e2c2562f",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "retained-world-wholerepairs2-505.json"
+    },
+    {
+      "run": "20261210T210701-aabaf4e87861",
+      "issue": "#505",
+      "source_commit": "601a2b987e58cd18aa0d6aab6f7293b6e2c2562f",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-wholecallers1-505.json"
+    },
+    {
+      "run": "20261210T223934-c53e361fa09b",
+      "issue": "#505",
+      "source_commit": "4c5b15ba22add04504beef2d6cf210c01faab7af",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-selectorfocus1-505.json"
+    },
+    {
+      "run": "20261210T224224-4f9c338e113f",
+      "issue": "#505",
+      "source_commit": "a815123446d22f3009e0a2a366c54a1d0cf1fac4",
+      "terminal": "failure",
+      "scope": "focused",
+      "receipt": "retained-world-selectorfocus2-505.json"
+    },
+    {
+      "run": "20261210T224433-681754910056",
+      "issue": "#505",
+      "source_commit": "9ebdabf10b87eb6b7b39b0c4031093a87fcd8e3f",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "retained-world-selectorfocus3-505.json"
+    },
+    {
+      "run": "20261210T224625-651e7dd1d43a",
+      "issue": "#505",
+      "source_commit": "9ebdabf10b87eb6b7b39b0c4031093a87fcd8e3f",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "retained-world-wholecallers2-505.json"
+    },
+    {
+      "run": "20261210T224747-f66cbef8bada",
+      "issue": "#505",
+      "source_commit": "9ebdabf10b87eb6b7b39b0c4031093a87fcd8e3f",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "retained-world-publicsource4-505.json"
+    },
+    {
+      "run": "20261211T002918-0101a456b862",
+      "issue": "#505",
+      "source_commit": "9ebdabf10b87eb6b7b39b0c4031093a87fcd8e3f",
+      "terminal": "success",
+      "scope": "complete",
+      "receipt": "retained-world-wholeproject2-505.json"
+    },
+    {
+      "run": "20261211T003357-5415de8a5600",
+      "issue": "#500",
+      "source_commit": "c54005c848eea3c7a59e11be119f6cd6a821359f",
+      "terminal": "success",
+      "scope": "focused",
+      "receipt": "retained-composefocus1-500.json"
+    },
+    {
+      "run": "20261211T011330-276caae658ab",
+      "issue": "#500",
+      "source_commit": "c54005c848eea3c7a59e11be119f6cd6a821359f",
+      "terminal": "success",
+      "scope": "complete",
+      "receipt": "retained-composewhole1-500.json"
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "path": "candidate-methods.tsv",
+      "description": "December 4 candidate method inventory used by the independent review",
+      "sha256": "1b387d52e83f2cd53a3959a630b1ae771bb8556c405ac5ede05697d48934bc9c"
+    },
+    {
+      "path": "compose-projected-lean-inputs-c54005c848.json",
+      "description": "Repaired donor and projected delivery inputs",
+      "sha256": "ea540df2f65153cade7135b290649b236a882839d9ca644520e1cc345f32035c"
+    },
+    {
+      "path": "compose-source-policy-precommit.log",
+      "description": "Direct three-method source-policy check on the precommit repair",
+      "sha256": "424f1d178a305c1987f7d1c33afbdd7ccbbfe67e681a8e710257f2efebea4071"
+    },
+    {
+      "path": "composewhole1-candidate-inputs.json",
+      "description": "Complete-run inputs compared with the private candidate",
+      "sha256": "45166736b6f0989a5c62e75f57424f0d8a7326cd8b8e15b7121f88d397162397"
+    },
+    {
+      "path": "composewhole1-candidate-manifest.json",
+      "description": "Complete manifest, candidate blobs and original workspace comparison",
+      "sha256": "ffac7f9cd9aa4dadbeb6dd8a946c6a78b839e46a549b50a4ec303502ceaa8645"
+    },
+    {
+      "path": "independent-regression-applicability.json",
+      "description": "Original suite, application retry, eligibility and selector hashes",
+      "sha256": "f6b10cc7948160015441211168a734e528de26206676eb708e56a05566326cd5"
+    },
+    {
+      "path": "independent-regression-controls-57.txt",
+      "description": "Selectors for the staged Rosetta inputs used by the candidate",
+      "sha256": "3eba64560346557410b67e53d853bd382baf5d46cb794d8bcff3a546ede8a94c"
+    },
+    {
+      "path": "independent-regression-controls-58.txt",
+      "description": "Selectors for the alternative draft Rosetta inputs",
+      "sha256": "acc2d849c882fe54e18d88172b853f36a3ee355a05ad5839cb752070a05d001f"
+    },
+    {
+      "path": "independent-regression-methods.tsv",
+      "description": "Disposition of every original test identity for both Rosetta inputs",
+      "sha256": "53d351c310e266e558fd5817ea6491eb87540d371024bcb564a1657ff78a3a3c"
+    },
+    {
+      "path": "independent-regression-successor-c54005c848.json",
+      "description": "Immutable source-closure and projection comparison after the Compose repair",
+      "sha256": "6491f16c23cec9cd60bef007bd1825703c8593adaad9aec2944c297710bfe26d"
+    },
+    {
+      "path": "method-inventory.tsv",
+      "description": "December 4 method and proof-dependency inventory used by the independent review",
+      "sha256": "1991d57db32e00005b3992c8b1de27f916a527aff8f4a5d8b34205cf5b38be7c"
+    },
+    {
+      "path": "render-and-source-selection-9ebdabf10b.json",
+      "description": "Predecessor test, render and source selection",
+      "sha256": "f62bf87117d04033e49e4a75f9ab18f76f7cbcf5611b8daa8795823c999eb109"
+    },
+    {
+      "path": "retained-world-import-coverage.json",
+      "description": "Import coverage after the retained-world repairs",
+      "sha256": "ab410c00d3544a308d58e41776d3fcdb0cdc482bff098cb7af71267951f167ae"
+    },
+    {
+      "path": "source-dependencies.tsv",
+      "description": "File hashes and dependent readers used by the independent review",
+      "sha256": "c81ec3b959a4500f5cfcedff3f0b59fc4f5ecc95edb9952882b895812140e992"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T224625-651e7dd1d43a",
+      "commit": "9ebdabf10b87eb6b7b39b0c4031093a87fcd8e3f",
+      "terminal": "success",
+      "wrapper_exit": 0,
+      "elapsed_seconds": 40.863217921,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.PredicateInheritedReady",
+        "Silver.PredicateSelectors",
+        "Silver.ProcedureDeclarationModelSource",
+        "Silver.ProcedureMetadataMeaning"
+      ],
+      "input_files_matched_to_commit": 2673,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T224625-651e7dd1d43a/wrapper.log.gz",
+          "content_sha256": "21e309bbd1fae834b66fd473c58f940d080777c1e82d956ce39f77ff6234c5fc",
+          "gzip_sha256": "1ccc2de7341606a67eeb57c6c69ffe97ce63ee8d791286a0d98c870bd0e344b1"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T224625-651e7dd1d43a/lean-focused.log.gz",
+          "content_sha256": "b171f67cdab55c7f89e933a18e80435130b72c4aa8f33b954576aedf5edc8cf7",
+          "gzip_sha256": "7e756d5735f6753716e5d4b5c6f34fbd30d2fe269ff1acf31ec57c83ac3436dc"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T224625-651e7dd1d43a/events.jsonl.gz",
+          "content_sha256": "818368f17f69032c9f3a800248e1c41bcb004fd5553dfd9f2eac22ee3f1e2146",
+          "gzip_sha256": "2606777cc5c75a4eaac82778062bf493e45804c6f082f98edda5c5d6ff450cd8"
+        },
+        "lean-focused-evidence.json": {
+          "path": "runs/20261210T224625-651e7dd1d43a/lean-focused-evidence.json.gz",
+          "content_sha256": "0232499fa68a1e04be6df90ae887e4c2e72f054afb63db3916c2dad47a770ccc",
+          "gzip_sha256": "848ac4f05d8e7f8ce4b30bc1b0caef4ecfa3bdb880de2b2d1fe996ea53a69956"
+        }
+      },
+      "errors": [],
+      "audit": "passed",
+      "audited_modules": 1297,
+      "audited_declarations": 206935,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inputs_digest_sha256": "a1dfe8a647b8c95e092598ee7017d324c738effdfd6843f3d85b35a6dfbf87b6"
+    }
+  ]
+}

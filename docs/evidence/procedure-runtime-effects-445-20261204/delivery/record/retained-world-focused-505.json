@@ -1,0 +1,824 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T135640-d96c8ff613e8",
+      "commit": "b9a53cbe0d2b7eaf6905cacbff6c81bade0a0182",
+      "terminal": "success",
+      "wrapper_exit": 0,
+      "elapsed_seconds": 34.478183901,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.PackageExecution",
+        "Silver.PackageLowering",
+        "Silver.PackageReindex"
+      ],
+      "input_files_matched_to_commit": 2669,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T135640-d96c8ff613e8/wrapper.log.gz",
+          "content_sha256": "b5c16f789abe2b63b267023c8e4ba4d80f4fb3570d3d766499ffe3fc8375276e",
+          "gzip_sha256": "674076c53ac330608984050b8f73057890597c36d4edd5dc8dc0e2e26ddf039a"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T135640-d96c8ff613e8/lean-focused.log.gz",
+          "content_sha256": "a4dd10b3849e3f59ece5c22b1ff875194377abcb7051a59c0609054fe0be55ec",
+          "gzip_sha256": "68ec58f3c49c60860f85183ca6eb0c83cf58d5aefbd030ddca7d60bdad2312c6"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T135640-d96c8ff613e8/events.jsonl.gz",
+          "content_sha256": "62e1cc2fcf8112560259e5a196eb5c061de58b919be569e7d695b7fb1498a2aa",
+          "gzip_sha256": "17beb6df899009880b574f8fb6c3f8dd2638c9773cf99d0adf79e5e06225b10a"
+        },
+        "lean-focused-evidence.json": {
+          "path": "runs/20261210T135640-d96c8ff613e8/lean-focused-evidence.json.gz",
+          "content_sha256": "d9d0ad138e676e341a49a44ceb721bc404a6cdc49d14a502bcd82d02e32dc024",
+          "gzip_sha256": "d9ddc771fa2035ff4231ea812b4813d6872351284181cdaa582b8bc38f2f8466"
+        }
+      },
+      "errors": [],
+      "audit": "passed",
+      "audited_modules": 199,
+      "audited_declarations": 24013,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inputs_digest_sha256": "a208b5f6e534b4b5212e8e553a822034a28b2e6d59d6373d0a8702af5ec988a7"
+    },
+    {
+      "run": "20261210T135731-ecee39d038dd",
+      "commit": "76268f488af64f104acf9fe3b2b428c6d6732e96",
+      "terminal": "success",
+      "wrapper_exit": 0,
+      "elapsed_seconds": 38.214466768,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.PackageCheckedExecution",
+        "Silver.PackageEffectSummaries"
+      ],
+      "input_files_matched_to_commit": 2669,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T135731-ecee39d038dd/wrapper.log.gz",
+          "content_sha256": "d6a60100a58cb4c620f84670dc15d7094501000ae2376a347e8483bdee43425b",
+          "gzip_sha256": "a32ec22f49a8e92f1b698839ef16f235d6ec9dbdcf6aa74dd6f6a0c725319c26"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T135731-ecee39d038dd/lean-focused.log.gz",
+          "content_sha256": "ae5b11f71bb10a6057c9169446c4ac91956a3769384f1939e35382add1bf39cf",
+          "gzip_sha256": "06b9d1ae2d616b8e6b359f0738e97a642e49dae86d1f3f3265a2e471c460b975"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T135731-ecee39d038dd/events.jsonl.gz",
+          "content_sha256": "78c19fe8fdb1cc6d5ba0538fa20f5297b1a57eaa69c86e8136afb3b6f8d02ab7",
+          "gzip_sha256": "16ee114d7e9f6299ad41bf31a80496d3bf2c467901b5705e44561cfe25e88739"
+        },
+        "lean-focused-evidence.json": {
+          "path": "runs/20261210T135731-ecee39d038dd/lean-focused-evidence.json.gz",
+          "content_sha256": "9552e807c08e52a695ef99948d6e1c0fb7c3181b29ac719b5a87700dbb28d46e",
+          "gzip_sha256": "ab891090aefc5d167d8f5cd6ca73d420eeedac1368a82dcec47f358975a43345"
+        }
+      },
+      "errors": [],
+      "audit": "passed",
+      "audited_modules": 210,
+      "audited_declarations": 24783,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inputs_digest_sha256": "68ba846b5b6ad1fc2af13f6ffaf6474ec1c03c44b99d689b3ed070fc3410f53f"
+    },
+    {
+      "run": "20261210T135929-51a9aca79ace",
+      "commit": "22bc65928d0601994c06db226666d1b7f27bd579",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 20.951069855,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ApplicationPackageWorlds",
+        "Silver.PackageSummaryLibrarySafety",
+        "Silver.ScalarCallOccurrencePackage",
+        "Silver.ScalarCallPackageLibrary",
+        "Silver.ScalarExpressionFunctionPackageLibrary"
+      ],
+      "input_files_matched_to_commit": 2670,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T135929-51a9aca79ace/wrapper.log.gz",
+          "content_sha256": "7e3a60545740029ba1fff77febcb8dc1c010294ba91b84ce265606fd7c70e2c6",
+          "gzip_sha256": "4c8253ae389f280fb54b9da2646fd542f9e5ed47f1acf53ef758580fcdac69f5"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T135929-51a9aca79ace/lean-focused.log.gz",
+          "content_sha256": "b377432654299edbbf3f1c23426b9d9b148b7214ea79905cff019fbc91ddf016",
+          "gzip_sha256": "fd1582cfad938b517a0c99fa9e7470870a5e1a79d0e549ebb4ce8815a3b20173"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T135929-51a9aca79ace/events.jsonl.gz",
+          "content_sha256": "8d20c8a5bd3b4a10b6ebeab8723b704878ea298286da473dea82d8c91d4df052",
+          "gzip_sha256": "ec46793c1fd428de1576351300566aa880276e3cd49f0619ba1dfdd1ab38051c"
+        }
+      },
+      "errors": [
+        "error: Silver/PackageRoutineSafety.lean:41:6: Type mismatch: After simplification, term",
+        "error: Silver/PackageRoutineSafety.lean:44:6: Type mismatch: After simplification, term",
+        "error: Silver/PackageRoutineSafety.lean:118:42: unsolved goals",
+        "error: Silver/PackageRoutineSafety.lean:142:20: This simp argument is unused:",
+        "error: Silver/PackageRoutineSafety.lean:142:36: This simp argument is unused:"
+      ]
+    },
+    {
+      "run": "20261210T140121-bf2cbc5847ae",
+      "commit": "281af72074fcd5852527019550583660e0c952d7",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 42.150003946,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ApplicationPackageWorlds",
+        "Silver.PackageSummaryLibrarySafety",
+        "Silver.ScalarCallMixedBooleanExecution",
+        "Silver.ScalarCallMixedExecution",
+        "Silver.ScalarCallOccurrencePackage",
+        "Silver.ScalarCallPackageLibrary",
+        "Silver.ScalarCallReachedExecution",
+        "Silver.ScalarCallSummaryExecution",
+        "Silver.ScalarExpressionFunctionPackageLibrary"
+      ],
+      "input_files_matched_to_commit": 2670,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T140121-bf2cbc5847ae/wrapper.log.gz",
+          "content_sha256": "01261b1972767d437d3395eec6730fb6e4b70d71324c0603cf939599f97ca4f9",
+          "gzip_sha256": "a1709d7df9e2d41693b78e9051e508857e08baaf030775cc848eb4d0b14b5e79"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T140121-bf2cbc5847ae/lean-focused.log.gz",
+          "content_sha256": "d8a6cf6d7a0f7a8f32cd79c32f57500edbc13b9cd614e9f9653b3e223d47ce83",
+          "gzip_sha256": "378481de12932a2dec20c432833721c1b42df229c9dc628d6b34cabaec5c3090"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T140121-bf2cbc5847ae/events.jsonl.gz",
+          "content_sha256": "916e9714d46de4f07e9b642cea20af15088e885f6b84afd1f58726c978042589",
+          "gzip_sha256": "a53420cdf6e8a84f5da3b9ed138b006a4caaabc06bec31164519011068648846"
+        }
+      },
+      "errors": [
+        "error: Silver/ApplicationInterfaces.lean:116:66: Application type mismatch: The argument",
+        "error: Silver/ApplicationInterfaces.lean:155:68: Application type mismatch: The argument",
+        "error: Silver/ApplicationInterfaces.lean:149:16: declaration uses `sorry`",
+        "error: Silver/ApplicationPackageWorlds.lean:42:25: Type mismatch",
+        "error: Silver/ApplicationPackageWorlds.lean:43:6: unexpected token '('; expected command",
+        "error: Silver/ApplicationPackageWorlds.lean:55:83: Application type mismatch: The argument",
+        "error: Silver/ApplicationPackageWorlds.lean:54:27: unsolved goals",
+        "error: Silver/ApplicationPackageWorlds.lean:57:102: Application type mismatch: The argument",
+        "error: Silver/ApplicationPackageWorlds.lean:64:62: Application type mismatch: The argument"
+      ]
+    },
+    {
+      "run": "20261210T140227-f8ae90f8ec11",
+      "commit": "dee28a85105b04fcd8a99e68a284cf719bef606a",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 12.913078274,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.PackageSummaryLibrarySafety",
+        "Silver.PackageWorldWitness",
+        "Silver.ScalarCallOccurrencePackage"
+      ],
+      "input_files_matched_to_commit": 2671,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T140227-f8ae90f8ec11/wrapper.log.gz",
+          "content_sha256": "3248f43a46c606538c7decc92fe4e6a7f7b71feb8164c1af83c11fc5f6573de3",
+          "gzip_sha256": "390a5836b854ce2bd0119b81edf3b91b1ca2fb5a6e427f6c9edb7cf50ad0da8e"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T140227-f8ae90f8ec11/lean-focused.log.gz",
+          "content_sha256": "01d5ae4d256dcec18f04d806742b3a055b084bab85b4626403c15f009698caac",
+          "gzip_sha256": "c59e1e758e092bfe9856a0838985a99bc678493c052fb5d311e6aaece4c8f048"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T140227-f8ae90f8ec11/events.jsonl.gz",
+          "content_sha256": "eb000aa6d88a1427387ebf818c9c11b48aaf694b26e01d6bb11dd2a9b581f25b",
+          "gzip_sha256": "a6af7f308df05e39ce38a26718ec0cdaa313b371f587ec696cadd4179f2271e9"
+        }
+      },
+      "errors": [
+        "error: Silver/PackageWorldWitness.lean:21:63: unexpected identifier; expected '}'",
+        "error: Silver/PackageWorldWitness.lean:60:35: Application type mismatch: The argument",
+        "error: Silver/PackageWorldWitness.lean:60:35: Application type mismatch: The argument"
+      ]
+    },
+    {
+      "run": "20261210T140312-5ae15444654f",
+      "commit": "b33d440a0f27dc54d35374e2fe2a0e4cc50205a7",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 33.85541451,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ApplicationIterationSafety",
+        "Silver.ApplicationPackageWorlds",
+        "Silver.ApplicationStringBoundsExecution",
+        "Silver.ScalarCallMixedBooleanExecution",
+        "Silver.ScalarCallMixedExecution",
+        "Silver.ScalarCallOccurrencePackage",
+        "Silver.ScalarCallPackageLibrary",
+        "Silver.ScalarCallReachedExecution",
+        "Silver.ScalarCallSummaryExecution",
+        "Silver.ScalarExpressionFunctionPackageLibrary"
+      ],
+      "input_files_matched_to_commit": 2671,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T140312-5ae15444654f/wrapper.log.gz",
+          "content_sha256": "5aa61c4cee5b0b7bf12d9288597198d3ca3480ac3c171fece622daec040fcc64",
+          "gzip_sha256": "f0c00354890d557d21d474c88ea6d3394a235524ed8619873c650c0d9e3be6e3"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T140312-5ae15444654f/lean-focused.log.gz",
+          "content_sha256": "db2fd7798bd32da733f7b5fc0e2ec6696e3b953f821d8ca5ec657dfc30fcc591",
+          "gzip_sha256": "83bce42ae23bc314124dab5bf8b17bc80e88e3a0ba76ba097f39c51b8f3e8645"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T140312-5ae15444654f/events.jsonl.gz",
+          "content_sha256": "7861c28ad379914ff045820c69d9e7cab42a90132ca22fb7ecf2dd83dc636aa4",
+          "gzip_sha256": "2dd94d84e70d8f461d6e39e4620844eb34f67779affc0d3a164770ea466fdf1f"
+        }
+      },
+      "errors": [
+        "error: Silver/ApplicationAtomSafety.lean:95:59: Application type mismatch: The argument"
+      ]
+    },
+    {
+      "run": "20261210T140413-7c62f3b1e2ad",
+      "commit": "aac996337b4d1bb2fbd3c71670698170762b9252",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 12.849133784,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.PackageSummaryLibrarySafety",
+        "Silver.PackageWorldWitness",
+        "Silver.ScalarCallOccurrencePackage",
+        "Silver.ScalarCallPackageLibrary",
+        "Silver.ScalarExpressionFunctionPackageLibrary"
+      ],
+      "input_files_matched_to_commit": 2671,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T140413-7c62f3b1e2ad/wrapper.log.gz",
+          "content_sha256": "1e0a966e36e77613968fe2f37135517259fb8a27a8b9a3a09d621871740f488d",
+          "gzip_sha256": "4cfeef3882f3f2c0e6ac3d35f084b7d2ae8712d78a96ededff6ac743496da85c"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T140413-7c62f3b1e2ad/lean-focused.log.gz",
+          "content_sha256": "3960150fa742c7a57606892a71b19c5cf938176c66ecee882912a03b52b34aa5",
+          "gzip_sha256": "843c288842a40fc090180e13da70f4f58187755735c5b8532cf92e6a02770a94"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T140413-7c62f3b1e2ad/events.jsonl.gz",
+          "content_sha256": "885f57b6d21de847a1228e45d97fe3fc6b5aec3e3586129cfaccbf4da6d46b9a",
+          "gzip_sha256": "9eb0d230f0dc0c20c5af20a1c876caf9740d02a44c8a40df66d4f7f769efa832"
+        }
+      },
+      "errors": [
+        "error: Silver/PackageWorldWitness.lean:63:35: Application type mismatch: The argument",
+        "error: Silver/PackageWorldWitness.lean:63:35: Application type mismatch: The argument",
+        "error: Silver/PackageSummaryLibrarySafety.lean:187:60: Application type mismatch: The argument",
+        "error: Silver/PackageSummaryLibrarySafety.lean:188:64: Missing cases:",
+        "error: Silver/PackageSummaryLibrarySafety.lean:188:28: Missing cases:",
+        "error: Silver/PackageSummaryLibrarySafety.lean:187:76: Missing cases:",
+        "error: Silver/ApplicationAtomSafety.lean:95:59: Application type mismatch: The argument"
+      ]
+    },
+    {
+      "run": "20261210T140500-329222531f2a",
+      "commit": "971235c8013d522925e16556fd0fa8b5bf2b4649",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 14.919715802,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ApplicationIterationSafety",
+        "Silver.ApplicationPhasedAssurance",
+        "Silver.ApplicationStringBoundsExecution",
+        "Silver.ScalarCallOccurrencePackage",
+        "Silver.ScalarCallPackageLibrary",
+        "Silver.ScalarExpressionFunctionPackageLibrary"
+      ],
+      "input_files_matched_to_commit": 2671,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T140500-329222531f2a/wrapper.log.gz",
+          "content_sha256": "bb177e6edd85b0d6b19d7c935c06faeac383660fefa8d87bb24ebf43a3b82222",
+          "gzip_sha256": "ce8efd181d7f84bb636644dcafec2b162fdcd22bc1de1e77c3ef4c97f854a771"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T140500-329222531f2a/lean-focused.log.gz",
+          "content_sha256": "e2cf684b7cf108a1afab029ac97b5050f2e40d496802d864b1a309cbb99550cc",
+          "gzip_sha256": "c0f84769d1a00a90da586af047d00836cbcb250cac5d479e84fb85026c597f1a"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T140500-329222531f2a/events.jsonl.gz",
+          "content_sha256": "47f1a93a48bd866c4249b09389f6275ac1e636d429a8ceafd9ed9d01231e442b",
+          "gzip_sha256": "d70b50073366f1d907694eef014cf7110b681878e880c56c820dd4f49830cab4"
+        }
+      },
+      "errors": [
+        "error: Silver/PackageSummaryLibrarySafety.lean:187:60: Application type mismatch: The argument",
+        "error: Silver/PackageSummaryLibrarySafety.lean:188:64: Missing cases:",
+        "error: Silver/PackageSummaryLibrarySafety.lean:188:28: Missing cases:",
+        "error: Silver/PackageSummaryLibrarySafety.lean:187:76: Missing cases:",
+        "error: Silver/ApplicationIterationSafety.lean:83:8: Type mismatch: After simplification, term"
+      ]
+    },
+    {
+      "run": "20261210T140546-b5780d58ce91",
+      "commit": "152fa04b65267cb2f626da3381ce4d74639dba7b",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 13.2946175,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.PackageSummaryLibrarySafety",
+        "Silver.PackageWorldWitness",
+        "Silver.ScalarCallOccurrencePackage",
+        "Silver.ScalarCallPackageLibrary",
+        "Silver.ScalarExpressionFunctionPackageLibrary"
+      ],
+      "input_files_matched_to_commit": 2671,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T140546-b5780d58ce91/wrapper.log.gz",
+          "content_sha256": "33fefbce54fb534d6d64e20b2cda19d9e68dc52d212fffbf860b677d14ac4fa7",
+          "gzip_sha256": "271a6a3c916487d7fb1a9e407fd4987da62b39ceb5f58a35502787b9d633e1a6"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T140546-b5780d58ce91/lean-focused.log.gz",
+          "content_sha256": "7612e5ee5b9d2e074253e8be277af9cb35085215e552015e437d98c7c035fa4d",
+          "gzip_sha256": "b53ab97f324d3eb044c7f1a0f214d5980168e39c0fd35ee72ec9decd728ea0e1"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T140546-b5780d58ce91/events.jsonl.gz",
+          "content_sha256": "f6ca25f8a475fd9c89f509944c2365010c7eda8fd3001ad1aa9dce6cdd7d2478",
+          "gzip_sha256": "5ec8de461539abcaa35ff043ab9a50b517546d9949e99951590c0a3c24247064"
+        }
+      },
+      "errors": [
+        "error: Silver/PackageSummaryLibrarySafety.lean:190:15: Insufficient number of fields for `\u27e8...\u27e9` constructor: Constructor `And.intro` has 2 explicit field, but only 1 was provided",
+        "error: Silver/PackageSummaryLibrarySafety.lean:191:14: Invalid `\u27e8...\u27e9` notation: The expected type `Sort ?u.59` is not an inductive type",
+        "error: Silver/PackageSummaryLibrarySafety.lean:190:6: unsolved goals"
+      ]
+    },
+    {
+      "run": "20261210T140634-0a144250b759",
+      "commit": "90a80747eb43bea293608b385f75c0192f8055fd",
+      "terminal": "success",
+      "wrapper_exit": 0,
+      "elapsed_seconds": 37.084574845,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ApplicationIterationSafety",
+        "Silver.ApplicationPackageWorlds",
+        "Silver.ApplicationPhasedAssurance",
+        "Silver.PackageWorldWitness",
+        "Silver.ScalarCallOccurrencePackage"
+      ],
+      "input_files_matched_to_commit": 2671,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T140634-0a144250b759/wrapper.log.gz",
+          "content_sha256": "4eb19e769f0870cc6970ec712a19dd7b27be16611fa16284d0755e6a64bcd8f8",
+          "gzip_sha256": "ed24e89ed0ccf81954781b99ab9af1937452db1c33da3519769c81ba3dba00b7"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T140634-0a144250b759/lean-focused.log.gz",
+          "content_sha256": "23ac5e8d32004c28ab86a4c577dafd259a70a73debf50927f6285901e2fdfd87",
+          "gzip_sha256": "145b16b541d5c8ff8ef83676f41ab8e44f11a36c7715ef9f4f37c8e0dcb49f6e"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T140634-0a144250b759/events.jsonl.gz",
+          "content_sha256": "40dd98e83121fa312461d701a6b1f7be62d758f1d2a108555393d00c7df793dc",
+          "gzip_sha256": "3edc1a61c1da5a1002afbf7f049732834fd5c2adf04fcfd30d825b3c22cc9983"
+        },
+        "lean-focused-evidence.json": {
+          "path": "runs/20261210T140634-0a144250b759/lean-focused-evidence.json.gz",
+          "content_sha256": "d37daf5816d0a24bb2dec547388f90bb6ca81b8405adaf0f82b514783df41785",
+          "gzip_sha256": "c9cebd9260fecaebf3a76f690d3e932511841239371c5b6c05a5501f200e3b4f"
+        }
+      },
+      "errors": [],
+      "audit": "passed",
+      "audited_modules": 235,
+      "audited_declarations": 26055,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inputs_digest_sha256": "ca91fc9a7de763d7ad7bf0c2661bac368c366c9d05e5708645c43b4d87a69ee7"
+    },
+    {
+      "run": "20261210T140730-8384aa440072",
+      "commit": "091441e78edcb073ba150ec482959ccaab6f6abb",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 554.102677349,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ApplicationPackageOriginalAssurance",
+        "Silver.ApplicationPackageOriginalToolAssurance",
+        "Silver.ApplicationPackageRoutineFooterEffects",
+        "Silver.ApplicationStringBoundsExecution",
+        "Silver.ApplicationSummaryAssurance",
+        "Silver.PackageSummaryLibrarySafety",
+        "Silver.PackageWorldWitness",
+        "Silver.ScalarCallMixedBooleanExecution",
+        "Silver.ScalarCallMixedExecution",
+        "Silver.ScalarCallPackageLibrary",
+        "Silver.ScalarExpressionFunctionPackageLibrary"
+      ],
+      "input_files_matched_to_commit": 2671,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T140730-8384aa440072/wrapper.log.gz",
+          "content_sha256": "d26e6ea5c7bcc599648712ea15ad9b354860a4da988e3a1e39809a669ba14723",
+          "gzip_sha256": "592a376be3246c4a5be426a772827aad112209d3d2ec8b0fdd7f3e307f08c0e2"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T140730-8384aa440072/lean-focused.log.gz",
+          "content_sha256": "7d52fa1e655ca20dd2df16d27bd6692a8a8ceb95dc1e82748b340c7918ae9384",
+          "gzip_sha256": "35e34d567449f4cdca4534fb21c26207542a8b90d68ab4a4ec3c2d779b9e4a94"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T140730-8384aa440072/events.jsonl.gz",
+          "content_sha256": "b4ac76e6a5be86231634f154b073f80d52c1a1d1ac5912adad32578f535d609a",
+          "gzip_sha256": "d0ab0ea98c33a57fe54da37b507430411a4c4b77781064b4f82925906ef4f8ad"
+        }
+      },
+      "errors": [
+        "error: Silver/PredicateNativeModelSizing.lean:79:82: This simp argument is unused:",
+        "error: Silver/ApplicationPackageRoutineResults.lean:597:18: Application type mismatch: The argument",
+        "error: Silver/ApplicationPackageRoutineResults.lean:598:6: Type mismatch",
+        "error: Silver/ScalarInitializerReaderFlags.lean:13:40: Application type mismatch: The argument",
+        "error: Silver/ScalarInitializerReaderFlags.lean:14:42: Application type mismatch: The argument",
+        "error: Silver/ScalarInitializerReaderFlags.lean:14:54: Invalid field `length`: The environment does not contain `Silver.ScalarFunctions.Environment.length`, so it is not possible to project the field `length` from an expression",
+        "error: Silver/ScalarInitializerReaderFlags.lean:17:28: Invalid field `length`: The environment does not contain `Silver.ScalarFunctions.Environment.length`, so it is not possible to project the field `length` from an expression",
+        "error: Silver/ScalarInitializerReaderFlags.lean:17:55: Application type mismatch: The argument",
+        "error: Silver/ScalarInitializerReaderFlags.lean:20:17: failed to synthesize instance of type class",
+        "error: Silver/ScalarInitializerReaderFlags.lean:20:75: Invalid field `length`: The environment does not contain `Silver.ScalarFunctions.Environment.length`, so it is not possible to project the field `length` from an expression",
+        "error: Silver/ScalarInitializerReaderFlags.lean:22:30: Invalid field `length`: The environment does not contain `Silver.ScalarFunctions.Environment.length`, so it is not possible to project the field `length` from an expression",
+        "error: Silver/ScalarInitializerReaderFlags.lean:23:2: unsolved goals",
+        "error: Silver/ScalarInitializerReaderFlags.lean:25:37: Invalid field `length`: The environment does not contain `Silver.ScalarFunctions.Environment.length`, so it is not possible to project the field `length` from an expression",
+        "error: Silver/ScalarInitializerReaderFlags.lean:26:38: Invalid field `length`: The environment does not contain `Silver.ScalarFunctions.Environment.length`, so it is not possible to project the field `length` from an expression",
+        "error: Silver/ScalarInitializerReaderFlags.lean:28:27: Application type mismatch: The argument",
+        "error: Silver/ScalarInitializerReaderFlags.lean:29:41: Invalid field `length`: The environment does not contain `Silver.ScalarFunctions.Environment.length`, so it is not possible to project the field `length` from an expression",
+        "error: Silver/ScalarInitializerReaderFlags.lean:24:10: declaration uses `sorry`",
+        "error: Silver/ScalarInitializerReaderFlags.lean:24:29: This simp argument is unused:",
+        "error: Silver/ScalarInitializerReaderFlags.lean:27:23: This simp argument is unused:",
+        "error: Silver/ScalarInitializerReaderFlags.lean:27:43: This simp argument is unused:",
+        "error: Silver/ScalarInitializerReaderFlags.lean:27:71: This simp argument is unused:",
+        "error: Silver/ScalarInitializerReaderFlags.lean:30:36: This simp argument is unused:",
+        "error: Silver/ScalarInitializerReaderFlags.lean:33:29: Application type mismatch: The argument",
+        "error: Silver/ScalarInitializerReaderFlags.lean:33:41: Invalid field `length`: The environment does not contain `Silver.ScalarFunctions.Environment.length`, so it is not possible to project the field `length` from an expression",
+        "error: Silver/ScalarInitializerReaderFlags.lean:36:38: Invalid field `length`: The environment does not contain `Silver.ScalarFunctions.Environment.length`, so it is not possible to project the field `length` from an expression",
+        "error: Silver/ScalarInitializerReaderFlags.lean:37:2: unsolved goals",
+        "error: Silver/ScalarInitializerReaderFlags.lean:38:2: unsolved goals",
+        "error: Silver/ScalarInitializerReaderFlags.lean:37:68: declaration uses `sorry`",
+        "error: Silver/ScalarInitializerReaderFlags.lean:40:40: Application type mismatch: The argument",
+        "error: Silver/ScalarInitializerReaderFlags.lean:44:17: failed to synthesize instance of type class",
+        "error: Silver/ScalarInitializerReaderFlags.lean:44:61: Invalid field `length`: The environment does not contain `Silver.ScalarFunctions.Environment.length`, so it is not possible to project the field `length` from an expression",
+        "error: Silver/ScalarInitializerReaderFlags.lean:45:36: Invalid field `length`: The environment does not contain `Silver.ScalarFunctions.Environment.length`, so it is not possible to project the field `length` from an expression",
+        "error: Silver/ScalarInitializerReaderFlags.lean:55:55: Invalid field `length`: The environment does not contain `Silver.ScalarFunctions.Environment.length`, so it is not possible to project the field `length` from an expression",
+        "error: Silver/ScalarInitializerReaderFlags.lean:56:65: Application type mismatch: The argument",
+        "error: Silver/ScalarInitializerReaderFlags.lean:56:77: Invalid field `length`: The environment does not contain `Silver.ScalarFunctions.Environment.length`, so it is not possible to project the field `length` from an expression",
+        "error: Silver/ScalarInitializerReaderFlags.lean:60:64: Application type mismatch: The argument",
+        "error: Silver/ScalarInitializerReaderFlags.lean:60:76: Invalid field `length`: The environment does not contain `Silver.ScalarFunctions.Environment.length`, so it is not possible to project the field `length` from an expression",
+        "error: Silver/ScalarInitializerReaderFlags.lean:64:39: Invalid field `length`: The environment does not contain `Silver.ScalarFunctions.Environment.length`, so it is not possible to project the field `length` from an expression",
+        "error: Silver/ScalarInitializerReaderFlags.lean:64:2: unsolved goals",
+        "error: Silver/ScalarInitializerReaderFlags.lean:65:64: This simp argument is unused:",
+        "error: Silver/ScalarExpressionFunctionPackageConditions.lean:20:10: don't know how to synthesize implicit argument `validityAllowed`",
+        "error: Silver/ScalarExpressionFunctionPackageConditions.lean:18:83: unsolved goals"
+      ]
+    },
+    {
+      "run": "20261210T142023-80773dfc049c",
+      "commit": "6b4de34e1a15e7c1d9f009dc3d20fc3689a771fe",
+      "terminal": "success",
+      "wrapper_exit": 0,
+      "elapsed_seconds": 60.031148839,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ApplicationPackageRoutineResults",
+        "Silver.PredicateNativeModelSizing",
+        "Silver.ScalarExpressionFunctionPackageConditions",
+        "Silver.ScalarInitializerReaderFlags"
+      ],
+      "input_files_matched_to_commit": 2671,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T142023-80773dfc049c/wrapper.log.gz",
+          "content_sha256": "5e31f10490c6a3a697c8d859ee5bd308463e276591cfbe44915afe6b3dac4a5d",
+          "gzip_sha256": "d7bc40a6c034951e23343b8d8b49220b1ab50992f0155e295796bbec3da91cd5"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T142023-80773dfc049c/lean-focused.log.gz",
+          "content_sha256": "f5213700d34174b864d31839444d6c5a40dcf5d86494a933531200d39ae5680b",
+          "gzip_sha256": "d3946c54dffc2462bc5d58a73c232d1c57d711d367fdeb9f11be1e1cb30ba783"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T142023-80773dfc049c/events.jsonl.gz",
+          "content_sha256": "71840eb44a2b33ea3ae9cb18eb7f8110d1473d66a79eec7ec0df80080addad67",
+          "gzip_sha256": "55d4854d960eeec19e2a64972aaf729f189221f5edbe4784f412e60c80afc061"
+        },
+        "lean-focused-evidence.json": {
+          "path": "runs/20261210T142023-80773dfc049c/lean-focused-evidence.json.gz",
+          "content_sha256": "51c27f7c3be4e566eb5a4dff7c4750b9f8ecde9038da79e1b4e646ddebd13a33",
+          "gzip_sha256": "b72f15e1cbcde0f0ba53517760f211e7068f0ff1845822d4ea30591a63dfae53"
+        }
+      },
+      "errors": [],
+      "audit": "passed",
+      "audited_modules": 709,
+      "audited_declarations": 53287,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inputs_digest_sha256": "9f6920f47b9d109f57112e133407937c26acee69eb11d381e48fa46dfc6899b4"
+    }
+  ]
+}

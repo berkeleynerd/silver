@@ -1,0 +1,65 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T224224-4f9c338e113f",
+      "commit": "a815123446d22f3009e0a2a366c54a1d0cf1fac4",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 28.654301045,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.PredicateFormDeclarations",
+        "Silver.PredicateSelectors",
+        "Silver.ScalarInitializerSingleArgumentObjects",
+        "Silver.ScalarInitializerSingleArgumentTokens",
+        "Silver.ScalarInitializerSingleDeclarationDisjoint"
+      ],
+      "input_files_matched_to_commit": 2673,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T224224-4f9c338e113f/wrapper.log.gz",
+          "content_sha256": "8a7a758a5eca5ad7ddf77027f3221f1a0393fbab0f3bf148ae3b01ac1dc6b592",
+          "gzip_sha256": "22a08ec9323328d1b946671cbc3b7f4780db2574f78dda9c94e0f718a2c38a2a"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T224224-4f9c338e113f/lean-focused.log.gz",
+          "content_sha256": "41f4267b952f672bfa0ea959c4136b42572fe8b7eb324dadc8938f1d1ccf6547",
+          "gzip_sha256": "d08218d4a65c7dc6c711af6af2cc476ee66c0d8e2057456e798dbb5dc37a1d11"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T224224-4f9c338e113f/events.jsonl.gz",
+          "content_sha256": "54f16c3ba994a950eca0d18644e6f4aa7e183fb5d147888887a006ac00ddceb0",
+          "gzip_sha256": "cd61d39ea60b22b6d9e51874d3f1d2744e7073ab1c6cef68b64ca3741f4b8d34"
+        }
+      },
+      "errors": [
+        "error: Silver/PredicateFormDeclarations.lean:40:6: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "error: Silver/PredicateFormDeclarations.lean:11:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "error: Silver/PredicateFormDeclarations.lean:57:8: (kernel) unknown constant '_private.Silver.PredicateFormDeclarations.0.Silver.Predicate.acquisition_no_text'"
+      ]
+    }
+  ]
+}

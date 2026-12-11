@@ -1,0 +1,84 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T180025-ea3aa7c502c5",
+      "commit": "765bb7e69841e3e1c21aaab06ddd1ec8d10ea946",
+      "terminal": "success",
+      "wrapper_exit": 0,
+      "elapsed_seconds": 432.277051751,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ComposeParserStateSourcePart",
+        "Silver.FunctionSourceParts.VisibilityHiddenOuter",
+        "Silver.FunctionSourceParts.VisibilityHideName",
+        "Silver.NamesOperationSetSource",
+        "Silver.PredicateNativeSourceChecks",
+        "Silver.PredicateValidityOperationSource",
+        "Silver.ProcedureDeclarationBodyLibrary",
+        "Silver.ProcedureDeclarationHelperLibraries",
+        "Silver.ProcedureDeclarationPrefixLibraries",
+        "Silver.ScalarControlPackageResultRows",
+        "Silver.ScalarControlPackageTerminal",
+        "Silver.ScalarFlowWrapperSourceParts",
+        "Silver.ScalarWorkerStaticArrayHeaders",
+        "Silver.ScalarWorkerStaticBounds"
+      ],
+      "input_files_matched_to_commit": 2672,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T180025-ea3aa7c502c5/wrapper.log.gz",
+          "content_sha256": "957a50772746a013a48239f8ec658a57ae56edb442a476aff5897b036eb417ab",
+          "gzip_sha256": "9b4b8b6111e48c54aea735df7dfa99a20acd4df63b0e4c0dadb59132cb701120"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T180025-ea3aa7c502c5/lean-focused.log.gz",
+          "content_sha256": "6321a361a764668d4369428e773f865b629acdc0c2008c193175037dca068fd2",
+          "gzip_sha256": "044678ca89a07cf8473000fe426817ba3d3db71005b150f3d6f004a677271dc7"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T180025-ea3aa7c502c5/events.jsonl.gz",
+          "content_sha256": "df711cbcac703b44b4410923581fb7b49e6a5e77b52a4c3c6367487465e2086a",
+          "gzip_sha256": "617e7cf30111765e093dec265f0be3786170fe2c6b7dea366975b03f6012daf2"
+        },
+        "lean-focused-evidence.json": {
+          "path": "runs/20261210T180025-ea3aa7c502c5/lean-focused-evidence.json.gz",
+          "content_sha256": "10b4490807eda5274915d3e04c11ae710ef1dad2a9b7ee60468a97252092e8b3",
+          "gzip_sha256": "dce50148e4b9c02d4ccf231ff4409ca1c5b242b5c8e4cdb02fad8b14e91e66da"
+        }
+      },
+      "errors": [],
+      "audit": "passed",
+      "audited_modules": 1474,
+      "audited_declarations": 118171,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inputs_digest_sha256": "fd1599684eea81baa694c1013fbe501d270f032a4ee7632f7875edb840d4817c"
+    }
+  ]
+}

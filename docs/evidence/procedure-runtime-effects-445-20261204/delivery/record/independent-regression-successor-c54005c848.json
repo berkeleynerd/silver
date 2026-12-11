@@ -1,0 +1,86 @@
+{
+  "inspected_utc": "2026-12-11T00:25:24.529483+00:00",
+  "old": "9ebdabf10b87eb6b7b39b0c4031093a87fcd8e3f",
+  "new": "c54005c848eea3c7a59e11be119f6cd6a821359f",
+  "new_tree": "025f8d2d544d5369406da8cc3499310e6388bd9a",
+  "proof_tree": "82a3d534c11f17f58715c903f1c5686c49cd0276",
+  "projected_staged_tree": "d1443f7257c58df64e4bc0792d4bcb6638b1040f",
+  "projected_draft_tree": "274c463cfbe757f7b07d697d6891089e6b7a2530",
+  "delta": [
+    [
+      "M",
+      "proof/Silver/ComposeDeclarationSourceCandidate.lean"
+    ],
+    [
+      "M",
+      "proof/Silver/ComposeParserStateSourcePart.lean"
+    ],
+    [
+      "M",
+      "proof/Silver/ComposeSourceCandidate.lean"
+    ],
+    [
+      "M",
+      "proof/Silver/ComposeSourceChecks.lean"
+    ]
+  ],
+  "diff_sha256": "e6631377ce323cc674c3d2fcb9328f3b6544f2587c8a16b733347777f1ed9aa7",
+  "closures": {
+    "Silver.ComposeSourceCandidate": {
+      "original": 905,
+      "current": 903,
+      "entered": [
+        "Silver.NamesSourceShape"
+      ],
+      "left": [
+        "Silver.NamesOperationSetSource",
+        "Silver.NamesSpecCertificate",
+        "Silver.NamesSpecSource"
+      ],
+      "changed_common": [
+        "Silver.ComposeDeclarationSourceCandidate",
+        "Silver.ComposeParserStateSourcePart",
+        "Silver.ComposeSourceCandidate"
+      ],
+      "embedded_count": 0,
+      "certificate_modules": [],
+      "forbidden_roots": [],
+      "physical_includes": [],
+      "reviewed_shape": true
+    },
+    "Silver.ComposeSourceChecks": {
+      "original": 939,
+      "current": 943,
+      "entered": [
+        "Silver.NamesBodyCertificate",
+        "Silver.NamesBodySource",
+        "Silver.NamesOperationSourceChecks",
+        "Silver.NamesSourceShape"
+      ],
+      "left": [],
+      "changed_common": [
+        "Silver.ComposeDeclarationSourceCandidate",
+        "Silver.ComposeParserStateSourcePart",
+        "Silver.ComposeSourceCandidate",
+        "Silver.ComposeSourceChecks"
+      ],
+      "embedded_count": 11
+    },
+    "Silver.OutputSourceBridge": {
+      "original": 48,
+      "current": 48,
+      "entered": [],
+      "left": [],
+      "changed_common": [],
+      "embedded_count": 9
+    },
+    "Silver.ProcedureNameSourceChecks": {
+      "original": 579,
+      "current": 579,
+      "entered": [],
+      "left": [],
+      "changed_common": [],
+      "embedded_count": 3
+    }
+  }
+}

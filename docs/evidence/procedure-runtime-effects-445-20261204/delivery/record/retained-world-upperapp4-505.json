@@ -1,0 +1,71 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T142615-4406152189fb",
+      "commit": "c1c4e65523876b1199c6596a63221cb4f6ae25ae",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 17.360052699,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ApplicationPackageLocalInitializerEffects",
+        "Silver.ApplicationPackageOriginalAssurance",
+        "Silver.ApplicationPackageOriginalToolAssurance",
+        "Silver.ApplicationPackageRoutineEffects",
+        "Silver.ApplicationPackageRoutineFooterEffects",
+        "Silver.ApplicationStringBoundsExecution",
+        "Silver.ApplicationSummaryAssurance",
+        "Silver.PackageSummaryLibrarySafety",
+        "Silver.PackageWorldWitness",
+        "Silver.ScalarCallMixedBooleanExecution",
+        "Silver.ScalarCallMixedExecution",
+        "Silver.ScalarCallPackageLibrary",
+        "Silver.ScalarExpressionFunctionPackageLibrary"
+      ],
+      "input_files_matched_to_commit": 2671,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T142615-4406152189fb/wrapper.log.gz",
+          "content_sha256": "ed0cf3001ba057158219cf634e17173f6d20b876927511da242d7dd943e6bf78",
+          "gzip_sha256": "c428d3c4cec7b73d96e1e3454194c441ee4f7d7b8007608d1c5514035a2b6d80"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T142615-4406152189fb/lean-focused.log.gz",
+          "content_sha256": "c78bb17e845b16b06445da47b47daaa1c933e0b30a68600aa07cb3c31ffbf186",
+          "gzip_sha256": "25e8f5ba114ac28d5d91c48d7087a3f146eec0c42704d001c2a434c22de0baa6"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T142615-4406152189fb/events.jsonl.gz",
+          "content_sha256": "ca70a45aa23e528a8b5691497d10af9888026abcdabdc6749d5361e9ae62cc40",
+          "gzip_sha256": "b2d3d17167f4a215788caedbaed91ed7fde0ae52f025ddcf462ea9dc63e2c692"
+        }
+      },
+      "errors": [
+        "error: Silver/ApplicationPackageRoutineInitializerEffects.lean:91:6: Type mismatch: After simplification, term"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T210332-64dd1576f97d",
+      "commit": "6ad6302725b1af46729bf8cfca89bb62f8dd06ee",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 70.610513771,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.PredicateFlags",
+        "Silver.PredicateFunctionFlags",
+        "Silver.ProcedureDeclarationDenotations",
+        "Silver.ProcedureDeclarationHelperModelSource",
+        "Silver.ProcedureDeclarationPrefixImports",
+        "Silver.ProcedureDeclarationPrefixLibraries",
+        "Silver.ProcedureDeclarationSyntax",
+        "Silver.ScalarInitializerPackageNoCallsPrimary"
+      ],
+      "input_files_matched_to_commit": 2672,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T210332-64dd1576f97d/wrapper.log.gz",
+          "content_sha256": "e45abd90a77897f5240477fcd138daa38e26a801805320d9858890853f6aac23",
+          "gzip_sha256": "d2d37c87fd930d3f817d377216d4786b8891f90e74c7bc80cbe5f89bb86a4e96"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T210332-64dd1576f97d/lean-focused.log.gz",
+          "content_sha256": "1698b22e4d79610705d2f68e29c6586c82151280cf00275445a32152010ac9c1",
+          "gzip_sha256": "040fbd901a4de03f7132fd82fce2e2e1687b54026841a78a4f36f972c08e2363"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T210332-64dd1576f97d/events.jsonl.gz",
+          "content_sha256": "f930b506ecfadc5272046d014ff542f658033609f956b1138c0517f2157b81c4",
+          "gzip_sha256": "6ad42cceb87e1a89f61f75d8be6e9e086f7508724baf521058a830ef03ee1e52"
+        }
+      },
+      "errors": [
+        "error: Silver/ProcedureDeclarationPrefixLibraries.lean:98:49: Application type mismatch: The argument"
+      ]
+    }
+  ]
+}

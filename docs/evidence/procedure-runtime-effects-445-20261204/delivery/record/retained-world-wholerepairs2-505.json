@@ -1,0 +1,78 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T210531-8559d9763822",
+      "commit": "601a2b987e58cd18aa0d6aab6f7293b6e2c2562f",
+      "terminal": "success",
+      "wrapper_exit": 0,
+      "elapsed_seconds": 36.355907021,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.PredicateFlags",
+        "Silver.PredicateFunctionFlags",
+        "Silver.ProcedureDeclarationDenotations",
+        "Silver.ProcedureDeclarationHelperModelSource",
+        "Silver.ProcedureDeclarationPrefixImports",
+        "Silver.ProcedureDeclarationPrefixLibraries",
+        "Silver.ProcedureDeclarationSyntax",
+        "Silver.ScalarInitializerPackageNoCallsPrimary"
+      ],
+      "input_files_matched_to_commit": 2672,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T210531-8559d9763822/wrapper.log.gz",
+          "content_sha256": "c42f4ac768014ba2803044d649a04ab9a71b25a8c76466bb42e4c65fe08078f5",
+          "gzip_sha256": "ee5755571b7f4c8e8702db6a468907ab9fc8a90fe89ef139ee80a971af25fd1b"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T210531-8559d9763822/lean-focused.log.gz",
+          "content_sha256": "792096fbd44f96d6bad4ea5fd5f78ea8a17eaa28565d7b141396ff7d810d6444",
+          "gzip_sha256": "6fe778f1d00f2090a7c0dfcaac9465ec14ceec419e028e8dbca177b987265a11"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T210531-8559d9763822/events.jsonl.gz",
+          "content_sha256": "81e9785e43a994edda6c66351ba69b3651acb9632262a6128bdad765b9ac3f37",
+          "gzip_sha256": "ef3bfba29ff6770486e2894cbb9956885a774b17f98ca73d3de246411625f2ef"
+        },
+        "lean-focused-evidence.json": {
+          "path": "runs/20261210T210531-8559d9763822/lean-focused-evidence.json.gz",
+          "content_sha256": "55d95161b7062a45ba364304f09af414523141b687cba523015dd58c1cbcff98",
+          "gzip_sha256": "1965e1e007bacb3ef9bcb26454fc2ebb18d489c13380725e8f8d8f14807793b7"
+        }
+      },
+      "errors": [],
+      "audit": "passed",
+      "audited_modules": 930,
+      "audited_declarations": 97794,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inputs_digest_sha256": "108717ea1e8036d0d9cf439f70b796b21a86d49da21ce4c100fcfd2768bd79e2"
+    }
+  ]
+}
