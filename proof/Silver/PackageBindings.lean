@@ -98,6 +98,7 @@ structure Routine where
   mayRead : StateSet := emptyStateSet
   mayWrite : StateSet := emptyStateSet
   effectSummary : ProcedureBindings.EffectSummary := {}
+  acquiresProtected : Bool := false
   assigned : Bool := false
   deriving DecidableEq, Repr
 
@@ -108,6 +109,14 @@ structure Metadata where
   nameAfter : Nat := 0
   bodyNameFirst : Nat := 0
   bodyNameAfter : Nat := 0
+  protectedObject : NameSpan := {}
+  protectedSpecEnd : NameSpan := {}
+  protectedBodyName : NameSpan := {}
+  protectedBodyEnd : NameSpan := {}
+  protectedStateCount : Nat := 0
+  protectedRoutineCount : Nat := 0
+  mainName : NameSpan := {}
+  mainAcquiresProtected : Bool := false
   units : UnitKind → UnitSpan := fun _ => ⟨1, 1⟩
   exports : List ExportDeclaration := []
   states : List StateDeclaration := []
@@ -158,15 +167,49 @@ def exportValid (text : Text) (info : Metadata) (index : Nat) : Bool :=
   validName text item.name && inUnit item.name (info.units .packageSpecification) && !item.bounds.isEmpty &&
     (if item.kind = .integerSubtype then decide (item.typeIdentity = index + 1) else true)
 
+/-- Protected fields form the initial state-table segment declared in the specification. -/
+def stateUnit (info : Metadata) (index : Nat) : UnitKind :=
+  if index ≤ info.protectedStateCount then .packageSpecification else .packageBody
+
+def hasMainDeclaration (text : Text) (info : Metadata) : Bool :=
+  validName text info.mainName && inUnit info.mainName (info.units .mainBody) &&
+    Named.nameIs text.bytes info.mainName.first info.mainName.after ("main".toList.map Char.toNat)
+
+def protectedHeaderValid (text : Text) (info : Metadata) : Bool :=
+  let spec := info.units .packageSpecification
+  let body := info.units .packageBody
+  let absent : NameSpan := {}
+  (decide (info.protectedObject = absent) ||
+    (validName text info.protectedObject && inUnit info.protectedObject spec)) &&
+  (decide (info.mainName = absent) || hasMainDeclaration text info) &&
+  (!info.mainAcquiresProtected || decide (info.mainName ≠ absent)) &&
+  decide (info.protectedStateCount ≤ info.states.length ∧ info.protectedRoutineCount ≤ info.routines.length) &&
+  (if info.protectedObject = absent then
+    decide (info.protectedStateCount = 0 ∧ info.protectedRoutineCount = 0 ∧
+      info.protectedSpecEnd = absent ∧ info.protectedBodyName = absent ∧ info.protectedBodyEnd = absent) &&
+    !info.mainAcquiresProtected
+   else
+    decide (0 < info.protectedStateCount ∧ 0 < info.protectedRoutineCount) &&
+    sameName text info.protectedObject info.protectedSpecEnd && inUnit info.protectedSpecEnd spec &&
+    decide (info.protectedObject.after ≤ info.protectedSpecEnd.first) &&
+    (if info.protectedBodyName = absent then decide (info.protectedBodyEnd = absent)
+     else sameName text info.protectedObject info.protectedBodyName && inUnit info.protectedBodyName body &&
+       sameName text info.protectedObject info.protectedBodyEnd && inUnit info.protectedBodyEnd body &&
+       decide (info.protectedBodyName.after ≤ info.protectedBodyEnd.first)))
+
 def stateValid (text : Text) (info : Metadata) (index : Nat) : Bool :=
   let item := info.stateAt index
-  validName text item.name && inUnit item.name (info.units .packageBody) &&
+  let unit := info.units (stateUnit info index)
+  validName text item.name && inUnit item.name unit &&
     !item.declaredBounds.isEmpty && !item.initialBounds.isEmpty &&
     decide (item.initialBounds.lower = item.initialBounds.upper ∧
       item.declaredBounds.lower ≤ item.initialBounds.lower ∧
       item.initialBounds.upper ≤ item.declaredBounds.upper ∧
-      (info.units .packageBody).first ≤ item.initializerFirst ∧
-      item.initializerFirst < item.initializerAfter ∧ item.initializerAfter ≤ (info.units .packageBody).after)
+      unit.first ≤ item.initializerFirst ∧
+      item.initializerFirst < item.initializerAfter ∧ item.initializerAfter ≤ unit.after) &&
+    (if index ≤ info.protectedStateCount then
+      decide (info.protectedObject.after ≤ item.name.first ∧ item.initializerAfter ≤ info.protectedSpecEnd.first)
+     else true)
 
 def parameterValid (text : Text) (info : Metadata) (index : Nat) : Bool :=
   let item := info.parameterAt index
@@ -180,6 +223,15 @@ def routineValid (text : Text) (info : Metadata) (index : Nat) : Bool :=
     (if item.count = 0 then decide (item.formalFirst = 0) else
       decide (0 < item.formalFirst ∧ item.formalFirst ≤ info.parameters.length ∧
         item.count ≤ info.parameters.length - item.formalFirst + 1)) &&
+    (if index ≤ info.protectedRoutineCount then
+      decide (info.protectedObject.after ≤ item.specFirst ∧ item.specAfter ≤ info.protectedSpecEnd.first) &&
+      within item.mayRead info.protectedStateCount && within item.mayWrite info.protectedStateCount &&
+      !item.acquiresProtected &&
+      (if index ≤ info.completed then
+        decide (info.protectedBodyName.after ≤ item.bodyFirst ∧ item.bodyAfter ≤ info.protectedBodyEnd.first)
+       else true)
+     else if item.acquiresProtected then decide (info.protectedObject ≠ {} ∧ item.kind = .procedure)
+     else true) &&
     within item.mayRead info.states.length && within item.mayWrite info.states.length &&
     (if item.kind = .function then !item.resultBounds.isEmpty && decide (item.mayWrite = emptyStateSet) else true) &&
     (if index ≤ info.completed then
@@ -197,7 +249,9 @@ def validMetadata (text : Text) (info : Metadata) : Bool :=
     info.unitLayout text.bytes.length) &&
   validName text ⟨info.nameFirst, info.nameAfter⟩ &&
   inUnit ⟨info.nameFirst, info.nameAfter⟩ (info.units .packageSpecification) &&
-  (if info.bodyNameFirst = 0 then decide (info.bodyNameAfter = 0 ∧ info.states.length = 0 ∧ info.completed = 0)
+  protectedHeaderValid text info &&
+  (if info.bodyNameFirst = 0 then decide (info.bodyNameAfter = 0 ∧ info.states.length = info.protectedStateCount ∧
+     info.protectedBodyName = {} ∧ info.completed = 0)
    else inUnit ⟨info.bodyNameFirst, info.bodyNameAfter⟩ (info.units .packageBody) &&
      sameName text ⟨info.nameFirst, info.nameAfter⟩ ⟨info.bodyNameFirst, info.bodyNameAfter⟩) &&
   decide (info.completed ≤ info.routines.length) &&
@@ -207,7 +261,9 @@ def validMetadata (text : Text) (info : Metadata) : Bool :=
   (List.range info.routines.length).all (fun index => routineValid text info (index + 1))
 
 def completeMetadata (text : Text) (info : Metadata) : Bool :=
-  validMetadata text info && decide (0 < info.bodyNameFirst ∧ info.completed = info.routines.length)
+  validMetadata text info && decide (0 < info.bodyNameFirst) &&
+    (if info.protectedObject ≠ {} then decide (info.protectedBodyEnd ≠ {}) else true) &&
+    decide (info.completed = info.routines.length)
 
 def lookupFrom (text : Text) (name : NameSpan) (itemName : Nat → NameSpan) : Nat → Nat
   | 0 => 0
@@ -278,7 +334,10 @@ def Metadata.Typed (info : Metadata) : Prop :=
     info.exports.length ≤ maxExports ∧ info.states.length ≤ maxStates ∧ info.routines.length ≤ maxRoutines ∧
     info.completed ≤ maxRoutines ∧ info.parameters.length ≤ maxFormals ∧
     (∀ item ∈ info.exports, item.Typed) ∧ (∀ item ∈ info.states, item.Typed) ∧
-    (∀ item ∈ info.routines, item.Typed) ∧ (∀ item ∈ info.parameters, item.Typed)
+    (∀ item ∈ info.routines, item.Typed) ∧ (∀ item ∈ info.parameters, item.Typed) ∧
+    info.protectedObject.Typed ∧ info.protectedSpecEnd.Typed ∧ info.protectedBodyName.Typed ∧
+    info.protectedBodyEnd.Typed ∧ info.mainName.Typed ∧ info.protectedStateCount ≤ maxStates ∧
+    info.protectedRoutineCount ≤ maxRoutines
 
 /-- Declaration identity uses its original state-order index, independent of
 where a visible native frame happens to store the declaration at a given phase. -/

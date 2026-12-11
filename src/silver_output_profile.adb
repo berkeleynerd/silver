@@ -961,19 +961,20 @@ is
      (State : Parser_State; First, After : Literal_Position) return Body_Context
      with Global => null;
 
-   type Caller_Role is (No_User_Calls, Main_Unit, Closed_Local, Package_Routine);
+   type Caller_Role is (No_User_Calls, Main_Unit, Closed_Local, Package_Routine, Protected_Action);
    type Formal_Names is array (Positive range <>) of Packages.Name_Span;
    --  Construct this immutable view at body entry. Nested expressions and
    --  statement loops share the selected definition prefixes and formal names.
    type Function_Catalog (Formal_Count : Functions.Formal_Count) is record
       Role : Caller_Role;
+      Allows_Protected_Calls : Boolean;
       Locals : Functions.Metadata;
       Library_Info : Packages.Metadata;
       Type_Names : Subtype_Environment;
       Formals : Formal_Names (1 .. Formal_Count);
    end record;
    No_Functions : constant Function_Catalog (0) :=
-     (Formal_Count => 0, Role => No_User_Calls, Locals => Functions.Empty_Metadata,
+     (Formal_Count => 0, Role => No_User_Calls, Allows_Protected_Calls => False, Locals => Functions.Empty_Metadata,
       Library_Info => Packages.Empty_Metadata, Type_Names => Empty_Subtypes,
       Formals => (others => Packages.No_Name));
 
@@ -984,7 +985,7 @@ is
 
    function Main_Catalog
      (Frame : Parser_State; Library_Info : Packages.Metadata := Packages.Empty_Metadata) return Function_Catalog is
-     ((Formal_Count => 0, Role => Main_Unit, Locals => Frame.Functions, Library_Info => Library_Info,
+     ((Formal_Count => 0, Role => Main_Unit, Allows_Protected_Calls => True, Locals => Frame.Functions, Library_Info => Library_Info,
        Type_Names => Frame.Subtype_Names, Formals => (others => Packages.No_Name)))
      with Global => null;
 
@@ -995,7 +996,7 @@ is
         Last : constant Functions.Formal_Count :=
           (if Procedure_Body then Frame.Procedures.Parameter_Count else Frame.Functions.Parameter_Count);
         Count : constant Functions.Formal_Count := (if First in 1 .. Last then Last - First + 1 else 0);
-      begin (Formal_Count => Count, Role => Closed_Local, Locals => Frame.Functions,
+      begin (Formal_Count => Count, Role => Closed_Local, Allows_Protected_Calls => False, Locals => Frame.Functions,
         Library_Info => Packages.Empty_Metadata, Type_Names => Frame.Subtype_Names,
         Formals => (for I in 1 .. Count =>
           (if Procedure_Body then
@@ -1004,8 +1005,11 @@ is
      with Global => null;
 
    function Package_Catalog
-     (Frame : Parser_State; Info : Packages.Metadata; Item : Packages.Routine) return Function_Catalog is
-     ((Formal_Count => Item.Count, Role => Package_Routine, Locals => Functions.Empty_Metadata,
+     (Frame : Parser_State; Info : Packages.Metadata; Item : Packages.Routine;
+      Protected_Body : Boolean) return Function_Catalog is
+     ((Formal_Count => Item.Count, Role => (if Protected_Body then Protected_Action else Package_Routine),
+       Allows_Protected_Calls => not Protected_Body and then Item.Kind = Packages.Procedure_Routine,
+       Locals => Functions.Empty_Metadata,
        Library_Info => Info, Type_Names => Frame.Subtype_Names,
        Formals => (for I in 1 .. Item.Count => Info.Parameters (Item.Formal_First + I - 1).Body_Name)))
      with Global => null,
@@ -1069,7 +1073,7 @@ is
       Local : Functions.Function_Count;
       Library : Packages.Routine_Count_Type;
    begin
-      if Reference.After = 0 or else Catalog.Role = No_User_Calls then return No_Function_Head; end if;
+      if Reference.After = 0 or else Catalog.Role in No_User_Calls | Protected_Action then return No_Function_Head; end if;
       if Reference.Qualifier_First = 0 then
          if Head_Hidden (Text, Context, Catalog, Name, Extra_Mask) then return No_Function_Head; end if;
          if Catalog.Role in Main_Unit | Closed_Local then
@@ -1082,11 +1086,85 @@ is
       then return No_Function_Head;
       end if;
       Library := Packages.Lookup_Routine (Text, Catalog.Library_Info, Name);
-      if Library = 0 or else Catalog.Library_Info.Routines (Library).Kind /= Packages.Function_Routine then
+      if Library = 0 or else Library <= Catalog.Library_Info.Protected_Routine_Count
+        or else Catalog.Library_Info.Routines (Library).Kind /= Packages.Function_Routine then
          return No_Function_Head;
       end if;
       return (Library_Function, Reference.After, Library);
    end Resolve_Function;
+
+   type Protected_Reference is record
+      Id : Packages.Routine_Count_Type := 0;
+      After : Literal_Position := 0;
+   end record;
+   No_Protected_Reference : constant Protected_Reference := (others => 0);
+
+   function Protected_Operation_At
+     (Text : String; Context : Body_Context; Catalog : Function_Catalog;
+      Position : Literal_Position; Kind : Packages.Routine_Kind) return Protected_Reference
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
+         and then Valid_Function_Catalog (Text, Catalog),
+       Post => (if Protected_Operation_At'Result.Id = 0 then
+           Protected_Operation_At'Result = No_Protected_Reference
+         else Catalog.Allows_Protected_Calls and then Catalog.Role in Main_Unit | Package_Routine
+           and then Protected_Operation_At'Result.Id <= Catalog.Library_Info.Completed
+           and then Protected_Operation_At'Result.Id <= Catalog.Library_Info.Protected_Routine_Count
+           and then Catalog.Library_Info.Routines (Protected_Operation_At'Result.Id).Kind = Kind
+           and then Protected_Operation_At'Result.After in Position + 1 .. Text'Last + 1)
+   is
+      Ref : Scalar_Expressions.Name_Reference;
+      Prefix, Member : Packages.Name_Span;
+   begin
+      if not Catalog.Allows_Protected_Calls or else Catalog.Role not in Main_Unit | Package_Routine
+        or else Catalog.Library_Info.Protected_Object = Packages.No_Name
+      then return No_Protected_Reference; end if;
+      Ref := Scalar_Expressions.Read_Reference (Text, Position);
+      Prefix := (Ref.Qualifier_First, Ref.Qualifier_After);
+      Member := (Ref.First, Ref.After);
+      if Ref.After = 0 or else Head_Hidden (Text, Context, Catalog, Prefix, Packages.No_Name) then
+         return No_Protected_Reference;
+      elsif Catalog.Role = Main_Unit then
+         if not Packages.Same_Name (Text, Prefix, (Catalog.Library_Info.Name_First, Catalog.Library_Info.Name_After))
+           or else not Packages.Same_Name (Text, Member, Catalog.Library_Info.Protected_Object)
+         then return No_Protected_Reference; end if;
+         Member.First := Skip_At (Text, Take_Token (Text, Ref.After, Dot));
+         Member.After := Name_After (Text, Member.First);
+      elsif not Packages.Same_Name (Text, Prefix, Catalog.Library_Info.Protected_Object) then
+         return No_Protected_Reference;
+      end if;
+      if Member.After <= Position then return No_Protected_Reference; end if;
+      for I in 1 .. Packages.Routine_Count_Type'Min
+        (Catalog.Library_Info.Completed, Catalog.Library_Info.Protected_Routine_Count)
+      loop
+         if Catalog.Library_Info.Routines (I).Kind = Kind
+           and then Packages.Same_Name (Text, Member, Catalog.Library_Info.Routines (I).Spec_Name)
+         then return (I, Member.After); end if;
+      end loop;
+      return No_Protected_Reference;
+   end Protected_Operation_At;
+
+   function Call_Function_Head
+     (Text : String; Context : Body_Context; Catalog : Function_Catalog;
+      Position : Literal_Position; Mask : Packages.Name_Span; Protected_Getter : Boolean)
+      return Function_Head
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
+         and then Valid_Function_Catalog (Text, Catalog),
+       Post => (if Call_Function_Head'Result.Origin = No_Function then Call_Function_Head'Result.After = 0
+         else Valid_Function_Head (Catalog, Call_Function_Head'Result)
+           and then Call_Function_Head'Result.After in Position + 1 .. Text'Last + 1)
+         and then (if not Protected_Getter then
+           Call_Function_Head'Result = Resolve_Function (Text, Context, Catalog, Position, Mask))
+   is
+      Ref : Protected_Reference;
+   begin
+      if not Protected_Getter then return Resolve_Function (Text, Context, Catalog, Position, Mask); end if;
+      Ref := Protected_Operation_At (Text, Context, Catalog, Position, Packages.Function_Routine);
+      return (if Ref.Id = 0 then No_Function_Head else (Library_Function, Ref.After, Ref.Id));
+   end Call_Function_Head;
 
    function Function_Signature (Catalog : Function_Catalog; Head : Function_Head) return Functions.Signature is
      (case Head.Origin is
@@ -1187,7 +1265,8 @@ is
    function Read_User_Call
      (Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow;
       Catalog : Function_Catalog; Expected_Kind : Functions.Scalar_Kind; Policy : Input_Policy;
-      Initials : Array_Bindings.Element_Array) return Scalar_Expressions.Expression_Result
+      Initials : Array_Bindings.Element_Array; Protected_Getter : Boolean := False)
+      return Scalar_Expressions.Expression_Result
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Position <= Text'Last + 1 and then Valid_Context (Text, Context)
@@ -1198,7 +1277,7 @@ is
            and then Read_User_Call'Result.Operands = 1 and then not Read_User_Call'Result.Static),
          Static => Valid_Result_Reads (Catalog, Policy.Watch, Read_User_Call'Result.After, Read_User_Call'Result.Reads)
            and then (if Read_User_Call'Result.After /= 0 then
-             (declare Head : constant Function_Head := Resolve_Function (Text, Context, Catalog, Position, Policy.Mask);
+             (declare Head : constant Function_Head := Call_Function_Head (Text, Context, Catalog, Position, Policy.Mask, Protected_Getter);
               begin Valid_Function_Head (Catalog, Head)
                 and then Function_Signature (Catalog, Head).Result_Kind = Expected_Kind
                 and then Read_User_Call'Result.Bounds = Function_Signature (Catalog, Head).Result_Bounds))),
@@ -7482,8 +7561,9 @@ is
    function Read_User_Call
      (Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow;
       Catalog : Function_Catalog; Expected_Kind : Functions.Scalar_Kind; Policy : Input_Policy;
-      Initials : Array_Bindings.Element_Array) return Scalar_Expressions.Expression_Result is
-      Head : constant Function_Head := Resolve_Function (Text, Context, Catalog, Position, Policy.Mask);
+      Initials : Array_Bindings.Element_Array; Protected_Getter : Boolean := False)
+      return Scalar_Expressions.Expression_Result is
+      Head : constant Function_Head := Call_Function_Head (Text, Context, Catalog, Position, Policy.Mask, Protected_Getter);
    begin
       if Head.Origin = No_Function then return Scalar_Expressions.Invalid; end if;
       declare
@@ -7656,8 +7736,11 @@ is
       Qualifier : constant Packages.Name_Span := (Ref.Qualifier_First, Ref.Qualifier_After);
       Local : Procedures.Procedure_Count;
       Library : Packages.Routine_Count_Type;
+      Protected_Op : Protected_Reference;
    begin
-      if Ref.After = 0 or else Catalog.Role = No_User_Calls then return No_Procedure_Head; end if;
+      if Ref.After = 0 or else Catalog.Role in No_User_Calls | Protected_Action then return No_Procedure_Head; end if;
+      Protected_Op := Protected_Operation_At (Text, Context, Catalog, Position, Packages.Procedure_Routine);
+      if Protected_Op.Id /= 0 then return (Library_Procedure, Protected_Op.After, Protected_Op.Id); end if;
       if Ref.Qualifier_First = 0 then
          if Head_Hidden (Text, Context, Catalog, Name, Packages.No_Name) then return No_Procedure_Head; end if;
          if Catalog.Role in Main_Unit | Closed_Local then
@@ -7670,7 +7753,8 @@ is
       then return No_Procedure_Head;
       end if;
       Library := Packages.Lookup_Routine (Text, Catalog.Library_Info, Name);
-      if Library = 0 or else Catalog.Library_Info.Routines (Library).Kind /= Packages.Procedure_Routine
+      if Library = 0 or else Library <= Catalog.Library_Info.Protected_Routine_Count
+        or else Catalog.Library_Info.Routines (Library).Kind /= Packages.Procedure_Routine
       then return No_Procedure_Head; end if;
       return (Library_Procedure, Ref.After, Library);
    end Resolve_Procedure;
@@ -9724,16 +9808,20 @@ is
      with Global => null;
 
    function Package_Name_Fresh
-     (Text : String; Info : Packages.Metadata; Name : Packages.Name_Span)
-      return Boolean is
+     (Text : String; Info : Packages.Metadata; Name : Packages.Name_Span;
+      Protected_Member : Boolean := False) return Boolean is
      (Packages.Valid_Name (Text, Name)
       and then not Forbidden_Name (Text, Name.First, Name.After)
       and then not Packages.Same_Name
         (Text, Name, (Info.Name_First, Info.Name_After))
-      and then Packages.Lookup_Export (Text, Info, Name) = 0
-      and then Packages.Lookup_State (Text, Info, Name) = 0
+      and then not Packages.Same_Name (Text, Name, Info.Protected_Object)
+      and then (Protected_Member or else Packages.Lookup_Export (Text, Info, Name) = 0)
+      and then (for all I in 1 .. Info.State_Count =>
+        (if (I <= Info.Protected_State_Count) = Protected_Member then
+          not Packages.Same_Name (Text, Name, Info.States (I).Name)))
       and then (for all I in 1 .. Info.Routine_Count =>
-        not Packages.Same_Name (Text, Name, Info.Routines (I).Spec_Name)))
+        (if (I <= Info.Protected_Routine_Count) = Protected_Member then
+          not Packages.Same_Name (Text, Name, Info.Routines (I).Spec_Name))))
      with Global => null;
 
    type Package_Type_Result is record
@@ -10008,7 +10096,8 @@ is
 
    function Package_Object_At
      (Text : String; Frame : Parser_State; Info : Packages.Metadata;
-      Local : Boolean := False; Catalog : Function_Catalog := No_Functions) return Package_Object_Result
+      Local : Boolean := False; Catalog : Function_Catalog := No_Functions;
+      Protected_Component : Boolean := False) return Package_Object_Result
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Valid_State (Text, Frame) and then Valid_Function_Catalog (Text, Catalog),
@@ -10035,7 +10124,10 @@ is
          return Invalid_Package_Object;
       end if;
       Result.Name := (First, Last);
-      if Local then
+      if Local or else Protected_Component then
+         if Protected_Component and then not Package_Name_Fresh (Text, Info, Result.Name, True) then
+            return Invalid_Package_Object;
+         end if;
          Result.Frame := Hide_Outer (Text, Frame, Info, Result.Name);
       elsif Package_Name_Fresh (Text, Info, Result.Name)
         and then New_Name_Allowed (Text, Frame, First, Last, False)
@@ -10172,7 +10264,7 @@ is
    --  Each body formal retains the original specification formal's identity.
    procedure Package_Signature_At
      (Text : String; Outer : Parser_State; Info : in out Packages.Metadata;
-      Completing : Boolean; Header : out Parser_State)
+      Completing : Boolean; Header : out Parser_State; Protected_Member : Boolean := False)
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Valid_State (Text, Outer),
@@ -10225,7 +10317,7 @@ is
          Item.Body_First := Original;
       else
          if Info.Routine_Count = Packages.Max_Routines
-           or else not Package_Name_Fresh (Text, Info, (Name_First, Name_After))
+           or else not Package_Name_Fresh (Text, Info, (Name_First, Name_After), Protected_Member)
          then return; end if;
          Routine_Id := Info.Routine_Count + 1;
          Item := (others => <>);
@@ -10360,6 +10452,100 @@ is
       Info.Routines (Routine_Id) := Item;
    end Package_Signature_At;
 
+   function State_Declaration (Object : Package_Object_Result)
+      return Packages.State_Declaration is
+     (Name => Object.Name, Kind => Object.Mark.Kind, Type_Name => Object.Mark.Name,
+      Type_Identity => Object.Mark.Identity, Declared_Bounds => Object.Mark.Bounds,
+      Initial_Bounds => Object.Initial_Bounds, Initializer_First => Object.Init_First,
+      Initializer_After => Object.Init_After, Boolean_Initial => Object.Boolean_Value)
+     with Global => null;
+
+   function Component_Literal (Text : String; Object : Package_Object_Result)
+      return Boolean
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Object.Init_First <= Text'Last + 1
+   is
+      First : Literal_Position := Object.Init_First;
+   begin
+      if First = 0 or else First > Text'Last or else Object.Init_After <= First then
+         return False;
+      elsif Object.Mark.Kind = Functions.Boolean_Kind then
+         return Take_Token (Text, First, True_Name) = Object.Init_After
+           or else Take_Token (Text, First, False_Name) = Object.Init_After;
+      end if;
+      if Text (First) in '+' | '-' then First := Skip_At (Text, First + 1); end if;
+      return Silver_Scalar_Literals.Read_Integer (Text, First).After = Object.Init_After;
+   end Component_Literal;
+
+   procedure Protected_Spec_At
+     (Text : String; Outer : in out Parser_State; Info : in out Packages.Metadata)
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Valid_State (Text, Outer),
+       Post => Info.Units = Info.Units'Old and then Valid_State (Text, Outer)
+         and then (Outer.Position = 0 or else
+           (Outer.Position > Outer.Position'Old and then Info.Protected_Object /= Packages.No_Name
+             and then Info.Protected_State_Count = Info.State_Count and then Info.State_Count > 0
+             and then Info.Protected_Routine_Count = Info.Routine_Count and then Info.Routine_Count > 0))
+   is
+      First : constant Literal_Position := Skip_At (Text, Package_Word (Text, Outer.Position, "protected"));
+      Last : constant Literal_Position := Name_After (Text, First);
+      Name : constant Packages.Name_Span := (First, Last);
+      Inner, Next : Parser_State;
+      Object : Package_Object_Result;
+      Before, End_First, End_After : Literal_Position;
+   begin
+      if Info.Protected_Object /= Packages.No_Name or else Info.State_Count /= 0
+        or else Info.Routine_Count /= 0 or else not Package_Name_Fresh (Text, Info, Name)
+      then Outer := Invalid_State; return; end if;
+      Info.Protected_Object := Name;
+      Outer.Hiding := Hide_Name (Text, Outer.Hiding, First, Last);
+      Inner := (Outer with delta Position => Take_Token (Text, Last, Is_Keyword));
+      while Inner.Position /= 0 and then Package_Word (Text, Inner.Position, "private") = 0 loop
+         pragma Loop_Invariant (Valid_State (Text, Inner) and then Inner.Position > Outer.Position);
+         pragma Loop_Invariant (Info.Units = Info'Loop_Entry.Units);
+         pragma Loop_Variant (Increases => Inner.Position);
+         Before := Inner.Position;
+         Package_Signature_At (Text, Inner, Info, False, Next, Protected_Member => True);
+         if Next.Position <= Before or else Info.Routine_Count = 0 then Outer := Invalid_State; return; end if;
+         Info.Protected_Routine_Count := Info.Routine_Count;
+         declare Item : constant Packages.Name_Span := Info.Routines (Info.Routine_Count).Spec_Name;
+         begin
+            if not Packages.Valid_Name (Text, Item) then Outer := Invalid_State; return; end if;
+            Inner := Hide_Outer (Text, Inner, Info, Item);
+            if Inner.Position = 0 then Outer := Invalid_State; return; end if;
+         end;
+         Inner.Position := Next.Position;
+      end loop;
+      Inner.Position := Package_Word (Text, Inner.Position, "private");
+      if Info.Routine_Count = 0 or else Inner.Position = 0 then Outer := Invalid_State; return; end if;
+      while Take_Token (Text, Inner.Position, End_Keyword) = 0 loop
+         pragma Loop_Invariant (Valid_State (Text, Inner) and then Inner.Position > Outer.Position);
+         pragma Loop_Invariant (Info.Units = Info'Loop_Entry.Units);
+         pragma Loop_Variant (Increases => Inner.Position);
+         if Info.State_Count = Packages.Max_States then Outer := Invalid_State; return; end if;
+         Before := Inner.Position;
+         Object := Package_Object_At (Text, Inner, Info, Protected_Component => True);
+         if Object.Frame.Position <= Before or else Object.Constant_Object
+           or else not Component_Literal (Text, Object)
+         then Outer := Invalid_State; return; end if;
+         Info.State_Count := Info.State_Count + 1;
+         Info.Protected_State_Count := Info.State_Count;
+         Info.States (Info.State_Count) := State_Declaration (Object);
+         Inner := Object.Frame;
+      end loop;
+      End_First := Skip_At (Text, Take_Token (Text, Inner.Position, End_Keyword));
+      End_After := Name_After (Text, End_First);
+      Info.Protected_Spec_End := (End_First, End_After);
+      Before := Take_Token (Text, End_After, Semicolon);
+      if Info.Protected_Object /= Name or else not Packages.Same_Name (Text, Name, Info.Protected_Spec_End)
+        or else Before <= Outer.Position or else Info.Protected_State_Count = 0
+        or else Info.Protected_State_Count /= Info.State_Count or else Info.Protected_Routine_Count = 0
+        or else Info.Protected_Routine_Count /= Info.Routine_Count
+      then Outer := Invalid_State; else Outer.Position := Before; end if;
+   end Protected_Spec_At;
+
    procedure Package_Spec_At
      (Text : String; Info : in out Packages.Metadata; Exports : out Parser_State)
      with Global => null,
@@ -10390,7 +10576,10 @@ is
          pragma Loop_Variant (Increases => Exports.Position);
          Before := Exports.Position;
          exit when Take_Token (Text, Exports.Position, End_Keyword) /= 0;
-         if Take_Token (Text, Exports.Position, Function_Keyword) /= 0
+         if Package_Word (Text, Exports.Position, "protected") /= 0 then
+            Protected_Spec_At (Text, Exports, Info);
+            if Exports.Position = 0 then return; end if;
+         elsif Take_Token (Text, Exports.Position, Function_Keyword) /= 0
            or else Take_Token (Text, Exports.Position, Procedure_Keyword) /= 0
          then
             Package_Signature_At (Text, Exports, Info, False, Next);
@@ -10400,7 +10589,9 @@ is
               Info.Routines (Info.Routine_Count).Spec_Name.First,
               Info.Routines (Info.Routine_Count).Spec_Name.After);
          else
-            if Info.Export_Count = Packages.Max_Exports then Exports := Invalid_State; return; end if;
+            if Info.Protected_Object /= Packages.No_Name or else Info.Export_Count = Packages.Max_Exports then
+               Exports := Invalid_State; return;
+            end if;
             if Take_Token (Text, Exports.Position, Subtype_Keyword) /= 0 then
                Next := Subtype_Declaration_At (Text, Exports, False);
                if Next.Position = 0 then Exports := Invalid_State; return; end if;
@@ -10452,6 +10643,7 @@ is
    type Application_Scan (Count : Scalar_Expressions.Binding_Count) is record
       Scan : Body_Scan (Count);
       Allow_Procedure_Calls : Boolean := True;
+      Acquires_Protected : Boolean := False;
    end record;
    function Application_Of (Scan : Body_Scan) return Application_Scan is
      (Count => Scan.Count, Scan => Scan, others => <>);
@@ -10474,7 +10666,61 @@ is
            or else Application_Basic'Result.Scan.Position > Input.Scan.Position)
    is
       Result : Application_Scan (Input.Count) := Input;
+      First, After, RHS : Literal_Position;
+      Scalar : Scalar_Expressions.Binding_Count;
+      Flag : Boolean_Count;
+      Definition : Packages.Name_Span;
+      Kind : Functions.Scalar_Kind;
+      Value : Scalar_Expressions.Expression_Result;
+      Head : Procedure_Head;
    begin
+      if Catalog.Allows_Protected_Calls and then Catalog.Library_Info.Protected_Object /= Packages.No_Name then
+         First := Skip_At (Text, Input.Scan.Position);
+         After := Name_After (Text, First);
+         RHS := Take_Token (Text, After, Assignment);
+         if RHS /= 0 then
+            Scalar := Scalar_Target (Text, Context, Input.Scan.Position);
+            Flag := Boolean_Target (Text, Context, Input.Scan.Position);
+            if Scalar /= 0 or else Flag /= 0 then
+               Kind := (if Scalar /= 0 then Functions.Integer_Kind else Functions.Boolean_Kind);
+               Value := Read_User_Call (Text, Context, RHS, Input.Scan.Facts, Catalog, Kind, Ordinary_Input,
+                 Array_Bindings.Empty_Values, Protected_Getter => True);
+               if Value.After /= 0 then
+                  if Scalar /= 0 then
+                     if not Context.Scalar_Names.Items (Scalar).Mutable or else Scalars.Is_Empty (Value.Bounds)
+                       or else not Included (Value.Bounds, Context.Scalar_Names.Items (Scalar).Declared_Bounds)
+                     then return Invalid_Application (Input); end if;
+                     Definition := (Context.Scalar_Names.Items (Scalar).First, Context.Scalar_Names.Items (Scalar).After);
+                     Result.Scan.Facts.Values (Scalar) := Value.Bounds;
+                  else
+                     if not Context.Boolean_Names.Items (Flag).Mutable then return Invalid_Application (Input); end if;
+                     Definition := (Context.Boolean_Names.Items (Flag).First, Context.Boolean_Names.Items (Flag).After);
+                  end if;
+                  Result.Scan.Position := Take_Token (Text, Value.After, Semicolon);
+                  Result.Scan.Reads := Scalar_Expressions.Union_Reads (Input.Scan.Reads, Value.Reads);
+                  Result.Scan.Writes := Packages.Union (Input.Scan.Writes,
+                    Binding_Read (Catalog, No_Watched_Object, Definition, Kind, False).State_Reads);
+                  Result.Scan.Assigned := True;
+                  Result.Acquires_Protected := True;
+                  if Result.Scan.Position <= Input.Scan.Position or else not Valid_Body (Text, Context, Result.Scan)
+                  then return Invalid_Application (Input); end if;
+                  return Result;
+               end if;
+            end if;
+         elsif Input.Allow_Procedure_Calls then
+            Head := Resolve_Procedure (Text, Context, Catalog, Procedure_Catalog, Input.Scan.Position);
+            if Head.Origin = Library_Procedure and then
+              (Head.Library_Id <= Catalog.Library_Info.Protected_Routine_Count
+               or else Catalog.Library_Info.Routines (Head.Library_Id).Acquires_Protected)
+            then
+               Result.Scan := Procedure_Call (Text, Context, Input.Scan, Catalog, Procedure_Catalog, Head);
+               Result.Scan := Body_Token (Text, Context, Result.Scan, Semicolon);
+               Result.Acquires_Protected := True;
+               if Result.Scan.Position <= Input.Scan.Position then return Invalid_Application (Input); end if;
+               return Result;
+            end if;
+         end if;
+      end if;
       Result.Scan := Basic_Body (Text, Context, Input.Scan, Catalog, Procedure_Catalog, Input.Allow_Procedure_Calls);
       return Result;
    end Application_Basic;
@@ -10589,6 +10835,7 @@ is
          Result.Scan := Body_Token (Text, Context, Result.Scan, If_Keyword);
          Result.Scan := Body_Token (Text, Context, Result.Scan, Semicolon);
       elsif Take_Token (Text, Input.Scan.Position, For_Keyword) /= 0 then
+         if Catalog.Role = Protected_Action then return Invalid_Application (Input); end if;
          Result.Scan.Position := Take_Token (Text, Input.Scan.Position, For_Keyword);
          First := Skip_At (Text, Result.Scan.Position);
          Last := Name_After (Text, First);
@@ -10658,6 +10905,7 @@ is
             Inside.Scan.Assigned := Result.Scan.Assigned;
             Inside.Scan.Output := Result.Scan.Output;
             Inside.Allow_Procedure_Calls := Result.Allow_Procedure_Calls;
+            Inside.Acquires_Protected := Result.Acquires_Protected;
             Inside.Scan.Reads := Result.Scan.Reads;
             Inside.Scan.Writes := Result.Scan.Writes;
             Inside.Scan.Direct_Uses := Result.Scan.Direct_Uses;
@@ -10699,6 +10947,7 @@ is
             Result.Scan.Reads := Inside.Scan.Reads;
             Result.Scan.Writes := Inside.Scan.Writes;
             Result.Scan.Direct_Uses := Inside.Scan.Direct_Uses;
+            Result.Acquires_Protected := Inside.Acquires_Protected;
             Result.Scan.Called_Uses := Inside.Scan.Called_Uses;
             Result.Scan.Output_On_Invalid := Inside.Scan.Output_On_Invalid;
             if Scalars.Is_Empty (Bounds) then Result.Scan.Facts := Input.Scan.Facts;
@@ -10785,7 +11034,7 @@ is
       Mark : Package_Type_Result;
       Index : Packages.Routine_Count_Type;
       First, Last, Value_First, Value_After, Following, Before : Literal_Position;
-      Initialized : Boolean := False;
+      Initialized, Prefix_Acquires : Boolean := False;
    begin
       if Info.Completed >= Info.Routine_Count then Globals := Invalid_State; return; end if;
       Index := Info.Completed + 1;
@@ -10799,11 +11048,14 @@ is
       Frame := Routine_Frame (Text, Globals, Info, Index, Header.Position);
       if Frame.Position = 0 then Globals := Invalid_State; return; end if;
       declare
-         Catalog : constant Function_Catalog := Package_Catalog (Frame, Info, Item);
+         In_Action : constant Boolean := Index <= Info.Protected_Routine_Count;
+         Allows_Effects : constant Boolean := Item.Kind = Packages.Procedure_Routine and then not In_Action;
+         Catalog : constant Function_Catalog := Package_Catalog (Frame, Info, Item, In_Action);
       begin
          if Item.Kind = Packages.Function_Routine and then
            Take_Token (Text, Frame.Position, Left_Parenthesis) /= 0
          then
+            if In_Action then Globals := Invalid_State; return; end if;
             declare
                Context : constant Body_Context := (Context_Of ((Frame, False, False)) with delta Declaration_Count => 0);
                Value : constant Input_Result := Expression_Body
@@ -10847,13 +11099,28 @@ is
                      declare Context : constant Body_Context :=
                        (Context_Of ((Frame, False, False)) with delta Declaration_Count => 0);
                      begin
-                        declare Value : constant Input_Result := Read_Function_Input
-                          (Text, Context, Value_First, Initial_Flow (Context), Catalog,
-                           (Formal.Body_Name.First, Formal.Body_Name.After, Formal.Kind, Formal.Bounds, 0),
-                           Ordinary_Input, Array_Bindings.Empty_Values);
+                        declare
+                           Getter : constant Scalar_Expressions.Expression_Result := Read_User_Call
+                             (Text, Context, Value_First, Initial_Flow (Context), Catalog, Formal.Kind,
+                              Ordinary_Input, Array_Bindings.Empty_Values, Protected_Getter => True);
                         begin
-                           Value_After := Value.After;
-                           Reads := Packages.Union (Reads, Value.Reads.State_Reads);
+                           if Getter.After /= 0 then
+                              if Formal.Kind = Functions.Integer_Kind and then
+                                (Scalars.Is_Empty (Getter.Bounds) or else not Included (Getter.Bounds, Formal.Bounds))
+                              then Globals := Invalid_State; return; end if;
+                              Value_After := Getter.After;
+                              Prefix_Acquires := True;
+                              Reads := Packages.Union (Reads, Getter.Reads.State_Reads);
+                           else
+                              declare Value : constant Input_Result := Read_Function_Input
+                                (Text, Context, Value_First, Initial_Flow (Context), Catalog,
+                                 (Formal.Body_Name.First, Formal.Body_Name.After, Formal.Kind, Formal.Bounds, 0),
+                                 Ordinary_Input, Array_Bindings.Empty_Values);
+                              begin
+                                 Value_After := Value.After;
+                                 Reads := Packages.Union (Reads, Value.Reads.State_Reads);
+                              end;
+                           end if;
                         end;
                      end;
                      Following := Take_Token (Text, Value_After, Semicolon);
@@ -10878,14 +11145,15 @@ is
             if not Valid_State (Text, Frame) then Globals := Invalid_State; return; end if;
             declare
                Context : constant Body_Context :=
-                 (Context_Of ((Frame, Initialized, False), Procedure_Effects => Item.Kind = Packages.Procedure_Routine)
+                 (Context_Of ((Frame, Initialized, False), Procedure_Effects => Allows_Effects)
                     with delta Declaration_Count => 0);
                Input : Application_Scan := Application_Of (Body_Of
-                 ((Frame, Initialized, False), Procedure_Effects => Item.Kind = Packages.Procedure_Routine));
+                 ((Frame, Initialized, False), Procedure_Effects => Allows_Effects));
                Input_Count : constant Scalar_Expressions.Binding_Count := Input.Count;
                Result : Application_Scan (Input_Count);
             begin
-               Input.Allow_Procedure_Calls := Item.Kind = Packages.Procedure_Routine;
+               Input.Allow_Procedure_Calls := Allows_Effects;
+               Input.Acquires_Protected := Prefix_Acquires;
                Input.Scan.Reads.State_Reads := Reads;
                Result := Application_Tail (Text, Context, Input,
                  (if Item.Kind = Packages.Function_Routine then Return_Only else End_Only),
@@ -10917,6 +11185,7 @@ is
                Item.May_Read := Result.Scan.Reads.State_Reads;
                Item.May_Write := Result.Scan.Writes;
                Item.Assigned := Result.Scan.Assigned;
+               Item.Acquires_Protected := Result.Acquires_Protected;
             end;
          end if;
          Item.Body_After := Following;
@@ -10926,6 +11195,63 @@ is
          Globals.Position := Following;
       end;
    end Package_Completion_At;
+
+   procedure Protected_Body_At
+     (Text : String; Outer : in out Parser_State; Info : in out Packages.Metadata)
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Valid_State (Text, Outer),
+       Post => Valid_State (Text, Outer)
+         and then (Outer.Position = 0 or else Outer.Position > Outer.Position'Old)
+   is
+      First : constant Literal_Position := Skip_At
+        (Text, Package_Word (Text, Package_Word (Text, Outer.Position, "protected"), "body"));
+      Last : constant Literal_Position := Name_After (Text, First);
+      Inner : Parser_State := (Outer with delta Position => Take_Token (Text, Last, Is_Keyword));
+      Name : Packages.Name_Span;
+      Cell : Packages.State_Declaration;
+      Before, End_First, End_After : Literal_Position;
+   begin
+      if Inner.Position = 0 or else not Packages.Same_Name (Text, (First, Last), Info.Protected_Object)
+        or else Info.Protected_State_Count = 0 or else Info.Protected_State_Count /= Info.State_Count
+        or else Info.Protected_Routine_Count = 0 or else Info.Protected_Routine_Count > Info.Routine_Count
+        or else Info.Completed /= 0
+      then Outer := Invalid_State; return; end if;
+      Info.Protected_Body_Name := (First, Last);
+      --  The original spec supplies the identity and declared (not initial) range
+      --  of every component. Only the temporary operation frame exposes these cells.
+      for I in 1 .. Info.Protected_Routine_Count loop
+         pragma Loop_Invariant (Valid_State (Text, Inner) and then Inner.Position > 0);
+         Name := Info.Routines (I).Spec_Name;
+         if not Packages.Valid_Name (Text, Name) then Outer := Invalid_State; return; end if;
+         Inner := Hide_Outer (Text, Inner, Info, Name);
+         if Inner.Position = 0 then Outer := Invalid_State; return; end if;
+      end loop;
+      for I in 1 .. Info.Protected_State_Count loop
+         pragma Loop_Invariant (Valid_State (Text, Inner) and then Inner.Position > 0);
+         Cell := Info.States (I);
+         if not Packages.Valid_Name (Text, Cell.Name) then Outer := Invalid_State; return; end if;
+         Inner := Hide_Outer (Text, Inner, Info, Cell.Name);
+         if Inner.Position = 0 then Outer := Invalid_State; return; end if;
+         Append_Package_Formal (Inner, Cell.Name,
+           (Cell.Type_Name, Cell.Type_Name.After, Cell.Kind, Cell.Declared_Bounds, Cell.Type_Identity),
+           Procedures.Input_Output);
+         if Inner.Position = 0 or else not Valid_State (Text, Inner) then Outer := Invalid_State; return; end if;
+      end loop;
+      while Info.Completed < Info.Protected_Routine_Count loop
+         pragma Loop_Invariant (Valid_State (Text, Inner) and then Inner.Position > 0);
+         pragma Loop_Variant (Increases => Info.Completed);
+         Before := Inner.Position;
+         Package_Completion_At (Text, Inner, Info);
+         if Inner.Position <= Before then Outer := Invalid_State; return; end if;
+      end loop;
+      End_First := Skip_At (Text, Take_Token (Text, Inner.Position, End_Keyword));
+      End_After := Name_After (Text, End_First);
+      Info.Protected_Body_End := (End_First, End_After);
+      Before := Take_Token (Text, End_After, Semicolon);
+      if Before <= Outer.Position or else not Packages.Same_Name (Text, Info.Protected_Object, Info.Protected_Body_End)
+      then Outer := Invalid_State; else Outer.Position := Before; end if;
+   end Protected_Body_At;
 
    procedure Package_Body_At
      (Text : String; Exports : Parser_State; Info : in out Packages.Metadata;
@@ -10950,6 +11276,10 @@ is
       Info.Body_Name_After := Last;
       Globals.Position := Spark_Pragma_After (Text, Take_Token (Text, Last, Is_Keyword));
       if Globals.Position = 0 then return; end if;
+      if Info.Protected_Object /= Packages.No_Name then
+         Protected_Body_At (Text, Globals, Info);
+         if Globals.Position = 0 then return; end if;
+      end if;
       while Take_Token (Text, Globals.Position, Function_Keyword) = 0
         and then Take_Token (Text, Globals.Position, Procedure_Keyword) = 0
         and then Take_Token (Text, Globals.Position, End_Keyword) = 0
@@ -10961,12 +11291,7 @@ is
          Object := Package_Object_At (Text, Globals, Info);
          if Object.Frame.Position <= Before or else Object.Constant_Object then return; end if;
          Info.State_Count := Info.State_Count + 1;
-         Info.States (Info.State_Count) :=
-           (Name => Object.Name, Kind => Object.Mark.Kind,
-            Type_Name => Object.Mark.Name, Type_Identity => Object.Mark.Identity,
-            Declared_Bounds => Object.Mark.Bounds, Initial_Bounds => Object.Initial_Bounds,
-            Initializer_First => Object.Init_First, Initializer_After => Object.Init_After,
-            Boolean_Initial => Object.Boolean_Value);
+         Info.States (Info.State_Count) := State_Declaration (Object);
          Globals := Object.Frame;
       end loop;
       while Info.Completed < Info.Routine_Count loop
@@ -11047,12 +11372,14 @@ is
       pragma Assert (Static => Info.Units (Units.Main_Body).First <= Text'Last + 1);
       Context_Clauses : constant Names.Context_Result := Names.Read_Context
         (Text, Sources.Units (Units.Main_Body).First, Info.Name_First, Info.Name_After);
+      Declaration : Packages.Name_Span;
       Frame : Parser_State;
       Start, Following : Literal_Position;
    begin
       if not Same_Package_Spelling (Text, Info, Imported) or else Context_Clauses.After = 0 then return Invalid_Analysis; end if;
-      Start := Spark_Pragma_After (Text, Take_Token (Text, Take_Token (Text,
-        Take_Token (Text, Context_Clauses.After, Procedure_Keyword), Main_Name), Is_Keyword));
+      Declaration.First := Skip_At (Text, Take_Token (Text, Context_Clauses.After, Procedure_Keyword));
+      Declaration.After := Take_Token (Text, Declaration.First, Main_Name);
+      Start := Spark_Pragma_After (Text, Take_Token (Text, Declaration.After, Is_Keyword));
       if Start = 0 then return Invalid_Analysis; end if;
       Frame := Imported_Frame (Text, Exports, Info, Start);
       if Context_Clauses.Arguments_With then
@@ -11087,7 +11414,9 @@ is
            or else Result.Scan.Output_On_Invalid or else not Paths.Completed (Result.Scan.Facts.Path)
            or else (Frame.Dynamic_First = 0 and then Names.Requires_Arguments (Result.Scan.Called_Uses))
          then return Invalid_Analysis; end if;
-         return (Accepted => True, Package_Info => Info,
+         return (Accepted => True, Package_Info =>
+           (if Info.Protected_Object = Packages.No_Name then Info else
+              (Info with delta Main_Name => Declaration, Main_Acquires_Protected => Result.Acquires_Protected)),
            Main_Functions => Frame.Functions, Main_Procedures => Frame.Procedures,
            Uses_Arguments => Frame.Dynamic_First /= 0,
            Main_Direct_Uses => Procedures.Unit_Uses (Owner_Uses, Frame.Procedures),
@@ -11145,6 +11474,8 @@ is
        Post => (if Analyze_Application'Result.Accepted then
          Units.Valid (Sources)
          and then Analyze_Application'Result.Package_Info.Units = Sources.Units
+         and then (if Analyze_Application'Result.Package_Info.Protected_Object /= Packages.No_Name then
+           Packages.Has_Main_Declaration (Sources.Pool (1 .. Sources.Used), Analyze_Application'Result.Package_Info))
          and then Packages.Complete_Metadata
            (Sources.Pool (1 .. Sources.Used), Analyze_Application'Result.Package_Info)
          and then Functions.Valid_Metadata
@@ -11172,6 +11503,8 @@ is
       then return Invalid_Analysis; end if;
       Result := Package_Main_At (Sources, Exports, Info);
       if not Result.Accepted or else Result.Package_Info.Units /= Sources.Units
+        or else (Result.Package_Info.Protected_Object /= Packages.No_Name
+          and then not Packages.Has_Main_Declaration (Sources.Pool (1 .. Sources.Used), Result.Package_Info))
         or else not Packages.Complete_Metadata (Sources.Pool (1 .. Sources.Used), Result.Package_Info)
         or else not Functions.Valid_Metadata (Sources.Pool (1 .. Sources.Used), Result.Main_Functions)
         or else not Procedures.Valid_Metadata (Sources.Pool (1 .. Sources.Used), Result.Main_Procedures)
