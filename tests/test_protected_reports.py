@@ -55,7 +55,7 @@ def source_inventory(case):
         calls[package + ".Later"] = (package + "." + step,)
     names = {singleton + ".Read", singleton + ".Increment", *(package + "." + proc for proc in procedures)}
     ordinary_functions = ()
-    if case == "production_other_checks":
+    if any("function Seed" in line for line in spec):
         ordinary_functions = ("Seed",)
         name = package + ".Seed"
         formals["Seed"] = ()
@@ -81,6 +81,8 @@ def source_inventory(case):
 
 
 class ProtectedReports(unittest.TestCase):
+    report_cases = tuple(CASES)
+
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
@@ -97,12 +99,12 @@ class ProtectedReports(unittest.TestCase):
         return audit_reports(path, UNITS, IMPORTS, **source_inventory(path.name))
 
     def test_all_original_report_sets(self):
-        for name in CASES:
+        for name in self.report_cases:
             with self.subTest(name=name):
                 self.assertEqual(self.audit(self.reports(name))["units"], 6)
 
     def test_populated_main_work_orders_with_and_without_a_ceiling(self):
-        for name, expected in (("production_other_checks", 0), ("production_ceiling_other_checks", 1)):
+        for name, expected in (("admitted_other_checks", 0), ("admitted_ceiling_other_checks", 1)):
             with self.subTest(case=name):
                 path = self.reports(name)
                 self.assertTrue((path / "main.gnat-json").is_file())
@@ -192,7 +194,7 @@ class ProtectedReports(unittest.TestCase):
     def test_an_unrelated_typed_subtree_cannot_supply_the_main_ceiling(self):
         for where in ("another_theory", "another_field", "loose_label"):
             with self.subTest(where=where):
-                path = self.reports("production_ceiling_other_checks")
+                path = self.reports("admitted_ceiling_other_checks")
                 model = path / "main.gnat-json"
                 tree = json.loads(model.read_text())
                 theory = next(t for t in tree["theory_declarations"] if t[4].lower() == "main__subprogram_def")
@@ -288,6 +290,11 @@ class ProtectedReports(unittest.TestCase):
 class NativeProtectedReports(ProtectedReports):
     """Run the same original sources and report mutations through the compiler policy."""
 
+    # These GNATprove controls use an interval spanning both signs with /= 0.
+    # Silver admits each corresponding single-sign source under admitted_*.
+    producer_only = ("production_other_checks", "production_ceiling_other_checks")
+    report_cases = sorted(CASES.keys() - set(producer_only))
+
     @classmethod
     def setUpClass(cls):
         build = tempfile.TemporaryDirectory(prefix="silver-protected-reports-")
@@ -314,13 +321,21 @@ end Probe;
             raise AssertionError(compiled.stdout + compiled.stderr)
         cls.probe = directory / "protected_report_probe"
 
-    def audit(self, path):
+    def observe(self, path):
         sources = CASES[path.name]["sources"]
         command = [self.probe, path, *(blob(sources[name]).decode("ascii") for name in
                                        ("protected_example.ads", "protected_example.adb", "main.adb"))]
         result = subprocess.run(command, capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stderr)
-        observations = result.stdout.splitlines()
+        return result.stdout.splitlines()
+
+    def test_producer_only_divisor_guards(self):
+        for name in self.producer_only:
+            with self.subTest(case=name):
+                self.assertEqual(self.observe(self.reports(name)), ["REJECTED"])
+
+    def audit(self, path):
+        observations = self.observe(path)
         self.assertEqual(len(observations), 3, (path.name, observations))
         self.assertIn(observations[0], ("REQUIRED", "NOT_REQUIRED", "UNRESOLVED"))
         try:
@@ -329,8 +344,7 @@ end Probe;
             self.assertTrue(observations[0] == "UNRESOLVED" or "FALSE" in observations[1:],
                             (path.name, observations))
             raise
-        unused = {"dead_wrapper", "production_dead_chain", "production_other_checks", "unused"}
-        expected = "NOT_REQUIRED" if path.name in unused else "REQUIRED"
+        expected = "REQUIRED" if CASES[path.name]["ceiling_records"] else "NOT_REQUIRED"
         self.assertEqual(observations, [expected, "TRUE", "TRUE"], path.name)
         return report
 

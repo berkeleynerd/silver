@@ -1,4 +1,134 @@
 {
+  "admitted_ceiling_other_checks": {
+    "build_artifacts": {
+      "b__main~1.ali": "3efbea8699ee41302f744d2b4b13eb89c2d6dcbc8565a1aece9b292b68669d41",
+      "main~1.ali": "91a8a06e05c56b44e0366ca0de8842af428e505372f3412debda6ce350f33c30",
+      "protected_example~1.ali": "8b1dd4b824a096d447dfbf2e26d141c38a3b11bcd9e05b3530b7beaf051a6cfd"
+    },
+    "ceiling_records": 1,
+    "configuration": "8978989088fe08d3632c5d73ec43ca0a4d4bb3ebffaed25e6816a0fea300e62d",
+    "project": "0c6af98ad551a7e5c37da12e2389abe20facc21269f8a7a3da78de1680129ba8",
+    "receipt_source_sha256": "17600f67f2467eaa58c541e5b00a285434af1543bc3c99a98c6790bfa7c36d4b",
+    "reports": {
+      "gnatprove.out": "b4c4216860d86457c261d01dcdf2c0166481d68f4d8f38b221408e3a62840a91",
+      "gnatprove.sarif": "e7903428c8fcf60801997f7361ebd02154c9259d8b4d79650110d0af9fdb9319",
+      "main.gnat-json": "2aa2b9d8dc3b08c50dd611d7bc8743a3385cad0bdc824fcd0d58244ae0d805d8",
+      "main~1.ali": "2ed397215cc0b74408c760b9fea04c8a4f7ccdd28b3d72b818f57d8d2ae3910e",
+      "main~1.spark": "f4b75374b393fcae2218e820f71e1f9a42e2719d1ee4f235ff3c7fb35139a2a8",
+      "phase1/main~1.ali": "2ed397215cc0b74408c760b9fea04c8a4f7ccdd28b3d72b818f57d8d2ae3910e",
+      "phase1/protected_example~1.ali": "bd7dcdd3f9fcba4a9c0227354f65af36467340a33d7ee39a1bff6d9e55fea625",
+      "protected_example~1.ali": "bd7dcdd3f9fcba4a9c0227354f65af36467340a33d7ee39a1bff6d9e55fea625",
+      "protected_example~1.spark": "2faca9b84390c83d4a39cac3aefb6290018878aa7dce255d68f71f1ca12326b3",
+      "silver_arguments.spark": "c1ce3915b9229ee9ee10143a007c5f7a4e338ee2233db4c93eb3621bbb781f20",
+      "silver_io.spark": "4bef0c0b08683c9c0e3a5beb5970e2743a05183d6130e767804586ca7e399821",
+      "silver_output_libc.spark": "743567230d066775b8f2b7ac991899421f085f14762509fb0c64c35e594f826e",
+      "silver_runtime.spark": "a0c63254b251771d18f2f058dcbafa70a915cc4df0d20daf5c039a8b86eaa801"
+    },
+    "runs": {
+      "silver_run": {
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.tools/linux-x86_64/alr/bin/alr",
+          "-s",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.tools/linux-x86_64/alire/settings",
+          "-C",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.silver/linux-x86_64/toolchain",
+          "-n",
+          "--no-tty",
+          "exec",
+          "--",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.silver/linux-x86_64/compiler/bin/silver",
+          "run",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.silver/linux-x86_64/protected-original-controls/admitted_ceiling_other_checks/main.adb"
+        ],
+        "cpu_affinity": [
+          2
+        ],
+        "duration_seconds": 37.494226033,
+        "returncode": 0,
+        "run_id": "20261211T054017-abe65d8396f5",
+        "transcript": "138cf303ad45e7d05fde24b57db6c5aed378aa1fe06d47a45c52539be6d222bd",
+        "workers": 1
+      }
+    },
+    "runtime_sources": {
+      "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    },
+    "sources": {
+      "main.adb": "aea10218cb6aa8fea38878d084b6899df38b2de1f1f24b4e7444a82ec0ac525f",
+      "protected_example.adb": "8836012d4ee0f239473f6ad07e736922cf213561e35e051589be6371746195f3",
+      "protected_example.ads": "6e8b5fb88b094678dc85d0e5cc114f350fae9bb0d19d766b806ea449bf889e02"
+    }
+  },
+  "admitted_other_checks": {
+    "build_artifacts": {
+      "b__main~1.ali": "96ee0c02b787dac6798a5549699cc1ec93daae4750226f4ddc5231c4683162b7",
+      "main~1.ali": "099fa6407ca0db0074f4e07f63a420a39928095504840f73ea6d08987e5511dc",
+      "protected_example~1.ali": "c1eb87dcc8f4a5c06b4db1a11695309cc9e47081aa75085e02d10a3df09a87bd"
+    },
+    "ceiling_records": 0,
+    "configuration": "8978989088fe08d3632c5d73ec43ca0a4d4bb3ebffaed25e6816a0fea300e62d",
+    "project": "0c6af98ad551a7e5c37da12e2389abe20facc21269f8a7a3da78de1680129ba8",
+    "receipt_source_sha256": "17600f67f2467eaa58c541e5b00a285434af1543bc3c99a98c6790bfa7c36d4b",
+    "reports": {
+      "gnatprove.out": "edd47d949c66b50f05661dca8e635abc61eca1c478b0721e6533214004265fc3",
+      "gnatprove.sarif": "f0bf008d5a84d4ab51e5d7f08b366ddc38e75c16f3511d1153a69f3f608461e0",
+      "main.gnat-json": "f51929a29957b7814380ed95ac46f70381e6d2dd2b54e9e8e9bcaf54e090d2ba",
+      "main~1.ali": "a81dd71902287d19506d49b537af756d1150c8f110b8114c686e4155e6f28064",
+      "main~1.spark": "a18d89f8fecd21850415ef5ec94a3c4d414457bd7e6dc562a36171927ddf3033",
+      "phase1/main~1.ali": "a81dd71902287d19506d49b537af756d1150c8f110b8114c686e4155e6f28064",
+      "phase1/protected_example~1.ali": "43fc37f8a7e6d0e9c5b128213341f0cc8311557b1b4c58b3a8caa8563cfcf86a",
+      "protected_example~1.ali": "43fc37f8a7e6d0e9c5b128213341f0cc8311557b1b4c58b3a8caa8563cfcf86a",
+      "protected_example~1.spark": "53aa2fa965f329563d6221df77db4b98fe5290d285660d369b67dfc668b9a1d0",
+      "silver_arguments.spark": "a697872ddeebb73eb72ec1d45c33435f761bf0ee7a92e48254d66152e6d9da8b",
+      "silver_io.spark": "5ed83f7e673fa44a64035e9f846b776161123641e724fa28885087268359b65f",
+      "silver_output_libc.spark": "8953c5f9793b89af430caeddf1bf437472914a7884ceb33e53d7b55965648fc7",
+      "silver_runtime.spark": "83a61235577cd1795669f5c1d024386275b2a2dac6f197434806ca6f102621de"
+    },
+    "runs": {
+      "silver_run": {
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.tools/linux-x86_64/alr/bin/alr",
+          "-s",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.tools/linux-x86_64/alire/settings",
+          "-C",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.silver/linux-x86_64/toolchain",
+          "-n",
+          "--no-tty",
+          "exec",
+          "--",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.silver/linux-x86_64/compiler/bin/silver",
+          "run",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.silver/linux-x86_64/protected-original-controls/admitted_other_checks/main.adb"
+        ],
+        "cpu_affinity": [
+          2
+        ],
+        "duration_seconds": 53.846044757,
+        "returncode": 0,
+        "run_id": "20261211T053907-3e8a592760f0",
+        "transcript": "25a018281f40647fce23987f960ec0f548f9dc2f725a67f9d833d29d52e6a6f3",
+        "workers": 1
+      }
+    },
+    "runtime_sources": {
+      "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    },
+    "sources": {
+      "main.adb": "f4e7c20120d3cb7a7cf9070b019b0e404727baf6e95b22f12cb0e33d29eca537",
+      "protected_example.adb": "6c03ed4bebe6b58aa45e78cfd83e91e5c1f5f0fda0a9bebf53342241d7dfcb50",
+      "protected_example.ads": "a454e52b009e338fd8a9dd665af7ac4e4f4c15ed9a8c99d452b2ddbbbded7b88"
+    }
+  },
   "dead_direct": {
     "build_artifacts": {
       "b__main~1.ali": "649b6e408268462c74fb5d22ab35167b0915e68ca73fbf71c5157ef6aab4bd58",
@@ -711,6 +841,71 @@
         "returncode": 0,
         "run": "20261211T043113-d97c8ab90a6c"
       }
+    },
+    "sources": {
+      "main.adb": "6f9a9a4edc43ca189a616757b8f40f62d35bb115abfb4a57b82130266231b0e2",
+      "protected_example.adb": "8836012d4ee0f239473f6ad07e736922cf213561e35e051589be6371746195f3",
+      "protected_example.ads": "6e8b5fb88b094678dc85d0e5cc114f350fae9bb0d19d766b806ea449bf889e02"
+    }
+  },
+  "integrated_getter": {
+    "build_artifacts": {
+      "b__main~1.ali": "83717cc7d3d8adc0c69b42d187c304ad31b5ea4ea46d70821b330d8d852e2600",
+      "main~1.ali": "ed8484a72ec3eebd3d41626943f39e53d82f5b4e5c6bbb122021891b357ee5dd",
+      "protected_example~1.ali": "7e0f9963737d0f63fcd77ceaeae792d1e067e846e637ffed2524bfc44a9e7339"
+    },
+    "ceiling_records": 1,
+    "configuration": "8978989088fe08d3632c5d73ec43ca0a4d4bb3ebffaed25e6816a0fea300e62d",
+    "project": "0c6af98ad551a7e5c37da12e2389abe20facc21269f8a7a3da78de1680129ba8",
+    "receipt_source_sha256": "4ab0188a5e082e6a01c9ea3a8087b25301207fa51102d86cd7ebfdfb25c393ee",
+    "reports": {
+      "gnatprove.out": "26a0d55d00f6261b88ef8e7d465f9714611a11758a0353199d60c1eea1b0ea51",
+      "gnatprove.sarif": "8213162f9499d6596bf3a6834c90256cd3bf703bde3fe84262f861b7eb52ac3c",
+      "main.gnat-json": "2e34740fcdeea39556507244578c0d8a91ce43e7e9765c682fd916f0c6a48ca7",
+      "main~1.ali": "0554a527a51a1bc1deccb157561a79959fbfa9498e23627b9625f2a57a169de7",
+      "main~1.spark": "f7a43386fb2adff3261d6672f55e0cba5fada9ac90330ecaa3b612ab2f2454da",
+      "phase1/main~1.ali": "0554a527a51a1bc1deccb157561a79959fbfa9498e23627b9625f2a57a169de7",
+      "phase1/protected_example~1.ali": "2440389ea8eb59a00f333c86801b5269930dca4a47d9bf9d2e9f4f490fdd3007",
+      "protected_example~1.ali": "2440389ea8eb59a00f333c86801b5269930dca4a47d9bf9d2e9f4f490fdd3007",
+      "protected_example~1.spark": "463ad158b696a98d768fa99f843603e2422d27d4afef22255506a11f1d886529",
+      "silver_arguments.spark": "be4e6c2946289d0ac9d6a0f8ec8aa489077bb813cd9a2ba6c80fb028ae733047",
+      "silver_io.spark": "c117a9ca6c038cb8fce4f4af79c6634ad4e162cd8c025f11dc9656616bfd6a61",
+      "silver_output_libc.spark": "3813f18e24bcc50613f9b0ba80037b8cf08ea0390761661341e095728a396d27",
+      "silver_runtime.spark": "492245f7436498200259f2bc261fcf0be4f43829a416cc8686a5c065e7bfb601"
+    },
+    "runs": {
+      "silver_run": {
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.tools/linux-x86_64/alr/bin/alr",
+          "-s",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.tools/linux-x86_64/alire/settings",
+          "-C",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.silver/linux-x86_64/toolchain",
+          "-n",
+          "--no-tty",
+          "exec",
+          "--",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.silver/linux-x86_64/compiler/bin/silver",
+          "run",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.silver/linux-x86_64/protected-original-controls/getter/main.adb"
+        ],
+        "cpu_affinity": [
+          2
+        ],
+        "duration_seconds": 20.539006908,
+        "returncode": 0,
+        "run_id": "20261211T052850-3ebe9f778c6a",
+        "transcript": "bb6f186a137b7c8d872a834ec97e9ca1211880d2c5a781e89e2474ba4fe95fc8",
+        "workers": 1
+      }
+    },
+    "runtime_sources": {
+      "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
     },
     "sources": {
       "main.adb": "6f9a9a4edc43ca189a616757b8f40f62d35bb115abfb4a57b82130266231b0e2",
