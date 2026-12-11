@@ -52,7 +52,7 @@ class LibraryPackageTests(unittest.TestCase):
 
     def compile(self, source: bytes, *, specification: bytes = SPEC,
                 body: bytes = BODY, expected: bytes = b'', kind: str = 'assigned',
-                package: dict | None = None) -> Path:
+                package: dict | None = None, snapshot_stem: str = 'p') -> Path:
         self.write(source, specification, body)
         result = invoke('compile', self.source)
         self.assertEqual(result.returncode, 0, result.stdout)
@@ -63,11 +63,12 @@ class LibraryPackageTests(unittest.TestCase):
             executable = ROOT / executable
         workspace = executable.parent.parent
         self.addCleanup(shutil.rmtree, workspace)
-        for name, data in (('main.adb', source), ('p.ads', specification), ('p.adb', body)):
+        for name, data in (('main.adb', source), (snapshot_stem + '.ads', specification),
+                           (snapshot_stem + '.adb', body)):
             self.assertEqual((workspace / name).read_bytes(), data)
         project = (workspace / 'program.gpr').read_text()
-        self.assertIn('"p.ads"', project)
-        self.assertIn('"p.adb"', project)
+        self.assertIn(f'for Spec ("{self.specification.stem}") use "{snapshot_stem}.ads" at 1;', project)
+        self.assertIn(f'for Body ("{self.specification.stem}") use "{snapshot_stem}.adb" at 1;', project)
         reports = list(workspace.rglob('gnatprove.sarif'))
         self.assertEqual(len(reports), 1)
         if package is None:
@@ -79,7 +80,7 @@ class LibraryPackageTests(unittest.TestCase):
                        'assigned': True}
         statistics = audit_reports(
             reports[0].parent,
-            {'main', 'p', 'silver_io', 'silver_output_libc', 'silver_arguments', 'silver_runtime'},
+            {'main', self.specification.stem, 'silver_io', 'silver_output_libc', 'silver_arguments', 'silver_runtime'},
             {'silver_output_libc', 'silver_runtime'}, application_kind=kind,
             indexed_main=True, application_package=package, indexed_packages=True)
         self.assertEqual(statistics['units'], 6)
@@ -96,6 +97,24 @@ class LibraryPackageTests(unittest.TestCase):
         self.compile(main(b'X:P.Small:=0;',
                           b'P.Reset;for I in 1..12 loop P.Increment;end loop;'
                           b"X:=P.Read;Silver_IO.Put_Line(Integer'Image(X));"), expected=b' 9\n')
+
+    def test_long_logical_name_and_package_named_like_the_workspace_alias(self) -> None:
+        sample = ROOT / 'samples' / 'package_counter'
+        for name in ('P' + 'a' * 247, 'Pkg_Unit'):
+            with self.subTest(name=name):
+                self.specification = self.directory / (name.lower() + '.ads')
+                self.body = self.directory / (name.lower() + '.adb')
+                def renamed(filename: str) -> bytes:
+                    return (sample / filename).read_bytes().replace(b'Counter', name.encode('ascii'))
+
+                self.compile(renamed('main.adb'), specification=renamed('counter.ads'),
+                             body=renamed('counter.adb'), expected=b' 9\n', snapshot_stem='pkg_unit',
+                             package={'name': name, 'functions': ('Read',),
+                                      'procedures': {'Reset': (), 'Increment': ()},
+                                      'formals': {'Reset': (), 'Increment': (), 'Read': ()},
+                                      'states': ('Value',),
+                                      'writes': {'Reset': ('Value',), 'Increment': ('Value',)},
+                                      'assigned': True})
 
     def test_unused_routines_and_package_state_remain_in_complete_audit(self) -> None:
         self.compile(main(), kind='static')

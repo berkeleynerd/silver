@@ -616,8 +616,13 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                 "application: invalid package write effects")
     require(not indexed_packages or application_package is not None,
             "indexed package reports require a source package inventory")
-    # Indexed naming changes artifacts and summary names, never original origins.
-    report_names = {unit: (f"{unit}~1.spark" if (indexed_main and unit == "main")
+    # One selected package shares the fresh workspace with Main and the fixed
+    # runtime. The project maps its logical unit to this physical source stem.
+    package_stem = package_unit
+    if indexed_packages and len(package_unit) > 64:
+        package_stem = "pkg_unit"
+    source_stems = {unit: package_stem if unit == package_unit else unit for unit in expected_units}
+    report_names = {unit: (f"{source_stems[unit]}~1.spark" if (indexed_main and unit == "main")
                            or (indexed_packages and unit == package_unit) else f"{unit}.spark")
                     for unit in expected_units}
     require({path.name for path in report_dir.glob("*.spark")} == set(report_names.values()),
@@ -661,7 +666,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
     all_callable_names = main_inventory["callable_names"] | (
         package_inventory["callable_names"] if package_inventory is not None else set())
     has_callables = bool(all_callable_names) or application_package is not None
-    application_files = {"main.adb"} | ({package_unit + ".ads", package_unit + ".adb"}
+    application_files = {"main.adb"} | ({package_stem + ".ads", package_stem + ".adb"}
                                       if package_unit is not None else set())
     if application_kind is not None:
         require("main" in expected_units, "application audit requires Main")
@@ -687,12 +692,13 @@ def audit_reports(report_dir: Path, expected_units: set[str],
     summaries = {summary_units[name]: counts for name, counts in summaries_by_report.items()}
     for unit, report in reports.items():
         for key, entity in report.get("entities", {}).items():
-            if any(Path(location["file"]).stem == unit for location in entity.get("sloc", [])):
+            if any(Path(location["file"]).stem == source_stems[unit] for location in entity.get("sloc", [])):
                 owned_names.add(entity["name"])
                 owned_locations.setdefault(entity["name"], set()).update(
                     Path(location["file"]).name for location in entity["sloc"])
     for unit in sorted(expected_units):
         report = reports[unit]
+        source_stem = source_stems[unit]
         require(report.get("progress") == "PROGRESS_PROOF", f"{unit}: proof phase incomplete")
         require(report.get("stop_reason") == "STOP_REASON_NONE", f"{unit}: analysis stopped early")
         entities = report.get("entities")
@@ -716,8 +722,8 @@ def audit_reports(report_dir: Path, expected_units: set[str],
             callable_names = inventory["callable_names"]
             source_formals = inventory["source_formals"]
             callable_spelling = inventory["spelling"]
-            declaration_file = unit + (".ads" if package_report else ".adb")
-            implementation_file = unit + ".adb"
+            declaration_file = source_stem + (".ads" if package_report else ".adb")
+            implementation_file = source_stem + ".adb"
             root_name = package_unit if package_report else "main"
             main_entities = {key: value for key, value in entities.items()
                              if value.get("name", "").lower() == root_name}
@@ -759,7 +765,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
             main_key, main = next(iter(main_entities.items()))
             for key, item in entities.items():
                 filename = (declaration_file if key in application_entities
-                            else package_unit + ".ads" if key in imported_package_entities
+                            else package_stem + ".ads" if key in imported_package_entities
                             else callees[item["name"]])
                 require(isinstance(item.get("sloc"), list) and len(item["sloc"]) == 1
                         and all(location.get("file") == filename
@@ -788,7 +794,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                     f'is set by "{callee}" but not used after the call'
                     for callee, states in package_writes.items() for state in states}
         own_entities, imports, vendor = audit_unit_coverage(
-            unit, entities, coverage, summaries[unit],
+            source_stem, entities, coverage, summaries[unit],
             TRUSTED_IMPORT_ENTITIES[unit] if unit in trusted_import_units else set(),
             vendor_entities.get(unit, set()))
         stats["imported_entities"] += imports
@@ -863,7 +869,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                             and record.get("severity") == "warning"
                             and record.get("how_proved") == "trivial"
                             and isinstance(record.get("file"), str)
-                            and ((application and record.get("file") == unit + ".adb")
+                            and ((application and record.get("file") == source_stem + ".adb")
                                  or (application_kind is None
                                      and record.get("file") in OPERATOR_REASSOCIATION_SOURCES.get(unit, set())))
                             and type(record.get("line")) is int and record["line"] > 0
@@ -885,7 +891,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                             and record.get("rule") == "array-initialization"
                             and record.get("severity") == "warning"
                             and record.get("how_proved") == "trivial"
-                            and record.get("file") == unit + ".adb"
+                            and record.get("file") == source_stem + ".adb"
                             and type(record.get("line")) is int and record["line"] > 0
                             and type(record.get("col")) is int and record["col"] > 0
                             and record.get("message") == {"text": ARRAY_INITIALIZATION_ADVISORY_TEXT}

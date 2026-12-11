@@ -143,6 +143,7 @@ procedure Silver with SPARK_Mode => On is
          Package_Name : constant String :=
            (if Package_Mode then Lower_Name (Source
              (Analysis.Package_Info.Name_First .. Analysis.Package_Info.Name_After - 1)) else "");
+         Package_Stem : constant String := Package_Reports.Package_Stem (Package_Name);
          Package_Context : constant Package_Reports.Context :=
            (if Package_Mode then Package_Reports.For_Package (Analysis.Package_Info)
             else Package_Reports.Empty_Context);
@@ -182,9 +183,9 @@ procedure Silver with SPARK_Mode => On is
            (if Analysis.Package_Info.Assigned then Silver_Library_Reports.Assigned_Output
             else Silver_Library_Reports.Static_Output);
          Snapshot : constant String := Directory & "/main.adb";
-         Specification_Snapshot : constant String := Directory & "/" & Package_Name & ".ads";
-         Body_Snapshot : constant String := Directory & "/" & Package_Name & ".adb";
-         Package_Report_Name : constant String := Directory & "/obj/gnatprove/" & Package_Name & "~1.spark";
+         Specification_Snapshot : constant String := Directory & "/" & Package_Stem & ".ads";
+         Body_Snapshot : constant String := Directory & "/" & Package_Stem & ".adb";
+         Package_Report_Name : constant String := Directory & "/obj/gnatprove/" & Package_Stem & "~1.spark";
          Project : constant String := Directory & "/program.gpr";
          Configuration_Name : constant String := "ravenscar.adc";
          Configuration_Path : constant String := Directory & "/" & Configuration_Name;
@@ -205,7 +206,7 @@ procedure Silver with SPARK_Mode => On is
            "   for Source_Dirs use (""."");" & LF &
            (if Output_Mode then
              "   for Source_Files use (""main.adb"", " &
-             (if Package_Mode then """" & Package_Name & ".ads"", """ & Package_Name & ".adb"", " else "") &
+             (if Package_Mode then """" & Package_Stem & ".ads"", """ & Package_Stem & ".adb"", " else "") &
              """silver_io.ads"", ""silver_io.adb"", ""silver_output_libc.ads"", ""silver_arguments.ads"", ""silver_arguments.adb"", ""silver_runtime.ads"");" & LF
             else "   for Source_Files use (""main.adb"");" & LF) &
            "   for Main use (""main.adb"");" & LF &
@@ -217,8 +218,8 @@ procedure Silver with SPARK_Mode => On is
            "   package Naming is" & LF &
            "      for Body (""Main"") use ""main.adb"" at 1;" & LF &
            (if Package_Mode then
-             "      for Spec (""" & Package_Name & """) use """ & Package_Name & ".ads"" at 1;" & LF &
-             "      for Body (""" & Package_Name & """) use """ & Package_Name & ".adb"" at 1;" & LF
+             "      for Spec (""" & Package_Name & """) use """ & Package_Stem & ".ads"" at 1;" & LF &
+             "      for Body (""" & Package_Name & """) use """ & Package_Stem & ".adb"" at 1;" & LF
             else "") &
            "   end Naming;" & LF &
            (if Protected_Mode then
