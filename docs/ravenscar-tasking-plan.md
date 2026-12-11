@@ -59,6 +59,10 @@ with a shared final checkpoint for the selected combined capability.
 
 ## Protected object delivery
 
+The [protected-object design](protected-objects.md) specifies the proposed
+grammar, component domains, operation bodies, call sites and source obligations.
+The counter and mailbox sources in that design drive the application checks.
+
 [#417](https://github.com/berkeleynerd/silver/issues/417) owns library-level
 protected objects with initialized private Integer and Boolean state, nonblocking
 protected procedures and read-only protected functions. A bounded counter
