@@ -132,7 +132,9 @@ def Effect.render : Effect → List String
 
 def Effect.eval (ctx : Context) : Effect → ReadEffect
   | .aggregate mask watch query callees => ⟨mask.eval ctx, watch.eval ctx, query.eval ctx, callees.eval ctx⟩
-  | .localState body => body.eval {ctx with state := privateStateOf ctx.info ctx.watch,
+  | .localState body =>
+    body.eval {ctx with
+      state := privateStateOf ctx.info ctx.watch
       mayRead := (ctx.info.routineAt ctx.callee).mayRead}
 
 def Effect.wellFormed : Effect → Bool
