@@ -1,0 +1,130 @@
+{
+  "run": "20261211T010359-e1dc2647d707",
+  "host": "linux-x86_64",
+  "source_commit": "582016eecea2194f9de16a3a5b88e9bfebcebe8a",
+  "source_tree": "d1443f7257c58df64e4bc0792d4bcb6638b1040f",
+  "parent": "df23f3598b2b797e0544b5016a515aa02e8af8b1",
+  "proof_donor": "c54005c848eea3c7a59e11be119f6cd6a821359f",
+  "workers": 4,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "stack_kib": 16384,
+  "started": "2026-12-11T01:04:06.205291+00:00",
+  "finished": "2026-12-11T01:12:45.830308+00:00",
+  "duration_seconds": 519.574865295,
+  "prepared_fingerprint": "f3ec3ef3accc0ffe1e2a07bb27ab834c428be532612a49d6f00a7281a755ff86",
+  "verified_captured_inputs": 2906,
+  "verified_git_blobs": 2898,
+  "selector_sha256": "3eba64560346557410b67e53d853bd382baf5d46cb794d8bcff3a546ede8a94c",
+  "installed_binary_sha256": {
+    "silver": "84006c13d4af34be7a2358765f6c05bfc8ba328a1d35407d9f0e027fef70c79d",
+    "silver_image_adapter": "e61ba88f87df8f966784c3c88a29d9589dec0106f72a917df7f63ae8e9706ded"
+  },
+  "matched_native_objects": 44,
+  "managed_outcome": "success",
+  "managed_returncode": null,
+  "test_exit": 0,
+  "supervisor_exit": 0,
+  "lease_released": true,
+  "unittest": {
+    "methods": 57,
+    "seconds": 510.606
+  },
+  "footer": "OK",
+  "counts": {
+    "passed": 57
+  },
+  "nonpassing": {},
+  "prior_method_evidence": {
+    "original_suite_passes": 855,
+    "application_retry_passes": 7
+  },
+  "archive": "controls-582016eece.tar.gz",
+  "archive_sha256": "d9eee9360644828f4cb9488fd65133605a8a284042f4607a57be481c78052d33",
+  "members": {
+    "controls.log": {
+      "bytes": 9805,
+      "sha256": "29259480f12fbe4a25b2261260df66f6be285ed64fb4853ad388cfa78b9b67bb"
+    },
+    "exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "ids.json": {
+      "bytes": 15049,
+      "sha256": "35f1b82fa67dd8cb6f1365e7341f4849e4f7268776e0ec86e146f9e91a64deb3"
+    },
+    "isolation.json": {
+      "bytes": 7827,
+      "sha256": "5e62f284d80752b4cfac4f4f4296e92e824a9522d916e5063b76bf5b40cf12fe"
+    },
+    "method-identities.txt": {
+      "bytes": 5713,
+      "sha256": "3eba64560346557410b67e53d853bd382baf5d46cb794d8bcff3a546ede8a94c"
+    },
+    "preflight.json": {
+      "bytes": 43162,
+      "sha256": "164d80e2ceb40f42af48c3cb2b5bbd247cc435dd80b910bd3ca9efeb4d90d69d"
+    },
+    "summary.json": {
+      "bytes": 14551,
+      "sha256": "8918d55b5a29f572eb4db4846be19bd0832036a55ac62ab0b28e711bf04f29df"
+    },
+    "validation-inputs.json": {
+      "bytes": 6118,
+      "sha256": "0c8f3307e2dd978dfaccbbe8c73bc7f2f3e93b4b7246d0336c246a7eb4bd1afa"
+    },
+    "captured-input-check.json": {
+      "bytes": 2748,
+      "sha256": "7cf88fd7ee0e72b44c34410f45bc7a8a2042b80e2d0cc932ec6d8c9b49602f8c"
+    },
+    "live-affinity.json": {
+      "bytes": 931,
+      "sha256": "7aca7d2c8b886caa3ba59176cbccfb5da214b2b21e65b39f6cd506743fad9140"
+    },
+    "supervisor.log": {
+      "bytes": 106,
+      "sha256": "3cd9419ecc8d52b0b4417f8a0a0a87c7e30c041a8105d80782ea23bdc742348a"
+    },
+    "supervisor.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "started": {
+      "bytes": 21,
+      "sha256": "e9b1522295a26d5b23dbe442150128343abb23fce4e7e7372da794b0741bf214"
+    },
+    "finished": {
+      "bytes": 21,
+      "sha256": "cad2b8f3f5be43c3c4530c179d2c277859e0969248065ac7bd4e25d20ff9181d"
+    },
+    "events.jsonl": {
+      "bytes": 615026,
+      "sha256": "7bd4ab971f85fd84c1ce17e88778492610a0fbb9e20c7256403d1ad259f70d0e"
+    },
+    "native.log": {
+      "bytes": 9571,
+      "sha256": "187c46dc68071fd74a671747062e87ec5a5d0f3fe60876b9a2d3bb298470de33"
+    },
+    "launcher/final-native-controls.py": {
+      "bytes": 4349,
+      "sha256": "84a05b4a9ef167a9ff250dceb71a48926b206dce23db109bdfbd122a21f62ac7"
+    },
+    "launcher/verify-regression-identities.py": {
+      "bytes": 3705,
+      "sha256": "ce5e4bd1671bec16f3eb57ae66079d9222f62440c187c6c72b8ac480711521a3"
+    },
+    "launcher/private-regression-tmp.py": {
+      "bytes": 2814,
+      "sha256": "04b1a6889c1d89d1b832a2d78f7b725f33e5440b6f15f2d0717dfc120fe9d3b4"
+    },
+    "launcher/final-regression-snapshot.json": {
+      "bytes": 6487,
+      "sha256": "dc1b30f91f5a5aa558578227c9732b84d0d2de2f6bf214f76d2b4e97107cbb28"
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "repaired_report": "20261204T185041-e016bd2ea762",
+  "report_events_sha256": "60c43a27e430c7ca5bb3a076a4c18a71b1c39072c73c9ca3309486c0f9fa526d",
+  "changed_body": {
+    "file": "src/silver_library_reports.adb",
+    "name": "Permitted_Reference",
+    "line": 1129,
+    "old": "350b0a3833126d97ccf24fcbfdb32ea58573e3edd341ac7484bf1bbb7b42a7ae",
+    "new": "0728fce6153fa723b03e1b036531a01153d99a5e28b1571e88f68a31e8763ab2"
+  },
+  "current_report_spec_sha256": "d1f935be837c87614467977eadea0f47386b782238e22444538dde7b25632ecc",
+  "wrappers": {
+    "projection": {
+      "run": "20261204T174745-a2866281e7d1",
+      "selected_owners": {
+        "Silver_Report_Projection_Audit.Application": [
+          {
+            "name": "Silver_Report_Projection_Audit.Application",
+            "sloc": [
+              {
+                "column": 14,
+                "file": "silver_report_projection_audit.ads",
+                "line": 14
+              }
+            ],
+            "flow": 1,
+            "proof": 8
+          }
+        ],
+        "Silver_Report_Projection_Audit.Runtime": [
+          {
+            "name": "Silver_Report_Projection_Audit.Runtime",
+            "sloc": [
+              {
+                "column": 14,
+                "file": "silver_report_projection_audit.ads",
+                "line": 29
+              }
+            ],
+            "flow": 1,
+            "proof": 8
+          }
+        ]
+      },
+      "events_sha256": "93e086051021b39fde88efb7477b01a4e1f41693b31f73435fda58ad707a45aa",
+      "selected_native_sources": {
+        "src/silver_report_projection_audit.ads": {
+          "current": "95765f0cf62a8a4e660615f410b6ae3573d49b7686272d6ba911615397a37431",
+          "captured": "95765f0cf62a8a4e660615f410b6ae3573d49b7686272d6ba911615397a37431"
+        },
+        "src/silver_report_projection_audit.adb": {
+          "current": "84f062c037f168c0636a38a5160ddf43de887375b929af6a0d2bcca868904bf2",
+          "captured": "84f062c037f168c0636a38a5160ddf43de887375b929af6a0d2bcca868904bf2"
+        }
+      },
+      "coverage": {
+        "entity_count": 3,
+        "flow_checks": 2,
+        "proof_checks": 16
+      },
+      "source_changes_since_selection": [
+        "scripts/check_evidence.py",
+        "src/silver_library_reports.adb"
+      ],
+      "actual_report_assumptions": [
+        [
+          "Silver_Library_Reports.Application_Projection_Correspondence",
+          "CLAIM_AORTE"
+        ],
+        [
+          "Silver_Library_Reports.Application_Projection_Correspondence",
+          "CLAIM_EFFECTS"
+        ],
+        [
+          "Silver_Library_Reports.Application_Projection_Correspondence",
+          "CLAIM_POST"
+        ],
+        [
+          "Silver_Library_Reports.Application_Report_Policy",
+          "CLAIM_AORTE"
+        ],
+        [
+          "Silver_Library_Reports.Application_Report_Policy",
+          "CLAIM_EFFECTS"
+        ],
+        [
+          "Silver_Library_Reports.Runtime_Projection_Correspondence",
+          "CLAIM_AORTE"
+        ],
+        [
+          "Silver_Library_Reports.Runtime_Projection_Correspondence",
+          "CLAIM_EFFECTS"
+        ],
+        [
+          "Silver_Library_Reports.Runtime_Projection_Correspondence",
+          "CLAIM_POST"
+        ],
+        [
+          "Silver_Library_Reports.Runtime_Report_Policy",
+          "CLAIM_AORTE"
+        ],
+        [
+          "Silver_Library_Reports.Runtime_Report_Policy",
+          "CLAIM_EFFECTS"
+        ],
+        [
+          "Silver_Library_Reports.Unbounded_Application_Report_Policy",
+          "CLAIM_AORTE"
+        ],
+        [
+          "Silver_Library_Reports.Unbounded_Application_Report_Policy",
+          "CLAIM_EFFECTS"
+        ],
+        [
+          "Silver_Library_Reports.Unbounded_Runtime_Report_Policy",
+          "CLAIM_AORTE"
+        ],
+        [
+          "Silver_Library_Reports.Unbounded_Runtime_Report_Policy",
+          "CLAIM_EFFECTS"
+        ]
+      ],
+      "raw_report_sha256": "5a92b5b115d08c8942b2f104bc93672a7df532b614939c80fb38bf930c699d2a",
+      "retained_why3_inputs": {
+        "workspace/silver_report_projection_audit__application.gnat-json": {
+          "sha256": "9cbab54194e9e1aa77643abe48f9a51662998e321f8d4192f7200fbd234ca619",
+          "bytes": 4469426,
+          "report_ads_mentions": 17,
+          "report_adb_mentions": 0,
+          "permitted_reference_mentions": 0
+        },
+        "workspace/silver_report_projection_audit__runtime.gnat-json": {
+          "sha256": "cb27db0119754d57f2262433ade2dff4c9797e35d16ea0b01d9867ede49885df",
+          "bytes": 4435048,
+          "report_ads_mentions": 11,
+          "report_adb_mentions": 0,
+          "permitted_reference_mentions": 0
+        }
+      }
+    },
+    "caller": {
+      "run": "20261204T174844-ddd068d345b9",
+      "selected_owners": {
+        "Silver_Libraries.Check_Proof_Evidence": [
+          {
+            "name": "Silver_Libraries.Check_Proof_Evidence",
+            "sloc": [
+              {
+                "column": 14,
+                "file": "silver_libraries.ads",
+                "line": 59
+              }
+            ],
+            "flow": 17,
+            "proof": 9
+          }
+        ]
+      },
+      "events_sha256": "f73c5e06df50242732ab0839ac0174487b22c7bf705c769f6baf99f3cd40cf9d",
+      "selected_native_sources": {
+        "src/silver_libraries.ads": {
+          "current": "61c51fc34d9b91fef714ed8454f95d4fcbc9d293afe36323e3bc432046ed9036",
+          "captured": "61c51fc34d9b91fef714ed8454f95d4fcbc9d293afe36323e3bc432046ed9036"
+        },
+        "src/silver_libraries.adb": {
+          "current": "1f5e1fe3517466c7bd158d017194a7e31f0dfa8b0cd7c1202b67ab65cc3499ea",
+          "captured": "1f5e1fe3517466c7bd158d017194a7e31f0dfa8b0cd7c1202b67ab65cc3499ea"
+        }
+      },
+      "coverage": {
+        "entity_count": 1,
+        "flow_checks": 17,
+        "proof_checks": 9,
+        "subprograms": [
+          "Silver_Libraries.Check_Proof_Evidence"
+        ]
+      },
+      "source_changes_since_selection": [
+        "scripts/check_evidence.py",
+        "src/silver_library_reports.adb"
+      ],
+      "actual_report_assumptions": [
+        [
+          "Silver_Library_Reports.Complete_Runtime_Proof",
+          "CLAIM_AORTE"
+        ],
+        [
+          "Silver_Library_Reports.Complete_Runtime_Proof",
+          "CLAIM_EFFECTS"
+        ],
+        [
+          "Silver_Library_Reports.Complete_Runtime_Proof",
+          "CLAIM_POST"
+        ],
+        [
+          "Silver_Library_Reports.Unbounded_Runtime_Report_Policy",
+          "CLAIM_AORTE"
+        ],
+        [
+          "Silver_Library_Reports.Unbounded_Runtime_Report_Policy",
+          "CLAIM_EFFECTS"
+        ]
+      ],
+      "raw_report_sha256": "e1b75a0211e006b4ad722fd852e1d8c10dd77e0aae10b2ee8c9ffd1ee5a00b7e",
+      "retained_why3_inputs": {
+        "workspace/silver_libraries__check_proof_evidence.gnat-json": {
+          "sha256": "dfbdbe65c0b39f40b3acbf32fba8f1e994b903bedac9181b2eea149b3798200f",
+          "bytes": 3126033,
+          "report_ads_mentions": 11,
+          "report_adb_mentions": 0,
+          "permitted_reference_mentions": 0
+        }
+      }
+    }
+  }
+}
