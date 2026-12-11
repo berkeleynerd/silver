@@ -2,7 +2,7 @@
 
 The independent reviewer signed candidate `582016eece` for delivery on December 11, 2026. The Linux native run discharged 22,457 checks. The complete incremental Lean build and fresh axiom audit covered 2,563 modules and 265,021 declarations. The regression review accounts for 919 test identities, including the seven rebuilt-application passes and 57 fresh controls. [Signed review](delivery/final-delivery-review.md) · [Native proof](native-project/run.json) · [Lean proof](delivery/record/retained-composewhole1-500.json) · [Regression controls](regression/controls-582016eece.json)
 
-The publication changes after that candidate cover project records, tutorial prose, the Rosetta assessment narrative and the evidence archived here. The implementation, proof, test sources, catalogue, sample programs, tutorial examples and rendered task pages match the reviewed candidate. The following entries retain their original scope and dates.
+The publication changes after that candidate cover project records, tutorial prose, the Rosetta assessment narrative and the evidence archived here. The implementation, proof, test sources, catalogue, sample programs, tutorial examples and rendered task pages match the reviewed candidate. The [publication comparison](delivery/publication-applicability.json) records the matching component trees, all 2,898 tracked inputs of the final regression batch, both tutorial programs and all 1,784 rendered files. The [Lean run index](delivery/record/lean-delivery-index.json) includes the failed and repaired checkpoints. The [Rosetta comparison](delivery/rosetta/stage-delta.json) records the single new Stage 1 mapping. The following entries retain their original scope and dates.
 
 ## Initial design and producer evidence
 

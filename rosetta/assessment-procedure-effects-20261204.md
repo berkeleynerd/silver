@@ -112,7 +112,7 @@ precedes the #496 auditor repair. [Application run and archive](../docs/evidence
 Linux run `20261204T195241-c4196922e3a9` rendered all 1,782 cached tasks
 from metadata commit `543a7db6f6`. It retained the input manifest and the
 hashes of the 1,782 task pages, progression and root listing. The cached
-manifest stayed byte-identical.
+manifest stayed byte-identical. [Original render and fixture receipts](../docs/evidence/procedure-runtime-effects-445-20261204/delivery/rosetta/receipts.json)
 
 Stage 1 grows from 94 mappings to 95 in the accepted render. Logical operations
 moves from Stage 5 to Stage 1. Multiplication tables and Tau function remain

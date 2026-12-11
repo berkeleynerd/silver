@@ -1,0 +1,51 @@
+{
+  "platform": "linux-x86_64",
+  "candidate": "582016eecea2194f9de16a3a5b88e9bfebcebe8a",
+  "verified_rendered_files": 1784,
+  "renderer_fixture_methods": 12,
+  "runs": [
+    {
+      "run": "20261204T195241-c4196922e3a9",
+      "finished_utc": "2026-12-04T19:52:50.370860+00:00",
+      "outcome": "success",
+      "files": {
+        "events.jsonl": {
+          "path": "20261204T195241-c4196922e3a9/events.jsonl.gz",
+          "sha256": "a46464cc9a12de086f04e79e63c23d874284f7f4cfcebe3657ce12e3452e567c",
+          "gzip_sha256": "726ba2e5f35202998807a5db598817d3da818409e9fcce6fd39d36794449c77a"
+        },
+        "input-manifest.json": {
+          "path": "../../../../../rosetta/manifest.json",
+          "sha256": "c007b4a67439be22b242e6104f5e41998d5aa3ca1a7174cfe3cc6de7927b452f"
+        },
+        "render.log": {
+          "path": "20261204T195241-c4196922e3a9/render.log.gz",
+          "sha256": "39625523462b2e836190cc218492b1bc1c50492a10f752cb2fffa6797ae18dc8",
+          "gzip_sha256": "00b1eee79321506e0794720d433d680415f701829ca608cca760897758760f7e"
+        },
+        "rendered-sha256.json": {
+          "path": "20261204T195241-c4196922e3a9/rendered-sha256.json.gz",
+          "sha256": "5fff3f738d9dea5691db6451a0de039906a02dc453fa21f476baa95e9cc4006b",
+          "gzip_sha256": "727065b817390d65a3f5114c5b6d923541e219de6addff8911a139c99cef48ac"
+        }
+      }
+    },
+    {
+      "run": "20261204T195303-2242a142c56b",
+      "finished_utc": "2026-12-04T19:53:26.443883+00:00",
+      "outcome": "success",
+      "files": {
+        "events.jsonl": {
+          "path": "20261204T195303-2242a142c56b/events.jsonl.gz",
+          "sha256": "024788944f46b34082639d807538c68643a99bfd3ff83cef614466061232652b",
+          "gzip_sha256": "2039fa16c86f203a1abf169250cec3bdfe6555a23bb02ed679f5c351458f34de"
+        },
+        "native.log": {
+          "path": "20261204T195303-2242a142c56b/native.log.gz",
+          "sha256": "5ea39caf9716288828aacc2b742d75d37be4feba3adf9970a7ae0b3b0d96f20e",
+          "gzip_sha256": "10ea7e9fac7e49f90b199a698d5c3663ec97e2d573e0ea81a861001390f4128e"
+        }
+      }
+    }
+  ]
+}
