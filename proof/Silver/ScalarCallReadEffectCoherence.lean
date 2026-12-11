@@ -60,7 +60,7 @@ private theorem callee_coherent (key : Key) : Coherent ctx (calleeRead ctx key) 
   | localFunction => simpa only [calleeRead, kind] using empty_coherent ctx capacity present
   | packageFunction identity =>
       simpa only [Coherent, calleeRead, kind, calleeReads] using
-        calleeReads_coherent ctx.watch (ctx.catalog.library.routineAt identity).mayRead present
+        calleeReads_coherent ctx.watch identity present
 
 theorem integerExisting_coherent (term : Integer.Expr) : Coherent ctx (integerExisting ctx term) := by
   induction term with
