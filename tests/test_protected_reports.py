@@ -187,6 +187,41 @@ class ProtectedReports(unittest.TestCase):
                 with self.assertRaises(EvidenceError):
                     self.audit(path)
 
+    def test_an_unrelated_typed_subtree_cannot_supply_the_main_ceiling(self):
+        for where in ("another_theory", "another_field", "loose_label"):
+            with self.subTest(where=where):
+                path = self.reports("production_ceiling_other_checks")
+                model = path / "main.gnat-json"
+                tree = json.loads(model.read_text())
+                theory = next(t for t in tree["theory_declarations"] if t[4].lower() == "main__subprogram_def")
+                decl = next(d for d in theory[3] if d[0] == "W_FUNCTION_DECL" and d[3][3][3] == "def")
+                todo = [decl[9]]
+                while todo:
+                    node = todo.pop()
+                    if isinstance(node, list) and node and node[0] == "W_ASSERT" and len(node) > 3:
+                        label = node[3]
+                        if (isinstance(label, list) and len(label) > 4 and label[0] == "W_LOC_LABEL"
+                                and "VC_CEILING_PRIORITY_PROTOCOL" in str(label[4][3])):
+                            assertion = copy.deepcopy(node)
+                            node[3] = ["W_LITERAL", 1, 3, 0, None]
+                            break
+                    if isinstance(node, list):
+                        todo.extend(x for x in node if isinstance(x, list))
+                else:
+                    self.fail("original fixture lacks its registered assertion")
+                if where == "another_theory":
+                    moved = copy.deepcopy(theory)
+                    moved[4] = "Other__subprogram_def"
+                    moved[3][0][9] = assertion
+                    tree["theory_declarations"].append(moved)
+                elif where == "another_field":
+                    decl[5] = assertion
+                else:
+                    decl[9] = assertion[3][4]
+                model.write_text(json.dumps(tree))
+                with self.assertRaisesRegex(EvidenceError, "work order and call closure disagree"):
+                    self.audit(path)
+
     def test_independent_registered_edge_and_owner_evidence(self):
         for change in ("absent_phase1", "truncated", "lost_owner", "alter_one_copy",
                        "alter_both_copies", "missing_work_order", "incorrect_origin"):

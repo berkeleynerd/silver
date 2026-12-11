@@ -500,7 +500,8 @@ def protected_ceiling_obligation(report_dir: Path, package: str, package_stem: s
                 for target in row[4:]:
                     if target in symbols:
                         callee = symbols[target]
-                        require(callee in main_names or callee in calls.get(owner, ()),
+                        require((unit == "main" and owner in main_names and callee in main_names - {"main"})
+                                or callee in calls.get(owner, ()),
                                 "application: retained call outside original source")
                         edges.add(callee)
                     else:
@@ -539,18 +540,37 @@ def protected_ceiling_obligation(report_dir: Path, package: str, package_stem: s
         tree = read_json(model)
         require(isinstance(tree, dict) and isinstance(tree.get("theory_declarations"), list),
                 "application: malformed Main proof work order")
-        terms = [tree["theory_declarations"]]
-        while terms:
-            term = terms.pop()
-            if isinstance(term, list):
-                if len(term) >= 5 and term[0] == "W_LABEL" and isinstance(term[3], list):
-                    for label in term[3]:
-                        if isinstance(label, str) and re.match(r"GP_Check:\d+:VC_CEILING_PRIORITY_PROTOCOL:", label):
-                            m = re.fullmatch(r"GP_Check:\d+:VC_CEILING_PRIORITY_PROTOCOL:main\.adb:([1-9]\d*):([1-9]\d*)", label)
-                            require(m is not None and "vc:annotation" in term[3],
-                                    "application: malformed Main protected ceiling work order")
-                            sites.append((int(m[1]), int(m[2])))
-                terms.extend(x for x in term if isinstance(x, list))
+        def tagged(node, tag, length):
+            return isinstance(node, list) and len(node) >= length and node[0] == tag
+
+        # GNAT places the contract/absence-of-run-time-errors proof in the
+        # body of def inside the Main__subprogram_def theory. Declarations,
+        # includes, other subprograms, labels and user literals can contain
+        # the same words without issuing a Main assertion.
+        for theory in tree["theory_declarations"]:
+            if not (tagged(theory, "W_THEORY_DECLARATION", 5) and isinstance(theory[4], str)
+                    and theory[4].lower() == "main__subprogram_def" and isinstance(theory[3], list)):
+                continue
+            for decl in theory[3]:
+                if not (tagged(decl, "W_FUNCTION_DECL", 10) and tagged(decl[3], "W_IDENTIFIER", 4)
+                        and tagged(decl[3][3], "W_NAME", 4) and decl[3][3][3] == "def"):
+                    continue
+                terms = [decl[9]]
+                while terms:
+                    term = terms.pop()
+                    if not isinstance(term, list):
+                        continue
+                    if (tagged(term, "W_ASSERT", 4) and tagged(term[3], "W_LOC_LABEL", 5)
+                            and tagged(term[3][4], "W_LABEL", 4)):
+                        location, labels = term[3][3], term[3][4][3]
+                        if isinstance(labels, list) and "vc:annotation" in labels:
+                            for label in labels:
+                                if isinstance(label, str) and re.match(r"GP_Check:\d+:VC_CEILING_PRIORITY_PROTOCOL:", label):
+                                    m = re.fullmatch(r"GP_Check:\d+:VC_CEILING_PRIORITY_PROTOCOL:main\.adb:([1-9]\d*):([1-9]\d*)", label)
+                                    require(m is not None and location == ["main.adb", int(m[1])],
+                                            "application: malformed Main protected ceiling work order")
+                                    sites.append((int(m[1]), int(m[2])))
+                    terms.extend(x for x in term if isinstance(x, list))
     require(sites == ([protected["declarations"]["main"]] if required else []),
             "application: protected ceiling work order and call closure disagree")
     return required
