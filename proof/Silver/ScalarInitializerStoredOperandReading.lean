@@ -120,7 +120,7 @@ theorem storedBoolean {file : OriginalFile} {ctx state before} {s : Scope} (orig
     let checked := checkBoolean ((storedReaders file ctx s state before).booleans c mask)
       (s.caller ctx before) bodies p (initializerFlow state first after before.cells)
     NativeBoolean.observed ((NativeInput.callsAt file c s.catalog {mask := mask} facts model bodies
-      (initializerLengths file.prefixBytes c)).boolean p) = (NativeBoolean.cursor checked, NativeBoolean.queries checked) := by
+      (initializerLengths file.prefixBytes c)).boolean p) = (NativeBoolean.cursor checked, NativeBoolean.effects checked) := by
   let c := initializationContext state first after
   let model := fun f => ArrayBindings.InitializerCells.flow c f before.cells
   let bodies := s.earlier (Packages.initialState ctx.schema)
@@ -128,7 +128,7 @@ theorem storedBoolean {file : OriginalFile} {ctx state before} {s : Scope} (orig
   have read := boolean (file := file) c s.catalog {mask := mask} (booleanDeclarationFacts state) model bodies
     (initializerLengths file.prefixBytes c) env (ScalarMetadata.initial_compatible ..)
     (boolean_declaration_facts_bounded state) p start bound
-  exact read.trans (congrArg (fun checked => (NativeBoolean.cursor checked, NativeBoolean.queries checked))
+  exact read.trans (congrArg (fun checked => (NativeBoolean.cursor checked, NativeBoolean.effects checked))
     ((stored_caller stored layout first after).booleanResult
     ((storedReaders file ctx s state before).booleans c mask) bodies p (initializerFlow state first after before.cells)))
 

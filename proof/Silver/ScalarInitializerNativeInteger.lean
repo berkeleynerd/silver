@@ -20,7 +20,8 @@ def Frame.install (f : Frame) : ParserState :=
   let h := f.header
   {f.state with
     position := f.following
-    directUses := f.state.directUses.withValidityQuery f.value.queriesValidity
+    directUses := f.state.directUses.withValidityQuery f.value.effects.queriesValidity
+    directCallees := PackageBindings.unionCallees f.state.directCallees f.value.effects.directCallees
     scalarNames := f.state.scalarNames ++ [{
       first := h.name.first
       after := h.name.after
@@ -74,6 +75,7 @@ def bodyTokens : List String :=
   expectedTokens "Following : constant Literal_Position := Take_Token (Text, Value.After, Semicolon); begin (if" ++
   ((guards.map Guard.tokens).intersperse (expectedTokens "or else")).flatten ++
   expectedTokens "then Invalid_State else (State with delta Position => Following, Direct_Uses => Names.With_Validity_Query (State.Direct_Uses, Value.Reads.Queries_Validity)," ++
+  expectedTokens "Direct_Callees => Packages.Union_Callees (State.Direct_Callees, Value.Reads.Direct_Callees)," ++
   expectedTokens "Scalar_Names => Scalar_Expressions.Append (State.Scalar_Names," ++
   expectedTokens "(First, After, Value.Bounds, Constant_After /= 0 and then Value.Static, Constraint.Bounds, Constant_After = 0, 0, 0))))"
 

@@ -32,7 +32,7 @@ def Kind.runtimePost (k : Kind) (name : String) :=
   let r := name ++ "'Result"
   expectedTokens (
     "Valid_State (Text, " ++ r ++ ") and then (if " ++ r ++ ".Position /= 0 then " ++ r ++ ".Position >= Position" ++
-    " and then " ++ r ++ " = (Result_State with delta Position => " ++ r ++ ".Position, Direct_Uses => Names.With_Validity_Query (Result_State.Direct_Uses, " ++ r ++ ".Direct_Uses (Names.Validity_Call)), Array_Names =>" ++
+    " and then " ++ r ++ " = (Result_State with delta Position => " ++ r ++ ".Position, Direct_Callees => " ++ r ++ ".Direct_Callees, Direct_Uses => Names.With_Validity_Query (Result_State.Direct_Uses, " ++ r ++ ".Direct_Uses (Names.Validity_Call)), Array_Names =>" ++
     " (Result_State.Array_Names with delta Used => Source_State.Array_Names.Used + Length, Values => " ++ r ++ ".Array_Names.Values))" ++
     " and then (for all Slot in 1 .. Result_State.Array_Names.Used => " ++ r ++ ".Array_Names.Values (Slot) = Result_State.Array_Names.Values (Slot))" ++
     " and then (for all Slot in Result_State.Array_Names.Used + 1 .. Source_State.Array_Names.Used + Length => " ++ k.newCells r ++ "))")
@@ -64,7 +64,7 @@ def execute (text : Source) (read : Nat → Option NativeArrayValues.Value) : Na
       let value ← read current
       if value.after = 0 then none else
         let next := aggregateNext text value.after n
-        if n ≠ 0 ∧ next = 0 then none else execute text read n next (result.put value.cell value.queriesValidity)
+        if n ≠ 0 ∧ next = 0 then none else execute text read n next (result.put value.cell value.effects)
 
 private theorem model_zero (text : Source) (read : Nat → Option NativeArrayValues.Value) (n : Nat) (pool : Pool) :
     scan text read n 0 pool = none := by cases n <;> rfl
@@ -100,16 +100,16 @@ theorem boolean_execute_model (model : NativeArrayReads.ModelReader) (after : Na
       after text (initializationContext s first last) q (booleanDeclarationFacts s) s.scalarNames.length cells catalog =
       model text (initializationContext s first last) q (booleanDeclarationFacts s) cells catalog) :
     execute text (fun q => let value := NativeArrayReads.booleanInitializer after text s cells q first last catalog
-      booleanValue value.1 value.2.queriesValidity) n p pool =
+      booleanValue value.1 (DeclarationEffects.ofReads value.2)) n p pool =
       scan text (fun q => let value := NativeArrayReads.booleanModel model text s cells q first last catalog
-        booleanValue value.1 value.2.queriesValidity) n p pool := by
+        booleanValue value.1 (DeclarationEffects.ofReads value.2)) n p pool := by
   rw [execute_model]
   apply scan_agrees_from (allowed := fun q => q ≤ text.length + 1) _ _ _ _ _ bounded
   · intro q h positive
     rw [NativeArrayReads.boolean_refines (refines q positive h)]
   · intro q v count h positive accepted
     let finish := NativeArrayReads.booleanModel model text s cells q first last catalog
-    change (booleanValue finish.1 finish.2.queriesValidity).bind usable = some v at accepted
+    change (booleanValue finish.1 (DeclarationEffects.ofReads finish.2)).bind usable = some v at accepted
     by_cases failed : finish.1 = 0
     · simp [booleanValue, failed] at accepted
     · simp [booleanValue, usable, failed] at accepted
@@ -141,7 +141,7 @@ theorem scan_cells (text : Source) (read : Nat → Option NativeArrayValues.Valu
       · contradiction
       · rename_i nonzero
         obtain ⟨used, prior, fresh⟩ := ih _ _ next
-        have count : (pool.put v.cell v.queriesValidity).used = pool.used + 1 := rfl
+        have count : (pool.put v.cell v.effects).used = pool.used + 1 := rfl
         refine ⟨by rw [count] at used; omega, ?_, ?_⟩
         · intro slot h
           rw [prior slot (by rw [count]; omega)]
