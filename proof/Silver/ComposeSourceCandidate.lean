@@ -13,12 +13,12 @@ retain checked objects when another source section needs repair. -/
 
 namespace Silver.Compose.SourceBridge
 
-/-- All source-dependent helper checks, before binding the reviewed shape to
-actual output specification and implementation tokens. -/
+/-- Shared helper checks on the reviewed output and Names token streams. -/
 theorem candidate_checked :
     ExpressionTranslationFor Output.SourceShape.outputImplementation ∧
     HelperCatalogueTranslationFor Output.SourceShape.outputSpecification Output.SourceShape.outputImplementation ∧
-    DeclarationsFor Output.SourceShape.outputSpecification Output.SourceShape.outputImplementation ∧
+    DeclarationsFor Output.SourceShape.outputSpecification Output.SourceShape.outputImplementation
+      Names.SourceShape.spec ∧
     RefinementFor Output.SourceShape.outputImplementation ∧
     AdapterTranslationFor Output.SourceShape.outputImplementation ∧
     ArrayHelperTranslationFor Output.SourceShape.outputImplementation :=

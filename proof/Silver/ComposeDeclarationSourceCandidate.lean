@@ -22,7 +22,7 @@ set_option maxHeartbeats 10000000
 namespace Silver.Compose.SourceBridge
 open Silver.SourceBridge
 
-abbrev DeclarationsFor (specTokens bodyTokens : List String) : Prop :=
+abbrev DeclarationsFor (specTokens bodyTokens namesSpecTokens : List String) : Prop :=
   Lexical.SourceBridge.recordDeclaration "scalar_constraint_result" bodyTokens =
     some (expectedTokens "record after : literal_position ; bounds : scalars . interval ; end record") ∧
   Source.declaration "max_expression_operands" specTokens = some (expectedTokens "constant positive := 64") ∧
@@ -69,7 +69,7 @@ abbrev DeclarationsFor (specTokens bodyTokens : List String) : Prop :=
     some (expectedTokens "constant subtype_binding := ( 0 , 0 , scalars . empty , 0 , 0 )") ∧
   typeDeclaration "subtype_binding_array" bodyTokens =
     some (expectedTokens "array ( subtype_index ) of subtype_binding") ∧
-  ContextSourceParts.SubtypeVisibilityFor bodyTokens ∧
+  ContextSourceParts.SubtypeVisibilityFor bodyTokens namesSpecTokens ∧
   Lexical.SourceBridge.recordDeclaration "subtype_environment" bodyTokens =
     some (expectedTokens "record count : subtype_count ; items : subtype_binding_array ; hidden_calls : subtype_visibility ; true_hidden , false_hidden : boolean ; end record") ∧
   Source.declaration "empty_subtypes" bodyTokens =
@@ -227,7 +227,8 @@ private theorem declaration_subtype_fact_12 :
 private theorem declaration_subtype_capacity :
   IntegerSubtypes.maxBindings = maxSourceLength / 32 := by decide +kernel
 
-theorem candidate_declarations : DeclarationsFor Output.SourceShape.outputSpecification Output.SourceShape.outputImplementation := by
+theorem candidate_declarations : DeclarationsFor Output.SourceShape.outputSpecification
+    Output.SourceShape.outputImplementation Names.SourceShape.spec := by
   exact ⟨declaration_scalar_constraint, declaration_fact_01,
     declaration_fact_02,
     declaration_fact_03,

@@ -2,8 +2,9 @@ module
 
 public import Silver.ComposeAtomAdmission
 public import Silver.ComposeDeclarationExpectedTokens
-public import Silver.NamesOperationSetSource
+public import Silver.NamesSourceShape
 public import Silver.ReviewedOutputShape
+public import Silver.SourceDeclarations
 meta import Silver.CertificateWitness
 import all Init.Data.Repr
 
@@ -27,18 +28,20 @@ def namesRenamingPrefix : List String :=
     expectedTokens "package body Silver_Output_Profile with SPARK_Mode => On is" ++
     expectedTokens "use Silver_Profile; use Silver_Output_Lexical; package Names renames Silver_Names;"
 
-/-- The parser's subtype uses the packed Boolean table declared by Silver_Names. -/
-structure SubtypeVisibilityFor (bodyTokens : List String) : Prop where
+/-- The parser binds its subtype to the packed table declared in the
+corresponding Silver_Names specification. -/
+structure SubtypeVisibilityFor (bodyTokens namesSpecTokens : List String) : Prop where
   namesPackage : bodyTokens.take namesRenamingPrefix.length = namesRenamingPrefix
   declaration : Lexical.SourceBridge.subtypeDeclaration "subtype_visibility" bodyTokens =
     some (expectedTokens "Names.Operation_Set")
-  representation : typeDeclaration "operation_set" Source.namesSpecTokens =
+  representation : typeDeclaration "operation_set" namesSpecTokens =
     some (expectedTokens "array (Operation_Kind) of Boolean with Pack")
 
-theorem subtype_visibility : SubtypeVisibilityFor Output.SourceShape.outputImplementation where
+theorem subtype_visibility :
+    SubtypeVisibilityFor Output.SourceShape.outputImplementation Names.SourceShape.spec where
   namesPackage := by decide +kernel
   declaration := by decide +kernel
-  representation := Names.OperationSetSource.checked.1
+  representation := by decide +kernel
 
 theorem parser_state :
   Lexical.SourceBridge.recordDeclaration "parser_state" Output.SourceShape.outputImplementation = some (expectedTokens "record position : literal_position ; context_first : cursor := 1 ; package_first , package_after : literal_position := 0 ; functions : silver_function_bindings . metadata ; procedures : silver_procedure_bindings . metadata ; pure , assigned_in_functions : boolean ; direct_uses : names . operation_set := names . no_operations ; hiding : hidden_marks ; first_parameter : silver_function_bindings . formal_count ; first_procedure_parameter : silver_procedure_bindings . formal_count ; names : binding_environment ; scalar_names : scalar_expressions . environment ; array_names : array_bindings . environment ; subtype_names : subtype_environment ; boolean_names : boolean_environment ; dynamic_first , dynamic_after : literal_position ; target : binding_count ; capacity : capacity_value ; end record") := by
