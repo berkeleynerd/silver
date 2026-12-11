@@ -21,6 +21,8 @@ package body Silver_Package_Bindings with SPARK_Mode => On is
       and then (Info.Protected_Object = No_Name or else
         (Valid_Name (Text, Info.Protected_Object)
          and then In_Unit (Info.Protected_Object, Info.Units (Units.Package_Specification))))
+      and then (Info.Main_Name = No_Name or else Has_Main_Declaration (Text, Info))
+      and then (if Info.Main_Acquires_Protected then Info.Main_Name /= No_Name)
       and then Info.Protected_State_Count <= Info.State_Count
       and then Info.Protected_Routine_Count <= Info.Routine_Count
       and then (if Info.Protected_Object = No_Name then

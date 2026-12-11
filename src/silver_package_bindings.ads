@@ -114,6 +114,7 @@ package Silver_Package_Bindings with SPARK_Mode => On is
       Protected_Body_Name, Protected_Body_End : Name_Span := No_Name;
       Protected_State_Count : State_Count_Type := 0;
       Protected_Routine_Count : Routine_Count_Type := 0;
+      Main_Name : Name_Span := No_Name;
       Main_Acquires_Protected : Boolean := False;
       Units : Silver_Application_Units.Span_Array := (others => (1, 1));
       Export_Count : Export_Count_Type := 0;
@@ -176,6 +177,12 @@ package Silver_Package_Bindings with SPARK_Mode => On is
       return Silver_Application_Units.Unit_Kind is
      (if Index <= Info.Protected_State_Count then Silver_Application_Units.Package_Specification
       else Silver_Application_Units.Package_Body)
+     with Global => null;
+
+   function Has_Main_Declaration (Text : String; Info : Metadata) return Boolean is
+     (Valid_Name (Text, Info.Main_Name)
+      and then In_Unit (Info.Main_Name, Info.Units (Silver_Application_Units.Main_Body))
+      and then Name_Is (Text, Info.Main_Name.First, Info.Main_Name.After, "main"))
      with Global => null;
 
    function Valid_Metadata (Text : String; Info : Metadata) return Boolean
