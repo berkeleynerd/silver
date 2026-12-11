@@ -1120,6 +1120,7 @@ inductive Expr (Fn : Ty → Type) : Ty → Type
   | intNe : Expr Fn .integer → Expr Fn .integer → Expr Fn .truth
   | unitMapEq : Expr Fn .unitMap → Expr Fn .unitMap → Expr Fn .truth
   | unitMapNe : Expr Fn .unitMap → Expr Fn .unitMap → Expr Fn .truth
+  | nameNe : Expr Fn .nameSpan → Expr Fn .nameSpan → Expr Fn .truth
   | nameEq : Expr Fn .nameSpan → Expr Fn .nameSpan → Expr Fn .truth
   | kindEq : Expr Fn .scalarKind → Expr Fn .scalarKind → Expr Fn .truth
   | truthEq : Expr Fn .truth → Expr Fn .truth → Expr Fn .truth
@@ -1260,7 +1261,7 @@ def Expr.render (names : FunctionNames Fn) : Expr Fn ty → List String
   | .sub left right => left.render names ++ ["-"] ++ right.render names
   | .truthEq left right | .scalarBindingEq left right | .intervalEq left right | .eq left right | .nameEq left right | .kindEq left right | .routineEq left right | .exportEq left right | .unitMapEq left right | .modeEq left right =>
       left.render names ++ ["="] ++ right.render names
-  | .truthNe left right | .kindNe left right | .intervalNe left right
+  | .truthNe left right | .nameNe left right | .kindNe left right | .intervalNe left right
   | .ne left right | .modeNe left right | .unitMapNe left right | .stateSetNe left right | .intNe left right => left.render names ++ ["/="] ++ right.render names
   | .inRange value first last => value.render names ++ ["in"] ++ first.render names ++ [".."] ++ last.render names
   | .lt left right | .intLt left right => left.render names ++ ["<"] ++ right.render names
@@ -1381,6 +1382,7 @@ def Expr.eval (calls : Calls Fn) (locals : Locals) : Expr Fn ty → ty.meaning
   | .intNe left right => decide (left.eval calls locals ≠ right.eval calls locals)
   | .unitMapEq left right => ApplicationAdmission.unitsEqual (left.eval calls locals) (right.eval calls locals)
   | .unitMapNe left right => !(ApplicationAdmission.unitsEqual (left.eval calls locals) (right.eval calls locals))
+  | .nameNe left right => decide (left.eval calls locals ≠ right.eval calls locals)
   | .nameEq left right => decide (left.eval calls locals = right.eval calls locals)
   | .kindEq left right => decide (left.eval calls locals = right.eval calls locals)
   | .truthEq left right => decide (left.eval calls locals = right.eval calls locals)
