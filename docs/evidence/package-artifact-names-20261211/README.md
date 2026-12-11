@@ -1,0 +1,18 @@
+# Indexed package artifact names on Linux
+
+The shipped PR #482 compiler admits a three-unit program whose proof fails
+during Global contract generation. GPRbuild reports `ERRNO = 36 (File name
+too long)` and Silver exits 3. The input filenames are valid on this host.
+This was observed while checking the inherited package route for #508.
+
+To build the inputs, take [the package counter](../../../samples/package_counter)
+at `ffffe92a54`. Replace each occurrence of the Ada identifier `Counter`
+with upper-case `P` followed by 247 lower-case `a` characters. Use the
+lower-case package name for the two sibling source files. Keep `main.adb`.
+The three units total 2,966 bytes. Each package source filename occupies
+252 bytes. The driver also expects a package report with a `~1.spark` suffix,
+which would require a 256-byte component on a filesystem allowing 255.
+The recorded failure occurs earlier in GPRbuild.
+
+The [receipt](receipt.json) identifies the source, binary, and the two managed
+runs. [Admission log](check.log) · [Compilation log](compile.log)
