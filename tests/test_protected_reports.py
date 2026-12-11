@@ -321,10 +321,10 @@ end Probe;
             raise AssertionError(compiled.stdout + compiled.stderr)
         cls.probe = directory / "protected_report_probe"
 
-    def observe(self, path):
+    def observe(self, path, *options):
         sources = CASES[path.name]["sources"]
         command = [self.probe, path, *(blob(sources[name]).decode("ascii") for name in
-                                       ("protected_example.ads", "protected_example.adb", "main.adb"))]
+                                       ("protected_example.ads", "protected_example.adb", "main.adb")), *options]
         result = subprocess.run(command, capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout.splitlines()
@@ -333,6 +333,10 @@ end Probe;
         for name in self.producer_only:
             with self.subTest(case=name):
                 self.assertEqual(self.observe(self.reports(name)), ["REJECTED"])
+
+    def test_report_path_and_stem_at_upper_string_bound(self):
+        self.assertEqual(self.observe(self.reports("integrated_getter"), "high-bounds"),
+                         ["REQUIRED", "TRUE", "TRUE"])
 
     def audit(self, path):
         observations = self.observe(path)

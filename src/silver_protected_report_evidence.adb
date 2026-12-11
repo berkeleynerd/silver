@@ -55,9 +55,26 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
    function Matches (Item : Word; Value : String) return Boolean is
      (not Item.Long and then Item.Data (1 .. Item.Last) = Value);
 
+   function Spelling (Source : String; Name : Packages.Name_Span) return String
+     with Post => Spelling'Result'First = 1
+       and then Spelling'Result'Length <= Packages.Max_Source_Length
+       and then (if Packages.Valid_Name (Source, Name) then
+         Spelling'Result = Metadata.Folded (Source (Name.First .. Name.After - 1))
+         else Spelling'Result'Length = 0);
    function Spelling (Source : String; Name : Packages.Name_Span) return String is
-     (if Packages.Valid_Name (Source, Name) then Metadata.Folded (Source (Name.First .. Name.After - 1))
-      else "");
+   begin
+      if not Packages.Valid_Name (Source, Name) then return ""; end if;
+      declare
+         Result : constant String (1 .. Name.After - Name.First) :=
+           Metadata.Folded (Source (Name.First .. Name.After - 1));
+      begin
+         return Result;
+      end;
+   end Spelling;
+
+   function Bounded_Names (Unit_Name, Object_Name : String) return Boolean is
+     (Unit_Name'First = 1 and then Unit_Name'Length <= Packages.Max_Source_Length
+      and then Object_Name'First = 1 and then Object_Name'Length <= 2 * Packages.Max_Source_Length + 2);
 
    Package_Root : constant := Packages.Max_Routines + 1;
    Function_Base : constant := Package_Root;
@@ -77,6 +94,7 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
          return False;
       end if;
       for I in 1 .. Item.Last loop
+         pragma Loop_Invariant (Value <= Limit);
          if Item.Data (I) not in '0' .. '9' then
             return False;
          end if;
@@ -127,6 +145,7 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
    function Resolve
      (Item : Word; Source, Unit_Name, Object_Name : String; Info : Packages.Metadata;
       Main_Functions : Functions.Metadata; Main_Procedures : Procedures.Metadata) return Symbol
+     with Pre => Bounded_Names (Unit_Name, Object_Name)
    is
    begin
       if Matches (Item, "main") then return 0; end if;
@@ -162,6 +181,8 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
      (State : in out Parser; Item : Word; Main : Boolean; Source, Stem, Unit_Name, Object_Name : String;
       Info : Packages.Metadata; Main_Functions : Functions.Metadata; Main_Procedures : Procedures.Metadata;
       Evidence : in out Receipt)
+     with Pre => Stem'First = 1 and then Stem'Length <= Packages.Max_Source_Length
+       and then Bounded_Names (Unit_Name, Object_Name)
    is
    begin
       if State.Field < Unknown + 8 then State.Field := State.Field + 1; end if;
@@ -303,12 +324,16 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
      (Final, Phase_One : String; Main : Boolean; Source, Stem, Unit_Name, Object_Name : String;
       Info : Packages.Metadata; Main_Functions : Functions.Metadata; Main_Procedures : Procedures.Metadata;
       Evidence : in out Receipt; Spec_Checksum : out Hash; Good : out Boolean)
+     with Pre => Silver_Platform.Valid_Path (Final) and then Silver_Platform.Valid_Path (Phase_One)
+       and then Stem'First = 1 and then Stem'Length <= Packages.Max_Source_Length
+       and then Bounded_Names (Unit_Name, Object_Name)
    is
       use Silver_Libc;
       Left, Right : System.Address;
       State : Parser;
       Item : Word;
       A, B : Interfaces.C.int;
+      C : Character := ASCII.NUL;
       EOF : Boolean := False;
    begin
       Left := C_Open (Interfaces.C.To_C (Final), Interfaces.C.To_C ("rb"));
@@ -324,16 +349,17 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
             State.Good := A = 0 and then B = 0;
          elsif A > 127 or else A = 0 then
             State.Good := False;
-         elsif Character'Val (A) not in ' ' | ASCII.HT | ASCII.CR | ASCII.LF then
-            Append (Item, Character'Val (A));
+         else
+            C := Character'Val (A);
+            if C not in ' ' | ASCII.HT | ASCII.CR | ASCII.LF then Append (Item, C); end if;
          end if;
-         if State.Good and then (EOF or else Character'Val (A) in ' ' | ASCII.HT | ASCII.CR | ASCII.LF) then
+         if State.Good and then (EOF or else C in ' ' | ASCII.HT | ASCII.CR | ASCII.LF) then
             if Item.Last /= 0 then
                Consume_Word (State, Item, Main, Source, Stem, Unit_Name, Object_Name, Info,
                              Main_Functions, Main_Procedures, Evidence);
                Reset (Item);
             end if;
-            if State.Good and then (EOF or else Character'Val (A) = ASCII.LF) then End_Line (State); end if;
+            if State.Good and then (EOF or else C = ASCII.LF) then End_Line (State); end if;
          end if;
       end loop;
       if Left /= System.Null_Address then A := C_Close (Left); State.Good := State.Good and then A = 0; end if;
@@ -405,7 +431,8 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
       Prefix : constant String := "GP_Check:";
       Kind : constant String := ":VC_CEILING_PRIORITY_PROTOCOL:";
       File : constant String := "main.adb:";
-      P, Start, Line, Column : Natural;
+      P, Start : Positive range 1 .. Max_Word + 1;
+      Line, Column : Natural;
       OK : Boolean;
    begin
       Registered := False;
@@ -604,7 +631,9 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
    end Model_Byte;
 
    function Shell_Argument (Name : String) return String
-     with Pre => Silver_Platform.Valid_Path (Name);
+     with Pre => Silver_Platform.Valid_Path (Name),
+       Post => Shell_Argument'Result'First = 1
+         and then Shell_Argument'Result'Length <= 2 * Name'Length + 2;
    function Shell_Argument (Name : String) return String is
       Text : String (1 .. 2 * Name'Length + 2);
       N : Positive := 1;
@@ -671,27 +700,29 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
         and then Packages.Has_Main_Declaration (Source, Info)
         and then Silver_Platform.Valid_Path (Report_Directory)
         and then Package_Stem'Length in 1 .. Packages.Max_Source_Length
-        and then Metadata.Package_File (Source, Metadata.For_Main (Info)) = Package_Stem & ".ads"
       then
          declare
+            Directory : constant String (1 .. Report_Directory'Length) := Report_Directory;
+            Stem : constant String (1 .. Package_Stem'Length) := Package_Stem;
             P : constant String := Spelling (Source, (Info.Name_First, Info.Name_After));
             Obj : constant String := P & "__" & Spelling (Source, Info.Protected_Object);
-            Main : constant String := Report_Directory & "/main~1.ali";
-            Main_Phase_One : constant String := Report_Directory & "/phase1/main~1.ali";
-            Unit_File : constant String := Report_Directory & "/" & Package_Stem & "~1.ali";
-            Unit_Phase_One : constant String := Report_Directory & "/phase1/" & Package_Stem & "~1.ali";
-            Model : constant String := Report_Directory & "/main.gnat-json";
+            Main : constant String := Directory & "/main~1.ali";
+            Main_Phase_One : constant String := Directory & "/phase1/main~1.ali";
+            Unit_File : constant String := Directory & "/" & Stem & "~1.ali";
+            Unit_Phase_One : constant String := Directory & "/phase1/" & Stem & "~1.ali";
+            Model : constant String := Directory & "/main.gnat-json";
             Main_Checksum, Unit_Checksum : Hash;
             Good : Boolean;
          begin
-            if Silver_Platform.Valid_Path (Main) and then Silver_Platform.Valid_Path (Main_Phase_One)
+            if Metadata.Package_File (Source, Metadata.For_Main (Info)) = Stem & ".ads"
+              and then Silver_Platform.Valid_Path (Main) and then Silver_Platform.Valid_Path (Main_Phase_One)
               and then Silver_Platform.Valid_Path (Unit_File) and then Silver_Platform.Valid_Path (Unit_Phase_One)
               and then Silver_Platform.Valid_Path (Model)
             then
-               Read_Unit (Main, Main_Phase_One, True, Source, Package_Stem, P, Obj, Info,
+               Read_Unit (Main, Main_Phase_One, True, Source, Stem, P, Obj, Info,
                           Main_Functions, Main_Procedures, Evidence, Main_Checksum, Good);
                if Good then
-                  Read_Unit (Unit_File, Unit_Phase_One, False, Source, Package_Stem, P, Obj, Info,
+                  Read_Unit (Unit_File, Unit_Phase_One, False, Source, Stem, P, Obj, Info,
                              Main_Functions, Main_Procedures, Evidence, Unit_Checksum, Good);
                   Evidence.Complete_Units := Good and then Main_Checksum = Unit_Checksum
                     and then (for all R in 0 .. Info.Routine_Count =>

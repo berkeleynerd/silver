@@ -41,11 +41,23 @@ procedure Protected_Report_Probe is
 
    function Kind (Assigned : Boolean) return Reports.Application_Kind is
      (if Assigned then Reports.Assigned_Output else Reports.Static_Output);
+
+   function At_Upper_Bound (Value : String) return String is
+      Result : constant String (Positive'Last - (Value'Length - 1) .. Positive'Last) := Value;
+   begin
+      return Result;
+   end At_Upper_Bound;
 begin
    if not Analysis.Accepted then Ada.Text_IO.Put_Line ("REJECTED"); return; end if;
-   Silver_Protected_Report_Evidence.Assess
-     (Directory, "protected_example", Text, Analysis.Package_Info, Analysis.Main_Functions,
-      Analysis.Main_Procedures, Main_Context.Ceiling);
+   if Ada.Command_Line.Argument_Count = 5 and then Ada.Command_Line.Argument (5) = "high-bounds" then
+      Silver_Protected_Report_Evidence.Assess
+        (At_Upper_Bound (Directory), At_Upper_Bound ("protected_example"), Text, Analysis.Package_Info,
+         Analysis.Main_Functions, Analysis.Main_Procedures, Main_Context.Ceiling);
+   else
+      Silver_Protected_Report_Evidence.Assess
+        (Directory, "protected_example", Text, Analysis.Package_Info, Analysis.Main_Functions,
+         Analysis.Main_Procedures, Main_Context.Ceiling);
+   end if;
    Ada.Text_IO.Put_Line (Main_Context.Ceiling'Image);
    Ada.Text_IO.Put_Line (Boolean'Image (Reports.Complete_Application_Proof
      (Read (Directory & "/main~1.spark"), Kind (Analysis.Uses_Assignment), Text, Analysis.Main_Functions,
