@@ -237,7 +237,7 @@ theorem head_active {text ctx catalog mask position callee after}
   cases callee <;> cases pre <;> first
     | exact False.elim selected
     | exact ⟨selected.positive, selected.active⟩
-    | exact ⟨selected.1.positive, selected.1.active, selected.2⟩
+    | exact ⟨selected.1.positive, selected.1.active, selected.2.2⟩
 
 theorem bare_package {text ctx catalog mask position kind callee after}
     (locals : FunctionBindings.ValidMetadata text.bytes catalog.locals)
