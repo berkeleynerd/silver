@@ -7,24 +7,35 @@ public import Silver.ScalarReadEffects
 namespace Silver.ScalarReadEffects
 open PackageBindings
 
-def ReadEffect.Canonical (effect : ReadEffect) : Prop := effect.stateReads.length = maxStates
+def ReadEffect.Canonical (effect : ReadEffect) : Prop := effect.stateReads.length = maxStates ∧
+  effect.directCallees.length = maxRoutines
 
 @[simp] theorem noReads_canonical : noReads.Canonical := by simp [ReadEffect.Canonical, noReads, emptyStateSet]
 @[simp] theorem validityRead_canonical : validityRead.Canonical := noReads_canonical
 @[simp] theorem unionReads_canonical (a b : ReadEffect) : (unionReads a b).Canonical := by
-  simp [ReadEffect.Canonical, unionReads, stateUnion]
+  simp [ReadEffect.Canonical, unionReads, stateUnion, unionCallees]
 
 /-- Equality includes the entire allocated native mask, including inactive bits. -/
 theorem effect_ext {a b : ReadEffect} (ac : a.Canonical) (bc : b.Canonical)
     (bits : ∀ slot, 0 < slot → slot ≤ maxStates → a.stateReads.get slot = b.stateReads.get slot)
+    (callees : ∀ slot, 0 < slot → slot ≤ maxRoutines →
+      RoutineSet.get a.directCallees slot = RoutineSet.get b.directCallees slot)
     (watched : a.watchedObject = b.watchedObject) (queried : a.queriesValidity = b.queriesValidity) : a = b := by
   have masks : a.stateReads = b.stateReads := by
     apply List.ext_getElem
-    · exact ac.trans bc.symm
+    · exact ac.1.trans bc.1.symm
     · intro index leftBound rightBound
-      have bounded : index + 1 ≤ maxStates := by change a.stateReads.length = maxStates at ac; omega
+      have bounded : index + 1 ≤ maxStates := by have length := ac.1; omega
       have same := bits (index + 1) (by omega) bounded
       simpa only [StateSet.get, Nat.add_sub_cancel, List.getD_eq_getElem?_getD,
+        List.getElem?_eq_getElem leftBound, List.getElem?_eq_getElem rightBound, Option.getD_some] using same
+  have calls : a.directCallees = b.directCallees := by
+    apply List.ext_getElem
+    · exact ac.2.trans bc.2.symm
+    · intro index leftBound rightBound
+      have bounded : index + 1 ≤ maxRoutines := by have length := ac.2; omega
+      have same := callees (index + 1) (by omega) bounded
+      simpa only [RoutineSet.get, Nat.add_sub_cancel, List.getD_eq_getElem?_getD,
         List.getElem?_eq_getElem leftBound, List.getElem?_eq_getElem rightBound, Option.getD_some] using same
   cases a; cases b
   simp_all
@@ -39,6 +50,8 @@ theorem unionReads_assoc (a b c : ReadEffect) :
   apply effect_ext (unionReads_canonical ..) (unionReads_canonical ..)
   · intro slot positive bounded
     simp only [unionReads_bit _ _ slot positive bounded, Bool.or_assoc]
+  · intro slot positive bounded
+    simp only [unionReads_callee_bit _ _ slot positive bounded, Bool.or_assoc]
   · exact Bool.or_assoc ..
   · exact Bool.or_assoc ..
 
@@ -46,6 +59,8 @@ theorem unionReads_comm (a b : ReadEffect) : unionReads a b = unionReads b a := 
   apply effect_ext (unionReads_canonical ..) (unionReads_canonical ..)
   · intro slot positive bounded
     simp only [unionReads_bit _ _ slot positive bounded, Bool.or_comm]
+  · intro slot positive bounded
+    simp only [unionReads_callee_bit _ _ slot positive bounded, Bool.or_comm]
   · exact Bool.or_comm ..
   · exact Bool.or_comm ..
 
@@ -53,6 +68,9 @@ theorem unionReads_empty_right (a : ReadEffect) (canonical : a.Canonical) : unio
   apply effect_ext (unionReads_canonical ..) canonical
   · intro slot positive bounded
     simp only [unionReads_bit _ _ slot positive bounded, noReads_bit slot positive bounded, Bool.or_false]
+  · intro slot positive bounded
+    simp only [unionReads_callee_bit _ _ slot positive bounded, noReads, emptyRoutineSet_bit slot positive bounded,
+      Bool.or_false]
   · exact Bool.or_false _
   · exact Bool.or_false _
 
@@ -63,6 +81,8 @@ theorem unionReads_idempotent (a : ReadEffect) (canonical : a.Canonical) : union
   apply effect_ext (unionReads_canonical ..) canonical
   · intro slot positive bounded
     simp only [unionReads_bit _ _ slot positive bounded, Bool.or_self]
+  · intro slot positive bounded
+    simp only [unionReads_callee_bit _ _ slot positive bounded, Bool.or_self]
   · exact Bool.or_self _
   · exact Bool.or_self _
 
