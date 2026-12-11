@@ -1,0 +1,25 @@
+# Protected-call report controls
+
+GNATprove FSF 16.1.0 issued one ceiling obligation for each reachable protected singleton on the pinned Linux host. The producer recorded a locking call for a directly spelled protected procedure or getter even inside a static false branch. A static false branch around an ordinary wrapper removed that wrapper's direct-call edge. The ordinary edge inside a reachable wrapper can also disappear. These distinctions determine whether deleting a Main ceiling record must fail the audit.
+
+| Source in Main and the package | Main ceiling records |
+| --- | ---: |
+| Direct getter | 1 |
+| Unused singleton with analyzed operation and wrapper bodies | 0 |
+| Static false branch containing a direct protected procedure or getter | 1 each |
+| Static false branch containing an ordinary wrapper call | 0 |
+| Live ordinary wrapper containing a static false protected call | 1 |
+| Live ordinary wrapper returning a protected getter | 1 |
+| Live chain of two ordinary wrappers | 1 |
+| The same chain with its internal ordinary call beneath a static false guard | 0 |
+| Ordinary and protected procedures both named Increment | 1 |
+| Empty counted loop containing a direct protected call | 1 |
+| Tabbed Main declaration and CRLF source lines | 1 |
+
+Each case has its own fresh project directory. The proof and native compiler read the same three original author files, the indexed naming clauses, the Ravenscar and sequential elaboration configuration, and the selected runtime. These are managed producer controls. They use the installed Image adapter during proof and run the native binder. The seven cases without a `production_` prefix used two workers on guest CPUs 6 and 7 and verbose tool output. The other five used one worker on CPU 7 and the production proof options. The experimental runner requires its separate proof output subdirectory. The trailing gprbuild option `-gargs` keeps the runner's worker switch outside Ada compiler arguments. An initial chain build passed the switch to GCC and failed before compilation. The recorded replacement built and bound the same source. The fixture does not include execution transcripts or a completed Silver compiler assurance run.
+
+The manifest contains original source, GPR, configuration, the complete six production-format reports, SARIF, the textual summary, both indexed ALIs at the phase-one and final locations, Main's GNAT-to-Why work order when emitted, and the indexed native ALIs. The source/runtime provider matches the [#508 production packet](../protected-objects-508-20261211/README.md). Blob names are SHA-256 digests of the original uncompressed bytes. The manifest records both managed run IDs and command argument vectors for each case. [Case manifest](cases.json)
+
+In the ALIs, the `QQ SPARKVERSION FSF 16.1.0` section contains one counted `EK_DIRECT_CALLS` entry per analyzed subprogram and for the elaborated package. A locking caller additionally has an `EK_LOCKING_CALL` entry naming the original singleton and one operation. GNAT stores one representative operation per target in this data. The package has an `EK_PROTECTED_INSTANCE` row with `DEFAULT_PRIO`. Each selected ALI ends in `GG EK_END_MARKER`. The corresponding final and phase-one ALIs were separate byte-identical files in all twelve runs. An ordinary source declaration named Increment and the protected operation have distinct owner symbols and declaration locations.
+
+The independently emitted Main work order contains a `W_ASSERT` with a `W_LOC_LABEL` and a `W_LABEL` carrying `vc:annotation` and `GP_Check:<number>:VC_CEILING_PRIORITY_PROTOCOL:main.adb:<line>:<column>`. The raw Main proof record uses the same declaration site and the original qualified singleton in its success message. All three controls with zero ceilings also lacked a Main work order, while their application and runtime reports completed. An unused object's package still includes the original singleton, its unused operations and the getter's termination witness. Direct static-false and empty-loop acquisition show why imports and assumptions alone cannot select ceiling cardinality. The assurance boundary continues to include correct, complete producer generation from the selected original units.
