@@ -18,6 +18,9 @@ package body Silver_Package_Bindings with SPARK_Mode => On is
       and then Valid_Name (Text, (Info.Name_First, Info.Name_After))
       and then In_Unit ((Info.Name_First, Info.Name_After),
                         Info.Units (Units.Package_Specification))
+      and then (Info.Protected_Object = No_Name or else
+        (Valid_Name (Text, Info.Protected_Object)
+         and then In_Unit (Info.Protected_Object, Info.Units (Units.Package_Specification))))
       and then (if Info.Body_Name_First = 0 then
           Info.Body_Name_After = 0 and then Info.State_Count = 0 and then Info.Completed = 0
         else In_Unit ((Info.Body_Name_First, Info.Body_Name_After),

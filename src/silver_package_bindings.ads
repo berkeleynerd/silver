@@ -108,6 +108,7 @@ package Silver_Package_Bindings with SPARK_Mode => On is
       Direct_Uses : Silver_Names.Operation_Set := Silver_Names.No_Operations;
       Name_First, Name_After : Literal_Position := 0;
       Body_Name_First, Body_Name_After : Literal_Position := 0;
+      Protected_Object : Name_Span := No_Name;
       Units : Silver_Application_Units.Span_Array := (others => (1, 1));
       Export_Count : Export_Count_Type := 0;
       Exports : Export_Array := (others => (others => <>));
