@@ -1,5 +1,25 @@
 # Session memory
 
+## 2026-12-11 — Implement library-level protected objects
+
+After reviewing the four sub-issues and the parent closure criteria, the owner
+said **“Proceed.”** This selects the whole of [#417](https://github.com/berkeleynerd/silver/issues/417)
+and #508–#511 through a validated, independently reviewed delivery PR. The
+first work covers admission, static ceiling and lock rules, runtime assumptions
+and capacity. Carry the counter, mailbox and any faithful Rosetta additions
+through the shared final checkpoint. The owner decides the feature merge.
+
+## 2026-12-11 — Govern the full protected-object feature
+
+After authorizing the merge of [PR #482](https://github.com/berkeleynerd/silver/pull/482)
+at `ffffe92a54`, the owner required that a staged implementation of
+[#417](https://github.com/berkeleynerd/silver/issues/417) be split into tracked
+subtasks covering the entire feature. The
+[roadmap](../roadmap.md#near-term-feature-queue) records four children in
+milestone 28, and the [capability plan](ravenscar-tasking-plan.md#protected-object-delivery)
+assigns each parent criterion. The counter is an acceptance example. This
+instruction covers planning and tracking. Implementation remains in Backlog.
+
 ## 2026-12-11 — Procedure-effects delivery independently accepted
 
 The owner [resumed #445 after the reboot](https://github.com/berkeleynerd/silver/commit/dcb6f177aa),

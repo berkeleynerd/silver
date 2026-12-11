@@ -39,7 +39,23 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Complete on Linux for reviewable delivery, 2026-12-11 — procedure output
+**Selected, 2026-12-11 — library-level protected objects
+[#417](https://github.com/berkeleynerd/silver/issues/417).** The owner authorized
+delivery of the full protected-object increment. Its four sub-issues are in
+[milestone 28](https://github.com/berkeleynerd/silver/milestone/28), in dependency order.
+
+| Order | Deliverable | Issue |
+| --- | --- | --- |
+| 1 | Decide admitted forms, lock and ceiling rules, runtime assumptions and capacity bounds | [#508](https://github.com/berkeleynerd/silver/issues/508) |
+| 2 | Bind protected declarations and scalar initialization to the original units and the configuration used for proof, compilation and binding | [#509](https://github.com/berkeleynerd/silver/issues/509) |
+| 3 | Implement and prove protected calls, read-only functions, exclusive updates and nonblocking call chains | [#510](https://github.com/berkeleynerd/silver/issues/510) |
+| 4 | Verify the composed feature, review the evidence, deliver applicable samples and reconcile every parent criterion | [#511](https://github.com/berkeleynerd/silver/issues/511) |
+
+The [capability plan](docs/ravenscar-tasking-plan.md#protected-object-delivery)
+defines the closure boundary. Start with #508 and carry the complete feature
+through a reviewed delivery PR. The later Ravenscar increments retain their order below.
+
+**Merged after Linux validation, 2026-12-11 — procedure output
 and argument effects [#445](https://github.com/berkeleynerd/silver/issues/445).**
 The owner [selected this batch](docs/session-memory.md#2026-12-04--procedure-output-and-argument-effects-selected)
 after #466 and [resumed it after the December 5 pause](docs/session-memory.md#2026-12-10--resume-procedure-output-and-argument-effects).
@@ -50,8 +66,7 @@ The [delivery account](docs/procedure-runtime-effects.md#delivery-assurance-and-
 records complete native and Lean/actual-source assurance, all 919 regression
 method identities, original application/tutorial validation and independent
 acceptance of candidate `582016eece`. All findings #484–#505 have accepted repair
-dispositions. Feature merge remains the owner's separate decision; no next
-implementation batch is selected here.
+dispositions. The owner authorized the merge to `main` at `ffffe92a54`.
 
 | Order | Increment | Issue |
 | --- | --- | --- |
@@ -143,7 +158,7 @@ review found no consequential findings, and the owner
 The issue closes through the completion commit in PR #459.
 
 The cleanup itself created no implementation batch. The subsequent #444
-delivery is complete; #445 above is the current selected batch. Other inventory proposals remain
+delivery and the subsequent #445 batch are complete. Other inventory proposals remain
 Backlog. The remaining Ravenscar/Jorvik order below is preserved, as are
 capacity/performance authorizations. Future choices about effect, String,
 array-capacity and input rules remain explicit in the scoped issues; the cleanup
