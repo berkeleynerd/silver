@@ -40,6 +40,9 @@ class ProtectedObjectTests(unittest.TestCase):
     def test_mailbox_retains_first_offer_and_clears_in_one_action(self) -> None:
         self.compile_sample("protected_mailbox", b" 17\n 0\n")
 
+    def test_rosetta_singleton_shares_one_instance_across_both_call_paths(self) -> None:
+        self.compile_sample("rosetta_singleton", b" 0\n 42\n-2147483648\n")
+
     def test_private_state_and_protected_operation_restrictions(self) -> None:
         cases = [
             ("main.adb", "Captured := Metering.Counter.Read;",
