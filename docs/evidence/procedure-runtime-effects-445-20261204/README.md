@@ -1,4 +1,10 @@
-# Procedure effects: initial design and producer evidence
+# Procedure effects evidence
+
+The independent reviewer signed candidate `582016eece` for delivery on December 11, 2026. The Linux native run discharged 22,457 checks. The complete incremental Lean build and fresh axiom audit covered 2,563 modules and 265,021 declarations. The regression review accounts for 919 test identities, including the seven rebuilt-application passes and 57 fresh controls. [Signed review](delivery/final-delivery-review.md) · [Native proof](native-project/run.json) · [Lean proof](delivery/record/retained-composewhole1-500.json) · [Regression controls](regression/controls-582016eece.json)
+
+The publication changes after that candidate cover project records, tutorial prose, the Rosetta assessment narrative and the evidence archived here. The implementation, proof, test sources, catalogue, sample programs, tutorial examples and rendered task pages match the reviewed candidate. The following entries retain their original scope and dates.
+
+## Initial design and producer evidence
 
 The [application report repair checkpoint](report-repair-491/README.md)
 retains the combined #486/#491 auditor controls and initial native selectors.
