@@ -433,6 +433,24 @@ malformed-prefix capacity theorem or all-route primary-stack bound. Sufficient
 stack and memory remain environmental premises; deferred capacity work stays
 deferred.
 
+## Library-level protected object boundary under verification
+
+For the #417 package form, the environment task is the only caller. Ordinary
+package wrappers execute at its priority. The compiler owns the configuration
+file containing `Profile (Ravenscar)` and
+`Partition_Elaboration_Policy (Sequential)`. The generated project names it
+in `Builder.Global_Configuration_Pragmas` for proof and build. The driver checks
+the exact configuration and author unit bytes at the tool boundaries.
+[Compiler driver](../src/silver.adb) · [Protected-object design](protected-objects.md)
+
+The target runtime supplies library elaboration, protected-call exclusion,
+visibility of completed updates to later calls, and Ada scalar parameter
+passing. On the pinned Linux target the default task priority is 48 and the
+default protected ceiling is 97. The unprivileged producer runs used
+`SCHED_OTHER`. Safety depends on mutual exclusion and the static ceiling
+inequality. Fairness, dispatch latency and hard deadlines require further
+runtime guarantees. [Runtime observations](evidence/ravenscar-feasibility-421-20261122/README.md)
+
 ## Compiler implementation and runtime imports
 
 All Silver-owned executable implementation is in the SPARK bodies under `src/`:
