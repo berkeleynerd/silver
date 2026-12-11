@@ -17,7 +17,8 @@ structure State where
 def invalid : State := ⟨invalidState, fun _ => .singleton 0⟩
 
 def installBinding (s : ParserState) (p : ArrayDeclarationParts) (following : Nat) (result : Pool) : State :=
-  ⟨{s with position := following, directUses := bindingUses s.directUses result.queriesValidity, arrayNames := {s.arrayNames with names := s.arrayNames.names ++ [p.binding s], used := result.used}},
+  ⟨{s with position := following, directUses := bindingUses s.directUses result.queriesValidity,
+    directCallees := result.directCallees, arrayNames := {s.arrayNames with names := s.arrayNames.names ++ [p.binding s], used := result.used}},
     result.cells⟩
 
 theorem installBinding_observations (s : ParserState) (p : ArrayDeclarationParts)
@@ -29,7 +30,7 @@ theorem installBinding_observations (s : ParserState) (p : ArrayDeclarationParts
 def declaration (text : Source) (state : ParserState) (before : Storage) (p : ArrayDeclarationParts)
     (ready : Bool) (read : Nat → Option NativeArrayValues.Value) (first : Nat := arrayComponentsFirst text state p) : State :=
   if ready then
-    match scan text read p.length first ⟨state.arrayNames.used, before, false⟩ with
+    match scan text read p.length first ⟨state.arrayNames.used, before, false, state.directCallees⟩ with
     | none => invalid
     | some (after, result) =>
       let following := arrayFollowing text after
@@ -37,9 +38,9 @@ def declaration (text : Source) (state : ParserState) (before : Storage) (p : Ar
   else invalid
 
 def sourceExit (text : Source) (state : ParserState) (before : Storage) (p : ArrayDeclarationParts)
-    (encode : β → Integer.Interval) (queries : Component α → Bool) (result : AggregateReading α β) : State :=
+    (encode : β → Integer.Interval) (effects : Component α → DeclarationEffects) (result : AggregateReading α β) : State :=
   installBinding state p (arrayFollowing text result.after)
-    ((Pool.mk state.arrayNames.used before false).segment (result.rows.map (fun r => encode r.2)) (result.rows.any (fun r => queries r.1)))
+    ((Pool.mk state.arrayNames.used before false state.directCallees).segment (result.rows.map (fun r => encode r.2)) (result.rows.map (fun r => effects r.1)))
 
 def project (control : α → State) : Option α → State
   | none => invalid
@@ -47,9 +48,9 @@ def project (control : α → State) : Option α → State
 
 theorem declaration_source {text : Source} (state : ParserState) (before : Storage) (p : ArrayDeclarationParts)
     (ready : Bool) (g : Mixed.Grammar text α) (check : Component α → Option β) (encode : β → Integer.Interval)
-    (queries : Component α → Bool) :
-    declaration text state before p ready (supplied g check encode queries) =
-      project (sourceExit text state before p encode queries) (readArrayComponents text state p ready g check) := by
+    (effects : Component α → DeclarationEffects) :
+    declaration text state before p ready (supplied g check encode effects) =
+      project (sourceExit text state before p encode effects) (readArrayComponents text state p ready g check) := by
   unfold declaration readArrayComponents
   cases ready with
   | false => rfl
@@ -107,10 +108,10 @@ theorem projected (file : OriginalFile) (arguments : Bool) (s : ParserState) (be
     let flow := initializerFlow s p.first p.after before.cells
     (if p.isBoolean then
       declaration t s before.cells p (decide (BooleanArrayDeclarationReady t s arguments p))
-        (supplied (arrayBooleanGrammar s p g.booleans) (booleanComponentCheck caller bodies flow) (fun _ => .singleton 0) (componentQueries .boolean))
+        (supplied (arrayBooleanGrammar s p g.booleans) (booleanComponentCheck caller bodies flow) (fun _ => .singleton 0) (componentEffects .boolean))
      else
       declaration t s before.cells p (decide (ArrayDeclarationReady t s arguments p))
-        (supplied (arrayComponentGrammar s p g.integers) (integerComponentCheck caller bodies flow p.componentBounds) id (componentQueries .integer))) =
+        (supplied (arrayComponentGrammar s p g.integers) (integerComponentCheck caller bodies flow p.componentBounds) id (componentEffects .integer))) =
       project (readingState file s before.cells) (readArrayDeclaration file arguments s before ctx scope g.integers g.booleans) := by
   dsimp only [readArrayDeclaration]
   split
@@ -120,13 +121,13 @@ theorem projected (file : OriginalFile) (arguments : Bool) (s : ParserState) (be
     | some out =>
       have length := components_length read
       simp only [Option.map_some, project, sourceExit, readingState, ArrayReading.nextControl, ArrayReading.cellsAfter,
-        ArrayReading.following, ArrayReading.queriesValidity, Pool.segment, installBinding, Bool.false_or, List.map_const', List.length_replicate, length]
+        ArrayReading.following, ArrayReading.queriesValidity, ArrayReading.effects, Pool.segment, installBinding, Bool.false_or, List.map_const', List.length_replicate, length]
   · rw [declaration_source]
     cases read : readArrayComponents _ _ _ _ (arrayComponentGrammar s _ g.integers) _ with
     | none => rfl
     | some out =>
       have length := components_length read
       simp only [Option.map_some, project, sourceExit, readingState, ArrayReading.nextControl, ArrayReading.cellsAfter,
-        ArrayReading.following, ArrayReading.queriesValidity, Pool.segment, installBinding, Bool.false_or, List.length_map, length, id_eq]
+        ArrayReading.following, ArrayReading.queriesValidity, ArrayReading.effects, Pool.segment, installBinding, Bool.false_or, List.length_map, length, id_eq]
 
 end Silver.ScalarFunctions.Initializers.NativeArrayObjects
