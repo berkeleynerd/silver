@@ -234,11 +234,14 @@ theorem addBindingBody_eval (evaluator : Calls) (ctx : Context) :
   rfl
 
 /-- The inherited declaration API observes installed metadata and the cursor.
-Exactly a successful text binding appends one name. This projection drops only
-that binding's new operation use; failed states retain every field. The
-physical declaration API returns the entire original successor. -/
+A successful binding appends one name. The geometry supplies empty
+initializer operation and callee effects. The physical declaration API
+returns the entire original successor. -/
 def textDeclarationGeometry (before after : ParserState) : ParserState :=
-  if after.names.length = before.names.length + 1 then {after with directUses := before.directUses} else after
+  if after.names.length = before.names.length + 1 then
+    {after with directUses := before.directUses,
+      directCallees := PackageBindings.unionCallees before.directCallees PackageBindings.emptyRoutineSet}
+  else after
 
 @[simp] theorem textDeclarationGeometry_invalid (state : ParserState) :
     textDeclarationGeometry state invalidState = invalidState := by
@@ -291,8 +294,10 @@ theorem declarationReaders_string (calls : Calls) (value : TextResult) {text pos
 read effects. The full successor's operation mask is given by addBinding_directUses. -/
 theorem addBinding_geometry (state : ParserState) (first after : Nat) (value : ValueResult)
     (left right : ScalarReadEffects.ReadEffect) (mutable : Bool) (following : Nat) (character : Bool) :
-    {addBinding state first after (value.withReads left) mutable following character with directUses := state.directUses} =
-    {addBinding state first after (value.withReads right) mutable following character with directUses := state.directUses} := rfl
+    {addBinding state first after (value.withReads left) mutable following character with
+      directUses := state.directUses, directCallees := state.directCallees} =
+    {addBinding state first after (value.withReads right) mutable following character with
+      directUses := state.directUses, directCallees := state.directCallees} := rfl
 
 /-- The native room and fixed-bound conditions accept these identical value fields.
 An incoming output use survives each optional Character_Object form and both query values. -/

@@ -1142,7 +1142,9 @@ def Expr.render : Expr ty → List String
          [".", "direct_uses", "with", "delta", "names", ".", Names.Native.operationName .argument, "=>", "true", ")"])]
   | .stateBinding s p info v => updated s.render [("position",p.render),
       ("direct_uses", ["names", "."] ++ call "with_validity_query"
-        [s.render ++ [".", "direct_uses"], v.render ++ [".", "reads", ".", "queries_validity"]]), ("names",
+        [s.render ++ [".", "direct_uses"], v.render ++ [".", "reads", ".", "queries_validity"]]),
+      ("direct_callees", ["packages", "."] ++ call "union_callees"
+        [s.render ++ [".", "direct_callees"], v.render ++ [".", "reads", ".", "direct_callees"]]), ("names",
       aggregate [("count", s.render ++ [".", "names", ".", "count", "+", "1"]),
         ("items", (["("] ++ s.render ++ [".","names",".","items","with","delta"] ++
           s.render ++ [".","names",".","count","+","1","=>"] ++ info.render ++ [")"]))])]
@@ -1365,6 +1367,7 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
       {state with
         position := p.eval calls locals
         directUses := state.directUses.withValidityQuery (v.eval calls locals).reads.queriesValidity
+        directCallees := PackageBindings.unionCallees state.directCallees (v.eval calls locals).reads.directCallees
         names := state.names ++ [info.eval calls locals]}
   | .someForm source => allForms.any (calls.function .formMember (source.eval calls locals))
   | .firstForm arguments source => firstFlag (source.eval calls locals) (calls.function .formMember)

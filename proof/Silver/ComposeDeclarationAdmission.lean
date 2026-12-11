@@ -47,6 +47,7 @@ def addBinding (state : ParserState) (first after : Nat) (value : BindingValue)
   {state with
     position := following
     directUses := bindingUses state.directUses value.reads.queriesValidity
+    directCallees := PackageBindings.unionCallees state.directCallees value.reads.directCallees
     names := state.names ++
     [{first := first, after := after, valueFirst := value.valueFirst,
       staticLength := value.staticLength, dynamic := value.dynamicSeen, mutable := mutable,
