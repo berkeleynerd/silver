@@ -100,6 +100,7 @@ package Silver_Package_Bindings with SPARK_Mode => On is
       May_Read, May_Write : State_Set := Empty_State_Set;
       Effects : Silver_Procedure_Bindings.Effect_Summary := Silver_Procedure_Bindings.No_Effects;
       Assigned : Boolean := False;
+      Acquires_Protected : Boolean := False;
    end record;
    type Routine_Array is array (Routine_Index) of Routine;
 
@@ -108,7 +109,12 @@ package Silver_Package_Bindings with SPARK_Mode => On is
       Direct_Uses : Silver_Names.Operation_Set := Silver_Names.No_Operations;
       Name_First, Name_After : Literal_Position := 0;
       Body_Name_First, Body_Name_After : Literal_Position := 0;
-      Protected_Object : Name_Span := No_Name;
+      --  Components and operations of the singleton precede ordinary package rows.
+      Protected_Object, Protected_Spec_End : Name_Span := No_Name;
+      Protected_Body_Name, Protected_Body_End : Name_Span := No_Name;
+      Protected_State_Count : State_Count_Type := 0;
+      Protected_Routine_Count : Routine_Count_Type := 0;
+      Main_Acquires_Protected : Boolean := False;
       Units : Silver_Application_Units.Span_Array := (others => (1, 1));
       Export_Count : Export_Count_Type := 0;
       Exports : Export_Array := (others => (others => <>));
@@ -166,6 +172,12 @@ package Silver_Package_Bindings with SPARK_Mode => On is
      (for all I in State_Index => (if I > Count then not Effect (I)))
      with Global => null;
 
+   function State_Unit (Info : Metadata; Index : State_Index)
+      return Silver_Application_Units.Unit_Kind is
+     (if Index <= Info.Protected_State_Count then Silver_Application_Units.Package_Specification
+      else Silver_Application_Units.Package_Body)
+     with Global => null;
+
    function Valid_Metadata (Text : String; Info : Metadata) return Boolean
      with Global => null,
        Post => (if Valid_Metadata'Result then
@@ -175,6 +187,7 @@ package Silver_Package_Bindings with SPARK_Mode => On is
    function Complete_Metadata (Text : String; Info : Metadata) return Boolean is
      (Valid_Metadata (Text, Info)
       and then Info.Body_Name_First > 0
+      and then (if Info.Protected_Object /= No_Name then Info.Protected_Body_End /= No_Name)
       and then Info.Completed = Info.Routine_Count)
      with Global => null;
 

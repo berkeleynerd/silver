@@ -21,8 +21,25 @@ package body Silver_Package_Bindings with SPARK_Mode => On is
       and then (Info.Protected_Object = No_Name or else
         (Valid_Name (Text, Info.Protected_Object)
          and then In_Unit (Info.Protected_Object, Info.Units (Units.Package_Specification))))
+      and then Info.Protected_State_Count <= Info.State_Count
+      and then Info.Protected_Routine_Count <= Info.Routine_Count
+      and then (if Info.Protected_Object = No_Name then
+          Info.Protected_State_Count = 0 and then Info.Protected_Routine_Count = 0
+          and then Info.Protected_Spec_End = No_Name and then Info.Protected_Body_Name = No_Name
+          and then Info.Protected_Body_End = No_Name and then not Info.Main_Acquires_Protected
+        else Info.Protected_State_Count > 0 and then Info.Protected_Routine_Count > 0
+          and then Same_Name (Text, Info.Protected_Object, Info.Protected_Spec_End)
+          and then In_Unit (Info.Protected_Spec_End, Info.Units (Units.Package_Specification))
+          and then Info.Protected_Object.After <= Info.Protected_Spec_End.First
+          and then (if Info.Protected_Body_Name = No_Name then Info.Protected_Body_End = No_Name
+            else Same_Name (Text, Info.Protected_Object, Info.Protected_Body_Name)
+              and then In_Unit (Info.Protected_Body_Name, Info.Units (Units.Package_Body))
+              and then Same_Name (Text, Info.Protected_Object, Info.Protected_Body_End)
+              and then In_Unit (Info.Protected_Body_End, Info.Units (Units.Package_Body))
+              and then Info.Protected_Body_Name.After <= Info.Protected_Body_End.First))
       and then (if Info.Body_Name_First = 0 then
-          Info.Body_Name_After = 0 and then Info.State_Count = 0 and then Info.Completed = 0
+          Info.Body_Name_After = 0 and then Info.State_Count = Info.Protected_State_Count
+          and then Info.Protected_Body_Name = No_Name and then Info.Completed = 0
         else In_Unit ((Info.Body_Name_First, Info.Body_Name_After),
                        Info.Units (Units.Package_Body))
           and then Same_Name (Text, (Info.Name_First, Info.Name_After),
@@ -37,7 +54,7 @@ package body Silver_Package_Bindings with SPARK_Mode => On is
           Info.Exports (I).Type_Identity = I + 1))
       and then (for all I in 1 .. Info.State_Count =>
         Valid_Name (Text, Info.States (I).Name)
-        and then In_Unit (Info.States (I).Name, Info.Units (Units.Package_Body))
+        and then In_Unit (Info.States (I).Name, Info.Units (State_Unit (Info, I)))
         and then not Scalars.Is_Empty (Info.States (I).Declared_Bounds)
         and then not Scalars.Is_Empty (Info.States (I).Initial_Bounds)
         and then Info.States (I).Initial_Bounds.Lower =
@@ -46,9 +63,12 @@ package body Silver_Package_Bindings with SPARK_Mode => On is
           Info.States (I).Declared_Bounds.Lower
         and then Info.States (I).Initial_Bounds.Upper <=
           Info.States (I).Declared_Bounds.Upper
-        and then Info.States (I).Initializer_First >= Info.Units (Units.Package_Body).First
+        and then Info.States (I).Initializer_First >= Info.Units (State_Unit (Info, I)).First
         and then Info.States (I).Initializer_First < Info.States (I).Initializer_After
-        and then Info.States (I).Initializer_After <= Info.Units (Units.Package_Body).After)
+        and then Info.States (I).Initializer_After <= Info.Units (State_Unit (Info, I)).After
+        and then (if I <= Info.Protected_State_Count then
+          Info.Protected_Object.After <= Info.States (I).Name.First
+          and then Info.States (I).Initializer_After <= Info.Protected_Spec_End.First))
       and then (for all I in 1 .. Info.Parameter_Count =>
         Valid_Name (Text, Info.Parameters (I).Spec_Name)
         and then In_Unit (Info.Parameters (I).Spec_Name,
@@ -70,6 +90,17 @@ package body Silver_Package_Bindings with SPARK_Mode => On is
             and then Info.Routines (I).Formal_First <= Info.Parameter_Count
             and then Info.Routines (I).Count <=
               (Info.Parameter_Count - Info.Routines (I).Formal_First) + 1)
+        and then (if I <= Info.Protected_Routine_Count then
+          Info.Protected_Object.After <= Info.Routines (I).Spec_First
+          and then Info.Routines (I).Spec_After <= Info.Protected_Spec_End.First
+          and then Within (Info.Routines (I).May_Read, Info.Protected_State_Count)
+          and then Within (Info.Routines (I).May_Write, Info.Protected_State_Count)
+          and then not Info.Routines (I).Acquires_Protected
+          and then (if I <= Info.Completed then
+            Info.Protected_Body_Name.After <= Info.Routines (I).Body_First
+            and then Info.Routines (I).Body_After <= Info.Protected_Body_End.First)
+        elsif Info.Routines (I).Acquires_Protected then
+          Info.Protected_Object /= No_Name and then Info.Routines (I).Kind = Procedure_Routine)
         and then Within (Info.Routines (I).May_Read, Info.State_Count)
         and then Within (Info.Routines (I).May_Write, Info.State_Count)
         and then (if Info.Routines (I).Kind = Function_Routine then
