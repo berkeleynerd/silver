@@ -5,10 +5,12 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 import unittest
 
 from scripts.check_evidence import EvidenceError, audit_reports
+from scripts.platforms import alire_command, native_layout, tool_environment
 
 FIXTURE = Path(__file__).resolve().parents[1] / "docs/evidence/protected-call-reports-511-20261211"
 CASES = json.loads((FIXTURE / "cases.json").read_text())
@@ -246,6 +248,56 @@ class ProtectedReports(unittest.TestCase):
                         final.write_text(new)
                 with self.assertRaises(EvidenceError):
                     self.audit(path)
+
+
+class NativeProtectedReports(ProtectedReports):
+    """Run the same original sources and report mutations through the compiler policy."""
+
+    @classmethod
+    def setUpClass(cls):
+        build = tempfile.TemporaryDirectory(prefix="silver-protected-reports-")
+        cls.addClassCleanup(build.cleanup)
+        directory = Path(build.name)
+        host = native_layout()
+        project = directory / "probe.gpr"
+        project.write_text(f'''with "{host.root / 'silver.gpr'}";
+project Probe is
+   for Source_Dirs use ("{host.root / 'tests'}");
+   for Object_Dir use "obj";
+   for Exec_Dir use ".";
+   for Main use ("protected_report_probe.adb");
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnata", "-gnato");
+   end Compiler;
+end Probe;
+''')
+        compiled = subprocess.run(alire_command(host, "exec", "--", "gprbuild", "-P", project,
+                                                "-j1", "-p", "-XSILVER_HOST=" + host.key),
+                                  cwd=host.context, env=tool_environment(host), capture_output=True,
+                                  text=True, timeout=240)
+        if compiled.returncode:
+            raise AssertionError(compiled.stdout + compiled.stderr)
+        cls.probe = directory / "protected_report_probe"
+
+    def audit(self, path):
+        sources = CASES[path.name]["sources"]
+        command = [self.probe, path, *(blob(sources[name]).decode("ascii") for name in
+                                       ("protected_example.ads", "protected_example.adb", "main.adb"))]
+        result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        observations = result.stdout.splitlines()
+        self.assertEqual(len(observations), 3, (path.name, observations))
+        self.assertIn(observations[0], ("REQUIRED", "NOT_REQUIRED", "UNRESOLVED"))
+        try:
+            report = super().audit(path)
+        except EvidenceError:
+            self.assertTrue(observations[0] == "UNRESOLVED" or "FALSE" in observations[1:],
+                            (path.name, observations))
+            raise
+        unused = {"dead_wrapper", "production_dead_chain", "production_other_checks", "unused"}
+        expected = "NOT_REQUIRED" if path.name in unused else "REQUIRED"
+        self.assertEqual(observations, [expected, "TRUE", "TRUE"], path.name)
+        return report
 
 
 if __name__ == "__main__":
