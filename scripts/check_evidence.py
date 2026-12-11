@@ -450,7 +450,7 @@ def protected_inventory(package_name: str, package_inventory: dict, specificatio
                 integer_initializer_sites=set(initializers))
 
 
-def protected_ceiling_obligation(report_dir: Path, package: str, protected: dict,
+def protected_ceiling_obligation(report_dir: Path, package: str, package_stem: str, protected: dict,
                                  main_inventory: dict) -> bool:
     """Replay the pinned producer's per-target locking closure before looking at proof results."""
     root = protected["prefix"].replace(".", "__")
@@ -466,8 +466,8 @@ def protected_ceiling_obligation(report_dir: Path, package: str, protected: dict
     reachable_edges = {}
     locking = set()
     package_spec_hashes = []
-    for unit, names in (("main", main_names), (package, package_names)):
-        filename = unit + "~1.ali"
+    for unit, stem, names in (("main", "main", main_names), (package, package_stem, package_names)):
+        filename = stem + "~1.ali"
         before, after = report_dir / "phase1" / filename, report_dir / filename
         require(before.is_file() and after.is_file(), "application: missing protected call evidence")
         contents = before.read_bytes()
@@ -477,11 +477,11 @@ def protected_ceiling_obligation(report_dir: Path, package: str, protected: dict
         require(lines and lines.count(header) == 1 and lines[-1] == ["GG", "EK_END_MARKER"]
                 and lines.count(lines[-1]) == 1, "application: incomplete protected call section")
         originals = [(s[1], s[2]) for s in lines if s[0] == "U" and len(s) >= 3]
-        expected = [(unit + "%b", unit + ".adb")]
+        expected = [(unit + "%b", stem + ".adb")]
         if unit == package:
-            expected.append((unit + "%s", unit + ".ads"))
+            expected.append((unit + "%s", stem + ".ads"))
         require(originals == expected, "application: wrong protected call evidence unit")
-        spec = [s[3] for s in lines if len(s) == 5 and s[:2] == ["D", package + ".ads"]
+        spec = [s[3] for s in lines if len(s) == 5 and s[:2] == ["D", package_stem + ".ads"]
                 and s[4] == package + "%s" and re.fullmatch("[0-9a-fA-F]{8}", s[3])]
         require(len(spec) == 1, "application: missing protected package dependency")
         package_spec_hashes.extend(spec)
@@ -834,7 +834,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
         if package_inventory is not None else None)
     all_callable_names = main_inventory["callable_names"] | (
         package_inventory["callable_names"] if package_inventory is not None else set())
-    ceiling_required = (protected_ceiling_obligation(report_dir, package_unit, protected, main_inventory)
+    ceiling_required = (protected_ceiling_obligation(report_dir, package_unit, package_stem, protected, main_inventory)
                         if protected else False)
     has_callables = bool(all_callable_names) or application_package is not None
     application_files = {"main.adb"} | ({package_stem + ".ads", package_stem + ".adb"}
