@@ -29,7 +29,7 @@ theorem state_bounds_of_metadata {text : PackageBindings.Text} {info : PackageBi
     simpa only [PackageBindings.Metadata.stateAt, Nat.add_one_sub_one,
       List.getD_eq_getElem?_getD, List.getElem?_eq_getElem inside, Option.getD_some] using same
   simp only [PackageBindings.stateValid, selected, Bool.and_eq_true] at checked
-  simpa only [Bool.not_eq_true'] using checked.1.1.2
+  simpa only [Bool.not_eq_true'] using checked.1.1.1.2
 
 /-- State declaration identities and bounds are unchanged by routine
 completion. The final native metadata check therefore supplies precisely the
