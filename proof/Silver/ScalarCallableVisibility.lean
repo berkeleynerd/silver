@@ -12,7 +12,7 @@ the local or package prefix can supply the head. -/
 namespace Silver.ScalarFunctions.Visibility
 open Occurrence PackageBindings
 
-inductive Role | noUserCalls | main | closedLocal | packageRoutine
+inductive Role | noUserCalls | main | closedLocal | packageRoutine | protectedAction
   deriving DecidableEq
 
 structure Catalog where
@@ -21,6 +21,7 @@ structure Catalog where
   library : PackageBindings.Metadata
   subtypes : IntegerSubtypes.Environment
   formals : List NameSpan
+  allowsProtectedCalls : Bool := false
 
 def ObjectsAbsent (text : Source) (names : Compose.BindingEnvironment)
     (scalars : ScalarExpression.Environment) (booleans : BooleanBindings.Environment)
@@ -156,7 +157,7 @@ def selectPrefix (text : Text) (ctx : Predicate.ParseContext) (catalog : Catalog
       match catalog.role with
       | .main | .closedLocal => some .localFunctions
       | .packageRoutine => some .packageFunctions
-      | .noUserCalls => none
+      | .noUserCalls | .protectedAction => none
   else if catalog.role = .main ∧
       sameName text (qualifier ref) ⟨catalog.library.nameFirst, catalog.library.nameAfter⟩ = true ∧
       hidden text ctx catalog (qualifier ref) mask = false then some .packageFunctions else none
@@ -199,14 +200,14 @@ def pick (text : Text) (catalog : Catalog) (ref : QualifiedNames.Reference) : Pr
     (nonzeroIndex (FunctionBindings.lookup text.bytes catalog.locals ref.first ref.after)).map Callee.localFunction
   | .packageFunctions =>
     (nonzeroIndex (PackageBindings.lookupRoutine text catalog.library (member ref) true)).bind fun index =>
-      if (catalog.library.routineAt index).kind = .function then some (.packageFunction index) else none
+      if catalog.library.protectedRoutineCount < index ∧ (catalog.library.routineAt index).kind = .function then some (.packageFunction index) else none
 
 def Selected (text : Text) (catalog : Catalog) (ref : QualifiedNames.Reference) : Prefix → Callee → Prop
   | .localFunctions, .localFunction index =>
     Latest (localName text.bytes catalog.locals (member ref)) catalog.locals.items.length index
   | .packageFunctions, .packageFunction index =>
     Latest (packageName text catalog.library (member ref)) catalog.library.completed index ∧
-      (catalog.library.routineAt index).kind = .function
+      catalog.library.protectedRoutineCount < index ∧ (catalog.library.routineAt index).kind = .function
   | _, _ => False
 
 theorem pick_iff (text : Text) (catalog : Catalog) (ref : QualifiedNames.Reference)

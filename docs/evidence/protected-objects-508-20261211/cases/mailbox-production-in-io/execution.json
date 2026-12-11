@@ -1,0 +1,14 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0-3",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/mailbox-production-in-io/out/bin/native/main"
+  ],
+  "stdout": " 0\nFALSE\n 2147483647\nTRUE\n 0\nFALSE\n-2147483648\nTRUE\n",
+  "stderr": "",
+  "returncode": 0,
+  "expected_stdout": " 0\nFALSE\n 2147483647\nTRUE\n 0\nFALSE\n-2147483648\nTRUE\n",
+  "matches_expected": true,
+  "executable_sha256": "526ff251828683447edd0d88b82f765a80f63b275fef54ff99de24d586510d4f"
+}

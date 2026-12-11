@@ -57,12 +57,12 @@ def lookup (text : Text) (catalog : Visibility.Catalog) (ref : QualifiedNames.Re
     if index = 0 then none else some (.localFunction index, ref.after)
   | .packageFunctions =>
     let index := lookupRoutine text catalog.library (Visibility.member ref) true
-    if index = 0 ∨ (catalog.library.routineAt index).kind ≠ .function then none
+    if index = 0 ∨ index ≤ catalog.library.protectedRoutineCount ∨ (catalog.library.routineAt index).kind ≠ .function then none
     else some (.packageFunction index, ref.after)
 
 def lookupTokens : Visibility.Prefix → List String
   | .localFunctions => expectedTokens "Local := Functions.Lookup (Text, Catalog.Locals, Name.First, Name.After); return (if Local = 0 then No_Function_Head else (Local_Function, Reference.After, Local));"
-  | .packageFunctions => expectedTokens "Library := Packages.Lookup_Routine (Text, Catalog.Library_Info, Name); if Library = 0 or else Catalog.Library_Info.Routines (Library).Kind /= Packages.Function_Routine then return No_Function_Head; end if; return (Library_Function, Reference.After, Library);"
+  | .packageFunctions => expectedTokens "Library := Packages.Lookup_Routine (Text, Catalog.Library_Info, Name); if Library = 0 or else Library <= Catalog.Library_Info.Protected_Routine_Count or else Catalog.Library_Info.Routines (Library).Kind /= Packages.Function_Routine then return No_Function_Head; end if; return (Library_Function, Reference.After, Library);"
 
 structure Resolver where
   bare : Visibility.Prefix
@@ -74,7 +74,7 @@ def Resolver.eval (r : Resolver) (text : Text) (ctx : ParseContext) (catalog : V
     (position : Nat) (mask : NameSpan) : Head :=
   let ref := QualifiedNames.read text.bytes position
   let hidden := fun name => hiddenTests.any (HiddenTest.eval text ctx catalog name mask)
-  if ref.after = 0 ∨ catalog.role = .noUserCalls then none
+  if ref.after = 0 ∨ catalog.role = .noUserCalls ∨ catalog.role = .protectedAction then none
   else if ref.qualifierFirst = 0 then
     if hidden (Visibility.member ref) then none
     else if catalog.role = .main ∨ catalog.role = .closedLocal then lookup text catalog ref r.bare
@@ -86,7 +86,7 @@ def Resolver.eval (r : Resolver) (text : Text) (ctx : ParseContext) (catalog : V
 
 def Resolver.render (r : Resolver) : List String :=
   expectedTokens "Reference : constant Scalar_Expressions.Name_Reference := Scalar_Expressions.Read_Reference (Text, Position); Name : constant Packages.Name_Span := (Reference.First, Reference.After); Qualifier : constant Packages.Name_Span := (Reference.Qualifier_First, Reference.Qualifier_After); Local : Functions.Function_Count; Library : Packages.Routine_Count_Type; begin" ++
-  expectedTokens "if Reference.After = 0 or else Catalog.Role = No_User_Calls then return No_Function_Head; end if; if Reference.Qualifier_First = 0 then if Head_Hidden (Text, Context, Catalog, Name, Extra_Mask) then return No_Function_Head; end if; if Catalog.Role in Main_Unit | Closed_Local then" ++
+  expectedTokens "if Reference.After = 0 or else Catalog.Role in No_User_Calls | Protected_Action then return No_Function_Head; end if; if Reference.Qualifier_First = 0 then if Head_Hidden (Text, Context, Catalog, Name, Extra_Mask) then return No_Function_Head; end if; if Catalog.Role in Main_Unit | Closed_Local then" ++
   lookupTokens r.bare ++ expectedTokens "end if; elsif Catalog.Role /= Main_Unit or else not Packages.Same_Name (Text, Qualifier, (Catalog.Library_Info.Name_First, Catalog.Library_Info.Name_After)) or else Head_Hidden (Text, Context, Catalog, Qualifier, Extra_Mask) then return No_Function_Head; end if;" ++
   lookupTokens r.library ++ expectedTokens "end Resolve_Function;"
 
@@ -98,7 +98,7 @@ private theorem lookup_eq (text catalog ref whereFrom) :
   · by_cases zero : lookupRoutine text catalog.library (Visibility.member ref) true = 0
     · simp [zero]
     · simp only [zero, false_or, ↓reduceIte, Option.bind_some]
-      split <;> simp_all
+      split <;> simp_all [not_or] <;> grind
 
 theorem resolution_equation (text : Text) (ctx : ParseContext) (catalog : Visibility.Catalog) (mask : NameSpan)
     (position : Nat) : resolver.eval text ctx catalog position mask = Visibility.readHead text ctx catalog mask position := by

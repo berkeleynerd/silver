@@ -90,14 +90,23 @@ def nameAllowedBody : E .truth := conjunction
       "storage_error", "tasking_error", "numeric_error", "ascii"].map (fun word =>
         .not (apply4 .nameIs text (.field .nameFirst name) (.field .nameAfter name) (.word word))))
 
-def nameFreshBody : E .truth := conjunction
-  [apply2 .validName text name,
-   .not (apply3 .forbidden text (.field .nameFirst name) (.field .nameAfter name)),
-   .not (apply3 .sameName text name (.nameSpan (.field .infoNameFirst info) (.field .infoNameAfter info))),
-   .eq (apply3 .lookupExport text info name) (.number 0),
-   .eq (apply3 .lookupState text info name) (.number 0),
-   .group (.forAll "i" (.number 1) (.field .routineCount info)
-     (.not (apply3 .sameName text name (.field .routineSpecName (.index .routine info (.variable "i"))))))]
+def nameFreshBody : E .truth :=
+  let member : E .truth := .variable "protected_member"
+  let index : E .number := .variable "i"
+  let distinct (other : E .nameSpan) := Expr.not (apply3 .sameName text name other)
+  let inScope (count : E .number) := Expr.truthEq (.group (.le index count)) member
+  conjunction [
+    apply2 .validName text name,
+    .not (apply3 .forbidden text (.field .nameFirst name) (.field .nameAfter name)),
+    distinct (.nameSpan (.field .infoNameFirst info) (.field .infoNameAfter info)),
+    distinct (.field .protectedObject info),
+    .group (.orElse member (.eq (apply3 .lookupExport text info name) (.number 0))),
+    .group (.forAll "i" (.number 1) (.field .stateCount info)
+      (.group (.conditionalTrue (inScope (.field .protectedStateCount info))
+        (distinct (.field .declarationName (.index .state info index)))))),
+    .group (.forAll "i" (.number 1) (.field .routineCount info)
+      (.group (.conditionalTrue (inScope (.field .protectedRoutineCount info))
+        (distinct (.field .routineSpecName (.index .routine info index))))))]
 
 def outerDeclarationBody : E .truth := .orElse
   (.group (.forSome "i" (.number 1) (.field .exportCount info)
@@ -135,6 +144,7 @@ def typeResult (bounds : E .interval) (identity : E .number) : E .packageType :=
   .packageType (.nameSpan first last) last (.field .typeKind value) bounds identity
 
 structure Inputs where
+  protectedMember : Bool := false
   text : Source := []
   info : PackageBindings.Metadata := {}
   name : PackageBindings.NameSpan := {}
@@ -148,6 +158,7 @@ structure Inputs where
   exportId : Nat := 0
 
 def Inputs.locals (inputs : Inputs) : Locals
+  | .truth, "protected_member" => inputs.protectedMember
   | .source, "text" => inputs.text | .metadata, "info" => inputs.info | .nameSpan, "name" => inputs.name
   | .number, "position" => inputs.position | .state, "frame" => inputs.frame | .spelling, "word" => inputs.word
   | .number, "first" => inputs.first | .number, "after" => inputs.after | .number, "last" => inputs.last
@@ -170,7 +181,7 @@ theorem checked_precedence : WellFormedTrees := by decide +kernel
 
 abbrev WellScopedTrees : Prop :=
   nameAllowedBody.scoped [(.source,"text"),(.nameSpan,"name")] = true ∧
-  nameFreshBody.scoped [(.source,"text"),(.metadata,"info"),(.nameSpan,"name")] = true ∧
+  nameFreshBody.scoped [(.source,"text"),(.metadata,"info"),(.nameSpan,"name"),(.truth,"protected_member")] = true ∧
   outerDeclarationBody.scoped [(.metadata,"info"),(.nameSpan,"name")] = true ∧
   packageWordResult.scoped [(.source,"text"),(.number,"first"),(.number,"after"),(.spelling,"word")] = true ∧
   sparkPragmaResult.scoped [(.source,"text"),(.number,"position")] = true

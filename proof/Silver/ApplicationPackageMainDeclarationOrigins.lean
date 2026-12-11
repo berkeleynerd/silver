@@ -2,35 +2,33 @@ module
 
 public import Silver.ApplicationPackageMainVisibleState
 public import Silver.ComposeStateBounds
+public import Silver.PackageMetadataSemantics
 
 @[expose] public section
 
 namespace Silver.ApplicationPackageMain
 open Compose Compose.Expressions
 
-/-- The original metadata validation locates private state in the package body.
-The application join must separately identify this metadata unit table with the
-packed source units before using the Main parser's starting cursor. -/
+/-- The contiguous package specification and body both precede Main. A cell's
+declaration lies in the specification for the singleton's private fields and
+in the body for ordinary package state. -/
 theorem metadata_states_before_main {text : PackageBindings.Text} {info : PackageBindings.Metadata}
     (valid : PackageBindings.validMetadata text info = true) :
     ∀ state ∈ info.states, state.name.first < (info.units .mainBody).first := by
-  simp only [PackageBindings.validMetadata, Bool.and_eq_true, and_assoc] at valid
-  have layout := (of_decide_eq_true valid.1).2.2.2
-  have allStates := List.all_eq_true.mp valid.2.2.2.2.2.2.1
+  have layout : info.unitLayout text.bytes.length := by
+    simp only [PackageBindings.validMetadata, Bool.and_eq_true, and_assoc] at valid
+    exact (of_decide_eq_true valid.1).2.2.2
   intro state member
   obtain ⟨offset, bound, item⟩ := List.mem_iff_getElem.mp member
-  have declared := allStates offset (List.mem_range.mpr bound)
-  simp only [PackageBindings.stateValid, Bool.and_eq_true, and_assoc] at declared
-  have span := of_decide_eq_true declared.2.1
+  have declared := PackageBindings.validMetadata_state valid (offset + 1) (by omega) (by omega)
+  have origin := of_decide_eq_true (PackageBindings.stateValid_origin declared)
   have stateAt : info.stateAt (offset + 1) = state := by
     simp only [PackageBindings.Metadata.stateAt, Nat.add_sub_cancel,
       List.getD_eq_getElem?_getD, List.getElem?_eq_getElem bound, Option.getD_some, item]
-  change (info.units .packageBody).first ≤ (info.stateAt (offset + 1)).name.first ∧
-    (info.stateAt (offset + 1)).name.first < (info.stateAt (offset + 1)).name.after ∧
-    (info.stateAt (offset + 1)).name.after ≤ (info.units .packageBody).after at span
-  rw [stateAt] at span
-  rcases layout with ⟨_, _, _, _, adjacent, _, _⟩
-  omega
+  rw [stateAt] at origin
+  rcases layout with ⟨_, _, joined, bodyRange, beforeMain, _, _⟩
+  simp only [PackageBindings.stateUnit] at origin
+  split at origin <;> omega
 
 theorem argument_scalar_origins {text fallback : Source} {state next : ParserState}
     {first : Nat} (source : ScalarsFrom first state.scalarNames)

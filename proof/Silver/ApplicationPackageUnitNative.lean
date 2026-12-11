@@ -1,7 +1,8 @@
 module
 
 public import Silver.ApplicationPackageProcedureControl
-public import Silver.ApplicationPackageBodiesUnit
+public import Silver.ApplicationPackageStateDeclaration
+public import Silver.ProtectedBodyCompletions
 
 @[expose] public section
 
@@ -21,6 +22,8 @@ inductive Fn : Ty → Type
   | sparkPragmaAfter : Fn (.arrow .source (.arrow .number .number))
   | sameName : Fn (.arrow .source (.arrow .nameSpan (.arrow .nameSpan .truth)))
   | maxStates : Fn .number
+  | noName : Fn .nameSpan
+  | stateDeclaration : Fn (.arrow .objectResult .stateDeclaration)
   | objectAt : Fn (.arrow .source (.arrow .state (.arrow .metadata .objectResult)))
 
 def functionNames : FunctionNames Fn
@@ -33,6 +36,8 @@ def functionNames : FunctionNames Fn
   | _, .sparkPragmaAfter => ["spark_pragma_after"]
   | _, .sameName => ["packages", ".", "same_name"]
   | _, .maxStates => ["packages", ".", "max_states"]
+  | _, .noName => ["packages", ".", "no_name"]
+  | _, .stateDeclaration => ["state_declaration"]
   | _, .objectAt => ["package_object_at"]
 
 def modelFunctions (calls : ApplicationPackageBodies.UnitCalls) : Calls Fn
@@ -45,12 +50,15 @@ def modelFunctions (calls : ApplicationPackageBodies.UnitCalls) : Calls Fn
   | _, .sparkPragmaAfter => calls.sparkPragmaAfter
   | _, .sameName => calls.sameName
   | _, .maxStates => PackageBindings.maxStates
+  | _, .noName => {}
+  | _, .stateDeclaration => ApplicationPackageBodies.stateDeclaration
   | _, .objectAt => fun text frame info => calls.objectAt text frame info false
 
 def modelProcedures (calls : ApplicationPackageBodies.UnitCalls) : ProcedureCalls where
   signature := fun _ _ info _ => ⟨info, Compose.invalidState⟩
   appendFormal := fun _ _ _ _ => Compose.invalidState
   completion := calls.completionAt
+  protectedBody := Packages.ProtectedObjects.BodyFrame.readBodyWith calls.completionAt
 
 abbrev text : Expr Fn .source := .variable "text"
 abbrev info : Expr Fn .metadata := .variable "info"
@@ -105,10 +113,7 @@ def objectLoopTest : Expr Fn .truth :=
     (.eq (token position (.word "end")) (.number 0))
 
 def declarationValue : Expr Fn .stateDeclaration :=
-  .stateDeclarationValue (.field .objectName object) (.field .markKind (.field .objectMark object))
-    (.field .markName (.field .objectMark object)) (.field .markIdentity (.field .objectMark object))
-    (.field .markBounds (.field .objectMark object)) (.field .objectInitialBounds object)
-    (.field .objectInitFirst object) (.field .objectInitAfter object) (.field .objectBooleanValue object)
+  .app (.function .stateDeclaration) object
 
 def objectLoopBody : ApplicationPackageProcedure.Command Fn := .list [
   .invariant (.andThen (.app (.app (.function .validState) text) globals) (.gt position (.number 0))),
@@ -139,6 +144,13 @@ def prefixCommands : ApplicationPackageProcedure.Command Fn := .list [
     (.app (.app (.function .sparkPragmaAfter) text) (token (.variable "last") (.word "is"))),
   .choose (.eq position (.number 0)) .returned .nothing]
 
+def protectedCommands : ApplicationPackageProcedure.Command Fn :=
+  .choose (.nameNe (.field .protectedObject info) (.function .noName))
+    (.list [
+      .primitive (.protectedBody text (.variable "globals") (.variable "info")),
+      .choose (.eq position (.number 0)) .returned .nothing])
+    .nothing
+
 def footerCommands : ApplicationPackageProcedure.Command Fn := .list [
   .assign (.variable "end_first") (skip (token position (.word "end"))),
   .assign (.variable "end_last") (after (.variable "end_first")),
@@ -156,11 +168,26 @@ def commands : ApplicationPackageProcedure.Command Fn :=
 def body : ApplicationPackageProcedure.Body Fn :=
   {name := "package_body_at", declarations, commands}
 
+/-- The original object and ordinary completion loops follow the guarded
+protected body. They consume the mutable frame and metadata it returns. -/
+def currentCommands : ApplicationPackageProcedure.Command Fn :=
+  .sequence prefixCommands (.sequence protectedCommands (.sequence
+    (.whileLoop objectLoopTest objectLoopBody) (.sequence
+      (.whileLoop (.lt (.field .infoCompleted info) (.field .routineCount info)) routineLoopBody)
+      footerCommands)))
+
+def currentBody : ApplicationPackageProcedure.Body Fn :=
+  {body with commands := currentCommands}
+
 abbrev CheckedTree : Prop := body.wellFormed functionNames = true ∧
   body.scoped [(.source, "text"), (.state, "exports"), (.metadata, "info"), (.truth, "accepted")]
     ["info", "accepted"] = true ∧
   body.namedCorrect (fun _ => []) = true
 
 theorem checked_tree : CheckedTree := by decide +kernel
+
+theorem current_tree : currentBody.wellFormed functionNames = true ∧
+    currentBody.scoped [(.source, "text"), (.state, "exports"), (.metadata, "info"), (.truth, "accepted")]
+      ["info", "accepted"] = true ∧ currentBody.namedCorrect (fun _ => []) = true := by decide +kernel
 
 end Silver.ApplicationPackageUnit.Native

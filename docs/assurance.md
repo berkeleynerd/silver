@@ -161,6 +161,28 @@ of the tool model assumes that reader interpretation for its context. A
 construction of a `PhysicalLibrary` for all raw worker arguments remains a
 separate claim. [Physical reader review and response](reviews/review-scalar-physical-library-20261202/README.md)
 
+### Protected object extension under verification
+
+The candidate #417 extension gives the package one protected singleton with
+private initialized scalar fields. The specification reader's two loops have
+a source-cursor termination proof. A successful private declaration sequence
+appends exactly the corresponding original names, types, initializer spans and
+computed values to the state table, in declaration order. The action proofs
+cover the lifetime of a private frame and the priority ceiling across call
+edges. Delivery still requires the physical declaration and action readers to
+supply these facts to the public package execution theorem and its automatic
+proof-discharge argument. [Initializer origins](../proof/Silver/ProtectedComponentOrigins.lean) ·
+[Action proofs](../proof/Silver/ProtectedLockGraph.lean) ·
+[Feature record](protected-objects.md)
+
+The integrated Linux compiler proved, built, bound and ran the saturating
+counter, two-field mailbox and Rosetta Singleton. These controls exercise the
+same three author units and generated Ravenscar configuration used by the
+driver. For the mailbox the retained Main unit acquired the lock and carried
+the instance and ceiling evidence, while the declaring package carried the
+operation rows. [Integrated control results](https://github.com/berkeleynerd/silver/issues/511#issuecomment-7611196901) ·
+[Producer evidence](evidence/protected-call-reports-511-20261211/README.md)
+
 ## Small nonrecursive scalar functions
 
 The [function increment](scalar-functions.md) extends ordered Main declarations
@@ -1609,8 +1631,13 @@ Both require the exact unqualified specification spelling of the procedure.
 Explicit writable-formal copy-back is the separate bare-target case described
 above. The native auditor derives inventories from the actual source analysis;
 the Python auditor receives independent source inventories. The package mutation
-tests exercise both paths. Indexed `~1.spark` filenames identify report artifacts
-and never replace the original `.ads`/`.adb` diagnostic origins.
+tests exercise both paths. A package name longer than 64 ASCII bytes maps to
+the workspace stem `pkg_unit` for its two byte-identical source snapshots,
+indexed report and coverage summary. The GPR names the full Ada unit at index
+one. Both auditors check entity names against that logical unit and locations
+against the selected snapshots. Source line and column coordinates carry across
+the byte copies. Shorter names, including `Pkg_Unit`, use their lowercase stem.
+[Indexed package filename regression](evidence/package-artifact-names-20261211/README.md)
 
 For the procedure runtime-effects extension, the application runtime inventory
 is derived separately for each physical unit from Main's own direct operations

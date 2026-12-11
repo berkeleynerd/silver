@@ -36,16 +36,22 @@ theorem validMetadata_state {text : Text} {info : Metadata} (valid : validMetada
   have selected := (List.all_eq_true.mp valid.1.1.2) (identity - 1) (by simp; omega)
   simpa only [Nat.sub_add_cancel positive] using selected
 
+theorem stateValid_origin {text : Text} {info : Metadata} {identity : Nat}
+    (valid : stateValid text info identity = true) :
+    inUnit (info.stateAt identity).name (info.units (stateUnit info identity)) = true := by
+  simp only [stateValid, Bool.and_eq_true] at valid
+  exact valid.1.1.1.1.2
+
 theorem stateValid_semantic {text : Text} {info : Metadata} {identity : Nat}
     (positive : 0 < identity) (typed : (info.stateAt identity).Typed)
     (valid : stateValid text info identity = true) : ((info.stateAt identity).semantic identity).Valid := by
   have declared := typed.2.2.1
   simp only [stateValid, Bool.and_eq_true, decide_eq_true_eq] at valid
   have nonempty : (info.stateAt identity).declaredBounds.lower ≤ (info.stateAt identity).declaredBounds.upper := by
-    have checked := valid.1.1.2
+    have checked := valid.1.1.1.2
     simp only [Integer.Interval.isEmpty, Bool.not_eq_true', decide_eq_false_iff_not] at checked
     omega
-  have initial := valid.2
+  have initial := valid.1.2
   cases kind : (info.stateAt identity).kind with
   | integer =>
       simp only [StateDeclaration.semantic, kind, Packages.StateDeclaration.Valid, Packages.cellIndex,

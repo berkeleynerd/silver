@@ -22,11 +22,20 @@ structure ProcedureCalls where
   appendFormal : Compose.ParserState → PackageBindings.NameSpan → ApplicationPackageNames.PackageTypeResult →
     ProcedureBindings.Mode → Compose.ParserState
   completion : Source → Compose.ParserState → PackageBindings.Metadata → CompletionResult
+  protectedSpec : Source → Compose.ParserState → PackageBindings.Metadata → SpecificationResult :=
+    fun _ _ info => ⟨info, Compose.invalidState⟩
+  protectedBody : Source → Compose.ParserState → PackageBindings.Metadata → CompletionResult :=
+    fun _ _ info => ⟨Compose.invalidState, info⟩
+  memberSignature : Source → Compose.ParserState → PackageBindings.Metadata → SignatureResult :=
+    fun _ _ info => ⟨info, Compose.invalidState⟩
 
 inductive Primitive (Fn : Ty → Type)
   | signature : Expr Fn .source → Expr Fn .state → Place Fn .metadata → Expr Fn .truth → Place Fn .state → Primitive Fn
   | appendFormal : Place Fn .state → Expr Fn .nameSpan → Expr Fn .packageType → Expr Fn .mode → Primitive Fn
   | completion : Expr Fn .source → Place Fn .state → Place Fn .metadata → Primitive Fn
+  | protectedSpec : Expr Fn .source → Place Fn .state → Place Fn .metadata → Primitive Fn
+  | protectedBody : Expr Fn .source → Place Fn .state → Place Fn .metadata → Primitive Fn
+  | memberSignature : Expr Fn .source → Expr Fn .state → Place Fn .metadata → Place Fn .state → Primitive Fn
   | growState : Place Fn .metadata → Expr Fn .stateDeclaration → Primitive Fn
   | setRoutineEffects : Place Fn .routine → Expr Fn .appScan → Primitive Fn
   | collectDirectUses : Place Fn .metadata → Expr Fn .routine → Primitive Fn
@@ -56,6 +65,21 @@ def Primitive.eval (functions : Calls Fn) (procedures : ProcedureCalls) (locals 
         (globals.expression.eval functions locals) (info.expression.eval functions locals)
       let updated := globals.set functions locals result.globals
       info.set functions updated result.info
+  | .protectedSpec text outer info =>
+      let result := procedures.protectedSpec (text.eval functions locals)
+        (outer.expression.eval functions locals) (info.expression.eval functions locals)
+      let updated := outer.set functions locals result.exports
+      info.set functions updated result.info
+  | .protectedBody text outer info =>
+      let result := procedures.protectedBody (text.eval functions locals)
+        (outer.expression.eval functions locals) (info.expression.eval functions locals)
+      let updated := outer.set functions locals result.globals
+      info.set functions updated result.info
+  | .memberSignature text inner info header =>
+      let result := procedures.memberSignature (text.eval functions locals) (inner.eval functions locals)
+        (info.expression.eval functions locals)
+      let updated := info.set functions locals result.info
+      header.set functions updated result.header
   | .growState info value =>
       let current := info.expression.eval functions locals
       info.set functions locals (grownMetadata current (value.eval functions locals))
@@ -79,6 +103,16 @@ def Primitive.render (names : FunctionNames Fn) : Primitive Fn → List String
   | .completion text globals info =>
       ["package_completion_at", "("] ++ text.render names ++ [","] ++ globals.expression.render names ++
         [","] ++ info.expression.render names ++ [")", ";"]
+  | .protectedSpec text outer info =>
+      ["protected_spec_at", "("] ++ text.render names ++ [","] ++ outer.expression.render names ++ [","] ++
+        info.expression.render names ++ [")", ";"]
+  | .protectedBody text outer info =>
+      ["protected_body_at", "("] ++ text.render names ++ [","] ++ outer.expression.render names ++ [","] ++
+        info.expression.render names ++ [")", ";"]
+  | .memberSignature text inner info header =>
+      ["package_signature_at", "("] ++ text.render names ++ [","] ++ inner.render names ++ [","] ++
+        info.expression.render names ++ [",", "false", ","] ++ header.expression.render names ++
+        [",", "protected_member", "=>", "true", ")", ";"]
   | .growState info value =>
       let count : Expr Fn .number := .field .stateCount info.expression
       let slot : Expr Fn .stateDeclaration := .index .state info.expression count
@@ -96,6 +130,8 @@ def Primitive.allExpressions (test : {ty : Ty} → Expr Fn ty → Bool) : Primit
   | .signature text outer info completing header =>
       test text && test outer && test info.expression && test completing && test header.expression
   | .appendFormal frame name mark mode => test frame.expression && test name && test mark && test mode
+  | .memberSignature text inner info header => test text && test inner && test info.expression && test header.expression
+  | .protectedSpec text globals info | .protectedBody text globals info
   | .completion text globals info => test text && test globals.expression && test info.expression
   | .growState info value => test info.expression && test value
   | .setRoutineEffects item result => test item.expression && test result
@@ -104,6 +140,8 @@ def Primitive.allExpressions (test : {ty : Ty} → Expr Fn ty → Bool) : Primit
 def Primitive.writtenRoots : Primitive Fn → List String
   | .signature _ _ info _ header => [info.root, header.root]
   | .appendFormal frame _ _ _ => [frame.root]
+  | .memberSignature _ _ info header => [info.root, header.root]
+  | .protectedSpec _ globals info | .protectedBody _ globals info
   | .completion _ globals info => [globals.root, info.root]
   | .growState info _ => [info.root]
   | .setRoutineEffects item _ => [item.root]

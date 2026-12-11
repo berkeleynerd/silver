@@ -17,6 +17,9 @@ structure Primitives (calls : Calls) : Prop where
   letter : ∀ byte, calls.letter byte = Named.letter byte
   identifierCharacter : ∀ byte, calls.identifierCharacter byte = Silver.identifierCharacter byte
   isEmpty : ∀ bounds, calls.isEmpty bounds = bounds.isEmpty
+  mainName : ∀ text name, validName text name = true →
+    calls.nameIs text.bytes name.first name.after ("main".toList.map Char.toNat) =
+      Named.nameIs text.bytes name.first name.after ("main".toList.map Char.toNat)
   equalName : ∀ text left right, validName text left = true → validName text right = true →
     calls.equalName text.bytes left.first left.after right.first right.after =
       Named.equalName text.bytes left.first left.after right.first right.after
@@ -30,7 +33,14 @@ structure Equations (calls : Calls) : Prop where
   inUnit : ∀ name unit, calls.inUnit name unit = inUnitBody.eval calls ({name,unit} : Context).locals
   sameName : ∀ text left right, calls.sameName text left right = sameNameBody.eval calls ({text,left,right} : Context).locals
   union : ∀ left right, calls.union left right = unionBody.eval calls ({leftSet := left,rightSet := right} : Context).locals
+  unionCallees : ∀ left right, calls.unionCallees left right =
+    unionCalleesBody.eval calls ({leftCallees := left, rightCallees := right} : Context).locals
+  withinCallees : ∀ callees count, calls.withinCallees callees count =
+    withinCalleesBody.eval calls ({callees, count} : Context).locals
   within : ∀ effect count, calls.within effect count = withinBody.eval calls ({effect,count} : Context).locals
+  stateUnit : ∀ info index, calls.stateUnit info index = stateUnitBody.eval calls ({info,index} : Context).locals
+  hasMainDeclaration : ∀ text info, calls.hasMainDeclaration text info =
+    hasMainDeclarationBody.eval calls ({text,info} : Context).locals
   validMetadata : ∀ text info, calls.validMetadata text info = validMetadataBody.eval calls ({text,info} : Context).locals
   completeMetadata : ∀ text info, calls.completeMetadata text info = completeMetadataBody.eval calls ({text,info} : Context).locals
   exportLookupModel : ∀ text info name limit, limit ≤ info.exports.length →
@@ -113,6 +123,19 @@ theorem within_denotation (calls : Calls) (effect : StateSet) (count : Nat) :
 theorem interpreted_within (calls : Calls) (equations : Equations calls) (effect : StateSet) (count : Nat) :
     calls.within effect count = within effect count := by rw [equations.within, within_denotation]
 
+theorem unionCallees_denotation (calls : Calls) (left right : RoutineSet) :
+    unionCalleesBody.eval calls ({leftCallees := left, rightCallees := right} : Context).locals =
+      unionCallees left right := by
+  simp [unionCalleesBody, Expr.eval, Context.locals, Locals.set, unionCallees]
+
+theorem withinCallees_denotation (calls : Calls) (callees : RoutineSet) (count : Nat) :
+    withinCalleesBody.eval calls ({callees, count} : Context).locals = withinCallees callees count := by
+  simp [withinCalleesBody, Expr.eval, Context.locals, Locals.set, withinCallees]
+
+theorem interpreted_withinCallees (calls : Calls) (equations : Equations calls) (callees : RoutineSet) (count : Nat) :
+    calls.withinCallees callees count = withinCallees callees count := by
+  rw [equations.withinCallees, withinCallees_denotation]
+
 /-- The guarded formal range is exactly Count elements, even when the rest of
 metadata is malformed. The bound Count > 0 belongs to the source conditional. -/
 theorem formal_range_length (first count : Nat) (positive : 0 < count) :
@@ -126,21 +149,49 @@ theorem formal_range_all (first count : Nat) (predicate : Nat → Bool) :
     rw [length]
   · simp [positive]
 
+theorem stateUnit_denotation (calls : Calls) (info : Metadata) (index : Nat) :
+    stateUnitBody.eval calls ({info,index} : Context).locals = stateUnit info index := by
+  simp [stateUnitBody, Expr.eval, Field.get, Context.locals, stateUnit]
+
+theorem hasMainDeclaration_denotation (calls : Calls) (primitives : Primitives calls)
+    (names : ∀ text name, calls.validName text name = validName text name)
+    (inside : ∀ name unit, calls.inUnit name unit = inUnit name unit)
+    (text : Text) (info : Metadata) :
+    hasMainDeclarationBody.eval calls ({text,info} : Context).locals = hasMainDeclaration text info := by
+  simp only [hasMainDeclarationBody, conjunction, List.foldl_cons, List.foldl_nil, apply2, apply3,
+    apply4, Expr.eval, Field.get, Context.locals, Calls.get, names, inside, hasMainDeclaration]
+  by_cases valid : validName text info.mainName = true
+  · rw [primitives.mainName text info.mainName valid]
+  · simp [Bool.eq_false_iff.mpr valid]
+
+theorem interpreted_stateUnit (calls : Calls) (equations : Equations calls) (info : Metadata) (index : Nat) :
+    calls.stateUnit info index = stateUnit info index := by
+  rw [equations.stateUnit, stateUnit_denotation]
+
+theorem interpreted_hasMainDeclaration (calls : Calls) (primitives : Primitives calls)
+    (equations : Equations calls) (text : Text) (info : Metadata) :
+    calls.hasMainDeclaration text info = hasMainDeclaration text info := by
+  rw [equations.hasMainDeclaration, hasMainDeclaration_denotation calls primitives
+    (interpreted_validName calls primitives equations) (interpreted_inUnit calls equations)]
+
 theorem validMetadata_denotation (calls : Calls) (primitives : Primitives calls)
     (names : ∀ text name, calls.validName text name = validName text name)
     (inside : ∀ name unit, calls.inUnit name unit = inUnit name unit)
     (same : ∀ text left right, calls.sameName text left right = sameName text left right)
+    (callees : ∀ set count, calls.withinCallees set count = withinCallees set count)
     (effects : ∀ set count, calls.within set count = within set count)
+    (stateScope : ∀ info index, calls.stateUnit info index = stateUnit info index)
+    (mainName : ∀ text info, calls.hasMainDeclaration text info = hasMainDeclaration text info)
     (text : Text) (info : Metadata) :
     validMetadataBody.eval calls ({text,info} : Context).locals = validMetadata text info := by
   simp only [validMetadataBody, conjunction, List.foldl_cons, List.foldl_nil, apply2, apply3,
     Expr.eval, Context.locals, Calls.get, Field.get, Locals.set, reduceCtorEq, ↓reduceDIte, ↓reduceIte,
-    ApplicationUnits.Native.SourceValue.last, names, inside, same, effects, primitives.isEmpty]
+    ApplicationUnits.Native.SourceValue.last, names, inside, same, callees, effects, stateScope, mainName, primitives.isEmpty]
   by_cases first : text.first = 1
   · simp only [first]
     have endpoint : ((info.units .mainBody).after : Int) = 1 + (text.bytes.length : Int) ↔
         (info.units .mainBody).after = text.bytes.length + 1 := by omega
-    simp [validMetadata, Metadata.unitLayout, exportValid, stateValid, parameterValid, routineValid,
+    simp [validMetadata, protectedHeaderValid, Metadata.unitLayout, exportValid, stateValid, parameterValid, routineValid,
       first, Nat.succ_le_iff, Bool.and_assoc, Bool.decide_and, Nat.add_comm, endpoint]
     simp only [formal_range_all]
   · simp [validMetadata, first]
@@ -149,13 +200,15 @@ theorem interpreted_validMetadata (calls : Calls) (primitives : Primitives calls
     (text : Text) (info : Metadata) : calls.validMetadata text info = validMetadata text info := by
   rw [equations.validMetadata, validMetadata_denotation calls primitives
     (interpreted_validName calls primitives equations) (interpreted_inUnit calls equations)
-    (interpreted_sameName calls primitives equations) (interpreted_within calls equations)]
+    (interpreted_sameName calls primitives equations) (interpreted_withinCallees calls equations)
+    (interpreted_within calls equations)
+    (interpreted_stateUnit calls equations) (interpreted_hasMainDeclaration calls primitives equations)]
 
 theorem completeMetadata_denotation (calls : Calls)
     (valid : ∀ text info, calls.validMetadata text info = validMetadata text info) (text : Text) (info : Metadata) :
     completeMetadataBody.eval calls ({text,info} : Context).locals = completeMetadata text info := by
   simp [completeMetadataBody, conjunction, apply2, Expr.eval, Context.locals, Calls.get, Field.get,
-    valid, completeMetadata, Bool.decide_and, Bool.and_assoc]
+    valid, completeMetadata, Bool.and_assoc]
 
 theorem interpreted_completeMetadata (calls : Calls) (primitives : Primitives calls) (equations : Equations calls)
     (text : Text) (info : Metadata) : calls.completeMetadata text info = completeMetadata text info := by
@@ -200,14 +253,19 @@ theorem interpreted_routineLookup (calls : Calls) (primitives : Primitives calls
 def modelCalls : Calls where
   letter := Named.letter
   identifierCharacter := Silver.identifierCharacter
+  nameIs := Named.nameIs
   equalName := Named.equalName
   isEmpty := Integer.Interval.isEmpty
   isIdentifier := isIdentifier
   validName := validName
   inUnit := inUnit
   sameName := sameName
+  unionCallees := unionCallees
+  withinCallees := withinCallees
   union := stateUnion
   within := within
+  stateUnit := stateUnit
+  hasMainDeclaration := hasMainDeclaration
   validMetadata := validMetadata
   completeMetadata := completeMetadata
   exportLookupModel := exportLookupModel
@@ -221,6 +279,7 @@ theorem model_primitives : Primitives modelCalls where
   letter := fun _ => rfl
   identifierCharacter := fun _ => rfl
   isEmpty := fun _ => rfl
+  mainName := fun _ _ _ => rfl
   equalName := fun _ _ _ _ _ => rfl
 
 theorem model_equations : Equations modelCalls where
@@ -228,10 +287,15 @@ theorem model_equations : Equations modelCalls where
   validName := fun text name => (validName_denotation modelCalls (fun _ => rfl) text name).symm
   inUnit := fun name unit => (inUnit_denotation modelCalls name unit).symm
   sameName := fun text left right => (sameName_denotation modelCalls model_primitives (fun _ _ => rfl) text left right).symm
+  unionCallees := fun left right => (unionCallees_denotation modelCalls left right).symm
+  withinCallees := fun callees count => (withinCallees_denotation modelCalls callees count).symm
   union := fun left right => (union_denotation modelCalls left right).symm
   within := fun effect count => (within_denotation modelCalls effect count).symm
+  stateUnit := fun info index => (stateUnit_denotation modelCalls info index).symm
+  hasMainDeclaration := fun text info => (hasMainDeclaration_denotation modelCalls model_primitives
+    (fun _ _ => rfl) (fun _ _ => rfl) text info).symm
   validMetadata := fun text info => (validMetadata_denotation modelCalls model_primitives
-    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ _ => rfl) (fun _ _ => rfl) text info).symm
+    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) text info).symm
   completeMetadata := fun text info => (completeMetadata_denotation modelCalls (fun _ _ => rfl) text info).symm
   exportLookupModel := by
     intro text info name limit _

@@ -433,6 +433,24 @@ malformed-prefix capacity theorem or all-route primary-stack bound. Sufficient
 stack and memory remain environmental premises; deferred capacity work stays
 deferred.
 
+## Library-level protected object boundary under verification
+
+For the #417 package form, the environment task is the only caller. Ordinary
+package wrappers execute at its priority. The compiler owns the configuration
+file containing `Profile (Ravenscar)` and
+`Partition_Elaboration_Policy (Sequential)`. The generated project names it
+in `Builder.Global_Configuration_Pragmas` for proof and build. The driver checks
+the exact configuration and author unit bytes at the tool boundaries.
+[Compiler driver](../src/silver.adb) · [Protected-object design](protected-objects.md)
+
+The target runtime supplies library elaboration, protected-call exclusion,
+visibility of completed updates to later calls, and Ada scalar parameter
+passing. On the pinned Linux target the default task priority is 48 and the
+default protected ceiling is 97. The unprivileged producer runs used
+`SCHED_OTHER`. Safety depends on mutual exclusion and the static ceiling
+inequality. Fairness, dispatch latency and hard deadlines require further
+runtime guarantees. [Runtime observations](evidence/ravenscar-feasibility-421-20261122/README.md)
+
 ## Compiler implementation and runtime imports
 
 All Silver-owned executable implementation is in the SPARK bodies under `src/`:
@@ -1378,12 +1396,15 @@ routines under a separate source-derived scope. Procedure runtime effects allow
 only the runtime operations resolved in that original unit; package input
 acquisition and authored package postcondition claims remain excluded. Their
 warning list permits the exact Image and `operator-reassociation` advisories
-at the selected package's lowercase `.adb` origin under their existing field
+at the selected package body snapshot's `.adb` origin under their existing field
 and provenance rules, never at its `.ads` origin. Their formal,
 termination and `out` initialization records must originate in `package.ads`;
 ordinary body advisories in `package.adb`; safety records may use either original
 package file. Main's optional package imports must name declared routines at
-the specification origin. Indexed report filenames do not change these origins.
+the specification origin. The compiler chooses the physical package stem from
+the admitted logical name. Above 64 ASCII bytes it uses `pkg_unit` for the
+workspace spec, body and indexed report. The GPR selects the full logical name,
+and both auditors use the same physical origins for the byte-identical units.
 
 Hidden-state unused-write messages require the exact procedure spelling from
 the specification and a member of its source-derived transitive `May_Write` set.

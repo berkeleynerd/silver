@@ -16,7 +16,7 @@ theorem closeDomain {text : Source} {v : FullResult} (valid : ValidText text) (d
   have shape := dv.1.1
   by_cases z : symbol text v.after 41 = 0
   · simp only [ValueDomain, FullResult.Typed, fullCloseResult, closeResult, z, ↓reduceIte, invalid]
-    exact ⟨⟨invalid_type, List.length_replicate⟩, Nat.zero_le _⟩
+    exact ⟨⟨invalid_type, ScalarReadEffects.noReads_canonical⟩, Nat.zero_le _⟩
   · have reaches := symbol_bounds dv.2 z
     simp only [ValueDomain, FullResult.Typed, fullCloseResult, closeResult, z, ↓reduceIte, ResultType]
     exact ⟨⟨⟨by have cap := valid.2; omega, shape.2⟩, width⟩, reaches.2⟩

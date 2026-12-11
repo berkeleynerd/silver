@@ -9,6 +9,10 @@ regression and application validation, and independent acceptance. The rules
 below cover sequential local/package procedure effects; feature merge remains
 the owner's separate decision.
 
+The protected-object rules in the bounded library package section are under
+implementation for [#417](https://github.com/berkeleynerd/silver/issues/417).
+Integrated native, Lean and independent delivery validation are pending.
+
 The scalar expression-call, initializer and expression-function rules for
 [#444](https://github.com/berkeleynerd/silver/issues/444) are implemented within the
 rules below. The repaired Linux x86-64 checkpoint covers both
@@ -959,7 +963,7 @@ snapshots of all three original units.
 
 ```text
 package_specification ::= "package" name "is" spark_pragma
-                          package_export* "end" same_name ";"
+                          (package_export* | protected_package_spec_items) "end" same_name ";"
 package_export ::= package_integer_subtype | package_constant | package_signature
 package_integer_subtype ::= "subtype" name "is" "Integer" "range"
                             static_scalar_expression ".." static_scalar_expression ";"
@@ -969,7 +973,7 @@ package_signature ::= "function" name [ "(" package_formals ")" ]
                       "return" package_scalar_mark ";"
                     | "procedure" name [ "(" package_formals ")" ] ";"
 package_body ::= { context_clause } "package" "body" same_name "is" spark_pragma
-                 package_state* package_completion* "end" same_name ";"
+                 (package_state* package_completion* | protected_package_body_items) "end" same_name ";"
 package_state ::= name ":" package_scalar_mark [ package_integer_constraint ]
                   ":=" package_initializer ";"
 package_integer_constraint ::= "range" static_scalar_expression ".." static_scalar_expression
@@ -1081,6 +1085,59 @@ proved and audited. A successful Main-only report is insufficient. The compiler
 uses its existing modular procedure/function policy with inlining disabled for
 package applications, and compiles the original unit sources without flattening
 or adding author annotations.
+
+#### Library-level protected scalar object
+
+The candidate protected package form permits a single shared object. The
+package specification and body use these alternatives to their ordinary
+declaration lists. The existing byte, expression and operator budgets apply
+across the same three author units.
+
+```text
+protected_package_spec_items ::= (package_integer_subtype | package_constant)*
+                                 "protected" object_name "is" package_signature+
+                                 "private" protected_component+
+                                 "end" same_object_name ";" package_signature*
+protected_component ::= name ":" package_scalar_mark [ package_integer_constraint ]
+                        ":=" component_literal ";"
+component_literal ::= [ "+" | "-" ] integer_literal | "True" | "False"
+protected_package_body_items ::= "protected" "body" same_object_name "is"
+                                 protected_operation_body+ "end" same_object_name ";"
+                                 package_state* package_completion*
+```
+
+The component literal must match the declared scalar kind and lie in the
+declared domain. The optional range is a static, nonempty Integer range.
+The private cells take their initializer values at specification elaboration.
+An operation body completes its matching signature in declaration order.
+Operations and cells share an object-local name scope. An ordinary package
+routine may have the same name as an operation. Only the object's operations
+can read its private cells.
+
+Each operation starts from the full declared domains of its cells and readable
+formals. It may declare initialized scalar locals. Its executable statements
+are null statements, bare-scalar assignments and scalar conditionals. A
+procedure initializes each `out` formal in declaration order using the
+ordinary output-prefix rules. It may write its own cells and writable formals.
+A function preserves every cell and ends with a single outer scalar return.
+All parts of the operation are call-free, including local initializers,
+conditions and return expressions. These restrictions bound lock depth to one
+and keep a protected action finite and free of potentially blocking operations.
+
+Main invokes a public operation as `P.N.Op`. An ordinary procedure in package
+`P` uses `N.Op`. A procedure call is a standalone statement after any output
+prefix. A getter call occupies the whole right-hand side of an assignment to a
+writable bare ordinary scalar, including an `out` initialization in an
+ordinary package procedure. Each call takes its own snapshot. Actuals and
+copy-back follow the scalar parameter, range and alias rules. For example,
+`X := P.N.Read;` captures a value on which a later guard may rely. A second
+call starts with the full result domain.
+
+The environment task is the sole caller. The compiler selects Ravenscar and
+sequential partition elaboration for proof and compilation. The object uses
+Ada's default ceiling. User tasks, protected entries, scheduling and timing
+are later increments. The counter, two-field mailbox and Singleton exercise
+this scope. [Admission, runtime assumptions and controls](docs/protected-objects.md)
 
 ### Named scalar argument associations
 

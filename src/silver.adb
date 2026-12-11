@@ -12,6 +12,7 @@ with Silver_Libraries;
 with Silver_Catalogue;
 with Silver_Numbers;
 with Silver_Report_Storage;
+with Silver_Protected_Report_Evidence;
 with Silver_Report_Reader;
 with Silver_Report_Projection_Audit;
 with Silver_Application_Units;
@@ -24,6 +25,7 @@ procedure Silver with SPARK_Mode => On is
    use Silver_Platform;
    package Units renames Silver_Application_Units;
    package Package_Reports renames Silver_Application_Report_Metadata;
+   use type Package_Reports.Ceiling_Assessment;
    use type Silver_Output_Profile.Analysis_Result;
    use type Units.Span_Array;
 
@@ -137,11 +139,13 @@ procedure Silver with SPARK_Mode => On is
 
       declare
          Package_Mode : constant Boolean := Analysis.Accepted;
+         Protected_Mode : constant Boolean := Package_Mode and then Analysis.Package_Info.Protected_Object.First /= 0;
          Main_Source : constant String :=
            (if Package_Mode then Units.Unit_Source (Sources, Units.Main_Body) else Source);
          Package_Name : constant String :=
            (if Package_Mode then Lower_Name (Source
              (Analysis.Package_Info.Name_First .. Analysis.Package_Info.Name_After - 1)) else "");
+         Package_Stem : constant String := Package_Reports.Package_Stem (Package_Name);
          Package_Context : constant Package_Reports.Context :=
            (if Package_Mode then Package_Reports.For_Package (Analysis.Package_Info)
             else Package_Reports.Empty_Context);
@@ -160,7 +164,7 @@ procedure Silver with SPARK_Mode => On is
             else Silver_Output_Profile.Direct_Uses (Source, Include_Local_Procedures => False));
          Base_Main_Context : constant Package_Reports.Context :=
            (if Package_Mode then Package_Reports.For_Main (Analysis.Package_Info) else Package_Reports.Empty_Context);
-         Main_Context : constant Package_Reports.Context :=
+         Main_Context : Package_Reports.Context :=
            (Base_Main_Context with delta Owner_Direct_Uses => Main_Own_Uses,
               Direct_Uses => (if Package_Mode then Analysis.Main_Direct_Uses
                 else Package_Reports.Procedures.Unit_Uses (Main_Own_Uses, Procedures)),
@@ -181,10 +185,12 @@ procedure Silver with SPARK_Mode => On is
            (if Analysis.Package_Info.Assigned then Silver_Library_Reports.Assigned_Output
             else Silver_Library_Reports.Static_Output);
          Snapshot : constant String := Directory & "/main.adb";
-         Specification_Snapshot : constant String := Directory & "/" & Package_Name & ".ads";
-         Body_Snapshot : constant String := Directory & "/" & Package_Name & ".adb";
-         Package_Report_Name : constant String := Directory & "/obj/gnatprove/" & Package_Name & "~1.spark";
+         Specification_Snapshot : constant String := Directory & "/" & Package_Stem & ".ads";
+         Body_Snapshot : constant String := Directory & "/" & Package_Stem & ".adb";
+         Package_Report_Name : constant String := Directory & "/obj/gnatprove/" & Package_Stem & "~1.spark";
          Project : constant String := Directory & "/program.gpr";
+         Configuration_Name : constant String := "ravenscar.adc";
+         Configuration_Path : constant String := Directory & "/" & Configuration_Name;
          Report_Name : constant String := Directory & "/obj/gnatprove/main~1.spark";
          Executable : constant String := Directory & "/bin/main";
          --  Bootstrap quotes the fixed installation path. mkdtemp supplies
@@ -193,13 +199,16 @@ procedure Silver with SPARK_Mode => On is
            Silver_Build.Quoted_Root_Directory & "/program-"
            & Directory (Directory'Last - 5 .. Directory'Last);
          LF : constant Character := Character'Val (10);
+         Configuration_Text : constant String :=
+           "pragma Profile (Ravenscar);" & LF &
+           "pragma Partition_Elaboration_Policy (Sequential);" & LF;
          Project_Text : constant String :=
            "project Program is" & LF &
            "   for Languages use (""Ada"");" & LF &
            "   for Source_Dirs use (""."");" & LF &
            (if Output_Mode then
              "   for Source_Files use (""main.adb"", " &
-             (if Package_Mode then """" & Package_Name & ".ads"", """ & Package_Name & ".adb"", " else "") &
+             (if Package_Mode then """" & Package_Stem & ".ads"", """ & Package_Stem & ".adb"", " else "") &
              """silver_io.ads"", ""silver_io.adb"", ""silver_output_libc.ads"", ""silver_arguments.ads"", ""silver_arguments.adb"", ""silver_runtime.ads"");" & LF
             else "   for Source_Files use (""main.adb"");" & LF) &
            "   for Main use (""main.adb"");" & LF &
@@ -211,10 +220,15 @@ procedure Silver with SPARK_Mode => On is
            "   package Naming is" & LF &
            "      for Body (""Main"") use ""main.adb"" at 1;" & LF &
            (if Package_Mode then
-             "      for Spec (""" & Package_Name & """) use """ & Package_Name & ".ads"" at 1;" & LF &
-             "      for Body (""" & Package_Name & """) use """ & Package_Name & ".adb"" at 1;" & LF
+             "      for Spec (""" & Package_Name & """) use """ & Package_Stem & ".ads"" at 1;" & LF &
+             "      for Body (""" & Package_Name & """) use """ & Package_Stem & ".adb"" at 1;" & LF
             else "") &
            "   end Naming;" & LF &
+           (if Protected_Mode then
+              "   package Builder is" & LF &
+              "      for Global_Configuration_Pragmas use """ & Configuration_Name & """;" & LF &
+              "   end Builder;" & LF
+            else "") &
            "   package Compiler is" & LF &
            "      for Default_Switches (""Ada"") use (""-gnat2022"", ""-gnata"", ""-gnato"");" & LF &
            "   end Compiler;" & LF &
@@ -274,7 +288,8 @@ procedure Silver with SPARK_Mode => On is
 
          procedure Same_Package_Sources
            with Pre => Package_Mode and then Units.Valid (Sources)
-             and then Valid_Path (Specification_Snapshot) and then Valid_Path (Body_Snapshot),
+             and then Valid_Path (Specification_Snapshot) and then Valid_Path (Body_Snapshot)
+             and then (if Protected_Mode then Valid_Path (Configuration_Path)),
              Post => (Static => Package_Sources_Matched = Success)
          is
             Package_Observed : Units.Source_Buffer;
@@ -296,11 +311,19 @@ procedure Silver with SPARK_Mode => On is
               and then Read_Ended and then Read_Closed
               and then Package_Observed (1 .. Package_Last) = Read_Bytes (1 .. Read_Count)
               and then Read_Bytes (1 .. Read_Count) = Units.Unit_Source (Sources, Units.Package_Body);
+            if Protected_Mode and then Success then
+               Same_Source (Configuration_Path, Configuration_Text, Package_Observed, Package_Last, Success);
+               Package_Sources_Matched := Package_Sources_Matched and then Success
+                 and then Read_Ended and then Read_Closed
+                 and then Package_Observed (1 .. Package_Last) = Read_Bytes (1 .. Read_Count)
+                 and then Read_Bytes (1 .. Read_Count) = Configuration_Text;
+            end if;
          end Same_Package_Sources;
 
          procedure Write_Package_Sources
            with Pre => Package_Mode and then Units.Valid (Sources)
-             and then Valid_Path (Specification_Snapshot) and then Valid_Path (Body_Snapshot),
+             and then Valid_Path (Specification_Snapshot) and then Valid_Path (Body_Snapshot)
+             and then (if Protected_Mode then Valid_Path (Configuration_Path)),
              Post => (Static => Package_Sources_Written = Success)
          is
             Spec_Written : Boolean with Ghost => Static;
@@ -315,6 +338,11 @@ procedure Silver with SPARK_Mode => On is
             Write_File (Body_Snapshot, Units.Unit_Source (Sources, Units.Package_Body), Success);
             Package_Sources_Written := Spec_Written and then Success and then Write_Closed
               and then Written_Bytes (1 .. Written_Count) = Units.Unit_Source (Sources, Units.Package_Body);
+            if Protected_Mode and then Success then
+               Write_File (Configuration_Path, Configuration_Text, Success);
+               Package_Sources_Written := Package_Sources_Written and then Success and then Write_Closed
+                 and then Written_Bytes (1 .. Written_Count) = Configuration_Text;
+            end if;
          end Write_Package_Sources;
 
          --  Audit the package first. The Main audit can then reuse storage while
@@ -531,6 +559,7 @@ procedure Silver with SPARK_Mode => On is
          if Package_Mode then
             if not Valid_Path (Specification_Snapshot) or else not Valid_Path (Body_Snapshot)
               or else not Valid_Path (Package_Report_Name)
+              or else (Protected_Mode and then not Valid_Path (Configuration_Path))
             then
                Failure ("Infrastructure error: package snapshot path is too long.");
                return;
@@ -587,6 +616,16 @@ procedure Silver with SPARK_Mode => On is
             Read_Package_Proof;
             if not Package_Evidence_Complete then
                Failure ("Verification failure for admitted Silver: missing or incomplete package evidence.");
+               return;
+            end if;
+         end if;
+         if Protected_Mode then
+            Silver_Protected_Report_Evidence.Assess
+              (Report_Directory => Directory & "/obj/gnatprove", Package_Stem => Package_Stem,
+               Source => Source, Info => Analysis.Package_Info,
+               Main_Functions => Functions, Main_Procedures => Procedures, Result => Main_Context.Ceiling);
+            if Main_Context.Ceiling = Package_Reports.Unresolved then
+               Failure ("Verification failure for admitted Silver: incomplete protected-call evidence.");
                return;
             end if;
          end if;

@@ -182,13 +182,14 @@ def subprogram_envelope() -> int:
     return subprogram_common_envelope() + hidden + callee_names
 
 
-def package_envelope() -> int:
+def package_envelope(*, hidden: int | None = None) -> int:
     # Disjoint original source charge: five package-name occurrences,
     # declaration+write occurrence per writable state, and each source call.
     # See docs/bounded-library-packages-report-capacity.md.
-    hidden = max((states + 5) * ((SOURCE_BYTES - 5 * name - 9 * states) // 2) * (768 + 2 * name)
-                 for name in range(1, SOURCE_BYTES // 5 + 1)
-                 for states in range((SOURCE_BYTES - 5 * name) // 9 + 1))
+    if hidden is None:
+        hidden = max((states + 5) * ((SOURCE_BYTES - 5 * name - 9 * states) // 2) * (768 + 2 * name)
+                     for name in range(1, SOURCE_BYTES // 5 + 1)
+                     for states in range((SOURCE_BYTES - 5 * name) // 9 + 1))
     names = SOURCE_BYTES ** 2 // 2 + 2 * (SOURCE_BYTES ** 2 // 9)
     ordinary_prefixes = max(2 * name * (7 * (SOURCE_BYTES - 5 * name) + 189)
                             for name in range(1, SOURCE_BYTES // 5 + 1))
@@ -298,6 +299,36 @@ class CapacityEnvelopeTests(unittest.TestCase):
         self.assertEqual(no_effect, (57_822, 419))
         self.assertEqual(image, (104_832, 416))
 
+    def test_protected_report_envelope(self) -> None:
+        ceiling = maximal_retained_record()
+        ceiling.update(rule="VC_CEILING_PRIORITY_PROTOCOL",
+                       message={"text": 'ceiling priority protocol is respected for "."'})
+        self.assertEqual(embedded_record_bytes(ceiling), 1360)
+        self.assertLessEqual(embedded_record_bytes(ceiling), MAIN_RECORD_BYTES)
+
+        # Reserve the mandatory shell, five package and four singleton names.
+        # A one-byte singleton leaves the most space for calls and states.
+        budget = SOURCE_BYTES - 128 - 4
+        maximum = max(((states + 7) * calls * (768 + 2 * name), name, states, calls)
+                      for name in range(1, budget // 5 + 1)
+                      for states in range((budget - 5 * name) // 9 + 1)
+                      for calls in [(budget - 5 * name - 9 * states) // 2])
+        self.assertEqual(maximum, (173_107_880, 13, 213, 991))
+        size = SOURCE_BYTES
+        receiver_names = 4 * (size ** 2 // 32) + 2 * size
+        routine_qualifiers = 40 * (size ** 2 // (4 * 4 * 32) + size // 32)
+        singleton_metadata = METADATA_BYTES + 4 * size
+        main_ceiling = MAIN_RECORD_BYTES + size
+        initializer_roots = MAIN_RECORD_BYTES * (size // 7) + 2 * (size ** 2 // (4 * 5 * 7))
+        signed_initializers = OPERATOR_LIMIT * (MAIN_RECORD_BYTES + 2 * (size // 5))
+        receiver_flow = 4 * (size // 29 + 3) * (FLOW_RECORD_BYTES + 2 * (size // 5) + 2 * size)
+        envelope = (package_envelope(hidden=maximum[0]) + receiver_names + routine_qualifiers
+                    + singleton_metadata + main_ceiling + initializer_roots
+                    + signed_initializers + receiver_flow)
+        self.assertEqual(envelope, 265_326_519)
+        self.assertEqual(256 * 1024 ** 2 - envelope, 3_108_937)
+        self.assertEqual(2 * envelope + 4 * 262_144, 531_701_614)
+
     def test_subprogram_record_allowances_exclude_separately_charged_names(self) -> None:
         initialization = maximal_retained_record(flow=True)
         initialization.update(rule="UNINITIALIZED", severity="info",
@@ -329,6 +360,45 @@ class CapacityEnvelopeTests(unittest.TestCase):
         copyback = maximal_retained_record()
         copyback.update(rule="VC_RANGE_CHECK", message={"text": "range check proved"})
         self.assertLessEqual(embedded_record_bytes(copyback), MAIN_RECORD_BYTES)
+
+    def test_dense_protected_bundle_at_combined_source_limit(self) -> None:
+        import tempfile
+        package = "P" * 75
+        singleton = "Object" + "X" * 66
+        pragma = "pragma SPARK_Mode(On);"
+        spec_head = (f"package {package} is {pragma}protected {singleton} is procedure Step;"
+                     "function Peek return Integer;private ")
+        spec_tail = f"end {singleton};procedure Step;end {package};"
+        body = (f"package body {package} is {pragma}protected body {singleton} is "
+                "procedure Step is begin N1:=1;end Step;"
+                f"function Peek return Integer is begin return N2;end Peek;end {singleton};"
+                f"procedure Step is begin {singleton}.Step;end Step;end {package};")
+        main = (f"with {package},Silver_IO;procedure Main is {pragma}begin "
+                + (f"{package}.Step;{package}.{singleton}.Step;" * 3)
+                + 'Silver_IO.Put_Line("done");end Main;')
+        components = []
+        total = len(spec_head + spec_tail + body + main)
+        while True:
+            component = f"N{len(components) + 1}:Integer:=0;"
+            if total + len(component) > SOURCE_BYTES:
+                break
+            components.append(component)
+            total += len(component)
+        self.assertGreater(len(components), 100)
+        specification = spec_head + "".join(components) + spec_tail
+        main += " " * (SOURCE_BYTES - total)
+        self.assertEqual(len(specification + body + main), SOURCE_BYTES)
+        with tempfile.TemporaryDirectory(prefix="silver-protected-capacity-") as directory:
+            root = Path(directory)
+            (root / (package.lower() + ".ads")).write_bytes(specification.encode("ascii"))
+            (root / (package.lower() + ".adb")).write_bytes(body.encode("ascii"))
+            path = root / "main.adb"
+            path.write_bytes(main.encode("ascii"))
+            accepted = test_silver.invoke("check", path)
+            self.assertEqual(accepted.returncode, 0, accepted.stdout)
+            path.write_bytes(main.encode("ascii") + b" ")
+            rejected = test_silver.invoke("check", path)
+            self.assertEqual(rejected.returncode, 2, rejected.stdout)
 
     def test_dense_review_source_is_admitted_and_maximal_credit_report_exceeds_old_limit(self) -> None:
         import tempfile

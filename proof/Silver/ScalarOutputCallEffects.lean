@@ -22,7 +22,7 @@ structure Context where
 
 structure Calls where
   objectRead : Metadata → WatchedObject → NameSpan → ScalarKind → Bool → ReadEffect
-  calleeReads : Metadata → WatchedObject → StateSet → ReadEffect
+  calleeReads : Metadata → WatchedObject → Nat → ReadEffect
   unionReads : ReadEffect → ReadEffect → ReadEffect
   signature : Visibility.Catalog → Option Callee → FunctionBindings.Signature
 
@@ -50,30 +50,30 @@ def Test.eval (ctx : Context) : Test → Bool
   | .andThen left right => left.eval ctx && right.eval ctx
 
 inductive Effect
-  | emptyStates (watched : Test)
+  | withWatch (watched : Test)
   | input | object | callee
   | union (left right : Effect)
   | choose (test : Test) (yes no : Effect)
   | group (value : Effect)
 
 def Effect.render : Effect → List String
-  | .emptyStates watched => ["(", "packages", ".", "empty_state_set", ","] ++ watched.render ++ [",", "false", ")"]
+  | .withWatch watched => expectedTokens "(Scalar_Expressions.No_Reads with delta Watched_Object =>" ++ watched.render ++ [")"]
   | .input => ["input", ".", "reads"]
   | .object => ["scalar_expressions", ".", "object_read", "(", "catalog", ".", "library_info", ",", "watch",
       ",", "definition", ",", "kind", ",", "qualified", ")"]
   | .callee => ["scalar_expressions", ".", "callee_reads", "(", "catalog", ".", "library_info", ",", "watch", ",",
-      "catalog", ".", "library_info", ".", "routines", "(", "head", ".", "library_id", ")", ".", "may_read", ")"]
+      "head", ".", "library_id", ")"]
   | .union left right => ["scalar_expressions", ".", "union_reads", "("] ++ left.render ++ [","] ++ right.render ++ [")"]
   | .choose test yes no => ["if"] ++ test.render ++ ["then"] ++ yes.render ++ ["else"] ++ no.render
   | .group value => ["("] ++ value.render ++ [")"]
 
 def Effect.eval (calls : Calls) (ctx : Context) : Effect → ReadEffect
-  | .emptyStates watched => ⟨emptyStateSet, watched.eval ctx, false⟩
+  | .withWatch watched => {noReads with watchedObject := watched.eval ctx}
   | .input => ctx.reads
   | .object => calls.objectRead ctx.catalog.library ctx.watch ctx.definition ctx.kind ctx.qualified
   | .callee =>
       match ctx.head with
-      | some (.packageFunction slot) => calls.calleeReads ctx.catalog.library ctx.watch (ctx.catalog.library.routineAt slot).mayRead
+      | some (.packageFunction slot) => calls.calleeReads ctx.catalog.library ctx.watch slot
       | _ => noReads
   | .union left right => calls.unionReads (left.eval calls ctx) (right.eval calls ctx)
   | .choose test yes no => if test.eval ctx then yes.eval calls ctx else no.eval calls ctx
@@ -95,7 +95,7 @@ def Value.eval (calls : Calls) (ctx : Context) : Value → FullResult
   | .returned reads => ⟨⟨ctx.after, (calls.signature ctx.catalog ctx.head).resultBounds, 1, false⟩, reads.eval calls ctx⟩
   | .choose test yes no => if test.eval ctx then yes.eval calls ctx else no.eval calls ctx
 
-def bindingBody : Effect := .choose .localRole (.emptyStates (.andThen (.not .qualified) .sameWatch)) .object
+def bindingBody : Effect := .choose .localRole (.withWatch (.andThen (.not .qualified) .sameWatch)) .object
 
 def callBody : Value := .choose .failed .invalid <|
   .returned <| .group (.choose .libraryFunction (.union .input .callee) .input)
@@ -109,7 +109,7 @@ def modelCalls : Calls where
 theorem binding_denotation (calls : Calls) (ctx : Context) :
     bindingBody.eval calls ctx =
       if ctx.catalog.role = .noUserCalls ∨ ctx.catalog.role = .closedLocal then
-        ⟨emptyStateSet, !ctx.qualified && decide (ctx.watch = some (ctx.definition, ctx.kind)), false⟩
+        {noReads with watchedObject := !ctx.qualified && decide (ctx.watch = some (ctx.definition, ctx.kind))}
       else calls.objectRead ctx.catalog.library ctx.watch ctx.definition ctx.kind ctx.qualified := by
   simp [bindingBody, Effect.eval, Test.eval]
 
@@ -120,7 +120,7 @@ theorem call_denotation (calls : Calls) (ctx : Context) :
       ⟨⟨ctx.after, (calls.signature ctx.catalog ctx.head).resultBounds, 1, false⟩,
         match ctx.head with
         | some (.packageFunction slot) =>
-          calls.unionReads ctx.reads (calls.calleeReads ctx.catalog.library ctx.watch (ctx.catalog.library.routineAt slot).mayRead)
+          calls.unionReads ctx.reads (calls.calleeReads ctx.catalog.library ctx.watch slot)
         | _ => ctx.reads⟩ := by
   cases h : ctx.head with
   | none => simp [callBody, Value.eval, Effect.eval, Test.eval, h]

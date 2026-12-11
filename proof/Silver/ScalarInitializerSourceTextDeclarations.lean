@@ -41,7 +41,8 @@ def TextObjectRead.nextState (read : TextObjectRead) (text : Silver.Source) (sta
   {state with
     position := read.following
     names := state.names ++ [read.binding text state kind]
-    directUses := Compose.bindingUses state.directUses read.reads.queriesValidity}
+    directUses := Compose.bindingUses state.directUses read.reads.queriesValidity
+    directCallees := PackageBindings.unionCallees state.directCallees read.reads.directCallees}
 
 theorem TextObjectRead.nextState_native (read : TextObjectRead) (text : Silver.Source) (state : Compose.ParserState) (kind : TextKind) :
     read.nextState text state kind = Compose.addBinding state (Compose.declarationFirst text state) (Compose.declarationAfter text state)

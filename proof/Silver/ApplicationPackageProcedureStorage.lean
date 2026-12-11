@@ -30,7 +30,7 @@ instance : Inhabited WrapperStorage where
       specification := locals, specificationBacking := cells
       signature := locals, signatureBacking := cells
       assertions := ⟨modelSignatureCalls, fun _ _ => false, fun _ _ => false⟩
-      procedures := ⟨readSignature, appendFormal, fun _ globals info => ⟨globals, info⟩⟩
+      procedures := {signature := readSignature, appendFormal, completion := fun _ globals info => ⟨globals, info⟩}
       unit := locals, main := locals, state := locals }
 
 namespace InterpretedSource

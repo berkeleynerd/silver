@@ -19,6 +19,7 @@ structure Context where
   info : Metadata := {}
   left : ReadEffect := noReads
   right : ReadEffect := noReads
+  callee : Nat := 0
   mayRead : StateSet := emptyStateSet
   state : Nat := 0
 
@@ -100,26 +101,48 @@ def Mask.eval (ctx : Context) : Mask → StateSet
   | .mayRead => ctx.mayRead
   | .union lhs rhs => stateUnion (lhs.eval ctx) (rhs.eval ctx)
 
+inductive Callees
+  | left | right | selected
+  | union (left right : Callees)
+  deriving DecidableEq, Repr
+
+def Callees.render : Callees → List String
+  | .left => ["left", ".", "direct_callees"]
+  | .right => ["right", ".", "direct_callees"]
+  | .selected => ["(", "packages", ".", "empty_routine_set", "with", "delta", "callee", "=>", "true", ")"]
+  | .union lhs rhs => ["packages", ".", "union_callees", "("] ++ lhs.render ++ [","] ++ rhs.render ++ [")"]
+
+def Callees.eval (ctx : Context) : Callees → RoutineSet
+  | .left => ctx.left.directCallees
+  | .right => ctx.right.directCallees
+  | .selected => singleCallee ctx.callee
+  | .union lhs rhs => unionCallees (lhs.eval ctx) (rhs.eval ctx)
+
 inductive Effect
-  | aggregate (mask : Mask) (watch query : Test)
+  | aggregate (mask : Mask) (watch query : Test) (callees : Callees)
   | localState (body : Effect)
   deriving DecidableEq, Repr
 
 def Effect.render : Effect → List String
-  | .aggregate mask watch query => ["("] ++ mask.render ++ [","] ++ watch.render ++ [","] ++ query.render ++ [")"]
+  | .aggregate mask watch query callees =>
+    ["("] ++ mask.render ++ [","] ++ watch.render ++ [","] ++ query.render ++ [","] ++ callees.render ++ [")"]
   | .localState body => ["declare", "state", ":", "constant", "packages", ".", "state_id", ":=",
-      "private_state_of", "(", "info", ",", "watch", ")", ";", "begin"] ++ body.render
+      "private_state_of", "(", "info", ",", "watch", ")", ";", "may_read", ":", "constant", "packages", ".",
+      "state_set", ":=", "info", ".", "routines", "(", "callee", ")", ".", "may_read", ";", "begin"] ++ body.render
 
 def Effect.eval (ctx : Context) : Effect → ReadEffect
-  | .aggregate mask watch query => ⟨mask.eval ctx, watch.eval ctx, query.eval ctx⟩
-  | .localState body => body.eval {ctx with state := privateStateOf ctx.info ctx.watch}
+  | .aggregate mask watch query callees => ⟨mask.eval ctx, watch.eval ctx, query.eval ctx, callees.eval ctx⟩
+  | .localState body =>
+    body.eval {ctx with
+      state := privateStateOf ctx.info ctx.watch
+      mayRead := (ctx.info.routineAt ctx.callee).mayRead}
 
 def Effect.wellFormed : Effect → Bool
-  | .aggregate _ watch query => watch.wellFormed && query.wellFormed
+  | .aggregate _ watch query _ => watch.wellFormed && query.wellFormed
   | .localState body => body.wellFormed
 
-def unionBody : Effect := .aggregate (.union .left .right) unionWatch (.eagerOr .leftQueries .rightQueries)
-def calleeBody : Effect := .localState (.aggregate .mayRead calleeWatch .never)
+def unionBody : Effect := .aggregate (.union .left .right) unionWatch (.eagerOr .leftQueries .rightQueries) (.union .left .right)
+def calleeBody : Effect := .localState (.aggregate .mayRead calleeWatch .never .selected)
 
 theorem checked_precedence : matchesBody.wellFormed = true ∧
     unionBody.wellFormed = true ∧ calleeBody.wellFormed = true := by decide
@@ -139,7 +162,7 @@ theorem matches_meaning (item : StateDeclaration) (watch : WatchedObject) :
 theorem union_meaning (left right : ReadEffect) :
     unionBody.eval {left, right} = unionReads left right := rfl
 
-theorem callee_meaning (info : Metadata) (watch : WatchedObject) (mayRead : StateSet) :
-    calleeBody.eval {info, watch, mayRead} = calleeReads info watch mayRead := rfl
+theorem callee_meaning (info : Metadata) (watch : WatchedObject) (callee : Nat) :
+    calleeBody.eval {info, watch, callee} = calleeReads info watch callee := rfl
 
 end Silver.ScalarReadEffects.Native

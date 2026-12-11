@@ -1,0 +1,90 @@
+V "GNAT Lib v16"
+A -x
+A ada
+A -gnatA
+A -gnat2022
+A -gnata
+A -gnato
+A -gnatc
+A -gnatis
+P DB LC TF GP ES
+
+RN
+RR SIMPLE_BARRIERS
+RR NO_ABORT_STATEMENTS
+RR NO_ASYNCHRONOUS_CONTROL
+RR NO_CALENDAR
+RR NO_DYNAMIC_ATTACHMENT
+RR NO_DYNAMIC_CPU_ASSIGNMENT
+RR NO_DYNAMIC_PRIORITIES
+RR NO_ENTRY_QUEUE
+RR NO_IMPLICIT_HEAP_ALLOCATIONS
+RR NO_LOCAL_TIMING_EVENTS
+RR NO_LOCAL_PROTECTED_OBJECTS
+RR NO_PROTECTED_TYPE_ALLOCATORS
+RR NO_RELATIVE_DELAY
+RR NO_REQUEUE_STATEMENTS
+RR NO_SELECT_STATEMENTS
+RR NO_SPECIFIC_TERMINATION_HANDLERS
+RR NO_TASK_ALLOCATORS
+RR NO_TASK_ATTRIBUTES_PACKAGE
+RR NO_TASK_HIERARCHY
+RR NO_TASK_TERMINATION
+RR NO_TERMINATE_ALTERNATIVES
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_ELABORATION_CODE
+RR MAX_PROTECTED_ENTRIES=1
+RR MAX_SELECT_ALTERNATIVES=0
+RR MAX_TASK_ENTRIES=0
+RR MAX_ASYNCHRONOUS_SELECT_NESTING=0
+
+U silver_runtime%s	silver_runtime.ads	cafb47f8 OO PK
+W ada%s			ada.ads			ada.ali
+W ada.command_line%s	a-comlin.adb		a-comlin.ali
+
+D ada.ads		20260430083320 76789da1 ada%s
+D a-comlin.ads		20260430083320 4aa66568 ada.command_line%s
+D silver_runtime.ads	20261211041708 805d2290 silver_runtime%s
+D system.ads		20260430083320 e2b7c99d system%s
+D /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/counter-ravenscar-io/ravenscar.adc  20261211041708 00000000
+G a Z
+X 1 ada.ads
+18K9*Ada 22e8 3|1r6 21r38
+X 2 a-comlin.ads
+40K13*Command_Line 148e21 3|1w10 21r42
+74I9*Exit_Status<integer> 3|21r55
+X 3 silver_runtime.ads
+3K9*Silver_Runtime 25l5 25e19
+5@27*Exit_State 24r32
+10V13*Argument_Count{natural} 19s28
+15V13*Argument{string} 15>23
+15i23 Number{positive} 19r18
+21U14*Set_Exit_Status 21>31
+21i31 Code{2|74I9}
+
+QQ SPARKVERSION FSF 16.1.0
+GG EK_DIRECT_CALLS silver_runtime__argument_count 0
+GG EK_PROOF_DEPENDENCIES silver_runtime__argument_count 0
+GG EK_GLOBALS silver_runtime__argument_count local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 silver_runtime proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 TRUE FALSE TRUE FALSE FALSE FALSE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0
+GG EK_DIRECT_CALLS silver_runtime__argument 1 silver_runtime__argument_count
+GG EK_PROOF_DEPENDENCIES silver_runtime__argument 1 silver_runtime__argument_count
+GG EK_GLOBALS silver_runtime__argument local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 silver_runtime proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 TRUE FALSE TRUE FALSE FALSE FALSE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0
+GG EK_DIRECT_CALLS silver_runtime__set_exit_status 0
+GG EK_PROOF_DEPENDENCIES silver_runtime__set_exit_status 0
+GG EK_GLOBALS silver_runtime__set_exit_status local FALSE E_PROCEDURE FALSE ORIGIN_FLOW 1 silver_runtime proper_proof_in 0 proper_input 0 proper_output 1 silver_runtime__exit_state refined_proof_in 0 refined_input 0 refined_output 1 silver_runtime__exit_state calls_proof 0 calls 0 calls_conditional 0 TRUE FALSE TRUE FALSE FALSE FALSE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 1 silver_runtime__exit_state
+GG EK_DIRECT_CALLS silver_runtime 0
+GG EK_PROOF_DEPENDENCIES silver_runtime 0
+GG EK_GLOBALS silver_runtime local FALSE E_PACKAGE TRUE ORIGIN_FLOW 0 proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 initializes 0 refined_initializes 0 calls_proof 0 calls 0 calls_conditional 0 local_packages 0 local_var 0 TRUE FALSE FALSE FALSE FALSE FALSE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0
+GG EK_FLOW_SCOPE ada___ada__command_line__set_exit_status FALSE FALSE FALSE FALSE TRUE ada___ada__command_line VISIBLE_PART
+GG EK_FLOW_SCOPE ada___ada__command_line TRUE FALSE FALSE FALSE FALSE ada
+GG EK_FLOW_SCOPE silver_runtime TRUE FALSE FALSE FALSE FALSE __standard
+GG EK_FLOW_SCOPE silver_runtime__set_exit_status FALSE FALSE FALSE FALSE TRUE silver_runtime VISIBLE_PART
+GG EK_FLOW_SCOPE ada___ada__command_line__argument_count FALSE FALSE FALSE FALSE TRUE ada___ada__command_line VISIBLE_PART
+GG EK_FLOW_SCOPE ada___ada__command_line__argument FALSE FALSE FALSE FALSE TRUE ada___ada__command_line VISIBLE_PART
+GG EK_FLOW_SCOPE silver_runtime__argument_count FALSE FALSE FALSE FALSE TRUE silver_runtime VISIBLE_PART
+GG EK_FLOW_SCOPE ada___ada__command_line__command_name FALSE FALSE FALSE FALSE TRUE ada___ada__command_line VISIBLE_PART
+GG EK_FLOW_SCOPE silver_runtime__argument FALSE FALSE FALSE FALSE TRUE silver_runtime VISIBLE_PART
+GG EK_FLOW_SCOPE ada TRUE FALSE FALSE FALSE FALSE __standard
+GG EK_VOLATILES AR 1 silver_runtime__exit_state AW 0 ER 0 EW 0
+GG EK_END_MARKER

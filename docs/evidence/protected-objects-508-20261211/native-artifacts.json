@@ -1,0 +1,37 @@
+{
+  "counter-production-io": {
+    "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/counter-production-io/out/bin/native/main",
+    "sha256": "575d4bf7ba09b0069f82ee02213df0616063d00b27ac77e2ec0943844c3c14ef",
+    "size": 1588864
+  },
+  "counter-ravenscar-io": {
+    "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/counter-ravenscar-io/out/bin/native/main",
+    "sha256": "db0ca0bcf2a852d1d136bbca17081c6f9f28ae4cf2540f67643526972841d61e",
+    "size": 1588856
+  },
+  "low-ceiling-control": {
+    "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/low-ceiling-control/out/bin/native/main",
+    "sha256": "6029b03f940b2d7025dde360a96fca881ecf5dd7453611e28a6ccb71bfaa6b79",
+    "size": 1588856
+  },
+  "mailbox-production-in-io": {
+    "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/mailbox-production-in-io/out/bin/native/main",
+    "sha256": "526ff251828683447edd0d88b82f765a80f63b275fef54ff99de24d586510d4f",
+    "size": 1589256
+  },
+  "mailbox-production-io": {
+    "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/mailbox-production-io/out/bin/native/main",
+    "sha256": "be465e1134cd5f2e5bdefd3bbb2d1eccf8d65577a23696ed1793e950e73c51a6",
+    "size": 1589256
+  },
+  "singleton-production-in-io": {
+    "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/singleton-production-in-io/out/bin/native/main",
+    "sha256": "dc8345607c19fd3bfb141504a67b646a8c3d0d9ace1d295ad79ad1d934725f79",
+    "size": 1588856
+  },
+  "singleton-production-io": {
+    "path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/singleton-production-io/out/bin/native/main",
+    "sha256": "b9e2b64472fc0810d6553cec91720498af05f2f7d0b0603e1f312b189d090ec0",
+    "size": 1588856
+  }
+}
