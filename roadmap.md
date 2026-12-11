@@ -42,7 +42,7 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 **Complete on Linux for reviewable delivery, 2026-12-11 — procedure output
 and argument effects [#445](https://github.com/berkeleynerd/silver/issues/445).**
 The owner [selected this batch](docs/session-memory.md#2026-12-04--procedure-output-and-argument-effects-selected)
-after #466 and [resumed it after the December 5 pause](https://github.com/berkeleynerd/silver/commit/dcb6f177aa).
+after #466 and [resumed it after the December 5 pause](docs/session-memory.md#2026-12-10--resume-procedure-output-and-argument-effects).
 [Milestone 30](https://github.com/berkeleynerd/silver/milestone/30) and
 [PR #482](https://github.com/berkeleynerd/silver/pull/482) cover the complete
 sequential procedure-effects fragment before protected objects #417.

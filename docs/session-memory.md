@@ -14,6 +14,18 @@ owner's separate decision; this records no new implementation selection or
 Oracle amendment. The eight-CPU ceiling and stop-Worca instruction remain.
 CLI memory was disabled and was not updated.
 
+## 2026-12-10 — Resume procedure output and argument effects
+
+After the host reboot, the owner instructed **“Let's resume this effort.”**
+Resume milestone 30 through a validated, independently reviewed delivery PR.
+The first outstanding work is to preserve the caller's argument world in the
+retained package executor and resolve the remaining focused Lean failures.
+Continue native verification from the saved terminal and matching caches.
+The repository and proof workspaces are mounted at their original paths. The
+Linux guest detects eight CPUs and its allowed mask is 0–7. The owner decides
+when the feature merges. [Draft PR #482](https://github.com/berkeleynerd/silver/pull/482)
+and [finding #505](https://github.com/berkeleynerd/silver/issues/505).
+
 ## 2026-12-05 — Pause procedure-effects work after current tasks
 
 The owner instructed **“Let's pause work once the current agents complete their
