@@ -89,6 +89,7 @@
         "package_arrays": false,
         "character_string_package_values": false,
         "private_parts_and_types": false,
+        "protected_object_scope": "The protected object private part belongs to library_level_protected_objects. Ordinary package private parts and private types remain excluded.",
         "extra_private_routines": false,
         "additional_application_dependencies": false,
         "nested_child_generic_renamed_packages": false,
@@ -104,6 +105,25 @@
         "closed_main_callable_package_values_or_calls": false,
         "closed_main_callable_exported_subtype_marks": true,
         "pragma_location": "one SPARK_Mode(On) immediately after is in each package unit and Main"
+      }
+    },
+    {
+      "id": "library_level_protected_objects",
+      "ada_kind": "single_protected_declaration_and_body",
+      "conditions": {
+        "application": "one bounded library package and Main, sharing the package byte and operator budgets",
+        "specification_order": "scalar constants/subtypes, one protected object, ordinary signatures",
+        "body_order": "matching protected body, ordinary private state, ordinary package completions",
+        "object_scope": "one or more scalar operation signatures and one or more private components; distinct names within the object",
+        "components": "initialized Boolean or Integer cells, including visible named Integer subtypes and optional contained static Integer ranges",
+        "initializers": "Boolean literal or integer literal with optional leading sign; exact value within the declared domain",
+        "operations": "call-free scalar block bodies in signature order, full component and readable-formal domains, fresh initialized locals per invocation",
+        "statements": "bare scalar assignments, null and nested scalar conditionals; procedures initialize ordered outputs; functions preserve the shared store and end with one outer scalar return",
+        "callers": "Main using P.N.Op and ordinary package procedures using N.Op, including eligible branch and loop bodies",
+        "procedure_call": "standalone statement after the output initialization prefix; scalar association, nonaliasing and copy-back rules apply",
+        "getter_call": "whole assignment to a writable bare ordinary scalar, including a package procedure output-prefix assignment; one snapshot per call",
+        "action_effects": "private cells accessible only in the object; calls, loops, external effects and potentially blocking operations excluded from every protected action",
+        "configuration": "compiler-owned Ravenscar profile and sequential partition elaboration; one environment task, default priority and object ceiling"
       }
     },
     {
