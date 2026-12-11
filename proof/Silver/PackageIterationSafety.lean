@@ -8,7 +8,10 @@ public import Silver.PackageStatementSafety
 through each body. The invariant is the declared state product plus the
 widened visible integer ranges. A lexical binder is restored after each body. -/
 namespace Silver.Packages
+open ScalarProcedures (World)
 open Predicate (Flow)
+
+variable {world : World}
 
 theorem shared_iterations_sound {schema : StateSchema} {layout : FrameLayout}
     {analysis : Integer.Analysis} {ranges : Integer.Ranges} {before after : PathFacts.Context}
@@ -17,12 +20,12 @@ theorem shared_iterations_sound {schema : StateSchema} {layout : FrameLayout}
     (bodies : ∀ value ∈ indices, ∀ current,
       schema.Fits current.globals → Integer.Fits analysis.declared (current.view layout).integers →
       Integer.Fits ranges (current.view layout).integers →
-      SharedStepSound schema layout analysis ⟨after, ranges⟩ current (step current value) (checkedStep current value))
+      SharedStepSound (world := world) schema layout analysis ⟨after, ranges⟩ current (step current value) (checkedStep current value))
     (globalsFit : schema.Fits state.globals)
     (declared : Integer.Fits analysis.declared (state.view layout).integers)
     (fitting : Integer.Fits ranges (state.view layout).integers)
-    (allowed : before.Allows true 0 false) :
-    SharedStepSound schema layout analysis ⟨if indices = [] then before else after, ranges⟩ state
+    (allowed : before.Allows world.valid world.input.length false) :
+    SharedStepSound (world := world) schema layout analysis ⟨if indices = [] then before else after, ranges⟩ state
       (indices.foldl step state) (checkedSharedIterations checkedStep state indices) := by
   induction indices generalizing state with
   | nil => exact ⟨globalsFit, declared, ⟨allowed, fitting⟩, rfl, fun _ _ => rfl⟩
@@ -31,7 +34,7 @@ theorem shared_iterations_sound {schema : StateSchema} {layout : FrameLayout}
       have restBodies : ∀ next ∈ rest, ∀ current,
           schema.Fits current.globals → Integer.Fits analysis.declared (current.view layout).integers →
           Integer.Fits ranges (current.view layout).integers →
-          SharedStepSound schema layout analysis ⟨after, ranges⟩ current (step current next) (checkedStep current next) :=
+          SharedStepSound (world := world) schema layout analysis ⟨after, ranges⟩ current (step current next) (checkedStep current next) :=
         fun next member => bodies next (List.mem_cons_of_mem value member)
       have following := ih restBodies first.globals first.declared first.allowed.2
       refine ⟨following.globals, following.declared, ⟨?_, following.allowed.2⟩, ?_, ?_⟩
@@ -69,16 +72,16 @@ theorem shared_loop_iteration {schema : StateSchema} {layout : FrameLayout}
     (localIndex : layout.integers index = .local localIdentity)
     (bodySound : ∀ current, schema.Fits current.globals →
       Integer.Fits (analysis.withIndex index bounds).declared (current.view layout).integers →
-      (Predicate.loopEntry analysis before index bounds).Allows true 0 false (current.view layout).integers →
-      SharedStepSound schema layout (analysis.withIndex index bounds) after current
+      (Predicate.loopEntry analysis before index bounds).Allows world.valid world.input.length false (current.view layout).integers →
+      SharedStepSound (world := world) schema layout (analysis.withIndex index bounds) after current
         (body current) (checkedBody current))
     (globalsFit : schema.Fits state.globals)
     (declared : Integer.Fits analysis.declared (state.view layout).integers)
     (fitting : Integer.Fits (analysis.widen before.scalars) (state.view layout).integers)
-    (allowed : before.path.Allows true 0 false) (within : bounds.Contains value) :
+    (allowed : before.path.Allows world.valid world.input.length false) (within : bounds.Contains value) :
     let place := layout.place (.integer index)
     let entered := state.write place (.integer value)
-    SharedStepSound schema layout analysis ⟨after.path, analysis.widen before.scalars⟩ state
+    SharedStepSound (world := world) schema layout analysis ⟨after.path, analysis.widen before.scalars⟩ state
       ((body entered).write place (state.read place))
       ((checkedBody entered).map fun result => result.write place (state.read place)) := by
   let entered := state.write (layout.place (.integer index)) (.integer value)
@@ -89,7 +92,7 @@ theorem shared_loop_iteration {schema : StateSchema} {layout : FrameLayout}
     rw [show (entered.view layout).integers = Integer.put (state.view layout).integers index value from
       state.write_integer_view context.unique index value]
     exact Integer.put_fits declared within
-  have enteredAllowed : (Predicate.loopEntry analysis before index bounds).Allows true 0 false
+  have enteredAllowed : (Predicate.loopEntry analysis before index bounds).Allows world.valid world.input.length false
       (entered.view layout).integers := by
     refine ⟨?_, ?_⟩
     · simpa only [Predicate.loopEntry, Predicate.loopContext,

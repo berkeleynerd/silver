@@ -1,5 +1,19 @@
 # Session memory
 
+## 2026-12-11 — Procedure-effects delivery independently accepted
+
+The owner [resumed #445 after the reboot](https://github.com/berkeleynerd/silver/commit/dcb6f177aa),
+following the December 5 pause. The already-authorized implementation through a
+reviewable PR now has [independent delivery acceptance](evidence/procedure-runtime-effects-445-20261204/delivery/final-delivery-review.md)
+for candidate `582016eece`, covering complete Linux native and Lean/actual-source
+assurance, applicable regressions, applications, tutorial and Rosetta rendering.
+The [capability delivery account](procedure-runtime-effects.md#delivery-assurance-and-validation)
+records the exact evidence and accepted finding dispositions. PR #482 carries
+#445, increments #477–#480 and Rosetta stage #483. Feature merge remains the
+owner's separate decision; this records no new implementation selection or
+Oracle amendment. The eight-CPU ceiling and stop-Worca instruction remain.
+CLI memory was disabled and was not updated.
+
 ## 2026-12-10 — Resume procedure output and argument effects
 
 After the host reboot, the owner instructed **“Let's resume this effort.”**

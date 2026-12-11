@@ -141,7 +141,7 @@ def Function.name : Function → List String
   | .characterAt => .arrow .source (.arrow .number (.arrow .names (.arrow .scalarNames (.arrow .arrays (.arrow .initials (.arrow .truth .value))))))
   | .characterCondition => .arrow .source (.arrow .context (.arrow .number (.arrow .facts (.arrow .initials .condition))))
   | .xorFree => .arrow .source (.arrow .number (.arrow .number .truth))
-  | .callAfter => .arrow .source (.arrow .names (.arrow .number (.arrow .operation (.arrow .scalarNames (.arrow .arrays (.arrow .truth (.arrow .booleanNames (.arrow .number (.arrow .number (.arrow .number .number))))))))))
+  | .callAfter => .arrow .source (.arrow .context (.arrow .number (.arrow .operation .number)))
   | .equalName => .arrow .source (.arrow .number (.arrow .number (.arrow .number (.arrow .number .truth))))
   | .nameIs => .arrow .source (.arrow .number (.arrow .number (.arrow .word .truth)))
   | .arrayLookup => .arrow .source (.arrow .arrays (.arrow .number (.arrow .number .number)))
@@ -190,7 +190,6 @@ structure Calls where
   characterAt : Source → Nat → Compose.BindingEnvironment → ScalarExpression.Environment → ArrayBindings.Table → ArrayBindings.Initials → Bool → Compose.ValueResult
   characterCondition : Source → Context → Nat → ActiveFlow → ArrayBindings.Initials → ConditionResult
   xorFree : Source → Nat → Nat → Bool
-  callAfter : Source → Compose.BindingEnvironment → Nat → Names.Operation → ScalarExpression.Environment → ArrayBindings.Table → Bool → BooleanBindings.Environment → Nat → Nat → Nat → Nat
   equalName : Source → Nat → Nat → Nat → Nat → Bool
   nameIs : Source → Nat → Nat → String → Bool
   arrayLookup : Source → ArrayBindings.Table → Nat → Nat → Nat
@@ -240,7 +239,7 @@ def Calls.get (calls : Calls) : (f : Function) → f.type.meaning
   | .characterAt => calls.characterAt
   | .characterCondition => calls.characterCondition
   | .xorFree => calls.xorFree
-  | .callAfter => calls.callAfter
+  | .callAfter => fun text context position operation => context.model.callAfter text position operation
   | .equalName => calls.equalName
   | .nameIs => calls.nameIs
   | .arrayLookup => calls.arrayLookup
@@ -316,6 +315,7 @@ inductive Field : Ty → Ty → Type
   | scalarBounds : Field .scalarResult .interval
   | arrayBooleanElements : Field .arrayBinding .truth
   | dynamicFirst : Field .context .number
+  | procedureEffects : Field .context .truth
   | bindingLength : Field .binding .number
   | bindingDynamic : Field .binding .truth
   | resultAfter : Field .result .number
@@ -364,6 +364,7 @@ def Field.name : Field a b → String
   | .scalarBounds => "bounds"
   | .arrayBooleanElements => "boolean_elements"
   | .dynamicFirst => "dynamic_first"
+  | .procedureEffects => "procedure_effects"
   | .bindingLength => "static_length"
   | .bindingDynamic => "dynamic"
   | .resultAfter => "after"
@@ -413,6 +414,7 @@ def Field.get : Field a b → a.meaning → b.meaning
   | .scalarBounds, value => value.bounds
   | .arrayBooleanElements, value => value.isBoolean
   | .dynamicFirst, value => value.dynamicFirst
+  | .procedureEffects, value => value.procedureEffects
   | .bindingLength, value => value.staticLength
   | .bindingDynamic, value => value.dynamic
   | .resultAfter, value => value.after
@@ -613,11 +615,9 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
 
 namespace Expr
 
-def callOperation (text : Expr .source) (names : Expr .names) (position : Expr .number)
-    (operation : Expr .operation) (scalarNames : Expr .scalarNames) (arrays : Expr .arrays)
-    (hidden : Expr .truth) (booleans : Expr .booleanNames) (contextFirst packageFirst packageAfter : Expr .number) : Expr .number :=
-  .app (.app (.app (.app (.app (.app (.app (.app (.app (.app (.app (.function .callAfter) text) names)
-    position) operation) scalarNames) arrays) hidden) booleans) contextFirst) packageFirst) packageAfter
+def callOperation (text : Expr .source) (context : Expr .context) (position : Expr .number)
+    (operation : Expr .operation) : Expr .number :=
+  .app (.app (.app (.app (.function .callAfter) text) context) position) operation
 
 def callEqualName (text : Expr .source) (first after otherFirst otherAfter : Expr .number) : Expr .truth :=
   .app (.app (.app (.app (.app (.function .equalName) text) first) after) otherFirst) otherAfter

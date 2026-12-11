@@ -12,17 +12,18 @@ additional source alias/effect checks. Callee typing is discharged by the
 definition-prefix induction, never assumed by the source endpoint. -/
 namespace Silver.Packages
 open ScalarFunctions (Frame Value ScalarType ArgumentsFit)
+open ScalarProcedures (World)
 
 structure SharedEnvironment.Typed (environment : SharedEnvironment) (schema : StateSchema) : Prop where
   functions : ∀ identity signature, lookupRoutine environment.signatures identity = some (.function signature) →
     ∀ globals, schema.Fits globals → ∀ inputs, ArgumentsFit signature.formals inputs →
       signature.result.Contains (environment.functions identity globals inputs)
   procedures : ∀ identity signature, lookupRoutine environment.signatures identity = some (.procedure signature) →
-    ∀ globals, schema.Fits globals → ∀ inputs,
+    ∀ world : World, world.Fits → ∀ globals, schema.Fits globals → ∀ inputs,
       ArgumentsFit (ScalarProcedures.inputTypes signature.formals) inputs →
-      schema.Fits (environment.procedures identity globals inputs).1 ∧
+      schema.Fits (environment.procedures identity world globals inputs).1 ∧
         ArgumentsFit (ScalarProcedures.outputTypes signature.formals)
-          (environment.procedures identity globals inputs).2
+          (environment.procedures identity world globals inputs).2
 
 theorem SharedEnvironment.empty_typed (schema : StateSchema) : SharedEnvironment.Typed .empty schema where
   functions := by intro identity signature found; simp [empty, lookupRoutine] at found
@@ -134,7 +135,7 @@ def checkedProcedureValue (environment : SharedEnvironment) (globals : Frame)
   (resolveProcedure environment.signatures call).bind fun resolved =>
     (ScalarFunctions.checkedActuals state resolved.actuals.inputs).bind fun inputs =>
       if ScalarFunctions.checkArguments (ScalarProcedures.inputTypes resolved.signature.formals) inputs then
-        let result := environment.procedures call.callee globals inputs
+        let result := environment.procedures call.callee ⟨state.input, state.inputValid⟩ globals inputs
         if ScalarFunctions.checkArguments (ScalarProcedures.outputTypes resolved.signature.formals) result.2
         then some result else none
       else none
@@ -143,14 +144,15 @@ theorem procedure_call_sound {schema : StateSchema} {environment : SharedEnviron
     {shape : Bindings.Shape} {analysis : Integer.Analysis} {flow : Predicate.Flow}
     {booleans : Boolean.Analysis} {state : ScalarFunctions.State} {call : ScalarProcedures.Call}
     {hasArguments rejected : Bool}
-    (library : environment.Typed schema) (globalsFit : schema.Fits globals)
+    (library : environment.Typed schema) (permitted : (⟨state.input, state.inputValid⟩ : World).Fits)
+    (globalsFit : schema.Fits globals)
     (strings : Bindings.Fits shape state.input state.values)
     (readable : call.Readable hasArguments shape booleans)
     (allowed : flow.Allows state.inputValid state.input.length rejected state.integers)
     (checked : checkProcedure environment.signatures shape analysis flow booleans call = true) :
     ∃ resolved, resolveProcedure environment.signatures call = some resolved ∧
       (∀ actual ∈ resolved.actuals.inputs, actual.Safe shape state) ∧
-      let result := environment.procedures call.callee globals
+      let result := environment.procedures call.callee ⟨state.input, state.inputValid⟩ globals
         (ScalarFunctions.evaluateActuals state resolved.actuals.inputs)
       schema.Fits result.1 ∧ ArgumentsFit (ScalarProcedures.outputTypes resolved.signature.formals) result.2 ∧
         checkedProcedureValue environment globals state call = some result := by
@@ -158,7 +160,7 @@ theorem procedure_call_sound {schema : StateSchema} {environment : SharedEnviron
   have bound := resolveProcedure_success found
   have readableInputs := ScalarProcedures.bindActuals_inputs_readable readable bound.2
   have actuals := ScalarFunctions.checkActuals_sound strings readableInputs allowed inputs
-  have result := library.procedures call.callee resolved.signature bound.1 globals globalsFit _ actuals.2
+  have result := library.procedures call.callee resolved.signature bound.1 _ permitted globals globalsFit _ actuals.2
   refine ⟨resolved, found, actuals.1, result.1, result.2, ?_⟩
   have values := ScalarFunctions.checkedActuals_agrees strings actuals.1
   have compatible := (ScalarFunctions.checkArguments_iff _ _).mpr actuals.2

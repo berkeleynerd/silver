@@ -119,7 +119,7 @@ theorem afterArgumentFrame {p : MainWalk.Program} {s : MainWalk.Cursor} {cursor 
   · cases source
     exact prior.functions.noncallable ⟨rfl, rfl, [], (List.append_nil _).symm⟩
   · cases source
-    exact prior.procedures
+    exact ⟨prior.procedures.signatures, prior.procedures.summaries⟩
   · cases source
     exact prior.origins
 

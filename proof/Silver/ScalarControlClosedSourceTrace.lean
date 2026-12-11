@@ -15,7 +15,8 @@ offsets are both zero and every other field is the physical body context. -/
 def nativeContext (c : ParseContext) : Predicate.Native.Context :=
   ⟨c.names, 0, 0, c.scalarNames, c.declarationCount, c.arrayNames, c.subtypeHiding,
     c.booleanNames, c.trueHidden, c.falseHidden, c.elaborating, c.maskFirst, c.maskAfter,
-    c.pure, c.outerIntegerHidden, c.arrayTypes, c.contextFirst, c.packageFirst, c.packageAfter⟩
+    c.pure, c.outerIntegerHidden, c.arrayTypes, c.contextFirst, c.packageFirst, c.packageAfter,
+    c.ioHidden, c.argumentsHidden, c.procedureEffects⟩
 
 theorem nativeContext_model (c : ParseContext) (closed : c.hasArguments = false) : (nativeContext c).model = c := by
   cases c

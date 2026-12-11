@@ -29,7 +29,7 @@ def Body.ofPackage (first : Nat) (signature : Signature) (earlier : SharedEnviro
   firstFormal := first
   signature := signature
   execute := fun state inputs =>
-    (definition.checkedExecute earlier (globals state) inputs).bind fun result => singleResult result.2
+    (definition.checkedExecute earlier .static (globals state) inputs).bind fun result => singleResult result.2
 
 theorem Body.ofPackage_sound {first : Nat} {signature : Signature} {earlier : SharedEnvironment}
     {schema : StateSchema} {definition : RoutineDefinition} (globals : State → Frame)
@@ -38,7 +38,7 @@ theorem Body.ofPackage_sound {first : Nat} {signature : Signature} {earlier : Sh
     (ofPackage first signature earlier definition globals).Sound entryState := by
   intro state admitted inputs fitting
   change ArgumentsFit signature.formals inputs at fitting
-  have executed := safe (globals state) (privateFits state admitted) inputs
+  have executed := safe .static ScalarProcedures.World.static_fits (globals state) (privateFits state admitted) inputs
     (by simpa only [isFunction, RoutineSignature.inputTypes] using fitting)
   obtain ⟨value, returned, typed⟩ := singleResult_sound (by
     simpa only [isFunction, RoutineSignature.outputTypes] using executed.2.1)
@@ -97,12 +97,12 @@ theorem checkedPackage_preserves {earlier : RoutineLibrary} {definition : Routin
     (inferred : definition.inferEffects earlier.effects = some effects) (readonly : effects.writes = [])
     (safe : definition.Safe schema earlier.environment) (privateFits : schema.Fits frame)
     (fitting : ArgumentsFit definition.signature.inputTypes args)
-    (evaluated : definition.checkedExecute earlier.environment frame args = some (returned, values)) :
+    (evaluated : definition.checkedExecute earlier.environment .static frame args = some (returned, values)) :
     ∀ cell, readCell returned cell = readCell frame cell := by
-  have result := safe frame privateFits args fitting
+  have result := safe .static ScalarProcedures.World.static_fits frame privateFits args fitting
   have pair := Option.some.inj (evaluated.symm.trans result.2.2)
   have frameEq := congrArg Prod.fst pair
-  have untouched := definition.execute_changes sourceEffects inferred frame args
+  have untouched := definition.execute_changes sourceEffects inferred .static frame args
   rw [readonly] at untouched
   intro cell
   exact (congrArg (fun f => readCell f cell) frameEq).trans (untouched cell (by simp))

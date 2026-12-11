@@ -9,12 +9,12 @@ namespace Silver.Predicate
 open Compose
 
 theorem ActualNameFreeCursor.validityOperation {text : Source}
-    {position limit targetFirst targetAfter contextFirst packageFirst packageAfter : Nat} {hidden : Bool}
+    {position limit targetFirst targetAfter contextFirst packageFirst packageAfter : Nat} {hidden prefixHidden : Bool}
     (trace : ActualNameFreeCursor text limit targetFirst targetAfter position)
     (positionBound : position ≤ text.length + 1)
-    (accepted : Names.operationAfter text position .validity hidden contextFirst packageFirst packageAfter ≠ 0)
-    (finishBound : Names.operationAfter text position .validity hidden contextFirst packageFirst packageAfter ≤ limit) :
-    ActualNameFreeCursor text limit targetFirst targetAfter (Names.operationAfter text position .validity hidden contextFirst packageFirst packageAfter) := by
+    (accepted : Names.operationAfter text position .validity hidden contextFirst packageFirst packageAfter prefixHidden ≠ 0)
+    (finishBound : Names.operationAfter text position .validity hidden contextFirst packageFirst packageAfter prefixHidden ≤ limit) :
+    ActualNameFreeCursor text limit targetFirst targetAfter (Names.operationAfter text position .validity hidden contextFirst packageFirst packageAfter prefixHidden) := by
   simp only [Names.operationAfter, reduceCtorEq, or_self, ↓reduceIte] at accepted finishBound ⊢
   split at accepted
   · contradiction
@@ -23,6 +23,10 @@ theorem ActualNameFreeCursor.validityOperation {text : Source}
     split at accepted
     · rename_i qualified
       rw [ite_eq_left qualified] at finishBound ⊢
+      split at accepted
+      · contradiction
+      rename_i visiblePrefix
+      rw [ite_eq_right visiblePrefix] at finishBound ⊢
       change fixedAfter text (fixedAfter text (fixedAfter text position "silver_arguments" true) "." false)
         "input_is_valid" true ≠ 0 at accepted
       change fixedAfter text (fixedAfter text (fixedAfter text position "silver_arguments" true) "." false)

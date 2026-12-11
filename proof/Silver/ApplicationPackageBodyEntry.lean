@@ -1,6 +1,7 @@
 module
 
 public import Silver.ApplicationPackageExportRows
+public import Silver.ApplicationPackageUnitContext
 
 @[expose] public section
 
@@ -10,6 +11,7 @@ open ApplicationPackageDeclarations ApplicationPackageExportRows ApplicationUnit
 
 def unitReaders (reader : BooleanElaboration.Native.Reader)
     (completion : Source → ParserState → PackageBindings.Metadata → CompletionResult) : UnitCalls where
+  readContext text first := Names.readContext text first 0 0
   validState := ApplicationPackageFrames.stateValid
   packageWord := packageWord
   skipAt := skipAt
@@ -72,13 +74,13 @@ private theorem body_start (text : Source) (position : Nat) : CursorRead text po
 
 private def startCursor (calls : UnitCalls) (text : Source) (info : PackageBindings.Metadata) : Nat :=
   calls.sparkPragmaAfter text (calls.takeToken text (calls.nameAfter text (calls.skipAt text
-    (calls.packageWord text (calls.packageWord text (info.units .packageBody).first "package") "body"))) (.word "is"))
+    (calls.packageWord text (calls.packageWord text (calls.readContext text (info.units .packageBody).first).after "package") "body"))) (.word "is"))
 
 private theorem startUnit_fields {calls : UnitCalls} {text : Source} {exports : ParserState}
     {info : PackageBindings.Metadata} {state : UnitState}
     (entered : startUnit calls text exports info = .continued state) :
     startCursor calls text info ≠ 0 ∧ state.phase = .objects ∧ state.info.units = info.units ∧
-      state.info.states = info.states ∧ state.globals = {exports with position := startCursor calls text info} := by
+      state.info.states = info.states ∧ state.globals = {exports with position := startCursor calls text info, contextFirst := (info.units .packageBody).first} := by
   dsimp only [startUnit] at entered
   split at entered
   · contradiction
@@ -112,31 +114,57 @@ private theorem body_span_bounds {sources : Bundle} (valid : sources.Valid) :
   rw [sources.prefix_length valid .packageSpecification, sources.prefix_length valid .packageBody]
   omega
 
+attribute [local irreducible] Names.readContext packageWord sparkPragmaAfter tokenAfter skipAt nameAfter
+
+private theorem startCursor_model (reader : BooleanElaboration.Native.Reader)
+    (completion : Source → ParserState → PackageBindings.Metadata → CompletionResult)
+    (text : Source) (info : PackageBindings.Metadata) :
+    startCursor (unitReaders reader completion) text info =
+      declarationsStart text (Names.readContext text (info.units .packageBody).first 0 0).after := by
+  dsimp only [startCursor, unitReaders, declarationsStart]
+
 private theorem body_cursor {reader : BooleanElaboration.Native.Reader}
     {completion : Source → ParserState → PackageBindings.Metadata → CompletionResult}
     {text : Source} {info : PackageBindings.Metadata}
-    (present : startCursor (unitReaders reader completion) text info ≠ 0)
-    (bounded : (info.units .packageBody).first ≤ text.length + 1) :
-    (info.units .packageBody).first < startCursor (unitReaders reader completion) text info ∧
+    (present : startCursor (unitReaders reader completion) text info ≠ 0) :
+    1 ≤ (info.units .packageBody).first ∧
+      (info.units .packageBody).first < startCursor (unitReaders reader completion) text info ∧
       startCursor (unitReaders reader completion) text info ≤ text.length + 1 := by
-  have cursor := body_start text (info.units .packageBody).first
-  dsimp only [declarationsStart] at cursor
-  dsimp only [startCursor, unitReaders] at present ⊢
-  exact cursor.moves present bounded
+  rw [startCursor_model] at present ⊢
+  let first := (info.units .packageBody).first
+  let clauses := Names.readContext text first 0 0
+  have cursor := body_start text clauses.after
+  have live : clauses.after ≠ 0 := cursor.positive present
+  have advanced := cursor.moves present (Names.readContext_bound text first 0 0)
+  have fromStart := Names.readContext_after (text := text) (position := first) (first := 0) (last := 0) live
+  exact ⟨Names.readContext_first_positive (text := text) (position := first) (first := 0) (last := 0) live,
+    Nat.lt_of_le_of_lt fromStart advanced.1, advanced.2⟩
 
-private theorem exports_at_body {exports : ParserState} (order : FrameOrder exports) (position : Nat)
-    (progress : exports.position ≤ position) : StateFrame [] {exports with position} :=
-  StateFrame.empty (reframe (after := {exports with position}) order rfl rfl progress)
+/-- A continuing body header supplies the original Cursor subtype and text
+bound for its installed context, even on an arbitrary incoming metadata value. -/
+theorem unitReaders_context_bounds {reader : BooleanElaboration.Native.Reader}
+    {completion : Source → ParserState → PackageBindings.Metadata → CompletionResult}
+    {text : Source} {exports : ParserState} {info : PackageBindings.Metadata} {state : UnitState}
+    (entered : startUnit (unitReaders reader completion) text exports info = .continued state) :
+    1 ≤ (info.units .packageBody).first ∧ (info.units .packageBody).first ≤ text.length + 1 := by
+  have fields := startUnit_fields (calls := unitReaders reader completion) (info := info)
+    (exports := exports) (text := text) entered
+  have cursor := body_cursor (reader := reader) (completion := completion) (text := text) (info := info) fields.1
+  exact ⟨cursor.1, Nat.le_trans (Nat.le_of_lt cursor.2.1) cursor.2.2⟩
+
+private theorem exports_at_body {exports : ParserState} (order : FrameOrder exports) (position contextFirst : Nat)
+    (progress : exports.position ≤ position) : StateFrame [] {exports with position, contextFirst} :=
+  StateFrame.empty (reframe (after := {exports with position, contextFirst}) order rfl rfl progress)
 
 private theorem StateEntry.of_frame {sources : Bundle} {state : UnitState} {exports : ParserState}
-    {position : Nat} (phase : state.phase = .objects) (units : state.info.units = sources.units)
-    (empty : state.info.states = []) (globals : state.globals = {exports with position})
+    {position contextFirst : Nat} (phase : state.phase = .objects) (units : state.info.units = sources.units)
+    (empty : state.info.states = []) (globals : state.globals = {exports with position, contextFirst})
     (order : FrameOrder exports) (capacity : exports.scalarNames.length ≤ ScalarExpression.maxBindings)
     (progress : exports.position ≤ position) (bounded : position ≤ (sources.prefix .packageBody).length + 1) :
     StateEntry sources state := by
   refine ⟨phase, units, empty, ?_, ?_, ?_⟩
   · rw [empty, globals]
-    exact exports_at_body order position progress
+    exact exports_at_body order position contextFirst progress
   · rw [globals]
     exact capacity
   · rw [globals]
@@ -153,21 +181,18 @@ theorem source_state_entry (reader : BooleanElaboration.Native.Reader)
     (entered : startUnit (unitReaders reader completion) (sources.prefix .packageBody)
       specification.exports specification.info = .continued state) : StateEntry sources state := by
   obtain ⟨fields, bound⟩ := accepted_specification_rows reader _ _ specified accepted
-  obtain ⟨adjacent, bodyBound⟩ := body_span_bounds valid
+  obtain ⟨adjacent, _⟩ := body_span_bounds valid
   have next : specification.exports.position ≤ (specification.info.units .packageBody).first := by
     rw [fields.units]
     exact Nat.le_trans bound adjacent
-  have within : (specification.info.units .packageBody).first ≤ (sources.prefix .packageBody).length + 1 := by
-    rw [fields.units]
-    exact bodyBound
   obtain ⟨present, phase, units, states, globals⟩ := startUnit_fields entered
-  have advanced := body_cursor (reader := reader) (completion := completion) (info := specification.info)
-    (text := sources.prefix .packageBody) present within
+  have advanced := (body_cursor (reader := reader) (completion := completion) (info := specification.info)
+    (text := sources.prefix .packageBody) present).2
   exact StateEntry.of_frame phase (units.trans fields.units) (states.trans fields.states) globals
     fields.order fields.capacity (Nat.le_trans next (Nat.le_of_lt advanced.1)) advanced.2
 
-private theorem cursor_fields {before after : ParserState} {position : Nat}
-    (same : after = {before with position}) :
+private theorem cursor_fields {before after : ParserState} {position contextFirst : Nat}
+    (same : after = {before with position, contextFirst}) :
     after.scalarNames = before.scalarNames ∧ after.position = position := by
   cases same
   exact ⟨rfl, rfl⟩
@@ -185,15 +210,12 @@ theorem source_state_entry_positions (reader : BooleanElaboration.Native.Reader)
       (sources.prefix .packageSpecification).length < state.globals.position ∧
       (sources.units .packageBody).first < state.globals.position := by
   obtain ⟨fields, _⟩ := accepted_specification_rows reader _ _ specified accepted
-  obtain ⟨adjacent, bodyBound⟩ := body_span_bounds valid
-  have within : (specification.info.units .packageBody).first ≤ (sources.prefix .packageBody).length + 1 := by
-    rw [fields.units]
-    exact bodyBound
+  obtain ⟨adjacent, _⟩ := body_span_bounds valid
   obtain ⟨present, _, _, _, globals⟩ := startUnit_fields entered
   have stored := cursor_fields (before := specification.exports)
     (position := startCursor (unitReaders reader completion) (sources.prefix .packageBody) specification.info) globals
-  have advanced := body_cursor (reader := reader) (completion := completion) (info := specification.info)
-    (text := sources.prefix .packageBody) present within
+  have advanced := (body_cursor (reader := reader) (completion := completion) (info := specification.info)
+    (text := sources.prefix .packageBody) present).2
   have same : (specification.info.units .packageBody).first = (sources.units .packageBody).first :=
     congrArg (fun units => (units .packageBody).first) fields.units
   have afterBody : (sources.units .packageBody).first < state.globals.position := by

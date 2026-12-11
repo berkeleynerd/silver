@@ -2,6 +2,7 @@ module
 
 public import Silver.PackageClosure
 public import Silver.ScalarFunctionDefinition
+public import Silver.ScalarProcedureInvocation
 
 @[expose] public section
 
@@ -11,6 +12,8 @@ only on the finite live domain. Expressions retain the existing scalar
 semantics; these theorems cover both ordinary and checked evaluation. -/
 namespace Silver.Packages
 open ScalarFunctions (Frame Value Actual)
+
+variable {validityAllowed : Bool}
 
 structure Renaming where
   integers : Nat → Nat
@@ -149,15 +152,15 @@ def Renaming.condition (mapping : Renaming) : Predicate.Condition → Predicate.
   | other => other
 
 theorem Renaming.condition_evaluate (mapping : Renaming) (expression : Predicate.Condition)
-    {original renamed : Frame} (scalar : ScalarFunctions.scalarCondition expression = true)
+    {original renamed : Frame} (scalar : ScalarFunctions.frameCondition [] expression validityAllowed = true)
     (same : mapping.AgreesOn (conditionReads expression) original renamed)
     (values : Bindings.Values) (input : Source) (inputValid : Bool) :
     (mapping.condition expression).evaluate values input inputValid renamed.integers renamed.booleans =
       expression.evaluate values input inputValid original.integers original.booleans := by
   induction expression with
-  | stringCompare | lengthCompare | characterCompare | inputValid | booleanArrayRead =>
-      simp [ScalarFunctions.scalarCondition, ScalarFunctions.frameCondition] at scalar
-  | booleanLiteral => rfl
+  | stringCompare | lengthCompare | characterCompare | booleanArrayRead =>
+      simp [ScalarFunctions.frameCondition] at scalar
+  | inputValid | booleanLiteral => rfl
   | booleanName identity =>
       exact Value.boolean.inj (same (.boolean identity) (by simp [conditionReads]))
   | scalarCompare operator left right =>
@@ -169,20 +172,20 @@ theorem Renaming.condition_evaluate (mapping : Renaming) (expression : Predicate
       simp only [condition, Predicate.Condition.evaluate, ih scalar same]
   | andThen left right ihl ihr | orElse left right ihl ihr | eager operator left right ihl ihr
   | booleanCompare unequal left right ihl ihr =>
-      have parts : ScalarFunctions.scalarCondition left = true ∧
-          ScalarFunctions.scalarCondition right = true := Bool.and_eq_true_iff.mp scalar
+      have parts : ScalarFunctions.frameCondition [] left validityAllowed = true ∧
+          ScalarFunctions.frameCondition [] right validityAllowed = true := Bool.and_eq_true_iff.mp scalar
       simp only [condition, Predicate.Condition.evaluate, ihl parts.1 same.left, ihr parts.2 same.right]
 
 theorem Renaming.condition_checkedEvaluate (mapping : Renaming) (expression : Predicate.Condition)
-    {original renamed : Frame} (scalar : ScalarFunctions.scalarCondition expression = true)
+    {original renamed : Frame} (scalar : ScalarFunctions.frameCondition [] expression validityAllowed = true)
     (same : mapping.AgreesOn (conditionReads expression) original renamed)
     (values : Bindings.Values) (input : Source) (inputValid : Bool) :
     (mapping.condition expression).checkedEvaluate values input inputValid renamed.integers renamed.booleans =
       expression.checkedEvaluate values input inputValid original.integers original.booleans := by
   induction expression with
-  | stringCompare | lengthCompare | characterCompare | inputValid | booleanArrayRead =>
-      simp [ScalarFunctions.scalarCondition, ScalarFunctions.frameCondition] at scalar
-  | booleanLiteral => rfl
+  | stringCompare | lengthCompare | characterCompare | booleanArrayRead =>
+      simp [ScalarFunctions.frameCondition] at scalar
+  | inputValid | booleanLiteral => rfl
   | booleanName identity =>
       have value := Value.boolean.inj (same (.boolean identity) (by simp [conditionReads]))
       simp only [condition, Predicate.Condition.checkedEvaluate, value]
@@ -196,8 +199,8 @@ theorem Renaming.condition_checkedEvaluate (mapping : Renaming) (expression : Pr
       simp only [condition, Predicate.Condition.checkedEvaluate, ih scalar same]
   | andThen left right ihl ihr | orElse left right ihl ihr | eager operator left right ihl ihr
   | booleanCompare unequal left right ihl ihr =>
-      have parts : ScalarFunctions.scalarCondition left = true ∧
-          ScalarFunctions.scalarCondition right = true := Bool.and_eq_true_iff.mp scalar
+      have parts : ScalarFunctions.frameCondition [] left validityAllowed = true ∧
+          ScalarFunctions.frameCondition [] right validityAllowed = true := Bool.and_eq_true_iff.mp scalar
       simp only [condition, Predicate.Condition.checkedEvaluate, ihl parts.1 same.left, ihr parts.2 same.right]
 
 def actualReads : Actual → List Cell
@@ -224,27 +227,27 @@ def Renaming.actual (mapping : Renaming) : Actual → Actual
 @[simp] theorem Renaming.identity_actual (actual : Actual) : Renaming.identity.actual actual = actual := by
   cases actual <;> simp [Renaming.actual]
 
-def scalarState (frame : Frame) : ScalarFunctions.State :=
-  ⟨Bindings.emptyValues, [], true, frame.integers, frame.booleans⟩
+def scalarState (frame : Frame) (world : ScalarProcedures.World := .static) : ScalarFunctions.State :=
+  ⟨Bindings.emptyValues, world.input, world.valid, frame.integers, frame.booleans⟩
 
 theorem Renaming.actual_evaluate (mapping : Renaming) (actual : Actual)
-    {original renamed : Frame} (scalar : ScalarFunctions.scalarActual actual = true)
-    (same : mapping.AgreesOn (actualReads actual) original renamed) :
-    (mapping.actual actual).evaluate (scalarState renamed) = actual.evaluate (scalarState original) := by
+    {original renamed : Frame} (scalar : ScalarFunctions.frameActual [] actual validityAllowed = true)
+    (same : mapping.AgreesOn (actualReads actual) original renamed) (world : ScalarProcedures.World) :
+    (mapping.actual actual).evaluate (scalarState renamed world) = actual.evaluate (scalarState original world) := by
   cases actual with
   | integer expression => exact congrArg Value.integer (mapping.integer_evaluate expression scalar same)
   | boolean expression => exact congrArg Value.boolean (mapping.condition_evaluate expression scalar same _ _ _)
-  | array => simp [ScalarFunctions.scalarActual, ScalarFunctions.frameActual] at scalar
+  | array => simp [ScalarFunctions.frameActual] at scalar
 
 theorem Renaming.actual_checkedEvaluate (mapping : Renaming) (actual : Actual)
-    {original renamed : Frame} (scalar : ScalarFunctions.scalarActual actual = true)
-    (same : mapping.AgreesOn (actualReads actual) original renamed) :
-    (mapping.actual actual).checkedEvaluate (scalarState renamed) = actual.checkedEvaluate (scalarState original) := by
+    {original renamed : Frame} (scalar : ScalarFunctions.frameActual [] actual validityAllowed = true)
+    (same : mapping.AgreesOn (actualReads actual) original renamed) (world : ScalarProcedures.World) :
+    (mapping.actual actual).checkedEvaluate (scalarState renamed world) = actual.checkedEvaluate (scalarState original world) := by
   cases actual with
   | integer expression =>
       exact congrArg (Option.map Value.integer) (mapping.integer_checkedEvaluate expression scalar same)
   | boolean expression =>
       exact congrArg (Option.map Value.boolean) (mapping.condition_checkedEvaluate expression scalar same _ _ _)
-  | array => simp [ScalarFunctions.scalarActual, ScalarFunctions.frameActual] at scalar
+  | array => simp [ScalarFunctions.frameActual] at scalar
 
 end Silver.Packages

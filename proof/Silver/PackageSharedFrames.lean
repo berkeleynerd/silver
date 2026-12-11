@@ -262,10 +262,10 @@ theorem SharedState.write_boolean_view {layout : FrameLayout} (unique : layout.I
 theorem RoutineDefinition.execute_readonly {environment : SharedEnvironment} {earlier : EffectEnvironment}
     (previous : environment.RespectsEffects earlier) {definition : RoutineDefinition} {effects : Effects}
     (inferred : definition.inferEffects earlier = some effects) (readonly : effects.writes = [])
-    (globals : Frame) (inputs : List Value) :
-    (definition.execute environment globals inputs).1 = globals := by
+    (world : ScalarProcedures.World) (globals : Frame) (inputs : List Value) :
+    (definition.execute environment world globals inputs).1 = globals := by
   apply frame_ext
   intro cell
-  exact definition.execute_changes previous inferred globals inputs cell (by simp [readonly])
+  exact definition.execute_changes previous inferred world globals inputs cell (by simp [readonly])
 
 end Silver.Packages

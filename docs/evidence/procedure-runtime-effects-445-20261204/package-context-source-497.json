@@ -1,0 +1,157 @@
+[
+  {
+    "run_id": "20261204T195435-4f7eda26c2fa",
+    "outcome": "failure",
+    "targets": [
+      "Silver.ApplicationPackageCurrentBodiesSource"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "workers": 2,
+    "finished_at": "2026-12-04T20:01:27.006879+00:00",
+    "duration_seconds": 403.842151213,
+    "failure_keys": [
+      "lean:build:Silver/ApplicationPackageCurrentBodiesSource.lean:22:83:Unknown constant `Silver.ApplicationNative.Ty.readContext`",
+      "lean:build:Silver/ApplicationPackageCurrentBodiesSource.lean:92:8:declaration uses `sorry`"
+    ],
+    "phases": [
+      {
+        "elapsed_seconds": 394.29,
+        "event": "phase_finished",
+        "exit_code": 1,
+        "finished_at": "2026-12-04T20:01:26.994468+00:00",
+        "monotonic_ns": 254073828987314,
+        "phase": "build",
+        "run_id": "20261204T195435-4f7eda26c2fa",
+        "started_at": "2026-12-04T19:54:52.704717+00:00",
+        "utc": "2026-12-04T20:01:26.994794+00:00"
+      }
+    ],
+    "retention": [
+      {
+        "file": "runs/20261204T195435-4f7eda26c2fa/affinity.json.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T195435-4f7eda26c2fa/affinity.json",
+        "source_sha256": "00b4de869ac05730683422842465f5086de102ee1d23d0d62a4a61d46d42db16",
+        "compressed_sha256": "ea28aa33b542eb737400e5e35b2a82b9b973165d96f14415ae43e3314e3c07fe",
+        "source_bytes": 532
+      },
+      {
+        "file": "runs/20261204T195435-4f7eda26c2fa/events.jsonl.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T195435-4f7eda26c2fa/events.jsonl",
+        "source_sha256": "ee25b4b02e823ebe085850852eeb58ab40d76891560fca764660b52609bc244f",
+        "compressed_sha256": "b715c28d181cb92232f341395df11ed12024ccc220a7bac335a43a4106640fca",
+        "source_bytes": 317730
+      },
+      {
+        "file": "runs/20261204T195435-4f7eda26c2fa/lean-focused.log.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T195435-4f7eda26c2fa/lean-focused.log",
+        "source_sha256": "49869c7c6e64b7f71091ef92d729f224bb98611301fbb44b6c5878b0c9ccbe12",
+        "compressed_sha256": "06589a5aa43bf013dfef8911dbb1b284cd56b5ee1c2fdf3efb9e6d126d77b25e",
+        "source_bytes": 2647
+      },
+      {
+        "file": "runs/20261204T195435-4f7eda26c2fa/receipt.json.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T195435-4f7eda26c2fa/receipt.json",
+        "source_sha256": "c98e55cc54756d54caadaefb91e22cb07a55906b5fdf44823003c347d3d91e44",
+        "compressed_sha256": "0bf6c18c11c3964bb8bb4e3b6fc1b2470c5608b1b70745a0272c0bc2f7273c2b",
+        "source_bytes": 474
+      }
+    ]
+  },
+  {
+    "run_id": "20261204T200224-b719ddef8b52",
+    "outcome": "success",
+    "targets": [
+      "Silver.ApplicationPackageCurrentBodiesSource"
+    ],
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "workers": 2,
+    "finished_at": "2026-12-04T20:04:18.449392+00:00",
+    "duration_seconds": 106.414069435,
+    "failure_keys": [],
+    "phases": [
+      {
+        "elapsed_seconds": 73.523,
+        "event": "phase_finished",
+        "exit_code": 0,
+        "finished_at": "2026-12-04T20:03:55.713942+00:00",
+        "monotonic_ns": 254222548439928,
+        "phase": "build",
+        "run_id": "20261204T200224-b719ddef8b52",
+        "started_at": "2026-12-04T20:02:42.191372+00:00",
+        "utc": "2026-12-04T20:03:55.714248+00:00"
+      },
+      {
+        "elapsed_seconds": 7.35,
+        "event": "phase_finished",
+        "exit_code": 0,
+        "finished_at": "2026-12-04T20:04:08.597139+00:00",
+        "monotonic_ns": 254235431675677,
+        "phase": "audit",
+        "run_id": "20261204T200224-b719ddef8b52",
+        "started_at": "2026-12-04T20:04:01.247428+00:00",
+        "utc": "2026-12-04T20:04:08.597484+00:00"
+      }
+    ],
+    "retention": [
+      {
+        "file": "runs/20261204T200224-b719ddef8b52/affinity.json.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T200224-b719ddef8b52/affinity.json",
+        "source_sha256": "031cccdd1e51d44ff268a730cf984374df84855bdba7cd88457d8826fea9c87d",
+        "compressed_sha256": "1f60e295c90a703dc451a3647952a3b4e95fc0c3253c27eb1fe2b893ef2e07c4",
+        "source_bytes": 425
+      },
+      {
+        "file": "runs/20261204T200224-b719ddef8b52/events.jsonl.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T200224-b719ddef8b52/events.jsonl",
+        "source_sha256": "ecc8852a41e96572cf4982d34dc9cf43e40164a3d00620b38cbd25f46eb95c36",
+        "compressed_sha256": "ef069607d76173617e7fd3757cc8ed791adcd07e93207519ac6787a5f0f91ea6",
+        "source_bytes": 318324
+      },
+      {
+        "file": "runs/20261204T200224-b719ddef8b52/lean-focused-evidence.json.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T200224-b719ddef8b52/lean-focused-evidence.json",
+        "source_sha256": "f88d6a6421eeb390d2eb2f80d08b290d7e6c75b3bf346cbdcba83b5c7cce9b68",
+        "compressed_sha256": "277e0377b92efc72ce3a05f5e16471830e47c56b392180549da1c348e55bcf5b",
+        "source_bytes": 2905985
+      },
+      {
+        "file": "runs/20261204T200224-b719ddef8b52/lean-focused.log.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T200224-b719ddef8b52/lean-focused.log",
+        "source_sha256": "b9d5d5e3e313d73ee397e18bcacda1979fd062e8f202c260d1b83022b7a87af8",
+        "compressed_sha256": "5c21226d6e1dbe96abbd07455a80452bbd6a98e3a132fc9c5c5fa15795d3a9fd",
+        "source_bytes": 39985
+      },
+      {
+        "file": "runs/20261204T200224-b719ddef8b52/source-mirror-identity.json.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T200224-b719ddef8b52/source-mirror-identity.json",
+        "source_sha256": "ff828aeaacf3a433cc0bcf592c687a88f6ad9770c5566cbf16a6a25a98ba5c4d",
+        "compressed_sha256": "57ca2c8ec57e512f67456fdf24c44f26925de143670872336fa04754cea35ee6",
+        "source_bytes": 2788
+      },
+      {
+        "file": "runs/20261204T200224-b719ddef8b52/receipt.json.gz",
+        "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-package-context-445/tmp/package-context-validation/retained/20261204T200224-b719ddef8b52/receipt.json",
+        "source_sha256": "af0bc9c4bb37fc157f65bae68c1130f0aee0222262c639b9d824036e6e4a9156",
+        "compressed_sha256": "a53d88b6cfec009265eec18f3255d3919289288058ad5dbe5b4306c4bc04d351",
+        "source_bytes": 818
+      }
+    ],
+    "audited_modules": 821,
+    "audited_declarations": 172847,
+    "foundations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inputs_digest_sha256": "058fea5da219141a6959aa902300aaa51f592421ab081257092c6fd9014b3ff1",
+    "checked_source_commit": "e9908c4ca5cc682d6330ed1db68696cef495af5a",
+    "checked_source_sha256": "b2d191935c18df8e45c12e270f2157ecdc48e57208acaa7e1c8b1797c1398876",
+    "limitation": "Original package-body source gate, including the typed context call. Final public caller and complete audits remain required."
+  }
+]

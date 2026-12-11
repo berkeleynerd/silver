@@ -18,7 +18,8 @@ theorem invoke_result (calls : Calls) (ambient : Locals) (sources : ApplicationU
 
 private theorem reachedFinish {calls sources exports info} (ok : (result calls sources exports info).accepted = true) :
     let start := entered calls sources exports info
-    result calls sources exports info = finish calls (textOf sources) info start (contextClauses calls.helpers sources info).argumentsWith
+    let context := contextClauses calls.helpers sources info
+    result calls sources exports info = finish calls (textOf sources) info start (context.ioWith || context.argumentsWith)
       (scanned calls (textOf sources) info start) := by
   unfold result at ok ⊢
   dsimp only at ok ⊢
@@ -39,11 +40,13 @@ private theorem reachedFinish {calls sources exports info} (ok : (result calls s
   exact ite_eq_right (by assumption)
 
 structure Completed (calls : Calls) (text : Source) (info : PackageBindings.Metadata) (start : ParserState)
-    (arguments : Bool) (out : ApplicationScan) (answer : AnalysisResult) : Prop where
+    (loaded : Bool) (out : ApplicationScan) (answer : AnalysisResult) : Prop where
   ended : ending calls text out ≠ 0
   eof : calls.helpers.skipAt text (ending calls text out) = text.length + 1
   path : calls.helpers.completed out.scan.facts.path = true
-  returned : answer = ⟨true, info, start.functions, start.procedures, arguments, out.scan.assigned, out.scan.output⟩
+  quiet : out.scan.outputOnInvalid = false
+  argumentsAvailable : start.dynamicFirst = 0 → out.scan.calledUses.requiresArguments = false
+  returned : answer = acceptedResult info start loaded out
 
 /-- The original footer checks the reached end token, the exact EOF and the
 completed body path, then copies the native result fields out of their frames. -/
@@ -51,8 +54,8 @@ theorem completion {calls sources exports info} (ok : (result calls sources expo
     let text := textOf sources
     let start := entered calls sources exports info
     let out := scanned calls text info start
-    let args := (contextClauses calls.helpers sources info).argumentsWith
-    Completed calls text info start args out (result calls sources exports info) := by
+    let context := contextClauses calls.helpers sources info
+    Completed calls text info start (context.ioWith || context.argumentsWith) out (result calls sources exports info) := by
   have reached := reachedFinish ok
   rw [reached] at ok ⊢
   unfold finish at ok ⊢
@@ -61,7 +64,10 @@ theorem completion {calls sources exports info} (ok : (result calls sources expo
   · contradiction
   rename_i good
   rw [ite_eq_right good]
-  simp only [Bool.or_eq_true, decide_eq_true_eq, Bool.not_eq_true', not_or] at good
-  exact ⟨good.1.1, Decidable.of_not_not good.1.2, (by simpa only [Bool.not_eq_false] using good.2), rfl⟩
+  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true', not_or] at good
+  refine ⟨good.1.1.1.1, Decidable.of_not_not good.1.1.1.2, ?_, Bool.eq_false_iff.mpr good.1.1.2, ?_, rfl⟩
+  · simpa only [Bool.not_eq_false] using good.1.2
+  · intro absent
+    exact Bool.eq_false_iff.mpr (fun required => good.2 ⟨absent, required⟩)
 
 end Silver.ScalarFunctions.Initializers.PackageMain

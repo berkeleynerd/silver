@@ -83,10 +83,14 @@ theorem native_state_record (text : Source) (tv : FunctionBindings.Native.ValidT
       have name := span_types text tv item.first item.after itemValid.1
       exact ⟨name.1, name.2, itemValid.2.1, itemValid.2.2.2.2⟩
     · intro item member
-      rcases procedureMetadata.2.2.2 item member with ⟨span, countPositive, firstPositive, firstBound, countBound⟩
-      have name := span_types text tv item.first item.after span
-      have count := procedureMetadata.2.1
-      exact ⟨name.1, name.2, by omega, by omega⟩
+      have entry := procedureMetadata.2.2.2 item member
+      have name := span_types text tv item.first item.after entry.1
+      have capacity := procedureMetadata.2.1
+      by_cases empty : item.count = 0
+      · have first : item.formalFirst = 0 := by simpa only [empty, ↓reduceIte] using entry.2
+        exact ⟨name.1, name.2, by omega, by omega⟩
+      · obtain ⟨firstPositive, firstBound, countBound⟩ := entry.window empty
+        exact ⟨name.1, name.2, by omega, by omega⟩
   · refine ⟨arrays.1.1.1, ?_⟩
     intro item member
     have data := arrays.1.1.2 item member

@@ -101,11 +101,13 @@ theorem body_finish_library_imports {calls : Calls} (source : InterpretedHelpers
     have nameOrder := valid.name.2.1
     have firstParameter := valid.frameValid.1.firstProcedureParameter
     have parameterCount := valid.frameValid.1.procedures.2.1
-    have positive := valid.firstParameter
+    have count : procedureFormalCount frame ≤ ProcedureBindings.maxFormals := by
+      unfold procedureFormalCount
+      split <;> omega
     rw [links.append]
     exact (ProcedureBindings.SourceBridge.interpreted_complete source.metadata source.metadataSource).append
       frame.procedures valid.frameValid.1.procedures _
-      ⟨by dsimp only; omega, by dsimp only; omega, firstParameter, by dsimp only; omega⟩ valid.capacity
+      ⟨by dsimp only; omega, by dsimp only; omega, firstParameter, count⟩ valid.capacity
   · intro _
     rw [source.links.hideName]
     exact FunctionVisibilityNative.hideName_meaning source.ordinarySource.visibility
@@ -129,33 +131,40 @@ theorem body_library_imports {calls : Calls} (source : InterpretedHelpers calls)
   rw [ordinaryLocals] at localsInfo
   let locals := functionLocals text frame arguments
   have localsValid : StateInput text locals := localsInfo.1
-  have firstPositive (accepted : locals.position ≠ 0) : 0 < locals.firstProcedureParameter := by
-    obtain ⟨_, _, _, _, parsed⟩ := functionLocals_reading tv valid.frameValid.2.base accepted
-    rw [parsed.preserves.firstProcedureParameter]
-    exact valid.firstParameter
-  have frameDomain (accepted : locals.position ≠ 0) : InputFrameDomain text locals :=
-    ⟨tv, localsValid, firstPositive accepted⟩
-  have frameMeaning (accepted : locals.position ≠ 0) := source_inputFrame source text locals (frameDomain accepted)
-  have frameInfo (accepted : locals.position ≠ 0) :
-      StateInput text (procedureInputFrame text locals) ∧
-      ((procedureInputFrame text locals).position = 0 ∨ InputFramePost locals (procedureInputFrame text locals)) := by
-    have info := source.traversal.inputFrame text locals (frameDomain accepted)
-    rw [frameMeaning accepted] at info
-    exact info
-  let bound := procedureInputFrame text locals
+  let bound := procedureSourceBound text frame arguments
   let start := bodyStart text bound
+  let ready := procedureSourceReady text frame arguments
+  have frameDomain (accepted : locals.position ≠ 0) (called : procedureFormalCount frame ≠ 0) :
+      InputFrameDomain text locals := by
+    obtain ⟨_, _, _, _, parsed⟩ := functionLocals_reading tv valid.frameValid.2.base accepted
+    refine ⟨tv, localsValid, ?_⟩
+    rw [parsed.preserves.firstProcedureParameter]
+    exact Nat.pos_of_ne_zero (fun zero => called ((procedureFormalCount_zero frame).mpr zero))
+  have frameMeaning (accepted : locals.position ≠ 0) (called : procedureFormalCount frame ≠ 0) :=
+    source_inputFrame source text locals (frameDomain accepted called)
+  have frameInfo (accepted : locals.position ≠ 0) :
+      StateInput text bound ∧ (bound.position = 0 ∨ InputFramePost locals bound) := by
+    by_cases bare : procedureFormalCount frame = 0
+    · have h : bound = locals := ite_eq_left bare
+      rw [h]
+      exact ⟨localsValid, .inr ⟨rfl, rfl, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩⟩
+    · have h : bound = procedureInputFrame text locals := ite_eq_right bare
+      have info := source.traversal.inputFrame text locals (frameDomain accepted bare)
+      rw [frameMeaning accepted bare] at info
+      rw [h]; exact info
   have startValid (accepted : locals.position ≠ 0) : StateInput text start :=
     FunctionDeclarationNative.StateInput.withPosition tv (frameInfo accepted).1 _
       (fixedAfter_result_bound text _ "begin" true (by decide))
-  have prefixDomain (localGood : locals.position ≠ 0) (boundGood : bound.position ≠ 0) :
-      PrefixDomain text start locals.scalarNames.length := by
+  have prefixDomain (localGood : locals.position ≠ 0) (boundGood : bound.position ≠ 0)
+      (called : procedureFormalCount frame ≠ 0) : PrefixDomain text start locals.scalarNames.length := by
     have fields := (frameInfo localGood).2.resolve_left boundGood
     exact ⟨⟨tv, startValid localGood, by
       change 0 < bound.firstProcedureParameter
       rw [fields.firstParameter]
-      exact firstPositive localGood⟩, fields.scalars⟩
-  have prefixMeaning (localGood : locals.position ≠ 0) (boundGood : bound.position ≠ 0) :=
-    source_prefix source text start locals.scalarNames.length (prefixDomain localGood boundGood)
+      exact (frameDomain localGood called).2.2⟩, fields.scalars⟩
+  have prefixMeaning (localGood : locals.position ≠ 0) (boundGood : bound.position ≠ 0)
+      (called : procedureFormalCount frame ≠ 0) :=
+    source_prefix source text start locals.scalarNames.length (prefixDomain localGood boundGood called)
   refine ⟨localsMeaning, frameMeaning, ?_, prefixMeaning, ?_, ?_⟩
   · dsimp only
     intro localGood _
@@ -163,16 +172,21 @@ theorem body_library_imports {calls : Calls} (source : InterpretedHelpers calls)
       text tv _ _ _ (frameInfo localGood).1.2.base.1 (native_token_valid .beginKeyword)
   · dsimp only
     intro localGood boundGood readyGood
-    have info := source.traversal.prefix text start locals.scalarNames.length (prefixDomain localGood boundGood)
-    rw [prefixMeaning localGood boundGood] at info
-    have grows := (info.2.resolve_left readyGood).scalars
-    exact body_parts_library_imports source links text tv frame locals start _ info.1
-      (Nat.le_trans (prefixDomain localGood boundGood).2 grows)
+    have count := ((frameInfo localGood).2.resolve_left boundGood).scalars
+    have readyInfo : StateInput text ready ∧ locals.scalarNames.length ≤ ready.scalarNames.length := by
+      by_cases bare : procedureFormalCount frame = 0
+      · have h : ready = start := ite_eq_left bare
+        rw [h]; exact ⟨startValid localGood, count⟩
+      · have h : ready = procedurePrefix text start locals.scalarNames.length := ite_eq_right bare
+        have info := source.traversal.prefix text start locals.scalarNames.length (prefixDomain localGood boundGood bare)
+        rw [prefixMeaning localGood boundGood bare] at info
+        rw [h]
+        exact ⟨info.1, Nat.le_trans count (info.2.resolve_left (h ▸ readyGood)).scalars⟩
+    exact body_parts_library_imports source links text tv frame locals start ready readyInfo.1 readyInfo.2
       valid.frameValid.2.base.functions valid.frameValid.2.base.procedures
   · dsimp only
     intro _ _ _
     exact body_finish_library_imports source links text tv outer frame first after
-      (bodyParts modelCalls text frame locals start (procedurePrefix text start locals.scalarNames.length)) valid
-      (function_nameAfter_bound text _)
+      (bodyParts modelCalls text frame locals start ready) valid (function_nameAfter_bound text _)
 
 end Silver.Compose.ProcedureDeclarationNative

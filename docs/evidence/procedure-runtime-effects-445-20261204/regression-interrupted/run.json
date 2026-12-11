@@ -1,0 +1,110 @@
+{
+  "run": "20261204T200010-e77078485edb",
+  "outcome": "interrupted",
+  "platform": "linux-x86_64",
+  "snapshot": {
+    "head": "9077a0a0d1fd3221551c8811bee7149ec50a4f04",
+    "proof_donor": "b4c32456a8380b51c4e9ba77f65d900d237f5b96",
+    "proof_tree": "e5ce8292e3fe67084360b1900769f445db2bcd1a",
+    "native_source": "cf7f7cdac5e36ea97184b520da89bac91a5e5c8e",
+    "test_tree": "faa8372b074f29d838f658da942e07be56135374",
+    "rendered_files": 1784,
+    "render_receipt_sha256": "5fff3f738d9dea5691db6451a0de039906a02dc453fa21f476baa95e9cc4006b",
+    "test_count": 919,
+    "inventory_sha256": "ec50b7dfea2fbc53f0f469f7882d0660c3d469937c2a74ba63d6e96b6d918ef4",
+    "actual_compiler_sha256": "dc177c6c4412e24b103e3e8904872dd0be16a8176580283f2703099e9746d6e7"
+  },
+  "affinity": [
+    0,
+    1,
+    4,
+    5
+  ],
+  "workers": 4,
+  "started": "2026-12-04T20:00:16.887716+00:00",
+  "terminal": "2026-12-04T20:18:43.583336+00:00",
+  "returncode": -2,
+  "harness_elapsed_seconds": 1106.695666173,
+  "prepared_fingerprint": "439286b9558b3a745c03212137138d370433ef01ba01a3b08b8c70789f1ff24e",
+  "prepared_inputs": 2898,
+  "discovered": 919,
+  "started_methods": 114,
+  "explicit_ok": 108,
+  "error_identities": [
+    "test_dev_runs.DevRunTests.test_automatic_and_fully_available_grants_need_no_resource_reason",
+    "test_dev_runs.DevRunTests.test_build_uses_attached_native_worker_flag",
+    "test_dev_runs.DevRunTests.test_changed_source_permits_new_full_check_without_reason",
+    "test_dev_runs.DevRunTests.test_cold_random_workspace_does_not_evade_success_guard",
+    "test_dev_runs.DevRunTests.test_custom_cli_records_declared_inputs_and_actual_workspaces"
+  ],
+  "interrupted_identity": "test_dev_runs.DevRunTests.test_custom_cli_requires_both_input_and_workspace_declarations",
+  "unstarted_methods": 805,
+  "archive": "originals.tar.gz",
+  "archive_sha256": "426fb642ebcc29d03dee6a325f5ecc4277fcae2df207694a02b75d47c4550c8f",
+  "members": {
+    "isolation/original-and-post-interrupt.json": {
+      "bytes": 2642,
+      "sha256": "f8495f47f8fa8fe4e4a3b8c3c29f5fff5099e9ee1d02b63755f91e974bff8b94"
+    },
+    "isolation/private-mount-probe.json": {
+      "bytes": 1297,
+      "sha256": "cebf4922c4ce11fe9920d6996e3184c431eba6a5fa0bf3386d7cfe015afec7b1"
+    },
+    "isolation/private-regression-tmp.py": {
+      "bytes": 2814,
+      "sha256": "04b1a6889c1d89d1b832a2d78f7b725f33e5440b6f15f2d0717dfc120fe9d3b4"
+    },
+    "managed/events.jsonl": {
+      "bytes": 564633,
+      "sha256": "778066efe83ef5d94c2e058cc5d540ecb2c49d3bd0f2b3e47355b039b9d892b5"
+    },
+    "managed/native.log": {
+      "bytes": 24941,
+      "sha256": "e7938dfccaed59112e55e7bcefac7fc35854bce478a20afe0ffcc9f81fd4f752"
+    },
+    "suite/exit": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "suite/finished": {
+      "bytes": 21,
+      "sha256": "83d20576fff291d345fd585566a2f34d89b016619e12f79c0d650353efc2316c"
+    },
+    "suite/launch.sh": {
+      "bytes": 697,
+      "sha256": "8ce81806c70ef2491e20dc6a975c1a56b1f5bd2782dc0a005a5abc58d4447b26"
+    },
+    "suite/launcher-affinity": {
+      "bytes": 45,
+      "sha256": "2f93b101cac23342567d60eeada204204a23cf78d751471df621032c48ac3d81"
+    },
+    "suite/method-identities.txt": {
+      "bytes": 90452,
+      "sha256": "ec50b7dfea2fbc53f0f469f7882d0660c3d469937c2a74ba63d6e96b6d918ef4"
+    },
+    "suite/observed-identities.json": {
+      "bytes": 117128,
+      "sha256": "9efed1597e1d63a987dd3f6191df7cfbc1dd9ee0df9a99265cfabd92643c1dd0"
+    },
+    "suite/preflight-status.json": {
+      "bytes": 7221,
+      "sha256": "ae561e1a86d3b01ff3a9b62c11263869b6e18aaf739469df51adc02592f79fae"
+    },
+    "suite/regression.log": {
+      "bytes": 25309,
+      "sha256": "2472fa8eb617b5609bfcf3673528c83eea3d32c9a3c5a163eb6ba9adbfc38c3e"
+    },
+    "suite/snapshot.json": {
+      "bytes": 628,
+      "sha256": "f1c4cd755ef0d0c12c6953bf95cf4f2ace7f13bd9fa6df12bd7be2893c65b53f"
+    },
+    "suite/stack-kib": {
+      "bytes": 6,
+      "sha256": "33f50728129313570f6b953c08b559d9cb5f673e981e647cee4dc10d6cd48e99"
+    },
+    "suite/started": {
+      "bytes": 21,
+      "sha256": "c1e209d59ac773281dda10a26759e45a097bd4f71c4366c551d0d6c11db45d12"
+    }
+  }
+}

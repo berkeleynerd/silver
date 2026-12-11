@@ -45,26 +45,26 @@ theorem procedureModes {text outer arguments} (known : CallableTypesKnown outer)
     (header : ProcedureHeaderReady text outer arguments) :
     ∀ formal ∈ procedureFormals (procedureHeaderFrame text outer arguments), formal.mode = .input ∨ formal.domain.IsScalar := by
   let h := procedureHeaderFrame text outer arguments
-  have initial : CallableTypesKnown (procedureHeaderInitial text outer) := ⟨known.functions, known.procedures⟩
-  have params := procedureParametersModel_callable_types_known text _ arguments initial
-  have typed : CallableTypesKnown h := ⟨params.functions, params.procedures⟩
-  have first : 0 < h.firstProcedureParameter := header.firstPositive
-  have within : h.firstProcedureParameter ≤ h.procedures.parameters.length := header.signature.2.2.2.1
-  let count := h.procedures.parameters.length + 1 - h.firstProcedureParameter
-  have bounded : h.firstProcedureParameter + count - 1 ≤ h.procedures.parameters.length := by dsimp only [count]; omega
+  have typed : CallableTypesKnown h := procedureHeader_callable_types_known known
+  have first := procedureFormalStart_positive h
+  let count := h.procedures.parameters.length + 1 - procedureFormalStart h
+  have within : procedureFormalStart h ≤ h.procedures.parameters.length + 1 := by
+    have bound : h.firstProcedureParameter ≤ h.procedures.parameters.length := header.bound
+    unfold procedureFormalStart; split <;> omega
+  have bounded : procedureFormalStart h + count - 1 ≤ h.procedures.parameters.length := by dsimp only [count]; omega
   intro formal member
-  exact (ProcedureBindings.formalModels_valid h.procedures h.firstProcedureParameter count header.valid.procedures first bounded
+  exact (ProcedureBindings.formalModels_valid h.procedures (procedureFormalStart h) count header.valid.procedures first bounded
     header.valid.arrayTypes (fun i lo hi => typed.procedures _ (ProcedureBindings.parameter_mem (by omega) (by omega))) formal member).2
 
 /-- Read_Body is mandatory until an actual output assignment advances the
 cursor. The other arm calls Body_Tail on exactly the same original state. -/
 theorem procedureBody {file : OriginalFile} {calls : ProcedureBodyNative.Calls} {outer arguments locals bound ready result}
     (seen : Ordinary.ProcedureObservations calls file.prefixBytes outer arguments locals bound ready result)
-    (tail : calls.bodyTail = body file false) (whole : calls.readBody = body file true) :
+    (tail : calls.bodyTail = procedureBodyScan file false) (whole : calls.readBody = procedureBodyScan file true) :
     let text := file.prefixBytes
     let h := procedureHeaderFrame text outer arguments
     let assigned := Ordinary.procedureInitialized text bound ready
-    body file (!assigned) text (procedurePrefixContext ready locals.scalarNames.length) (Ordinary.procedureScan text bound ready)
+    procedureBodyScan file (!assigned) text (ProcedureBodyNative.procedureContext ready locals.scalarNames.length) (Ordinary.procedureScan text bound ready)
       .endOnly (ProcedureBodyNative.closedCatalog h) h.procedures = result := by
   by_cases positive : (Ordinary.procedureStart file.prefixBytes bound).position < ready.position
   · have observed := seen.tailSelected positive

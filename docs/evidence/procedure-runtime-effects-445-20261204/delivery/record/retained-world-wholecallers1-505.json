@@ -1,0 +1,63 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T210701-aabaf4e87861",
+      "commit": "601a2b987e58cd18aa0d6aab6f7293b6e2c2562f",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 5526.532944946,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.PredicateInheritedReady",
+        "Silver.PredicateSelectors",
+        "Silver.ProcedureDeclarationModelSource",
+        "Silver.ProcedureMetadataMeaning"
+      ],
+      "input_files_matched_to_commit": 2672,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T210701-aabaf4e87861/wrapper.log.gz",
+          "content_sha256": "6aa5de0a6306e778a4d044b981fc836e26b8287e69b31da5753e2aeca901f338",
+          "gzip_sha256": "9f4e3075e7720d4ebdb122a7e9df57572e6b26fc3550e4f779a1f30aba4ebe21"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T210701-aabaf4e87861/lean-focused.log.gz",
+          "content_sha256": "36188b6fb8e26cbf2b986eb1252b2b1c3c2eaf56f9634727e5024fa64caf4be7",
+          "gzip_sha256": "cd013af01a2c3b3f9884df1944da00f54a783491918279e445bab743fab04a47"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T210701-aabaf4e87861/events.jsonl.gz",
+          "content_sha256": "1cc83ebcc9d7a3af39560c37e3490ec61f995ac2d8db847e96047a9d867540d9",
+          "gzip_sha256": "1634949dafe8f79a99c6dbaa4097910f82d16cd663a93863ed610f41496d74a5"
+        }
+      },
+      "errors": [
+        "error: Silver/PredicateSelectors.lean:31:23: Type mismatch",
+        "error: Silver/PredicateSelectors.lean:29:37: This simp argument is unused:"
+      ]
+    }
+  ]
+}

@@ -17,18 +17,21 @@ def SameContext (left right : ParserState) : Prop :=
     left.scalarNames = right.scalarNames ∧ left.arrayNames = right.arrayNames ∧
     left.subtypeNames = right.subtypeNames ∧ left.booleanNames = right.booleanNames ∧
     left.functions = right.functions ∧ left.pure = right.pure ∧
-    left.assignedInFunctions = right.assignedInFunctions ∧ left.hiding = right.hiding ∧
+    left.assignedInFunctions = right.assignedInFunctions ∧ left.directUses = right.directUses ∧
+    left.hiding = right.hiding ∧
     left.firstParameter = right.firstParameter ∧ left.procedures = right.procedures ∧
     left.firstProcedureParameter = right.firstProcedureParameter ∧
     left.contextFirst = right.contextFirst ∧ left.packageFirst = right.packageFirst ∧
     left.packageAfter = right.packageAfter
 
+theorem SameContext.refl (state : ParserState) : SameContext state state := by simp [SameContext]
+
 theorem SameContext.trans {left middle right : ParserState}
     (first : SameContext left middle) (second : SameContext middle right) : SameContext left right := by
-  rcases first with ⟨a, b, c, d, e, f, g, h, i, j, k, l, m, procedures, procedureFirst, context, packageFirst, packageAfter⟩
-  rcases second with ⟨n, o, p, q, r, s, t, u, v, w, x, y, z, nextProcedures, nextProcedureFirst, nextContext, nextPackageFirst, nextPackageAfter⟩
+  rcases first with ⟨a, b, c, d, e, f, g, h, i, j, k, uses, l, m, procedures, procedureFirst, context, packageFirst, packageAfter⟩
+  rcases second with ⟨n, o, p, q, r, s, t, u, v, w, x, nextUses, y, z, nextProcedures, nextProcedureFirst, nextContext, nextPackageFirst, nextPackageAfter⟩
   exact ⟨a.trans n, b.trans o, c.trans p, d.trans q, e.trans r, f.trans s,
-    g.trans t, h.trans u, i.trans v, j.trans w, k.trans x, l.trans y, m.trans z,
+    g.trans t, h.trans u, i.trans v, j.trans w, k.trans x, uses.trans nextUses, l.trans y, m.trans z,
     procedures.trans nextProcedures, procedureFirst.trans nextProcedureFirst,
     context.trans nextContext, packageFirst.trans nextPackageFirst, packageAfter.trans nextPackageAfter⟩
 
@@ -42,7 +45,7 @@ theorem step_body_context {text form token state}
   all_goals simp only [step, positive, ↓reduceIte, SameContext] at accepted ⊢
   all_goals first
     | trivial
-    | exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    | exact SameContext.refl state
     | (try simp only [targetAt, dynamicAt, assignmentAt, outputAt, comparisonAt] at accepted ⊢
        repeat' split <;> simp_all [invalidState])
 
@@ -51,7 +54,7 @@ theorem scanTokens_context {text form tokens scan}
     (accepted : (scanTokens text form tokens scan).state.position ≠ 0) :
     SameContext (scanTokens text form tokens scan).state scan.state := by
   induction tokens generalizing scan with
-  | nil => exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  | nil => exact SameContext.refl scan.state
   | cons token tokens ih =>
       have nextPositive : (step text form token scan.state).position ≠ 0 := fun zero =>
         accepted (scanTokens_zero text form tokens {scan with state := step text form token scan.state} zero)
@@ -120,7 +123,7 @@ mutual
         · simp [invalidScan, invalidState] at accepted
       · rw [alternativeAt, ite_eq_right positive, ite_eq_right isElsif, ite_eq_right isElse] at accepted ⊢
         split <;> (try simp only [*] at accepted) <;> (try dsimp only at accepted)
-        · exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+        · exact SameContext.refl scan.state
         · simp [invalidScan, invalidState] at accepted
   termination_by (remaining text scan, 1)
 
@@ -144,7 +147,7 @@ mutual
     split <;> (try simp only [*] at accepted) <;> (try dsimp only at accepted)
     · simp [invalidScan, invalidState] at accepted
     · split <;> (try simp only [*] at accepted) <;> (try dsimp only at accepted)
-      · exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+      · exact SameContext.refl scan.state
       · split <;> (try simp only [*] at accepted) <;> (try dsimp only at accepted)
         · simp [invalidScan, invalidState] at accepted
         · split <;> (try simp only [*] at accepted) <;> (try dsimp only at accepted)

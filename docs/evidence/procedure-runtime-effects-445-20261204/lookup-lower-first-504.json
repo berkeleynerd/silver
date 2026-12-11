@@ -1,0 +1,65 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261205T002326-6a8b020433d6",
+      "commit": "c5be72471aea1b198333b8da5e1462a230052e5e",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 15.695897836,
+      "cpu_affinity": [
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        },
+        "workers": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        }
+      },
+      "targets": [
+        "Silver.PredicateConditionAdmission",
+        "Silver.PredicateParseContext",
+        "Silver.ProcedureContextOperations"
+      ],
+      "input_files_matched_to_commit": 2668,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261205T002326-6a8b020433d6/wrapper.log.gz",
+          "content_sha256": "6e193655e854fdc20baa4c36c98ceae2085545e60d80f28879f336198066d96d",
+          "gzip_sha256": "899da6e2adb7518afa43a38a151c1ff7a56a0c2a22dabc7f285ee7cbdcca5400"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261205T002326-6a8b020433d6/lean-focused.log.gz",
+          "content_sha256": "ea33e353509c5c58f17ebcf41b7137e565f08949d00ddb371124b1f2a2e3b4e0",
+          "gzip_sha256": "af0bceedff9a84e146a671ced546a4be690dd0c193d3f06c1e05f3e7bb11fd2c"
+        },
+        "events.jsonl": {
+          "path": "runs/20261205T002326-6a8b020433d6/events.jsonl.gz",
+          "content_sha256": "84966b6f435993e3c2a11ee170bec65ad137c62f45004022c6e52549f01a861a",
+          "gzip_sha256": "7c87995a86ac77a7dd1e904b49ccd0b267f72e2e5b49132cc885e453f9361138"
+        }
+      },
+      "errors": [
+        "error: Silver/ProcedureContextOperations.lean:113:6: unexpected token 'prefix'; expected '(', ':=', '|' or term",
+        "error: Silver/ProcedureContextOperations.lean:113:6: Missing cases:",
+        "error: Silver/ProcedureContextOperations.lean:99:110: unsolved goals",
+        "error: Silver/ProcedureContextOperations.lean:113:12: unexpected token ':='; expected ':'",
+        "error: Silver/ProcedureContextOperations.lean:119:59: unexpected token '='; expected ':'",
+        "error: Silver/ProcedureContextOperations.lean:120:36: unexpected token 'then'; expected ':'",
+        "error: Silver/ProcedureContextOperations.lean:122:76: unexpected token '<;>'; expected ':'"
+      ]
+    }
+  ]
+}

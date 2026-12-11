@@ -64,8 +64,8 @@ theorem CompletionFrames.closed_context {reader : BooleanElaboration.Native.Read
     (tables : Tables globals) : ClosedFunctionContext frames.bodySource.context := by
   have closed := frames.body_closed tables
   apply ClosedFunctionContext.ofEmpty closed.pure _ closed.names closed.arrayNames
-  simp only [CompletionFrames.bodySource, completionContextOf, declarationReaders, contextOf,
-    OutputFrames.body, closed.dynamicFirst, ne_eq, not_true_eq_false, decide_false]
+  change decide (frames.outputs.completed.dynamicFirst ≠ 0) = false
+  simp only [closed.dynamicFirst, ne_eq, not_true_eq_false, decide_false]
 
 def CompletionFrames.stop {reader : BooleanElaboration.Native.Reader} {calls : CompletionCalls}
     {text : Source} {globals : ParserState} {info : PackageBindings.Metadata} {result : CompletionResult}
@@ -125,12 +125,13 @@ theorem CompletionFrames.initial_flow {reader : BooleanElaboration.Native.Reader
     (frames : CompletionFrames (declarationReaders reader calls) text globals info result)
     (tables : Tables globals) :
     frames.bodySource.context.flow frames.bodySource.input.scan.facts =
-      ⟨ScalarFunctions.entryContext, frames.bodySource.context.analysis.declared⟩ := by
-  have closed := frames.closed_context tables
-  have original := bodyOf_model ⟨frames.outputs.completed, frames.outputs.initialized.initialized, false⟩
+      ⟨initialFacts (decide ((frames.signature.info.routineAt (info.completed + 1)).kind = .procedure)),
+        frames.bodySource.context.analysis.declared⟩ := by
+  let effects := decide ((frames.signature.info.routineAt (info.completed + 1)).kind = .procedure)
+  have original := bodyFor_model ⟨frames.outputs.completed, frames.outputs.initialized.initialized, false⟩ effects
   change frames.bodySource.context.flow frames.bodySource.input.scan.facts =
-    Flow.initial frames.bodySource.context.analysis (initialFacts frames.bodySource.context.hasArguments) at original
-  rw [closed.noArguments] at original
+    Flow.initial frames.bodySource.context.analysis (initialFacts (frames.bodySource.context.hasArguments || effects)) at original
+  rw [(frames.closed_context tables).noArguments, Bool.false_or] at original
   exact original
 
 end Silver.ApplicationPackageBodies

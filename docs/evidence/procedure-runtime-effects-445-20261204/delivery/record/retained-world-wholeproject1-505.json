@@ -1,0 +1,65 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T203015-3f204a9e7f94",
+      "commit": "077ada7568f39cbe35756d46886f19b385b9927c",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 259.609949323,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": "complete",
+      "input_files_matched_to_commit": 2672,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T203015-3f204a9e7f94/wrapper.log.gz",
+          "content_sha256": "a7454b593a2fe9a24d854f996afe1127b21883dc7f293bba25658b006473110b",
+          "gzip_sha256": "a76082355c8c06605c1066ef7c8dc919424b25f879d1c00b98245288cb81c659"
+        },
+        "lean-proof.log": {
+          "path": "runs/20261210T203015-3f204a9e7f94/lean-proof.log.gz",
+          "content_sha256": "8ddd25b27cc4037a390a596ba12a54c7f61cdf4d89d013f39fa653e4a5f08fc8",
+          "gzip_sha256": "4216a2622360cd660f3bd4163e6789e34e81b4efd089a9023b1d178ee11a4fb2"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T203015-3f204a9e7f94/events.jsonl.gz",
+          "content_sha256": "de594df24c8a3a2a35a61dfbd156f2fc7123d21562f11f46fe5798e7d5dc5731",
+          "gzip_sha256": "6cea6b57c0a71dd48c3b0af5d188d9fc54c66b254f085bef03960766a3dc82fd"
+        }
+      },
+      "errors": [
+        "error: Silver/ProcedureDeclarationHelperModelSource.lean:31:4: Type mismatch",
+        "error: Silver/PredicateFlags.lean:71:17: Type mismatch: After simplification, term",
+        "error: Silver/PredicateFlags.lean:71:17: Type mismatch: After simplification, term",
+        "error: Silver/PredicateFunctionFlags.lean:177:6: Type mismatch: After simplification, term",
+        "error: Silver/PredicateFunctionFlags.lean:204:6: Type mismatch: After simplification, term",
+        "error: Silver/ScalarInitializerPackageNoCallsPrimary.lean:38:16: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: Silver/ScalarInitializerPackageNoCallsPrimary.lean:42:16: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: Silver/ScalarInitializerPackageNoCallsPrimary.lean:33:21: This simp argument is unused:",
+        "error: Silver/ScalarInitializerPackageNoCallsPrimary.lean:75:31: This simp argument is unused:"
+      ]
+    }
+  ]
+}

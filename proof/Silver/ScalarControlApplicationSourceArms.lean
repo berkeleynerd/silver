@@ -41,7 +41,7 @@ private theorem source_else {file p scope state parent} (family : Family (file :
     (entry : p.Entry scope state.value) (states : PriorStates scope state.value)
     (positive : (elseBranch (tailOf (scan p)) scope state).scan.position ≠ 0) :
     let out := elseBranch (tailOf (scan p)) scope state
-    ∃ start code, start.scan.facts = state.value.scan.facts ∧ masks start = masks state.value ∧
+    ∃ start code, start.scan.facts = state.value.scan.facts ∧ armEffects start = armEffects state.value ∧
       SourceTree.Trace (sourceStep p) (.alternative scope state) code ∧
       SourceBlock p scope state.value.allowProcedureCalls start out code ∧ p.Entry scope out ∧
       out.allowProcedureCalls = state.value.allowProcedureCalls := by
@@ -68,7 +68,7 @@ structure CapturedArms {file} (p : OriginalBody file) (scope : Scope) (state : S
   flag : after.allowProcedureCalls = state.value.allowProcedureCalls
   joined : after.scan.facts = prefixJoin state suffix
   reading : ∀ before out : ApplicationScan, state.value.scan.facts = before.scan.facts → out.scan.facts = suffix →
-    masks before = masks state.value → masks out = masks after →
+    armEffects before = armEffects state.value → armEffects out = armEffects after →
     SourceBlock p scope state.value.allowProcedureCalls before out code
 
 theorem ArmWalk.source_blocks {file p scope state finish} (walk : ArmWalk (file := file) p (tailOf (scan p)) scope state finish)
@@ -88,7 +88,9 @@ theorem ArmWalk.source_blocks {file p scope state finish} (walk : ArmWalk (file 
     have restored : finish.value = negativeScan item := congrArg Statement.Arms.value last
     have negative : finish.value.scan.facts = item.whenFalse := by rw [restored]; rfl
     have position : finish.value.scan.position = item.branch.scan.position := by rw [restored]; rfl
-    have permission : finish.value.allowProcedureCalls = state.value.allowProcedureCalls := by rw [restored]; exact yes.flag
+    have permission : finish.value.allowProcedureCalls = state.value.allowProcedureCalls := by
+      rw [restored]
+      exact yes.flag.trans (positiveScan_permission p scope state)
     have noEntry := frame.otherwise finish.value negative (position ▸ yes.entry.started) (position ▸ yes.entry.bounded)
     have reached := Nat.le_trans (Nat.le_of_lt visit.advances) yes.forward
     have noStates := states.forward (after := finish.value) (position ▸ reached)
@@ -103,12 +105,12 @@ theorem ArmWalk.source_blocks {file p scope state finish} (walk : ArmWalk (file 
         (.alternative scope finish)) := by
       simp only [sourceArms, visit.read_eq, frame.read entry.bounded, bind, Option.bind_some, stopped]
     have yesInput : item.branch = body p scope (positiveScan p scope state) .arm true := visit.called
-    rw [← yesInput] at yesCode
+    rw [← yesInput, positiveScan_permission] at yesCode
     refine ⟨_, _, SourceTree.Trace.conditional node left right, FlowDomain.join entry family (flow_domain yes.entry)
       (flow_domain returned), permitted.trans (flag.trans permission), afterFlow.trans (finish_join visit _), ?_⟩
     intro before out initial final initialMasks finalMasks
-    have inputMasks : masks start = masks item.branch := noMasks.trans (by rw [restored]; rfl)
-    have resultMasks : masks after = masks other := by rw [closing.closing]; rfl
+    have inputMasks : armEffects start = armEffects item.branch := noMasks.trans (by rw [restored]; rfl)
+    have resultMasks : armEffects after = armEffects other := by rw [closing.closing]; rfl
     exact source_choice frame yesCode (equal.trans negative) inputMasks noRead rfl initial final initialMasks (finalMasks.trans resultMasks)
   | @more state item next finish visit again _ ih =>
     intro after closing forward entry states
@@ -116,7 +118,7 @@ theorem ArmWalk.source_blocks {file p scope state finish} (walk : ArmWalk (file 
     obtain ⟨positive, left, yesCode⟩ := tails (stop := .arm) (Nat.lt_of_le_of_lt forward visit.advances)
       frame.entered (states.forward (Nat.le_of_lt visit.advances)) (by change (tailOf (scan p) scope (positiveScan p scope state) .arm true).scan.position ≠ 0; rw [← visit.called]; exact visit.present)
     have yesInput : item.branch = body p scope (positiveScan p scope state) .arm true := visit.called
-    rw [← yesInput] at yesCode
+    rw [← yesInput, positiveScan_permission] at yesCode
     obtain ⟨advance, selected⟩ := exit_continued again
     let neg := negativeScan item
     have noEntry := frame.otherwise neg rfl yes.entry.started yes.entry.bounded
@@ -127,7 +129,9 @@ theorem ArmWalk.source_blocks {file p scope state finish} (walk : ArmWalk (file 
     have nextForward : state.value.scan.position ≤ next.value.scan.position := by
       rw [selected]; exact Nat.le_trans reached (Nat.le_of_lt progress)
     obtain ⟨rest, alternative, right, arms⟩ := ih closing (Nat.le_trans forward nextForward) nextEntry (states.forward nextForward)
-    have nextFlag : next.value.allowProcedureCalls = state.value.allowProcedureCalls := by rw [selected]; exact yes.flag
+    have nextFlag : next.value.allowProcedureCalls = state.value.allowProcedureCalls := by
+      rw [selected]
+      exact yes.flag.trans (positiveScan_permission p scope state)
     have falseFacts : next.value.scan.facts = item.whenFalse := by rw [selected]; rfl
     let remaining := Ordinary.withFacts after rest
     have no := arms.reading next.value remaining rfl rfl rfl rfl
@@ -138,7 +142,7 @@ theorem ArmWalk.source_blocks {file p scope state finish} (walk : ArmWalk (file 
     refine ⟨_, _, SourceTree.Trace.conditional node left right, FlowDomain.join entry family (flow_domain yes.entry) arms.domain,
       arms.flag.trans nextFlag, arms.joined.trans (continue_join visit again rest), ?_⟩
     intro before out initial final initialMasks finalMasks
-    have inputMasks : masks next.value = masks item.branch := by rw [selected]; rfl
+    have inputMasks : armEffects next.value = armEffects item.branch := by rw [selected]; rfl
     exact source_choice frame yesCode falseFacts inputMasks no rfl initial final initialMasks finalMasks
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Application

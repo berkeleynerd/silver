@@ -1,0 +1,134 @@
+{
+  "implementation": "a3a06a4276f55d57b9289e0273727b673147e029",
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "label": "unit",
+      "implementation": "a3a06a4276f55d57b9289e0273727b673147e029",
+      "run": "20261204T185041-e016bd2ea762",
+      "task": "#496",
+      "started": "2026-12-04T18:50:49.374097+00:00",
+      "finished": "2026-12-04T19:48:00.975480+00:00",
+      "fingerprint": "5446b351ecf493d3ccad575154e3253302d0ae665fcd6f172fe979c1aabee43a",
+      "outcome": "success",
+      "seconds": 3431.574610181,
+      "source_hashes": {
+        "src/silver_library_reports.adb": "dbb1a5dd7eddaca68d1f35a7f9acad8fab12efb2c3f2caf77b3b63186d47cb35",
+        "scripts/check_evidence.py": "7ca9db735f5baaf21d3c90b0dd7fc2b398deed8c2fbec6fdaa424aeed91515ec"
+      },
+      "cpu_affinity": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "workers": 4,
+      "command": [
+        "prove",
+        "--task",
+        "#496",
+        "--jobs",
+        "4",
+        "--resource-reason",
+        "share host's eight-CPU allocation with concurrent verification",
+        "--unit",
+        "silver_library_reports.adb"
+      ],
+      "returncode": 0,
+      "focused_options": [
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60"
+      ],
+      "focused_report": {
+        "entity_count": 288,
+        "flow_checks": 393,
+        "proof_checks": 3726
+      },
+      "raw_sha256": "5c78f838cf77a2027e6e772d4ef50cf81e19143c97b8ce872234ed527631d1dd",
+      "explicit_resource_limits": {
+        "altergo": {
+          "Timeout": 2
+        },
+        "Z3": {
+          "Out of\nmemory": 3
+        }
+      },
+      "reported_attempt_results": {
+        "CVC5": {
+          "Valid": 8072,
+          "High failure (signaled)": 1323,
+          "Failure\n(interrupted)": 1,
+          "Unknown\n(unknown + incomplete)": 16
+        },
+        "Z3": {
+          "High failure (signaled)": 755,
+          "Valid": 8651,
+          "Failure\n(interrupted)": 3,
+          "Out of\nmemory": 3
+        },
+        "altergo": {
+          "High failure (signaled)": 3110,
+          "Valid": 6193,
+          "Failure\n(interrupted)": 87,
+          "High failure (unrecognized prover answer)": 20,
+          "Timeout": 2
+        },
+        "Trivial": {
+          "Valid": 829
+        }
+      },
+      "attempts_with_limits_and_valid_siblings": 5,
+      "roots_with_resource_limits": 5
+    }
+  ],
+  "archive": "unit-evidence.tar.gz",
+  "archive_sha256": "985ac809a9bed27b2e6c3c27558d5d8d28d90c79c29a94af02bc3b41a0920b4e",
+  "members": {
+    "20261204T185041-e016bd2ea762/events.jsonl": {
+      "bytes": 465879,
+      "sha256": "60c43a27e430c7ca5bb3a076a4c18a71b1c39072c73c9ca3309486c0f9fa526d"
+    },
+    "20261204T185041-e016bd2ea762/gnatprove.out": {
+      "bytes": 54350,
+      "sha256": "0a9d8dcd12a12d8f8c4c2ada3006605c9a0d1569a4873454bf592cf221de96f3"
+    },
+    "20261204T185041-e016bd2ea762/gnatprove.sarif": {
+      "bytes": 1514675,
+      "sha256": "edcf8544523f8875289eab6144f2b2aa26f2c8451b6b338e6403db87a4d5fedc"
+    },
+    "20261204T185041-e016bd2ea762/native.log": {
+      "bytes": 294385,
+      "sha256": "c03aed10209a2df50a7d71efc390d7b058f92949417f3d46ac4a4b44402e73be"
+    },
+    "20261204T185041-e016bd2ea762/owned.json": {
+      "bytes": 50341,
+      "sha256": "e182dff92cf1ec5cacaa91846d0b841f143336f7a27a4d658cb82a664bb8e1db"
+    },
+    "20261204T185041-e016bd2ea762/portfolio.json": {
+      "bytes": 18252,
+      "sha256": "5f93526ea21c3e9bb0caaefd7e936d5dbbf4151422405cc973ca2849d1735927"
+    },
+    "20261204T185041-e016bd2ea762/silver_library_reports.spark": {
+      "bytes": 9433028,
+      "sha256": "5c78f838cf77a2027e6e772d4ef50cf81e19143c97b8ce872234ed527631d1dd"
+    },
+    "20261204T185041-e016bd2ea762/silver_library_reports__mixed_record_congruence.why3session.xml.gz": {
+      "bytes": 6394,
+      "sha256": "fb9dfab2b774a9383f7a32e78999d05a9cdef6cc15614be7de3e73688c85a86a"
+    },
+    "20261204T185041-e016bd2ea762/task-workspace.json": {
+      "bytes": 206406,
+      "sha256": "d59fa008e9145b3d9e60135d94df6f543b4893786c1df6ba6464e5775e58f9ec"
+    },
+    "20261204T185041-e016bd2ea762/terminal-why3-sessions.json.gz": {
+      "bytes": 57638,
+      "sha256": "d033e1b44b32654581cdce29d4a1c1c0f9ec886cbf84021e60b81eee6e507a82"
+    }
+  }
+}

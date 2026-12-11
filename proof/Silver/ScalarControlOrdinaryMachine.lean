@@ -63,7 +63,7 @@ structure Result {file} (p : OriginalBody file) (routine : Routine) (scope : Sco
   returned : Successor p scope before after
   advanced : Strict routine = true → before.scan.position < after.scan.position
   original : match routine with
-    | .alternative => ∃ start, start.scan.facts = before.scan.facts ∧ p.Reading scope before.allowProcedureCalls start after
+    | .alternative => ∃ start, branchState start = branchState before ∧ p.Reading scope before.allowProcedureCalls start after
     | _ => p.Reading scope before.allowProcedureCalls before after
 
 def Routine.Selected (routine : Routine) (scope : Scope) (before : ApplicationScan) : Prop :=

@@ -149,7 +149,6 @@ structure Links (calls : Native.Calls) (composed : Compose.Expressions.Calls)
       source.lookup text names first after qualifierFirst qualifierAfter
   readReference : ∃ scalars, ScalarExpression.SourceBridge.InterpretedSource scalars ∧
     calls.readReference = scalars.readReference
-  callAfter : calls.callAfter = composed.function .callAfter
   take : ∀ text, ValidText text → ∀ position token, position ≤ text.length + 1 →
     calls.take text position token = composed.function .takeToken text position token.shell
   skip : ∀ text, ValidText text → ∀ position, position ≤ text.length + 1 →
@@ -249,9 +248,6 @@ theorem helper_meaning (calls : Native.Calls) (composed : Compose.Expressions.Ca
     obtain ⟨scalars, source, observed⟩ := links.readReference
     rw [observed]
     exact ScalarExpression.SourceBridge.interpreted_readReference scalars source text tv position bound
-  callAfter text tv names position operation scalarNames arrays hidden booleans contextFirst packageFirst packageAfter nv sv av bv pv contextValid := by
-    rw [links.callAfter]
-    exact Compose.Expressions.interpreted_callAfter composed composedEquations text tv names position operation nv pv sv av hidden booleans bv contextFirst packageFirst packageAfter contextValid
   take text tv position token bounded := by
     rw [links.take text tv position token bounded,
       Compose.Expressions.interpreted_take composed composedEquations text tv position token.shell bounded (token_valid token)]
@@ -338,7 +334,6 @@ theorem model_links : Links Native.modelCalls Compose.Expressions.modelCalls Int
   booleanQualifiedLookup := ⟨BooleanBindings.SourceBridge.modelSource, rfl⟩
   readReference := ⟨ScalarExpression.Native.modelCalls,
     ScalarExpression.SourceBridge.model_interpreted, rfl⟩
-  callAfter := rfl
   take text _ position token _ := by cases token <;> rfl
   skip _ _ _ _ := rfl
   name _ _ _ _ := rfl

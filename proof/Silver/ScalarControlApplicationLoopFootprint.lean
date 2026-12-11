@@ -22,6 +22,8 @@ theorem loop_coverage {file} {s : Loop.Site file} {r header frame prior}
       (.integer v.original.value.term) v.original.value.entries).stateReads
     have read (v : CheckedInteger) : ∀ cell ∈ Loops.boundReads v frame prior, cell ∈ s.catalog.library.effectCells (bits v) :=
       env.projection.complete_projection (.integer v.original.value.term) v.original.value.entries
+    simp only [Loop.reads, Loop.readEffect, Counted.Reading.header, ScalarReadEffects.unionReads,
+      ApplicationScan.readEffect]
     apply Masks.addReads env.capacity (masks s.before) (stateUnion (bits operands.lower) (bits operands.upper))
       (Loops.boundReads operands.lower frame prior ++ Loops.boundReads operands.upper frame prior)
     intro cell member

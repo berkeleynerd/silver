@@ -62,13 +62,13 @@ theorem blockBounds {file ctx catalog lengths before code after}
     have bound := procedureBounds head sites.1 (frame.runtime call fit same) (allowed fit)
     obtain ⟨arguments, checked, _, flow⟩ := head.facts
     obtain ⟨next, first, nextFits, _⟩ := ProcedureCall.Statement.executed arguments checked call.functions call.callable matched.1
-      call.schemaValid frame.frame fit
+      call.schemaValid frame.frame head.pathBounded fit
     have unchanged := (ProcedureCall.Statement.progress checked frame.frame first).input.trans same
     rw [← flow] at nextFits
     obtain ⟨result, rest, final⟩ := tail sites.2 readers frame matched.2 locals unchanged nextFits
     exact ⟨result, (requireBounds_eq bound _).trans (Option.bind_eq_some_iff.mpr ⟨next, first, rest⟩), final⟩
   | @conditional ctx lengths before testInput yesAfter noInput noAfter joined after arm yes no rest
-      guard incoming positive negative falseInput join tail ihYes ihNo ihTail =>
+      guard incoming positive negative falseInput join output tail ihYes ihNo ihTail =>
     have perm : (callerAt ctx).Allows (ctx.flow testInput.scan.facts) (state.state layout) := incoming.symm ▸ allowed fit
     have bound := guardBounds guard sites.1 (frame.runtime call fit same) perm
     have branches := guard.selectedFlow (env.functions.bodies_declarations reference state.shared.globals)
@@ -96,7 +96,7 @@ theorem blockBounds {file ctx catalog lengths before code after}
       exact ⟨out, (requireBounds_eq bound _).trans
         (Option.bind_eq_some_iff.mpr ⟨true, chose, Option.bind_eq_some_iff.mpr ⟨next, ran, afterRun⟩⟩), final⟩
   | @iteration ctx inner lengths innerLengths before bodyInput bodyAfter joined after index header body rest
-      operands checked analysis names bodyReaders entered inside exited tail ihBody ihTail =>
+      operands checked analysis names bodyReaders entered inside exited output tail ihBody ihTail =>
     have bound := loopBounds operands sites.2.1 (frame.runtime (reference := reference) call fit same)
     obtain ⟨identity, localIndex⟩ := locals.1
     have innerFrame : TextLayout inner layout schema allocated input :=

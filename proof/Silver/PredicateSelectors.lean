@@ -2,41 +2,74 @@ module
 
 public import Silver.PredicateFunctionFlags
 public import Silver.PredicateFlags
+public import Silver.PredicateFormDeclarations
 
 @[expose] public section
 
 namespace Silver.Predicate
 open Compose
 
-/-- The context's imported packages fix the shell independently of clause order
-and grouping: exactly the argument shell requires Silver_Arguments. -/
-private theorem header_arguments {source : Source} {form : Form}
-    {events : List Event} {final : ParserState}
-    (parsed : Sequence.TokensAt source form.helper form.prefix initialState events final) :
-    (Names.readContext source).argumentsWith = form.hasArguments := by
-  obtain ⟨tokens, spelling⟩ : ∃ tokens, form.prefix = .contextClauses :: tokens := by
-    cases form <;> exact ⟨_, rfl⟩
-  rw [spelling] at parsed
+private theorem after_context {text form tokens events final}
+    (parsed : Sequence.TokensAt text form (.contextClauses :: tokens) initialState events final) :
+    ∃ tailEvents, Sequence.TokensAt text form tokens
+      {initialState with position := (Names.readContext text).after} tailEvents final := by
   cases parsed with
-  | next first _ =>
-      have accepted := first.following
-      rw [← first.scanned] at accepted
-      have contextAccepted : Names.contextAfter source form.helper.hasArguments ≠ 0 := by
-        simpa [step, initialState] using accepted
-      dsimp only [Names.contextAfter] at contextAccepted
-      split at contextAccepted
+  | next first rest =>
+    have stepEq : step text form .contextClauses initialState =
+        {initialState with position := Names.contextAfter text form.hasArguments} := rfl
+    have positive : Names.contextAfter text form.hasArguments ≠ 0 := by
+      simpa only [← first.scanned, stepEq] using first.following
+    have common : Names.contextAfter text form.hasArguments = (Names.readContext text).after := by
+      unfold Names.contextAfter at positive ⊢
+      dsimp only at positive ⊢
+      split at positive
       · rename_i matched
-        simp only [Bool.and_eq_true, beq_iff_eq] at matched
-        have required := matched.2
-        cases form <;> exact required
-      · exact False.elim (contextAccepted rfl)
+        exact ite_eq_left matched
+      · exact False.elim (positive rfl)
+    rw [common] at stepEq
+    exact ⟨_, (first.scanned.symm.trans stepEq) ▸ rest⟩
+
+private theorem after_fixed {text form position spelling word tokens events final}
+    (parsed : Sequence.TokensAt text form (.fixed spelling word :: tokens)
+      {initialState with position} events final) :
+    ∃ tailEvents, Sequence.TokensAt text form tokens
+      {initialState with position := fixedAfter text position spelling word} tailEvents final := by
+  cases parsed with
+  | next first rest =>
+    have stepEq : step text form (.fixed spelling word) {initialState with position} =
+        {initialState with position := fixedAfter text position spelling word} := by
+      rw [step, ite_eq_right first.positive]
+    exact ⟨_, (first.scanned.symm.trans stepEq) ▸ rest⟩
+
+/-- Both successful context readers return the same cursor, including when the
+    argument package is imported but unused. The common fixed header leaves all
+    name tables empty. Only the argument form can read the acquisition there. -/
+private theorem distinct_headers {text directEvents argumentEvents directFinal argumentFinal}
+    (plain : Sequence.TokensAt text Form.direct.helper Form.direct.prefix initialState directEvents directFinal)
+    (acquiring : Sequence.TokensAt text Form.argument.helper Form.argument.prefix initialState argumentEvents argumentFinal) : False := by
+  obtain ⟨_, plain⟩ := after_context plain
+  obtain ⟨_, acquiring⟩ := after_context acquiring
+  repeat
+    obtain ⟨_, plain⟩ := after_fixed plain
+    obtain ⟨_, acquiring⟩ := after_fixed acquiring
+  cases plain with
+  | next declarations _ =>
+    cases acquiring with
+    | next acquisition _ =>
+      obtain ⟨_, ordinary, _⟩ := declarations.payload
+      obtain ⟨_, argument, _⟩ := acquisition.payload
+      exact acquisition_no_declarations (ScalarFunctions.Initializers.MainPhysical.Single.acquisition_source argument)
+        (fixedAfter_result_bound text _ ";" false (by decide)) rfl rfl rfl ordinary
 
 theorem form_reading_unique {source : Source} {first second : Form}
     {firstEvents secondEvents : List Event} {firstItems secondItems : List SourceStatement}
     (a : FormReading source first firstEvents firstItems)
     (b : FormReading source second secondEvents secondItems) : first = second := by
-  have same := (header_arguments a.header).symm.trans (header_arguments b.header)
-  cases first <;> cases second <;> simp_all [Form.hasArguments]
+  cases first <;> cases second
+  · rfl
+  · exact False.elim (distinct_headers a.header b.header)
+  · exact False.elim (distinct_headers b.header a.header)
+  · rfl
 
 theorem accepted_form_unique {source : Source} {first second : Form}
     (a : (formResult source first).state.position ≠ 0)

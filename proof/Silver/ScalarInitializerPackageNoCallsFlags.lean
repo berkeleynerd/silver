@@ -93,4 +93,39 @@ theorem flag_leaves (file : OriginalFile) (c : ParseContext) (rows : BareFlags c
   · rename_i absent
     simp [flagGrammar, emptyGrammar, ordinaryFlags, absent]
 
+/-- The policy mask is independent of the context mask. The no-user-call leaf
+checks the head of the same qualified reference at any original cursor. -/
+theorem flag_leaves_mask (file : OriginalFile) (c : ParseContext) (rows : BareFlags c.booleanNames)
+    (arrays : c.arrayNames = []) (mask : NameSpan) (facts mode args indices p) :
+    (flagLeaves file c noFunctions mask facts mode args indices).read p =
+      if sameName file.text (operandName file.prefixBytes p) mask then none
+      else (ordinaryFlags file.prefixBytes c).read p := by
+  let ref := QualifiedNames.read file.prefixBytes p
+  let name := operandName file.prefixBytes p
+  have kind (policy : NameSpan) : flagKind file c noFunctions policy p =
+      if ref.after = 0 ∨ sameName file.text name policy ∨ sameName file.text name ⟨c.maskFirst, c.maskAfter⟩
+      then .missing else if booleanAtomAfter file.prefixBytes c p ≠ 0 then .object
+      else if ref.qualifierFirst = 0 ∧ Mixed.arrayIndex file.prefixBytes c.arrayTable ref ≠ 0 then .component
+      else .missing := rfl
+  have empty : sameName file.text name {} = false := by simp [sameName, validName]
+  by_cases masked : sameName file.text (operandName file.prefixBytes p) mask = true
+  · have missing : flagKind file c noFunctions mask p = .missing := by
+      rw [kind]
+      simp only [name, masked, or_true, true_or, ↓reduceIte]
+    simp only [masked, ↓reduceIte]
+    change (flagGrammar file c noFunctions mask facts mode args indices (flagKind file c noFunctions mask p)).read p = none
+    rw [missing]
+    rfl
+  · have unmasked : sameName file.text (operandName file.prefixBytes p) mask = false :=
+      Bool.eq_false_iff.mpr masked
+    have same : flagKind file c noFunctions mask p = flagKind file c noFunctions {} p := by
+      simp only [kind, show sameName file.text name mask = false from unmasked, empty]
+    simp only [unmasked, Bool.false_eq_true, ↓reduceIte]
+    change (flagGrammar file c noFunctions mask facts mode args indices (flagKind file c noFunctions mask p)).read p = _
+    rw [same, flag_kind file c rows arrays]
+    split
+    · rfl
+    · rename_i absent
+      simp [flagGrammar, emptyGrammar, ordinaryFlags, absent]
+
 end Silver.ScalarFunctions.Initializers.PackageNoCalls

@@ -1,0 +1,32 @@
+{
+  "reviewed_commit": "582016eecea2194f9de16a3a5b88e9bfebcebe8a",
+  "reviewed_tree": "d1443f7257c58df64e4bc0792d4bcb6638b1040f",
+  "identical_component_trees": {
+    "proof": "82a3d534c11f17f58715c903f1c5686c49cd0276",
+    "src": "8818d1b2a6f3f867103163e850a1bb262daf2347",
+    "scripts": "ec6d97e3724967d8028bd36ad75d0a0c1372f27c",
+    "tests": "f0e54d788d1166b1bfe3afbedd2409ca11246e87",
+    "samples": "e7c1c884032d7a7a05552ef153d22e9b202dc5b3",
+    "catalogue": "a79ae4a2ce93e676f25be375e57ccfc15b6c3953"
+  },
+  "regression_run": "20261211T010359-e1dc2647d707",
+  "regression_tracked_inputs_rehashed": 2898,
+  "tutorial_source_sha256": {
+    "helpers.adb": "b95fe3fc671deea37a47d8094780026867ad69758bdcc39b3f1b2928e007c02c",
+    "helper-input.adb": "77f78780323244099b822adf1d08c2bcc492a43d43f614a68257d4e738690303"
+  },
+  "rendered_outputs_rehashed": 1784,
+  "documentation_changes_outside_evidence": [
+    "README.md",
+    "docs/assurance.md",
+    "docs/procedure-runtime-effects-report-capacity.md",
+    "docs/procedure-runtime-effects.md",
+    "docs/session-memory.md",
+    "docs/trusted-boundary.md",
+    "docs/tutorial.md",
+    "language.md",
+    "roadmap.md",
+    "rosetta/assessment-procedure-effects-20261204.md"
+  ],
+  "scope": "Evidence and publication wording are new. The implementation, proof, selected regression inputs, tutorial programs and renderer outputs match the reviewed candidate."
+}

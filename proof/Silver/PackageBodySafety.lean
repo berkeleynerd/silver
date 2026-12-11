@@ -9,23 +9,27 @@ callee hypothesis is discharged by the completion-prefix library induction.
 Neither package elaboration values nor a caller-specific state refinement
 restricts the persistent-state/input product quantified by this theorem. -/
 namespace Silver.Packages
+open ScalarProcedures (World)
 open Predicate (Flow Statement)
+
+variable {world : World}
 
 mutual
   theorem package_statement_sound {schema : StateSchema} {environment : SharedEnvironment}
       {earlier : EffectEnvironment} {layout : FrameLayout} {analysis : Integer.Analysis}
       {before after : Flow} {booleans : Boolean.Analysis} {state : SharedState} {statement : Statement}
-      (effects : environment.RespectsEffects earlier) (library : environment.Typed schema)
+      (effects : environment.RespectsEffects earlier) (library : environment.Typed schema) (permitted : world.Fits)
       (valid : schema.Valid) (context : layout.Context schema analysis)
       (binders : statementLocalBinders layout statement)
-      (wellFormed : statement.WellFormed false Bindings.emptyShape booleans)
+      {validityAllowed : Bool}
+      (wellFormed : statement.WellFormed validityAllowed Bindings.emptyShape booleans)
       (checked : checkPackageStatement earlier layout analysis before booleans statement = some after)
       (globalsFit : schema.Fits state.globals)
       (declared : Integer.Fits analysis.declared (state.view layout).integers)
-      (allowed : before.Allows true 0 false (state.view layout).integers) :
-      SharedStepSound schema layout analysis after state
-        (executeSharedStatement environment layout state statement)
-        (checkedSharedStatement environment layout state statement) := by
+      (allowed : before.Allows world.valid world.input.length false (state.view layout).integers) :
+      SharedStepSound (world := world) schema layout analysis after state
+        (executeSharedStatement environment world layout state statement)
+        (checkedSharedStatement environment world layout state statement) := by
     cases statement with
     | simple item =>
         cases item with
@@ -64,7 +68,7 @@ mutual
         simp only [Statement.WellFormed] at wellFormed
         simp only [checkPackageStatement] at checked
         simpa only [executeSharedStatement, checkedSharedStatement] using
-          shared_procedure_call_sound effects library valid context globalsFit declared wellFormed allowed checked
+          shared_procedure_call_sound effects library permitted valid context globalsFit declared wellFormed allowed checked
     | arrayAssign | booleanArrayAssign | reject | arrayLoop =>
         simp only [checkPackageStatement] at checked
         contradiction
@@ -77,14 +81,14 @@ mutual
           simp only [Statement.WellFormed] at wellFormed
           simp only [statementLocalBinders] at binders
           have comparison := condition.checkedEvaluate_of_checkBounds
-            (booleans := (state.view layout).booleans) (Bindings.empty_fits []) wellFormed.2.1 allowed bounded
+            (booleans := (state.view layout).booleans) (Bindings.empty_fits world.input) wellFormed.2.1 allowed bounded
           have refined := condition.refine_sound (analysis := analysis)
-            (booleans := (state.view layout).booleans) (Bindings.empty_fits []) wellFormed.2.1 allowed
-          cases outcome : condition.evaluate Bindings.emptyValues [] true
+            (booleans := (state.view layout).booleans) (Bindings.empty_fits world.input) wellFormed.2.1 allowed
+          cases outcome : condition.evaluate Bindings.emptyValues world.input world.valid
               (state.view layout).integers (state.view layout).booleans with
           | true =>
               simp only [outcome] at refined
-              have selected := package_statements_sound effects library valid context binders.1
+              have selected := package_statements_sound effects library permitted valid context binders.1
                 wellFormed.2.2.2.1 yesChecked globalsFit declared refined
               simp only [executeSharedStatement, checkedSharedStatement, comparison, Option.bind_some,
                 outcome, ↓reduceIte]
@@ -92,7 +96,7 @@ mutual
                 selected.agreement, selected.readonly⟩
           | false =>
               simp only [outcome] at refined
-              have selected := package_statements_sound effects library valid context binders.2
+              have selected := package_statements_sound effects library permitted valid context binders.2
                 wellFormed.2.2.2.2 noChecked globalsFit declared refined
               simp only [executeSharedStatement, checkedSharedStatement, comparison, Option.bind_some,
                 outcome, Bool.false_eq_true, ↓reduceIte]
@@ -113,32 +117,32 @@ mutual
           (upper.evaluate (state.view layout).integers)
         let widened := analysis.widen before.scalars
         let step := fun (current : SharedState) (value : Int) =>
-          (executeSharedStatements environment layout
+          (executeSharedStatements environment world layout
             (current.write (layout.place (.integer index)) (.integer value)) body).write
               (layout.place (.integer index)) (current.read (layout.place (.integer index)))
         let checkedStep := fun (current : SharedState) (value : Int) =>
-          (checkedSharedStatements environment layout
+          (checkedSharedStatements environment world layout
             (current.write (layout.place (.integer index)) (.integer value)) body).map fun result =>
               result.write (layout.place (.integer index)) (current.read (layout.place (.integer index)))
         have bodies : ∀ value ∈ indices, ∀ current,
             schema.Fits current.globals → Integer.Fits analysis.declared (current.view layout).integers →
             Integer.Fits widened (current.view layout).integers →
-            SharedStepSound schema layout analysis ⟨bodyAfter.path, widened⟩ current
+            SharedStepSound (world := world) schema layout analysis ⟨bodyAfter.path, widened⟩ current
               (step current value) (checkedStep current value) := by
           intro value member current currentGlobals currentDeclared currentRanges
           have within := Integer.loopBounds_contains lowWithin highWithin (Integer.iterationValues_contains member)
           exact shared_loop_iteration context localIndex
             (fun entered goodGlobals goodDeclared goodFlow =>
-              package_statements_sound effects library valid (context.withIndex localIndex (Integer.loopBounds a b))
+              package_statements_sound effects library permitted valid (context.withIndex localIndex (Integer.loopBounds a b))
                 binders.2 wellFormed.2.2 bodyChecked goodGlobals goodDeclared goodFlow)
             currentGlobals currentDeclared currentRanges allowed.1 within
         have iterated := shared_iterations_sound bodies globalsFit declared
           (analysis.widen_fits allowed.2 declared) allowed.1
         simp only [executeSharedStatement, checkedSharedStatement, lowerSafe, upperSafe, Option.bind_some]
-        change SharedStepSound schema layout analysis (Predicate.loopExit analysis before bodyAfter a b)
+        change SharedStepSound (world := world) schema layout analysis (Predicate.loopExit analysis before bodyAfter a b)
           state (indices.foldl step state) (checkedSharedIterations checkedStep state indices)
         refine ⟨iterated.globals, iterated.declared, ⟨?_, ?_⟩, iterated.agreement, iterated.readonly⟩
-        · change (Predicate.loopAfter before.path bodyAfter.path a b).Allows true 0 false
+        · change (Predicate.loopAfter before.path bodyAfter.path a b).Allows world.valid world.input.length false
           unfold Predicate.loopAfter
           split
           · rename_i empty
@@ -166,17 +170,18 @@ mutual
   theorem package_statements_sound {schema : StateSchema} {environment : SharedEnvironment}
       {earlier : EffectEnvironment} {layout : FrameLayout} {analysis : Integer.Analysis}
       {before after : Flow} {booleans : Boolean.Analysis} {state : SharedState} {statements : List Statement}
-      (effects : environment.RespectsEffects earlier) (library : environment.Typed schema)
+      (effects : environment.RespectsEffects earlier) (library : environment.Typed schema) (permitted : world.Fits)
       (valid : schema.Valid) (context : layout.Context schema analysis)
       (binders : StatementsLocalBinders layout statements)
-      (wellFormed : Predicate.StatementsWellFormed false Bindings.emptyShape statements booleans)
+      {validityAllowed : Bool}
+      (wellFormed : Predicate.StatementsWellFormed validityAllowed Bindings.emptyShape statements booleans)
       (checked : checkPackageStatements earlier layout analysis before booleans statements = some after)
       (globalsFit : schema.Fits state.globals)
       (declared : Integer.Fits analysis.declared (state.view layout).integers)
-      (allowed : before.Allows true 0 false (state.view layout).integers) :
-      SharedStepSound schema layout analysis after state
-        (executeSharedStatements environment layout state statements)
-        (checkedSharedStatements environment layout state statements) := by
+      (allowed : before.Allows world.valid world.input.length false (state.view layout).integers) :
+      SharedStepSound (world := world) schema layout analysis after state
+        (executeSharedStatements environment world layout state statements)
+        (checkedSharedStatements environment world layout state statements) := by
     cases statements with
     | nil =>
         simp only [checkPackageStatements] at checked
@@ -188,9 +193,9 @@ mutual
         obtain ⟨next, head, tail⟩ := checked
         simp only [StatementsLocalBinders] at binders
         simp only [Predicate.StatementsWellFormed] at wellFormed
-        have first := package_statement_sound effects library valid context binders.1 wellFormed.1
+        have first := package_statement_sound effects library permitted valid context binders.1 wellFormed.1
           head globalsFit declared allowed
-        have following := package_statements_sound effects library valid context binders.2 wellFormed.2
+        have following := package_statements_sound effects library permitted valid context binders.2 wellFormed.2
           tail first.globals first.declared first.allowed
         simp only [executeSharedStatements, checkedSharedStatements, first.agreement, Option.bind_some]
         refine ⟨following.globals, following.declared, following.allowed, following.agreement, ?_⟩

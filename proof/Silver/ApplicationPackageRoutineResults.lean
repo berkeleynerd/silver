@@ -33,10 +33,10 @@ theorem function_results {calls : CompletionCalls} {text : Source} {globals : Pa
         (completionDispatch calls text info item state).scan.facts (resultFormal item) value
         (functionReturnAfter text (completionContextOf calls state)
           (completionDispatch calls text info item state).scan ⟨0, item.resultKind, item.resultBounds, 0⟩) ∧
-      value.Readable false Bindings.emptyShape
+      value.Readable (completionContextOf calls state).procedureEffects Bindings.emptyShape
         (ArrayBindings.booleanAnalysis (completionContextOf calls state).arrayNames
           (BooleanBindings.analysis (completionContextOf calls state).booleanNames)) ∧
-      ScalarFunctions.scalarActual value = true ∧
+      ScalarFunctions.frameActual [] value (completionContextOf calls state).procedureEffects = true ∧
       ScalarFunctions.checkActuals Bindings.emptyShape (completionContextOf calls state).analysis
         ((completionContextOf calls state).flow (completionDispatch calls text info item state).scan.facts)
         (ArrayBindings.booleanAnalysis (completionContextOf calls state).arrayNames
@@ -61,7 +61,7 @@ theorem function_results {calls : CompletionCalls} {text : Source} {globals : Pa
   have shape : (completionContextOf calls state).names.shape = Bindings.emptyShape := by
     rw [closed.noNames]
     exact empty_names_shape
-  rw [closed.noArguments, shape] at checked
+  rw [ParseContext.argumentEffectsAllowed, closed.noArguments, Bool.false_or, shape] at checked
   refine ⟨value, original, checked.1, actual_source_scalar closed original, ?_, checked.2.2, unwritten⟩
   simpa only [PackageBindings.Routine.signature, kind, RoutineSignature.outputTypes,
     ScalarFunctions.checkActuals, Bool.and_true] using checked.2.1
@@ -282,7 +282,8 @@ inductive FormalResultAt (context : ParseContext) (formal : PackageBindings.Form
 
 theorem FormalPresent.result {frame : ParserState} {formal : PackageBindings.Formal}
     (present : FormalPresent frame formal) (scan : ScanResult) (same : scan.state = frame)
-    (count : Nat) : ∃ actual, FormalResultAt {Predicate.contextOf scan with declarationCount := count} formal actual := by
+    (count : Nat) (procedureEffects : Bool := false) :
+    ∃ actual, FormalResultAt {Predicate.contextFor scan procedureEffects with declarationCount := count} formal actual := by
   subst frame
   cases kind : formal.kind with
   | integer =>
@@ -296,16 +297,16 @@ theorem FormalPresent.result {frame : ParserState} {formal : PackageBindings.For
           split <;> rfl
         exact List.mem_map.mpr ⟨row, member, fixed⟩
       obtain ⟨index, inside, atRow⟩ := List.mem_iff_getElem.mp widened
-      refine ⟨.integer (.name (index + 1)), .integer kind (by omega) (by simpa only [Predicate.contextOf] using Nat.succ_le_of_lt inside) ?_⟩
-      simpa only [Predicate.contextOf, ScalarExpression.binding, Nat.add_one_sub_one,
+      refine ⟨.integer (.name (index + 1)), .integer kind (by omega) (by simpa only [Predicate.contextFor] using Nat.succ_le_of_lt inside) ?_⟩
+      simpa only [Predicate.contextFor, ScalarExpression.binding, Nat.add_one_sub_one,
         List.getD_eq_getElem?_getD, List.getElem?_eq_getElem inside, Option.getD_some] using atRow
   | boolean =>
       let row : BooleanBindings.Binding :=
         ⟨formal.bodyName.first, formal.bodyName.after, decide (formal.mode ≠ .input), 0, 0, false, false⟩
       have member : row ∈ scan.state.booleanNames := present.2 row (by simp only [flag, kind, ↓reduceIte, row])
       obtain ⟨index, inside, atRow⟩ := List.mem_iff_getElem.mp member
-      refine ⟨.boolean (.booleanName (index + 1)), .boolean kind (by omega) (by simpa only [Predicate.contextOf] using Nat.succ_le_of_lt inside) ?_⟩
-      simpa only [Predicate.contextOf, BooleanBindings.binding, Nat.add_one_sub_one,
+      refine ⟨.boolean (.booleanName (index + 1)), .boolean kind (by omega) (by simpa only [Predicate.contextFor] using Nat.succ_le_of_lt inside) ?_⟩
+      simpa only [Predicate.contextFor, BooleanBindings.binding, Nat.add_one_sub_one,
         List.getD_eq_getElem?_getD, List.getElem?_eq_getElem inside, Option.getD_some] using atRow
 
 theorem FormalResultAt.checked {context : ParseContext} {formal : PackageBindings.Formal}
@@ -431,7 +432,8 @@ theorem completion_procedure_results {reader : BooleanElaboration.Native.Reader}
   have present := completion_formals_present frames notOuter
   obtain ⟨actuals, original⟩ := procedure_results_at (context := frames.bodySource.context)
     (fun formal member => (present formal member).result
-      ⟨frames.outputs.completed, frames.outputs.initialized.initialized, false⟩ rfl 0)
+      ⟨frames.outputs.completed, frames.outputs.initialized.initialized, false⟩ rfl 0
+      (decide ((frames.signature.info.routineAt (info.completed + 1)).kind = .procedure)))
   have checked := original.checked ready (frames.body_closed tables).arrayNames
   refine ⟨actuals, original, checked.1, checked.2.1, ?_⟩
   simpa only [PackageBindings.Routine.signature, kind, RoutineSignature.outputTypes] using checked.2.2
@@ -567,8 +569,8 @@ every executed state, independently of the values in the global store. -/
 theorem FormalResultAt.evaluates {context : ParseContext} {formal : PackageBindings.Formal}
     {actual : ScalarFunctions.Actual} {info : Metadata} (source : FormalResultAt context formal actual)
     (localName : ApplicationPackageNames.outerDeclaration info formal.bodyName = false)
-    (bound : Nat) (state : SharedState) :
-    actual.evaluate (scalarState (state.view (layout bound info context))) =
+    (bound : Nat) (world : ScalarProcedures.World) (state : SharedState) :
+    actual.evaluate (scalarState (state.view (layout bound info context)) world) =
       readCell state.locals (formalCell formal) := by
   have locations := source.local_reads localName bound
   cases source with
@@ -591,8 +593,8 @@ theorem ProcedureResultsAt.evaluates {context : ParseContext} {formals : List Pa
     (source : ProcedureResultsAt context formals actuals)
     (localNames : ∀ formal ∈ formals,
       ApplicationPackageNames.outerDeclaration info formal.bodyName = false)
-    (bound : Nat) (state : SharedState) :
-    state.actuals (layout bound info context) actuals =
+    (bound : Nat) (world : ScalarProcedures.World) (state : SharedState) :
+    state.actuals world (layout bound info context) actuals =
       (outputCells formals).map (readCell state.locals) := by
   induction source with
   | nil => rfl
@@ -600,7 +602,7 @@ theorem ProcedureResultsAt.evaluates {context : ParseContext} {formals : List Pa
       simpa only [outputCells, List.filter_cons, mode, bne_self_eq_false, Bool.false_eq_true,
         ↓reduceIte] using ih (fun formal member => localNames formal (List.mem_cons_of_mem _ member))
   | @output formal formals actual actuals mode head rest ih =>
-      have first := head.evaluates (localNames formal (List.mem_cons_self ..)) bound state
+      have first := head.evaluates (localNames formal (List.mem_cons_self ..)) bound world state
       have tail := ih (fun formal member => localNames formal (List.mem_cons_of_mem _ member))
       have selected : (formal.mode != .input) = true := by simpa only [bne_iff_ne] using mode
       simpa only [SharedState.actuals, ScalarFunctions.evaluateActuals, List.map_cons,

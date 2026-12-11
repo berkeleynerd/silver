@@ -34,6 +34,24 @@ inductive At (file : OriginalFile) (ctx : ParseContext) (catalog : Visibility.Ca
       At file ctx catalog static layout before
         (originalStatement ⟨file.text, ctx, catalog, locals, before⟩ payload id) after
 
+theorem At.pathBounded {file ctx catalog static layout before call after}
+    (source : At file ctx catalog static layout before call after) : (ctx.flow before.scan.facts).path.Bounded := by
+  cases source with
+  | original _ context _ _ _ => exact context.within
+
+theorem At.runtimeFields {file ctx catalog static layout before call after}
+    (source : At file ctx catalog static layout before call after) :
+    effectFields after = (effectFields before).afterCall before.scan.facts.path call.payload.effects := by
+  cases source with
+  | original original _ _ _ _ =>
+    rw [originalStatement_payload]
+    exact original.runtimeFields
+
+theorem At.outputOnInvalid {file ctx catalog static layout before call after}
+    (source : At file ctx catalog static layout before call after) :
+    after.scan.outputOnInvalid = (before.scan.outputOnInvalid || call.payload.summary.outputAt before.scan.facts.path) :=
+  congrArg EffectFields.outputOnInvalid source.runtimeFields
+
 theorem At.native {file ctx catalog locals before id payload after layout static} {s : Sources file}
     (original : Original s ⟨file.text, ctx, catalog, locals, before⟩ id payload after)
     (context : Context s ⟨file.text, ctx, catalog, locals, before⟩)

@@ -80,9 +80,9 @@ mutual
         · contradiction
     | simple item | scalarAssign item | callAssign item | procedureCall item | arrayAssign item
     | booleanAssign item | booleanArrayAssign item =>
-        simpa only [executeStatement, executeAtom, Execution.lift] using
+        simpa only [executeStatement, executeAtom_eq, Execution.lift] using
           Predicate.statement_unchanged (functions := environment.functionsAt globals)
-            (procedures := environment.proceduresAt globals) (input := input) (valid := valid)
+            (procedures := environment.proceduresAt ⟨input, valid⟩ globals) (input := input) (valid := valid)
             (values := values) (integers := integers) (booleans := booleans) checked readonly
     | reject => simp only [executeStatement, executeAtom, Execution.lift, Predicate.Statement.execute]
   termination_by sizeOf item

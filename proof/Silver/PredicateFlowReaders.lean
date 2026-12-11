@@ -9,7 +9,7 @@ namespace Silver.Predicate.FlowReaders
 open Compose Compose.Expressions Native
 
 def storageContext (context : Native.Context) : FlowSourceBridge.Context :=
-  ⟨FlowSourceBridge.ofNames context.scalarNames, context.declarationCount, context.dynamicFirst⟩
+  ⟨FlowSourceBridge.ofNames context.scalarNames, context.declarationCount, context.dynamicFirst, context.procedureEffects⟩
 
 def overlay (reading : FlowSourceBridge.Context → ActiveFlow.Storage → FlowSourceBridge.NameStorage)
     (context : Native.Context) (facts : ActiveFlow) : ScalarExpression.Environment :=

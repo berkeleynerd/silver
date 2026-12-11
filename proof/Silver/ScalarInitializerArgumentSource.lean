@@ -18,19 +18,16 @@ def read (text : Source) (state : ParserState) : ParserState :=
   let parts := argumentParts text state
   if !newNameAllowed text state parts.first parts.after true ||
       decide (parts.following = 0 ∨ state.names.length ≠ 0) then invalidState
-  else {addBinding state parts.first parts.after (value parts.following).toValueResult false parts.following with
-    dynamicFirst := parts.first, dynamicAfter := parts.after}
+  else {addBinding state parts.first parts.after (value parts.following) false parts.following with
+    dynamicFirst := parts.first, dynamicAfter := parts.after, directUses := state.directUses.set .argument true}
 
 theorem read_eq (text : Source) (state : ParserState) : read text state = argumentAt text state := rfl
 
 theorem value_reads (following : Nat) : (value following).reads = noReads := rfl
 
-/-- The shared typed argument tree supplies all name, fallback, progress and
-binding computations. Only its Value_Result aggregate gains the explicit empty
-effect, whose projection is exactly the established argument interpretation. -/
-def bodyTokens : List String :=
-  Expressions.argumentBody.render.takeWhile (· != "first_index") ++
-  expectedTokens "First_Index => Scalars.Singleton (1), Last_Index => (0, Max_Source_Length), Reads => Scalar_Expressions.No_Reads), False, Following) with delta Dynamic_First => First, Dynamic_After => After))"
+/-- The typed argument body renders both the value's empty scalar read effect
+and the parser state's acquisition of the argument operation. -/
+def bodyTokens : List String := Expressions.argumentBody.render
 
 def header : List String := expectedTokens "(Text : String; State : Parser_State) return Parser_State"
 

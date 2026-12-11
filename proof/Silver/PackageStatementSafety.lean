@@ -8,8 +8,11 @@ public import Silver.PackageSharedCallSafety
 preserved at its entire declared schema after every step; lexical loop binders
 remain invocation-local even when they hide a persistent declaration. -/
 namespace Silver.Packages
+open ScalarProcedures (World)
 open ScalarFunctions (Frame Value Target)
 open Predicate (Flow Statement)
+
+variable {world : World}
 
 mutual
   def statementLocalBinders (layout : FrameLayout) : Statement → Prop
@@ -30,9 +33,9 @@ theorem scalar_assignment_sound {schema : StateSchema} {layout : FrameLayout}
     (valid : schema.Valid) (context : layout.Context schema analysis)
     (globalsFit : schema.Fits state.globals)
     (declared : Integer.Fits analysis.declared (state.view layout).integers)
-    (allowed : before.Allows true 0 false (state.view layout).integers)
+    (allowed : before.Allows world.valid world.input.length false (state.view layout).integers)
     (checked : update.check before.scalars analysis.mutable analysis.declared = true) :
-    SharedStepSound schema layout analysis {before with scalars := update.after before.scalars} state
+    SharedStepSound (world := world) schema layout analysis {before with scalars := update.after before.scalars} state
       (state.write (layout.place (.integer update.target))
         (.integer (update.value.evaluate (state.view layout).integers)))
       ((update.value.checkedEvaluate (state.view layout).integers).bind fun value =>
@@ -69,23 +72,24 @@ theorem boolean_assignment_sound {schema : StateSchema} {layout : FrameLayout}
     (valid : schema.Valid) (context : layout.Context schema analysis)
     (globalsFit : schema.Fits state.globals)
     (declared : Integer.Fits analysis.declared (state.view layout).integers)
-    (allowed : before.Allows true 0 false (state.view layout).integers)
-    (readable : update.value.Readable false Bindings.emptyShape booleans)
+    (allowed : before.Allows world.valid world.input.length false (state.view layout).integers)
+    {validityAllowed : Bool}
+    (readable : update.value.Readable validityAllowed Bindings.emptyShape booleans)
     (checked : update.value.checkBounds Bindings.emptyShape analysis before booleans = true) :
-    SharedStepSound schema layout analysis before state
+    SharedStepSound (world := world) schema layout analysis before state
       (state.write (layout.place (.boolean update.target))
-        (.boolean (update.value.evaluate Bindings.emptyValues [] true
+        (.boolean (update.value.evaluate Bindings.emptyValues world.input world.valid
           (state.view layout).integers (state.view layout).booleans)))
-      ((update.value.checkedEvaluate Bindings.emptyValues [] true
+      ((update.value.checkedEvaluate Bindings.emptyValues world.input world.valid
         (state.view layout).integers (state.view layout).booleans).map fun value =>
           state.write (layout.place (.boolean update.target)) (.boolean value)) := by
   have comparison := update.value.checkedEvaluate_of_checkBounds (booleans := (state.view layout).booleans)
-    (Bindings.empty_fits []) readable allowed checked
+    (Bindings.empty_fits world.input) readable allowed checked
   have integers := state.write_boolean_view context.unique update.target
-    (update.value.evaluate Bindings.emptyValues [] true (state.view layout).integers (state.view layout).booleans)
+    (update.value.evaluate Bindings.emptyValues world.input world.valid (state.view layout).integers (state.view layout).booleans)
   have full : Integer.Fits analysis.declared
       ((state.write (layout.place (.boolean update.target))
-        (.boolean (update.value.evaluate Bindings.emptyValues [] true
+        (.boolean (update.value.evaluate Bindings.emptyValues world.input world.valid
           (state.view layout).integers (state.view layout).booleans))).view layout).integers := by
     rw [integers]
     exact declared

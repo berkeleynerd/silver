@@ -1,0 +1,74 @@
+{
+  "cached_tasks": 1782,
+  "assessed_pages": 1782,
+  "candidate_count": 1576,
+  "stage_counts": [
+    44,
+    44
+  ],
+  "first_stage_mappings": [
+    94,
+    95
+  ],
+  "changed_task_pages": 62,
+  "position_only_task_pages": 59,
+  "changed_stages": {
+    "Logical operations": [
+      5,
+      1
+    ]
+  },
+  "remaining_construct_stage_deltas": {},
+  "selected_and_residual_positions": {
+    "Logical operations": [
+      [
+        5,
+        128
+      ],
+      [
+        1,
+        79
+      ]
+    ],
+    "Multiplication tables": [
+      [
+        1,
+        79
+      ],
+      [
+        1,
+        80
+      ]
+    ],
+    "Tau function": [
+      [
+        1,
+        62
+      ],
+      [
+        1,
+        73
+      ]
+    ],
+    "Short-circuit evaluation": [
+      [
+        5,
+        131
+      ],
+      [
+        5,
+        131
+      ]
+    ],
+    "Two sum": [
+      [
+        5,
+        126
+      ],
+      [
+        5,
+        127
+      ]
+    ]
+  }
+}

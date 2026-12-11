@@ -66,7 +66,11 @@ def checkedReturn (c : OrdinaryCalls) (text : Source) (catalog : Visibility.Cata
     let after := c.primitives.takeToken text value.after (.symbol ";")
     if after = 0 ∨ scanned.writes ≠ PackageBindings.emptyStateSet then none else
       let reads := PackageBindings.stateUnion scanned.reads value.reads.stateReads
-      some {scanned with scan := {scanned.scan with position := after}, reads}
+      some {scanned with
+        scan := {scanned.scan with position := after}
+        reads := reads
+        watchedObject := scanned.watchedObject || value.reads.watchedObject
+        queriesValidity := scanned.queriesValidity || value.reads.queriesValidity}
   else some scanned
 
 def checkedEnding (c : OrdinaryCalls) (text : Source) (globals : ParserState) (h : PackageHeader)
@@ -75,7 +79,8 @@ def checkedEnding (c : OrdinaryCalls) (text : Source) (globals : ParserState) (h
   let last := c.primitives.nameAfter text first
   let following := c.primitives.takeToken text last (.symbol ";")
   if following ≤ globals.position ∨ c.primitives.sameName text ⟨first, last⟩ h.item.bodyName ≠ true then none
-  else some ⟨following, scanned.reads, scanned.writes, scanned.scan.assigned⟩
+  else some ⟨following, scanned.reads, scanned.writes, scanned.scan.assigned,
+    if h.item.kind = .procedure then some scanned.completedEffects else none⟩
 
 def installOutputs (c : OrdinaryCalls) (text : Source) (h : PackageHeader) (catalog : Visibility.Catalog)
     (start : InitializationFrame) : Option InitializationFrame := do
@@ -90,7 +95,7 @@ def begun (c : OrdinaryCalls) (text : Source) (state : InitializationFrame) : In
 
 def bodyScan (c : OrdinaryCalls) (text : Source) (h : PackageHeader) (catalog : Visibility.Catalog)
     (state : InitializationFrame) : ApplicationScan :=
-  c.tail text (completionContextOf c.primitives state) (completionInput c.primitives h.item state)
+  c.tail text (completionContextOf c.primitives state (decide (h.item.kind = .procedure))) (completionInput c.primitives h.item state)
     (if h.item.kind = .function then .returnOnly else .endOnly)
     (decide (h.item.kind = .procedure) && !state.initialized) catalog {}
 
@@ -108,7 +113,7 @@ def OrdinaryTree.eval (c : OrdinaryCalls) (text : Source) (globals : ParserState
   | .outputs next => (installOutputs c text h catalog state).bind (fun s => next.eval c text globals h catalog s)
   | .valid next => if c.primitives.validState text state.frame then next.eval c text globals h catalog state else none
   | .statements => do
-      let context := completionContextOf c.primitives state
+      let context := completionContextOf c.primitives state (decide (h.item.kind = .procedure))
       let scanned := bodyScan c text h catalog state
       let returned ← checkedReturn c text catalog h context scanned
       checkedEnding c text globals h returned
@@ -136,7 +141,8 @@ theorem checkedEnding_source {c : OrdinaryCalls} {text globals h scanned arm}
     let last := c.primitives.nameAfter text first
     let following := c.primitives.takeToken text last (.symbol ";")
     globals.position < following ∧ c.primitives.sameName text ⟨first, last⟩ h.item.bodyName = true ∧
-      arm = ⟨following, scanned.reads, scanned.writes, scanned.scan.assigned⟩ := by
+      arm = ⟨following, scanned.reads, scanned.writes, scanned.scan.assigned,
+        if h.item.kind = .procedure then some scanned.completedEffects else none⟩ := by
   dsimp only [checkedEnding] at accepted
   split at accepted
   · contradiction
@@ -144,6 +150,51 @@ theorem checkedEnding_source {c : OrdinaryCalls} {text globals h scanned arm}
     cases accepted
     refine ⟨Nat.lt_of_not_ge (fun bad => allowed (.inl bad)), ?_, rfl⟩
     exact Classical.not_not.mp fun bad => allowed (.inr bad)
+
+theorem checkedReturn_procedure {c : OrdinaryCalls} {text catalog ctx scanned returned} {h : PackageHeader}
+    (kind : h.item.kind = .procedure) (read : checkedReturn c text catalog h ctx scanned = some returned) :
+    returned = scanned := by
+  simp only [checkedReturn, kind, reduceCtorEq, ↓reduceIte] at read
+  split at read
+  · contradiction
+  · exact (Option.some.inj read).symm
+
+theorem checkedEnding_procedure {c : OrdinaryCalls} {text globals scanned arm} {h : PackageHeader}
+    (kind : h.item.kind = .procedure) (ending : checkedEnding c text globals h scanned = some arm) :
+    arm.runtimeEffects = some scanned.completedEffects := by
+  obtain ⟨_, _, recorded⟩ := checkedEnding_source ending
+  rw [recorded]
+  simp only [kind, ↓reduceIte]
+
+/-- For an ordinary procedure the native footer stores the complete reached
+effect record and adds precisely its direct runtime uses to the package. -/
+theorem installed_procedure_effects {c : OrdinaryCalls} {text globals scanned arm} {h : PackageHeader}
+    (kind : h.item.kind = .procedure) (ending : checkedEnding c text globals h scanned = some arm)
+    (room : h.index - 1 < h.signature.info.routines.length) :
+    let out := arm.install h globals
+    (out.info.routineAt out.info.completed).effectSummary = scanned.completedEffects ∧
+      out.info.directUses = h.signature.info.directUses.union scanned.completedEffects.directUses := by
+  have stored := checkedEnding_procedure kind ending
+  dsimp only
+  constructor
+  · rw [arm.installed_routine h globals room]
+    change arm.runtimeEffects.getD h.item.effectSummary = _
+    exact congrArg (fun value => value.getD h.item.effectSummary) stored
+  · change (match arm.runtimeEffects with
+      | none => h.signature.info.directUses
+      | some effects => h.signature.info.directUses.union effects.directUses) = _
+    rw [stored]
+
+/-- The runtime bits used for a package procedure invocation are exactly
+those assigned from the full scan by the native completion footer. -/
+theorem installed_procedure_summary {c : OrdinaryCalls} {text globals scanned arm} {h : PackageHeader}
+    (kind : h.item.kind = .procedure) (ending : checkedEnding c text globals h scanned = some arm)
+    (room : h.index - 1 < h.signature.info.routines.length) :
+    let out := arm.install h globals
+    ProcedureEffects.Summary.ofExit scanned.scan.outputOnInvalid scanned.scan.facts.path =
+      ProcedureEffects.ofMetadata (out.info.routineAt out.info.completed).effectSummary := by
+  dsimp only
+  exact (congrArg ProcedureEffects.ofMetadata (installed_procedure_effects kind ending room).1).symm
 
 /-- Success exposes all the source-ordered states. The terminal statement and
 the function's optional return use the same catalogue and the post-prefix frame. -/
@@ -153,7 +204,7 @@ theorem ordinary_source {c : OrdinaryCalls} {text globals h catalog arm}
       enteredLocals c text h catalog {frame := h.frame} = some locals ∧
       installOutputs c text h catalog (begun c text locals) = some ready ∧
       c.primitives.validState text ready.frame = true ∧
-      checkedReturn c text catalog h (completionContextOf c.primitives ready) (bodyScan c text h catalog ready) = some returned ∧
+      checkedReturn c text catalog h (completionContextOf c.primitives ready (decide (h.item.kind = .procedure))) (bodyScan c text h catalog ready) = some returned ∧
       checkedEnding c text globals h returned = some arm := by
   unfold ordinaryBody ordinaryTree at accepted
   simp only [OrdinaryTree.eval] at accepted

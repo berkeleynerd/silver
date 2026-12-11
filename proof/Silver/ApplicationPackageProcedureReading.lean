@@ -115,7 +115,7 @@ theorem procedure_reading {calls : BasicCalls} {text : Source}
       FormalArgumentsAt text context input info frame (formalSlots item) arguments ∧
       ProcedureCallAt text context input info input.scan.position ⟨callee, arguments⟩ ∧
       ScalarProcedures.bindActuals ((item.formals info).map PackageBindings.Formal.semantic) arguments = some bound ∧
-      (ScalarProcedures.Call.mk callee arguments).Readable context.model.hasArguments context.names.shape booleans ∧
+      (ScalarProcedures.Call.mk callee arguments).Readable context.model.argumentEffectsAllowed context.names.shape booleans ∧
       Packages.checkProcedure ((completedEnvironment info).map Packages.RoutineEffects.signature)
         context.names.shape context.model.analysis (context.model.flow input.scan.facts) booleans
         ⟨callee, arguments⟩ = true ∧

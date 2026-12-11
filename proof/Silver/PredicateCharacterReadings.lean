@@ -76,7 +76,7 @@ theorem characterRelation_meaning {text context position facts initials conditio
     (compatible : ScalarMetadata.OverlayCompatible context.scalarNames context.declarationCount facts)
     (parsed : CharacterRelationAt text context position facts initials condition result) :
     condition.Grammatical ∧
-      condition.Readable context.hasArguments context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
+      condition.Readable context.argumentEffectsAllowed context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
       condition.checkBounds context.names.shape context.analysis (context.flow facts initials)
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) = true ∧
       context.flow result.whenTrue initials = condition.refine context.names.shape context.analysis (context.flow facts initials) true ∧

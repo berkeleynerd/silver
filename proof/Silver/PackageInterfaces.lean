@@ -27,10 +27,6 @@ def RoutineSignature.functionSignature : RoutineSignature → Option ScalarFunct
   | .function signature => some signature
   | .procedure _ => none
 
-def RoutineSignature.procedureSignature : RoutineSignature → Option ScalarProcedures.Signature
-  | .function _ => none
-  | .procedure signature => some signature
-
 def projectedIndex (select : α → Option β) (earlier : List α) (identity : Nat) : Nat :=
   if identity = 0 then 0 else ((earlier.take (identity - 1)).filterMap select).length + 1
 

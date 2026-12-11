@@ -28,7 +28,7 @@ theorem accepted_procedure_checks {text : Source} {context : Predicate.Native.Co
       let item := info.routineAt callee
       ActualListAt modelCalls text context.model input info item (modelCalls.reference text position).after frame entries ∧
       FormalArgumentsAt text context input info frame (formalSlots item) arguments ∧
-      (ScalarProcedures.Call.mk callee arguments).Readable context.model.hasArguments context.names.shape
+      (ScalarProcedures.Call.mk callee arguments).Readable context.model.argumentEffectsAllowed context.names.shape
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
       Packages.checkProcedure ((completedEnvironment info).map Packages.RoutineEffects.signature) context.names.shape
         context.model.analysis (context.model.flow input.scan.facts)

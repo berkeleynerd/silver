@@ -9,7 +9,7 @@ grammar. This source relation retains the complete initializer cursor traversal;
 raw Boolean conditions are recovered under the actual text/name domain in the
 separate initializer trace, just as for scalar Boolean declarations. -/
 namespace Silver.Compose
-open Expressions
+open _root_.Silver.Compose.Expressions
 
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 10000

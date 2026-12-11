@@ -23,24 +23,24 @@ def conditionOperand {text : Silver.Source} (g : ConditionGrammar text) (facts :
       fun ⟨c, found, same⟩ => ⟨c, (g.recognizes bounded).mpr found, same⟩⟩
   bounds := by rintro _ _ bounded ⟨c, parsed, rfl⟩; exact g.bounds bounded parsed
 
-private theorem booleanReadable {left right : Caller} (args : left.hasArguments = right.hasArguments)
+private theorem booleanReadable {left right : Caller} (validity : left.validityAllowed = right.validityAllowed)
     (shape : left.shape = right.shape) (bits : left.booleans = right.booleans) (term : BooleanOperand) :
     term.Readable left → term.Readable right := by
   induction term <;> simp_all [BooleanOperand.Readable, TextRelation.Readable]
 
-private theorem expressionReadable {left right : Caller} (args : left.hasArguments = right.hasArguments)
+private theorem expressionReadable {left right : Caller} (validity : left.validityAllowed = right.validityAllowed)
     (shape : left.shape = right.shape) (bits : left.booleans = right.booleans) (term : ExpressionActual) :
     term.Readable left → term.Readable right := by
   cases term with
-  | boolean term => exact booleanReadable args shape bits term
+  | boolean term => exact booleanReadable validity shape bits term
   | integer | array => exact id
 
-theorem originalCaller {file : OriginalFile} {left right : Caller} (args : left.hasArguments = right.hasArguments)
+theorem originalCaller {file : OriginalFile} {left right : Caller} (validity : left.validityAllowed = right.validityAllowed)
     (shape : left.shape = right.shape) (bits : left.booleans = right.booleans) {p} {r : ParsedInput ReadExpression}
     (actual : PayloadFacts file left p r) : PayloadFacts file right p r := by
-  refine ⟨expressionReadable args shape bits _ actual.term, actual.unique, ?_, actual.inside, actual.calls⟩
+  refine ⟨expressionReadable validity shape bits _ actual.term, actual.unique, ?_, actual.inside, actual.calls⟩
   intro entry member a inside
-  exact expressionReadable args shape bits _ (actual.readable entry member a inside)
+  exact expressionReadable validity shape bits _ (actual.readable entry member a inside)
 
 noncomputable def storedReaders (file : OriginalFile) (ctx : EntryContext) (s : Scope) (state : ParserState) (before : Facts) :
     StoredReaders file :=
@@ -84,11 +84,15 @@ theorem storedReaders_original {file : OriginalFile} {ctx s state before}
   have bits : (callerAt c).booleans = (s.caller ctx before).booleans := by
     rw [Scope.caller, layout]
     exact stored.bits.analysis
+  have validity : (callerAt c).validityAllowed = (s.caller ctx before).validityAllowed := by
+    change (decide (state.dynamicFirst ≠ 0) || false) = ctx.hasArguments
+    rw [Bool.or_false]
+    exact stored.reader.arguments
   constructor
   · intro p v start bound read
-    exact originalCaller stored.reader.arguments names bits (ready.integer .allElements _ compatible bounded start bound read)
+    exact originalCaller validity names bits (ready.integer .allElements _ compatible bounded start bound read)
   · rintro p v start bound ⟨r, read, rfl⟩
-    exact originalCaller stored.reader.arguments names bits ((ready.condition .allElements) start bound compatible bounded read).source
+    exact originalCaller validity names bits ((ready.condition .allElements) start bound compatible bounded read).source
 
 theorem storedObject_original {file : OriginalFile} {arguments ctx s state before row}
     (original : file.Valid) (layout : s.layout = localLayout) (prefixReady : StoredPrefix file ctx state before)

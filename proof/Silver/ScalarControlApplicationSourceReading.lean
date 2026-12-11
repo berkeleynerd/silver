@@ -79,28 +79,33 @@ theorem source_basic {file} {p : OriginalBody file} {scope before}
 
 theorem source_choice {file p scope state item guard rest} (frame : GuardFrames (file := file) p scope state item guard)
     {yesCode noCode} (yes : SourceBlock p scope state.value.allowProcedureCalls (positiveScan p scope state) item.branch yesCode)
-    {start finish : ApplicationScan} (negative : start.scan.facts = item.whenFalse) (otherMasks : masks start = masks item.branch)
+    {start finish : ApplicationScan} (negative : start.scan.facts = item.whenFalse) (otherMasks : armEffects start = armEffects item.branch)
     (no : SourceBlock p scope state.value.allowProcedureCalls start finish noCode) (last : finish.scan.facts = rest)
     {before after : ApplicationScan} (begins : state.value.scan.facts = before.scan.facts)
     (ends : after.scan.facts = item.branch.scan.facts.join rest)
-    (initial : masks before = masks state.value) (final : masks after = masks finish) :
+    (initial : armEffects before = armEffects state.value) (final : armEffects after = armEffects finish) :
     SourceBlock p scope state.value.allowProcedureCalls before after (.conditional guard yesCode noCode .empty) := by
   have yesSource := yes.source
   rw [← frame.positive] at yesSource
-  refine ⟨.conditional frame.source begins yesSource no.source (negative.trans frame.negative) ?_ .empty,
+  have hazard : guard.thenInput.scan.outputOnInvalid = state.value.scan.outputOnInvalid := by
+    rw [frame.source.input]
+    rfl
+  refine ⟨.conditional frame.source begins yesSource no.source (negative.trans frame.negative) ?_
+      ⟨hazard.trans (congrArg Prod.snd initial).symm,
+        congrArg Prod.snd otherMasks, congrArg Prod.snd final⟩ .empty,
     p.choice_traits guard yes.traits no.traits, ?_⟩
   · rw [ends, ← last, ParseContext.flow_join]
   · have guarded : masks (positiveScan p scope state) = (masks before).guard scope.ctx scope.catalog guard := by
       calc
         _ = masks (Control.thenInput file.prefixBytes scope.ctx scope.catalog state.value guard.condition) :=
           congrArg masks (frame.positive.symm.trans frame.source.input)
-        _ = (masks state.value).guard scope.ctx scope.catalog guard := by simp only [masks, Masks.guard, Control.thenInput]
-        _ = _ := congrArg (fun m : Masks => m.guard scope.ctx scope.catalog guard) initial.symm
+        _ = (masks state.value).guard scope.ctx scope.catalog guard := by simp only [masks, Masks.guard, Control.thenInput, ApplicationScan.withReadEffect, ApplicationScan.readEffect, ScalarReadEffects.unionReads]
+        _ = _ := congrArg (fun m : Masks => m.guard scope.ctx scope.catalog guard) (congrArg Prod.fst initial).symm
     have positive := yes.masks
     have alternative := no.masks
     rw [guarded] at positive
-    rw [otherMasks] at alternative
-    rw [final]
+    rw [show masks start = masks item.branch from congrArg Prod.fst otherMasks] at alternative
+    rw [show masks after = masks finish from congrArg Prod.fst final]
     exact .conditional ⟨_, _, frame.parsed⟩ positive alternative .empty
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Application

@@ -38,10 +38,14 @@ class NativeOperatorReportTests(image.NativeImageReportTests):
 
     def test_package_policy_does_not_accept_other_advisories(self) -> None:
         sources, reports, _ = native.package_report_fixture()
-        for make in (image.advisory, image.array_advisory):
+        for make, filename, expected in (
+                (image.advisory, "audit_state.adb", True),
+                (image.advisory, "audit_state.ads", False),
+                (image.array_advisory, "audit_state.adb", False)):
             data = copy.deepcopy(reports["audit_state"])
-            data["warn_error"] = [dict(make(), file="audit_state.adb")]
-            self.assertFalse(self.accepts(data, kind="package-body", package_sources=sources))
+            data["warn_error"] = [dict(make(), file=filename)]
+            with self.subTest(rule=data["warn_error"][0]["rule"], filename=filename):
+                self.assertEqual(self.accepts(data, kind="package-body", package_sources=sources), expected)
         for rule, message in (("operator-reassociation", image.IMAGE_ADVISORY_TEXT),
                               ("imprecise-image", OPERATOR_REASSOCIATION_ADVISORY_TEXT)):
             data = copy.deepcopy(reports["audit_state"])

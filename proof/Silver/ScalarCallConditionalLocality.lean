@@ -54,8 +54,8 @@ theorem guard_agrees {arm : Control.Arm} {cells : List Cell} {left right : Runti
     cases b : arm.choose ctx (prior.bodies right.shared.globals) (right.state layout) <;>
     simp_all only [Option.map_none, Option.map_some, Option.some.injEq, ScalarFunctions.Value.boolean.injEq, reduceCtorEq]
 
-theorem Block.run_changes {ctx} {env : Statements.Environment} {layout before after} {code : Block}
-    (effects : env.library.environment.RespectsEffects env.library.effects)
+theorem Block.run_changes {ctx} {env : Statements.Environment} {layout before after schema} {code : Block}
+    (procedures : env.library.ValidProcedures schema)
     (matched : code.CallsMatch env) (locals : code.LocalBinders layout)
     (ran : Block.run ctx env layout before code = some after) :
     ChangesOnly (code.footprint layout env.functions).writes before.shared.globals after.shared.globals := by
@@ -66,7 +66,7 @@ theorem Block.run_changes {ctx} {env : Statements.Environment} {layout before af
     exact changesOnly_sequence (Statements.Statement.run_changes headRun) (ih matched locals tailRun)
   | procedure call rest ih =>
     obtain ⟨next, headRun, tailRun⟩ := Option.bind_eq_some_iff.mp ran
-    exact changesOnly_sequence (call.run_changes effects matched.1 headRun) (ih matched.2 locals tailRun)
+    exact changesOnly_sequence (call.run_changes procedures matched.1 headRun) (ih matched.2 locals tailRun)
   | iteration inner index header body rest ihBody ihTail =>
     change ChangesOnly ((body.footprint layout env.functions).writes ++ (rest.footprint layout env.functions).writes)
       before.shared.globals after.shared.globals
@@ -112,7 +112,7 @@ theorem Composition.run_agrees {file ctx catalog lengths before code after cells
     (source : Composition file ctx catalog (env.functions.bodies reference) layout lengths before code after)
     (readers : Statements.ReaderFacts file ctx catalog (env.functions.bodies reference) lengths)
     (prefixValid : env.functions.Valid schema) (callable : ProcedureCall.Callable env schema)
-    (library : env.library.environment.LocalOn env.library.effects) (matched : code.CallsMatch env)
+    (matched : code.CallsMatch env)
     (valid : schema.Valid) (frame : layout.Context schema ctx.analysis) (locals : code.LocalBinders layout)
     (shape : code.PackageShape) (covered : (code.footprint layout env.functions).CapturedIn cells)
     {left right : Runtime} (same : Runtime.Agrees cells left right)
@@ -132,15 +132,15 @@ theorem Composition.run_agrees {file ctx catalog lengths before code after cells
     exact ⟨first, second, by simp [Block.run, arun, lrun], by simp [Block.run, brun, rrun], lf, rf, final⟩
   | @procedure ctx lengths before middle after call code head tail ih =>
     obtain ⟨arguments, checked, _, flow⟩ := head.facts
-    obtain ⟨a, arun, af, _⟩ := call.executed arguments checked prefixValid callable matched.1 valid frame leftFits
-    obtain ⟨b, brun, bf, _⟩ := call.executed arguments checked prefixValid callable matched.1 valid frame rightFits
-    have ab := call.run_agrees same prefixValid leftFits.globals rightFits.globals library matched.1
+    obtain ⟨a, arun, af, _⟩ := call.executed arguments checked prefixValid callable matched.1 valid frame head.pathBounded leftFits
+    obtain ⟨b, brun, bf, _⟩ := call.executed arguments checked prefixValid callable matched.1 valid frame head.pathBounded rightFits
+    have ab := call.run_agrees same prefixValid leftFits.globals rightFits.globals callable.packageProcedures matched.1
       shape.1 covered.left arun brun
     rw [← flow] at af bf
     obtain ⟨first, second, lrun, rrun, lf, rf, final⟩ := ih readers matched.2 frame locals shape.2 covered.right ab af bf
     exact ⟨first, second, by simp [Block.run, arun, lrun], by simp [Block.run, brun, rrun], lf, rf, final⟩
   | @conditional ctx lengths before testInput yesAfter noInput noAfter joined after arm yes no rest
-      guard incoming positive negative falseInput join tail ihYes ihNo ihTail =>
+      guard incoming positive negative falseInput join output tail ihYes ihNo ihTail =>
     have firstFit : left.Fits ctx layout schema (ctx.flow testInput.scan.facts) := incoming.symm ▸ leftFits
     have secondFit : right.Fits ctx layout schema (ctx.flow testInput.scan.facts) := incoming.symm ▸ rightFits
     obtain ⟨a, arun, afit⟩ := selectedFits guard prefixValid firstFit
@@ -172,7 +172,7 @@ theorem Composition.run_agrees {file ctx catalog lengths before code after cells
       exact ⟨first, second, by simp [Block.run, arun, xrun, lrun], by simp [Block.run, brun, yrun, rrun], lf, rf, final⟩
 
   | @iteration ctx inner lengths innerLengths before bodyInput bodyAfter joined after index header body rest
-      operands headerChecked analysis names bodyReaders entered inside exited tail ihBody ihTail =>
+      operands headerChecked analysis names bodyReaders entered inside exited output tail ihBody ihTail =>
     obtain ⟨identity, localIndex⟩ := locals.1
     have innerFrame : layout.Context schema inner.analysis := analysis.symm ▸ frame.withIndex localIndex header.bounds
     have bodySound (st : Runtime) (fit : st.Fits inner layout schema (header.entry ctx (ctx.flow before.scan.facts) index)) :

@@ -66,12 +66,13 @@ private theorem reached_level_shape {file : OriginalFile} {ctx catalog mask mode
   intro mode
   apply chain_reached
   let leaf := reachedFlags file ctx catalog mask mode (fun f => (args f).input mode) (previous.integer .noElements) model bodies
-  let primary := conditionGroups (leaf.fallback (validityPrimary file.prefixBytes ctx)) (previous.condition mode)
-  have fallbackShape : ConditionsShape (leaf.fallback (validityPrimary file.prefixBytes ctx)) := by
+  let primary := conditionGroups (leaf.fallback (validityPrimary file.prefixBytes ctx mask)) (previous.condition mode)
+  have fallbackShape : ConditionsShape (leaf.fallback (validityPrimary file.prefixBytes ctx mask)) := by
     intro facts p r source
     rcases source with ordinary | ⟨_, validity⟩
     · exact flags_reached empty (fun f => inputs f mode) ordinary
-    · exact Bool.noConfusion (closed.noArguments.symm.trans validity.2.1)
+    · obtain ⟨_, _, _, rfl⟩ := validity
+      exact ⟨trivial, entries_nil⟩
   have primaryShape : ConditionsShape primary := by
     intro facts p r source
     exact group_conditions fallbackShape (prior.2 mode) source

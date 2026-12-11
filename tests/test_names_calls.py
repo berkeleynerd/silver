@@ -60,7 +60,9 @@ class NamesCallsTests(unittest.TestCase):
                 self.check(source.replace(ARGUMENT_CONTEXT, rejected, 1), 2)
         static = program(b'', output(b'"ok"'))
         self.check(static)
-        self.check(static.replace(b'with Silver_IO;', ARGUMENT_CONTEXT, 1), 2)
+        imported = static.replace(b'with Silver_IO;', ARGUMENT_CONTEXT, 1)
+        self.check(imported)
+        self.check(imported.replace(output(b'"ok"'), b'Silver_Arguments.Reject;'), 2)
         self.check(static.replace(b'pragma SPARK_Mode(On);',
                                   b'pragma SPARK_Mode(On);use Silver_IO;'), 2)
         # Repeated context items consume source bytes, with no independent cap.

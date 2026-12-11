@@ -340,6 +340,13 @@ is not a universal stack bound or a change to source membership. Capture the
 actual limit with run evidence; the named-array source-limit test sets and restores
 the Linux limit itself.
 
+Keep host-backed test temporary directories outside every Git checkout. Runner
+fixtures create synthetic projects, and Git discovery from a temporary directory
+beneath a worktree can select the real repository's shared run registry. If using
+a private mount namespace to expose host-backed storage at `/tmp`, verify that
+an empty fixture directory has no enclosing Git repository and that an initialized
+fixture selects its own registry. Keep the mount private to that test process.
+
 The regression and sample-test requirement may be satisfied by a completed
 full-suite run plus successful repair reruns when a recorded independent review
 accounts for the complete final test inventory and establishes which successful

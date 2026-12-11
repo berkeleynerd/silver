@@ -61,7 +61,7 @@ theorem RoutineDefinition.phased_execution_sound {schema : StateSchema} {environ
     (split : phases.items = definition.initializers)
     (checked : definition.checkPhased schema earlier context phases = some (initial, after)) :
     definition.Safe schema environment := by
-  intro globals globalsFit inputs inputsFit
+  intro world permitted globals globalsFit inputs inputsFit
   have checks := definition.checkPhased_success checked
   have entryDeclared := definition.phased_entry_refines form split checks.1
   have declaredInputs : ArgumentsFit (definition.inputs.map InputBinding.domain) inputs := by
@@ -74,18 +74,19 @@ theorem RoutineDefinition.phased_execution_sound {schema : StateSchema} {environ
   have initialRanges := SharedRanges.view_fits initialized.2.2.1 definition.layout
   have initialGlobals : schema.Fits (invocationFrame globals definition.inputs inputs definition.initializers).globals := by
     simpa only [invocationFrame_globals] using globalsFit
-  have initialAllowed : (definition.bodyEntry initial.body).Allows true 0 false
+  let active := definition.bodyWorld world
+  have initialAllowed : (definition.bodyEntry initial.body).Allows active.valid active.input.length false
       ((invocationFrame globals definition.inputs inputs definition.initializers).view definition.layout).integers :=
-    ⟨ScalarFunctions.entryContext_allows false, initialRanges⟩
-  have body := package_statements_sound effects library valid form.layout form.binders form.body checks.2.1
+    ⟨definition.bodyEntry_allows _ permitted, initialRanges⟩
+  have body := package_statements_sound effects library (definition.bodyWorld_fits permitted) valid form.layout form.binders form.body checks.2.1
     initialGlobals (entryDeclared.fits initialRanges) initialAllowed
   have returned := ScalarFunctions.checkActuals_sound
-    (state := scalarState ((definition.executeFrame environment globals inputs).view definition.layout))
-    (Bindings.empty_fits []) form.results body.allowed checks.2.2
-  have resultsChecked := ScalarFunctions.checkedActuals_agrees (Bindings.empty_fits []) returned.1
+    (state := scalarState ((definition.executeFrame environment world globals inputs).view definition.layout) active)
+    (Bindings.empty_fits active.input) form.results body.allowed checks.2.2
+  have resultsChecked := ScalarFunctions.checkedActuals_agrees (Bindings.empty_fits active.input) returned.1
   have inputsCompatible := (ScalarFunctions.checkArguments_iff _ _).mpr inputsFit
   have outputsCompatible := (ScalarFunctions.checkArguments_iff _ _).mpr returned.2
-  simp only [executeFrame] at resultsChecked outputsCompatible
+  simp only [executeFrame, active] at resultsChecked outputsCompatible
   have initializedChecked : checkedInitializeLocals
       ⟨globals, bindInputs ⟨Integer.emptyStore, Boolean.emptyStore⟩ definition.inputs inputs⟩ definition.initializers =
       some (invocationFrame globals definition.inputs inputs definition.initializers) := initialized.2.2.2

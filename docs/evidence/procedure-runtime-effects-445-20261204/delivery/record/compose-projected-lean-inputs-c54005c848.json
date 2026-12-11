@@ -1,0 +1,26 @@
+{
+  "platform": "linux-x86_64",
+  "focused_run": "20261211T003357-5415de8a5600",
+  "repair_commit": "c54005c848eea3c7a59e11be119f6cd6a821359f",
+  "private_predecessor": "df23f3598b2b797e0544b5016a515aa02e8af8b1",
+  "staged_projection": "d1443f7257c58df64e4bc0792d4bcb6638b1040f",
+  "capture_verified_against_git_blobs": 2673,
+  "captured_paths_by_component": {
+    "proof": 2522,
+    "scripts": 10,
+    "src": 141
+  },
+  "component_trees": {
+    "proof": "82a3d534c11f17f58715c903f1c5686c49cd0276",
+    "scripts": "ec6d97e3724967d8028bd36ad75d0a0c1372f27c",
+    "src": "8818d1b2a6f3f867103163e850a1bb262daf2347"
+  },
+  "previous_complete_run": "20261211T002918-0101a456b862",
+  "previous_proof_revision": "9ebdabf10b87eb6b7b39b0c4031093a87fcd8e3f",
+  "captured_paths_changed_since_complete": [
+    "proof/Silver/ComposeDeclarationSourceCandidate.lean",
+    "proof/Silver/ComposeParserStateSourcePart.lean",
+    "proof/Silver/ComposeSourceCandidate.lean",
+    "proof/Silver/ComposeSourceChecks.lean"
+  ]
+}

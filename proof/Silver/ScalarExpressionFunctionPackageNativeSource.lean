@@ -31,17 +31,18 @@ def OrdinaryTree.render : OrdinaryTree → List String
       expectedTokens "Mark := (Formal.Body_Type_Name, Formal.Body_Type_Name.After, Formal.Kind, Formal.Bounds, Formal.Type_Identity);" ++
       expectedTokens "Append_Package_Formal (Frame, Formal.Body_Name, Mark, Formal.Mode); if Frame.Position = 0 then Globals := Invalid_State; return; end if; end if; end loop; end if;" ++ next.render
   | .valid next => expectedTokens "if not Valid_State (Text, Frame) then Globals := Invalid_State; return; end if;" ++ next.render
-  | .statements => expectedTokens "declare Context : constant Body_Context := (Context_Of ((Frame, Initialized, False)) with delta Declaration_Count => 0);" ++
-      expectedTokens "Input : Application_Scan := Application_Of (Body_Of ((Frame, Initialized, False))); Input_Count : constant Scalar_Expressions.Binding_Count := Input.Count; Result : Application_Scan (Input_Count);" ++
-      expectedTokens "begin Input.Allow_Procedure_Calls := Item.Kind = Packages.Procedure_Routine; Input.Scan.Reads := Reads;" ++
+  | .statements => expectedTokens "declare Context : constant Body_Context := (Context_Of ((Frame, Initialized, False), Procedure_Effects => Item.Kind = Packages.Procedure_Routine) with delta Declaration_Count => 0);" ++
+      expectedTokens "Input : Application_Scan := Application_Of (Body_Of ((Frame, Initialized, False), Procedure_Effects => Item.Kind = Packages.Procedure_Routine)); Input_Count : constant Scalar_Expressions.Binding_Count := Input.Count; Result : Application_Scan (Input_Count);" ++
+      expectedTokens "begin Input.Allow_Procedure_Calls := Item.Kind = Packages.Procedure_Routine; Input.Scan.Reads.State_Reads := Reads;" ++
       expectedTokens "Result := Application_Tail (Text, Context, Input, (if Item.Kind = Packages.Function_Routine then Return_Only else End_Only), Item.Kind = Packages.Procedure_Routine and then not Initialized, Catalog, Procedures.Empty_Metadata);" ++
       expectedTokens "if Result.Scan.Position = 0 then Globals := Invalid_State; return; end if; if Item.Kind = Packages.Function_Routine then" ++
       expectedTokens "declare Value : constant Input_Result := Function_Return (Text, Context, Result.Scan, (0, Item.Result_Kind, Item.Result_Bounds, 0), Catalog); begin" ++
-      expectedTokens "Value_After := Value.After; Result.Scan.Reads := Packages.Union (Result.Scan.Reads, Value.Reads.State_Reads); end;" ++
+      expectedTokens "Value_After := Value.After; Result.Scan.Reads := Scalar_Expressions.Union_Reads (Result.Scan.Reads, Value.Reads); end;" ++
       expectedTokens "Result.Scan.Position := Take_Token (Text, Value_After, Semicolon); if Result.Scan.Position = 0 or else Result.Scan.Writes /= Packages.Empty_State_Set then Globals := Invalid_State; return; end if; end if;" ++
       expectedTokens "First := Skip_At (Text, Take_Token (Text, Result.Scan.Position, End_Keyword)); Last := Name_After (Text, First); Following := Take_Token (Text, Last, Semicolon);" ++
       expectedTokens "if Following <= Original or else not Packages.Same_Name (Text, (First, Last), Item.Body_Name) then Globals := Invalid_State; return; end if;" ++
-      expectedTokens "Item.May_Read := Result.Scan.Reads; Item.May_Write := Result.Scan.Writes; Item.Assigned := Result.Scan.Assigned; end;"
+      expectedTokens "if Item.Kind = Packages.Procedure_Routine then Item.Effects := Completed_Effects (Result.Scan); Info.Direct_Uses := Names.Union (Info.Direct_Uses, Item.Effects.Direct_Uses); end if;" ++
+      expectedTokens "Item.May_Read := Result.Scan.Reads.State_Reads; Item.May_Write := Result.Scan.Writes; Item.Assigned := Result.Scan.Assigned; end;"
 
 inductive Arm
   | expression
@@ -147,7 +148,7 @@ theorem ordinary_completion {expression calls text globals before}
       enteredLocals calls text h h.catalog {frame := h.frame} = some locals ∧
       installOutputs calls text h h.catalog (begun calls text locals) = some ready ∧
       calls.primitives.validState text ready.frame = true ∧
-      checkedReturn calls text h.catalog h (completionContextOf calls.primitives ready) (bodyScan calls text h h.catalog ready) = some returned ∧
+      checkedReturn calls text h.catalog h (completionContextOf calls.primitives ready (decide (h.item.kind = .procedure))) (bodyScan calls text h h.catalog ready) = some returned ∧
       checkedEnding calls text globals h returned = some arm ∧
       run expression calls text globals before = arm.install h globals := by
   obtain ⟨_, _, _, _, arm, parsed, result⟩ := accepted_arm success

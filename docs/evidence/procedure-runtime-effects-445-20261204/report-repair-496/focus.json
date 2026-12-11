@@ -1,0 +1,566 @@
+{
+  "implementation": "a3a06a4276f55d57b9289e0273727b673147e029",
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "label": "build",
+      "implementation": "a3a06a4276f55d57b9289e0273727b673147e029",
+      "run": "20261204T184313-20a94d758159",
+      "task": "#496",
+      "started": "2026-12-04T18:43:21.522821+00:00",
+      "finished": "2026-12-04T18:43:34.538058+00:00",
+      "fingerprint": "19973db83ed530879e9936659976ca9ebe551f2833e2db1e1a0cca1d49297139",
+      "outcome": "success",
+      "seconds": 13.015296162,
+      "source_hashes": {
+        "src/silver_library_reports.adb": "dbb1a5dd7eddaca68d1f35a7f9acad8fab12efb2c3f2caf77b3b63186d47cb35",
+        "scripts/check_evidence.py": "7ca9db735f5baaf21d3c90b0dd7fc2b398deed8c2fbec6fdaa424aeed91515ec"
+      },
+      "cpu_affinity": [
+        4,
+        5
+      ],
+      "workers": 2,
+      "command": [
+        "build",
+        "--task",
+        "#496",
+        "--jobs",
+        "2"
+      ],
+      "returncode": 0,
+      "compiler_sha256": "dc177c6c4412e24b103e3e8904872dd0be16a8176580283f2703099e9746d6e7"
+    },
+    {
+      "label": "controls",
+      "implementation": "a3a06a4276f55d57b9289e0273727b673147e029",
+      "run": "20261204T184334-c72e4d2f8494",
+      "task": "#496",
+      "started": "2026-12-04T18:43:42.616545+00:00",
+      "finished": "2026-12-04T18:44:39.866635+00:00",
+      "fingerprint": "132ac1bf649650d2fdd0a774f278e9b337b3b6f22c9c3d073164206b3e36313b",
+      "outcome": "success",
+      "seconds": 57.250165678,
+      "source_hashes": {
+        "src/silver_library_reports.adb": "dbb1a5dd7eddaca68d1f35a7f9acad8fab12efb2c3f2caf77b3b63186d47cb35",
+        "scripts/check_evidence.py": "7ca9db735f5baaf21d3c90b0dd7fc2b398deed8c2fbec6fdaa424aeed91515ec",
+        "tests/test_procedure_runtime_reports.py": "d53d49af357590af30e7d5831d5d529a774f171f40780625ce5b3f0b074ce9b2"
+      },
+      "cpu_affinity": [
+        4,
+        5
+      ],
+      "workers": 2,
+      "command": [
+        "test",
+        "--task",
+        "#496",
+        "--jobs",
+        "2",
+        "--",
+        "-k",
+        "ProcedureRuntimeEvidenceTests",
+        "-k",
+        "ProcedureRuntimeNativeReportTests",
+        "-k",
+        "test_evidence.",
+        "-k",
+        "test_library_reports.LibraryReportTests"
+      ],
+      "returncode": 0,
+      "methods": 140,
+      "compiler_sha256": "dc177c6c4412e24b103e3e8904872dd0be16a8176580283f2703099e9746d6e7"
+    },
+    {
+      "label": "Permitted_Reference",
+      "implementation": "a3a06a4276f55d57b9289e0273727b673147e029",
+      "run": "20261204T184440-334e2705155d",
+      "task": "#496",
+      "started": "2026-12-04T18:44:48.408249+00:00",
+      "finished": "2026-12-04T18:45:30.215837+00:00",
+      "fingerprint": "9292515596a5bda4dec87bec970e0eb94cab2aeac5ab00b0b6bdfa62e26d4923",
+      "outcome": "success",
+      "seconds": 42.172617246,
+      "source_hashes": {
+        "src/silver_library_reports.adb": "dbb1a5dd7eddaca68d1f35a7f9acad8fab12efb2c3f2caf77b3b63186d47cb35",
+        "scripts/check_evidence.py": "7ca9db735f5baaf21d3c90b0dd7fc2b398deed8c2fbec6fdaa424aeed91515ec"
+      },
+      "cpu_affinity": [
+        4,
+        5
+      ],
+      "workers": 2,
+      "command": [
+        "prove",
+        "--task",
+        "#496",
+        "--jobs",
+        "2",
+        "--resource-reason",
+        "share host's eight-CPU allocation with concurrent verification",
+        "--subprogram",
+        "silver_library_reports.adb:1129"
+      ],
+      "returncode": 0,
+      "focused_options": [
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60"
+      ],
+      "focused_report": {
+        "entity_count": 1,
+        "flow_checks": 1,
+        "proof_checks": 1,
+        "subprograms": [
+          "Silver_Library_Reports.Permitted_Reference"
+        ]
+      },
+      "raw_sha256": "cf0810de1f97bd8cd7e44175f62ad56a675b247482ecb045489ad80ec06dbc5c",
+      "explicit_resource_limits": {},
+      "reported_attempt_results": {
+        "CVC5": {
+          "Valid": 1
+        },
+        "Z3": {
+          "Valid": 1
+        },
+        "altergo": {
+          "High failure (signaled)": 1
+        }
+      },
+      "attempts_with_limits_and_valid_siblings": 0,
+      "roots_with_resource_limits": 0
+    },
+    {
+      "label": "Reference_Policy",
+      "implementation": "a3a06a4276f55d57b9289e0273727b673147e029",
+      "run": "20261204T184532-a5671868d675",
+      "task": "#496",
+      "started": "2026-12-04T18:45:40.225627+00:00",
+      "finished": "2026-12-04T18:46:37.652591+00:00",
+      "fingerprint": "74c69f9d04c03955daeec5eca19cdbfc90ff1d46e2f8fddebf6a323b16a014ff",
+      "outcome": "success",
+      "seconds": 57.450720783,
+      "source_hashes": {
+        "src/silver_library_reports.adb": "dbb1a5dd7eddaca68d1f35a7f9acad8fab12efb2c3f2caf77b3b63186d47cb35",
+        "scripts/check_evidence.py": "7ca9db735f5baaf21d3c90b0dd7fc2b398deed8c2fbec6fdaa424aeed91515ec"
+      },
+      "cpu_affinity": [
+        4,
+        5
+      ],
+      "workers": 2,
+      "command": [
+        "prove",
+        "--task",
+        "#496",
+        "--jobs",
+        "2",
+        "--resource-reason",
+        "share host's eight-CPU allocation with concurrent verification",
+        "--subprogram",
+        "silver_library_reports.adb:1534"
+      ],
+      "returncode": 0,
+      "focused_options": [
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60"
+      ],
+      "focused_report": {
+        "entity_count": 1,
+        "flow_checks": 2,
+        "proof_checks": 6,
+        "subprograms": [
+          "Silver_Library_Reports.Reference_Policy"
+        ]
+      },
+      "raw_sha256": "91cc35d2fc11cce3ddf00840d4285fec1065d225b6690595ac588df99c5e61ee",
+      "explicit_resource_limits": {},
+      "reported_attempt_results": {
+        "CVC5": {
+          "Valid": 12
+        },
+        "Z3": {
+          "Valid": 12
+        },
+        "altergo": {
+          "Valid": 11,
+          "High failure (signaled)": 1
+        }
+      },
+      "attempts_with_limits_and_valid_siblings": 0,
+      "roots_with_resource_limits": 0
+    },
+    {
+      "label": "Reference_OK",
+      "implementation": "a3a06a4276f55d57b9289e0273727b673147e029",
+      "run": "20261204T184640-ee57cc984530",
+      "task": "#496",
+      "started": "2026-12-04T18:46:48.530586+00:00",
+      "finished": "2026-12-04T18:47:37.036858+00:00",
+      "fingerprint": "bc394fdf4f2756cd5fa5e55cddc5c2ccba7b446d41bb4dbdbae7715d39be98ec",
+      "outcome": "success",
+      "seconds": 48.530048296,
+      "source_hashes": {
+        "src/silver_library_reports.adb": "dbb1a5dd7eddaca68d1f35a7f9acad8fab12efb2c3f2caf77b3b63186d47cb35",
+        "scripts/check_evidence.py": "7ca9db735f5baaf21d3c90b0dd7fc2b398deed8c2fbec6fdaa424aeed91515ec"
+      },
+      "cpu_affinity": [
+        4,
+        5
+      ],
+      "workers": 2,
+      "command": [
+        "prove",
+        "--task",
+        "#496",
+        "--jobs",
+        "2",
+        "--resource-reason",
+        "share host's eight-CPU allocation with concurrent verification",
+        "--subprogram",
+        "silver_library_reports.adb:1563"
+      ],
+      "returncode": 0,
+      "focused_options": [
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60"
+      ],
+      "focused_report": {
+        "entity_count": 1,
+        "flow_checks": 1,
+        "proof_checks": 8,
+        "subprograms": [
+          "Silver_Library_Reports.Reference_OK"
+        ]
+      },
+      "raw_sha256": "56e56c15dbc6028168699d1aac3d9278607a39a91776555e0339d6c1c2e3f782",
+      "explicit_resource_limits": {},
+      "reported_attempt_results": {
+        "CVC5": {
+          "Valid": 15,
+          "High failure (signaled)": 2
+        },
+        "Z3": {
+          "Valid": 17
+        },
+        "altergo": {
+          "Valid": 16,
+          "High failure (signaled)": 1
+        }
+      },
+      "attempts_with_limits_and_valid_siblings": 0,
+      "roots_with_resource_limits": 0
+    },
+    {
+      "label": "Raw_Reference_Policy",
+      "implementation": "a3a06a4276f55d57b9289e0273727b673147e029",
+      "run": "20261204T184741-b068e7c2cefe",
+      "task": "#496",
+      "started": "2026-12-04T18:47:49.420476+00:00",
+      "finished": "2026-12-04T18:48:30.875239+00:00",
+      "fingerprint": "f42b287c0ed426a8eb7f25f1a1d3df8feaad5231e8c5fdd3da222e71c1adc363",
+      "outcome": "success",
+      "seconds": 41.4799874,
+      "source_hashes": {
+        "src/silver_library_reports.adb": "dbb1a5dd7eddaca68d1f35a7f9acad8fab12efb2c3f2caf77b3b63186d47cb35",
+        "scripts/check_evidence.py": "7ca9db735f5baaf21d3c90b0dd7fc2b398deed8c2fbec6fdaa424aeed91515ec"
+      },
+      "cpu_affinity": [
+        4,
+        5
+      ],
+      "workers": 2,
+      "command": [
+        "prove",
+        "--task",
+        "#496",
+        "--jobs",
+        "2",
+        "--resource-reason",
+        "share host's eight-CPU allocation with concurrent verification",
+        "--subprogram",
+        "silver_library_reports.adb:3157"
+      ],
+      "returncode": 0,
+      "focused_options": [
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60"
+      ],
+      "focused_report": {
+        "entity_count": 1,
+        "flow_checks": 2,
+        "proof_checks": 0,
+        "subprograms": [
+          "Silver_Library_Reports.Raw_Reference_Policy"
+        ]
+      },
+      "raw_sha256": "a70673a3e606119c7eac1b0df9f532d756f3bcd0e61159684ac6a75faa6b75eb",
+      "explicit_resource_limits": {},
+      "reported_attempt_results": {},
+      "attempts_with_limits_and_valid_siblings": 0,
+      "roots_with_resource_limits": 0
+    },
+    {
+      "label": "Mixed_Reference_Congruence",
+      "implementation": "a3a06a4276f55d57b9289e0273727b673147e029",
+      "run": "20261204T184833-87dd8b5e1473",
+      "task": "#496",
+      "started": "2026-12-04T18:48:41.632601+00:00",
+      "finished": "2026-12-04T18:49:34.761298+00:00",
+      "fingerprint": "ee79c1934a7d4266f20d1915d8bc52c69c059d9f58fd079c8a3e55e15b6e442a",
+      "outcome": "success",
+      "seconds": 53.153244773,
+      "source_hashes": {
+        "src/silver_library_reports.adb": "dbb1a5dd7eddaca68d1f35a7f9acad8fab12efb2c3f2caf77b3b63186d47cb35",
+        "scripts/check_evidence.py": "7ca9db735f5baaf21d3c90b0dd7fc2b398deed8c2fbec6fdaa424aeed91515ec"
+      },
+      "cpu_affinity": [
+        4,
+        5
+      ],
+      "workers": 2,
+      "command": [
+        "prove",
+        "--task",
+        "#496",
+        "--jobs",
+        "2",
+        "--resource-reason",
+        "share host's eight-CPU allocation with concurrent verification",
+        "--subprogram",
+        "silver_library_reports.adb:5111"
+      ],
+      "returncode": 0,
+      "focused_options": [
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=error",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--timeout=60"
+      ],
+      "focused_report": {
+        "entity_count": 1,
+        "flow_checks": 1,
+        "proof_checks": 10,
+        "subprograms": [
+          "Silver_Library_Reports.Mixed_Reference_Congruence"
+        ]
+      },
+      "raw_sha256": "407ba54c481b8022d893596df5d36e375f69383418cc511f511de595752aa55b",
+      "explicit_resource_limits": {},
+      "reported_attempt_results": {
+        "CVC5": {
+          "Valid": 31
+        },
+        "Z3": {
+          "Valid": 31
+        },
+        "altergo": {
+          "Valid": 28,
+          "High failure (signaled)": 3
+        }
+      },
+      "attempts_with_limits_and_valid_siblings": 0,
+      "roots_with_resource_limits": 0
+    }
+  ],
+  "archive": "focus-evidence.tar.gz",
+  "archive_sha256": "c3a086fd0e3439b8107916c75364e7d6d0d17fd6b9746cb9745cb4dfbaeca5c6",
+  "members": {
+    "20261204T184313-20a94d758159/events.jsonl": {
+      "bytes": 463310,
+      "sha256": "7118d0281d1cb3aabd333385244af16a59190ed7a5cc44469629e1aaa17feed0"
+    },
+    "20261204T184313-20a94d758159/native.log": {
+      "bytes": 196,
+      "sha256": "cb8989ed68e70de2b255c624a846d42361b30518e5455571a38042bc5bf96480"
+    },
+    "20261204T184334-c72e4d2f8494/events.jsonl": {
+      "bytes": 559163,
+      "sha256": "095f35f328174c9443a9705d3a710e53b22be89e3727884e6559dd3a146a411a"
+    },
+    "20261204T184334-c72e4d2f8494/native.log": {
+      "bytes": 22974,
+      "sha256": "e8a850ecda31dee513622c52e432ca01cf64d67a1f7cc94e798b838cc36c874c"
+    },
+    "20261204T184440-334e2705155d/events.jsonl": {
+      "bytes": 466033,
+      "sha256": "6c23c4512b1107c3a6e1a415ef8701b328d8fac555ec15e567f221466016b071"
+    },
+    "20261204T184440-334e2705155d/gnatprove.out": {
+      "bytes": 8277,
+      "sha256": "be8a32f759aeaad1608a08b1137921f091a82a4039093104884e55db5212dbfe"
+    },
+    "20261204T184440-334e2705155d/gnatprove.sarif": {
+      "bytes": 255600,
+      "sha256": "c04680d42a51f26f179bc50e00567c762feaef2d03f37dcfcfe097eca4a04449"
+    },
+    "20261204T184440-334e2705155d/native.log": {
+      "bytes": 5916,
+      "sha256": "363dbcc668aa0a213f9ae74e05de7185fc9f6eefe796c5bb56b092b2b992c905"
+    },
+    "20261204T184440-334e2705155d/portfolio.json": {
+      "bytes": 3444,
+      "sha256": "ec8b52b49f881ea6e39c6c2dfe46cbe827162de8c384026c4d94b619d3816637"
+    },
+    "20261204T184440-334e2705155d/silver_library_reports.spark": {
+      "bytes": 30159,
+      "sha256": "cf0810de1f97bd8cd7e44175f62ad56a675b247482ecb045489ad80ec06dbc5c"
+    },
+    "20261204T184440-334e2705155d/terminal-why3-sessions.json.gz": {
+      "bytes": 713,
+      "sha256": "8414110691676c9e9777c02a0133f195c9c377af69108c0e68fe961f31468153"
+    },
+    "20261204T184532-a5671868d675/events.jsonl": {
+      "bytes": 466030,
+      "sha256": "7d3b70da4ca959bacc1f46728e39bfe5e449e03daf5d040ce5662e2efce2a495"
+    },
+    "20261204T184532-a5671868d675/gnatprove.out": {
+      "bytes": 8469,
+      "sha256": "4f028134cd79cb2cbd5b3953d88a9c58e21cf8109eeea5a72800484032964c93"
+    },
+    "20261204T184532-a5671868d675/gnatprove.sarif": {
+      "bytes": 257445,
+      "sha256": "8b82a4fefc4cdb01ad3669484ede9bf7cd682e9495f0595ee50858c46d21e980"
+    },
+    "20261204T184532-a5671868d675/native.log": {
+      "bytes": 6319,
+      "sha256": "367638cde660168c1ad6d69fda8ee4a21c3c3d74f952a299f555fe0816999ac9"
+    },
+    "20261204T184532-a5671868d675/portfolio.json": {
+      "bytes": 3480,
+      "sha256": "b198f6ff738271814a48bf72c6cf077f516e722c50758c0d0476608626873329"
+    },
+    "20261204T184532-a5671868d675/silver_library_reports.spark": {
+      "bytes": 40323,
+      "sha256": "91cc35d2fc11cce3ddf00840d4285fec1065d225b6690595ac588df99c5e61ee"
+    },
+    "20261204T184532-a5671868d675/terminal-why3-sessions.json.gz": {
+      "bytes": 933,
+      "sha256": "4f13ca434acf7c9fcf9e889152f22b0d8c45e3be2636b2fa1724328c1b35a1a2"
+    },
+    "20261204T184640-ee57cc984530/events.jsonl": {
+      "bytes": 466026,
+      "sha256": "ec9eb2b551f9d98a0b66acf62c5bff74fc1e26178c19b5d55ce39be8e895d7c9"
+    },
+    "20261204T184640-ee57cc984530/gnatprove.out": {
+      "bytes": 8647,
+      "sha256": "458d2cd9b6591e4d6b4ee7f98c684546ff2691dec0331eb1ce18c923aeeece5c"
+    },
+    "20261204T184640-ee57cc984530/gnatprove.sarif": {
+      "bytes": 257714,
+      "sha256": "f4cf626eed6aa09fb1408db1a63ad6daa2d81f2e2febadd8fd1557a5504bc8b1"
+    },
+    "20261204T184640-ee57cc984530/native.log": {
+      "bytes": 6378,
+      "sha256": "0470813ad55f555acdfd512ce285ecc8c06349fd0017ca64c309d2b1e2fad108"
+    },
+    "20261204T184640-ee57cc984530/portfolio.json": {
+      "bytes": 3532,
+      "sha256": "82cdccc891eb5a229547518dafb29a8b9ea21f7b22fc680070da55b1ef1e0911"
+    },
+    "20261204T184640-ee57cc984530/silver_library_reports.spark": {
+      "bytes": 45138,
+      "sha256": "56e56c15dbc6028168699d1aac3d9278607a39a91776555e0339d6c1c2e3f782"
+    },
+    "20261204T184640-ee57cc984530/terminal-why3-sessions.json.gz": {
+      "bytes": 1035,
+      "sha256": "3ab772c617f58a63fd7ecfd3a1df2422de9b263c2f441e7e715200279f2cdbbd"
+    },
+    "20261204T184741-b068e7c2cefe/events.jsonl": {
+      "bytes": 466032,
+      "sha256": "c72a5d49e903f7289983bc7b3bc0ef89492e3c9a078addc98106ebd1f16a84df"
+    },
+    "20261204T184741-b068e7c2cefe/gnatprove.out": {
+      "bytes": 8278,
+      "sha256": "389c032253da0de26f97bfa990ae2c5e266ac897fd3f466153116e260b77df27"
+    },
+    "20261204T184741-b068e7c2cefe/gnatprove.sarif": {
+      "bytes": 255605,
+      "sha256": "1567d3950253cb487a921cba41a4e8d250ea83684400f6ec09c88ed46d3bc335"
+    },
+    "20261204T184741-b068e7c2cefe/native.log": {
+      "bytes": 5922,
+      "sha256": "d40f7d6ccbce3a0d259ba630411fb1a61be531f42e392291bbb532a1d57fc489"
+    },
+    "20261204T184741-b068e7c2cefe/portfolio.json": {
+      "bytes": 2908,
+      "sha256": "0ecb570a15a69cb103a145b09e108faf273b4825220860acd42be6fb78662871"
+    },
+    "20261204T184741-b068e7c2cefe/silver_library_reports.spark": {
+      "bytes": 26231,
+      "sha256": "a70673a3e606119c7eac1b0df9f532d756f3bcd0e61159684ac6a75faa6b75eb"
+    },
+    "20261204T184741-b068e7c2cefe/terminal-why3-sessions.json.gz": {
+      "bytes": 77,
+      "sha256": "71ec6e536b00ef2dd21e6f303e21d03add06825c16847433589dcb84c09e0c2c"
+    },
+    "20261204T184833-87dd8b5e1473/events.jsonl": {
+      "bytes": 466041,
+      "sha256": "ff7a49aa720a351a23435c32996effcfaa29ec000b0ffea0ba753865e8d0d7d2"
+    },
+    "20261204T184833-87dd8b5e1473/gnatprove.out": {
+      "bytes": 8663,
+      "sha256": "4cdc2b54572e1fc0b9c4a1e0b92d56cebf3ceedb0577da1223d762d5d5b26ef6"
+    },
+    "20261204T184833-87dd8b5e1473/gnatprove.sarif": {
+      "bytes": 258394,
+      "sha256": "88f394f2be5bd99b4f1fcb7d98603a3c5c72c0bfdefe1f205a48964645c7fa34"
+    },
+    "20261204T184833-87dd8b5e1473/native.log": {
+      "bytes": 6444,
+      "sha256": "d3e353e533956c5e0d8c8a3a34fb30930ddb5d62bdcc65d4e8c0a9c74637286d"
+    },
+    "20261204T184833-87dd8b5e1473/portfolio.json": {
+      "bytes": 3503,
+      "sha256": "71ac8f60a56d7093851b7b8c6ccf093d4719bc0156137f542d78a50f1e49c171"
+    },
+    "20261204T184833-87dd8b5e1473/silver_library_reports.spark": {
+      "bytes": 55792,
+      "sha256": "407ba54c481b8022d893596df5d36e375f69383418cc511f511de595752aa55b"
+    },
+    "20261204T184833-87dd8b5e1473/terminal-why3-sessions.json.gz": {
+      "bytes": 1417,
+      "sha256": "b3581bbd291464fb8c7f04c44f146583d4c7d118e3c64c9a1c60d47b7cf9932f"
+    },
+    "input-applicability.json": {
+      "bytes": 970,
+      "sha256": "e03dddc9cc27c7c73a90582c219049597ab32ab155cc770e3b428ac8fb85c7b3"
+    },
+    "retained-executable-claims.json": {
+      "bytes": 2435,
+      "sha256": "153aa0041bc7a7ca09046f968d88070f118ba6152907131af078e9ddc7345d5a"
+    },
+    "test-inventory.json": {
+      "bytes": 510,
+      "sha256": "ce34083d1de620e32acf51e14663ffae77c5c213da9708f04467a3c1b23bd332"
+    }
+  }
+}

@@ -11,17 +11,21 @@ name tests are explicit syntax constructors for the written active-prefix or
 formal-suffix traversal, including the array, binder, and primitive call. -/
 namespace Silver.Compose.FunctionVisibilityNative
 
-inductive Mark | integer | boolean | character | trueLiteral | falseLiteral
+inductive Mark | integer | boolean | character | trueLiteral | falseLiteral | io | arguments
   deriving DecidableEq, Repr
 
 def Mark.word : Mark → String
   | .integer => "integer" | .boolean => "boolean" | .character => "character"
   | .trueLiteral => "true" | .falseLiteral => "false"
-def Mark.field (mark : Mark) : String := mark.word ++ "_hidden"
+  | .io => "silver_io" | .arguments => "silver_arguments"
+def Mark.field : Mark → String
+  | .io => "io_hidden" | .arguments => "arguments_hidden"
+  | mark => mark.word ++ "_hidden"
 def Mark.get (mark : Mark) (flags : HiddenMarks) : Bool :=
   match mark with
   | .integer => flags.integerHidden | .boolean => flags.booleanHidden
   | .character => flags.characterHidden | .trueLiteral => flags.trueHidden | .falseLiteral => flags.falseHidden
+  | .io => flags.ioHidden | .arguments => flags.argumentsHidden
 
 inductive Table | strings | scalars | booleans | arrays | arrayTypes | subtypes
   deriving DecidableEq, Repr
@@ -181,16 +185,35 @@ def hiddenWordBody : Expr := .orElse (.orElse (.orElse (.orElse (.orElse (.orEls
   (.group (.tableNames .strings))) (.group (.tableNames .scalars))) (.group (.tableNames .booleans)))
   (.group (.tableNames .arrays))) (.group (.tableNames .arrayTypes))) (.group (.tableNames .subtypes))
 
-def marks : List Mark := [.integer, .boolean, .character, .trueLiteral, .falseLiteral]
+def marks : List Mark := [.integer, .boolean, .character, .trueLiteral, .falseLiteral, .io, .arguments]
 def hiddenOuterField (mark : Mark) : Expr := .or (.outerMark mark) (.hiddenWord mark)
 def hideNameField (mark : Mark) : Expr := .or (.inputMark mark) (.inputName mark)
 
-def renderMarks (field : Mark → Expr) : List String :=
-  ((marks.map fun mark => [mark.field, "=>"] ++ (field mark).render).intersperse [","]).flatten
+/-- The original packed aggregate binds every operation index and evaluates
+the corresponding spelling in the selected declaration environment. -/
+inductive OperationMarks | outer | declared
 
-def evalMarks (calls : Calls) (frame : Frame) (field : Mark → Expr) : HiddenMarks :=
+def OperationMarks.eval (source : OperationMarks) (calls : Calls) (frame : Frame) : Names.OperationSet :=
+  Names.OperationSet.ofFunction fun op =>
+    match source with
+    | .outer => frame.state.hiding.hiddenCalls.get op || calls.hiddenWord frame.text frame.state op.name
+    | .declared => frame.flags.hiddenCalls.get op || calls.nameIs frame.text frame.first frame.after (op.name.toList.map Char.toNat)
+
+def OperationMarks.render (source : OperationMarks) : List String :=
+  let arguments := ["names", ".", "operation_name", "(", "op", ")"]
+  let (table, test) := match source with
+    | .outer => (["state", ".", "hiding"], call "hidden_word" [["text"], ["state"], arguments])
+    | .declared => (["hiding"], call "name_is" [["text"], ["first"], ["after"], arguments])
+  ["hidden_calls", "=>", "(", "for", "op", "in", "names", ".", "operation_kind", "=>"] ++
+    table ++ [".", "hidden_calls", "(", "op", ")", "or"] ++ test ++ [")"]
+
+def renderMarks (field : Mark → Expr) (ops : OperationMarks) : List String :=
+  ((marks.map fun mark => [mark.field, "=>"] ++ (field mark).render).intersperse [","]).flatten ++ [","] ++ ops.render
+
+def evalMarks (calls : Calls) (frame : Frame) (field : Mark → Expr) (ops : OperationMarks) : HiddenMarks :=
   ⟨(field .integer).eval calls frame, (field .boolean).eval calls frame,
-   (field .character).eval calls frame, (field .trueLiteral).eval calls frame, (field .falseLiteral).eval calls frame⟩
+   (field .character).eval calls frame, (field .trueLiteral).eval calls frame, (field .falseLiteral).eval calls frame,
+   (field .io).eval calls frame, (field .arguments).eval calls frame, ops.eval calls frame⟩
 
 def modelCalls : Calls := ⟨Named.nameIs, Named.equalName, Compose.functionHides, Compose.hiddenWord⟩
 
@@ -206,9 +229,9 @@ theorem hiddenWord_model (text : Source) (state : ParserState) (word : String) :
   simp only [hiddenWordBody, Expr.eval, Table.spans, List.any_map, List.any_filter, Function.comp_def, modelCalls, hiddenWord]
 
 theorem hiddenOuter_model (text : Source) (state : ParserState) :
-    evalMarks modelCalls {text, state} hiddenOuterField = hiddenOuter text state := rfl
+    evalMarks modelCalls {text, state} hiddenOuterField .outer = hiddenOuter text state := rfl
 
 theorem hideName_model (text : Source) (flags : HiddenMarks) (first after : Nat) :
-    evalMarks modelCalls {text, flags, first, after} hideNameField = hideName text flags first after := rfl
+    evalMarks modelCalls {text, flags, first, after} hideNameField .declared = hideName text flags first after := rfl
 
 end Silver.Compose.FunctionVisibilityNative

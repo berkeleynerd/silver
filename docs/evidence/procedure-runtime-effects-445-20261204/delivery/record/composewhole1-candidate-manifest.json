@@ -1,0 +1,66 @@
+{
+  "run": "20261211T011330-276caae658ab",
+  "proof_commit": "c54005c848eea3c7a59e11be119f6cd6a821359f",
+  "candidate": "582016eecea2194f9de16a3a5b88e9bfebcebe8a",
+  "candidate_tree": "d1443f7257c58df64e4bc0792d4bcb6638b1040f",
+  "candidate_component_trees": {
+    "proof": "82a3d534c11f17f58715c903f1c5686c49cd0276",
+    "src": "8818d1b2a6f3f867103163e850a1bb262daf2347",
+    "scripts": "ec6d97e3724967d8028bd36ad75d0a0c1372f27c"
+  },
+  "original_worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445",
+  "original_proof_workspace": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.silver/linux-x86_64/proof",
+  "authoritative_source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/src",
+  "inputs_matched_to_candidate": 2673,
+  "inputs_digest_sha256": "29215ad25c9e9567391ce18b90fc42891ff0384676c1e547e1cacf20092c8043",
+  "runner_configuration": {
+    "clean": false,
+    "memory_mb": null,
+    "provenance": true,
+    "replay": false,
+    "threads": 4,
+    "workers": 4
+  },
+  "tools_rehashed": {
+    ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d",
+    ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+  },
+  "terminal": "success",
+  "wrapper_exit": 0,
+  "scope": "complete",
+  "mode": "incremental",
+  "clean_build": false,
+  "kernel_recheck": null,
+  "cpu_affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "lake_workers": 4,
+  "threads_per_process": 4,
+  "lean_version": "4.34.1",
+  "manifest_sha256": "5390c8eaff117e129ff5af312b6a8a0b9e63e229b88cbf01c6b7046b69254234",
+  "log_sha256": "0bec7f22a073170c0759b73da8d82e56aa44d8af7b3c27f75029621221253df5",
+  "workspace_files_matched_to_candidate_and_live": 2565,
+  "generated_workspace_files_matched": 44,
+  "distinct_candidate_paths_compared": 2717,
+  "complete_audited_modules": 2563,
+  "audited_declarations": 265021,
+  "foundations": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "compiled_artifacts_rehashed": 15370,
+  "compiled_modules_present": 2563,
+  "retained_files_verified": [
+    "wrapper.log",
+    "lean-proof.log",
+    "events.jsonl",
+    "lean-evidence.json"
+  ],
+  "retained_receipt": "retained-composewhole1-500.json",
+  "retained_receipt_sha256": "f5a0710d030c7409477ee7f0e5631154cf6dbf3cd230f82463e7862aa376e16e",
+  "verified_utc": "2026-12-11T02:35:32.656055+00:00"
+}

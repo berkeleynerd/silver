@@ -1,0 +1,70 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261205T002410-566ead7ff201",
+      "commit": "c5be72471aea1b198333b8da5e1462a230052e5e",
+      "terminal": "success",
+      "wrapper_exit": 0,
+      "elapsed_seconds": 97.827639516,
+      "cpu_affinity": [
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        },
+        "workers": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        }
+      },
+      "targets": [
+        "Silver.ComposeDeclarationExpectedTokens",
+        "Silver.ComposeParserStateSourcePart"
+      ],
+      "input_files_matched_to_commit": 2668,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261205T002410-566ead7ff201/wrapper.log.gz",
+          "content_sha256": "1bfdec39709a9971bf780cbefdcf662e80bad29c2c92086eb4ecd1a08c2bbb7f",
+          "gzip_sha256": "af9e181c34c92949717401f7d1cc12acb44ae6650934ffddf6d99766d03dce60"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261205T002410-566ead7ff201/lean-focused.log.gz",
+          "content_sha256": "3b020badea93be3b8e58f86065731c4e94b82bb546db9d03f2908e1f401da514",
+          "gzip_sha256": "8f793177415d13e5b8536e28660bd2a8c104b98df72c258d28231e6751184023"
+        },
+        "events.jsonl": {
+          "path": "runs/20261205T002410-566ead7ff201/events.jsonl.gz",
+          "content_sha256": "331f7008682fff684cd8e7af4fb73256a606033c7d9fc571fcabefcb68f8d958",
+          "gzip_sha256": "91baec20cd7a357f70c06335090fdd9698a55e27cf5f0c839850359870b45dc4"
+        },
+        "lean-focused-evidence.json": {
+          "path": "runs/20261205T002410-566ead7ff201/lean-focused-evidence.json.gz",
+          "content_sha256": "76107ed1e519883dbbce5447c769e79c5bf9ee2ec20a8dc5500bbff745d2f5cc",
+          "gzip_sha256": "4c4e84e7dc64c46c27fa5aed6f0ee6999859bbf321853d827de22dd0d3873645"
+        }
+      },
+      "errors": [],
+      "audit": "passed",
+      "audited_modules": 10,
+      "audited_declarations": 538,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inputs_digest_sha256": "fe954f66024227ae50e6bbaf06c26bd6782840b7baa7de771821f1c993f75473"
+    }
+  ]
+}

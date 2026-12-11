@@ -1,6 +1,7 @@
 module
 
 public import Silver.PackageLowering
+public import Silver.ScalarProcedureInvocation
 
 @[expose] public section
 
@@ -10,6 +11,7 @@ results from the completed frame. The effect/locality fold visits every
 definition in completion order, including definitions never called by Main. -/
 namespace Silver.Packages
 open ScalarFunctions (Frame Value Actual)
+open ScalarProcedures (World)
 
 def initializerReads (initializers : List LocalInitializer) : List Cell :=
   initializers.flatMap fun item => globalCells item.layout (actualReads item.value)
@@ -22,7 +24,7 @@ theorem initializeLocals_agreement {cells : List Cell} {first second : SharedSta
   induction initializers generalizing first second with
   | nil => exact same
   | cons item rest ih =>
-      have value := same.actual_evaluate item.layout item.value (scalar item (by simp))
+      have value := same.actual_evaluate .static item.layout item.value (scalar item (by simp))
         (fun cell member => covered cell (List.mem_flatMap.mpr ⟨item, by simp, member⟩))
       simp only [initializeLocals, value]
       apply ih (same.write (.local item.target) _)
@@ -50,7 +52,7 @@ def RoutineDefinition.resultEffects (definition : RoutineDefinition) : Effects :
 def RoutineDefinition.inferEffects (earlier : EffectEnvironment) (definition : RoutineDefinition) : Option Effects :=
   if definition.initializers.all (fun item => ScalarFunctions.scalarActual item.value) &&
       definition.results.all ScalarFunctions.scalarActual then
-    (inferBodyEffects earlier definition.layout definition.body).map fun body =>
+    (inferBodyEffects earlier definition.layout definition.body definition.signature.procedureSignature.isSome).map fun body =>
       definition.initialEffects.merge (body.merge definition.resultEffects)
   else none
 
@@ -59,7 +61,7 @@ structure RoutineDefinition.Inferred (earlier : EffectEnvironment)
   initializers : ∀ item ∈ definition.initializers, ScalarFunctions.scalarActual item.value = true
   results : ∀ actual ∈ definition.results, ScalarFunctions.scalarActual actual = true
   body : ∃ bodyEffects, inferStatementsEffects earlier definition.layout definition.body = some bodyEffects ∧
-    ScalarProcedures.scalarStatements definition.body = true ∧
+    ScalarProcedures.frameStatements [] definition.body definition.signature.procedureSignature.isSome = true ∧
     effects = definition.initialEffects.merge (bodyEffects.merge definition.resultEffects)
 
 theorem RoutineDefinition.inferEffects_sound {earlier : EffectEnvironment} {definition : RoutineDefinition}
@@ -76,23 +78,28 @@ theorem RoutineDefinition.inferEffects_sound {earlier : EffectEnvironment} {defi
     exact ⟨List.all_eq_true.mp selections.1, List.all_eq_true.mp selections.2, body, bodyExact, scalar, rfl⟩
   · contradiction
 
+/-- Functions use the closed scalar frame. A procedure sees the immutable
+argument selected at its invocation, including through calls without formals. -/
+def RoutineDefinition.bodyWorld (definition : RoutineDefinition) (world : World) : World :=
+  if definition.signature.procedureSignature.isSome then world else .static
+
 def RoutineDefinition.executeFrame (earlier : SharedEnvironment) (definition : RoutineDefinition)
-    (globals : Frame) (inputs : List Value) : SharedState :=
-  executeSharedStatements earlier definition.layout
+    (world : World) (globals : Frame) (inputs : List Value) : SharedState :=
+  executeSharedStatements earlier (definition.bodyWorld world) definition.layout
     (invocationFrame globals definition.inputs inputs definition.initializers) definition.body
 
 def RoutineDefinition.execute (earlier : SharedEnvironment) (definition : RoutineDefinition)
-    (globals : Frame) (inputs : List Value) : Frame × List Value :=
-  let final := definition.executeFrame earlier globals inputs
-  (final.globals, final.actuals definition.layout definition.results)
+    (world : World) (globals : Frame) (inputs : List Value) : Frame × List Value :=
+  let final := definition.executeFrame earlier world globals inputs
+  (final.globals, final.actuals (definition.bodyWorld world) definition.layout definition.results)
 
 theorem RoutineDefinition.execute_changes {environment : SharedEnvironment} {earlier : EffectEnvironment}
     (previous : environment.RespectsEffects earlier) {definition : RoutineDefinition} {effects : Effects}
-    (inferred : definition.inferEffects earlier = some effects) (globals : Frame) (inputs : List Value) :
-    ChangesOnly effects.writes globals (definition.execute environment globals inputs).1 := by
+    (inferred : definition.inferEffects earlier = some effects) (world : World) (globals : Frame) (inputs : List Value) :
+    ChangesOnly effects.writes globals (definition.execute environment world globals inputs).1 := by
   have facts := definition.inferEffects_sound inferred
   obtain ⟨body, bodyFound, _, rfl⟩ := facts.body
-  have result := executeSharedStatements_changes previous definition.layout
+  have result := executeSharedStatements_changes previous (definition.bodyWorld world) definition.layout
     (invocationFrame globals definition.inputs inputs definition.initializers) definition.body bodyFound
   simpa [execute, executeFrame, Effects.merge, initialEffects, resultEffects, directEffects, globalCells,
     invocationFrame_globals] using result
@@ -100,10 +107,10 @@ theorem RoutineDefinition.execute_changes {environment : SharedEnvironment} {ear
 theorem RoutineDefinition.execute_local {environment : SharedEnvironment} {earlier : EffectEnvironment}
     (previous : environment.LocalOn earlier) {definition : RoutineDefinition} {effects : Effects}
     (inferred : definition.inferEffects earlier = some effects) {first second : Frame}
-    (same : EqualOn effects.cells first second) (inputs : List Value) :
-    (definition.execute environment second inputs).2 = (definition.execute environment first inputs).2 ∧
-      EqualOn effects.cells (definition.execute environment first inputs).1
-        (definition.execute environment second inputs).1 := by
+    (same : EqualOn effects.cells first second) (world : World) (inputs : List Value) :
+    (definition.execute environment world second inputs).2 = (definition.execute environment world first inputs).2 ∧
+      EqualOn effects.cells (definition.execute environment world first inputs).1
+        (definition.execute environment world second inputs).1 := by
   have facts := definition.inferEffects_sound inferred
   obtain ⟨body, bodyFound, scalar, effectEq⟩ := facts.body
   have self : effects.CapturedIn effects.cells := fun cell member => (Effects.mem_cells _ _).mpr member
@@ -118,9 +125,9 @@ theorem RoutineDefinition.execute_local {environment : SharedEnvironment} {earli
     apply initializeLocals_agreement initial definition.initializers facts.initializers
     intro cell member
     exact total.left cell (Or.inl member)
-  have final := executeSharedStatements_agreement previous definition.layout initialized
+  have final := executeSharedStatements_agreement previous (definition.bodyWorld world) definition.layout initialized
     definition.body scalar bodyFound total.right.left
-  have values := final.actuals_evaluate definition.layout definition.results facts.results
+  have values := final.actuals_evaluate (definition.bodyWorld world) definition.layout definition.results facts.results
     (fun cell member => total.right.right cell (Or.inl member))
   exact ⟨values, final.globals⟩
 
@@ -130,15 +137,15 @@ def SharedEnvironment.append (earlier : SharedEnvironment) (definition : Routine
     functions := fun called globals inputs =>
       if called = identity then
         match definition.signature with
-        | .function _ => ((definition.execute earlier globals inputs).2).headD (.integer 0)
+        | .function _ => ((definition.execute earlier .static globals inputs).2).headD (.integer 0)
         | .procedure _ => .integer 0
       else earlier.functions called globals inputs
-    procedures := fun called globals inputs =>
+    procedures := fun called world globals inputs =>
       if called = identity then
         match definition.signature with
         | .function _ => (globals, [])
-        | .procedure _ => definition.execute earlier globals inputs
-      else earlier.procedures called globals inputs }
+        | .procedure _ => definition.execute earlier world globals inputs
+      else earlier.procedures called world globals inputs }
 
 theorem lookupRoutine_append {α : Type} {earlier : List α} {item result : α} {identity : Nat}
     (found : lookupRoutine (earlier ++ [item]) identity = some result) :
@@ -162,14 +169,14 @@ theorem SharedEnvironment.append_respectsEffects {environment : SharedEnvironmen
     (inferred : definition.inferEffects earlier = some effects) :
     (environment.append definition).RespectsEffects (earlier ++ [⟨definition.signature, effects⟩]) := by
   refine ⟨by simp [append, previous.1], ?_⟩
-  intro identity routine found globals inputs
+  intro identity routine found world globals inputs
   rcases lookupRoutine_append found with ⟨old, known⟩ | ⟨current, rfl⟩
   · have apart : identity ≠ environment.signatures.length + 1 := by rw [previous.1, List.length_map]; omega
-    simpa [append, apart] using previous.2 identity routine known globals inputs
+    simpa [append, apart] using previous.2 identity routine known world globals inputs
   · have same : identity = environment.signatures.length + 1 := by simpa [previous.1] using current
     cases kind : definition.signature with
     | function => simpa [append, same, kind] using changesOnly_refl effects.writes globals
-    | procedure => simpa [append, same, kind] using definition.execute_changes previous inferred globals inputs
+    | procedure => simpa [append, same, kind] using definition.execute_changes previous inferred world globals inputs
 
 theorem SharedEnvironment.append_localOn {environment : SharedEnvironment} {earlier : EffectEnvironment}
     (previous : environment.LocalOn earlier) {definition : RoutineDefinition} {effects : Effects}
@@ -187,28 +194,80 @@ theorem SharedEnvironment.append_localOn {environment : SharedEnvironment} {earl
       | function =>
           simp only [append, current, ↓reduceIte, kind]
           exact congrArg (fun values => values.headD (.integer 0))
-            (definition.execute_local previous inferred same inputs).1
+            (definition.execute_local previous inferred same .static inputs).1
       | procedure => simp [append, current, kind]
-  · intro identity routine found first second inputs same
+  · intro identity routine found world first second inputs same
     rcases lookupRoutine_append found with ⟨old, known⟩ | ⟨current, rfl⟩
     · have apart : identity ≠ environment.signatures.length + 1 := by
         rw [previous.footprints.1, List.length_map]; omega
-      simpa [append, apart] using previous.procedures identity routine known first second inputs same
+      simpa [append, apart] using previous.procedures identity routine known world first second inputs same
     · have current : identity = environment.signatures.length + 1 := by
         simpa [previous.footprints.1] using current
       cases kind : definition.signature with
       | function => simpa [append, current, kind] using And.intro (rfl : ([] : List Value) = []) same
-      | procedure => simpa [append, current, kind] using definition.execute_local previous inferred same inputs
+      | procedure => simpa [append, current, kind] using definition.execute_local previous inferred same world inputs
+
+/-- Observable effects, returned cells and private writes are selected from a
+single execution in the caller's immutable argument world. -/
+structure ProcedureEntry where
+  signature : ScalarProcedures.Signature
+  effects : Effects
+  summary : ProcedureEffects.Summary
+  run : ScalarProcedures.World → Frame → List Value → Option (Frame × ScalarProcedures.Return)
+
+structure ProcedureEntry.Valid (entry : ProcedureEntry) (schema : StateSchema) : Prop where
+  sound : ∀ world, world.Fits → ∀ globals, schema.Fits globals → ∀ inputs,
+    ScalarFunctions.ArgumentsFit (ScalarProcedures.inputTypes entry.signature.formals) inputs →
+    ∃ out result, entry.run world globals inputs = some (out, result) ∧ schema.Fits out ∧
+      result.Fits (ScalarProcedures.outputTypes entry.signature.formals) entry.summary world
+  writes : ∀ world globals inputs out result, entry.run world globals inputs = some (out, result) →
+    ChangesOnly entry.effects.writes globals out
+  localOn : ∀ world left right inputs, EqualOn entry.effects.cells left right →
+    ∀ a av b bv, entry.run world left inputs = some (a, av) → entry.run world right inputs = some (b, bv) →
+      bv = av ∧ EqualOn entry.effects.cells a b
 
 structure RoutineLibrary where
   environment : SharedEnvironment
   effects : EffectEnvironment
+  procedureAt : Nat → Option ProcedureEntry
 
-def RoutineLibrary.empty : RoutineLibrary := ⟨.empty, []⟩
+def RoutineLibrary.empty : RoutineLibrary := ⟨.empty, [], fun _ => none⟩
+
+def RoutineLibrary.nextProcedure (library : RoutineLibrary) (entry : Option ProcedureEntry)
+    (identity : Nat) : Option ProcedureEntry :=
+  if identity = library.environment.signatures.length + 1 then entry else library.procedureAt identity
+
+def RoutineLibrary.ValidProcedures (library : RoutineLibrary) (schema : StateSchema) : Prop :=
+  ∀ identity entry, library.procedureAt identity = some entry → entry.Valid schema
+
+theorem RoutineLibrary.empty_validProcedures (schema : StateSchema) : RoutineLibrary.empty.ValidProcedures schema :=
+  fun _ _ absent => nomatch absent
+
+theorem RoutineLibrary.nextProcedure_valid {library : RoutineLibrary} {schema : StateSchema}
+    (earlier : library.ValidProcedures schema) {next : Option ProcedureEntry}
+    (valid : ∀ entry, next = some entry → entry.Valid schema) {id entry}
+    (found : library.nextProcedure next id = some entry) : entry.Valid schema := by
+  unfold nextProcedure at found
+  split at found
+  · exact valid entry found
+  · exact earlier id entry found
+
+def RoutineDefinition.procedureEntry (definition : RoutineDefinition) (environment : SharedEnvironment)
+    (effects : Effects) : Option ProcedureEntry :=
+  match definition.signature with
+  | .function _ => none
+  | .procedure sig => some {
+      signature := sig
+      effects := effects
+      summary := ⟨false, false⟩
+      run := fun world globals inputs =>
+        let (out, values) := definition.execute environment world globals inputs
+        some (out, ⟨values, []⟩) }
 
 def RoutineLibrary.extend (library : RoutineLibrary) (definition : RoutineDefinition) : Option RoutineLibrary :=
   (definition.inferEffects library.effects).map fun effects =>
-    ⟨library.environment.append definition, library.effects ++ [⟨definition.signature, effects⟩]⟩
+    ⟨library.environment.append definition, library.effects ++ [⟨definition.signature, effects⟩],
+      library.nextProcedure (definition.procedureEntry library.environment effects)⟩
 
 def buildLibraryFrom : RoutineLibrary → List RoutineDefinition → Option RoutineLibrary
   | library, [] => some library
@@ -345,14 +404,14 @@ declaration-order R∪W tuple. Its other globals come from canonical elaboration
 read locality proves those unobserved choices irrelevant. No author source is
 rewritten or compiled from this semantic representation. -/
 def RoutineDefinition.executeClosed (earlier : SharedEnvironment) (definition : RoutineDefinition)
-    (schema : StateSchema) (effects : Effects) (inputs captures : List Value) : CapturedResult :=
+    (world : World) (schema : StateSchema) (effects : Effects) (inputs captures : List Value) : CapturedResult :=
   let globals := loadSchema (initialState schema) (effects.captureSchema schema) captures
-  let result := definition.execute earlier globals inputs
+  let result := definition.execute earlier world globals inputs
   ⟨schemaValues (effects.writeSchema schema) result.1, result.2⟩
 
 def RoutineDefinition.invokeClosed (earlier : SharedEnvironment) (definition : RoutineDefinition)
-    (schema : StateSchema) (effects : Effects) (globals : Frame) (inputs : List Value) : Frame × List Value :=
-  let result := definition.executeClosed earlier schema effects inputs
+    (world : World) (schema : StateSchema) (effects : Effects) (globals : Frame) (inputs : List Value) : Frame × List Value :=
+  let result := definition.executeClosed earlier world schema effects inputs
     (schemaValues (effects.captureSchema schema) globals)
   (loadSchema globals (effects.writeSchema schema) result.writes, result.outputs)
 
@@ -365,23 +424,23 @@ theorem capturedEntry_fits {schema : StateSchema} (valid : schema.Valid) (effect
 theorem RoutineDefinition.invokeClosed_correct {definitions : List RoutineDefinition} {library : RoutineLibrary}
     (built : buildLibrary definitions = some library) {definition : RoutineDefinition} {effects : Effects}
     (inferred : definition.inferEffects library.effects = some effects) {schema : StateSchema}
-    (valid : schema.Valid) (covered : effects.CoveredBy schema) (globals : Frame) (inputs : List Value) :
-    definition.invokeClosed library.environment schema effects globals inputs =
-      definition.execute library.environment globals inputs := by
+    (valid : schema.Valid) (covered : effects.CoveredBy schema) (world : World) (globals : Frame) (inputs : List Value) :
+    definition.invokeClosed library.environment world schema effects globals inputs =
+      definition.execute library.environment world globals inputs := by
   have previous := buildLibrary_localOn built
   let captures := effects.captureSchema schema
   let writes := effects.writeSchema schema
   let restored := loadSchema (initialState schema) captures (schemaValues captures globals)
-  let closed := definition.execute library.environment restored inputs
-  let original := definition.execute library.environment globals inputs
+  let closed := definition.execute library.environment world restored inputs
+  let original := definition.execute library.environment world globals inputs
   have captureValid : captures.Valid := StateSchema.filter_valid valid _
   have writeValid : writes.Valid := StateSchema.filter_valid valid _
   have restoredEqual : EqualOn effects.cells globals restored := by
     apply (loadSchema_equal captureValid (initialState schema) globals).mono
     intro cell member
     exact (effects.captureSchema_cells covered cell).mpr ((Effects.mem_cells _ _).mp member)
-  have locality := definition.execute_local previous inferred restoredEqual inputs
-  have changed := definition.execute_changes previous.footprints inferred globals inputs
+  have locality := definition.execute_local previous inferred restoredEqual world inputs
+  have changed := definition.execute_changes previous.footprints inferred world globals inputs
   have returned := loadSchema_equal writeValid globals closed.1
   have copyChanged := loadSchema_changes globals writes (schemaValues writes closed.1)
   have state : loadSchema globals writes (schemaValues writes closed.1) = original.1 := by

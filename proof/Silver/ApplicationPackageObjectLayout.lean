@@ -45,7 +45,7 @@ theorem body_frame_context (bound : Nat) (info : PackageBindings.Metadata) (scan
   · change RowsValid bound (booleanRows (contextOf scan))
     rw [(context_rows scan).2]
     exact flags
-  · simpa only [contextOf, ScalarExpression.bodyEnvironment_length] using capacity
+  · simpa only [contextOf, contextFor, ScalarExpression.bodyEnvironment_length] using capacity
   · exact ScalarExpression.bodyEnvironment_ready _
   · exact fields.bodyEnvironment.globalRows
 

@@ -1,0 +1,76 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261211T003357-5415de8a5600",
+      "commit": "c54005c848eea3c7a59e11be119f6cd6a821359f",
+      "terminal": "success",
+      "wrapper_exit": 0,
+      "elapsed_seconds": 2336.584374745,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ComposeDeclarationSourceCandidate",
+        "Silver.ComposeParserStateSourcePart",
+        "Silver.ComposeSourceBridge",
+        "Silver.ComposeSourceCandidate",
+        "Silver.ComposeSourceChecks",
+        "Silver.PredicateValidityOperationSource"
+      ],
+      "input_files_matched_to_commit": 2673,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261211T003357-5415de8a5600/wrapper.log.gz",
+          "content_sha256": "e0287627dc4e76e97e4776927e68a9218469126adf5b0f83ecd187048606fe56",
+          "gzip_sha256": "350ace17591d88ae5c0861bfe32039e3ef21374b456a63ce80ff15f23b382e97"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261211T003357-5415de8a5600/lean-focused.log.gz",
+          "content_sha256": "3a3bddc6e9b989761d776e80d6d12637be7e8cb306a59810da325fad47b7f078",
+          "gzip_sha256": "7596590787f95c4112a9594be29227485cf6b49c70a17f6593e315db5cf03de0"
+        },
+        "events.jsonl": {
+          "path": "runs/20261211T003357-5415de8a5600/events.jsonl.gz",
+          "content_sha256": "d49ce5185443c787f9ae3f2d352f86a4004206f968f1cc0967c268966173f919",
+          "gzip_sha256": "748211aaf3c50a030753247c1af05d7cb615ca02dd550c968fdc47d48709b475"
+        },
+        "lean-focused-evidence.json": {
+          "path": "runs/20261211T003357-5415de8a5600/lean-focused-evidence.json.gz",
+          "content_sha256": "bad9752f019a104c869e2bdf5b9c91b32febc7a6f08549ac4f0b938a449221f1",
+          "gzip_sha256": "6dde905b8a3a8d39dde5f24f555a4c94f4505589ef492653752f50d23a2a36b6"
+        }
+      },
+      "errors": [],
+      "audit": "passed",
+      "audited_modules": 1245,
+      "audited_declarations": 204709,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inputs_digest_sha256": "29215ad25c9e9567391ce18b90fc42891ff0384676c1e547e1cacf20092c8043"
+    }
+  ]
+}

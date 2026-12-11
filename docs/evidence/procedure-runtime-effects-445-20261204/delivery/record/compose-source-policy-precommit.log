@@ -1,0 +1,8 @@
+test_compose_candidate_has_no_authoritative_source_dependencies (test_lean_source.CompilerSourcePolicyTests.test_compose_candidate_has_no_authoritative_source_dependencies) ... ok
+test_compose_source_checks_retain_authoritative_dependencies (test_lean_source.CompilerSourcePolicyTests.test_compose_source_checks_retain_authoritative_dependencies) ... ok
+test_procedure_name_checks_join_candidates_to_authoritative_source (test_lean_source.CompilerSourcePolicyTests.test_procedure_name_checks_join_candidates_to_authoritative_source) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.764s
+
+OK

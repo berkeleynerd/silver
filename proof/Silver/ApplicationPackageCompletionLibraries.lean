@@ -68,8 +68,8 @@ noncomputable def calls (library : Library) (reader : BooleanElaboration.Native.
   routineFrame := ApplicationPackageRoutineFrame.routineFrame library.routine.calls
   objectAt text frame info localObject := ObjectNative.body.eval (library.objects.object reader).get
     (ObjectNative.inputLocals library.prior text frame info localObject)
-  contextOf scan := (library.leaves.flow.context scan).model
-  bodyOf := library.leaves.flow.wrappers.bodyOf
+  contextFor scan procedureEffects := (library.leaves.flow.context scan procedureEffects).model
+  bodyFor := library.leaves.flow.wrappers.bodyFor
   initialFlow := library.leaves.initialFlow
   stateReads := ApplicationPackageEffects.stateReads (ApplicationPackageEffects.importedCalls library.leaves.effects)
   actualAfter := library.leaves.returns.actual.projected

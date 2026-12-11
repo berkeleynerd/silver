@@ -90,7 +90,7 @@ theorem main_else_decoded {readers environment cutoff source state}
     (present : (Statement.elseResult (sourceReaders readers).statement source state).scan.position ≠ 0) :
     ∃ code, Statement.ElseCodeAt (sourceReaders readers).statement source
         (checkedChild environment (sourceReaders readers) source) state code ∧
-      StatementsWellFormed source.context.hasArguments source.context.names.shape code
+      StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape code
         (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames)) ∧
       checkStatements source.context.names.shape source.context.analysis (source.context.flow state.value.scan.facts)
         code (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames))

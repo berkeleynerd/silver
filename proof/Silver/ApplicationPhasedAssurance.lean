@@ -18,8 +18,11 @@ theorem phased_environmentFor_valid {schema : StateSchema} {entries : List Phase
     (schemaValid : schema.Valid) (forms : ∀ entry ∈ entries, entry.Form schema)
     (built : Packages.checkPhasedLibrary schema entries = some library)
     (functionValid : functions.Valid) (procedureValid : procedures.Valid) :
-    (environmentFor functions procedures library).Valid schema :=
-  ⟨functionValid, procedureValid, (Packages.checkPhasedLibrary_sound schemaValid forms built).1⟩
+    (environmentFor functions procedures library).Valid schema := by
+  have typed := (Packages.checkPhasedLibrary_sound schemaValid forms built).1
+  have stable := Packages.buildLibraryFrom_sameValidity Packages.SharedEnvironment.empty_sameValidity
+    (Packages.checkPhasedLibraryFrom_build built)
+  exact ⟨functionValid, procedureValid, typed.applicationTypes stable⟩
 
 def phasedObligations (schema : StateSchema) (entries : List PhasedRoutineEntry) (environment : Environment)
     (shape : Shape) (analysis : Integer.Analysis) (before : Flow)

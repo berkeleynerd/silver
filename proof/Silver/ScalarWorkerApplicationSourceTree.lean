@@ -50,13 +50,13 @@ inductive GuardReads | saved | condition | union (a b : GuardReads)
 
 def GuardReads.render : GuardReads → List String
   | .saved => expectedTokens "Result.Scan.Reads"
-  | .condition => expectedTokens "Condition.Reads.State_Reads"
-  | .union a b => expectedTokens "Packages.Union (" ++ a.render ++ [","] ++ b.render ++ [")"]
+  | .condition => expectedTokens "Condition.Reads"
+  | .union a b => expectedTokens "Scalar_Expressions.Union_Reads (" ++ a.render ++ [","] ++ b.render ++ [")"]
 
-def GuardReads.eval (input : ApplicationScan) (test : Guard.Result) : GuardReads → PackageBindings.StateSet
-  | .saved => input.reads
-  | .condition => test.2.stateReads
-  | .union a b => PackageBindings.stateUnion (a.eval input test) (b.eval input test)
+def GuardReads.eval (input : ApplicationScan) (test : Guard.Result) : GuardReads → ScalarReadEffects.ReadEffect
+  | .saved => input.readEffect
+  | .condition => test.2
+  | .union a b => ScalarReadEffects.unionReads (a.eval input test) (b.eval input test)
 
 inductive ConditionFlow | whenTrue | whenFalse
 

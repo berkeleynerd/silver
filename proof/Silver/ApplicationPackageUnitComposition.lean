@@ -36,13 +36,14 @@ noncomputable def unitCalls (library : Library) (reader : BooleanElaboration.Nat
 
 theorem unit_start (library : Library) (reader : BooleanElaboration.Native.Reader)
     {text : Source} (valid : ValidText text) (exports : ParserState) (info : PackageBindings.Metadata)
+    (positive : 1 ≤ (info.units .packageBody).first)
     (start : ValidCursor text (info.units .packageBody).first) :
     startUnit (library.unitCalls reader) text exports info =
       startUnit (bodyReaders reader (LeafLibraries.model (library.calls reader))) text exports info := by
   let other : UnitCalls := {bodyReaders reader (LeafLibraries.model (library.calls reader)) with
     completionAt := library.completionCall reader}
   change startUnit (library.objects.unit reader library.prior other) text exports info = _
-  rw [library.objects.unit_start reader library.prior other valid exports info start]
+  rw [library.objects.unit_start reader library.prior other valid exports info positive start]
   dsimp +instances only [startUnit, ObjectLibraries.unitModel, bodyReaders, unitReaders, other]
 
 theorem unit_step (library : Library) (reader : BooleanElaboration.Native.Reader)
@@ -80,7 +81,7 @@ theorem package_body_fuel (library : Library) (reader : BooleanElaboration.Nativ
     (start : ValidCursor text (info.units .packageBody).first) (fuel : Nat) :
     packageBodyFuel (library.unitCalls reader) fuel text exports info =
       packageBodyFuel (bodyReaders reader (LeafLibraries.model (library.calls reader))) fuel text exports info := by
-  simp only [packageBodyFuel, library.unit_start reader valid exports info start]
+  simp only [packageBodyFuel, library.unit_start reader valid exports info ((typed.2.2.1 .packageBody).1) start]
   split
   · rfl
   · rename_i state entered

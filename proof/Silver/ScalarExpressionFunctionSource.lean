@@ -200,8 +200,11 @@ theorem localHeader_layout {text : Source} {outer : ParserState} {arguments : Bo
     simpa only [ArrayBindings.booleanAnalysis, noBooleanArrays, List.any_nil, List.find?_nil, Bool.false_or]
       using scalarBooleans
   have sameCaller : callerAt ctx = localCaller signature.formals := by
+    have noValidity : ctx.argumentEffectsAllowed = false := by
+      change (ctx.hasArguments || false) = false
+      simp only [noArguments, Bool.false_or]
     unfold callerAt
-    rw [noArguments, shape, integerLayout, booleanLayout]
+    rw [noArguments, shape, integerLayout, booleanLayout, noValidity]
     rfl
   refine ⟨sameCaller, ?_⟩
   rw [initialFlow_declared ctx noArguments rfl, integerLayout]

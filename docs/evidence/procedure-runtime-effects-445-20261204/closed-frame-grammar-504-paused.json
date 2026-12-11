@@ -1,0 +1,88 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261205T003850-f6cd2c554525",
+      "commit": "dab7b06d6f84e40292651dfd881a5c028cbb753b",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 586.981557909,
+      "cpu_affinity": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 6,
+          "automatic": 6,
+          "requested": 6
+        },
+        "workers": {
+          "actual": 6,
+          "automatic": 6,
+          "requested": 6
+        }
+      },
+      "targets": [
+        "Silver.PackageRoutineSafety",
+        "Silver.PredicateGrammar",
+        "Silver.PredicateNativeLibraries",
+        "Silver.PredicateNativeModel",
+        "Silver.PredicateQualifiedValidity"
+      ],
+      "input_files_matched_to_commit": 2669,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261205T003850-f6cd2c554525/wrapper.log.gz",
+          "content_sha256": "ef5c0655248dea24f60c8d5f6633803c233817be7075ee922684397547f0e85a",
+          "gzip_sha256": "24ee1c2ca1abad159342bcdad83fa339ac987fd62606ca5b9fdf099c96781f62"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261205T003850-f6cd2c554525/lean-focused.log.gz",
+          "content_sha256": "72e986db7ced2f08b4405d992020bf940ab289dd5bfb38fd90647ed2f63fe3ca",
+          "gzip_sha256": "8f4622b92f3439ee2bb92e2145b3c3f9e853ee1c76b2501a0651fe9b963d1f8b"
+        },
+        "events.jsonl": {
+          "path": "runs/20261205T003850-f6cd2c554525/events.jsonl.gz",
+          "content_sha256": "5acb5a641e12dc60740aa8f2f66457d55590aac07a73a7f3adab5b3704a9a9e3",
+          "gzip_sha256": "493d3d536927fe47ff445057086bbf20baf1376e4ede322a3721918acd37ab14"
+        }
+      },
+      "errors": [
+        "error: Silver/PredicateQualifiedValidity.lean:23:16: Unknown identifier `queryText`",
+        "error: Silver/PredicateQualifiedValidity.lean:23:26: Unknown identifier `procedureContext`",
+        "error: Silver/PredicateQualifiedValidity.lean:24:16: Unknown identifier `queryText`",
+        "error: Silver/PredicateQualifiedValidity.lean:24:26: Unknown identifier `boundContext`",
+        "error: Silver/PredicateQualifiedValidity.lean:25:16: Unknown identifier `queryText`",
+        "error: Silver/PredicateQualifiedValidity.lean:25:27: Unknown identifier `boundContext`",
+        "error: Silver/PredicateQualifiedValidity.lean:26:16: Unknown identifier `queryText`",
+        "error: Silver/PredicateQualifiedValidity.lean:26:26: Unknown identifier `procedureContext`",
+        "error: Silver/PredicateQualifiedValidity.lean:27:16: Unknown identifier `queryText`",
+        "error: Silver/PredicateQualifiedValidity.lean:27:27: Unknown identifier `procedureContext`",
+        "error: Silver/PredicateQualifiedValidity.lean:25:26: expected structure",
+        "error: Silver/PredicateQualifiedValidity.lean:27:26: expected structure",
+        "error: Silver/ProcedureNameConditionCursors.lean:55:13: Type mismatch",
+        "error: Silver/ProcedureNameConditionCursors.lean:144:108: Application type mismatch: The argument",
+        "error: Silver/PredicateNativeModel.lean:161:4: unsolved goals",
+        "error: Silver/PredicateNativeModel.lean:159:2: unsolved goals",
+        "error: Silver/PredicateNativeModel.lean:162:80: unexpected token ')'; expected command",
+        "error: Silver/ComposeBooleanArrayTrace.lean:251:10: Type mismatch: After simplification, term",
+        "error: Silver/PredicateFunctionCallMeaning.lean:183:8: Type mismatch: After simplification, term",
+        "error: Silver/PackageDefinitions.lean:54:85: Invalid field `procedureSignature`: The environment does not contain `Silver.Packages.RoutineSignature.procedureSignature`, so it is not possible to project the field `procedureSignature` from an expression",
+        "error: Silver/PackageDefinitions.lean:63:77: Invalid field `procedureSignature`: The environment does not contain `Silver.Packages.RoutineSignature.procedureSignature`, so it is not possible to project the field `procedureSignature` from an expression",
+        "error: Silver/PackageDefinitions.lean:66:8: declaration uses `sorry`",
+        "error: Silver/PackageDefinitions.lean:90:8: declaration uses `sorry`",
+        "error: Silver/PackageDefinitions.lean:101:8: declaration uses `sorry`"
+      ]
+    }
+  ]
+}

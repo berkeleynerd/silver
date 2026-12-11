@@ -19,7 +19,8 @@ noncomputable def packedStart (declarations : PackedDeclarations) (other : Appli
     (sources : ApplicationUnits.Bundle) (exports : ParserState) (info : PackageBindings.Metadata) : ScanResult :=
   let helpers := DeclarationLibraries.model (bodyHelpers other)
   let text := textOf sources
-  let state := declarations text (argumentFrame helpers sources exports info) (contextClauses helpers sources info).argumentsWith info
+  let arg := PackageMain.argumentFrame (MainPhysical.packedCalls other sources exports info) sources exports info
+  let state := declarations text arg (decide (arg.dynamicFirst ≠ 0)) info
   let frame := {state with position := helpers.takeToken text state.position (.word "begin")}
   ⟨frame, frame.assignedInFunctions, false⟩
 
@@ -43,9 +44,8 @@ theorem packed_main_calls (lib : PhysicalLibrary) (declarations : PackedDeclarat
     {prior : Prefix} {library : RoutineLibrary} (locals : prior.locals = [])
     (prefixReady : PackageNative.PrefixFacts info prior library) (ambient : ApplicationNative.Locals)
     (declaration :
-      let helpers := DeclarationLibraries.model (bodyHelpers other)
-      let arg := argumentFrame helpers sources specification.exports info
-      arg.position ≠ 0 → declarations (textOf sources) arg (contextClauses helpers sources info).argumentsWith info =
+      let arg := PackageMain.argumentFrame (MainPhysical.packedCalls other sources specification.exports info) sources specification.exports info
+      arg.position ≠ 0 → declarations (textOf sources) arg (decide (arg.dynamicFirst ≠ 0)) info =
         PackageMain.declared (MainPhysical.packedCalls other sources specification.exports info) sources specification.exports info) :
     PackageMain.invoke (packedCalls lib.toPhysicalWorkers declarations other sources specification.exports info)
         ambient sources specification.exports info =
@@ -61,7 +61,7 @@ theorem packed_main_calls (lib : PhysicalLibrary) (declarations : PackedDeclarat
   · intro arg started
     have state : PackageMain.entered original sources specification.exports info = start.state :=
       MainPhysical.entered_eq (bodyHelpers other) valid (MainPhysical.packedTail other sources specification.exports info)
-        specification.exports info arg
+        specification.exports info (specificationArgumentAbsent specified) arg
     have physical : (packedStart declarations other sources specification.exports info).state = start.state :=
       (congrArg (fun s : ParserState => {s with position := helpers.takeToken (textOf sources) s.position (.word "begin")})
         (declaration arg)).trans state

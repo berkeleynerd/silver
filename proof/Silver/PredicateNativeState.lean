@@ -36,6 +36,9 @@ structure Context where
   contextFirst : Nat := 1
   packageFirst : Nat := 0
   packageAfter : Nat := 0
+  ioHidden : Bool := false
+  argumentsHidden : Bool := false
+  procedureEffects : Bool := false
   deriving DecidableEq, Repr
 
 def Context.arrayTable (context : Context) : ArrayBindings.Table :=
@@ -46,7 +49,8 @@ def Context.model (context : Context) : ParseContext :=
     context.declarationCount, context.arrayNames, context.subtypeHiding, context.booleanNames,
     context.trueHidden, context.falseHidden, context.elaborating, context.maskFirst, context.maskAfter,
     context.pure, context.integerHidden, context.arrayTypes,
-    context.contextFirst, context.packageFirst, context.packageAfter⟩
+    context.contextFirst, context.packageFirst, context.packageAfter,
+    context.ioHidden, context.argumentsHidden, context.procedureEffects⟩
 
 def ValidContext (text : Source) (context : Context) : Prop :=
   Compose.Expressions.ValidNames text context.names ∧

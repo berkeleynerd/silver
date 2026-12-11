@@ -196,7 +196,7 @@ def afterIteration (calls : Calls) (source : Input) (iteration : Iteration) (wid
   let facts := if iteration.bounds.isEmpty then source.input.scan.facts
     else {widened with path := if iteration.definite then inside.scan.facts.path
       else calls.pathJoin source.input.scan.facts.path inside.scan.facts.path}
-  {iteration.value with scan := {inside.scan with facts}, reads := inside.reads, writes := inside.writes}
+  {inside with scan := {inside.scan with facts}, allowProcedureCalls := iteration.value.allowProcedureCalls}
 
 def forStatement (calls : Calls) (source : Input) (afterFor : Nat) : ApplicationScan :=
   match forHeader calls source afterFor with

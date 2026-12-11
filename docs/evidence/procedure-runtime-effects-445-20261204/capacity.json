@@ -1,0 +1,43 @@
+{
+  "reference": 258868079,
+  "delta": {
+    "routine_inventory": 93184,
+    "combined_writes": 4050708,
+    "external_names": 368640,
+    "prefixes": 108480,
+    "runtime_posts": 72960,
+    "no_effect": 148480,
+    "no_effect_prefix": 57822,
+    "package_image_prefix": 104832,
+    "concatenation_vc_prefix": 103194,
+    "fixed_runtime": 65536
+  },
+  "new_envelope": 264041915,
+  "headroom": 4393541,
+  "joint_hidden": [
+    183254400,
+    {
+      "P": 21,
+      "K": 219,
+      "C": 1010
+    }
+  ],
+  "maxima_prefix": {
+    "no_effect": [
+      57822,
+      419
+    ],
+    "image": [
+      104832,
+      416
+    ]
+  },
+  "source_counts": {
+    "127": 3960,
+    "128": 3991,
+    "129": 4022,
+    "130": 4053,
+    "131": 4084,
+    "132": 4115
+  }
+}

@@ -1,6 +1,7 @@
 module
 
 public import Silver.ProcedureDeclarationBodyNative
+public import Silver.ProcedureDeclarationModel
 
 @[expose] public section
 
@@ -64,9 +65,9 @@ structure BodyFinishImports (calls : Calls) (text : Source) (outer frame : Parse
       Named.equalName text first after parts.endFirst parts.endAfter
   append : bodyRejected modelCalls text outer first after parts = false →
     calls .appendProcedure frame.procedures ⟨first, after, frame.firstProcedureParameter,
-      frame.procedures.parameters.length - frame.firstProcedureParameter + 1⟩ =
+      procedureFormalCount frame, {}⟩ =
     ProcedureBindings.append frame.procedures ⟨first, after, frame.firstProcedureParameter,
-      frame.procedures.parameters.length - frame.firstProcedureParameter + 1⟩
+      procedureFormalCount frame, {}⟩
   hide : bodyRejected modelCalls text outer first after parts = false →
     calls .hideName text outer.hiding first after = hideName text outer.hiding first after
   nameIs : bodyRejected modelCalls text outer first after parts = false → ∀ operation : Names.Operation,
@@ -102,20 +103,21 @@ structure BodyImports (calls : Calls) (text : Source) (outer frame : ParserState
     (first after : Nat) (arguments : Bool) : Prop where
   locals : calls .functionLocals text frame arguments = functionLocals text frame arguments
   inputFrame : let locals := functionLocals text frame arguments
-    locals.position ≠ 0 → calls .procedureInputFrame text locals = procedureInputFrame text locals
-  beginToken : let locals := functionLocals text frame arguments; let bound := procedureInputFrame text locals
+    locals.position ≠ 0 → procedureFormalCount frame ≠ 0 →
+    calls .procedureInputFrame text locals = procedureInputFrame text locals
+  beginToken : let locals := functionLocals text frame arguments; let bound := procedureSourceBound text frame arguments
     locals.position ≠ 0 → bound.position ≠ 0 →
     calls .take text bound.position (.fixed "begin" true) = fixedAfter text bound.position "begin" true
-  prefixReady : let locals := functionLocals text frame arguments; let bound := procedureInputFrame text locals
-    locals.position ≠ 0 → bound.position ≠ 0 →
+  prefixReady : let locals := functionLocals text frame arguments; let bound := procedureSourceBound text frame arguments
+    locals.position ≠ 0 → bound.position ≠ 0 → procedureFormalCount frame ≠ 0 →
     calls .procedurePrefix text (bodyStart text bound) locals.scalarNames.length =
       procedurePrefix text (bodyStart text bound) locals.scalarNames.length
-  parts : let locals := functionLocals text frame arguments; let bound := procedureInputFrame text locals
-    let start := bodyStart text bound; let ready := procedurePrefix text start locals.scalarNames.length
+  parts : let locals := functionLocals text frame arguments; let bound := procedureSourceBound text frame arguments
+    let start := bodyStart text bound; let ready := procedureSourceReady text frame arguments
     locals.position ≠ 0 → bound.position ≠ 0 → ready.position ≠ 0 →
       BodyPartsImports calls text frame locals start ready
-  finish : let locals := functionLocals text frame arguments; let bound := procedureInputFrame text locals
-    let start := bodyStart text bound; let ready := procedurePrefix text start locals.scalarNames.length
+  finish : let locals := functionLocals text frame arguments; let bound := procedureSourceBound text frame arguments
+    let start := bodyStart text bound; let ready := procedureSourceReady text frame arguments
     locals.position ≠ 0 → bound.position ≠ 0 → ready.position ≠ 0 →
       BodyFinishImports calls text outer frame first after (bodyParts modelCalls text frame locals start ready)
 
@@ -134,16 +136,26 @@ theorem procedureBody_imports (calls : Calls) (text : Source) (outer frame : Par
   by_cases localsZero : (functionLocals text frame arguments).position = 0
   · simp only [localsZero, ↓reduceIte]
   · simp only [localsZero, ↓reduceIte]
-    rw [imports.inputFrame localsZero]
-    by_cases boundZero : (procedureInputFrame text (functionLocals text frame arguments)).position = 0
+    let locals := functionLocals text frame arguments
+    let bound := procedureSourceBound text frame arguments
+    let start := bodyStart text bound
+    let ready := procedureSourceReady text frame arguments
+    have inputSame : (if procedureFormalCount frame = 0 then locals else calls .procedureInputFrame text locals) = bound := by
+      by_cases bare : procedureFormalCount frame = 0
+      · exact (ite_eq_left bare).trans (ite_eq_left bare).symm
+      · exact (ite_eq_right bare).trans ((imports.inputFrame localsZero bare).trans (ite_eq_right bare).symm)
+    have modelBound : (if procedureFormalCount frame = 0 then locals else procedureInputFrame text locals) = bound := rfl
+    rw [inputSame, modelBound]
+    by_cases boundZero : bound.position = 0
     · simp only [boundZero, ↓reduceIte]
     · simp only [boundZero, ↓reduceIte]
-      rw (transparency := .default) [imports.beginToken localsZero boundZero,
-        imports.prefixReady localsZero boundZero]
-      let locals := functionLocals text frame arguments
-      let bound := procedureInputFrame text locals
-      let start := bodyStart text bound
-      let ready := procedurePrefix text start locals.scalarNames.length
+      rw (transparency := .default) [imports.beginToken localsZero boundZero]
+      have prefixSame : (if procedureFormalCount frame = 0 then start else calls .procedurePrefix text start locals.scalarNames.length) = ready := by
+        by_cases bare : procedureFormalCount frame = 0
+        · exact (ite_eq_left bare).trans (ite_eq_left bare).symm
+        · exact (ite_eq_right bare).trans ((imports.prefixReady localsZero boundZero bare).trans (ite_eq_right bare).symm)
+      have modelReady : (if procedureFormalCount frame = 0 then start else procedurePrefix text start locals.scalarNames.length) = ready := rfl
+      rw (transparency := .default) [prefixSame, modelReady]
       change (if ready.position = 0 then invalidState else
         bodyFinish calls text outer frame first after (bodyParts calls text frame locals start ready)) =
         (if ready.position = 0 then invalidState else

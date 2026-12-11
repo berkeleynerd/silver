@@ -136,7 +136,7 @@ def metadata_envelope() -> int:
             + (5 * 32 + 12) * 160 + 1024)
 
 
-def subprogram_envelope() -> int:
+def subprogram_common_envelope() -> int:
     # Functions and procedures share the source-bound entity budget. Each
     # resolved call head owns two disjoint source bytes, including bare package
     # functions and nested calls. Writable actuals keep their copy-back charge.
@@ -144,7 +144,8 @@ def subprogram_envelope() -> int:
     # opening delimiter and payload byte, so the same maxima cover #392.
     # Charge output initialization separately instead of relying on overlap
     # with the older flow allowance. See scalar-procedures-report-capacity.md.
-    subprograms = SOURCE_BYTES // 32
+    # A zero-formal wrapper can occupy 29 bytes: procedure b is begin a;end b;
+    subprograms = SOURCE_BYTES // 29
     calls = SOURCE_BYTES // 2
     # Charge Integer inputs independently: nested Boolean actuals can contain
     # comparisons, so the old joint root/input charge alone no longer suffices.
@@ -162,26 +163,49 @@ def subprogram_envelope() -> int:
             + outputs * FLOW_RECORD_BYTES + 2 * SOURCE_BYTES
             + writable_actuals * (FLOW_RECORD_BYTES + SOURCE_BYTES) + SOURCE_BYTES
             + formal_advisories * FLOW_RECORD_BYTES + SOURCE_BYTES
-            + input_conversions * MAIN_RECORD_BYTES)
+            + input_conversions * MAIN_RECORD_BYTES
+            # At most two post-bearing output APIs per owned caller, plus
+            # Main's single argument acquisition. No-effect warnings belong to
+            # declared procedures; all routine counts conservatively qualify.
+            + (2 * (subprograms + 1) + 1) * 256
+            + subprograms * FLOW_RECORD_BYTES + SOURCE_BYTES
+            + METADATA_BYTES)
 
+
+def subprogram_envelope() -> int:
+    # Four output ghosts plus the File_System abstract state. The latter is a
+    # conservative count, not an accepted diagnostic schema. Package reports
+    # use the joint private/external product below instead of adding this term.
+    external_outputs = 5
+    hidden = external_outputs * (SOURCE_BYTES // 2) * (768 + 32)
+    callee_names = 2 * external_outputs * SOURCE_BYTES
+    return subprogram_common_envelope() + hidden + callee_names
 
 
 def package_envelope() -> int:
     # Disjoint original source charge: five package-name occurrences,
     # declaration+write occurrence per writable state, and each source call.
     # See docs/bounded-library-packages-report-capacity.md.
-    hidden = max(states * ((SOURCE_BYTES - 5 * name - 9 * states) // 2) * (768 + 2 * name)
+    hidden = max((states + 5) * ((SOURCE_BYTES - 5 * name - 9 * states) // 2) * (768 + 2 * name)
                  for name in range(1, SOURCE_BYTES // 5 + 1)
                  for states in range((SOURCE_BYTES - 5 * name) // 9 + 1))
     names = SOURCE_BYTES ** 2 // 2 + 2 * (SOURCE_BYTES ** 2 // 9)
     ordinary_prefixes = max(2 * name * (7 * (SOURCE_BYTES - 5 * name) + 189)
                             for name in range(1, SOURCE_BYTES // 5 + 1))
-    metadata_prefixes = 40 * (SOURCE_BYTES ** 2 // (4 * 5 * 32))
+    metadata_prefixes = 40 * (SOURCE_BYTES ** 2 // (4 * 5 * 29))
     # The common subprogram bound now includes the larger nested-call edge
     # count. Each reassociation warning adds only its source filename prefix.
     reassociation_prefixes = OPERATOR_LIMIT * (SOURCE_BYTES // 5)
-    return (subprogram_envelope() + hidden + names + ordinary_prefixes
-            + metadata_prefixes + reassociation_prefixes + METADATA_BYTES)
+    external_names = 5 * (SOURCE_BYTES // 2) * 32 + 2 * 5 * SOURCE_BYTES
+    no_effect_prefixes = max(2 * name * ((SOURCE_BYTES - 5 * name) // 29)
+                             for name in range(1, SOURCE_BYTES // 5 + 1))
+    image_prefixes = max(2 * name * ((SOURCE_BYTES - 5 * name) // 16)
+                        for name in range(1, SOURCE_BYTES // 5 + 1))
+    concatenation_prefixes = 2 * OPERATOR_LIMIT * (SOURCE_BYTES // 5)
+    return (subprogram_common_envelope() + hidden + names + external_names
+            + ordinary_prefixes + metadata_prefixes + reassociation_prefixes
+            + no_effect_prefixes + image_prefixes + concatenation_prefixes
+            + METADATA_BYTES)
 
 
 def dense_report() -> str:
@@ -232,8 +256,8 @@ class CapacityEnvelopeTests(unittest.TestCase):
         index.update(rule="VC_INDEX_CHECK", message={"text": "index check proved"})
         self.assertLessEqual(embedded_record_bytes(index), MAIN_RECORD_BYTES)
         self.assertEqual(main_envelope(), 31_886_848)
-        self.assertEqual(subprogram_envelope(), 54_482_432)
-        self.assertEqual(package_envelope(), 258_868_079)
+        self.assertEqual(subprogram_envelope(), 63_095_552)
+        self.assertEqual(package_envelope(), 264_041_915)
         self.assertEqual(metadata_envelope(), 55_712)
         self.assertLessEqual(metadata_envelope(), METADATA_BYTES)
         specification = (ROOT / "src/silver_library_reports.ads").read_text()
@@ -259,14 +283,20 @@ class CapacityEnvelopeTests(unittest.TestCase):
         self.assertEqual(embedded_record_bytes(record), 526)
         # Qualified state dot and indexed trace suffix add three fixed bytes.
         self.assertLessEqual(embedded_record_bytes(record) + 3, 768)
-        maximum = max((states * calls * (768 + 2 * name), name, states, calls)
+        maximum = max(((states + 5) * calls * (768 + 2 * name), name, states, calls)
                       for name in range(1, SOURCE_BYTES // 5 + 1)
                       for states in range((SOURCE_BYTES - 5 * name) // 9 + 1)
                       for calls in [(SOURCE_BYTES - 5 * name - 9 * states) // 2])
-        self.assertEqual(maximum, (179_203_692, 17, 223, 1002))
+        self.assertEqual(maximum, (183_254_400, 21, 219, 1010))
         prefixes = max((2 * name * (7 * (SOURCE_BYTES - 5 * name) + 189), name)
                        for name in range(1, SOURCE_BYTES // 5 + 1))
         self.assertEqual(prefixes, (11_899_384, 412))
+        no_effect = max((2 * name * ((SOURCE_BYTES - 5 * name) // 29), name)
+                        for name in range(1, SOURCE_BYTES // 5 + 1))
+        image = max((2 * name * ((SOURCE_BYTES - 5 * name) // 16), name)
+                    for name in range(1, SOURCE_BYTES // 5 + 1))
+        self.assertEqual(no_effect, (57_822, 419))
+        self.assertEqual(image, (104_832, 416))
 
     def test_subprogram_record_allowances_exclude_separately_charged_names(self) -> None:
         initialization = maximal_retained_record(flow=True)
@@ -281,6 +311,10 @@ class CapacityEnvelopeTests(unittest.TestCase):
         unused_output.update(rule="INEFFECTIVE", severity="warning", message={"text":
             '"" is set by "" but not used after the call'})
         self.assertLessEqual(embedded_record_bytes(unused_output), FLOW_RECORD_BYTES)
+        no_effect = maximal_retained_record(flow=True)
+        no_effect.update(file=".ads", tracefile="__flow__2147483647.trace",
+                         message={"text": 'subprogram "" has no effect'})
+        self.assertLessEqual(embedded_record_bytes(no_effect), FLOW_RECORD_BYTES)
         for rule, message in (
                 ("INOUT_ONLY_READ", '"" is not modified, could be IN'),
                 ("UNUSED_INITIAL_VALUE", 'unused initial value of ""')):

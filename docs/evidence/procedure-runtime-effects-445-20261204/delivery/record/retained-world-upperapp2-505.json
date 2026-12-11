@@ -1,0 +1,70 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T142202-1ff1868344e8",
+      "commit": "6b4de34e1a15e7c1d9f009dc3d20fc3689a771fe",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 136.918667489,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ApplicationPackageOriginalAssurance",
+        "Silver.ApplicationPackageOriginalToolAssurance",
+        "Silver.ApplicationPackageRoutineFooterEffects",
+        "Silver.ApplicationStringBoundsExecution",
+        "Silver.ApplicationSummaryAssurance",
+        "Silver.PackageSummaryLibrarySafety",
+        "Silver.PackageWorldWitness",
+        "Silver.ScalarCallMixedBooleanExecution",
+        "Silver.ScalarCallMixedExecution",
+        "Silver.ScalarCallPackageLibrary",
+        "Silver.ScalarExpressionFunctionPackageLibrary"
+      ],
+      "input_files_matched_to_commit": 2671,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T142202-1ff1868344e8/wrapper.log.gz",
+          "content_sha256": "70994391d25d9d71203bb09c0cb87384a077112a87b53afd802473475ddd98c6",
+          "gzip_sha256": "7d2c129c4861020a1ee4ee003b039b965655edf47b1244165158542bd1bb9d56"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T142202-1ff1868344e8/lean-focused.log.gz",
+          "content_sha256": "e25c54beada9528ab3be5fa442678b14385871c4d0f36f523a748cab2a11f606",
+          "gzip_sha256": "4f0da6e5ea8a761c2b49e4ece2dcfdb9017ca6b896c8674f77b63d892b2fe09f"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T142202-1ff1868344e8/events.jsonl.gz",
+          "content_sha256": "52c041feba3f02d058f551cb2ce222adce8e661826306f258bb2213b978e52fa",
+          "gzip_sha256": "299c7ad4d1ce2b26eba48d8bc5641c202ae00e51d99c4518b589e68a823eca1a"
+        }
+      },
+      "errors": [
+        "error: Silver/ApplicationPackageRoutineEffects.lean:149:60: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: Silver/ApplicationPackageRoutineEffects.lean:228:4: Type mismatch: After simplification, term"
+      ]
+    }
+  ]
+}

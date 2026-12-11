@@ -558,7 +558,111 @@ after Boolean-chain tokens as the specification describes. The complete
 and [slice rules](../language.md#common-string-expressions) include null slices
 and the other restrictions.
 
-## 12 Diagnose a rejected program and continue learning
+## 12 Extract a procedure that prints
+
+The [#445 delivery account](procedure-runtime-effects.md#delivery-assurance-and-validation)
+records successful Linux proof, build and execution of both lessons below,
+including their output and status, alongside complete feature assurance and
+independent delivery acceptance. Earlier macOS evidence retains its original scope.
+
+A procedure can give a repeated action a name. Its inputs are ordinary values;
+the caller does not need to supply an artificial output parameter just so the
+helper can print. Save this program:
+
+```sh
+cat > "$silver_lessons/helpers.adb" <<'ADA'
+with Silver_IO;
+procedure Main is
+   pragma SPARK_Mode (On);
+   procedure Show (Value : in Integer) is
+   begin
+      Silver_IO.Put_Line ("Value:" & Integer'Image (Value));
+   end Show;
+   procedure Heading is
+   begin
+      Silver_IO.Put_Line ("Two values");
+   end Heading;
+begin
+   Heading;
+   Show (3);
+   Show (Value => -4);
+end Main;
+ADA
+silver run "$silver_lessons/helpers.adb"
+```
+
+Expected application output:
+
+```text
+Two values
+Value: 3
+Value:-4
+```
+
+`Integer'Image` adds a leading space for nonnegative values and a minus sign for
+negative values. `Heading` has no parameters: Ada writes both its declaration
+and its call without `()`. Declare a helper before another helper that calls it.
+An `in` parameter cannot be assigned. The body is checked for every value of its
+parameter type, including when the procedure is unused. A call with a small
+number does not justify unguarded arithmetic over a full `Integer` parameter.
+
+This procedure frame has scalar locals and the currently supported input types.
+It cannot read an outer Main object or accept a String parameter. Pass scalar
+values explicitly; the helper can form its output with literals, concatenation
+and `Integer'Image`.
+
+### Check argument validity inside a helper
+
+A helper can inspect the existing immutable command-line input world. The
+argument initializer remains written in Main:
+
+```sh
+cat > "$silver_lessons/helper-input.adb" <<'ADA'
+with Silver_IO;
+with Silver_Arguments;
+procedure Main is
+   pragma SPARK_Mode (On);
+   Input : constant String := Silver_Arguments.First_Or_Default ("guest");
+   procedure Report is
+   begin
+      if Silver_Arguments.Input_Is_Valid then
+         Silver_IO.Put_Line ("Input accepted");
+      else
+         Silver_Arguments.Reject;
+      end if;
+   end Report;
+begin
+   Report;
+   if Silver_Arguments.Input_Is_Valid then
+      Silver_IO.Put_Line ("Main continues");
+   end if;
+end Main;
+ADA
+silver compile "$silver_lessons/helper-input.adb"
+```
+
+Use the printed executable path to run it without an argument or with one
+printable argument, as in section 3. Expected output in both cases is:
+
+```text
+Input accepted
+Main continues
+```
+
+With two arguments it emits nothing and returns status 1. `Reject` returns to
+its caller; it does not exit the program. The second output is safe because its
+own guard excludes invalid input. Removing that guard is rejected, even though
+`Report` already rejected the invalid input. An empty `Put ("")` still makes an
+output call and requests a flush, so it also needs that protection.
+
+A plain Boolean parameter carrying `Input_Is_Valid` does not retain a validity
+proof. Query validity in the helper or guard the call in Main. If a Main call
+transitively uses validity or rejection, write the argument initializer even
+when that call appears in an empty loop or unreachable branch. An unused helper
+alone does not require the initializer. Each unit still needs its own runtime
+context clauses.
+
+## 13 Diagnose a rejected program and continue learning
 
 When experimenting, run `silver check` first. A rejection currently says
 `Rejected: source is outside the Silver catalogue.` without a line number or

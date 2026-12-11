@@ -12,23 +12,24 @@ the remaining constructors have no package execution meaning. -/
 namespace Silver.Packages
 open ScalarFunctions (Frame Value Actual Target)
 open Predicate (Statement)
+open ScalarProcedures (World)
 
 structure SharedEnvironment where
   signatures : List RoutineSignature
   functions : Nat → Frame → List Value → Value
-  procedures : Nat → Frame → List Value → Frame × List Value
+  procedures : Nat → World → Frame → List Value → Frame × List Value
 
 def SharedEnvironment.empty : SharedEnvironment :=
-  ⟨[], fun _ _ _ => .integer 0, fun _ globals _ => (globals, [])⟩
+  ⟨[], fun _ _ _ => .integer 0, fun _ _ globals _ => (globals, [])⟩
 
-def SharedState.actuals (state : SharedState) (layout : FrameLayout)
+def SharedState.actuals (state : SharedState) (world : World) (layout : FrameLayout)
     (actuals : List Actual) : List Value :=
-  ScalarFunctions.evaluateActuals (scalarState (state.view layout)) actuals
+  ScalarFunctions.evaluateActuals (scalarState (state.view layout) world) actuals
 
-def SharedState.functionAssignment (environment : SharedEnvironment) (layout : FrameLayout)
+def SharedState.functionAssignment (environment : SharedEnvironment) (world : World) (layout : FrameLayout)
     (state : SharedState) (assignment : ScalarFunctions.Assignment) : SharedState :=
   let value := environment.functions assignment.call.callee state.globals
-    (state.actuals layout assignment.call.actuals)
+    (state.actuals world layout assignment.call.actuals)
   state.write (layout.place (ScalarProcedures.targetCell assignment.target)) value
 
 /-- The tuple has already been computed. No actual expression is reevaluated
@@ -39,17 +40,17 @@ def copySharedOutputs (layout : FrameLayout) : List Target → List Value → Sh
         (state.write (layout.place (ScalarProcedures.targetCell target)) value)
   | _, _, state => state
 
-def SharedState.procedureCall (environment : SharedEnvironment) (layout : FrameLayout)
+def SharedState.procedureCall (environment : SharedEnvironment) (world : World) (layout : FrameLayout)
     (state : SharedState) (call : ScalarProcedures.Call) : SharedState :=
   match resolveProcedure environment.signatures call with
   | none => state
   | some resolved =>
-      let returned := environment.procedures call.callee state.globals
-        (state.actuals layout resolved.actuals.inputs)
+      let returned := environment.procedures call.callee world state.globals
+        (state.actuals world layout resolved.actuals.inputs)
       copySharedOutputs layout resolved.actuals.outputs returned.2 {state with globals := returned.1}
 
 mutual
-  def executeSharedStatement (environment : SharedEnvironment) (layout : FrameLayout)
+  def executeSharedStatement (environment : SharedEnvironment) (world : World) (layout : FrameLayout)
       (state : SharedState) (statement : Statement) : SharedState :=
     let frame := state.view layout
     match statement with
@@ -57,27 +58,27 @@ mutual
     | .scalarAssign update => state.write (layout.place (.integer update.target))
         (.integer (update.value.evaluate frame.integers))
     | .booleanAssign update => state.write (layout.place (.boolean update.target))
-        (.boolean (update.value.evaluate Bindings.emptyValues [] true frame.integers frame.booleans))
-    | .callAssign update => state.functionAssignment environment layout update
-    | .procedureCall call => state.procedureCall environment layout call
+        (.boolean (update.value.evaluate Bindings.emptyValues world.input world.valid frame.integers frame.booleans))
+    | .callAssign update => state.functionAssignment environment world layout update
+    | .procedureCall call => state.procedureCall environment world layout call
     | .choice condition yes no =>
-        if condition.evaluate Bindings.emptyValues [] true frame.integers frame.booleans
-        then executeSharedStatements environment layout state yes
-        else executeSharedStatements environment layout state no
+        if condition.evaluate Bindings.emptyValues world.input world.valid frame.integers frame.booleans
+        then executeSharedStatements environment world layout state yes
+        else executeSharedStatements environment world layout state no
     | .forLoop index reverse lower upper body =>
         (Integer.iterationValues reverse (lower.evaluate frame.integers) (upper.evaluate frame.integers)).foldl
           (fun current value =>
             let place := layout.place (.integer index)
             let before := current.read place
-            let result := executeSharedStatements environment layout (current.write place (.integer value)) body
+            let result := executeSharedStatements environment world layout (current.write place (.integer value)) body
             result.write place before) state
     | _ => state
   termination_by sizeOf statement
-  def executeSharedStatements (environment : SharedEnvironment) (layout : FrameLayout)
+  def executeSharedStatements (environment : SharedEnvironment) (world : World) (layout : FrameLayout)
       (state : SharedState) : List Statement → SharedState
     | [] => state
-    | statement :: rest => executeSharedStatements environment layout
-        (executeSharedStatement environment layout state statement) rest
+    | statement :: rest => executeSharedStatements environment world layout
+        (executeSharedStatement environment world layout state statement) rest
   termination_by statements => sizeOf statements
 end
 
@@ -172,13 +173,13 @@ theorem inferStatementEffects_loop {earlier : EffectEnvironment} {layout : Frame
 /-- The public body inference rejects every expression and statement form not
 selected for package scalar bodies before exposing its summary. -/
 def inferBodyEffects (earlier : EffectEnvironment) (layout : FrameLayout)
-    (body : List Statement) : Option Effects :=
-  if ScalarProcedures.scalarStatements body then inferStatementsEffects earlier layout body else none
+    (body : List Statement) (validityAllowed : Bool := false) : Option Effects :=
+  if ScalarProcedures.frameStatements [] body validityAllowed then inferStatementsEffects earlier layout body else none
 
 theorem inferBodyEffects_scalar {earlier : EffectEnvironment} {layout : FrameLayout}
-    {body : List Statement} {effects : Effects}
-    (inferred : inferBodyEffects earlier layout body = some effects) :
-    ScalarProcedures.scalarStatements body = true := by
+    {body : List Statement} {effects : Effects} {validityAllowed : Bool}
+    (inferred : inferBodyEffects earlier layout body validityAllowed = some effects) :
+    ScalarProcedures.frameStatements [] body validityAllowed = true := by
   unfold inferBodyEffects at inferred
   split at inferred
   · assumption
@@ -227,8 +228,8 @@ def SharedEnvironment.RespectsEffects (environment : SharedEnvironment)
     (earlier : EffectEnvironment) : Prop :=
   environment.signatures = earlier.map RoutineEffects.signature ∧
     ∀ identity routine, lookupRoutine earlier identity = some routine →
-      ∀ globals inputs, ChangesOnly routine.effects.writes globals
-        (environment.procedures identity globals inputs).1
+      ∀ world globals inputs, ChangesOnly routine.effects.writes globals
+        (environment.procedures identity world globals inputs).1
 
 theorem SharedEnvironment.empty_respectsEffects : SharedEnvironment.empty.RespectsEffects [] := by
   refine ⟨rfl, ?_⟩
@@ -236,18 +237,18 @@ theorem SharedEnvironment.empty_respectsEffects : SharedEnvironment.empty.Respec
   simp [lookupRoutine] at found
 
 theorem SharedState.procedureCall_changes {environment : SharedEnvironment} {earlier : EffectEnvironment}
-    (previous : environment.RespectsEffects earlier) (layout : FrameLayout) (state : SharedState)
+    (previous : environment.RespectsEffects earlier) (world : World) (layout : FrameLayout) (state : SharedState)
     (call : ScalarProcedures.Call) {effects : Effects}
     (inferred : inferStatementEffects earlier layout (.procedureCall call) = some effects) :
-    ChangesOnly effects.writes state.globals (state.procedureCall environment layout call).globals := by
+    ChangesOnly effects.writes state.globals (state.procedureCall environment world layout call).globals := by
   simp only [inferStatementEffects, Option.bind_eq_some_iff, Option.map_eq_some_iff] at inferred
   obtain ⟨resolved, resolvedFound, routine, known, rfl⟩ := inferred
-  have globals := previous.2 call.callee routine known state.globals
-    (state.actuals layout resolved.actuals.inputs)
+  have globals := previous.2 call.callee routine known world state.globals
+    (state.actuals world layout resolved.actuals.inputs)
   have outputs := copySharedOutputs_changes layout resolved.actuals.outputs
-    (environment.procedures call.callee state.globals (state.actuals layout resolved.actuals.inputs)).2
-    {state with globals := (environment.procedures call.callee state.globals
-      (state.actuals layout resolved.actuals.inputs)).1}
+    (environment.procedures call.callee world state.globals (state.actuals world layout resolved.actuals.inputs)).2
+    {state with globals := (environment.procedures call.callee world state.globals
+      (state.actuals world layout resolved.actuals.inputs)).1}
   have combined := changesOnly_sequence globals outputs
   simp only [SharedState.procedureCall, previous.1, resolvedFound]
   apply changesOnly_mono _ combined
@@ -264,11 +265,11 @@ theorem foldl_globals_changes (writes : List Cell) (step : SharedState → Int �
 
 mutual
   theorem executeSharedStatement_changes {environment : SharedEnvironment} {earlier : EffectEnvironment}
-      (previous : environment.RespectsEffects earlier) (layout : FrameLayout) (state : SharedState)
+      (previous : environment.RespectsEffects earlier) (world : World) (layout : FrameLayout) (state : SharedState)
       (statement : Statement) {effects : Effects}
       (inferred : inferStatementEffects earlier layout statement = some effects) :
       ChangesOnly effects.writes state.globals
-        (executeSharedStatement environment layout state statement).globals := by
+        (executeSharedStatement environment world layout state statement).globals := by
     cases statement with
     | simple item =>
         cases item <;> simp only [inferStatementEffects] at inferred
@@ -299,17 +300,17 @@ mutual
             exact List.mem_append_left _ member
     | procedureCall call =>
         simp only [executeSharedStatement]
-        exact state.procedureCall_changes previous layout call inferred
+        exact state.procedureCall_changes previous world layout call inferred
     | arrayAssign | booleanArrayAssign | reject | arrayLoop => simp [inferStatementEffects] at inferred
     | choice condition yes no =>
         simp only [inferStatementEffects, Option.bind_eq_some_iff, Option.map_eq_some_iff] at inferred
         obtain ⟨left, leftFound, right, rightFound, rfl⟩ := inferred
         simp only [executeSharedStatement]
         split
-        · apply changesOnly_mono _ (executeSharedStatements_changes previous layout state yes leftFound)
+        · apply changesOnly_mono _ (executeSharedStatements_changes previous world layout state yes leftFound)
           intro cell member
           simp [Effects.merge, directEffects, globalCells, member]
-        · apply changesOnly_mono _ (executeSharedStatements_changes previous layout state no rightFound)
+        · apply changesOnly_mono _ (executeSharedStatements_changes previous world layout state no rightFound)
           intro cell member
           simp [Effects.merge, directEffects, globalCells, member]
     | forLoop index reverse lower upper body =>
@@ -319,9 +320,9 @@ mutual
         apply foldl_globals_changes
         intro current value
         have start := current.write_globals layout (.integer index) (.integer value)
-        have bodyBound := executeSharedStatements_changes previous layout
+        have bodyBound := executeSharedStatements_changes previous world layout
           (current.write (layout.place (.integer index)) (.integer value)) body bodyFound
-        have finish := (executeSharedStatements environment layout
+        have finish := (executeSharedStatements environment world layout
           (current.write (layout.place (.integer index)) (.integer value)) body).write_globals
             layout (.integer index) (current.read (layout.place (.integer index)))
         apply changesOnly_trans (changesOnly_trans (changesOnly_mono _ start) (changesOnly_mono _ bodyBound))
@@ -331,11 +332,11 @@ mutual
         · intro cell member; exact List.mem_append_left _ member
   termination_by sizeOf statement
   theorem executeSharedStatements_changes {environment : SharedEnvironment} {earlier : EffectEnvironment}
-      (previous : environment.RespectsEffects earlier) (layout : FrameLayout) (state : SharedState)
+      (previous : environment.RespectsEffects earlier) (world : World) (layout : FrameLayout) (state : SharedState)
       (statements : List Statement) {effects : Effects}
       (inferred : inferStatementsEffects earlier layout statements = some effects) :
       ChangesOnly effects.writes state.globals
-        (executeSharedStatements environment layout state statements).globals := by
+        (executeSharedStatements environment world layout state statements).globals := by
     cases statements with
     | nil =>
         simp only [executeSharedStatements]
@@ -345,9 +346,9 @@ mutual
         obtain ⟨first, firstFound, following, followingFound, rfl⟩ := inferred
         simp only [executeSharedStatements]
         exact changesOnly_sequence
-          (executeSharedStatement_changes previous layout state statement firstFound)
-          (executeSharedStatements_changes previous layout
-            (executeSharedStatement environment layout state statement) rest followingFound)
+          (executeSharedStatement_changes previous world layout state statement firstFound)
+          (executeSharedStatements_changes previous world layout
+            (executeSharedStatement environment world layout state statement) rest followingFound)
   termination_by sizeOf statements
 end
 

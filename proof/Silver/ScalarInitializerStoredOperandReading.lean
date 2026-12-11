@@ -89,7 +89,7 @@ private theorem initializer_zero (s : ParserState) (first after : Nat) (cells : 
 attribute [local irreducible] reachedSource checkInteger checkBoolean NativeInput.callsAt
 
 /-- The invocation reader and the stored declaration checker agree on the
-three Integer result fields used by the native initializer. The current
+four Integer result fields used by the native initializer. The current
 frame supplies the actual mask, callable prefix and physical interval pool. -/
 theorem storedInteger {file ctx state before} {s : Scope} (stored : StoredPrefix file ctx state before)
     (layout : s.layout = localLayout) (first after : Nat) (mask : PackageBindings.NameSpan)
@@ -117,9 +117,10 @@ theorem storedBoolean {file : OriginalFile} {ctx state before} {s : Scope} (orig
     let facts := booleanDeclarationFacts state
     let model := fun f => ArrayBindings.InitializerCells.flow c f before.cells
     let bodies := s.earlier (Packages.initialState ctx.schema)
-    ((NativeInput.callsAt file c s.catalog {mask := mask} facts model bodies (initializerLengths file.prefixBytes c)).boolean p).1.after =
-      NativeBoolean.cursor (checkBoolean ((storedReaders file ctx s state before).booleans c mask)
-        (s.caller ctx before) bodies p (initializerFlow state first after before.cells)) := by
+    let checked := checkBoolean ((storedReaders file ctx s state before).booleans c mask)
+      (s.caller ctx before) bodies p (initializerFlow state first after before.cells)
+    NativeBoolean.observed ((NativeInput.callsAt file c s.catalog {mask := mask} facts model bodies
+      (initializerLengths file.prefixBytes c)).boolean p) = (NativeBoolean.cursor checked, NativeBoolean.queries checked) := by
   let c := initializationContext state first after
   let model := fun f => ArrayBindings.InitializerCells.flow c f before.cells
   let bodies := s.earlier (Packages.initialState ctx.schema)
@@ -127,7 +128,8 @@ theorem storedBoolean {file : OriginalFile} {ctx state before} {s : Scope} (orig
   have read := boolean (file := file) c s.catalog {mask := mask} (booleanDeclarationFacts state) model bodies
     (initializerLengths file.prefixBytes c) env (ScalarMetadata.initial_compatible ..)
     (boolean_declaration_facts_bounded state) p start bound
-  exact read.trans (congrArg NativeBoolean.cursor ((stored_caller stored layout first after).booleanResult
+  exact read.trans (congrArg (fun checked => (NativeBoolean.cursor checked, NativeBoolean.queries checked))
+    ((stored_caller stored layout first after).booleanResult
     ((storedReaders file ctx s state before).booleans c mask) bodies p (initializerFlow state first after before.cells)))
 
 /-- The checker for a text declaration uses exactly the occurrence entries

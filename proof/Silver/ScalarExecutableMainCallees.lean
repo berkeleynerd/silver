@@ -17,9 +17,9 @@ inductive LocalRoutine where
 
 def LocalRoutine.Closed : LocalRoutine → Prop
   | .ordinary d =>
-      (∀ row ∈ d.locals.rows, ClosedDeclaration row) ∧ ClosedBlock d.tail.statements ∧ ClosedInput d.tail.returned.value
+      (∀ row ∈ d.locals.rows, ClosedDeclaration row) ∧ ClosedBlock false d.tail.statements ∧ ClosedInput d.tail.returned.value
   | .procedure d =>
-      (∀ row ∈ d.locals.rows, ClosedDeclaration row) ∧ (∀ row ∈ d.outputs, ClosedInput row.input.value) ∧ ClosedBlock d.statements
+      (∀ row ∈ d.locals.rows, ClosedDeclaration row) ∧ (∀ row ∈ d.outputs, ClosedInput row.input.value) ∧ ClosedBlock true d.statements
   | .expression b => ClosedInput b.result.originalInput.value
 
 /-- The actual chosen declaration determines both the installed callable and

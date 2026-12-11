@@ -1,0 +1,514 @@
+{
+  "captured": "2026-12-04T20:43:00.762634+00:00",
+  "current_last_event": "phase-start",
+  "versions": {
+    "previous": {
+      "commit": "2b4f86622813f2f59c989ff47422549b1914b2bd",
+      "run": "20261202T150232-bff294c5404c",
+      "source_sha256": {
+        "src/silver_output_profile.adb": "e3f9abd9a6508816489718955333430d2b9232d6f32c2f34061ddb045b9cb48b",
+        "src/silver_procedure_bindings.ads": "66904227e5789474c631caa421306975d5e394ae0378d6181fa6c8a50ce5ddfd",
+        "src/silver_names.ads": "20eb7b268611e056c3fba698ec6d946956ebdcf1bd9b57ae680cc9b85afbdd74"
+      },
+      "goals": {
+        "same_parser_procedure_items": {
+          "branch": [
+            {
+              "goal": "def'vc.1",
+              "proved": "true",
+              "attempts": [
+                {
+                  "prover": {
+                    "id": "0",
+                    "name": "altergo",
+                    "version": "1.30-gnatprove",
+                    "timelimit": "60",
+                    "steplimit": "0",
+                    "memlimit": "1000"
+                  },
+                  "result": {
+                    "status": "highfailure"
+                  }
+                },
+                {
+                  "prover": {
+                    "id": "1",
+                    "name": "CVC5",
+                    "version": "0.0.7-gnatprove",
+                    "timelimit": "60",
+                    "steplimit": "0",
+                    "memlimit": "1000"
+                  },
+                  "result": {
+                    "status": "valid",
+                    "steps": "2543"
+                  }
+                },
+                {
+                  "prover": {
+                    "id": "2",
+                    "name": "Z3",
+                    "version": "4.5.1-gnatprove",
+                    "timelimit": "60",
+                    "steplimit": "0",
+                    "memlimit": "1000"
+                  },
+                  "result": {
+                    "status": "valid",
+                    "steps": "8104"
+                  }
+                }
+              ]
+            }
+          ],
+          "root": {
+            "name": "def'vc",
+            "proved": "true"
+          },
+          "xml_goals": 3
+        },
+        "lemma_parser_state_same": {
+          "branch": [
+            {
+              "goal": "def'vc.24",
+              "proved": "true",
+              "attempts": [
+                {
+                  "prover": {
+                    "id": "0",
+                    "name": "altergo",
+                    "version": "1.30-gnatprove",
+                    "timelimit": "60",
+                    "steplimit": "0",
+                    "memlimit": "1000"
+                  },
+                  "result": {
+                    "status": "valid",
+                    "steps": "2721"
+                  }
+                },
+                {
+                  "prover": {
+                    "id": "1",
+                    "name": "CVC5",
+                    "version": "0.0.7-gnatprove",
+                    "timelimit": "60",
+                    "steplimit": "0",
+                    "memlimit": "1000"
+                  },
+                  "result": {
+                    "status": "valid",
+                    "steps": "29397"
+                  }
+                },
+                {
+                  "prover": {
+                    "id": "2",
+                    "name": "Z3",
+                    "version": "4.5.1-gnatprove",
+                    "timelimit": "60",
+                    "steplimit": "0",
+                    "memlimit": "1000"
+                  },
+                  "result": {
+                    "status": "valid",
+                    "steps": "163238"
+                  }
+                }
+              ]
+            }
+          ],
+          "root": {
+            "name": "def'vc",
+            "proved": "true"
+          },
+          "xml_goals": 102
+        }
+      }
+    },
+    "current": {
+      "commit": "dc66332f3a966256744e1fefbdd21ee72c37acef",
+      "run": "20261204T154716-549810d370d8",
+      "source_sha256": {
+        "src/silver_output_profile.adb": "1d937ec24517f79819e9b51f429d9d1edb07caeb8abc04bcb7ade658fcd52e8d",
+        "src/silver_procedure_bindings.ads": "c8b5a885f82decad5cb66e5545b07812e2f0a01e88a02db1efaf097e519bb055",
+        "src/silver_names.ads": "0f8c018cc054164e97348c82ee2b59fb6d774330020fa61bf5b83ba023de819b"
+      },
+      "goals": {
+        "same_parser_procedure_items": {
+          "branch": [
+            {
+              "goal": "def'vc.1",
+              "proved": null,
+              "attempts": [
+                {
+                  "prover": {
+                    "id": "0",
+                    "name": "altergo",
+                    "version": "1.30-gnatprove",
+                    "timelimit": "60",
+                    "steplimit": "0",
+                    "memlimit": "1000"
+                  },
+                  "result": {
+                    "status": "timeout"
+                  }
+                },
+                {
+                  "prover": {
+                    "id": "1",
+                    "name": "CVC5",
+                    "version": "0.0.7-gnatprove",
+                    "timelimit": "60",
+                    "steplimit": "0",
+                    "memlimit": "1000"
+                  },
+                  "result": {
+                    "status": "unknown",
+                    "steps": "5581"
+                  }
+                },
+                {
+                  "prover": {
+                    "id": "2",
+                    "name": "Z3",
+                    "version": "4.5.1-gnatprove",
+                    "timelimit": "60",
+                    "steplimit": "0",
+                    "memlimit": "1000"
+                  },
+                  "result": {
+                    "status": "outofmemory"
+                  }
+                }
+              ]
+            },
+            {
+              "goal": "def'vc.1.0",
+              "proved": null,
+              "attempts": [
+                {
+                  "prover": {
+                    "id": "4",
+                    "name": "CVC5_CE",
+                    "version": "0.0.7-gnatprove",
+                    "timelimit": "10",
+                    "steplimit": "0",
+                    "memlimit": "1000"
+                  },
+                  "result": {
+                    "status": "unknown",
+                    "steps": "6286"
+                  }
+                }
+              ]
+            }
+          ],
+          "root": {
+            "name": "def'vc"
+          },
+          "xml_goals": 4
+        },
+        "lemma_parser_state_same": {
+          "branch": [
+            {
+              "goal": "def'vc.24",
+              "proved": null,
+              "attempts": [
+                {
+                  "prover": {
+                    "id": "0",
+                    "name": "altergo",
+                    "version": "1.30-gnatprove",
+                    "timelimit": "60",
+                    "steplimit": "0",
+                    "memlimit": "1000"
+                  },
+                  "result": {
+                    "status": "timeout"
+                  }
+                },
+                {
+                  "prover": {
+                    "id": "1",
+                    "name": "CVC5",
+                    "version": "0.0.7-gnatprove",
+                    "timelimit": "60",
+                    "steplimit": "0",
+                    "memlimit": "1000"
+                  },
+                  "result": {
+                    "status": "unknown",
+                    "steps": "32685"
+                  }
+                },
+                {
+                  "prover": {
+                    "id": "2",
+                    "name": "Z3",
+                    "version": "4.5.1-gnatprove",
+                    "timelimit": "60",
+                    "steplimit": "0",
+                    "memlimit": "1000"
+                  },
+                  "result": {
+                    "status": "timeout"
+                  }
+                }
+              ]
+            },
+            {
+              "goal": "def'vc.24.0",
+              "proved": null,
+              "attempts": [
+                {
+                  "prover": {
+                    "id": "4",
+                    "name": "CVC5_CE",
+                    "version": "0.0.7-gnatprove",
+                    "timelimit": "10",
+                    "steplimit": "0",
+                    "memlimit": "1000"
+                  },
+                  "result": {
+                    "status": "unknown",
+                    "steps": "60533"
+                  }
+                }
+              ]
+            }
+          ],
+          "root": {
+            "name": "def'vc"
+          },
+          "xml_goals": 103
+        }
+      }
+    }
+  },
+  "actual_sampled_prover_queries": [
+    {
+      "helper": "same_parser_procedure_items",
+      "solver": "z3",
+      "sha256": "683f3785d1a8379769abac1f78aef53806cc714a9d3a15daa6950ae5b5684893",
+      "bytes": 11455,
+      "path": "current/sampled-solver-inputs/683f3785d1a8379769abac1f78aef53806cc714a9d3a15daa6950ae5b5684893.z3.gz",
+      "wrapper_key": "72e1833d62f45dbdc2a594b4fbb10be838a2be25",
+      "argv": [
+        "z3",
+        "-smt2",
+        "-st",
+        "smt.arith.solver=6"
+      ],
+      "cache_response_observed": true,
+      "cache_response_sha256": "ecacc2d177fbcbcb994b558e6ea620ddd42cb7065ee5feb43320caefd0f82f89",
+      "observed_cache_modified": "2026-12-04T20:36:16.870015+00:00"
+    },
+    {
+      "helper": "same_parser_procedure_items",
+      "solver": "alt-ergo",
+      "sha256": "9cd59ad99b7d5762f1c00024008b6c87020af4b54d76afec8e41e8e9ecca7bec",
+      "bytes": 16632,
+      "path": "current/sampled-solver-inputs/9cd59ad99b7d5762f1c00024008b6c87020af4b54d76afec8e41e8e9ecca7bec.alt-ergo.gz",
+      "wrapper_key": "3d009fc76392956402ad2d0c6e9125c6d7576243",
+      "argv": [
+        "alt-ergo",
+        "--max-split",
+        "5",
+        "--disable-weaks"
+      ],
+      "cache_response_observed": true,
+      "cache_response_sha256": "3748e7f8c058ceb21b461d6530a84cc34c612e452d97b9bd1e5961f8fa194182",
+      "observed_cache_modified": "2026-12-04T20:36:33.890921+00:00"
+    },
+    {
+      "helper": "lemma_parser_state_same",
+      "solver": "alt-ergo",
+      "sha256": "a90733b6f0a36bb2ba8b615f45af84b5045c8244c80c51e51da8451600e59218",
+      "bytes": 201984,
+      "path": "current/sampled-solver-inputs/a90733b6f0a36bb2ba8b615f45af84b5045c8244c80c51e51da8451600e59218.alt-ergo.gz",
+      "wrapper_key": "790330c5a9df15a8615cb82bb942652b842667e9",
+      "argv": [
+        "alt-ergo",
+        "--max-split",
+        "5",
+        "--disable-weaks"
+      ],
+      "cache_response_observed": true,
+      "cache_response_sha256": "3748e7f8c058ceb21b461d6530a84cc34c612e452d97b9bd1e5961f8fa194182",
+      "observed_cache_modified": "2026-12-04T20:40:06.537869+00:00"
+    },
+    {
+      "helper": "lemma_parser_state_same",
+      "solver": "z3",
+      "sha256": "312599ac88dbe970300590285a5e05b6df6ca72969849a5b8713260ebfcb9b07",
+      "bytes": 98284,
+      "path": "current/sampled-solver-inputs/312599ac88dbe970300590285a5e05b6df6ca72969849a5b8713260ebfcb9b07.z3.gz",
+      "wrapper_key": "d2e098222e52d614ecdaf52546ad5f47dbfa02b2",
+      "argv": [
+        "z3",
+        "-smt2",
+        "-st",
+        "smt.arith.solver=6"
+      ],
+      "cache_response_observed": false
+    }
+  ],
+  "sampling_scope": "Original GNAT-to-Why input, Why3 session goals, prover and counterexample outcomes are included. The sampler retained original long-running Alt-Ergo and Z3 inputs for these branches; XML records shorter CVC5 and CVC5_CE outcomes. An unretained per-prover temporary input is not reconstructed as original evidence.",
+  "archive": "originals.tar.gz",
+  "archive_sha256": "d4362c714187a9bed8d745bbc8086385c36a343f592f5f77df68ec4189bee045",
+  "members": {
+    "current/managed-inputs-and-command.json": {
+      "bytes": 492321,
+      "sha256": "0bb60df2a9672f2b09ffc6de983ee7d342058638e30ba3608205e83e4fe2177a"
+    },
+    "current/managed-state-at-capture.json": {
+      "bytes": 179,
+      "sha256": "f3acf001c372e46620cba3a8e5dc7b8cabe4fb5584555fa53abddba45e11ecfe"
+    },
+    "current/monitor.json": {
+      "bytes": 1254,
+      "sha256": "e3fa56acaca6b215dfd6d08b8f3b77693c7cfc172b1d896f228e025113b6f364"
+    },
+    "current/sampled-cache/3d009fc76392956402ad2d0c6e9125c6d7576243.response": {
+      "bytes": 36,
+      "sha256": "3748e7f8c058ceb21b461d6530a84cc34c612e452d97b9bd1e5961f8fa194182"
+    },
+    "current/sampled-cache/72e1833d62f45dbdc2a594b4fbb10be838a2be25.response": {
+      "bytes": 23,
+      "sha256": "ecacc2d177fbcbcb994b558e6ea620ddd42cb7065ee5feb43320caefd0f82f89"
+    },
+    "current/sampled-cache/790330c5a9df15a8615cb82bb942652b842667e9.response": {
+      "bytes": 36,
+      "sha256": "3748e7f8c058ceb21b461d6530a84cc34c612e452d97b9bd1e5961f8fa194182"
+    },
+    "current/sampled-processes.jsonl": {
+      "bytes": 112199,
+      "sha256": "6b5df5b6139d141960ce86fe178475f43f5c111d6f34b210180846ec586817f5"
+    },
+    "current/sampled-solver-inputs/312599ac88dbe970300590285a5e05b6df6ca72969849a5b8713260ebfcb9b07.z3.gz": {
+      "bytes": 13155,
+      "sha256": "4c053db88def5da91fe36327f06a6a1447162e435681b08c84b57b4a99cb8d71"
+    },
+    "current/sampled-solver-inputs/683f3785d1a8379769abac1f78aef53806cc714a9d3a15daa6950ae5b5684893.z3.gz": {
+      "bytes": 2394,
+      "sha256": "e4a80e9b41ddadf2f46f0633eb98b34ded163a9ba18345b00d890d5b95af0b4a"
+    },
+    "current/sampled-solver-inputs/9cd59ad99b7d5762f1c00024008b6c87020af4b54d76afec8e41e8e9ecca7bec.alt-ergo.gz": {
+      "bytes": 2815,
+      "sha256": "81ed3d772502b0fa3ede6885dabd0d6380d13f9160d836c528c5ad73facda700"
+    },
+    "current/sampled-solver-inputs/a90733b6f0a36bb2ba8b615f45af84b5045c8244c80c51e51da8451600e59218.alt-ergo.gz": {
+      "bytes": 22669,
+      "sha256": "431d2bd9fe6d05ebe5427c305bb4976f9409c83085ca74e10da1c206023f0d40"
+    },
+    "current/silver_output_profile__lemma_parser_state_same.gnat-json": {
+      "bytes": 3580784,
+      "sha256": "426b67a33db82ab454cba472275846f65edc0444756902bc9d08eb7c0ba8e3f6"
+    },
+    "current/silver_output_profile__lemma_parser_state_same/why3session.xml": {
+      "bytes": 18011,
+      "sha256": "046b93a19929137db3da5d44301db299388e5d1253fa03c26d9dd30ca8baa999"
+    },
+    "current/silver_output_profile__lemma_parser_state_same/why3shapes": {
+      "bytes": 110691,
+      "sha256": "c4b3facdf7afe763df4aeb7312c1299359ea078cb829ad710008b5db5eceed91"
+    },
+    "current/silver_output_profile__same_parser_procedure_items.gnat-json": {
+      "bytes": 259341,
+      "sha256": "4f7561d5047d0fc41d982b46961aa0d018b7950546d5f2ff102d996cdd50a6b4"
+    },
+    "current/silver_output_profile__same_parser_procedure_items/why3session.xml": {
+      "bytes": 1504,
+      "sha256": "01fde008c1c796c5efe53617b6f3859139e5146b1cef8e95c050a0c01e8e482f"
+    },
+    "current/silver_output_profile__same_parser_procedure_items/why3shapes": {
+      "bytes": 1621,
+      "sha256": "557bf744888858191a99fee448a4ddef6089b0734b35c440fca5802cc2381053"
+    },
+    "current/src/silver_names.ads": {
+      "bytes": 4455,
+      "sha256": "0f8c018cc054164e97348c82ee2b59fb6d774330020fa61bf5b83ba023de819b"
+    },
+    "current/src/silver_output_profile.adb": {
+      "bytes": 699249,
+      "sha256": "1d937ec24517f79819e9b51f429d9d1edb07caeb8abc04bcb7ade658fcd52e8d"
+    },
+    "current/src/silver_procedure_bindings.ads": {
+      "bytes": 5651,
+      "sha256": "c8b5a885f82decad5cb66e5545b07812e2f0a01e88a02db1efaf097e519bb055"
+    },
+    "current/why3.conf": {
+      "bytes": 6356,
+      "sha256": "f83abbd9a5761b94bc06efd00d6d3bf251dcca17068078df6835b015dcd5f124"
+    },
+    "previous/managed-inputs-and-command.json": {
+      "bytes": 491522,
+      "sha256": "17f76a3c3af9516ffae34bff599ec05a2ad1bb16979c1ad6b94e0c232d336abf"
+    },
+    "previous/managed-state-at-capture.json": {
+      "bytes": 2006,
+      "sha256": "47f54fb2d7dd8346a29e6a0df1648252844e03ddda5a5c35fc5f0c40a2072506"
+    },
+    "previous/silver_output_profile__lemma_parser_state_same.gnat-json": {
+      "bytes": 3428255,
+      "sha256": "8e32b770863721986fd90674da4587deb19a8b809944e75dc41cad2db0d8d19e"
+    },
+    "previous/silver_output_profile__lemma_parser_state_same/why3session.xml": {
+      "bytes": 17946,
+      "sha256": "9f7a8e64aa2d93f0f5b8338e40fe44ef7978b6a63ed979cf4c6ca06dd52b7970"
+    },
+    "previous/silver_output_profile__lemma_parser_state_same/why3shapes": {
+      "bytes": 107698,
+      "sha256": "84d9651cb9d82a66a0ec9c6a5f727b72ebb29eb24db414abe2671c26b1ccd7f0"
+    },
+    "previous/silver_output_profile__same_parser_procedure_items.gnat-json": {
+      "bytes": 138426,
+      "sha256": "9dffb087b9153e10cce3af9b818c3bef79943d83f0508d81b9ee459ffd445d6f"
+    },
+    "previous/silver_output_profile__same_parser_procedure_items/why3session.xml": {
+      "bytes": 1318,
+      "sha256": "6942622807aea5e0ca2545a2e5e6f3d8112881632cd2391985968c0232e78126"
+    },
+    "previous/silver_output_profile__same_parser_procedure_items/why3shapes": {
+      "bytes": 1122,
+      "sha256": "0531e72e18892cfb7bdad4de148415c6641055edce1d369414cd2623231606e0"
+    },
+    "previous/src/silver_names.ads": {
+      "bytes": 3344,
+      "sha256": "20eb7b268611e056c3fba698ec6d946956ebdcf1bd9b57ae680cc9b85afbdd74"
+    },
+    "previous/src/silver_output_profile.adb": {
+      "bytes": 691210,
+      "sha256": "e3f9abd9a6508816489718955333430d2b9232d6f32c2f34061ddb045b9cb48b"
+    },
+    "previous/src/silver_procedure_bindings.ads": {
+      "bytes": 4836,
+      "sha256": "66904227e5789474c631caa421306975d5e394ae0378d6181fa6c8a50ce5ddfd"
+    }
+  },
+  "identical_body_bytes": {
+    "Same_Parser_Procedure_Items": {
+      "previous_source_lines": [
+        3284,
+        3289
+      ],
+      "current_source_lines": [
+        3287,
+        3292
+      ],
+      "sha256": "aa0c91999b0f7799a80c73418e7aa8672d6c524f87a4997e48d5c90144a19596"
+    },
+    "Lemma_Parser_State_Same": {
+      "previous_source_lines": [
+        3348,
+        3428
+      ],
+      "current_source_lines": [
+        3352,
+        3432
+      ],
+      "sha256": "55edf76cf59e192665145ea3b5af34e770957882116d0a0690b0df1bd710eb1d"
+    }
+  }
+}

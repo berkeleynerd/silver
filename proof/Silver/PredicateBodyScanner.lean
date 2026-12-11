@@ -405,17 +405,26 @@ def invalidScan : ScanResult := ⟨invalidState, false, false⟩
 def initialFacts (arguments : Bool) : Context :=
   if arguments then Context.initial maxSourceLength else ⟨some ⟨0, 0⟩, false, false⟩
 
-def contextOf (scan : ScanResult) : ParseContext :=
+def contextFor (scan : ScanResult) (procedureEffects : Bool) : ParseContext :=
   ⟨scan.state.names, decide (scan.state.dynamicFirst ≠ 0),
-    ScalarExpression.bodyEnvironment scan.state.scalarNames, scan.state.scalarNames.length, scan.state.arrayNames.names, scan.state.subtypeNames.hiddenCalls,
+    ScalarExpression.bodyEnvironment scan.state.scalarNames, scan.state.scalarNames.length, scan.state.arrayNames.names, (scan.state.subtypeNames.hiddenCalls.withOuter scan.state.hiding.hiddenCalls),
     scan.state.booleanNames, scan.state.subtypeNames.trueHidden || scan.state.hiding.trueHidden,
     scan.state.subtypeNames.falseHidden || scan.state.hiding.falseHidden,
     false, 0, 0, scan.state.pure, scan.state.hiding.integerHidden, scan.state.arrayNames.types,
-    scan.state.contextFirst, scan.state.packageFirst, scan.state.packageAfter⟩
+    scan.state.contextFirst, scan.state.packageFirst, scan.state.packageAfter,
+    scan.state.hiding.ioHidden, scan.state.hiding.argumentsHidden, procedureEffects⟩
 
-def bodyOf (scan : ScanResult) : BodyScan :=
-  ⟨scan.state.position, scan.state.target, scan.state.capacity,
-    ActiveFlow.initial (contextOf scan).scalarNames
-      (initialFacts (decide (scan.state.dynamicFirst ≠ 0))), scan.assigned, scan.output⟩
+def contextOf (scan : ScanResult) : ParseContext := contextFor scan false
+
+def bodyFor (scan : ScanResult) (procedureEffects : Bool) : BodyScan :=
+  { position := scan.state.position
+    target := scan.state.target
+    capacity := scan.state.capacity
+    facts := ActiveFlow.initial (contextFor scan procedureEffects).scalarNames
+      (initialFacts (decide (scan.state.dynamicFirst ≠ 0) || procedureEffects))
+    assigned := scan.assigned
+    output := scan.output }
+
+def bodyOf (scan : ScanResult) : BodyScan := bodyFor scan false
 
 end Silver.Predicate

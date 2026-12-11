@@ -17,18 +17,20 @@ ROOT = Path(__file__).resolve().parents[1]
 ACCEPTED_REPORTS = ROOT / "docs/evidence/advisory-policy-391-20261116/auditors"
 PACKAGE_REPORTS = (ROOT / "docs/evidence/bounded-library-packages-416-20261122/report-policy"
                    / "package-selected-policy-probe")
+PACKAGE_LOCAL_REPORTS = PACKAGE_REPORTS.with_name("package-selected-local-policy-probe")
 
 
-def package_report_fixture():
+def package_report_fixture(*, local_warnings: bool = False):
     """Retained producer reports; expected metadata is read from the source declarations.
 
     The native probe derives its own inventory from these three original sources.
     The Python auditor gets the independently written inventory below, never one
     inferred from the reports under test.
     """
-    sources = tuple((PACKAGE_REPORTS / "src" / name).read_text() for name in
+    directory = PACKAGE_LOCAL_REPORTS if local_warnings else PACKAGE_REPORTS
+    sources = tuple((directory / "src" / name).read_text() for name in
                     ("audit_state.ads", "audit_state.adb", "main.adb"))
-    reports = {unit: json.loads((PACKAGE_REPORTS / "reports" / (unit + "~1.spark")).read_text())
+    reports = {unit: json.loads((directory / "reports" / (unit + "~1.spark")).read_text())
                for unit in ("main", "audit_state")}
     inventory = dict(
         name="Audit_State", assigned=True, functions=("Read", "Ignore"),
@@ -40,6 +42,10 @@ def package_report_fixture():
         writes={"Produce": (), "Depend": (), "Reset": ("Stored", "Flag"),
                 "Replace": ("Stored",)},
     )
+    if local_warnings:
+        inventory["procedures"]["Local_Warnings"] = ()
+        inventory["formals"]["Local_Warnings"] = ()
+        inventory["writes"]["Local_Warnings"] = ("Stored", "Flag")
     return sources, reports, inventory
 
 
@@ -130,7 +136,8 @@ def report(interface: bool = False) -> dict:
                       if interface else {" 1": "all", " 2": "all", " 6": "all"}),
             "progress": "PROGRESS_PROOF", "stop_reason": "STOP_REASON_NONE",
             "flow": [] if interface else [dict(check(), how_proved="flow")],
-            "proof": [] if interface else [check(), dict(check(), entity=6)],
+            "proof": [] if interface else [dict(check(), file="silver_io.ads", entity=owner)
+                                            for owner in (1, 6)],
             "skip_flow_proof": [], "skip_proof": [],
             "pragma_assume": [], "warn_error": [], "assumptions": []}
 
@@ -153,7 +160,8 @@ def argument_report(interface: bool = False) -> dict:
                       {f" {i}": "all" for i in range(1, 6)}),
             "progress": "PROGRESS_PROOF", "stop_reason": "STOP_REASON_NONE",
             "flow": [] if interface else [dict(obligation, how_proved="flow")],
-            "proof": [] if interface else [obligation], "skip_flow_proof": [], "skip_proof": [],
+            "proof": [] if interface else [dict(obligation, file="silver_arguments.ads")],
+            "skip_flow_proof": [], "skip_proof": [],
             "pragma_assume": [], "warn_error": [], "assumptions": []}
 
 
@@ -168,7 +176,8 @@ def main_report(count: int = 2) -> dict:
     data["proof"] = [dict(check(), rule="VC_RANGE_CHECK", file="main.adb") for _ in range(count)]
     data["assumptions"] = [{"claim": {"predicate": "CLAIM_AORTE", "arg": 1},
         "assumptions": [{"predicate": "CLAIM_POST", "arg": 2},
-                        {"predicate": "CLAIM_EFFECTS", "arg": 3}]}]
+                        {"predicate": "CLAIM_EFFECTS", "arg": 3},
+                        {"predicate": "CLAIM_EFFECTS", "arg": 4}]}]
     return data
 
 
@@ -250,6 +259,7 @@ def procedure_kind_report(kind: str) -> dict:
         names = ()
     for index, name in enumerate(names, 6):
         data["entities"][f" {index}"] = entity(name)
+        data["assumptions"][0]["assumptions"].append({"arg": index, "predicate": "CLAIM_EFFECTS"})
     return data
 
 
@@ -446,7 +456,7 @@ end Probe;
         data["flow"][-1].update(line=57, col=999)
         data["flow"].reverse()
         data["entities"] = dict(reversed(data["entities"].items()))
-        data["assumptions"] = []
+        data["assumptions"][0]["assumptions"].reverse()
         self.assertTrue(self.accepts(data, kind="procedures-argument"))
 
     def test_genuine_previously_accepted_reports_keep_their_verdicts(self) -> None:
@@ -608,15 +618,17 @@ end Probe;
 
     def test_assignment_output_dependencies_have_approved_references(self) -> None:
         self.assertTrue(self.accepts(assignment_call_report(), kind="assignment"))
-        for predicate in ("CLAIM_AORTE", "CLAIM_POST", "CLAIM_EFFECTS", "CLAIM_ASSUME", "UNKNOWN"):
-            for where in ("claim", "assumptions"):
-                data = assignment_call_report()
-                reference = data["assumptions"][0][where]
-                if isinstance(reference, list):
-                    reference = reference[0]
-                reference["predicate"] = predicate
-                self.assertEqual(self.accepts(data, kind="assignment"),
-                                 predicate in ("CLAIM_AORTE", "CLAIM_POST", "CLAIM_EFFECTS"))
+        supported = {"CLAIM_EFFECTS": {"CLAIM_EFFECTS"},
+                     "CLAIM_AORTE": {"CLAIM_EFFECTS", "CLAIM_AORTE", "CLAIM_POST"}}
+        predicates = ("CLAIM_AORTE", "CLAIM_POST", "CLAIM_EFFECTS", "CLAIM_ASSUME", "UNKNOWN")
+        for claim in predicates:
+            for assumption in predicates:
+                with self.subTest(claim=claim, assumption=assumption):
+                    data = assignment_call_report()
+                    rule = data["assumptions"][0]
+                    rule["claim"]["predicate"] = claim
+                    rule["assumptions"][0]["predicate"] = assumption
+                    self.assertEqual(self.accepts(data, kind="assignment"), assumption in supported.get(claim, ()))
         for where in ("claim", "assumptions"):
             for arg in (0, 3, -1, "1", True):
                 data = assignment_call_report()
@@ -1076,13 +1088,17 @@ end Probe;
             baseline['entities'].pop(' 3')
             if not with_output:
                 baseline['entities'].pop(' 5')
-            baseline['assumptions'] = []
+            baseline['assumptions'][0]['assumptions'] = [
+                {'arg': int(key), 'predicate': 'CLAIM_EFFECTS'}
+                for key in baseline['entities'] if key != ' 1']
             for kind in ('main', 'selected'):
                 with self.subTest(output=with_output, kind=kind):
                     self.assertTrue(self.accepts(baseline, kind=kind))
                     for key in (' 2', ' 4'):
                         missing = copy.deepcopy(baseline)
                         missing['entities'].pop(key)
+                        group = missing['assumptions'][0]
+                        group['assumptions'] = [r for r in group['assumptions'] if r['arg'] != int(key)]
                         self.assertFalse(self.accepts(missing, kind=kind))
                     duplicate = copy.deepcopy(baseline)
                     duplicate['entities'][' 6'] = duplicate['entities'][' 2']

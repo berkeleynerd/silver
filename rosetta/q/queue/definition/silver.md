@@ -2,7 +2,7 @@
 
 **Candidate: proofs likely to discharge automatically.** The two-cell implementation supplies FIFO push, pop and empty over the complete declared input/state domains, with explicit full-push refusal and handled empty-pop failure. The driver produces the seven expected lines for insertion order 11, 22, 33, initial/final emptiness, full refusal and empty pop; its [delivery assessment](../../../assessment-bounded-packages-20261122.md#delivery-checkpoint) separates complete language assurance, exact-original-unit manifest execution and scoped task/source review.
 
-Position 94 in the [progression](../../../progression.md#stage-1), in stage 1.
+Position 95 in the [progression](../../../progression.md#stage-1), in stage 1.
 
 ## Approach
 

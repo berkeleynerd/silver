@@ -173,12 +173,12 @@ theorem level {file : OriginalFile} {ctx catalog mask model bodies lengths}
   intro facts p r source
   let leaves := reachedFlags file ctx catalog mask mode (fun f => (args f).input mode) (previous.integer .noElements) model bodies
   have leafShape : ConditionShape leaves := fun read => flags empty (argShape _ mode) read.1
-  have fallback : ConditionShape (leaves.fallback (validityPrimary file.prefixBytes ctx)) := by
+  have fallback : ConditionShape (leaves.fallback (validityPrimary file.prefixBytes ctx mask)) := by
     rintro facts p r (read | ⟨_, valid⟩)
     · exact leafShape read
     · obtain ⟨_, _, _, rfl⟩ := valid
       exact ⟨trivial, entries_nil⟩
-  let primary := conditionGroups (leaves.fallback (validityPrimary file.prefixBytes ctx)) (previous.condition mode)
+  let primary := conditionGroups (leaves.fallback (validityPrimary file.prefixBytes ctx mask)) (previous.condition mode)
   have primaryShape : ConditionShape primary := groups fallback (prior.condition mode)
   cases choice : relationKind file ctx catalog mask p
   all_goals simp only [ConditionGrammar.selected, choice] at source

@@ -65,7 +65,7 @@ theorem MainScope.basic_reading {environment cutoff source readers}
     let bools := ArrayBindings.booleanAnalysis source.context.arrayNames
       (BooleanBindings.analysis source.context.booleanNames)
     ∃ item, BasicCodeAt (sourceReaders readers).basic (mainNames environment) source result item ∧
-      item.WellFormed source.context.hasArguments source.context.names.shape bools ∧
+      item.WellFormed source.context.argumentEffectsAllowed source.context.names.shape bools ∧
       item.check source.context.names.shape source.context.analysis (source.context.flow source.input.scan.facts)
         bools environment.functionSignatures environment.procedureSignatures =
           some (source.context.flow result.scan.facts) := by

@@ -21,10 +21,10 @@ theorem Composition.relayout {file ctx catalog bodies physical layout lengths be
   | empty => exact .empty
   | basic head _ tail => exact .basic head tail
   | procedure head _ tail => exact .procedure (head.relayout agrees) tail
-  | conditional guard incoming _ _ negative join _ yes no tail =>
-    exact .conditional guard incoming yes no negative join tail
-  | iteration operands checked analysis names readers entered _ exited _ inside tail =>
-    exact .iteration operands checked analysis names readers entered inside exited tail
+  | conditional guard incoming _ _ negative join effects _ yes no tail =>
+    exact .conditional guard incoming yes no negative join effects tail
+  | iteration operands checked analysis names readers entered _ exited effects _ inside tail =>
+    exact .iteration operands checked analysis names readers entered inside exited effects tail
 
 theorem Block.LocalBinders.relayout {code : Block} {physical layout : FrameLayout}
     (binders : code.LocalBinders physical) (agrees : physical.GlobalAgreement layout) : code.LocalBinders layout := by

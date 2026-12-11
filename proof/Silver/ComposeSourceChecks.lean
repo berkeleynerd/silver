@@ -2,14 +2,16 @@ module
 
 public import Silver.ComposeSourceCandidate
 public import Silver.ComposeArrayTypeSourceCandidate
+public import Silver.NamesOperationSourceChecks
 public import Silver.OutputSourceBridge
 
 @[expose] public section
 
 /-! Authoritative source checks for the shared declaration and expression
 helpers. The expensive reviewed-shape decisions are independent of source
-certification; this adapter binds every source-dependent claim to the complete
-freshly certified output specification and implementation shapes. -/
+certification. This adapter binds them to the original output specification
+and implementation and the Names specification that declares the packed
+operation set. -/
 
 namespace Silver.Compose.SourceBridge
 
@@ -20,7 +22,7 @@ abbrev HelperCatalogueTranslation : Prop :=
   HelperCatalogueTranslationFor Source.outputSpecTokens Source.outputBodyTokens
 
 abbrev Declarations : Prop :=
-  DeclarationsFor Source.outputSpecTokens Source.outputBodyTokens
+  DeclarationsFor Source.outputSpecTokens Source.outputBodyTokens Source.namesSpecTokens
 
 abbrev Refinement : Prop :=
   RefinementFor Source.outputBodyTokens
@@ -48,11 +50,11 @@ private theorem actual_checked :
   have shape := Output.SourceBridge.actual_complete_shape
   change ExpressionTranslationFor Source.outputBodyTokens ∧
     HelperCatalogueTranslationFor Source.outputSpecTokens Source.outputBodyTokens ∧
-    DeclarationsFor Source.outputSpecTokens Source.outputBodyTokens ∧
+    DeclarationsFor Source.outputSpecTokens Source.outputBodyTokens Source.namesSpecTokens ∧
     RefinementFor Source.outputBodyTokens ∧
     AdapterTranslationFor Source.outputBodyTokens ∧
     ArrayHelperTranslationFor Source.outputBodyTokens
-  rw [shape.1, shape.2.1]
+  rw [shape.1, shape.2.1, Names.OperationSourceChecks.checked_operation.reviewedShape.1]
   exact candidate_checked
 
 theorem actual_expressions : ExpressionTranslation := actual_checked.1

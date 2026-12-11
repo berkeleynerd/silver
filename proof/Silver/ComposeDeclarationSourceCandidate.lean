@@ -22,7 +22,7 @@ set_option maxHeartbeats 10000000
 namespace Silver.Compose.SourceBridge
 open Silver.SourceBridge
 
-abbrev DeclarationsFor (specTokens bodyTokens : List String) : Prop :=
+abbrev DeclarationsFor (specTokens bodyTokens namesSpecTokens : List String) : Prop :=
   Lexical.SourceBridge.recordDeclaration "scalar_constraint_result" bodyTokens =
     some (expectedTokens "record after : literal_position ; bounds : scalars . interval ; end record") ∧
   Source.declaration "max_expression_operands" specTokens = some (expectedTokens "constant positive := 64") ∧
@@ -35,14 +35,14 @@ abbrev DeclarationsFor (specTokens bodyTokens : List String) : Prop :=
   Lexical.SourceBridge.subtypeDeclaration "token_index" bodyTokens = some (expectedTokens "positive range 1 .. 101") ∧
   Lexical.SourceBridge.recordDeclaration "binding_info" bodyTokens = some (expectedTokens "record first , after , value_first : literal_position ; static_length : capacity_value ; dynamic , mutable , is_character : boolean ; first_index , last_index : scalars . value ; end record") ∧
   Lexical.SourceBridge.recordDeclaration "binding_environment" bodyTokens = some (expectedTokens "record count : binding_count ; items : binding_array ; end record") ∧
-  Lexical.SourceBridge.recordDeclaration "parser_state" bodyTokens = some (expectedTokens "record position : literal_position ; context_first : cursor := 1 ; package_first , package_after : literal_position := 0 ; functions : silver_function_bindings . metadata ; procedures : silver_procedure_bindings . metadata ; pure , assigned_in_functions : boolean ; hiding : hidden_marks ; first_parameter : silver_function_bindings . formal_count ; first_procedure_parameter : silver_procedure_bindings . formal_count ; names : binding_environment ; scalar_names : scalar_expressions . environment ; array_names : array_bindings . environment ; subtype_names : subtype_environment ; boolean_names : boolean_environment ; dynamic_first , dynamic_after : literal_position ; target : binding_count ; capacity : capacity_value ; end record") ∧
+  Lexical.SourceBridge.recordDeclaration "parser_state" bodyTokens = some (expectedTokens "record position : literal_position ; context_first : cursor := 1 ; package_first , package_after : literal_position := 0 ; functions : silver_function_bindings . metadata ; procedures : silver_procedure_bindings . metadata ; pure , assigned_in_functions : boolean ; direct_uses : names . operation_set := names . no_operations ; hiding : hidden_marks ; first_parameter : silver_function_bindings . formal_count ; first_procedure_parameter : silver_procedure_bindings . formal_count ; names : binding_environment ; scalar_names : scalar_expressions . environment ; array_names : array_bindings . environment ; subtype_names : subtype_environment ; boolean_names : boolean_environment ; dynamic_first , dynamic_after : literal_position ; target : binding_count ; capacity : capacity_value ; end record") ∧
   Lexical.SourceBridge.recordDeclaration "value_result" bodyTokens = some ResultRecords.valueRecord ∧
   Lexical.SourceBridge.recordDeclaration "expression_result" bodyTokens = some ResultRecords.resultRecord ∧
   typeDeclaration "binding_array" bodyTokens = some (expectedTokens "array (Binding_Index) of Binding_Info") ∧
   Source.declaration "empty_binding" bodyTokens = some (expectedTokens "constant binding_info := ( first => 0 , after => 0 , value_first => 0 , static_length => 0 , dynamic => false , mutable => false , is_character => false , first_index => 1 , last_index => 0 )") ∧
   Source.declaration "empty_environment" bodyTokens = some (expectedTokens "constant binding_environment := ( count => 0 , items => ( others => empty_binding ) )") ∧
-  Source.declaration "initial_state" bodyTokens = some (expectedTokens "constant parser_state := ( position => 1 , context_first => 1 , package_first => 0 , package_after => 0 , functions => functions . empty_metadata , procedures => procedures . empty_metadata , pure => false , assigned_in_functions => false , hiding => no_hidden_marks , first_parameter => 0 , first_procedure_parameter => 0 , names => empty_environment , scalar_names => scalar_expressions . empty_environment , array_names => array_bindings . empty_environment , subtype_names => empty_subtypes , boolean_names => empty_booleans , dynamic_first => 0 , dynamic_after => 0 , target => 0 , capacity => max_source_length )") ∧
-  Source.declaration "invalid_state" bodyTokens = some (expectedTokens "constant parser_state := ( position => 0 , context_first => 1 , package_first => 0 , package_after => 0 , functions => functions . empty_metadata , procedures => procedures . empty_metadata , pure => false , assigned_in_functions => false , hiding => no_hidden_marks , first_parameter => 0 , first_procedure_parameter => 0 , names => empty_environment , scalar_names => scalar_expressions . empty_environment , array_names => array_bindings . empty_environment , subtype_names => empty_subtypes , boolean_names => empty_booleans , dynamic_first => 0 , dynamic_after => 0 , target => 0 , capacity => 0 )") ∧
+  Source.declaration "initial_state" bodyTokens = some (expectedTokens "constant parser_state := ( position => 1 , context_first => 1 , package_first => 0 , package_after => 0 , functions => functions . empty_metadata , procedures => procedures . empty_metadata , pure => false , assigned_in_functions => false , direct_uses => names . no_operations , hiding => no_hidden_marks , first_parameter => 0 , first_procedure_parameter => 0 , names => empty_environment , scalar_names => scalar_expressions . empty_environment , array_names => array_bindings . empty_environment , subtype_names => empty_subtypes , boolean_names => empty_booleans , dynamic_first => 0 , dynamic_after => 0 , target => 0 , capacity => max_source_length )") ∧
+  Source.declaration "invalid_state" bodyTokens = some (expectedTokens "constant parser_state := ( position => 0 , context_first => 1 , package_first => 0 , package_after => 0 , functions => functions . empty_metadata , procedures => procedures . empty_metadata , pure => false , assigned_in_functions => false , direct_uses => names . no_operations , hiding => no_hidden_marks , first_parameter => 0 , first_procedure_parameter => 0 , names => empty_environment , scalar_names => scalar_expressions . empty_environment , array_names => array_bindings . empty_environment , subtype_names => empty_subtypes , boolean_names => empty_booleans , dynamic_first => 0 , dynamic_after => 0 , target => 0 , capacity => 0 )") ∧
   Source.declaration "invalid_value" bodyTokens = some (ResultRecords.invalidTokens "value_result" ResultRecords.valueFields) ∧
   Source.declaration "invalid_expression" bodyTokens = some (ResultRecords.invalidTokens "expression_result" ResultRecords.resultFields) ∧
   Source.expressionBody "valid_names" bodyTokens = some (expectedTokens "for all i in 1 .. names . count => names . items ( i ) . first > 0 and then valid_name_state ( text , names . items ( i ) . first , names . items ( i ) . after ) and then names . items ( i ) . value_first <= text ' last + 1 and then fixed_bounds_valid ( names . items ( i ) . static_length , names . items ( i ) . dynamic , names . items ( i ) . is_character , names . items ( i ) . first_index , names . items ( i ) . last_index , i )") ∧
@@ -69,8 +69,7 @@ abbrev DeclarationsFor (specTokens bodyTokens : List String) : Prop :=
     some (expectedTokens "constant subtype_binding := ( 0 , 0 , scalars . empty , 0 , 0 )") ∧
   typeDeclaration "subtype_binding_array" bodyTokens =
     some (expectedTokens "array ( subtype_index ) of subtype_binding") ∧
-  typeDeclaration "subtype_visibility" bodyTokens =
-    some (expectedTokens "array ( names . operation_kind ) of boolean") ∧
+  ContextSourceParts.SubtypeVisibilityFor bodyTokens namesSpecTokens ∧
   Lexical.SourceBridge.recordDeclaration "subtype_environment" bodyTokens =
     some (expectedTokens "record count : subtype_count ; items : subtype_binding_array ; hidden_calls : subtype_visibility ; true_hidden , false_hidden : boolean ; end record") ∧
   Source.declaration "empty_subtypes" bodyTokens =
@@ -81,7 +80,8 @@ abbrev DeclarationsFor (specTokens bodyTokens : List String) : Prop :=
     some (expectedTokens "( text : string ; subtypes : subtype_environment ) return boolean") ∧
   Source.expressionBody "valid_subtypes" bodyTokens =
     some (expectedTokens "for all index in 1 .. subtypes . count => subtypes . items ( index ) . first > 0 and then valid_name_state ( text , subtypes . items ( index ) . first , subtypes . items ( index ) . after ) and then valid_name_state ( text , subtypes . items ( index ) . qualifier_first , subtypes . items ( index ) . qualifier_after ) and then not scalars . is_empty ( subtypes . items ( index ) . bounds )") ∧
-  IntegerSubtypes.maxBindings = maxSourceLength / 32
+  IntegerSubtypes.maxBindings = maxSourceLength / 32 ∧
+  ∀ op : Names.Operation, initialState.directUses.get op = false ∧ invalidState.directUses.get op = false
 
 private theorem declaration_scalar_constraint :
   Lexical.SourceBridge.recordDeclaration "scalar_constraint_result" Output.SourceShape.outputImplementation =
@@ -118,7 +118,7 @@ private theorem declaration_fact_10 :
   Lexical.SourceBridge.recordDeclaration "binding_environment" Output.SourceShape.outputImplementation = some (expectedTokens "record count : binding_count ; items : binding_array ; end record") := by decide +kernel
 
 private theorem declaration_fact_11 :
-  Lexical.SourceBridge.recordDeclaration "parser_state" Output.SourceShape.outputImplementation = some (expectedTokens "record position : literal_position ; context_first : cursor := 1 ; package_first , package_after : literal_position := 0 ; functions : silver_function_bindings . metadata ; procedures : silver_procedure_bindings . metadata ; pure , assigned_in_functions : boolean ; hiding : hidden_marks ; first_parameter : silver_function_bindings . formal_count ; first_procedure_parameter : silver_procedure_bindings . formal_count ; names : binding_environment ; scalar_names : scalar_expressions . environment ; array_names : array_bindings . environment ; subtype_names : subtype_environment ; boolean_names : boolean_environment ; dynamic_first , dynamic_after : literal_position ; target : binding_count ; capacity : capacity_value ; end record") := by
+  Lexical.SourceBridge.recordDeclaration "parser_state" Output.SourceShape.outputImplementation = some (expectedTokens "record position : literal_position ; context_first : cursor := 1 ; package_first , package_after : literal_position := 0 ; functions : silver_function_bindings . metadata ; procedures : silver_procedure_bindings . metadata ; pure , assigned_in_functions : boolean ; direct_uses : names . operation_set := names . no_operations ; hiding : hidden_marks ; first_parameter : silver_function_bindings . formal_count ; first_procedure_parameter : silver_procedure_bindings . formal_count ; names : binding_environment ; scalar_names : scalar_expressions . environment ; array_names : array_bindings . environment ; subtype_names : subtype_environment ; boolean_names : boolean_environment ; dynamic_first , dynamic_after : literal_position ; target : binding_count ; capacity : capacity_value ; end record") := by
   exact ContextSourceParts.parser_state
 
 private theorem declaration_fact_12 :
@@ -135,12 +135,6 @@ private theorem declaration_fact_15 :
 
 private theorem declaration_fact_16 :
   Source.declaration "empty_environment" Output.SourceShape.outputImplementation = some (expectedTokens "constant binding_environment := ( count => 0 , items => ( others => empty_binding ) )") := by decide +kernel
-
-private theorem declaration_fact_17 :
-  Source.declaration "initial_state" Output.SourceShape.outputImplementation = some (expectedTokens "constant parser_state := ( position => 1 , context_first => 1 , package_first => 0 , package_after => 0 , functions => functions . empty_metadata , procedures => procedures . empty_metadata , pure => false , assigned_in_functions => false , hiding => no_hidden_marks , first_parameter => 0 , first_procedure_parameter => 0 , names => empty_environment , scalar_names => scalar_expressions . empty_environment , array_names => array_bindings . empty_environment , subtype_names => empty_subtypes , boolean_names => empty_booleans , dynamic_first => 0 , dynamic_after => 0 , target => 0 , capacity => max_source_length )") := by decide +kernel
-
-private theorem declaration_fact_18 :
-  Source.declaration "invalid_state" Output.SourceShape.outputImplementation = some (expectedTokens "constant parser_state := ( position => 0 , context_first => 1 , package_first => 0 , package_after => 0 , functions => functions . empty_metadata , procedures => procedures . empty_metadata , pure => false , assigned_in_functions => false , hiding => no_hidden_marks , first_parameter => 0 , first_procedure_parameter => 0 , names => empty_environment , scalar_names => scalar_expressions . empty_environment , array_names => array_bindings . empty_environment , subtype_names => empty_subtypes , boolean_names => empty_booleans , dynamic_first => 0 , dynamic_after => 0 , target => 0 , capacity => 0 )") := by decide +kernel
 
 private theorem declaration_fact_19 :
   Source.declaration "invalid_value" Output.SourceShape.outputImplementation = some (ResultRecords.invalidTokens "value_result" ResultRecords.valueFields) := by decide +kernel
@@ -210,10 +204,6 @@ private theorem declaration_subtype_fact_06 :
   typeDeclaration "subtype_binding_array" Output.SourceShape.outputImplementation =
     some (expectedTokens "array ( subtype_index ) of subtype_binding") := by decide +kernel
 
-private theorem declaration_subtype_fact_07 :
-  typeDeclaration "subtype_visibility" Output.SourceShape.outputImplementation =
-    some (expectedTokens "array ( names . operation_kind ) of boolean") := by decide +kernel
-
 private theorem declaration_subtype_fact_08 :
   Lexical.SourceBridge.recordDeclaration "subtype_environment" Output.SourceShape.outputImplementation =
     some (expectedTokens "record count : subtype_count ; items : subtype_binding_array ; hidden_calls : subtype_visibility ; true_hidden , false_hidden : boolean ; end record") := by decide +kernel
@@ -237,7 +227,8 @@ private theorem declaration_subtype_fact_12 :
 private theorem declaration_subtype_capacity :
   IntegerSubtypes.maxBindings = maxSourceLength / 32 := by decide +kernel
 
-theorem candidate_declarations : DeclarationsFor Output.SourceShape.outputSpecification Output.SourceShape.outputImplementation := by
+theorem candidate_declarations : DeclarationsFor Output.SourceShape.outputSpecification
+    Output.SourceShape.outputImplementation Names.SourceShape.spec := by
   exact ⟨declaration_scalar_constraint, declaration_fact_01,
     declaration_fact_02,
     declaration_fact_03,
@@ -254,8 +245,8 @@ theorem candidate_declarations : DeclarationsFor Output.SourceShape.outputSpecif
     declaration_fact_14,
     declaration_fact_15,
     declaration_fact_16,
-    declaration_fact_17,
-    declaration_fact_18,
+    ContextSourceParts.initial_state,
+    ContextSourceParts.invalid_state,
     declaration_fact_19,
     declaration_fact_20,
     declaration_fact_21,
@@ -276,11 +267,12 @@ theorem candidate_declarations : DeclarationsFor Output.SourceShape.outputSpecif
     declaration_subtype_fact_04,
     declaration_subtype_fact_05,
     declaration_subtype_fact_06,
-    declaration_subtype_fact_07,
+    ContextSourceParts.subtype_visibility,
     declaration_subtype_fact_08,
     declaration_subtype_fact_09,
     declaration_subtype_fact_10,
     declaration_subtype_fact_11,
     declaration_subtype_fact_12,
-    declaration_subtype_capacity⟩
+    declaration_subtype_capacity,
+    ContextSourceParts.parser_direct_use_defaults⟩
 end Silver.Compose.SourceBridge

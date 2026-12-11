@@ -1,0 +1,289 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261204T223827-d88289ea728e",
+      "commit": "13dca4dc76d341aa512b75bbcd318e705d1a8400",
+      "terminal": "interrupted",
+      "wrapper_exit": 130,
+      "elapsed_seconds": 4323.365767201,
+      "cpu_affinity": [
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        },
+        "workers": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        }
+      },
+      "targets": [
+        "Silver.PredicateNativeShapeCandidate",
+        "Silver.PredicateProcedureCallWholeSourceParts.BodyEquality",
+        "Silver.PredicateSourceChecks",
+        "Silver.ProcedureDeclarationHeaderSource",
+        "Silver.ScalarProcedureCallDispatchSourceChecks",
+        "Silver.ScalarWorkerSource"
+      ],
+      "input_files_matched_to_commit": 2665,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261204T223827-d88289ea728e/wrapper.log.gz",
+          "content_sha256": "acafe8ab9747486e33617a3c56932c6cd9affecf9612b903423085f3f4fb4442",
+          "gzip_sha256": "589b0628af5b02f61882b1e7ce6d9f5ba0d84463bf7dde389add9c80c2f898b6"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261204T223827-d88289ea728e/lean-focused.log.gz",
+          "content_sha256": "91db0e0ca24b00a1003351ab717f565923c8ba40d55e47b2cf1d2a0c81a3800a",
+          "gzip_sha256": "776ca852de67e1fcac08935f276f456e679b0fddda67f3b4cbf8f01e9518b51c"
+        },
+        "events.jsonl": {
+          "path": "runs/20261204T223827-d88289ea728e/events.jsonl.gz",
+          "content_sha256": "e9e634e49b16ef276bd4698e80a15e142a339f78dd236bf7d7baafc49cb6ff7c",
+          "gzip_sha256": "f8c4bd437abbbbd77a4feaf00d2fd18d3674ed0c0c632d8203585875a308fbcb"
+        },
+        "partial-compilation-inventory.json": {
+          "path": "runs/20261204T223827-d88289ea728e/partial-compilation-inventory.json.gz",
+          "content_sha256": "9e9f03117a5e06216764a85b8e7bdf073301b0b833de7ae9ac18dfd331730b9c",
+          "gzip_sha256": "39949b876bcfbb5903c24e07d9fd1e9f8c824adf5ae910d09d24384dae30b0c6"
+        }
+      },
+      "errors": [
+        "error: Silver/ProcedureNameSourceChecks.lean:34:15: Tactic `decide` proved that the proposition",
+        "error: Silver/ComposeExpressionSourceCandidate.lean:86:48: (kernel) application type mismatch",
+        "error: Silver/ComposeExpressionSourceCandidate.lean:178:57: Tactic `decide` proved that the proposition",
+        "error: Silver/ComposeParserStateSourcePart.lean:21:2: (kernel) declaration type mismatch, '_private.Silver.ComposeParserStateSourcePart.0.Silver.Compose.SourceBridge.ContextSourceParts.parser_state._proof_1_1' has type"
+      ],
+      "freshly_compiled": [
+        "Silver.ComposeArrayDeclarationSource",
+        "Silver.ComposeBindingSource",
+        "Silver.ComposeCatalogueSourceCandidate",
+        "Silver.ComposeExpressionHeaderSourcePart",
+        "Silver.ComposeResultRecords",
+        "Silver.ComposeScalarTypeSourcePart",
+        "Silver.ComposeWorkBudgetSource",
+        "Silver.NativeTypeSpanSourceParts",
+        "Silver.OutputBodyCertificate",
+        "Silver.OutputProfileBodySource",
+        "Silver.OutputSourceBridge",
+        "Silver.PredicateCharacterSourceCandidate",
+        "Silver.PredicateProcedureCallWholeSourceParts.BodyEquality",
+        "Silver.PredicateSourceShape",
+        "Silver.ReviewedOutputShape",
+        "Silver.ScalarCallConditionNativeLowerSourceChecks",
+        "Silver.ScalarCallConditionNativeSourceChecks",
+        "Silver.ScalarOutputTextContractsFragment"
+      ],
+      "retained_files": 442,
+      "lease_released": true
+    },
+    {
+      "run": "20261204T235134-d928b8eea718",
+      "commit": "ab844752e704e91621f5d986eced77cabdd47a92",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 28.589520759,
+      "cpu_affinity": [
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        },
+        "workers": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        }
+      },
+      "targets": [
+        "Silver.ComposeDeclarationExpectedTokens",
+        "Silver.ScalarProcedureCheckedActual",
+        "Silver.SequenceBodyContext",
+        "Silver.SequenceModel",
+        "Silver.SequenceNativeCorrespondence",
+        "Silver.SequenceNativeProjection",
+        "Silver.SequenceNativeState"
+      ],
+      "input_files_matched_to_commit": 2666,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261204T235134-d928b8eea718/wrapper.log.gz",
+          "content_sha256": "22eea27d3ca3214e52935d0cd9c2c3857da0e9dd3110b132ac8389771cb980af",
+          "gzip_sha256": "4a0a68d2974a423124e55e3291e7de037b476ba0380caad82d779622a02f2e83"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261204T235134-d928b8eea718/lean-focused.log.gz",
+          "content_sha256": "d9cda9dd489d9f64cc54147e7263c17a8ba9df9a1f24ef6395dca6a18244c680",
+          "gzip_sha256": "e289caab9348bd8f44d10b869b5ff92f0138168108ab52e590aea39d65e5c997"
+        },
+        "events.jsonl": {
+          "path": "runs/20261204T235134-d928b8eea718/events.jsonl.gz",
+          "content_sha256": "ec05cccbbdd2d56fcf5c8a9fdaf2fa4fb861a346196a45ba805728e9e35081d7",
+          "gzip_sha256": "131fa13092255c97783959736b774e0232ac38be26b03aba0f45a0667a3f7195"
+        }
+      },
+      "errors": [
+        "error: Silver/SequenceNativeState.lean:108:64: Application type mismatch: The argument",
+        "error: Silver/SequenceNativeState.lean:106:60: unsolved goals",
+        "error: Silver/ScalarProcedureCheckedActual.lean:50:0: maximum recursion depth has been reached",
+        "error: Silver/ScalarProcedureCheckedActual.lean:50:0: maximum recursion depth has been reached"
+      ]
+    },
+    {
+      "run": "20261204T235328-0fb3bbf172ec",
+      "commit": "9e0ca21fa47658fdb4563e026e212521919d7704",
+      "terminal": "success",
+      "wrapper_exit": 0,
+      "elapsed_seconds": 75.351555298,
+      "cpu_affinity": [
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        },
+        "workers": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        }
+      },
+      "targets": [
+        "Silver.ComposeDeclarationExpectedTokens",
+        "Silver.ScalarProcedureCheckedActual",
+        "Silver.SequenceBodyContext",
+        "Silver.SequenceModel",
+        "Silver.SequenceNativeCorrespondence",
+        "Silver.SequenceNativeProjection",
+        "Silver.SequenceNativeState"
+      ],
+      "input_files_matched_to_commit": 2666,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261204T235328-0fb3bbf172ec/wrapper.log.gz",
+          "content_sha256": "c61cbbe1844b9b0d5307517c5951b2fb8f0db5181aa7e7938d5c877eff4dbdd8",
+          "gzip_sha256": "44ad7dc9c0e9e1d25b3ca0f1c0bb535330892caceff3c98e93a86b112d5eece3"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261204T235328-0fb3bbf172ec/lean-focused.log.gz",
+          "content_sha256": "4cc7bb163652f7d888e9a561b3d93f2d8e83c7a7fc2a91508b979de4cb741972",
+          "gzip_sha256": "266b6bf980251f13dadd2024476a0f335d0872faabef5d77d725d5e67b3cb86f"
+        },
+        "events.jsonl": {
+          "path": "runs/20261204T235328-0fb3bbf172ec/events.jsonl.gz",
+          "content_sha256": "b26c160330e1c0dea9330da62a663257c1e17e4af148050998f0ee3be2b580df",
+          "gzip_sha256": "1552d24c04858443477b0d19bc0b241edab4546052140d3b78a620c30642a7fd"
+        },
+        "lean-focused-evidence.json": {
+          "path": "runs/20261204T235328-0fb3bbf172ec/lean-focused-evidence.json.gz",
+          "content_sha256": "6a7664370465dccfdea29f6af8d42141861de1d002842978aee27e5dc39ee128",
+          "gzip_sha256": "c5ac9556f68340816be52d3e6507a4820e053cc4fc07ad6fafdfdf328e4328f6"
+        }
+      },
+      "errors": [],
+      "audit": "passed",
+      "audited_modules": 628,
+      "audited_declarations": 55606,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inputs_digest_sha256": "d3e7d6c874c958ee3fa208d6b5c2edea3ead2c467769937980459fd10e731ff0"
+    },
+    {
+      "run": "20261204T235527-9bc33893da53",
+      "commit": "fdcc21d6530ba30bba519aab0b80d62f9f497efb",
+      "terminal": "success",
+      "wrapper_exit": 0,
+      "elapsed_seconds": 43.087627747,
+      "cpu_affinity": [
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        },
+        "workers": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        }
+      },
+      "targets": [
+        "Silver.ApplicationAdmissionPackageComposition",
+        "Silver.ApplicationAdmissionSourceShape",
+        "Silver.ApplicationPackageMainSourceShape"
+      ],
+      "input_files_matched_to_commit": 2666,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261204T235527-9bc33893da53/wrapper.log.gz",
+          "content_sha256": "aa90d675c840c0f64380556b3ceac72a39c68edcbf46be2358472d166d805700",
+          "gzip_sha256": "1256e75be0f43d1d798b44a2c9f563d0c1ef7973caf48289d65e0465294aa713"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261204T235527-9bc33893da53/lean-focused.log.gz",
+          "content_sha256": "a320b4d466c5ba0112c2be22aa068b0b04664a8bcc9cb730204a0f635fce4709",
+          "gzip_sha256": "3d28a83208727881d93e76ecc1ef837997dbc790e6708f77c555256c32e4f473"
+        },
+        "events.jsonl": {
+          "path": "runs/20261204T235527-9bc33893da53/events.jsonl.gz",
+          "content_sha256": "6dc885aa34db9ffa5d7e25c854e9f0960bf37d35bb0b06d61ba86a38277a2cd9",
+          "gzip_sha256": "18ef86d7227ada792e9cc3d6354f98c10c6ddd136843ba112d1883174aae3ae1"
+        },
+        "lean-focused-evidence.json": {
+          "path": "runs/20261204T235527-9bc33893da53/lean-focused-evidence.json.gz",
+          "content_sha256": "98c057989fc1c114e7faeab3f35ef1f1612eefbb68ce35509f4fb70a925a9161",
+          "gzip_sha256": "f00014fd522a06a01df1b72358115651832c1388f4cce0a4617c3ea071a621ed"
+        }
+      },
+      "errors": [],
+      "audit": "passed",
+      "audited_modules": 1266,
+      "audited_declarations": 110343,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inputs_digest_sha256": "3a7318faf68691b3ab750f73ef0d352daf3c87e2c7eda4bb93a70e44c1ccf9ed"
+    }
+  ]
+}

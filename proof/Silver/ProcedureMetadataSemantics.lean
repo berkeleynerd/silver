@@ -8,8 +8,7 @@ public import Silver.ScalarProcedureTypes
 
 /-! The procedure signature seen by the compositional checker is read from the
 native formal slice. Appending later formal metadata cannot change an already
-accepted signature. Writable existence belongs to declaration admission, not
-Valid_Metadata's more general native input domain. -/
+accepted signature, including the empty window after a nonempty formal pool. -/
 namespace Silver.ProcedureBindings
 
 def modeModel : Mode → ScalarProcedures.Mode
@@ -76,14 +75,12 @@ theorem signatureModel_valid {text : Source} {catalog : Metadata} {entry : Signa
     (valid : ValidMetadata text catalog) (entryValid : ValidSignature text catalog entry)
     {types : ArrayBindings.TypeEnvironment} (typesValid : ArrayBindings.ValidTypes text types)
     (known : ∀ i, entry.formalFirst ≤ i → i < entry.formalFirst + entry.count →
-      (parameter catalog i).typeId ≤ types.length)
-    (_writable : ScalarProcedures.outputTypes (signatureModel catalog entry types).formals ≠ []) :
+      (parameter catalog i).typeId ≤ types.length) :
     (signatureModel catalog entry types).Valid := by
-  exact formalModels_valid catalog entry.formalFirst entry.count valid entryValid.2.2.1 (by
-    have start := entryValid.2.2.1
-    have within := entryValid.2.2.2.1
-    have count := entryValid.2.2.2.2
-    omega) typesValid known
+  by_cases zero : entry.count = 0
+  · simp [signatureModel, ScalarProcedures.Signature.Valid, zero, formalModels]
+  · obtain ⟨first, within, count⟩ := entryValid.window zero
+    exact formalModels_valid catalog entry.formalFirst entry.count valid first (by omega) typesValid known
 
 theorem catalogSignatures_lookup {catalog : Metadata} {index : Nat}
     (positive : 0 < index) (bounded : index ≤ catalog.items.length) {types : ArrayBindings.TypeEnvironment} :
@@ -112,11 +109,10 @@ theorem signatureModel_append_parameters {text : Source} (catalog : Metadata)
     signatureModel {catalog with parameters := catalog.parameters ++ more} entry types =
       signatureModel catalog entry types := by
   unfold signatureModel
-  rw [formalModels_append_parameters catalog more entry.formalFirst entry.count valid.2.2.1 (by
-    have first := valid.2.2.1
-    have bounded := valid.2.2.2.1
-    have count := valid.2.2.2.2
-    omega)]
+  by_cases zero : entry.count = 0
+  · simp [zero, formalModels]
+  · obtain ⟨first, bounded, count⟩ := valid.window zero
+    rw [formalModels_append_parameters catalog more entry.formalFirst entry.count first (by omega)]
 
 theorem catalogSignatures_append_parameters {text : Source} (catalog : Metadata)
     (more : List Formal) (valid : ValidMetadata text catalog)
@@ -179,9 +175,7 @@ theorem catalogSignatures_typePrefix {text : Source} (catalog : Metadata)
   apply congrArg (fun formals => (⟨formals⟩ : ScalarProcedures.Signature))
   apply formalModels_typePrefix
   intro index lower upper
-  have start := signature.2.2.1
-  have within := signature.2.2.2.1
-  have length := signature.2.2.2.2
-  exact known _ (parameter_mem (by omega) (by omega))
+  have slot := signature.slot lower upper
+  exact known _ (parameter_mem slot.1 slot.2)
 
 end Silver.ProcedureBindings

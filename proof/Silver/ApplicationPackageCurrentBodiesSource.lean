@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarExpressionFunctionPackageCompletionCandidate
 public import Silver.ScalarInitializerPackageGlobalSourceChecks
+public import Silver.NamesSourceBridge
 import all Init.Data.Repr
 
 @[expose] public section
@@ -15,6 +16,11 @@ original text. The enclosing unit loops call that completion and the current
 object reader with their exact native arguments. -/
 structure Checked (tokens : List String) : Prop where
   completion : PackageNative.Checked tokens
+  contextReader : Names.SourceBridge.CheckedSource
+  contextCall : ∀ reader completion names, Names.InterpretedSource names →
+    ∀ text, Names.ValidText text → ∀ first, Names.ValidContext text first 0 0 →
+      ApplicationPackageUnit.Native.modelFunctions (unitReaders reader completion) _ .readContext text first =
+        names.readContext text first 0 0
   unitTree : ApplicationPackageUnit.Native.CheckedTree
   unitHeader : procedureHeader "package_body_at" "is" tokens = some SourceChecks.unitHeader
   unitBody : ordinaryProcedure "package_body_at" tokens =
@@ -24,21 +30,25 @@ structure Checked (tokens : List String) : Prop where
 set_option maxRecDepth 100000
 set_option maxHeartbeats 10000000
 
-/- The complete Package_Body_At procedure, Ada fragment SHA256 041d630f091f27df745878de82d1d406657be689f04a863ae37afbcee5148a30. -/
+/- The complete Package_Body_At procedure, Ada fragment SHA256 b2c1c0f79b2dd86e30b1050ed9ec9f4721fa1bd9f85beabb3dfa2138eff1fb2d. -/
 private def unitTokens : List String := [
   "procedure", "package_body_at", "(", "text", ":", "string", ";", "exports", ":", "parser_state", ";", "info", ":", "in",
   "out", "packages", ".", "metadata", ";", "accepted", ":", "out", "boolean", ")", "with", "global", "=>", "null",
   ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in",
   "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "exports", ")", "and", "then", "info",
   ".", "units", "(", "units", ".", "package_body", ")", ".", "first", "<=", "text", "'", "last", "+",
-  "1", "is", "first", ":", "constant", "literal_position", ":=", "skip_at", "(", "text", ",", "package_word", "(", "text",
-  ",", "package_word", "(", "text", ",", "info", ".", "units", "(", "units", ".", "package_body", ")", ".",
-  "first", ",", "\"package\"", ")", ",", "\"body\"", ")", ")", ";", "last", ":", "constant", "literal_position", ":=",
-  "name_after", "(", "text", ",", "first", ")", ";", "globals", ":", "parser_state", ":=", "exports", ";", "object",
+  "1", "is", "clauses", ":", "constant", "names", ".", "context_result", ":=", "names", ".", "read_context", "(",
+  "text", ",", "info", ".", "units", "(", "units", ".", "package_body", ")", ".", "first", ")", ";",
+  "first", ":", "constant", "literal_position", ":=", "skip_at", "(", "text", ",", "package_word", "(", "text", ",",
+  "package_word", "(", "text", ",", "clauses", ".", "after", ",", "\"package\"", ")", ",", "\"body\"", ")", ")", ";",
+  "last", ":", "constant", "literal_position", ":=", "name_after", "(", "text", ",", "first", ")", ";", "globals",
+  ":", "parser_state", ":=", "(", "exports", "with", "delta", "context_first", "=>", "info", ".", "units", "(",
+  "units", ".", "package_body", ")", ".", "first", ")", ";", "object",
   ":", "package_object_result", ";", "end_first", ",", "end_last", ",", "following", ",", "before", ":", "literal_position", ";", "begin",
   "accepted", ":=", "false", ";", "if", "not", "packages", ".", "same_name", "(", "text", ",", "(", "first",
   ",", "last", ")", ",", "(", "info", ".", "name_first", ",", "info", ".", "name_after", ")", ")",
-  "then", "return", ";", "end", "if", ";", "info", ".", "body_name_first", ":=", "first", ";", "info", ".",
+  "then", "return", ";", "end", "if", ";", "info", ".", "io_loaded", ":=", "clauses", ".", "io_with",
+  "or", "clauses", ".", "arguments_with", ";", "info", ".", "body_name_first", ":=", "first", ";", "info", ".",
   "body_name_after", ":=", "last", ";", "globals", ".", "position", ":=", "spark_pragma_after", "(", "text", ",", "take_token", "(",
   "text", ",", "last", ",", "is_keyword", ")", ")", ";", "if", "globals", ".", "position", "=", "0",
   "then", "return", ";", "end", "if", ";", "while", "take_token", "(", "text", ",", "globals", ".", "position",
@@ -87,6 +97,9 @@ theorem actual_checked : Checked Source.outputBodyTokens where
     body := by
       refine Eq.trans ?_ PackageNative.Candidate.checked.body
       decide +kernel }
+  contextReader := Names.SourceBridge.checked_source
+  contextCall _ _ names source text valid first context :=
+    (Names.interpreted_read names source text valid first 0 0 context).symm
   unitTree := ApplicationPackageUnit.Native.checked_tree
   unitHeader := by decide +kernel
   unitBody := by

@@ -11,15 +11,15 @@ open Compose Compose.Expressions ApplicationPackageDeclarations ApplicationPacka
 
 set_option backward.dsimp.instances true
 
-attribute [local irreducible] objectStep readCompletion tokenAfter packageWord sparkPragmaAfter PackageBindings.sameName
+attribute [local irreducible] Names.readContext objectStep readCompletion tokenAfter packageWord sparkPragmaAfter PackageBindings.sameName
 
 structure UnitDomain (text : Source) (state : UnitState) : Prop where
   frame : ReaderFrame text state.globals
   metadata : state.info.Typed
 
 private theorem body_name_typed {info : Metadata} (typed : info.Typed)
-    (first last : Nat) (name : (NameSpan.mk first last).Typed) :
-    ({info with bodyNameFirst := first, bodyNameAfter := last} : Metadata).Typed :=
+    (loaded : Bool) (first last : Nat) (name : (NameSpan.mk first last).Typed) :
+    ({info with ioLoaded := loaded, bodyNameFirst := first, bodyNameAfter := last} : Metadata).Typed :=
   ⟨typed.1, name, typed.2.2⟩
 
 private theorem append_state_typed {info : Metadata} (typed : info.Typed)
@@ -37,15 +37,16 @@ private theorem append_state_typed {info : Metadata} (typed : info.Typed)
       exact itemTyped
 
 /-- Both package-name cursors are produced by the original lexical readers. -/
-theorem unit_start_domain (reader : BooleanElaboration.Native.Reader) (calls : CompletionCalls)
+theorem unitReaders_entry_domain (reader : BooleanElaboration.Native.Reader)
+    (completion : Source → ParserState → Metadata → CompletionResult)
     {text : Source} (valid : ValidText text) (exports : ParserState) (framed : ReaderFrame text exports)
     (info : Metadata) (typed : info.Typed) {state : UnitState}
-    (entered : startUnit (bodyReaders reader calls) text exports info = .continued state) :
+    (entered : startUnit (unitReaders reader completion) text exports info = .continued state) :
     UnitDomain text state := by
   have frame := ObjectLibraries.unit_start_framed reader
-    (bodyReaders reader calls) framed info entered
+    (unitReaders reader completion) framed info entered
   refine ⟨frame, ?_⟩
-  dsimp +instances only [startUnit, bodyReaders, unitReaders] at entered
+  dsimp +instances only [startUnit, unitReaders] at entered
   split at entered
   · contradiction
   · split at entered
@@ -59,12 +60,21 @@ theorem unit_start_domain (reader : BooleanElaboration.Native.Reader) (calls : C
         split
         · exact model_name_valid text _
         · exact Nat.zero_le _
-      have first := model_skip_valid text _ (word (packageWord text (info.units .packageBody).first "package") "body")
-      have last := model_name_valid text (skipAt text (packageWord text (packageWord text (info.units .packageBody).first "package") "body"))
+      let clauses := Names.readContext text (info.units .packageBody).first 0 0
+      let bodyEnd := packageWord text (packageWord text clauses.after "package") "body"
+      have first := model_skip_valid text bodyEnd (word _ "body")
+      have last := model_name_valid text (skipAt text bodyEnd)
       unfold NameSpan.Typed
       change _ ≤ maxSourceLength + 1 ∧ _ ≤ maxSourceLength + 1
       exact ⟨Nat.le_trans first (Nat.add_le_add_right valid.2 1),
         Nat.le_trans last (Nat.add_le_add_right valid.2 1)⟩
+
+theorem unit_start_domain (reader : BooleanElaboration.Native.Reader) (calls : CompletionCalls)
+    {text : Source} (valid : ValidText text) (exports : ParserState) (framed : ReaderFrame text exports)
+    (info : Metadata) (typed : info.Typed) {state : UnitState}
+    (entered : startUnit (bodyReaders reader calls) text exports info = .continued state) :
+    UnitDomain text state :=
+  unitReaders_entry_domain reader _ valid exports framed info typed entered
 
 /-- Successful Completion changes only the global cursor. The returned
 metadata may include completed routines and preserves every native subtype. -/

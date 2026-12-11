@@ -54,7 +54,7 @@ def Ty.default : (ty : Ty) → ty.meaning
   | .interval => .empty
   | .context => {names := [], dynamicFirst := 0, dynamicAfter := 0}
   | .flow => ⟨PathFacts.Context.empty, []⟩
-  | .scan => ⟨0,0,0,⟨PathFacts.Context.empty, []⟩,false,false⟩
+  | .scan => ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩
   | .metadata => {}
   | .formal => ProcedureBindings.emptyFormal
   | .signature => ProcedureBindings.emptySignature

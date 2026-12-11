@@ -8,15 +8,18 @@ public import Silver.PackageCheckedExecution
 output domains, then reset all written visible persistent cells. The callee
 invariant is over the full state schema and all explicit input domains. -/
 namespace Silver.Packages
+open ScalarProcedures (World)
 open ScalarFunctions (Frame Value Target ScalarType)
 open Predicate (Flow)
 
+variable {world : World}
+
 structure SharedStepSound (schema : StateSchema) (layout : FrameLayout)
     (analysis : Integer.Analysis) (flow : Flow) (before after : SharedState)
-    (checked : Option SharedState) : Prop where
+    (checked : Option SharedState) (world : World := .static) : Prop where
   globals : schema.Fits after.globals
   declared : Integer.Fits analysis.declared (after.view layout).integers
-  allowed : flow.Allows true 0 false (after.view layout).integers
+  allowed : flow.Allows world.valid world.input.length false (after.view layout).integers
   agreement : checked = some after
   readonly : ∀ index, analysis.mutable index = false →
     (after.view layout).integers index = (before.view layout).integers index
@@ -30,16 +33,16 @@ theorem flow_ext {left right : Flow} (path : left.path = right.path)
   rfl
 
 theorem scalarState_write (frame : Frame) (target : Target) (value : Value) :
-    scalarState (writeCell frame (ScalarProcedures.targetCell target) value) =
-      target.write value (scalarState frame) := by
+    scalarState (writeCell frame (ScalarProcedures.targetCell target) value) world =
+      target.write value (scalarState frame world) := by
   cases target <;> cases value <;> rfl
 
 theorem scalarState_copySharedOutputs {layout : FrameLayout} (unique : layout.Injective)
     (targets : List Target) (values : List Value) (state : SharedState) :
-    scalarState ((copySharedOutputs layout targets values state).view layout) =
-      ScalarProcedures.copyBack targets values (scalarState (state.view layout)) := by
+    scalarState ((copySharedOutputs layout targets values state).view layout) world =
+      ScalarProcedures.copyBack targets values (scalarState (state.view layout) world) := by
   simpa only [withScalarFrame, scalarState] using
-    copySharedOutputs_view unique targets values state (scalarState (state.view layout))
+    copySharedOutputs_view unique targets values state (scalarState (state.view layout) world)
 
 theorem sharedTarget_fits {layout : FrameLayout} {schema : StateSchema}
     {analysis : Integer.Analysis} {booleans : Boolean.Analysis} {flow : Flow}
@@ -158,17 +161,18 @@ theorem shared_function_assignment_agrees {schema : StateSchema} {environment : 
     {update : ScalarFunctions.Assignment}
     (signatures : environment.signatures = earlier.map RoutineEffects.signature)
     (library : environment.Typed schema) (globalsFit : schema.Fits state.globals)
-    (readable : update.call.Readable false Bindings.emptyShape booleans)
-    (allowed : before.Allows true 0 false (state.view layout).integers)
+    {validityAllowed : Bool}
+    (readable : update.call.Readable validityAllowed Bindings.emptyShape booleans)
+    (allowed : before.Allows world.valid world.input.length false (state.view layout).integers)
     (checked : checkFunctionAssignment earlier analysis before booleans update = some after) :
-    checkedSharedFunctionAssignment environment layout state update =
-      some (state.functionAssignment environment layout update) := by
+    checkedSharedFunctionAssignment environment world layout state update =
+      some (state.functionAssignment environment world layout update) := by
   simp only [checkFunctionAssignment, Option.bind_eq_some_iff] at checked
   obtain ⟨result, found, assigned⟩ := checked
   split at assigned
   · rename_i target
-    have call := function_call_sound (state := scalarState (state.view layout))
-      library globalsFit (Bindings.empty_fits []) readable allowed (by simpa only [signatures] using found)
+    have call := function_call_sound (state := scalarState (state.view layout) world)
+      library globalsFit (Bindings.empty_fits world.input) readable allowed (by simpa only [signatures] using found)
     simp only [checkedSharedFunctionAssignment, call.2.2, Option.bind_some,
       checkedSharedWrite_agrees target call.2.1, SharedState.functionAssignment, SharedState.actuals]
   · contradiction
@@ -182,26 +186,27 @@ theorem shared_function_assignment_sound {schema : StateSchema} {environment : S
     (context : layout.Context schema analysis)
     (globalsFit : schema.Fits state.globals)
     (declared : Integer.Fits analysis.declared (state.view layout).integers)
-    (readable : update.call.Readable false Bindings.emptyShape booleans)
-    (allowed : before.Allows true 0 false (state.view layout).integers)
+    {validityAllowed : Bool}
+    (readable : update.call.Readable validityAllowed Bindings.emptyShape booleans)
+    (allowed : before.Allows world.valid world.input.length false (state.view layout).integers)
     (checked : checkFunctionAssignment earlier analysis before booleans update = some after) :
-    SharedStepSound schema layout analysis after state (state.functionAssignment environment layout update)
-      (checkedSharedFunctionAssignment environment layout state update) := by
+    SharedStepSound (world := world) schema layout analysis after state (state.functionAssignment environment world layout update)
+      (checkedSharedFunctionAssignment environment world layout state update) := by
   have agreement := shared_function_assignment_agrees signatures library globalsFit readable allowed checked
   simp only [checkFunctionAssignment, Option.bind_eq_some_iff] at checked
   obtain ⟨result, found, assigned⟩ := checked
   split at assigned
   · rename_i target
     cases Option.some.inj assigned
-    have call := function_call_sound (state := scalarState (state.view layout))
-      library globalsFit (Bindings.empty_fits []) readable allowed (by simpa only [signatures] using found)
+    have call := function_call_sound (state := scalarState (state.view layout) world)
+      library globalsFit (Bindings.empty_fits world.input) readable allowed (by simpa only [signatures] using found)
     have written := sharedTarget_fits context valid globalsFit declared allowed.2 target call.2.1
     refine ⟨written.1, written.2.1, ⟨?_, written.2.2⟩, agreement, ?_⟩
     · simpa only [Target.after_path] using allowed.1
     · intro index readonly
       have stable := ScalarProcedures.target_integer_unchanged
-        (state := scalarState (state.view layout)) (value := environment.functions update.call.callee
-          state.globals (state.actuals layout update.call.actuals)) target readonly
+        (state := scalarState (state.view layout) world) (value := environment.functions update.call.callee
+          state.globals (state.actuals world layout update.call.actuals)) target readonly
       simp only [SharedState.functionAssignment]
       rw [state.view_write_total context.unique]
       rw [← scalarState_write] at stable
@@ -213,15 +218,16 @@ theorem shared_procedure_call_sound {schema : StateSchema} {environment : Shared
     {before after : Flow} {booleans : Boolean.Analysis} {state : SharedState}
     {call : ScalarProcedures.Call}
     (effects : environment.RespectsEffects earlier)
-    (library : environment.Typed schema) (valid : schema.Valid)
+    (library : environment.Typed schema) (permitted : world.Fits) (valid : schema.Valid)
     (context : layout.Context schema analysis)
     (globalsFit : schema.Fits state.globals)
     (declared : Integer.Fits analysis.declared (state.view layout).integers)
-    (readable : call.Readable false Bindings.emptyShape booleans)
-    (allowed : before.Allows true 0 false (state.view layout).integers)
+    {validityAllowed : Bool}
+    (readable : call.Readable validityAllowed Bindings.emptyShape booleans)
+    (allowed : before.Allows world.valid world.input.length false (state.view layout).integers)
     (checked : checkProcedureCall earlier layout analysis before booleans call = some after) :
-    SharedStepSound schema layout analysis after state (state.procedureCall environment layout call)
-      (checkedSharedProcedureCall environment layout state call) := by
+    SharedStepSound (world := world) schema layout analysis after state (state.procedureCall environment world layout call)
+      (checkedSharedProcedureCall environment world layout state call) := by
   obtain ⟨resolved, routine, bounded, found, known, rfl⟩ := checkProcedureCall_success checked
   have foundEnv : resolveProcedure environment.signatures call = some resolved := by
     simpa only [effects.1] using found
@@ -229,21 +235,21 @@ theorem shared_procedure_call_sound {schema : StateSchema} {environment : Shared
   have same : resolvedAgain = resolved := Option.some.inj (foundAgain.symm.trans found)
   subst resolvedAgain
   obtain ⟨resultResolved, resultFound, _, result⟩ := procedure_call_sound
-    (state := scalarState (state.view layout)) library globalsFit (Bindings.empty_fits [])
+    (state := scalarState (state.view layout) world) library permitted globalsFit (Bindings.empty_fits world.input)
     readable allowed (by simpa only [effects.1] using bounded)
   have same : resultResolved = resolved := Option.some.inj (resultFound.symm.trans foundEnv)
   subst resultResolved
-  let returned := environment.procedures call.callee state.globals (state.actuals layout resolved.actuals.inputs)
+  let returned := environment.procedures call.callee world state.globals (state.actuals world layout resolved.actuals.inputs)
   have returnedFit : schema.Fits returned.1 := result.1
   have valuesFit : ScalarFunctions.ArgumentsFit (ScalarProcedures.outputTypes resolved.signature.formals)
       returned.2 := result.2.1
-  have computed : checkedProcedureValue environment state.globals (scalarState (state.view layout)) call =
+  have computed : checkedProcedureValue environment state.globals (scalarState (state.view layout) world) call =
       some returned := result.2.2
   let middle : SharedState := {state with globals := returned.1}
   let final := copySharedOutputs layout resolved.actuals.outputs returned.2 middle
   let allWrites := routine.effects.writes ++ globalCells layout (resolved.actuals.outputs.map ScalarProcedures.targetCell)
   have changes : ChangesOnly routine.effects.writes state.globals returned.1 :=
-    effects.2 call.callee routine known state.globals _
+    effects.2 call.callee routine known world state.globals _
   have reset := resetGlobalFlow_allows context.covered allowed returnedFit changes
   have full := replaceGlobals_declared_fits context.covered declared returnedFit
   have copied := sharedOutputs_fits (flow := resetGlobalFlow analysis.declared layout routine.effects.writes before)
@@ -252,14 +258,14 @@ theorem shared_procedure_call_sound {schema : StateSchema} {environment : Shared
   have finalFit : schema.Fits final.globals := copied.1
   have outputFlow : (ScalarProcedures.afterTargets (ScalarProcedures.outputTypes resolved.signature.formals)
       resolved.actuals.outputs (resetGlobalFlow analysis.declared layout routine.effects.writes before)).Allows
-      true 0 false (final.view layout).integers :=
+      world.valid world.input.length false (final.view layout).integers :=
     ⟨by simpa only [ScalarProcedures.afterTargets_path, resetGlobalFlow] using allowed.1, copied.2.2⟩
   have finalFlow := resetGlobalFlow_allows context.covered outputFlow finalFit (changesOnly_refl allWrites final.globals)
   have order := resetGlobalFlow_afterTargets (layout := layout) (declared := analysis.declared)
     (writes := routine.effects.writes) (allWrites := allWrites) (fun _ present => List.mem_append_left _ present)
     resolved.actuals.outputs (ScalarProcedures.outputTypes resolved.signature.formals) before
   rw [order] at finalFlow
-  have ordinary : state.procedureCall environment layout call = final := by
+  have ordinary : state.procedureCall environment world layout call = final := by
     simp only [SharedState.procedureCall, foundEnv, final, middle, returned]
   rw [ordinary]
   refine ⟨finalFit, finalDeclared, ?_, ?_, ?_⟩
@@ -268,7 +274,7 @@ theorem shared_procedure_call_sound {schema : StateSchema} {environment : Shared
       checkedSharedOutputs_agrees targets valuesFit, final, middle]
   · intro index readonly
     have stable := ScalarProcedures.copyBack_integer_unchanged
-      (state := scalarState (middle.view layout)) (values := returned.2) targets readonly
+      (state := scalarState (middle.view layout) world) (values := returned.2) targets readonly
     rw [← scalarState_copySharedOutputs context.unique] at stable
     exact stable.trans (replaceGlobals_readonly context state returned.1 readonly)
 

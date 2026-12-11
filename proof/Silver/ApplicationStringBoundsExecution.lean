@@ -52,7 +52,7 @@ mutual
               (Integer.put scalars index (array.project scalars component)) flags)
           globals values integers booleans (Integer.iterationValues reverse array.bounds.lower array.bounds.upper)
     | item => item.ActualBoundsSafe bounds names input valid values integers booleans
-        (environment.functionsAt globals) (environment.proceduresAt globals)
+        (environment.functionsAt globals) (environment.proceduresAt ⟨input, valid⟩ globals)
   termination_by sizeOf item
 
   def StatementsActualBoundsSafe (environment : Environment) (globals : Frame)

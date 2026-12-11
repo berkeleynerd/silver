@@ -1,7 +1,7 @@
 module
 
 public import Silver.ProcedureDeclarationAdmission
-public import Silver.PredicateNativeState
+public import Silver.PredicateScanContext
 import all Init.Data.Repr
 
 @[expose] public section
@@ -84,7 +84,7 @@ def Ty.default : (ty : Ty) → ty.meaning
   | .arrayEnvironment => {}
   | .context => {names := [], dynamicFirst := 0, dynamicAfter := 0}
   | .scan => ⟨invalidState, false, false⟩
-  | .bodyScan => ⟨0,0,0,⟨PathFacts.Context.empty, []⟩,false,false⟩
+  | .bodyScan => ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩
   | .flow => ⟨PathFacts.Context.empty, []⟩
   | .stop => .returnOnly
   | .arrow _ b => fun _ => b.default
@@ -248,22 +248,7 @@ def Function.name : Function → List String
 abbrev Calls := (fn : Function) → fn.type.meaning
 
 def nativeContextOf (scan : Predicate.ScanResult) : Predicate.Native.Context :=
-  { names := scan.state.names
-    contextFirst := scan.state.contextFirst
-    packageFirst := scan.state.packageFirst
-    packageAfter := scan.state.packageAfter
-    dynamicFirst := scan.state.dynamicFirst
-    dynamicAfter := scan.state.dynamicAfter
-    scalarNames := ScalarExpression.bodyEnvironment scan.state.scalarNames
-    declarationCount := scan.state.scalarNames.length
-    arrayNames := scan.state.arrayNames.names
-    arrayTypes := scan.state.arrayNames.types
-    subtypeHiding := scan.state.subtypeNames.hiddenCalls
-    booleanNames := scan.state.booleanNames
-    trueHidden := scan.state.subtypeNames.trueHidden || scan.state.hiding.trueHidden
-    falseHidden := scan.state.subtypeNames.falseHidden || scan.state.hiding.falseHidden
-    pure := scan.state.pure
-    integerHidden := scan.state.hiding.integerHidden }
+  Predicate.Native.Context.ofScan scan false
 
 theorem nativeContextOf_model (scan : Predicate.ScanResult) :
     (nativeContextOf scan).model = Predicate.contextOf scan := rfl
@@ -283,7 +268,7 @@ def modelCalls : Calls
   | .procedureBody => procedureBodyAt
   | .procedureDeclaration => procedureDeclarationAt
   | .readBody => fun text context scan stop functions procedures => Predicate.readBody text context.model scan stop functions procedures
-  | .initialFlow => fun context => Predicate.ActiveFlow.initial context.scalarNames (Predicate.initialFacts context.model.hasArguments)
+  | .initialFlow => fun context => Predicate.ActiveFlow.initial context.scalarNames (Predicate.initialFacts context.model.argumentEffectsAllowed)
   | .skip => skipAt
   | .nameAfter => nameAfter
   | .nameIs => fun text first after word => Named.nameIs text first after (word.toList.map Char.toNat)
@@ -582,7 +567,6 @@ inductive Expr : Ty → Type
   | procedureSignature : Expr .number → Expr .number → Expr .number → Expr .number → Expr .procedureSignature
   | procedureStepResult : Expr .state → Expr .truth → Expr .procedureStep
   | appendProcedureBoolean : Expr .state → Expr .procedureFormal → Expr .state
-  | anyWritable : Expr .procedures → Expr .number → Expr .truth
   | eqMode : Expr .mode → Expr .mode → Expr .truth
   | number : Nat → Expr .number | truth : Bool → Expr .truth
   | token : Token → Expr .token | kind : FunctionBindings.ScalarKind → Expr .kind
@@ -640,14 +624,12 @@ def Expr.eval (calls : Calls) (locals : Locals) : Expr ty → ty.meaning
   | .procedureFormal first after scalarKind bounds typeId parameterMode =>
       ⟨first.eval calls locals, after.eval calls locals, scalarKind.eval calls locals, bounds.eval calls locals, parameterMode.eval calls locals, typeId.eval calls locals⟩
   | .procedureSignature first after formalFirst count =>
-      ⟨first.eval calls locals, after.eval calls locals, formalFirst.eval calls locals, count.eval calls locals⟩
+      ⟨first.eval calls locals, after.eval calls locals, formalFirst.eval calls locals, count.eval calls locals, {}⟩
   | .procedureStepResult state closed => ⟨state.eval calls locals, closed.eval calls locals⟩
   | .appendProcedureBoolean frame parameter =>
       let before := frame.eval calls locals
       let item := parameter.eval calls locals
       {before with booleanNames := before.booleanNames ++ [{first := item.first, after := item.after, mutable := decide (item.mode ≠ .input)}]}
-  | .anyWritable procedures first =>
-      ((procedures.eval calls locals).parameters.drop (first.eval calls locals - 1)).any (fun parameter => parameter.mode != .input)
   | .eqMode left right => decide (left.eval calls locals = right.eval calls locals)
   | .number value => value | .truth value => value | .token value => value.shell | .kind value => value
   | .empty => .empty | .full => .full | .initial => initialState | .invalid => invalidState
@@ -721,9 +703,6 @@ def Expr.render : Expr ty → List String
       [".", "boolean_names", ".", "count", "+", "1", "=>", "("] ++ parameter.render ++ [".", "first", ","] ++
       parameter.render ++ [".", "after", ","] ++ parameter.render ++
       [".", "mode", "/=", "procedures", ".", "input", ",", "0", ",", "0", ",", "false", ",", "false", ")", ")", ")", ")"]
-  | .anyWritable procedures first => ["(", "for", "some", "index", "in"] ++ first.render ++ [".."] ++
-      procedures.render ++ [".", "parameter_count", "=>"] ++ procedures.render ++
-      [".", "parameters", "(", "index", ")", ".", "mode", "/=", "procedures", ".", "input", ")"]
   | .eqMode left right => left.render ++ ["="] ++ right.render
   | .number value => [toString value] | .truth value => [if value then "true" else "false"]
   | .token value => [value.name] | .kind .integer => ["functions", ".", "integer_kind"]
@@ -803,6 +782,7 @@ def apply6 (fn : Expr (.arrow a (.arrow b (.arrow c (.arrow d (.arrow e (.arrow 
 
 inductive Command : Ty → Type
   | letValue (name : String) : Expr a → Command b → Command b
+  | letFormalCount : Expr .number → Command ty → Command ty
   /-- Exact Static metadata lemma call. Its native contract is checked separately;
   the call and its arguments are erased from runtime evaluation. -/
   | staticProcedureMetadataAppend : Expr .source → Expr .procedures → Expr .procedureSignature →
@@ -817,6 +797,7 @@ inductive Command : Ty → Type
 
 def Command.eval (calls : Calls) (locals : Locals) : Command ty → ty.meaning
   | .letValue name value body => body.eval calls (locals.set _ name (value.eval calls locals))
+  | .letFormalCount value body => body.eval calls (locals.set .number "count" (value.eval calls locals))
   | .staticProcedureMetadataAppend _ _ _ body => body.eval calls locals
   | .staticInitialFlow _ _ body => body.eval calls locals
   | .beginBody body | .block body => body.eval calls locals
@@ -827,6 +808,8 @@ def Command.eval (calls : Calls) (locals : Locals) : Command ty → ty.meaning
 def Command.render : Command ty → List String
   | @Command.letValue a _ name value body =>
       [name, ":", "constant"] ++ a.name ++ [":="] ++ value.render ++ [";"] ++ body.render
+  | .letFormalCount value body =>
+      ["count", ":", "constant", "procedures", ".", "formal_count", ":="] ++ value.render ++ [";"] ++ body.render
   | .staticProcedureMetadataAppend text environment item body =>
       ["lemma_procedure_metadata_append", "("] ++
       separated [text.render, environment.render, item.render] ++ [")", ";"] ++ body.render
@@ -856,7 +839,6 @@ def Expr.scoped (scope : Scope) : Expr ty → Bool
       formalFirst.scoped scope && count.scoped scope
   | .procedureStepResult state closed => state.scoped scope && closed.scoped scope
   | .appendProcedureBoolean frame parameter => frame.scoped scope && parameter.scoped scope
-  | .anyWritable procedures first => !(scope.any (·.2 == "index")) && procedures.scoped scope && first.scoped scope
   | .eqMode left right => left.scoped scope && right.scoped scope
   | .number _ | .truth _ | .token _ | .kind _ | .empty | .full | .initial | .invalid | .emptyProcedures |
     .capacity _ | .returnStop | .function _ => true
@@ -885,6 +867,7 @@ def Expr.scoped (scope : Scope) : Expr ty → Bool
 
 def Command.scoped (scope : Scope) : Command ty → Bool
   | @Command.letValue a _ name value body => value.scoped scope && !(scope.any (·.2 == name)) && body.scoped ((a, name) :: scope)
+  | .letFormalCount value body => value.scoped scope && !(scope.any (·.2 == "count")) && body.scoped ((.number, "count") :: scope)
   | .staticProcedureMetadataAppend text environment item body =>
       text.scoped scope && environment.scoped scope && item.scoped scope && body.scoped scope
   | .staticInitialFlow scan context body => !(scope.any (·.2 == "index")) &&
@@ -899,7 +882,7 @@ def Expr.prefix : Expr ty → Bool
   | .neMode _ _ | .procedureScalarBinding _ | .emptyArrayFrame _ => false
   | .mode _ | .endStop | .procedureFormalAt _ _ => true
   | .procedureFormal _ _ _ _ _ _ | .procedureSignature _ _ _ _ | .procedureStepResult _ _ |
-    .appendProcedureBoolean _ _ | .anyWritable _ _ | .eqMode _ _ => false
+    .appendProcedureBoolean _ _ | .eqMode _ _ => false
   | .token _ | .kind _ | .empty | .full | .initial | .invalid | .emptyProcedures | .capacity _ |
     .returnStop | .variable _ | .function _ | .app _ _ | .field _ _ | .formalAt _ _ => true
   | .number _ | .truth _ | .update _ _ _ | .updateDeclarationCount _ _ |
@@ -915,7 +898,7 @@ def Expr.primary : Expr ty → Bool
   | .neMode _ _ => false
   | .procedureScalarBinding _ | .emptyArrayFrame _ => true
   | .mode _ | .endStop | .procedureFormalAt _ _ | .procedureFormal _ _ _ _ _ _ |
-    .procedureSignature _ _ _ _ | .procedureStepResult _ _ | .appendProcedureBoolean _ _ | .anyWritable _ _ => true
+    .procedureSignature _ _ _ _ | .procedureStepResult _ _ | .appendProcedureBoolean _ _ => true
   | .eqMode _ _ => false
   | .number _ | .truth _ | .token _ | .kind _ | .empty | .full | .initial | .invalid | .emptyProcedures |
     .capacity _ | .returnStop | .variable _ | .function _ | .app _ _ | .field _ _ |
@@ -975,7 +958,6 @@ def Expr.wellFormed : Expr ty → Bool
       first.wellFormed && after.wellFormed && formalFirst.wellFormed && count.wellFormed
   | .procedureStepResult state closed => state.value && closed.value && state.wellFormed && closed.wellFormed
   | .appendProcedureBoolean frame parameter => frame.prefix && parameter.prefix && frame.wellFormed && parameter.wellFormed
-  | .anyWritable procedures first => procedures.prefix && first.value && procedures.wellFormed && first.wellFormed
   | .eqMode left right => left.simple && right.simple && left.wellFormed && right.wellFormed
   | .number _ | .truth _ | .token _ | .kind _ | .empty | .full | .initial | .invalid | .emptyProcedures |
     .capacity _ | .returnStop | .variable _ | .function _ => true
@@ -1015,6 +997,7 @@ def Expr.wellFormed : Expr ty → Bool
 
 def Command.wellFormed : Command ty → Bool
   | .letValue _ value body => value.value && value.wellFormed && body.wellFormed
+  | .letFormalCount value body => value.value && value.wellFormed && body.wellFormed
   | .staticProcedureMetadataAppend text environment item body =>
       text.value && environment.value && item.value &&
       text.wellFormed && environment.wellFormed && item.wellFormed && body.wellFormed
@@ -1110,7 +1093,7 @@ structure Frame where
   parameter : FunctionBindings.Formal := FunctionBindings.emptyFormal
   resultType : FunctionTypeResult := ⟨0, .integer, .empty, 0⟩
   context : Predicate.Native.Context := {names := [], dynamicFirst := 0, dynamicAfter := 0}
-  scan : Predicate.BodyScan := ⟨0,0,0,⟨PathFacts.Context.empty, []⟩,false,false⟩
+  scan : Predicate.BodyScan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩
 
 def Frame.locals (frame : Frame) : Locals
   | .source, _ => frame.text

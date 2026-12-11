@@ -140,7 +140,7 @@ private theorem appended_visible {text : Source} {base : ParserState} {info : Me
     (info.stateAt index).name.first (info.stateAt index).name.after
   dsimp only [visibleState, modelCalls, booleanInitializerContext] at visible
   simp only [Nat.not_lt.mpr bounds.1, bounds.2, Bool.true_eq_false, or_self, ite_false] at visible
-  dsimp only [visibleState, modelCalls, contextOf]
+  dsimp only [visibleState, modelCalls, contextOf, contextFor]
   simp only [Nat.not_lt.mpr bounds.1, bounds.2, Bool.true_eq_false, or_self, ite_false,
     scalar_body_lookup, ScalarExpression.bodyEnvironment_binding,
     ScalarExpression.bodyBinding_first, ScalarExpression.bodyBinding_after]

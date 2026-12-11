@@ -34,7 +34,7 @@ theorem procedure_hidden_source_statement {calls : BasicCalls} {text : Source}
     let booleans := ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)
     ∃ call : ScalarProcedures.Call,
       ProcedureCallAt text context input info input.scan.position call ∧
-      (Predicate.Statement.procedureCall call).WellFormed context.model.hasArguments Bindings.emptyShape booleans ∧
+      (Predicate.Statement.procedureCall call).WellFormed context.model.argumentEffectsAllowed Bindings.emptyShape booleans ∧
       checkPackageStatement (completedEnvironment info) (layout sourceBound info context.model) context.model.analysis
         (context.model.flow input.scan.facts) booleans (.procedureCall call) = some (context.model.flow result.scan.facts) ∧
       discharged (packageStatementObligations (completedEnvironment info) (layout sourceBound info context.model)

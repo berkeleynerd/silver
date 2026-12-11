@@ -77,14 +77,15 @@ def bodyLocals (calls : CompletionCalls) (locals : Locals) : Locals :=
 
 local macro "reduce_body_locals" : tactic => `(tactic|
   (dsimp only [bodyLocals, bodyDeclarations, List.foldl, Declaration.eval, Declaration.names,
-    contextOf, frame, input, Expr.eval, Updates.eval, Field.get, Field.set, modelFunctions]
+    procedureRoutine, item, frame, input, Expr.eval, Updates.eval, Field.get, Field.set, modelFunctions]
    simp [completionContext, initialization, Locals.set, applicationOf, applicationOfWithEffects, completionInput, completionContextOf]))
 
 theorem bodyLocals_scope (calls : CompletionCalls) (locals : Locals) :
     completionContext (bodyLocals calls locals) = completionContext locals := by reduce_body_locals
 
 theorem bodyLocals_context (calls : CompletionCalls) (locals : Locals) :
-    bodyLocals calls locals .parseContext "context" = completionContextOf calls (initialization locals) := by
+    bodyLocals calls locals .parseContext "context" =
+      completionContextOf calls (initialization locals) (decide ((locals .routine "item").kind = .procedure)) := by
   reduce_body_locals
 
 theorem bodyLocals_input_count (calls : CompletionCalls) (locals : Locals) :

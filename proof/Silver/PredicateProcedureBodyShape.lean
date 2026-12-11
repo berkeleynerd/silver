@@ -13,7 +13,7 @@ open Compose Bindings PathFacts
 theorem procedureActual_source_scalar {text context position facts parameter actual after}
     (closed : ClosedFunctionContext context frame)
     (parsed : ProcedureActualAt text context position facts parameter actual after) :
-    ScalarProcedures.frameActual frame actual = true := by
+    ScalarProcedures.frameActual frame actual context.procedureEffects = true := by
   cases parsed with
   | input _ reading => exact actual_source_scalar closed reading
   | target => rfl
@@ -21,7 +21,7 @@ theorem procedureActual_source_scalar {text context position facts parameter act
 theorem procedureActuals_source_scalar {text context facts procedures position first last actuals after}
     (closed : ClosedFunctionContext context frame)
     (parsed : ProcedureActualsAt text context facts procedures position first last actuals after) :
-    actuals.all (ScalarProcedures.frameActual frame) = true := by
+    actuals.all (fun actual => ScalarProcedures.frameActual frame actual context.procedureEffects) = true := by
   apply List.all_eq_true.mpr
   exact parsed.forall_payloads (fun _ _ _ _ payload => procedureActual_source_scalar closed payload)
 
@@ -36,7 +36,7 @@ private theorem closed_basicKinds {text context scan} (closed : ClosedFunctionCo
 theorem basic_source_procedureScalar {text context scan item result}
     (closed : ClosedFunctionContext context frame)
     (parsed : BasicStepAt text context scan item result catalog procedures) :
-    ScalarProcedures.frameStatement frame item.lower = true := by
+    ScalarProcedures.frameStatement frame item.lower context.procedureEffects = true := by
   cases parsed.payload with
   | procedure _ reading =>
       simpa only [SourceStatement.lower, ScalarProcedures.frameStatement] using
@@ -70,7 +70,7 @@ mutual
   theorem statement_source_procedureScalar {text context scan item result}
       (closed : ClosedFunctionContext context frame)
       (parsed : StatementAt (catalog := catalog) (procedures := procedures) text context scan item result) :
-      ScalarProcedures.frameStatement frame item.lower = true := by
+      ScalarProcedures.frameStatement frame item.lower context.procedureEffects = true := by
     cases parsed with
     | basic _ _ _ reading _ => exact basic_source_procedureScalar closed reading
     | choice _ _ reading _ => exact choice_source_procedureScalar closed reading
@@ -85,10 +85,11 @@ mutual
       (closed : ClosedFunctionContext context frame)
       (parsed : LoopAt (catalog := catalog) (procedures := procedures) text context scan lower upper body result) :
       ScalarProcedures.frameStatement frame (SourceStatement.forLoop (context.scalarNames.length + 1)
-        (loopHeader text context scan).reverse lower upper body).lower = true := by
+        (loopHeader text context scan).reverse lower upper body).lower context.procedureEffects = true := by
     cases parsed with
     | loop _ _ boundsRead _ bodyRead _ _ _ =>
         have good := body_source_procedureScalar (closed_loopInner closed _) bodyRead
+        change ScalarProcedures.frameStatements frame (lowerStatements body) context.procedureEffects = true at good
         have boundsGood : ScalarFunctions.frameExpression frame lower = true ∧
             ScalarFunctions.frameExpression frame upper = true := by
           cases boundsRead with
@@ -102,7 +103,7 @@ mutual
   theorem choice_source_procedureScalar {text context scan condition yes tail result}
       (closed : ClosedFunctionContext context frame)
       (parsed : ChoiceAt (catalog := catalog) (procedures := procedures) text context scan condition yes tail result) :
-      ScalarProcedures.frameStatement frame (SourceStatement.choice condition yes tail).lower = true := by
+      ScalarProcedures.frameStatement frame (SourceStatement.choice condition yes tail).lower context.procedureEffects = true := by
     cases parsed with
     | choice conditionRead _ yesRead _ noRead _ _ _ =>
         have yesGood := body_source_procedureScalar closed yesRead
@@ -114,7 +115,7 @@ mutual
   theorem alternative_source_procedureScalar {text context scan tail result}
       (closed : ClosedFunctionContext context frame)
       (parsed : AlternativeAt (catalog := catalog) (procedures := procedures) text context scan tail result) :
-      ScalarProcedures.frameStatements frame tail.lower = true := by
+      ScalarProcedures.frameStatements frame tail.lower context.procedureEffects = true := by
     cases parsed with
     | absent => simp only [SourceAlternative.lower, ScalarProcedures.frameStatements]
     | otherwise _ _ _ _ bodyRead _ =>
@@ -130,7 +131,7 @@ mutual
   theorem bodyTail_source_procedureScalar {text context stop scan items result}
       (closed : ClosedFunctionContext context frame)
       (parsed : BodyTailAt (catalog := catalog) (procedures := procedures) text context stop scan items result) :
-      ScalarProcedures.frameStatements frame (lowerStatements items) = true := by
+      ScalarProcedures.frameStatements frame (lowerStatements items) context.procedureEffects = true := by
     cases parsed with
     | done => simp only [lowerStatements, ScalarProcedures.frameStatements]
     | next _ _ itemRead _ restRead _ =>
@@ -142,7 +143,7 @@ mutual
   theorem body_source_procedureScalar {text context scan stop items result}
       (closed : ClosedFunctionContext context frame)
       (parsed : BodyAt (catalog := catalog) (procedures := procedures) text context scan stop items result) :
-      ScalarProcedures.frameStatements frame (lowerStatements items) = true := by
+      ScalarProcedures.frameStatements frame (lowerStatements items) context.procedureEffects = true := by
     cases parsed with
     | cons itemRead _ restRead _ =>
         have first := statement_source_procedureScalar closed itemRead

@@ -64,7 +64,7 @@ set_option backward.dsimp.instances true in
   have echeck : nameCheck = fixedAfter text first "first_or_default" true :=
     interpreted_take calls equations.toRawHelperEquations text valid _ _ bfirst (by unfold ValidToken; decide)
   let hidden := (decide (first ≠ 0) && decide (after > first)) && decide (nameCheck = after)
-  let p4 := calls.names.operationAfter text p3 .argument hidden state.contextFirst state.packageFirst state.packageAfter
+  let p4 := calls.names.operationAfter text p3 .argument hidden state.contextFirst state.packageFirst state.packageAfter false
   have ep4 : p4 = Names.operationAfter text p3 .argument hidden state.contextFirst state.packageFirst state.packageAfter :=
     Names.interpreted_operation calls.names equations.names text valid p3 .argument hidden
       state.contextFirst state.packageFirst state.packageAfter bp3 stateValid.valid.unit
@@ -98,8 +98,8 @@ set_option backward.dsimp.instances true in
   rw [equations.argument text valid state stateValid]
   change (if !calls.function .newName text state first after true || decide (following = 0) ||
     decide (state.names.length ≠ 0) then invalidState
-    else {calls.function .addBinding state first after ⟨following, 0, 0, 0, true, true, false, 0, 1, .singleton 1, ⟨0, maxSourceLength⟩⟩ false following with
-      dynamicFirst := first, dynamicAfter := after}) = _
+    else {calls.function .addBinding state first after ⟨⟨following, 0, 0, 0, true, true, false, 0, 1, .singleton 1, ⟨0, maxSourceLength⟩⟩, ScalarReadEffects.noReads⟩ false following with
+      dynamicFirst := first, dynamicAfter := after, directUses := state.directUses.set .argument true}) = _
   by_cases empty : state.names.length = 0
   · have room : state.names.length < maxBindings := by simp [empty, maxBindings, maxSourceLength]
     have bvalue : NativeValue text ⟨following, 0, 0, 0, true, true, false, 0, 1, .singleton 1, ⟨0, maxSourceLength⟩⟩ :=

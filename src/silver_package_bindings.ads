@@ -4,6 +4,7 @@ with Silver_Scalars;
 with Silver_Function_Bindings;
 with Silver_Procedure_Bindings;
 with Silver_Application_Units;
+with Silver_Names;
 
 package Silver_Package_Bindings with SPARK_Mode => On is
    use Silver_Output_Lexical;
@@ -97,11 +98,14 @@ package Silver_Package_Bindings with SPARK_Mode => On is
       Result_Type_Identity : Type_Id := Integer_Type;
       Spec_Result_Name, Body_Result_Name : Name_Span := No_Name;
       May_Read, May_Write : State_Set := Empty_State_Set;
+      Effects : Silver_Procedure_Bindings.Effect_Summary := Silver_Procedure_Bindings.No_Effects;
       Assigned : Boolean := False;
    end record;
    type Routine_Array is array (Routine_Index) of Routine;
 
    type Metadata is record
+      IO_Loaded : Boolean := False;
+      Direct_Uses : Silver_Names.Operation_Set := Silver_Names.No_Operations;
       Name_First, Name_After : Literal_Position := 0;
       Body_Name_First, Body_Name_After : Literal_Position := 0;
       Units : Silver_Application_Units.Span_Array := (others => (1, 1));

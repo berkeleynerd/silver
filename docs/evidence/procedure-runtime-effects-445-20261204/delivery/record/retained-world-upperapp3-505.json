@@ -1,0 +1,75 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T142502-f86c0b0e8c6d",
+      "commit": "baf91fe062d4b6bad027cfb5181b519b369cac23",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 19.095936085,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ApplicationPackageOriginalAssurance",
+        "Silver.ApplicationPackageOriginalToolAssurance",
+        "Silver.ApplicationPackageRoutineEffects",
+        "Silver.ApplicationPackageRoutineFooterEffects",
+        "Silver.ApplicationStringBoundsExecution",
+        "Silver.ApplicationSummaryAssurance",
+        "Silver.PackageSummaryLibrarySafety",
+        "Silver.PackageWorldWitness",
+        "Silver.ScalarCallMixedBooleanExecution",
+        "Silver.ScalarCallMixedExecution",
+        "Silver.ScalarCallPackageLibrary",
+        "Silver.ScalarExpressionFunctionPackageLibrary"
+      ],
+      "input_files_matched_to_commit": 2671,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T142502-f86c0b0e8c6d/wrapper.log.gz",
+          "content_sha256": "f4165979c1565b79a087f8cb40e17d0aa6fbd911df5797f9dac33707391b0f59",
+          "gzip_sha256": "575f4db1d09e325b8d49ea9105927d685824914a8f726fbc7c8766218e243187"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T142502-f86c0b0e8c6d/lean-focused.log.gz",
+          "content_sha256": "a7e7036fa8107aee986d70f4e0c3f88ca3ac8905640af2a13777dbb2e8c76547",
+          "gzip_sha256": "dd29ea61e87a0950aba0df57602bec160e6af119bfb66ddc451c7491dd59fa3f"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T142502-f86c0b0e8c6d/events.jsonl.gz",
+          "content_sha256": "37f52e453a1e10460f090b825a127277c401fb6700f79a645dfc75f9136055a1",
+          "gzip_sha256": "f773c93a4c92e0a131e689fcf413aa13d732f4243a44861eb8056bc5865f3444"
+        }
+      },
+      "errors": [
+        "error: Silver/ApplicationPackageLocalInitializerEffects.lean:150:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: Silver/ApplicationPackageLocalInitializerEffects.lean:163:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: Silver/ApplicationPackageLocalInitializerEffects.lean:145:4: This simp argument is unused:",
+        "error: Silver/ApplicationPackageLocalInitializerEffects.lean:145:24: This simp argument is unused:",
+        "error: Silver/ApplicationPackageLocalInitializerEffects.lean:146:4: This simp argument is unused:",
+        "error: Silver/ApplicationPackageLocalInitializerEffects.lean:146:40: This simp argument is unused:"
+      ]
+    }
+  ]
+}

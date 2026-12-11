@@ -174,7 +174,7 @@ theorem _root_.Silver.Compose.FunctionBodySource.assignment {text frame first af
   cases source with
   | parsed _ _ _ body _ =>
       have observed := bodyTail_flags body .assignment
-      simpa only [Flag.observe, functionSourceScan, bodyOf, Bool.false_or,
+      simpa only [Flag.observe, functionSourceScan, bodyOf, bodyFor, Bool.false_or,
         sourceFunctionDefinition, statements_lower_flags] using observed
 
 theorem _root_.Silver.Compose.FunctionDeclarationSource.assignment {text state arguments definition}
@@ -201,7 +201,7 @@ theorem _root_.Silver.Compose.ProcedureBodySource.assignment {text frame first a
   cases source with
   | parsed initialization ordinary =>
       have observed := ordinary.flags .assignment
-      simpa only [Flag.observe, procedureSourceScan, bodyOf, initialization.initialized_flag,
+      simpa only [Flag.observe, procedureSourceScan, bodyOf, bodyFor, initialization.initialized_flag,
         sourceProcedureDefinition, statements_lower_flags] using observed
 
 theorem _root_.Silver.Compose.ProcedureDeclarationSource.assignment {text state arguments definition}

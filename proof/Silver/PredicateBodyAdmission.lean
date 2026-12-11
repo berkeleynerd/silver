@@ -10,13 +10,18 @@ public import Silver.PredicateBodyScanner
 namespace Silver.Predicate
 open Compose Bindings PathFacts
 
-def expandBody (before : ParserState) (scan : BodyScan) : ScanResult :=
-  ⟨{before with position := scan.position, target := scan.target, capacity := scan.capacity, scalarNames := ScalarExpression.bodyEnvironment before.scalarNames},
+def expandBody (before : ParserState) (scan : BodyScan) (queriesValidity : Bool := false) : ScanResult :=
+  ⟨{before with
+      position := scan.position, target := scan.target, capacity := scan.capacity,
+      directUses := before.directUses.union (scan.directUses.withValidityQuery queriesValidity),
+      scalarNames := ScalarExpression.bodyEnvironment before.scalarNames},
     scan.assigned, scan.output⟩
 
 def readStatements (text : Source) (scan : ScanResult) : ScanResult :=
   let result := readBody text (contextOf scan) (bodyOf scan) .endOnly scan.state.functions scan.state.procedures
-  if result.position = 0 ∨ !completed result.facts.path then invalidScan else expandBody scan.state result
+  if result.position = 0 ∨ result.outputOnInvalid ∨ !completed result.facts.path ∨
+      (scan.state.dynamicFirst = 0 ∧ result.calledUses.requiresArguments) then invalidScan
+  else expandBody scan.state result
 
 inductive Form | direct | argument
   deriving DecidableEq, Repr

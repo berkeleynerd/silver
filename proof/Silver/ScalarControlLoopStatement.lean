@@ -106,8 +106,10 @@ theorem Source.composed {file : OriginalFile} {scanner s calls r after layout he
   have analysis := inner_analysis s r declared space
   rw [checked.bounds] at analysis
   refine .iteration checked.operands checked.checked analysis rfl readers
-    (checked.entry_flow bodyMode ready count space) child ?_ .empty
-  rw [found.exit_fields.1]
-  exact checked.exit_flow _ bodyMode ready count
+    (checked.entry_flow bodyMode ready count space) child ?_ ?_ .empty
+  · rw [found.exit_fields.1]
+    exact checked.exit_flow _ bodyMode ready count
+  · have entered := congrArg (fun a : ApplicationScan => a.scan.outputOnInvalid) checked.input
+    exact ⟨entered, found.ended ▸ rfl⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Loop

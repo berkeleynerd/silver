@@ -37,15 +37,21 @@ structure RawBody where
   output : Bool
   reads : StateCells
   writes : StateCells
+  watchedObject : Bool := false
+  queriesValidity : Bool := false
+  directUses : Names.OperationSet := {}
+  calledUses : Names.OperationSet := {}
+  outputOnInvalid : Bool := false
   deriving DecidableEq
 
 def RawBody.count (body : RawBody) : Nat := body.facts.count
 def RawBody.project (body : RawBody) : BodyScan :=
-  ⟨body.position, body.target, body.capacity, body.facts.project, body.assigned, body.output⟩
+  ⟨body.position, body.target, body.capacity, body.facts.project, body.assigned, body.output,
+    body.directUses, body.calledUses, body.outputOnInvalid⟩
 
 def RawBody.application (body : RawBody) (allowProcedureCalls : Bool) : ApplicationPackages.ApplicationScan :=
   {ApplicationPackages.applicationOfWithEffects body.project body.reads.toList body.writes.toList with
-    allowProcedureCalls}
+    allowProcedureCalls, watchedObject := body.watchedObject, queriesValidity := body.queriesValidity}
 
 theorem application_bits (body : RawBody) (allowProcedureCalls : Bool) (i : Fin PackageBindings.maxStates) :
     PackageBindings.StateSet.get (body.application allowProcedureCalls).reads (i.val + 1) = body.reads.get i ∧
@@ -56,13 +62,14 @@ theorem application_bits (body : RawBody) (allowProcedureCalls : Bool) (i : Fin 
 def emptyCells : StateCells := Vector.replicate PackageBindings.maxStates false
 
 theorem application_of_defaults (body : RawBody) :
-    ({body with reads := emptyCells, writes := emptyCells} : RawBody).application true =
+    ({body with reads := emptyCells, writes := emptyCells, watchedObject := false, queriesValidity := false} : RawBody).application true =
       ApplicationPackages.applicationOf body.project := rfl
 
 /-- Invalid_Body copies the complete flow vector, clears the raw path, and
 returns both fixed state sets empty for every incoming scan. -/
 def RawBody.invalid (body : RawBody) : RawBody :=
-  ⟨0, 0, 0, {body.facts with path := PathFacts.Native.empty}, false, false, emptyCells, emptyCells⟩
+  ⟨0, 0, 0, {body.facts with path := PathFacts.Native.empty}, false, false, emptyCells, emptyCells,
+    false, false, {}, {}, false⟩
 
 theorem application_invalid (body : RawBody) (allowProcedureCalls : Bool) :
     body.invalid.application allowProcedureCalls = ApplicationPackages.invalidApplication (body.application allowProcedureCalls) := rfl

@@ -1,6 +1,6 @@
 module
 
-public import Silver.ComposeAtomAdmission
+public import Silver.ProcedureContextOperations
 public import Silver.PredicateChecking
 public import Silver.IntegerLiteral
 public import Silver.PredicateFlowOverlay
@@ -18,30 +18,6 @@ reached. Source readings recover the expression payloads independently. -/
 
 namespace Silver.Predicate
 open Compose Bindings PathFacts
-
-structure ParseContext where
-  names : Compose.BindingEnvironment
-  hasArguments : Bool
-  scalarNames : ScalarExpression.Environment := []
-  declarationCount : Nat := 0
-  arrayNames : ArrayBindings.Metadata := []
-  subtypeHiding : IntegerSubtypes.CallHiding := {}
-  booleanNames : BooleanBindings.Environment := []
-  trueHidden : Bool := false
-  falseHidden : Bool := false
-  elaborating : Bool := false
-  maskFirst : Nat := 0
-  maskAfter : Nat := 0
-  pure : Bool := false
-  outerIntegerHidden : Bool := false
-  arrayTypes : ArrayBindings.TypeEnvironment := []
-  contextFirst : Nat := 1
-  packageFirst : Nat := 0
-  packageAfter : Nat := 0
-  deriving Repr
-
-def ParseContext.arrayTable (context : ParseContext) : ArrayBindings.Table :=
-  ⟨context.arrayNames, context.arrayTypes⟩
 
 def ParseContext.analysis (context : ParseContext) : Integer.Analysis :=
   ArrayViews.analysis context.arrayNames (ScalarMetadata.analysis context.scalarNames context.declarationCount)
@@ -126,10 +102,6 @@ def ParseContext.integerHidden (context : ParseContext) (text : Source) : Bool :
   context.outerIntegerHidden || BooleanBindings.hidesInteger text context.booleanNames ||
       (decide (context.maskFirst ≠ 0) &&
         Named.nameIs text context.maskFirst context.maskAfter ("integer".toList.map Char.toNat))
-
-def ParseContext.validityHidden (context : ParseContext) (text : Source) : Bool :=
-  context.subtypeHiding.get .validity || (decide (context.maskFirst ≠ 0) &&
-    Named.nameIs text context.maskFirst context.maskAfter ("input_is_valid".toList.map Char.toNat))
 
 def readStringInFlow (text : Source) (context : ParseContext) (position : Nat) (facts : ActiveFlow)
     (initials : ArrayBindings.Initials := []) : ExpressionResult :=
@@ -288,60 +260,85 @@ def booleanAtomAfter (text : Source) (context : ParseContext) (position : Nat) :
       (Named.nameIs text first after ("false".toList.map Char.toNat) && !context.falseHidden)
     then after else 0
 
+/-- A policy mask hides the first identifier of a qualified or bare operand. -/
+def operandName (text : Source) (position : Nat) : PackageBindings.NameSpan :=
+  let ref := QualifiedNames.read text position
+  if ref.qualifierFirst = 0 then ⟨ref.first, ref.after⟩ else ⟨ref.qualifierFirst, ref.qualifierAfter⟩
+
+def maskedOperand (text : Source) (position : Nat) (mask : PackageBindings.NameSpan) (after : Nat) : Nat :=
+  if mask.first = 0 then after
+  else if PackageBindings.sameName ⟨1, text⟩ (operandName text position) mask then 0 else after
+
+@[simp] theorem maskedOperand_noName (text : Source) (position after : Nat) :
+    maskedOperand text position {} after = after := rfl
+
+theorem maskedOperand_eq (text : Source) (position : Nat) (mask : PackageBindings.NameSpan) (after : Nat) :
+    maskedOperand text position mask after =
+      if PackageBindings.sameName ⟨1, text⟩ (operandName text position) mask then 0 else after := by
+  unfold maskedOperand
+  split
+  · rename_i absent
+    simp [PackageBindings.sameName, PackageBindings.validName, absent]
+  · rfl
+
+@[simp] theorem maskedOperand_zero (text : Source) (position : Nat) (mask : PackageBindings.NameSpan) :
+    maskedOperand text position mask 0 = 0 := by
+  rw [maskedOperand_eq]
+  split <;> rfl
+
 mutual
   def readPrimary (text : Source) (context : ParseContext) (position : Nat) (facts : ActiveFlow)
-      (initials : ArrayBindings.Initials := []) : ConditionResult :=
+      (initials : ArrayBindings.Initials := []) (mask : PackageBindings.NameSpan := {}) : ConditionResult :=
     if position = 0 then invalidCondition facts else
     let after := fixedAfter text position "(" false
     if after ≠ 0 then
       if _advanced : remainingAt text after < remainingAt text position then
-        let result := readCondition text context after facts initials
+        let result := readCondition text context after facts initials mask
         let close := fixedAfter text result.after ")" false
         if close = 0 then invalidCondition facts else {result with after := close}
       else invalidCondition facts
-    else if booleanArrayAfter text context position facts ≠ 0 then
+    else if maskedOperand text position mask (booleanArrayAfter text context position facts) ≠ 0 then
       ⟨booleanArrayAfter text context position facts, facts, facts⟩
-    else if booleanAtomAfter text context position ≠ 0 then
+    else if maskedOperand text position mask (booleanAtomAfter text context position) ≠ 0 then
       ⟨booleanAtomAfter text context position, facts, facts⟩
-    else if !context.hasArguments then invalidCondition facts
+    else if !context.argumentEffectsAllowed then invalidCondition facts
     else
-      let afterCall := callAfter text context.names position .validity context.scalarNames context.arrayTable
-        (context.validityHidden text) context.booleanNames context.contextFirst context.packageFirst context.packageAfter
+      let afterCall := context.callAfter text position .validity mask
       if afterCall = 0 then invalidCondition facts else
         ⟨afterCall, {facts with path := facts.path.assumeValid}, {facts with path := facts.path.assumeInvalid}⟩
   termination_by remainingAt text position * 7 + 1
   decreasing_by all_goals simp_wf; all_goals try dsimp (config := {zetaDelta := true}) only at *; all_goals omega
 
   def readBooleanFactor (text : Source) (context : ParseContext) (position : Nat) (facts : ActiveFlow)
-      (initials : ArrayBindings.Initials := []) : ConditionResult :=
+      (initials : ArrayBindings.Initials := []) (mask : PackageBindings.NameSpan := {}) : ConditionResult :=
     let after := fixedAfter text position "not" true
-    if after = 0 then readPrimary text context position facts initials
+    if after = 0 then readPrimary text context position facts initials mask
     else if _advanced : remainingAt text after < remainingAt text position then
-      let result := readPrimary text context after facts initials
+      let result := readPrimary text context after facts initials mask
       ⟨result.after, result.whenFalse, result.whenTrue⟩
     else invalidCondition facts
   termination_by remainingAt text position * 7 + 2
   decreasing_by all_goals simp_wf; all_goals try dsimp (config := {zetaDelta := true}) only at *; all_goals omega
 
   def readBooleanRelation (text : Source) (context : ParseContext) (position : Nat) (facts : ActiveFlow)
-      (initials : ArrayBindings.Initials := []) : ConditionResult :=
-    let left := readBooleanFactor text context position facts initials
+      (initials : ArrayBindings.Initials := []) (mask : PackageBindings.NameSpan := {}) : ConditionResult :=
+    let left := readBooleanFactor text context position facts initials mask
     let operator := comparisonAt text left.after
     if left.after = 0 then invalidCondition facts
     else if operator.after = 0 then left
     else if operator.operator ≠ .eq ∧ operator.operator ≠ .ne then invalidCondition facts
     else if _advanced : remainingAt text operator.after < remainingAt text position then
-      let right := readBooleanFactor text context operator.after facts initials
+      let right := readBooleanFactor text context operator.after facts initials mask
       if right.after = 0 then invalidCondition facts else ⟨right.after, facts, facts⟩
     else invalidCondition facts
   termination_by remainingAt text position * 7 + 3
   decreasing_by all_goals simp_wf; all_goals try dsimp (config := {zetaDelta := true}) only at *; all_goals omega
 
   def readRelation (text : Source) (context : ParseContext) (position : Nat) (facts : ActiveFlow)
-      (initials : ArrayBindings.Initials := []) : ConditionResult :=
+      (initials : ArrayBindings.Initials := []) (mask : PackageBindings.NameSpan := {}) : ConditionResult :=
     if position = 0 then invalidCondition facts else
     let after := fixedAfter text position "not" true
-    if after ≠ 0 then readBooleanRelation text context position facts initials
+    if after ≠ 0 then readBooleanRelation text context position facts initials mask
     else
       let leftLength := lengthAt text context position false
       if leftLength.after ≠ 0 then
@@ -358,7 +355,7 @@ mutual
           let rightScalar := readScalarInFlow text context operator.after facts (initials := initials)
           if rightScalar.after ≤ position then invalidCondition facts
           else scalarCondition text context position operator.after facts leftScalar rightScalar operator.operator
-        else if context.pure then readBooleanRelation text context position facts initials
+        else if context.pure then readBooleanRelation text context position facts initials mask
         else
         let left := readStringInFlow text context position facts initials
         if left.after ≠ 0 then
@@ -374,13 +371,14 @@ mutual
                 if operator.operator == .eq then facts else equalFacts⟩
         else
           let result := characterCondition text context position facts initials
-          if result.after ≠ 0 then result else readBooleanRelation text context position facts initials
+          if result.after ≠ 0 then result else readBooleanRelation text context position facts initials mask
   termination_by remainingAt text position * 7 + 4
   decreasing_by all_goals simp_wf; all_goals try dsimp (config := {zetaDelta := true}) only at *; all_goals omega
 
   def conditionTail (text : Source) (context : ParseContext) (result : ConditionResult)
       (chained : Option ChainKind) (incoming : ActiveFlow)
-      (initials : ArrayBindings.Initials := []) (originalStart : Nat := 0) : ConditionResult :=
+      (initials : ArrayBindings.Initials := []) (originalStart : Nat := 0)
+      (mask : PackageBindings.NameSpan := {}) : ConditionResult :=
     if result.after = 0 then invalidCondition result.whenTrue else
     match chainOperator text result.after with
     | none => result
@@ -390,22 +388,22 @@ mutual
         let after := chainAfter text result.after operator
         if after = 0 then invalidCondition result.whenTrue else
         if _advanced : remainingAt text after < remainingAt text result.after then
-          let right := readRelation text context after (chainContext result operator incoming) initials
+          let right := readRelation text context after (chainContext result operator incoming) initials mask
           if right.after = 0 ∨ (operator = .eagerXor ∧ xorFree text after right.after = false) then invalidCondition result.whenTrue else
           let next := chainJoin result right operator incoming
           if _rightAdvanced : remainingAt text next.after < remainingAt text result.after then
-            conditionTail text context next (some operator) incoming initials originalStart
+            conditionTail text context next (some operator) incoming initials originalStart mask
           else invalidCondition result.whenTrue
         else invalidCondition result.whenTrue
   termination_by remainingAt text result.after * 7 + 6
   decreasing_by all_goals simp_wf; all_goals try dsimp (config := {zetaDelta := true}) only at *; all_goals omega
 
   def readCondition (text : Source) (context : ParseContext) (position : Nat) (facts : ActiveFlow)
-      (initials : ArrayBindings.Initials := []) : ConditionResult :=
-    let result := readRelation text context position facts initials
+      (initials : ArrayBindings.Initials := []) (mask : PackageBindings.NameSpan := {}) : ConditionResult :=
+    let result := readRelation text context position facts initials mask
     if result.after = 0 then invalidCondition facts else
     if _advanced : remainingAt text result.after < remainingAt text position then
-      let final := conditionTail text context result none facts initials position
+      let final := conditionTail text context result none facts initials position mask
       if final.after = 0 then invalidCondition facts else final
     else invalidCondition facts
   termination_by remainingAt text position * 7 + 5

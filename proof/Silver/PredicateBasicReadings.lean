@@ -249,7 +249,7 @@ theorem functionAssignment_meaning {text context scan catalog update}
     (valid : FunctionBindings.ValidMetadata text catalog)
     (parsed : FunctionAssignmentAt text context scan catalog update) :
     update.target.identity ≠ 0 ∧
-      update.call.Readable context.hasArguments context.names.shape
+      update.call.Readable context.argumentEffectsAllowed context.names.shape
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
       update.check (catalogSignatures catalog context.arrayTypes) context.names.shape context.analysis (context.flow scan.facts)
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) = true ∧
@@ -373,7 +373,7 @@ theorem basic_meaning {text context scan item result}
     (bounded : scan.facts.path.Bounded) (bodyMode : context.elaborating = false)
     (valid : FunctionBindings.ValidMetadata text catalog)
     (parsed : BasicAt (catalog := catalog) text context scan item result) :
-    item.WellFormed context.hasArguments context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
+    item.WellFormed context.argumentEffectsAllowed context.names.shape (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
       item.lower.check (signatures := catalogSignatures catalog context.arrayTypes) context.names.shape context.analysis (context.flow scan.facts)
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) = some (context.flow result.facts) := by
   have rangesEq := context.reading_ranges compatible
@@ -396,7 +396,7 @@ theorem basic_meaning {text context scan item result}
             simp only [basicKind, arguments, Bool.false_and, Bool.false_eq_true, ↓reduceIte] at kind
             repeat' (first | contradiction | split at kind)
       simp only [SourceStatement.WellFormed]
-      refine ⟨arguments, ?_⟩
+      refine ⟨Bool.or_eq_true_iff.mpr (Or.inl arguments), ?_⟩
       simp only [basicRaw, kind] at resultEq
       simp only [SourceStatement.lower, Statement.check]
       have factsEq := congrArg BodyScan.facts resultEq

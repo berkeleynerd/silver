@@ -29,6 +29,7 @@ theorem prefix_initial_valid (text : Source) (readFrame : ParserState) (declarat
     Predicate.Native.ValidFlow (prefixContext readFrame declarationCount)
       (Predicate.ActiveFlow.initial (prefixContext readFrame declarationCount).scalarNames
         (Predicate.initialFacts (prefixContext readFrame declarationCount).model.hasArguments)) := by
+  rw [← prefix_initial_flow readFrame declarationCount]
   exact (FunctionDeclarationNative.body_initial_valid text readFrame declarationCount valid).2.2
 
 theorem actual_after_bound (text : Source) (context : Predicate.Native.Context) (position : Nat)
@@ -82,11 +83,10 @@ theorem prefix_step_imports {domain calls inherited ordinary metadata visibility
   have initialValid := prefix_initial_valid text readFrame declarationCount valid.2.1.2
   have contextBound : (prefixContext readFrame declarationCount).scalarNames.length ≤ ScalarExpression.maxBindings := by
     simpa only [prefixContext, FunctionDeclarationNative.bodyContext, FunctionDeclarationNative.nativeContextOf,
-      ScalarExpression.bodyEnvironment_length] using valid.2.1.1.scalars.1
+      Predicate.Native.Context.ofScan, ScalarExpression.bodyEnvironment_length] using valid.2.1.1.scalars.1
   have valueBound := actual_after_bound text (prefixContext readFrame declarationCount)
     (fixedAfter text (Compose.nameAfter text (skipAt text frame.position)) ":=" false)
-    (Predicate.ActiveFlow.initial (prefixContext readFrame declarationCount).scalarNames
-      (Predicate.initialFacts (prefixContext readFrame declarationCount).model.hasArguments))
+    (modelCalls .initialFlow (prefixContext readFrame declarationCount))
     ⟨parameter.first, parameter.after, parameter.kind, parameter.bounds, parameter.typeId⟩ valid.1 contextValid assignmentBound
   refine {
     skip := lexical.skip text valid.1 _ valid.2.2.1.2.base.1,
@@ -101,7 +101,7 @@ theorem prefix_step_imports {domain calls inherited ordinary metadata visibility
   · dsimp only
     rw (transparency := .default) [prefixLinks.initial _ contextBound,
       Predicate.Adapter.Environment.initialCall_interpreted flow flowMeaning initial initialEquations _ contextBound]
-    rfl
+    exact prefix_initial_flow readFrame declarationCount
   · dsimp only
     rw [prefixLinks.actual]
     have actualDomain : Predicate.FunctionCallNative.ActualDomain text (prefixContext readFrame declarationCount)

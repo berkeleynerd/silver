@@ -35,7 +35,7 @@ theorem body_native_meaning (library : Library) (reader : BooleanElaboration.Nat
         (locals .source "text") (locals .state "exports") (locals .metadata "info") := by
   have original := ApplicationPackageUnit.Native.body_simulation computed
   unfold ApplicationPackageUnit.Native.UnitMeaning at original
-  rw [library.unit_start reader valid _ _ cursor] at original
+  rw [library.unit_start reader valid _ _ ((typed.2.2.1 .packageBody).1) cursor] at original
   have modeled := readBody_eq reader (LeafLibraries.model (library.calls reader))
     (locals .source "text") (locals .state "exports") (locals .metadata "info")
   unfold packageBodyFuel at modeled

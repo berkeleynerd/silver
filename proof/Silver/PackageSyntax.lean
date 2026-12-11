@@ -18,6 +18,10 @@ inductive RoutineSignature
   | procedure (signature : ScalarProcedures.Signature)
   deriving DecidableEq, Repr
 
+def RoutineSignature.procedureSignature : RoutineSignature → Option ScalarProcedures.Signature
+  | .function _ => none
+  | .procedure signature => some signature
+
 def lookupRoutine {α : Type} (earlier : List α) (identity : Nat) : Option α :=
   if identity = 0 then none else earlier[identity - 1]?
 

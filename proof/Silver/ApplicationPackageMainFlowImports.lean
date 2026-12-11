@@ -25,8 +25,8 @@ structure FlowLibraries where
 
 namespace FlowLibraries
 
-def context (library : FlowLibraries) (scan : ScanResult) : Predicate.Native.Context :=
-  Adapter.contextExpr.eval library.body {scan}
+def context (library : FlowLibraries) (scan : ScanResult) (procedureEffects := false) : Predicate.Native.Context :=
+  Adapter.contextExpr.eval library.body {scan, procedureEffects}
 
 def calls (library : FlowLibraries) (other : Calls) : Calls :=
   {other with
@@ -35,6 +35,16 @@ def calls (library : FlowLibraries) (other : Calls) : Calls :=
 
 theorem context_meaning (library : FlowLibraries) (scan : ScanResult) :
     (library.context scan).model = Predicate.contextOf scan := rfl
+
+theorem contextFor_meaning (library : FlowLibraries) (scan : ScanResult) (procedureEffects : Bool) :
+    (library.context scan procedureEffects).model = Predicate.contextFor scan procedureEffects := rfl
+
+theorem bodyFor_meaning (library : FlowLibraries) (scan : ScanResult) (procedureEffects : Bool)
+    (bounded : scan.state.scalarNames.length ≤ ScalarExpression.maxBindings) :
+    library.wrappers.bodyFor scan procedureEffects = Predicate.bodyFor scan procedureEffects :=
+  Adapter.Wrappers.bodyFor_interpreted
+    (Adapter.Wrappers.normalize_models library.flow library.meaning library.initial
+      library.initialSource library.definitions) library.refinement scan procedureEffects bounded
 
 theorem body_meaning (library : FlowLibraries) (scan : ScanResult)
     (bounded : scan.state.scalarNames.length ≤ ScalarExpression.maxBindings) :

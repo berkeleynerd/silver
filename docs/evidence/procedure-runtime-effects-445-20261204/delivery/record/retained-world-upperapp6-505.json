@@ -1,0 +1,84 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T142830-249a5997ae6b",
+      "commit": "7731c6eaddb71fbd3823fece8b81134d8e56133e",
+      "terminal": "success",
+      "wrapper_exit": 0,
+      "elapsed_seconds": 39.459110334,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ApplicationPackageLocalInitializerEffects",
+        "Silver.ApplicationPackageOriginalAssurance",
+        "Silver.ApplicationPackageOriginalToolAssurance",
+        "Silver.ApplicationPackageRoutineEffects",
+        "Silver.ApplicationPackageRoutineFooterEffects",
+        "Silver.ApplicationPackageRoutineInitializerEffects",
+        "Silver.ApplicationStringBoundsExecution",
+        "Silver.ApplicationSummaryAssurance",
+        "Silver.PackageSummaryLibrarySafety",
+        "Silver.PackageWorldWitness",
+        "Silver.ScalarCallMixedBooleanExecution",
+        "Silver.ScalarCallMixedExecution",
+        "Silver.ScalarCallPackageLibrary",
+        "Silver.ScalarExpressionFunctionPackageLibrary"
+      ],
+      "input_files_matched_to_commit": 2671,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T142830-249a5997ae6b/wrapper.log.gz",
+          "content_sha256": "2dec3976008c91e7aea3f597e3e4e3e13b5a7fac699440a88ea9561130eb2a3f",
+          "gzip_sha256": "b797f2c5d783a0837ff573d18323072809d8b038f9ad6d5939a955286943a32a"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T142830-249a5997ae6b/lean-focused.log.gz",
+          "content_sha256": "42e28b2ed81ffd0220e54d52819d9f5d43d72f938be4377140973e42394e2f8a",
+          "gzip_sha256": "06eb9370fcbbfe384c9b2c043d37e8b24109619cf2b91c63b571592de4cedad7"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T142830-249a5997ae6b/events.jsonl.gz",
+          "content_sha256": "807b195838d2518dc2818877f29138ba945db81ff5b3b4090ad5fe6a8acf4e10",
+          "gzip_sha256": "b5f718f995ce4e87febdfad56b38501b8916e65c752bf6c5d5a5b543b415b4b9"
+        },
+        "lean-focused-evidence.json": {
+          "path": "runs/20261210T142830-249a5997ae6b/lean-focused-evidence.json.gz",
+          "content_sha256": "2198abfc6e8847bf28a809df49745fb6fd329ed3593d88262d003cbfb2ea80e8",
+          "gzip_sha256": "5a59809a714c19b63e9b0c0babbeda019369765803cd1c2c75405c55cf7da9d4"
+        }
+      },
+      "errors": [],
+      "audit": "passed",
+      "audited_modules": 1483,
+      "audited_declarations": 119432,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inputs_digest_sha256": "b737c08ec711a5f13e4e6bd84e0a96b91bc4a65ef496b68b545625cad125d764"
+    }
+  ]
+}

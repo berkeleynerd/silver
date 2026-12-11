@@ -1,0 +1,28 @@
+{
+  "run": "20261211T011330-276caae658ab",
+  "proof_commit": "c54005c848eea3c7a59e11be119f6cd6a821359f",
+  "candidate": "582016eecea2194f9de16a3a5b88e9bfebcebe8a",
+  "candidate_tree": "d1443f7257c58df64e4bc0792d4bcb6638b1040f",
+  "candidate_component_trees": {
+    "proof": "82a3d534c11f17f58715c903f1c5686c49cd0276",
+    "src": "8818d1b2a6f3f867103163e850a1bb262daf2347",
+    "scripts": "ec6d97e3724967d8028bd36ad75d0a0c1372f27c"
+  },
+  "original_worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445",
+  "original_proof_workspace": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.silver/linux-x86_64/proof",
+  "authoritative_source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/src",
+  "inputs_matched_to_candidate": 2673,
+  "inputs_digest_sha256": "29215ad25c9e9567391ce18b90fc42891ff0384676c1e547e1cacf20092c8043",
+  "runner_configuration": {
+    "clean": false,
+    "memory_mb": null,
+    "provenance": true,
+    "replay": false,
+    "threads": 4,
+    "workers": 4
+  },
+  "tools_rehashed": {
+    ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d",
+    ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+  }
+}

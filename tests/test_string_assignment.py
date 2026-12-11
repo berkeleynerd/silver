@@ -68,6 +68,8 @@ class StringAssignmentTests(unittest.TestCase):
 
     def test_rejected_lengths_bindings_and_compositions(self) -> None:
         canonical = source_for()
+        imported = b'with Silver_Arguments;' + canonical
+        self.check_sources([imported], 0)
         cases = [source_for(b'', b'x'), source_for(b'x', b''),
                  source_for(b'Hello', b'World!'), source_for(b'Hello', b'Worl'),
                  # Equal raw literal spans must not hide unequal decoded lengths.
@@ -83,7 +85,7 @@ class StringAssignmentTests(unittest.TestCase):
                  canonical.replace(b'begin Message:=', b'begin Message= '),
                  canonical.replace(b'begin Message:=', b'begin Message: ='),
                  canonical.replace(b'begin Message:=', b'begin Message:-- split\n='),
-                 b'with Silver_Arguments;' + canonical,
+                 imported.replace(b';end Main;', b';Silver_Arguments.Reject;end Main;'),
                  source_for(b'\t', b'x'), source_for(b'x', b'\n'),
                  source_for(b'\x80', b'x'), source_for(b'x', b'\x80'),
                  canonical + b'--\x0b hidden',

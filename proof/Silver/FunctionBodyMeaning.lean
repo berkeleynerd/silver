@@ -25,6 +25,7 @@ theorem sourceFunctionDefinition_checked
     (initialized : FunctionInitializersChecked integers booleans checks booleanChecks)
     (signatureValid : signature.Valid)
     (closed : ClosedFunctionContext context (formalArrays 1 signature.formals))
+    (functionMode : context.procedureEffects = false)
     (metadata : FunctionBindings.ValidMetadata text catalog)
     (bodyMode : context.elaborating = false)
     (arraysReady : context.ArraysReady text)
@@ -60,6 +61,7 @@ theorem sourceFunctionDefinition_checked
     (fun _ => bodyMode)
   have bodyShape := bodyTail_source_scalar closed body
   have returnShape := actual_source_scalar closed result
+  rw [functionMode] at bodyShape returnShape
   have shape : context.names.shape = emptyShape := by rw [closed.noNames, empty_names_shape]
   have scalarAnalysis : context.analysis = definition.analysis := analysis
   have boolAnalysis : ArrayBindings.booleanAnalysis context.arrayNames
@@ -76,8 +78,8 @@ theorem sourceFunctionDefinition_checked
   have formed : definition.WellFormed := by
     refine ⟨signatureValid, initialized.booleanDeclarations, ?_, ?_, ?_⟩
     · have translated := lowerStatements_wellFormed meaning.1
-      simpa only [closed.noArguments, shape, boolAnalysis, definition, sourceFunctionDefinition] using translated
-    · simpa only [closed.noArguments, shape, boolAnalysis, definition, sourceFunctionDefinition] using returnedMeaning.1
+      simpa only [ParseContext.argumentEffectsAllowed, closed.noArguments, functionMode, Bool.false_or, shape, boolAnalysis, definition, sourceFunctionDefinition] using translated
+    · simpa only [ParseContext.argumentEffectsAllowed, closed.noArguments, functionMode, Bool.false_or, shape, boolAnalysis, definition, sourceFunctionDefinition] using returnedMeaning.1
     · change (integers.all (fun item => scalarExpression item.value) &&
         booleans.all (fun item => ScalarFunctions.scalarCondition item.value) &&
         frameStatements (formalArrays 1 signature.formals) (lowerStatements items) &&

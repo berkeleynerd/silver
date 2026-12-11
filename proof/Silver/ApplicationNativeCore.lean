@@ -85,9 +85,9 @@ def Ty.default : (ty : Ty) → ty.meaning
   | .bundle => ⟨[], 0, fun _ => ⟨1,1⟩⟩ | .unitMap => fun _ => ⟨1,1⟩
   | .analysis => ApplicationAdmission.invalidAnalysis | .charge => ⟨0,false⟩
   | .specification => ⟨{}, invalidState⟩ | .bodyResult => ⟨{},false⟩
-  | .bodyScan => ⟨0,0,0,⟨PathFacts.Context.empty,[]⟩,false,false⟩
-  | .appScan => {scan := ⟨0,0,0,⟨PathFacts.Context.empty,[]⟩,false,false⟩}
-  | .appCall => {result := {scan := ⟨0,0,0,⟨PathFacts.Context.empty,[]⟩,false,false⟩}}
+  | .bodyScan => ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩
+  | .appScan => {scan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩}
+  | .appCall => {result := {scan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩}}
   | .callResult => Predicate.invalidCall | .packageActual => {} | .procedureActual => Predicate.invalidProcedureActual
   | .stateSet => PackageBindings.emptyStateSet | .activeFlow => ⟨PathFacts.Context.empty,[]⟩
   | .parseContext => {names := [], hasArguments := false}
@@ -157,6 +157,7 @@ inductive Field : Ty → Ty → Type
   | procedureFormalTypeId : Field .procedureFormal .number
   | procedureFormalMode : Field .procedureFormal .mode
   | contextAfter : Field .contextClauses .number
+  | contextIOWith : Field .contextClauses .truth
   | contextArgumentsWith : Field .contextClauses .truth
   | scanResultState : Field .scanResult .state
   | scanResultAssigned : Field .scanResult .truth
@@ -220,6 +221,7 @@ inductive Field : Ty → Ty → Type
   | stateAssignedInFunctions : Field .state .truth
   | infoNameFirst : Field .metadata .number
   | infoNameAfter : Field .metadata .number
+  | infoIOLoaded : Field .metadata .truth
   | infoBodyNameFirst : Field .metadata .number
   | infoBodyNameAfter : Field .metadata .number
   | infoCompleted : Field .metadata .number
@@ -357,6 +359,7 @@ def Field.name : Field a b → String
   | .procedureFormalTypeId => "type_id"
   | .procedureFormalMode => "mode"
   | .contextAfter => "after"
+  | .contextIOWith => "io_with"
   | .contextArgumentsWith => "arguments_with"
   | .scanResultState => "state"
   | .scanResultAssigned => "assigned"
@@ -420,6 +423,7 @@ def Field.name : Field a b → String
   | .stateAssignedInFunctions => "assigned_in_functions"
   | .infoNameFirst => "name_first"
   | .infoNameAfter => "name_after"
+  | .infoIOLoaded => "io_loaded"
   | .infoBodyNameFirst => "body_name_first"
   | .infoBodyNameAfter => "body_name_after"
   | .infoCompleted => "completed"
@@ -557,6 +561,7 @@ def Field.get : Field a b → a.meaning → b.meaning
   | .procedureFormalTypeId, value => value.typeId
   | .procedureFormalMode, value => value.mode
   | .contextAfter, value => value.after
+  | .contextIOWith, value => value.ioWith
   | .contextArgumentsWith, value => value.argumentsWith
   | .scanResultState, value => value.state
   | .scanResultAssigned, value => value.assigned
@@ -620,6 +625,7 @@ def Field.get : Field a b → a.meaning → b.meaning
   | .stateAssignedInFunctions, value => value.assignedInFunctions
   | .infoNameFirst, value => value.nameFirst
   | .infoNameAfter, value => value.nameAfter
+  | .infoIOLoaded, value => value.ioLoaded
   | .infoBodyNameFirst, value => value.bodyNameFirst
   | .infoBodyNameAfter, value => value.bodyNameAfter
   | .infoCompleted, value => value.completed
@@ -760,6 +766,7 @@ def Field.set : Field a b → a.meaning → b.meaning → a.meaning
   | .procedureFormalTypeId, value, item => {value with typeId := item}
   | .procedureFormalMode, value, item => {value with mode := item}
   | .contextAfter, value, item => {value with after := item}
+  | .contextIOWith, value, item => {value with ioWith := item}
   | .contextArgumentsWith, value, item => {value with argumentsWith := item}
   | .scanResultState, value, item => {value with state := item}
   | .scanResultAssigned, value, item => {value with assigned := item}
@@ -823,6 +830,7 @@ def Field.set : Field a b → a.meaning → b.meaning → a.meaning
   | .stateAssignedInFunctions, value, item => {value with assignedInFunctions := item}
   | .infoNameFirst, value, item => {value with nameFirst := item}
   | .infoNameAfter, value, item => {value with nameAfter := item}
+  | .infoIOLoaded, value, item => {value with ioLoaded := item}
   | .infoBodyNameFirst, value, item => {value with bodyNameFirst := item}
   | .infoBodyNameAfter, value, item => {value with bodyNameAfter := item}
   | .infoCompleted, value, item => {value with completed := item}
@@ -1031,7 +1039,7 @@ inductive PackageRecord : Ty → Type
 def PackageRecord.fields : PackageRecord ty → List String
   | .routine => ["kind", "spec_name", "body_name", "spec_first", "spec_after", "body_first",
       "body_after", "formal_first", "count", "result_kind", "result_bounds", "result_type_identity",
-      "spec_result_name", "body_result_name", "may_read", "may_write", "assigned"]
+      "spec_result_name", "body_result_name", "may_read", "may_write", "effects", "assigned"]
   | .formal => ["spec_name", "body_name", "spec_type_name", "body_type_name", "kind", "bounds",
       "type_identity", "mode"]
   | .exportItem => ["name", "kind", "bounds", "type_name", "type_identity",
@@ -1381,9 +1389,10 @@ def Expr.eval (calls : Calls Fn) (locals : Locals) : Expr Fn ty → ty.meaning
   | .conditionalTrue condition yes => if condition.eval calls locals then yes.eval calls locals else true
   | .scanResult state assigned output => ⟨state.eval calls locals, assigned.eval calls locals, output.eval calls locals⟩
   | .analysisValue accepted info functions procedures arguments assigned output =>
-      ⟨accepted.eval calls locals, info.eval calls locals, functions.eval calls locals,
-        procedures.eval calls locals, arguments.eval calls locals, assigned.eval calls locals,
-        output.eval calls locals⟩
+      {accepted := accepted.eval calls locals, packageInfo := info.eval calls locals,
+       mainFunctions := functions.eval calls locals, mainProcedures := procedures.eval calls locals,
+       usesArguments := arguments.eval calls locals, usesAssignment := assigned.eval calls locals,
+       usesOutput := output.eval calls locals}
   | .contextHasDynamic context => (context.eval calls locals).hasArguments
   | .flowValuesFirst _ => 1
   | .intervalValue lower upper => ⟨lower.eval calls locals, upper.eval calls locals⟩

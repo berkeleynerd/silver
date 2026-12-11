@@ -2,7 +2,7 @@
 
 **Candidate: proofs likely to discharge automatically.** The constrained routine accepts coefficients in increasing-power order and x as the task requires. Full-domain bounds justify every performed multiply-add; reverse Range iteration justifies every index. Independent sequences are 0,6,14,49,128 at x=3 and 0,6,56,567 then refusal at x=10. Expected lines are At 3: 128 and At 10: capacity exceeded. Complete Linux native/Lean/actual-source assurance, final regression coverage and scoped independent reviews are recorded in the [delivery record](../../../rosetta/assessment-named-array-parameters-20261121.md#delivery) and its linked evidence. The precise named-integer-array-parameters construct is supported; broad arrays, writable arrays and unconstrained arrays remain unsupported.
 
-Position 90 in the [progression](../../progression.md#stage-1), in stage 1.
+Position 91 in the [progression](../../progression.md#stage-1), in stage 1.
 
 ## Approach
 

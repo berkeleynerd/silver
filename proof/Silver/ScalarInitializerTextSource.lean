@@ -241,3 +241,13 @@ theorem TextSyntax.original_form {file : OriginalFile} {ctx : Predicate.ParseCon
   exact original_text_form s cell (components.tables within original) earlier fresh
 
 end Silver.ScalarFunctions.Initializers
+
+namespace Silver.ScalarFunctions.Occurrence.Mixed.OutputStatement
+open Initializers ScalarReadEffects
+
+/-- Read effects of the written text term and each nested call's original actuals. -/
+def textReads (origin : ReadEffects.Context) (v : Parsed TextReading) : ReadEffect :=
+  unionReads (ReadEffects.text origin v.value.term.term)
+    (ReadEffects.collect (v.value.entries.map (ReadEffects.arguments origin)))
+
+end Silver.ScalarFunctions.Occurrence.Mixed.OutputStatement

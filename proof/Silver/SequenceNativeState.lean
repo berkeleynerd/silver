@@ -25,6 +25,7 @@ structure Context where
   functions : FunctionBindings.Metadata
   pure : Bool
   assignedInFunctions : Bool
+  directUses : Names.OperationSet
   «hiding» : HiddenMarks
   firstParameter : Nat
   procedures : ProcedureBindings.Metadata
@@ -47,7 +48,7 @@ def invalid : Scan := ⟨0, 0, 0, false, false⟩
 def contextOf (scan : ScanResult) : Context :=
   ⟨scan.state.names, scan.state.dynamicFirst, scan.state.dynamicAfter,
     scan.state.scalarNames, scan.state.arrayNames, scan.state.subtypeNames, scan.state.booleanNames,
-    scan.state.functions, scan.state.pure, scan.state.assignedInFunctions, scan.state.hiding,
+    scan.state.functions, scan.state.pure, scan.state.assignedInFunctions, scan.state.directUses, scan.state.hiding,
     scan.state.firstParameter, scan.state.procedures, scan.state.firstProcedureParameter,
     scan.state.contextFirst, scan.state.packageFirst, scan.state.packageAfter⟩
 
@@ -57,7 +58,8 @@ def bodyOf (scan : ScanResult) : Scan :=
 def expand (context : Context) (scan : Scan) : ScanResult :=
   ⟨⟨scan.position, context.names, context.dynamicFirst, context.dynamicAfter,
       scan.target, scan.capacity, context.scalarNames, context.arrayNames, context.subtypeNames, context.booleanNames,
-      context.functions, context.pure, context.assignedInFunctions, context.hiding, context.firstParameter, context.procedures,
+      context.functions, context.pure, context.assignedInFunctions, context.directUses, context.hiding,
+      context.firstParameter, context.procedures,
       context.firstProcedureParameter, context.contextFirst, context.packageFirst, context.packageAfter⟩, scan.assigned, scan.output⟩
 
 def compact (context : Context) (scan : ScanResult) : Scan :=
@@ -95,6 +97,18 @@ theorem bodyOf_expand (context : Context) (scan : Scan) :
 theorem expand_parts (scan : ScanResult) : expand (contextOf scan) (bodyOf scan) = scan := by
   cases scan with
   | mk state assigned output => cases state; rfl
+
+/-- Changing any one direct-use bit distinguishes the extracted contexts,
+even when all other parser and scan fields coincide. -/
+theorem contextOf_distinguishes_operation (scan : ScanResult) (op : Names.Operation) :
+    let withBit := fun value : Bool =>
+      {scan with state := {scan.state with directUses := scan.state.directUses.set op value}}
+    contextOf (withBit false) ≠ contextOf (withBit true) := by
+  dsimp only
+  intro same
+  have bit := congrArg (fun c : Context => c.directUses.get op) same
+  change (scan.state.directUses.set op false).get op = (scan.state.directUses.set op true).get op at bit
+  simp [Names.OperationSet.get_set] at bit
 
 theorem parts_valid (text : Source) (scan : ScanResult)
     (valid : Compose.Expressions.ValidState text scan.state) :

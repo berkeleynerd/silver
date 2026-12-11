@@ -612,7 +612,7 @@ theorem prefix_boolean_boundsOrigin {source form declarations checks}
   obtain ⟨before, after, leading, event, _, trace, ending⟩ := trace
   have names := (Sequence.step_shape (by trivial) ending).1
   change (prefixScan source form).state.names = after.names at names
-  simpa only [contextOf, names] using boolean_declarations_boundsOrigin trace
+  simpa only [contextOf, contextFor, names] using boolean_declarations_boundsOrigin trace
 
 structure HeaderBoundsFacts (program : Program) : Prop where
   metadata : NamesBoundsValid program.names
@@ -629,8 +629,8 @@ theorem source_header_bounds_facts {source program}
   have metadata := prefix_names_bounds domain.2.1 reading.header
   have booleanFields := decoded_boolean_state decoded
   refine ⟨?_, ?_, ?_, ?_⟩
-  · simpa only [names.1, contextOf] using metadata.1
-  · simpa only [names.1, contextOf] using metadata.2
+  · simpa only [names.1, contextOf, contextFor] using metadata.1
+  · simpa only [names.1, contextOf, contextFor] using metadata.2
   · rw [names.1, names.2]
     exact body_boundsOrigin reading.statements
   · rw [names.1, booleanFields.1]

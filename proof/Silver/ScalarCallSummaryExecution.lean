@@ -2,14 +2,12 @@ module
 
 public import Silver.ScalarCallSelectedBodies
 public import Silver.ScalarCallReachedExecution
+public import Silver.ScalarMainCatalog
 
 @[expose] public section
 
 namespace Silver.ScalarFunctions.Occurrence
 open PackageBindings Packages
-
-def mainCatalog (frame : Compose.ParserState) (info : Metadata) : Visibility.Catalog :=
-  ⟨.main, frame.functions, info, frame.subtypeNames, []⟩
 
 private theorem HeaderAt.identity_pos {text ctx catalog mask p kind header}
     (source : HeaderAt text ctx catalog mask p kind header) : 0 < header.callee.identity := by
@@ -80,7 +78,7 @@ theorem checked_selected_main {file : OriginalFile} {ctx catalog mask} {g : Inpu
     (fun _ _ selected _ => selectedBodies_sound locals safe execution.globals selected _) accepted _
     ⟨trivial, execution.state, _, execution.next, execution.scalars⟩
 
-theorem checked_selected_package {file : OriginalFile} {ctx catalog mask} {g : InputGrammar file.prefixBytes ReadExpression}
+theorem checked_selected_package {world : ScalarProcedures.World} {file : OriginalFile} {ctx catalog mask} {g : InputGrammar file.prefixBytes ReadExpression}
     {defs packages schema p kind flow checked} {reached before : SharedState} {layout : FrameLayout} {ordinary}
     (started : file.first ≤ p) (bounded : p ≤ file.prefixBytes.length + 1) (valid : file.Valid)
     (operands : ∀ formal start v, p < start → start ≤ file.prefixBytes.length + 1 →
@@ -89,15 +87,15 @@ theorem checked_selected_package {file : OriginalFile} {ctx catalog mask} {g : I
     (accepted : checkWrittenWith file ctx catalog mask g.read (selectedBodies catalog defs packages (initialState schema))
       p kind flow = some checked)
     (closed : ctx.names.shape = Bindings.emptyShape)
-    (execution : SharedStepSound schema layout ctx.analysis flow before reached ordinary) :
+    (execution : SharedStepSound schema layout ctx.analysis flow before reached ordinary world) :
     WrittenCallAt file.text ctx catalog mask g p kind checked.original ∧
       ∃ value, checked.evaluateWith file ctx (selectedBodies catalog defs packages reached.globals) p kind
-        (scalarState (reached.view layout)) = some value ∧ checked.domain.Contains value := by
+        (scalarState (reached.view layout) world) = some value ∧ checked.domain.Contains value := by
   apply checked_with_bodies started bounded valid operands (selectedBodies_declarations catalog defs packages (initialState schema) reached.globals)
     (fun _ _ selected _ => selectedBodies_sound locals safe execution.globals selected _) accepted
   refine ⟨trivial, ?_, false, execution.allowed⟩
-  change Bindings.Fits ctx.names.shape [] Bindings.emptyValues
+  change Bindings.Fits ctx.names.shape world.input Bindings.emptyValues
   rw [closed]
-  exact Bindings.empty_fits []
+  exact Bindings.empty_fits world.input
 
 end Silver.ScalarFunctions.Occurrence

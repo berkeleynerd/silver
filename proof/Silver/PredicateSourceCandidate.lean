@@ -21,7 +21,7 @@ private theorem native_checked : NativeSourceChecks.Checked SourceShape.bodyToke
   character := NativeShapeCandidate.checked.character
   conditionModels := NativeShapeCandidate.checked.conditionModels
   conditionTail := NativeShapeCandidate.checked.conditionTail
-  validityCallWord := NativeShapeCandidate.checked.validityCallWord
+  validityLookup := NativeShapeCandidate.checked.validityLookup
   chain_kind_declaration := NativeShapeCandidate.checked.chain_kind_declaration
   flow := FlowSourceCandidate.checked.flow
   readers := FlowSourceCandidate.checked.readers

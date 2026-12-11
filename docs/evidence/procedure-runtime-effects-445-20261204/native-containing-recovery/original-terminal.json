@@ -1,0 +1,161 @@
+{
+  "run": "20261204T154716-549810d370d8",
+  "host": "linux-x86_64",
+  "source": "dc66332f3a966256744e1fefbdd21ee72c37acef",
+  "selected_source_sha256": "1d937ec24517f79819e9b51f429d9d1edb07caeb8abc04bcb7ade658fcd52e8d",
+  "prepared_fingerprint": "3f9a4f4a927f923b7e4553a679a0c5432f1db919467c0f064f1df0bb34ad22c8",
+  "native_started": "2026-12-04T15:47:47.213007+00:00",
+  "finished": "2026-12-05T05:14:26.475848+00:00",
+  "workers": 2,
+  "cpu_affinity": [
+    2,
+    3
+  ],
+  "outcome": "failure",
+  "returncode": 1,
+  "flow_records": 773,
+  "proof_records": 5637,
+  "proof_severity": {
+    "info": 5634,
+    "medium": 3
+  },
+  "unproved_source_records": [
+    {
+      "file": "silver_output_profile.adb",
+      "line": 3292,
+      "col": 8,
+      "check_file": "silver_output_profile.adb",
+      "check_line": 3292,
+      "check_col": 8,
+      "rule": "VC_INLINE_CHECK",
+      "how_proved": "prover",
+      "severity": "medium",
+      "msg_id": 3084,
+      "entity": "Silver_Output_Profile.Same_Parser_Procedure_Items",
+      "message": {
+        "text": "Inline_For_Proof or Logical_Equal annotation might be incorrect"
+      },
+      "status": {
+        "memory": true,
+        "status": "limit",
+        "steps": false,
+        "time": true
+      }
+    },
+    {
+      "file": "silver_output_profile.adb",
+      "line": 3376,
+      "col": 32,
+      "check_file": "silver_output_profile.adb",
+      "check_line": 3376,
+      "check_col": 32,
+      "rule": "VC_ASSERT",
+      "how_proved": "prover",
+      "severity": "medium",
+      "msg_id": 3096,
+      "entity": "Silver_Output_Profile.Lemma_Parser_State_Same",
+      "message": {
+        "text": "assertion might fail"
+      },
+      "status": {
+        "memory": false,
+        "status": "limit",
+        "steps": false,
+        "time": true
+      }
+    },
+    {
+      "file": "silver_output_profile.adb",
+      "line": 5028,
+      "col": 32,
+      "check_file": "silver_output_profile.adb",
+      "check_line": 5028,
+      "check_col": 32,
+      "rule": "VC_ASSERT",
+      "how_proved": "prover",
+      "severity": "medium",
+      "msg_id": 3485,
+      "entity": "Silver_Output_Profile.Lemma_Body_Equality",
+      "message": {
+        "text": "assertion might fail"
+      },
+      "status": {
+        "memory": false,
+        "status": "limit",
+        "steps": false,
+        "time": true
+      }
+    }
+  ],
+  "original_archive": {
+    "name": "terminal-task-workspace.tar.gz",
+    "sha256": "72b00fdd9a64bbc7f051f1b21f976737b8143b96332a4e94c655eb278a6b7c26",
+    "bytes": 514766806,
+    "individually_verified_members": 1976
+  },
+  "archive": "original-terminal.tar.gz",
+  "archive_bytes": 1603591,
+  "archive_sha256": "769e4db672ce88d6c7ba991ece51784da67631ef2adfaa7308af49ce78132b9d",
+  "members": {
+    "managed/events.jsonl": {
+      "bytes": 467572,
+      "sha256": "55efbb4d5e0cbd1cc1dcc3309ea1c54410cb43744946b0841d88e7797d17e721"
+    },
+    "managed/native.log": {
+      "bytes": 462019,
+      "sha256": "8c49426bd4ee0818156fb378a9d632273ca4d44407521f01073c872b38cffc27"
+    },
+    "managed/reports/0/gnatprove.out": {
+      "bytes": 62120,
+      "sha256": "88e1d4f1ad28c73503fc911573233e7ceddcfeadb04f1a50f7a900c0286738be"
+    },
+    "managed/reports/0/gnatprove.sarif": {
+      "bytes": 2104195,
+      "sha256": "45369c7bc66406cd7ffb63ec17716bad0c479539a2606f25e6440ad8f3f383ee"
+    },
+    "managed/reports/0/silver_output_profile.spark": {
+      "bytes": 21276312,
+      "sha256": "efbeaad5cc09796901a5737319e52fe866f19a8ed1dd951654a9212a367f4136"
+    },
+    "original-archive-index.json": {
+      "bytes": 493217,
+      "sha256": "d1a2ce3357050d44fd3184d75a93511110bbf3aab9f48fac725de9319d3acdf8"
+    },
+    "original-portfolio.json": {
+      "bytes": 147231,
+      "sha256": "464616cb33f1a42011f4536068c9e8b2fad5edf7a76f7445d1ed6e3c26ef3c11"
+    },
+    "original-wrapper-exit": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "original-wrapper.log": {
+      "bytes": 225,
+      "sha256": "96e9e8e2225886044b6191c0c3b55a56ab6d59c8a13ff5074b144e80be1cfe39"
+    },
+    "proof-options.json": {
+      "bytes": 139,
+      "sha256": "9f8b3d00695db159445d2029203654b39880d46bbcf4af15f49f7b09b5082bc1"
+    },
+    "src/silver_output_profile.adb": {
+      "bytes": 699249,
+      "sha256": "1d937ec24517f79819e9b51f429d9d1edb07caeb8abc04bcb7ade658fcd52e8d"
+    },
+    "why3.conf": {
+      "bytes": 6356,
+      "sha256": "f83abbd9a5761b94bc06efd00d6d3bf251dcca17068078df6835b015dcd5f124"
+    },
+    "workspace/silver_output_profile__lemma_body_equality/why3session.xml": {
+      "bytes": 4156,
+      "sha256": "ced53a9a3badb9f13e04b0558204aec880aac2b57c5c8479880cde77fac1c91e"
+    },
+    "workspace/silver_output_profile__lemma_parser_state_same/why3session.xml": {
+      "bytes": 18011,
+      "sha256": "046b93a19929137db3da5d44301db299388e5d1253fa03c26d9dd30ca8baa999"
+    },
+    "workspace/silver_output_profile__same_parser_procedure_items/why3session.xml": {
+      "bytes": 1504,
+      "sha256": "01fde008c1c796c5efe53617b6f3859139e5146b1cef8e95c050a0c01e8e482f"
+    }
+  }
+}

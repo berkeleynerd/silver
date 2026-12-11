@@ -1,0 +1,90 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T143007-9a2c972dc80b",
+      "commit": "7731c6eaddb71fbd3823fece8b81134d8e56133e",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 12533.71882565,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ApplicationPackageDeclarationsSourceChecks",
+        "Silver.ApplicationPackageOriginalSourceAssurance",
+        "Silver.PredicateNativeShapeCandidate",
+        "Silver.PredicateProcedureCallWholeSourceParts.BodyEquality",
+        "Silver.PredicateSourceChecks",
+        "Silver.ProcedureDeclarationHeaderSource",
+        "Silver.ProcedureDeclarationHighSourceChecks",
+        "Silver.ScalarExpressionCurrentSourceEndpoints",
+        "Silver.ScalarInitializerApplicationUnitSource",
+        "Silver.ScalarInitializerMainProcess",
+        "Silver.ScalarInitializerPackedExecutionBounds",
+        "Silver.ScalarInitializerSingleToolReading",
+        "Silver.ScalarProcedureCallDispatchSourceChecks",
+        "Silver.ScalarWorkerDispatchSource",
+        "Silver.ScalarWorkerPackageCompletion",
+        "Silver.ScalarWorkerPackedPublic",
+        "Silver.ScalarWorkerSinglePublic",
+        "Silver.ScalarWorkerSource"
+      ],
+      "input_files_matched_to_commit": 2671,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T143007-9a2c972dc80b/wrapper.log.gz",
+          "content_sha256": "39f3f83891c7602191ad8e1a96ad6643339d148db61a70f3b72fd57f8bdb6be8",
+          "gzip_sha256": "4d72fd1f4c0a16c3133fea34017d49a3cdc43596b77b40cf92821840e00e22c7"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T143007-9a2c972dc80b/lean-focused.log.gz",
+          "content_sha256": "c2f95e3f537749b7c9ed28c1219f57e30a314013ef880219ddd5c2aa230abd68",
+          "gzip_sha256": "5f52f432eca360d478412720d344d92b49aca8201a49c03bbf56a6dc72bbfe34"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T143007-9a2c972dc80b/events.jsonl.gz",
+          "content_sha256": "f31d5821f56b88974743cad95000f454457b6e4c693bc507cd262b2e64f88708",
+          "gzip_sha256": "b503d2b3e9611ff60912e3aee02b13e2802d474119b1ac2c64a004d0e44500c9"
+        }
+      },
+      "errors": [
+        "error: Silver/ScalarFlowWrapperSourceParts.lean:18:18: Tactic `decide` proved that the proposition",
+        "error: Silver/ScalarOutputConsumerSourceChecks.lean:143:6: This simp argument is unused:",
+        "error: Silver/ScalarOutputConsumerSourceChecks.lean:143:34: This simp argument is unused:",
+        "error: Silver/ScalarOutputConsumerSourceChecks.lean:143:60: This simp argument is unused:",
+        "error: Silver/ScalarOutputConsumerSourceChecks.lean:143:77: This simp argument is unused:",
+        "error: Silver/ScalarControlPackageResultRows.lean:126:42: Application type mismatch: The argument",
+        "error: Silver/ScalarControlPackageResultRows.lean:125:129: unsolved goals",
+        "error: Silver/ScalarWorkerStaticBounds.lean:153:14: `if_pos` has been deprecated: Use `ite_eq_left` instead",
+        "error: Silver/ProcedureDeclarationPrefixLibraries.lean:32:2: Type mismatch",
+        "error: Silver/ProcedureDeclarationPrefixLibraries.lean:84:4: Type mismatch: After simplification, term",
+        "error: Silver/ProcedureDeclarationPrefixLibraries.lean:104:4: Tactic `rfl` failed: The left-hand side",
+        "error: Silver/ComposeDeclarationSourceCandidate.lean:210:78: (kernel) application type mismatch",
+        "error: Silver/PredicateNativeShapeCandidate.lean:70:66: (kernel) application type mismatch",
+        "error: Silver/FunctionSourceParts/VisibilityHiddenOuter.lean:20:4: Type mismatch",
+        "error: Silver/FunctionSourceParts/VisibilityHideName.lean:20:4: Type mismatch"
+      ]
+    }
+  ]
+}

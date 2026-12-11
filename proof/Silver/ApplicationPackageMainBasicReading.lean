@@ -35,7 +35,7 @@ theorem main_basic_reading {calls : BasicCalls} {text : Source}
     let bools := ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)
     ∃ item, BasicCodeAt (basicReaders calls) (mainNames environment)
         ⟨text, context.model, input, info, catalog, procedures⟩ result item ∧
-      item.WellFormed context.model.hasArguments context.names.shape bools ∧
+      item.WellFormed context.model.argumentEffectsAllowed context.names.shape bools ∧
       item.check context.names.shape context.model.analysis (context.model.flow input.scan.facts) bools
         environment.functionSignatures environment.procedureSignatures = some (context.model.flow result.scan.facts) ∧
       discharged (item.obligations context.names.shape context.model.analysis (context.model.flow input.scan.facts)

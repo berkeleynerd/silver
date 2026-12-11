@@ -1,0 +1,84 @@
+{
+  "native_source": "dc66332f3a966256744e1fefbdd21ee72c37acef",
+  "platform": "linux-x86_64",
+  "machine": "silver",
+  "scope": "Interrupted initial unit attempts and exact-input retry identification. Terminal proof results are recorded separately.",
+  "units": [
+    {
+      "unit": "silver_library_reports",
+      "original": "20261204T145213-0f0542e9e5ee",
+      "recovery": "20261204T154719-ad2191908a6e",
+      "observed_at_utc": "2026-12-04T15:43:37Z",
+      "observation": "Original managed and GNATprove PIDs absent, no live native prover descendant, no terminal managed event, and both original shell handles unknown.",
+      "worktree": "tmp/named-array-parameters-410",
+      "cpus": [
+        0,
+        1
+      ],
+      "workers": 2,
+      "prepared_fingerprint": "b74cc364fcd6b48c1d40b3e3816752f3051e73b48b69c37ce51565fe74de4e6f",
+      "exact_prepared_input_file_count": 2692,
+      "original_last_event_utc": "2026-12-04T14:52:40.249608+00:00",
+      "initial_recovery_state": "started with matching prepared inputs",
+      "original_partial_archive_path": "tmp/named-array-parameters-410/tmp/procedure-effects-445/native-design/recovery-20261204T1544/interrupted/interrupted-inputs-and-sessions.tar.gz",
+      "original_partial_archive_sha256": "65881a1b8d81b4692dd2717ea4b4026373e4a6e881645695f78701535b82b4a2",
+      "original_partial_archive_bytes": 86912826,
+      "original_partial_archive_members": 723,
+      "records": {
+        "events.jsonl": {
+          "path": "20261204T145213-0f0542e9e5ee/events.jsonl.gz",
+          "original_sha256": "b0a26ff54be4edd60f1dc67e17ee58767bbb33c239291b07558dd37a8ed2826f",
+          "gzip_sha256": "353d753e46979676f9ca7fdeb02647c61f3d214b97701407b8b194d00969751f"
+        },
+        "native.log": {
+          "path": "20261204T145213-0f0542e9e5ee/native.log.gz",
+          "original_sha256": "69a3389efb77199c9dd6f5aaf376dbcced2e7ef1d4edbca98643c88cb7d3578d",
+          "gzip_sha256": "9babf1ee70a61cae5585b3efeed94ccc0069cb8724c6c0a776755e9244303071"
+        },
+        "archive-inventory.json": {
+          "path": "20261204T145213-0f0542e9e5ee/archive-inventory.json.gz",
+          "original_sha256": "dd9663d265c4a25ab0b78ce93c2eec652548125a80d886baf04661c136b438e3",
+          "gzip_sha256": "736fcbc87836488a97318d281e2b36fd1fabba39f92212c81c2389c802c815cf"
+        }
+      }
+    },
+    {
+      "unit": "silver_output_profile",
+      "original": "20261204T151910-12cb3848b000",
+      "recovery": "20261204T154716-549810d370d8",
+      "observed_at_utc": "2026-12-04T15:43:37Z",
+      "observation": "Original managed and GNATprove PIDs absent, no live native prover descendant, no terminal managed event, and both original shell handles unknown.",
+      "worktree": "tmp/native-containing-unit-444-dec2",
+      "cpus": [
+        2,
+        3
+      ],
+      "workers": 2,
+      "prepared_fingerprint": "3f9a4f4a927f923b7e4553a679a0c5432f1db919467c0f064f1df0bb34ad22c8",
+      "exact_prepared_input_file_count": 2691,
+      "original_last_event_utc": "2026-12-04T15:19:29.296062+00:00",
+      "initial_recovery_state": "started with matching prepared inputs",
+      "original_partial_archive_path": "tmp/native-containing-unit-444-dec2/tmp/native-445-recovery-20261204T1544/interrupted/interrupted-inputs-and-sessions.tar.gz",
+      "original_partial_archive_sha256": "27e6cbbecce683f0c3a323d8b4e9ed33db5464780e7ffff7359a63e58ceea238",
+      "original_partial_archive_bytes": 52416934,
+      "original_partial_archive_members": 389,
+      "records": {
+        "events.jsonl": {
+          "path": "20261204T151910-12cb3848b000/events.jsonl.gz",
+          "original_sha256": "fe4fcbfb68369bb8ff9ff16949559d4eb35f47fa4924fb08039e76d3315e8a89",
+          "gzip_sha256": "f717a8243015bb8e9b59813f91e6600a386c4c184bbfedf562757626190221ef"
+        },
+        "native.log": {
+          "path": "20261204T151910-12cb3848b000/native.log.gz",
+          "original_sha256": "69a3389efb77199c9dd6f5aaf376dbcced2e7ef1d4edbca98643c88cb7d3578d",
+          "gzip_sha256": "9babf1ee70a61cae5585b3efeed94ccc0069cb8724c6c0a776755e9244303071"
+        },
+        "archive-inventory.json": {
+          "path": "20261204T151910-12cb3848b000/archive-inventory.json.gz",
+          "original_sha256": "cddc75c938814d00292cae774fa0ffe7225b21a9c5788d9669a5ac0176012073",
+          "gzip_sha256": "d1cea02d0744eb1cdf6f1c9b1e1ec8cea4c36c498f81c569fc7e2f77bb31df8a"
+        }
+      }
+    }
+  ]
+}

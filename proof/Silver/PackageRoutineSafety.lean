@@ -13,6 +13,7 @@ body safety premise. -/
 namespace Silver.Packages
 open ScalarFunctions (Frame Value ScalarType ArgumentsFit)
 open Predicate (Flow)
+open ScalarProcedures (World)
 
 structure RoutineContext where
   analysis : Integer.Analysis
@@ -22,7 +23,25 @@ def RoutineDefinition.entryRanges (schema : StateSchema) (definition : RoutineDe
   ⟨schema.integerRanges, inputRangesFrom Integer.emptyRanges definition.inputs⟩
 
 def RoutineDefinition.bodyEntry (definition : RoutineDefinition) (ranges : SharedRanges) : Flow :=
-  ⟨ScalarFunctions.entryContext, ranges.view definition.layout⟩
+  ⟨Predicate.initialFacts definition.signature.procedureSignature.isSome, ranges.view definition.layout⟩
+
+theorem RoutineDefinition.bodyWorld_fits (definition : RoutineDefinition) {world : World}
+    (permitted : world.Fits) : (definition.bodyWorld world).Fits := by
+  unfold bodyWorld
+  split
+  · exact permitted
+  · exact World.static_fits
+
+theorem RoutineDefinition.bodyEntry_allows (definition : RoutineDefinition) (ranges : SharedRanges)
+    {world : World} (permitted : world.Fits) :
+    let active := definition.bodyWorld world
+    (definition.bodyEntry ranges).path.Allows active.valid active.input.length false := by
+  cases kind : definition.signature.procedureSignature.isSome with
+  | false =>
+      simpa [bodyEntry, bodyWorld, kind, Predicate.initialFacts, World.static, ScalarFunctions.entryContext] using
+        ScalarFunctions.entryContext_allows false
+  | true =>
+      simpa [bodyEntry, bodyWorld, kind, Predicate.initialFacts, World.Fits] using permitted
 
 def RoutineDefinition.declaredRanges (schema : StateSchema) (definition : RoutineDefinition) : SharedRanges :=
   initializerDomains (definition.entryRanges schema) definition.initializers
@@ -36,7 +55,7 @@ structure RoutineDefinition.Form (schema : StateSchema) (context : RoutineContex
   layout : definition.layout.Context schema context.analysis
   declared : context.analysis.declared = (definition.declaredRanges schema).view definition.layout
   binders : StatementsLocalBinders definition.layout definition.body
-  body : Predicate.StatementsWellFormed false Bindings.emptyShape definition.body context.booleans
+  body : Predicate.StatementsWellFormed definition.signature.procedureSignature.isSome Bindings.emptyShape definition.body context.booleans
   results : ∀ actual ∈ definition.results, actual.Readable false Bindings.emptyShape context.booleans
 
 def RoutineDefinition.check (schema : StateSchema) (earlier : EffectEnvironment)
@@ -73,22 +92,22 @@ theorem RoutineDefinition.entry_refines {schema : StateSchema} {context : Routin
   exact (checkInitializers_refines checked (SharedRanges.refines_refl _)).view definition.layout
 
 def RoutineDefinition.checkedExecute (environment : SharedEnvironment) (definition : RoutineDefinition)
-    (globals : Frame) (inputs : List Value) : Option (Frame × List Value) :=
+    (world : World) (globals : Frame) (inputs : List Value) : Option (Frame × List Value) :=
   if ScalarFunctions.checkArguments definition.signature.inputTypes inputs then
     let initial : SharedState := ⟨globals, bindInputs ⟨Integer.emptyStore, Boolean.emptyStore⟩ definition.inputs inputs⟩
     (checkedInitializeLocals initial definition.initializers).bind fun entered =>
-      (checkedSharedStatements environment definition.layout entered definition.body).bind fun final =>
-        (ScalarFunctions.checkedActuals (scalarState (final.view definition.layout)) definition.results).bind fun values =>
+      (checkedSharedStatements environment (definition.bodyWorld world) definition.layout entered definition.body).bind fun final =>
+        (ScalarFunctions.checkedActuals (scalarState (final.view definition.layout) (definition.bodyWorld world)) definition.results).bind fun values =>
           if ScalarFunctions.checkArguments definition.signature.outputTypes values
           then some (final.globals, values) else none
   else none
 
 def RoutineDefinition.Safe (schema : StateSchema) (environment : SharedEnvironment)
     (definition : RoutineDefinition) : Prop :=
-  ∀ globals, schema.Fits globals → ∀ inputs, ArgumentsFit definition.signature.inputTypes inputs →
-    schema.Fits (definition.execute environment globals inputs).1 ∧
-      ArgumentsFit definition.signature.outputTypes (definition.execute environment globals inputs).2 ∧
-      definition.checkedExecute environment globals inputs = some (definition.execute environment globals inputs)
+  ∀ world : World, world.Fits → ∀ globals, schema.Fits globals → ∀ inputs, ArgumentsFit definition.signature.inputTypes inputs →
+    schema.Fits (definition.execute environment world globals inputs).1 ∧
+      ArgumentsFit definition.signature.outputTypes (definition.execute environment world globals inputs).2 ∧
+      definition.checkedExecute environment world globals inputs = some (definition.execute environment world globals inputs)
 
 theorem RoutineDefinition.execution_sound {schema : StateSchema} {environment : SharedEnvironment}
     {earlier : EffectEnvironment} {context : RoutineContext} {definition : RoutineDefinition}
@@ -97,7 +116,7 @@ theorem RoutineDefinition.execution_sound {schema : StateSchema} {environment : 
     (valid : schema.Valid) (form : definition.Form schema context)
     (checked : definition.check schema earlier context = some (initial, after)) :
     definition.Safe schema environment := by
-  intro globals globalsFit inputs inputsFit
+  intro world permitted globals globalsFit inputs inputsFit
   have checks := definition.check_success checked
   have entryDeclared := definition.entry_refines form checks.1
   have initialized := definition.initializers_safe valid globalsFit form.inputs form.interface inputsFit
@@ -105,18 +124,19 @@ theorem RoutineDefinition.execution_sound {schema : StateSchema} {environment : 
   have initialRanges := SharedRanges.view_fits initialized.2.1 definition.layout
   have initialGlobals : schema.Fits (invocationFrame globals definition.inputs inputs definition.initializers).globals := by
     simpa only [invocationFrame_globals] using globalsFit
-  have initialAllowed : (definition.bodyEntry initial).Allows true 0 false
+  let active := definition.bodyWorld world
+  have initialAllowed : (definition.bodyEntry initial).Allows active.valid active.input.length false
       ((invocationFrame globals definition.inputs inputs definition.initializers).view definition.layout).integers :=
-    ⟨ScalarFunctions.entryContext_allows false, initialRanges⟩
-  have body := package_statements_sound effects library valid form.layout form.binders form.body checks.2.1
+    ⟨definition.bodyEntry_allows _ permitted, initialRanges⟩
+  have body := package_statements_sound effects library (definition.bodyWorld_fits permitted) valid form.layout form.binders form.body checks.2.1
     initialGlobals (entryDeclared.fits initialRanges) initialAllowed
   have returned := ScalarFunctions.checkActuals_sound
-    (state := scalarState ((definition.executeFrame environment globals inputs).view definition.layout))
-    (Bindings.empty_fits []) form.results body.allowed checks.2.2
-  have resultsChecked := ScalarFunctions.checkedActuals_agrees (Bindings.empty_fits []) returned.1
+    (state := scalarState ((definition.executeFrame environment world globals inputs).view definition.layout) active)
+    (Bindings.empty_fits active.input) form.results body.allowed checks.2.2
+  have resultsChecked := ScalarFunctions.checkedActuals_agrees (Bindings.empty_fits active.input) returned.1
   have inputsCompatible := (ScalarFunctions.checkArguments_iff _ _).mpr inputsFit
   have outputsCompatible := (ScalarFunctions.checkArguments_iff _ _).mpr returned.2
-  simp only [executeFrame] at resultsChecked outputsCompatible
+  simp only [executeFrame, active] at resultsChecked outputsCompatible
   refine ⟨body.globals, returned.2, ?_⟩
   simp only [checkedExecute, inputsCompatible, ↓reduceIte, initialized.2.2, Option.bind_some,
     body.agreement, resultsChecked, outputsCompatible, execute, executeFrame, SharedState.actuals]

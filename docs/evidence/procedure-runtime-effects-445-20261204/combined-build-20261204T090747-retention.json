@@ -1,0 +1,16 @@
+{
+  "source_manifest": "combined-build-20261204T090747.json",
+  "archive": "combined-build-20261204T090747.tar.gz",
+  "archive_sha256": "aac42963f9c48189aad719536328576c77c4e005d69c4d6a750c05aae360e1fb",
+  "archived_files": [
+    "catalogue-from-compiler.json",
+    "catalogue-from-tree.json",
+    "events.jsonl",
+    "native.log"
+  ],
+  "omitted_files": [
+    "silver",
+    "silver_image_adapter"
+  ],
+  "scope": "Original sources, raw reports, producer models, traces, logs and run records retained where present. Compiled binaries, objects and incidental build files stay in the original host workspace with their manifest hashes."
+}

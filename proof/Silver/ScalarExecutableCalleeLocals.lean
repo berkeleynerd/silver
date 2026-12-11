@@ -98,7 +98,7 @@ theorem outputPrefixClosed {file readFrame count catalog static formals state ro
 initializers, a closed original body and a closed terminal return. -/
 theorem localFunctionClosed {d outer arguments prior header lengths after}
     (source : LocalAt d outer arguments prior header lengths after) :
-    (∀ row ∈ d.locals.rows, ClosedDeclaration row) ∧ ClosedBlock d.tail.statements ∧ ClosedInput d.tail.returned.value := by
+    (∀ row ∈ d.locals.rows, ClosedDeclaration row) ∧ ClosedBlock false d.tail.statements ∧ ClosedInput d.tail.returned.value := by
   have locals := readStoredObjects_source source.declarations
   have names := (congrArg ParserState.names source.parameters.fields).trans
     ((congrArg ParserState.names (source.headerRead.bodyRanges locals).fields).trans source.headerRead.emptyObjects.2.2.1)
@@ -111,7 +111,8 @@ theorem localFunctionClosed {d outer arguments prior header lengths after}
 read named array formals; each Boolean actual is checked in the same closed scope. -/
 theorem localProcedureClosed {d outer arguments prior earlier header lengths after}
     (source : ProcedureAt d outer arguments prior earlier header lengths after) :
-    (∀ row ∈ d.locals.rows, ClosedDeclaration row) ∧ (∀ row ∈ d.outputs, ClosedInput row.input.value) ∧ ClosedBlock d.statements := by
+    (∀ row ∈ d.locals.rows, ClosedDeclaration row) ∧ (∀ row ∈ d.outputs, ClosedInput row.input.value) ∧
+      ClosedBlock true d.statements := by
   have locals := readStoredObjects_source source.declarations
   have before := (congrArg ParserState.names source.parameters.fields).trans
     ((congrArg ParserState.names (source.headerRead.bodyRanges locals).fields).trans source.headerRead.emptyObjects.2.2.1)

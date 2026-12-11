@@ -21,7 +21,7 @@ theorem input_payload_meaning (text : Source) (context : Predicate.Native.Contex
     (progress : cursor < (actualPayload modelCalls text context.model input parameter info cursor original).1) :
     ∃ actual, ActualAt text context.model cursor input.scan.facts (inputFormal parameter) actual
         (actualPayload modelCalls text context.model input parameter info cursor original).1 ∧
-      actual.Readable context.model.hasArguments context.names.shape
+      actual.Readable context.model.argumentEffectsAllowed context.names.shape
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
       actual.check context.names.shape context.model.analysis (context.model.flow input.scan.facts)
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames))

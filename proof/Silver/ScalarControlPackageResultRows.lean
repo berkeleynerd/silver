@@ -120,10 +120,10 @@ values in every fitting body frame, including mutable input-output formals. -/
 theorem procedure_outputs_fit {ready : InitializationFrame} {info bound formals actuals}
     (source : ProcedureResultsAt (context ready) formals actuals)
     (localNames : ∀ f ∈ formals, ApplicationPackageNames.outerDeclaration info f.bodyName = false)
-    (empty : ready.frame.arrayNames.names = []) (s : SharedState)
+    (empty : ready.frame.arrayNames.names = []) (world : ScalarProcedures.World) (s : SharedState)
     (declared : Integer.Fits (context ready).analysis.declared (s.view (layout bound info (context ready))).integers) :
     ArgumentsFit (ScalarProcedures.outputTypes (formals.map Formal.semantic)) ((outputCells formals).map (readCell s.locals)) := by
-  rw [← source.evaluates localNames bound s]
+  rw [← source.evaluates localNames bound world s]
   have scalarRanges : Integer.Fits (ScalarExpression.ranges (context ready).scalarNames)
       (s.view (layout bound info (context ready))).integers := by
     change Integer.Fits (ArrayBindings.viewRanges ready.frame.arrayNames.names [] false
@@ -131,7 +131,7 @@ theorem procedure_outputs_fit {ready : InitializationFrame} {info bound formals 
     rw [empty] at declared
     exact declared
   have one {f actual} (row : FormalResultAt (context ready) f actual) :
-      f.domain.Contains (actual.evaluate (scalarState (s.view (layout bound info (context ready))))) := by
+      f.domain.Contains (actual.evaluate (scalarState (s.view (layout bound info (context ready))) world)) := by
     cases row with
     | @integer i kind positive active saved =>
       have value := scalarRanges i f.bounds (by rw [ScalarExpression.ranges, ite_eq_left ⟨positive, active⟩, saved])

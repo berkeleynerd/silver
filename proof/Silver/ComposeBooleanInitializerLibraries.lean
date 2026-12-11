@@ -60,6 +60,7 @@ theorem initial_meaning {imports condition} (links : Links imports condition) (s
     imports.initialFlow (context modelImports state first after) = booleanInitializerFacts state := by
   obtain ⟨library, initial, meaning, verified, linked⟩ := links.initial
   rw [linked, Adapter.Environment.initialCall_interpreted library meaning initial verified _ bounded]
+  simp only [Adapter.initialFlow, toNative, context, modelImports, BooleanDeclarationNative.contextOf, Bool.or_false]
   change ActiveFlow.initial state.scalarNames (initialFacts (decide (state.dynamicFirst ≠ 0))) = _
   simp only [initialFacts, booleanInitializerFacts, decide_eq_true_eq]
 
@@ -99,9 +100,10 @@ theorem model_links : Links modelImports Native.modelCalls where
     rw [Adapter.Environment.initialCall, FlowSourceBridge.initial_storage_active _ FlowSourceBridge.model_calls_meaning]
     simp only [Adapter.Environment.flowContext, FlowSourceBridge.ofNames_active, toNative]
     change BooleanDeclarationNative.initialFlow context = ActiveFlow.initial context.scalarNames
-      (FlowSourceBridge.initialPath (decide (context.dynamicFirst ≠ 0)))
-    by_cases active : context.dynamicFirst ≠ 0 <;>
-      simp [BooleanDeclarationNative.initialFlow, FlowSourceBridge.initialPath, active] <;> rfl
+      (FlowSourceBridge.initialPath (decide (context.dynamicFirst ≠ 0) || context.procedureEffects))
+    cases effects : context.procedureEffects <;>
+      by_cases active : context.dynamicFirst ≠ 0 <;>
+      simp [BooleanDeclarationNative.initialFlow, FlowSourceBridge.initialPath, active, effects] <;> rfl
   condition := by intros; rfl
 
 end Silver.Compose.BooleanInitializerNative.Libraries

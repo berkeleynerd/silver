@@ -59,8 +59,8 @@ def argumentAt (text : Source) (state : ParserState) : ParserState :=
   let parts := argumentParts text state
   if !newNameAllowed text state parts.first parts.after true ||
       decide (parts.following = 0 ∨ state.names.length ≠ 0) then invalidState
-  else {addBinding state parts.first parts.after ⟨parts.following, 0, 0, 0, true, true, false, 0, 1, .singleton 1, ⟨0, maxSourceLength⟩⟩ false parts.following with
-    dynamicFirst := parts.first, dynamicAfter := parts.after}
+  else {addBinding state parts.first parts.after ⟨⟨parts.following, 0, 0, 0, true, true, false, 0, 1, .singleton 1, ⟨0, maxSourceLength⟩⟩, ScalarReadEffects.noReads⟩ false parts.following with
+    dynamicFirst := parts.first, dynamicAfter := parts.after, directUses := state.directUses.set .argument true}
 
 def declarationsLoop (text : Source) (arguments : Bool) : Nat → ParserState → ParserState
   | 0, _ => invalidState

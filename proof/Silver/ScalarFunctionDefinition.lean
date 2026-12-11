@@ -25,43 +25,55 @@ mutual
 end
 
 
-def frameCondition (arrays : List (Nat × Integer.ArrayDescriptor)) : Condition → Bool
+/-- The frame classifies scalar and formal-array accesses. A procedure's
+condition can also read the caller's input-validity flag. -/
+def frameCondition (arrays : List (Nat × Integer.ArrayDescriptor)) (condition : Condition)
+    (validityAllowed : Bool := false) : Bool :=
+  match condition with
+  | .inputValid => validityAllowed
   | .booleanLiteral _ | .booleanName _ => true
   | .scalarCompare _ left right => frameExpression arrays left && frameExpression arrays right
-  | .parenthesized inner | .negated inner => frameCondition arrays inner
+  | .parenthesized inner | .negated inner => frameCondition arrays inner validityAllowed
   | .andThen left right | .orElse left right | .eager _ left right | .booleanCompare _ left right =>
-      frameCondition arrays left && frameCondition arrays right
+      frameCondition arrays left validityAllowed && frameCondition arrays right validityAllowed
   | _ => false
 
-def frameActual (arrays : List (Nat × Integer.ArrayDescriptor)) : Actual → Bool
+def frameActual (arrays : List (Nat × Integer.ArrayDescriptor)) (actual : Actual)
+    (validityAllowed : Bool := false) : Bool :=
+  match actual with
   | .integer expression => frameExpression arrays expression
-  | .boolean condition => frameCondition arrays condition
+  | .boolean condition => frameCondition arrays condition validityAllowed
   | .array identity source => arrays.contains (identity, source)
 
 def scalarExpression := frameExpression []
-def scalarCondition := frameCondition []
-def scalarActual := frameActual []
+def scalarCondition (term : Condition) : Bool := frameCondition [] term
+def scalarActual (actual : Actual) : Bool := frameActual [] actual
 
 mutual
-  def frameStatement (arrays : List (Nat × Integer.ArrayDescriptor)) : Statement → Bool
+  def frameStatement (arrays : List (Nat × Integer.ArrayDescriptor)) (item : Statement)
+      (validityAllowed : Bool := false) : Bool :=
+    match item with
     | .simple .null => true
     | .scalarAssign update => frameExpression arrays update.value
-    | .callAssign update => update.call.actuals.all (frameActual arrays)
-    | .booleanAssign update => frameCondition arrays update.value
+    | .callAssign update => update.call.actuals.all (fun actual => frameActual arrays actual validityAllowed)
+    | .booleanAssign update => frameCondition arrays update.value validityAllowed
     | .choice condition yes no =>
-        frameCondition arrays condition && frameStatements arrays yes && frameStatements arrays no
+        frameCondition arrays condition validityAllowed &&
+          frameStatements arrays yes validityAllowed && frameStatements arrays no validityAllowed
     | .forLoop _ _ lower upper body =>
-        frameExpression arrays lower && frameExpression arrays upper && frameStatements arrays body
+        frameExpression arrays lower && frameExpression arrays upper && frameStatements arrays body validityAllowed
     | _ => false
-  termination_by item => sizeOf item
-  def frameStatements (arrays : List (Nat × Integer.ArrayDescriptor)) : List Statement → Bool
+  termination_by sizeOf item
+  def frameStatements (arrays : List (Nat × Integer.ArrayDescriptor)) (items : List Statement)
+      (validityAllowed : Bool := false) : Bool :=
+    match items with
     | [] => true
-    | item :: rest => frameStatement arrays item && frameStatements arrays rest
-  termination_by items => sizeOf items
+    | item :: rest => frameStatement arrays item validityAllowed && frameStatements arrays rest validityAllowed
+  termination_by sizeOf items
 end
 
-def scalarStatement := frameStatement []
-def scalarStatements := frameStatements []
+def scalarStatement (item : Statement) : Bool := frameStatement [] item
+def scalarStatements (items : List Statement) : Bool := frameStatements [] items
 
 structure Definition where
   signature : Signature

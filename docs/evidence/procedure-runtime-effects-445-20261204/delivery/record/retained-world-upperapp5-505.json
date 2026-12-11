@@ -1,0 +1,72 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T142716-c288317e8e33",
+      "commit": "feca03c697fd4675c617d1b9dab4f56ffd3048fc",
+      "terminal": "failure",
+      "wrapper_exit": 1,
+      "elapsed_seconds": 20.672391007,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ApplicationPackageLocalInitializerEffects",
+        "Silver.ApplicationPackageOriginalAssurance",
+        "Silver.ApplicationPackageOriginalToolAssurance",
+        "Silver.ApplicationPackageRoutineEffects",
+        "Silver.ApplicationPackageRoutineFooterEffects",
+        "Silver.ApplicationPackageRoutineInitializerEffects",
+        "Silver.ApplicationStringBoundsExecution",
+        "Silver.ApplicationSummaryAssurance",
+        "Silver.PackageSummaryLibrarySafety",
+        "Silver.PackageWorldWitness",
+        "Silver.ScalarCallMixedBooleanExecution",
+        "Silver.ScalarCallMixedExecution",
+        "Silver.ScalarCallPackageLibrary",
+        "Silver.ScalarExpressionFunctionPackageLibrary"
+      ],
+      "input_files_matched_to_commit": 2671,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T142716-c288317e8e33/wrapper.log.gz",
+          "content_sha256": "10faac4a516f85707cb7038c14086486610f2b90d465f091cb1a190a745eda44",
+          "gzip_sha256": "479cdf858d37cb39a1ff36336734e20d96a9428852e991f63eb9f3bd32e69f56"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T142716-c288317e8e33/lean-focused.log.gz",
+          "content_sha256": "3046ff8c61a846d91c5554ec95e28ce294a73c24e6e7d0e01fd9df14a74beb0b",
+          "gzip_sha256": "77bfd70bcd79b08171a8c2f751a68ad5dce2e9ebdc711ae45237825cde1dd008"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T142716-c288317e8e33/events.jsonl.gz",
+          "content_sha256": "e78a195fd61a40acb5de65578037eaf651f96cada970321acda022ff9d26b613",
+          "gzip_sha256": "620ad858d6aa25aee27782e01597bed2abf1e3bae247131c9e065b0537202012"
+        }
+      },
+      "errors": [
+        "error: Silver/ApplicationPackageOriginalAssurance.lean:61:83: Application type mismatch: The argument"
+      ]
+    }
+  ]
+}

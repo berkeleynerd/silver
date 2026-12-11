@@ -8,7 +8,7 @@ public import Silver.ComposeArrayDeclarations
 validity invariant permits a full zero-extended table; source elaboration also
 maintains an exact prefix and ordered, disjoint allocation. -/
 namespace Silver.Compose
-open Expressions
+open _root_.Silver.Compose.Expressions
 
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 10000

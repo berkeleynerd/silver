@@ -1,0 +1,88 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T224747-f66cbef8bada",
+      "commit": "9ebdabf10b87eb6b7b39b0c4031093a87fcd8e3f",
+      "terminal": "success",
+      "wrapper_exit": 0,
+      "elapsed_seconds": 6071.912874225,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ApplicationPackageDeclarationsSourceChecks",
+        "Silver.ApplicationPackageOriginalSourceAssurance",
+        "Silver.PredicateNativeShapeCandidate",
+        "Silver.PredicateProcedureCallWholeSourceParts.BodyEquality",
+        "Silver.PredicateSourceChecks",
+        "Silver.ProcedureDeclarationHeaderSource",
+        "Silver.ProcedureDeclarationHighSourceChecks",
+        "Silver.ScalarExpressionCurrentSourceEndpoints",
+        "Silver.ScalarInitializerApplicationUnitSource",
+        "Silver.ScalarInitializerMainProcess",
+        "Silver.ScalarInitializerPackedExecutionBounds",
+        "Silver.ScalarInitializerSingleToolReading",
+        "Silver.ScalarProcedureCallDispatchSourceChecks",
+        "Silver.ScalarWorkerDispatchSource",
+        "Silver.ScalarWorkerPackageCompletion",
+        "Silver.ScalarWorkerPackedPublic",
+        "Silver.ScalarWorkerSinglePublic",
+        "Silver.ScalarWorkerSource"
+      ],
+      "input_files_matched_to_commit": 2673,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T224747-f66cbef8bada/wrapper.log.gz",
+          "content_sha256": "da9fa2adea2cb33476202bcdc1ff29142676a183864f69aec6a89ade020d9a47",
+          "gzip_sha256": "18ee78f4086715ed63259ebec1b06eac10d4759e6fd8381c4a2b1bd4e3d49135"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T224747-f66cbef8bada/lean-focused.log.gz",
+          "content_sha256": "35685563d14541859b2cde6b282c23118c547e0f16fb008817f16b720fb78fae",
+          "gzip_sha256": "72801260e666067980aa57d6478ebba788db7f987459ca9ace4a33ac563958e5"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T224747-f66cbef8bada/events.jsonl.gz",
+          "content_sha256": "d008096838207df9a00fe2c625ff5742264ada80e1a02c314d42bf2e831faf70",
+          "gzip_sha256": "e9f4b4b6fb4cc89221ce3ff4abe27700c07f2cbafa2a8f173e6ac51db6b23eef"
+        },
+        "lean-focused-evidence.json": {
+          "path": "runs/20261210T224747-f66cbef8bada/lean-focused-evidence.json.gz",
+          "content_sha256": "a5fdf883b8db192190dbd0a90558975c9545a4c9e6438e40e62604e0f3f11c92",
+          "gzip_sha256": "f0c2a83877c326a88c9fa4b865dfb2fe770b64bc8e1c3315f41c2654b59e7cb7"
+        }
+      },
+      "errors": [],
+      "audit": "passed",
+      "audited_modules": 2310,
+      "audited_declarations": 235540,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inputs_digest_sha256": "a1dfe8a647b8c95e092598ee7017d324c738effdfd6843f3d85b35a6dfbf87b6"
+    }
+  ]
+}

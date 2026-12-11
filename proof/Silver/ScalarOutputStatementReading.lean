@@ -42,7 +42,23 @@ theorem OperandAt.original {text : Source} {ctx : ParseContext} {g : Grammar tex
 
 def finish (text : Source) (before : ApplicationScan) (start : BodyScan) (native : NativeText.Result) :
     ApplicationScan :=
-  if denied start native then Basic.invalid before else Basic.finish text before (updated text before native)
+  if denied start native then Basic.invalid before else Basic.finish text before (updated text before start native)
+
+theorem finish_success {text before start native}
+    (accepted : (finish text before start native).scan.position ≠ 0) :
+    let raw := updated text before start native
+    denied start native = false ∧ before.scan.position < (bodyToken text raw.scan (.symbol ";")).position ∧
+      finish text before start native = {raw with scan := bodyToken text raw.scan (.symbol ";")} := by
+  dsimp only
+  unfold finish at accepted ⊢
+  cases allowed : denied start native with
+  | true => exact False.elim (accepted (by rw [allowed]; rfl))
+  | false =>
+    simp only [allowed, Bool.false_eq_true, ↓reduceIte, Basic.finish] at accepted ⊢
+    split at accepted
+    · exact False.elim (accepted rfl)
+    · rename_i advanced
+      exact ⟨True.intro, Nat.lt_of_not_ge advanced, by rw [ite_eq_right advanced]⟩
 
 theorem Op.start_facts (op : Op) (text : Source) (ctx : ParseContext) (scan : BodyScan) :
     (op.start text ctx scan).facts = scan.facts := by cases op <;> rfl
@@ -54,7 +70,7 @@ inductive At (file : OriginalFile) (ctx : ParseContext) (catalog : Visibility.Ca
     (static : Bodies) (lengths : ConditionGrammar file.prefixBytes) (before : ApplicationScan)
     (payload : Payload) : ApplicationScan → Prop
   | step (native : NativeText.Result) (present : before.scan.position ≠ 0)
-      (chosen : basicKind file.prefixBytes ctx before.scan = payload.op.kind)
+      (chosen : Basic.kind file.prefixBytes ctx before.scan = payload.op.kind)
       (start : file.first ≤ (payload.op.start file.prefixBytes ctx before.scan).position)
       (bounded : (payload.op.start file.prefixBytes ctx before.scan).position ≤ file.prefixBytes.length + 1)
       (operand : OperandAt ctx
@@ -71,7 +87,7 @@ theorem At.of_dispatch {file : OriginalFile} {ctx : Predicate.Native.Context} {c
     {payload : Payload} {assignments : Assignments.Native.Readers file.prefixBytes} {read : Reader}
     {other : BasicKind → Basic.Outcome}
     (present : before.scan.position ≠ 0)
-    (chosen : basicKind file.prefixBytes ctx.model before.scan = payload.op.kind)
+    (chosen : Basic.kind file.prefixBytes ctx.model before.scan = payload.op.kind)
     (start : file.first ≤ (payload.op.start file.prefixBytes ctx.model before.scan).position)
     (bounded : (payload.op.start file.prefixBytes ctx.model before.scan).position ≤ file.prefixBytes.length + 1)
     (operand : let atArg := payload.op.start file.prefixBytes ctx.model before.scan
@@ -87,11 +103,32 @@ theorem At.of_dispatch {file : OriginalFile} {ctx : Predicate.Native.Context} {c
   rw [equation] at accepted ⊢
   exact .step _ present chosen start bounded operand accepted
 
-theorem At.impure {file ctx catalog static lengths before payload after}
-    (source : At file ctx catalog static lengths before payload after) : ctx.pure = false := by
+theorem At.outputAllowed {file ctx catalog static lengths before payload after}
+    (source : At file ctx catalog static lengths before payload after) : ctx.outputAllowed = true := by
   cases source with
   | step _ _ chosen _ _ _ _ =>
-    exact Bool.eq_false_iff.mpr (fun pure => pure_excludes _ _ _ _ pure chosen)
+    exact (payload.op.selected chosen).1
+
+/-- A successful direct output records exactly the selected operation, the
+invalid-input path risk and all three projections of the operand's reads. -/
+theorem At.effects {file ctx catalog static lengths before payload after}
+    (source : At file ctx catalog static lengths before payload after) :
+    after.scan.directUses = before.scan.directUses.set payload.op.operation true ∧
+      after.scan.calledUses = before.scan.calledUses ∧
+      after.scan.outputOnInvalid = (before.scan.outputOnInvalid || before.scan.facts.path.invalidReachable) ∧
+      after.watchedObject = (before.watchedObject || (payload.reads ctx catalog).watchedObject) ∧
+      after.queriesValidity = (before.queriesValidity || (payload.reads ctx catalog).queriesValidity) := by
+  cases source with
+  | step native _ chosen _ _ operand accepted =>
+    rw [(finish_success accepted).2.2]
+    have selected := (payload.op.selected chosen).2
+    refine ⟨?_, rfl, rfl, ?_, ?_⟩
+    · change before.scan.directUses.set (Basic.outputOperation (Basic.lineAfter file.prefixBytes ctx before.scan)) true = _
+      rw [selected]
+    · change (before.watchedObject || native.reads.watchedObject) = _
+      rw [operand.mask]
+    · change (before.queriesValidity || native.reads.queriesValidity) = _
+      rw [operand.mask]
 
 theorem At.operand {file ctx catalog static lengths before payload after}
     (source : At file ctx catalog static lengths before payload after) :
@@ -101,9 +138,8 @@ theorem At.operand {file ctx catalog static lengths before payload after}
   cases source with
   | step _ _ _ start bounded operand _ => exact ⟨start, bounded, (operand.original bounded).1⟩
 
-/-- Recover both length guards, the checked obligations, and the entire
-successful scanner record from admission. Closing the two delimiters leaves
-the original facts and writes in place. -/
+/-- Admission supplies the operand cursor, length check and original
+obligations. Closing the delimiters retains the incoming facts and writes. -/
 theorem At.checked {file ctx catalog static lengths before payload after}
     (source : At file ctx catalog static lengths before payload after) :
     (∃ checks, payload.check ctx static (ctx.flow before.scan.facts) = some checks ∧ discharged checks = true) ∧
@@ -112,45 +148,28 @@ theorem At.checked {file ctx catalog static lengths before payload after}
       after.writes = before.writes ∧ after.scan.output = true ∧
       before.scan.position < after.scan.position ∧
       after.scan.position = tokenAfter file.prefixBytes (tokenAfter file.prefixBytes payload.operand.after (.symbol ")")) (.symbol ";") := by
-  have impure := source.impure
+  have enabled := source.outputAllowed
   cases source with
   | step native _ _ _ bounded operand accepted =>
     have written := operand.original bounded
-    let start := payload.op.start file.prefixBytes ctx before.scan
-    let raw := updated file.prefixBytes before native
-    have allowed : denied start native = false := by
-      apply Bool.eq_false_iff.mpr
-      intro bad
-      apply accepted
-      simp only [finish, show denied (payload.op.start file.prefixBytes ctx before.scan) native = true from bad,
-        ↓reduceIte, Basic.invalid, invalidBody]
-    have advanced : before.scan.position < (bodyToken file.prefixBytes raw.scan (.symbol ";")).position := by
-      apply Nat.lt_of_not_ge
-      intro stalled
-      apply accepted
-      change (if denied start native then Basic.invalid before else Basic.finish file.prefixBytes before raw).scan.position = 0
-      simp only [allowed, Bool.false_eq_true, ↓reduceIte, Basic.finish, stalled, Basic.invalid, invalidBody]
-    have finalEq : finish file.prefixBytes before start native =
-        {raw with scan := bodyToken file.prefixBytes raw.scan (.symbol ";")} := by
-      change (if denied start native then Basic.invalid before else Basic.finish file.prefixBytes before raw) = _
-      simp only [allowed, Bool.false_eq_true, ↓reduceIte, Basic.finish, Nat.not_le.mpr advanced]
-    have guardFacts : before.scan.facts.path.invalidReachable = false ∧
-        fitsLengthSummary before.scan.facts.path (summaryOf native.toExpressionResult) = true := by
-      change denied (payload.op.start file.prefixBytes ctx before.scan) native = false at allowed
+    obtain ⟨allowed, advanced, finalEq⟩ := finish_success accepted
+    have lengthFits : fitsLengthSummary before.scan.facts.path (summaryOf native.toExpressionResult) = true := by
       simp only [denied, Op.start_facts, Bool.or_eq_false_iff, Bool.not_eq_false'] at allowed
-      exact ⟨allowed.1.2, allowed.2⟩
+      exact allowed.2
     let flow := ctx.flow before.scan.facts
     let summary := summaryOf native.toExpressionResult
     have inferred : payload.infer ctx static flow = some summary := written.2
     have checked : payload.check ctx static flow = some (obligations ctx static flow payload.operand summary) := by
       rw [Payload.check, inferred]
-      change (if ctx.pure || flow.path.invalidReachable || !fitsLengthSummary flow.path summary then none else some _) = _
-      simp [impure, flow, summary, guardFacts]
-    refine ⟨⟨_, checked, (payload.checked checked).choose_spec.2.2.2.2.2⟩, ?_⟩
+      change (if !ctx.outputAllowed || !fitsLengthSummary flow.path summary then none else some _) = _
+      simp [enabled, flow, summary, lengthFits]
+    refine ⟨⟨_, checked, (payload.checked checked).choose_spec.2.2.2.2⟩, ?_⟩
     change _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _
     rw [show finish file.prefixBytes before (payload.op.start file.prefixBytes ctx before.scan) native = _ from finalEq]
-    exact ⟨rfl, by simp only [raw, updated, operand.mask], rfl, rfl, advanced,
-      by simp only [raw, updated, bodyToken_position, operand.cursor]⟩
+    refine ⟨rfl, ?_, ?_, rfl, advanced, ?_⟩
+    · simp only [updated, ApplicationScan.withReadEffect, unionReads, ApplicationScan.readEffect, operand.mask]
+    · simp only [updated, ApplicationScan.withReadEffect]
+    · simp only [updated, bodyToken_position, operand.cursor]
 
 end Silver.ScalarFunctions.Occurrence.Mixed.OutputStatement
 

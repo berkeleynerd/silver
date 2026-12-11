@@ -96,7 +96,7 @@ theorem function_statement_reading {calls : BasicCalls} {text : Source}
     ∃ call, FunctionCallAt text context input info start call ∧
       (context.names.shape = Bindings.emptyShape → ∀ layout,
         let item : Predicate.Statement := .callAssign ⟨target, call⟩
-        item.WellFormed context.model.hasArguments Bindings.emptyShape booleans ∧
+        item.WellFormed context.model.argumentEffectsAllowed Bindings.emptyShape booleans ∧
           Packages.checkPackageStatement (completedEnvironment info) layout context.model.analysis
             (context.model.flow input.scan.facts) booleans item = some (context.model.flow result.scan.facts) ∧
           discharged (Packages.packageStatementObligations (completedEnvironment info) layout context.model.analysis
@@ -104,7 +104,7 @@ theorem function_statement_reading {calls : BasicCalls} {text : Source}
       (∀ environment : Applications.Environment,
         environment.packages.signatures = (completedEnvironment info).map Packages.RoutineEffects.signature →
         let item : Predicate.Statement := .callAssign ⟨target, ⟨environment.packageFunctionId call.callee, call.actuals⟩⟩
-        item.WellFormed context.model.hasArguments context.names.shape booleans ∧
+        item.WellFormed context.model.argumentEffectsAllowed context.names.shape booleans ∧
           item.check context.names.shape context.model.analysis (context.model.flow input.scan.facts) booleans
             environment.functionSignatures environment.procedureSignatures = some (context.model.flow result.scan.facts) ∧
           discharged (item.obligations context.names.shape context.model.analysis (context.model.flow input.scan.facts)
@@ -130,7 +130,7 @@ theorem function_statement_reading {calls : BasicCalls} {text : Source}
     have envCall := called
     rw [← signatures] at envCall
     obtain ⟨wellFormed, mainChecked⟩ := Applications.package_function_statement_check
-      (environment := environment) (hasArguments := context.model.hasArguments)
+      (environment := environment) (hasArguments := context.model.argumentEffectsAllowed)
       (shape := context.names.shape) (analysis := context.model.analysis)
       (before := context.model.flow input.scan.facts)
       (booleans := ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames))

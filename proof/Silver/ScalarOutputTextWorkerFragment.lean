@@ -240,7 +240,8 @@ def argumentFragment : List String := [
   "dynamic_seen", "=>", "true", ",", "nonliteral_seen", "=>", "true", ",", "empty_value", "=>", "false", ",", "reference", "=>", "0", ",",
   "operands", "=>", "1", ",", "first_index", "=>", "scalars", ".", "singleton", "(", "1", ")", ",", "last_index", "=>", "(",
   "0", ",", "max_source_length", ")", ",", "reads", "=>", "scalar_expressions", ".", "no_reads", ")", ",", "false", ",", "following", ")",
-  "with", "delta", "dynamic_first", "=>", "first", ",", "dynamic_after", "=>", "after", ")", ")", ")", ";"]
+  "with", "delta", "dynamic_first", "=>", "first", ",", "dynamic_after", "=>", "after", ",", "direct_uses", "=>", "(", "state", ".",
+  "direct_uses", "with", "delta", "names", ".", "argument_call", "=>", "true", ")", ")", ")", ")", ";"]
 
 theorem argument_checked_fragment : Initializers.ArgumentSource.Checked argumentFragment := by
   constructor <;> decide +kernel

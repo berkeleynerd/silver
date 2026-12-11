@@ -24,7 +24,7 @@ private theorem renderedConditional : renderConditional conditional = Source.con
   decide +kernel
 
 private theorem countedReads :
-    expectedTokens "Result.Scan.Reads := Packages.Union (Result.Scan.Reads, Packages.Union (Low.Reads.State_Reads, High.Reads.State_Reads)); Result.Scan.Position := Take_Token (Text, High.After, Loop_Keyword);" =
+    expectedTokens "Result.Scan.Reads := Scalar_Expressions.Union_Reads (Result.Scan.Reads, Scalar_Expressions.Union_Reads (Low.Reads, High.Reads)); Result.Scan.Position := Take_Token (Text, High.After, Loop_Keyword);" =
       expectedTokens "Result.Scan.Reads :=" ++
       ReadMask.render resultScan (.union .incoming (.union .low .high)) ++
       expectedTokens "; Result.Scan.Position := Take_Token (Text, High.After, Loop_Keyword);" := by
@@ -51,15 +51,15 @@ private theorem renderedHeader : renderHeader Loop.Program.header =
     definite, closing, List.append_assoc]
 
 private theorem enterCopies :
-    expectedTokens "Inside.Allow_Procedure_Calls := Result.Allow_Procedure_Calls; Inside.Scan.Reads := Result.Scan.Reads; Inside.Scan.Writes := Result.Scan.Writes;" =
+    expectedTokens "Inside.Allow_Procedure_Calls := Result.Allow_Procedure_Calls; Inside.Scan.Reads := Result.Scan.Reads; Inside.Scan.Writes := Result.Scan.Writes; Inside.Scan.Direct_Uses := Result.Scan.Direct_Uses; Inside.Scan.Called_Uses := Result.Scan.Called_Uses; Inside.Scan.Output_On_Invalid := Result.Scan.Output_On_Invalid;" =
       expectedTokens "Inside.Allow_Procedure_Calls := Result.Allow_Procedure_Calls;" ++
-      renderCopies [.reads, .writes] resultScan insideScan := by
+      renderCopies [.reads, .writes, .directUses, .calledUses, .outputOnInvalid] resultScan insideScan := by
   simp only [renderCopies, MaskField.name, resultScan, insideScan, List.flatMap_cons, List.flatMap_nil]
   decide +kernel
 
 private theorem exitCopies :
-    expectedTokens "Result.Scan.Reads := Inside.Scan.Reads; Result.Scan.Writes := Inside.Scan.Writes;" =
-      renderCopies [.reads, .writes] insideScan resultScan := by
+    expectedTokens "Result.Scan.Reads := Inside.Scan.Reads; Result.Scan.Writes := Inside.Scan.Writes; Result.Scan.Direct_Uses := Inside.Scan.Direct_Uses; Result.Scan.Called_Uses := Inside.Scan.Called_Uses; Result.Scan.Output_On_Invalid := Inside.Scan.Output_On_Invalid;" =
+      renderCopies [.reads, .writes, .directUses, .calledUses, .outputOnInvalid] insideScan resultScan := by
   simp only [renderCopies, MaskField.name, resultScan, insideScan, List.flatMap_cons, List.flatMap_nil]
   decide +kernel
 
@@ -87,20 +87,20 @@ private theorem assembleLoop
       expectedTokens "if Result.Scan.Position <= Input.Scan.Position then return Invalid_Application (Input); end if; Widen_Into (Context, Result.Scan.Facts); pragma Assert (Static => Valid_Flow (Context, Result.Scan.Facts)); declare" ++
       decls ++ ["begin"] ++ extend ++ copyCursor ++ copyFlags ++
       expectedTokens "Inside.Allow_Procedure_Calls := Result.Allow_Procedure_Calls;" ++
-      renderCopies [.reads, .writes] resultScan insideScan ++ prepare ++ copyValues ++ iterator ++
+      renderCopies [.reads, .writes, .directUses, .calledUses, .outputOnInvalid] resultScan insideScan ++ prepare ++ copyValues ++ iterator ++
       expectedTokens "Inside := Application_Tail (Text, Inner, Inside," ++ [BodyNative.stopName .endOnly] ++
       expectedTokens ", True, Catalog, Procedure_Catalog); if Inside.Scan.Position = 0 then return Invalid_Application (Input); end if;" ++
-      moveCursor ++ moveFlags ++ renderCopies [.reads, .writes] insideScan resultScan ++ returnPath ++ ["end", ";"] ++ closing =
+      moveCursor ++ moveFlags ++ renderCopies [.reads, .writes, .directUses, .calledUses, .outputOnInvalid] insideScan resultScan ++ returnPath ++ ["end", ";"] ++ closing =
     forBinder ++ ["if"] ++ binder ++
       expectedTokens "then return Invalid_Application (Input); end if; if Take_Token (Text, Last, Of_Keyword) /= 0 then" ++
       array ++ ["else"] ++ counted ++
       expectedTokens "end if; if Result.Scan.Position <= Input.Scan.Position then return Invalid_Application (Input); end if; Widen_Into (Context, Result.Scan.Facts); pragma Assert (Static => Valid_Flow (Context, Result.Scan.Facts)); declare" ++
       decls ++ ["begin"] ++
       (extend ++ copyCursor ++ copyFlags ++
-        expectedTokens "Inside.Allow_Procedure_Calls := Result.Allow_Procedure_Calls; Inside.Scan.Reads := Result.Scan.Reads; Inside.Scan.Writes := Result.Scan.Writes;" ++
+        expectedTokens "Inside.Allow_Procedure_Calls := Result.Allow_Procedure_Calls; Inside.Scan.Reads := Result.Scan.Reads; Inside.Scan.Writes := Result.Scan.Writes; Inside.Scan.Direct_Uses := Result.Scan.Direct_Uses; Inside.Scan.Called_Uses := Result.Scan.Called_Uses; Inside.Scan.Output_On_Invalid := Result.Scan.Output_On_Invalid;" ++
         prepare ++ copyValues ++ iterator ++ ChildSite.loop.render ++
         expectedTokens "if Inside.Scan.Position = 0 then return Invalid_Application (Input); end if;" ++ moveCursor ++ moveFlags ++
-        expectedTokens "Result.Scan.Reads := Inside.Scan.Reads; Result.Scan.Writes := Inside.Scan.Writes;" ++ returnPath) ++
+        expectedTokens "Result.Scan.Reads := Inside.Scan.Reads; Result.Scan.Writes := Inside.Scan.Writes; Result.Scan.Direct_Uses := Inside.Scan.Direct_Uses; Result.Scan.Called_Uses := Inside.Scan.Called_Uses; Result.Scan.Output_On_Invalid := Inside.Scan.Output_On_Invalid;" ++ returnPath) ++
       ["end", ";"] ++ footer := by
   have progress := show expectedTokens "end if; if Result.Scan.Position <= Input.Scan.Position then return Invalid_Application (Input); end if; Widen_Into (Context, Result.Scan.Facts); pragma Assert (Static => Valid_Flow (Context, Result.Scan.Facts)); declare" =
       expectedTokens "end if;" ++

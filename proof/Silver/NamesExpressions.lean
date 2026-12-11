@@ -48,7 +48,7 @@ def Function.type : Function → Ty
   | .contextAfter => .arrow .source (.arrow .truth .number)
   | .operationName => .arrow .operation .spelling
   | .operationAfter => .arrow .source (.arrow .number (.arrow .operation (.arrow .truth
-      (.arrow .number (.arrow .number (.arrow .number .number))))))
+      (.arrow .number (.arrow .number (.arrow .number (.arrow .truth .number)))))))
   | .associationAfter => .arrow .source (.arrow .number (.arrow .truth .number))
   | .packageNameAfter => .arrow .source (.arrow .number (.arrow .number (.arrow .number .number)))
   | .equalName => .arrow .source (.arrow .number (.arrow .number (.arrow .number (.arrow .number .truth))))
@@ -69,7 +69,7 @@ structure Calls where
   readContext : Source → Nat → Nat → Nat → Names.Context
   contextAfter : Source → Bool → Nat
   operationName : Operation → String
-  operationAfter : Source → Nat → Operation → Bool → Nat → Nat → Nat → Nat
+  operationAfter : Source → Nat → Operation → Bool → Nat → Nat → Nat → Bool → Nat
   associationAfter : Source → Nat → Bool → Nat
 
 def Calls.get (calls : Calls) : (f : Function) → f.type.meaning
@@ -241,6 +241,7 @@ structure Context where
   arguments : Bool := false
   operation : Operation := .output
   hidden : Bool := false
+  prefixHidden : Bool := false
   default : Bool := false
   contextFirst : Nat := 1
   packageFirst : Nat := 0
@@ -251,6 +252,7 @@ def Context.locals (ctx : Context) : Locals
   | .spelling, "word" => ctx.word | .truth, "is_word" => ctx.isWord
   | .state, "state" => ctx.state | .truth, "arguments" => ctx.arguments
   | .operation, "operation" => ctx.operation | .truth, "hidden" => ctx.hidden
+  | .truth, "prefix_hidden" => ctx.prefixHidden
   | .truth, "default" => ctx.default
   | .number, "context_first" => ctx.contextFirst
   | .number, "package_first" => ctx.packageFirst
@@ -339,7 +341,7 @@ def modelBody : Expr .context :=
 def contextBody : Expr .number :=
   let context : Expr .context := .variable "context"
   .locals <| .local "context" "context_result" (.readContextDefault (.variable "text")) <|
-    .group <| .ite (.andThen (.field .ioWith context) (.truthEq (.field .argumentsWith context) (.variable "arguments")))
+    .group <| .ite (.andThen (.field .ioWith context) (.group (.orElse (.not (.variable "arguments")) (.field .argumentsWith context))))
       (.field .contextAfter context) (.number 0)
 
 def nameBody : Expr .spelling := .nameCase (.variable "operation")
@@ -366,7 +368,8 @@ def operationBody : Expr .number :=
     .local "qualified" "literal_position"
       (take (take position (.group (.ite output (.spelling "silver_io") (.spelling "silver_arguments"))) true) (.spelling ".") false) <|
     .group <| .ite (.orElse (.eq (.field .contextAfter context) (.number 0)) (.not (.variable "visible"))) (.number 0)
-      (.elsif (.ne qualified (.number 0)) (take qualified (.app (.function .operationName) operation) true)
+      (.elsif (.ne qualified (.number 0))
+        (.group (.ite (.variable "prefix_hidden") (.number 0) (take qualified (.app (.function .operationName) operation) true)))
         (.elsif (.andThen (.andThen (.variable "used") (.not (.variable "hidden")))
           (.not (.variable "package_hides")))
           (take position (.app (.function .operationName) operation) true) (.number 0)))
@@ -491,7 +494,7 @@ abbrev WellScopedTrees : Prop :=
   contextBody.scoped [("text", .source), ("arguments", .truth)] = true ∧
   nameBody.scoped [("operation", .operation)] = true ∧
   operationBody.scoped [("text", .source), ("position", .number), ("operation", .operation), ("hidden", .truth),
-    ("context_first", .number), ("package_first", .number), ("package_after", .number)] = true ∧
+    ("context_first", .number), ("package_first", .number), ("package_after", .number), ("prefix_hidden", .truth)] = true ∧
   associationBody.scoped [("text", .source), ("position", .number), ("default", .truth)] = true
 
 theorem checked_scopes : WellScopedTrees := by decide +kernel

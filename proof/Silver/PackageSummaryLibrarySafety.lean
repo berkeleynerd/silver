@@ -32,7 +32,8 @@ def SummaryRoutineEntry.Form (schema : StateSchema) (entry : SummaryRoutineEntry
   entry.routine.Form schema
 
 def SummaryRoutineEntry.extend (entry : SummaryRoutineEntry) (library : RoutineLibrary) : RoutineLibrary :=
-  ⟨library.environment.append entry.routine.definition, library.effects ++ [entry.summary]⟩
+  ⟨library.environment.append entry.routine.definition, library.effects ++ [entry.summary],
+    library.nextProcedure (entry.routine.definition.procedureEntry library.environment entry.effects)⟩
 
 def SummaryRoutineEntry.check (schema : StateSchema) (library : RoutineLibrary)
     (entry : SummaryRoutineEntry) : Option RoutineLibrary :=
@@ -158,5 +159,74 @@ theorem checkSummaryLibrary_sound {schema : StateSchema} {entries : List Summary
   refine ⟨sound.1, sound.2.1, sound.2.2, checkSummaryLibraryFrom_obligations_discharge checked, ?_, built⟩
   rw [built, buildSummaryLibraryFrom_effects]
   rfl
+
+/-- The installed scalar entry returns the same private store and outputs as
+the original body on each world. Its trace is empty for this statement grammar. -/
+theorem RoutineDefinition.procedureEntry_valid {schema : StateSchema} {environment : SharedEnvironment}
+    {earlier : EffectEnvironment} {definition : RoutineDefinition} {effects summary : Effects} {entry}
+    (previous : environment.LocalOn earlier) (safe : definition.Safe schema environment)
+    (inferred : definition.inferEffects earlier = some effects) (included : Included effects summary)
+    (found : definition.procedureEntry environment summary = some entry) : entry.Valid schema := by
+  cases kind : definition.signature with
+  | function => simp only [procedureEntry, kind, reduceCtorEq] at found
+  | procedure signature =>
+    rw [procedureEntry, kind] at found
+    cases Option.some.inj found
+    have ran (world : ScalarProcedures.World) (globals : ScalarFunctions.Frame)
+        (inputs : List ScalarFunctions.Value) :
+        (let (out, values) := definition.execute environment world globals inputs
+         some (out, (⟨values, []⟩ : ScalarProcedures.Return))) =
+        some ((definition.execute environment world globals inputs).1,
+          (⟨(definition.execute environment world globals inputs).2, []⟩ : ScalarProcedures.Return)) := by
+      cases definition.execute environment world globals inputs
+      rfl
+    constructor
+    · intro world permitted globals fit inputs args
+      have result := safe world permitted globals fit inputs
+        (by simpa only [kind, RoutineSignature.inputTypes] using args)
+      refine ⟨_, _, ran world globals inputs, result.1, ?_⟩
+      constructor
+      · simpa only [kind, RoutineSignature.outputTypes] using result.2.1
+      · constructor
+        · intro event member
+          cases member
+        · constructor
+          · intro _ _ event member
+            cases member
+          · intro _ required
+            cases required
+    · intro world globals inputs out result called
+      have same := Prod.mk.inj (Option.some.inj ((ran world globals inputs).symm.trans called))
+      rw [← same.1]
+      exact changesOnly_mono included.writes (definition.execute_changes previous.footprints inferred world globals inputs)
+    · intro world left right inputs same a av b bv first second
+      have leftPair := Prod.mk.inj (Option.some.inj ((ran world left inputs).symm.trans first))
+      have rightPair := Prod.mk.inj (Option.some.inj ((ran world right inputs).symm.trans second))
+      rw [← leftPair.1, ← leftPair.2, ← rightPair.1, ← rightPair.2]
+      have localResult := execute_local_summary previous inferred included same world inputs
+      exact ⟨congrArg (fun values => (⟨values, []⟩ : ScalarProcedures.Return)) localResult.1, localResult.2⟩
+
+theorem checkSummaryLibraryFrom_validProcedures {schema : StateSchema} {initial final : RoutineLibrary}
+    {entries : List SummaryRoutineEntry}
+    (previous : initial.ValidProcedures schema) (locality : initial.environment.LocalOn initial.effects)
+    (safe : SummaryRoutinesSafeFrom schema initial entries)
+    (checked : checkSummaryLibraryFrom schema initial entries = some final) : final.ValidProcedures schema := by
+  induction entries generalizing initial with
+  | nil => cases Option.some.inj checked; exact previous
+  | cons entry rest ih =>
+    simp only [checkSummaryLibraryFrom, Option.bind_eq_some_iff] at checked
+    obtain ⟨next, first, remaining⟩ := checked
+    obtain ⟨_, _, inferred, _, computed, included, rfl⟩ := entry.check_success first
+    have installed : (entry.extend initial).ValidProcedures schema := by
+      intro id slot found
+      exact RoutineLibrary.nextProcedure_valid previous
+        (fun _ known => entry.routine.definition.procedureEntry_valid locality safe.1 computed included known) found
+    exact ih installed (append_local_summary locality computed included) safe.2 remaining
+
+theorem checkSummaryLibrary_validProcedures {schema : StateSchema} {entries : List SummaryRoutineEntry}
+    {library : RoutineLibrary} (valid : schema.Valid) (forms : ∀ entry ∈ entries, entry.Form schema)
+    (checked : checkSummaryLibrary schema entries = some library) : library.ValidProcedures schema :=
+  checkSummaryLibraryFrom_validProcedures (RoutineLibrary.empty_validProcedures schema)
+    SharedEnvironment.empty_localOn (checkSummaryLibrary_sound valid forms checked).2.2.1 checked
 
 end Silver.Packages

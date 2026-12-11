@@ -6,6 +6,19 @@ package Silver_Names with SPARK_Mode => On is
    use Silver_Output_Lexical;
 
    type Operation_Kind is (Output_Call, Partial_Output_Call, Argument_Call, Validity_Call, Reject_Call);
+   type Operation_Set is array (Operation_Kind) of Boolean with Pack;
+   No_Operations : constant Operation_Set := (others => False);
+   function Union (Left, Right : Operation_Set) return Operation_Set is
+     (for Op in Operation_Kind => Left (Op) or Right (Op)) with Global => null,
+       Post => (Static => (for all Op in Operation_Kind => Union'Result (Op) = (Left (Op) or Right (Op))));
+   function With_Validity_Query (Uses : Operation_Set; Queried : Boolean) return Operation_Set is
+     (Uses with delta Validity_Call => Uses (Validity_Call) or Queried) with Global => null,
+       Post => (Static => (for all Op in Operation_Kind =>
+         With_Validity_Query'Result (Op) = (Uses (Op) or (Op = Validity_Call and Queried))));
+   function May_Output (Uses : Operation_Set) return Boolean is
+     (Uses (Output_Call) or Uses (Partial_Output_Call)) with Global => null;
+   function Requires_Arguments (Uses : Operation_Set) return Boolean is
+     (Uses (Validity_Call) or Uses (Reject_Call)) with Global => null;
 
    --  Runtime packages and an optional selected application package participate
    --  in context visibility. Application packages are never use-visible.
@@ -41,13 +54,15 @@ package Silver_Names with SPARK_Mode => On is
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length,
        Post => Context_After'Result <= Text'Last + 1;
 
-   --  Hidden records a declaration of the operation name in the local scope.
-   --  Such a declaration and the selected application package identity hide a
-   --  use-visible operation, never a qualified call.
+   function Operation_Name (Operation : Operation_Kind) return String
+     with Global => null,
+       Post => Operation_Name'Result'First = 1 and then Operation_Name'Result'Length in 1 .. 16;
+
+   --  An operation and its package prefix can be hidden independently.
    function Operation_After
      (Text : String; Position : Literal_Position; Operation : Operation_Kind;
       Hidden : Boolean; Context_First : Cursor := 1;
-      Package_First, Package_After : Literal_Position := 0) return Literal_Position
+      Package_First, Package_After : Literal_Position := 0; Prefix_Hidden : Boolean := False) return Literal_Position
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Position <= Text'Last + 1

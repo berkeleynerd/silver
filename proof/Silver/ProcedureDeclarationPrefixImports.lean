@@ -18,6 +18,13 @@ structure PrefixParts where
 
 abbrev prefixContext := FunctionDeclarationNative.bodyContext
 
+theorem prefix_initial_flow (readFrame : ParserState) (declarationCount : Nat) :
+    let context := prefixContext readFrame declarationCount
+    modelCalls .initialFlow context = Predicate.ActiveFlow.initial context.scalarNames
+      (Predicate.initialFacts context.model.hasArguments) := by
+  exact congrArg (fun flag => Predicate.ActiveFlow.initial (prefixContext readFrame declarationCount).scalarNames
+    (Predicate.initialFacts flag)) (Bool.or_false (decide (readFrame.dynamicFirst ≠ 0)))
+
 def prefixParts (calls : Calls) (text : Source) (readFrame frame : ParserState)
     (parameter : ProcedureBindings.Formal) (declarationCount : Nat) : PrefixParts :=
   let first := calls .skip text frame.position
@@ -83,7 +90,8 @@ theorem prefix_parts_meaning (calls : Calls) (text : Source) (readFrame frame : 
     prefixParts calls text readFrame frame parameter declarationCount =
       prefixParts modelCalls text readFrame frame parameter declarationCount := by
   simp only [prefixParts, imports.skip, imports.nameAfter, imports.context, imports.assignment]
-  rw (transparency := .default) [imports.initial, imports.actual, imports.following]
+  rw (transparency := .default) [imports.initial, imports.actual,
+    ← prefix_initial_flow readFrame declarationCount, imports.following]
   rfl
 
 structure PrefixImports (calls : Calls) (text : Source) (readFrame frame : ParserState)

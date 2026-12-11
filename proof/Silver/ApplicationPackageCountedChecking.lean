@@ -62,14 +62,14 @@ theorem counted_source_checked {calls : Calls} {source : Input} {iteration : Ite
       (innerInput source iteration (widened (loopHeaderReaders calls) source iteration)) .endOnly body
       (loopResult (loopHeaderReaders calls) source iteration))
     (nonempty : body ≠ [])
-    (wellFormed : StatementsWellFormed source.context.hasArguments source.context.names.shape body
+    (wellFormed : StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape body
       (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames)))
     (checked : checker.check (innerContext source iteration).analysis
       ((innerContext source iteration).flow
         (innerInput source iteration (widened (loopHeaderReaders calls) source iteration)).scan.facts) body =
       some ((innerContext source iteration).flow (loopResult (loopHeaderReaders calls) source iteration).scan.facts)) :
     ∃ lower upper, CountedCodeAt (loopHeaderReaders calls) source child iteration lower upper body ∧
-      StatementsWellFormed source.context.hasArguments source.context.names.shape
+      StatementsWellFormed source.context.argumentEffectsAllowed source.context.names.shape
         [.forLoop (source.context.scalarNames.length + 1)
           (loopHeader source.text source.context source.input.scan).reverse lower upper body]
         (ArrayBindings.booleanAnalysis source.context.arrayNames (BooleanBindings.analysis source.context.booleanNames)) ∧

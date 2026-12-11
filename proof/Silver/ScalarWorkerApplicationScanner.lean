@@ -17,7 +17,7 @@ def statement {file} (w : PhysicalWorkers) (p : OriginalBody file) (child : Cont
   | .loop => loopStatement w (p.native scope) .application (p.loopSite scope before) (loopCalls child scope)
   | .basic =>
     let raw := basicRead w (p.site scope before)
-    {before with scan := raw.scan, reads := raw.reads, writes := raw.writes}
+    {raw with allowProcedureCalls := before.allowProcedureCalls}
 
 def transition {file} (w : PhysicalWorkers) (p : OriginalBody file) (sub : Invocation → ApplicationScan)
     (site : Invocation) : ApplicationScan :=
@@ -126,7 +126,7 @@ private theorem read_equal_step {file : OriginalFile} (lib : PhysicalLibrary) (p
       have model := s.entry.scalarFlow
       rw [← s.entry.model] at model
       have leaf := basic_from_frame (p.site scope before) s.workers model (lengths _) s.entry.started s.entry.bounded
-      exact congrArg (fun raw : ApplicationScan => {before with scan := raw.scan, reads := raw.reads, writes := raw.writes}) leaf
+      exact congrArg (fun raw : ApplicationScan => {raw with allowProcedureCalls := before.allowProcedureCalls}) leaf
     | loop => exact loop_output lib lengths s (fun r frame => tails frame (p.innerScope scope before r))
     | conditional =>
       have opened : Keyword.conditional.after scope before ≠ 0 := by

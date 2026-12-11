@@ -15,10 +15,10 @@ structure ClosedTextContext (ctx : ParseContext) : Prop where
   noArguments : ctx.hasArguments = false
   noNames : ctx.names = []
 
-/-- An original callee operand contains no String, Character, length, or
-command-line validity test, even in a syntactically present short-circuit arm. -/
+/-- A closed callee operand has no String or Character object bounds.
+The validity of the invocation world is a Boolean scalar in an effectful procedure. -/
 def ClosedCondition : BooleanOperand → Prop
-  | .existing (.booleanLiteral _) | .existing (.booleanName _) => True
+  | .existing .inputValid | .existing (.booleanLiteral _) | .existing (.booleanName _) => True
   | .existing _ | .textCompare _ => False
   | .call _ | .indexed .. | .scalarCompare .. => True
   | .grouped a | .negated a => ClosedCondition a
@@ -29,7 +29,7 @@ theorem closedCondition {text : Source} {ctx : ParseContext} (frame : ClosedText
   induction term with
   | existing c =>
     cases c with
-    | inputValid => exact Bool.noConfusion (frame.noArguments.symm.trans sites)
+    | inputValid => trivial
     | lengthCompare =>
       obtain ⟨_, found⟩ := sites
       simp [frame.noNames, Bindings.BindingEnvironment.get] at found
@@ -58,20 +58,23 @@ def SourceArgument (text : Source) (ctx : ParseContext) : ExpressionActual → P
 def ExpressionSites (file : OriginalFile) (ctx : ParseContext) (v : ReadExpression) : Prop :=
   SourceArgument file.prefixBytes ctx v.term ∧ EntriesAt (WrittenArguments (SourceArgument file.prefixBytes ctx)) v.nested
 
-theorem ExpressionSites.headers {file ctx v} (sites : ExpressionSites file ctx v) :
-    EntriesAt (HeaderEntry file.prefixBytes ctx.names) v.nested := by
-  intro e hit a member
-  have original := sites.2 e hit a member
-  cases h : a.2.value with
-  | boolean b => rw [h] at original; exact ⟨ctx, rfl, original⟩
+theorem SourceArgument.header {text ctx a} (site : SourceArgument text ctx a) : HeaderArgument text ctx.names a := by
+  cases a with
+  | boolean term => exact ⟨ctx, rfl, site⟩
   | integer | array => trivial
 
-theorem ExpressionSites.closed {file ctx v} (sites : ExpressionSites file ctx v) (frame : ClosedTextContext ctx) : ClosedInput v := by
-  have close {a} (source : SourceArgument file.prefixBytes ctx a) : ClosedArgument a := by
-    cases a with
-    | boolean => exact closedCondition frame source
-    | integer | array => trivial
-  exact ⟨close sites.1, fun e hit a member => close (sites.2 e hit a member)⟩
+theorem SourceArgument.closed {text ctx a} (site : SourceArgument text ctx a) (frame : ClosedTextContext ctx) :
+    ClosedArgument a := by
+  cases a with
+  | boolean => exact closedCondition frame site
+  | integer | array => trivial
+
+theorem ExpressionSites.headers {file ctx v} (sites : ExpressionSites file ctx v) :
+    EntriesAt (HeaderEntry file.prefixBytes ctx.names) v.nested :=
+  fun e hit a member => (sites.2 e hit a member).header
+
+theorem ExpressionSites.closed {file ctx v} (sites : ExpressionSites file ctx v) (frame : ClosedTextContext ctx) : ClosedInput v :=
+  ⟨sites.1.closed frame, fun e hit a member => (sites.2 e hit a member).closed frame⟩
 
 theorem sourceArguments {file : OriginalFile} {ctx catalog mask model bodies} :
     let r := reachedSource file ctx catalog mask model bodies (initializerLengths file.prefixBytes ctx)

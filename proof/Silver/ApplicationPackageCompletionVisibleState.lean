@@ -87,7 +87,7 @@ theorem CompletionFrames.source_visible {reader : BooleanElaboration.Native.Read
       (scalarRows (contextOf ⟨frames.outputs.completed, frames.outputs.initialized.initialized, false⟩))
     rw [(context_rows _).1]
     exact completeClear
-  · simpa only [contextOf, ScalarExpression.bodyEnvironment_length,
+  · simpa only [contextOf, contextFor, ScalarExpression.bodyEnvironment_length,
       ScalarExpression.maxBindings, ArrayBindings.scalarLimit] using finalSize
 
 /-- A completed routine preserves package declarations and global binding

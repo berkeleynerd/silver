@@ -20,7 +20,7 @@ structure Installation where
 
 def Installation.body (i : Installation) (file : OriginalFile) (c : OrdinaryCalls) (h : PackageHeader)
     (seeds : List ConstantSeed) (env : Statements.Environment) (out : CompletionResult) : Mixed.PackageBody.Body :=
-  i.code.body file h (begun c file.prefixBytes i.locals) i.ready seeds env ((out.info.routineAt out.info.completed).effects out.info)
+  i.code.body file h (begun c file.prefixBytes i.locals) i.ready seeds env i.returned ((out.info.routineAt out.info.completed).effects out.info)
 
 structure Installation.Original (i : Installation) (file : OriginalFile) (c : OrdinaryCalls) (globals : ParserState)
     (info : Metadata) (specText : Source) (specEnd : SpecificationState) (seeds : List ConstantSeed)
@@ -31,13 +31,13 @@ structure Installation.Original (i : Installation) (file : OriginalFile) (c : Or
     installOutputs c file.prefixBytes h h.catalog (begun c file.prefixBytes i.locals) = some i.ready
   valid : c.primitives.validState file.prefixBytes i.ready.frame = true
   returned : let h := packageHeader file.prefixBytes globals info
-    checkedReturn c file.prefixBytes h.catalog h (completionContextOf c.primitives i.ready)
+    checkedReturn c file.prefixBytes h.catalog h (completionContextOf c.primitives i.ready (decide (h.item.kind = .procedure)))
       (bodyScan c file.prefixBytes h h.catalog i.ready) = some i.returned
   closing : checkedEnding c file.prefixBytes globals (packageHeader file.prefixBytes globals info) i.returned = some i.arm
   installed : out = i.arm.install (packageHeader file.prefixBytes globals info) globals
   prelude : i.code.init.Original file c (packageHeader file.prefixBytes globals info) i.locals i.ready specText specEnd seeds env.functions info.stateSchema
   source : let h := packageHeader file.prefixBytes globals info
-    i.code.Source file h (begun c file.prefixBytes i.locals) i.ready seeds env info.stateSchema i.arm
+    i.code.Source file h (begun c file.prefixBytes i.locals) i.ready seeds env info.stateSchema i.returned i.arm
       ((out.info.routineAt out.info.completed).effects out.info)
   formed : let h := packageHeader file.prefixBytes globals info
     Formed (PackageSeed.context h.signature.info specText.length specEnd.exports h.frame)
@@ -49,19 +49,6 @@ structure Installation.Original (i : Installation) (file : OriginalFile) (c : Or
     let entry := PackageSeed.facts h.signature.info specText.length specEnd.exports h.frame (routineInputs h.signature.info h.item) seeds
     Predicate.discharged (initializerChecks ctx entry i.code.init.declarations ++
       OutputPrefix.schemas s.frame 0 (env.functions.bodies (initialState info.stateSchema)) i.code.init.outputs) = true
-
-private theorem installed_signature (h : PackageHeader) (globals : ParserState) (arm : ArmResult)
-    (room : h.index - 1 < h.signature.info.routines.length) :
-    let out := arm.install h globals
-    (out.info.routineAt out.info.completed).signature out.info = h.item.signature h.signature.info := by
-  let row := {h.item with bodyAfter := arm.following, mayRead := arm.reads, mayWrite := arm.writes, assigned := arm.assigned}
-  let out := arm.install h globals
-  have found : out.info.routineAt out.info.completed = row := by
-    change (h.signature.info.routines.set (h.index - 1) row).getD (h.index - 1) {} = row
-    simp only [List.getD_eq_getElem?_getD, List.getElem?_set_self room, Option.getD_some]
-  change (out.info.routineAt out.info.completed).signature out.info = _
-  rw [found]
-  rfl
 
 /-- The original physical arm constructs its next library. On every fitting
 source invocation the new dispatch's total adapter agrees with the actual
@@ -79,7 +66,7 @@ theorem physical_ordinary_library {file : OriginalFile} {length reader cells bas
     (positive : (run expression (ordinaryCalls file length reader cells base) file.prefixBytes globals info).globals.position ≠ 0) :
     let c := ordinaryCalls file length reader cells base
     let h := packageHeader file.prefixBytes globals info
-    let env : Statements.Environment := ⟨p, ScalarProcedures.Environment.empty, library⟩
+    let env : Statements.Environment := ⟨p, ScalarProcedures.LocalTable.empty, library⟩
     let out := run expression c file.prefixBytes globals info
     ∃ i : Installation, i.Original file c globals info specText specEnd (specificationSeeds specRows) env out ∧
       let body := i.body file c h (specificationSeeds specRows) env out
@@ -87,11 +74,11 @@ theorem physical_ordinary_library {file : OriginalFile} {length reader cells bas
       PrefixFacts out.info (p.appendRoutine (ordinarySlot next out.info out.info.completed)) next ∧
       (∀ id, id ≤ info.completed → next.environment.functions id = library.environment.functions id ∧
         next.environment.procedures id = library.environment.procedures id) ∧
-      ∀ captured, info.stateSchema.Fits captured → ∀ args, ArgumentsFit body.signature.inputTypes args →
-        body.run captured args = some (body.total info.stateSchema captured args) := by
+      ∀ world, world.Fits → ∀ captured, info.stateSchema.Fits captured → ∀ args, ArgumentsFit body.signature.inputTypes args →
+        body.run world captured args = some (body.total info.stateSchema world captured args) := by
   let c := ordinaryCalls file length reader cells base
   let h := packageHeader file.prefixBytes globals info
-  let env : Statements.Environment := ⟨p, ScalarProcedures.Environment.empty, library⟩
+  let env : Statements.Environment := ⟨p, ScalarProcedures.LocalTable.empty, library⟩
   let out := run expression c file.prefixBytes globals info
   obtain ⟨room, signed, _, present, _⟩ := accepted_arm positive
   obtain ⟨arm, locals, ready, returned, decls, outputs, checked, ret, ending, installed⟩ := ordinary_completion ordinary positive
@@ -100,15 +87,15 @@ theorem physical_ordinary_library {file : OriginalFile} {length reader cells bas
   let i : Installation := ⟨locals, ready, returned, arm, code⟩
   have original : i.Original file c globals info specText specEnd (specificationSeeds specRows) env out := by
     refine ⟨decls, outputs, checked, ret, ending, installed, prelude, ?_, formed, discharged⟩
-    change code.Source file h (begun c file.prefixBytes locals) ready _ env info.stateSchema arm ((out.info.routineAt out.info.completed).effects out.info)
+    change code.Source file h (begun c file.prefixBytes locals) ready _ env info.stateSchema returned arm ((out.info.routineAt out.info.completed).effects out.info)
     rw [show out = arm.install h globals from installed]
     exact source
   let body := i.body file c h (specificationSeeds specRows) env out
   let next := body.extend info.stateSchema library
-  have callable : ProcedureCall.Callable env info.stateSchema := ⟨ScalarProcedures.Environment.empty_valid, prior.typed, prior.localOn.footprints⟩
+  have callable : ProcedureCall.Callable env info.stateSchema := ⟨ScalarProcedures.LocalTable.empty_valid, prior.typed, prior.localOn.footprints, prior.validProcedures⟩
   have sound : body.Sound info.stateSchema := original.source.sound prior.valid callable schemaValid
-  have writes : body.WriteFrame := original.source.writes prior.localOn.footprints
-  have locality : body.LocalOn info.stateSchema := original.source.localOn prior.valid callable schemaValid prior.localOn
+  have writes : body.WriteFrame := original.source.writes prior.validProcedures
+  have locality : body.LocalOn info.stateSchema := original.source.localOn prior.valid callable schemaValid
   obtain ⟨advance, _, states, tables, _⟩ := accepted_tables positive
   have schema : out.info.stateSchema = info.stateSchema := state_schema_equal states
   have covered : body.effects.CoveredBy info.stateSchema := by
@@ -120,7 +107,7 @@ theorem physical_ordinary_library {file : OriginalFile} {length reader cells bas
     rw [Nat.add_one_sub_one, signedTables.lengths.2]; exact room
   have sig : (out.info.routineAt out.info.completed).signature out.info = h.item.signature h.signature.info := by
     rw [show out = arm.install h globals from installed]
-    exact installed_signature h globals arm slot
+    exact arm.installed_signature h globals slot
   have members : next.effects = ApplicationPackageCalls.completedEnvironment out.info := by
     rw [appended_environment tables states advance room]
     change library.effects ++ [⟨h.item.signature h.signature.info, (out.info.routineAt out.info.completed).effects out.info⟩] =
@@ -132,9 +119,19 @@ theorem physical_ordinary_library {file : OriginalFile} {length reader cells bas
     rw [prior.localOn.footprints.1, List.length_map, prior.members, ApplicationPackageCalls.completedEnvironment,
       List.length_map, List.length_take, Nat.min_eq_left (Nat.le_of_lt room)]
   have kept (id : Nat) (bound : id ≤ info.completed) := body.extend_previous info.stateSchema library (count.symm ▸ bound)
-  refine ⟨i, original, (ordinary_successor prior next ordinary positive members typed localLibrary (fun id bound => (kept id bound).1)).2,
-    kept, ?_⟩
-  intro captured fit args allowed
-  exact (body.total_reached schemaValid covered sound writes locality fit allowed).1
+  have procedures : next.ValidProcedures out.info.stateSchema := by
+    rw [schema]
+    exact body.extend_procedures prior.validProcedures schemaValid covered sound writes locality
+  have atLast : out.info.completed = library.environment.signatures.length + 1 := by rw [advance, count]
+  have last : ProcedureSlot out.info next out.info.completed :=
+    ordinary_procedure_slot (body := body) ending installed slot atLast rfl rfl (fun kind => by
+      change invocationSummary h returned = _
+      rw [invocationSummary, ite_eq_left kind])
+  have procedureSlots := prior.procedureSlots.successor tables states advance
+    (fun id bound => body.extend_keeps_entry info.stateSchema library (count.symm ▸ bound)) last
+  refine ⟨i, original, (ordinary_successor prior next ordinary positive members typed localLibrary
+    (fun id bound => (kept id bound).1) procedures procedureSlots).2, kept, ?_⟩
+  intro world permitted captured fit args allowed
+  exact (body.total_reached schemaValid covered sound writes locality permitted fit allowed).1
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.PackageBody

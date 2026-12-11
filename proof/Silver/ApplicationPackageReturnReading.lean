@@ -82,7 +82,7 @@ theorem result_reading_checks {text : Source} {context : ParseContext} {input : 
     (compatible : ScalarMetadata.OverlayCompatible context.scalarNames context.declarationCount input.facts)
     (bounded : input.facts.path.Bounded)
     (read : ActualAt text context (fixedAfter text input.position "return" true) input.facts (resultFormal item) value after) :
-    value.Readable context.hasArguments context.names.shape
+    value.Readable context.argumentEffectsAllowed context.names.shape
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) ∧
       value.check context.names.shape context.analysis (context.flow input.facts)
         (ArrayBindings.booleanAnalysis context.arrayNames (BooleanBindings.analysis context.booleanNames)) item.resultDomain = true ∧

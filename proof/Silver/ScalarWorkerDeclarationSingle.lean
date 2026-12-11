@@ -32,7 +32,7 @@ theorem single_read (lib : PhysicalLibrary) {text : Source} (legal : Expressions
   have workers := originalReaders lib (file := .single text) (info := {}) True.intro legal (Nat.zero_le _) typed writes
   have all := afterHeader (lib := lib) (body := closedBody lib.toPhysicalWorkers) (file := .single text)
     (s := s) (info := {}) (stores := freshStores emptyFrame) True.intro legal schema workers form.hasArguments
-    (singleMainStoredPrefix text position 1 [] .empty {}) (ExpressionFunctions.Prefix.empty_valid []) ScalarProcedures.Environment.empty_valid
+    (singleMainStoredPrefix text position 1 [] .empty {}) (ExpressionFunctions.Prefix.empty_valid []) ScalarProcedures.LocalTable.empty_valid
     (fun _ => singleFrame positive (singleHeader_bound text form.hasArguments)) (fun _ => emptyFacts_fits _)
     (fun _ _ _ => (by decide : (Integer.Interval.singleton 0).Bounded)) chosen
   refine Eq.trans ?_ (Single.chosenDeclarations text form present)

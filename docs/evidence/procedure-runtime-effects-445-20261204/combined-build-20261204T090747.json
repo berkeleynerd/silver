@@ -1,0 +1,50 @@
+{
+  "run_id": "20261204T090747-caada799b379",
+  "worktree_head": "f08765e65e62dc3ed3dfebcabd725fcc026b2e07",
+  "source_commit": "dcb90d3c24bbeb1b9fce31295ea04e93d26cfabb",
+  "managed_state": "success",
+  "workers": 7,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "duration_seconds": 12.783192806,
+  "matched_compiler_source_files": 141,
+  "artifacts": {
+    "native.log": {
+      "original_path": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T090747-caada799b379/native.log",
+      "sha256": "6939e6da8d2611ae6585ce9ef623a9e038c61c332d031b42fcc19e72b3d93eb3",
+      "bytes": 654
+    },
+    "events.jsonl": {
+      "original_path": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261204T090747-caada799b379/events.jsonl",
+      "sha256": "5bc54fdc4e2f47c8465132761bcd0bd073d842bb82d4b3dc4e3b3f263dc6d199",
+      "bytes": 463329
+    },
+    "silver": {
+      "original_path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver",
+      "sha256": "484f4acb18f164e385abe4b9291ac6164a37972f0df283d33a76446ebaf257ba",
+      "bytes": 3566048
+    },
+    "silver_image_adapter": {
+      "original_path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver_image_adapter",
+      "sha256": "e61ba88f87df8f966784c3c88a29d9589dec0106f72a917df7f63ae8e9706ded",
+      "bytes": 2019560
+    },
+    "catalogue-from-compiler.json": {
+      "original_path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/tmp/procedure-effects-445/native-design/combined-catalogue.json",
+      "sha256": "711fa470fd1562d1384cd3f8b7e9aa8dd74008456f8411acbd43419fdf9bf121",
+      "bytes": 108942
+    },
+    "catalogue-from-tree.json": {
+      "original_path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/catalogue/silver.json",
+      "sha256": "711fa470fd1562d1384cd3f8b7e9aa8dd74008456f8411acbd43419fdf9bf121",
+      "bytes": 108942
+    }
+  }
+}

@@ -46,11 +46,12 @@ theorem Step.agree_of_bodies {p s middle next row other checks inventory}
       exact False.elim (parsed.opened (by simpa only [unit] using seen.ordinary))
     | object _ second | typeDecl second | procedure _ _ second _ _ =>
       cases sameChoice first second
-  | procedure d unit first original _ =>
+  | procedure d unit first original seen =>
     cases two with
-    | procedure e otherUnit second source _ =>
+    | procedure e otherUnit second source observed =>
       cases MainDispatch.Choice.procedure.inj (sameChoice first second)
       cases Ordinary.ProcedureAt.agree_of_bodies bodies unit otherUnit original source
+      cases congrArg Ordinary.ProcedureReadings.result (seen.symm.trans observed)
       exact ⟨rfl, rfl, rfl⟩
     | object _ second | typeDecl second | ordinary _ _ second _ _ | expression _ second =>
       cases sameChoice first second

@@ -172,6 +172,7 @@ structure Context where
   slot : Nat := 1
   state : ParserState := initialState
   value : ValueResult := invalidValue
+  bindingValue : BindingValue := invalidValue.withNoReads
   result : ExpressionResult := invalidExpression
   scan : ExpressionState := invalidExpressionState
   capacity : Nat := 0
@@ -215,12 +216,97 @@ def Context.locals (ctx : Context) : Locals
   | .arrayInitials, _ => ctx.initials
   | .state, _ => ctx.state
   | .value, _ => ctx.value
+  | .bindingValue, _ => ctx.bindingValue
   | .result, _ => ctx.result
   | .scan, _ => ctx.scan
   | .form, _ => ctx.form
   | .token, _ => ctx.token
   | .operation, _ => ctx.operation
   | ty, _ => ty.default
+
+/-- Evaluation of the complete Add_Binding source tree for arbitrary native
+operands, including both values of the validity-query bit. -/
+theorem addBindingBody_eval (evaluator : Calls) (ctx : Context) :
+    addBindingBody.eval evaluator ctx.locals =
+      addBinding ctx.state ctx.first ctx.after ctx.bindingValue ctx.mutable ctx.following ctx.characterObject := by
+  dsimp +instances only [addBindingBody, Expr.eval, Field.get, Context.locals, addBinding]
+  rw [bindingUses_eq]
+  rfl
+
+/-- The inherited declaration API observes installed metadata and the cursor.
+Exactly a successful text binding appends one name. This projection drops only
+that binding's new operation use; failed states retain every field. The
+physical declaration API returns the entire original successor. -/
+def textDeclarationGeometry (before after : ParserState) : ParserState :=
+  if after.names.length = before.names.length + 1 then {after with directUses := before.directUses} else after
+
+@[simp] theorem textDeclarationGeometry_invalid (state : ParserState) :
+    textDeclarationGeometry state invalidState = invalidState := by
+  simp [textDeclarationGeometry, invalidState]
+
+@[simp] theorem textDeclarationGeometry_binding (state : ParserState) (first after : Nat)
+    (value : BindingValue) (mutable : Bool) (following : Nat) (character : Bool) :
+    textDeclarationGeometry state (addBinding state first after value mutable following character) =
+      addBinding state first after value.toValueResult.withNoReads mutable following character := by
+  unfold textDeclarationGeometry
+  rw [ite_eq_left (by simp [addBinding])]
+  rfl
+
+theorem textDeclarationGeometry_character (text : Source) (state : ParserState) (arguments : Bool) :
+    textDeclarationGeometry state (characterDeclarationAt text state arguments) =
+      characterDeclarationAt text state arguments := by
+  dsimp only [characterDeclarationAt]
+  split <;> first | exact textDeclarationGeometry_invalid _ | exact textDeclarationGeometry_binding ..
+
+theorem textDeclarationGeometry_string (text : Source) (state : ParserState) (arguments : Bool) :
+    textDeclarationGeometry state (stringDeclarationAt text state arguments) =
+      stringDeclarationAt text state arguments := by
+  dsimp only [stringDeclarationAt]
+  split <;> first | exact textDeclarationGeometry_invalid _ | exact textDeclarationGeometry_binding ..
+
+/-- Interpret the legacy reader's geometry at any complete read effect. A native
+result with these fields is recovered by selecting its own Reads. -/
+def Calls.declarationReaders (calls : Calls) (reads : ScalarReadEffects.ReadEffect) : Calls :=
+  {calls with function := fun
+    | .characterOperand => fun text pos names scalars arrays initials elaborating =>
+        (calls.function .characterValue text pos names scalars arrays initials elaborating).withReads reads
+    | .stringOperand => fun text pos names scalars hidden arrays initials elaborating first =>
+        ⟨calls.function .expression text pos names scalars hidden arrays initials elaborating first, reads⟩
+    | symbol => calls.function symbol}
+
+theorem declarationReaders_empty (calls : Calls) :
+    calls.declarationReaders ScalarReadEffects.noReads = calls.geometryReaders := rfl
+
+theorem declarationReaders_character (calls : Calls) (value : BindingValue) {text pos names scalars arrays initials elaborating}
+    (fields : calls.function .characterValue text pos names scalars arrays initials elaborating = value.toValueResult) :
+    (calls.declarationReaders value.reads).function .characterOperand text pos names scalars arrays initials elaborating = value :=
+  congrArg (fun v => ValueResult.withReads v value.reads) fields
+
+theorem declarationReaders_string (calls : Calls) (value : TextResult) {text pos names scalars hidden arrays initials elaborating first}
+    (fields : calls.function .expression text pos names scalars hidden arrays initials elaborating first = value.toExpressionResult) :
+    (calls.declarationReaders value.reads).function .stringOperand text pos names scalars hidden arrays initials elaborating first = value :=
+  congrArg (fun v => (⟨v, value.reads⟩ : TextResult)) fields
+
+/-- The geometry model observes the same binding for any two complete native
+read effects. The full successor's operation mask is given by addBinding_directUses. -/
+theorem addBinding_geometry (state : ParserState) (first after : Nat) (value : ValueResult)
+    (left right : ScalarReadEffects.ReadEffect) (mutable : Bool) (following : Nat) (character : Bool) :
+    {addBinding state first after (value.withReads left) mutable following character with directUses := state.directUses} =
+    {addBinding state first after (value.withReads right) mutable following character with directUses := state.directUses} := rfl
+
+/-- The native room and fixed-bound conditions accept these identical value fields.
+An incoming output use survives each optional Character_Object form and both query values. -/
+private theorem addBinding_query_controls :
+    let state : ParserState := {initialState with directUses := {output := true}}
+    let fields : ValueResult := ⟨1, 0, 0, 0, true, true, false, 0, 1, .singleton 1, ⟨0, maxSourceLength⟩⟩
+    let quiet := addBinding state 1 2 fields.withNoReads false 1
+    let queried := addBinding state 1 2 (fields.withReads ScalarReadEffects.validityRead) false 1
+    let mark : ValueResult := {staticLength := 1, firstIndex := .singleton 1, lastIndex := .singleton 1}
+    let character := addBinding state 1 2 (mark.withReads ScalarReadEffects.validityRead) false 1 true
+    state.names.length < maxBindings ∧ fixedBoundsValid 0 true false 1 0 1 = true ∧
+    fixedBoundsValid 1 false true 1 1 1 = true ∧
+    quiet.directUses = {output := true} ∧ queried.directUses = {output := true, validity := true} ∧
+    character.directUses = queried.directUses := by decide +kernel
 
 /-- The aggregate precondition retains the caller's complete state domain.
 This requires native table validity, not the stronger source allocation layout. -/
@@ -398,16 +484,17 @@ structure RawHelperEquations (calls : Calls) (evaluator : Calls := lexical calls
   concatenatedLast : ∀ text left right, NativeScan text left → NativeValue text right →
     calls.function .concatenatedLast left right =
       StringNative.concatenatedLastBody.eval evaluator (Context.locals {scan := left,value := right})
-  addBindingWithCharacter : ∀ text, ValidText text → ∀ state first after value mutable following characterObject,
+  addBindingWithCharacter : ∀ text, ValidText text → ∀ state first after (value : BindingValue) mutable following characterObject,
     NativeState domain text state → ValidCursor text first → ValidCursor text after →
-    NativeValue text value → ValidCursor text following → state.names.length < maxBindings →
+    NativeValue text value.toValueResult → ValidCursor text following → state.names.length < maxBindings →
     fixedBoundsValid value.staticLength value.dynamicSeen characterObject value.firstIndex.lower value.lastIndex.lower
       (state.names.length + 1) = true →
     calls.function .addBindingWithCharacter state first after value mutable following characterObject =
-      addBindingBody.eval evaluator (Context.locals {text,state,first,after,value,mutable,following,characterObject})
+      addBindingBody.eval evaluator (Context.locals {text,state,first,after,bindingValue := value,mutable,following,characterObject})
   characterDeclaration : ∀ text, ValidText text → ∀ state arguments,
-    NativeState domain text state → calls.function .characterDeclaration text state arguments =
-      StringNative.characterDeclarationBody.eval evaluator (Context.locals {text,state,arguments})
+    NativeState domain text state → ∀ reads : ScalarReadEffects.ReadEffect,
+    calls.function .characterDeclaration text state arguments = textDeclarationGeometry state
+      (StringNative.characterDeclarationBody.eval (evaluator.declarationReaders reads) (Context.locals {text,state,arguments}))
   scalarLookup : ∀ text, ValidText text → ∀ names first after,
     ScalarExpression.ValidEnvironment text names → ValidCursor text first → ValidCursor text after →
     calls.function .scalarLookup text names first after = ScalarExpression.lookup text names first after
@@ -496,15 +583,16 @@ structure RawHelperEquations (calls : Calls) (evaluator : Calls := lexical calls
     NativeState domain text state → ValidCursor text first → ValidCursor text after →
     calls.function .newName text state first after arguments =
       newNameBody.eval evaluator (Context.locals {text,state,first,after,arguments})
-  addBinding : ∀ text, ValidText text → ∀ state first after value mutable following,
-    NativeState domain text state → ValidCursor text first → ValidCursor text after → NativeValue text value → ValidCursor text following → state.names.length < maxBindings →
+  addBinding : ∀ text, ValidText text → ∀ state first after (value : BindingValue) mutable following,
+    NativeState domain text state → ValidCursor text first → ValidCursor text after → NativeValue text value.toValueResult → ValidCursor text following → state.names.length < maxBindings →
     fixedBoundsValid value.staticLength value.dynamicSeen false value.firstIndex.lower value.lastIndex.lower
       (state.names.length + 1) = true →
     calls.function .addBinding state first after value mutable following =
-      addBindingBody.eval evaluator (Context.locals {text,state,first,after,value,mutable,following})
+      addBindingBody.eval evaluator (Context.locals {text,state,first,after,bindingValue := value,mutable,following})
   stringDeclaration : ∀ text, ValidText text → ∀ state arguments,
-    NativeState domain text state → calls.function .stringDeclaration text state arguments =
-      stringDeclarationBody.eval evaluator (Context.locals {text,state,arguments})
+    NativeState domain text state → ∀ reads : ScalarReadEffects.ReadEffect,
+    calls.function .stringDeclaration text state arguments = textDeclarationGeometry state
+      (stringDeclarationBody.eval (evaluator.declarationReaders reads) (Context.locals {text,state,arguments}))
   scalarConstraint : ∀ text, ValidText text → ∀ position scalarNames baseBounds arrays,
     ValidCursor text position → ScalarExpression.ValidEnvironment text scalarNames → baseBounds.Bounded →
     ArrayBindings.ValidTable text arrays →

@@ -85,6 +85,12 @@ private theorem objects_preserve {calls text before rows after}
   | finished => exact ⟨rfl, rfl, rfl⟩
   | added _ _ _ _ _ _ _ ih => exact ih
 
+private theorem objects_ioLoaded {calls text before rows after}
+    (history : StateObjects calls text before rows after) : after.info.ioLoaded = before.info.ioLoaded := by
+  induction history with
+  | finished => rfl
+  | added _ _ _ _ _ _ _ ih => exact ih
+
 private theorem start_routine_tables {calls text exports info entry}
     (entered : startUnit calls text exports info = .continued entry) :
     entry.info.routines = info.routines ∧ entry.info.parameters = info.parameters := by
@@ -140,5 +146,20 @@ theorem UnitHistory.outer_metadata {reader expression routines sources specifica
   have states := objects_preserve history.declarations
   have routines := source_outer_metadata (base := mixedUnitCalls reader expression routines) history.completions
   exact ⟨routines.1.trans (states.2.1.trans first.2.1), routines.2.trans (states.2.2.trans first.2.2)⟩
+
+/-- The flag observed by the package report comes from the packed package
+body's own context clauses, across all state rows and completed routines. -/
+theorem UnitHistory.ioLoaded {reader expression routines sources specification result}
+    (history : UnitHistory reader expression routines sources specification result) :
+    let clauses := Names.readContext (sources.prefix .packageBody) (sources.units .packageBody).first 0 0
+    result.info.ioLoaded = (clauses.ioWith || clauses.argumentsWith) := by
+  have units := (start_preserves history.entered).2.1.symm.trans history.initial.units
+  have entry := (startUnit_context history.entered).2
+  change history.entry.info.ioLoaded =
+    ((Names.readContext (sources.prefix .packageBody) (specification.info.units .packageBody).first 0 0).ioWith ||
+      (Names.readContext (sources.prefix .packageBody) (specification.info.units .packageBody).first 0 0).argumentsWith) at entry
+  rw [units] at entry
+  have routines := source_outer_fields (base := mixedUnitCalls reader expression routines) history.completions
+  exact routines.ioLoaded.trans ((objects_ioLoaded history.declarations).trans entry)
 
 end Silver.ScalarFunctions.ExpressionFunctions.PackageNative

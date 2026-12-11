@@ -20,8 +20,12 @@ def functionDomains (locals : ParserState) : List ScalarType :=
     (locals.functions.parameters.length + 1 - locals.firstParameter) locals.arrayNames.types
 
 def procedureFormals (locals : ParserState) : List ScalarProcedures.Formal :=
-  ProcedureBindings.formalModels locals.procedures locals.firstProcedureParameter
-    (locals.procedures.parameters.length + 1 - locals.firstProcedureParameter) locals.arrayNames.types
+  ProcedureBindings.formalModels locals.procedures (procedureFormalStart locals)
+    (locals.procedures.parameters.length + 1 - procedureFormalStart locals) locals.arrayNames.types
+
+theorem procedureFormals_bare (locals : ParserState) (bare : locals.firstProcedureParameter = 0) :
+    procedureFormals locals = [] := by
+  simp [procedureFormals, procedureFormalStart, bare, ProcedureBindings.formalModels]
 
 def closedRuntime (frame : Frame) (stores : Stores) : Mixed.Statements.Runtime :=
   ⟨⟨emptyFrame, frame⟩, fun i => (stores.texts i).bytes, [], true, []⟩
@@ -97,8 +101,8 @@ its output-only prefix. Output parameters remain absent from this runtime. -/
 theorem ClosedDeclarationFrame.procedureInputs {file : OriginalFile} {outer arguments header state facts stores final}
     (parsed : ClosedHeaderAt file.prefixBytes outer arguments true header)
     (locals : ClosedDeclarationFrame header state facts) (fitting : facts.Fits closedInputs stores)
-    (source : ProcedureInputFramesAt state state.firstProcedureParameter final) (valid : Expressions.ValidState file.prefixBytes state)
-    (first : 0 < state.firstProcedureParameter) {values} (actuals : ArgumentsFit (ScalarProcedures.inputTypes (procedureFormals state)) values) :
+    (source : ProcedureInputFramesAt state (procedureFormalStart state) final) (valid : Expressions.ValidState file.prefixBytes state)
+    {values} (actuals : ArgumentsFit (ScalarProcedures.inputTypes (procedureFormals state)) values) :
     (closedRuntime (installInputs state stores.frame (ScalarProcedures.inputTypes (procedureFormals state)) values) stores).Fits
       (procedurePrefixContext final state.scalarNames.length) localLayout []
       ((procedurePrefixContext final state.scalarNames.length).flow (procedurePrefixFacts final state.scalarNames.length)) := by
@@ -106,7 +110,7 @@ theorem ClosedDeclarationFrame.procedureInputs {file : OriginalFile} {outer argu
   have absent := (congrArg ParserState.dynamicFirst source.fields).trans ((congrArg ParserState.dynamicFirst locals.fields).trans parsed.emptyObjects.2.2.2)
   apply closedRuntime_fits _ _ _ _ names absent
   change Integer.Fits (ArrayViews.analysis final.arrayNames.names (functionScalarAnalysis final state.scalarNames.length)).declared _
-  rw [source.arrayAnalysis valid first state.scalarNames.length (Nat.le_refl _), ScalarProcedures.parameterAnalysis_declared,
+  rw [source.arrayAnalysis valid (procedureFormalStart_positive _) state.scalarNames.length (Nat.le_refl _), ScalarProcedures.parameterAnalysis_declared,
     ScalarProcedures.inputFormals_domains]
   have noArrays := (congrArg (fun s : ParserState => s.arrayNames.names) locals.fields).trans parsed.emptyObjects.2.1
   have ready := locals.localFit parsed fitting
@@ -139,8 +143,8 @@ theorem ObjectElaboration.procedureInvocation {file : OriginalFile} {outer argum
     (elaboration : ObjectElaboration file closedContext emptyFacts closedInputs (freshStores emptyFrame) result rawChecks)
     (parsed : ClosedHeaderAt file.prefixBytes outer arguments true header)
     (source : StoredObjectsAt .closedLocal file arguments closedContext s readers header emptyFacts result)
-    (valid : Expressions.ValidState file.prefixBytes header) (positive : 0 < header.firstProcedureParameter)
-    (parameters : ProcedureInputFramesAt result.control result.control.firstProcedureParameter bound)
+    (valid : Expressions.ValidState file.prefixBytes header)
+    (parameters : ProcedureInputFramesAt result.control (procedureFormalStart result.control) bound)
     (actuals : ArgumentsFit (ScalarProcedures.inputTypes (procedureFormals result.control)) values) :
     ∃ stores, executeDeclarations closedInputs (freshStores emptyFrame) result.rows = some stores ∧
       (closedRuntime (installInputs result.control stores.frame (ScalarProcedures.inputTypes (procedureFormals result.control)) values) stores).Fits
@@ -149,7 +153,6 @@ theorem ObjectElaboration.procedureInvocation {file : OriginalFile} {outer argum
   have locals := parsed.bodyRanges source
   have ready := source.closedValid valid (parsed.emptyObjects.1 ▸ ScalarMetadata.headerReady_empty)
   obtain ⟨stores, ran, fitting, _, _⟩ := elaboration.execution
-  exact ⟨stores, ran, locals.procedureInputs parsed fitting parameters ready.1
-    ((congrArg ParserState.firstProcedureParameter locals.fields).symm ▸ positive) actuals⟩
+  exact ⟨stores, ran, locals.procedureInputs parsed fitting parameters ready.1 actuals⟩
 
 end Silver.ScalarFunctions.Initializers

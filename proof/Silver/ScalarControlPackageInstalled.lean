@@ -16,7 +16,7 @@ theorem ArmResult.installed_domain {text : Source} (arm : ArmResult) (h : Packag
     (reads : arm.reads.length = maxStates) (writes : arm.writes.length = maxStates) :
     let out := arm.install h globals
     ReaderFrame text out.globals ∧ out.info.Typed := by
-  let row := {h.item with bodyAfter := arm.following, mayRead := arm.reads, mayWrite := arm.writes, assigned := arm.assigned}
+  let row := arm.routine h
   obtain ⟨sn, bn, sr, br, sf, sa, bf, _, ff, n, domain, identity, _, _⟩ := item
   have rowTyped : row.Typed :=
     ⟨sn, bn, sr, br, sf, sa, bf, Nat.le_trans cursor (Nat.add_le_add_right valid.2 1), ff, n, domain, identity, reads, writes⟩

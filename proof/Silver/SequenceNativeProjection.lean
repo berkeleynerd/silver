@@ -101,9 +101,9 @@ theorem context_same {context : Context} {scan : Scan} {result : ScanResult}
   simp only [SameContext, expand] at same
   simp only [contextOf]
   rcases same with ⟨names, dynamicFirst, dynamicAfter, _, scalars, arrays, subtypes,
-    booleans, functions, pure, assigned, hidden, firstParameter, procedures, procedureFirst, contextFirst, packageFirst, packageAfter⟩
+    booleans, functions, pure, assigned, directUses, hidden, firstParameter, procedures, procedureFirst, contextFirst, packageFirst, packageAfter⟩
   simp only [names, dynamicFirst, dynamicAfter, scalars, arrays, subtypes,
-    booleans, functions, pure, assigned, hidden, firstParameter, procedures, procedureFirst, contextFirst, packageFirst, packageAfter]
+    booleans, functions, pure, assigned, directUses, hidden, firstParameter, procedures, procedureFirst, contextFirst, packageFirst, packageAfter]
 
 theorem compact_position {context : Context} {result : ScanResult}
     (target : result.state.target ≤ context.names.length) :

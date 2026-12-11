@@ -1,0 +1,72 @@
+{
+  "platform": "linux-x86_64",
+  "runs": [
+    {
+      "run": "20261210T202447-626e5fad45f0",
+      "commit": "077ada7568f39cbe35756d46886f19b385b9927c",
+      "terminal": "success",
+      "wrapper_exit": 0,
+      "elapsed_seconds": 55.597866963,
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "allocation": {
+        "memory_mb": {
+          "actual": null,
+          "automatic": null,
+          "requested": null
+        },
+        "threads": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        },
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "targets": [
+        "Silver.ScalarWorkerPackageGlobalCondition",
+        "Silver.ScalarWorkerPackedApplication"
+      ],
+      "input_files_matched_to_commit": 2672,
+      "files": {
+        "wrapper.log": {
+          "path": "runs/20261210T202447-626e5fad45f0/wrapper.log.gz",
+          "content_sha256": "d2f0de26e622d4f932f6f7939ce82978990fdbff1874a521a45a371138fcc93d",
+          "gzip_sha256": "3af1e8aa1e2e9aea8917b606052c43b5d85ef7984a7221afb23207e4120a7d3c"
+        },
+        "lean-focused.log": {
+          "path": "runs/20261210T202447-626e5fad45f0/lean-focused.log.gz",
+          "content_sha256": "f6ba56ad6cbf06265c690ae32ea88f143c9609b16f9bb6ac4863edba7fb8bcf9",
+          "gzip_sha256": "2787d62db8457d0cc5403ac6eed62f9d4547f7b06855fc80ec93a23071f75e84"
+        },
+        "events.jsonl": {
+          "path": "runs/20261210T202447-626e5fad45f0/events.jsonl.gz",
+          "content_sha256": "3786ad47b3d28f73b85a51111f77c40ba09f41071779ff4a97fdcf039519389a",
+          "gzip_sha256": "5ca6c18ef2897dfdb3f16cf5217e6254035eaac46b224deb31b4cdb21cbb9444"
+        },
+        "lean-focused-evidence.json": {
+          "path": "runs/20261210T202447-626e5fad45f0/lean-focused-evidence.json.gz",
+          "content_sha256": "35eb58f1ab5d5592e44fd561ed30fe559bebcd80a98b937711e7c61b5374b9e2",
+          "gzip_sha256": "95fc54429f604eeb2c43b56bf953aab9209ac608586e05ec305cb4eda179584c"
+        }
+      },
+      "errors": [],
+      "audit": "passed",
+      "audited_modules": 1908,
+      "audited_declarations": 222104,
+      "foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inputs_digest_sha256": "ccd338e541b1bb84e33886c3a2becac0be959932f85e9a0ee3ffb6fa50435a92"
+    }
+  ]
+}

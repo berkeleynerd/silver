@@ -42,6 +42,12 @@ theorem completionReaders {file : OriginalFile} (physical : PhysicalLibrary) (h 
   completionContextReaders physical h _ original size header (ApplicationPackageCompletion.context_valid s framed)
     rfl (fun name member => (framed.typed.names name member).1) within typed writes f flow
 
+/-- Output initializers use the closed prefix, before the routine kind selects
+the statement body's effect mode. -/
+theorem completionPrefixFlow {text : Source} (s : InitializationFrame) (framed : ReaderFrame text s.frame) :
+    Predicate.Native.ValidFlow (ApplicationPackageCompletion.nativeContext s) (procedurePrefixFacts s.frame 0) :=
+  ⟨Adapter.initialFacts_bounded _, functionFrame_flowReady 0 framed.native.base framed.native.ready _⟩
+
 /-- The native output RHS uses the named formal, its assignment cursor,
 Ordinary_Input and Empty_Values before any writable output is appended. -/
 def PackageOutputRead (workers : PhysicalWorkers) (file : OriginalFile) (catalog : Visibility.Catalog)
@@ -77,7 +83,7 @@ theorem packedOutputReads {file : OriginalFile} (physical : PhysicalLibrary) (h 
     let f := procedurePrefixFacts s.frame 0
     let p := outputStart file.prefixBytes s
     have reads := completionReaders physical h s original size header framed within typed writes f
-      (ApplicationPackageCompletion.initial_flow_valid s framed)
+      (completionPrefixFlow s framed)
     have after := reads NativeInput.ordinary (Or.inl ⟨rfl, rfl⟩) True.intro p (Nat.le_trans start (Nat.le_of_lt (actual.start framed.cursor)))
       (fixedAfter_result_bound _ _ _ _ (by decide))
     unfold PackageOutputRead outputInput

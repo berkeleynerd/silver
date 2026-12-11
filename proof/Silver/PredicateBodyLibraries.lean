@@ -196,11 +196,11 @@ theorem model_definitions
   flowLibraries := FlowSourceBridge.model_calls_meaning
   initial := FlowSourceBridge.model_initial_interpreted FlowSourceBridge.modelCalls
   wrapperModels := {
-    bodyOf := fun scan legal => (Adapter.Environment.body_expression_projection
+    bodyOf := fun scan procedureEffects legal => (Adapter.Environment.body_expression_projection
       FlowSourceBridge.modelCalls FlowSourceBridge.model_calls_meaning
       (FlowSourceBridge.initialStorage FlowSourceBridge.modelCalls)
       (FlowSourceBridge.model_initial_interpreted FlowSourceBridge.modelCalls)
-      BodyNative.modelCalls {scan} legal).symm
+      BodyNative.modelCalls {scan, procedureEffects} legal).symm
     token := fun text context scan token legal =>
       (Adapter.Wrappers.token_expression_projection helpers
         BodyNative.modelCalls text context scan token legal).symm }
