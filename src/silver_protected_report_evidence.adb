@@ -112,7 +112,7 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
       Owner : Symbol := Unknown;
       Seen_Owners, Targets : Symbol_Set := (others => False);
       Expected, Edges : Natural range 0 .. Unknown := 0;
-      Unit_Body, Unit_Spec, Spec_Dependency, Has_Instance : Boolean := False;
+      Unit_Body, Unit_Spec, Spec_Dependency, Has_Instance, Has_Locking_Call : Boolean := False;
       Spec_Hash : Hash := (others => ' ');
       Selected_Dependency, Is_Spec : Boolean := False;
    end record;
@@ -238,7 +238,10 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
                   if State.Kind = Locking then
                      State.Good := State.Field = 5 and then State.Owner <= Info.Routine_Count
                        and then T in 1 .. Info.Protected_Routine_Count and then Source_Edge (State.Owner, T, Info);
-                     if State.Good then Evidence.Locks (State.Owner) := True; end if;
+                     if State.Good then
+                        Evidence.Locks (State.Owner) := True;
+                        State.Has_Locking_Call := True;
+                     end if;
                   else
                      State.Good := State.Edges < State.Expected and then not State.Targets (T) and then T /= Unknown;
                      if State.Good then
@@ -336,8 +339,12 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
       if Left /= System.Null_Address then A := C_Close (Left); State.Good := State.Good and then A = 0; end if;
       if Right /= System.Null_Address then B := C_Close (Right); State.Good := State.Good and then B = 0; end if;
       Spec_Checksum := State.Spec_Hash;
+      --  Phase one serializes the union of this unit's registered locking
+      --  calls. Declaring a singleton with only call-free operations
+      --  contributes no instance row to its package ALI.
       Good := State.Good and then EOF and then State.Section = Finished and then State.Unit_Body
-        and then (Main or else (State.Unit_Spec and then State.Has_Instance)) and then State.Spec_Dependency
+        and then (Main or else State.Unit_Spec) and then State.Has_Instance = State.Has_Locking_Call
+        and then State.Spec_Dependency
         and then (for all I in Symbol => State.Seen_Owners (I) = Is_Owner (I, Main, Info, Main_Functions, Main_Procedures));
    end Read_Unit;
 

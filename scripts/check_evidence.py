@@ -486,6 +486,7 @@ def protected_ceiling_obligation(report_dir: Path, package: str, package_stem: s
         require(len(spec) == 1, "application: missing protected package dependency")
         package_spec_hashes.extend(spec)
         instance = 0
+        unit_locks = False
         seen = set()
         for row in lines[lines.index(header) + 1:]:
             require(len(row) >= 2 and row[0] == "GG", "application: malformed protected call section")
@@ -514,11 +515,11 @@ def protected_ceiling_obligation(report_dir: Path, package: str, package_stem: s
                         and symbols[row[4]] in calls.get(symbols[row[2]], ())
                         and symbols[row[2]] not in locking, "application: invalid protected locking call")
                 locking.add(symbols[row[2]])
+                unit_locks = True
             elif row[1] == "EK_PROTECTED_INSTANCE":
                 require(row[2:] == [root, "DEFAULT_PRIO"], "application: invalid protected ceiling configuration")
                 instance += 1
-        require(seen == {symbol(n) for n in names} and
-                (instance == 1 if unit == package else instance <= 1),
+        require(seen == {symbol(n) for n in names} and instance == int(unit_locks),
                 "application: missing or duplicate protected declaration evidence")
     require(len(set(package_spec_hashes)) == 1, "application: inconsistent protected package declaration dependency")
     require(all(not (edges & op_names) or owner in locking for owner, edges in reachable_edges.items()),

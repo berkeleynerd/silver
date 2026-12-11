@@ -224,6 +224,21 @@ class ProtectedReports(unittest.TestCase):
                 with self.assertRaisesRegex(EvidenceError, "work order and call closure disagree"):
                     self.audit(path)
 
+    def test_instance_registration_follows_locking_calls_in_each_unit(self):
+        for filename, expected in (("main~1.ali", False), ("protected_example~1.ali", True)):
+            with self.subTest(unit=filename):
+                path = self.reports("production_chain")
+                after = path / filename
+                text = after.read_text()
+                row = "GG EK_PROTECTED_INSTANCE protected_example__counter DEFAULT_PRIO\n"
+                self.assertEqual(row in text, expected)
+                changed = (text.replace(row, "") if expected else
+                           text.replace("GG EK_END_MARKER", row + "GG EK_END_MARKER"))
+                after.write_text(changed)
+                (path / "phase1" / filename).write_text(changed)
+                with self.assertRaisesRegex(EvidenceError, "missing or duplicate protected declaration evidence"):
+                    self.audit(path)
+
     def test_independent_registered_edge_and_owner_evidence(self):
         for change in ("absent_phase1", "truncated", "lost_owner", "alter_one_copy",
                        "alter_both_copies", "missing_work_order", "incorrect_origin"):
