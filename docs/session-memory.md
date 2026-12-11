@@ -1,5 +1,16 @@
 # Session memory
 
+## 2026-12-11 — Govern the full protected-object feature
+
+After authorizing the merge of [PR #482](https://github.com/berkeleynerd/silver/pull/482)
+at `ffffe92a54`, the owner required that a staged implementation of
+[#417](https://github.com/berkeleynerd/silver/issues/417) be split into tracked
+subtasks covering the entire feature. The
+[roadmap](../roadmap.md#near-term-feature-queue) records four children in
+milestone 28, and the [capability plan](ravenscar-tasking-plan.md#protected-object-delivery)
+assigns each parent criterion. The counter is an acceptance example. This
+instruction covers planning and tracking. Implementation remains in Backlog.
+
 ## 2026-12-11 — Procedure-effects delivery independently accepted
 
 The owner [resumed #445 after the reboot](https://github.com/berkeleynerd/silver/commit/dcb6f177aa),

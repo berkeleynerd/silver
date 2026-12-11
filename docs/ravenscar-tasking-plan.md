@@ -2,7 +2,12 @@
 
 ## Selection and scope
 
-**Current sequencing, 2026-12-04.** Bounded packages and the #444 scalar-expression
+**Sequencing on 2026-12-11.** Procedure effects merged in
+[PR #482](https://github.com/berkeleynerd/silver/pull/482). The owner requested
+sub-issues covering the entire protected-object increment. The
+[roadmap](../roadmap.md#near-term-feature-queue) records their order.
+
+**Selection on 2026-12-04.** Bounded packages and the #444 scalar-expression
 batch are delivered. The owner has now selected
 [#445 procedure effects](procedure-runtime-effects.md) before protected objects
 #417, then a reassessment of the next unit. That batch is sequential: it does not
@@ -50,6 +55,45 @@ are reviewable increments, not five separate mandatory cold proof cycles or a
 license to label incomplete tasking supported. Reuse matching evidence under the
 existing [development workflow](../development.md#proof-loop-and-validation),
 with a shared final checkpoint for the selected combined capability.
+
+## Protected object delivery
+
+[#417](https://github.com/berkeleynerd/silver/issues/417) owns library-level
+protected objects with initialized private Integer and Boolean state, nonblocking
+protected procedures and read-only protected functions. A bounded counter
+exercises the range boundary. A nonblocking mailbox with a value and a Boolean
+occupancy flag exercises coherent updates to two fields. Both are acceptance
+examples within the feature.
+
+- [#508](https://github.com/berkeleynerd/silver/issues/508) owns visibility,
+  permitted callers and nested calls, static ceilings, lock acquisition and
+  aggregate resource bounds. The [Linux feasibility record](evidence/ravenscar-feasibility-421-20261122/README.md)
+  reports ordinary mutex exclusion and `SCHED_OTHER` with ceiling locking
+  ignored on the unprivileged host. Select rules sound under the available
+  behavior or establish the specific runtime premise required by a broader rule.
+- [#509](https://github.com/berkeleynerd/silver/issues/509) owns original-unit
+  selection, private-name resolution, elaboration and initialization before
+  any call. Bind those rules to the actual readers and preserve the same
+  source and compiler-owned profile configuration through proof, build and binding.
+- [#510](https://github.com/berkeleynerd/silver/issues/510) owns whole-call-chain
+  access and blocking checks, prevention of cyclic locking, and state preservation
+  under every permitted interleaving. A protected read followed by a separate
+  call can observe intervening updates. Prove operation semantics and automatic
+  discharge on the full admitted domains, including callers through wrappers.
+- [#511](https://github.com/berkeleynerd/silver/issues/511) owns the shared
+  Linux checkpoint and parent reconciliation. Verify the counter and mailbox
+  through the compiler, exercise rejected direct access, mutation by a function
+  and indirect blocking, and audit each owned object and operation. Cover missing
+  and unproved records even when the producer exits zero. Complete applicable
+  GNATprove, Lean actual-source and axiom checks, regressions and independent
+  proof review on the delivery inputs. Update the specification, catalogue,
+  assurance and support records, and assess Rosetta as described below.
+
+Keep #417 open through all four sub-issues and verified delivery on `main`.
+Record any missing parent requirement against its owning sub-issue. Tasks and
+activation belong to #418, waiting entries and queue bounds to #419, time and
+delay to #420, and integrated runtime and output ownership to #421. The mailbox
+operations for #417 can be exercised by ordinary sequential callers.
 
 ## Concrete drivers and boundaries
 
