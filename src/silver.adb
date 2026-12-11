@@ -12,6 +12,7 @@ with Silver_Libraries;
 with Silver_Catalogue;
 with Silver_Numbers;
 with Silver_Report_Storage;
+with Silver_Protected_Report_Evidence;
 with Silver_Report_Reader;
 with Silver_Report_Projection_Audit;
 with Silver_Application_Units;
@@ -24,6 +25,7 @@ procedure Silver with SPARK_Mode => On is
    use Silver_Platform;
    package Units renames Silver_Application_Units;
    package Package_Reports renames Silver_Application_Report_Metadata;
+   use type Package_Reports.Ceiling_Assessment;
    use type Silver_Output_Profile.Analysis_Result;
    use type Units.Span_Array;
 
@@ -162,7 +164,7 @@ procedure Silver with SPARK_Mode => On is
             else Silver_Output_Profile.Direct_Uses (Source, Include_Local_Procedures => False));
          Base_Main_Context : constant Package_Reports.Context :=
            (if Package_Mode then Package_Reports.For_Main (Analysis.Package_Info) else Package_Reports.Empty_Context);
-         Main_Context : constant Package_Reports.Context :=
+         Main_Context : Package_Reports.Context :=
            (Base_Main_Context with delta Owner_Direct_Uses => Main_Own_Uses,
               Direct_Uses => (if Package_Mode then Analysis.Main_Direct_Uses
                 else Package_Reports.Procedures.Unit_Uses (Main_Own_Uses, Procedures)),
@@ -614,6 +616,16 @@ procedure Silver with SPARK_Mode => On is
             Read_Package_Proof;
             if not Package_Evidence_Complete then
                Failure ("Verification failure for admitted Silver: missing or incomplete package evidence.");
+               return;
+            end if;
+         end if;
+         if Protected_Mode then
+            Silver_Protected_Report_Evidence.Assess
+              (Report_Directory => Directory & "/obj/gnatprove", Package_Stem => Package_Stem,
+               Source => Source, Info => Analysis.Package_Info,
+               Main_Functions => Functions, Main_Procedures => Procedures, Result => Main_Context.Ceiling);
+            if Main_Context.Ceiling = Package_Reports.Unresolved then
+               Failure ("Verification failure for admitted Silver: incomplete protected-call evidence.");
                return;
             end if;
          end if;
