@@ -86,7 +86,7 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
    type Hash is array (1 .. 8) of Character;
 
    function Number (Item : Word; Limit : Natural; Value : out Natural) return Boolean
-     with Side_Effects, Post => Value <= Limit;
+     with Side_Effects, Post => Value in 0 .. Limit;
    function Number (Item : Word; Limit : Natural; Value : out Natural) return Boolean is
    begin
       Value := 0;
