@@ -84,9 +84,9 @@ theorem Environment.packageFunction_value {environment : Environment} {identity 
 theorem Environment.packageProcedure_value {environment : Environment} {identity : Nat}
     {signature : ScalarProcedures.Signature}
     (found : lookupRoutine environment.packages.signatures identity = some (.procedure signature))
-    (globals : Frame) (inputs : List Value) :
-    environment.invokeProcedure globals (environment.packageProcedureId identity) inputs =
-      environment.packages.procedures identity globals inputs := by
+    (world : ScalarProcedures.World) (globals : Frame) (inputs : List Value) :
+    environment.invokeProcedure world globals (environment.packageProcedureId identity) inputs =
+      scalarProcedureReturn (environment.packages.procedures identity world globals inputs) := by
   have positive := (lookupRoutine_before (procedureSignatures_lookup found)).1
   have original := originalIndex_projectedIndex found (rfl : RoutineSignature.procedureSignature (.procedure signature) = some signature)
   simp only [invokeProcedure, packageProcedureId,

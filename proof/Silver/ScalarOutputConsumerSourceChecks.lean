@@ -140,7 +140,6 @@ theorem actual_checked : Checked Source.outputBodyTokens where
   basic_body := by
     simp only [basicBodyTokens, dispatch, Dispatch.render, Dispatch.renderElse, actionTokens,
       outputTokens, procedureOrStringTokens, readCharacter, BasicNative.guard,
-      BasicNative.rejectCommands, BasicNative.Command.list, List.foldr_cons, List.foldr_nil,
       BasicNative.Command.render, BasicNative.Command.renderElse, BasicNative.Test.render,
       BasicNative.Update.render]
     decide +kernel

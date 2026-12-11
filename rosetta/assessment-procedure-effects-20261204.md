@@ -1,21 +1,19 @@
 # Procedure effects: sample assessment
 
-**Focused application validation recorded, 2026-12-04. Complete feature
-assurance and final independent review are pending.** This assesses the task/source meaning of the samples in
-[#445](https://github.com/berkeleynerd/silver/issues/445), not universal language
-assurance or a new supported count. [Stage #483](https://github.com/berkeleynerd/silver/issues/483)
-tracks the precise `procedure-runtime-effects` mapping and final rendering.
-The [capability record](../docs/procedure-runtime-effects.md) retains the
-implementation, proof and delivery requirements.
+**Private delivery preparation, 2026-12-04.** The three original samples passed
+the focused application runs below. Complete feature assurance and final
+independent review are pending. The stage issue tracks publication of the
+precise `procedure-runtime-effects` mapping. The capability record specifies
+the implementation and assurance requirements. [Feature #445](https://github.com/berkeleynerd/silver/issues/445) · [Stage #483](https://github.com/berkeleynerd/silver/issues/483) · [Capability record](../docs/procedure-runtime-effects.md)
 
 The delivery lead compared the captured primary tasks, source changes and
 independent expected-output calculations in
-`tests/test_procedure_runtime_effects.py`. The selected lead policy is Astra
-Extra High for coordination/consequential judgment; runtime-confirmed model,
-effort and token/cost telemetry are unavailable for this preparation. This is
-an implementing-lead assessment, not independent review or execution evidence.
+`tests/test_procedure_runtime_effects.py`. The selected lead policy for that
+assessment was Astra Extra High for coordination and consequential judgment.
+Runtime-confirmed model, effort and cost telemetry were unavailable for that
+review. The evidence below identifies the separate execution runs.
 
-## Logical operations — candidate new mapping
+## Logical operations — one new mapping in the preparation
 
 The [captured task](l/logical-operations/task.wiki), revision 412885, asks for a
 routine taking two Boolean values and printing their and/or results and not of
@@ -29,11 +27,10 @@ for the distinct printing-function requirement of Short-circuit evaluation.
 
 The expected byte sequence is calculated independently using Python's Boolean
 operations and inequality for xor. The source uses no stored validity relation,
-array, String signature or Boolean Image. Its proposed precise surface is
+array, String signature or Boolean Image. Its precise surface is
 `scalar-boolean-objects`, `put` and `procedure-runtime-effects`. Only this sample
-is a candidate increase to the current mapping count. The focused original-source application proof/build/execution passed in
-`20261204T091038-26a2e1e85428`, including an independent expected-output
-comparison. Final metadata/support changes remain pending complete assurance.
+adds a mapping. The two focused original-source application runs below verified
+the four labelled lines against the independent truth table.
 
 ## Multiplication tables — existing mapping
 
@@ -51,8 +48,8 @@ branch structure. This refactor adds no Rosetta mapping.
 
 The prior assessment and November 7 validation retain their original input
 scope in [the sample expansion assessment](assessment-sample-expansion-20261107.md).
-They do not validate these new procedure bodies. Keep their original review
-metadata as prior history when installing the new assessment.
+The revised coverage record preserves that review under `previous`. The
+December runs below exercise the extracted procedures.
 
 ## Tau function — existing mapping
 
@@ -69,19 +66,24 @@ Python. This refactor adds no mapping and imposes no unrequested column layout.
 The original October assessment, November function review and December
 scalar-expression reviews remain history in
 [the scalar-expression assessment](assessment-scalar-expressions-20261130.md).
-Retain the complete previous review object when updating the coverage metadata.
+The revised coverage record retains the complete nested review history.
 
 ## Delivery follow-through
 
-On the final inputs, retain the application proof/build/execution results,
-source identities, original runtime/report audit results and exact outputs.
-The dedicated sample test covers all three programs; the sample manifest must
-also remain consistent. Add the precise supported identifier only once the
-complete feature checkpoint and independent review succeed. Then update the
-assessor's current-language text, the three task assessments and their previous
-review metadata, render the generated pages and reconcile stage issue fields.
-Broad procedures remain unsupported. Record the actual mapping gain and final
-validation references here before marking the preparation delivered.
+The private coverage draft adds `procedure-runtime-effects` and revises the
+assessor's language description and the three source records. Broad procedures
+remain outside this delivery. Short-circuit evaluation requires printing
+Boolean functions, and Two sum requires a returned index array.
+
+These metadata edits were prepared in a harness turn recorded as
+`gpt-6.2-astra` at `max` effort. The original assessor, assessment date, rubric,
+model, effort and captured revision remain on each task. The review object
+distinguishes this reconciliation from the earlier task/source review.
+
+The final checkpoint must cover the generated Rosetta bytes in the managed
+tests and retain matching original-source proof, build, report and execution
+evidence. Publication and stage-issue disposition follow complete assurance
+and independent delivery review.
 
 ## Focused application evidence
 
@@ -92,7 +94,32 @@ Logical operations, with status zero and empty stderr. Original-source hashes,
 executables, raw reports, producer models and test identities are retained in
 [the focused evidence packet](../docs/evidence/procedure-runtime-effects-445-20261204/README.md#first-combined-compiler-and-original-applications--2026-12-04).
 It identifies compiler sources `dcb90d3c24` and the exact tested snapshot.
-Subsequent driver/proof changes still need final evidence reconciliation.
-This establishes the focused samples' observed behavior and application audit;
-it does not finish universal source assurance, the final regression inventory,
-independent delivery review or Rosetta support/render updates.
+
+Run `20261204T175338-023f6e77772f` subsequently passed seven native methods
+on the compiler inputs at `38f095f583`. All three sample sources match their
+earlier tested bytes. Their output replays again matched 689, 699 and 216
+bytes respectively, with status zero and empty stderr. The retained archive
+includes the original sources, reports, executables and outputs. That compiler
+precedes the #496 auditor repair. [Application run and archive](../docs/evidence/procedure-runtime-effects-445-20261204/README.md#report-callers-catalogue-and-original-application-replay-on-december-4)
+
+## Private render and fixture results
+
+Linux run `20261204T195241-c4196922e3a9` rendered all 1,782 cached tasks
+from metadata commit `543a7db6f6`. It retained the input manifest and the
+hashes of the 1,782 task pages, progression and root listing. The cached
+manifest stayed byte-identical.
+
+Stage 1 grows from 94 mappings to 95 in this preparation. Logical operations
+moves from Stage 5 to Stage 1. Multiplication tables and Tau function remain
+in Stage 1. Short-circuit evaluation and Two sum remain in Stage 5. Across
+the 1,576 ranked candidates and 44 stages, every other task keeps its stage
+and every remaining construct keeps its stage number. Of the 62 changed
+task pages, 59 change only the generated position line. Stage #483 maps to
+Stage 1 at delivery.
+
+Managed run `20261204T195303-2242a142c56b` passed all twelve
+`test_rosetta.py` methods in 7.257 seconds of unittest time. These include
+rendering the full assessment set under two hash seeds. The render and
+fixtures each ran on one worker pinned to guest CPU 6. Their results cover
+the prepared metadata and generated pages. Complete feature assurance,
+independent delivery acceptance and publication remain pending.

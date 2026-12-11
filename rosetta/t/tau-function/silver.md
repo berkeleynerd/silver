@@ -1,12 +1,12 @@
 # Tau function
 
-**Candidate: proofs likely to discharge automatically.** Before candidate d there are at most d-1 <= 99 earlier contributions, so the increment guard is always true when needed. The count includes both one and N and is exact for primes and perfect squares. The task requires the first hundred results and no ten-column layout. The [current assessment](../../../rosetta/assessment-scalar-expressions-20261130.md) preserves the original assessment and earlier review provenance, and distinguishes task fidelity, focused application evidence and final capability validation.
+**Candidate: proofs likely to discharge automatically.** Before candidate d, at most d-1 earlier candidates could have contributed to Count. The increment guard therefore preserves every divisor in the full 1-through-100 domain. The focused original-source application run matched one labelled line per input against an independent enumeration of its positive divisors.
 
-Position 62 in the [progression](../../progression.md#stage-1), in stage 1.
+Position 73 in the [progression](../../progression.md#stage-1), in stage 1.
 
 ## Approach
 
-Use samples/rosetta_tau_function.adb: Tau(N : in Positive_Input), N in 1..100, returns Divisor_Count in 0..100. Scan Divisor in 1..N, count exact divisors under Count < 100 and return once. Main places Tau(N) directly inside Integer Image and prints all one hundred required inputs. About 25 lines.
+Tau scans Divisor from 1 through N and counts exact divisors under Count < 100. The input-only procedure Show takes N in 1 through 100 and prints N and Tau(N) using Integer Image and Put_Line. Main calls Show for all one hundred inputs in order. About 30 lines.
 
 ## Proof obligations to watch
 
@@ -15,7 +15,7 @@ Use samples/rosetta_tau_function.adb: Tau(N : in Positive_Input), N in 1..100, r
 
 ## Language surface recorded by this assessment
 
-Named Integer subtypes, bounded components and scalar signatures, small nonrecursive scalar functions, bounded mutable Integer objects, Integer range for loops, interval-checked Integer division, scalar guard refinement, Integer image and scalar expression calls.
+Named Integer subtypes, bounded components and scalar signatures, small nonrecursive scalar functions, bounded mutable Integer objects, Integer range for loops, interval-checked Integer division, scalar guard refinement, Integer image, scalar expression calls and local and package procedure runtime effects.
 
 ## External effects
 
@@ -23,4 +23,4 @@ Named Integer subtypes, bounded components and scalar signatures, small nonrecur
 
 Initially assessed on 2026-10-15 against page revision 413079 of the [task](https://rosettacode.org/wiki/Tau_function) by claude-sonnet-5-5 at medium effort; current confidence high. The inclusion policy is in `rosetta/coverage.json`.
 
-Revised on 2026-12-03 by Codex through targeted source review; see the [review record](../../assessment-scalar-expressions-20261130.md).
+Revised on 2026-12-04 by Codex through targeted source review; see the [review record](../../assessment-procedure-effects-20261204.md).

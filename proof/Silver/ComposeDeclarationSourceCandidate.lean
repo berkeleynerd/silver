@@ -69,8 +69,7 @@ abbrev DeclarationsFor (specTokens bodyTokens : List String) : Prop :=
     some (expectedTokens "constant subtype_binding := ( 0 , 0 , scalars . empty , 0 , 0 )") ∧
   typeDeclaration "subtype_binding_array" bodyTokens =
     some (expectedTokens "array ( subtype_index ) of subtype_binding") ∧
-  typeDeclaration "subtype_visibility" bodyTokens =
-    some (expectedTokens "array ( names . operation_kind ) of boolean") ∧
+  ContextSourceParts.SubtypeVisibilityFor bodyTokens ∧
   Lexical.SourceBridge.recordDeclaration "subtype_environment" bodyTokens =
     some (expectedTokens "record count : subtype_count ; items : subtype_binding_array ; hidden_calls : subtype_visibility ; true_hidden , false_hidden : boolean ; end record") ∧
   Source.declaration "empty_subtypes" bodyTokens =
@@ -205,10 +204,6 @@ private theorem declaration_subtype_fact_06 :
   typeDeclaration "subtype_binding_array" Output.SourceShape.outputImplementation =
     some (expectedTokens "array ( subtype_index ) of subtype_binding") := by decide +kernel
 
-private theorem declaration_subtype_fact_07 :
-  typeDeclaration "subtype_visibility" Output.SourceShape.outputImplementation =
-    some (expectedTokens "array ( names . operation_kind ) of boolean") := by decide +kernel
-
 private theorem declaration_subtype_fact_08 :
   Lexical.SourceBridge.recordDeclaration "subtype_environment" Output.SourceShape.outputImplementation =
     some (expectedTokens "record count : subtype_count ; items : subtype_binding_array ; hidden_calls : subtype_visibility ; true_hidden , false_hidden : boolean ; end record") := by decide +kernel
@@ -271,7 +266,7 @@ theorem candidate_declarations : DeclarationsFor Output.SourceShape.outputSpecif
     declaration_subtype_fact_04,
     declaration_subtype_fact_05,
     declaration_subtype_fact_06,
-    declaration_subtype_fact_07,
+    ContextSourceParts.subtype_visibility,
     declaration_subtype_fact_08,
     declaration_subtype_fact_09,
     declaration_subtype_fact_10,

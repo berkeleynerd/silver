@@ -2,6 +2,7 @@ module
 
 public import Silver.PackageClosure
 public import Silver.ScalarFunctionDefinition
+public import Silver.ScalarProcedureInvocation
 
 @[expose] public section
 
@@ -226,13 +227,13 @@ def Renaming.actual (mapping : Renaming) : Actual → Actual
 @[simp] theorem Renaming.identity_actual (actual : Actual) : Renaming.identity.actual actual = actual := by
   cases actual <;> simp [Renaming.actual]
 
-def scalarState (frame : Frame) : ScalarFunctions.State :=
-  ⟨Bindings.emptyValues, [], true, frame.integers, frame.booleans⟩
+def scalarState (frame : Frame) (world : ScalarProcedures.World := .static) : ScalarFunctions.State :=
+  ⟨Bindings.emptyValues, world.input, world.valid, frame.integers, frame.booleans⟩
 
 theorem Renaming.actual_evaluate (mapping : Renaming) (actual : Actual)
     {original renamed : Frame} (scalar : ScalarFunctions.frameActual [] actual validityAllowed = true)
-    (same : mapping.AgreesOn (actualReads actual) original renamed) :
-    (mapping.actual actual).evaluate (scalarState renamed) = actual.evaluate (scalarState original) := by
+    (same : mapping.AgreesOn (actualReads actual) original renamed) (world : ScalarProcedures.World) :
+    (mapping.actual actual).evaluate (scalarState renamed world) = actual.evaluate (scalarState original world) := by
   cases actual with
   | integer expression => exact congrArg Value.integer (mapping.integer_evaluate expression scalar same)
   | boolean expression => exact congrArg Value.boolean (mapping.condition_evaluate expression scalar same _ _ _)
@@ -240,8 +241,8 @@ theorem Renaming.actual_evaluate (mapping : Renaming) (actual : Actual)
 
 theorem Renaming.actual_checkedEvaluate (mapping : Renaming) (actual : Actual)
     {original renamed : Frame} (scalar : ScalarFunctions.frameActual [] actual validityAllowed = true)
-    (same : mapping.AgreesOn (actualReads actual) original renamed) :
-    (mapping.actual actual).checkedEvaluate (scalarState renamed) = actual.checkedEvaluate (scalarState original) := by
+    (same : mapping.AgreesOn (actualReads actual) original renamed) (world : ScalarProcedures.World) :
+    (mapping.actual actual).checkedEvaluate (scalarState renamed world) = actual.checkedEvaluate (scalarState original world) := by
   cases actual with
   | integer expression =>
       exact congrArg (Option.map Value.integer) (mapping.integer_checkedEvaluate expression scalar same)

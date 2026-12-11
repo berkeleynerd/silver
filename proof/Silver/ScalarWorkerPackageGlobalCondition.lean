@@ -127,7 +127,7 @@ private theorem primary_reads {file s first last cells} (h : ConditionFrame file
     rw [leaf]
     by_cases used : booleanAtomAfter t c p ≠ 0
     · simp only [ite_eq_left used]
-      exact .accepted rfl ((atom (booleanAtom_sound used).1.choose_spec).trans stat.symm) stored stored
+      exact .accepted (ite_eq_left used).symm ((atom (booleanAtom_sound used).1.choose_spec).trans stat.symm) stored stored
     · simp only [used, disabled, Bool.not_false, ↓reduceIte]
       exact .rejected rfl rfl
 

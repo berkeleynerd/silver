@@ -29,19 +29,19 @@ theorem SharedEnvironment.append_typed {schema : StateSchema} {environment : Sha
     · have kind : definition.signature = .function signature := equal.symm
       have fitting : ArgumentsFit definition.signature.inputTypes inputs := by
         simpa only [kind, RoutineSignature.inputTypes] using inputsFit
-      have result := (safe globals globalsFit inputs fitting).2.1
+      have result := (safe .static ScalarProcedures.World.static_fits globals globalsFit inputs fitting).2.1
       simp only [kind, RoutineSignature.outputTypes] at result
       simpa only [append, current, ↓reduceIte, kind] using singleton_result_contains result
   procedures := by
-    intro identity signature found globals globalsFit inputs inputsFit
+    intro identity signature found world permitted globals globalsFit inputs inputsFit
     rcases lookupRoutine_append found with ⟨old, known⟩ | ⟨current, equal⟩
     · have apart : identity ≠ environment.signatures.length + 1 := by omega
       simpa only [append, apart, ↓reduceIte] using
-        previous.procedures identity signature known globals globalsFit inputs inputsFit
+        previous.procedures identity signature known world permitted globals globalsFit inputs inputsFit
     · have kind : definition.signature = .procedure signature := equal.symm
       have fitting : ArgumentsFit definition.signature.inputTypes inputs := by
         simpa only [kind, RoutineSignature.inputTypes] using inputsFit
-      have result := safe globals globalsFit inputs fitting
+      have result := safe world permitted globals globalsFit inputs fitting
       simpa only [append, current, ↓reduceIte, kind, RoutineSignature.outputTypes] using
         And.intro result.1 result.2.1
 

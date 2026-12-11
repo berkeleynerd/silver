@@ -22,14 +22,14 @@ def Body.extend (body : Body) (schema : StateSchema) (library : RoutineLibrary) 
         | .function _ => (body.total schema .static globals inputs).2.outputs.headD (.integer 0)
         | .procedure _ => .integer 0
       else previous.functions called globals inputs
-    procedures := fun called globals inputs =>
+    procedures := fun called world globals inputs =>
       if called = identity then
         match body.signature with
         | .function _ => (globals, [])
         | .procedure _ =>
-          let result := body.total schema .static globals inputs
+          let result := body.total schema world globals inputs
           (result.1, result.2.outputs)
-      else previous.procedures called globals inputs }
+      else previous.procedures called world globals inputs }
   ⟨environment, library.effects ++ [⟨body.signature, body.effects⟩], library.nextProcedure (body.procedureEntry schema)⟩
 
 theorem Body.extend_previous (body : Body) (schema : StateSchema) (library : RoutineLibrary)
@@ -38,7 +38,7 @@ theorem Body.extend_previous (body : Body) (schema : StateSchema) (library : Rou
       (body.extend schema library).environment.procedures identity = library.environment.procedures identity := by
   have apart : identity ≠ library.environment.signatures.length + 1 := by omega
   exact ⟨by funext globals inputs; simp only [extend, apart, ↓reduceIte],
-    by funext globals inputs; simp only [extend, apart, ↓reduceIte]⟩
+    by funext world globals inputs; simp only [extend, apart, ↓reduceIte]⟩
 
 theorem Body.extend_procedures {body : Body} {schema : StateSchema} {library : RoutineLibrary}
     (previous : library.ValidProcedures schema) (valid : schema.Valid)
@@ -77,14 +77,14 @@ theorem Body.extend_typed {body : Body} {schema : StateSchema} {library : Routin
       change signature.result.Contains (if identity = _ then _ else _)
       simp only [current, ↓reduceIte, ← equal]
       exact singleton_result_contains returned
-  · intro identity signature found globals fit inputs args
+  · intro identity signature found world worldFits globals fit inputs args
     rcases lookupRoutine_append (earlier := library.environment.signatures) (item := body.signature) found with
       ⟨old, known⟩ | ⟨current, equal⟩
     · have apart : identity ≠ library.environment.signatures.length + 1 := by omega
-      simpa only [extend, apart, ↓reduceIte] using previous.procedures identity signature known globals fit inputs args
+      simpa only [extend, apart, ↓reduceIte] using previous.procedures identity signature known world worldFits globals fit inputs args
     · have permitted : ArgumentsFit body.signature.inputTypes inputs := by
         simpa only [← equal, RoutineSignature.inputTypes] using args
-      have returned := (body.total_reached valid covered sound writes locality World.static_fits fit permitted).2
+      have returned := (body.total_reached valid covered sound writes locality worldFits fit permitted).2
       simpa only [extend, current, ↓reduceIte, ← equal, RoutineSignature.outputTypes] using And.intro returned.1 returned.2.1
 
 theorem Body.extend_localOn (body : Body) {schema : StateSchema} {library : RoutineLibrary}
@@ -96,15 +96,15 @@ theorem Body.extend_localOn (body : Body) {schema : StateSchema} {library : Rout
   constructor
   · constructor
     · simp [extend, previous.footprints.1]
-    · intro identity routine found globals inputs
+    · intro identity routine found world globals inputs
       rcases lookupRoutine_append (earlier := library.effects) (item := summary) found with
         ⟨old, known⟩ | ⟨current, rfl⟩
       · have apart : identity ≠ library.environment.signatures.length + 1 := by omega
-        simpa only [extend, apart, ↓reduceIte] using previous.footprints.2 identity routine known globals inputs
+        simpa only [extend, apart, ↓reduceIte] using previous.footprints.2 identity routine known world globals inputs
       · have current : identity = library.environment.signatures.length + 1 := by omega
         cases kind : body.signature with
         | function => simpa only [extend, current, ↓reduceIte, kind] using changesOnly_refl body.effects.writes globals
-        | procedure => simpa only [extend, current, ↓reduceIte, kind] using body.total_changes schema .static globals inputs
+        | procedure => simpa only [extend, current, ↓reduceIte, kind] using body.total_changes schema world globals inputs
   · intro identity routine found left right inputs same
     rcases lookupRoutine_append (earlier := library.effects) (item := summary) found with
       ⟨old, known⟩ | ⟨current, rfl⟩
@@ -116,16 +116,16 @@ theorem Body.extend_localOn (body : Body) {schema : StateSchema} {library : Rout
         simpa only [extend, current, ↓reduceIte, kind] using
           congrArg (fun value : Return => value.outputs.headD (.integer 0)) (body.total_local .static valid covered inputs same).1
       | procedure => simp only [extend, current, ↓reduceIte, kind]
-  · intro identity routine found left right inputs same
+  · intro identity routine found world left right inputs same
     rcases lookupRoutine_append (earlier := library.effects) (item := summary) found with
       ⟨old, known⟩ | ⟨current, rfl⟩
     · have apart : identity ≠ library.environment.signatures.length + 1 := by omega
-      simpa only [extend, apart, ↓reduceIte] using previous.procedures identity routine known left right inputs same
+      simpa only [extend, apart, ↓reduceIte] using previous.procedures identity routine known world left right inputs same
     · have current : identity = library.environment.signatures.length + 1 := by omega
       cases kind : body.signature with
       | function => simpa only [extend, current, ↓reduceIte, kind] using And.intro (rfl : ([] : List ScalarFunctions.Value) = []) same
       | procedure =>
-        have agree := body.total_local .static valid covered inputs same
+        have agree := body.total_local world valid covered inputs same
         simpa only [extend, current, ↓reduceIte, kind] using
           And.intro (congrArg Return.outputs agree.1) agree.2
 

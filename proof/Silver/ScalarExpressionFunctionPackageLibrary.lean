@@ -69,14 +69,14 @@ def PackageFunction.extend (f : PackageFunction) (schema : StateSchema) (library
     signatures := previous.signatures ++ [.function f.signature]
     functions := fun id globals inputs =>
       if id = next then f.total schema globals inputs else previous.functions id globals inputs
-    procedures := fun id globals inputs =>
-      if id = next then (globals, []) else previous.procedures id globals inputs }
+    procedures := fun id world globals inputs =>
+      if id = next then (globals, []) else previous.procedures id world globals inputs }
   ⟨environment, library.effects ++ [⟨.function f.signature, f.effects⟩], library.nextProcedure none⟩
 
 theorem PackageFunction.extend_previous (f : PackageFunction) (schema : StateSchema) (library : RoutineLibrary)
-    {id : Nat} (earlier : id ≤ library.environment.signatures.length) (globals : Frame) (inputs : List Value) :
+    {id : Nat} (earlier : id ≤ library.environment.signatures.length) (world : ScalarProcedures.World) (globals : Frame) (inputs : List Value) :
     (f.extend schema library).environment.functions id globals inputs = library.environment.functions id globals inputs ∧
-      (f.extend schema library).environment.procedures id globals inputs = library.environment.procedures id globals inputs := by
+      (f.extend schema library).environment.procedures id world globals inputs = library.environment.procedures id world globals inputs := by
   have apart : id ≠ library.environment.signatures.length + 1 := by omega
   simp only [extend, apart, ↓reduceIte, and_self]
 
@@ -101,11 +101,11 @@ theorem PackageFunction.extend_typed {f : PackageFunction} {schema : StateSchema
       simpa only [extend, different, ↓reduceIte] using typed.functions id signature previous globals fit inputs args
     · cases equal
       simpa only [extend, current, ↓reduceIte] using (total_reached valid covered localOn sound fit args).2
-  · intro id signature found globals fit inputs args
+  · intro id signature found world worldFits globals fit inputs args
     rcases lookupRoutine_append (earlier := library.environment.signatures) (item := .function f.signature) found with
       ⟨old, previous⟩ | ⟨_, impossible⟩
     · have different : id ≠ library.environment.signatures.length + 1 := by omega
-      simpa only [extend, different, ↓reduceIte] using typed.procedures id signature previous globals fit inputs args
+      simpa only [extend, different, ↓reduceIte] using typed.procedures id signature previous world worldFits globals fit inputs args
     · contradiction
 
 theorem PackageFunction.extend_localOn (f : PackageFunction) (schema : StateSchema) {library : RoutineLibrary}
@@ -116,11 +116,11 @@ theorem PackageFunction.extend_localOn (f : PackageFunction) (schema : StateSche
   constructor
   · constructor
     · simp [extend, prior.footprints.1]
-    · intro id routine found globals inputs
+    · intro id routine found world globals inputs
       rcases lookupRoutine_append (earlier := library.effects) (item := summary) found with
         ⟨old, known⟩ | ⟨current, rfl⟩
       · have apart : id ≠ library.environment.signatures.length + 1 := by omega
-        simpa only [extend, apart, ↓reduceIte] using prior.footprints.2 id routine known globals inputs
+        simpa only [extend, apart, ↓reduceIte] using prior.footprints.2 id routine known world globals inputs
       · have next : id = library.environment.signatures.length + 1 := by omega
         simpa only [extend, next, ↓reduceIte] using changesOnly_refl summary.effects.writes globals
   · intro id routine found left right inputs same
@@ -131,11 +131,11 @@ theorem PackageFunction.extend_localOn (f : PackageFunction) (schema : StateSche
     · have next : id = library.environment.signatures.length + 1 := by omega
       have reads : EqualOn f.reads left right := by simpa only [summary, effects, Effects.cells, List.append_nil] using same
       simp only [extend, next, ↓reduceIte, total, f.captured_agrees schema reads]
-  · intro id routine found left right inputs same
+  · intro id routine found world left right inputs same
     rcases lookupRoutine_append (earlier := library.effects) (item := summary) found with
       ⟨old, known⟩ | ⟨current, rfl⟩
     · have apart : id ≠ library.environment.signatures.length + 1 := by omega
-      simpa only [extend, apart, ↓reduceIte] using prior.procedures id routine known left right inputs same
+      simpa only [extend, apart, ↓reduceIte] using prior.procedures id routine known world left right inputs same
     · have next : id = library.environment.signatures.length + 1 := by omega
       simpa only [extend, next, ↓reduceIte] using And.intro (rfl : ([] : List Value) = []) same
 

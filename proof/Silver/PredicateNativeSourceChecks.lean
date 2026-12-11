@@ -9,6 +9,7 @@ public import Silver.ScalarCallNativeInput
 public import Silver.PredicateFlowReaders
 public import Silver.ScalarFlowWrapperSource
 public import Silver.PredicateNativeScalarHelpers
+public import Silver.PredicateValidityOperationSource
 public import Silver.SourceDeclarations
 
 @[expose] public section
@@ -142,8 +143,7 @@ structure Checked (tokens : List String) : Prop where
   character : ScalarFunctions.Occurrence.Mixed.ConditionNative.CharacterChecked tokens
   conditionModels : ScalarFunctions.Occurrence.Mixed.ConditionNative.RelationModelsChecked tokens
   conditionTail : ScalarFunctions.Occurrence.Mixed.ConditionNative.TailChecked tokens
-  validityCallWord : Source.declaration "validity_call_word" tokens =
-    some ["constant", "string", ":=", "\"input_is_valid\""]
+  validityLookup : OperationLookup.ValiditySource tokens
   chain_kind_declaration : typeDeclaration "chain_kind" tokens = some chain_kind_declaration
   flow : FlowSourceBridge.Checked tokens
   readers : ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers.Checked tokens

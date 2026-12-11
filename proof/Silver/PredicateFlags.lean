@@ -68,6 +68,6 @@ theorem form_flags {text : Source} {form : Form} {events : List Event} {items : 
     footer (bodyScan text form).assigned (bodyScan text form).output bodyAbsorbs flag
   rw [finalFlags, bodyEq]
   have observed := body_flags parsed.statements flag
-  cases flag <;> simpa only [Flag.scanObserve, Flag.observe, bodyOf, expandBody] using observed
+  cases flag <;> simpa only [Flag.scanObserve, Flag.observe, bodyOf, bodyFor, expandBody] using observed
 
 end Silver.Predicate

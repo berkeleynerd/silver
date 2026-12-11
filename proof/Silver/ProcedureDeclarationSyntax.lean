@@ -268,7 +268,7 @@ def modelCalls : Calls
   | .procedureBody => procedureBodyAt
   | .procedureDeclaration => procedureDeclarationAt
   | .readBody => fun text context scan stop functions procedures => Predicate.readBody text context.model scan stop functions procedures
-  | .initialFlow => fun context => Predicate.ActiveFlow.initial context.scalarNames (Predicate.initialFacts context.model.hasArguments)
+  | .initialFlow => fun context => Predicate.ActiveFlow.initial context.scalarNames (Predicate.initialFacts context.model.argumentEffectsAllowed)
   | .skip => skipAt
   | .nameAfter => nameAfter
   | .nameIs => fun text first after word => Named.nameIs text first after (word.toList.map Char.toNat)

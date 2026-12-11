@@ -14,7 +14,8 @@ set_option maxHeartbeats 10000000
 /-- Check the Integer marker and current forwarding declarations on their source parts
 before requiring their unique extraction from the complete authoritative file. -/
 theorem part_checked : Checked
-    (Output.SourceShape.outputImplementationPart4 ++ Output.SourceShape.outputImplementationPart5) := by
+    (Output.SourceShape.outputImplementationPart3 ++ Output.SourceShape.outputImplementationPart4 ++
+      Output.SourceShape.outputImplementationPart5) := by
   constructor <;> decide +kernel
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative.FlowWrappers

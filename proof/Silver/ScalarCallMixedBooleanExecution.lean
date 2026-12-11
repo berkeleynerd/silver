@@ -51,20 +51,20 @@ theorem checkedBoolean_main {file : OriginalFile} {ctx : Predicate.ParseContext}
     (fun _ _ selected _ => selectedBodies_sound locals safe execution.globals selected _) accepted
     ⟨trivial, execution.state, _, execution.next, execution.scalars⟩
 
-theorem checkedBoolean_package {file : OriginalFile} {ctx : Predicate.ParseContext} {catalog defs packages schema p flow checked}
+theorem checkedBoolean_package {world : ScalarProcedures.World} {file : OriginalFile} {ctx : Predicate.ParseContext} {catalog defs packages schema p flow checked}
     {g : Grammar file.prefixBytes BooleanOperand} {before reached : SharedState} {layout : FrameLayout} {ordinary}
     (started : file.first ≤ p) (bounded : p ≤ file.prefixBytes.length + 1) (source : g.Original (callerAt ctx) ExpressionActual.boolean)
     (locals : DefinitionsChecked [] defs) (safe : SummaryRoutinesSafeFrom schema .empty packages)
     (accepted : checkBoolean g (callerAt ctx) (selectedBodies catalog defs packages (initialState schema)) p flow = some checked)
-    (closed : ctx.names.shape = Bindings.emptyShape) (execution : SharedStepSound schema layout ctx.analysis flow before reached ordinary) :
+    (closed : ctx.names.shape = Bindings.emptyShape) (execution : SharedStepSound schema layout ctx.analysis flow before reached ordinary world) :
     g.At p checked.original ∧ Facts file (callerAt ctx) ExpressionActual.boolean p checked.original ∧
-      ∃ value, checked.evaluate (callerAt ctx) (selectedBodies catalog defs packages reached.globals) (scalarState (reached.view layout)) =
-        some value ∧ (callerAt ctx).Allows (checked.flows value) (scalarState (reached.view layout)) := by
+      ∃ value, checked.evaluate (callerAt ctx) (selectedBodies catalog defs packages reached.globals) (scalarState (reached.view layout) world) =
+        some value ∧ (callerAt ctx).Allows (checked.flows value) (scalarState (reached.view layout) world) := by
   apply checkedBoolean_sound started bounded source (selectedBodies_declarations catalog defs packages (initialState schema) reached.globals)
     (fun _ _ selected _ => selectedBodies_sound locals safe execution.globals selected _) accepted
   refine ⟨trivial, ?_, false, execution.allowed⟩
-  change Bindings.Fits ctx.names.shape [] Bindings.emptyValues
+  change Bindings.Fits ctx.names.shape world.input Bindings.emptyValues
   rw [closed]
-  exact Bindings.empty_fits []
+  exact Bindings.empty_fits world.input
 
 end Silver.ScalarFunctions.Occurrence.Mixed

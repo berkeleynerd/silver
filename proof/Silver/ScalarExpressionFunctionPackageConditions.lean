@@ -17,7 +17,7 @@ theorem inherited_conditions {text : Source} {ctx : ParseContext} {facts} (close
     (tv : Compose.Expressions.ValidText text) (nv : Compose.Expressions.ValidNames text ctx.names) (stage : ConditionStage) :
     GrammarShape (inheritedConditions stage text ctx facts tv nv) booleanScalar := by
   rintro p v ⟨condition, result, source, _, rfl⟩
-  refine ⟨existing_condition ?_, entries_nil⟩
+  refine ⟨existing_condition (validityAllowed := ctx.procedureEffects) ?_, entries_nil⟩
   cases stage with
   | primary => exact primary_source_scalar closed source
   | relation => exact relation_source_scalar closed source

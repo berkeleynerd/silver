@@ -119,7 +119,7 @@ theorem checked_initial_main {file : OriginalFile} {ctx catalog mask} {g : Input
   checked_with_frame started bounded fileValid operands localChecked valid forms packages accepted (initialState schema)
     (initialState_fits valid) _ ⟨trivial, bindings, _, incoming⟩
 
-theorem checked_after_package {file : OriginalFile} {ctx catalog mask} {g : InputGrammar file.prefixBytes ReadExpression}
+theorem checked_after_package {world : ScalarProcedures.World} {file : OriginalFile} {ctx catalog mask} {g : InputGrammar file.prefixBytes ReadExpression}
     {defs routines schema library p kind flow checked} {reached before : SharedState} {layout : FrameLayout} {ordinary}
     (started : file.first ≤ p) (bounded : p ≤ file.prefixBytes.length + 1) (fileValid : file.Valid)
     (operands : ∀ formal start value, g.At formal start value → PayloadFacts file (callerAt ctx) start value)
@@ -127,14 +127,14 @@ theorem checked_after_package {file : OriginalFile} {ctx catalog mask} {g : Inpu
     (forms : ∀ entry ∈ routines, entry.Form schema) (packages : checkPhasedLibrary schema routines = some library)
     (accepted : checkWrittenCall file ctx catalog mask g.read defs routines schema p kind flow = some checked)
     (closed : ctx.names.shape = Bindings.emptyShape)
-    (execution : SharedStepSound schema layout ctx.analysis flow before reached ordinary) :
+    (execution : SharedStepSound schema layout ctx.analysis flow before reached ordinary world) :
     WrittenCallAt file.text ctx catalog mask g p kind checked.original ∧
-      ∃ value, checked.evaluate file ctx defs routines p kind reached.globals (scalarState (reached.view layout)) = some value ∧
+      ∃ value, checked.evaluate file ctx defs routines p kind reached.globals (scalarState (reached.view layout) world) = some value ∧
         checked.domain.Contains value := by
   apply checked_with_frame started bounded fileValid operands localChecked valid forms packages accepted _ execution.globals
   refine ⟨trivial, ?_, false, execution.allowed⟩
-  change Bindings.Fits ctx.names.shape [] Bindings.emptyValues
+  change Bindings.Fits ctx.names.shape world.input Bindings.emptyValues
   rw [closed]
-  exact Bindings.empty_fits []
+  exact Bindings.empty_fits world.input
 
 end Silver.ScalarFunctions.Occurrence

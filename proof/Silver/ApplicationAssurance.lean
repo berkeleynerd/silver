@@ -22,8 +22,11 @@ theorem environmentFor_valid {schema : StateSchema} {entries : List RoutineEntry
     (schemaValid : schema.Valid) (forms : ∀ entry ∈ entries, entry.Form schema)
     (built : Packages.checkLibrary schema entries = some library)
     (functionValid : functions.Valid) (procedureValid : procedures.Valid) :
-    (environmentFor functions procedures library).Valid schema :=
-  ⟨functionValid, procedureValid, (Packages.checkLibrary_sound schemaValid forms built).1⟩
+    (environmentFor functions procedures library).Valid schema := by
+  have typed := (Packages.checkLibrary_sound schemaValid forms built).1
+  have stable := Packages.buildLibraryFrom_sameValidity Packages.SharedEnvironment.empty_sameValidity
+    (Packages.checkLibraryFrom_build built)
+  exact ⟨functionValid, procedureValid, typed.applicationTypes stable⟩
 
 def obligations (schema : StateSchema) (entries : List RoutineEntry) (environment : Environment)
     (shape : Shape) (analysis : Integer.Analysis) (before : Flow)

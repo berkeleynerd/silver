@@ -1,6 +1,6 @@
 module
 
-public import Silver.PackageLibrarySafety
+public import Silver.ApplicationPackageWorlds
 
 @[expose] public section
 
@@ -107,21 +107,27 @@ def Environment.functionsAt (environment : Environment) (globals : Frame) : Scal
       (originalIndex RoutineSignature.functionSignature environment.packages.signatures
         (identity - environment.localFunctions.signatures.length)) globals inputs⟩
 
-def Environment.invokeProcedure (environment : Environment) (globals : Frame)
-    (identity : Nat) (inputs : List Value) : Frame × List Value :=
-  if identity ≤ environment.localProcedures.signatures.length
+/-- The retained scalar grammar has no event-producing instruction. Both
+parts of its installed return come from the same successful call. -/
+def scalarProcedureReturn (result : Frame × List Value) : Frame × ScalarProcedures.Return :=
+  (result.1, ⟨result.2, []⟩)
+
+def Environment.invokeProcedure (environment : Environment) (world : ScalarProcedures.World) (globals : Frame)
+    (identity : Nat) (inputs : List Value) : Frame × ScalarProcedures.Return :=
+  scalarProcedureReturn <| if identity ≤ environment.localProcedures.signatures.length
   then (globals, environment.localProcedures.values identity inputs)
   else environment.packages.procedures
     (originalIndex RoutineSignature.procedureSignature environment.packages.signatures
-      (identity - environment.localProcedures.signatures.length)) globals inputs
+      (identity - environment.localProcedures.signatures.length)) world globals inputs
 
-def Environment.proceduresAt (environment : Environment) (globals : Frame) : ScalarProcedures.Environment :=
-  ⟨environment.procedureSignatures, fun identity inputs => (environment.invokeProcedure globals identity inputs).2⟩
+def Environment.proceduresAt (environment : Environment) (world : ScalarProcedures.World)
+    (globals : Frame) : ScalarProcedures.Environment :=
+  ⟨environment.procedureSignatures, fun identity inputs => (environment.invokeProcedure world globals identity inputs).2.outputs⟩
 
 structure Environment.Valid (schema : StateSchema) (environment : Environment) : Prop where
   functions : environment.localFunctions.Valid
   procedures : environment.localProcedures.Valid
-  packages : environment.packages.Typed schema
+  packages : environment.packages.ApplicationTypes schema
 
 theorem Environment.functionsAt_valid {schema : StateSchema} {environment : Environment} {globals : Frame}
     (valid : environment.Valid schema) (fitting : schema.Fits globals) :
@@ -137,28 +143,28 @@ theorem Environment.functionsAt_valid {schema : StateSchema} {environment : Envi
     simpa only [functionsAt, show ¬identity ≤ environment.localFunctions.signatures.length by omega,
       ↓reduceIte] using returned
 
-theorem Environment.invokeProcedure_valid {schema : StateSchema} {environment : Environment} {globals : Frame}
+theorem Environment.invokeProcedure_valid {schema : StateSchema} {environment : Environment} {world : ScalarProcedures.World} {globals : Frame}
     {identity : Nat} {signature : ScalarProcedures.Signature} {inputs : List Value}
     (valid : environment.Valid schema) (fitting : schema.Fits globals)
     (found : ScalarProcedures.lookup environment.procedureSignatures identity = some signature)
     (inputsFit : ArgumentsFit (ScalarProcedures.inputTypes signature.formals) inputs) :
-    schema.Fits (environment.invokeProcedure globals identity inputs).1 ∧
+    schema.Fits (environment.invokeProcedure world globals identity inputs).1 ∧
       ArgumentsFit (ScalarProcedures.outputTypes signature.formals)
-        (environment.invokeProcedure globals identity inputs).2 := by
+        (environment.invokeProcedure world globals identity inputs).2.outputs := by
   rcases lookupRoutine_concat found with ⟨left, known⟩ | ⟨right, known⟩
-  · simpa only [invokeProcedure, left, ↓reduceIte] using
+  · simpa only [invokeProcedure, scalarProcedureReturn, left, ↓reduceIte] using
       And.intro fitting (valid.procedures identity signature known inputs inputsFit)
   · obtain ⟨routine, original, selected⟩ := lookupRoutine_originalIndex known
     have kind : routine = .procedure signature := by
       cases routine <;> simp_all [RoutineSignature.procedureSignature]
     subst routine
-    have returned := valid.packages.procedures _ signature original globals fitting inputs inputsFit
-    simpa only [invokeProcedure, show ¬identity ≤ environment.localProcedures.signatures.length by omega,
+    have returned := valid.packages.procedures _ signature original world globals fitting inputs inputsFit
+    simpa only [invokeProcedure, scalarProcedureReturn, show ¬identity ≤ environment.localProcedures.signatures.length by omega,
       ↓reduceIte] using returned
 
-theorem Environment.proceduresAt_valid {schema : StateSchema} {environment : Environment} {globals : Frame}
+theorem Environment.proceduresAt_valid {schema : StateSchema} {environment : Environment} {world : ScalarProcedures.World} {globals : Frame}
     (valid : environment.Valid schema) (fitting : schema.Fits globals) :
-    (environment.proceduresAt globals).Valid := by
+    (environment.proceduresAt world globals).Valid := by
   intro identity signature found inputs inputsFit
   exact (environment.invokeProcedure_valid valid fitting found inputsFit).2
 

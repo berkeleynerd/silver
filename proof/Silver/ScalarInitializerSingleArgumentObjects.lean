@@ -45,95 +45,29 @@ theorem Acquisition.noString {file : OriginalFile} {s bytes arguments} (source :
   have parsed := (textGrammar_original bound typed.parsed).source
   exact operation_not_text parsed (by simpa only [textObjectContext, initializationContext, contextOf, contextFor] using empty) bound source.valueHead
 
-private theorem typePosition {text s} (source : Acquisition text s) :
-    scalarDeclarationTypeFirst text s = skipAt text (declarationConstantAfter text s) := by
-  exact congrArg (skipAt text) (ite_eq_left source.constant)
-
-private theorem typeHead_other {text s} (source : Acquisition text s) (word : String) (length : 0 < word.toList.length)
-    (different : (word.toList[0]'length).toNat ≠ 115) : fixedAfter text (declarationConstantAfter text s) word true = 0 := by
-  apply Classical.byContradiction
-  intro present
-  exact different ((fixedHead (fixedAfter_result_bound text _ "constant" true (by decide)) length present).symm.trans source.typeHead)
-
-private theorem typeAt_other {text s} (source : Acquisition text s) (word : String) (length : 0 < word.toList.length)
-    (different : (word.toList[0]'length).toNat ≠ 115) : fixedAfter text (scalarDeclarationTypeFirst text s) word true = 0 := by
-  have bound : declarationConstantAfter text s ≤ text.length + 1 := fixedAfter_result_bound text (declarationColonAfter text s) "constant" true (by decide)
-  rw [typePosition source, fixedAfter_skipped bound]
-  exact typeHead_other source word length different
-
-private theorem characterTypePresent {text s args parts} (accepted : characterDeclarationRejected text s args parts = false) :
-    parts.typeAfter ≠ 0 := by
-  intro zero
-  simp [characterDeclarationRejected, zero] at accepted
-
 theorem Acquisition.noCharacter {file : OriginalFile} {s r arguments} (source : Acquisition file.prefixBytes s) {before ctx scope integers} :
     readTextObject file arguments s before ctx scope .character integers ≠ some r := by
   intro accepted
   have typed := readTextObject_iff.mp accepted
-  exact (characterTypePresent typed.accepted.1) (typeAt_other source "character" (by decide) (by decide))
-
-private theorem booleanTypePresent {text s args parts} (accepted : booleanDeclarationReady text s args parts = true) :
-    parts.typeAfter ≠ 0 := by
-  simp only [booleanDeclarationReady, Bool.and_eq_true, decide_eq_true_eq, and_assoc] at accepted
-  exact accepted.2.1
+  exact source.noCharacterHeader typed.accepted.1 rfl
 
 theorem Acquisition.noBoolean {file : OriginalFile} {s r arguments} (source : Acquisition file.prefixBytes s) {before ctx scope booleans} :
     readBooleanDeclaration file arguments s before ctx scope booleans ≠ some r := by
   intro accepted
-  exact (booleanTypePresent (readBooleanDeclaration_iff.mp accepted).ready) (typeAt_other source "boolean" (by decide) (by decide))
-
-private theorem bareFirst {text p} (r : QualifiedNames.Reference) (read : QualifiedNames.At text p r)
-    (bare : r.qualifierFirst = 0) : r.first = skipAt text p := by
-  cases read with
-  | bare => rfl
-  | qualified positive _ _ _ _ => exact False.elim ((Nat.ne_of_gt positive) bare)
-
-private theorem builtinTypeFirst {text s p result} (typed : ScalarTypeAt text s p result)
-    (empty : s.subtypeNames.items = []) : lowercase (Cursor.byteAt text (skipAt text p)) = 105 := by
-  have absent (a b q r : Nat) : IntegerSubtypes.lookup text s.subtypeNames a b q r = 0 := by
-    have bound := IntegerSubtypes.lookup_bound text s.subtypeNames a b q r
-    rw [empty] at bound
-    exact Nat.eq_zero_of_le_zero bound
-  cases typed with
-  | integer firstEq afterEq bare _ advances _ _ _ _ _ _ _ _ _ spelled =>
-    have forward : (QualifiedNames.read text p).after ≠ 0 := by omega
-    have first := firstEq.trans (bareFirst _ (QualifiedNames.read_sound text p forward) bare)
-    have bytes := (Bool.and_eq_true_iff.mp spelled).2
-    have head := of_decide_eq_true bytes ⟨0, by decide⟩
-    rw [Nat.add_zero, first] at head
-    exact head
-  | named _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ found positive =>
-    exact False.elim (positive (found.trans (absent ..)))
-  | qualified _ _ _ _ found positive => exact False.elim (positive (found.trans (absent ..)))
+  exact source.noBooleanHeader arguments (readBooleanDeclaration_iff.mp accepted).ready
 
 theorem Acquisition.noInteger {file : OriginalFile} {s r arguments} (source : Acquisition file.prefixBytes s)
     (empty : s.subtypeNames.items = []) {before ctx scope integers} :
     readIntegerDeclaration file arguments s before ctx scope integers ≠ some r := by
   intro accepted
   have original := readIntegerDeclaration_iff.mp accepted
-  have typed := (IntegerHeader.constraint_source (original.header ▸ original.visible)).typeMark
-  have builtin := builtinTypeFirst typed empty
-  rw [typePosition source, skipAt_idempotent] at builtin
-  have stringByte := source.typeHead
-  omega
+  exact source.noIntegerHeader empty (IntegerHeader.constraint_source (original.header ▸ original.visible)).typeMark
 
 theorem Acquisition.noArray {file : OriginalFile} {s r arguments} (source : Acquisition file.prefixBytes s)
     (empty : s.arrayNames.types = []) {before ctx scope integers booleans} :
     readArrayDeclaration file arguments s before ctx scope integers booleans ≠ some r := by
   intro accepted
-  let text := file.prefixBytes
-  let parts := arrayDeclarationParts text s
-  have noArray : parts.arrayAfter = 0 := by
-    change fixedAfter text (if declarationConstantAfter text s ≠ 0 then declarationConstantAfter text s else declarationColonAfter text s) "array" true = 0
-    rw [ite_eq_left source.constant]
-    exact typeHead_other source "array" (by decide) (by decide)
-  have emptyLookup (first after : Nat) : ArrayBindings.lookupType text s.arrayNames.types first after = 0 := by
-    simp only [empty, ArrayBindings.lookupType, List.length_nil, ArrayBindings.lookupTypeFrom]
-  have noNamed (p : Nat) : arrayTypeAt text s p = 0 := by
-    simp only [arrayTypeAt, emptyLookup, ite_self]
-  have noType : parts.typeId = 0 := noNamed _
-  have denyInt : ¬ ArrayDeclarationReady text s arguments parts := fun h => h.2.2.1 ⟨noArray, noType⟩
-  have denyBool : ¬ BooleanArrayDeclarationReady text s arguments parts := fun h => h.2.2.1 ⟨noArray, noType⟩
+  obtain ⟨denyInt, denyBool⟩ := source.noArrayHeaders empty arguments
   have fail : readArrayDeclaration file arguments s before ctx scope integers booleans = none := by
     unfold readArrayDeclaration
     dsimp only

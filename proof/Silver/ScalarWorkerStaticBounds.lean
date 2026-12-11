@@ -150,7 +150,7 @@ theorem subtype_context_prefixes (lib : PhysicalLibrary) (text : Source) (scan :
       generalize subtypeDeclarationParts text scan.state = parts at zero ⊢
       split at zero
       · rename_i rejected
-        exact if_pos rejected
+        exact ite_eq_left rejected
       · rename_i allowed
         change parts.following = 0 at zero
         simp [zero] at allowed

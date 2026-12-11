@@ -25,7 +25,7 @@ theorem procedurePrefixStep_model (text : Source) (readFrame frame : ParserState
     Frame.locals, Locals.set, modelCalls, Field.get, StateField.set, Token.shell,
     tokenAfter, ShellToken.symbol, procedurePrefixStep,
     Bool.or_eq_true, or_assoc, nativeContextOf, Predicate.Native.Context.ofScan, Predicate.Native.Context.model,
-    Predicate.contextOf, Predicate.contextFor]
+    Predicate.contextOf, Predicate.contextFor, Predicate.ParseContext.argumentEffectsAllowed]
 
 /-- Recursive calls stay arbitrary in these equations. Their meanings follow
 later by induction from the exact native domains and checked callee contracts. -/

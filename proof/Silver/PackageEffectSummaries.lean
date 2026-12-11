@@ -192,30 +192,31 @@ inferred write footprint contains them. Both cases are proved by execution. -/
 theorem execute_local_summary {environment : SharedEnvironment} {earlier : EffectEnvironment}
     (previous : environment.LocalOn earlier) {definition : RoutineDefinition} {effects summary : Effects}
     (inferred : definition.inferEffects earlier = some effects) (included : Included effects summary)
-    {first second : Frame} (same : EqualOn summary.cells first second) (inputs : List ScalarFunctions.Value) :
-    (definition.execute environment second inputs).2 = (definition.execute environment first inputs).2 ∧
-      EqualOn summary.cells (definition.execute environment first inputs).1
-        (definition.execute environment second inputs).1 := by
-  have precise := definition.execute_local previous inferred (same.mono included.cells) inputs
+    {first second : Frame} (same : EqualOn summary.cells first second) (world : ScalarProcedures.World)
+    (inputs : List ScalarFunctions.Value) :
+    (definition.execute environment world second inputs).2 = (definition.execute environment world first inputs).2 ∧
+      EqualOn summary.cells (definition.execute environment world first inputs).1
+        (definition.execute environment world second inputs).1 := by
+  have precise := definition.execute_local previous inferred (same.mono included.cells) world inputs
   exact ⟨precise.1, same.after_call precise.2
-    (definition.execute_changes previous.footprints inferred first inputs)
-    (definition.execute_changes previous.footprints inferred second inputs)⟩
+    (definition.execute_changes previous.footprints inferred world first inputs)
+    (definition.execute_changes previous.footprints inferred world second inputs)⟩
 
 theorem append_respects_summary {environment : SharedEnvironment} {earlier : EffectEnvironment}
     (previous : environment.RespectsEffects earlier) {definition : RoutineDefinition} {effects summary : Effects}
     (inferred : definition.inferEffects earlier = some effects) (included : Included effects summary) :
     (environment.append definition).RespectsEffects (earlier ++ [⟨definition.signature, summary⟩]) := by
   refine ⟨by simp [SharedEnvironment.append, previous.1], ?_⟩
-  intro identity routine found globals inputs
+  intro identity routine found world globals inputs
   rcases lookupRoutine_append found with ⟨old, known⟩ | ⟨current, rfl⟩
   · have apart : identity ≠ environment.signatures.length + 1 := by rw [previous.1, List.length_map]; omega
-    simpa [SharedEnvironment.append, apart] using previous.2 identity routine known globals inputs
+    simpa [SharedEnvironment.append, apart] using previous.2 identity routine known world globals inputs
   · have same : identity = environment.signatures.length + 1 := by simpa [previous.1] using current
     cases kind : definition.signature with
     | function => simpa [SharedEnvironment.append, same, kind] using changesOnly_refl summary.writes globals
     | procedure =>
         simpa [SharedEnvironment.append, same, kind] using changesOnly_mono included.writes
-          (definition.execute_changes previous inferred globals inputs)
+          (definition.execute_changes previous inferred world globals inputs)
 
 /-- Keep the native summary table at the original declaration-order identity.
 No checker or source-call transport to an inferred-effect table is necessary. -/
@@ -235,17 +236,17 @@ theorem append_local_summary {environment : SharedEnvironment} {earlier : Effect
       | function =>
           simp only [SharedEnvironment.append, current, ↓reduceIte, kind]
           exact congrArg (fun values => values.headD (.integer 0))
-            (execute_local_summary previous inferred included same inputs).1
+            (execute_local_summary previous inferred included same .static inputs).1
       | procedure => simp [SharedEnvironment.append, current, kind]
-  · intro identity routine found first second inputs same
+  · intro identity routine found world first second inputs same
     rcases lookupRoutine_append found with ⟨old, known⟩ | ⟨current, rfl⟩
     · have apart : identity ≠ environment.signatures.length + 1 := by
         rw [previous.footprints.1, List.length_map]; omega
-      simpa [SharedEnvironment.append, apart] using previous.procedures identity routine known first second inputs same
+      simpa [SharedEnvironment.append, apart] using previous.procedures identity routine known world first second inputs same
     · have current : identity = environment.signatures.length + 1 := by
         simpa [previous.footprints.1] using current
       cases kind : definition.signature with
       | function => simpa [SharedEnvironment.append, current, kind] using And.intro (rfl : ([] : List ScalarFunctions.Value) = []) same
-      | procedure => simpa [SharedEnvironment.append, current, kind] using execute_local_summary previous inferred included same inputs
+      | procedure => simpa [SharedEnvironment.append, current, kind] using execute_local_summary previous inferred included same world inputs
 
 end Silver.Packages.EffectSummaries

@@ -1,19 +1,21 @@
 # Logical operations
 
-**Candidate: proofs likely to discharge automatically.** The only checks are Bronze-level initialization and data flow of two in-mode Boolean parameters; Boolean operators and literal output cannot raise a run-time error, so everything discharges trivially.
+**Candidate: proofs likely to discharge automatically.** The two-input printing procedure covers the task's full Boolean domain. Each of its four labelled lines matched the independently computed truth table in the focused original-source application run.
 
-Position 128 in the [progression](../../progression.md#stage-5), in stage 5.
+Position 79 in the [progression](../../progression.md#stage-1), in stage 1.
 
 ## Approach
 
-A nested procedure Print_Logic (A, B : in Boolean) evaluates A and B, A or B, A xor B and not A, and for each one an if/else chooses between two fixed String literals such as "A and B is TRUE" and "A and B is FALSE" to pass to Put_Line. Main calls Print_Logic four times with the embedded literal pairs (True, True), (True, False), (False, True) and (False, False), first printing a header line for each pair the same way. About 45 lines.
+Logical_Operations takes two Boolean inputs A and B. It calls the earlier Show_Boolean procedure to print both inputs and the results of A and B, A or B, not A and A xor B. Main calls it with (False, False), (False, True), (True, False) and (True, True). About 36 lines.
 
 ## Language surface recorded by this assessment
 
-Boolean objects and procedures.
+Scalar Boolean objects and expressions, Put without a newline and local and package procedure runtime effects.
 
 ## External effects
 
-- **console output** (allowed): The results of and, or, xor and not are printed with Silver_IO.Put_Line.
+- **console output** (allowed): Logical_Operations labels its two Boolean operands and four results. Show_Boolean writes each value with Put, and Put_Line ends each line.
 
-Assessed on 2026-10-15 against page revision 412885 of the [task](https://rosettacode.org/wiki/Logical_operations) by claude-opus-5-5 at high effort; confidence high. The inclusion policy is in `rosetta/coverage.json`.
+Initially assessed on 2026-10-15 against page revision 412885 of the [task](https://rosettacode.org/wiki/Logical_operations) by claude-opus-5-5 at high effort; current confidence high. The inclusion policy is in `rosetta/coverage.json`.
+
+Revised on 2026-12-04 by Codex through targeted source review; see the [review record](../../assessment-procedure-effects-20261204.md).

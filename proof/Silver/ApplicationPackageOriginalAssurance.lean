@@ -51,14 +51,15 @@ theorem routine_effects {reader : BooleanElaboration.Native.Reader} {calls : Com
   have initial := initializer_effects source specRows valid
     (frames.entry_reader valid known.framed known.typed) scope.declarations capacity reads
   obtain ⟨read⟩ := completion_body_read frames.executed present
-  have retained := return_preserves capacity read.readReturn
+  have retained := return_preserves capacity read.selectedReturn
   have notOuter := completion_formals_nonouter frames known.initial known.exports
   obtain ⟨native, same, nativeValid⟩ := body.legal.context
   change native.model = frames.bodySource.context at same
   have booleanCapacity : frames.bodySource.context.booleanNames.length ≤ BooleanBindings.maxBindings := by
     rw [← same]
     exact nativeValid.booleans.1
-  have results := results_included text.length source.resultSource read.readReturn rfl returned reads
+  have results := results_included (calls := declarationReaders reader calls) text.length
+    source.resultSource read.selectedReturn rfl returned reads
     scope.declarations capacity body.legal.base.size booleanCapacity notOuter
   obtain ⟨inferred, inference⟩ := routine_inference source specRows known.tables checked
   obtain ⟨bodyEffects, bodyInference, _scalar, combined⟩ :=
@@ -150,7 +151,7 @@ def FunctionsPreserveFrom : RoutineLibrary → List SummaryRoutineEntry → Prop
   | _, [] => True
   | library, entry :: rest =>
       (∀ signature, entry.routine.definition.signature = .function signature →
-        ∀ state inputs, (entry.routine.definition.execute library.environment state inputs).1 = state) ∧
+        ∀ world state inputs, (entry.routine.definition.execute library.environment world state inputs).1 = state) ∧
       FunctionsPreserveFrom (entry.extend library) rest
 
 theorem source_functions_preserve_from {reader calls text readers specRows before rows result entries}
@@ -175,7 +176,7 @@ theorem source_functions_preserve_from {reader calls text readers specRows befor
           rw [prior, code.summary_original sourcePending present]
           exact (next_environment phase pending read advanced rest).symm
         refine ⟨?_, ih originals footprints _ next (append_respects_summary previous inference included)⟩
-        intro signature function state inputs
+        intro signature function world state inputs
         have kind : (frames.signature.info.routineAt (row.before.info.completed + 1)).kind = .function := by
           cases selected : (frames.signature.info.routineAt (row.before.info.completed + 1)).kind with
           | function => rfl
@@ -184,7 +185,7 @@ theorem source_functions_preserve_from {reader calls text readers specRows befor
               PackageBindings.Routine.signature, selected] at function
             cases function
         exact function_execution_readonly code specRows sourcePending present kind
-          previous inference included state inputs
+          previous inference included world state inputs
 
 noncomputable def SourceMeaning.obligations {library reader packageReaders mainLibrary mainOther mainReaders other sources}
     (source : SourceMeaning library reader packageReaders mainLibrary mainOther mainReaders other sources) :
@@ -205,6 +206,7 @@ structure SourceMeaning.Semantic {library reader packageReaders mainLibrary main
     source.parsed.body.info.stateSchema
   routines : SummaryRoutinesSafeFrom source.parsed.body.info.stateSchema .empty source.package.entries
   functions : FunctionsPreserveFrom .empty source.package.entries
+  procedures : (buildSummaryLibrary source.package.entries).ValidProcedures source.parsed.body.info.stateSchema
   discharged : Semantics.discharge source.obligations = true
 
 theorem SourceMeaning.semantic {library reader packageReaders mainLibrary mainOther mainReaders other sources}
@@ -228,9 +230,12 @@ theorem SourceMeaning.semantic {library reader packageReaders mainLibrary mainOt
       summaryLibraryObligationsFrom source.parsed.body.info.stateSchema .empty source.package.entries) = true := by
     rw [Predicate.discharged_append, checked.headers, package.2.2.2]
     rfl
+  have inputs := package.2.1.applicationTypes (checkSummaryLibraryFrom_sameValidity SharedEnvironment.empty_sameValidity package.1)
   refine ⟨source.parsed.body.info.stateSchema_valid native.typed
       (Bool.and_eq_true_iff.mp source.parsed.complete).1,
-    package.1, ⟨checked.functions, checked.procedures, package.2.1⟩, package.2.2.1, functions, ?_⟩
+    package.1, ⟨checked.functions, checked.procedures, inputs⟩, package.2.2.1, functions,
+    checkSummaryLibraryFrom_validProcedures (RoutineLibrary.empty_validProcedures _) SharedEnvironment.empty_localOn
+      package.2.2.1 package.1, ?_⟩
   apply (Semantics.discharge_iff _).mpr
   intro check member
   unfold SourceMeaning.obligations at member
@@ -371,7 +376,9 @@ theorem SourceMeaning.header_bounds {library reader packageReaders mainLibrary m
   obtain ⟨fallback, argument⟩ := source.original_argument native
   exact ⟨fallback, argument, source.header_bounds_at native checked argument⟩
 
-/-- Soundness of executing Main with the specified original argument. -/
+/-- Main executes on the specified original argument. At that same world its
+translated package identities agree with the installed procedures on the
+complete return, including the persistent frame. -/
 def SourceMeaning.RuntimeSoundAt {library reader packageReaders mainLibrary mainOther mainReaders other sources}
     (source : SourceMeaning library reader packageReaders mainLibrary mainOther mainReaders other sources)
     (fallback : Source) : Prop :=
@@ -382,7 +389,8 @@ def SourceMeaning.RuntimeSoundAt {library reader packageReaders mainLibrary main
   let hasArgument := (contextClauses (mainLibrary.model mainOther) sources source.parsed.body.info).argumentsWith
   let original := mainLibrary.input mainOther sources source.parsed.specification.exports source.parsed.body.info
   let returned := mainLibrary.result mainOther sources source.parsed.specification.exports source.parsed.body.info
-  let environment := source.main.inventory.environment (buildSummaryLibrary source.package.entries).environment
+  let packageLibrary := buildSummaryLibrary source.package.entries
+  let environment := source.main.inventory.environment packageLibrary.environment
   ∀ arguments : Arguments.Runtime.Arguments,
     let input := runtimeInput hasArgument fallback arguments
     let inputValid := runtimeInputValid hasArgument arguments
@@ -394,7 +402,8 @@ def SourceMeaning.RuntimeSoundAt {library reader packageReaders mainLibrary main
       (Applications.executeStatements environment (Packages.initialState source.parsed.body.info.stateSchema)
         input inputValid values source.main.code integers booleans)
       (Applications.checkedStatements environment (Packages.initialState source.parsed.body.info.stateSchema)
-        input inputValid values source.main.code integers booleans)
+        input inputValid values source.main.code integers booleans) ∧
+      environment.InstalledAt packageLibrary source.parsed.body.info.stateSchema ⟨input, inputValid⟩
 
 def SourceMeaning.RuntimeSound {library reader packageReaders mainLibrary mainOther mainReaders other sources}
     (source : SourceMeaning library reader packageReaders mainLibrary mainOther mainReaders other sources) : Prop :=
@@ -424,9 +433,10 @@ theorem SourceMeaning.runtime_sound_at {library reader packageReaders mainLibrar
   have allowed := states.2.2.1
   rw [← mainLibrary.runtime_initial_flow mainOther sources
     source.parsed.specification.exports source.parsed.body.info count] at allowed
-  exact Applications.statements_execution_sound semantic.environment
+  exact ⟨Applications.statements_execution_sound semantic.environment
     (Packages.initialState_fits semantic.schema) checked.body.form checked.body.check
-    states.1 states.2.1 allowed states.2.2.2.1
+    states.1 states.2.1 allowed states.2.2.2.1,
+    Applications.Environment.installedAt rfl (buildSummaryLibrary_procedures source.package.entries) semantic.procedures _⟩
 
 theorem SourceMeaning.runtime_sound {library reader packageReaders mainLibrary mainOther mainReaders other sources}
     (source : SourceMeaning library reader packageReaders mainLibrary mainOther mainReaders other sources)

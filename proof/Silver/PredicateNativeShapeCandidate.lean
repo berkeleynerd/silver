@@ -21,8 +21,7 @@ structure Checked : Prop where
   character : ScalarFunctions.Occurrence.Mixed.ConditionNative.CharacterChecked SourceShape.bodyTokens
   conditionModels : ScalarFunctions.Occurrence.Mixed.ConditionNative.RelationModelsChecked SourceShape.bodyTokens
   conditionTail : ScalarFunctions.Occurrence.Mixed.ConditionNative.TailChecked SourceShape.bodyTokens
-  validityCallWord : Source.declaration "validity_call_word" SourceShape.bodyTokens =
-    some ["constant", "string", ":=", "\"input_is_valid\""]
+  validityLookup : OperationLookup.ValiditySource SourceShape.bodyTokens
   same_interval_header : functionHeader "same_interval" "is" SourceShape.bodyTokens = some same_interval_header
   same_interval_body : expressionDeclaration "same_interval" SourceShape.bodyTokens = some (same_interval_expression, logical_equality_aspects)
   same_path_header : functionHeader "same_path" "is" SourceShape.bodyTokens = some same_path_header
@@ -65,9 +64,6 @@ structure Checked : Prop where
   boolean_atom_after_spec_header : functionHeader "boolean_atom_after" ";" SourceShape.bodyTokens = some boolean_atom_after_spec_header
   boolean_atom_after_impl_header : functionHeader "boolean_atom_after" "is" SourceShape.bodyTokens = some boolean_atom_after_impl_header
   chain_kind_declaration : typeDeclaration "chain_kind" SourceShape.bodyTokens = some chain_kind_declaration
-
-private theorem native_validityCallWord : Source.declaration "validity_call_word" SourceShape.bodyTokens =
-    some ["constant", "string", ":=", "\"input_is_valid\""] := by decide +kernel
 
 private theorem native_same_interval_header : functionHeader "same_interval" "is" SourceShape.bodyTokens = some same_interval_header := by
   decide +kernel
@@ -242,7 +238,7 @@ theorem checked : Checked where
   character := native_character
   conditionModels := native_conditionModels
   conditionTail := native_conditionTail
-  validityCallWord := native_validityCallWord
+  validityLookup := OperationLookup.reviewed_validity
   same_interval_header := native_same_interval_header
   same_interval_body := native_same_interval_body
   same_path_header := native_same_path_header

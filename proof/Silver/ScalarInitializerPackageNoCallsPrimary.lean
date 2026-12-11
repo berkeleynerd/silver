@@ -30,7 +30,7 @@ theorem reached_flags (file : OriginalFile) (c : ParseContext) (rows : BareFlags
     else booleanAtomAfter file.prefixBytes c p) = 0 then none else _)
   by_cases masked : PackageBindings.sameName file.text (operandName file.prefixBytes p) mask = true
   · simp [masked]
-  simp only [masked, ↓reduceIte]
+  simp only [masked, Bool.false_eq_true, ↓reduceIte]
   by_cases found : booleanAtomAfter file.prefixBytes c p ≠ 0
   · have original := (booleanAtom_sound found).1.choose_spec
     have parsed : (ordinaryFlags file.prefixBytes c).read p =
@@ -72,7 +72,7 @@ theorem primary_atom (file : OriginalFile) (c : ParseContext) (rows : BareFlags 
           else (validityReading facts (validityAfter file.prefixBytes c p mask)).result
         by_cases valid : validityAfter file.prefixBytes c p mask = 0 <;>
           simp [validityPrimary, positive, has, valid]
-      · simp [validityPrimary, positive, Bool.eq_false_iff.mpr has]
+      · simp [validityPrimary, Bool.eq_false_iff.mpr has]
     · simp [found] at leaf
   | some r =>
     rw [observed] at leaf

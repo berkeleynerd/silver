@@ -44,9 +44,29 @@ theorem atomGlobals_fits {schema : Packages.StateSchema} {environment : Environm
       have readable := ScalarProcedures.bindActuals_inputs_readable wellFormed bound.2
       have actuals := ScalarFunctions.checkActuals_sound (state := ⟨values, input, valid, integers, booleans⟩)
         state readable allowed inputs
-      simpa only [atomGlobals, procedureGlobals, found] using
+      simpa only [atomGlobals, procedureGlobals, executeProcedure, found, Execution.ofProcedure] using
         (environment.invokeProcedure_valid certified globalsFit bound.1 actuals.2).1
     · contradiction
+
+private theorem checkedProcedure_agrees {schema : Packages.StateSchema} {environment : Environment} {globals : Frame}
+    {shape : Shape} {analysis : Integer.Analysis} {before : Flow} {hasArguments rejected : Bool}
+    {booleanAnalysis : Boolean.Analysis} {state : ScalarFunctions.State} {call : ScalarProcedures.Call}
+    (certified : environment.Valid schema) (globalsFit : schema.Fits globals)
+    (readable : call.Readable hasArguments shape booleanAnalysis)
+    (checked : call.check environment.procedureSignatures shape analysis before booleanAnalysis = true)
+    (strings : Fits shape state.input state.values) (allowed : before.Allows state.inputValid state.input.length rejected state.integers) :
+    checkedProcedure environment globals state call = some (executeProcedure environment globals state call) := by
+  obtain ⟨resolved, found, _, inputCheck, outputCheck⟩ := call.check_success checked
+  have resolvedEq := call.resolve_success found
+  have inputs := ScalarFunctions.checkActuals_sound strings
+    (ScalarProcedures.bindActuals_inputs_readable readable resolvedEq.2) allowed inputCheck
+  have outputs := (environment.invokeProcedure_valid (world := ⟨state.input, state.inputValid⟩)
+    certified globalsFit resolvedEq.1 inputs.2).2
+  simp only [checkedProcedure, executeProcedure, found, Option.bind_some,
+    ScalarFunctions.checkedActuals_agrees strings inputs.1,
+    (ScalarFunctions.checkArguments_iff _ _).mpr inputs.2,
+    (ScalarFunctions.checkArguments_iff _ _).mpr outputs, ↓reduceIte,
+    ScalarProcedures.checkedCopyBack_agrees outputCheck outputs, Option.map_some]
 
 theorem atom_execution_sound {schema : Packages.StateSchema} {environment : Environment} {globals : Frame}
     {shape : Shape} {analysis : Integer.Analysis} {before after : Flow} {hasArguments : Bool}
@@ -64,11 +84,20 @@ theorem atom_execution_sound {schema : Packages.StateSchema} {environment : Envi
       (checkedAtom environment globals input valid values integers booleans item) := by
   have ordinary := Predicate.statement_execution_sound_with_procedures
     (booleans := booleans)
-    (environment.functionsAt_valid certified globalsFit) (environment.proceduresAt_valid certified globalsFit)
+    (environment.functionsAt_valid certified globalsFit) (environment.proceduresAt_valid (world := ⟨input, valid⟩) certified globalsFit)
     wellFormed checked state printable allowed declaredState
-  refine ⟨ordinary.state, ordinary.effects, ordinary.invalid_no_output, ordinary.next,
-    ?_, ordinary.scalars, ordinary.declared,
-    atomGlobals_fits certified globalsFit wellFormed checked state allowed⟩
-  simp only [checkedAtom, ordinary.agreement, Option.map_some, executeAtom]
+  have agrees : checkedAtom environment globals input valid values integers booleans item =
+      some (executeAtom environment globals input valid values integers booleans item) := by
+    cases item <;> try exact congrArg (Option.map (Execution.lift globals)) ordinary.agreement
+    case procedureCall call =>
+      simp only [Predicate.Statement.WellFormed] at wellFormed
+      simp only [Predicate.Statement.check] at checked
+      split at checked
+      · exact checkedProcedure_agrees (state := ⟨values, input, valid, integers, booleans⟩)
+          certified globalsFit wellFormed (by assumption) state allowed
+      · contradiction
+  rw [executeAtom_eq] at agrees ⊢
+  exact ⟨ordinary.state, ordinary.effects, ordinary.invalid_no_output, ordinary.next,
+    agrees, ordinary.scalars, ordinary.declared, atomGlobals_fits certified globalsFit wellFormed checked state allowed⟩
 
 end Silver.Applications

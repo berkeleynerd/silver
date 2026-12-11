@@ -10,23 +10,7 @@ open Compose Predicate Occurrence MainWalk
 
 private theorem acquisition_noTypes {text s} (source : Acquisition text s) (bounded : s.position ≤ text.length + 1)
     (arguments : Bool) : readMainType text arguments s = none := by
-  have noArray := source.noKeyword bounded "type" (by decide) (by decide)
-  have noSubtype := source.noKeyword bounded "subtype" (by decide) (by decide)
-  have array : arrayTypeDeclarationAt text s arguments = invalidState := by
-    rw [arrayTypeDeclarationAt_equation]
-    apply ite_eq_left
-    left
-    change fixedAfter text (fixedAfter text (fixedAfter text
-      (nameAfter text (skipAt text (fixedAfter text s.position "type" true))) "is" true) "array" true) "(" false = 0
-    rw [noArray]
-    rfl
-  have subtype : subtypeDeclarationAt text s arguments = invalidState := by
-    unfold subtypeDeclarationAt
-    apply ite_eq_left
-    have name : (subtypeDeclarationParts text s).first = 0 := by simp only [subtypeDeclarationParts, noSubtype, skipAt, ↓reduceIte]
-    have rejected : newNameAllowed text s (subtypeDeclarationParts text s).first (subtypeDeclarationParts text s).after arguments = false := by
-      simp only [name, newNameAllowed, ne_eq, not_true_eq_false, false_and, decide_false, Bool.false_and]
-    simp only [rejected, Bool.not_false, Bool.true_or]
+  obtain ⟨array, subtype⟩ := source.noTypeDeclarations bounded arguments
   simp only [readMainType, array, subtype, invalidState, ne_eq, not_true_eq_false, ↓reduceIte]
 
 private theorem acquisition_noStep {p : MainWalk.Program} {s next row checks} (source : Acquisition p.file.prefixBytes s.parser)

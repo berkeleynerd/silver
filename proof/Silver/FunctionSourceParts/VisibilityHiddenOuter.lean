@@ -17,7 +17,7 @@ namespace Silver.FunctionSourceCandidate.Parts
 
 theorem visibility_hiddenOuter :
     expressionDeclaration "hidden_outer" Output.SourceShape.outputImplementation =
-    some (renderMarks hiddenOuterField, expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_State (Text, State)") := by
+    some (renderMarks hiddenOuterField .outer, expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_State (Text, State)") := by
   decide +kernel
 
 end Silver.FunctionSourceCandidate.Parts

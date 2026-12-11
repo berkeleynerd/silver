@@ -111,14 +111,14 @@ theorem function_execution_readonly {reader : BooleanElaboration.Native.Reader} 
     (previous : environment.RespectsEffects earlier)
     (inference : (source.definition specRows).inferEffects earlier = some inferred)
     (included : Included inferred (source.summaryEntry specRows).effects)
-    (state : ScalarFunctions.Frame) (inputs : List ScalarFunctions.Value) :
-    ((source.definition specRows).execute environment state inputs).1 = state := by
+    (world : ScalarProcedures.World) (state : ScalarFunctions.Frame) (inputs : List ScalarFunctions.Value) :
+    ((source.definition specRows).execute environment world state inputs).1 = state := by
   obtain ⟨read⟩ := completion_body_read frames.executed present
   have empty := (completionReturn_function kind read.readReturn).2.2.2.1
   have stored := footer_effects frames read pending
   change Included inferred ((result.info.routineAt result.info.completed).effects result.info) at included
   rw [stored] at included
-  have changes := (source.definition specRows).execute_changes previous inference state inputs
+  have changes := (source.definition specRows).execute_changes previous inference world state inputs
   apply changesOnly_empty
   apply changesOnly_mono (large := []) ?_ changes
   intro cell member

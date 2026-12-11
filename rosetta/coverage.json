@@ -32,7 +32,8 @@
   "bounded-string-building",
   "named-integer-array-parameters",
   "bounded-library-packages",
-  "scalar-expression-calls"
+  "scalar-expression-calls",
+  "procedure-runtime-effects"
  ],
  "tasks": {
   "100 doors": {
@@ -37479,19 +37480,28 @@
    "effects": [
     {
      "effect": "console-output",
-     "explanation": "The results of and, or, xor and not are printed with Silver_IO.Put_Line."
+     "explanation": "Logical_Operations labels its two Boolean operands and four results. Show_Boolean writes each value with Put, and Put_Line ends each line."
     }
    ],
    "surface": [
-    "booleans",
-    "procedures"
+    "scalar-boolean-objects",
+    "put",
+    "procedure-runtime-effects"
    ],
    "outlook": "likely",
    "risks": [],
-   "size": 45,
-   "approach": "A nested procedure Print_Logic (A, B : in Boolean) evaluates A and B, A or B, A xor B and not A, and for each one an if/else chooses between two fixed String literals such as \"A and B is TRUE\" and \"A and B is FALSE\" to pass to Put_Line. Main calls Print_Logic four times with the embedded literal pairs (True, True), (True, False), (False, True) and (False, False), first printing a header line for each pair the same way.",
-   "summary": "The only checks are Bronze-level initialization and data flow of two in-mode Boolean parameters; Boolean operators and literal output cannot raise a run-time error, so everything discharges trivially.",
-   "confidence": "high"
+   "size": 36,
+   "approach": "Logical_Operations takes two Boolean inputs A and B. It calls the earlier Show_Boolean procedure to print both inputs and the results of A and B, A or B, not A and A xor B. Main calls it with (False, False), (False, True), (True, False) and (True, True).",
+   "summary": "The two-input printing procedure covers the task's full Boolean domain. Each of its four labelled lines matched the independently computed truth table in the focused original-source application run.",
+   "confidence": "high",
+   "review": {
+    "date": "2026-12-04",
+    "record": "assessment-procedure-effects-20261204.md",
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "setting_evidence": "The recorded harness turn used gpt-6.2-astra with max reasoning effort for the metadata reconciliation. The initial December 4 task/source assessment retains its separate attribution in the linked record.",
+    "method": "Compared the captured primary task, original sample, independent expected-output calculation and procedure rules. The linked assessment records the compiler inputs of the focused application runs and distinguishes them from complete capability assurance and independent delivery review."
+   }
   },
   "Logistic curve fitting in epidemiology": {
    "revision": 414311,
@@ -43179,27 +43189,36 @@
     "integer-for-loops",
     "immutable-integers",
     "integer-image",
-    "bounded-mutable-integers",
-    "scalar-guard-refinement"
+    "named-integer-subtypes",
+    "scalar-guard-refinement",
+    "procedure-runtime-effects"
    ],
    "outlook": "likely",
    "risks": [
     {
      "obligation": "range",
-     "explanation": "Both product operands are in 1 .. 12, so the assignment fits Product range 1 .. 144; scalar guards select padding without changing the computed product."
+     "explanation": "Row and Column each range from 1 through 12, so every row label, column heading and product passed to Show fits its Cell_Value formal (1 through 144)."
     }
    ],
    "size": 38,
-   "approach": "Main prints twelve column headings and then rows 1 .. 12. Nested counted loops print four spaces when Column < Row, otherwise compute Product := (Row * Column) in range 1 .. 144. Conditional literal padding and Integer Image give each heading and product a four-character field.",
-   "summary": "The source computes the complete 12-by-12 upper triangle, including its diagonal, with a header and aligned row labels. The manifest specifies 13 lines of 52 bytes before LF; no Character operations, digit buffer, helper procedure or general string building is used. The exact source passed admission, complete required application/library proof audit, build and manifest execution in integration run 20261107T164659-9f6192441d21; the linked assessment records the evidence scope. The linked delivery record carries the independent closing review status.",
+   "approach": "Show takes a Cell_Value input and pads its Integer Image to a four-character field. Main prints the twelve column headings and row labels, writes four spaces when Column < Row, and calls Show on Row * Column from the diagonal rightwards. The zero-formal End_Row procedure finishes the header and every row.",
+   "summary": "The complete 12-by-12 upper triangle includes its diagonal. A header and twelve rows each span 52 characters before LF. The focused original-source application run matched all thirteen lines against independently formatted numeric fields.",
    "confidence": "high",
    "review": {
-    "date": "2026-11-07",
-    "record": "assessment-sample-expansion-20261107.md",
-    "model": "gpt-6.1-sol",
-    "effort": "high",
-    "setting_evidence": "Lead-selected GPT-6.1 Sol / High for metadata reconciliation; live runtime settings not independently exposed",
-    "method": "Targeted source, captured task, manifest and independent expected-output derivation review at ff4fdb9c8b; finalized against integration lead manifest validation run 20261107T164659-9f6192441d21, including application/library proof audits, build and exact execution; independent closing review status is recorded in the linked delivery record; metadata reconciliation is not an independent review"
+    "date": "2026-12-04",
+    "record": "assessment-procedure-effects-20261204.md",
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "setting_evidence": "The recorded harness turn used gpt-6.2-astra with max reasoning effort for the metadata reconciliation. The initial December 4 task/source assessment retains its separate attribution in the linked record.",
+    "method": "Compared the captured primary task, original sample, independent expected-output calculation and procedure rules. The linked assessment records the compiler inputs of the focused application runs and distinguishes them from complete capability assurance and independent delivery review.",
+    "previous": {
+     "date": "2026-11-07",
+     "record": "assessment-sample-expansion-20261107.md",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "setting_evidence": "Lead-selected GPT-6.1 Sol / High for metadata reconciliation; live runtime settings not independently exposed",
+     "method": "Targeted source, captured task, manifest and independent expected-output derivation review at ff4fdb9c8b; finalized against integration lead manifest validation run 20261107T164659-9f6192441d21, including application/library proof audits, build and exact execution; independent closing review status is recorded in the linked delivery record; metadata reconciliation is not an independent review"
+    }
    }
   },
   "Multiplicative order": {
@@ -71325,7 +71344,8 @@
     "interval-integer-division",
     "scalar-guard-refinement",
     "integer-image",
-    "scalar-expression-calls"
+    "scalar-expression-calls",
+    "procedure-runtime-effects"
    ],
    "outlook": "likely",
    "risks": [
@@ -71338,31 +71358,39 @@
      "explanation": "Every executed divisor lies in the positive range 1..N, excluding a zero modulo divisor."
     }
    ],
-   "size": 25,
-   "approach": "Use samples/rosetta_tau_function.adb: Tau(N : in Positive_Input), N in 1..100, returns Divisor_Count in 0..100. Scan Divisor in 1..N, count exact divisors under Count < 100 and return once. Main places Tau(N) directly inside Integer Image and prints all one hundred required inputs.",
-   "summary": "Before candidate d there are at most d-1 <= 99 earlier contributions, so the increment guard is always true when needed. The count includes both one and N and is exact for primes and perfect squares. The task requires the first hundred results and no ten-column layout. The [current assessment](../../../rosetta/assessment-scalar-expressions-20261130.md) preserves the original assessment and earlier review provenance, and distinguishes task fidelity, focused application evidence and final capability validation.",
+   "size": 30,
+   "approach": "Tau scans Divisor from 1 through N and counts exact divisors under Count < 100. The input-only procedure Show takes N in 1 through 100 and prints N and Tau(N) using Integer Image and Put_Line. Main calls Show for all one hundred inputs in order.",
+   "summary": "Before candidate d, at most d-1 earlier candidates could have contributed to Count. The increment guard therefore preserves every divisor in the full 1-through-100 domain. The focused original-source application run matched one labelled line per input against an independent enumeration of its positive divisors.",
    "confidence": "high",
    "review": {
-    "date": "2026-12-03",
-    "record": "assessment-scalar-expressions-20261130.md",
+    "date": "2026-12-04",
+    "record": "assessment-procedure-effects-20261204.md",
     "model": "gpt-6.2-astra",
     "effort": "max",
-    "setting_evidence": "The delivery lead’s recorded harness turn used gpt-6.2-astra with max reasoning effort for final evidence reconciliation. The Sol High preparation and earlier task/source reviews retain their own attribution.",
-    "method": "Final delivery metadata reconciliation against the cached task, unchanged sample and delivered capability specification. The linked record distinguishes the November 30 task/source review and focused application evidence, December 2 isolated rendering and twelve fixture checks, final complete assurance, accepted regression applicability and independent delivery review. Final metadata edits have their own render and twelve applicable fixture results. Original assessment provenance and earlier review objects are preserved.",
+    "setting_evidence": "The recorded harness turn used gpt-6.2-astra with max reasoning effort for the metadata reconciliation. The initial December 4 task/source assessment retains its separate attribution in the linked record.",
+    "method": "Compared the captured primary task, original sample, independent expected-output calculation and procedure rules. The linked assessment records the compiler inputs of the focused application runs and distinguishes them from complete capability assurance and independent delivery review.",
     "previous": {
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "record": "assessment-scalar-expressions-20261130.md",
-     "model": "gpt-6.1-sol",
-     "effort": "high",
-     "setting_evidence": "Lead-selected GPT-6.1 Sol / High for the December 2 metadata preparation; live runtime settings and token/cost telemetry are not independently exposed.",
-     "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Isolated rendering and focused Rosetta fixture checks are recorded separately in the linked record; complete capability assurance, final regression applicability and independent delivery review remain pending, and this preparation is not published support.",
+     "model": "gpt-6.2-astra",
+     "effort": "max",
+     "setting_evidence": "The delivery lead’s recorded harness turn used gpt-6.2-astra with max reasoning effort for final evidence reconciliation. The Sol High preparation and earlier task/source reviews retain their own attribution.",
+     "method": "Final delivery metadata reconciliation against the cached task, unchanged sample and delivered capability specification. The linked record distinguishes the November 30 task/source review and focused application evidence, December 2 isolated rendering and twelve fixture checks, final complete assurance, accepted regression applicability and independent delivery review. Final metadata edits have their own render and twelve applicable fixture results. Original assessment provenance and earlier review objects are preserved.",
      "previous": {
-      "date": "2026-11-08",
-      "record": "assessment-scalar-function-batch-20261108.md",
+      "date": "2026-12-02",
+      "record": "assessment-scalar-expressions-20261130.md",
       "model": "gpt-6.1-sol",
-      "effort": "xhigh",
-      "setting_evidence": "Lead-selected GPT-6.1 Sol / Extra High through bounded subthread controls; live runtime settings and token/cost telemetry not independently exposed",
-      "method": "Targeted comparison of all twelve captured primary tasks, merged source bytes and manifest cases with delivered language rules and the three retained independent task/domain/application-evidence reviews; original assessment provenance preserved in the linked record. Metadata reconciliation and ordinary render only; no native/Lean/application proof, build or execution rerun, and no claim of final combined tests or independent delivery acceptance."
+      "effort": "high",
+      "setting_evidence": "Lead-selected GPT-6.1 Sol / High for the December 2 metadata preparation; live runtime settings and token/cost telemetry are not independently exposed.",
+      "method": "Prepared metadata reconciliation against the cached task, current sample and capability specification; the November 30 task/source review and focused application evidence retain their own attribution in the linked record. Isolated rendering and focused Rosetta fixture checks are recorded separately in the linked record; complete capability assurance, final regression applicability and independent delivery review remain pending, and this preparation is not published support.",
+      "previous": {
+       "date": "2026-11-08",
+       "record": "assessment-scalar-function-batch-20261108.md",
+       "model": "gpt-6.1-sol",
+       "effort": "xhigh",
+       "setting_evidence": "Lead-selected GPT-6.1 Sol / Extra High through bounded subthread controls; live runtime settings and token/cost telemetry not independently exposed",
+       "method": "Targeted comparison of all twelve captured primary tasks, merged source bytes and manifest cases with delivered language rules and the three retained independent task/domain/application-evidence reviews; original assessment provenance preserved in the linked record. Metadata reconciliation and ordinary render only; no native/Lean/application proof, build or execution rerun, and no claim of final combined tests or independent delivery acceptance."
+      }
      }
     }
    }

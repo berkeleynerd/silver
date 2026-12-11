@@ -39,7 +39,7 @@ theorem TerminalAt.executed {file h s env scan code arm value} {ref : ScalarFunc
   | procedure kind rows locals =>
     refine ⟨_, rfl, ?_⟩
     simp only [Routine.signature, kind, RoutineSignature.outputTypes]
-    exact procedure_outputs_fit rows locals empty state.shared fit.declared
+    exact procedure_outputs_fit rows locals empty state.world state.shared fit.declared
   | @function originalValue kind returned =>
     obtain ⟨_, _, original, checked, _⟩ := RoutineReturn.source_checks (input := originalValue) (resultType := mark h) block.readers.readers block.started block.bounded
       block.compatible block.path block.arrays block.readers.body returned.original.returned

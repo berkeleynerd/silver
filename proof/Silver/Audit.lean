@@ -7,6 +7,7 @@ import Silver.ComposeBooleanDeclarationCandidate
 import Silver.ComposeBoundIntegerCandidate
 import Silver.ComposeBoundIntegerReader
 import Silver.ComposeResultRecordsCandidate
+import Silver.PackageWorldWitness
 import Silver.PredicateQualifiedValidity
 import Silver.ProcedureDeclarationHeaderSource
 import Silver.ScalarApplicationTailPackage

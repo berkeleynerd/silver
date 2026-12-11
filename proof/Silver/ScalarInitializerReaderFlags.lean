@@ -9,14 +9,14 @@ open Predicate ScalarExpression
 
 /-- The two scalar flags consulted by an initializer read. Staticness
 also determines whether a new constant can be used in a static bound. -/
-structure ReaderFlags (names : Environment) (static refinable : Integer.Mutability) : Prop where
+structure ReaderFlags (names : ScalarExpression.Environment) (static refinable : Integer.Mutability) : Prop where
   static_eq : ScalarMetadata.staticness names = static
   refinable_eq : ScalarMetadata.refinable names names.length = refinable
 
-private def flag (select : Binding → Bool) (names : Environment) (i : Nat) : Bool :=
+private def flag (select : Binding → Bool) (names : ScalarExpression.Environment) (i : Nat) : Bool :=
   decide (0 < i ∧ i ≤ names.length) && select (binding names i)
 
-private theorem flag_append (select : Binding → Bool) (names : Environment) (item : Binding) :
+private theorem flag_append (select : Binding → Bool) (names : ScalarExpression.Environment) (item : Binding) :
     flag select (names ++ [item]) = Integer.put (flag select names) (names.length + 1) (select item) := by
   funext i
   by_cases newest : i = names.length + 1
@@ -29,7 +29,7 @@ private theorem flag_append (select : Binding → Bool) (names : Environment) (i
     · have outside : ¬(0 < i ∧ i ≤ names.length + 1) := by omega
       simp [flag, Integer.put, old, outside, newest]
 
-private theorem refinable_flags (names : Environment) :
+private theorem refinable_flags (names : ScalarExpression.Environment) :
     ScalarMetadata.refinable names names.length =
       flag (fun item => item.mutable || decide (item.bounds.lower < item.bounds.upper)) names := by
   funext i

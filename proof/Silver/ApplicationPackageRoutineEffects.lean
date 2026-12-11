@@ -146,8 +146,8 @@ theorem tail_scalar {readers : Readers} {names source stop required seen result 
   · intro source stop required seen _ _ _ closed functions procedures
     simp only [ScalarProcedures.frameStatements]
   · intro source stop required seen first result head rest _ _ _ _ _ _ headIH restIH closed functions procedures
-    rw [scalars_append, headIH closed functions procedures, restIH closed functions procedures]
-    rfl
+    rw [scalars_append]
+    exact Bool.and_eq_true_iff.mpr ⟨headIH closed functions procedures, restIH closed functions procedures⟩
 
 private theorem initializer_scalar {item : LocalInitializer} {before after : SharedRanges}
     (checked : item.check before = some after) : ScalarFunctions.scalarActual item.value = true := by
@@ -225,7 +225,10 @@ theorem routine_inference {reader calls text globals info result readers}
     change (decide (item.kind = .procedure) && decide (item.kind = .function)) = false
     cases kind : item.kind <;> decide
   have resultsEq : (source.definition specRows).results.all ScalarFunctions.scalarActual = true := by
-    simpa only [disabled] using results
+    change (source.results.all fun value => ScalarFunctions.frameActual [] value
+      (frames.bodySource.context.procedureEffects && decide (item.kind = .function))) = true at results
+    rw [disabled] at results
+    exact results
   refine ⟨(source.definition specRows).initialEffects.merge
     (effects.merge (source.definition specRows).resultEffects), ?_⟩
   simp only [RoutineDefinition.inferEffects, initialEq, resultsEq, Bool.and_self, ite_true,

@@ -165,7 +165,7 @@ theorem Program.effects_valid (program : Program context sources)
     (native : program.source.NativeFacts) (checked : program.source.Checked)
     (semantic : program.source.Semantic) (arguments : Arguments.Runtime.Arguments) :
     Sequence.EffectsValid (program.execution arguments).effects :=
-  (program.source.runtime_sound_at native checked semantic program.argument arguments).effects
+  (program.source.runtime_sound_at native checked semantic program.argument arguments).1.effects
 
 noncomputable def Program.execute (program : Program context sources)
     (environment : Sequence.Environment) : Output.Runtime.ProcessResult :=

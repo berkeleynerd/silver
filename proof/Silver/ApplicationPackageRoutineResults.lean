@@ -569,8 +569,8 @@ every executed state, independently of the values in the global store. -/
 theorem FormalResultAt.evaluates {context : ParseContext} {formal : PackageBindings.Formal}
     {actual : ScalarFunctions.Actual} {info : Metadata} (source : FormalResultAt context formal actual)
     (localName : ApplicationPackageNames.outerDeclaration info formal.bodyName = false)
-    (bound : Nat) (state : SharedState) :
-    actual.evaluate (scalarState (state.view (layout bound info context))) =
+    (bound : Nat) (world : ScalarProcedures.World) (state : SharedState) :
+    actual.evaluate (scalarState (state.view (layout bound info context)) world) =
       readCell state.locals (formalCell formal) := by
   have locations := source.local_reads localName bound
   cases source with
@@ -593,8 +593,8 @@ theorem ProcedureResultsAt.evaluates {context : ParseContext} {formals : List Pa
     (source : ProcedureResultsAt context formals actuals)
     (localNames : ∀ formal ∈ formals,
       ApplicationPackageNames.outerDeclaration info formal.bodyName = false)
-    (bound : Nat) (state : SharedState) :
-    state.actuals (layout bound info context) actuals =
+    (bound : Nat) (world : ScalarProcedures.World) (state : SharedState) :
+    state.actuals world (layout bound info context) actuals =
       (outputCells formals).map (readCell state.locals) := by
   induction source with
   | nil => rfl
@@ -602,7 +602,7 @@ theorem ProcedureResultsAt.evaluates {context : ParseContext} {formals : List Pa
       simpa only [outputCells, List.filter_cons, mode, bne_self_eq_false, Bool.false_eq_true,
         ↓reduceIte] using ih (fun formal member => localNames formal (List.mem_cons_of_mem _ member))
   | @output formal formals actual actuals mode head rest ih =>
-      have first := head.evaluates (localNames formal (List.mem_cons_self ..)) bound state
+      have first := head.evaluates (localNames formal (List.mem_cons_self ..)) bound world state
       have tail := ih (fun formal member => localNames formal (List.mem_cons_of_mem _ member))
       have selected : (formal.mode != .input) = true := by simpa only [bne_iff_ne] using mode
       simpa only [SharedState.actuals, ScalarFunctions.evaluateActuals, List.map_cons,

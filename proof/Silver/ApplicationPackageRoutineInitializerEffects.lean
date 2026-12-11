@@ -88,7 +88,7 @@ theorem output_history_counts {calls : CompletionCalls} {text : Source} {info : 
     have next := output_reader_frame take framed read
     intro seen member
     rcases List.mem_cons.mp member with rfl | later
-    · simpa only [OutputObject.context, contexts, contextOf, ScalarExpression.bodyEnvironment_length,
+    · simpa only [OutputObject.context, contexts, contextOf, contextFor, ScalarExpression.bodyEnvironment_length,
         ScalarExpression.maxBindings, ArrayBindings.scalarLimit]
         using And.intro framed.typed.scalarCount framed.typed.booleanCount
     · exact ih next seen later
