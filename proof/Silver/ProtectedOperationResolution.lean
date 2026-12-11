@@ -54,21 +54,15 @@ theorem firstMatching_iff (test : Nat → Bool) (first count identity : Nat) :
         have apart : first ≠ identity := fun eq => hit (eq.symm ▸ matchId)
         exact ⟨by omega, by omega, matchId, fun other lower upper => skipped other (by omega) upper⟩
 
-/-- Fields read by Protected_Operation_At in addition to the existing
-function catalogue. They retain the original object declaration span and the
-number of protected signatures in the shared routine table. -/
-structure Scope where
-  catalog : Catalog
-  object : NameSpan
-  protectedCount : Nat
-  allowsProtected : Bool
+/-- The permission and object identity belong to the actual call catalogue. -/
+abbrev Scope := Catalog
 
 def Scope.limit (scope : Scope) : Nat :=
-  min scope.catalog.library.completed scope.protectedCount
+  min scope.library.completed scope.library.protectedRoutineCount
 
 def Scope.matchesSlot (scope : Scope) (text : Text) (member : NameSpan)
     (kind : RoutineKind) (identity : Nat) : Bool :=
-  let routine := scope.catalog.library.routineAt identity
+  let routine := scope.library.routineAt identity
   decide (routine.kind = kind) && sameName text member routine.specName
 
 def thirdMember (bytes : Source) (after : Nat) : NameSpan :=
@@ -76,8 +70,8 @@ def thirdMember (bytes : Source) (after : Nat) : NameSpan :=
   ⟨first, Compose.nameAfter bytes first⟩
 
 def member (scope : Scope) (text : Text) (ctx : Predicate.ParseContext) (position : Nat) : Option NameSpan :=
-  let cat := scope.catalog
-  if !scope.allowsProtected || (cat.role != .main && cat.role != .packageRoutine) || scope.object == {} then none
+  let cat := scope
+  if !scope.allowsProtectedCalls || (cat.role != .main && cat.role != .packageRoutine) || scope.library.protectedObject == {} then none
   else
     let ref := QualifiedNames.read text.bytes position
     let firstName := qualifier ref
@@ -85,8 +79,8 @@ def member (scope : Scope) (text : Text) (ctx : Predicate.ParseContext) (positio
     if ref.after = 0 ∨ hidden text ctx cat firstName {} = true then none
     else if cat.role = .main then
       if sameName text firstName ⟨cat.library.nameFirst, cat.library.nameAfter⟩ &&
-          sameName text second scope.object then some (thirdMember text.bytes ref.after) else none
-    else if sameName text firstName scope.object then some second else none
+          sameName text second scope.library.protectedObject then some (thirdMember text.bytes ref.after) else none
+    else if sameName text firstName scope.library.protectedObject then some second else none
 
 def read (scope : Scope) (text : Text) (ctx : Predicate.ParseContext)
     (position : Nat) (kind : RoutineKind) : Option (Nat × Nat) := do
@@ -101,30 +95,30 @@ nearest visible binding. Main consumes three names; the package wrapper consumes
 two. Every preceding active candidate is explicitly ruled out. -/
 structure Selected (scope : Scope) (text : Text) (ctx : Predicate.ParseContext)
     (position : Nat) (kind : RoutineKind) (identity after : Nat) : Prop where
-  writableContext : scope.allowsProtected = true
-  owner : scope.object ≠ {}
+  writableContext : scope.allowsProtectedCalls = true
+  owner : scope.library.protectedObject ≠ {}
   head : let ref := QualifiedNames.read text.bytes position
-    ref.after ≠ 0 ∧ Clear text ctx scope.catalog (qualifier ref) {} ∧
-    ∃ selected, ((scope.catalog.role = .main ∧
-        sameName text (qualifier ref) ⟨scope.catalog.library.nameFirst, scope.catalog.library.nameAfter⟩ = true ∧
-        sameName text (ScalarFunctions.Visibility.member ref) scope.object = true ∧
+    ref.after ≠ 0 ∧ Clear text ctx scope (qualifier ref) {} ∧
+    ∃ selected, ((scope.role = .main ∧
+        sameName text (qualifier ref) ⟨scope.library.nameFirst, scope.library.nameAfter⟩ = true ∧
+        sameName text (ScalarFunctions.Visibility.member ref) scope.library.protectedObject = true ∧
         selected = thirdMember text.bytes ref.after) ∨
-      (scope.catalog.role = .packageRoutine ∧ sameName text (qualifier ref) scope.object = true ∧
+      (scope.role = .packageRoutine ∧ sameName text (qualifier ref) scope.library.protectedObject = true ∧
         selected = ScalarFunctions.Visibility.member ref)) ∧
       after = selected.after ∧ position < after ∧ FirstIn (scope.matchesSlot text selected kind) 1 scope.limit identity
 
 private theorem member_iff {scope : Scope} {text ctx position selected} :
     member scope text ctx position = some selected ↔
-    scope.allowsProtected = true ∧ scope.object ≠ {} ∧
+    scope.allowsProtectedCalls = true ∧ scope.library.protectedObject ≠ {} ∧
     let ref := QualifiedNames.read text.bytes position
-    ref.after ≠ 0 ∧ Clear text ctx scope.catalog (qualifier ref) {} ∧
-    ((scope.catalog.role = .main ∧
-        sameName text (qualifier ref) ⟨scope.catalog.library.nameFirst, scope.catalog.library.nameAfter⟩ = true ∧
-        sameName text (ScalarFunctions.Visibility.member ref) scope.object = true ∧
+    ref.after ≠ 0 ∧ Clear text ctx scope (qualifier ref) {} ∧
+    ((scope.role = .main ∧
+        sameName text (qualifier ref) ⟨scope.library.nameFirst, scope.library.nameAfter⟩ = true ∧
+        sameName text (ScalarFunctions.Visibility.member ref) scope.library.protectedObject = true ∧
         selected = thirdMember text.bytes ref.after) ∨
-      (scope.catalog.role = .packageRoutine ∧ sameName text (qualifier ref) scope.object = true ∧
+      (scope.role = .packageRoutine ∧ sameName text (qualifier ref) scope.library.protectedObject = true ∧
         selected = ScalarFunctions.Visibility.member ref)) := by
-  cases role : scope.catalog.role <;>
+  cases role : scope.role <;>
     simp [member, role, ← hidden_false_iff, Option.ite_none_right_eq_some, eq_comm (a := selected),
       and_assoc, and_left_comm, and_comm]
 

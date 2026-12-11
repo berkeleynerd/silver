@@ -25,8 +25,8 @@ def NameExpr.render : NameExpr → List String
 def NameExpr.eval (scope : Scope) (ref : QualifiedNames.Reference) : NameExpr → NameSpan
   | .firstName => qualifier ref
   | .second => ScalarFunctions.Visibility.member ref
-  | .objectName => scope.object
-  | .packageName => ⟨scope.catalog.library.nameFirst, scope.catalog.library.nameAfter⟩
+  | .objectName => scope.library.protectedObject
+  | .packageName => ⟨scope.library.nameFirst, scope.library.nameAfter⟩
 
 structure NameTest where
   left : NameExpr
@@ -46,8 +46,8 @@ def Limit.render : Limit → List String
   | .protectedCount => expectedTokens "Catalog.Library_Info.Protected_Routine_Count"
 
 def Limit.eval (scope : Scope) : Limit → Nat
-  | .completed => scope.catalog.library.completed
-  | .protectedCount => scope.protectedCount
+  | .completed => scope.library.completed
+  | .protectedCount => scope.library.protectedRoutineCount
 
 structure Reader where
   mainTests : List NameTest
@@ -72,8 +72,8 @@ def Reader.render (tree : Reader) : List String :=
 
 def Reader.name (tree : Reader) (scope : Scope) (text : Text) (ctx : Predicate.ParseContext)
     (position : Nat) : Option NameSpan :=
-  let cat := scope.catalog
-  if !scope.allowsProtected || (cat.role != .main && cat.role != .packageRoutine) || scope.object == {} then none
+  let cat := scope
+  if !scope.allowsProtectedCalls || (cat.role != .main && cat.role != .packageRoutine) || scope.library.protectedObject == {} then none
   else
     let ref := QualifiedNames.read text.bytes position
     if ref.after = 0 ∨ hidden text ctx cat (qualifier ref) {} = true then none
@@ -92,9 +92,9 @@ def Reader.eval (tree : Reader) (scope : Scope) (text : Text) (ctx : Predicate.P
 private theorem reader_name (scope : Scope) (text : Text) (ctx : Predicate.ParseContext) (position : Nat) :
     reader.name scope text ctx position = Resolution.member scope text ctx position := by
   let ref := QualifiedNames.read text.bytes position
-  cases packageMatch : sameName text (qualifier ref) ⟨scope.catalog.library.nameFirst, scope.catalog.library.nameAfter⟩ <;>
-    cases objectMatch : sameName text (ScalarFunctions.Visibility.member ref) scope.object <;>
-    cases wrapper : sameName text (qualifier ref) scope.object <;>
+  cases packageMatch : sameName text (qualifier ref) ⟨scope.library.nameFirst, scope.library.nameAfter⟩ <;>
+    cases objectMatch : sameName text (ScalarFunctions.Visibility.member ref) scope.library.protectedObject <;>
+    cases wrapper : sameName text (qualifier ref) scope.library.protectedObject <;>
     simp [Reader.name, Resolution.member, reader, NameTest.fails, NameExpr.eval, show QualifiedNames.read text.bytes position = ref from rfl,
       packageMatch, objectMatch, wrapper]
 
