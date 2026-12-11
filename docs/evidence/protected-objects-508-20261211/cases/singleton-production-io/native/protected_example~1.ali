@@ -1,0 +1,105 @@
+V "GNAT Lib v16"
+A -gnatA
+A -gnat2022
+A -gnata
+A -gnato
+A -gnatdM
+A -gnateI1
+A -mtune=generic
+A -march=x86-64
+P DB LC TF ES ZX
+
+RN
+RR SIMPLE_BARRIERS
+RR NO_ABORT_STATEMENTS
+RR NO_ASYNCHRONOUS_CONTROL
+RR NO_CALENDAR
+RR NO_DYNAMIC_ATTACHMENT
+RR NO_DYNAMIC_CPU_ASSIGNMENT
+RR NO_DYNAMIC_PRIORITIES
+RR NO_ENTRY_QUEUE
+RR NO_IMPLICIT_HEAP_ALLOCATIONS
+RR NO_LOCAL_TIMING_EVENTS
+RR NO_LOCAL_PROTECTED_OBJECTS
+RR NO_PROTECTED_TYPE_ALLOCATORS
+RV NO_PROTECTED_TYPES
+RR NO_RELATIVE_DELAY
+RR NO_REQUEUE_STATEMENTS
+RR NO_SELECT_STATEMENTS
+RR NO_SPECIFIC_TERMINATION_HANDLERS
+RR NO_TASK_ALLOCATORS
+RR NO_TASK_ATTRIBUTES_PACKAGE
+RR NO_TASK_HIERARCHY
+RR NO_TASK_TERMINATION
+RR NO_TERMINATE_ALTERNATIVES
+RV NO_DEFAULT_INITIALIZATION
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_ELABORATION_CODE
+RR MAX_PROTECTED_ENTRIES=1
+RR MAX_SELECT_ALTERNATIVES=0
+RR MAX_TASK_ENTRIES=0
+RR MAX_ASYNCHRONOUS_SELECT_NESTING=0
+RV MAX_ENTRY_QUEUE_LENGTH=1+
+
+U protected_example%b	protected_example.adb	de51d5df NE OO PK
+Z system.tasking.protected_objects%s  s-taprob.adb  s-taprob.ali
+
+U protected_example%s	protected_example.ads	33632426 EE OO PK
+Z system.tasking%s	s-taskin.adb		s-taskin.ali
+Z system.tasking.protected_objects%s  s-taprob.adb  s-taprob.ali
+
+D ada.ads		20260430083320 76789da1 ada%s
+D a-except.ads		20260430083320 8699d7ff ada.exceptions%s
+D a-unccon.ads		20260430083320 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20260430083320 9111f9c1 interfaces%s
+D i-c.ads		20260430083320 dbdd3be7 interfaces.c%s
+D protected_example.ads	20261211041826 33632426 protected_example%s
+D protected_example.adb	20261211041826 ed32f1f9 protected_example%b
+D system.ads		20260430083320 e2b7c99d system%s
+D s-atacco.ads		20260430083320 5868e3ba system.address_to_access_conversions%s
+D s-c_time.ads		20260430083320 e502d0c0 system.c_time%s
+D s-exctab.ads		20260430083320 91bef6ef system.exception_table%s
+D s-linux.ads		20260430083320 96312dab system.linux%s
+D s-multip.ads		20260430083320 38ac9f73 system.multiprocessors%s
+D s-oscons.ads		20260626180101 d0718993 system.os_constants%s
+D s-osinte.ads		20260430083320 bfc41750 system.os_interface%s
+D s-oslock.ads		20260430083320 13fa6b78 system.os_locks%s
+D s-parame.ads		20260430083320 a1aeab5c system.parameters%s
+D s-secsta.ads		20260430083320 578279f5 system.secondary_stack%s
+D s-soflin.ads		20260430083320 5d88fdea system.soft_links%s
+D s-stache.ads		20260430083320 0b81c1fe system.stack_checking%s
+D s-stausa.ads		20260430083320 f470ae2d system.stack_usage%s
+D s-stalib.ads		20260430083320 1c9580f6 system.standard_library%s
+D s-stoele.ads		20260430083320 ccded4e8 system.storage_elements%s
+D s-tasinf.ads		20260430083320 528dde74 system.task_info%s
+D s-taspri.ads		20260430083320 4fd5ef41 system.task_primitives%s
+D s-taskin.ads		20260430083320 e3b5765b system.tasking%s
+D s-taprob.ads		20260430083320 acd6094d system.tasking.protected_objects%s
+D s-traent.ads		20260430083320 c81cbf8c system.traceback_entries%s
+D s-unstyp.ads		20260430083320 fa2a7f59 system.unsigned_types%s
+D /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/singleton-production-io/ravenscar.adc  20261211042005 00000000
+G a e
+G c Z s b [set protected_example__singleton 4 17 none]
+G c Z s b [get protected_example__singleton 5 16 none]
+G c Z s b [singleton__setN protected_example 4 7 none]
+G c Z s b [singleton__setP protected_example 4 7 none]
+G c Z s b [singleton__getN protected_example 5 7 none]
+G c Z s b [singleton__getP protected_example 5 7 none]
+G c Z s s [singletonTVIP protected_example 3 4 none]
+G c Z s b [store protected_example 9 14 none]
+G c Z s b [snapshot protected_example 10 14 none]
+X 6 protected_example.ads
+1K9*Protected_Example 11l5 11e22 7|1b14 21l5 21t22
+3w14*Singleton 7|3b19 12l8 12t17 15r7 19r17
+4U17 Set 4>22 7|4b17 7l11 7t14 15s17
+4i22 Item{integer} 7|4b22 6r19
+5V16 Get{integer} 7|8b16 11l11 11t14 19s27
+7i7 Value{integer} 7|6r10 10r17
+9U14*Store 9>21 7|13b14 16l8 16t13
+9i21 Item{integer} 7|13b21 15r22
+10U14*Snapshot 10<24 7|17b14 20l8 20t16
+10i24 Result{integer} 7|17b24 19m7
+X 21 s-stausa.ads
+206U14*Initialize 207i<c,__gnat_stack_usage_initialize>22
+265U14*Output_Results 269i<c,__gnat_stack_usage_output_results>22
+

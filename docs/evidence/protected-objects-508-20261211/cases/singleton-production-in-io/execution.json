@@ -1,0 +1,14 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0-3",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/singleton-production-in-io/out/bin/native/main"
+  ],
+  "stdout": " 0\n 42\n-2147483648\n",
+  "stderr": "",
+  "returncode": 0,
+  "expected_stdout": " 0\n 42\n-2147483648\n",
+  "matches_expected": true,
+  "executable_sha256": "dc8345607c19fd3bfb141504a67b646a8c3d0d9ace1d295ad79ad1d934725f79"
+}

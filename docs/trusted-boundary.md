@@ -1378,12 +1378,15 @@ routines under a separate source-derived scope. Procedure runtime effects allow
 only the runtime operations resolved in that original unit; package input
 acquisition and authored package postcondition claims remain excluded. Their
 warning list permits the exact Image and `operator-reassociation` advisories
-at the selected package's lowercase `.adb` origin under their existing field
+at the selected package body snapshot's `.adb` origin under their existing field
 and provenance rules, never at its `.ads` origin. Their formal,
 termination and `out` initialization records must originate in `package.ads`;
 ordinary body advisories in `package.adb`; safety records may use either original
 package file. Main's optional package imports must name declared routines at
-the specification origin. Indexed report filenames do not change these origins.
+the specification origin. The compiler chooses the physical package stem from
+the admitted logical name. Above 64 ASCII bytes it uses `pkg_unit` for the
+workspace spec, body and indexed report. The GPR selects the full logical name,
+and both auditors use the same physical origins for the byte-identical units.
 
 Hidden-state unused-write messages require the exact procedure spelling from
 the specification and a member of its source-derived transitive `May_Write` set.

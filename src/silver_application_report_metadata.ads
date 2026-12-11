@@ -141,10 +141,18 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
          and then Folded'Result'Last = Text'Last
          and then (for all I in Text'Range => Folded'Result (I) = Fold (Text (I)));
 
+   --  GNAT derives object, log and indexed report names from the physical
+   --  stem. A fresh workspace holds exactly one package besides Main and
+   --  the fixed runtime units. Its alias cannot collide with those units.
+   Max_Package_Stem_Length : constant := 64;
+   function Package_Stem (Lowercase_Name : String) return String is
+     (if Lowercase_Name'Length <= Max_Package_Stem_Length then Lowercase_Name else "pkg_unit")
+     with Global => null;
+
    function Package_File
      (Source : String; Item : Context; Body_File : Boolean := False) return String is
      (if Item.Enabled and then Packages.Valid_Name (Source, Item.Package_Name) then
-        Folded (Source (Item.Package_Name.First .. Item.Package_Name.After - 1)) &
+        Package_Stem (Folded (Source (Item.Package_Name.First .. Item.Package_Name.After - 1))) &
           (if Body_File then ".adb" else ".ads")
       else "") with Global => null;
    function Declaration_File (Source : String; Item : Context) return String is

@@ -1,0 +1,120 @@
+V "GNAT Lib v16"
+M P W=b
+A -gnatA
+A -gnat2022
+A -gnata
+A -gnato
+A -gnatdM
+A -mtune=generic
+A -march=x86-64
+P DB LC TF ES ZX
+
+RN
+RR SIMPLE_BARRIERS
+RR NO_ABORT_STATEMENTS
+RR NO_ASYNCHRONOUS_CONTROL
+RR NO_CALENDAR
+RR NO_DYNAMIC_ATTACHMENT
+RR NO_DYNAMIC_CPU_ASSIGNMENT
+RR NO_DYNAMIC_PRIORITIES
+RR NO_ENTRY_QUEUE
+RR NO_IMPLICIT_HEAP_ALLOCATIONS
+RR NO_LOCAL_TIMING_EVENTS
+RR NO_LOCAL_PROTECTED_OBJECTS
+RR NO_PROTECTED_TYPE_ALLOCATORS
+RR NO_RELATIVE_DELAY
+RR NO_REQUEUE_STATEMENTS
+RR NO_SELECT_STATEMENTS
+RR NO_SPECIFIC_TERMINATION_HANDLERS
+RR NO_TASK_ALLOCATORS
+RR NO_TASK_ATTRIBUTES_PACKAGE
+RR NO_TASK_HIERARCHY
+RR NO_TASK_TERMINATION
+RR NO_TERMINATE_ALTERNATIVES
+RV NO_IMPLEMENTATION_PRAGMAS
+RR MAX_PROTECTED_ENTRIES=1
+RR MAX_SELECT_ALTERNATIVES=0
+RR MAX_TASK_ENTRIES=0
+RR MAX_ASYNCHRONOUS_SELECT_NESTING=0
+RV MAX_ENTRY_QUEUE_LENGTH=1+
+R ada.execution_time.group_budgets
+R ada.execution_time.timers
+R system.multiprocessors.dispatching_domains
+R ada.synchronous_barriers
+
+U main%b		main.adb		821baba5 NE OO SU
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W protected_example%s	protected_example.adb	protected_example.ali
+W silver_io%s		silver_io.adb		silver_io.ali
+Z system.img_int%s	s-imgint.ads		s-imgint.ali
+
+D ada.ads		20260430083320 76789da1 ada%s
+D a-except.ads		20260430083320 8699d7ff ada.exceptions%s
+D a-ioexce.ads		20260430083320 40018c65 ada.io_exceptions%s
+D a-stream.ads		20260430083320 cb01a8f8 ada.streams%s
+D a-string.ads		20260430083320 90ac6797 ada.strings%s
+D a-sttebu.ads		20260430083320 f1ad67a2 ada.strings.text_buffers%s
+D a-stuten.ads		20260430083320 c6ced0ae ada.strings.utf_encoding%s
+D a-tags.ads		20260430083320 2dbf449c ada.tags%s
+D a-textio.ads		20260430083320 34ef47de ada.text_io%s
+D a-unccon.ads		20260430083320 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20260430083320 9111f9c1 interfaces%s
+D i-c.ads		20260430083320 dbdd3be7 interfaces.c%s
+D i-cstrea.ads		20260430083320 ffd01b9d interfaces.c_streams%s
+D main.adb		20261211041708 2b2c46e4 main%b
+D protected_example.ads	20261211041826 73dce4e7 protected_example%s
+D silver_io.ads		20261211041708 daeb09a6 silver_io%s
+D system.ads		20260430083320 e2b7c99d system%s
+D s-atacco.ads		20260430083320 5868e3ba system.address_to_access_conversions%s
+D s-c_time.ads		20260430083320 e502d0c0 system.c_time%s
+D s-crtl.ads		20260430083320 823b6536 system.crtl%s
+D s-exctab.ads		20260430083320 91bef6ef system.exception_table%s
+D s-ficobl.ads		20260430083320 dc5161d4 system.file_control_block%s
+D s-imagei.ads		20260430083320 11a376a2 system.image_i%s
+D s-imgint.ads		20260430083320 86836590 system.img_int%s
+D s-linux.ads		20260430083320 96312dab system.linux%s
+D s-multip.ads		20260430083320 38ac9f73 system.multiprocessors%s
+D s-oscons.ads		20260626180101 d0718993 system.os_constants%s
+D s-osinte.ads		20260430083320 bfc41750 system.os_interface%s
+D s-oslock.ads		20260430083320 13fa6b78 system.os_locks%s
+D s-parame.ads		20260430083320 a1aeab5c system.parameters%s
+D s-putima.ads		20260430083320 1b989439 system.put_images%s
+D s-secsta.ads		20260430083320 578279f5 system.secondary_stack%s
+D s-soflin.ads		20260430083320 5d88fdea system.soft_links%s
+D s-stache.ads		20260430083320 0b81c1fe system.stack_checking%s
+D s-stausa.ads		20260430083320 f470ae2d system.stack_usage%s
+D s-stalib.ads		20260430083320 1c9580f6 system.standard_library%s
+D s-stoele.ads		20260430083320 ccded4e8 system.storage_elements%s
+D s-tasinf.ads		20260430083320 528dde74 system.task_info%s
+D s-taspri.ads		20260430083320 4fd5ef41 system.task_primitives%s
+D s-taskin.ads		20260430083320 e3b5765b system.tasking%s
+D s-taprob.ads		20260430083320 acd6094d system.tasking.protected_objects%s
+D s-traent.ads		20260430083320 c81cbf8c system.traceback_entries%s
+D s-unstyp.ads		20260430083320 fa2a7f59 system.unsigned_types%s
+D s-wchcon.ads		20260430083320 d9032363 system.wch_con%s
+D /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/low-ceiling-control/ravenscar.adc  20261211041826 00000000
+G a e
+G c Z b b [main standard 2 11 none]
+G r p none [main standard 2 11 none] [read protected_example__counter 5 16 none]
+G r c none [main standard 2 11 none] [put_line silver_io 18 14 none]
+G r c none [main standard 2 11 none] [step protected_example 9 14 none]
+G r c none [main standard 2 11 none] [snapshot protected_example 10 14 none]
+G r p none [main standard 2 11 none] [increment protected_example__counter 4 17 none]
+X 14 main.adb
+2U11*Main 2b11 16l5 16t9
+4i4 Result{integer} 6m4 7r39 11m32 12r39 14m4 15r39
+8i8 I{integer}
+X 15 protected_example.ads
+1K9*Protected_Example 14|1w6 6r14 9r7 11r4 13r4 14r14 15|11e22
+3w14*Counter 14|6r32 13r22 14r32
+4U17 Increment 14|13s30
+5V16 Read{integer} 14|6s40 14s40
+9U14*Step 14|9s25
+10U14*Snapshot 14|11s22
+X 16 silver_io.ads
+2K9*Silver_IO 14|1w25 7r4 12r4 15r4 16|37e14
+18U14*Put_Line 14|7s14 12s14 15s14
+X 35 s-stausa.ads
+206U14*Initialize 207i<c,__gnat_stack_usage_initialize>22
+265U14*Output_Results 269i<c,__gnat_stack_usage_output_results>22
+

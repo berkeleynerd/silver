@@ -22,6 +22,7 @@ package body Silver_Package_Bindings with SPARK_Mode => On is
         (Valid_Name (Text, Info.Protected_Object)
          and then In_Unit (Info.Protected_Object, Info.Units (Units.Package_Specification))))
       and then (Info.Main_Name = No_Name or else Has_Main_Declaration (Text, Info))
+      and then Within_Callees (Info.Main_Direct_Callees, Info.Completed)
       and then (if Info.Main_Acquires_Protected then Info.Main_Name /= No_Name)
       and then Info.Protected_State_Count <= Info.State_Count
       and then Info.Protected_Routine_Count <= Info.Routine_Count
@@ -92,11 +93,14 @@ package body Silver_Package_Bindings with SPARK_Mode => On is
             and then Info.Routines (I).Formal_First <= Info.Parameter_Count
             and then Info.Routines (I).Count <=
               (Info.Parameter_Count - Info.Routines (I).Formal_First) + 1)
+        and then Within_Callees (Info.Routines (I).Direct_Callees,
+          (if I <= Info.Completed then I - 1 else 0))
         and then (if I <= Info.Protected_Routine_Count then
           Info.Protected_Object.After <= Info.Routines (I).Spec_First
           and then Info.Routines (I).Spec_After <= Info.Protected_Spec_End.First
           and then Within (Info.Routines (I).May_Read, Info.Protected_State_Count)
           and then Within (Info.Routines (I).May_Write, Info.Protected_State_Count)
+          and then Info.Routines (I).Direct_Callees = Empty_Routine_Set
           and then not Info.Routines (I).Acquires_Protected
           and then (if I <= Info.Completed then
             Info.Protected_Body_Name.After <= Info.Routines (I).Body_First

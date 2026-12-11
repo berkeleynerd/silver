@@ -1,0 +1,142 @@
+[
+  {
+    "case": "counter-ravenscar-io",
+    "proof_run": "20261211T041730-8045819177a5",
+    "proof_returncode": 0,
+    "build_run": "20261211T041911-6f4c34fa103f",
+    "proof_build_declared_inputs_equal": true,
+    "declared_inputs": {
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/counter-ravenscar-io/probe.gpr": "51d3abb4f45d4954fcc8037477be5c978335a6d577116872bce9a52cb7756f9f",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/counter-ravenscar-io/ravenscar.adc": "8978989088fe08d3632c5d73ec43ca0a4d4bb3ebffaed25e6816a0fea300e62d",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/counter-ravenscar-io/src/main.adb": "fb3573363bccc5862483bbbf294b4cd3fc4793bbe3b916615659cdc0c2271e01",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/counter-ravenscar-io/src/protected_example.adb": "8836012d4ee0f239473f6ad07e736922cf213561e35e051589be6371746195f3",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/counter-ravenscar-io/src/protected_example.ads": "6e8b5fb88b094678dc85d0e5cc114f350fae9bb0d19d766b806ea449bf889e02",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    }
+  },
+  {
+    "case": "counter-production-io",
+    "proof_run": "20261211T042005-2c7286112d0a",
+    "proof_returncode": 0,
+    "build_run": "20261211T042110-9d63d59f7699",
+    "proof_build_declared_inputs_equal": true,
+    "declared_inputs": {
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/counter-production-io/probe.gpr": "93db467ee561be0f1d39e697f87d2fd925e227067e3cdde3e6859dd21655a70e",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/counter-production-io/ravenscar.adc": "8978989088fe08d3632c5d73ec43ca0a4d4bb3ebffaed25e6816a0fea300e62d",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/counter-production-io/src/main.adb": "fb3573363bccc5862483bbbf294b4cd3fc4793bbe3b916615659cdc0c2271e01",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/counter-production-io/src/protected_example.adb": "8836012d4ee0f239473f6ad07e736922cf213561e35e051589be6371746195f3",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/counter-production-io/src/protected_example.ads": "6e8b5fb88b094678dc85d0e5cc114f350fae9bb0d19d766b806ea449bf889e02",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    }
+  },
+  {
+    "case": "mailbox-production-io",
+    "proof_run": "20261211T042132-0ebcfb3e7903",
+    "proof_returncode": 0,
+    "build_run": "20261211T042202-4586197a1698",
+    "proof_build_declared_inputs_equal": true,
+    "declared_inputs": {
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/mailbox-production-io/probe.gpr": "93db467ee561be0f1d39e697f87d2fd925e227067e3cdde3e6859dd21655a70e",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/mailbox-production-io/ravenscar.adc": "8978989088fe08d3632c5d73ec43ca0a4d4bb3ebffaed25e6816a0fea300e62d",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/mailbox-production-io/src/main.adb": "f7dfa6a2058af063875682f0ed0558c1b02777154a33f78e150160a80864c35f",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/mailbox-production-io/src/protected_example.adb": "6129216ce5e3c9123a1888975f54146985db88710a206f45223da0a86e82f133",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/mailbox-production-io/src/protected_example.ads": "3e17379af838be16d35ec2a88cd71fb1b7dc188cf4a332efa849ed120764d1c5",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    }
+  },
+  {
+    "case": "singleton-production-io",
+    "proof_run": "20261211T042217-6e215fd3be23",
+    "proof_returncode": 0,
+    "build_run": "20261211T042306-60dc9b7be167",
+    "proof_build_declared_inputs_equal": true,
+    "declared_inputs": {
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/singleton-production-io/probe.gpr": "93db467ee561be0f1d39e697f87d2fd925e227067e3cdde3e6859dd21655a70e",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/singleton-production-io/ravenscar.adc": "8978989088fe08d3632c5d73ec43ca0a4d4bb3ebffaed25e6816a0fea300e62d",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/singleton-production-io/src/main.adb": "e7e9b202cfb4dc8e25ec542b6caa9367b70c90ef9acb2b3a3c86f61be2f1b1e5",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/singleton-production-io/src/protected_example.adb": "06cf71dcbd3654e202674aa163f61c621e394b4f0b87698e4242b8aeef8ce595",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/singleton-production-io/src/protected_example.ads": "d5c4fc6824a2ee94f083cec9e5e42daacb6e2b395f80e1f25a05e5c2dae8a3a3",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    }
+  },
+  {
+    "case": "mailbox-production-in-io",
+    "proof_run": "20261211T042620-8dba89e58f8f",
+    "proof_returncode": 0,
+    "build_run": "20261211T042645-e41d36f149b5",
+    "proof_build_declared_inputs_equal": true,
+    "declared_inputs": {
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/mailbox-production-in-io/probe.gpr": "93db467ee561be0f1d39e697f87d2fd925e227067e3cdde3e6859dd21655a70e",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/mailbox-production-in-io/ravenscar.adc": "8978989088fe08d3632c5d73ec43ca0a4d4bb3ebffaed25e6816a0fea300e62d",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/mailbox-production-in-io/src/main.adb": "f78f1547c1282514cecae1c46e331e041bb6d91e49c38b2024143226f810bddc",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/mailbox-production-in-io/src/protected_example.adb": "d3286405ff539f4803ebce2ddaedb426da6b7304964da9c78b11fd1bd2d74a60",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/mailbox-production-in-io/src/protected_example.ads": "f99281b862a4639fb887a1fb267204e2b3dcae6dda7f477d1fdf9b521fd65ffa",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    }
+  },
+  {
+    "case": "singleton-production-in-io",
+    "proof_run": "20261211T042701-cb02ca4f1be0",
+    "proof_returncode": 0,
+    "build_run": "20261211T042724-f06965918c83",
+    "proof_build_declared_inputs_equal": true,
+    "declared_inputs": {
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/singleton-production-in-io/probe.gpr": "93db467ee561be0f1d39e697f87d2fd925e227067e3cdde3e6859dd21655a70e",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/singleton-production-in-io/ravenscar.adc": "8978989088fe08d3632c5d73ec43ca0a4d4bb3ebffaed25e6816a0fea300e62d",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/singleton-production-in-io/src/main.adb": "81b62af20dcd2f7ebefa08c38e89a694c7635224f4106f357ceb526f845758ad",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/singleton-production-in-io/src/protected_example.adb": "174b4556643a55681134a64981dc8ee269c2ba24775b4e5fcebc0a29f7dee067",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/singleton-production-in-io/src/protected_example.ads": "32220570222da06ace8a3f533ca7f148756fd048c1d5fc752eacf3002d579878",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    }
+  },
+  {
+    "case": "low-ceiling-control",
+    "proof_run": "20261211T042452-1c5a77259a7f",
+    "proof_returncode": 1,
+    "build_run": "20261211T042554-6ab7466c5249",
+    "proof_build_declared_inputs_equal": true,
+    "declared_inputs": {
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/low-ceiling-control/probe.gpr": "51d3abb4f45d4954fcc8037477be5c978335a6d577116872bce9a52cb7756f9f",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/low-ceiling-control/ravenscar.adc": "8978989088fe08d3632c5d73ec43ca0a4d4bb3ebffaed25e6816a0fea300e62d",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/low-ceiling-control/src/main.adb": "fb3573363bccc5862483bbbf294b4cd3fc4793bbe3b916615659cdc0c2271e01",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/low-ceiling-control/src/protected_example.adb": "8836012d4ee0f239473f6ad07e736922cf213561e35e051589be6371746195f3",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/low-ceiling-control/src/protected_example.ads": "1f5ba5b144610e7095e893c14ba97e69f246135ffcaa19524f6def6335d2cbeb",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/runtime/silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    }
+  }
+]

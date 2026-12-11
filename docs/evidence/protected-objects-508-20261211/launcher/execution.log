@@ -1,0 +1,9 @@
+Managed run: 20261211T042805-fd3a8ae8e48b (/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261211T042805-fd3a8ae8e48b)
+Resource allocation: workers requested=4 actual=4 automatic=4
+counter-ravenscar-io 0 True
+counter-production-io 0 True
+mailbox-production-io 0 True
+mailbox-production-in-io 0 True
+singleton-production-in-io 0 True
+singleton-production-io 0 True
+low-ceiling-control 0 True

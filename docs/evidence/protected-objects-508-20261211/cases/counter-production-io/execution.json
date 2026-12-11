@@ -1,0 +1,14 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0-3",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/counter-production-io/out/bin/native/main"
+  ],
+  "stdout": " 0\n 100\n 100\n",
+  "stderr": "",
+  "returncode": 0,
+  "expected_stdout": " 0\n 100\n 100\n",
+  "matches_expected": true,
+  "executable_sha256": "575d4bf7ba09b0069f82ee02213df0616063d00b27ac77e2ec0943844c3c14ef"
+}
