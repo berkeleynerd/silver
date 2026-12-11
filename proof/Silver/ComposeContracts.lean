@@ -239,7 +239,8 @@ initializer operation and callee effects. The physical declaration API
 returns the entire original successor. -/
 def textDeclarationGeometry (before after : ParserState) : ParserState :=
   if after.names.length = before.names.length + 1 then
-    {after with directUses := before.directUses,
+    {after with
+      directUses := before.directUses
       directCallees := PackageBindings.unionCallees before.directCallees PackageBindings.emptyRoutineSet}
   else after
 
