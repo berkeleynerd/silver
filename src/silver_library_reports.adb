@@ -1228,12 +1228,21 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       return Result;
    end Decimal_Value;
 
+   function Coordinate_Digits (Text : String; Item : Span) return String
+     with Global => null,
+       Pre => Text'First = 1 and then Valid (Text, Item) and then Item.Last - Item.First < 5,
+       Post => Coordinate_Digits'Result'First = 1
+         and then Coordinate_Digits'Result'Length = (Item.Last - Item.First) + 1
+         and then Coordinate_Digits'Result = Text (Item.First .. Item.Last);
+   function Coordinate_Digits (Text : String; Item : Span) return String is
+      Digits_Text : constant String (1 .. (Item.Last - Item.First) + 1) := Text (Item.First .. Item.Last);
+   begin
+      return Digits_Text;
+   end Coordinate_Digits;
+
    function Coordinate_Value (Text : String; Item : Span) return Coordinate is
      (if Valid (Text, Item) and then Item.Last - Item.First < 5 then
-        (declare Digits_Text : constant String (1 .. (Item.Last - Item.First) + 1) :=
-           Text (Item.First .. Item.Last);
-         begin Decimal_Value (Digits_Text))
-      else 0)
+        Decimal_Value (Coordinate_Digits (Text, Item)) else 0)
      with Pre => Text'First = 1 and then Text'Length <= Max_Report_Length;
 
    function Declaration_Position
@@ -3938,17 +3947,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       pragma Assert (L.Last - L.First = To_Big_Integer (R.Last - R.First));
       if R.Last - R.First >= 5 then return; end if;
       declare
-         Size : constant Positive := (R.Last - R.First) + 1;
-         Native : constant String (1 .. Size) := Text (R.First .. R.Last);
+         Native : constant String := Coordinate_Digits (Text, R);
       begin
-         for I in Native'Range loop
-            pragma Assert (R.First + (I - 1) in R.First .. R.Last);
-            pragma Assert (Raw_Bytes.Get (Raw, L.First + To_Big_Integer (I - 1)) =
-              Text (R.First + (I - 1)));
-            pragma Loop_Invariant (for all K in 1 .. I =>
-              Raw_Bytes.Get (Raw, L.First + To_Big_Integer (K - 1)) = Native (K));
-         end loop;
-         Raw_Scan.Matching_Windows (Raw, L.First, Native, Raw_Scan.Window (Raw, L.First, Size));
+         Raw_Scan.Matching_Windows (Raw, L.First, Native, Raw_Scan.Window (Raw, L.First, Native'Length));
       end;
    end Mixed_Coordinate;
 
