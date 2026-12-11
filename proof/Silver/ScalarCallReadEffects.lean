@@ -20,7 +20,7 @@ def bindingRead (ctx : Context) (definition : NameSpan) (kind : ScalarKind)
     (qualified : Bool) : ReadEffect :=
   match ctx.catalog.role with
   | .noUserCalls | .closedLocal =>
-      ⟨emptyStateSet, !qualified && decide (ctx.watch = some (definition, kind)), false⟩
+      {noReads with watchedObject := !qualified && decide (ctx.watch = some (definition, kind))}
   | .main | .packageRoutine => objectRead ctx.catalog.library ctx.watch definition kind qualified
 
 def scalarRead (ctx : Context) (slot : Nat) : ReadEffect :=
@@ -39,7 +39,7 @@ def calleeRead (ctx : Context) (key : Key) : ReadEffect :=
   match key.callee with
   | .localFunction _ => noReads
   | .packageFunction identity =>
-      calleeReads ctx.catalog.library ctx.watch (ctx.catalog.library.routineAt identity).mayRead
+      calleeReads ctx.catalog.library ctx.watch identity
 
 /-- Arrays and text objects cannot be private scalar state or a writable scalar
 actual. Their computed subscripts, slice bounds and Image operands still read
