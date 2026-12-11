@@ -313,6 +313,7 @@ procedure Silver with SPARK_Mode => On is
                Same_Source (Configuration_Path, Configuration_Text, Package_Observed, Package_Last, Success);
                Package_Sources_Matched := Package_Sources_Matched and then Success
                  and then Read_Ended and then Read_Closed
+                 and then Package_Observed (1 .. Package_Last) = Read_Bytes (1 .. Read_Count)
                  and then Read_Bytes (1 .. Read_Count) = Configuration_Text;
             end if;
          end Same_Package_Sources;
