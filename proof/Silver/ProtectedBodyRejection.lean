@@ -106,7 +106,7 @@ theorem readBody_rejection {step text outer info result} (read : readBody step t
     (failed : result.globals.position = 0) :
     result.globals = invalidState ∧ Rejection step text outer info result.info := by
   subst result
-  unfold readBody at failed ⊢
+  unfold readBody readBodyWith at failed ⊢
   cases parsed : enter text outer info with
   | mk saved value =>
     cases value with

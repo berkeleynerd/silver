@@ -89,7 +89,7 @@ def Body.eval (body : Body) (step : Step) (text : Source)
 
 theorem body_equation (step : Step) (text : Source) (outer : ParserState) (info : Metadata) :
     implementation.eval step text outer info = BodyFrame.readBody step text outer info := by
-  unfold Body.eval BodyFrame.readBody
+  unfold Body.eval BodyFrame.readBody BodyFrame.readBodyWith
   rw [entry_equation]
   cases entered : enter text outer info with
   | mk saved frame => cases frame <;> rfl

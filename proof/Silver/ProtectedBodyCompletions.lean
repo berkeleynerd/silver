@@ -10,8 +10,10 @@ open Compose PackageBindings ApplicationPackageBodies ApplicationPackageDeclarat
 
 /-- The loop uses only the successful completion's one-row update and its
 preservation of the specification's operation count. -/
+abbrev CompletionReader := Source → ParserState → Metadata → CompletionResult
+
 structure Step where
-  read : Source → ParserState → Metadata → CompletionResult
+  read : CompletionReader
   advances : ∀ text frame info, (read text frame info).globals.position ≠ 0 →
     (read text frame info).info.completed = info.completed + 1 ∧
     (read text frame info).info.protectedRoutineCount = info.protectedRoutineCount
@@ -19,13 +21,15 @@ structure Step where
 /-- Every accepted completion adds exactly one row. The original loop count
 therefore gives an exact terminating implementation even for malformed source
 whose partial metadata must be returned after a failed completion. -/
-def complete (step : Step) (text : Source) :
+def completeWith (reader : CompletionReader) (text : Source) :
     Nat → ParserState → Metadata → CompletionResult
   | 0, frame, info => ⟨frame, info⟩
   | remaining + 1, frame, info =>
-    let next := step.read text frame info
+    let next := reader text frame info
     if next.globals.position ≤ frame.position then completionFailed next.info
-    else complete step text remaining next.globals next.info
+    else completeWith reader text remaining next.globals next.info
+
+abbrev complete (step : Step) := completeWith step.read
 
 structure OperationRow where
   before : ParserState
@@ -54,7 +58,7 @@ theorem complete_loop (step : Step) (text : Source)
   induction remaining generalizing inner info with
   | zero => exact ⟨[], .done inner info (by omega)⟩
   | succ remaining ih =>
-    simp only [complete]
+    simp only [complete, completeWith]
     split
     · rename_i stalled
       exact ⟨[], .rejected inner info (by omega) stalled⟩
@@ -100,13 +104,15 @@ def finish (text : Source) (outer : ParserState) (result : CompletionResult) : C
   if after ≤ outer.position ∨ sameName (metadataText text) info.protectedObject name ≠ true then completionFailed info
   else ⟨{outer with position := after}, info⟩
 
-def readBody (step : Step) (text : Source)
+def readBodyWith (reader : CompletionReader) (text : Source)
     (outer : ParserState) (info : Metadata) : CompletionResult :=
   match enter text outer info with
   | (updated, none) => completionFailed updated
   | (updated, some inner) =>
-    let result := complete step text (updated.protectedRoutineCount - updated.completed) inner updated
+    let result := completeWith reader text (updated.protectedRoutineCount - updated.completed) inner updated
     if result.globals.position = 0 then result else finish text outer result
+
+abbrev readBody (step : Step) := readBodyWith step.read
 
 structure BodyRead (step : Step) (text : Source)
     (outer : ParserState) (info : Metadata) (result : CompletionResult) : Prop where
@@ -122,7 +128,7 @@ theorem readBody_source {step text outer info result}
     (read : readBody step text outer info = result) (accepted : result.globals.position ≠ 0) :
     BodyRead step text outer info result := by
   subst result
-  unfold readBody at accepted ⊢
+  unfold readBody readBodyWith at accepted ⊢
   cases parsed : enter text outer info with
   | mk saved value =>
     cases value with
