@@ -28,6 +28,71 @@ def _manifest_runtime(runtime: dict) -> dict:
             "may_output": tuple(runtime["may_output"])}
 
 
+def _manifest_routines(inventory: dict) -> dict:
+    return {**inventory,
+            "functions": tuple(inventory["functions"]),
+            "procedures": {name: tuple(outputs) for name, outputs in inventory["procedures"].items()},
+            "formals": {name: tuple(tuple(formal) for formal in formals)
+                        for name, formals in inventory["formals"].items()},
+            "states": tuple(inventory["states"])}
+
+
+def _source_site(lines: list[str], pattern: str, *, first: int = 1,
+                 last: int | None = None) -> tuple[int, int]:
+    sites = [(line_number, match.start(1) + 1)
+             for line_number, line in enumerate(lines[first - 1:last], first)
+             for match in re.finditer(pattern, line, re.IGNORECASE)]
+    if len(sites) != 1:
+        raise ValueError(f"Expected one source location for {pattern!r}, found {sites}")
+    return sites[0]
+
+
+def _manifest_protected(package: dict, originals: dict[str, tuple[Path, bytes]]) -> dict:
+    """Bind declared owners and operations to positions in the original sample files."""
+    protected = _manifest_routines(package["protected"])
+    package_name, object_name = package["name"], protected["name"]
+    owner = f"{package_name}.{object_name}"
+    main, spec, body = (originals[name][1].decode("ascii").expandtabs().splitlines()
+                        for name in ("main.adb", package_name.lower() + ".ads", package_name.lower() + ".adb"))
+    declarations = {
+        "Main": _source_site(main, r"^\s*procedure\s+(Main)\s+is\b"),
+        package_name: _source_site(spec, rf"^\s*package\s+({package_name})\s+is\b"),
+        owner: _source_site(spec, rf"^\s*protected\s+({object_name})\s+is\b"),
+    }
+    # The auditing span ends immediately after the closing identifier.
+    specification_after = _source_site(spec, rf"^\s*end\s+{object_name}\b()\s*;")
+    object_start, object_end = declarations[owner][0], specification_after[0]
+    body_start = _source_site(body, rf"^\s*protected\s+body\s+({object_name})\s+is\b")[0]
+    body_end = _source_site(body, rf"^\s*end\s+({object_name})\s*;")[0]
+    bodies, output_sites = {}, {}
+    for inventory, scope, first, last in (
+            (protected, owner, object_start, object_end),
+            (package, package_name, object_end + 1, len(spec))):
+        for kind, routines in (("function", inventory["functions"]),
+                               ("procedure", inventory["procedures"])):
+            for name in routines:
+                qualified = f"{scope}.{name}"
+                declaration = rf"^\s*{kind}\s+({name})\b"
+                declarations[qualified] = _source_site(spec, declaration, first=first, last=last)
+                if scope == owner:
+                    bodies[qualified] = (
+                        _source_site(body, rf"^\s*({kind})\s+{name}\b", first=body_start, last=body_end),
+                        _source_site(body, rf"^\s*end\s+{name}\s*;()", first=body_start, last=body_end))
+                for output in inventory["procedures"].get(name, ()):
+                    line = declarations[qualified][0]
+                    output_sites[f"{qualified}.{output}"] = _source_site(
+                        spec, rf"\b({output})\s*:\s*out\b", first=line, last=line)
+
+    integer_initializer_sites = tuple(
+        (line_number, match.start(1) + 1)
+        for line_number, line in enumerate(spec[object_start:object_end - 1], object_start + 1)
+        for match in re.finditer(r":=\s*([+-]?\d+)\s*;", line))
+    return {**protected, "declarations": declarations, "bodies": bodies,
+            "specification_after": specification_after, "output_sites": output_sites,
+            "integer_initializer_sites": integer_initializer_sites,
+            "calls": {name: tuple(callees) for name, callees in protected["calls"].items()}}
+
+
 def _compile_maximum_dynamic_expression(
         source: Path, *, timeout: float = 3 * 60 * 60) -> subprocess.CompletedProcess[str]:
     command = [str(SILVER), "compile", str(source)]
@@ -213,6 +278,12 @@ class SupportedSampleTests(unittest.TestCase):
             self.assertTrue(attempted, "missing external application proof results")
 
     def test_manifest_samples(self) -> None:
+        self.check_manifest_samples(protected=False)
+
+    def test_manifest_protected_samples(self) -> None:
+        self.check_manifest_samples(protected=True)
+
+    def check_manifest_samples(self, *, protected: bool) -> None:
         self.assertTrue(SILVER.is_file(), "build the actual SPARK compiler first")
         directory = ROOT / "samples"
         manifest = json.loads((directory / "manifest.json").read_text())
@@ -231,7 +302,10 @@ class SupportedSampleTests(unittest.TestCase):
                          {str(path.relative_to(directory)) for path in directory.rglob("*.ads")})
         catalogue = json.loads((ROOT / "catalogue/silver.json").read_text())
         capabilities = {item["id"] for item in catalogue["constructs"]}
-        for sample in manifest["samples"]:
+        selected = [sample for sample in manifest["samples"]
+                    if ("library_level_protected_objects" in sample["capabilities"]) == protected]
+        self.assertTrue(selected)
+        for sample in selected:
             with self.subTest(source=sample["source"]):
                 source = directory / sample["source"]
                 self.assertTrue(source.is_file())
@@ -242,21 +316,19 @@ class SupportedSampleTests(unittest.TestCase):
                 self.assertTrue(fragment)
                 data = source.read_bytes()
                 package = sample.get("application_package")
+                self.assertEqual(protected, bool(package and "protected" in package))
                 originals = {"main.adb": (source, data)}
                 if package is not None:
-                    package = {**package,
-                               "functions": tuple(package["functions"]),
-                               "procedures": {name: tuple(formals) for name, formals in package["procedures"].items()},
-                               "formals": {name: tuple(tuple(formal) for formal in formals)
-                                           for name, formals in package["formals"].items()},
-                               "states": tuple(package["states"]),
-                               "writes": {name: tuple(states) for name, states in package["writes"].items()}}
+                    package = _manifest_routines(package)
+                    package["writes"] = {name: tuple(states) for name, states in package["writes"].items()}
                     package["runtime"] = _manifest_runtime(package["runtime"])
                     for key, extension in (("specification", ".ads"), ("body", ".adb")):
                         original = directory / package[key]
                         self.assertEqual(original.parent, source.parent)
                         self.assertEqual(original.name, package["name"].lower() + extension)
                         originals[original.name] = (original, original.read_bytes())
+                    if protected:
+                        package["protected"] = _manifest_protected(package, originals)
                 admission = invoke("check", source)
                 self.assertEqual(admission.returncode, 0, admission.stdout)
                 compilation = invoke("compile", source)
@@ -275,6 +347,12 @@ class SupportedSampleTests(unittest.TestCase):
                 for name, (_, original_data) in originals.items():
                     self.assertEqual((workspace / name).read_bytes(), original_data,
                                      f"missing byte-identical original unit: {name}")
+                if protected:
+                    self.assertEqual((workspace / "ravenscar.adc").read_bytes(),
+                                     b"pragma Profile (Ravenscar);\n"
+                                     b"pragma Partition_Elaboration_Policy (Sequential);\n")
+                    self.assertIn('for Global_Configuration_Pragmas use "ravenscar.adc";',
+                                  (workspace / "program.gpr").read_text())
                 reports = list(workspace.rglob("gnatprove.sarif"))
                 self.assertEqual(len(reports), 1)
                 # Every admitted write selects the existing assignment policy

@@ -4051,6 +4051,298 @@
       }
     },
     {
+      "source": "protected_counter/main.adb",
+      "capabilities": [
+        "main_procedure",
+        "spark_mode_on",
+        "runtime_context",
+        "bounded_library_packages",
+        "library_level_protected_objects",
+        "named_integer_variable",
+        "scalar_integer_literal",
+        "integer_assignment",
+        "integer_image",
+        "expression_output",
+        "statement_sequence",
+        "integer_range_constraint",
+        "integer_expression",
+        "integer_comparison",
+        "scalar_guard_refinement",
+        "string_choice"
+      ],
+      "specification": "../language.md#library-level-protected-scalar-object",
+      "application_package": {
+        "name": "Metering",
+        "specification": "protected_counter/metering.ads",
+        "body": "protected_counter/metering.adb",
+        "functions": [],
+        "procedures": {
+          "Twice": []
+        },
+        "formals": {
+          "Twice": []
+        },
+        "states": [],
+        "writes": {
+          "Twice": []
+        },
+        "assigned": true,
+        "runtime": {
+          "owner": [],
+          "procedures": {
+            "Twice": []
+          },
+          "may_output": [],
+          "io_loaded": false
+        },
+        "protected": {
+          "name": "Counter",
+          "functions": [
+            "Read"
+          ],
+          "procedures": {
+            "Step": []
+          },
+          "formals": {
+            "Step": [],
+            "Read": []
+          },
+          "states": [
+            "Value"
+          ],
+          "calls": {
+            "Main": [
+              "Metering.Twice",
+              "Metering.Counter.Step",
+              "Metering.Counter.Read"
+            ],
+            "Metering.Twice": [
+              "Metering.Counter.Step"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "stdout": " 2\n",
+        "stderr": "",
+        "exit_status": 0
+      },
+      "application_runtime": {
+        "owner": [
+          "Put_Line"
+        ],
+        "procedures": {},
+        "may_output": [],
+        "io_loaded": true
+      }
+    },
+    {
+      "source": "protected_mailbox/main.adb",
+      "capabilities": [
+        "main_procedure",
+        "spark_mode_on",
+        "runtime_context",
+        "bounded_library_packages",
+        "library_level_protected_objects",
+        "named_integer_variable",
+        "scalar_integer_literal",
+        "integer_assignment",
+        "integer_image",
+        "expression_output",
+        "statement_sequence",
+        "named_boolean_variable",
+        "boolean_assignment",
+        "boolean_expression",
+        "string_choice"
+      ],
+      "specification": "../language.md#library-level-protected-scalar-object",
+      "application_package": {
+        "name": "Channel",
+        "specification": "protected_mailbox/channel.ads",
+        "body": "protected_mailbox/channel.adb",
+        "functions": [],
+        "procedures": {},
+        "formals": {},
+        "states": [],
+        "writes": {},
+        "assigned": true,
+        "runtime": {
+          "owner": [],
+          "procedures": {},
+          "may_output": [],
+          "io_loaded": false
+        },
+        "protected": {
+          "name": "Box",
+          "functions": [
+            "Occupied"
+          ],
+          "procedures": {
+            "Offer": [
+              "Stored"
+            ],
+            "Take": [
+              "Item",
+              "Found"
+            ]
+          },
+          "formals": {
+            "Offer": [
+              [
+                "Item",
+                "in"
+              ],
+              [
+                "Stored",
+                "out"
+              ]
+            ],
+            "Take": [
+              [
+                "Item",
+                "out"
+              ],
+              [
+                "Found",
+                "out"
+              ]
+            ],
+            "Occupied": []
+          },
+          "states": [
+            "Value",
+            "Full"
+          ],
+          "calls": {
+            "Main": [
+              "Channel.Box.Offer",
+              "Channel.Box.Take",
+              "Channel.Box.Occupied"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "stdout": " 17\n 0\n",
+        "stderr": "",
+        "exit_status": 0
+      },
+      "application_runtime": {
+        "owner": [
+          "Put_Line"
+        ],
+        "procedures": {},
+        "may_output": [],
+        "io_loaded": true
+      }
+    },
+    {
+      "source": "rosetta_singleton/main.adb",
+      "capabilities": [
+        "main_procedure",
+        "spark_mode_on",
+        "runtime_context",
+        "bounded_library_packages",
+        "library_level_protected_objects",
+        "named_integer_variable",
+        "scalar_integer_literal",
+        "integer_assignment",
+        "integer_image",
+        "expression_output",
+        "statement_sequence"
+      ],
+      "specification": "../language.md#library-level-protected-scalar-object",
+      "application_package": {
+        "name": "Protected_Example",
+        "specification": "rosetta_singleton/protected_example.ads",
+        "body": "rosetta_singleton/protected_example.adb",
+        "functions": [],
+        "procedures": {
+          "Store": [],
+          "Snapshot": [
+            "Result"
+          ]
+        },
+        "formals": {
+          "Store": [
+            [
+              "Item",
+              "in"
+            ]
+          ],
+          "Snapshot": [
+            [
+              "Result",
+              "out"
+            ]
+          ]
+        },
+        "states": [],
+        "writes": {
+          "Store": [],
+          "Snapshot": []
+        },
+        "assigned": true,
+        "runtime": {
+          "owner": [],
+          "procedures": {
+            "Store": [],
+            "Snapshot": []
+          },
+          "may_output": [],
+          "io_loaded": false
+        },
+        "protected": {
+          "name": "Singleton",
+          "functions": [
+            "Get"
+          ],
+          "procedures": {
+            "Set": []
+          },
+          "formals": {
+            "Set": [
+              [
+                "Item",
+                "in"
+              ]
+            ],
+            "Get": []
+          },
+          "states": [
+            "Value"
+          ],
+          "calls": {
+            "Main": [
+              "Protected_Example.Singleton.Get",
+              "Protected_Example.Store",
+              "Protected_Example.Snapshot",
+              "Protected_Example.Singleton.Set"
+            ],
+            "Protected_Example.Store": [
+              "Protected_Example.Singleton.Set"
+            ],
+            "Protected_Example.Snapshot": [
+              "Protected_Example.Singleton.Get"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "stdout": " 0\n 42\n-2147483648\n",
+        "stderr": "",
+        "exit_status": 0
+      },
+      "application_runtime": {
+        "owner": [
+          "Put_Line"
+        ],
+        "procedures": {},
+        "may_output": [],
+        "io_loaded": true
+      }
+    },
+    {
       "source": "rosetta_queue_definition/main.adb",
       "capabilities": [
         "main_procedure",
