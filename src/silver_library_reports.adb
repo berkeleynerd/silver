@@ -2021,6 +2021,19 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         when Selected_Main | Selected_Eliminated => Selected_Diagnostics,
         when others => Checks);
 
+   --  Match the declaration chosen by the message and procedure owner, not
+   --  the location of the assignment or the body copy of the formal.
+   function Initialization_Site
+     (Index : Procedure_Bindings.Formal_Count; Line, Column : Coordinate;
+      Source : String; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
+     (Index in 1 .. Procedures.Parameter_Count
+      and then (not Context.Enabled or else Context.Protected_Object = Packages.No_Name
+        or else (Procedures.Parameters (Index).First /= 0 and then
+          Application_Metadata.Position_At
+            (Source, Context.Source_Units
+               ((if Application_Metadata.Owns_Package (Context) then Application_Metadata.Units.Package_Specification
+                else Application_Metadata.Units.Main_Body)), Line, Column) = Procedures.Parameters (Index).First)));
+
    function Termination_Policy (Text : String; Item, Entities : Span;
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
      with Ghost => Static, Global => null,
@@ -2036,6 +2049,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then String_Equal (Text, Field_Spec (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context))
         and then Positive_Number (Text, Field_Spec (Text, Item, JSON_line))
         and then Positive_Number (Text, Field_Spec (Text, Item, JSON_col))
+        and then Declaration_Site
+          (Name, Coordinate_Value (Text, Field_Spec (Text, Item, JSON_line)),
+           Coordinate_Value (Text, Field_Spec (Text, Item, JSON_col)), Source, Functions, Procedures, Context)
         and then String_Equal
           (Text, Field_Spec (Text, Field_Spec (Text, Item, JSON_message), JSON_text),
            Termination_Message (Name, Source => Source, Functions => Functions))
@@ -2060,6 +2076,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then String_Equal (Text, Field (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context))
         and then Positive_Number (Text, Field (Text, Item, JSON_line))
         and then Positive_Number (Text, Field (Text, Item, JSON_col))
+        and then Declaration_Site
+          (Name, Coordinate_Value (Text, Field (Text, Item, JSON_line)),
+           Coordinate_Value (Text, Field (Text, Item, JSON_col)), Source, Functions, Procedures, Context)
         and then String_Equal
           (Text, Field (Text, Field (Text, Item, JSON_message), JSON_text),
            Termination_Message (Name, Source => Source, Functions => Functions))
@@ -2078,9 +2097,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
      (declare Name : constant Entity_Kind := Entity_Name_Spec
         (Text, Referenced_Entity_Spec (Text, Entities, Field_Spec (Text, Item, JSON_entity)), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
-      begin Initialization_Index_Model
-          (Text, Field_Spec (Text, Field_Spec (Text, Item, JSON_message), JSON_text),
-           Source, Procedures, Name, Procedures.Parameter_Count) > 0
+      begin Initialization_Site
+          (Initialization_Index_Model
+             (Text, Field_Spec (Text, Field_Spec (Text, Item, JSON_message), JSON_text),
+              Source, Procedures, Name, Procedures.Parameter_Count),
+           Coordinate_Value (Text, Field_Spec (Text, Item, JSON_line)),
+           Coordinate_Value (Text, Field_Spec (Text, Item, JSON_col)), Source, Procedures, Context)
         and then String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_UNINITIALIZED)
         and then String_Equal (Text, Field_Spec (Text, Item, JSON_severity), Atom_info)
         and then String_Equal (Text, Field_Spec (Text, Item, JSON_how_proved), JSON_flow)
@@ -2101,9 +2123,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Name : constant Entity_Kind := Entity_Name
         (Text, Referenced_Entity (Text, Entities, Field (Text, Item, JSON_entity)), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
    begin
-      return Initialization_Index
-          (Text, Field (Text, Field (Text, Item, JSON_message), JSON_text),
-           Source, Procedures, Name) > 0
+      return Initialization_Site
+          (Initialization_Index
+             (Text, Field (Text, Field (Text, Item, JSON_message), JSON_text),
+              Source, Procedures, Name),
+           Coordinate_Value (Text, Field (Text, Item, JSON_line)),
+           Coordinate_Value (Text, Field (Text, Item, JSON_col)), Source, Procedures, Context)
         and then String_Equal (Text, Field (Text, Item, JSON_rule), Atom_UNINITIALIZED)
         and then String_Equal (Text, Field (Text, Item, JSON_severity), Atom_info)
         and then String_Equal (Text, Field (Text, Item, JSON_how_proved), JSON_flow)
@@ -2178,6 +2203,25 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (Ceiling_Message_Prefix &
         Application_Metadata.Protected_Name (Source, Context) & Escaped_Quote);
 
+   --  The entity in the report is a claim. A package or ordinary routine
+   --  cannot take ownership of a check within the singleton's source spans.
+   function Outside_Protected_Sites
+     (At_Body : Boolean; Line, Column : Coordinate; Source : String; Context : Application_Context)
+      return Boolean is
+     (if not Application_Metadata.Owns_Package (Context) or else Context.Protected_Object = Packages.No_Name
+      then True
+      else (declare Position : constant Natural := Application_Metadata.Position_At
+          (Source, Context.Source_Units
+             ((if At_Body then Application_Metadata.Units.Package_Body
+              else Application_Metadata.Units.Package_Specification)), Line, Column);
+        begin Position /= 0 and then
+          (if At_Body then
+             (for all I in 1 .. Context.Protected_Routine_Count =>
+                Position < Context.Routines (I).Body_Range.First or else Position >= Context.Routines (I).Body_Range.After)
+           else
+             (for all I in 1 .. Context.Protected_State_Count =>
+                Position < Context.Integer_Initializers (I).First or else Position >= Context.Integer_Initializers (I).After))));
+
    function Application_Check_Site
      (Rule : Application_Check_Kind; Owner : Entity_Kind; At_Body, At_Spec, Exact_Ceiling : Boolean;
       Line, Column : Coordinate; Source : String; Functions : Function_Metadata;
@@ -2205,7 +2249,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
            and then Position >= Context.Routines (I).Body_Range.First
            and then Position < Context.Routines (I).Body_Range.After))
       else Is_Application_Entity (Owner, Functions, Procedures)
-        and then (At_Body or else (Application_Metadata.Owns_Package (Context) and then At_Spec)));
+        and then (At_Body or else (Application_Metadata.Owns_Package (Context) and then At_Spec))
+        and then Outside_Protected_Sites (At_Body, Line, Column, Source, Context));
 
    function Record_Policy (Text : String; Item, Entities : Span; Kind : List_Kind;
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
@@ -3443,6 +3488,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context))
         and then Raw_Positive_Number (Text, Raw_Field (Text, Item, JSON_line))
         and then Raw_Positive_Number (Text, Raw_Field (Text, Item, JSON_col))
+        and then Declaration_Site
+          (Name, Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_line)),
+           Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_col)), Source, Functions, Procedures, Context)
         and then Raw_String_Equal
           (Text, Raw_Field (Text, Raw_Field (Text, Item, JSON_message), JSON_text),
            Termination_Message (Name, Source => Source, Functions => Functions))
@@ -3457,9 +3505,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
      (declare Name : constant Entity_Kind := Raw_Entity_Name
         (Text, Raw_Referenced_Entity (Text, Entities, Raw_Field (Text, Item, JSON_entity)), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
-      begin Raw_Initialization_Index
-          (Text, Raw_Field (Text, Raw_Field (Text, Item, JSON_message), JSON_text),
-           Source, Procedures, Name, Procedures.Parameter_Count) > 0
+      begin Initialization_Site
+          (Raw_Initialization_Index
+             (Text, Raw_Field (Text, Raw_Field (Text, Item, JSON_message), JSON_text),
+              Source, Procedures, Name, Procedures.Parameter_Count),
+           Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_line)),
+           Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_col)), Source, Procedures, Context)
         and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_UNINITIALIZED)
         and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_severity), Atom_info)
         and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_how_proved), JSON_flow)

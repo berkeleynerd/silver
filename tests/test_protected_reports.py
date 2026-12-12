@@ -78,6 +78,7 @@ def source_inventory(case):
                     runtime=dict(owner=(), procedures={n: () for n in procedures}, may_output=(), io_loaded=False),
                     protected=dict(name=object_name, functions=("Read",), procedures={"Increment": ()},
                         formals={"Read": (), "Increment": ()}, states=("Value",), declarations=declarations,
+                        output_sites={package + ".Snapshot.Result": spec_site("Result")},
                         calls=calls, bodies=bounds, integer_initializer_sites=(initializer,))),
                 application_runtime=dict(owner=("Put_Line",), procedures={}, may_output=(), io_loaded=True))
 
@@ -196,7 +197,8 @@ class ProtectedReports(unittest.TestCase):
 
     def test_owner_coverage_termination_and_initialization(self):
         for change in ("missing_object", "duplicate_object", "missing_unused_action", "alias",
-                       "termination", "initialization", "wrong_numeric_owner", "unresolved_flow"):
+                       "termination", "initialization", "wrong_numeric_owner", "ordinary_owner",
+                       "package_owner", "unresolved_flow"):
             with self.subTest(change=change):
                 path = self.reports("production_same_name" if change == "alias" else "unused")
                 file = path / "protected_example~1.spark"
@@ -216,8 +218,9 @@ class ProtectedReports(unittest.TestCase):
                     wrapper = int(ids[prefix + "Increment"])
                     claim = next(c for c in report["assumptions"] if c["claim"]["arg"] == wrapper)
                     claim["assumptions"][0]["arg"] = wrapper
-                elif change == "wrong_numeric_owner":
-                    report["proof"][0]["entity"] = int(get)
+                elif change in ("wrong_numeric_owner", "ordinary_owner", "package_owner"):
+                    report["proof"][0]["entity"] = int({"wrong_numeric_owner": get,
+                        "ordinary_owner": ids[prefix + "Step"], "package_owner": ids["Protected_Example"]}[change])
                 elif change == "unresolved_flow":
                     failed = copy.deepcopy(report["flow"][0])
                     failed.update(rule="CONCURRENT_ACCESS", severity="high")
@@ -226,6 +229,74 @@ class ProtectedReports(unittest.TestCase):
                     rule = "SUBPROGRAM_TERMINATION" if change == "termination" else "UNINITIALIZED"
                     report["flow"] = [x for x in report["flow"] if x["rule"] != rule]
                 file.write_text(json.dumps(report))
+                with self.assertRaises(EvidenceError):
+                    self.audit(path)
+
+    def test_original_flow_witness_positions(self):
+        for rule in ("SUBPROGRAM_TERMINATION", "UNINITIALIZED"):
+            for field, sarif_field in (("line", "startLine"), ("col", "startColumn")):
+                with self.subTest(rule=rule, field=field):
+                    path = self.reports("unused")
+                    spark = path / "protected_example~1.spark"
+                    report = json.loads(spark.read_text())
+                    record = next(r for r in report["flow"] if r["rule"] == rule)
+                    record[field] += 1
+                    spark.write_text(json.dumps(report))
+                    # Keep the two reports consistent. Only the source differs.
+                    sarif = path / "gnatprove.sarif"
+                    data = json.loads(sarif.read_text())
+                    physical = next(r["locations"][0]["physicalLocation"] for r in data["runs"][0]["results"]
+                                    if r["ruleId"] == rule and
+                                    r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"] == record["file"])
+                    physical["region"][sarif_field] = record[field]
+                    sarif.write_text(json.dumps(data))
+                    with self.assertRaisesRegex(EvidenceError, "witness location"):
+                        self.audit(path)
+
+    def test_protected_initializer_cannot_be_charged_to_package(self):
+        path = self.reports("unused")
+        spark = path / "protected_example~1.spark"
+        report = json.loads(spark.read_text())
+        ids = {item["name"]: int(key) for key, item in report["entities"].items()}
+        line, col = source_inventory("unused")["application_package"]["protected"]["integer_initializer_sites"][0]
+        record = report["proof"][0]
+        record.update(entity=ids["Protected_Example"], file="protected_example.ads", line=line, col=col)
+        spark.write_text(json.dumps(report))
+        with self.assertRaisesRegex(EvidenceError, "wrong protected initializer owner"):
+            self.audit(path)
+
+    def test_protected_sarif_logical_owners(self):
+        for rule in ("VC_RANGE_CHECK", "UNINITIALIZED", "SUBPROGRAM_TERMINATION"):
+            with self.subTest(rule=rule):
+                path = self.reports("unused")
+                sarif = path / "gnatprove.sarif"
+                data = json.loads(sarif.read_text())
+                location = next(r["locations"][0] for r in data["runs"][0]["results"]
+                                if r["ruleId"] == rule and
+                                r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"].startswith("protected_example."))
+                location["logicalLocations"] = [{"name": "Protected_Example.Step"}]
+                sarif.write_text(json.dumps(data))
+                # SARIF is consumed only by the independent auditor.
+                with self.assertRaisesRegex(EvidenceError, "SARIF"):
+                    ProtectedReports.audit(self, path)
+
+    def test_unowned_direct_calls_even_in_matching_ali_copies(self):
+        for unit, owner, original, target in (
+                ("protected_example", "protected_example__counterT__increment", "0", "silver_io__put_line"),
+                ("protected_example", "protected_example__counterT__read", "0", "other__anything"),
+                ("protected_example", "protected_example", "0", "silver_arguments__reject"),
+                ("protected_example", "protected_example__step", "1 protected_example__counterT__increment",
+                 "silver_io__put_line"),
+                ("main", "main", "1 silver_io__put_line", "silver_io__put"),
+                ("main", "main", "1 silver_io__put_line", "other__anything")):
+            with self.subTest(owner=owner, target=target):
+                path = self.reports("unused")
+                for directory in (path, path / "phase1"):
+                    file = directory / (unit + "~1.ali")
+                    text = file.read_text()
+                    prefix = f"GG EK_DIRECT_CALLS {owner} "
+                    self.assertIn(prefix + original + "\n", text)
+                    file.write_text(text.replace(prefix + original + "\n", prefix + "1 " + target + "\n"))
                 with self.assertRaises(EvidenceError):
                     self.audit(path)
 
