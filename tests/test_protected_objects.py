@@ -5,14 +5,14 @@ import re
 import shutil
 import subprocess
 import tempfile
+from textwrap import dedent
 import unittest
 
 from tests.test_silver import ROOT, invoke
 
 
 class ProtectedObjectTests(unittest.TestCase):
-    def compile_sample(self, name: str, expected: bytes) -> None:
-        sources = ROOT / "samples" / name
+    def compile(self, sources: Path) -> Path:
         main = sources / "main.adb"
         checked = invoke("check", main)
         self.assertEqual(checked.returncode, 0, checked.stdout)
@@ -31,8 +31,17 @@ class ProtectedObjectTests(unittest.TestCase):
                          b"pragma Partition_Elaboration_Policy (Sequential);\n")
         self.assertIn('for Global_Configuration_Pragmas use "ravenscar.adc";',
                       (workspace / "program.gpr").read_text())
-        result = subprocess.run([executable], capture_output=True, timeout=10, check=False)
-        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, expected, b""))
+        return executable
+
+    def assert_run(self, executable: Path, expected: bytes, *arguments: str,
+                   status: int = 0) -> None:
+        result = subprocess.run([executable, *arguments], capture_output=True,
+                                timeout=10, check=False)
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (status, expected, b""))
+
+    def compile_sample(self, name: str, expected: bytes) -> None:
+        self.assert_run(self.compile(ROOT / "samples" / name), expected)
 
     def test_counter_saturates_across_wrapper_and_direct_calls(self) -> None:
         self.compile_sample("protected_counter", b" 2\n")
@@ -42,6 +51,56 @@ class ProtectedObjectTests(unittest.TestCase):
 
     def test_rosetta_singleton_shares_one_instance_across_both_call_paths(self) -> None:
         self.compile_sample("rosetta_singleton", b" 0\n 42\n-2147483648\n")
+
+    def test_local_runtime_output_after_protected_calls_in_argument_shell(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            sources = shutil.copytree(ROOT / "samples/protected_counter", Path(scratch) / "units")
+            (sources / "main.adb").write_text(dedent("""\
+                with Metering, Silver_Arguments, Silver_IO;
+                procedure Main is
+                   pragma SPARK_Mode (On);
+                   Prefix : constant String := Silver_Arguments.First_Or_Default ("counter ");
+                   Captured : Integer := 0;
+                   function Is_Full (Value : in Integer) return Boolean is
+                   begin
+                      return Value = 2;
+                   end Is_Full;
+                   procedure Display (Value : in Integer) is
+                   begin
+                      if Is_Full (Value) then
+                         Silver_IO.Put_Line ("full");
+                      else
+                         Silver_IO.Put_Line (Integer'Image (Value));
+                      end if;
+                   end Display;
+                begin
+                   if Silver_Arguments.Input_Is_Valid then
+                      Metering.Twice;
+                      Metering.Counter.Step;
+                      Captured := Metering.Counter.Read;
+                      Silver_IO.Put (Prefix);
+                      Display (Captured);
+                   else
+                      Silver_Arguments.Reject;
+                   end if;
+                end Main;
+                """), encoding="ascii")
+            executable = self.compile(sources)
+            self.assert_run(executable, b"counter full\n")
+            self.assert_run(executable, b"snapshot full\n", "snapshot ")
+            self.assert_run(executable, b"", "one", "two", status=1)
+            reports = executable.parent.parent / "obj" / "gnatprove"
+            ali = (reports / "main~1.ali").read_text(encoding="ascii")
+            calls = {}
+            for line in ali.splitlines():
+                fields = line.split()
+                if fields[:2] == ["GG", "EK_DIRECT_CALLS"]:
+                    calls[fields[2]] = set(fields[4:])
+            self.assertIn("main__display", calls["main"])
+            self.assertEqual({name for name in calls["main"] if name.startswith("silver_io__")},
+                             {"silver_io__put"})
+            self.assertEqual(calls["main__display"], {"main__is_full", "silver_io__put_line"})
+            self.assertEqual(calls["main__is_full"], set())
 
     def test_private_state_and_protected_operation_restrictions(self) -> None:
         cases = [
