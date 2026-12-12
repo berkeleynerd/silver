@@ -72,6 +72,7 @@ def source_inventory(case):
         after = next((n, len(line) + 1) for n, line in enumerate(body, 1) if "end " + name + ";" in line)
         bounds[singleton + "." + name] = (first, after)
     initializer = next((n, line.rindex("0") + 1) for n, line in enumerate(spec, 1) if ":=" in line)
+    end_line, end_column = spec_site("end " + object_name + ";")
     return dict(application_kind="assigned", indexed_main=True, indexed_packages=True,
                 application_package=dict(name=package, assigned=True, functions=ordinary_functions, procedures=procedures,
                     formals=formals, states=(), writes={n: () for n in procedures},
@@ -79,6 +80,7 @@ def source_inventory(case):
                     protected=dict(name=object_name, functions=("Read",), procedures={"Increment": ()},
                         formals={"Read": (), "Increment": ()}, states=("Value",), declarations=declarations,
                         output_sites={package + ".Snapshot.Result": spec_site("Result")},
+                        specification_after=(end_line, end_column + len("end " + object_name)),
                         calls=calls, bodies=bounds, integer_initializer_sites=(initializer,))),
                 application_runtime=dict(owner=("Put_Line",), procedures={}, may_output=(), io_loaded=True))
 
@@ -253,17 +255,38 @@ class ProtectedReports(unittest.TestCase):
                     with self.assertRaisesRegex(EvidenceError, "witness location"):
                         self.audit(path)
 
-    def test_protected_initializer_cannot_be_charged_to_package(self):
-        path = self.reports("unused")
-        spark = path / "protected_example~1.spark"
-        report = json.loads(spark.read_text())
-        ids = {item["name"]: int(key) for key, item in report["entities"].items()}
-        line, col = source_inventory("unused")["application_package"]["protected"]["integer_initializer_sites"][0]
-        record = report["proof"][0]
-        record.update(entity=ids["Protected_Example"], file="protected_example.ads", line=line, col=col)
-        spark.write_text(json.dumps(report))
-        with self.assertRaisesRegex(EvidenceError, "wrong protected initializer owner"):
-            self.audit(path)
+    def test_private_constraint_and_initializer_ownership(self):
+        inventory = source_inventory("unused")["application_package"]["protected"]
+        initializer = inventory["integer_initializer_sites"][0]
+        package, singleton = "Protected_Example", "Protected_Example.Counter"
+        # The original update VC and the lower bound in the spec both lie at
+        # 7:29. A change of file and owner alone must not bypass the policy.
+        for point, owner, accepted in (((7, 29), package, False), ((7, 29), singleton, False),
+                                       (initializer, package, False), (initializer, singleton, True)):
+            with self.subTest(point=point, owner=owner):
+                path = self.reports("unused")
+                spark = path / "protected_example~1.spark"
+                report = json.loads(spark.read_text())
+                ids = {item["name"]: int(key) for key, item in report["entities"].items()}
+                record = report["proof"][0]
+                self.assertEqual((record["line"], record["col"]), (7, 29))
+                record.update(entity=ids[owner], file="protected_example.ads", line=point[0], col=point[1])
+                spark.write_text(json.dumps(report))
+                sarif = path / "gnatprove.sarif"
+                data = json.loads(sarif.read_text())
+                location = next(r["locations"][0] for r in data["runs"][0]["results"]
+                                if r["ruleId"] == "VC_RANGE_CHECK" and
+                                r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"] == "protected_example.adb")
+                location["logicalLocations"] = [{"name": owner}]
+                physical = location["physicalLocation"]
+                physical["artifactLocation"]["uri"] = record["file"]
+                physical["region"].update(startLine=point[0], startColumn=point[1])
+                sarif.write_text(json.dumps(data))
+                if accepted:
+                    self.assertEqual(self.audit(path)["units"], 6)
+                else:
+                    with self.assertRaisesRegex(EvidenceError, "protected (declaration owner|component initialization)"):
+                        self.audit(path)
 
     def test_protected_sarif_logical_owners(self):
         for rule in ("VC_RANGE_CHECK", "UNINITIALIZED", "SUBPROGRAM_TERMINATION"):

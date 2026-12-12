@@ -426,6 +426,12 @@ def protected_inventory(package_name: str, package_inventory: dict, main_invento
             for n, v in sites.items()) and {n.lower() for n in sites} == expected_sites
             and len(sites) == len(expected_sites),
             "application: missing or invalid protected source declarations")
+    declarations = {n.lower(): v for n, v in sites.items()}
+    spec_after = specification.get("specification_after")
+    require(source_point(spec_after) and declarations[prefix] < spec_after
+            and all(declarations[prefix] < declarations[op] < spec_after for op in operations["callable_names"])
+            and all(declarations[op] >= spec_after for op in ordinary),
+            "application: invalid protected specification span")
     bodies = specification.get("bodies")
     require(isinstance(bodies, Mapping) and all(isinstance(n, str) and isinstance(bounds, tuple)
             and len(bounds) == 2 and all(source_point(point) for point in bounds)
@@ -434,7 +440,7 @@ def protected_inventory(package_name: str, package_inventory: dict, main_invento
             and len(bodies) == len(operations["callable_names"]), "application: invalid protected body spans")
     initializers = specification.get("integer_initializer_sites")
     require(isinstance(initializers, tuple) and len(initializers) <= 4096
-            and all(source_point(x) for x in initializers),
+            and all(source_point(x) and declarations[prefix] < x < spec_after for x in initializers),
             "application: invalid protected integer initialization sites")
     for field in ("function_names", "procedure_names", "procedure_outputs", "source_formals",
                   "callable_names", "spelling"):
@@ -456,7 +462,7 @@ def protected_inventory(package_name: str, package_inventory: dict, main_invento
     return dict(name=root, prefix=prefix, operations=operations, ordinary=ordinary,
                 bodies={n.lower(): bounds for n, bounds in bodies.items()},
                 calls={n.lower(): {e.lower() for e in es} for n, es in calls.items()},
-                declarations={n.lower(): v for n, v in sites.items()}, states=states,
+                declarations=declarations, states=states, specification_after=spec_after,
                 output_sites={n.lower(): v for n, v in outputs.items()},
                 integer_initializer_sites=set(initializers))
 
@@ -773,7 +779,8 @@ def audit_reports(report_dir: Path, expected_units: set[str],
     transitive writes. All names retain their declaration spelling. This source
     inventory is never reconstructed from report entities or diagnostics.
     A protected package adds its singleton and nested declarations, original
-    declaration/body and initialization sites, qualified output formal
+    declaration/body and initialization sites, the point after the closing
+    singleton name (``specification_after``), qualified output formal
     locations (owner.formal in ``output_sites``), and syntactic direct package
     callees. The retained direct-call and locking records independently select
     Main's one applicable ceiling witness, including through ordinary wrappers.
@@ -1311,9 +1318,10 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                             for operation, (first, after) in protected["bodies"].items():
                                 require(not first <= point < after or owner_name == operation,
                                         "application: wrong protected operation owner")
-                        if record.get("file") == declaration_file and point in protected["integer_initializer_sites"]:
+                        if (record.get("file") == declaration_file
+                                and protected["declarations"][protected["prefix"]] <= point < protected["specification_after"]):
                             require(owner_name == protected["prefix"],
-                                    "application: wrong protected initializer owner")
+                                    "application: wrong protected declaration owner")
                     if protected and owner_name == protected["prefix"]:
                         require(package_report and record.get("file") == declaration_file
                                 and point in protected["integer_initializer_sites"]

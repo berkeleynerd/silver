@@ -2219,8 +2219,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              (for all I in 1 .. Context.Protected_Routine_Count =>
                 Position < Context.Routines (I).Body_Range.First or else Position >= Context.Routines (I).Body_Range.After)
            else
-             (for all I in 1 .. Context.Protected_State_Count =>
-                Position < Context.Integer_Initializers (I).First or else Position >= Context.Integer_Initializers (I).After))));
+             Position < Context.Protected_Object.First
+             or else Position >= Context.Protected_Spec_End.After)));
 
    function Application_Check_Site
      (Rule : Application_Check_Kind; Owner : Entity_Kind; At_Body, At_Spec, Exact_Ceiling : Boolean;
