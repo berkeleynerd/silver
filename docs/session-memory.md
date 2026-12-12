@@ -1,5 +1,16 @@
 # Session memory
 
+## 2026-12-12 — Use the latest available Astra and Sol versions
+
+During [#417](https://github.com/berkeleynerd/silver/issues/417), the owner
+requested the latest available version of each assigned family. The current
+choices are GPT-6.3 Astra and GPT-6.2 Sol. Preserve the November 8 role and
+effort decisions. Check both families at the first assignment of each
+session and whenever availability changes. Keep the
+[project policy](../AGENTS.md#models-effort-and-delegation) and
+[host profiles](agent-workflow.md#host-defaults-and-profiles) aligned.
+Preserve historical review attribution and running proof jobs.
+
 ## 2026-12-11 — Implement library-level protected objects
 
 After reviewing the four sub-issues and the parent closure criteria, the owner
