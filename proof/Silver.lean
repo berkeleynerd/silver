@@ -8,8 +8,6 @@ public import Silver.PackageDefinitions
 -- Current admitted-language source and physical worker endpoints.
 public import Silver.ScalarExpressionCurrentSourceEndpoints
 public import Silver.ProtectedCurrentSourceSafety
-public import Silver.ProtectedEdgeAcquisition
-public import Silver.ProtectedToolNative
 
 public import Silver.Source
 -- Retained conditional model lemmas; not the current scanner interpretation.

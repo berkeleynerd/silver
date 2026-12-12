@@ -1,6 +1,6 @@
 module
 
-public import Silver.ProtectedCurrentSafety
+public import Silver.ProtectedApplicationExecution
 public import Silver.ScalarExpressionCurrentSourceEndpoints
 
 @[expose] public section
@@ -57,9 +57,12 @@ theorem packed_declaration (lib : Application.SourceLibraries) {sources : Applic
     storage.specificationBacking storage.specification (sources.prefix .packageSpecification) info wanted).trans
     (Iff.of_eq (congrArg (wanted = ·) same.symm))
 
-/-- Extend the public packed endpoint without changing its worker hypotheses
-or tool contract. The selected declaration, post-Main metadata, execution
-and action history all refer to the same original bundle and reading. -/
+open Application.CurrentTools
+
+/-- The accepted physical callbacks select the original reading. The
+protected pipeline supplies both the structural duties and the ordinary
+checked execution on one job. Ordered acquisitions refer to that same
+reading for every argument vector, without any assumed graph edges. -/
 theorem packed_safety (workers : PhysicalWorkers)
     (execution : PhysicalSource.Execution Silver.Source.outputBodyTokens workers)
     (contracts : PhysicalSource.NativeContracts Silver.Source.outputBodyTokens workers)
@@ -68,9 +71,9 @@ theorem packed_safety (workers : PhysicalWorkers)
     (ambient : ApplicationNative.Locals) (storage : WrapperStorage)
     (backing : WorkerScanner.PackageCompletion.ObjectStorage)
     {sources : ApplicationUnits.Bundle} (represented : sources.Representable)
-    {Artifact : Type} {tools : Silver.ApplicationPackageOriginal.OriginalTools.Tools Artifact}
-    (toolContract : Application.CurrentTools.ToolContract
-      ((libraries workers execution contracts outer units unitSource cells).context ambient storage) tools) :
+    {host : Protected.Driver.Host} {Artifact : Type} {tools : Protected.Tools Artifact}
+    (toolContract : Protected.Contract
+      ((libraries workers execution contracts outer units unitSource cells).context ambient storage) host tools) :
     let lib := libraries workers execution contracts outer units unitSource cells
     let ctx := lib.context ambient storage
     let actual := WorkerScanner.PackedApplication.callees lib sources represented storage backing
@@ -79,26 +82,29 @@ theorem packed_safety (workers : PhysicalWorkers)
       ApplicationPackageSourceBridge.Actual.CheckedSource ∧ Correspondence (readers workers execution contracts).physical ∧
       PackedDeclaration lib sources represented storage backing ∧
       ∃ reading : Application.CurrentTools.Reading ctx sources, ∃ artifact steps,
-        Application.CurrentTools.CheckedExecution tools reading artifact steps ∧
+        Protected.Execution host tools reading artifact steps ∧
+        CheckedExecution (tools.project (Protected.Driver.job host reading)) reading artifact steps ∧
         actual.packageSpecification (units.unitPrefix sources .packageSpecification).bytes
           {units := sources.units} = reading.program.specification ∧
-        answer.packageInfo = reading.metadata ∧ Nonempty reading.Safety := by
+        answer.packageInfo = reading.metadata ∧ Nonempty reading.EnvironmentSafety := by
   dsimp only
   intro accepted
-  obtain ⟨checked, correspondence, reading, artifact, steps, proceeded⟩ :=
-    packed workers execution contracts outer units unitSource cells ambient storage backing
-      represented toolContract accepted
   let lib := libraries workers execution contracts outer units unitSource cells
   let ctx := lib.context ambient storage
+  have same := WorkerScanner.PackedApplication.analyze lib (ctx.locals sources) represented storage backing
+  have admitted : ctx.Admitted sources :=
+    ⟨represented, (congrArg ApplicationAdmission.AnalysisResult.accepted same).symm.trans accepted⟩
+  obtain ⟨reading⟩ := ctx.reading admitted
+  obtain ⟨safe, artifact, steps, compiled, proceeded⟩ := protected_execution toolContract reading
   have declared := packed_declaration lib reading.valid storage backing
-  refine ⟨checked, correspondence, declared, reading, artifact, steps, proceeded, ?_, ?_, reading.protected_safety⟩
+  refine ⟨ApplicationPackageSourceBridge.Actual.checked_source, actual_correspondence _, declared,
+    reading, artifact, steps, compiled, proceeded, ?_, ?_, safe⟩
   · have original := congrArg ApplicationUnits.Native.SourceValue.bytes
       (ApplicationUnits.interpreted_prefix units unitSource sources reading.valid .packageSpecification)
     rw [original]
     apply Eq.symm
     apply (declared.packageResult _ _).mp
     exact (Specification.Native.package_body_exec ..).mpr reading.program.specified.symm
-  · exact congrArg ApplicationAdmission.AnalysisResult.packageInfo
-      (WorkerScanner.PackedApplication.analyze lib (ctx.locals sources) represented storage backing)
+  · exact congrArg ApplicationAdmission.AnalysisResult.packageInfo same
 
 end Silver.ScalarFunctions.Initializers.CurrentSource
