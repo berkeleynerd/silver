@@ -42,8 +42,9 @@ procedure Protected_Report_Probe is
       end;
    end Read;
 
-   function Kind (Assigned : Boolean) return Reports.Application_Kind is
-     (if Assigned then Reports.Assigned_Output else Reports.Static_Output);
+   function Kind (Assigned : Boolean; Arguments : Boolean := False) return Reports.Application_Kind is
+     (if Arguments then (if Assigned then Reports.Selected_Output else Reports.Argument_Output)
+      elsif Assigned then Reports.Assigned_Output else Reports.Static_Output);
 
    function At_Upper_Bound (Value : String) return String is
       Result : constant String (Positive'Last - (Value'Length - 1) .. Positive'Last) := Value;
@@ -55,16 +56,16 @@ begin
    if Ada.Command_Line.Argument_Count = 5 and then Ada.Command_Line.Argument (5) = "high-bounds" then
       Silver_Protected_Report_Evidence.Assess
         (At_Upper_Bound (Directory), At_Upper_Bound (Package_Stem), Text, Analysis.Package_Info,
-         Analysis.Main_Functions, Analysis.Main_Procedures, Main_Context.Ceiling);
+         Analysis.Main_Functions, Analysis.Main_Procedures, Analysis.Main_Own_Direct_Uses, Main_Context.Ceiling);
    else
       Silver_Protected_Report_Evidence.Assess
         (Directory, Package_Stem, Text, Analysis.Package_Info, Analysis.Main_Functions,
-         Analysis.Main_Procedures, Main_Context.Ceiling);
+         Analysis.Main_Procedures, Analysis.Main_Own_Direct_Uses, Main_Context.Ceiling);
    end if;
    Ada.Text_IO.Put_Line (Main_Context.Ceiling'Image);
    Ada.Text_IO.Put_Line (Boolean'Image (Reports.Complete_Application_Proof
-     (Read (Directory & "/main~1.spark"), Kind (Analysis.Uses_Assignment), Text, Analysis.Main_Functions,
-      Analysis.Main_Procedures, Main_Context)));
+     (Read (Directory & "/main~1.spark"), Kind (Analysis.Uses_Assignment, Analysis.Uses_Arguments), Text,
+      Analysis.Main_Functions, Analysis.Main_Procedures, Main_Context)));
    Ada.Text_IO.Put_Line (Boolean'Image (Reports.Complete_Application_Proof
      (Read (Directory & "/" & Package_Stem & "~1.spark"), Kind (Analysis.Package_Info.Assigned), Text,
       Metadata.Owned_Functions (Analysis.Package_Info), Metadata.Owned_Procedures (Analysis.Package_Info),

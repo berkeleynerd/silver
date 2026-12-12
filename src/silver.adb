@@ -623,7 +623,8 @@ procedure Silver with SPARK_Mode => On is
             Silver_Protected_Report_Evidence.Assess
               (Report_Directory => Directory & "/obj/gnatprove", Package_Stem => Package_Stem,
                Source => Source, Info => Analysis.Package_Info,
-               Main_Functions => Functions, Main_Procedures => Procedures, Result => Main_Context.Ceiling);
+               Main_Functions => Functions, Main_Procedures => Procedures,
+               Main_Own_Direct_Uses => Main_Own_Uses, Result => Main_Context.Ceiling);
             if Main_Context.Ceiling = Package_Reports.Unresolved then
                Failure ("Verification failure for admitted Silver: incomplete protected-call evidence.");
                return;

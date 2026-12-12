@@ -8,7 +8,6 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
    use type Interfaces.C.int;
    use type System.Address;
    use type Packages.Name_Span;
-   use type Packages.Routine_Kind;
    use type Metadata.Ceiling_Assessment;
    use type Silver_Image_Model.Plan_Kind;
 
@@ -80,8 +79,9 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
    Function_Base : constant := Package_Root;
    Procedure_Base : constant := Function_Base + Functions.Max_Functions;
    Runtime_Base : constant := Procedure_Base + Procedures.Max_Procedures;
-   Unknown : constant := Runtime_Base + 6;
+   Unknown : constant := Runtime_Base + 2 + Names.Operation_Kind'Pos (Names.Operation_Kind'Last);
    subtype Symbol is Natural range 0 .. Unknown;
+   subtype Runtime_Symbol is Symbol range Runtime_Base + 1 .. Unknown - 1;
    type Symbol_Set is array (Symbol) of Boolean with Pack;
    type Hash is array (1 .. 8) of Character;
 
@@ -111,12 +111,16 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
    end Number;
 
    function Runtime_Id (Item : Word) return Symbol is
-     (if Matches (Item, "silver_io__put_line") then Runtime_Base + 1
-      elsif Matches (Item, "silver_io__put") then Runtime_Base + 2
-      elsif Matches (Item, "silver_arguments__first_or_default") then Runtime_Base + 3
-      elsif Matches (Item, "silver_arguments__input_is_valid") then Runtime_Base + 4
-      elsif Matches (Item, "silver_arguments__reject") then Runtime_Base + 5
-      else Unknown);
+   begin
+      for Op in Names.Operation_Kind loop
+         if Matches (Item, (if Op in Names.Output_Call | Names.Partial_Output_Call
+                            then "silver_io__" else "silver_arguments__") & Names.Operation_Name (Op))
+         then
+            return Runtime_Symbol'First + Names.Operation_Kind'Pos (Op);
+         end if;
+      end loop;
+      return Unknown;
+   end Runtime_Id;
 
    type Row_Kind is
      (Other, Unit_Row, Dependency, Version_Row, GG_Row, Direct, Locking,
@@ -176,6 +180,28 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
       elsif Owner in Info.Protected_Routine_Count + 1 .. Info.Routine_Count then
         Target < Owner and then Info.Routines (Owner).Direct_Callees (Target)
       else False);
+
+   --  The local signature tables retain defining locations but no local
+   --  call sets. Only Main or a later local can call a local. A function
+   --  can call only functions, and the two tables have separate indices.
+   function Local_Edge
+     (Owner, Target : Symbol; Main_Functions : Functions.Metadata;
+      Main_Procedures : Procedures.Metadata) return Boolean is
+     (if Target in Function_Base + 1 .. Function_Base + Main_Functions.Count then
+        Owner = 0
+        or else (Owner in Function_Base + 1 .. Function_Base + Main_Functions.Count
+                 and then Main_Functions.Items (Target - Function_Base).First <
+                   Main_Functions.Items (Owner - Function_Base).First)
+        or else (Owner in Procedure_Base + 1 .. Procedure_Base + Main_Procedures.Count
+                 and then Main_Functions.Items (Target - Function_Base).First <
+                   Main_Procedures.Items (Owner - Procedure_Base).First)
+      elsif Target in Procedure_Base + 1 .. Procedure_Base + Main_Procedures.Count then
+        Owner = 0
+        or else (Owner in Procedure_Base + 1 .. Procedure_Base + Main_Procedures.Count
+                 and then Main_Procedures.Items (Target - Procedure_Base).First <
+                   Main_Procedures.Items (Owner - Procedure_Base).First)
+      else False)
+     with Global => null;
 
    procedure Consume_Word
      (State : in out Parser; Item : Word; Main : Boolean; Source, Stem, Unit_Name, Object_Name : String;
@@ -249,6 +275,11 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
                begin
                   State.Good := Number (Item, Unknown, N);
                   State.Expected := N;
+                  --  Neither package elaboration nor any protected action
+                  --  contains a call, including in an unused operation.
+                  if State.Owner = Package_Root or else State.Owner in 1 .. Info.Protected_Routine_Count then
+                     State.Good := State.Good and then N = 0;
+                  end if;
                end;
             elsif State.Kind = Locking and then State.Field = 4 then
                State.Good := Matches (Item, Object_Name);
@@ -269,18 +300,24 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
                         State.Targets (T) := True;
                         State.Edges := State.Edges + 1;
                         if T in 1 .. Info.Routine_Count then
-                           if State.Owner = Package_Root then
-                              --  Ordinary elaboration may call an earlier pure function and cannot acquire the singleton.
-                              State.Good := T > Info.Protected_Routine_Count
-                                and then Info.Routines (T).Kind = Packages.Function_Routine;
-                           else
-                              State.Good := Source_Edge (State.Owner, T, Info);
-                              if State.Good and then State.Owner <= Info.Routine_Count then
-                                 Evidence.Calls (State.Owner) (T) := True;
-                              end if;
+                           State.Good := Source_Edge (State.Owner, T, Info);
+                           if State.Good and then State.Owner <= Info.Routine_Count then
+                              Evidence.Calls (State.Owner) (T) := True;
                            end if;
-                        elsif T <= Runtime_Base then
-                           State.Good := Main and then T > Function_Base;
+                        elsif T in Runtime_Symbol then
+                           declare
+                              Op : constant Names.Operation_Kind := Names.Operation_Kind'Val (T - Runtime_Symbol'First);
+                           begin
+                              if State.Owner in Owner_Id then
+                                 Evidence.Runtime_Calls (State.Owner) (Op) := True;
+                              elsif State.Owner in Procedure_Base + 1 .. Procedure_Base + Main_Procedures.Count then
+                                 Evidence.Local_Runtime_Calls (State.Owner - Procedure_Base) (Op) := True;
+                              else
+                                 State.Good := False;
+                              end if;
+                           end;
+                        else
+                           State.Good := Main and then Local_Edge (State.Owner, T, Main_Functions, Main_Procedures);
                         end if;
                      end if;
                   end if;
@@ -714,6 +751,7 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
    procedure Assess
      (Report_Directory, Package_Stem, Source : String; Info : Packages.Metadata;
       Main_Functions : Functions.Metadata; Main_Procedures : Procedures.Metadata;
+      Main_Own_Direct_Uses : Names.Operation_Set;
       Result : out Metadata.Ceiling_Assessment)
    is
       Evidence : Receipt;
@@ -756,6 +794,6 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
          end;
       end if;
       Last_Receipt := Evidence;
-      Result := Assessment (Info, Evidence);
+      Result := Assessment (Info, Main_Procedures, Main_Own_Direct_Uses, Evidence);
    end Assess;
 end Silver_Protected_Report_Evidence;
