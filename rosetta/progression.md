@@ -16,7 +16,7 @@ under which every program using the construct proves automatically. The obligati
 assessments flag, and how many samples are only plausible, show where that rule must be
 most restrictive.
 
-1,576 candidates in 44 stages; 2 samples are unlikely to prove automatically and 203 are excluded.
+1,576 candidates in 45 stages; 2 samples are unlikely to prove automatically and 203 are excluded.
 
 1 assessment(s) await a faithful program design and have no stage.
 
@@ -1829,21 +1829,20 @@ Admission questions:
 
 - **packages**: Which user packages, private types and elaboration forms are admitted in a program?
 
-The assessments flag termination in 8, index in 7, overflow in 7 and other in 5 of its 13 samples. 7 of 13 are only plausible; this stage needs the most restrictive admitted forms.
+The assessments flag termination in 8, index in 7, overflow in 7 and other in 4 of its 12 samples. 7 of 12 are only plausible; this stage needs the most restrictive admitted forms.
 
 1481. [Modulinos](m/modulinos/silver.md): likely, about 20 lines
 1482. [Break OO privacy](b/break-oo-privacy/silver.md): likely, about 35 lines
-1483. [Singleton](s/singleton/silver.md): likely, about 35 lines
-1484. [Scope modifiers](s/scope-modifiers/silver.md): likely, about 60 lines
-1485. [Scope/Function names and labels](s/scope/function-names-and-labels/silver.md): likely, about 70 lines
-1486. [Execute Computer/Zero](e/execute-computer/zero/silver.md): likely, about 110 lines
-1487. [Read entire file](r/read-entire-file/silver.md): plausible, about 35 lines; uses files
-1488. [Executable library](e/executable-library/silver.md): plausible, about 110 lines
-1489. [Rotating Rubik's cube](r/rotating-rubiks-cube/silver.md): plausible, about 120 lines
-1490. [Arithmetic/Rational](a/arithmetic/rational/silver.md): plausible, about 170 lines
-1491. [Color quantization](c/color-quantization/silver.md): plausible, about 230 lines; uses files, arguments and exit status
-1492. [Chess player](c/chess-player/silver.md): plausible, about 700 lines; uses standard input
-1493. [Facial detection in a photo](f/facial-detection-in-a-photo/silver.md): plausible, about 2500 lines; uses files
+1483. [Scope modifiers](s/scope-modifiers/silver.md): likely, about 60 lines
+1484. [Scope/Function names and labels](s/scope/function-names-and-labels/silver.md): likely, about 70 lines
+1485. [Execute Computer/Zero](e/execute-computer/zero/silver.md): likely, about 110 lines
+1486. [Read entire file](r/read-entire-file/silver.md): plausible, about 35 lines; uses files
+1487. [Executable library](e/executable-library/silver.md): plausible, about 110 lines
+1488. [Rotating Rubik's cube](r/rotating-rubiks-cube/silver.md): plausible, about 120 lines
+1489. [Arithmetic/Rational](a/arithmetic/rational/silver.md): plausible, about 170 lines
+1490. [Color quantization](c/color-quantization/silver.md): plausible, about 230 lines; uses files, arguments and exit status
+1491. [Chess player](c/chess-player/silver.md): plausible, about 700 lines; uses standard input
+1492. [Facial detection in a photo](f/facial-detection-in-a-photo/silver.md): plausible, about 2500 lines; uses files
 
 ## Stage 29
 
@@ -1855,25 +1854,25 @@ Admission questions:
 
 The assessments flag overflow in 16, range in 12, index in 8 and division in 5 of its 19 samples. 9 of 19 are only plausible.
 
-1494. [Zero to the zero power](z/zero-to-the-zero-power/silver.md): likely, about 12 lines
-1495. [Exponentiation order](e/exponentiation-order/silver.md): likely, about 14 lines
-1496. [Cullen and Woodall numbers](c/cullen-and-woodall-numbers/silver.md): likely, about 22 lines
-1497. [Mersenne primes](m/mersenne-primes/silver.md): likely, about 30 lines
-1498. [Exponentiation with infix operators in (or operating on) the base](e/exponentiation-with-infix-operators-in-or-operating-on-the-base/silver.md): likely, about 40 lines
-1499. [Distinct power numbers](d/distinct-power-numbers/silver.md): likely, about 45 lines
-1500. [Magic constant](m/magic-constant/silver.md): likely, about 45 lines
-1501. [Self-describing numbers](s/self-describing-numbers/silver.md): likely, about 45 lines
-1502. [Variable-length quantity](v/variable-length-quantity/silver.md): likely, about 70 lines
-1503. [Pseudo-random numbers/PCG32](p/pseudo-random-numbers/pcg32/silver.md): likely, about 80 lines
-1504. [Own digits power sum](o/own-digits-power-sum/silver.md): plausible, about 45 lines
-1505. [Feigenbaum constant calculation](f/feigenbaum-constant-calculation/silver.md): plausible, about 55 lines
-1506. [First power of 2 that has leading decimal digits of 12](f/first-power-of-2-that-has-leading-decimal-digits-of-12/silver.md): plausible, about 70 lines
-1507. [Numerical integration/Tanh-Sinh Quadrature](n/numerical-integration/tanh-sinh-quadrature/silver.md): plausible, about 80 lines
-1508. [Posit numbers/decoding](p/posit-numbers/decoding/silver.md): plausible, about 80 lines
-1509. [Pollard's rho algorithm](p/pollards-rho-algorithm/silver.md): plausible, about 90 lines
-1510. [Numeric error propagation](n/numeric-error-propagation/silver.md): plausible, about 110 lines
-1511. [Particle swarm optimization](p/particle-swarm-optimization/silver.md): plausible, about 170 lines
-1512. [Unicode polynomial equation](u/unicode-polynomial-equation/silver.md): plausible, about 650 lines
+1493. [Zero to the zero power](z/zero-to-the-zero-power/silver.md): likely, about 12 lines
+1494. [Exponentiation order](e/exponentiation-order/silver.md): likely, about 14 lines
+1495. [Cullen and Woodall numbers](c/cullen-and-woodall-numbers/silver.md): likely, about 22 lines
+1496. [Mersenne primes](m/mersenne-primes/silver.md): likely, about 30 lines
+1497. [Exponentiation with infix operators in (or operating on) the base](e/exponentiation-with-infix-operators-in-or-operating-on-the-base/silver.md): likely, about 40 lines
+1498. [Distinct power numbers](d/distinct-power-numbers/silver.md): likely, about 45 lines
+1499. [Magic constant](m/magic-constant/silver.md): likely, about 45 lines
+1500. [Self-describing numbers](s/self-describing-numbers/silver.md): likely, about 45 lines
+1501. [Variable-length quantity](v/variable-length-quantity/silver.md): likely, about 70 lines
+1502. [Pseudo-random numbers/PCG32](p/pseudo-random-numbers/pcg32/silver.md): likely, about 80 lines
+1503. [Own digits power sum](o/own-digits-power-sum/silver.md): plausible, about 45 lines
+1504. [Feigenbaum constant calculation](f/feigenbaum-constant-calculation/silver.md): plausible, about 55 lines
+1505. [First power of 2 that has leading decimal digits of 12](f/first-power-of-2-that-has-leading-decimal-digits-of-12/silver.md): plausible, about 70 lines
+1506. [Numerical integration/Tanh-Sinh Quadrature](n/numerical-integration/tanh-sinh-quadrature/silver.md): plausible, about 80 lines
+1507. [Posit numbers/decoding](p/posit-numbers/decoding/silver.md): plausible, about 80 lines
+1508. [Pollard's rho algorithm](p/pollards-rho-algorithm/silver.md): plausible, about 90 lines
+1509. [Numeric error propagation](n/numeric-error-propagation/silver.md): plausible, about 110 lines
+1510. [Particle swarm optimization](p/particle-swarm-optimization/silver.md): plausible, about 170 lines
+1511. [Unicode polynomial equation](u/unicode-polynomial-equation/silver.md): plausible, about 650 lines
 
 ## Stage 30
 
@@ -1885,16 +1884,16 @@ Admission questions:
 
 The assessments flag overflow in 7, index in 4, range in 3 and initialization in 2 of its 10 samples. 2 of 10 are only plausible.
 
-1513. [Repeat](r/repeat/silver.md): likely, about 22 lines
-1514. [Higher-order functions](h/higher-order-functions/silver.md): likely, about 25 lines
-1515. [Function composition](f/function-composition/silver.md): likely, about 35 lines
-1516. [Generic swap](g/generic-swap/silver.md): likely, about 35 lines
-1517. [Currying](c/currying/silver.md): likely, about 45 lines
-1518. [Parametric polymorphism](p/parametric-polymorphism/silver.md): likely, about 45 lines
-1519. [Partial function application](p/partial-function-application/silver.md): likely, about 45 lines
-1520. [Constrained genericity](c/constrained-genericity/silver.md): likely, about 55 lines
-1521. [Generalised floating point addition](g/generalised-floating-point-addition/silver.md): plausible, about 170 lines
-1522. [Generalised floating point multiplication](g/generalised-floating-point-multiplication/silver.md): plausible, about 380 lines
+1512. [Repeat](r/repeat/silver.md): likely, about 22 lines
+1513. [Higher-order functions](h/higher-order-functions/silver.md): likely, about 25 lines
+1514. [Function composition](f/function-composition/silver.md): likely, about 35 lines
+1515. [Generic swap](g/generic-swap/silver.md): likely, about 35 lines
+1516. [Currying](c/currying/silver.md): likely, about 45 lines
+1517. [Parametric polymorphism](p/parametric-polymorphism/silver.md): likely, about 45 lines
+1518. [Partial function application](p/partial-function-application/silver.md): likely, about 45 lines
+1519. [Constrained genericity](c/constrained-genericity/silver.md): likely, about 55 lines
+1520. [Generalised floating point addition](g/generalised-floating-point-addition/silver.md): plausible, about 170 lines
+1521. [Generalised floating point multiplication](g/generalised-floating-point-multiplication/silver.md): plausible, about 380 lines
 
 ## Stage 31
 
@@ -1906,18 +1905,18 @@ Admission questions:
 
 The assessments flag overflow in 8, index in 5, range in 4 and termination in 3 of its 12 samples. 4 of 12 are only plausible.
 
-1523. [Sort the letters of string in alphabetical order](s/sort-the-letters-of-string-in-alphabetical-order/silver.md): likely, about 22 lines
-1524. [Piprimes](p/piprimes/silver.md): likely, about 28 lines
-1525. [Loops/Nested](l/loops/nested/silver.md): likely, about 35 lines
-1526. [Variables](v/variables/silver.md): likely, about 45 lines
-1527. [Create a two-dimensional array at runtime](c/create-a-two-dimensional-array-at-runtime/silver.md): likely, about 55 lines; uses arguments and exit status
-1528. [ABC problem](a/abc-problem/silver.md): likely, about 60 lines
-1529. [Monte Carlo methods](m/monte-carlo-methods/silver.md): likely, about 70 lines
-1530. [Sorting algorithms/Cycle sort](s/sorting-algorithms/cycle-sort/silver.md): likely, about 70 lines
-1531. [First-class functions/Use numbers analogously](f/first-class-functions/use-numbers-analogously/silver.md): plausible, about 32 lines
-1532. [Bitmap/Midpoint circle algorithm](b/bitmap/midpoint-circle-algorithm/silver.md): plausible, about 70 lines
-1533. [Discrete Fourier transform](d/discrete-fourier-transform/silver.md): plausible, about 110 lines
-1534. [Addition chains](a/addition-chains/silver.md): plausible, about 120 lines
+1522. [Sort the letters of string in alphabetical order](s/sort-the-letters-of-string-in-alphabetical-order/silver.md): likely, about 22 lines
+1523. [Piprimes](p/piprimes/silver.md): likely, about 28 lines
+1524. [Loops/Nested](l/loops/nested/silver.md): likely, about 35 lines
+1525. [Variables](v/variables/silver.md): likely, about 45 lines
+1526. [Create a two-dimensional array at runtime](c/create-a-two-dimensional-array-at-runtime/silver.md): likely, about 55 lines; uses arguments and exit status
+1527. [ABC problem](a/abc-problem/silver.md): likely, about 60 lines
+1528. [Monte Carlo methods](m/monte-carlo-methods/silver.md): likely, about 70 lines
+1529. [Sorting algorithms/Cycle sort](s/sorting-algorithms/cycle-sort/silver.md): likely, about 70 lines
+1530. [First-class functions/Use numbers analogously](f/first-class-functions/use-numbers-analogously/silver.md): plausible, about 32 lines
+1531. [Bitmap/Midpoint circle algorithm](b/bitmap/midpoint-circle-algorithm/silver.md): plausible, about 70 lines
+1532. [Discrete Fourier transform](d/discrete-fourier-transform/silver.md): plausible, about 110 lines
+1533. [Addition chains](a/addition-chains/silver.md): plausible, about 120 lines
 
 ## Stage 32
 
@@ -1929,18 +1928,18 @@ Admission questions:
 
 The assessments flag index in 10, overflow in 9, termination in 6 and range in 5 of its 12 samples. 7 of 12 are only plausible; this stage needs the most restrictive admitted forms.
 
-1535. [Day of the week](d/day-of-the-week/silver.md): likely, about 22 lines
-1536. [Exactly three adjacent 3 in lists](e/exactly-three-adjacent-3-in-lists/silver.md): likely, about 45 lines
-1537. [Idoneal numbers](i/idoneal-numbers/silver.md): likely, about 45 lines
-1538. [Extract file extension](e/extract-file-extension/silver.md): likely, about 70 lines
-1539. [Brilliant numbers](b/brilliant-numbers/silver.md): likely, about 90 lines
-1540. [Sierpinski square curve](s/sierpinski-square-curve/silver.md): plausible, about 90 lines
-1541. [Aho–Corasick algorithm](a/aho-corasick-algorithm/silver.md): plausible, about 130 lines
-1542. [Deconvolution/2D+](d/deconvolution/2d-plus/silver.md): plausible, about 130 lines
-1543. [Bron–Kerbosch algorithm](b/bron-kerbosch-algorithm/silver.md): plausible, about 150 lines
-1544. [Bulls and cows/Player](b/bulls-and-cows/player/silver.md): plausible, about 170 lines; uses standard input and exit status
-1545. [Stable marriage problem](s/stable-marriage-problem/silver.md): plausible, about 170 lines
-1546. [2048](0-9/2048/silver.md): plausible, about 230 lines; uses standard input
+1534. [Day of the week](d/day-of-the-week/silver.md): likely, about 22 lines
+1535. [Exactly three adjacent 3 in lists](e/exactly-three-adjacent-3-in-lists/silver.md): likely, about 45 lines
+1536. [Idoneal numbers](i/idoneal-numbers/silver.md): likely, about 45 lines
+1537. [Extract file extension](e/extract-file-extension/silver.md): likely, about 70 lines
+1538. [Brilliant numbers](b/brilliant-numbers/silver.md): likely, about 90 lines
+1539. [Sierpinski square curve](s/sierpinski-square-curve/silver.md): plausible, about 90 lines
+1540. [Aho–Corasick algorithm](a/aho-corasick-algorithm/silver.md): plausible, about 130 lines
+1541. [Deconvolution/2D+](d/deconvolution/2d-plus/silver.md): plausible, about 130 lines
+1542. [Bron–Kerbosch algorithm](b/bron-kerbosch-algorithm/silver.md): plausible, about 150 lines
+1543. [Bulls and cows/Player](b/bulls-and-cows/player/silver.md): plausible, about 170 lines; uses standard input and exit status
+1544. [Stable marriage problem](s/stable-marriage-problem/silver.md): plausible, about 170 lines
+1545. [2048](0-9/2048/silver.md): plausible, about 230 lines; uses standard input
 
 ## Stage 33
 
@@ -1952,13 +1951,13 @@ Admission questions:
 
 The assessments flag other in 2 and range in 1 of its 7 samples.
 
-1547. [Inheritance/Single](i/inheritance/single/silver.md): likely, about 10 lines
-1548. [Inheritance/Multiple](i/inheritance/multiple/silver.md): likely, about 12 lines
-1549. [Call an object method](c/call-an-object-method/silver.md): likely, about 25 lines
-1550. [Abstract type](a/abstract-type/silver.md): likely, about 45 lines
-1551. [Polymorphic copy](p/polymorphic-copy/silver.md): likely, about 45 lines
-1552. [Polymorphism](p/polymorphism/silver.md): likely, about 110 lines
-1553. [Object serialization](o/object-serialization/silver.md): likely, about 130 lines; uses files
+1546. [Inheritance/Single](i/inheritance/single/silver.md): likely, about 10 lines
+1547. [Inheritance/Multiple](i/inheritance/multiple/silver.md): likely, about 12 lines
+1548. [Call an object method](c/call-an-object-method/silver.md): likely, about 25 lines
+1549. [Abstract type](a/abstract-type/silver.md): likely, about 45 lines
+1550. [Polymorphic copy](p/polymorphic-copy/silver.md): likely, about 45 lines
+1551. [Polymorphism](p/polymorphism/silver.md): likely, about 110 lines
+1552. [Object serialization](o/object-serialization/silver.md): likely, about 130 lines; uses files
 
 ## Stage 34
 
@@ -1970,11 +1969,11 @@ Admission questions:
 
 The assessments flag range in 5, stack in 5, initialization in 3 and termination in 3 of its 5 samples. 3 of 5 are only plausible; this stage needs the most restrictive admitted forms.
 
-1554. [Towers of Hanoi](t/towers-of-hanoi/silver.md): likely, about 22 lines
-1555. [Anonymous recursion](a/anonymous-recursion/silver.md): likely, about 45 lines
-1556. [Mutual recursion](m/mutual-recursion/silver.md): plausible, about 55 lines
-1557. [Odd word problem](o/odd-word-problem/silver.md): plausible, about 70 lines; uses standard input and exit status
-1558. [Recursive descent parser generator](r/recursive-descent-parser-generator/silver.md): plausible, about 420 lines; uses files
+1553. [Towers of Hanoi](t/towers-of-hanoi/silver.md): likely, about 22 lines
+1554. [Anonymous recursion](a/anonymous-recursion/silver.md): likely, about 45 lines
+1555. [Mutual recursion](m/mutual-recursion/silver.md): plausible, about 55 lines
+1556. [Odd word problem](o/odd-word-problem/silver.md): plausible, about 70 lines; uses standard input and exit status
+1557. [Recursive descent parser generator](r/recursive-descent-parser-generator/silver.md): plausible, about 420 lines; uses files
 
 ## Stage 35
 
@@ -1986,10 +1985,10 @@ Admission questions:
 
 The assessments flag length in 3, index in 2, overflow in 2 and termination in 2 of its 4 samples. 2 of 4 are only plausible; this stage needs the most restrictive admitted forms.
 
-1559. [Hello world/Standard error](h/hello-world/standard-error/silver.md): likely, about 6 lines
-1560. [File input/output](f/file-input/output/silver.md): likely, about 25 lines; uses files and exit status
-1561. [Compiler/lexical analyzer](c/compiler/lexical-analyzer/silver.md): plausible, about 260 lines; uses standard input, files, arguments and exit status
-1562. [Compiler/virtual machine interpreter](c/compiler/virtual-machine-interpreter/silver.md): plausible, about 380 lines; uses standard input and exit status
+1558. [Hello world/Standard error](h/hello-world/standard-error/silver.md): likely, about 6 lines
+1559. [File input/output](f/file-input/output/silver.md): likely, about 25 lines; uses files and exit status
+1560. [Compiler/lexical analyzer](c/compiler/lexical-analyzer/silver.md): plausible, about 260 lines; uses standard input, files, arguments and exit status
+1561. [Compiler/virtual machine interpreter](c/compiler/virtual-machine-interpreter/silver.md): plausible, about 380 lines; uses standard input and exit status
 
 ## Stage 36
 
@@ -2001,10 +2000,10 @@ Admission questions:
 
 The assessments flag heap in 3, other in 3, floating point in 1 and range in 1 of its 4 samples. 1 of 4 is only plausible.
 
-1563. [Null object](n/null-object/silver.md): likely, about 12 lines
-1564. [Memory allocation](m/memory-allocation/silver.md): likely, about 30 lines
-1565. [Pointers and references](p/pointers-and-references/silver.md): likely, about 40 lines
-1566. [First-class functions](f/first-class-functions/silver.md): plausible, about 85 lines
+1562. [Null object](n/null-object/silver.md): likely, about 12 lines
+1563. [Memory allocation](m/memory-allocation/silver.md): likely, about 30 lines
+1564. [Pointers and references](p/pointers-and-references/silver.md): likely, about 40 lines
+1565. [First-class functions](f/first-class-functions/silver.md): plausible, about 85 lines
 
 ## Stage 37
 
@@ -2016,9 +2015,9 @@ Admission questions:
 
 The assessments flag other in 3, overflow in 3, floating point in 2 and division in 1 of its 3 samples. 3 of 3 are only plausible; this stage needs the most restrictive admitted forms.
 
-1567. [Air mass](a/air-mass/silver.md): plausible, about 70 lines
-1568. [Tropical algebra overloading](t/tropical-algebra-overloading/silver.md): plausible, about 80 lines
-1569. [Pathological floating point problems](p/pathological-floating-point-problems/silver.md): plausible, about 90 lines
+1566. [Air mass](a/air-mass/silver.md): plausible, about 70 lines
+1567. [Tropical algebra overloading](t/tropical-algebra-overloading/silver.md): plausible, about 80 lines
+1568. [Pathological floating point problems](p/pathological-floating-point-problems/silver.md): plausible, about 90 lines
 
 ## Stage 38
 
@@ -2028,7 +2027,7 @@ Admission questions:
 
 - **integer object size clause**: Which object Size clauses are guaranteed supported by the pinned targets, and how are legality, freezing, initialization and representation correspondence established without unsafe operations?
 
-1570. [Variable size/Set](v/variable-size/set/silver.md): likely, about 8 lines
+1569. [Variable size/Set](v/variable-size/set/silver.md): likely, about 8 lines
 
 ## Stage 39
 
@@ -2038,7 +2037,7 @@ Admission questions:
 
 - **static integer types**: Which static signed integer type ranges and object initializer forms are admitted, and how are nominal type identity, base-range versus first-subtype meaning, range checks and automatic discharge established?
 
-1571. [Define a primitive data type](d/define-a-primitive-data-type/silver.md): likely, about 9 lines
+1570. [Define a primitive data type](d/define-a-primitive-data-type/silver.md): likely, about 9 lines
 
 ## Stage 40
 
@@ -2048,7 +2047,7 @@ Admission questions:
 
 - **Integer object Size attribute reads**: Which Integer object Size attribute reads are admitted, what range and staticness do their results have, and how do pinned-target representation correspondence and composition with Integer expressions preserve automatic discharge?
 
-1572. [Variable size/Get](v/variable-size/get/silver.md): likely, about 10 lines
+1571. [Variable size/Get](v/variable-size/get/silver.md): likely, about 10 lines
 
 ## Stage 41
 
@@ -2058,7 +2057,7 @@ Admission questions:
 
 - **fixed string replacement**: Which argument forms and source bounds guarantee valid Low/High positions, a bounded result and complete automatic discharge for the selected Replace_Slice operation, with corresponding library verification and compilation?
 
-1573. [String interpolation (included)](s/string-interpolation-included/silver.md): likely, about 12 lines
+1572. [String interpolation (included)](s/string-interpolation-included/silver.md): likely, about 12 lines
 
 ## Stage 42
 
@@ -2068,7 +2067,7 @@ Admission questions:
 
 - **unicode identifiers**: Which Unicode identifier repertoire and source encoding are admitted, and how do lexer identity, Ada case folding, byte limits and frontend source correspondence agree?
 
-1574. [Unicode variable names](u/unicode-variable-names/silver.md): likely, about 12 lines
+1573. [Unicode variable names](u/unicode-variable-names/silver.md): likely, about 12 lines
 
 ## Stage 43
 
@@ -2078,7 +2077,7 @@ Admission questions:
 
 - **assignment target name**: How is @ resolved and bounded as the current assignment target, restricted to assignment right-hand sides and composed with existing scalar-expression rules without changing evaluation order?
 
-1575. [Topic variable](t/topic-variable/silver.md): likely, about 15 lines
+1574. [Topic variable](t/topic-variable/silver.md): likely, about 15 lines
 
 ## Stage 44
 
@@ -2090,7 +2089,19 @@ Admission questions:
 
 The assessments flag discriminant in 1 of its 1 sample.
 
-1576. [Sum data type](s/sum-data-type/silver.md): likely, about 35 lines
+1575. [Sum data type](s/sum-data-type/silver.md): likely, about 35 lines
+
+## Stage 45
+
+Adds library-level protected scalar objects.
+
+Admission questions:
+
+- **library-level protected scalar objects**: How do one library-level protected object, explicitly initialized private Integer and Boolean cells, finite call-free operations and direct and wrapper calls preserve object identity, full-domain safety and caller state? How do the original source and compiler-owned Ravenscar configuration account for every applicable initialization, flow, termination, priority-ceiling and proof obligation?
+
+The assessments flag tasking in 1 of its 1 sample.
+
+1576. [Singleton](s/singleton/silver.md): likely, about 46 lines
 
 ## Unlikely to prove automatically
 

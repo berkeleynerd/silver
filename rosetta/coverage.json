@@ -63415,28 +63415,34 @@
    "effects": [
     {
      "effect": "console-output",
-     "explanation": "Main prints the singleton's data before and after updating it through the package operations, showing that every call works on the one instance."
+     "explanation": "Main prints 0, 42 and -2147483648 as Integer images after reading the same singleton through direct and wrapper calls."
     }
    ],
    "surface": [
-    "packages",
-    "records",
-    "integers",
-    "procedures",
-    "functions",
-    "scalar-image"
+    "bounded-library-packages",
+    "bounded-mutable-integers",
+    "integer-image",
+    "library-level-protected-objects"
    ],
    "outlook": "likely",
    "risks": [
     {
-     "obligation": "other",
-     "explanation": "Without an Abstract_State aspect, flow analysis has to infer the generated Globals for the package-level Instance in the private part, which GNATprove does automatically for state that is default-initialized at elaboration."
+     "obligation": "tasking",
+     "explanation": "The protected tool route must account for the getter's implicit termination and the caller's priority-ceiling checks for the same object on direct and wrapper calls."
     }
    ],
-   "size": 35,
-   "approach": "A package Global_Singleton declares a private record type with a default-initialized Integer component, plus one package-level Instance of that type in its private part, so only one instance can exist. The procedure Set_Data and the function Get_Data are the only ways to reach it. Main calls Set_Data with embedded literals and prints Get_Data'Image through Silver_IO.Put_Line, and needs no arithmetic or guards.",
-   "summary": "The program only assigns and reads one default-initialized package-level record with no arithmetic, loops or indexing, so the only checks are initialization and data flow, and those discharge from the default initializer. The thread-safe variant is optional and is left out, so no tasking is needed.",
-   "confidence": "high"
+   "size": 46,
+   "approach": "The package declares one library-level protected object of an anonymous type with an explicitly initialized private Integer and protected Set and Get operations. Main reads the initial value directly, writes and reads 42 through Store and Snapshot, then sets and reads the minimum Integer directly. Main prints each snapshot through Silver_IO.Put_Line.",
+   "summary": "The anonymous protected type supplies a single instance and every operation reaches that same object. The retained Linux compiler run checked, proved, built and ran the three original units with exact output. [Sample](../../../samples/rosetta_singleton) · [Assessment and sample evidence](../../assessment-protected-objects-20261211.md)",
+   "confidence": "high",
+   "review": {
+    "date": "2026-12-12",
+    "record": "assessment-protected-objects-20261211.md#staged-assessment--2026-12-12",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured task with the three sample units, delivery test and retained Linux results, then checked neighboring assessments against the selected grammar."
+   }
   },
   "Singly-linked list/Element definition": {
    "revision": 413026,

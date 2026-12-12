@@ -341,6 +341,7 @@ SURFACE_LABELS = {"integer-for-loops": "Integer range for loops",
                   "interval-integer-division": "interval-checked Integer division",
                   "fixed-integer-arrays": "fixed-size Integer arrays",
                   "bounded-library-packages": "bounded scalar library packages and original application units",
+                  "library-level-protected-objects": "library-level protected scalar objects",
                   "named-integer-array-parameters": "named constrained Integer-array inputs and static bounds queries",
                   "fixed-boolean-arrays": "fixed-size Boolean arrays",
                   "constant-integer-array-iteration": "constant Integer-array iteration",
@@ -376,6 +377,7 @@ USES = {"stdin": "standard input", "files": "files", "arguments": "arguments", "
 # The question each construct's admission must answer: the decidable rule under which every program
 # using it proves automatically.
 ADMISSION = {
+    "library-level-protected-objects": "How do one library-level protected object, explicitly initialized private Integer and Boolean cells, finite call-free operations and direct and wrapper calls preserve object identity, full-domain safety and caller state? How do the original source and compiler-owned Ravenscar configuration account for every applicable initialization, flow, termination, priority-ceiling and proof obligation?",
     "bounded-library-packages": "How do one original package specification/body plus Main, exact unit boundaries and retained source bytes compose with exported scalar declarations, initialized private state, zero-formal operations and earlier-completed calls to establish elaboration, full declared formal/state-domain safety, initialization, alias exclusion, effect invalidation, termination and complete automatic discharge? Direct runtime calls in package procedures additionally use procedure-runtime-effects. Private types, package arrays and executable package elaboration remain outside this fragment.",
     "named-integer-array-parameters": "How do ordered nominal identities, nonempty static bounds, immutable symbolic inputs with full declared component domains and exact same-type actuals compose with existing closed function/procedure bodies, scalar writable outputs and static First/Last/Length/Range queries to preserve source correspondence, safety, termination and complete automatic discharge? Writable, unconstrained and returned arrays, Boolean named arrays/queries and an independent local-array expansion remain outside this fragment.",
     "bounded-string-building": "Existing fully initialized fixed-bound Strings, bounded logical lengths, guarded Character stores and counted copy/shift loops compose with filled-prefix output after conditionals. A whole literal is copied only when it fits; full refusal leaves both buffer and length unchanged. This identifier adds no admission rule, resizing, String parameters or arbitrary Image/prefix/slice bulk append.",
@@ -472,8 +474,8 @@ ADMISSION = {
                     "their checks proved without class-wide contracts?",
     "access-types": "Which ownership pointers and allocations are admitted, and how do allocation failure and "
                     "leaks reach specified outcomes without exceptions?",
-    "tasking": "Can the required Ravenscar or Jorvik profile come from the toolchain rather than program "
-               "source? That is an Oracle decision.",
+    "tasking": "Which user task, protected type, entry and other concurrent forms can preserve safety, "
+               "bounded synchronization and automatic discharge under compiler-owned profile configuration?",
     "big-numbers": "Is a verified big-number library admitted, or fixed-capacity digit arrays in programs, and "
                    "how is exhausted capacity reported?",
     "put": "Is Put admitted with the same failure semantics as Put_Line?",
