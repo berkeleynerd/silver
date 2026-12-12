@@ -1259,8 +1259,13 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                         require(ceiling_required and not package_report and owner_name == "main"
                                 and point == protected["declarations"]["main"]
                                 and record.get("unproved_status") == {"status": "unknown"}
-                                and record.get("message") == {"text":
-                                    f'ceiling priority protocol is respected for "{protected["name"]}"'},
+                                and isinstance(record.get("message"), dict)
+                                and record["message"].keys() == {"text"}
+                                and isinstance(record["message"]["text"], str)
+                                and (ceiling_name := re.fullmatch(
+                                    r'ceiling priority protocol is respected for "([A-Za-z0-9_.]+)"',
+                                    record["message"]["text"]))
+                                and ceiling_name[1].lower() == protected["prefix"],
                                 "application: unexpected protected ceiling witness")
                         ceiling_count += 1
                     if protected and owner_name == protected["prefix"]:

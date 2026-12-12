@@ -19,6 +19,9 @@ procedure Protected_Report_Probe is
    Main_Context : Metadata.Context :=
      (Metadata.For_Main (Analysis.Package_Info) with delta Direct_Uses => Analysis.Main_Direct_Uses,
       Owner_Direct_Uses => Analysis.Main_Own_Direct_Uses, IO_Loaded => Analysis.Main_IO_Loaded);
+   Package_File : constant String := Metadata.Package_File (Text, Main_Context);
+   Package_Stem : constant String :=
+     (if Package_File'Length >= 4 then Package_File (Package_File'First .. Package_File'Last - 4) else "");
 
    function Read (Path : String) return String is
       use Ada.Streams;
@@ -51,11 +54,11 @@ begin
    if not Analysis.Accepted then Ada.Text_IO.Put_Line ("REJECTED"); return; end if;
    if Ada.Command_Line.Argument_Count = 5 and then Ada.Command_Line.Argument (5) = "high-bounds" then
       Silver_Protected_Report_Evidence.Assess
-        (At_Upper_Bound (Directory), At_Upper_Bound ("protected_example"), Text, Analysis.Package_Info,
+        (At_Upper_Bound (Directory), At_Upper_Bound (Package_Stem), Text, Analysis.Package_Info,
          Analysis.Main_Functions, Analysis.Main_Procedures, Main_Context.Ceiling);
    else
       Silver_Protected_Report_Evidence.Assess
-        (Directory, "protected_example", Text, Analysis.Package_Info, Analysis.Main_Functions,
+        (Directory, Package_Stem, Text, Analysis.Package_Info, Analysis.Main_Functions,
          Analysis.Main_Procedures, Main_Context.Ceiling);
    end if;
    Ada.Text_IO.Put_Line (Main_Context.Ceiling'Image);
@@ -63,7 +66,7 @@ begin
      (Read (Directory & "/main~1.spark"), Kind (Analysis.Uses_Assignment), Text, Analysis.Main_Functions,
       Analysis.Main_Procedures, Main_Context)));
    Ada.Text_IO.Put_Line (Boolean'Image (Reports.Complete_Application_Proof
-     (Read (Directory & "/protected_example~1.spark"), Kind (Analysis.Package_Info.Assigned), Text,
+     (Read (Directory & "/" & Package_Stem & "~1.spark"), Kind (Analysis.Package_Info.Assigned), Text,
       Metadata.Owned_Functions (Analysis.Package_Info), Metadata.Owned_Procedures (Analysis.Package_Info),
       Metadata.For_Package (Analysis.Package_Info))));
 end Protected_Report_Probe;

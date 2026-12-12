@@ -29,14 +29,16 @@ def blob(digest):
 def source_inventory(case):
     sources = {p: blob(d).decode("ascii").expandtabs().splitlines()
                for p, d in CASES[case]["sources"].items()}
-    package, singleton = "Protected_Example", "Protected_Example.Counter"
+    package = CASES[case].get("package_name", "Protected_Example")
+    object_name = CASES[case].get("protected_name", "Counter")
+    singleton = package + "." + object_name
     step = "Increment" if case == "production_same_name" else "Step"
     procedures = {step: (), "Snapshot": ("Result",)}
     if case in ("production_chain", "production_dead_chain"):
         procedures["Later"] = ()
     formals = {name: () for name in procedures}
     formals["Snapshot"] = (("Result", "out"),)
-    spec, body, main = (sources[name] for name in ("protected_example.ads", "protected_example.adb", "main.adb"))
+    spec, body, main = (sources[name] for name in (package.lower() + ".ads", package.lower() + ".adb", "main.adb"))
 
     def spec_site(needle, nth=0):
         return [(n, line.index(needle) + 1) for n, line in enumerate(spec, 1) if needle in line][nth]
@@ -44,7 +46,7 @@ def source_inventory(case):
     declarations = {
         "Main": next((n, line.index("Main") + 1) for n, line in enumerate(main, 1)
                      if re.search(r"procedure\s+Main\s+is", line)),
-        package: spec_site(package), singleton: spec_site("Counter"),
+        package: spec_site(package), singleton: spec_site(object_name),
         singleton + ".Read": spec_site("Read"), singleton + ".Increment": spec_site("Increment"),
         package + "." + step: spec_site(step, int(step == "Increment")),
         package + ".Snapshot": spec_site("Snapshot"),
@@ -74,7 +76,7 @@ def source_inventory(case):
                 application_package=dict(name=package, assigned=True, functions=ordinary_functions, procedures=procedures,
                     formals=formals, states=(), writes={n: () for n in procedures},
                     runtime=dict(owner=(), procedures={n: () for n in procedures}, may_output=(), io_loaded=False),
-                    protected=dict(name="Counter", functions=("Read",), procedures={"Increment": ()},
+                    protected=dict(name=object_name, functions=("Read",), procedures={"Increment": ()},
                         formals={"Read": (), "Increment": ()}, states=("Value",), declarations=declarations,
                         calls=calls, bodies=bounds, integer_initializer_sites=(initializer,))),
                 application_runtime=dict(owner=("Put_Line",), procedures={}, may_output=(), io_loaded=True))
@@ -96,7 +98,9 @@ class ProtectedReports(unittest.TestCase):
         return path
 
     def audit(self, path):
-        return audit_reports(path, UNITS, IMPORTS, **source_inventory(path.name))
+        inventory = source_inventory(path.name)
+        units = UNITS - {"protected_example"} | {inventory["application_package"]["name"].lower()}
+        return audit_reports(path, units, IMPORTS, **inventory)
 
     def test_all_original_report_sets(self):
         for name in self.report_cases:
@@ -163,6 +167,32 @@ class ProtectedReports(unittest.TestCase):
                 (path / "main~1.spark").write_text(json.dumps(report))
                 with self.assertRaises(EvidenceError):
                     self.audit(path)
+
+    def test_ceiling_message_uses_ada_name_casing(self):
+        prefix = 'ceiling priority protocol is respected for "'
+        cases = [(prefix + name + '"', True) for name in
+                 ("protected_example.counter", "PROTECTED_EXAMPLE.COUNTER", "pRoTeCtEd_ExAmPlE.CoUnTeR")]
+        cases += [(prefix.capitalize() + 'Protected_Example.Counter"', False),
+                  (prefix + 'Protected_ExampleCounter"', False),
+                  (prefix + 'Other.Counter"', False)]
+        for message, accepted in cases:
+            with self.subTest(message=message):
+                path = self.reports("getter")
+                spark = path / "main~1.spark"
+                report = json.loads(spark.read_text())
+                report["proof"][0]["message"] = {"text": message}
+                spark.write_text(json.dumps(report))
+                sarif_path = path / "gnatprove.sarif"
+                sarif = json.loads(sarif_path.read_text())
+                for result in sarif["runs"][0]["results"]:
+                    if result["ruleId"] == CEILING:
+                        result["message"] = {"text": message}
+                sarif_path.write_text(json.dumps(sarif))
+                if accepted:
+                    self.assertEqual(self.audit(path)["units"], 6)
+                else:
+                    with self.assertRaisesRegex(EvidenceError, "unexpected protected ceiling witness"):
+                        self.audit(path)
 
     def test_owner_coverage_termination_and_initialization(self):
         for change in ("missing_object", "duplicate_object", "missing_unused_action", "alias",
@@ -331,8 +361,9 @@ end Probe;
 
     def observe(self, path, *options):
         sources = CASES[path.name]["sources"]
+        package = CASES[path.name].get("package_name", "Protected_Example").lower()
         command = [self.probe, path, *(blob(sources[name]).decode("ascii") for name in
-                                       ("protected_example.ads", "protected_example.adb", "main.adb")), *options]
+                                       (package + ".ads", package + ".adb", "main.adb")), *options]
         result = subprocess.run(command, capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout.splitlines()

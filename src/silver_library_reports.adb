@@ -38,6 +38,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         when Runtime_Interface => Argv_Interface);
 
    Atom_Empty : constant String := "";
+   Name_Separator : constant String := ".";
    Initialization_Prefix : constant String := """initialization of \""";
    Initialization_Suffix : constant String := "\"" has no effect""";
    Atom_imprecise_image : constant String := "imprecise-image";
@@ -1339,12 +1340,15 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    function Fold (C : Character) return Character is
      (if C in 'A' .. 'Z' then Character'Val (Character'Pos (C) + 32) else C);
 
-   function Case_String_Equal (Text : String; Item : Span; Expected : String) return Boolean is
+   function Case_String_Equal
+     (Text : String; Item : Span; Expected : String; Exact_Prefix : Natural := 0) return Boolean is
      (Valid (Text, Item) and then Expected'Length < Max_Report_Length
       and then Item.Last - Item.First = Expected'Length + 1
       and then Text (Item.First) = '"' and then Text (Item.Last) = '"'
       and then (for all I in Expected'Range =>
-        Fold (Text (Item.First + 1 + (I - Expected'First))) = Fold (Expected (I))))
+        (if I - Expected'First < Exact_Prefix then
+           Text (Item.First + 1 + (I - Expected'First)) = Expected (I)
+         else Fold (Text (Item.First + 1 + (I - Expected'First))) = Fold (Expected (I)))))
      with Pre => Text'First = 1 and then Text'Length <= Max_Report_Length;
 
    function Owner_Spelling
@@ -1363,7 +1367,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       and then Packages.Valid_Name (Source, Context.Package_Name)
       and then Packages.Valid_Name (Source, Context.Routines (Index).Name)
       and then Case_String_Equal
-        (Text, Name, Application_Metadata.Routine_Prefix (Source, Context, Context.Routines (Index).Name.First, Imported => True) & "." &
+        (Text, Name, Application_Metadata.Routine_Prefix (Source, Context, Context.Routines (Index).Name.First, Imported => True) & Name_Separator &
          Source (Context.Routines (Index).Name.First .. Context.Routines (Index).Name.After - 1)))
      with Pre => Text'First = 1 and then Text'Length <= Max_Report_Length;
 
@@ -1418,7 +1422,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (Text : String; Name : Span; Source : String;
       Item : Function_Bindings.Signature; Context : Application_Context) return Boolean is
      (Source_Name_Valid (Source, Item) and then Case_String_Equal
-       (Text, Name, Application_Metadata.Routine_Prefix (Source, Context, Item.First) & "." &
+       (Text, Name, Application_Metadata.Routine_Prefix (Source, Context, Item.First) & Name_Separator &
         Source (Item.First .. Item.After - 1)));
 
    function Function_Name_Model
@@ -1472,7 +1476,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (Text : String; Name : Span; Source : String;
       Item : Procedure_Bindings.Signature; Context : Application_Context) return Boolean is
      (Source_Name_Valid (Source, Item) and then Case_String_Equal
-       (Text, Name, Application_Metadata.Routine_Prefix (Source, Context, Item.First) & "." &
+       (Text, Name, Application_Metadata.Routine_Prefix (Source, Context, Item.First) & Name_Separator &
         Source (Item.First .. Item.After - 1)));
 
    function Procedure_Name_Model
@@ -2165,8 +2169,13 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       else Unknown_Check)
      with Pre => Text'First = 1 and then Text'Length <= Max_Report_Length;
 
+   Ceiling_Message_Prefix : constant String :=
+     "ceiling priority protocol is respected for " & Escaped_Quote;
+
+   --  GNAT formats names in diagnostic messages independently of their source
+   --  casing. Keep the producer phrase exact and compare the Ada name folded.
    function Ceiling_Message (Source : String; Context : Application_Context) return String is
-     ("ceiling priority protocol is respected for " & Escaped_Quote &
+     (Ceiling_Message_Prefix &
         Application_Metadata.Protected_Name (Source, Context) & Escaped_Quote);
 
    function Application_Check_Site
@@ -2300,7 +2309,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
                 Entity_Name_Spec (Text, Referenced_Entity_Spec (Text, Entities, Field_Spec (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
                 String_Equal (Text, Field_Spec (Text, Item, JSON_file), Application_Metadata.Implementation_File (Source, Context)),
                 String_Equal (Text, Field_Spec (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context)),
-                String_Equal (Text, Field_Spec (Text, Field_Spec (Text, Item, JSON_message), JSON_text), Ceiling_Message (Source, Context))
+                Case_String_Equal (Text, Field_Spec (Text, Field_Spec (Text, Item, JSON_message), JSON_text),
+                  Ceiling_Message (Source, Context), Exact_Prefix => Ceiling_Message_Prefix'Length)
                   and then String_Equal (Text, Field_Spec (Text, Field_Spec (Text, Item, JSON_unproved_status), JSON_status), Atom_unknown),
                 Coordinate_Value (Text, Field_Spec (Text, Item, JSON_line)),
                 Coordinate_Value (Text, Field_Spec (Text, Item, JSON_col)), Source, Functions, Procedures, Context)
@@ -2431,7 +2441,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
                 Entity_Name (Text, Referenced_Entity (Text, Entities, Field (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
                 String_Equal (Text, Field (Text, Item, JSON_file), Application_Metadata.Implementation_File (Source, Context)),
                 String_Equal (Text, Field (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context)),
-                String_Equal (Text, Field (Text, Field (Text, Item, JSON_message), JSON_text), Ceiling_Message (Source, Context))
+                Case_String_Equal (Text, Field (Text, Field (Text, Item, JSON_message), JSON_text),
+                  Ceiling_Message (Source, Context), Exact_Prefix => Ceiling_Message_Prefix'Length)
                   and then String_Equal (Text, Field (Text, Field (Text, Item, JSON_unproved_status), JSON_status), Atom_unknown),
                 Coordinate_Value (Text, Field (Text, Item, JSON_line)),
                 Coordinate_Value (Text, Field (Text, Item, JSON_col)), Source, Functions, Procedures, Context)
@@ -3173,13 +3184,16 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      with Ghost => Static;
 
    function Raw_Case_String_Equal
-     (Text : Raw_Bytes.Sequence; Item : Raw_Scan.Span; Expected : String) return Boolean is
+     (Text : Raw_Bytes.Sequence; Item : Raw_Scan.Span; Expected : String;
+      Exact_Prefix : Natural := 0) return Boolean is
      (Raw_Scan.Valid (Text, Item) and then Expected'Length < Max_Report_Length
       and then Item.Last - Item.First = To_Big_Integer (Expected'Length) + 1
       and then Raw_Bytes.Get (Text, Item.First) = '"'
       and then Raw_Bytes.Get (Text, Item.Last) = '"'
       and then (for all I in Expected'Range =>
-        Fold (Raw_Bytes.Get (Text, Item.First + 1 + To_Big_Integer (I - Expected'First))) = Fold (Expected (I))))
+        (if I - Expected'First < Exact_Prefix then
+           Raw_Bytes.Get (Text, Item.First + 1 + To_Big_Integer (I - Expected'First)) = Expected (I)
+         else Fold (Raw_Bytes.Get (Text, Item.First + 1 + To_Big_Integer (I - Expected'First))) = Fold (Expected (I)))))
      with Ghost => Static;
 
    function Raw_Owner_Spelling
@@ -3199,7 +3213,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       and then Packages.Valid_Name (Source, Context.Package_Name)
       and then Packages.Valid_Name (Source, Context.Routines (Index).Name)
       and then Raw_Case_String_Equal
-        (Text, Name, Application_Metadata.Routine_Prefix (Source, Context, Context.Routines (Index).Name.First, Imported => True) & "." &
+        (Text, Name, Application_Metadata.Routine_Prefix (Source, Context, Context.Routines (Index).Name.First, Imported => True) & Name_Separator &
          Source (Context.Routines (Index).Name.First .. Context.Routines (Index).Name.After - 1)))
      with Ghost => Static;
 
@@ -3221,7 +3235,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (Text : Raw_Bytes.Sequence; Name : Raw_Scan.Span; Source : String;
       Item : Function_Bindings.Signature; Context : Application_Context) return Boolean is
      (Source_Name_Valid (Source, Item) and then Raw_Case_String_Equal
-       (Text, Name, Application_Metadata.Routine_Prefix (Source, Context, Item.First) & "." &
+       (Text, Name, Application_Metadata.Routine_Prefix (Source, Context, Item.First) & Name_Separator &
         Source (Item.First .. Item.After - 1)))
      with Ghost => Static;
 
@@ -3244,7 +3258,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (Text : Raw_Bytes.Sequence; Name : Raw_Scan.Span; Source : String;
       Item : Procedure_Bindings.Signature; Context : Application_Context) return Boolean is
      (Source_Name_Valid (Source, Item) and then Raw_Case_String_Equal
-       (Text, Name, Application_Metadata.Routine_Prefix (Source, Context, Item.First) & "." &
+       (Text, Name, Application_Metadata.Routine_Prefix (Source, Context, Item.First) & Name_Separator &
         Source (Item.First .. Item.After - 1)))
      with Ghost => Static;
 
@@ -3628,7 +3642,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
                 Raw_Entity_Name (Text, Raw_Referenced_Entity (Text, Entities, Raw_Field (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
                 Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_file), Application_Metadata.Implementation_File (Source, Context)),
                 Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context)),
-                Raw_String_Equal (Text, Raw_Field (Text, Raw_Field (Text, Item, JSON_message), JSON_text), Ceiling_Message (Source, Context))
+                Raw_Case_String_Equal (Text, Raw_Field (Text, Raw_Field (Text, Item, JSON_message), JSON_text),
+                  Ceiling_Message (Source, Context), Exact_Prefix => Ceiling_Message_Prefix'Length)
                   and then Raw_String_Equal (Text, Raw_Field (Text, Raw_Field (Text, Item, JSON_unproved_status), JSON_status), Atom_unknown),
                 Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_line)),
                 Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_col)), Source, Functions, Procedures, Context)
@@ -4473,6 +4488,25 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       end if;
    end Mixed_Preserved_Field;
 
+   procedure Mixed_Coordinate_Field
+     (Raw : Raw_Bytes.Sequence; L : Raw_Scan.Span; Text : String; R : Span; Name : String)
+     with Ghost => Static, Global => null,
+       Pre => Text'First = 1 and then Text'Length <= Max_Report_Length
+         and then Mixed_Field (Raw, L, Text, R),
+       Post => Mixed_Field (Raw, Raw_Field (Raw, L, Name), Text, Field_Spec (Text, R, Name))
+         and then Raw_Coordinate_Value (Raw, Raw_Field (Raw, L, Name)) =
+           Coordinate_Value (Text, Field_Spec (Text, R, Name))
+         and then Raw_Positive_Number (Raw, Raw_Field (Raw, L, Name)) =
+           Positive_Number (Text, Field_Spec (Text, R, Name))
+         and then Raw_Nonempty_String (Raw, Raw_Field (Raw, L, Name)) =
+           Nonempty_String (Text, Field_Spec (Text, R, Name))
+   is
+   begin
+      Mixed_Preserved_Field (Raw, L, Text, R, Name);
+      Mixed_Coordinate (Raw, Raw_Field (Raw, L, Name), Text, Field_Spec (Text, R, Name));
+      Mixed_Basic_Tests (Raw, Raw_Field (Raw, L, Name), Text, Field_Spec (Text, R, Name));
+   end Mixed_Coordinate_Field;
+
    procedure Mixed_Record_Field
      (Raw : Raw_Bytes.Sequence; L : Raw_Scan.Span; Text : String; R : Span; Name : String)
      with Ghost => Static, Global => null,
@@ -4700,19 +4734,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Window_Part (Raw, LL, (LP, LE), Projected, Observation_Span (RR), Observation_Span ((RP, RE)));
       Content_Bounded (Raw, (LP, LE), Text, (RP, RE));
       Mixed_Preserved_Field (Raw, (LP, LE), Text, (RP, RE), JSON_file);
-      Mixed_Coordinate (Raw, Raw_Field (Raw, (LP, LE), JSON_line),
-                        Text, Field_Spec (Text, (RP, RE), JSON_line));
-      Mixed_Coordinate (Raw, Raw_Field (Raw, (LP, LE), JSON_column),
-                        Text, Field_Spec (Text, (RP, RE), JSON_column));
+      Mixed_Coordinate_Field (Raw, (LP, LE), Text, (RP, RE), JSON_line);
+      Mixed_Coordinate_Field (Raw, (LP, LE), Text, (RP, RE), JSON_column);
       Mixed_String_Congruence
         (Raw, Raw_Field (Raw, (LP, LE), JSON_file), Text,
          Field_Spec (Text, (RP, RE), JSON_file), Entity_File (Name, Source => Source, Context => Context));
-      Mixed_Preserved_Field (Raw, (LP, LE), Text, (RP, RE), JSON_line);
-      Mixed_Preserved_Field (Raw, (LP, LE), Text, (RP, RE), JSON_column);
-      Mixed_Basic_Tests (Raw, Raw_Field (Raw, (LP, LE), JSON_line), Text,
-                         Field_Spec (Text, (RP, RE), JSON_line));
-      Mixed_Basic_Tests (Raw, Raw_Field (Raw, (LP, LE), JSON_column), Text,
-                         Field_Spec (Text, (RP, RE), JSON_column));
    end Mixed_Location;
 
    procedure Mixed_Main_Spelling
@@ -4730,11 +4756,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    procedure Mixed_Case_String_Equal
      (Raw : Raw_Bytes.Sequence; L : Raw_Scan.Span; Text : String; R : Span;
-      Expected : String)
+      Expected : String; Exact_Prefix : Natural := 0)
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length
          and then Mixed_Field (Raw, L, Text, R),
-       Post => Raw_Case_String_Equal (Raw, L, Expected) = Case_String_Equal (Text, R, Expected)
+       Post => Raw_Case_String_Equal (Raw, L, Expected, Exact_Prefix) =
+         Case_String_Equal (Text, R, Expected, Exact_Prefix)
    is
    begin
       if Mixed_Content (Raw, L, Text, R) then
@@ -4757,6 +4784,26 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         (Raw, L, Text, R, Application_Metadata.Owner_Name (Source, Context));
    end Mixed_Owner_Spelling;
 
+   function Ghost_Joined_Name (Left, Right : String) return String is
+     (Left & Name_Separator & Right)
+     with Ghost => Static, Global => null,
+       Pre => Right'Length < Natural'Last
+         and then (Left'Length = 0 or else Left'Last <= Natural'Last - Right'Length - 1),
+       Post => Same_Coordinate_Digits (Ghost_Joined_Name'Result, Left & Name_Separator & Right);
+
+   function Ghost_Routine_Name
+     (Source : String; Context : Application_Context; First, After : Natural;
+      Imported : Boolean := False) return String is
+     (Ghost_Joined_Name (Application_Metadata.Routine_Prefix (Source, Context, First, Imported),
+                         Source (First .. After - 1)))
+     with Ghost => Static, Global => null,
+       Pre => Source'First = 1 and then Source'Length <= 4_096
+         and then First >= 1 and then First < After and then After <= Source'Length + 1,
+       Post => Same_Coordinate_Digits
+         (Ghost_Routine_Name'Result,
+          Application_Metadata.Routine_Prefix (Source, Context, First, Imported) & Name_Separator &
+          Source (First .. After - 1));
+
    procedure Mixed_Imported_Name
      (Raw : Raw_Bytes.Sequence; L : Raw_Scan.Span; Text : String; R : Span;
       Source : String; Context : Application_Context; Count : Packages.Routine_Count_Type)
@@ -4769,13 +4816,28 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    is
    begin
       if Count = 0 then return; end if;
-      if Packages.Valid_Name (Source, Context.Package_Name)
+      if Context.Enabled and then Context.Scope = Application_Metadata.Main_Report
+        and then Packages.Valid_Name (Source, Context.Package_Name)
         and then Packages.Valid_Name (Source, Context.Routines (Count).Name)
       then
-         Mixed_Case_String_Equal
-           (Raw, L, Text, R,
-            Application_Metadata.Routine_Prefix (Source, Context, Context.Routines (Count).Name.First, Imported => True) & "." &
-            Source (Context.Routines (Count).Name.First .. Context.Routines (Count).Name.After - 1));
+         declare
+            Expected : constant String :=
+              Ghost_Routine_Name (Source, Context, Context.Routines (Count).Name.First,
+                                  Context.Routines (Count).Name.After, Imported => True);
+         begin
+            pragma Assert (Same_Coordinate_Digits
+              (Expected, Application_Metadata.Routine_Prefix
+                (Source, Context, Context.Routines (Count).Name.First, Imported => True) & Name_Separator &
+                Source (Context.Routines (Count).Name.First .. Context.Routines (Count).Name.After - 1)));
+            Mixed_Case_String_Equal (Raw, L, Text, R, Expected);
+            pragma Assert (Raw_Imported_Spelling (Raw, L, Source, Context, Count) =
+              Raw_Case_String_Equal (Raw, L, Expected));
+            pragma Assert (Imported_Spelling (Text, R, Source, Context, Count) =
+              Case_String_Equal (Text, R, Expected));
+         end;
+      else
+         pragma Assert (not Raw_Imported_Spelling (Raw, L, Source, Context, Count));
+         pragma Assert (not Imported_Spelling (Text, R, Source, Context, Count));
       end if;
       pragma Assert (Raw_Imported_Spelling (Raw, L, Source, Context, Count) =
         Imported_Spelling (Text, R, Source, Context, Count));
@@ -4798,9 +4860,24 @@ package body Silver_Library_Reports with SPARK_Mode => On is
          Mixed_Byte_Correspondence (Raw, L, Text, R);
       end if;
       if Source_Name_Valid (Source, Functions.Items (Count)) then
-         Mixed_Case_String_Equal
-           (Raw, L, Text, R, Application_Metadata.Routine_Prefix (Source, Context, Functions.Items (Count).First) & "." &
-            Source (Functions.Items (Count).First .. Functions.Items (Count).After - 1));
+         declare
+            Expected : constant String :=
+              Ghost_Routine_Name (Source, Context, Functions.Items (Count).First, Functions.Items (Count).After);
+         begin
+            pragma Assert (Same_Coordinate_Digits
+              (Expected, Application_Metadata.Routine_Prefix (Source, Context, Functions.Items (Count).First) & Name_Separator &
+                Source (Functions.Items (Count).First .. Functions.Items (Count).After - 1)));
+            Mixed_Case_String_Equal (Raw, L, Text, R, Expected);
+            pragma Assert (Raw_Function_Spelling (Raw, L, Source, Functions.Items (Count), Context => Context) =
+              Raw_Case_String_Equal (Raw, L, Expected));
+            pragma Assert (Function_Spelling (Text, R, Source, Functions.Items (Count), Context => Context) =
+              Case_String_Equal (Text, R, Expected));
+         end;
+      else
+         pragma Assert (not Raw_Function_Spelling
+           (Raw, L, Source, Functions.Items (Count), Context => Context));
+         pragma Assert (not Function_Spelling
+           (Text, R, Source, Functions.Items (Count), Context => Context));
       end if;
       pragma Assert (Raw_Function_Spelling (Raw, L, Source, Functions.Items (Count), Context => Context) =
         Function_Spelling (Text, R, Source, Functions.Items (Count), Context => Context));
@@ -4824,7 +4901,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       end if;
       if Source_Name_Valid (Source, Procedures.Items (Count)) then
          Mixed_Case_String_Equal
-           (Raw, L, Text, R, Application_Metadata.Routine_Prefix (Source, Context, Procedures.Items (Count).First) & "." &
+           (Raw, L, Text, R, Application_Metadata.Routine_Prefix (Source, Context, Procedures.Items (Count).First) & Name_Separator &
             Source (Procedures.Items (Count).First .. Procedures.Items (Count).After - 1));
       end if;
       pragma Assert (Raw_Procedure_Spelling (Raw, L, Source, Procedures.Items (Count), Context => Context) =
@@ -5184,9 +5261,10 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Mixed_Coordinate (Raw, Raw_Field (Raw, L, JSON_line), Text, Field_Spec (Text, R, JSON_line));
       Mixed_Coordinate (Raw, Raw_Field (Raw, L, JSON_col), Text, Field_Spec (Text, R, JSON_col));
       Mixed_String_Congruence (Raw, Raw_Field (Raw, L, JSON_rule), Text, Field_Spec (Text, R, JSON_rule), Atom_VC_Ceiling);
-      Mixed_String_Congruence
+      Mixed_Case_String_Equal
         (Raw, Raw_Field (Raw, Raw_Field (Raw, L, JSON_message), JSON_text),
-         Text, Field_Spec (Text, Field_Spec (Text, R, JSON_message), JSON_text), Ceiling_Message (Source, Context));
+         Text, Field_Spec (Text, Field_Spec (Text, R, JSON_message), JSON_text),
+         Ceiling_Message (Source, Context), Exact_Prefix => Ceiling_Message_Prefix'Length);
       Mixed_String_Congruence
         (Raw, Raw_Field (Raw, Raw_Field (Raw, L, JSON_unproved_status), JSON_status),
          Text, Field_Spec (Text, Field_Spec (Text, R, JSON_unproved_status), JSON_status), Atom_unknown);

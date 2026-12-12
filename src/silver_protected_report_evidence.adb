@@ -460,7 +460,13 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
         (Source, Info.Units (Metadata.Units.Main_Body), Line, Column) = Info.Main_Name.First;
    end Ceiling_Goal;
 
-   procedure Scope_Event (Scan : in out Model_Scan; M : Mark) is
+   procedure Scope_Event (Scan : in out Model_Scan; M : Mark)
+     with Global => null,
+       Post => (Static => Scan.Quoted = Scan.Quoted'Old
+         and then Scan.Escaped = Scan.Escaped'Old
+         and then Scan.Digits_Pending = Scan.Digits_Pending'Old
+         and then Scan.Token = Scan.Token'Old)
+   is
       use type Silver_Image_Model.Byte_Count;
       procedure Advance (N : in out Field_Number) is
       begin
@@ -526,8 +532,16 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
       end if;
    end Scope_Event;
 
+   --  An event observes the completed lexer token. Only the byte reader
+   --  changes the token and the quoted, escaped or digit-pending lexer state.
    procedure Event
-     (Scan : in out Model_Scan; M : Mark; Source : String; Info : Packages.Metadata) is
+     (Scan : in out Model_Scan; M : Mark; Source : String; Info : Packages.Metadata)
+     with Global => null,
+       Post => (Static => Scan.Quoted = Scan.Quoted'Old
+         and then Scan.Escaped = Scan.Escaped'Old
+         and then Scan.Digits_Pending = Scan.Digits_Pending'Old
+         and then Scan.Token = Scan.Token'Old)
+   is
       use type Silver_Image_Model.Byte_Count;
       Expected : constant Mark := Pattern (Scan.Matched + 1);
       Fits : Boolean := M = Expected;
@@ -591,7 +605,15 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
       end if;
    end Event;
 
-   procedure Model_Byte (Scan : in out Model_Scan; C : Character; Source : String; Info : Packages.Metadata) is
+   procedure Model_Byte (Scan : in out Model_Scan; C : Character; Source : String; Info : Packages.Metadata)
+     with Global => null,
+       Post => (Static =>
+         Scan.Quoted = (if Scan.Quoted'Old then Scan.Escaped'Old or else C /= '"' else C = '"')
+         and then Scan.Escaped =
+           (if Scan.Quoted'Old then not Scan.Escaped'Old and then C = '\' else Scan.Escaped'Old)
+         and then Scan.Digits_Pending =
+           (if Scan.Quoted'Old then Scan.Digits_Pending'Old else C in '0' .. '9'))
+   is
    begin
       if Scan.Quoted then
          if Scan.Escaped then Scan.Escaped := False;
@@ -635,7 +657,7 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
        Post => Shell_Argument'Result'First = 1
          and then Shell_Argument'Result'Length <= 2 * Name'Length + 2;
    function Shell_Argument (Name : String) return String is
-      Text : String (1 .. 2 * Name'Length + 2);
+      Text : String (1 .. 2 * Name'Length + 2) := (others => ' ');
       N : Positive := 1;
    begin
       Text (1) := '"';

@@ -913,6 +913,77 @@
       "protected_example.ads": "6e8b5fb88b094678dc85d0e5cc114f350fae9bb0d19d766b806ea449bf889e02"
     }
   },
+  "long_identifiers": {
+    "build_artifacts": {
+      "b__main~1.ali": "8b8961f982d97c8c647e4171cc161884853d0915ad6dcdd81d68b8bfebf9dd9f",
+      "main~1.ali": "1a632264718a56463a96526f362a607941e4ec332f46eca64b8dbc84ee7ce59a",
+      "pkg_unit~1.ali": "43c3851787fc5dc316d9c638c1191063dbdfd0927bbd54461c2529418642440c"
+    },
+    "ceiling_records": 1,
+    "configuration": "8978989088fe08d3632c5d73ec43ca0a4d4bb3ebffaed25e6816a0fea300e62d",
+    "package_name": "Package_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "project": "ca51a1ccab3b830847d5e359a345da78a3618390097e4dda18e185df0e7d5ab5",
+    "protected_name": "Object_SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+    "receipt_source_sha256": "0c6decbe983981efd5c58e30a258e7439b96498611a5efd1a74ab56ecfb1cad7",
+    "reports": {
+      "gnatprove.out": "5330286b18328be3e1a00483f4723185f88fcf27d1c1dca96a15a92f09aedb33",
+      "gnatprove.sarif": "cacb03b6a8f83029a5eca5792f05838d339edb03a4a4454201fb5aeb6f59ef35",
+      "main.gnat-json": "7ba7aba90b2b5d33418301c963b73d34f6da50f0b4df155d6aff6c1166a29e9a",
+      "main~1.ali": "4432c07b231c74b0d755178e3cadc4dfba01937214336c5ee1aec57514169169",
+      "main~1.spark": "277439ea8e99e8be6559e2c72dded33a6999844b89732074b536b505257b7154",
+      "phase1/main~1.ali": "4432c07b231c74b0d755178e3cadc4dfba01937214336c5ee1aec57514169169",
+      "phase1/pkg_unit~1.ali": "10ee567f1aca57bdb9306eeefedb24480e86f6c925f33c3e2365a64405ce9934",
+      "pkg_unit~1.ali": "10ee567f1aca57bdb9306eeefedb24480e86f6c925f33c3e2365a64405ce9934",
+      "pkg_unit~1.spark": "99ce837c55ec111e317fd33e413efbe20942102545487a251fe5994262f69670",
+      "silver_arguments.spark": "6664c5a6312aa573d02c9f27f63ce7bd12875646bade15d9a9db2106a3bff11c",
+      "silver_io.spark": "17cc2240809acfa63f1f2fc402c53cd970cd3ade6966324d7ce46c6bd022539f",
+      "silver_output_libc.spark": "3c3e90403b122a51966cbf0d9a5c4621df2dab136f6963058a09a7ed4be15c42",
+      "silver_runtime.spark": "628c37ae087fe7cf000067b0cc4aa4453ce795a3e2f5857ed896982fc1c1ec80"
+    },
+    "runs": {
+      "compiler_build": {
+        "run_id": "20261211T072226-ea326441da6f"
+      },
+      "silver_run": {
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.tools/linux-x86_64/alr/bin/alr",
+          "-s",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.tools/linux-x86_64/alire/settings",
+          "-C",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.silver/linux-x86_64/toolchain",
+          "-n",
+          "--no-tty",
+          "exec",
+          "--",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.silver/linux-x86_64/compiler/bin/silver",
+          "run",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-report-controls-511/.silver/linux-x86_64/protected-original-controls/long_protected_identifiers/main.adb"
+        ],
+        "cpu_affinity": [
+          4
+        ],
+        "duration_seconds": 19.917375093,
+        "outcome": "success",
+        "returncode": 0,
+        "run_id": "20261211T072244-0b7b117a2652",
+        "transcript": "83fc2d2f36982feeaeff99e0a4468c18cbce3e503bb3bd5a0f50617157717663",
+        "workers": 1
+      }
+    },
+    "runtime_sources": {
+      "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    },
+    "sources": {
+      "main.adb": "32624a172a6bd404c0bcf3dfd4f70ca3523836c4b3e61f25879734b433dc0df2",
+      "package_ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp.adb": "52365e7378eca043c60d39e673db01a7eb5aa94bcd68ba143b6fc4e000c725d0",
+      "package_ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp.ads": "69d1b9652961ae82bb45e3bcdb327c00c1e1e683fc016654d1605e195ff71714"
+    }
+  },
   "production_ceiling_other_checks": {
     "build_artifacts": {
       "b__main~1.ali": "e8509bacefc90fd7c991671fa439339ad85da470aca0be5f7805e743b751e6c8",
