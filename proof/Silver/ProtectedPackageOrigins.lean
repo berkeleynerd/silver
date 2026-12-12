@@ -36,7 +36,7 @@ def PrivatePrefix.prepend {reader text initial following result}
 theorem PrivatePrefix.cells {reader text initial result} (witness : PrivatePrefix reader text initial result) :
     result.info.states = witness.declaration.objects.map ApplicationPackageBodies.stateDeclaration ∧
       ∀ object ∈ witness.declaration.objects,
-        object.constantObject = false ∧ componentLiteral text object = true := by
+        object.constantObject = false ∧ LiteralInPrefix reader text witness.declaration.privatePart object := by
   obtain ⟨cells, literals⟩ := witness.declaration.cells witness.accepted
   exact ⟨(congrArg CellHistory.Fields.states witness.preserved).trans cells, literals⟩
 

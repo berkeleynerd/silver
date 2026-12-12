@@ -74,6 +74,28 @@ class ProtectedObjectReaderTests(unittest.TestCase):
         self.check(False, body=BODY.replace(b"end Box;procedure Read", b"end Box;Hidden:Small:=0;procedure Read")
                    .replace(b"return N;", b"return Hidden;"))
 
+    def test_component_boolean_literal_visibility_at_each_declaration(self):
+        spec = (b"package P is pragma SPARK_Mode(On);%sprotected Box is "
+                b"function Get return Boolean;private %send Box;end P;")
+        body = (b"package body P is pragma SPARK_Mode(On);protected body Box is "
+                b"function Get return Boolean is begin return Flag;end Get;end Box;end P;")
+        for literal, other in ((b"tRuE", b"False"), (b"fAlSe", b"True")):
+            flag = b"Flag:Boolean:=" + literal + b";"
+            shadow = literal.upper() + b":Boolean:=" + other + b";"
+            export = literal.upper() + b":constant Boolean:=" + other + b";"
+            for accepted, exports, cells in (
+                (True, b"", flag),
+                (True, b"", flag + shadow),
+                (True, export, b"Flag:Boolean:=" + other + b";"),
+                (False, b"", shadow + flag),
+                (False, export, flag),
+                (False, b"", literal + b":Integer:=0;" + flag),
+                (False, b"subtype " + literal + b" is Integer range 0..1;", flag),
+            ):
+                with self.subTest(exports=exports, cells=cells):
+                    self.check(accepted, specification=spec % (exports, cells), body=body,
+                               declarations=b"B:Boolean:=False;", statements=b"B:=P.Box.Get;")
+
     def test_call_free_full_domain_actions(self):
         for wrong in (b"N:=N+1;", b"Box.Step;", b"Step;", b"P.Box.Step;",
                       b"if False then Step;end if;",

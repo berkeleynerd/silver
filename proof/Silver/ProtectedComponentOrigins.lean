@@ -39,13 +39,26 @@ private theorem finish_states (text : Source) (state : State) :
   dsimp only [finish, finishWith]
   split <;> rfl
 
+/-- Each earlier component advances the actual scope. The literal witness
+identifies the reader invocation and its precise pre-declaration frame. -/
+inductive LiteralInPrefix (reader : BooleanElaboration.Native.Reader) (text : Source) :
+    State → ObjectResult → Prop
+  | here {state following}
+      (step : componentStep (modelReaders reader) text state = .next following)
+      (literal : LiteralAt text state.inner (readComponent reader text state.inner state.info)) :
+      LiteralInPrefix reader text state (readComponent reader text state.inner state.info)
+  | later {state following object}
+      (step : componentStep (modelReaders reader) text state = .next following)
+      (tail : LiteralInPrefix reader text following object) :
+      LiteralInPrefix reader text state object
+
 /-- A successful private part installed exactly the initializer/name/type
 records from its consumed declarations. No unobserved private cell is supplied
 by the execution theorem. -/
 theorem ComponentReads.accepted {reader text state items result}
     (trace : ComponentReads reader text state items result) (success : result.exports.position ≠ 0) :
     result.info.states = state.info.states ++ items.map ApplicationPackageBodies.stateDeclaration ∧
-    ∀ object ∈ items, object.constantObject = false ∧ componentLiteral text object = true := by
+    ∀ object ∈ items, object.constantObject = false ∧ LiteralInPrefix reader text state object := by
   induction trace with
   | rejected => exact False.elim (success rfl)
   | @finished state result step =>
@@ -62,7 +75,8 @@ theorem ComponentReads.accepted {reader text state items result}
     · simpa only [fields, modelReaders, List.append_assoc, List.cons_append, List.nil_append, List.map_cons] using cells
     · intro object member
       rcases List.mem_cons.mp member with rfl | member
-      · exact ⟨variableObject, literal⟩
-      · exact rest _ member
+      · exact ⟨variableObject, .here step literal⟩
+      · obtain ⟨mutableCell, origin⟩ := rest _ member
+        exact ⟨mutableCell, .later step origin⟩
 
 end Silver.Packages.ProtectedObjects.Specification

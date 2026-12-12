@@ -15,6 +15,14 @@ set_option maxHeartbeats 10000000
 /-- The complete reviewed unit selects exactly the protected declaration whose
 header and executable body are checked by the typed procedure renderer. -/
 theorem declaration_checked : DeclarationNative.Checked Output.SourceShape.outputImplementation where
+  literalHeader := by
+    refine Eq.trans ?_ DeclarationNative.candidate_checked.literalHeader
+    kernel_exact (Eq.refl (SourceBridge.functionHeader "component_literal" "is"
+      DeclarationNative.declarationTokens))
+  literal := by
+    refine Eq.trans ?_ DeclarationNative.candidate_checked.literal
+    kernel_exact (Eq.refl (Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "component_literal"
+      DeclarationNative.declarationTokens))
   header := by
     refine Eq.trans ?_ DeclarationNative.candidate_checked.header
     kernel_exact (Eq.refl (SourceBridge.procedureHeader "protected_spec_at" "is"

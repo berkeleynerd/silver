@@ -12,6 +12,22 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 10000000
 
 def declarationTokens : List String := [
+  "function", "component_literal", "(", "text", ":", "string", ";", "hiding", ":", "hidden_marks", ";", "object",
+  ":", "package_object_result", ")", "return", "boolean", "with", "global", "=>", "null", ",", "pre", "=>",
+  "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1",
+  "..", "max_source_length", "and", "then", "object", ".", "init_first", "<=", "text", "'", "last", "+",
+  "1", "is", "first", ":", "literal_position", ":=", "object", ".", "init_first", ";", "begin", "if",
+  "first", "=", "0", "or", "else", "first", ">", "text", "'", "last", "or", "else",
+  "object", ".", "init_after", "<=", "first", "then", "return", "false", ";", "elsif", "object", ".",
+  "mark", ".", "kind", "=", "functions", ".", "boolean_kind", "then", "return", "(", "not", "hiding",
+  ".", "true_hidden", "and", "then", "take_token", "(", "text", ",", "first", ",", "true_name", ")",
+  "=", "object", ".", "init_after", ")", "or", "else", "(", "not", "hiding", ".", "false_hidden",
+  "and", "then", "take_token", "(", "text", ",", "first", ",", "false_name", ")", "=", "object",
+  ".", "init_after", ")", ";", "end", "if", ";", "if", "text", "(", "first", ")",
+  "in", "'+'", "|", "'-'", "then", "first", ":=", "skip_at", "(", "text", ",", "first",
+  "+", "1", ")", ";", "end", "if", ";", "return", "silver_scalar_literals", ".", "read_integer", "(",
+  "text", ",", "first", ")", ".", "after", "=", "object", ".", "init_after", ";", "end",
+  "component_literal", ";",
   "procedure", "protected_spec_at", "(", "text", ":", "string", ";", "outer", ":", "in", "out", "parser_state",
   ";", "info", ":", "in", "out", "packages", ".", "metadata", ")", "with", "global", "=>",
   "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text",
@@ -65,7 +81,8 @@ def declarationTokens : List String := [
   "inner", ".", "position", ";", "object", ":=", "package_object_at", "(", "text", ",", "inner", ",",
   "info", ",", "protected_component", "=>", "true", ")", ";", "if", "object", ".", "frame", ".",
   "position", "<=", "before", "or", "else", "object", ".", "constant_object", "or", "else", "not", "component_literal",
-  "(", "text", ",", "object", ")", "then", "outer", ":=", "invalid_state", ";", "return", ";",
+  "(", "text", ",", "hidden_outer", "(", "text", ",", "inner", ")", ",", "object", ")",
+  "then", "outer", ":=", "invalid_state", ";", "return", ";",
   "end", "if", ";", "info", ".", "state_count", ":=", "info", ".", "state_count", "+", "1",
   ";", "info", ".", "protected_state_count", ":=", "info", ".", "state_count", ";", "info", ".", "states",
   "(", "info", ".", "state_count", ")", ":=", "state_declaration", "(", "object", ")", ";", "inner",
@@ -87,6 +104,8 @@ open ApplicationNative ApplicationPackageDeclarations Control
 
 theorem candidate_checked : Checked declarationTokens := by
   constructor
+  · decide +kernel
+  · decide +kernel
   · decide +kernel
   · simp only [procedure, Procedure.render, declarations, enter, membersGuard, member, privatePart,
       componentsGuard, component, finish, annotations, rejected, rejectIf, Statement.list, List.foldr,

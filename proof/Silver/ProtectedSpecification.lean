@@ -132,7 +132,7 @@ def componentStep (readers : Readers) (text : Source) (state : State) : Step Sta
   else
     let object := readers.component text state.inner state.info
     if object.frame.position ≤ state.inner.position ∨ object.constantObject = true ∨
-        componentLiteral text object = false then .rejected state.info
+        componentLiteral text (hiddenOuter text state.inner) object = false then .rejected state.info
     else
       let cells := state.info.states ++ [ApplicationPackageBodies.stateDeclaration object]
       let info := {state.info with states := cells, protectedStateCount := cells.length}
@@ -142,7 +142,7 @@ def componentStep (readers : Readers) (text : Source) (state : State) : Step Sta
 initializer span, value and declared type of precisely the cell just read. -/
 theorem accepted_component {readers text state next} (accepted : componentStep readers text state = .next next) :
     let object := readers.component text state.inner state.info
-    object.constantObject = false ∧ componentLiteral text object = true ∧
+    object.constantObject = false ∧ LiteralAt text state.inner object ∧
     state.inner.position < next.inner.position ∧ next.inner = object.frame ∧
     next.outer = state.outer ∧ next.info.states = state.info.states ++ [ApplicationPackageBodies.stateDeclaration object] ∧
     next.info.protectedStateCount = next.info.states.length := by
@@ -154,7 +154,7 @@ theorem accepted_component {readers text state next} (accepted : componentStep r
   rename_i guards
   cases accepted
   simp only [not_or, Nat.not_le, Bool.not_eq_true, Bool.not_eq_false] at guards
-  exact ⟨guards.2.1, guards.2.2, guards.1, rfl, rfl, rfl, rfl⟩
+  exact ⟨guards.2.1, (componentLiteral_iff ..).mp guards.2.2, guards.1, rfl, rfl, rfl, rfl⟩
 
 private theorem finishWith_accepted {text outer name info position}
     (ok : (finishWith text outer name info position).exports.position ≠ 0) :

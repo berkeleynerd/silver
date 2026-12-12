@@ -102,7 +102,8 @@ initializer result. The trace also carries the literal and mutability checks. -/
 theorem DeclarationHistory.cells {reader text frame info result}
     (history : DeclarationHistory reader text frame info result) (accepted : result.exports.position ≠ 0) :
     result.info.states = history.objects.map ApplicationPackageBodies.stateDeclaration ∧
-      ∀ object ∈ history.objects, object.constantObject = false ∧ componentLiteral text object = true := by
+      ∀ object ∈ history.objects, object.constantObject = false ∧
+        LiteralInPrefix reader text history.privatePart object := by
   obtain ⟨states, literals⟩ := history.components.accepted accepted
   have empty := history.members.states.trans (start_empty history.entered)
   rw [empty, List.nil_append] at states

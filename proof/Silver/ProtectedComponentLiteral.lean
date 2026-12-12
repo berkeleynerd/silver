@@ -21,26 +21,44 @@ theorem magnitudeStart_bound {text : Source} {first : Nat} (inside : first ≤ t
   · simpa [skipAt] using (Cursor.triviaPosition_bounds text (first + 1) (by omega) (by omega)).2
   · omega
 
+/-- Each arm of the native Boolean return chooses a visibility flag and a
+token. The same choices are rendered when checking the original helper. -/
+structure LiteralArm where
+  trueFlag : Bool
+  trueToken : Bool
+
+def LiteralArm.eval (arm : LiteralArm) (text : Source) (marks : HiddenMarks) (first after : Nat) : Bool :=
+  !(if arm.trueFlag then marks.trueHidden else marks.falseHidden) &&
+    decide (tokenAfter text first (.word (if arm.trueToken then "true" else "false")) = after)
+
+def literalArms : LiteralArm × LiteralArm := (⟨true, true⟩, ⟨false, false⟩)
+
 /-- The initializer reader already supplied the complete expression span. The
-literal guard rejects a shorter match, including a literal followed by an operator. -/
-def componentLiteral (text : Source) (object : ObjectResult) : Bool :=
+literal guard rejects hidden names and any match shorter than that span. -/
+def componentLiteral (text : Source) (marks : HiddenMarks) (object : ObjectResult) : Bool :=
   let first := object.initFirst
   let after := object.initAfter
   if first = 0 ∨ text.length < first ∨ after ≤ first then false
   else if object.mark.kind = .boolean then
-    decide (tokenAfter text first (.word "true") = after ∨ tokenAfter text first (.word "false") = after)
+    literalArms.1.eval text marks first after || literalArms.2.eval text marks first after
   else decide ((ScalarLiteral.read text (magnitudeStart text first)).after = after)
 
-/-- The token reader and integer grammar consume exactly the same final byte
-position as the object initializer, including in based or exponent notation. -/
-theorem componentLiteral_iff (text : Source) (object : ObjectResult) :
-    componentLiteral text object = true ↔
-      0 < object.initFirst ∧ object.initFirst ≤ text.length ∧ object.initFirst < object.initAfter ∧
-      (if object.mark.kind = .boolean then
-        tokenAfter text object.initFirst (.word "true") = object.initAfter ∨
-          tokenAfter text object.initFirst (.word "false") = object.initAfter
-       else ∃ value, ScalarLiteral.IntegerAt text (magnitudeStart text object.initFirst) value object.initAfter) := by
-  unfold componentLiteral
+/-- A predefined literal requires the corresponding inherited mark to be
+clear and no bare binding of that spelling in any table at this declaration. -/
+def LiteralAt (text : Source) (frame : ParserState) (object : ObjectResult) : Prop :=
+  0 < object.initFirst ∧ object.initFirst ≤ text.length ∧ object.initFirst < object.initAfter ∧
+    (if object.mark.kind = .boolean then
+      (frame.hiding.trueHidden = false ∧ hiddenWord text frame "true" = false ∧
+        tokenAfter text object.initFirst (.word "true") = object.initAfter) ∨
+      (frame.hiding.falseHidden = false ∧ hiddenWord text frame "false" = false ∧
+        tokenAfter text object.initFirst (.word "false") = object.initAfter)
+     else ∃ value, ScalarLiteral.IntegerAt text (magnitudeStart text object.initFirst) value object.initAfter)
+
+/-- The scope is the input frame of Package_Object_At. Each literal consumes
+the full initializer, including the optional sign on an Integer magnitude. -/
+theorem componentLiteral_iff (text : Source) (frame : ParserState) (object : ObjectResult) :
+    componentLiteral text (hiddenOuter text frame) object = true ↔ LiteralAt text frame object := by
+  unfold componentLiteral LiteralAt
   by_cases span : object.initFirst = 0 ∨ text.length < object.initFirst ∨ object.initAfter ≤ object.initFirst
   · simp only [span, ↓reduceIte]
     constructor
@@ -54,7 +72,8 @@ theorem componentLiteral_iff (text : Source) (object : ObjectResult) :
     have progress : object.initFirst < object.initAfter := by omega
     simp only [first, inside, progress, true_and]
     split
-    · simp
+    · simp only [literalArms, LiteralArm.eval, hiddenOuter, ↓reduceIte, Bool.false_eq_true,
+        Bool.or_eq_true, Bool.and_eq_true, Bool.not_eq_true', Bool.or_eq_false_iff, decide_eq_true_eq, and_assoc]
     · simp only [decide_eq_true_eq]
       constructor
       · intro finish

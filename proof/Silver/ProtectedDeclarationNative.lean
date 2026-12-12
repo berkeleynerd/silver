@@ -21,7 +21,8 @@ inductive Fn : Ty → Type
   | hide : Fn (.arrow .source (.arrow .hiding (.arrow .number (.arrow .number .hiding))))
   | hideOuter : Fn (.arrow .source (.arrow .state (.arrow .metadata (.arrow .nameSpan .state))))
   | object : Fn (.arrow .source (.arrow .state (.arrow .metadata (.arrow .truth .objectResult))))
-  | componentLiteral : Fn (.arrow .source (.arrow .objectResult .truth))
+  | hiddenOuter : Fn (.arrow .source (.arrow .state .hiding))
+  | componentLiteral : Fn (.arrow .source (.arrow .hiding (.arrow .objectResult .truth)))
   | cell : Fn (.arrow .objectResult .stateDeclaration)
   | noName : Fn .nameSpan
   | maximum : Fn .number
@@ -32,6 +33,7 @@ def names : FunctionNames Fn
   | _, .fresh => ["package_name_fresh"] | _, .valid => ["valid_state"]
   | _, .validName => ["packages", ".", "valid_name"] | _, .same => ["packages", ".", "same_name"]
   | _, .hide => ["hide_name"] | _, .hideOuter => ["hide_outer"] | _, .object => ["package_object_at"]
+  | _, .hiddenOuter => ["hidden_outer"]
   | _, .componentLiteral => ["component_literal"] | _, .cell => ["state_declaration"]
   | _, .noName => ["packages", ".", "no_name"] | _, .maximum => ["packages", ".", "max_states"]
 
@@ -49,6 +51,7 @@ def functions (reader : BooleanElaboration.Native.Reader) : Calls Fn
   | _, .hide => hideName | _, .hideOuter => ApplicationPackageFrames.hideOuter
   | _, .object => fun s frame info member =>
       if member then readComponent reader s frame info else objectStep (modelObjectCalls reader) s frame info false
+  | _, .hiddenOuter => Compose.hiddenOuter
   | _, .componentLiteral => Specification.componentLiteral | _, .cell => ApplicationPackageBodies.stateDeclaration
   | _, .noName => {} | _, .maximum => maxStates
 
@@ -125,7 +128,8 @@ def component : S := .list [
   .assign before (pos inner).expression,
   .assign object (.namedApp "protected_component" (call3 .object text inner.expression info.expression) (.truth true)),
   rejectIf (.orElse (.orElse (.le (.field .statePosition (.field .objectFrame object.expression)) before.expression)
-    (.field .objectConstantObject object.expression)) (.not (call2 .componentLiteral text object.expression))),
+    (.field .objectConstantObject object.expression))
+    (.not (call3 .componentLiteral text (call2 .hiddenOuter text inner.expression) object.expression))),
   .resize .states info (.add count (.number 1)),
   .assign (.field .protectedStateCount info) count,
   .assign (.index .state info count) (.app (.function .cell) object.expression),

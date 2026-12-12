@@ -10552,8 +10552,8 @@ is
       Initializer_After => Object.Init_After, Boolean_Initial => Object.Boolean_Value)
      with Global => null;
 
-   function Component_Literal (Text : String; Object : Package_Object_Result)
-      return Boolean
+   function Component_Literal
+     (Text : String; Hiding : Hidden_Marks; Object : Package_Object_Result) return Boolean
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Object.Init_First <= Text'Last + 1
@@ -10563,8 +10563,8 @@ is
       if First = 0 or else First > Text'Last or else Object.Init_After <= First then
          return False;
       elsif Object.Mark.Kind = Functions.Boolean_Kind then
-         return Take_Token (Text, First, True_Name) = Object.Init_After
-           or else Take_Token (Text, First, False_Name) = Object.Init_After;
+         return (not Hiding.True_Hidden and then Take_Token (Text, First, True_Name) = Object.Init_After)
+           or else (not Hiding.False_Hidden and then Take_Token (Text, First, False_Name) = Object.Init_After);
       end if;
       if Text (First) in '+' | '-' then First := Skip_At (Text, First + 1); end if;
       return Silver_Scalar_Literals.Read_Integer (Text, First).After = Object.Init_After;
@@ -10620,7 +10620,7 @@ is
          Before := Inner.Position;
          Object := Package_Object_At (Text, Inner, Info, Protected_Component => True);
          if Object.Frame.Position <= Before or else Object.Constant_Object
-           or else not Component_Literal (Text, Object)
+           or else not Component_Literal (Text, Hidden_Outer (Text, Inner), Object)
          then Outer := Invalid_State; return; end if;
          Info.State_Count := Info.State_Count + 1;
          Info.Protected_State_Count := Info.State_Count;
