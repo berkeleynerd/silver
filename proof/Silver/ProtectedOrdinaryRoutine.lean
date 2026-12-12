@@ -35,7 +35,7 @@ structure FullRoutineSource (w : ConditionNative.Reached.PhysicalWorkers) (code 
     code.init.enter file h s seeds env.functions left args = some first →
     code.init.enter file h s seeds env.functions right args = some second → first.Agrees effects.cells second
 
-private theorem invocationState_fits {h ready start layout schema} {world : ScalarProcedures.World}
+theorem invocationState_fits {h ready start layout schema} {world : ScalarProcedures.World}
     (fits : Statements.Runtime.Fits start (context ready) layout schema (initialFlow (context ready)))
     (names : ready.frame.names = []) (permitted : world.Fits) :
     (invocationState h world start).Fits (bodyContext h ready) layout schema ((bodyContext h ready).flow (input h ready).scan.facts) := by
@@ -48,7 +48,7 @@ private theorem invocationState_fits {h ready start layout schema} {world : Scal
       bodyFlow_function ready kind, bodyContext_function ready kind]
     exact fits
 
-private theorem run_source {code : RoutineCode} {file h s ready seeds env scan effects world globals args out returned}
+theorem run_source {code : RoutineCode} {file h s ready seeds env scan effects world globals args out returned}
     (run : (code.body file h s ready seeds env scan effects).run world globals args = some (out, returned)) :
     ∃ start finish values, code.init.enter file h s seeds env.functions globals args = some start ∧
       code.statements.run (bodyContext h ready) env (layout file.prefixBytes.length h.signature.info (bodyContext h ready))
