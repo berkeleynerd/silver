@@ -10,7 +10,7 @@ namespace Silver.Packages.ProtectedObjects
 open ScalarFunctions ScalarFunctions.Occurrence ScalarFunctions.Occurrence.Mixed
 open ScalarFunctions.Occurrence.Mixed.ControlBlocks
 open ScalarFunctions.Occurrence.Mixed.ControlNative.PackageBody
-open ScalarFunctions.ExpressionFunctions.PackageNative
+open ScalarFunctions.ExpressionFunctions ScalarFunctions.ExpressionFunctions.PackageNative
 open Compose PackageBindings ApplicationPackageDeclarations ApplicationPackageRoutineSources
 
 def actionCode (code : RoutineCode) : Bool :=
