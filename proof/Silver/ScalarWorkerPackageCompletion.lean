@@ -84,16 +84,19 @@ private theorem object_equal {file : OriginalFile} (lib : PhysicalLibrary) (read
         have iv : PackageObjectNative.scalarValue exec t = PackageObjectNative.scalarValue model t := by
           simp only [PackageObjectNative.scalarValue, header.2.2.1, ↓reduceIte, header.1]
           exact read.1
-        have bv : PackageObjectNative.booleanValue exec t = PackageObjectNative.booleanValue model t := by
-          simp only [PackageObjectNative.booleanValue, header.2.2.1, ↓reduceIte, header.1]
-          exact congrArg (fun v : ConditionResult × ScalarReadEffects.ReadEffect => (v.1.after, v.2.stateReads)) read.2
+        have bf : PackageObjectNative.booleanFields exec t = PackageObjectNative.booleanFields model t := by
+          simp only [PackageObjectNative.booleanFields, header.2.2.1, ↓reduceIte, header.1]
+          exact congrArg (fun v : ConditionResult × ScalarReadEffects.ReadEffect =>
+            (v.1.after, v.2.stateReads, PackageBindings.unionCallees t.original.directCallees v.2.directCallees)) read.2
+        have bv : PackageObjectNative.booleanValue exec t = PackageObjectNative.booleanValue model t :=
+          congrArg (fun v => (v.1, v.2.1)) bf
         have si : PackageObjectNative.scalarStep exec t = PackageObjectNative.scalarStep model t := by
           unfold PackageObjectNative.scalarStep
           rw [iv]
           rfl
         have bo : PackageObjectNative.booleanStep exec t = PackageObjectNative.booleanStep model t := by
           unfold PackageObjectNative.booleanStep
-          rw [bv]
+          rw [bv, bf]
           rfl
         rw [si, bo]
         rfl
@@ -273,7 +276,8 @@ private theorem output_equal {file : OriginalFile} (lib : PhysicalLibrary) {read
       if !c.primitives.sameName text ⟨first, last⟩ formal.bodyName then none else
       let following := c.primitives.takeToken text value.after (.symbol ";")
       if following ≤ s.frame.position then none else
-        some {s with frame := {s.frame with position := following}
+        some {s with
+          frame := {s.frame with position := following}
           reads := PackageBindings.stateUnion s.reads value.reads.stateReads
           initialized := true
           prefixCallees := PackageBindings.unionCallees s.prefixCallees value.reads.directCallees}
