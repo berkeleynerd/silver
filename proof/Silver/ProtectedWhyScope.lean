@@ -9,7 +9,7 @@ open ImageModel.JSON
 inductive Mark
   | leftArray | rightArray | leftObject | rightObject | comma | nodeNumber
   | assertTag | locationTag | mainFile | lineNumber | labelTag | annotation | other
-  deriving Repr, Inhabited, DecidableEq, BEq
+  deriving Repr, Inhabited, DecidableEq
 
 def Token.mark : Token → Mark
   | .punctuation 91 => .leftArray
