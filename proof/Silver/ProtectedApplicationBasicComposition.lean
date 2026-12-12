@@ -1,6 +1,6 @@
 module
 
-public import Silver.ProtectedApplicationBasicSource
+public import Silver.ProtectedEdgeSites
 public import Silver.ProtectedControlCompositionFrames
 public import Silver.ProtectedControlMaskTrace
 public import Silver.ScalarControlApplicationFullBasicFlow
@@ -50,7 +50,9 @@ theorem full_basic_composition {file p scope before}
         (p.sources.lengths [] scope.ctx) before code (ApplicationBasic.read (p.site scope before)) ∧
       p.Traits scope before.allowProcedureCalls code ∧
       FullMaskTrace file scope.ctx scope.catalog (p.sources.bodies scope.catalog) (p.sources.lengths [])
-        (masks before) code (masks (ApplicationBasic.read (p.site scope before))) := by
+        (masks before) code (masks (ApplicationBasic.read (p.site scope before))) ∧
+      Locking.Sites file scope.catalog before.acquiresProtected code
+        (ApplicationBasic.read (p.site scope before)).acquiresProtected := by
   let site := p.site scope before
   have context := entry.procedureContext
   have model : site.ctx.model = scope.ctx := entry.model
@@ -66,17 +68,23 @@ theorem full_basic_composition {file p scope before}
       (p.sources.lengths [] scope.ctx) before code (ApplicationBasic.read site) ∧
     p.Traits scope before.allowProcedureCalls code ∧
     FullMaskTrace file scope.ctx scope.catalog (p.sources.bodies scope.catalog) (p.sources.lengths [])
-      (masks before) code (masks (ApplicationBasic.read site))
+      (masks before) code (masks (ApplicationBasic.read site)) ∧
+    Locking.Sites file scope.catalog before.acquiresProtected code (ApplicationBasic.read site).acquiresProtected
   generalize ApplicationBasic.read site = out at original accepted ⊢
   cases original with
   | fallback fallthrough =>
     have live : site.read.scan.position ≠ 0 := accepted
     obtain ⟨code, decoded, source⟩ := source_leaf entry live
     have basic := (entry.basicSource live).1
-    refine ⟨code, (ApplicationBasic.block_fallback fallthrough).trans decoded, ?_, source.traits, ?_⟩
+    refine ⟨code, (ApplicationBasic.block_fallback fallthrough).trans decoded, ?_, source.traits, FullMaskTrace.ofOrdinary source.masks, ?_⟩
     · rw [ApplicationBasic.original_body_copy basic]
       exact Full.Composition.ofOrdinary source.source
-    · exact FullMaskTrace.ofOrdinary source.masks
+    · have ready : site.text.Ready := by
+        change (TextAssignment.Site.mk site.ctx.model before scope.catalog (p.sources.bodies scope.catalog)
+          (p.sources.lengths [] site.ctx.model) : TextAssignment.Site file).Ready
+        rw [model]
+        exact ⟨entry.ready, entry.compatible, entry.path, entry.started, entry.bounded⟩
+      exact Locking.Sites.fallback site fallthrough ready context.flow context.arrays live decoded
   | getter enabled assignment target call source value allowed progress bodyValid =>
     let reading : ApplicationBasic.GetterReading site call :=
       ⟨context, valid, entry.started, entry.bounded, enabled, assignment, target, completed,
@@ -92,7 +100,9 @@ theorem full_basic_composition {file p scope before}
     change FullMaskTrace file site.ctx.model scope.catalog (p.sources.bodies scope.catalog) (p.sources.lengths [])
       (masks before) code (masks (ApplicationBasic.getterResult site)) at traced
     rw [model] at composed traced
-    exact ⟨code, reading.block, composed, ⟨trivial, trivial, fun _ => trivial, trivial⟩, traced⟩
+    obtain ⟨id, selected, _⟩ := source.header.selected
+    exact ⟨code, reading.block, composed, ⟨trivial, trivial, fun _ => trivial, trivial⟩,
+      traced, _, .getter reading selected⟩
   | procedure enabled assignment permission id after head acquired start parsed entries checked source progress =>
     let trace := ApplicationBasic.procedure_trace site permission head entry.started entry.bounded source progress
     let reading : ApplicationBasic.ProcedureReading site p.layout id after trace :=
@@ -112,6 +122,6 @@ theorem full_basic_composition {file p scope before}
       (masks before) code (masks (ApplicationBasic.procedureResult site id after)) at traced
     rw [model] at composed chosen traced
     exact ⟨code, reading.block, composed, ⟨trivial, trivial,
-      fun disabled => (reading.impossible disabled).elim, chosen, trivial⟩, traced⟩
+      fun disabled => (reading.impossible disabled).elim, chosen, trivial⟩, traced, _, .acquiring reading⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Application

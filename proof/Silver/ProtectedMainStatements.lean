@@ -37,6 +37,11 @@ structure FullBlockAt (w : PhysicalWorkers) (file : OriginalFile) (start : ScanR
   source : Full.Composition file (contextOf start) (mainCatalog start.state info)
     (env.functions.bodies (initialState info.stateSchema)) localLayout
     (initializerLengths file.prefixBytes (contextOf start)) (applicationOf (bodyOf start)) code after
+  masks : ControlNative.Application.FullMaskTrace file (contextOf start) (mainCatalog start.state info)
+    (env.functions.bodies (initialState info.stateSchema)) (initializerLengths file.prefixBytes)
+    (ControlNative.Application.masks (applicationOf (bodyOf start))) code (ControlNative.Application.masks after)
+  sites : ProtectedObjects.Locking.Sites file (mainCatalog start.state info)
+    (applicationOf (bodyOf start)).acquiresProtected code after.acquiresProtected
   binders : code.LocalBinders localLayout
   calls : code.CallsMatch env
   readers : Statements.ReaderFacts file (contextOf start) (mainCatalog start.state info)
@@ -108,9 +113,13 @@ theorem AtBegin.fullBlockAt {p args initial stores read final rows checks inheri
     (initializerLengths p.file.prefixBytes scope.ctx) input code after at composed
   have readers : Statements.ReaderFacts p.file scope.ctx scope.catalog (tables scope.catalog)
     (initializerLengths p.file.prefixBytes scope.ctx) := (frame.entry valid tables).readers
-  rw [selected] at composed readers
+  have masks := original.masks
+  change ControlNative.Application.FullMaskTrace p.file scope.ctx scope.catalog (tables scope.catalog)
+    (initializerLengths p.file.prefixBytes) (ControlNative.Application.masks input) code
+    (ControlNative.Application.masks after) at masks
+  rw [selected] at composed readers masks
   exact ⟨code, equal.symm ▸ (show FullBlockAt physical.toPhysicalWorkers p.file start p.library _ after code from
-    ⟨anchored, composed, original.traits.2.1, calls, readers⟩)⟩
+    ⟨anchored, composed, masks, original.sites, original.traits.2.1, calls, readers⟩)⟩
 
 theorem FullBlockAt.execute {w file start info env after code}
     (block : FullBlockAt w file start info env after code)

@@ -105,9 +105,16 @@ private theorem full_source_loop {file p scope before} (lib : PhysicalLibrary)
       show after.writes = inside.writes from source.exit_fields.2.2.1,
       show after.directCallees = inside.directCallees from source.exit_callees]
   refine ⟨block, SourceTree.CheckedTrace.iteration s.workers node insideTrace, composed,
-    ⟨⟨⟨site.row r.bounds, rfl⟩, original.traits.1, trivial⟩, binders, disabled, original.traits.2.2.2, trivial⟩, ?_⟩
-  rw [endMasks]
-  exact .iteration copied.checked copied.selected rfl copied.fresh original.masks .empty
+    ⟨⟨⟨site.row r.bounds, rfl⟩, original.traits.1, trivial⟩, binders, disabled, original.traits.2.2.2, trivial⟩, ?_, ?_⟩
+  · rw [endMasks]
+    exact .iteration copied.checked copied.selected rfl copied.fresh original.masks .empty
+  · have copiedFlag := congrArg ApplicationScan.acquiresProtected copied.checked.input
+    have entered : (site.enter r).acquiresProtected = before.acquiresProtected := copiedFlag
+    have returned : after.acquiresProtected = inside.acquiresProtected := by rw [← followed]; rfl
+    have sites := original.sites
+    rw [entered] at sites
+    rw [returned]
+    exact sites.iteration
 
 noncomputable def Invocation.fullSourceSite {file} (p : OriginalBody file) (site : Invocation) : SourceSite :=
   match site.routine with
@@ -149,8 +156,8 @@ private theorem full_scan_source_step {file} (lib : PhysicalLibrary) (p : Origin
     | invalid => exact False.elim (accepted (by rw [fullStatement, choice]; rfl))
     | basic =>
       rw [fullStatement, choice] at accepted ⊢
-      obtain ⟨code, decoded, composed, traits, masks⟩ := full_basic_composition s.entry valid completed declarations accepted
-      refine ⟨code, SourceTree.CheckedTrace.leaf s.workers ?_, composed, traits, masks⟩
+      obtain ⟨code, decoded, composed, traits, masks, sites⟩ := full_basic_composition s.entry valid completed declarations accepted
+      refine ⟨code, SourceTree.CheckedTrace.leaf s.workers ?_, composed, traits, masks, sites⟩
       change fullSourceStatement p scope before = _
       rw [fullSourceStatement, choice, decoded]
       rfl

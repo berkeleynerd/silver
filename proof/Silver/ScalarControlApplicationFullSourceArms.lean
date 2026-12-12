@@ -21,7 +21,7 @@ private theorem full_source_else {file p scope state parent} (lib : PhysicalLibr
     (forward : parent ≤ state.value.scan.position) (s : PhysicalEntry lib.toPhysicalWorkers p scope state.value)
     (positive : (elseBranch (tailOf (fullScan p)) scope state).scan.position ≠ 0) :
     let out := elseBranch (tailOf (fullScan p)) scope state
-    ∃ start code, start.scan.facts = state.value.scan.facts ∧ armEffects start = armEffects state.value ∧
+    ∃ start code, start.scan.facts = state.value.scan.facts ∧ fullArmEffects start = fullArmEffects state.value ∧
       FullCheckedTrace lib.toPhysicalWorkers p (.alternative scope state) code ∧
       FullSourceBlock p scope state.value.allowProcedureCalls start out code ∧
       PhysicalEntry lib.toPhysicalWorkers p scope out ∧ out.allowProcedureCalls = state.value.allowProcedureCalls := by
@@ -51,7 +51,7 @@ structure FullCapturedArms {file} (p : OriginalBody file) (scope : Scope) (state
   flag : after.allowProcedureCalls = state.value.allowProcedureCalls
   joined : after.scan.facts = prefixJoin state suffix
   reading : ∀ before out : ApplicationScan, state.value.scan.facts = before.scan.facts → out.scan.facts = suffix →
-    armEffects before = armEffects state.value → armEffects out = armEffects after →
+    fullArmEffects before = fullArmEffects state.value → fullArmEffects out = fullArmEffects after →
     FullSourceBlock p scope state.value.allowProcedureCalls before out code
 
 theorem ArmWalk.full_source_blocks {file p scope state finish}
@@ -106,8 +106,8 @@ theorem ArmWalk.full_source_blocks {file p scope state finish}
       FlowDomain.join s.entry s.place (flow_domain yes.ready.entry) (flow_domain returned.entry),
       permitted.trans (flag.trans permission), afterFlow.trans (finish_join visit _), ?_⟩
     intro before out initial final initialMasks finalMasks
-    have inputMasks : armEffects start = armEffects item.branch := noMasks.trans (by rw [restored]; rfl)
-    have resultMasks : armEffects after = armEffects other := by rw [closing.closing]; rfl
+    have inputMasks : fullArmEffects start = fullArmEffects item.branch := noMasks.trans (by rw [restored]; rfl)
+    have resultMasks : fullArmEffects after = fullArmEffects other := by rw [closing.closing]; rfl
     exact full_source_choice frame yesCode (equal.trans negative) inputMasks noRead rfl initial final
       initialMasks (finalMasks.trans resultMasks)
   | @more state item next finish visit again _ ih =>
@@ -150,7 +150,7 @@ theorem ArmWalk.full_source_blocks {file p scope state finish}
       FlowDomain.join s.entry s.place (flow_domain yes.ready.entry) arms.domain,
       arms.flag.trans nextFlag, arms.joined.trans (continue_join visit again rest), ?_⟩
     intro before out initial final initialMasks finalMasks
-    have inputMasks : armEffects next.value = armEffects item.branch := by rw [selected]; rfl
+    have inputMasks : fullArmEffects next.value = fullArmEffects item.branch := by rw [selected]; rfl
     exact full_source_choice frame yesCode falseFacts inputMasks no rfl initial final initialMasks finalMasks
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Application

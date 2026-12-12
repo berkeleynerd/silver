@@ -101,6 +101,9 @@ structure FullBlockAt (w : PhysicalWorkers) (file : OriginalFile) (h : PackageHe
     (initializerLengths file.prefixBytes (bodyContext h state)) (input h state) code after
   anchored : Application.FullCheckedSourceTrace w (bodyMachine file h state static)
     (scope file h state) (input h state) after code
+  masks : Application.FullMaskTrace file (bodyContext h state) h.catalog static (initializerLengths file.prefixBytes)
+    (Application.masks (input h state)) code (Application.masks after)
+  sites : Locking.Sites file h.catalog (input h state).acquiresProtected code after.acquiresProtected
   shape : code.PackageShape
   silent : h.item.kind = .function → code.Silent
   binders : code.LocalBinders (layout file.prefixBytes.length h.signature.info (bodyContext h state))
@@ -181,11 +184,14 @@ theorem block_at {file : OriginalFile} {globals info state} {env : Statements.En
     first code out at composed
   have readers : Statements.ReaderFacts file ctx h.catalog (tables h.catalog)
       (initializerLengths file.prefixBytes ctx) := entry.entry.readers
-  rw [lookup] at composed readers
+  have masks := source.masks
+  change Application.FullMaskTrace file ctx h.catalog (tables h.catalog) (initializerLengths file.prefixBytes)
+    (Application.masks first) code (Application.masks out) at masks
+  rw [lookup] at composed readers masks
   have final := result.1.ready.entry
   dsimp only
   rw [equality]
-  refine ⟨⟨code, composed, anchored, source.masks.package_shape frame.closed_body_context
+  refine ⟨⟨code, composed, anchored, masks, source.sites, source.masks.package_shape frame.closed_body_context
     (fun c => PackageReaderShapes.lengths file.prefixBytes c), ?_, source.traits.2.1, ?_,
     procs.block source.traits.2.2.2, covered.block, covered.prior, readers, entry.entry.arrays,
     final.started, final.bounded, final.compatible, final.path⟩, result.2.1, result.2.2⟩
