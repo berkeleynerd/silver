@@ -1,6 +1,9 @@
 module
 
 public import Silver.ComposeBooleanArraySource
+public import Silver.ComposeBooleanArrayModelsSourcePart
+public import Silver.ComposeBooleanArrayContractsSourcePart
+public import Silver.ComposeBooleanArrayWorkersSourcePart
 public import Silver.ScalarInitializerArrayObjectSource
 public import Silver.ReviewedOutputShape
 import all Init.Data.Repr
@@ -12,97 +15,6 @@ set_option maxHeartbeats 10000000
 
 namespace Silver.Compose.BooleanArraySource
 open Silver.SourceBridge ScalarFunctions.Initializers
-
-section
-open NativeArrayModels
-
-private theorem models_putHeader :
-    functionHeader "put_array_value" "is" Output.SourceShape.outputImplementation = some (expectedTokens "(State : Parser_State; Value : Scalars.Interval; Queries_Validity : Boolean) return Parser_State") := by
-  decide +kernel
-
-private theorem models_putExpression :
-    expressionDeclaration "put_array_value" Output.SourceShape.outputImplementation = some (putBody, expectedTokens "with Global => null, Pre => State.Array_Names.Used < Array_Bindings.Max_Elements") := by
-  decide +kernel
-
-private theorem models_integerHeader :
-    functionHeader Kind.integer.model "is" Output.SourceShape.outputImplementation = some Kind.integer.signature := by
-  decide +kernel
-
-private theorem models_integerModel :
-    expressionDeclaration Kind.integer.model Output.SourceShape.outputImplementation = some (Kind.integer.bodyTokens, []) := by
-  decide +kernel
-
-private theorem models_booleanHeader :
-    functionHeader Kind.boolean.model "is" Output.SourceShape.outputImplementation = some Kind.boolean.signature := by
-  decide +kernel
-
-private theorem models_booleanModel :
-    expressionDeclaration Kind.boolean.model Output.SourceShape.outputImplementation = some (Kind.boolean.bodyTokens, []) := by
-  decide +kernel
-
-theorem candidate_models : NativeArrayModels.Checked Output.SourceShape.outputImplementation where
-  putHeader := models_putHeader
-  putExpression := models_putExpression
-  integerHeader := models_integerHeader
-  integerModel := models_integerModel
-  booleanHeader := models_booleanHeader
-  booleanModel := models_booleanModel
-
-end
-
-section
-open NativeArrayModels
-
-private theorem contracts_integerModel :
-    functionHeader Kind.integer.model ";" Output.SourceShape.outputImplementation = some Kind.integer.modelContract := by
-  decide +kernel
-
-private theorem contracts_integerExecutable :
-    functionHeader Kind.integer.executable ";" Output.SourceShape.outputImplementation = some Kind.integer.executableContract := by
-  decide +kernel
-
-private theorem contracts_booleanModel :
-    functionHeader Kind.boolean.model ";" Output.SourceShape.outputImplementation = some Kind.boolean.modelContract := by
-  decide +kernel
-
-private theorem contracts_booleanExecutable :
-    functionHeader Kind.boolean.executable ";" Output.SourceShape.outputImplementation = some Kind.boolean.executableContract := by
-  decide +kernel
-
-theorem candidate_contracts : NativeArrayModels.Contracts Output.SourceShape.outputImplementation where
-  integerModel := contracts_integerModel
-  integerExecutable := contracts_integerExecutable
-  booleanModel := contracts_booleanModel
-  booleanExecutable := contracts_booleanExecutable
-
-end
-
-section
-open NativeArrayModels
-
-private theorem workers_integerHeader :
-    functionHeader Kind.integer.executable "is" Output.SourceShape.outputImplementation = some Kind.integer.signature := by
-  decide +kernel
-
-private theorem workers_integerBody :
-    BooleanDeclarationNative.SourceChecks.ordinaryFunction Kind.integer.executable Output.SourceShape.outputImplementation = some Kind.integer.worker := by
-  decide +kernel
-
-private theorem workers_booleanHeader :
-    functionHeader Kind.boolean.executable "is" Output.SourceShape.outputImplementation = some Kind.boolean.signature := by
-  decide +kernel
-
-private theorem workers_booleanBody :
-    BooleanDeclarationNative.SourceChecks.ordinaryFunction Kind.boolean.executable Output.SourceShape.outputImplementation = some Kind.boolean.worker := by
-  decide +kernel
-
-theorem candidate_workers : NativeArrayModels.Workers Output.SourceShape.outputImplementation where
-  integerHeader := workers_integerHeader
-  integerBody := workers_integerBody
-  booleanHeader := workers_booleanHeader
-  booleanBody := workers_booleanBody
-
-end
 
 section
 open ArrayObjectSource

@@ -30,16 +30,19 @@ def clearTrue (state : ParserState) : ParserState :=
 def clearFalse (state : ParserState) : ParserState :=
   {state with subtypeNames := {state.subtypeNames with falseHidden := false}}
 
-def importedTransform (exports : ParserState) (info : PackageBindings.Metadata) (position : Nat) : ParserState :=
+def importedTransform (calls : Calls Function) (exports : ParserState)
+    (info : PackageBindings.Metadata) (position : Nat) : ParserState :=
   clearFalse (clearTrue (clearCalls (qualifySubtypes info (qualifyBooleans info
-    (qualifyScalars info (importedInitial exports info position))))))
+    (qualifyScalars info (importedInitial calls exports info position))))))
 
-theorem importedTransform_model (exports : ParserState) (info : PackageBindings.Metadata) (position : Nat) :
-    importedTransform exports info position = importedFrameRaw exports info position := rfl
+theorem importedTransform_model (calls : Calls Function) (exports : ParserState)
+    (info : PackageBindings.Metadata) (position : Nat) :
+    importedTransform calls exports info position =
+      {importedFrameRaw exports info position with directCallees := calls _ .emptyCallees} := rfl
 
 theorem importedDeclarations (calls : Calls Function) (locals : Locals) :
     importedFrameBody.declarations.foldl (Declaration.eval calls) locals =
-      locals.set .state "result" (importedInitial (locals .state "exports")
+      locals.set .state "result" (importedInitial calls (locals .state "exports")
         (locals .metadata "info") (locals .number "position")) := rfl
 
 theorem clearCalls_denotation (calls : Calls Function) (locals : Locals) (next : Locals → ParserState) :
@@ -114,8 +117,8 @@ theorem importedFrame_denotation (calls : Calls Function) (locals : Locals) :
     Locals.set_get_other_type _ _ _ _ _ _ (by decide : Ty.state ≠ Ty.metadata),
     Locals.set_get_other_type _ _ _ _ _ _ (by decide : Ty.state ≠ Ty.source)]
   change (if calls _ .validState (locals .source "text")
-    (importedTransform (locals .state "exports") (locals .metadata "info") (locals .number "position"))
-    then importedTransform (locals .state "exports") (locals .metadata "info") (locals .number "position")
+    (importedTransform calls (locals .state "exports") (locals .metadata "info") (locals .number "position"))
+    then importedTransform calls (locals .state "exports") (locals .metadata "info") (locals .number "position")
     else invalidState) = _
   rw [importedTransform_model]
   rfl

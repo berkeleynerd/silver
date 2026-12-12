@@ -48,7 +48,14 @@ Invalid_Body on the returned scan, which clears both masks and retains the
 application-level caller permission. -/
 def tail (step : Reader) (scope : Scope) (input : ApplicationScan) (stop : BodyStop) (required : Bool) : ApplicationScan :=
   let result := (tailFrame scope).run (reader step) input stop required
-  if result.scan.position = 0 then {result with reads := emptyStateSet, writes := emptyStateSet} else result
+  if result.scan.position = 0 then
+    {result with
+      reads := emptyStateSet
+      watchedObject := false
+      queriesValidity := false
+      directCallees := emptyRoutineSet
+      writes := emptyStateSet}
+  else result
 
 theorem tail_success {step scope input stop required} (accepted : (tail step scope input stop required).scan.position ≠ 0) :
     tail step scope input stop required = (tailFrame scope).run (reader step) input stop required := by
@@ -129,8 +136,23 @@ def Keyword.after (keyword : Keyword) (scope : Scope) (input : ApplicationScan) 
 def select (scope : Scope) (input : ApplicationScan) : Branch :=
   if input.scan.position = 0 then .invalid
   else if Keyword.conditional.after scope input ≠ 0 then .conditional
-  else if Keyword.loop.after scope input ≠ 0 then .loop
+  else if Keyword.loop.after scope input ≠ 0 then
+    if scope.catalog.role = .protectedAction then .invalid else .loop
   else .basic
+
+theorem selected_loop_ordinary {scope : Scope} {input : ApplicationScan}
+    (selected : select scope input = .loop) : scope.catalog.role ≠ .protectedAction := by
+  intro action
+  simp only [select, action, ↓reduceIte] at selected
+  repeat' (split at selected)
+  all_goals contradiction
+
+theorem selected_conditional_open {scope : Scope} {input : ApplicationScan}
+    (selected : select scope input = .conditional) : Keyword.conditional.after scope input ≠ 0 := by
+  intro absent
+  simp only [select, absent, ne_eq, not_true_eq_false, ite_false] at selected
+  repeat' (split at selected)
+  all_goals contradiction
 
 noncomputable def Branch.run {file} (branch : Branch) (p : OriginalBody file)
     (child : Tail) (scope : Scope) (input : ApplicationScan) : ApplicationScan :=

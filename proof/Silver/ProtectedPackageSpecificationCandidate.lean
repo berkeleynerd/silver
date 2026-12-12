@@ -90,6 +90,9 @@ def packageTokens : List String := [
 
 open ApplicationNative ApplicationPackageDeclarations Control
 
+theorem package_tree : PackageTree := by
+  constructor <;> decide +kernel
+
 theorem package_candidate : PackageSource packageTokens := by
   constructor
   · decide +kernel

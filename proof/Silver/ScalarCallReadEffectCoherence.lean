@@ -37,7 +37,7 @@ include enabled
 
 private theorem binding_coherent (definition : NameSpan) (kind : ScalarKind) (qualified : Bool) :
     Coherent ctx (bindingRead ctx definition kind qualified) := by
-  rcases enabled with role | role
+  rcases enabled with role | role | role
   all_goals
     simp only [bindingRead, role, Coherent]
     exact objectRead_coherent capacity ctx.watch definition kind qualified present

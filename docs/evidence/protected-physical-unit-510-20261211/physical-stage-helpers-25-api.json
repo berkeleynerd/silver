@@ -1,0 +1,17 @@
+{
+  "run_id": "20261212T013218-8ae4a9d158f9",
+  "checked_module_sha256": "1d78713f9fd4a065099e2fad35ba4ed3c66406cab8261b55dee59ea029d1b313",
+  "full_continuation_sha256": "90d7af72ec152498200cd35bbcaa9785a369512aabf604f3590f1337b2470826",
+  "full_continuation_path": "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-coordination-417/510-physical-completion-full-after-stage25.lean",
+  "public_api": [
+    "PackageCompletion.locals_equal",
+    "PackageCompletion.outputs_equal",
+    "PackageCompletion.current_entry",
+    "PackageCompletion.scan_and_return"
+  ],
+  "not_delivered": [
+    "PackageCompletion.equal",
+    "PackageUnit.equal_of_completions",
+    "ScalarWorkerPackageUnit facade"
+  ]
+}

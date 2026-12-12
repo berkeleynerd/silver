@@ -11,19 +11,21 @@ open ApplicationPackageInitializers ApplicationPackageFrameLayout ApplicationPac
 open ScalarFunctions.ExpressionFunctions ScalarFunctions.Occurrence ApplicationPackageFormalStorage
 open ApplicationPackageRoutineClosedFrames ApplicationPackageExportRows
 
-private theorem finished_item_typed (h : PackageHeader) {after : Nat} {reads : PackageBindings.StateSet}
-    (typed : h.item.Typed) (bound : after ≤ maxSourceLength + 1) (width : reads.length = PackageBindings.maxStates) :
+private theorem finished_item_typed (h : PackageHeader) {after : Nat} {reads : ScalarReadEffects.ReadEffect}
+    (typed : h.item.Typed) (bound : after ≤ maxSourceLength + 1)
+    (width : reads.stateReads.length = PackageBindings.maxStates)
+    (calleeWidth : reads.directCallees.length = PackageBindings.maxRoutines) :
     (h.finishedItem after reads).Typed := by
   rcases typed with ⟨sn, bn, sr, br, sf, sa, bf, _, ff, count, bounds, identity, _, _⟩
   have noWrites : PackageBindings.emptyStateSet.length = PackageBindings.maxStates := List.length_replicate
-  exact ⟨sn, bn, sr, br, sf, sa, bf, bound, ff, count, bounds, identity, width, noWrites⟩
+  exact ⟨sn, bn, sr, br, sf, sa, bf, bound, ff, count, bounds, identity, width, noWrites, calleeWidth⟩
 
 private theorem expression_finish_typed {file : OriginalFile} {globals : ParserState} {info : PackageBindings.Metadata}
     (valid : ValidText file.prefixBytes) (framed : ReaderFrame file.prefixBytes globals) (typed : info.Typed)
     (eligible : (packageHeader file.prefixBytes globals info).Eligible file.prefixBytes info)
     {body : CheckedBody} (bounded : body.after ≤ file.prefixBytes.length + 1) :
     let h := packageHeader file.prefixBytes globals info
-    (h.finish globals body.after (h.bodyReads body).stateReads).info.Typed := by
+    (h.finish globals body.after (h.bodyReads body)).info.Typed := by
   let h := packageHeader file.prefixBytes globals info
   have signed : h.signature.info.Typed := readSignature_completion_typed valid globals framed info typed
   have item : h.item.Typed := MetadataTypes.routine_at signed _
@@ -31,13 +33,16 @@ private theorem expression_finish_typed {file : OriginalFile} {globals : ParserS
   have width : (h.bodyReads body).stateReads.length = PackageBindings.maxStates := by
     simp only [PackageHeader.bodyReads, ReadEffects.complete, ScalarReadEffects.unionReads, PackageBindings.stateUnion,
       List.length_map, List.length_range]
-  have updated := finished_item_typed h item resultBound width
+  have calleeWidth : (h.bodyReads body).directCallees.length = PackageBindings.maxRoutines := by
+    simp only [PackageHeader.bodyReads, ReadEffects.complete, ScalarReadEffects.unionReads, PackageBindings.unionCallees,
+      List.length_map, List.length_range]
+  have updated := finished_item_typed h item resultBound width calleeWidth
   have stored := MetadataTypes.set_routine signed (h.index - 1) _ updated
   rcases stored with ⟨name, bodyName, units, exports, states, routines, _, parameters, exportTypes, stateTypes,
-    routineTypes, parameterTypes⟩
+    routineTypes, parameterTypes, protectedFields⟩
   have size : info.routines.length ≤ PackageBindings.maxRoutines := typed.2.2.2.2.2.1
   exact ⟨name, bodyName, units, exports, states, routines, Nat.le_trans eligible.1 size, parameters,
-    exportTypes, stateTypes, routineTypes, parameterTypes⟩
+    exportTypes, stateTypes, routineTypes, parameterTypes, protectedFields⟩
 
 /-- All persistent declaration facts survive an expression completion, as they
 do for a block. The new body span and fixed-width masks are typed at this exit. -/
@@ -56,8 +61,8 @@ theorem expression_history_next {file : OriginalFile} {specText : Source} {const
   have progress := (readPackage_source (grammars := fun _ _ => readers) started grammatical parsed).2.1
   have bounded := spelling.extent.2.2
   subst out
-  have facts := finish_package_fields eligible body.after (h.bodyReads body).stateReads
-  let next := h.finish globals body.after (h.bodyReads body).stateReads
+  have facts := finish_package_fields eligible body.after (h.bodyReads body)
+  let next := h.finish globals body.after (h.bodyReads body)
   have sameStates : next.info.states = info.states := readSignature_states file.prefixBytes globals info true
   have retained := (readSignature_exec file.prefixBytes globals info true).retains_fields
   have sameExports : next.info.exports = info.exports := by
@@ -87,7 +92,7 @@ private theorem function_effects_covered (h : PackageHeader) (file : OriginalFil
     (body : CheckedBody) (inputs : List InputBinding) (seeds : List LocalInitializer) :
     (h.function file prior body inputs seeds).effects.CoveredBy h.signature.info.stateSchema := by
   apply PackageFunction.source_effects_covered (info := h.signature.info)
-    (f := h.function file prior body inputs seeds) (routine := h.finishedItem body.after (h.bodyReads body).stateReads)
+    (f := h.function file prior body inputs seeds) (routine := h.finishedItem body.after (h.bodyReads body))
   simp only [PackageHeader.function, PackageHeader.finishedItem, PackageBindings.Routine.effects]
 
 /-- Install one original expression declaration in the private callable prefix
@@ -111,7 +116,7 @@ theorem matched_package_entry_read {file : OriginalFile} {globals : ParserState}
     let readers := h.sourceReaders file prior valid (packageHeader_frame valid history.framed history.typed)
     ∃ body start close, readPackage file (fun _ _ => readers) globals info prior = some body ∧
       BodyAt readers (callerAt h.context) h.frame.position body start close ∧
-      out = h.finish globals body.after (h.bodyReads body).stateReads ∧
+      out = h.finish globals body.after (h.bodyReads body) ∧
       (∀ check ∈ body.result.checks (callerAt h.context) (prior.bodies (initialState h.signature.info.stateSchema))
         (initialFlow h.context) h.item.resultDomain, check.InFragment) ∧
       let routine := h.function file prior body (routineInputs h.signature.info h.item)
@@ -182,7 +187,7 @@ theorem matched_package_entry {file : OriginalFile} {globals : ParserState} {inf
     let h := packageHeader file.prefixBytes globals info
     let readers := h.sourceReaders file prior valid (packageHeader_frame valid history.framed history.typed)
     ∃ body start close, BodyAt readers (callerAt h.context) h.frame.position body start close ∧
-      out = h.finish globals body.after (h.bodyReads body).stateReads ∧
+      out = h.finish globals body.after (h.bodyReads body) ∧
       (∀ check ∈ body.result.checks (callerAt h.context) (prior.bodies (initialState h.signature.info.stateSchema))
         (initialFlow h.context) h.item.resultDomain, check.InFragment) ∧
       let routine := h.function file prior body (routineInputs h.signature.info h.item)

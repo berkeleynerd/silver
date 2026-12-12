@@ -12,9 +12,9 @@ set_option maxHeartbeats 10000000
 def fragment : List String := [
   "function", "read_user_call", "(", "text", ":", "string", ";", "context", ":", "body_context", ";", "position", ":",
   "literal_position", ";", "facts", ":", "scalar_flow", ";", "catalog", ":", "function_catalog", ";", "expected_kind", ":", "functions",
-  ".", "scalar_kind", ";", "policy", ":", "input_policy", ";", "initials", ":", "array_bindings", ".", "element_array", ")",
-  "return", "scalar_expressions", ".", "expression_result", "is", "head", ":", "constant", "function_head", ":=", "resolve_function", "(", "text",
-  ",", "context", ",", "catalog", ",", "position", ",", "policy", ".", "mask", ")", ";", "begin",
+  ".", "scalar_kind", ";", "policy", ":", "input_policy", ";", "initials", ":", "array_bindings", ".", "element_array", ";", "protected_getter", ":", "boolean", ":=", "false", ")",
+  "return", "scalar_expressions", ".", "expression_result", "is", "head", ":", "constant", "function_head", ":=", "call_function_head", "(", "text",
+  ",", "context", ",", "catalog", ",", "position", ",", "policy", ".", "mask", ",", "protected_getter", ")", ";", "begin",
   "if", "head", ".", "origin", "=", "no_function", "then", "return", "scalar_expressions", ".", "invalid", ";", "end",
   "if", ";", "declare", "item", ":", "constant", "functions", ".", "signature", ":=", "function_signature", "(", "catalog",
   ",", "head", ")", ";", "limit", ":", "constant", "functions", ".", "formal_count", ":=", "input_limit", "(",
@@ -64,8 +64,8 @@ private theorem lexCallPiece4 : SourceBridge.expectedTokens "not Group_Contains 
 private theorem lexCallPiece5 : SourceBridge.expectedTokens "Head.Origin = Library_Function and then not Library_Inputs_Valid (Catalog, Item.Formal_First, Last)" =
     ["head", ".", "origin", "=", "library_function", "and", "then", "not", "library_inputs_valid", "(", "catalog", ",", "item", ".", "formal_first", ",", "last", ")"] := by decide +kernel
 
-private theorem lexCallPiece6 : SourceBridge.expectedTokens "Head : constant Function_Head := Resolve_Function (Text, Context, Catalog, Position, Policy.Mask); begin if Head.Origin = No_Function then" =
-    ["head", ":", "constant", "function_head", ":=", "resolve_function", "(", "text", ",", "context", ",", "catalog", ",", "position", ",", "policy", ".", "mask", ")", ";", "begin", "if", "head", ".", "origin", "=", "no_function", "then"] := by decide +kernel
+private theorem lexCallPiece6 : SourceBridge.expectedTokens "Head : constant Function_Head := Call_Function_Head (Text, Context, Catalog, Position, Policy.Mask, Protected_Getter); begin if Head.Origin = No_Function then" =
+    ["head", ":", "constant", "function_head", ":=", "call_function_head", "(", "text", ",", "context", ",", "catalog", ",", "position", ",", "policy", ".", "mask", ",", "protected_getter", ")", ";", "begin", "if", "head", ".", "origin", "=", "no_function", "then"] := by decide +kernel
 
 private theorem lexCallPiece7 : SourceBridge.expectedTokens "return Scalar_Expressions.Invalid; end if; declare Item : constant Functions.Signature := Function_Signature (Catalog, Head); Limit :" =
     ["return", "scalar_expressions", ".", "invalid", ";", "end", "if", ";", "declare", "item", ":", "constant", "functions", ".", "signature", ":=", "function_signature", "(", "catalog", ",", "head", ")", ";", "limit", ":"] := by decide +kernel
@@ -103,8 +103,8 @@ private theorem lexCallPiece17 : SourceBridge.expectedTokens "Facts, Catalog, He
 private theorem lexCallPiece18 : SourceBridge.expectedTokens "(Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow; Catalog : Function_Catalog; Expected_Kind :" =
     ["(", "text", ":", "string", ";", "context", ":", "body_context", ";", "position", ":", "literal_position", ";", "facts", ":", "scalar_flow", ";", "catalog", ":", "function_catalog", ";", "expected_kind", ":"] := by decide +kernel
 
-private theorem lexCallPiece19 : SourceBridge.expectedTokens "Functions.Scalar_Kind; Policy : Input_Policy; Initials : Array_Bindings.Element_Array) return Scalar_Expressions.Expression_Result" =
-    ["functions", ".", "scalar_kind", ";", "policy", ":", "input_policy", ";", "initials", ":", "array_bindings", ".", "element_array", ")", "return", "scalar_expressions", ".", "expression_result"] := by decide +kernel
+private theorem lexCallPiece19 : SourceBridge.expectedTokens "Functions.Scalar_Kind; Policy : Input_Policy; Initials : Array_Bindings.Element_Array; Protected_Getter : Boolean := False) return Scalar_Expressions.Expression_Result" =
+    ["functions", ".", "scalar_kind", ";", "policy", ":", "input_policy", ";", "initials", ":", "array_bindings", ".", "element_array", ";", "protected_getter", ":", "boolean", ":=", "false", ")", "return", "scalar_expressions", ".", "expression_result"] := by decide +kernel
 
 theorem checkFragment : Checked fragment where
   signature := by

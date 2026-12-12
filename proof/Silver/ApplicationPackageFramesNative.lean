@@ -13,6 +13,7 @@ namespace Silver.ApplicationPackageFrames.Native
 open ApplicationNative Compose
 
 inductive Function : Ty → Type
+  | emptyCallees : Function .routineSet
   | validState : Function (.arrow .source (.arrow .state .truth))
   | forbiddenName : Function (.arrow .source (.arrow .number (.arrow .number .truth)))
   | equalName : Function (.arrow .source (.arrow .number (.arrow .number (.arrow .number (.arrow .number .truth)))))
@@ -21,6 +22,7 @@ inductive Function : Ty → Type
   | hideName : Function (.arrow .source (.arrow .hiding (.arrow .number (.arrow .number .hiding))))
 
 def functionNames : FunctionNames Function
+  | _, .emptyCallees => ["packages", ".", "empty_routine_set"]
   | _, .validState => ["valid_state"]
   | _, .forbiddenName => ["forbidden_name"]
   | _, .equalName => ["equal_name"]
@@ -29,6 +31,7 @@ def functionNames : FunctionNames Function
   | _, .hideName => ["hide_name"]
 
 def modelCalls : Calls Function
+  | _, .emptyCallees => PackageBindings.emptyRoutineSet
   | _, .validState => stateValid
   | _, .forbiddenName => Named.forbiddenName
   | _, .equalName => Named.equalName
@@ -69,10 +72,11 @@ def importedFrameBody : Body Function .state :=
     declarations := [⟨.state, "result", ["parser_state"], false,
       some (.update (.variable "exports")
         (.more .statePosition (.variable "position")
+          (.more .stateDirectCallees (.function .emptyCallees)
           (.more .stateContextFirst (.field .unitFirst (.index .unit info (.unitKind .mainBody)))
             (.more .statePackageFirst (.field .infoNameFirst info)
               (.more .statePackageAfter (.field .infoNameAfter info)
-                (.more .statePure (.truth false) (.one .stateHiding .noHidden))))))), [], none⟩]
+                (.more .statePure (.truth false) (.one .stateHiding .noHidden)))))))), [], none⟩]
     commands := .list [
       qualifyLoop .stateScalarNames .scalarCount .scalar .scalarQualifierFirst .scalarQualifierAfter,
       qualifyLoop .stateBooleanNames .booleanCount .boolean .booleanQualifierFirst .booleanQualifierAfter,

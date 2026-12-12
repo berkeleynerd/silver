@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarProcedureCallNativeEffects
 public import Silver.ApplicationPackageHiddenProcedure
+public import Silver.ProtectedOrdinaryVisibleState
 public import Silver.ApplicationPackageMainVisibleState
 public import Silver.ScalarInitializerEntries
 
@@ -94,7 +95,7 @@ theorem CallAt.package_flow {file} {s : Sources file} {c read start parsed entri
     (args : ArgumentsAt file (s.bodies c.site.catalog) c parsed.rows c.slots p.inputs p.outputs)
     (signature : p.signature = semanticSignature c.site.catalog c.site.locals c.head c.site.ctx.arrayTypes)
     (effects : p.effects = c.item.effects)
-    (bound : Nat) (declarations : StateDeclarations c.site.text.bytes c.site.catalog.library.states)
+    (bound : Nat) (declarations : OrdinaryState.StateNames c.site.text.bytes c.site.catalog.library.states)
     (fields : ScalarStateFields c.site.catalog.library.states c.site.ctx.scalarNames)
     (hiddenRanges : ∀ slot identity, (layout bound c.site.catalog.library c.site.ctx).integers slot = .global identity →
       ¬OriginalLookup c.site.text.bytes c.site.ctx (.integer slot) →
@@ -107,9 +108,9 @@ theorem CallAt.package_flow {file} {s : Sources file} {c read start parsed entri
       (hidden : ¬OriginalLookup c.site.text.bytes c.site.ctx (.integer slot)) :
       (p.afterLocal flow).scalars slot = c.site.ctx.analysis.declared slot :=
     (ScalarProcedures.afterTargets_other_integer
-      (args.hidden (global_integer_original declarations global) hidden) p.outputTypes flow).trans
+      (args.hidden (OrdinaryState.global_integer_original declarations global) hidden) p.outputTypes flow).trans
       (hiddenRanges slot identity global hidden)
-  have reset := resetSlotsFlow_source_hidden (writes := parsed.writes) bound declarations frame.base.size
+  have reset := OrdinaryState.resetSlotsFlow_source_hidden (writes := parsed.writes) bound declarations frame.base.size
     frame.base.body fields (p.afterLocal flow) hiddenAfter
   have cells := source.write_cells frame.library (Or.inr role) args bound
   have physical := resetGlobalFlow_membership (declared := c.site.ctx.analysis.declared)

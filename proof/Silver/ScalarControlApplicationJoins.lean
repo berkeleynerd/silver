@@ -11,7 +11,7 @@ open Ordinary (OriginalBody Scope)
 
 structure FlowDomain {file} (p : OriginalBody file) (scope : Scope) (facts : ActiveFlow) : Prop where
   reader : ReaderDomain scope.ctx facts
-  hidden : scope.catalog.role = .packageRoutine → Hidden file.prefixBytes scope.ctx p.layout (scope.ctx.flow facts)
+  hidden : (scope.catalog.role = .packageRoutine ∨ scope.catalog.role = .protectedAction) → Hidden file.prefixBytes scope.ctx p.layout (scope.ctx.flow facts)
 
 theorem flow_domain {file p scope scan} (entry : OriginalBody.Entry (file := file) p scope scan) :
     FlowDomain p scope scan.scan.facts :=

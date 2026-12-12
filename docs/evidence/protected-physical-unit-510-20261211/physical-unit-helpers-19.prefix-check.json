@@ -1,0 +1,7 @@
+{
+  "full_sha256": "4a3171dcd58381748a614d8da588b4d0dd6c80a4fdfbf925364fbba9854423cd",
+  "checked_prefix_sha256": "c53b8e093ee87cfc06b563e0a0d6f7ea6123da656f5a53a1be577062291cfd44",
+  "excluded_start": "private theorem suffix_equal",
+  "scope": "Complete helper contracts preceding marker; not the full shell/completion",
+  "validator": "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-physical-unit-check-510"
+}

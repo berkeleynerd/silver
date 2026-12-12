@@ -2,18 +2,13 @@ module
 
 public import Silver.ScalarInitializerPackedObjectSite
 public import Silver.ScalarInitializerPackageGlobalBridge
+public import Silver.ScalarWorkerPackageGlobalValues
 
 @[expose] public section
 
 namespace Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.PackageGlobals
 open Compose Predicate Occurrence Occurrence.Mixed ConditionNative ConditionNative.Reached
 open ScalarExpression.Native ArrayBindings.InitializerCells
-
-/-- The nonlocal Integer arm passes the declaring name, and uses the native
-defaults for the entire array store, caller, flow, role, sign and read mode. -/
-def integer (w : PhysicalWorkers) (text : Source) (p : Nat) (names : ScalarExpression.Environment)
-    (first after : Nat) : FullResult :=
-  w.integer.expressionAt (valueFrame names first after {} [] true) text p true .allElements
 
 theorem integer_result (lib : PhysicalLibrary) {text names first after p} (size : Expressions.ValidText text)
     (named : ScalarExpression.ValidEnvironment text names) (mask : ScalarExpression.ValidMask text first after)
@@ -25,14 +20,6 @@ theorem integer_result (lib : PhysicalLibrary) {text names first after p} (size 
   have read := lib.default_table size named mask arrays cells true true .allElements bound
   rw [table_read_empty] at read
   exact read
-
-/-- Boolean_Initializer executes Read_Condition_Into on the normalized
-declaration context, No_Functions and Ordinary_Input. The out discriminant
-comes from the actual state's scalar table independently of the flow. -/
-def condition (w : PhysicalWorkers) (text : Source) (s : ParserState) (cells : Storage)
-    (p first after : Nat) : ConditionNative.Result :=
-  let a : Workers.Inputs := ⟨text, initializerContext s first after, cells, PackageNoCalls.noFunctions, NativeInput.ordinary⟩
-  w.out.read .condition a p (booleanDeclarationFacts s) s.scalarNames.length
 
 /-- At an array-free package declaration, arbitrary machine-representable
 backing cells give the same original Boolean reading. The comparison retains

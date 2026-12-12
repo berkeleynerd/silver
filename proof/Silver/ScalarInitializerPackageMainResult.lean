@@ -19,7 +19,7 @@ theorem invoke_result (calls : Calls) (ambient : Locals) (sources : ApplicationU
 private theorem reachedFinish {calls sources exports info} (ok : (result calls sources exports info).accepted = true) :
     let start := entered calls sources exports info
     let context := contextClauses calls.helpers sources info
-    result calls sources exports info = finish calls (textOf sources) info start (context.ioWith || context.argumentsWith)
+    result calls sources exports info = finish calls (textOf sources) info (mainDeclaration calls.helpers sources info) start (context.ioWith || context.argumentsWith)
       (scanned calls (textOf sources) info start) := by
   unfold result at ok ⊢
   dsimp only at ok ⊢
@@ -39,14 +39,14 @@ private theorem reachedFinish {calls sources exports info} (ok : (result calls s
   · contradiction
   exact ite_eq_right (by assumption)
 
-structure Completed (calls : Calls) (text : Source) (info : PackageBindings.Metadata) (start : ParserState)
+structure Completed (calls : Calls) (text : Source) (info : PackageBindings.Metadata) (declaration : PackageBindings.NameSpan) (start : ParserState)
     (loaded : Bool) (out : ApplicationScan) (answer : AnalysisResult) : Prop where
   ended : ending calls text out ≠ 0
   eof : calls.helpers.skipAt text (ending calls text out) = text.length + 1
   path : calls.helpers.completed out.scan.facts.path = true
   quiet : out.scan.outputOnInvalid = false
   argumentsAvailable : start.dynamicFirst = 0 → out.scan.calledUses.requiresArguments = false
-  returned : answer = acceptedResult info start loaded out
+  returned : answer = acceptedResult info declaration start loaded out
 
 /-- The original footer checks the reached end token, the exact EOF and the
 completed body path, then copies the native result fields out of their frames. -/
@@ -55,7 +55,7 @@ theorem completion {calls sources exports info} (ok : (result calls sources expo
     let start := entered calls sources exports info
     let out := scanned calls text info start
     let context := contextClauses calls.helpers sources info
-    Completed calls text info start (context.ioWith || context.argumentsWith) out (result calls sources exports info) := by
+    Completed calls text info (mainDeclaration calls.helpers sources info) start (context.ioWith || context.argumentsWith) out (result calls sources exports info) := by
   have reached := reachedFinish ok
   rw [reached] at ok ⊢
   unfold finish at ok ⊢

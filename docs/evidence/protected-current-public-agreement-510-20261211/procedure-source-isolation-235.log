@@ -1,0 +1,13 @@
+Lean concurrency: 1 Lake workers, 1 threads per Lean process (1 available CPUs).
+Resource allocation: memory_mb requested=16384 actual=16384; threads requested=1 actual=1 automatic=1; workers requested=1 actual=1 automatic=1; reason: host's eight-CPU allocation; isolate complete source helper after cumulative memory failure
+Lean phase build started at 2026-12-12T01:25:10.277420+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-physical-specification-check-510/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=16384 build +Silver.ScalarCallProcedureBodySourceChecks +Silver.AxiomAudit
+✖ [510/510] Building Silver.ScalarCallProcedureBodySourceChecks (201s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-physical-specification-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-physical-specification-check-510/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-physical-specification-check-510/.silver/linux-x86_64/proof/Silver/ScalarCallProcedureBodySourceChecks.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-physical-specification-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ScalarCallProcedureBodySourceChecks.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-physical-specification-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ScalarCallProcedureBodySourceChecks.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-physical-specification-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ScalarCallProcedureBodySourceChecks.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-physical-specification-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ScalarCallProcedureBodySourceChecks.setup.json --json
+error: Silver/ScalarCallProcedureBodySourceChecks.lean:19:13: (kernel) excessive memory consumption detected
+Some required targets logged failures:
+- Silver.ScalarCallProcedureBodySourceChecks
+error: build failed
+
+Lean phase build finished at 2026-12-12T01:28:46.109194+00:00; elapsed 215.832s; exit 1
+check_lean: Lean check failed; see /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-physical-specification-check-510/.silver/linux-x86_64/lean-focused.log

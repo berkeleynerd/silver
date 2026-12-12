@@ -60,6 +60,10 @@ theorem statement_result {file p child scope} (family : Family (file := file) p 
   rw [ite_eq_right branch] at accepted ⊢
   by_cases loop : Keyword.loop.after scope before ≠ 0
   · rw [ite_eq_left loop] at accepted ⊢
+    by_cases locked : scope.catalog.role = .protectedAction
+    · rw [ite_eq_left locked] at accepted
+      exact False.elim (accepted rfl)
+    rw [ite_eq_right locked] at accepted ⊢
     exact loop_result family entry states
       (fun r frame => recursion frame (p.innerScope scope before r) (family.inner before r frame)) accepted
   · rw [ite_eq_right loop] at accepted ⊢

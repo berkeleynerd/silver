@@ -5,7 +5,8 @@ import all Init.Data.Repr
 
 @[expose] public section
 
-/-! Exact token proposal for the guarded native Routine_Frame at SHA 2e055cecc2d9eb6000490f4aa4d3d589d0cc9bbd91b55d0c65619599cfc56004.
+/-! Exact token proposal for the guarded native Routine_Frame, including its
+per-routine direct-callee reset.
 Authoritative full-source reconstruction remains a separate required binding. -/
 namespace Silver.ApplicationPackageRoutineFrame.SourceChecks
 set_option maxRecDepth 100000
@@ -19,7 +20,8 @@ def candidateTokens : List String := [
   "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "globals", ")", "and", "then",
   "position", "<=", "text", "'", "last", "+", "1", ",", "post", "=>", "valid_state", "(",
   "text", ",", "routine_frame", "'", "result", ")", "is", "result", ":", "parser_state", ":=", "(",
-  "globals", "with", "delta", "position", "=>", "position", ",", "pure", "=>", "true", ",", "scalar_names",
+  "globals", "with", "delta", "position", "=>", "position", ",", "pure", "=>", "true", ",",
+  "direct_callees", "=>", "packages", ".", "empty_routine_set", ",", "scalar_names",
   "=>", "scalar_expressions", ".", "body_environment", "(", "globals", ".", "scalar_names", ")", ")", ";", "item",
   ":", "constant", "packages", ".", "routine", ":=", "info", ".", "routines", "(", "routine", ")",
   ";", "parameter", ":", "packages", ".", "formal", ";", "mark", ":", "package_type_result", ";", "begin",

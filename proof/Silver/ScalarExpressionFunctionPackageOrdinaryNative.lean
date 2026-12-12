@@ -56,7 +56,11 @@ def outputState (c : OrdinaryCalls) (text : Source) (catalog : Visibility.Catalo
       let following := c.primitives.takeToken text value.after (.symbol ";")
       if following ≤ state.frame.position then none else
         let reads := PackageBindings.stateUnion state.reads value.reads.stateReads
-        some {frame := {state.frame with position := following}, reads, initialized := true}
+        some {state with
+          frame := {state.frame with position := following}
+          reads
+          initialized := true
+          prefixCallees := PackageBindings.unionCallees state.prefixCallees value.reads.directCallees}
 
 def checkedReturn (c : OrdinaryCalls) (text : Source) (catalog : Visibility.Catalog) (h : PackageHeader)
     (context : ParseContext) (scanned : ApplicationScan) : Option ApplicationScan :=
@@ -70,7 +74,8 @@ def checkedReturn (c : OrdinaryCalls) (text : Source) (catalog : Visibility.Cata
         scan := {scanned.scan with position := after}
         reads := reads
         watchedObject := scanned.watchedObject || value.reads.watchedObject
-        queriesValidity := scanned.queriesValidity || value.reads.queriesValidity}
+        queriesValidity := scanned.queriesValidity || value.reads.queriesValidity
+        directCallees := PackageBindings.unionCallees scanned.directCallees value.reads.directCallees}
   else some scanned
 
 def checkedEnding (c : OrdinaryCalls) (text : Source) (globals : ParserState) (h : PackageHeader)
@@ -80,7 +85,7 @@ def checkedEnding (c : OrdinaryCalls) (text : Source) (globals : ParserState) (h
   let following := c.primitives.takeToken text last (.symbol ";")
   if following ≤ globals.position ∨ c.primitives.sameName text ⟨first, last⟩ h.item.bodyName ≠ true then none
   else some ⟨following, scanned.reads, scanned.writes, scanned.scan.assigned,
-    if h.item.kind = .procedure then some scanned.completedEffects else none⟩
+    (if h.item.kind = .procedure then some scanned.completedEffects else none), scanned.directCallees⟩
 
 def installOutputs (c : OrdinaryCalls) (text : Source) (h : PackageHeader) (catalog : Visibility.Catalog)
     (start : InitializationFrame) : Option InitializationFrame := do
@@ -142,7 +147,7 @@ theorem checkedEnding_source {c : OrdinaryCalls} {text globals h scanned arm}
     let following := c.primitives.takeToken text last (.symbol ";")
     globals.position < following ∧ c.primitives.sameName text ⟨first, last⟩ h.item.bodyName = true ∧
       arm = ⟨following, scanned.reads, scanned.writes, scanned.scan.assigned,
-        if h.item.kind = .procedure then some scanned.completedEffects else none⟩ := by
+        (if h.item.kind = .procedure then some scanned.completedEffects else none), scanned.directCallees⟩ := by
   dsimp only [checkedEnding] at accepted
   split at accepted
   · contradiction

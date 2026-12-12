@@ -25,7 +25,7 @@ structure WrapperStorage where
 instance : Inhabited WrapperStorage where
   default :=
     let locals : ApplicationNative.Locals := fun ty _ => ty.default
-    let cells : Control.Backing := ⟨fun _ _ => {}, fun _ _ => {}, fun _ _ => {}⟩
+    let cells : Control.Backing := ⟨fun _ _ => {}, fun _ _ => {}, fun _ _ => {}, fun _ _ => {}⟩
     { charge := fun _ _ ty _ => ty.default
       specification := locals, specificationBacking := cells
       signature := locals, signatureBacking := cells

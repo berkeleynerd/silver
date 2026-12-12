@@ -69,6 +69,6 @@ theorem completion_local {profile scalarSpec} (source : ObjectSourceChecks.Check
     let value := (PackagePhysical.withObjects file length reader cells other).object file.prefixBytes frame info true catalog
     (⟨value.result, value.reads⟩ : Result) =
       ((parsed calls (initial calls file.prefixBytes frame info true catalog)).map (finish calls)).getD {} :=
-  source.stages _ _ _ _ true catalog
+  source.stages _ _ _ _ true catalog false
 
 end Silver.ScalarFunctions.Initializers.PackageObjectNative

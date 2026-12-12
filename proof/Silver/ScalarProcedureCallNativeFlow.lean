@@ -155,6 +155,9 @@ theorem Invocation.applyEffects_flow (c : Invocation) (checked : ApplicationScan
   simp only [Invocation.applyEffects, ProcedureEffects.CallTransfer.fields]
   rfl
 
+theorem Invocation.applyEffects_callees (c : Invocation) (checked : ApplicationScan) :
+    (c.applyEffects checked).directCallees = checked.directCallees := rfl
+
 theorem library_reset {c : Invocation} {parsed checked} {id}
     (selected : c.id = .libraryProcedure id) (body : c.site.ctx.elaborating = false)
     (capacity : c.site.ctx.scalarNames.length ≤ ArrayBindings.scalarLimit)
@@ -166,7 +169,8 @@ theorem library_reset {c : Invocation} {parsed checked} {id}
   let info := c.site.catalog.library
   let initial : ApplicationCall := {result := {c.applyEffects checked with
     reads := stateUnion checked.reads (c.id.hiddenReads info)
-    writes := stateUnion checked.writes parsed.writes}}
+    writes := stateUnion checked.writes parsed.writes
+    directCallees := checked.directCallees.set (id - 1) true}}
   let indices := (List.range info.states.length).map (· + 1)
   have meaning := (ApplicationPackageCalls.reset_fold_flow (text := c.site.text.bytes) (context := c.site.ctx)
     (info := info) (writes := parsed.writes) indices initial body capacity count).2
@@ -182,6 +186,6 @@ theorem library_reset {c : Invocation} {parsed checked} {id}
   rw [selected, range]
   change c.site.ctx.flow ((indices.foldl (c.site.resetState parsed.writes) _).scan.facts) = _
   simpa only [initial, selected, Identity.hiddenReads, info, indices, Invocation.resetSlots,
-    Invocation.applyEffects_flow] using meaning
+    Invocation.applyEffects_flow, Invocation.applyEffects_callees] using meaning
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ProcedureCallNative

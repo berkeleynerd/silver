@@ -93,6 +93,19 @@ private theorem RoutineCode.ran {code : RoutineCode} {file h s ready seeds env s
   cases equal
   exact ⟨start, finish, v, enter, executed, returned, rfl, rfl⟩
 
+/-- The original prelude binds scalar outputs without emitting events. A
+silent statement tree with no procedure call preserves that empty trace for
+both operation kinds and for every argument world. -/
+theorem RoutineCode.silent_events {code : RoutineCode} {file h s ready seeds env scan effects world globals args out returned}
+    (silent : code.statements.Silent) (noCalls : code.statements.NoProcedures)
+    (run : (code.body file h s ready seeds env scan effects).run world globals args = some (out, returned)) :
+    returned.events = [] := by
+  obtain ⟨start, finish, _, entered, body, _, _, rfl⟩ := code.ran run
+  have same := code.statements.silent_effects silent noCalls body
+  cases kind : h.item.kind <;>
+    simpa only [invocationState, kind, reduceCtorEq, ↓reduceIte, Statements.Runtime.enterProcedure,
+      initializer_events entered] using same
+
 theorem RoutineCode.Source.sound {code file h s ready seeds env schema scan arm effects}
     (source : RoutineCode.Source code file h s ready seeds env schema scan arm effects)
     (prefixValid : env.functions.Valid schema) (callable : ProcedureCall.Callable env schema) (valid : schema.Valid) :

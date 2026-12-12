@@ -60,7 +60,7 @@ private theorem object_layout {file : OriginalFile} {reader cells state info cat
     current.fields⟩, fun row member => Nat.lt_trans (prior.outputBefore row member) advanced,
     integers.2, bits.2, prior.outputOrder, prior.distinctStates⟩⟩
 
-private theorem locals_layout {file : OriginalFile} {length reader cells base h catalog state last outputs}
+theorem locals_layout {file : OriginalFile} {length reader cells base h catalog state last outputs}
     (size : ValidText file.prefixBytes)
     (walk : LocalsAt (ordinaryCalls file length reader cells base) file.prefixBytes h catalog state last)
     (before : ObjectFields file.prefixBytes h.signature.info state.frame)

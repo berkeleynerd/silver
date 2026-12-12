@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarControlApplicationFootprintFrame
+public import Silver.ScalarProcedureCallNativeTrace
 
 @[expose] public section
 
@@ -9,7 +10,8 @@ open Compose Predicate Packages PackageBindings ApplicationPackages ApplicationP
 open ControlBlocks ExpressionFunctions ApplicationPackageSourceEffects ProcedureCallNative
 
 private theorem copy_reads {file} {s : Sources file} {site f row t frame prior}
-    (env : FootprintFrame site.ctx site.catalog frame prior) (physical : SlotAt s site f row)
+    (env : FootprintFrame site.ctx site.catalog frame prior) (role : site.catalog.role = .packageRoutine)
+    (physical : SlotAt s site f row)
     (input : slotInput s site f row = some (.inputOutput t)) (cell : Cell)
     (used : cell ∈ (ProcedureCall.Argument.inputOutput t).footprint frame prior) :
     cell ∈ site.catalog.library.effectCells row.reads := by
@@ -24,7 +26,7 @@ private theorem copy_reads {file} {s : Sources file} {site f row t frame prior}
   obtain ⟨selected, singleton, atSlot⟩ := globalCells_mem.mp recovered
   rw [List.mem_singleton.mp singleton] at atSlot
   obtain ⟨state, positive, active, rfl⟩ := layout_global_state atSlot
-  have stateEq : row.state = state := (writable.state_cell (Or.inr env.role) bound positive).mpr (target ▸ atSlot)
+  have stateEq : row.state = state := (writable.state_cell (Or.inr role) bound positive).mpr (target ▸ atSlot)
   have noninput : f.mode ≠ .input := by rw [mode]; decide
   have physicalRow := physical.physical.trans (writable_row noninput (physical.physical ▸ physical.present)).2.2
   have readMask : row.reads = ownReads row.state f.mode :=
@@ -36,11 +38,12 @@ private theorem copy_reads {file} {s : Sources file} {site f row t frame prior}
   simp only [StateSet.get, List.getD_eq_getElem?_getD, List.getElem?_set_self fits, Option.getD_some]
 
 private theorem argument_reads {file} {s : Sources file} {site f row arg frame prior}
-    (env : FootprintFrame site.ctx site.catalog frame prior) (physical : SlotAt s site f row)
+    (env : FootprintFrame site.ctx site.catalog frame prior) (role : site.catalog.role = .packageRoutine)
+    (physical : SlotAt s site f row)
     (input : slotInput s site f row = some arg) :
     ∀ cell ∈ arg.footprint frame prior, cell ∈ site.catalog.library.effectCells row.reads := by
   cases arg with
-  | inputOutput t => exact copy_reads env physical input
+  | inputOutput t => exact copy_reads env role physical input
   | expression first a =>
     have eqn := (physical.expression input).2.2.2.2
     rw [eqn]
@@ -68,8 +71,8 @@ private theorem read_fold {info : Metadata} (cap : info.states.length ≤ maxSta
       · exact Or.inl (union_right (info := info) cap before r.actual.reads cell read)
       · exact Or.inr ⟨r, later, read⟩
 
-theorem original_arguments_covered {file} {s : Sources file} {c : ProcedureCallNative.Invocation} {out frame prior}
-    (env : FootprintFrame c.site.ctx c.site.catalog frame prior) (context : ProcedureCallNative.Context s c.site) (trace : Trace s c out) :
+theorem call_arguments_covered {file} {s : Sources file} {c : ProcedureCallNative.Invocation} {out frame prior}
+    (env : FootprintFrame c.site.ctx c.site.catalog frame prior) (context : ProcedureCallNative.Context s c.site) (trace : CallTrace s c out) :
     ∀ cell ∈ (c.payload s trace.parsed.rows).reads frame prior,
       cell ∈ c.site.catalog.library.effectCells (writtenReads trace.entries c.site.before.reads) := by
   intro cell member
@@ -77,9 +80,16 @@ theorem original_arguments_covered {file} {s : Sources file} {c : ProcedureCallN
   obtain ⟨arg, found, rfl⟩ := List.mem_map.mp mapped
   obtain ⟨i, present, parsed⟩ := List.mem_filterMap.mp found
   have physical := trace.call.original_slots s context trace.headStart trace.headBound i present
-  have read := argument_reads env physical parsed cell contained
+  have role := env.role.resolve_right (trace.header.not_protectedAction trace.originBound)
+  have read := argument_reads env role physical parsed cell contained
   obtain ⟨r, written, _, installed, _⟩ := trace.call.formals present
   exact read_fold env.capacity trace.entries c.site.before.reads cell (Or.inr ⟨r, written, installed ▸ read⟩)
+
+theorem original_arguments_covered {file} {s : Sources file} {c : ProcedureCallNative.Invocation} {out frame prior}
+    (env : FootprintFrame c.site.ctx c.site.catalog frame prior) (context : ProcedureCallNative.Context s c.site) (trace : Trace s c out) :
+    ∀ cell ∈ (c.payload s trace.parsed.rows).reads frame prior,
+      cell ∈ c.site.catalog.library.effectCells (writtenReads trace.entries c.site.before.reads) :=
+  call_arguments_covered env context trace.callTrace
 
 theorem original_argument_masks_preserved {info : Metadata} (capacity : info.states.length ≤ maxStates)
     (entries : List Written) (initial : StateSet) :

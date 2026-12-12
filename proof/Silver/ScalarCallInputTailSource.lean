@@ -119,6 +119,6 @@ structure ContractsChecked (tokens : List String) : Prop where
     readsPost "read_many_inputs" ++ [")"] ++ variant "77")
   call : functionHeader "read_user_call" ";" tokens = some (UserCall.header ++ expectedTokens "with Global => null, Pre =>" ++ inputCommon ++
     expectedTokens ", Post => (Runtime => (if Read_User_Call'Result.After = 0 then Read_User_Call'Result = Scalar_Expressions.Invalid else Read_User_Call'Result.After in Position + 1 .. Text'Last + 1 and then Read_User_Call'Result.Operands = 1 and then not Read_User_Call'Result.Static), Static =>" ++
-    readsPost "read_user_call" ++ expectedTokens "and then (if Read_User_Call'Result.After /= 0 then (declare Head : constant Function_Head := Resolve_Function (Text, Context, Catalog, Position, Policy.Mask); begin Valid_Function_Head (Catalog, Head) and then Function_Signature (Catalog, Head).Result_Kind = Expected_Kind and then Read_User_Call'Result.Bounds = Function_Signature (Catalog, Head).Result_Bounds)))" ++ variant "11")
+    readsPost "read_user_call" ++ expectedTokens "and then (if Read_User_Call'Result.After /= 0 then (declare Head : constant Function_Head := Call_Function_Head (Text, Context, Catalog, Position, Policy.Mask, Protected_Getter); begin Valid_Function_Head (Catalog, Head) and then Function_Signature (Catalog, Head).Result_Kind = Expected_Kind and then Read_User_Call'Result.Bounds = Function_Signature (Catalog, Head).Result_Bounds)))" ++ variant "11")
 
 end Silver.ScalarFunctions.Occurrence.Mixed.NativeArguments

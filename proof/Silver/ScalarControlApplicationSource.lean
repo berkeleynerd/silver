@@ -60,12 +60,12 @@ def counted :=
 
 def inner :=
   retained Statement.Native.extendInner ++ retained Statement.Native.copyCursor ++ retained Statement.Native.copyFlags ++
-  expectedTokens "Inside.Allow_Procedure_Calls := Result.Allow_Procedure_Calls; Inside.Scan.Reads := Result.Scan.Reads; Inside.Scan.Writes := Result.Scan.Writes; Inside.Scan.Direct_Uses := Result.Scan.Direct_Uses; Inside.Scan.Called_Uses := Result.Scan.Called_Uses; Inside.Scan.Output_On_Invalid := Result.Scan.Output_On_Invalid;" ++
+  expectedTokens "Inside.Allow_Procedure_Calls := Result.Allow_Procedure_Calls; Inside.Acquires_Protected := Result.Acquires_Protected; Inside.Scan.Reads := Result.Scan.Reads; Inside.Scan.Writes := Result.Scan.Writes; Inside.Scan.Direct_Uses := Result.Scan.Direct_Uses; Inside.Scan.Called_Uses := Result.Scan.Called_Uses; Inside.Scan.Output_On_Invalid := Result.Scan.Output_On_Invalid;" ++
   retained Statement.Native.prepareValues ++ retained Statement.Native.copyValues ++ retained Statement.Native.setIterator ++
   ChildSite.loop.render ++ expectedTokens "if Inside.Scan.Position = 0 then return Invalid_Application (Input); end if;" ++
   retained (Statement.Native.moveCursor Statement.Native.scan Statement.Native.insideScan) ++
   retained (Statement.Native.moveFlags Statement.Native.scan Statement.Native.insideScan) ++
-  expectedTokens "Result.Scan.Reads := Inside.Scan.Reads; Result.Scan.Writes := Inside.Scan.Writes; Result.Scan.Direct_Uses := Inside.Scan.Direct_Uses; Result.Scan.Called_Uses := Inside.Scan.Called_Uses; Result.Scan.Output_On_Invalid := Inside.Scan.Output_On_Invalid;" ++ retained Statement.Native.returnPath
+  expectedTokens "Result.Scan.Reads := Inside.Scan.Reads; Result.Scan.Writes := Inside.Scan.Writes; Result.Scan.Direct_Uses := Inside.Scan.Direct_Uses; Result.Acquires_Protected := Inside.Acquires_Protected; Result.Scan.Called_Uses := Inside.Scan.Called_Uses; Result.Scan.Output_On_Invalid := Inside.Scan.Output_On_Invalid;" ++ retained Statement.Native.returnPath
 
 /-- The package-name guard selects the library from the complete
 Function_Catalog passed to this invocation. -/
@@ -74,6 +74,7 @@ def binder :=
     (fun token => if token = "info" then ["catalog", ".", "library_info"] else [token])
 
 def loop :=
+  expectedTokens "if Catalog.Role = Protected_Action then return Invalid_Application (Input); end if;" ++
   retained Statement.Native.forBinder ++ ["if"] ++ binder ++ expectedTokens "then return Invalid_Application (Input); end if; if Take_Token (Text, Last, Of_Keyword) /= 0 then" ++
   retained Statement.Native.arrayCommands ++ ["else"] ++ counted ++
   expectedTokens "end if; if Result.Scan.Position <= Input.Scan.Position then return Invalid_Application (Input); end if; Widen_Into (Context, Result.Scan.Facts); pragma Assert (Static => Valid_Flow (Context, Result.Scan.Facts)); declare" ++

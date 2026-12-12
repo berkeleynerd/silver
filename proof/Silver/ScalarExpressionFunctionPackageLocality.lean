@@ -45,7 +45,9 @@ theorem packageFunction_local {file : OriginalFile} {h : PackageHeader} {prior :
       (invocation_inputs_full_domain schema fit bindings args)).2.2
   let ctx : ReadEffects.Context := ⟨h.context, h.catalog, none⟩
   let operand := body.result.originalInput.value
-  have covered := ReadEffects.complete_covered ctx (Or.inr rfl) capacity file.prefixBytes.length prior.reads
+  have privateRole : ctx.catalog.role = Visibility.Role.packageRoutine ∨ ctx.catalog.role = Visibility.Role.protectedAction := by
+    cases inside : h.inAction <;> simp [ctx, PackageHeader.catalog, inside]
+  have covered := ReadEffects.complete_covered ctx (Or.inr privateRole) capacity file.prefixBytes.length prior.reads
     stored.covered operand.term operand.nested
   let cells := ReadEffects.Footprint.complete (h.layout file) prior.reads operand.term operand.nested
   have initialAgree : SharedAgreement cells ⟨left, arguments⟩ ⟨right, arguments⟩ := ⟨same.mono covered, rfl⟩

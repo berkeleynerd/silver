@@ -1,6 +1,6 @@
 module
 
-public import Silver.ScalarOutputTextWorkerContracts
+public import Silver.ScalarOutputTextWorkerNormalization
 public import Silver.ScalarInitializerArgumentSource
 public import Silver.ScalarOutputLiteralSource
 import all Init.Data.Repr
@@ -76,14 +76,13 @@ def stepFragment : List String := [
   ")", "else", "invalid_expression_state", ")", ")", ";"]
 
 theorem step_header : functionHeader "expression_step" "is" stepFragment = some (formals ++ ["expression_state"]) := by
-  decide +kernel
+  simp only [formals, Normalization.worker_formals] <;> decide +kernel
 
 theorem step_body : Source.expressionBody "expression_step" stepFragment = some stepBody := by
-  simp only [stepBody, stepTree, Tree.render, Tree.renderElse]
-  decide +kernel
+  rw [Normalization.step_body] <;> decide +kernel
 
 theorem step_declaration : functionHeader "expression_step" ";" stepFragment = some stepSpecification := by
-  decide +kernel
+  rw [Normalization.step_declaration] <;> decide +kernel
 
 def tailFragment : List String := [
   "function", "expression_tail", "(", "text", ":", "string", ";", "names", ":", "binding_environment", ";", "state", ":", "expression_state", ";", "scalar_names",
@@ -134,13 +133,13 @@ def tailFragment : List String := [
   "catalog", ",", "policy", "=>", "policy", ")", ")", ")", ")", ";"]
 
 theorem tail_header : functionHeader "expression_tail" "is" tailFragment = some (formals ++ ["expression_result"]) := by
-  decide +kernel
+  simp only [formals, Normalization.worker_formals] <;> decide +kernel
 
 theorem tail_body : Source.expressionBody "expression_tail" tailFragment = some tailBody := by
   decide +kernel
 
 theorem tail_declaration : functionHeader "expression_tail" ";" tailFragment = some tailSpecification := by
-  decide +kernel
+  rw [Normalization.tail_declaration] <;> decide +kernel
 
 def expressionFragment : List String := [
   "function", "expression_at", "(", "text", ":", "string", ";", "position", ":", "literal_position", ";", "names", ":", "binding_environment", ";", "scalar_names",
@@ -212,10 +211,10 @@ def expressionFragment : List String := [
   ";", "end", "expression_at", ";"]
 
 theorem expression_header : functionHeader "expression_at" "is" expressionFragment = some expressionHeader := by
-  decide +kernel
+  rw [Normalization.expression_header] <;> decide +kernel
 
 theorem expression_declaration : functionHeader "expression_at" ";" expressionFragment = some expressionSpecification := by
-  decide +kernel
+  rw [Normalization.expression_declaration] <;> decide +kernel
 
 def argumentFragment : List String := [
   "function", "argument_at", "(", "text", ":", "string", ";", "state", ":", "parser_state", ")", "return", "parser_state", "with", "global", "=>",

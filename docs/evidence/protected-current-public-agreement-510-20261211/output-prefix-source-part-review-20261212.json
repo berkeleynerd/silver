@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-12T12:03:05.814907+00:00",
+  "reviewer": "/root/recover_operations/main_composition_design",
+  "selected_policy": "Astra Max",
+  "runtime_model_effort": "unavailable",
+  "token_cost_telemetry": "unavailable",
+  "review_started_utc": "2026-12-12T11:58:07Z",
+  "review_finished_utc": "2026-12-12T12:00:21Z",
+  "read_only": true,
+  "proof_jobs_started": false,
+  "findings": [],
+  "reviewed_sha256": {
+    "proof/Silver/ScalarCallOutputPrefixModelPart.lean": "2768ef4989fd19d6109f017bd7be36e9533307023a3ede54811c0bcfe0f1c4f3"
+  },
+  "scope": "Sole Part10-to-Part9 source-selection correction; all four complete step/model declarations and body match original Ada and existing contracts/recursive renderer. Full-file kernel equality transport, semantic model and proof budgets are unchanged.",
+  "limits": "Read-only structural review. Focused compilation and complete source/caller validation remain pending."
+}

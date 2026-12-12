@@ -25,7 +25,7 @@ private theorem boolean_global (calls : Calls) (s : Frame) (nonlocal : s.localOb
     ((booleanStep calls s).map (finish calls)).getD {} =
       ⟨objectBoolean calls.base s.text s.original s.first s.last s.constantEnd false s.result.object,
         PackageBindings.emptyStateSet⟩ := by
-  simp only [booleanStep, booleanValue, nonlocal, Bool.false_eq_true, ↓reduceIte, Bool.not_false,
+  simp only [booleanStep, booleanValue, booleanFields, nonlocal, Bool.false_eq_true, ↓reduceIte, Bool.not_false,
     objectBoolean, Bool.or_eq_true, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq]
   split
   · rfl
@@ -44,7 +44,9 @@ private theorem values_global (calls : Calls) (s : Frame) (nonlocal : s.localObj
   · exact scalar_global calls s nonlocal
   · exact boolean_global calls s nonlocal empty
 
-private theorem typed_global (calls : Calls) (s : Frame) (nonlocal : s.localObject = false)
+/-- Both ordinary package objects and protected components use the nonlocal
+typed suffix after their respective name checks select a live frame. -/
+theorem typed_global (calls : Calls) (s : Frame) (nonlocal : s.localObject = false)
     (empty : s.result.reads = PackageBindings.emptyStateSet) (present : s.result.object.frame.position ≠ 0) :
     (Tree.typed (.values .finished)).eval calls s =
       ⟨objectTyped calls.base s.text s.original s.info s.first s.last s.colonEnd s.constantEnd false s.result.object,

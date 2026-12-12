@@ -56,7 +56,7 @@ def returnedFlags (f : LoopFrame) : LoopFrame :=
   f.withResult {v with scan := {v.scan with assigned := f.inside.scan.assigned, output := f.inside.scan.output}}
 
 def returnedEffects (f : LoopFrame) : LoopFrame :=
-  f.withResult (ScanEffectField.copyAll f.inside f.current.value)
+  f.withResult (ScanEffectField.copyAll f.inside {f.current.value with acquiresProtected := f.inside.acquiresProtected})
 
 def returnedPath (calls : Statement.Calls) (f : LoopFrame) : ApplicationScan :=
   let v := f.current.value

@@ -52,7 +52,7 @@ theorem procedure_formals_typed {text : Source} {frame : ParserState} (size : Ex
 /-- A package catalogue copies the routine's own discriminant and the
 Body_Name field of each original parameter, including default cells. -/
 theorem package_formals_typed (frame : ParserState) {info : Metadata} {item : Routine} (typed : info.Typed)
-    (routine : item.Typed) : Visibility.FormalNamesTyped (packageCatalogAt frame info item).formals := by
+    (routine : item.Typed) (inAction : Bool) : Visibility.FormalNamesTyped (packageCatalogAt frame info item inAction).formals := by
   obtain ⟨_, _, _, _, _, _, _, _, _, count, _⟩ := routine
   refine ⟨?_, ?_⟩
   · change ((indices item.formalFirst item.count).map (fun slot => (info.parameterAt slot).bodyName)).length ≤ FunctionBindings.maxFormals
@@ -64,6 +64,6 @@ theorem package_formals_typed (frame : ParserState) {info : Metadata} {item : Ro
 
 theorem header_formals_typed (h : PackageHeader) (typed : h.catalog.library.Typed) :
     Visibility.FormalNamesTyped h.catalog.formals :=
-  package_header h ▸ package_formals_typed h.frame typed (ApplicationPackageDeclarations.MetadataTypes.routine_at typed h.index)
+  package_header h ▸ package_formals_typed h.frame typed (ApplicationPackageDeclarations.MetadataTypes.routine_at typed h.index) h.inAction
 
 end Silver.ScalarFunctions.Occurrence.Mixed.RoutineCatalogNative

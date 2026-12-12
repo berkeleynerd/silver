@@ -23,9 +23,9 @@ structure CheckedSource : Prop where
         fuel initial).map (PackageNative.afterPrefix expression routines)) =
       some (PackageNative.dispatch (locals .source "text") (locals .state "globals") (locals .metadata "info")
         expression (PackageNative.ordinaryBody routines))
-  objectExecution : ∀ calls text frame info localObject catalog,
-    PackageObjectNative.run calls text frame info localObject catalog =
-      ((PackageObjectNative.parsed calls (PackageObjectNative.initial calls text frame info localObject catalog)).map
+  objectExecution : ∀ calls text frame info localObject catalog protectedComponent,
+    PackageObjectNative.run calls text frame info localObject catalog protectedComponent =
+      ((PackageObjectNative.parsed calls (PackageObjectNative.initial calls text frame info localObject catalog protectedComponent)).map
         (PackageObjectNative.finish calls)).getD {}
 
 theorem checked_source : CheckedSource where
@@ -35,6 +35,7 @@ theorem checked_source : CheckedSource where
     (PackageNative.original_prefix expression routines locals fuel).trans
       (congrArg some (PackageNative.run_dispatch expression routines
         (locals .source "text") (locals .state "globals") (locals .metadata "info")))
-  objectExecution := PackageObjectNative.run_eq
+  objectExecution calls text frame info localObject catalog protectedComponent :=
+    PackageObjectNative.run_eq calls text frame info localObject catalog protectedComponent
 
 end Silver.ApplicationPackageBodies.SourceChecks

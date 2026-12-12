@@ -97,6 +97,18 @@ structure StateEntry (sources : Bundle) (state : UnitState) : Prop where
   frame : StateFrame state.info.states state.globals
   capacity : state.globals.scalarNames.length ≤ ScalarExpression.maxBindings
   bounded : state.globals.position ≤ (sources.prefix .packageBody).length + 1
+  ordinaryStates : state.info.protectedStateCount = 0
+
+private theorem startUnit_protectedStates {calls : UnitCalls} {text : Source} {exports : ParserState}
+    {info : PackageBindings.Metadata} {state : UnitState}
+    (entered : startUnit calls text exports info = .continued state) :
+    state.info.protectedStateCount = info.protectedStateCount := by
+  dsimp only [startUnit] at entered
+  split at entered
+  · contradiction
+  · split at entered
+    · contradiction
+    · cases entered; rfl
 
 private theorem accepted_specification_rows (reader : BooleanElaboration.Native.Reader)
     (text : Source) (info : PackageBindings.Metadata) {result : SpecificationResult}
@@ -159,10 +171,11 @@ private theorem exports_at_body {exports : ParserState} (order : FrameOrder expo
 private theorem StateEntry.of_frame {sources : Bundle} {state : UnitState} {exports : ParserState}
     {position contextFirst : Nat} (phase : state.phase = .objects) (units : state.info.units = sources.units)
     (empty : state.info.states = []) (globals : state.globals = {exports with position, contextFirst})
+    (ordinaryStates : state.info.protectedStateCount = 0)
     (order : FrameOrder exports) (capacity : exports.scalarNames.length ≤ ScalarExpression.maxBindings)
     (progress : exports.position ≤ position) (bounded : position ≤ (sources.prefix .packageBody).length + 1) :
     StateEntry sources state := by
-  refine ⟨phase, units, empty, ?_, ?_, ?_⟩
+  refine ⟨phase, units, empty, ?_, ?_, ?_, ordinaryStates⟩
   · rw [empty, globals]
     exact exports_at_body order position contextFirst progress
   · rw [globals]
@@ -189,6 +202,7 @@ theorem source_state_entry (reader : BooleanElaboration.Native.Reader)
   have advanced := (body_cursor (reader := reader) (completion := completion) (info := specification.info)
     (text := sources.prefix .packageBody) present).2
   exact StateEntry.of_frame phase (units.trans fields.units) (states.trans fields.states) globals
+    ((startUnit_protectedStates entered).trans fields.protectedStates)
     fields.order fields.capacity (Nat.le_trans next (Nat.le_of_lt advanced.1)) advanced.2
 
 private theorem cursor_fields {before after : ParserState} {position contextFirst : Nat}

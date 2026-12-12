@@ -7,8 +7,10 @@ public import Silver.ApplicationPackageDeclarationsReaderSourceRequirements
 namespace Silver.ApplicationPackageDeclarations.ReaderSourceChecks
 namespace SpecificationTokens
 
-/- Original procedure updated for the unit-preservation contract in 1013fedd26.
-The appended Object header includes its catalogue default and result read mask. -/
+/- Ordinary reference-model excerpt, used when comparing the owner-absent
+branch of the Current reader. The actual compiler's full specification is
+checked by ProtectedPackageSpecificationActual. The appended object header
+retains all current defaults, including Protected_Component. -/
 def header : List String := [
   "procedure", "package_spec_at", "(", "text", ":", "string", ";", "info", ":", "in", "out", "packages",
   ".", "metadata", ";", "exports", ":", "out", "parser_state", ")", "with", "global", "=>", "null",
@@ -144,7 +146,7 @@ def endBody : List String := [
 
 def objectDeclaration : List String := [
   "function", "package_object_at", "(", "text", ":", "string", ";", "frame", ":", "parser_state", ";", "info", ":", "packages", ".", "metadata",
-  ";", "local", ":", "boolean", ":=", "false", ";", "catalog", ":", "function_catalog", ":=", "no_functions", ")", "return", "package_object_result", "with",
+  ";", "local", ":", "boolean", ":=", "false", ";", "catalog", ":", "function_catalog", ":=", "no_functions", ";", "protected_component", ":", "boolean", ":=", "false", ")", "return", "package_object_result", "with",
   "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length",
   "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "frame", ")", "and", "then", "valid_function_catalog", "(",
   "text", ",", "catalog", ")", ",", "post", "=>", "valid_state", "(", "text", ",", "package_object_at", "'", "result", ".", "frame",

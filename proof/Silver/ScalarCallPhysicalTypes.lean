@@ -75,13 +75,7 @@ theorem scalar_atom_typed {text ctx frame} (domain : FrameDomain text ctx frame)
   have extent : text.length ≤ 4096 := textValid.2
   refine ⟨⟨by change l.reference.after ≤ 4097; omega, Integer.Interval.normalize_bounded selected, (by decide : 1 ≤ maxOperands)⟩, ?_⟩
   change (OutputReadEffects.bindingBody.eval OutputReadEffects.modelCalls _).Canonical
-  rw [OutputReadEffects.binding_denotation]
-  dsimp only
-  split
-  · simp [ReadEffect.Canonical, PackageBindings.emptyStateSet]
-  · simp only [OutputReadEffects.modelCalls, objectRead]
-    split
-    · exact noReads_canonical
-    · split <;> simp [ReadEffect.Canonical, PackageBindings.emptyStateSet]
+  rw [OutputReadEffects.binding_collector _ ctx.model]
+  exact ReadEffects.bindingRead_canonical ..
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative.Reached.PhysicalSource

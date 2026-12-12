@@ -53,7 +53,7 @@ def profileCandidate : List String := [
   "empty", ";", "reads", ":", "packages", ".", "state_set", ":=", "packages", ".", "empty_state_set", ";", "constant_object", ",", "boolean_value", ":",
   "boolean", ":=", "false", ";", "end", "record", ";", "invalid_package_object", ":", "constant", "package_object_result", ":=", "(", "others", "=>", "<",
   ">", ")", ";", "function", "package_object_at", "(", "text", ":", "string", ";", "frame", ":", "parser_state", ";", "info", ":",
-  "packages", ".", "metadata", ";", "local", ":", "boolean", ":=", "false", ";", "catalog", ":", "function_catalog", ":=", "no_functions", ")",
+  "packages", ".", "metadata", ";", "local", ":", "boolean", ":=", "false", ";", "catalog", ":", "function_catalog", ":=", "no_functions", ";", "protected_component", ":", "boolean", ":=", "false", ")",
   "return", "package_object_result", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then",
   "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "frame", ")", "and",
   "then", "valid_function_catalog", "(", "text", ",", "catalog", ")", ",", "post", "=>", "valid_state", "(", "text", ",", "package_object_at", "'",
@@ -70,7 +70,8 @@ def profileCandidate : List String := [
   ";", "constraint", ":", "scalar_constraint_result", ";", "value", ":", "scalar_expressions", ".", "expression_result", ";", "flag", ":", "static_boolean_result", ";", "after",
   ":", "literal_position", ";", "begin", "if", "not", "packages", ".", "valid_name", "(", "text", ",", "(", "first", ",", "last",
   ")", ")", "or", "else", "colon_end", "=", "0", "then", "return", "invalid_package_object", ";", "end", "if", ";", "result", ".",
-  "name", ":=", "(", "first", ",", "last", ")", ";", "if", "local", "then", "result", ".", "frame", ":=", "hide_outer",
+  "name", ":=", "(", "first", ",", "last", ")", ";", "if", "local", "or", "else", "protected_component", "then", "if", "protected_component", "and", "then", "not", "package_name_fresh", "(", "text", ",", "info", ",", "result", ".", "name",
+  ",", "true", ")", "then", "return", "invalid_package_object", ";", "end", "if", ";", "result", ".", "frame", ":=", "hide_outer",
   "(", "text", ",", "frame", ",", "info", ",", "result", ".", "name", ")", ";", "elsif", "package_name_fresh", "(", "text",
   ",", "info", ",", "result", ".", "name", ")", "and", "then", "new_name_allowed", "(", "text", ",", "frame", ",", "first",
   ",", "last", ",", "false", ")", "then", "result", ".", "frame", ":=", "(", "frame", "with", "delta", "hiding", "=>",
@@ -95,7 +96,8 @@ def profileCandidate : List String := [
   "and", "then", "value", ".", "bounds", ".", "lower", "/=", "value", ".", "bounds", ".", "upper", ")", "or", "else",
   "result", ".", "frame", ".", "scalar_names", ".", "count", "=", "scalar_expressions", ".", "max_bindings", "then", "return", "invalid_package_object", ";", "end",
   "if", ";", "result", ".", "init_after", ":=", "value", ".", "after", ";", "result", ".", "reads", ":=", "value", ".",
-  "reads", ".", "state_reads", ";", "result", ".", "initial_bounds", ":=", "value", ".", "bounds", ";", "result", ".", "frame", ".",
+  "reads", ".", "state_reads", ";", "result", ".", "frame", ".", "direct_callees", ":=", "packages", ".", "union_callees", "(", "frame", ".", "direct_callees", ",", "value", ".",
+  "reads", ".", "direct_callees", ")", ";", "result", ".", "initial_bounds", ":=", "value", ".", "bounds", ";", "result", ".", "frame", ".",
   "scalar_names", ":=", "scalar_expressions", ".", "append", "(", "result", ".", "frame", ".", "scalar_names", ",", "(", "first", ",", "last",
   ",", "value", ".", "bounds", ",", "constant_end", "/=", "0", "and", "then", "value", ".", "static", ",", "constraint", ".",
   "bounds", ",", "constant_end", "=", "0", ",", "0", ",", "0", ")", ")", ";", "else", "if", "local", "then",
@@ -104,7 +106,8 @@ def profileCandidate : List String := [
   ",", "context", ",", "result", ".", "init_first", ",", "initial_flow", "(", "context", ")", ",", "value", ",", "result", ".",
   "frame", ".", "array_names", ".", "values", ",", "(", "catalog", "with", "delta", "type_names", "=>", "result", ".", "frame", ".",
   "subtype_names", ")", ")", ";", "after", ":=", "value", ".", "after", ";", "result", ".", "reads", ":=", "value", ".",
-  "reads", ".", "state_reads", ";", "end", ";", "else", "after", ":=", "boolean_initializer", "(", "text", ",", "result", ".", "frame",
+  "reads", ".", "state_reads", ";", "result", ".", "frame", ".", "direct_callees", ":=", "packages", ".", "union_callees", "(", "frame", ".", "direct_callees",
+  ",", "value", ".", "reads", ".", "direct_callees", ")", ";", "end", ";", "else", "after", ":=", "boolean_initializer", "(", "text", ",", "result", ".", "frame",
   ",", "result", ".", "init_first", ",", "first", ",", "last", ",", "no_functions", ")", ".", "after", ";", "end", "if", ";", "if",
   "after", "=", "0", "or", "else", "result", ".", "frame", ".", "boolean_names", ".", "count", "=", "max_boolean_bindings", "then", "return",
   "invalid_package_object", ";", "end", "if", ";", "if", "not", "local", "then", "flag", ":=", "static_boolean_at", "(", "text", ",", "result",
@@ -128,7 +131,8 @@ theorem candidate_checked : Checked profileCandidate scalarCandidate where
       decide +kernel
     record := by decide +kernel
     invalid := by decide +kernel }
-  stages := PackageObjectNative.run_eq
+  stages calls text frame info localObject catalog protectedComponent :=
+    PackageObjectNative.run_eq calls text frame info localObject catalog protectedComponent
   constraintType := by decide +kernel
   staticType := by decide +kernel
   scalarType := scalar_record_source

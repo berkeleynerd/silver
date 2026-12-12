@@ -38,7 +38,8 @@ theorem state_bounds_from_final {text : PackageBindings.Text} {before final : Pa
     (same : before.states = final.states) (complete : PackageBindings.completeMetadata text final = true) :
     ∀ state ∈ before.states, state.declaredBounds.isEmpty = false := by
   rw [same]
-  exact state_bounds_of_metadata (Bool.and_eq_true_iff.mp complete).1
+  simp only [PackageBindings.completeMetadata, Bool.and_eq_true] at complete
+  exact state_bounds_of_metadata complete.1.1.1
 
 def CompletionFrames.bodySource {reader : BooleanElaboration.Native.Reader} {calls : CompletionCalls}
     {text : Source} {globals : ParserState} {info : PackageBindings.Metadata} {result : CompletionResult}

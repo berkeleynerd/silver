@@ -1,0 +1,26 @@
+{
+  "run_id": "20261211T223933-7279541a2597",
+  "source_count": 2904,
+  "mismatches": [],
+  "tools_match": true,
+  "owned_sources_editor_validator_workspace_match": {
+    "proof/Silver/ProtectedOrderedInitialValues.lean": "fd5803cef116d2cf818672ffa1b17d5e47c86b7afb2cb89040faf97f844f361a",
+    "proof/Silver/ProtectedPublicInitialValues.lean": "43884f60953c05374f53e6d54fa069355ee29b953410cd6d45809b46977044df",
+    "proof/Silver/ProtectedComponentInitializerChecks.lean": "45d11493e632d969935247c3c543f70b39a036ced0a5163fa74e29ae238df23d",
+    "proof/Silver/ProtectedComponentInitialValues.lean": "bc2faf7ef477a7e255f7104af18a26332394c993f913ba09fa9ab171e4405bdd",
+    "proof/Silver/ProtectedPackageInitialValues.lean": "feab224e5ac5118491ce89c4e0d8896be10d420ba758b3851fd9176fc51248a6"
+  },
+  "cpu_affinity": [
+    2,
+    3
+  ],
+  "configuration": {
+    "clean": false,
+    "memory_mb": 16384,
+    "provenance": false,
+    "replay": false,
+    "threads": 2,
+    "workers": 2
+  },
+  "native_output_sha256": "72927fee283d829a7305e075618e139ac45e6e39848954aaed70a8aa375f2969"
+}

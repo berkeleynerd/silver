@@ -241,7 +241,7 @@ private theorem qualified_scalar_overlap :
         nameAfter := 2
         completed := 1
         routines := [{ kind := .function, specName := ⟨3, 4⟩ }] }
-    let catalog : Visibility.Catalog := ⟨.main, {}, lib, {}, []⟩
+    let catalog : Visibility.Catalog := ⟨.main, {}, lib, {}, [], true⟩
     let leaf := objects file.prefixBytes ctx.scalarNames ctx.arrayTable {}
     let selected := integerCallGuard file ctx catalog {} ctx.scalarNames
     Visibility.readHead file.text ctx catalog {} 1 = some (.packageFunction 1, 4) ∧ selected 1 = false ∧

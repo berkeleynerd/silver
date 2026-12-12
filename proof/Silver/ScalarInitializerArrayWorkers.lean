@@ -39,7 +39,11 @@ def Kind.workerStep (k : Kind) :=
   let ghost := expectedTokens "with Ghost => Static;"
   expectedTokens "declare Before : constant Parser_State := Result" ++ ghost ++ k.workerRead ++
   expectedTokens "Tail : constant Parser_State :=" ++ k.modelCall "before" "current" "parsed_count" ++ ghost ++
-  expectedTokens "begin pragma Assert (Static => Same_Parser_State (Result, Before)); if" ++ k.reject ++ ["then"] ++ k.fail ++
+  expectedTokens "begin pragma Assert (Static => Same_Parser_State (Result, Before));" ++
+  (match k with
+   | .integer => []
+   | .boolean => expectedTokens "Lemma_Boolean_Array_Values_Step (Text, Source_State, Before, Current, Length, Parsed_Count, Mask_First, Mask_After, Catalog, Value);") ++
+  expectedTokens "if" ++ k.reject ++ ["then"] ++ k.fail ++
   expectedTokens "end if; declare Next_State : constant Parser_State := Put_Array_Value (Before," ++ k.cell ++ expectedTokens ", Value.Reads)" ++ ghost ++
   expectedTokens "Next_Position : constant Literal_Position := (if Parsed_Count + 1 < Length then Take_Token (Text," ++ k.cursor ++
   expectedTokens ", Comma) else" ++ k.cursor ++ [")"] ++ ghost ++
@@ -49,7 +53,13 @@ def Kind.workerStep (k : Kind) :=
   expectedTokens "if Parsed_Count < Length then Current := Take_Token (Text, Current, Comma); if Current = 0 then" ++ k.fail ++ expectedTokens "end if; end if;" ++
   expectedTokens "pragma Assert (Static => Result = Next_State and then Current = Next_Position and then Parsed_Count = Next_Parsed);" ++
   expectedTokens "pragma Assert (Static => Same_Parser_State (Result, Next_State)); pragma Assert (Static => Tail =" ++
-  k.modelCall "result" "current" "parsed_count" ++ expectedTokens "); end; end;"
+  k.modelCall "result" "current" "parsed_count" ++ expectedTokens ");" ++
+  (match k with
+   | .integer => []
+   | .boolean => expectedTokens "Lemma_Parser_State_Same (" ++
+     k.modelCall "result_state" "position" "parsed" ++ [","] ++
+     k.modelCall "result" "current" "parsed_count" ++ expectedTokens ");") ++
+  expectedTokens "end; end;"
 
 def Kind.workerReturn (k : Kind) :=
   let final := expectedTokens "(Result with delta Position => Current)"
@@ -61,6 +71,7 @@ def Kind.workerReturn (k : Kind) :=
    | .boolean =>
      expectedTokens "return Final_State : constant Parser_State :=" ++ final ++
      expectedTokens "do pragma Assert (Static => Completed = Final_State); pragma Assert (Static => Valid_State (Text, Final_State));" ++
+     expectedTokens "Lemma_Parser_State_Same (Completed, Final_State);" ++
      expectedTokens "Lemma_Parser_State_Equality (Final_State," ++ k.modelCall "result_state" "position" "parsed" ++ expectedTokens "); end return; end;") ++
   ["end", k.executable, ";"]
 

@@ -1,0 +1,8 @@
+Managed run: 20261211T190935-351d530c14ee (/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261211T190935-351d530c14ee)
+Resource allocation: workers requested=1 actual=1 automatic=1
+test_quiet_actions_do_not_establish_invalid_input_rejection (test_protected_object_readers.ProtectedObjectReaderTests.test_quiet_actions_do_not_establish_invalid_input_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.366s
+
+OK

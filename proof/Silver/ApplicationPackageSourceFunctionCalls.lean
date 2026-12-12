@@ -18,7 +18,7 @@ theorem completed_function_writes {text : Text} {info : Metadata}
     (complete : completeMetadata text info = true) : CompletedFunctionWrites info := by
   simp only [completeMetadata, Bool.and_eq_true, decide_eq_true_eq] at complete
   intro identity positive available function
-  have declared := validMetadata_routine complete.1 positive (complete.2.2 ▸ available)
+  have declared := validMetadata_routine complete.1.1.1 positive (complete.2 ▸ available)
   simp only [routineValid, Bool.and_eq_true] at declared
   have pure := declared.1.2
   simp only [function, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq] at pure

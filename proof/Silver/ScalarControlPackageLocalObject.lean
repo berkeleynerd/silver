@@ -91,7 +91,8 @@ private theorem scalar_domain {calls : PackageObjectNative.Calls} {s out : Packa
     have append : calls.base.appendScalar = fun names row => names ++ [row] := by rw [base]; rfl
     rw [append] at read
     cases read
-    have typed := (prior.reader.specification_base size).append_scalar item spare bounds.1 declared
+    have typed := ((prior.reader.specification_base size).with_callees
+      (unionCallees s.original.directCallees value.reads.directCallees)).append_scalar item spare bounds.1 declared
     refine ⟨⟨typed.typed, object_state_scalar prior.reader.valid _ _ name _ _ live bounds.2.1 bounds.2.2 _ _⟩,
       ⟨⟨prior.closed.dynamicFirst, prior.closed.names, prior.closed.arrayNames⟩, prior.closed.pure⟩, ?_⟩
     intro row member state existing same
@@ -110,7 +111,8 @@ private theorem boolean_domain {calls : PackageObjectNative.Calls} {s out : Pack
   · rename_i guard
     have spare := Nat.lt_of_le_of_ne prior.reader.typed.booleanCount (fun full => guard (by simp only [full, decide_true, Bool.or_true]))
     cases read
-    exact ⟨⟨((prior.reader.specification_base size).append_boolean _ spare).typed, object_state_boolean prior.reader.valid _ _ name _ _ _⟩,
+    exact ⟨⟨(((prior.reader.specification_base size).with_callees
+      (booleanFields calls s).2.2).append_boolean _ spare).typed, object_state_boolean prior.reader.valid _ _ name _ _ _⟩,
       ⟨⟨prior.closed.dynamicFirst, prior.closed.names, prior.closed.arrayNames⟩, prior.closed.pure⟩, prior.fields⟩
 
 private theorem finish_domain {calls : PackageObjectNative.Calls} {s : PackageObjectNative.Frame} {info}

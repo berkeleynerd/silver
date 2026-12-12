@@ -15,7 +15,7 @@ def ParameterBounds (info : PackageBindings.Metadata) : Prop :=
   ∀ item ∈ info.parameters, item.bounds.Bounded
 
 theorem parameterBounds_of_typed {info : PackageBindings.Metadata} (typed : info.Typed) : ParameterBounds info := by
-  rcases typed with ⟨_, _, _, _, _, _, _, _, _, _, _, parameters⟩
+  rcases typed with ⟨_, _, _, _, _, _, _, _, _, _, _, parameters, _⟩
   intro item member
   exact (parameters item member).2.2.2.2.1
 
@@ -70,11 +70,7 @@ theorem append_parameters_typed {frame result : ParserState} (info : PackageBind
 theorem invalid_reader_frame (text : Source) : ReaderFrame text invalidState := by
   constructor
   · constructor <;> simp [invalidState]
-  · simp [stateValid, invalidState, nameStateValid, FunctionBindings.ValidMetadata,
-      ProcedureBindings.ValidMetadata, stringNamesValid, scalarNamesValid,
-      ArrayBindings.ValidNativeEnvironment, ArrayBindings.ValidTable, ArrayBindings.ValidTypes,
-      ArrayBindings.Env.table, ArrayBindings.ValidInitials, subtypesValid, booleanNamesValid,
-      mutableBoundsValid, declarationValuesValid]
+  · exact invalid_state_valid text
 
 /-- Routine_Frame's exact Valid_State postcondition holds on every path. No
 metadata validity or nonempty formal range is assumed. -/

@@ -52,7 +52,7 @@ theorem local_step {file : OriginalFile} {bound info ctx state before catalog pr
     (valid : file.Valid) (start : file.first ≤ state.position)
     (position : state.position ≤ file.prefixBytes.length + 1) (extent : file.prefixBytes.length ≤ bound)
     (stored : LocalState bound info ctx state before) (path : ctx.path = entryContext)
-    (library : catalog.library = info) (role : catalog.role = .packageRoutine)
+    (library : catalog.library = info) (role : catalog.role = .packageRoutine ∨ catalog.role = .protectedAction)
     (known : SameDeclarations (CatalogDeclarations.lookup catalog state.arrayNames.types)
       (prior.bodies (initialState ctx.schema)))
     (safe : prior.Valid ctx.schema) (summaries : prior.StoredReads info)
@@ -66,11 +66,15 @@ theorem local_step {file : OriginalFile} {bound info ctx state before catalog pr
       d.site = file.site ⟨state.position, result.object.frame.position⟩ ∧
       d.Form ctx before ∧ d.admit ctx before = some a ∧ d.PackageShape prior ∧
       LocalState bound info ctx result.object.frame (d.next ctx before a) ∧
-      ∀ cell ∈ d.packageReads prior, cell ∈ info.effectCells result.reads := by
+      (∀ cell ∈ d.packageReads prior, cell ∈ info.effectCells result.reads) ∧
+      result.object.frame.directCallees = PackageBindings.unionCallees state.directCallees d.packageCallees := by
   dsimp only
   let call := calls file reader cells
   obtain ⟨named, typed, value, first, second, parsed, done, advances⟩ := source accepted
   have header := local_header reader rfl first second
+  have typedOriginal : typed.original = state :=
+    (congrArg PackageObjectNative.Frame.original (type_header second)).trans
+      (congrArg PackageObjectNative.Frame.original (name_header first))
   have window := local_window reader rfl first second
   have domain := local_domains reader rfl stored.tables stored.capacity stored.rows first second
   have saved := local_stored (s := initial call file.prefixBytes state info true catalog)
@@ -132,7 +136,8 @@ theorem local_step {file : OriginalFile} {bound info ctx state before catalog pr
       Stored bound info ctx (initializationContext value.result.object.frame typed.first typed.last) (d.next ctx before a) ∧
       Tables value.result.object.frame ∧ value.result.object.frame.scalarNames.length ≤ ArrayBindings.scalarLimit ∧
       RowsBefore span.after value.result.object.frame ∧ Frontier span.after (d.next ctx before a) ∧
-      ∀ cell ∈ d.packageReads prior, cell ∈ info.effectCells value.result.reads := by
+      (∀ cell ∈ d.packageReads prior, cell ∈ info.effectCells value.result.reads) ∧
+      value.result.object.frame.directCallees = PackageBindings.unionCallees typed.original.directCallees d.packageCallees := by
     cases kind : typed.result.object.mark.kind with
     | integer =>
       rw [ite_eq_left kind] at parsed
@@ -147,11 +152,11 @@ theorem local_step {file : OriginalFile} {bound info ctx state before catalog pr
         observed bounds parsed
       have written : typed.first < span.after :=
         Nat.lt_trans window.2.1 (Nat.lt_trans window.2.2.1 (Nat.lt_trans progress.1 ending.1))
-      obtain ⟨v, original, form, admitted, shape, kept, effects⟩ := scalar_row reader cells scope prior span
+      obtain ⟨v, original, form, admitted, shape, kept, effects, callees⟩ := scalar_row reader cells scope prior span
         header.1 header.2.2.1 visible library role rfl saved rfl matched flowPath ⟨window.1, window.2.1⟩
         grammar pathBound (Prefix.ready safe) capacity summaries inside begins bounds endBound fresh.1 identity freshRows.1 (address .integer) parsed
       refine ⟨originalInteger file span scope typed.first (decide (typed.constantEnd = 0)) typed.constraint.bounds v, v.bounds, ?_, rfl, form, admitted, shape, kept, scalar_tables domain.1 parsed,
-        scalar_capacity domain.2.2.1 rfl parsed, scalar_rows domain.2.2.2 (Nat.le_of_lt advances) written rfl parsed, ?_, effects⟩
+        scalar_capacity domain.2.2.1 rfl parsed, scalar_rows domain.2.2.2 (Nat.le_of_lt advances) written rfl parsed, ?_, effects, callees⟩
       · simp only [readLocalDeclaration, first, bind, Option.bind, second, kind]
         exact congrArg (Option.map (originalInteger file span scope typed.first (decide (typed.constantEnd = 0)) typed.constraint.bounds)) original
       · exact stored.frontier.integer (Nat.le_of_lt advances) written _ _ _
@@ -162,24 +167,25 @@ theorem local_step {file : OriginalFile} {bound info ctx state before catalog pr
         (Nat.le_trans start (Nat.le_of_lt begins)) bounds reader cells
       have raw : (booleanValue call typed).1 =
           (call.boolean file.prefixBytes typed.result.object.frame typed.result.object.initFirst typed.first typed.last scope.catalog).1.after := by
-        simp only [booleanValue, header.2.2.1, ↓reduceIte, header.1, ← visible]
+        simp only [booleanValue, booleanFields, header.2.2.1, ↓reduceIte, header.1, ← visible]
       rw [← raw] at observed
       have progress := boolean_cursor g _ _ observed bounds parsed
       have written : typed.first < span.after :=
         Nat.lt_trans window.2.1 (Nat.lt_trans window.2.2.1 (Nat.lt_trans progress.1 ending.1))
-      obtain ⟨v, original, form, admitted, shape, kept, effects⟩ := boolean_row reader cells scope prior span
+      obtain ⟨v, original, form, admitted, shape, kept, effects, callees⟩ := boolean_row reader cells scope prior span
         header.1 header.2.2.1 visible library role rfl saved rfl matched flowPath grammar pathBound (Prefix.ready safe)
         capacity summaries inside begins bounds endBound fresh.2 identity freshRows.2 (address .boolean) parsed
       refine ⟨originalBoolean file span scope typed.first (decide (typed.constantEnd = 0)) v, (), ?_, rfl, form, admitted, shape, kept, boolean_tables domain.1 parsed,
-        boolean_capacity domain.2.2.1 parsed, boolean_rows domain.2.2.2 (Nat.le_of_lt advances) written parsed, ?_, effects⟩
+        boolean_capacity domain.2.2.1 parsed, boolean_rows domain.2.2.2 (Nat.le_of_lt advances) written parsed, ?_, effects, callees⟩
       · simp only [readLocalDeclaration, first, bind, Option.bind, second, kind]
         exact congrArg (Option.map (originalBoolean file span scope typed.first (decide (typed.constantEnd = 0)))) original
       · exact stored.frontier.boolean (Nat.le_of_lt advances) written _ _
-  obtain ⟨d, a, decoded, site, form, admitted, shape, kept, tables, cap, rows, frontier, effects⟩ := next
+  obtain ⟨d, a, decoded, site, form, admitted, shape, kept, tables, cap, rows, frontier, effects, callees⟩ := next
   rw [← done]
   refine ⟨d, a, decoded, site, form, admitted, shape,
-    ⟨finish_stored kept live, finish_tables tables live, finish_capacity cap live, finish_rows rows live, frontier⟩, ?_⟩
-  rw [finish_reads live]
-  exact effects
+    ⟨finish_stored kept live, finish_tables tables live, finish_capacity cap live, finish_rows rows live, frontier⟩, ?_, ?_⟩
+  · rw [finish_reads live]
+    exact effects
+  · rw [finish_callees live, callees, typedOriginal]
 
 end Silver.ScalarFunctions.Initializers.PackagePhysical

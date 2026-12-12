@@ -164,4 +164,29 @@ theorem read_post (reader : BooleanElaboration.Native.Reader) (text : Source) (o
       rw [← owner, empty] at closing
       simp [sameName, validName, metadataText] at closing
 
+/-- Protected members and components stay in their private frame. On success
+the original public frame changes only its hidden name and final cursor. -/
+theorem read_exports (reader : BooleanElaboration.Native.Reader) (text : Source)
+    (outer : ParserState) (info : Metadata)
+    (accepted : (read reader text outer info).exports.position ≠ 0) :
+    let first := skipAt text (packageWord text outer.position "protected")
+    let name : NameSpan := ⟨first, Compose.nameAfter text first⟩
+    (read reader text outer info).exports =
+      {outer with
+        position := (read reader text outer info).exports.position
+        «hiding» := hideName text outer.hiding name.first name.after} := by
+  let first := skipAt text (packageWord text outer.position "protected")
+  let name : NameSpan := ⟨first, Compose.nameAfter text first⟩
+  let publicFrame := {outer with «hiding» := hideName text outer.hiding name.first name.after}
+  let state : State := ⟨{info with protectedObject := name}, publicFrame,
+    {publicFrame with position := tokenAfter text name.after (.word "is")}, name⟩
+  by_cases bad : info.protectedObject ≠ {} ∨ info.states.length ≠ 0 ∨ info.routines.length ≠ 0 ∨
+      packageNameFresh text info name = false
+  · have stopped : start text outer info = .rejected info := ite_eq_left bad
+    simp only [read, stopped] at accepted
+    exact False.elim (accepted rfl)
+  · have entered : start text outer info = .next state := ite_eq_right bad
+    simp only [read, entered] at accepted ⊢
+    exact ((members_result reader text state).accepted accepted).2.2.2.2.2.2.2.2
+
 end Silver.Packages.ProtectedObjects.Specification

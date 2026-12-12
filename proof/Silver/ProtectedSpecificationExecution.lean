@@ -86,6 +86,12 @@ private theorem signature_progress {readers : Readers} {text state next}
     cases step
     exact ⟨Nat.lt_of_not_ge (fun h => advances (Or.inl h)), bound ..⟩
 
+theorem member_progress {reader text state next}
+    (step : signatureStep (modelReaders reader) text state = .next next) :
+    state.inner.position < next.inner.position ∧ next.inner.position ≤ text.length + 1 :=
+  signature_progress (readers := modelReaders reader)
+    (fun frame info => SignatureCursor.scoped_header (readMemberSignature_exec text frame info)) step
+
 theorem component_progress {reader text state next}
     (step : componentStep (modelReaders reader) text state = .next next) :
     state.inner.position < next.inner.position ∧ next.inner.position ≤ text.length + 1 := by
@@ -114,8 +120,7 @@ def readMembers (reader : BooleanElaboration.Native.Reader) (text : Source) (sta
   | .next next => readMembers reader text next
 termination_by text.length + 1 - state.inner.position
 decreasing_by
-  obtain ⟨advance, bound⟩ := signature_progress (readers := modelReaders reader)
-    (fun frame info => SignatureCursor.scoped_header (readMemberSignature_exec text frame info)) _step
+  obtain ⟨advance, bound⟩ := member_progress (reader := reader) _step
   omega
 
 /-- Total execution from the original package cursor. Every rejected loop

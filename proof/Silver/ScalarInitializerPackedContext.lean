@@ -1,7 +1,10 @@
 module
 
 public import Silver.ScalarCallPhysicalLibrary
-public import Silver.ScalarInitializerPackedSourceExecution
+public import Silver.ScalarInitializerPackedToolAssurance
+public import Silver.ScalarInitializerPackedNativeCalls
+public import Silver.ProtectedPackedOuter
+public import Silver.StaticBooleanActualSource
 public import Silver.ScalarInitializerPackagePhysicalReaders
 public import Silver.ScalarCallReachedDeclarations
 
@@ -80,21 +83,23 @@ theorem packed_catalogue_input (r : PackedReaders) {file : OriginalFile} (s : Si
 /-- The original Entered/Analyze call sets the same packed argument in every
 reader. The static and executable scalar helpers come from one library. -/
 noncomputable def PackedReaders.context (r : PackedReaders) (outer : OuterReaders) (base : Imports)
-    (ambient : ApplicationNative.Locals) : CurrentTools.Context :=
-  ⟨outer.install base, r.static, Source.outputBodyTokens, BooleanElaboration.Native.SourceChecks.actual_checked, ambient⟩
+    (ambient : ApplicationNative.Locals) (storage : ApplicationPackageSourceBridge.WrapperStorage) : CurrentTools.Context :=
+  ⟨outer.install base, r.physical, r.static, Source.outputBodyTokens,
+    BooleanElaboration.Native.SourceChecks.actual_checked, ambient, storage.unit, storage.main⟩
 
 theorem PackedReaders.admitted (r : PackedReaders) (outer : OuterReaders) (base : Imports)
     (units : ApplicationUnits.Native.Calls) (source : ApplicationUnits.InterpretedSource units)
     (storage : ApplicationPackageSourceBridge.WrapperStorage) (ambient : ApplicationNative.Locals)
     (sources : ApplicationUnits.Bundle) (represented : sources.Representable) :
-    let ctx := r.context outer base ambient
-    let actual := PackedNative.callees outer base units r.static.condition sources represented storage
+    let ctx := r.context outer base ambient storage
+    let actual := CurrentOuter.callees outer units storage (ctx.callbacks sources represented)
     (ApplicationAdmission.Native.analyzeBody.eval actual (ctx.locals sources)).accepted = true →
       ctx.Admitted sources := by
   dsimp only
   intro accepted
   exact ⟨represented, (congrArg ApplicationAdmission.AnalysisResult.accepted
-    (PackedNative.analyze outer base units source r.static.condition
-      ((r.context outer base ambient).locals sources) represented storage)).symm.trans accepted⟩
+    (CurrentOuter.analyze outer units source storage
+      ((r.context outer base ambient storage).callbacks sources represented) rfl rfl rfl
+      ((r.context outer base ambient storage).locals sources) represented)).symm.trans accepted⟩
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application

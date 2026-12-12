@@ -1,6 +1,7 @@
 module
 
 public import Silver.ProtectedPackageUnit
+public import Silver.ProtectedBodyTokenWitnesses
 import all Init.Data.Repr
 
 @[expose] public section
@@ -109,7 +110,9 @@ set_option maxHeartbeats 10000000
 
 theorem protected_checked : BodyFrame.Native.Checked protectedTokens where
   declaration := by decide +kernel
-  body := by decide +kernel
+  body := by
+    rw [BodyFrame.Native.TokenWitnesses.render_eq]
+    decide +kernel
 
 theorem header : procedureHeader "package_body_at" "is" unitTokens = some SourceChecks.unitHeader := by decide +kernel
 

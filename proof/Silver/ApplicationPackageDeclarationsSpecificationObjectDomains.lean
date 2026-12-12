@@ -92,7 +92,10 @@ private theorem scalar (reader : BooleanElaboration.Native.Reader) {text : Sourc
         fun full => accepted (by simp only [full, decide_true, Bool.or_true])
       omega
     apply finish
-    exact base.append_scalar _ spare (ScalarExpression.Native.read_type valid cursor).2.1 bounded
+    refine (base.with_callees
+      (PackageBindings.unionCallees original.directCallees PackageBindings.emptyRoutineSet)).append_scalar _ spare ?_ ?_
+    · exact (ScalarExpression.Native.read_type valid cursor).2.1
+    · exact bounded
 
 private theorem initialized (reader : BooleanElaboration.Native.Reader) {text : Source} (valid : ValidText text)
     (original : ParserState) (first last constant : Nat) (localObject : Bool) (result : ObjectResult)
@@ -180,5 +183,19 @@ theorem objectStep_specification_base (reader : BooleanElaboration.Native.Reader
           · exact fixedAfter_result_bound text _ "constant" true (by decide)
         · exact SpecificationObject.invalid
   exact domain present
+
+
+/-- The shared typed suffix retains the full frame base independently of the
+name/freshness entry policy. This includes both local-object modes. -/
+theorem objectTyped_specification_base (reader : BooleanElaboration.Native.Reader) {text : Source}
+    (valid : ValidText text) (original : ParserState) (info : PackageBindings.Metadata)
+    (first last colon constant : Nat) (localObject : Bool) (seed : ObjectResult)
+    (framed : seed.frame.position ≠ 0 → ReaderFrame text seed.frame)
+    (colonBound : ValidCursor text colon) (constantBound : ValidCursor text constant)
+    (present : (objectTyped (modelObjectCalls reader) text original info first last colon constant localObject seed).frame.position ≠ 0) :
+    SpecificationFrameBase
+      (objectTyped (modelObjectCalls reader) text original info first last colon constant localObject seed).frame :=
+  SpecificationObject.typed reader valid original info first last colon constant localObject seed
+    framed colonBound constantBound present
 
 end Silver.ApplicationPackageDeclarations

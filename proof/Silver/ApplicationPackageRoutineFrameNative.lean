@@ -9,18 +9,21 @@ namespace Silver.ApplicationPackageRoutineFrame.Native
 open ApplicationNative
 
 inductive Fn : Ty → Type
+  | emptyCallees : Fn .routineSet
   | bodyEnvironment : Fn (.arrow .scalars .scalars)
   | validName : Fn (.arrow .source (.arrow .nameSpan .truth))
   | hideOuter : Fn (.arrow .source (.arrow .state (.arrow .metadata (.arrow .nameSpan .state))))
   | validState : Fn (.arrow .source (.arrow .state .truth))
 
 def functionNames : FunctionNames Fn
+  | _, .emptyCallees => ["packages", ".", "empty_routine_set"]
   | _, .bodyEnvironment => ["scalar_expressions", ".", "body_environment"]
   | _, .validName => ["packages", ".", "valid_name"]
   | _, .hideOuter => ["hide_outer"]
   | _, .validState => ["valid_state"]
 
 def modelFunctions (calls : ApplicationPackageRoutineFrame.Calls) : ApplicationNative.Calls Fn
+  | _, .emptyCallees => PackageBindings.emptyRoutineSet
   | _, .bodyEnvironment => calls.bodyEnvironment
   | _, .validName => calls.validName
   | _, .hideOuter => calls.hideOuter
@@ -53,8 +56,8 @@ def declarations : List (Declaration Fn) := [
     name := "result"
     typeName := ["parser_state"]
     initial := some (.update globals (.more .statePosition (.variable "position")
-      (.more .statePure (.truth true) (.one .stateScalarNames
-        (.app (.function .bodyEnvironment) (.field .stateScalarNames globals))))))},
+      (.more .statePure (.truth true) (.more .stateDirectCallees (.function .emptyCallees) (.one .stateScalarNames
+        (.app (.function .bodyEnvironment) (.field .stateScalarNames globals)))))))},
   {
     type := .routine
     name := "item"

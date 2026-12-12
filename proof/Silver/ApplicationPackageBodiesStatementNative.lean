@@ -279,7 +279,8 @@ def copyScanEffects (target : P .appScan) (source : E .appScan) : C :=
 
 def copyEffects : C := .sequence
   (.assign (.field .applicationAllowProcedureCalls inside) (.field .applicationAllowProcedureCalls result.expression))
-  (copyScanEffects inside result.expression)
+  (.sequence (.assign (.field .applicationAcquiresProtected inside) (.field .applicationAcquiresProtected result.expression))
+    (copyScanEffects inside result.expression))
 
 def prepareValues : C := .list [
   .assign (.field .activeFlowPath insideFacts) (.group (.ite (isEmpty bounds) (.function .emptyPath) (.field .activeFlowPath facts.expression))),
@@ -314,7 +315,13 @@ def setIterator : C := .list [
 
 def innerEntry : C := .list [prepareInner, copyValues, setIterator]
 
-def returnEffects : C := copyScanEffects result inside.expression
+def returnEffects : C := .list [
+  .procedure (.copyEffect .reads result inside.expression),
+  .procedure (.copyEffect .writes result inside.expression),
+  .procedure (.copyEffect .directUses result inside.expression),
+  .assign (.field .applicationAcquiresProtected result) (.field .applicationAcquiresProtected inside.expression),
+  .procedure (.copyEffect .calledUses result inside.expression),
+  .procedure (.copyEffect .outputOnInvalid result inside.expression)]
 
 def returnPath : C :=
   .choose (isEmpty bounds) (.assign facts inputFacts)

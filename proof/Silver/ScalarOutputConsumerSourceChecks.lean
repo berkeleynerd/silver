@@ -5,6 +5,7 @@ public import Silver.ScalarCallFunctionBodyNative
 public import Silver.ScalarCallNativeInput
 public import Silver.ScalarCallOutputPrefixNative
 public import Silver.ScalarCallProcedureBodyNative
+public import Silver.ScalarCallProcedureBodySourceChecks
 public import Silver.ScalarCallRoutineReturn
 public import Silver.ScalarExpressionFunctionNativeBody
 public import Silver.ScalarOutputArrayAtom
@@ -16,6 +17,7 @@ public import Silver.ScalarOutputGroupSource
 public import Silver.ScalarOutputInputStep
 public import Silver.ScalarOutputManyInputsCandidate
 public import Silver.ScalarOutputUserCallCandidate
+public import Silver.ProtectedApplicationBasicSourceChecks
 public import Silver.ScalarOutputSignedSource
 import all Init.Data.Repr
 
@@ -72,11 +74,6 @@ theorem FunctionBodyNative.actual_declaration_checked : FunctionBodyNative.Decla
   body := by decide +kernel
 
 theorem OutputPrefix.actual_prefix_checked : OutputPrefix.PrefixChecked Source.outputBodyTokens where
-  declaration := by decide +kernel
-  header := by decide +kernel
-  body := by decide +kernel
-
-theorem ProcedureBodyNative.actual_checked : ProcedureBodyNative.Checked Source.outputBodyTokens where
   declaration := by decide +kernel
   header := by decide +kernel
   body := by decide +kernel
@@ -143,8 +140,8 @@ theorem actual_checked : Checked Source.outputBodyTokens where
       BasicNative.Command.render, BasicNative.Command.renderElse, BasicNative.Test.render,
       BasicNative.Update.render]
     decide +kernel
-  application_header := by decide +kernel
-  application_body := by decide +kernel
+  application_header := Packages.ProtectedObjects.ApplicationBasic.actual_checked.header
+  application_body := Packages.ProtectedObjects.ApplicationBasic.actual_checked.body
 
 end Basic
 end Silver.ScalarFunctions.Occurrence.Mixed

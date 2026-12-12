@@ -1,0 +1,6 @@
+{
+  "full_sha256": "f5965362f50020acdcb4412910017995714625ec5c51f31161a8e4591011099e",
+  "checked_prefix_sha256": "9e693fd77695e8dfa52a3892c8c4df5cef041c95e1bdcc58599c6ce9f111eb0e",
+  "excluded_start": "/-- Compare the actual current native procedure",
+  "scope": "Complete concrete suffix and all preceding helper contracts; excludes public unit shell"
+}

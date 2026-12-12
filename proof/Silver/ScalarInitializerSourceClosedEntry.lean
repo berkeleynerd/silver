@@ -38,13 +38,18 @@ theorem ClosedHeaderAt.entry {file : OriginalFile} {outer arguments proc frame}
       exact StoredPrefix.empty rfl rfl rfl rfl rfl valid.arrayTypes valid.2.2.2.2.2.2.2.1 rfl rfl
 
 def closedObjectScope (frame : ParserState) (procedureBody : Bool) (prior : Prefix) : Scope :=
-  let catalog := if procedureBody then
+  let catalog : Visibility.Catalog := if procedureBody then
     let first := frame.firstProcedureParameter
     let last := frame.procedures.parameters.length
     let count := if 0 < first ∧ first ≤ last then last - first + 1 else 0
-    ⟨.closedLocal, frame.functions, {}, frame.subtypeNames, (List.range' first count).map fun i =>
-      let formal := ProcedureBindings.parameter frame.procedures i
-      ⟨formal.first, formal.after⟩⟩
+    {role := .closedLocal
+     locals := frame.functions
+     library := {}
+     subtypes := frame.subtypeNames
+     formals := (List.range' first count).map fun i =>
+       let formal := ProcedureBindings.parameter frame.procedures i
+       ⟨formal.first, formal.after⟩
+     allowsProtectedCalls := false}
   else ExpressionFunctions.localCatalog frame
   ⟨localLayout, catalog, fun _ => prior.closed, []⟩
 

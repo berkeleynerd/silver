@@ -1,0 +1,44 @@
+{
+  "utc": "2026-12-12T14:30:20.603703+00:00",
+  "targets": [
+    "Silver.ApplicationPackageSourceActual",
+    "Silver.ScalarWorkerSourceChecks",
+    "Silver.ScalarInitializerPackedSourceExecution",
+    "Silver.ScalarExpressionCurrentSourceEndpoints"
+  ],
+  "closure": 2500,
+  "without_matching_success": [
+    "Silver.ComposeHelperSourceCandidate",
+    "Silver.ComposeSourceBridge",
+    "Silver.ComposeSourceCandidate",
+    "Silver.ComposeSourceChecks",
+    "Silver.PredicateScalarBodyCandidate",
+    "Silver.PredicateSourceCandidate",
+    "Silver.PredicateSourceChecks",
+    "Silver.ScalarExpressionCurrentSourceEndpoints",
+    "Silver.ScalarWorkerSourceChecks"
+  ],
+  "allowed_guest_cpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "planned_affinity": [
+    4,
+    5,
+    6
+  ],
+  "planned_workers": 3,
+  "planned_threads_per_process": 3,
+  "planned_lean_memory_mb": 16384,
+  "meminfo": [
+    "MemTotal:       65921240 kB",
+    "MemAvailable:   63814132 kB"
+  ],
+  "live_proof_processes": []
+}

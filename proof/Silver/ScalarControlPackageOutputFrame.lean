@@ -32,7 +32,7 @@ theorem FrameFields.at_position {file info state} (prior : FrameFields file info
 
 theorem FrameFields.checked {file h s} (prior : FrameFields file h.signature.info s.frame)
     (valid : stateValid file.prefixBytes s.frame = true) (metadata : h.signature.info.Typed)
-    (declarations : StateDeclarations file.prefixBytes h.signature.info.states)
+    (declarations : OrdinaryState.StateNames file.prefixBytes h.signature.info.states)
     (bounds : ∀ item ∈ h.signature.info.states, item.declaredBounds.isEmpty = false) : Frame file h s := by
   have native := (prior.storage.checked valid).native
   exact ⟨native.base, native.ready, prior.closed, prior.first, prior.fields, prior.earlier, declarations, metadata, bounds⟩
@@ -125,7 +125,8 @@ theorem body_frame {file : OriginalFile} {specText globals info constants} {loca
     exact Nat.ne_of_gt (Nat.lt_of_lt_of_le (history.initial.statesBefore state (states ▸ declared)) first)
   have after := install_outputs reader base primitives entered typed apart outputs
   change Frame file h ready
-  apply after.checked _ typed (states ▸ history.declarations) (states ▸ history.bounds)
+  apply after.checked _ typed (OrdinaryState.StateNames.of_declarations (states ▸ history.declarations))
+    (states ▸ history.bounds)
   rw [primitives] at checked
   exact checked
 

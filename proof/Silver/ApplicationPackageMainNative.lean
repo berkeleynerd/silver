@@ -65,16 +65,18 @@ def modelFunctions (calls : ApplicationPackageMain.Calls) : ApplicationNative.Ca
   | _, .completed => calls.completed
 
 inductive LocalType
-  | string | contextClauses | parserState | position | bodyContext | applicationScan
+  | string | contextClauses | parserState | position | bodyContext | applicationScan | nameSpan
 
 def LocalType.type : LocalType → Ty
   | .string => .source | .contextClauses => .contextClauses | .parserState => .state
   | .position => .number | .bodyContext => .parseContext | .applicationScan => .appScan
+  | .nameSpan => .nameSpan
 
 def LocalType.spelling : LocalType → List String
   | .string => ["string"] | .contextClauses => ["names", ".", "context_result"]
   | .parserState => ["parser_state"] | .position => ["literal_position"]
   | .bodyContext => ["body_context"] | .applicationScan => ["application_scan"]
+  | .nameSpan => ["packages", ".", "name_span"]
 
 /-- Symbols used only in declaration-level Static assertions. Their predicates
 are retained and checked as typed source expressions, but do not supply runtime

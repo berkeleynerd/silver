@@ -52,6 +52,17 @@ def implementation : Body := ⟨"protected", "body", [.missingIs, .wrongObject, 
 
 def literal (word : String) : List String := expectedTokens ("\"" ++ word ++ "\"")
 
+/-- Fixed footer syntax is lexed in bounded command fragments. The full
+original-source check verifies their assembled token sequence. -/
+def footerTokens : List String := [
+  "while Info.Completed < Info.Protected_Routine_Count loop pragma Loop_Invariant (Valid_State (Text, Inner) and then Inner.Position > 0);",
+  "pragma Loop_Variant (Increases => Info.Completed); Before := Inner.Position; Package_Completion_At (Text, Inner, Info); if Inner.Position <= Before then Outer := Invalid_State;",
+  "return; end if; end loop; End_First := Skip_At (Text, Take_Token (Text, Inner.Position, End_Keyword)); End_After := Name_After (Text, End_First);",
+  "Info.Protected_Body_End := (End_First, End_After); Before := Take_Token (Text, End_After, Semicolon);",
+  "if Before <= Outer.Position or else not Packages.Same_Name (Text, Info.Protected_Object, Info.Protected_Body_End) then Outer := Invalid_State; else Outer.Position := Before;",
+  "end if; end Protected_Body_At;"
+].flatMap expectedTokens
+
 def Body.render (body : Body) : List String :=
   expectedTokens "First : constant Literal_Position := Skip_At (Text, Package_Word (Text, Package_Word (Text, Outer.Position," ++
   literal body.opening ++ [")", ","] ++ literal body.keyword ++
@@ -59,7 +70,7 @@ def Body.render (body : Body) : List String :=
   ((body.guards.map Guard.render).intersperse ["or", "else"]).flatten ++
   expectedTokens "then Outer := Invalid_State; return; end if; Info.Protected_Body_Name := (First, Last);" ++
   body.first.render ++ body.second.render ++
-  expectedTokens "while Info.Completed < Info.Protected_Routine_Count loop pragma Loop_Invariant (Valid_State (Text, Inner) and then Inner.Position > 0); pragma Loop_Variant (Increases => Info.Completed); Before := Inner.Position; Package_Completion_At (Text, Inner, Info); if Inner.Position <= Before then Outer := Invalid_State; return; end if; end loop; End_First := Skip_At (Text, Take_Token (Text, Inner.Position, End_Keyword)); End_After := Name_After (Text, End_First); Info.Protected_Body_End := (End_First, End_After); Before := Take_Token (Text, End_After, Semicolon); if Before <= Outer.Position or else not Packages.Same_Name (Text, Info.Protected_Object, Info.Protected_Body_End) then Outer := Invalid_State; else Outer.Position := Before; end if; end Protected_Body_At;"
+  footerTokens
 
 def Body.entry (body : Body) (text : Source) (outer : ParserState) (info : Metadata) : Metadata × Option ParserState :=
   let first := skipAt text (packageWord text (packageWord text outer.position body.opening) body.keyword)

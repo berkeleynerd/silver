@@ -1,0 +1,23 @@
+Lean phase build started at 2026-12-12T11:48:15.454567+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=16384 build +Silver.PredicateReadEffectSource +Silver.AxiomAudit
+✖ [733/733] Building Silver.PredicateReadEffectSource (12s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/Silver/PredicateReadEffectSource.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/PredicateReadEffectSource.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/PredicateReadEffectSource.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/PredicateReadEffectSource.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/PredicateReadEffectSource.setup.json --json
+error: Silver/PredicateReadEffectSource.lean:35:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Output.SourceShape.outputImplementation
+in the target expression
+  functionHeader "same_read_effect" "is" SourceShape.bodyTokens = some same_read_effect_header
+
+⊢ functionHeader "same_read_effect" "is" SourceShape.bodyTokens = some same_read_effect_header
+error: Silver/PredicateReadEffectSource.lean:40:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Output.SourceShape.outputImplementation
+in the target expression
+  expressionDeclaration "same_read_effect" SourceShape.bodyTokens =
+    some (same_read_effect_expression, logical_equality_aspects)
+
+⊢ expressionDeclaration "same_read_effect" SourceShape.bodyTokens =
+    some (same_read_effect_expression, logical_equality_aspects)
+Some required targets logged failures:
+- Silver.PredicateReadEffectSource
+error: build failed
+
+Lean phase build finished at 2026-12-12T11:48:35.094713+00:00; elapsed 19.640s; exit 1

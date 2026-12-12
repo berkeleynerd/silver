@@ -1,5 +1,6 @@
 module
 
+public import Silver.PackageBindingsCompletionFacts
 public import Silver.ApplicationPackageMainInitializerEntry
 public import Silver.ApplicationPackageMainEntryCursors
 public import Silver.ApplicationPackageMainRecursiveDomain
@@ -42,7 +43,7 @@ private theorem complete_name_positive {text : Source} {info : PackageBindings.M
   have metadata := PackageBindings.SourceBridge.validMetadata_name_and_main
     PackageBindings.Native.modelCalls PackageBindings.Native.model_primitives
     PackageBindings.Native.model_equations (ApplicationPackageNames.metadataText text) info
-    (Bool.and_eq_true_iff.mp complete).1
+    (PackageBindings.completeMetadata_valid complete)
   exact Nat.ne_of_gt (ApplicationPackageNames.Native.validName_domain metadata.1).2.1
 
 attribute [local irreducible] Names.readContext Compose.argumentAt Compose.declarationsAt
@@ -155,7 +156,7 @@ theorem entry_scope (library : BodyLibraries) (other : Calls)
   refine ⟨body.2.bounds.normal, rfl, typed, declared, writes,
     context_scalar_origins origins, ?_, ?_, packages, functions, procedures⟩
   · intro state member
-    have before := metadata_states_before_main (Bool.and_eq_true_iff.mp complete).1 state member
+    have before := metadata_states_before_main (PackageBindings.completeMetadata_valid complete) state member
     simpa only [units] using before
   · rw [sourcePosition]
     change (sources.units .mainBody).first ≤ tokenAfter (textOf sources)

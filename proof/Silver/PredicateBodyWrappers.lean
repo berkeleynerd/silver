@@ -34,7 +34,7 @@ def MaskValue.value (scan : RawBody) : MaskValue → StateCells
   | .incomingReads => scan.reads
   | .incomingWrites => scan.writes
 
-/-- Read_Effect has a state set and two independent read flags. -/
+/-- Read_Effect has complete state and routine sets and two independent flags. -/
 inductive ReadValue | empty | incoming
 
 def ReadValue.render : ReadValue → List String
@@ -52,6 +52,10 @@ def ReadValue.watched (scan : RawBody) : ReadValue → Bool
 def ReadValue.queries (scan : RawBody) : ReadValue → Bool
   | .empty => false
   | .incoming => scan.queriesValidity
+
+def ReadValue.callees (scan : RawBody) : ReadValue → RoutineCells
+  | .empty => emptyRoutineCells
+  | .incoming => scan.directCallees
 
 inductive Expr : Ty → Type
   | input : Expr .scan
@@ -125,7 +129,7 @@ def Expr.raw (invalid : RawBody → RawBody) (scan : RawBody) : Expr ty → ty.s
   | .body _ facts position target capacity assigned output reads writes =>
       ⟨position.raw invalid scan, target.raw invalid scan, capacity.raw invalid scan, facts.raw invalid scan,
         assigned.raw invalid scan, output.raw invalid scan, reads.cells scan, writes.value scan,
-        reads.watched scan, reads.queries scan, {}, {}, false⟩
+        reads.watched scan, reads.queries scan, reads.callees scan, {}, {}, false⟩
   | .invalidModel scanExpr => invalid (scanExpr.raw invalid scan)
 
 theorem invalidBody_raw (invalid : RawBody → RawBody) (scan : RawBody) :
@@ -164,7 +168,8 @@ def Assignment.run (scan result : RawBody) : Assignment → RawBody
   | .assigned value => {result with assigned := value.raw RawBody.invalid scan}
   | .output value => {result with output := value.raw RawBody.invalid scan}
   | .reads value => {result with
-      reads := value.cells scan, watchedObject := value.watched scan, queriesValidity := value.queries scan}
+      reads := value.cells scan, watchedObject := value.watched scan, queriesValidity := value.queries scan,
+      directCallees := value.callees scan}
   | .writes value => {result with writes := value.value scan}
 
 def invalidAssignments : List Assignment :=

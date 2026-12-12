@@ -8,7 +8,7 @@ namespace Silver.ScalarFunctions.Occurrence.ReadEffects
 open ScalarReadEffects PackageBindings ApplicationPackageFrameLayout
 
 def Context.packageReads (ctx : Context) : Prop :=
-  ctx.catalog.role = .main ∨ ctx.catalog.role = .packageRoutine
+  ctx.catalog.role = .main ∨ ctx.catalog.role = .packageRoutine ∨ ctx.catalog.role = .protectedAction
 
 def scalarRow (ctx : Context) (slot : Nat) : Row :=
   let row := ScalarExpression.binding ctx.names.scalarNames slot
@@ -55,7 +55,7 @@ theorem binding_frame_bit (ctx : Context) (enabled : ctx.packageReads)
     (bindingRead ctx ⟨row.first,row.after⟩ kind (decide (row.qualifierFirst ≠ 0))).stateReads.get identity =
       decide (rowAddress ctx.catalog.library kind row = .global identity) := by
   simp only [rowAddress_global_iff]
-  rcases enabled with role | role
+  rcases enabled with role | role | role
   all_goals
     simp only [bindingRead, role]
     exact objectRead_frame_bit capacity ctx.watch kind row identity positive bounded

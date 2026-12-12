@@ -11,7 +11,13 @@ open PackageBindings ScalarReadEffects ScalarExpression ScalarExpression.Native 
 
 set_option linter.unusedSimpArgs false
 
-def noFunctions : Visibility.Catalog := ⟨.noUserCalls, {}, {}, {}, []⟩
+def noFunctions : Visibility.Catalog where
+  role := .noUserCalls
+  locals := {}
+  library := {}
+  subtypes := {}
+  formals := []
+  allowsProtectedCalls := false
 
 /-- The nonlocal scalar arm passes its declaration name and explicit elaboration
 flag. Its other reader arguments use the declaration defaults, including an

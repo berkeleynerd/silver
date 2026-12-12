@@ -49,6 +49,7 @@ theorem importedHideName_meaning (imports : ApplicationPackageImports.Imports)
   simp only [FunctionVisibilityNative.OperationMarks.eval, visibilityCalls, FunctionVisibilityNative.modelCalls, ops]
 
 def frameCalls (imports : ApplicationPackageImports.Imports) (validity : ValidityNative.Imports) : Calls Function
+  | _, .emptyCallees => PackageBindings.emptyRoutineSet
   | _, .validState => fun text state => ValidityNative.validStateBody.eval
       (ValidityNative.importedCalls validity) (ValidityNative.tableLocals text .state "state" state)
   | _, .forbiddenName => ApplicationPackageImports.forbidden imports

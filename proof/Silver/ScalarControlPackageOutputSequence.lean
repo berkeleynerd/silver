@@ -32,11 +32,15 @@ theorem OutputAt.unique {file catalog static formal before after value other oth
   have frame := one.fields.trans ((congrArg (fun p => {before.frame with position := p}) position).trans two.fields.symm)
   have reads := one.reads.trans two.reads.symm
   have initialized := one.initialized.trans two.initialized.symm
+  have callees := one.callees.trans two.callees.symm
+  have acquires := one.acquires.trans two.acquires.symm
   cases after
   cases other
   cases frame
   cases reads
   cases initialized
+  cases callees
+  cases acquires
   exact ⟨rfl, rfl⟩
 
 theorem OutputsAt.unique {file info catalog static indices start rows final rows' final'}
@@ -78,6 +82,90 @@ theorem OutputsAt.preserves_context {file info catalog static indices s rows out
     have fields := congrArg (fun q => procedurePrefixContext q 0) step.fields
     exact ⟨ih.1.trans fields, Nat.le_trans (Nat.le_of_lt step.progress) ih.2⟩
 
+def outputPrefixCallees (incoming : RoutineSet) (rows : List OutputPrefix.Row) : RoutineSet :=
+  rows.foldl (fun seen row => unionCallees seen
+    (ReadEffects.directCallees row.input.value.term row.input.value.nested)) incoming
+
+/-- Every originally read output RHS contributes its own operand and nested
+actual call identities, in the physical initialization order. -/
+theorem OutputsAt.callees {file info catalog static indices s rows out}
+    (source : OutputsAt file info catalog static indices s rows out) :
+    out.prefixCallees = outputPrefixCallees s.prefixCallees rows := by
+  induction source with
+  | nil => rfl
+  | skip _ _ ih => exact ih
+  | add step _ ih =>
+    rw [step.callees, ReadEffects.complete_callees] at ih
+    exact ih
+
+theorem OutputsAt.acquires {file info catalog static indices s rows out}
+    (source : OutputsAt file info catalog static indices s rows out) :
+    out.prefixAcquires = s.prefixAcquires := by
+  induction source with
+  | nil => rfl
+  | skip _ _ ih => exact ih
+  | add step _ ih => exact ih.trans step.acquires
+
+private theorem outputState_frame_callees {c text catalog formal before after}
+    (read : outputState c text catalog formal before = some after) :
+    after.frame.directCallees = before.frame.directCallees := by
+  dsimp only [outputState] at read
+  split at read
+  · cases read; rfl
+  · split at read
+    · contradiction
+    · split at read
+      · contradiction
+      · split at read
+        · contradiction
+        · cases read; rfl
+
+private theorem appendOutput_callees {c : CompletionCalls}
+    (native : c.appendFormal = ApplicationPackageDeclarations.appendFormal) {text formal before after}
+    (read : appendOutput c text formal before = some after) : after.directCallees = before.directCallees := by
+  dsimp only [appendOutput] at read
+  split at read
+  · cases read; rfl
+  · split at read
+    · contradiction
+    · split at read
+      · contradiction
+      · cases read
+        rw [native]
+        unfold ApplicationPackageDeclarations.appendFormal
+        split <;> (try split) <;> rfl
+
+private theorem appendOutputs_callees {c : CompletionCalls}
+    (native : c.appendFormal = ApplicationPackageDeclarations.appendFormal) {text info before after indices}
+    (read : appendOutputs c text info indices before = some after) : after.directCallees = before.directCallees := by
+  induction indices generalizing before with
+  | nil => cases read; rfl
+  | cons i rest ih =>
+    obtain ⟨middle, one, later⟩ := Option.bind_eq_some_iff.mp read
+    exact (ih later).trans (appendOutput_callees native one)
+
+/-- Appending the already evaluated output formals does not change the
+direct-callee row accumulated by the earlier local declarations. -/
+theorem installOutputs_frame_callees {c text h catalog before after}
+    (native : c.primitives.appendFormal = ApplicationPackageDeclarations.appendFormal)
+    (read : installOutputs c text h catalog before = some after) :
+    after.frame.directCallees = before.frame.directCallees := by
+  have fold (indices : List Nat) (start final : InitializationFrame)
+      (read : indices.foldlM (fun state i => outputState c text catalog (h.signature.info.parameterAt i) state) start = some final) :
+      final.frame.directCallees = start.frame.directCallees := by
+    induction indices generalizing start with
+    | nil => cases read; rfl
+    | cons i rest ih =>
+      obtain ⟨middle, one, later⟩ := Option.bind_eq_some_iff.mp read
+      exact (ih middle later).trans (outputState_frame_callees one)
+  dsimp only [installOutputs] at read
+  split at read
+  · cases read; rfl
+  · simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at read
+    obtain ⟨evaluated, parsed, frame, appended, installed⟩ := read
+    cases installed
+    exact (appendOutputs_callees native appended).trans (fold _ before evaluated parsed)
+
 theorem output_sequence {file : OriginalFile} {length reader cells base info catalog static}
     (indices : List Nat) {s out : InitializationFrame}
     (same : SameDeclarations (CatalogDeclarations.lookup catalog (context s).arrayTypes) static)
@@ -107,19 +195,20 @@ theorem installed_sequence {file : OriginalFile} {length reader cells base h sta
     ∃ rows evaluated,
       OutputsAt file h.signature.info h.catalog static (formalIndices h.item) s rows evaluated ∧
       Stored evaluated.frame out.frame (chosen true h.signature.info (formalIndices h.item)) ∧
-      out.reads = evaluated.reads ∧ out.initialized = evaluated.initialized := by
+      out.reads = evaluated.reads ∧ out.initialized = evaluated.initialized ∧
+      out.prefixCallees = evaluated.prefixCallees ∧ out.prefixAcquires = evaluated.prefixAcquires := by
   dsimp only [installOutputs] at accepted
   split at accepted
   · rename_i zero
     cases accepted
     have empty : formalIndices h.item = [] := by simp only [formalIndices, zero, List.range_zero, List.map_nil]
     rw [empty]
-    exact ⟨[], s, .nil, Stored.nil _, rfl, rfl⟩
+    exact ⟨[], s, .nil, Stored.nil _, rfl, rfl, rfl, rfl⟩
   · simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at accepted
     obtain ⟨evaluated, parsed, final, appended, installed⟩ := accepted
     cases installed
     obtain ⟨rows, original⟩ := output_sequence _ same parsed
-    exact ⟨rows, evaluated, original, outputs_stored rfl _ _ _ appended, rfl, rfl⟩
+    exact ⟨rows, evaluated, original, outputs_stored rfl _ _ _ appended, rfl, rfl, rfl, rfl⟩
 
 def outputReads (bound : Nat) (info : Metadata) (prior : Prefix) (row : OutputPrefix.Row) : List Cell :=
   ReadEffects.Footprint.complete (layout bound info (procedurePrefixContext row.frame 0)) prior.reads
@@ -129,7 +218,7 @@ def outputReads (bound : Nat) (info : Metadata) (prior : Prefix) (row : OutputPr
 reads, survives the output RHS fold. -/
 theorem OutputsAt.coverage {file info catalog static indices s rows out}
     (source : OutputsAt file info catalog static indices s rows out) (library : catalog.library = info)
-    (role : catalog.role = .packageRoutine) {prior : Prefix} (stored : prior.StoredReads info)
+    (role : catalog.role = .packageRoutine ∨ catalog.role = .protectedAction) {prior : Prefix} (stored : prior.StoredReads info)
     (capacity : info.states.length ≤ maxStates) :
     (∀ cell ∈ info.effectCells s.reads, cell ∈ info.effectCells out.reads) ∧
       ∀ cell ∈ rows.flatMap (outputReads file.prefixBytes.length info prior), cell ∈ info.effectCells out.reads := by

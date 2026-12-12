@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarInitializerEntries
 public import Silver.ScalarCallReadEffectCalls
+public import Silver.ScalarCallDirectCallees
 
 @[expose] public section
 
@@ -30,6 +31,20 @@ structure Declaration.PackageShape (d : Declaration) (prior : Prefix) : Prop whe
 
 def Declaration.packageReads (d : Declaration) (prior : Prefix) : List Cell :=
   d.target.packageReads d.scope.layout prior d.rhs d.scope.entries
+
+/-- Package object declarations admit scalar initializers. Each call in an
+initializer or one of its original nested actuals contributes its resolved
+package routine identity to the caller's row. -/
+def Target.packageCallees : (t : Target) → t.Operand → List (Occurrence.Entry ExpressionActual) → PackageBindings.RoutineSet
+  | .integer .., term, entries => ReadEffects.directCallees (.integer term) entries
+  | .boolean .., term, entries => ReadEffects.directCallees (.boolean term) entries
+  | _, _, _ => PackageBindings.emptyRoutineSet
+
+def Declaration.packageCallees (d : Declaration) : PackageBindings.RoutineSet :=
+  d.target.packageCallees d.rhs d.scope.entries
+
+def packageInitializerCallees (incoming : PackageBindings.RoutineSet) (rows : List Declaration) : PackageBindings.RoutineSet :=
+  rows.foldl (fun seen row => PackageBindings.unionCallees seen row.packageCallees) incoming
 
 private theorem scalar_read_agrees {s : Scope} {term : ExpressionActual} {prior : Prefix}
     {schema : StateSchema} (valid : prior.Valid schema) (bodies : s.earlier = prior.bodies)

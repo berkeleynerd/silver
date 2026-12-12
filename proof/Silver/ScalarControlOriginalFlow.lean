@@ -9,22 +9,23 @@ namespace Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary
 open Predicate PackageBindings ApplicationPackages Packages BodyNative Compose
 
 private theorem localCaller {site layout} (caller : ProcedureCallNative.CallerFrame site layout)
-    (localRole : site.catalog.role ≠ .packageRoutine) (scan : ApplicationScan) :
+    (localRole : site.catalog.role ≠ .packageRoutine ∧ site.catalog.role ≠ .protectedAction) (scan : ApplicationScan) :
     ProcedureCallNative.CallerFrame {site with before := scan} layout := by
   cases caller with
   | main first role names earlier => exact .main first role names earlier
   | closed role => exact .closed role
-  | packageBody _ role _ _ _ => exact False.elim (localRole role)
+  | packageBody _ role _ _ _ => exact False.elim (localRole.1 role)
+  | protectedAction _ role _ _ _ => exact False.elim (localRole.2 role)
 
 theorem OriginalBody.Entry.withScan {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
-    (localRole : scope.catalog.role ≠ .packageRoutine) (next : ApplicationScan)
+    (localRole : scope.catalog.role ≠ .packageRoutine ∧ scope.catalog.role ≠ .protectedAction) (next : ApplicationScan)
     (start : file.first ≤ next.scan.position) (bound : next.scan.position ≤ file.prefixBytes.length + 1)
     (compatible : ScalarMetadata.OverlayCompatible scope.ctx.scalarNames scope.ctx.declarationCount next.scan.facts)
     (path : next.scan.facts.path.Bounded) : p.Entry scope next :=
   {entry with started := start, bounded := bound, compatible, path, caller := localCaller entry.caller localRole next}
 
 theorem OriginalBody.Entry.returned {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
-    (localRole : scope.catalog.role ≠ .packageRoutine) {result : ApplicationScan}
+    (localRole : scope.catalog.role ≠ .packageRoutine ∧ scope.catalog.role ≠ .protectedAction) {result : ApplicationScan}
     (progress : before.scan.position ≤ result.scan.position)
     (post : BodyNative.ValidScan file.prefixBytes (p.native scope) result.scan) : p.Entry scope result := by
   refine entry.withScan localRole result (Nat.le_trans entry.started progress) post.1 ?_ post.2.2.1
@@ -34,7 +35,7 @@ theorem OriginalBody.Entry.returned {file p scope before} (entry : OriginalBody.
   simpa only [entry.model] using compat
 
 theorem OriginalBody.Entry.token {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
-    (localRole : scope.catalog.role ≠ .packageRoutine) {keyword : String} (nonempty : keyword.toList ≠ [])
+    (localRole : scope.catalog.role ≠ .packageRoutine ∧ scope.catalog.role ≠ .protectedAction) {keyword : String} (nonempty : keyword.toList ≠ [])
     (present : fixedAfter scope.text before.scan.position keyword true ≠ 0) :
     p.Entry scope (Ordinary.token scope.text before (.word keyword)) := by
   rw [entry.text] at present ⊢
@@ -47,7 +48,7 @@ def OriginalBody.Effects {file} (p : OriginalBody file) (scope : Scope) (scan : 
       a.yes.scan.position ≤ file.prefixBytes.length + 1 → p.Entry scope a.negative)
 
 theorem OriginalBody.Entry.guard {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
-    (localRole : scope.catalog.role ≠ .packageRoutine) (recursive : Calls) {keyword : String}
+    (localRole : scope.catalog.role ≠ .packageRoutine ∧ scope.catalog.role ≠ .protectedAction) (recursive : Calls) {keyword : String}
     (nonempty : keyword.toList ≠ []) (found : fixedAfter scope.text before.scan.position keyword true ≠ 0)
     (opening : before.scan.position < (arm (p.link recursive) scope before keyword).positive.scan.position) :
     p.Effects scope before (arm (p.link recursive) scope before keyword) := by

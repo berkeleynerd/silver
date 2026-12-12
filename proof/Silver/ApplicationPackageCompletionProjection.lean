@@ -26,7 +26,7 @@ def completionContext (locals : Locals) : CompletionContext :=
     locals .metadata "info", locals .number "index", locals .routine "item"⟩
 
 def initialization (locals : Locals) : InitializationFrame :=
-  ⟨locals .state "frame", locals .stateSet "reads", locals .truth "initialized"⟩
+  {frame := locals .state "frame", reads := locals .stateSet "reads", initialized := locals .truth "initialized"}
 
 def observed (locals : Locals) : CompletionResult := ⟨locals .state "globals", locals .metadata "info"⟩
 

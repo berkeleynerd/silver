@@ -61,7 +61,7 @@ theorem locals_elaboration {file : OriginalFile} {bound ctx catalog prior c h st
     (reader : BooleanElaboration.Native.Reader) (cells : ArrayBindings.InitializerCells.Storage)
     (valid : file.Valid) (length : file.prefixBytes.length ≤ maxSourceLength)
     (extent : file.prefixBytes.length ≤ bound) (path : ctx.path = entryContext)
-    (library : catalog.library = h.signature.info) (role : catalog.role = .packageRoutine)
+    (library : catalog.library = h.signature.info) (role : catalog.role = .packageRoutine ∨ catalog.role = .protectedAction)
     (safe : prior.Valid ctx.schema) (summaries : prior.StoredReads h.signature.info)
     (capacity : h.signature.info.states.length ≤ PackageBindings.maxStates)
     (take : c.primitives.takeToken = tokenAfter)
@@ -81,17 +81,18 @@ theorem locals_elaboration {file : OriginalFile} {bound ctx catalog prior c h st
       Predicate.discharged (initializerChecks ctx before rows) = true ∧
       (∀ d ∈ rows, d.PackageShape prior) ∧
       (∀ cell ∈ packageInitializerReads prior rows, cell ∈ h.signature.info.effectCells final.reads) ∧
+      final.frame.directCallees = packageInitializerCallees state.frame.directCallees rows ∧
       (∀ (args : Inputs) (stores : Stores), args.Fits ctx → before.Fits args stores →
         ∃ out, executeDeclarations args stores rows = some out ∧ after.Fits args out ∧
           Extends before stores after out ∧ Trace ctx args before stores rows after out) := by
   have original := enteredLocals_source accepted
-  obtain ⟨rows, after, sourceRows, formed, checked, kept, _, _, shapes, effects, _⟩ :=
+  obtain ⟨rows, after, sourceRows, formed, checked, kept, _, _, shapes, effects, _, callees⟩ :=
     locals_sequence reader cells valid extent path library role safe summaries capacity
       (fun _ => rfl) original before start position stored known globals
   have begins := final_begin original
   change c.primitives.takeToken file.prefixBytes final.frame.position (.word "begin") ≠ 0 at begins
   rw [take] at begins
   exact ⟨rows, after, sourceRows, begins, formed, checked, kept, initializerChecks_discharge formed checked,
-    shapes, effects, fun args stores entry fit => ordered_execution entry formed checked fit⟩
+    shapes, effects, callees, fun args stores entry fit => ordered_execution entry formed checked fit⟩
 
 end Silver.ScalarFunctions.Initializers.PackagePhysical

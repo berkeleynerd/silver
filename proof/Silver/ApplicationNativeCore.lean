@@ -28,7 +28,7 @@ inductive Ty
   | subtypeBinding | nameBinding | hiding | callHiding | functions | procedures | arrays
   | unitKind | unitSpan | routine | exportItem | stateDeclaration | formal | mode
   | token | bundle | unitMap | analysis | charge | specification | bodyResult
-  | bodyScan | appScan | appCall | callResult | packageActual | procedureActual | stateSet | activeFlow | parseContext
+  | bodyScan | appScan | appCall | callResult | packageActual | procedureActual | stateSet | routineSet | activeFlow | parseContext
   | contextClauses | scanResult | bodyStop | path
   | reference | routineKind | functionFormal | procedureFormal | packageActuals | packageSeen | objectResult
   | scalarConstraint | scalarResult | staticBooleanResult
@@ -58,7 +58,8 @@ inductive Ty
   | .bodyScan => Predicate.BodyScan | .appScan => ApplicationPackages.ApplicationScan
   | .appCall => ApplicationPackages.ApplicationCall | .callResult => Predicate.CallResult
   | .packageActual => ApplicationPackages.PackageActual | .procedureActual => Predicate.ProcedureActualResult
-  | .stateSet => PackageBindings.StateSet | .activeFlow => Predicate.ActiveFlow | .parseContext => Predicate.ParseContext
+  | .stateSet => PackageBindings.StateSet | .routineSet => PackageBindings.RoutineSet
+  | .activeFlow => Predicate.ActiveFlow | .parseContext => Predicate.ParseContext
   | .contextClauses => Names.Context | .scanResult => Predicate.ScanResult
   | .bodyStop => Predicate.BodyStop | .path => PathFacts.Context
   | .reference => QualifiedNames.Reference | .routineKind => PackageBindings.RoutineKind
@@ -89,7 +90,8 @@ def Ty.default : (ty : Ty) → ty.meaning
   | .appScan => {scan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩}
   | .appCall => {result := {scan := ⟨0, 0, 0, ⟨PathFacts.Context.empty, []⟩, false, false, {}, {}, false⟩}}
   | .callResult => Predicate.invalidCall | .packageActual => {} | .procedureActual => Predicate.invalidProcedureActual
-  | .stateSet => PackageBindings.emptyStateSet | .activeFlow => ⟨PathFacts.Context.empty,[]⟩
+  | .stateSet => PackageBindings.emptyStateSet | .routineSet => PackageBindings.emptyRoutineSet
+  | .activeFlow => ⟨PathFacts.Context.empty,[]⟩
   | .parseContext => {names := [], hasArguments := false}
   | .contextClauses => {} | .scanResult => Predicate.invalidScan
   | .bodyStop => .endOnly | .path => PathFacts.Context.empty
@@ -182,6 +184,7 @@ inductive Field : Ty → Ty → Type
   | scanOutput : Field .bodyScan .truth
   | applicationScan : Field .appScan .bodyScan
   | applicationAllowProcedureCalls : Field .appScan .truth
+  | applicationAcquiresProtected : Field .appScan .truth
   | applicationReads : Field .appScan .stateSet
   | applicationWrites : Field .appScan .stateSet
   | callValue : Field .appCall .callResult
@@ -211,6 +214,7 @@ inductive Field : Ty → Ty → Type
   | stateFunctions : Field .state .functions
   | stateProcedures : Field .state .procedures
   | statePure : Field .state .truth
+  | stateDirectCallees : Field .state .routineSet
   | stateHiding : Field .state .hiding
   | stateDynamicFirst : Field .state .number
   | stateDynamicAfter : Field .state .number
@@ -220,6 +224,7 @@ inductive Field : Ty → Ty → Type
   | stateFirstProcedureParameter : Field .state .number
   | stateAssignedInFunctions : Field .state .truth
   | protectedObject : Field .metadata .nameSpan
+  | protectedSpecEnd : Field .metadata .nameSpan
   | protectedStateCount : Field .metadata .number
   | protectedRoutineCount : Field .metadata .number
   | infoNameFirst : Field .metadata .number
@@ -387,6 +392,7 @@ def Field.name : Field a b → String
   | .scanOutput => "output"
   | .applicationScan => "scan"
   | .applicationAllowProcedureCalls => "allow_procedure_calls"
+  | .applicationAcquiresProtected => "acquires_protected"
   | .applicationReads => "reads"
   | .applicationWrites => "writes"
   | .callValue => "value"
@@ -416,6 +422,7 @@ def Field.name : Field a b → String
   | .stateFunctions => "functions"
   | .stateProcedures => "procedures"
   | .statePure => "pure"
+  | .stateDirectCallees => "direct_callees"
   | .stateHiding => "hiding"
   | .stateDynamicFirst => "dynamic_first"
   | .stateDynamicAfter => "dynamic_after"
@@ -425,6 +432,7 @@ def Field.name : Field a b → String
   | .stateFirstProcedureParameter => "first_procedure_parameter"
   | .stateAssignedInFunctions => "assigned_in_functions"
   | .protectedObject => "protected_object"
+  | .protectedSpecEnd => "protected_spec_end"
   | .protectedStateCount => "protected_state_count"
   | .protectedRoutineCount => "protected_routine_count"
   | .infoNameFirst => "name_first"
@@ -592,6 +600,7 @@ def Field.get : Field a b → a.meaning → b.meaning
   | .scanOutput, value => value.output
   | .applicationScan, value => value.scan
   | .applicationAllowProcedureCalls, value => value.allowProcedureCalls
+  | .applicationAcquiresProtected, value => value.acquiresProtected
   | .applicationReads, value => value.reads
   | .applicationWrites, value => value.writes
   | .callValue, value => value.value
@@ -621,6 +630,7 @@ def Field.get : Field a b → a.meaning → b.meaning
   | .stateFunctions, value => value.functions
   | .stateProcedures, value => value.procedures
   | .statePure, value => value.pure
+  | .stateDirectCallees, value => value.directCallees
   | .stateHiding, value => value.hiding
   | .stateDynamicFirst, value => value.dynamicFirst
   | .stateDynamicAfter, value => value.dynamicAfter
@@ -630,6 +640,7 @@ def Field.get : Field a b → a.meaning → b.meaning
   | .stateFirstProcedureParameter, value => value.firstProcedureParameter
   | .stateAssignedInFunctions, value => value.assignedInFunctions
   | .protectedObject, value => value.protectedObject
+  | .protectedSpecEnd, value => value.protectedSpecEnd
   | .protectedStateCount, value => value.protectedStateCount
   | .protectedRoutineCount, value => value.protectedRoutineCount
   | .infoNameFirst, value => value.nameFirst
@@ -800,6 +811,7 @@ def Field.set : Field a b → a.meaning → b.meaning → a.meaning
   | .scanOutput, value, item => {value with output := item}
   | .applicationScan, value, item => {value with scan := item}
   | .applicationAllowProcedureCalls, value, item => {value with allowProcedureCalls := item}
+  | .applicationAcquiresProtected, value, item => {value with acquiresProtected := item}
   | .applicationReads, value, item => {value with reads := item}
   | .applicationWrites, value, item => {value with writes := item}
   | .callValue, value, item => {value with value := item}
@@ -829,6 +841,7 @@ def Field.set : Field a b → a.meaning → b.meaning → a.meaning
   | .stateFunctions, value, item => {value with functions := item}
   | .stateProcedures, value, item => {value with procedures := item}
   | .statePure, value, item => {value with pure := item}
+  | .stateDirectCallees, value, item => {value with directCallees := item}
   | .stateHiding, value, item => {value with «hiding» := item}
   | .stateDynamicFirst, value, item => {value with dynamicFirst := item}
   | .stateDynamicAfter, value, item => {value with dynamicAfter := item}
@@ -838,6 +851,7 @@ def Field.set : Field a b → a.meaning → b.meaning → a.meaning
   | .stateFirstProcedureParameter, value, item => {value with firstProcedureParameter := item}
   | .stateAssignedInFunctions, value, item => {value with assignedInFunctions := item}
   | .protectedObject, value, item => {value with protectedObject := item}
+  | .protectedSpecEnd, value, item => {value with protectedSpecEnd := item}
   | .protectedStateCount, value, item => {value with protectedStateCount := item}
   | .protectedRoutineCount, value, item => {value with protectedRoutineCount := item}
   | .infoNameFirst, value, item => {value with nameFirst := item}

@@ -21,7 +21,18 @@ def bindingRead (ctx : Context) (definition : NameSpan) (kind : ScalarKind)
   match ctx.catalog.role with
   | .noUserCalls | .closedLocal =>
       {noReads with watchedObject := !qualified && decide (ctx.watch = some (definition, kind))}
-  | .main | .packageRoutine => objectRead ctx.catalog.library ctx.watch definition kind qualified
+  | .main | .packageRoutine | .protectedAction => objectRead ctx.catalog.library ctx.watch definition kind qualified
+
+theorem bindingRead_canonical (ctx : Context) (name : NameSpan) (kind : ScalarKind) (qualified : Bool) :
+    (bindingRead ctx name kind qualified).Canonical := by
+  have object : (objectRead ctx.catalog.library ctx.watch name kind qualified).Canonical := by
+    cases qualified with
+    | true => exact noReads_canonical
+    | false =>
+      by_cases absent : privateStateOf ctx.catalog.library (some (name, kind)) = 0 <;>
+        simp [objectRead, ReadEffect.Canonical, absent, emptyStateSet]
+  cases role : ctx.catalog.role <;> simp only [bindingRead, role]
+  all_goals first | exact object | exact noReads_canonical
 
 def scalarRead (ctx : Context) (slot : Nat) : ReadEffect :=
   if 0 < slot ∧ slot ≤ ctx.names.scalarNames.length then

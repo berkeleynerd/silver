@@ -70,7 +70,9 @@ def objectScalar (calls : ObjectCalls) (text : Source) (original : ParserState)
   let result := {result with initialBounds := value.bounds}
   let binding : ScalarExpression.Binding := ⟨first,last,value.bounds,
     decide (constantEnd ≠ 0) && value.isStatic,constraint.bounds,decide (constantEnd = 0),0,0⟩
-  let result := {result with frame := {result.frame with scalarNames := calls.appendScalar result.frame.scalarNames binding}}
+  let result := {result with frame := {result.frame with
+    scalarNames := calls.appendScalar result.frame.scalarNames binding
+    directCallees := PackageBindings.unionCallees original.directCallees PackageBindings.emptyRoutineSet}}
   finishObject calls text original result
 
 def objectInitialized (calls : ObjectCalls) (text : Source) (original : ParserState)

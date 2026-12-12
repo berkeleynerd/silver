@@ -17,6 +17,18 @@ private def signatureBase : SignatureCalls :=
 private def signatureWithAppend : SignatureCalls :=
   {source.signatureBase with append := source.completion.routine.appendFormal}
 
+private theorem signatureWithAppend_calls (assertions : SignatureNative.Calls)
+    (procedures : ApplicationPackageProcedure.ProcedureCalls) :
+    SignatureNative.rawCalls
+      (SignatureNative.Current.selected
+        {assertions with base := source.completion.objects.names.signatureValidity modelSignatureCalls}
+        (SignatureNative.Current.freshName source.completion.objects.names.header.names) false)
+      {procedures with appendFormal := source.completion.routine.appendFormal} =
+      source.signatureWithAppend := by
+  simp only [SignatureNative.rawCalls, SignatureNative.Current.selected,
+    signatureWithAppend, signatureBase, NameLibraries.signatureValidity,
+    NameLibraries.signature, SignatureNative.Current.freshName_false]
+
 /-- The stored formal name has already passed Valid_Name. Changing the
 header's position before Append preserves its native table component types.
 The in/out operation uses the routine library's actual inactive backing cells. -/
@@ -119,10 +131,12 @@ theorem signature_with_append (assertions : SignatureNative.Calls) (procedures :
     (backing : Control.Backing) (prior : ApplicationNative.Locals) {text : Source} (valid : ValidText text)
     (outer : ParserState) (framed : ReaderFrame text outer) (info : PackageBindings.Metadata)
     (completing : Bool) (result : SignatureResult) :
-    SignatureNative.body.Exec
-      ({assertions with base := source.completion.objects.names.signatureValidity modelSignatureCalls} : SignatureNative.Calls).get
+    SignatureNative.Current.body.Exec
+      (SignatureNative.Current.functions
+        ({assertions with base := source.completion.objects.names.signatureValidity modelSignatureCalls} : SignatureNative.Calls)
+        (SignatureNative.Current.freshName source.completion.objects.names.header.names))
       {procedures with appendFormal := source.completion.routine.appendFormal} backing
-      (SignatureNative.inputLocals prior text outer info completing) (fun after => result = SignatureNative.projectResult after) ↔
+      (SignatureNative.Current.inputLocals prior text outer info completing false) (fun after => result = SignatureNative.projectResult after) ↔
       result = source.completion.signature.call text outer info completing := by
   let base := source.signatureBase
   let value := source.completion.signature.call text outer info completing
@@ -155,11 +169,17 @@ theorem signature_with_append (assertions : SignatureNative.Calls) (procedures :
       rw [selected] at original
       obtain ⟨ending, run, observed⟩ := original
       refine ⟨ending, source.formal_loop valid run domain, ?_⟩
-      cases ending <;> exact observed
-  rw [SignatureNative.exec_iff]
+      cases ending with
+      | returned failed => exact observed
+      | ready finalState =>
+        change value = finishSignature source.signatureWithAppend text outer completing finalState
+        rw [finish finalState]
+        exact observed
+  rw [SignatureNative.Current.exec_iff]
+  rw [source.signatureWithAppend_calls assertions procedures]
   constructor
   · exact fun run => run.unique full
-  · rintro rfl
-    exact full
+  · intro same
+    exact same ▸ full
 
 end Silver.ApplicationPackageSourceBridge.InterpretedSource

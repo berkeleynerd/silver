@@ -1,0 +1,15 @@
+{
+  "source": "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-boolean-array-repair-510/.silver/linux-x86_64/compiler/obj/focused/97769bfda44bef44",
+  "destination": "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-action-summary-510/.silver/linux-x86_64/compiler/obj/focused/97769bfda44bef44",
+  "policy": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "scope": "Seed copied solver sessions/cache; fresh helper coverage required for changed source. Original workspace untouched."
+}

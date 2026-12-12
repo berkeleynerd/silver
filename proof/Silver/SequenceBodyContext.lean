@@ -18,6 +18,7 @@ def SameContext (left right : ParserState) : Prop :=
     left.subtypeNames = right.subtypeNames ∧ left.booleanNames = right.booleanNames ∧
     left.functions = right.functions ∧ left.pure = right.pure ∧
     left.assignedInFunctions = right.assignedInFunctions ∧ left.directUses = right.directUses ∧
+    left.directCallees = right.directCallees ∧
     left.hiding = right.hiding ∧
     left.firstParameter = right.firstParameter ∧ left.procedures = right.procedures ∧
     left.firstProcedureParameter = right.firstProcedureParameter ∧
@@ -28,10 +29,11 @@ theorem SameContext.refl (state : ParserState) : SameContext state state := by s
 
 theorem SameContext.trans {left middle right : ParserState}
     (first : SameContext left middle) (second : SameContext middle right) : SameContext left right := by
-  rcases first with ⟨a, b, c, d, e, f, g, h, i, j, k, uses, l, m, procedures, procedureFirst, context, packageFirst, packageAfter⟩
-  rcases second with ⟨n, o, p, q, r, s, t, u, v, w, x, nextUses, y, z, nextProcedures, nextProcedureFirst, nextContext, nextPackageFirst, nextPackageAfter⟩
+  rcases first with ⟨a, b, c, d, e, f, g, h, i, j, k, uses, callees, l, m, procedures, procedureFirst, context, packageFirst, packageAfter⟩
+  rcases second with ⟨n, o, p, q, r, s, t, u, v, w, x, nextUses, nextCallees, y, z, nextProcedures, nextProcedureFirst, nextContext, nextPackageFirst, nextPackageAfter⟩
   exact ⟨a.trans n, b.trans o, c.trans p, d.trans q, e.trans r, f.trans s,
-    g.trans t, h.trans u, i.trans v, j.trans w, k.trans x, uses.trans nextUses, l.trans y, m.trans z,
+    g.trans t, h.trans u, i.trans v, j.trans w, k.trans x, uses.trans nextUses,
+    callees.trans nextCallees, l.trans y, m.trans z,
     procedures.trans nextProcedures, procedureFirst.trans nextProcedureFirst,
     context.trans nextContext, packageFirst.trans nextPackageFirst, packageAfter.trans nextPackageAfter⟩
 

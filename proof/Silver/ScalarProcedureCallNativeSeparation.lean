@@ -22,7 +22,7 @@ private theorem Placement.covered {c : Site} {frame : FrameLayout} (placed : Pla
   | localRows => exact (main_read_projection c prior stored capacity).complete_projection a.value.term a.value.nested
   | packageRows bound role =>
     let ctx : ReadEffects.Context := ⟨c.ctx, c.catalog, none⟩
-    exact ReadEffects.complete_covered ctx (Or.inr role) capacity bound prior.reads
+    exact ReadEffects.complete_covered ctx (Or.inr (Or.inl role)) capacity bound prior.reads
       (stored.covered (ctx := ctx)) a.value.term a.value.nested
 
 /-- Argument separation is indexed by the selected formal, so the same in-out

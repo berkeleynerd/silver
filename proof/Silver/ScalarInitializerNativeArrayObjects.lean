@@ -17,8 +17,11 @@ structure State where
 def invalid : State := ⟨invalidState, fun _ => .singleton 0⟩
 
 def installBinding (s : ParserState) (p : ArrayDeclarationParts) (following : Nat) (result : Pool) : State :=
-  ⟨{s with position := following, directUses := bindingUses s.directUses result.queriesValidity,
-    directCallees := result.directCallees, arrayNames := {s.arrayNames with names := s.arrayNames.names ++ [p.binding s], used := result.used}},
+  ⟨{s with
+    position := following
+    directUses := bindingUses s.directUses result.queriesValidity
+    directCallees := result.directCallees
+    arrayNames := {s.arrayNames with names := s.arrayNames.names ++ [p.binding s], used := result.used}},
     result.cells⟩
 
 theorem installBinding_observations (s : ParserState) (p : ArrayDeclarationParts)

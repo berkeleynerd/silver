@@ -97,14 +97,16 @@ namespace SourceLibraries
 
 noncomputable def base (lib : SourceLibraries) : Imports := PackedModel.base lib.readers.static.condition lib.cells
 
-noncomputable def context (lib : SourceLibraries) (ambient : ApplicationNative.Locals) : CurrentTools.Context :=
-  lib.readers.context lib.outer lib.base ambient
+noncomputable def context (lib : SourceLibraries) (ambient : ApplicationNative.Locals)
+    (storage : ApplicationPackageSourceBridge.WrapperStorage) : CurrentTools.Context :=
+  lib.readers.context lib.outer lib.base ambient storage
 
 def model (r : PackedReaders) (cells : ArrayBindings.InitializerCells.Storage) : SourceLibraries :=
   ⟨r, PackedModel.outer, ApplicationUnits.modelCalls, ApplicationUnits.model_interpreted, cells⟩
 
-theorem tool_model (lib : SourceLibraries) (ambient : ApplicationNative.Locals) :
-    CurrentTools.ToolContract (lib.context ambient) (CurrentTools.modelTools (lib.context ambient)) :=
+theorem tool_model (lib : SourceLibraries) (ambient : ApplicationNative.Locals)
+    (storage : ApplicationPackageSourceBridge.WrapperStorage) :
+    CurrentTools.ToolContract (lib.context ambient storage) (CurrentTools.modelTools (lib.context ambient storage)) :=
   CurrentTools.model_tool_contract _
 
 end SourceLibraries

@@ -139,7 +139,9 @@ theorem original_interface_domains {reader completion calls sources result}
     (typed : parsed.body.info.Typed) :
     InterfaceDomains parsed.body.info ∧
       ∀ row ∈ parsed.history.rows, InterfaceDomains row.before.info ∧ InterfaceDomains row.result.info := by
-  have final := InterfaceDomains.of_metadata typed (Bool.and_eq_true_iff.mp parsed.complete).1
+  have complete := parsed.complete
+  simp only [completeMetadata, Bool.and_eq_true] at complete
+  have final := InterfaceDomains.of_metadata typed complete.1.1.1
   exact ⟨final, (parsed.history.completions.interfaces final).2⟩
 
 end Silver.ApplicationPackageBodies

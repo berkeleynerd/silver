@@ -45,7 +45,7 @@ private theorem object_retains_formal {file : OriginalFile} {reader cells state 
     exact ⟨fun row selected => same ▸ previous.1 row selected,
       fun row selected => installed ▸ List.mem_append_left _ (previous.2 row selected)⟩
 
-private theorem locals_retain_formal {file : OriginalFile} {length reader cells base h catalog state last f}
+theorem locals_retain_formal {file : OriginalFile} {length reader cells base h catalog state last f}
     (size : ValidText file.prefixBytes)
     (walk : LocalsAt (ordinaryCalls file length reader cells base) file.prefixBytes h catalog state last)
     (fields : ObjectFields file.prefixBytes h.signature.info state.frame)

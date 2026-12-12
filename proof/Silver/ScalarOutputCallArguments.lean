@@ -44,9 +44,8 @@ theorem WrittenCall.complete_effect (call : WrittenCall ReadExpression) (file : 
 
 /-- The typed denotation of the source `Call_Value` has exactly the complete
 mask of the materialized call for *every* watch, including nonstate objects. -/
-theorem WrittenCallAt.full_call_value {file : OriginalFile} {ctx catalog mask} {g : InputGrammar file.prefixBytes ReadExpression}
-    {p kind call} (source : WrittenCallAt file.text ctx catalog mask g p kind call) (bounded : p ≤ file.prefixBytes.length + 1)
-    (watch : WatchedObject) :
+theorem WrittenCall.full_call_value_of_advanced {file : OriginalFile} {ctx : Predicate.ParseContext} {catalog : Visibility.Catalog}
+    {p kind} (call : WrittenCall ReadExpression) (advanced : p < call.args.after) (watch : WatchedObject) :
     let effects : ReadEffects.Context := ⟨ctx, catalog, watch⟩
     let original := call.materialize file p kind
     let inputReads := writtenReads effects call.args.written
@@ -61,11 +60,23 @@ theorem WrittenCallAt.full_call_value {file : OriginalFile} {ctx catalog mask} {
     change (writtenReads _ _).Canonical
     rw [writtenReads, collectReads_foldl]
     exact collectReads_canonical _
-  have nonzero : locals.after ≠ 0 := Nat.ne_of_gt (Nat.lt_of_le_of_lt (Nat.zero_le _) (source.bounds bounded).1)
+  have nonzero : locals.after ≠ 0 := Nat.ne_of_gt (Nat.lt_of_le_of_lt (Nat.zero_le _) advanced)
   have returned := OutputReadEffects.call_collector locals ctx (call.entry file p kind ReadExpression.term).key rfl canonical
   rw [ite_eq_right nonzero] at returned
   change OutputReadEffects.callBody.eval OutputReadEffects.modelCalls locals = _
   rw [returned, call.complete_effect]
   rfl
+
+theorem WrittenCallAt.full_call_value {file : OriginalFile} {ctx catalog mask} {g : InputGrammar file.prefixBytes ReadExpression}
+    {p kind call} (source : WrittenCallAt file.text ctx catalog mask g p kind call) (bounded : p ≤ file.prefixBytes.length + 1)
+    (watch : WatchedObject) :
+    let effects : ReadEffects.Context := ⟨ctx, catalog, watch⟩
+    let original := call.materialize file p kind
+    let inputReads := writtenReads effects call.args.written
+    let locals : OutputReadEffects.Context := ⟨catalog, watch, ⟨0, 0⟩, kind, false, some call.header.callee, call.args.after, inputReads⟩
+    OutputReadEffects.callBody.eval OutputReadEffects.modelCalls locals =
+      ⟨⟨call.args.after, (sourceSignature catalog call.header.callee).resultBounds, 1, false⟩,
+        ReadEffects.complete effects original.term original.nested⟩ :=
+  call.full_call_value_of_advanced (source.bounds bounded).1 watch
 
 end Silver.ScalarFunctions.Occurrence

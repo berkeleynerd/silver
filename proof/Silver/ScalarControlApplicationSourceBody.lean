@@ -84,8 +84,10 @@ private theorem source_loop {file p scope before} (family : Family (file := file
     change (site.enter r).allowProcedureCalls = false ∨ (scope.catalog.role = .closedLocal ∧ scope.procedures.items = [])
     rwa [permission]
   have endMasks : masks after = masks inside := by
-    change Masks.mk after.reads after.writes = Masks.mk inside.reads inside.writes
-    rw [show after.reads = inside.reads from source.exit_fields.2.1, show after.writes = inside.writes from source.exit_fields.2.2.1]
+    change Masks.mk after.reads after.writes after.directCallees = Masks.mk inside.reads inside.writes inside.directCallees
+    rw [show after.reads = inside.reads from source.exit_fields.2.1,
+      show after.writes = inside.writes from source.exit_fields.2.2.1,
+      show after.directCallees = inside.directCallees from source.exit_callees]
   refine ⟨block, SourceTree.Trace.iteration node insideTrace, composed,
     ⟨⟨⟨site.row r.bounds, rfl⟩, original.traits.1, trivial⟩, binders, disabled, original.traits.2.2.2, trivial⟩, ?_⟩
   rw [endMasks]
@@ -122,11 +124,7 @@ private theorem scan_source_step {file} (p : OriginalBody file) (site : Invocati
       exact source_basic entry choice accepted
     | conditional =>
       rw [statement, choice] at accepted ⊢
-      have opened : Keyword.conditional.after scope before ≠ 0 := by
-        intro z
-        simp only [select, z, ne_eq, not_true_eq_false, ite_false] at choice
-        split at choice <;> try contradiction
-        split at choice <;> contradiction
+      have opened : Keyword.conditional.after scope before ≠ 0 := selected_conditional_open choice
       apply source_if family entry states _ choice opened accepted
       intro current stop advanced e st
       exact prior p ⟨.tail stop true, scope, current⟩ (Invocation.progress advanced e.bounded) family e st

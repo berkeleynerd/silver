@@ -1,0 +1,7 @@
+{
+  "run": "20261211T235432-726ce7d25583",
+  "checked": 2901,
+  "mismatches": [],
+  "outcome": "failure",
+  "scope": "Whole frozen validator at completion; successful modules are reusable artifacts, not an aggregate audit."
+}

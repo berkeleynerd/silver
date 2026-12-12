@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarOutputAssignmentReadings
 public import Silver.ScalarProcedureBasicSource
+public import Silver.ProtectedApplicationBasic
 
 @[expose] public section
 
@@ -93,14 +94,15 @@ def basicBodyTokens : List String :=
   (BasicNative.guard .zeroResult).render ++ dispatch.render ++ (BasicNative.Update.token (.symbol ";")).render ++
   (BasicNative.guard .nonadvancing).render ++ BasicNative.Command.returnResult.render ++ expectedTokens "end Basic_Body;"
 
+/-- The ordinary fallback's assignment action, retained for its semantic
+specialization. The current wrapper source is checked separately below. -/
 inductive ApplicationAction | basic
 
 def ApplicationAction.render : ApplicationAction → List String
   | .basic => expectedTokens "Result.Scan := Basic_Body (Text, Context, Input.Scan, Catalog, Procedure_Catalog, Input.Allow_Procedure_Calls);"
 
 def applicationBodyTokens :=
-  expectedTokens "Result : Application_Scan (Input.Count) := Input; begin" ++ ApplicationAction.basic.render ++
-    expectedTokens "return Result; end Application_Basic;"
+  Packages.ProtectedObjects.ApplicationBasic.implementation.render
 
 def ApplicationAction.run (runBody : Source → ParseContext → ApplicationScan → Visibility.Catalog →
     ProcedureBindings.Metadata → Bool → ApplicationScan) (text : Source) (ctx : ParseContext)
@@ -124,8 +126,8 @@ structure Checked (tokens : List String) : Prop where
   basic_declaration : functionHeader "basic_body" ";" tokens = some (basicSignature ++ basicAspects)
   basic_header : functionHeader "basic_body" "is" tokens = some basicSignature
   basic_body : Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "basic_body" tokens = some basicBodyTokens
-  application_header : functionHeader "application_basic" "is" tokens = some (expectedTokens
-    "(Text : String; Context : Body_Context; Input : Application_Scan; Catalog : Function_Catalog; Procedure_Catalog : Procedures.Metadata) return Application_Scan with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_Context (Text, Context) and then Valid_Body (Text, Context, Input.Scan) and then Valid_Function_Catalog (Text, Catalog) and then Procedures.Valid_Metadata (Text, Procedure_Catalog), Post => Application_Basic'Result.Count = Input.Count and then Application_Basic'Result.Allow_Procedure_Calls = Input.Allow_Procedure_Calls and then Valid_Body (Text, Context, Application_Basic'Result.Scan) and then (Application_Basic'Result.Scan.Position = 0 or else Application_Basic'Result.Scan.Position > Input.Scan.Position)")
+  application_header : functionHeader "application_basic" "is" tokens = some
+    (Packages.ProtectedObjects.ApplicationBasic.signature ++ Packages.ProtectedObjects.ApplicationBasic.contract)
   application_body : Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "application_basic" tokens = some applicationBodyTokens
 
 theorem selected_kind (text : Source) (ctx : Predicate.Native.Context) (scan : BodyScan) :

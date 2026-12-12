@@ -1,0 +1,26 @@
+Lean concurrency: 1 Lake workers, 1 threads per Lean process (1 available CPUs).
+Resource allocation: memory_mb requested=8192 actual=8192; threads requested=1 actual=1 automatic=1; workers requested=1 actual=1 automatic=1; reason: host's eight-CPU allocation; actual lower condition and expression sources after checked normal forms
+Lean phase build started at 2026-12-12T01:47:21.314920+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=8192 build +Silver.ScalarCallConditionNativeLowerSourceChecks +Silver.ComposeExpressionHeaderSourcePart +Silver.AxiomAudit
+✖ [635/642] Building Silver.ScalarCallConditionNativeLowerSourceChecks (481s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M8192 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/Silver/ScalarCallConditionNativeLowerSourceChecks.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ScalarCallConditionNativeLowerSourceChecks.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ScalarCallConditionNativeLowerSourceChecks.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ScalarCallConditionNativeLowerSourceChecks.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ScalarCallConditionNativeLowerSourceChecks.setup.json --json
+error: Silver/ScalarCallConditionNativeLowerSourceChecks.lean:22:16: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ScalarCallConditionNativeLowerSourceChecks.lean:23:17: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+✔ [638/643] Built Silver.ScalarOutputTextWorkerLexing (6.6s)
+✔ [642/643] Built Silver.ScalarOutputTextWorkerNormalization (2.3s)
+✖ [643/643] Building Silver.ComposeExpressionHeaderSourcePart (91s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M8192 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/Silver/ComposeExpressionHeaderSourcePart.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ComposeExpressionHeaderSourcePart.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ComposeExpressionHeaderSourcePart.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ComposeExpressionHeaderSourcePart.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ComposeExpressionHeaderSourcePart.setup.json --json
+error: Silver/ComposeExpressionHeaderSourcePart.lean:22:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+Some required targets logged failures:
+- Silver.ScalarCallConditionNativeLowerSourceChecks
+- Silver.ComposeExpressionHeaderSourcePart
+error: build failed
+
+Lean phase build finished at 2026-12-12T01:57:17.074674+00:00; elapsed 595.760s; exit 1
+check_lean: Lean check failed; see /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/lean-focused.log

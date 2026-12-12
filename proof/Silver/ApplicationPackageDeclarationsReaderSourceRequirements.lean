@@ -1,9 +1,10 @@
 module
 
 public import Silver.ApplicationPackageCompletingSignature
-public import Silver.ApplicationPackageDeclarationsSignatureSimulation
+public import Silver.ProtectedSignatureReaders
 public import Silver.ApplicationPackageDeclarationsSpecificationNative
 public import Silver.ApplicationPackageDeclarationsObjectSourceRequirements
+public import Silver.ApplicationPackageExportSourceShape
 public import Silver.ApplicationPackageBodiesSourceShape
 
 @[expose] public section
@@ -14,7 +15,7 @@ open ApplicationPackageBodies.SourceChecks (ordinaryProcedure)
 
 def signatureHeader : List String :=
   expectedTokens "(Text : String; Outer : Parser_State; Info : in out Packages.Metadata;" ++
-  expectedTokens "Completing : Boolean; Header : out Parser_State)" ++
+  expectedTokens "Completing : Boolean; Header : out Parser_State; Protected_Member : Boolean := False)" ++
   expectedTokens "with Global => null," ++
   expectedTokens "Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length" ++
   expectedTokens "and then Valid_State (Text, Outer)," ++
@@ -72,14 +73,12 @@ def appendHeader : List String :=
 
 def formalRecord : List String := expectedTokens "record Spec_Name, Body_Name : Name_Span := No_Name; Spec_Type_Name, Body_Type_Name : Name_Span := No_Name; Kind : Silver_Function_Bindings.Scalar_Kind := Silver_Function_Bindings.Integer_Kind; Bounds : Silver_Scalars.Interval := Silver_Scalars.Empty; Type_Identity : Type_Id := Integer_Type; Mode : Silver_Procedure_Bindings.Parameter_Mode := Silver_Procedure_Bindings.Input; end record"
 
-def routineRecord : List String := expectedTokens "record Kind : Routine_Kind := Procedure_Routine; Spec_Name, Body_Name : Name_Span := No_Name; Spec_First, Spec_After : Literal_Position := 0; Body_First, Body_After : Literal_Position := 0; Formal_First : Formal_Count_Type := 0; Count : Formal_Count_Type := 0; Result_Kind : Silver_Function_Bindings.Scalar_Kind := Silver_Function_Bindings.Integer_Kind; Result_Bounds : Silver_Scalars.Interval := Silver_Scalars.Empty; Result_Type_Identity : Type_Id := Integer_Type; Spec_Result_Name, Body_Result_Name : Name_Span := No_Name; May_Read, May_Write : State_Set := Empty_State_Set; Effects : Silver_Procedure_Bindings.Effect_Summary := Silver_Procedure_Bindings.No_Effects; Assigned : Boolean := False; end record"
-
-def exportItemRecord : List String := expectedTokens "record Name : Name_Span := No_Name; Kind : Export_Kind := Integer_Subtype; Bounds : Silver_Scalars.Interval := Silver_Scalars.Empty; Type_Name : Name_Span := No_Name; Type_Identity : Type_Id := Integer_Type; Initializer_First, Initializer_After : Literal_Position := 0; Boolean_Value : Boolean := False; end record"
+def routineRecord : List String := expectedTokens "record Kind : Routine_Kind := Procedure_Routine; Spec_Name, Body_Name : Name_Span := No_Name; Spec_First, Spec_After : Literal_Position := 0; Body_First, Body_After : Literal_Position := 0; Formal_First : Formal_Count_Type := 0; Count : Formal_Count_Type := 0; Result_Kind : Silver_Function_Bindings.Scalar_Kind := Silver_Function_Bindings.Integer_Kind; Result_Bounds : Silver_Scalars.Interval := Silver_Scalars.Empty; Result_Type_Identity : Type_Id := Integer_Type; Spec_Result_Name, Body_Result_Name : Name_Span := No_Name; May_Read, May_Write : State_Set := Empty_State_Set; Effects : Silver_Procedure_Bindings.Effect_Summary := Silver_Procedure_Bindings.No_Effects; Assigned : Boolean := False; Acquires_Protected : Boolean := False; Direct_Callees : Routine_Set := Empty_Routine_Set; end record"
 
 structure SignatureChecked (profile packages : List String) : Prop where
-  tree : SignatureNative.CheckedTree
+  tree : SignatureNative.Current.CheckedTree
   bodySource : ordinaryProcedure "package_signature_at" profile =
-    some (SignatureNative.body.render SignatureNative.functionNames)
+    some (SignatureNative.Current.body.render SignatureNative.functionNames)
   headerSource : procedureHeader "package_signature_at" "is" profile = some signatureHeader
   routineType : Silver.Lexical.SourceBridge.recordDeclaration "routine" packages = some routineRecord
   formalType : Silver.Lexical.SourceBridge.recordDeclaration "formal" packages = some formalRecord
@@ -107,14 +106,15 @@ theorem SignatureChecked.initial_effects {profile packages} (source : SignatureC
 /-- Every execution of the selected signature body preserves Completed. In
 completion mode the routine table retains its length through partial failures. -/
 theorem SignatureChecked.execution_counts {profile packages} (source : SignatureChecked profile packages)
-    (calls : SignatureNative.Calls) (procedures : ApplicationPackageProcedure.ProcedureCalls)
+    (calls : SignatureNative.Calls) (fresh : SignatureNative.Current.Fresh)
+    (procedures : ApplicationPackageProcedure.ProcedureCalls)
     (backing : Control.Backing) (prior : ApplicationNative.Locals) (text : Source) (outer : Compose.ParserState)
-    (info : PackageBindings.Metadata) (completing : Bool) (result : SignatureResult)
-    (ran : SignatureNative.body.Exec calls.get procedures backing
-      (SignatureNative.inputLocals prior text outer info completing) (fun store => result = SignatureNative.projectResult store)) :
-    ordinaryProcedure "package_signature_at" profile = some (SignatureNative.body.render SignatureNative.functionNames) ∧
+    (info : PackageBindings.Metadata) (completing member : Bool) (result : SignatureResult)
+    (ran : SignatureNative.Current.body.Exec (SignatureNative.Current.functions calls fresh) procedures backing
+      (SignatureNative.Current.inputLocals prior text outer info completing member) (fun store => result = SignatureNative.projectResult store)) :
+    ordinaryProcedure "package_signature_at" profile = some (SignatureNative.Current.body.render SignatureNative.functionNames) ∧
       result.info.completed = info.completed ∧ (completing = true → result.info.routines.length = info.routines.length) := by
-  have execution := (SignatureNative.exec_iff calls procedures backing prior text outer info completing result).mp ran
+  have execution := (SignatureNative.Current.exec_iff calls fresh procedures backing prior text outer info completing member result).mp ran
   have completed := congrArg PackageBindings.Metadata.completed execution.retains_fields
   refine ⟨source.bodySource, completed, ?_⟩
   rintro rfl

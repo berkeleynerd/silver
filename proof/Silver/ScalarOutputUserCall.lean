@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarOutputManyInputs
+public import Silver.ProtectedGetterHead
 
 @[expose] public section
 
@@ -37,7 +38,7 @@ structure Body where
 def implementation : Body := ⟨.wrongResult, .packageEffects, .window, .parameterModes⟩
 
 def Body.render (body : Body) : List String :=
-  (expectedTokens "Head : constant Function_Head := Resolve_Function (Text, Context, Catalog, Position, Policy.Mask); begin if Head.Origin = No_Function then" ++
+  (expectedTokens "Head : constant Function_Head := Call_Function_Head (Text, Context, Catalog, Position, Policy.Mask, Protected_Getter); begin if Head.Origin = No_Function then" ++
     expectedTokens "return Scalar_Expressions.Invalid; end if; declare Item : constant Functions.Signature := Function_Signature (Catalog, Head); Limit :" ++
     expectedTokens "constant Functions.Formal_Count := Input_Limit (Catalog, Head); Start : constant Literal_Position := Take_Token (Text, Head.After," ++
     expectedTokens "Left_Parenthesis); Last : Functions.Formal_Index; begin if") ++
@@ -51,7 +52,7 @@ def Body.render (body : Body) : List String :=
     expectedTokens "Facts, Catalog, Head, Policy, Initials, Item.Formal_First, Last)); end; end Read_User_Call;")
 
 def header := (expectedTokens "(Text : String; Context : Body_Context; Position : Literal_Position; Facts : Scalar_Flow; Catalog : Function_Catalog; Expected_Kind :" ++
-    expectedTokens "Functions.Scalar_Kind; Policy : Input_Policy; Initials : Array_Bindings.Element_Array) return Scalar_Expressions.Expression_Result")
+    expectedTokens "Functions.Scalar_Kind; Policy : Input_Policy; Initials : Array_Bindings.Element_Array; Protected_Getter : Boolean := False) return Scalar_Expressions.Expression_Result")
 
 structure Checked (tokens : List String) : Prop where
   signature : functionHeader "read_user_call" "is" tokens = some header
@@ -141,14 +142,15 @@ theorem arguments_projection (text : Text) (catalog : Visibility.Catalog) (calle
           (more + 1) first (.start start) (Nat.le_refl _) rfl valid
 
 def Body.head (body : Body) (text : Text) (ctx : Predicate.ParseContext) (catalog : Visibility.Catalog)
-    (mask : NameSpan) (position : Nat) (kind : FunctionBindings.ScalarKind) : Option Header :=
-  (Visibility.readHead text ctx catalog mask position).bind fun (callee, after) =>
+    (mask : NameSpan) (position : Nat) (kind : FunctionBindings.ScalarKind) (protectedGetter : Bool := false) : Option Header :=
+  (Packages.ProtectedObjects.Resolution.GetterHead.implementation.eval text ctx catalog position mask protectedGetter).bind fun (callee, after) =>
     (body.opening text.bytes catalog callee kind position after).map fun opening => ⟨callee, after, opening⟩
 
 theorem head_eq (text : Text) (ctx : Predicate.ParseContext) (catalog : Visibility.Catalog)
     (mask : NameSpan) (position : Nat) (kind : FunctionBindings.ScalarKind) :
     implementation.head text ctx catalog mask position kind = readHeader text ctx catalog mask position kind := by
   unfold Body.head readHeader
+  rw [Packages.ProtectedObjects.Resolution.GetterHead.ordinary]
   cases resolved : Visibility.readHead text ctx catalog mask position with
   | none => rfl
   | some pair =>
@@ -163,8 +165,9 @@ def returned (catalog : Visibility.Catalog) (watch : WatchedObject) (callee : Ca
 
 def Body.eval (body : Body) (file : OriginalFile) (ctx : Predicate.ParseContext)
     (catalog : Visibility.Catalog) (mask : NameSpan) (watch : WatchedObject) (position : Nat)
-    (kind : FunctionBindings.ScalarKind) (read : FunctionBindings.Formal → Nat → NativeInput.Result) : FullResult :=
-  match body.head file.text ctx catalog mask position kind with
+    (kind : FunctionBindings.ScalarKind) (read : FunctionBindings.Formal → Nat → NativeInput.Result)
+    (protectedGetter : Bool := false) : FullResult :=
+  match body.head file.text ctx catalog mask position kind protectedGetter with
   | none => fullInvalid
   | some head => returned catalog watch head.callee kind (arguments file.text catalog head.callee read head.nameAfter head.opening)
 

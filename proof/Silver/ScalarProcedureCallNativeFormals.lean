@@ -16,16 +16,19 @@ def validHead (catalog : Visibility.Catalog) (locals : ProcedureBindings.Metadat
 theorem resolve_post {text : Text} {ctx catalog locals p id after} (bound : p ≤ text.bytes.length + 1)
     (found : resolver.eval text ctx catalog locals p = some (id, after)) :
     p < after ∧ after ≤ text.bytes.length + 1 ∧ validHead catalog locals (some (id, after)) = true := by
-  obtain ⟨ref, pre, physical, visible, selected, rfl⟩ := (resolve_iff bound).mp found
-  have read := QualifiedNames.read_complete physical
-  have span := QualifiedNames.read_success text.bytes p bound (read ▸ visible.1)
-  rw [read] at span
-  refine ⟨span.2.2.1, span.2.2.2, ?_⟩
-  cases pre <;> cases id <;> simp only [Selected] at selected
-  · rcases visible with ⟨_, route⟩
-    cases role : catalog.role <;> simp_all [validHead, selected.active]
-  · rcases visible with ⟨_, route⟩
-    cases role : catalog.role <;> simp_all [validHead, selected.1.active]
+  rcases (resolve_iff bound).mp found with ⟨i, rfl, protectedRow⟩ | ⟨_, ordinary⟩
+  · obtain ⟨_, active, _, kind, roles, advances, extent⟩ := protectedRow.bounds bound
+    exact ⟨advances, extent, decide_eq_true ⟨roles, active, kind⟩⟩
+  · obtain ⟨ref, pre, physical, visible, selected, rfl⟩ := ordinary
+    have eq := QualifiedNames.read_complete physical
+    have span := QualifiedNames.read_success text.bytes p bound (eq ▸ visible.1)
+    rw [eq] at span
+    refine ⟨span.2.2.1, span.2.2.2, ?_⟩
+    cases pre <;> cases id <;> simp only [Selected] at selected
+    · rcases visible with ⟨_, route⟩
+      cases role : catalog.role <;> simp_all [validHead, selected.active]
+    · rcases visible with ⟨_, route⟩
+      cases role : catalog.role <;> simp_all [validHead, selected.1.active]
 
 def signature (catalog : Visibility.Catalog) (locals : ProcedureBindings.Metadata) : Head → ProcedureBindings.Signature
   | none => ProcedureBindings.emptySignature

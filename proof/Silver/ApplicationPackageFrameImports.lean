@@ -8,9 +8,11 @@ public import Silver.ApplicationStateValidityImports
 namespace Silver.ApplicationPackageFrames.Native
 open ApplicationNative Compose
 
-/-- Bind the executable validity aggregate; other callees remain arbitrary.
-Imported_Frame invokes only this aggregate after its three qualification loops. -/
+/-- Bind the checked empty-callee constant and executable validity aggregate;
+other callees remain arbitrary. Imported_Frame invokes only the validity
+aggregate after its three qualification loops. -/
 def withStateValidity (imports : ValidityNative.Imports) (other : Calls Function) : Calls Function
+  | _, .emptyCallees => PackageBindings.emptyRoutineSet
   | _, .validState => fun text state => ValidityNative.validStateBody.eval
       (ValidityNative.importedCalls imports) (ValidityNative.tableLocals text .state "state" state)
   | _, fn => other _ fn
@@ -36,10 +38,13 @@ theorem importedFrame_imports (imports : ValidityNative.Imports) (other : Calls 
       importedFrame (locals .source "text") (locals .state "exports")
         (locals .metadata "info") (locals .number "position") := by
   rw [importedFrame_denotation]
-  unfold importedEquation importedFrame
-  dsimp only
+  change (if withStateValidity imports other _ .validState (locals .source "text")
+      (importedFrameRaw (locals .state "exports") (locals .metadata "info") (locals .number "position"))
+    then importedFrameRaw (locals .state "exports") (locals .metadata "info") (locals .number "position")
+    else invalidState) = _
   rw [withStateValidity_meaning imports other _ valid _
     (importedFrameRaw_types (locals .state "exports") (locals .metadata "info")
       (locals .number "position") typed)]
+  rfl
 
 end Silver.ApplicationPackageFrames.Native

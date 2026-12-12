@@ -207,15 +207,17 @@ theorem subtype_qualify_loop (calls : Calls Function) (locals : Locals) (next : 
   rw [subtypeSteps_fold, updateRows_full]
   rw [Locals.set_commute_types _ .state .number "result" "i" _ _ (by decide), Locals.set_unchanged]
 
-def importedInitial (exports : ParserState) (info : PackageBindings.Metadata) (position : Nat) : ParserState :=
+def importedInitial (calls : Calls Function) (exports : ParserState)
+    (info : PackageBindings.Metadata) (position : Nat) : ParserState :=
   {exports with
-    position := position, contextFirst := (info.units .mainBody).first,
+    position := position, directCallees := calls _ .emptyCallees,
+    contextFirst := (info.units .mainBody).first,
     packageFirst := info.nameFirst, packageAfter := info.nameAfter,
     pure := false, «hiding» := {}}
 
 def importedEquation (calls : Calls Function) (text : Source) (exports : ParserState)
     (info : PackageBindings.Metadata) (position : Nat) : ParserState :=
-  let result := importedFrameRaw exports info position
+  let result := {importedFrameRaw exports info position with directCallees := calls _ .emptyCallees}
   if calls _ .validState text result then result else invalidState
 
 theorem importedFrame_model (text : Source) (exports : ParserState)

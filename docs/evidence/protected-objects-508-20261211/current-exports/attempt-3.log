@@ -1,0 +1,27 @@
+Lean phase build started at 2026-12-11T18:32:35.867412+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=2 -K silverMemoryMb=16384 build +Silver.ProtectedSpecificationExports +Silver.ProtectedApplicationExports +Silver.AxiomAudit
+✔ [1542/1543] Built Silver.ProtectedSpecificationExports (1.8s)
+✖ [1543/1543] Building Silver.ProtectedApplicationExports (981ms)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.tools/linux-x86_64/lean/bin/lean -j2 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.silver/linux-x86_64/proof/Silver/ProtectedApplicationExports.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ProtectedApplicationExports.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ProtectedApplicationExports.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ProtectedApplicationExports.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ProtectedApplicationExports.setup.json --json
+error: Silver/ProtectedApplicationExports.lean:16:38: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  packageLoop reader text history.entry
+in the target expression
+  (match ApplicationPackageDeclarations.SpecificationStart.loop history.entry with
+    | ApplicationPackageDeclarations.SpecificationStart.returned result => result
+    | ApplicationPackageDeclarations.SpecificationStart.loop state => packageLoop reader text state) =
+    result
+
+reader : BooleanElaboration.Native.Reader
+text : Source
+info : PackageBindings.Metadata
+result : ApplicationPackageDeclarations.SpecificationResult
+history : PackageHistory reader text info result
+⊢ (match ApplicationPackageDeclarations.SpecificationStart.loop history.entry with
+    | ApplicationPackageDeclarations.SpecificationStart.returned result => result
+    | ApplicationPackageDeclarations.SpecificationStart.loop state => packageLoop reader text state) =
+    result
+Some required targets logged failures:
+- Silver.ProtectedApplicationExports
+error: build failed
+
+Lean phase build finished at 2026-12-11T18:32:42.636066+00:00; elapsed 6.769s; exit 1

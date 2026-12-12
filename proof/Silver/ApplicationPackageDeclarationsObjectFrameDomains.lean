@@ -160,4 +160,21 @@ theorem objectStep_reader_frame (reader : BooleanElaboration.Native.Reader) {tex
   ⟨(objectStep_specification_base reader valid frame framed info localObject present).typed,
     ObjectFrame.valid_state reader text frame framed info localObject present⟩
 
+
+/-- Entry policies may select a different hidden frame; the unchanged typed
+suffix preserves its complete ReaderFrame contract on every accepted result. -/
+theorem objectTyped_reader_frame (reader : BooleanElaboration.Native.Reader) {text : Source}
+    (valid : ValidText text) (original : ParserState) (info : PackageBindings.Metadata)
+    (first last colon constant : Nat) (localObject : Bool) (seed : ObjectResult)
+    (framed : seed.frame.position ≠ 0 → ReaderFrame text seed.frame)
+    (span : ValidName text first last)
+    (colonBound : ValidCursor text colon) (constantBound : ValidCursor text constant)
+    (present : (objectTyped (modelObjectCalls reader) text original info first last colon constant localObject seed).frame.position ≠ 0) :
+    ReaderFrame text
+      (objectTyped (modelObjectCalls reader) text original info first last colon constant localObject seed).frame :=
+  ⟨(objectTyped_specification_base reader valid original info first last colon constant localObject seed
+      framed colonBound constantBound present).typed,
+    ObjectFrame.typed reader text original info first last colon constant localObject seed
+      (fun live => (framed live).valid) span present⟩
+
 end Silver.ApplicationPackageDeclarations

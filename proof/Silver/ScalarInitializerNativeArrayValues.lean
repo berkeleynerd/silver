@@ -160,6 +160,6 @@ theorem physical {text : Source} (g : Mixed.Grammar text α) (check : Component 
   rw [scan_source]
   cases readAggregateValues g check n position with
   | none => rfl
-  | some out => simp only [Option.map_some, Pool.writes, List.map_map, List.any_map, Function.comp_def]
+  | some out => simp only [Option.map_some, Pool.writes, List.map_map, Function.comp_def]
 
 end Silver.ScalarFunctions.Initializers.NativeArrayValues

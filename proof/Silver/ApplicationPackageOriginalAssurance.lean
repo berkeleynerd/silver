@@ -1,5 +1,6 @@
 module
 
+public import Silver.PackageBindingsCompletionFacts
 public import Silver.ApplicationPackageOriginalAssembly
 public import Silver.ApplicationPackageRoutineInitializerEffects
 public import Silver.ApplicationSummaryAssurance
@@ -140,7 +141,7 @@ theorem package_library (library : ApplicationPackageCompletion.Library)
   have effects := package_effects library reader imports parsed valid framed typed source phases
   have checked := checked_source_library parsed.history.completions source.routines phases effects
     (original_routine_start parsed)
-  have schema := parsed.body.info.stateSchema_valid typed (Bool.and_eq_true_iff.mp parsed.complete).1
+  have schema := parsed.body.info.stateSchema_valid typed (PackageBindings.completeMetadata_valid parsed.complete)
   have safe := checkSummaryLibrary_sound schema checked.2.2 checked.1
   exact ⟨checked.1, safe.1, safe.2.2.1, checkSummaryLibraryFrom_obligations_discharge checked.1⟩
 
@@ -232,7 +233,7 @@ theorem SourceMeaning.semantic {library reader packageReaders mainLibrary mainOt
     rfl
   have inputs := package.2.1.applicationTypes (checkSummaryLibraryFrom_sameValidity SharedEnvironment.empty_sameValidity package.1)
   refine ⟨source.parsed.body.info.stateSchema_valid native.typed
-      (Bool.and_eq_true_iff.mp source.parsed.complete).1,
+      (PackageBindings.completeMetadata_valid source.parsed.complete),
     package.1, ⟨checked.functions, checked.procedures, inputs⟩, package.2.2.1, functions,
     checkSummaryLibraryFrom_validProcedures (RoutineLibrary.empty_validProcedures _) SharedEnvironment.empty_localOn
       package.2.2.1 package.1, ?_⟩
@@ -302,7 +303,7 @@ theorem SourceMeaning.initial_values {library : ApplicationPackageCompletion.Lib
   exact ⟨source.package.specification.constant_loading booleans booleanSource specValid specFrame,
     fun index inside => ApplicationPackageInitializers.BodyHistory.loaded_values booleans booleanSource library
       source.parsed.history bodyValid native.bodyFrame specTyped.1 native.typed
-      (Bool.and_eq_true_iff.mp source.parsed.complete).1 index inside,
+      (PackageBindings.completeMetadata_valid source.parsed.complete) index inside,
     source.ordered_initialization booleans booleanSource native⟩
 
 /-- The same native source interpretation supplies raw Boolean initializer

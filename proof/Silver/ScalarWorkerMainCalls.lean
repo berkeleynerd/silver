@@ -26,4 +26,17 @@ noncomputable def mainScan (w : PhysicalWorkers) (file : OriginalFile) (kind : B
   statementTail w kind file (Adapter.contextOf start) file.prefixBytes (contextOf start) (applicationOf (bodyOf start))
     .endOnly true (mainCatalog start.state info) start.state.procedures
 
+/-- The installed application caller enters the recursive worker whose basic
+branch is the full protected-call wrapper, on its actual packed-file operands. -/
+theorem statementTail_application (w : PhysicalWorkers) (invocation : OriginalFile)
+    (root : Predicate.Native.Context) (text : Source) (c : ParseContext) (input : ApplicationScan)
+    (stop : BodyStop) (required : Bool) (catalog : Visibility.Catalog) (procedures : ProcedureBindings.Metadata) :
+    let file := CatalogOperands.fileAt invocation text
+    let p := statementMachine file root (fun cat => CatalogDeclarations.lookup cat c.arrayTypes)
+    let site : ControlNative.Application.Invocation := ⟨.tail stop required, ⟨text, c, catalog, procedures⟩, input⟩
+    statementTail w .application invocation root text c input stop required catalog procedures =
+      ApplicationScanReader.transition w p
+        (ControlNative.Application.below file site (ApplicationScanReader.read w p)) site := by
+  exact ApplicationScanReader.read_eq _ _ _
+
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner

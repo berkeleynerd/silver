@@ -111,7 +111,7 @@ theorem readMatchedPackageCompletion_source {file : OriginalFile} {globals : Par
     let readers := h.sourceReaders file prior valid (packageHeader_frame valid framed typed)
     ∃ body start close, readPackage file (fun _ _ => readers) globals info prior = some body ∧
       BodyAt readers (callerAt h.context) h.frame.position body start close ∧
-      out = h.finish globals body.after (h.bodyReads body).stateReads ∧
+      out = h.finish globals body.after (h.bodyReads body) ∧
       ∀ check ∈ body.result.checks (callerAt h.context) (prior.bodies (initialState h.signature.info.stateSchema))
         (initialFlow h.context) h.item.resultDomain, check.InFragment := by
   let h := packageHeader file.prefixBytes globals info

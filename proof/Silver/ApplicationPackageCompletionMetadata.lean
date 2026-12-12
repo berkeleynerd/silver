@@ -91,9 +91,9 @@ theorem completionFooter_typed (calls : CompletionCalls) (text : Source) (global
         (calls.nameAfter text (calls.skipAt text (calls.takeToken text result.scan.position (.word "end"))))
         (.symbol ";")) result).Typed := by
       rcases itemTyped with ⟨specName, bodyName, specResult, bodyResult, specFirst, specAfter, bodyFirst, _,
-        formalFirst, count, bounds, identity, _, _⟩
+        formalFirst, count, bounds, identity, _, _, callees⟩
       exact ⟨specName, bodyName, specResult, bodyResult, specFirst, specAfter, bodyFirst, bounded,
-        formalFirst, count, bounds, identity, width.1, width.2⟩
+        formalFirst, count, bounds, identity, width.1, width.2, callees⟩
     have stored := MetadataTypes.set_routine typed (index - 1) _ updated
     rcases stored with ⟨name, bodyName, units, exports, states, routines, _, parameters,
       exportTypes, stateTypes, routineTypes, parameterTypes⟩

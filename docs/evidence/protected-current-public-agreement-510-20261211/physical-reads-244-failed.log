@@ -1,0 +1,649 @@
+Lean concurrency: 1 Lake workers, 1 threads per Lean process (1 available CPUs).
+Resource allocation: memory_mb requested=8192 actual=8192; threads requested=1 actual=1 automatic=1; workers requested=1 actual=1 automatic=1; reason: host's eight-CPU allocation; Current physical reads after checked completion stage helpers
+Lean phase build started at 2026-12-12T01:45:35.037474+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=8192 build +Silver.ProtectedCurrentPhysicalReads +Silver.AxiomAudit
+✔ [849/867] Built Silver.ScalarCallProcedureBodyNative (1.3s)
+✔ [851/867] Built Silver.ScalarInitializerMainDispatch (1.3s)
+✔ [854/867] Built Silver.ScalarInitializerMainChoices (1.3s)
+✔ [856/867] Built Silver.ScalarInitializerNativeTextObjects (1.2s)
+✔ [857/867] Built Silver.ScalarInitializerNativeBoolean (7.1s)
+✔ [858/867] Built Silver.ScalarInitializerNativeInteger (1.4s)
+✔ [859/867] Built Silver.ScalarInitializerNativeArrayObjects (1.1s)
+✔ [860/867] Built Silver.ScalarInitializerNativeTextGuards (2.1s)
+✔ [861/867] Built Silver.ScalarInitializerNativeArrayModels (1.2s)
+✔ [862/867] Built Silver.ScalarInitializerNativeArrayReads (1.1s)
+✔ [863/867] Built Silver.ScalarInitializerNativeObjectCalls (13s)
+✔ [864/873] Built Silver.ScalarInitializerOperandReading (1.3s)
+✔ [865/878] Built Silver.ScalarInitializerStoredOperandReading (1.5s)
+✔ [867/878] Built Silver.ScalarInitializerCatalogOperands (1.3s)
+✔ [876/897] Built Silver.ScalarCallProcedureObservations (9.6s)
+✔ [884/899] Built Silver.ScalarCallLocalProcedure (1.4s)
+✔ [886/899] Built Silver.ScalarInitializerMainRoutineSteps (2.9s)
+✔ [887/899] Built Silver.ScalarInitializerPhysicalArrayObject (2.1s)
+✔ [889/899] Built Silver.ScalarInitializerMainWalk (6.4s)
+✔ [890/899] Built Silver.ScalarInitializerMainSequence (1.0s)
+✔ [891/899] Built Silver.ScalarInitializerMainNativeSelection (2.4s)
+✔ [892/899] Built Silver.ScalarInitializerMainLoop (1.1s)
+✔ [893/902] Built Silver.ScalarInitializerMainPhysical (22s)
+✔ [894/902] Built Silver.ScalarInitializerMainInvocation (1.1s)
+✔ [896/907] Built Silver.ScalarInitializerMainPhysicalScan (4.7s)
+✔ [898/907] Built Silver.ScalarInitializerMainCatalog (11s)
+✔ [899/910] Built Silver.ScalarInitializerClosedPhysical (1.5s)
+✔ [903/913] Built Silver.ScalarInitializerClosedRoutineCalls (1.2s)
+✔ [921/927] Built Silver.ScalarInitializerClosedRoutineFrames (4.8s)
+✔ [922/927] Built Silver.ScalarInitializerCharacterFields (1.4s)
+✔ [924/927] Built Silver.ScalarInitializerPhysicalTextReaders (2.0s)
+✔ [925/927] Built Silver.ScalarInitializerCharacterOriginal (1.3s)
+✔ [926/941] Built Silver.ScalarInitializerCharacterInstallation (1.5s)
+✔ [939/941] Built Silver.ScalarInitializerMainOperands (1.4s)
+✔ [940/949] Built Silver.ScalarInitializerMainExecution (1.5s)
+✔ [1060/1063] Built Silver.ScalarInitializerMainExpression (1.9s)
+✔ [1061/1063] Built Silver.ScalarInitializerClosedStatementEntry (1.5s)
+✔ [1062/1086] Built Silver.ScalarInitializerClosedParameterEntry (2.7s)
+✔ [1113/1169] Built Silver.ScalarInitializerMainExpressionDeclaration (1.6s)
+✔ [1115/1169] Built Silver.ScalarInitializerClosedOutputs (1.4s)
+✔ [1116/1169] Built Silver.ScalarInitializerMainNativeValidity (8.7s)
+✔ [1119/1170] Built Silver.ScalarInitializerMainProcedureCatalog (7.4s)
+✔ [1120/1170] Built Silver.ScalarInitializerClosedOutputFrames (1.4s)
+✔ [1134/1177] Built Silver.ScalarInitializerMainReached (1.3s)
+✔ [1150/1190] Built Silver.ApplicationPackageMainImports (1.6s)
+✔ [1188/1210] Built Silver.ApplicationPackageMainIdentityImports (1.7s)
+✔ [1191/1210] Built Silver.ApplicationPackageMainDeclarationImports (1.2s)
+✔ [1193/1216] Built Silver.ApplicationPackageMainFlowImports (2.4s)
+✔ [1194/1220] Built Silver.ApplicationPackageMainDomains (1.1s)
+✔ [1197/1220] Built Silver.ApplicationPackageMainDeclarationComposition (5.0s)
+✔ [1202/1220] Built Silver.ApplicationPackageMainEntryCursors (1.5s)
+✔ [1204/1224] Built Silver.ScalarInitializerClosedStatements (1.7s)
+✔ [1206/1224] Built Silver.ScalarInitializerClosedProcedureContext (1.5s)
+✔ [1207/1224] Built Silver.ScalarInitializerMainOrdinaryFunction (2.2s)
+✔ [1209/1227] Built Silver.ScalarInitializerMainOrdinaryProcedure (2.7s)
+✔ [1211/1229] Built Silver.ScalarInitializerMainSourceReaders (1.4s)
+✔ [1215/1230] Built Silver.ScalarInitializerMainSourceFrame (5.1s)
+✔ [1221/1230] Built Silver.ScalarInitializerMainSourceExecution (1.5s)
+✔ [1224/1230] Built Silver.ScalarInitializerMainBodyEntry (1.3s)
+✔ [1225/1234] Built Silver.ScalarInitializerMainFromHeader (1.4s)
+✔ [1228/1234] Built Silver.ScalarInitializerMainStatementEntry (1.5s)
+✔ [1229/1261] Built Silver.ScalarInitializerMainDeclarationPath (1.5s)
+✔ [1259/1275] Built Silver.ScalarCallRoutineCatalogNative (1.1s)
+✔ [1266/1279] Built Silver.ScalarExpressionFunctionPackageNativeSource (2.2s)
+✔ [1268/1279] Built Silver.ScalarExpressionFunctionPackagePrefixNative (1.4s)
+✔ [1270/1279] Built Silver.ScalarExpressionFunctionPackageNativeSuccessor (1.7s)
+✔ [1272/1281] Built Silver.ScalarInitializerMainStatementTables (1.4s)
+✔ [1274/1281] Built Silver.ScalarInitializerMainStatements (1.5s)
+✔ [1275/1281] Built Silver.ScalarInitializerPackageMainResult (1.0s)
+✔ [1277/1281] Built Silver.ScalarInitializerMainRun (1.4s)
+✔ [1279/1281] Built Silver.ScalarInitializerMainObligations (1.3s)
+✔ [1280/1295] Built Silver.ScalarInitializerMainSelectedBody (1.5s)
+✔ [1288/1306] Built Silver.ApplicationPackageMainBodyDomains (1.4s)
+✔ [1290/1306] Built Silver.ApplicationPackageMainBodyComposition (3.6s)
+✔ [1295/1306] Built Silver.ScalarInitializerMainHeaderCalls (1.6s)
+✔ [1298/1306] Built Silver.ApplicationPackageMainExportFacts (2.1s)
+✔ [1299/1306] Built Silver.ApplicationPackageMainInitializerEntry (1.5s)
+✔ [1300/1306] Built Silver.ApplicationPackageMainRuntimeInitialization (9.0s)
+✔ [1301/1307] Built Silver.ScalarInitializerMainImported (1.4s)
+✔ [1302/1307] Built Silver.ScalarInitializerMainPackage (1.5s)
+✔ [1304/1307] Built Silver.ScalarInitializerPackageMainAccepted (1.5s)
+✔ [1305/1310] Built Silver.ScalarInitializerPackedExecution (1.5s)
+✔ [1306/1330] Built Silver.ScalarInitializerPackedSelectedExecution (1.4s)
+✔ [1323/1334] Built Silver.ScalarExpressionFunctionPackageNativeTables (1.7s)
+✔ [1325/1334] Built Silver.ScalarControlPackageEntry (1.5s)
+✔ [1326/1334] Built Silver.ScalarExpressionFunctionPackageNativeContracts (2.2s)
+✔ [1328/1334] Built Silver.ScalarControlPackageBlock (1.7s)
+✔ [1330/1334] Built Silver.ScalarControlPackageReturn (1.7s)
+✔ [1332/1334] Built Silver.ScalarControlPackageEnding (1.5s)
+✔ [1333/1341] Built Silver.ScalarControlPackageOutputFrame (1.8s)
+✔ [1335/1343] Built Silver.ScalarInitializerPackageStored (1.5s)
+✔ [1337/1343] Built Silver.ScalarInitializerPackageStoredSteps (1.3s)
+✔ [1339/1346] Built Silver.ScalarInitializerPackageReaders (1.4s)
+✔ [1340/1349] Built Silver.ScalarInitializerPackageObjectValues (1.3s)
+✔ [1341/1349] Built Silver.ScalarInitializerPackagePhysicalReaders (1.4s)
+✔ [1342/1349] Built Silver.ScalarInitializerPackageInstallation (1.5s)
+✔ [1344/1349] Built Silver.ScalarInitializerPackagePhysicalEffects (1.4s)
+✔ [1345/1352] Built Silver.ScalarInitializerPackageDeclarationRows (1.3s)
+✔ [1346/1352] Built Silver.ScalarInitializerPackageOriginalEffects (1.6s)
+✔ [1348/1359] Built Silver.ScalarInitializerPackageReadCoverage (1.3s)
+✔ [1349/1361] Built Silver.ScalarInitializerPackageObjectFrames (1.8s)
+✔ [1351/1361] Built Silver.ScalarInitializerPackagePhysicalRows (1.5s)
+✔ [1352/1368] Built Silver.ScalarInitializerPackageObjectPrefix (1.4s)
+✔ [1354/1368] Built Silver.ScalarInitializerPackageObjectLayout (1.5s)
+✔ [1356/1368] Built Silver.ScalarInitializerPackageDomains (1.3s)
+✔ [1357/1370] Built Silver.ScalarInitializerPackageSeedEntry (1.4s)
+✔ [1358/1373] Built Silver.ScalarInitializerPackageSuccessor (1.6s)
+✔ [1359/1375] Built Silver.ScalarInitializerPackageSeedSource (1.3s)
+✔ [1361/1375] Built Silver.ScalarInitializerPackageLocalDomains (1.4s)
+✔ [1363/1375] Built Silver.ScalarControlPackageMaskWidth (1.7s)
+✔ [1364/1375] Built Silver.ScalarInitializerPackageLocalArrays (1.5s)
+✔ [1365/1375] Built Silver.ScalarInitializerPackageLocalStep (1.6s)
+✔ [1366/1385] Built Silver.ScalarInitializerPackageLocalSequence (1.4s)
+✔ [1367/1385] Built Silver.ScalarInitializerPackageLocalExecution (1.4s)
+✔ [1368/1385] Built Silver.ScalarInitializerPackageSeedLocal (1.3s)
+✔ [1369/1393] Built Silver.ScalarControlPackageOutputSource (2.0s)
+✔ [1370/1393] Built Silver.ScalarInitializerPackageSeedInvocation (1.4s)
+✔ [1371/1393] Built Silver.ScalarControlPackageHistory (1.5s)
+✔ [1372/1393] Built Silver.ScalarControlPackageOutputSequence (1.8s)
+✔ [1373/1393] Built Silver.ScalarControlPackageLocalObject (1.9s)
+✔ [1375/1393] Built Silver.ScalarInitializerPackageBodyEntry (1.3s)
+✔ [1376/1393] Built Silver.ScalarControlPackageOutputExecution (1.5s)
+✔ [1377/1393] Built Silver.ScalarControlPackageReachedFrame (1.6s)
+✔ [1378/1395] Built Silver.ScalarControlPackageObjectOrder (1.7s)
+✔ [1379/1395] Built Silver.ScalarControlPackageInvocation (1.9s)
+✔ [1380/1395] Built Silver.ScalarControlPackageLayout (2.3s)
+✔ [1381/1395] Built Silver.ScalarExpressionFunctionPackageInvocation (1.6s)
+✔ [1382/1395] Built Silver.ScalarControlPackageOutputInvocation (1.7s)
+✔ [1383/1397] Built Silver.ScalarExpressionFunctionPackagePhysicalPrefix (1.4s)
+✔ [1384/1397] Built Silver.ScalarControlPackageOutputStorage (1.7s)
+✔ [1385/1401] Built Silver.ScalarExpressionFunctionPackageExpressionDomain (1.0s)
+✔ [1386/1401] Built Silver.ScalarControlPackageOutputAssignments (1.5s)
+✔ [1387/1401] Built Silver.ScalarExpressionFunctionPackageRoutineHistory (1.4s)
+✔ [1388/1403] Built Silver.ScalarExpressionFunctionPackageNativeHistory (1.4s)
+✔ [1389/1403] Built Silver.ScalarControlPackageStart (1.9s)
+✔ [1390/1403] Built Silver.ScalarExpressionFunctionPackageFold (1.3s)
+✔ [1392/1403] Built Silver.ScalarControlPackageResultRows (1.9s)
+✔ [1393/1403] Built Silver.ScalarControlPackageStartLocality (1.4s)
+✔ [1394/1403] Built Silver.ScalarExpressionFunctionPackageUnitHistory (1.9s)
+✔ [1395/1404] Built Silver.ScalarControlPackageTerminal (1.4s)
+✔ [1396/1404] Built Silver.ScalarExpressionFunctionPackageInitialFrame (1.7s)
+✔ [1397/1404] Built Silver.ScalarExpressionFunctionPackageRoutineFrames (1.3s)
+✔ [1398/1404] Built Silver.ScalarControlPackageTerminalLocality (1.3s)
+✔ [1400/1404] Built Silver.ScalarControlPackageRoutine (1.5s)
+✔ [1401/1408] Built Silver.ScalarControlPackageRoutineSource (1.6s)
+✔ [1402/1408] Built Silver.ScalarControlPackageLibrary (1.6s)
+✔ [1404/1408] Built Silver.ScalarControlPackageInventory (1.4s)
+✔ [1498/1517] Built Silver.ApplicationPackageCompletionLeafLibraries (1.3s)
+✔ [1535/1554] Built Silver.ScalarInitializerPackageGlobalBridge (1.3s)
+✔ [1538/1556] Built Silver.ApplicationPackageCompletionLibraries (2.6s)
+✔ [1540/1556] Built Silver.ApplicationPackageCompletionLocalImports (1.7s)
+✔ [1542/1556] Built Silver.ScalarInitializerApplicationInputs (1.2s)
+✔ [1543/1556] Built Silver.ApplicationPackageCompletionOutputImports (2.4s)
+✔ [1545/1556] Built Silver.ApplicationPackageCompletionBodyImports (3.7s)
+✔ [1546/1556] Built Silver.ApplicationPackageCompletionImports (1.8s)
+✔ [1547/1556] Built Silver.ApplicationPackageCompletionMetadata (1.9s)
+✔ [1548/1556] Built Silver.ApplicationPackageUnitDomains (1.4s)
+✔ [1549/1561] Built Silver.ScalarExpressionFunctionPackageObjectDomain (1.6s)
+✔ [1550/1561] Built Silver.ScalarExpressionFunctionPackageSpecification (1.3s)
+✔ [1552/1566] Built Silver.ScalarExpressionFunctionPackageUnitFrames (1.8s)
+✔ [1554/1571] Built Silver.ScalarExpressionFunctionPackagePrefixFold (1.3s)
+✔ [1556/1571] Built Silver.ScalarExpressionFunctionPackageRowChain (1.5s)
+✔ [1560/1571] Built Silver.ApplicationPackageDeclarationsSpecificationImports (1.4s)
+✔ [1562/1571] Built Silver.ScalarExpressionFunctionPackageUnitPrefix (2.3s)
+✔ [1564/1571] Built Silver.ApplicationPackageDeclarationsSpecificationBranchImports (1.0s)
+✔ [1565/1571] Built Silver.ScalarInitializerApplicationProgram (8.7s)
+✔ [1566/1571] Built Silver.ApplicationPackageCompletionNativeImports (1.5s)
+✔ [1567/1571] Built Silver.ApplicationPackageDeclarationsSpecificationLoopImports (7.9s)
+✔ [1568/1571] Built Silver.ApplicationPackageUnitComposition (2.6s)
+✔ [1569/1572] Built Silver.ApplicationPackageSpecificationMetadataImports (2.4s)
+✔ [1570/1572] Built Silver.ApplicationPackageUnitMetadata (1.6s)
+✔ [1607/1610] Built Silver.ScalarCallConditionNativeScalarFields (1.4s)
+✔ [1609/1626] Built Silver.ScalarCallConditionNativeScalarReading (1.4s)
+✔ [1632/1643] Built Silver.ScalarCallConditionNativeRouted (1.7s)
+✔ [1634/1643] Built Silver.ScalarCallConditionNativePhysicalRelations (1.3s)
+✔ [1635/1643] Built Silver.ScalarCallConditionNativeComplete (2.3s)
+✔ [1638/1656] Built Silver.ScalarCallConditionNativeStep (2.1s)
+✔ [1639/1657] Built Silver.ScalarCallPhysicalInputs (1.3s)
+✔ [1641/1657] Built Silver.ScalarCallPhysicalCondition (1.2s)
+✔ [1642/1657] Built Silver.ScalarCallPhysicalInteger (1.6s)
+✔ [1644/1658] Built Silver.ScalarCallPhysicalReaders (1.4s)
+✔ [1650/1668] Built Silver.ScalarInitializerMainSingle (3.8s)
+✔ [1654/1668] Built Silver.ScalarCallConditionNativePhysicalText (1.4s)
+✔ [1657/1668] Built Silver.ScalarCallPhysicalReading (1.5s)
+✔ [1658/1670] Built Silver.ScalarInitializerSingleAdapter (6.4s)
+✔ [1660/1676] Built Silver.ScalarCallPhysicalLibrary (1.4s)
+✔ [1661/1676] Built Silver.ScalarInitializerSingleShell (12s)
+✔ [1664/1679] Built Silver.ScalarInitializerHeaderPhysicalSite (1.4s)
+✔ [1665/1679] Built Silver.ScalarInitializerSingleRoute (1.6s)
+✔ [1666/1679] Built Silver.ScalarInitializerSingleFormImports (6.0s)
+✔ [1667/1679] Built Silver.ScalarInitializerSingleArgumentObjects (1.9s)
+✔ [1669/1679] Built Silver.ScalarInitializerSinglePhysicalOperands (1.4s)
+✔ [1670/1681] Built Silver.ScalarInitializerPhysicalBodySite (1.6s)
+✔ [1672/1685] Built Silver.ScalarInitializerSingleDeclarationDisjoint (4.7s)
+✔ [1673/1686] Built Silver.ScalarInitializerBodyWorkerReturns (1.3s)
+✔ [1675/1686] Built Silver.ScalarInitializerSingleExecution (1.9s)
+✔ [1678/1691] Built Silver.ScalarInitializerSingleCompile (1.6s)
+✔ [1679/1693] Built Silver.ScalarInitializerSingleSelectedExecution (1.4s)
+✔ [1680/1693] Built Silver.ScalarInitializerSingleBodyReaders (1.4s)
+✔ [1682/1694] Built Silver.ScalarInitializerBodyPhysicalFrame (1.5s)
+✔ [1684/1699] Built Silver.ScalarControlPhysicalLoopBounds (1.4s)
+✔ [1686/1699] Built Silver.ScalarControlOrdinaryPhysicalEntry (1.5s)
+✔ [1688/1699] Built Silver.ScalarControlApplicationWorkerRange (1.4s)
+✔ [1689/1703] Built Silver.ProtectedApplicationBasicFlow (1.5s)
+✔ [1691/1703] Built Silver.ScalarControlApplicationWorkerArms (1.6s)
+✔ [1692/1706] Built Silver.ScalarControlApplicationFullBasicFlow (1.5s)
+✔ [1696/1706] Built Silver.ScalarControlApplicationPhysicalBody (8.2s)
+✔ [1697/1706] Built Silver.ProtectedActionOutputSource (1.3s)
+✔ [1700/1706] Built Silver.ScalarControlApplicationFullFlow (2.1s)
+✔ [1701/1708] Built Silver.ProtectedCompletionGetters (1.3s)
+✔ [1703/1709] Built Silver.ScalarControlApplicationFullScan (2.5s)
+✔ [1708/1719] Built Silver.ProtectedPackageReaders (1.3s)
+✔ [1729/1737] Built Silver.ApplicationPackageUnitHistoryDomains (1.4s)
+✔ [1730/1737] Built Silver.ProtectedApplicationAdmissionHistory (1.0s)
+✔ [1732/1737] Built Silver.ScalarControlApplicationFullWidths (2.5s)
+✔ [1733/1737] Built Silver.ProtectedPackageReaderTypes (2.7s)
+✔ [1734/1737] Built Silver.ApplicationAdmissionPackageComposition (4.7s)
+✔ [1735/1737] Built Silver.ApplicationAdmissionPackageDomains (1.6s)
+✔ [1736/1769] Built Silver.ApplicationPackageOriginalInitialization (1.4s)
+✔ [1759/1773] Built Silver.ApplicationPackageMainSourceReading (5.2s)
+✔ [1763/1773] Built Silver.ApplicationPackageMainEntryScope (1.0s)
+✔ [1770/1782] Built Silver.ApplicationPackageMainSourceChecking (1.3s)
+✔ [1772/1785] Built Silver.ApplicationPackageOriginalValues (1.8s)
+✔ [1774/1785] Built Silver.ApplicationPackageOriginalElaborationStore (1.5s)
+✔ [1781/1792] Built Silver.ApplicationPackageUnitNativeTotal (5.4s)
+✔ [1782/1792] Built Silver.ApplicationPackageUnitNativeImports (1.3s)
+✔ [1784/1795] Built Silver.ProtectedPackageSpecificationNative (4.3s)
+✔ [1786/1797] Built Silver.ProtectedPackageSpecificationSource (751ms)
+✔ [1791/1804] Built Silver.ScalarControlPackageInstallationAgreement (1.3s)
+✔ [1793/1804] Built Silver.ApplicationPackageSourceBridge (4.0s)
+✔ [1795/1804] Built Silver.ApplicationPackageOriginalAssembly (2.5s)
+✔ [1797/1804] Built Silver.ApplicationPackageOriginalElaboration (2.5s)
+✔ [1799/1804] Built Silver.ScalarInitializerApplicationExecution (2.1s)
+✔ [1801/1804] Built Silver.ScalarExpressionFunctionPackageRowAgreement (1.6s)
+✔ [1802/1804] Built Silver.ScalarInitializerPackageInventoryAgreement (1.6s)
+✔ [1803/1805] Built Silver.ScalarInitializerApplicationReading (1.8s)
+✔ [1804/1815] Built Silver.ProtectedActionPreludeCalls (1.9s)
+✔ [1808/1815] Built Silver.ProtectedActionPreludeFrames (1.7s)
+✔ [1810/1815] Built Silver.ProtectedActionOutputInvocation (1.7s)
+✔ [1811/1815] Built Silver.ProtectedActionSeedSource (1.8s)
+✔ [1812/1815] Built Silver.ProtectedActionLocalInvocation (1.9s)
+✔ [1813/1815] Built Silver.ProtectedActionResultRows (1.7s)
+✔ [1814/1821] Built Silver.ProtectedActionPreludeSource (1.0s)
+✔ [1818/1825] Built Silver.ProtectedActionEntry (1.5s)
+✔ [1819/1825] Built Silver.ProtectedActionScan (1.3s)
+✔ [1820/1831] Built Silver.ScalarWorkerScannerCalls (1.3s)
+✔ [1821/1831] Built Silver.ProtectedCompletionPhysical (1.3s)
+✔ [1822/1835] Built Silver.ScalarWorkerStatementCalls (1.6s)
+✔ [1823/1835] Built Silver.ScalarWorkerTextStatements (1.7s)
+✔ [1824/1835] Built Silver.ScalarWorkerProcedureRows (49s)
+✔ [1825/1841] Built Silver.ScalarWorkerArrayStatements (1.5s)
+✔ [1828/1841] Built Silver.ScalarWorkerBasicStatements (1.5s)
+✔ [1829/1841] Built Silver.ProtectedCompletionReturnSource (1.6s)
+✔ [1831/1841] Built Silver.ProtectedActionPrefix (1.5s)
+✔ [1832/1843] Built Silver.ScalarWorkerBasicAcquisition (2.3s)
+✔ [1833/1843] Built Silver.ScalarControlApplicationDisabled (1.6s)
+✔ [1834/1846] Built Silver.ProtectedComponentPositions (2.8s)
+✔ [1836/1846] Built Silver.ProtectedActionCurrentScan (1.6s)
+✔ [1837/1846] Built Silver.ProtectedSpecificationExports (2.1s)
+✔ [1838/1846] Built Silver.ProtectedActionBlockSource (1.6s)
+✔ [1839/1846] Built Silver.ProtectedApplicationExports (1.6s)
+✔ [1840/1846] Built Silver.ProtectedActionReturnSource (1.7s)
+✔ [1841/1853] Built Silver.ProtectedActionEntrySources (2.4s)
+✔ [1842/1855] Built Silver.ProtectedActionRoutine (1.6s)
+✔ [1844/1856] Built Silver.ProtectedActionRoutineSource (1.7s)
+✔ [1847/1858] Built Silver.ProtectedActionLibrary (2.1s)
+✔ [1850/1862] Built Silver.ProtectedActionLibraryHistory (1.5s)
+✔ [1853/1862] Built Silver.ProtectedActionLibraryCoverage (1.6s)
+✔ [1856/1867] Built Silver.ProtectedCallablePrefix (1.5s)
+✔ [1858/1867] Built Silver.ProtectedOrdinaryStatePrefix (1.5s)
+✔ [1859/1867] Built Silver.ProtectedActionRowSources (8.4s)
+✔ [1860/1867] Built Silver.ProtectedOrdinaryRoutineSources (1.5s)
+✔ [1861/1867] Built Silver.ProtectedActionCurrentLibrary (1.6s)
+✔ [1862/1867] Built Silver.ProtectedOrdinaryObjectSources (1.5s)
+✔ [1863/1867] Built Silver.ProtectedActionSuffixLibrary (1.5s)
+✔ [1864/1870] Built Silver.ProtectedOrdinaryEntrySources (1.0s)
+✔ [1865/1870] Built Silver.ProtectedOrdinarySuffixSources (8.8s)
+✔ [1867/1870] Built Silver.ProtectedOrdinaryInitialLibrary (8.3s)
+✔ [1868/1878] Built Silver.ProtectedOrdinaryOutputSource (2.1s)
+✔ [1869/1879] Built Silver.ProtectedOrdinaryOutputSequence (1.9s)
+✔ [1872/1879] Built Silver.ProtectedOrdinaryOutputFrames (1.6s)
+✔ [1874/1879] Built Silver.ProtectedOrdinaryResultRows (1.7s)
+✔ [1875/1879] Built Silver.ProtectedGetterAssignment (1.7s)
+✔ [1876/1879] Built Silver.ProtectedOrdinaryOutputExecution (2.2s)
+✔ [1877/1879] Built Silver.ProtectedOrdinaryOutputInvocation (1.7s)
+✔ [1878/1880] Built Silver.ProtectedOrdinaryPrelude (2.2s)
+✔ [1879/1885] Built Silver.ProtectedApplicationGetterStatement (1.6s)
+✔ [1881/1889] Built Silver.ProtectedApplicationProcedureStatement (1.5s)
+✔ [1882/1889] Built Silver.ProtectedControlComposition (1.8s)
+✔ [1883/1892] Built Silver.ProtectedApplicationBasicSource (1.4s)
+✔ [1885/1892] Built Silver.ProtectedControlCompositionFrames (1.4s)
+✔ [1886/1895] Built Silver.ScalarControlApplicationFullSourceTrace (1.7s)
+✔ [1887/1895] Built Silver.ProtectedApplicationMaskEquations (1.7s)
+✔ [1888/1895] Built Silver.ScalarControlApplicationFullTailEquation (1.5s)
+✔ [1889/1899] Built Silver.ScalarControlApplicationFullWorkerTrace (1.5s)
+✔ [1890/1899] Built Silver.ProtectedControlMaskTrace (1.5s)
+✔ [1891/1901] Built Silver.ScalarControlApplicationFullArmEquation (2.4s)
+✔ [1892/1901] Built Silver.ProtectedApplicationBasicComposition (1.5s)
+✔ [1893/1903] Built Silver.ScalarControlApplicationFullStatementEquation (1.8s)
+✔ [1895/1903] Built Silver.ScalarControlApplicationFullSourceReading (1.6s)
+✔ [1896/1903] Built Silver.ScalarControlApplicationFullRebinding (1.6s)
+✔ [1897/1903] Built Silver.ScalarWorkerDeclarationCatalog (1.5s)
+✔ [1898/1903] Built Silver.ScalarControlApplicationFullSourceRange (1.5s)
+✔ [1899/1903] Built Silver.ScalarWorkerPackedBodyFamily (1.3s)
+✔ [1900/1903] Built Silver.ScalarControlApplicationFullSourceArms (1.8s)
+✔ [1901/1903] Built Silver.ScalarControlApplicationFullSourceBody (8.4s)
+✔ [1902/1912] Built Silver.ScalarControlApplicationFullBodyWorkers (1.3s)
+✔ [1907/1913] Built Silver.ScalarInitializerMainDeclarationBounds (1.6s)
+✔ [1908/1919] Built Silver.ScalarInitializerTextBoundLeaves (1.5s)
+✔ [1909/1922] Built Silver.ScalarInitializerTextSiteBounds (1.4s)
+✔ [1911/1924] Built Silver.ScalarExecutableTextFrame (1.4s)
+✔ [1912/1924] Built Silver.ScalarInitializerHeaderConditionBounds (1.4s)
+✔ [1914/1928] Built Silver.ScalarExecutableCalleeOperands (1.4s)
+✔ [1915/1930] Built Silver.ScalarInitializerHeaderPayloadBounds (1.4s)
+✔ [1916/1930] Built Silver.ScalarExecutableTextOperands (1.5s)
+✔ [1917/1931] Built Silver.ProtectedControlFootprint (1.5s)
+✔ [1918/1934] Built Silver.ProtectedControlPackageShape (1.5s)
+✔ [1919/1934] Built Silver.ScalarExecutableScalarOperands (1.4s)
+✔ [1920/1934] Built Silver.ScalarExecutableTextAssignments (1.5s)
+✔ [1921/1938] Built Silver.ScalarClosedRoutineNativeFrame (1.4s)
+✔ [1922/1938] Built Silver.ScalarCallRoutineCatalogRepresentation (1.2s)
+✔ [1923/1938] Built Silver.ScalarExecutableControlSites (1.5s)
+✔ [1924/1942] Built Silver.ProtectedControlLocality (1.6s)
+✔ [1925/1942] Built Silver.ProtectedExecutableOperands (1.5s)
+✔ [1926/1944] Built Silver.ScalarExecutableStatementBounds (1.4s)
+✔ [1927/1944] Built Silver.ProtectedOrdinaryExpressionSource (1.8s)
+✔ [1928/1944] Built Silver.ScalarExecutableBoundsRun (1.3s)
+✔ [1929/1944] Built Silver.ScalarExecutableBodySource (1.9s)
+✔ [1930/1947] Built Silver.ProtectedOrdinaryExpressionPrefix (1.8s)
+✔ [1931/1947] Built Silver.ScalarExecutableBlockBounds (1.3s)
+✔ [1932/1949] Built Silver.ScalarExecutableFullBodySource (1.6s)
+✔ [1933/1949] Built Silver.ProtectedOrdinaryExpressionNative (1.5s)
+✔ [1934/1950] Built Silver.ScalarExecutableFullBlockBounds (1.5s)
+✔ [1935/1950] Built Silver.ProtectedMainStatements (1.4s)
+✔ [1936/1951] Built Silver.ProtectedMainCurrentFrame (1.4s)
+✔ [1937/1953] Built Silver.ProtectedOrdinaryBlockSource (2.4s)
+✔ [1938/1953] Built Silver.ProtectedMainDeclarations (1.4s)
+✔ [1939/1953] Built Silver.ProtectedOrdinaryRoutineMetadata (1.5s)
+✔ [1940/1953] Built Silver.ProtectedOrdinaryTerminal (1.7s)
+✔ [1941/1953] Built Silver.ProtectedMainExecution (1.5s)
+✔ [1942/1953] Built Silver.ProtectedOrdinaryRoutine (1.6s)
+✔ [1943/1953] Built Silver.ProtectedMainPackage (1.4s)
+✔ [1944/1956] Built Silver.ProtectedOrdinaryRoutineSource (1.5s)
+✔ [1945/1956] Built Silver.ProtectedOrdinaryLibrary (1.7s)
+✔ [1946/1959] Built Silver.ScalarWorkerLoopStatements (1.4s)
+✔ [1947/1959] Built Silver.ProtectedRoutineChecks (1.5s)
+✔ [1948/1959] Built Silver.ProtectedOrdinaryLibraryHistory (1.7s)
+✔ [1949/1960] Built Silver.ScalarWorkerBodyFrame (1.3s)
+✔ [1951/1960] Built Silver.ProtectedActionInventory (1.4s)
+✔ [1952/1960] Built Silver.ProtectedOrdinaryInventory (1.5s)
+✔ [1953/1960] Built Silver.ProtectedCurrentLibrary (9.7s)
+✔ [1954/1960] Built Silver.ScalarWorkerApplicationArms (1.9s)
+✔ [1955/1964] Built Silver.ScalarWorkerApplicationBasic (1.5s)
+✔ [1956/1964] Built Silver.ScalarControlOrdinaryWorkerArms (2.2s)
+✔ [1957/1964] Built Silver.ProtectedInitialInventory (1.6s)
+✔ [1958/1964] Built Silver.ScalarWorkerApplicationScanner (2.3s)
+✔ [1959/1967] Built Silver.ScalarControlOrdinaryWorkerSequence (1.6s)
+✔ [1960/1967] Built Silver.ProtectedCurrentInventory (1.9s)
+✔ [1961/1967] Built Silver.ScalarControlOrdinaryWorkerBody (4.3s)
+✔ [1962/1967] Built Silver.ScalarWorkerApplicationFullArms (2.2s)
+✔ [1963/1967] Built Silver.ScalarWorkerOrdinaryScanner (3.1s)
+✔ [1964/1967] Built Silver.ScalarWorkerApplicationFullScanner (1.8s)
+✔ [1965/1968] Built Silver.ScalarWorkerMainCalls (1.3s)
+✔ [1966/1968] Built Silver.ProtectedMainWorkers (1.4s)
+✔ [1967/1970] Built Silver.ScalarWorkerDeclarationOperands (1.7s)
+✔ [1968/1978] Built Silver.ScalarExecutableCalleeOutput (1.7s)
+✔ [1969/1978] Built Silver.ScalarExecutableCalleeBlocks (2.6s)
+✔ [1970/1980] Built Silver.ScalarInitializerHeaderBoundTrace (1.7s)
+✔ [1971/1981] Built Silver.ScalarInitializerExpressionWorker (1.9s)
+✔ [1972/1981] Built Silver.ScalarInitializerMainHeaderSites (1.6s)
+✔ [1973/1982] Built Silver.ScalarWorkerStaticBounds (4.6s)
+✔ [1974/1982] Built Silver.ScalarWorkerDeclarationText (2.6s)
+✔ [1975/1982] Built Silver.ScalarExecutableCalleeLocals (3.8s)
+✔ [1976/1983] Built Silver.ScalarWorkerDeclarationArrays (1.3s)
+✔ [1977/1988] Built Silver.ScalarExecutableCalleeResults (2.5s)
+✔ [1979/1991] Built Silver.ScalarExecutableMainCallees (1.5s)
+✔ [1981/1991] Built Silver.ScalarInitializerHeaderExpressionWorkers (1.4s)
+✔ [1983/1992] Built Silver.ScalarInitializerPhysicalHeaderWalk (1.4s)
+✔ [1984/1995] Built Silver.ScalarInitializerClosedLocalWorkers (1.4s)
+✔ [1986/1997] Built Silver.ScalarWorkerDeclarationClosed (1.6s)
+✔ [1987/1997] Built Silver.ScalarWorkerStaticArrayHeaders (1.2s)
+✔ [1988/2002] Built Silver.ScalarInitializerSingleWorkerBody (1.7s)
+✔ [1989/2002] Built Silver.ScalarWorkerDeclarationCalls (1.3s)
+✔ [1990/2006] Built Silver.ScalarInitializerClosedBodyWorkers (1.5s)
+✔ [1991/2006] Built Silver.ScalarWorkerPackedReplay (890ms)
+✔ [1992/2006] Built Silver.ScalarWorkerDeclarationRoutineInputs (1.5s)
+✔ [1993/2006] Built Silver.ScalarWorkerDeclarationScan (1.7s)
+✔ [1994/2006] Built Silver.ScalarWorkerClosedScanner (1.4s)
+✔ [1995/2007] Built Silver.ProtectedApplicationMainHistory (1.7s)
+✔ [1996/2007] Built Silver.ScalarWorkerDeclarationRoutineFrames (2.5s)
+✔ [1997/2007] Built Silver.ScalarWorkerDeclarationEntry (1.4s)
+✔ [1998/2011] Built Silver.ProtectedComponentInitializerChecks (1.3s)
+✔ [1999/2011] Built Silver.ScalarWorkerDeclarationProcedure (6.3s)
+✔ [2000/2013] Built Silver.ScalarWorkerDeclarationFunction (5.1s)
+✔ [2001/2013] Built Silver.ProtectedOrderedInitialValues (2.0s)
+✔ [2002/2015] Built Silver.ScalarWorkerDeclarationReaders (1.6s)
+✔ [2004/2015] Built Silver.ProtectedPublicInitialValues (1.0s)
+✔ [2005/2015] Built Silver.ProtectedMainWorkerDeclarations (1.5s)
+✔ [2006/2015] Built Silver.ScalarExecutableMainBounds (1.5s)
+✔ [2007/2018] Built Silver.ProtectedComponentInitialValues (2.0s)
+✔ [2008/2018] Built Silver.ProtectedMainWorkerCalls (1.5s)
+✔ [2009/2018] Built Silver.ProtectedMainBounds (1.4s)
+✔ [2010/2019] Built Silver.ScalarInitializerPackedCatalogues (1.5s)
+✔ [2011/2019] Built Silver.ProtectedCurrentMain (1.6s)
+✔ [2012/2019] Built Silver.ScalarInitializerPackedFunctionWrites (1.8s)
+✔ [2013/2022] Built Silver.ScalarInitializerClosedFunctionWorkers (2.7s)
+✔ [2014/2022] Built Silver.ProtectedCurrentReading (2.0s)
+✔ [2015/2022] Built Silver.ScalarInitializerPackedReaderDeclarations (1.4s)
+✔ [2016/2022] Built Silver.ScalarInitializerClosedOutputWorkers (1.4s)
+✔ [2017/2022] Built Silver.ProtectedPackageInitialValues (2.3s)
+✔ [2018/2022] Built Silver.ProtectedCurrentProgram (4.6s)
+✔ [2019/2022] Built Silver.ScalarInitializerClosedProcedureWorkers (2.2s)
+✔ [2020/2022] Built Silver.ScalarInitializerCurrentTools (1.8s)
+✔ [2021/2027] Built Silver.ScalarInitializerHeaderRoutineWorkers (3.3s)
+✔ [2022/2027] Built Silver.ScalarWorkerPackageGlobalClassifier (3.6s)
+✔ [2023/2027] Built Silver.ScalarWorkerPackageGlobalBooleanClassifier (3.6s)
+✔ [2024/2028] Built Silver.ScalarWorkerPackageGlobalScope (1.5s)
+✔ [2025/2029] Built Silver.ProtectedPhysicalSpecificationDomains (5.1s)
+✔ [2026/2029] Built Silver.ProtectedCurrentHistoryAgreement (1.7s)
+✔ [2027/2029] Built Silver.ProtectedPhysicalUnitDomains (3.2s)
+✔ [2028/2036] Built Silver.ProtectedRoutineAgreement (1.6s)
+✔ [2029/2036] Built Silver.ScalarInitializerLocalRoutineAgreement (1.1s)
+✔ [2030/2037] Built Silver.ProtectedInitializerAgreement (1.5s)
+✔ [2031/2038] Built Silver.ScalarInitializerMainDeclarationAgreement (2.1s)
+✔ [2032/2040] Built Silver.ScalarInitializerApplicationBoundary (1.4s)
+✔ [2033/2040] Built Silver.ProtectedMainReadingAgreement (1.4s)
+✔ [2034/2041] Built Silver.ScalarInitializerApplicationScratch (1.7s)
+✔ [2035/2041] Built Silver.ApplicationPackageProcedureStorage (1.2s)
+✔ [2036/2042] Built Silver.ProtectedCurrentReadingAgreement (1.6s)
+✔ [2037/2042] Built Silver.ScalarInitializerPackedNativeCalls (11s)
+✔ [2038/2044] Built Silver.ScalarInitializerCurrentToolAgreement (1.7s)
+✔ [2040/2044] Built Silver.ProtectedPackedOuter (3.6s)
+✔ [2042/2048] Built Silver.ScalarInitializerPackedToolAssurance (1.6s)
+✔ [2055/2063] Built Silver.ScalarInitializerPackedCalleeLocals (1.4s)
+✔ [2056/2063] Built Silver.ScalarInitializerPackedObjectSite (1.5s)
+✔ [2057/2068] Built Silver.ScalarInitializerPackedContext (1.8s)
+✔ [2058/2068] Built Silver.ScalarInitializerPackedObjectCalls (1.8s)
+✔ [2059/2068] Built Silver.ScalarInitializerPackedMainHeaders (1.8s)
+✔ [2060/2068] Built Silver.ScalarInitializerPackedOperands (1.7s)
+✔ [2061/2068] Built Silver.ScalarInitializerPackedOutputReaders (1.6s)
+✔ [2062/2068] Built Silver.ScalarWorkerPackageCompletionReader (1.5s)
+✔ [2063/2068] Built Silver.ScalarInitializerPackedBodyWorkers (1.8s)
+✔ [2064/2068] Built Silver.ScalarInitializerPackedExpressionSite (1.7s)
+✔ [2066/2073] Built Silver.ScalarInitializerPackedOrdinaryReaders (1.5s)
+✔ [2067/2073] Built Silver.ScalarInitializerPackedRoutineWorkers (2.1s)
+✔ [2068/2073] Built Silver.ScalarInitializerPackedCalleeInstallation (1.8s)
+✔ [2070/2073] Built Silver.ProtectedPhysicalCompletion (46s)
+✔ [2071/2073] Built Silver.ScalarInitializerPackedCallees (1.0s)
+✔ [2072/2073] Built Silver.ScalarInitializerPackedObjectWalk (2.5s)
+✖ [2073/2073] Building Silver.ProtectedCurrentPhysicalReads (2.9s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M8192 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/Silver/ProtectedCurrentPhysicalReads.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ProtectedCurrentPhysicalReads.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ProtectedCurrentPhysicalReads.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ProtectedCurrentPhysicalReads.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ProtectedCurrentPhysicalReads.setup.json --json
+error: Silver/ProtectedCurrentPhysicalReads.lean:161:50: Application type mismatch: The argument
+  size
+has type
+  ValidText (sources.prefix ApplicationUnits.UnitKind.packageBody)
+but is expected to have type
+  ValidText (OriginalFile.prefixBytes ?m.231)
+in the application
+  ActionSource.header_local_frames size
+error: Silver/ProtectedCurrentPhysicalReads.lean:164:41: Application type mismatch: The argument
+  reading.valid
+has type
+  sources.Valid
+but is expected to have type
+  OriginalFile.Valid ?m.314
+in the application
+  installationWorkers ctx.physical reading.valid
+error: Silver/ProtectedCurrentPhysicalReads.lean:196:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Completion.step (expression (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody))
+        (PackageReaders.completionCalls (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody) ⋯
+          ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary)).read
+    (sources.prefix ApplicationUnits.UnitKind.packageBody) row.before row.info
+in the target expression
+  (Completion.run (expression file)
+          (PackageReaders.completionCalls file ⋯ ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary)
+          file.prefixBytes row.before row.info).globals.position ≠
+    0
+
+ctx : Context
+sources : ApplicationUnits.Bundle
+reading : Reading ctx sources
+saved : PackageBindings.Metadata
+inner : ParserState
+rows : List BodyFrame.OperationRow
+ended : CompletionResult
+entry :
+  BodyFrame.Entry (sources.prefix ApplicationUnits.UnitKind.packageBody) reading.program.actionOuter.globals
+    reading.program.actionOuter.info saved inner
+history :
+  BodyFrame.Completions
+    (Completion.step (expression (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody))
+      (PackageReaders.completionCalls (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody) ⋯
+        ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary))
+    (sources.prefix ApplicationUnits.UnitKind.packageBody) inner saved rows ended
+live : ended.globals.position ≠ 0
+row : BodyFrame.OperationRow
+member : row ∈ rows
+i : ActionRuntime.Installation
+env : Statements.Environment
+source :
+  i.Original (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody)
+    (PackageReaders.completionCalls (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody) ⋯
+      ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary)
+    (ordinaryCalls (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody) ⋯ ctx.booleans.condition
+      ctx.imports.cells ctx.imports.ordinary)
+    row (sources.prefix ApplicationUnits.UnitKind.packageSpecification) reading.program.specification
+    reading.original.inventory.specified.seeds env
+file : OriginalFile := OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody
+size : ValidText (sources.prefix ApplicationUnits.UnitKind.packageBody)
+original :
+  ActionSource.RoutineSources (sources.prefix ApplicationUnits.UnitKind.packageSpecification)
+    reading.program.specification.exports.scalarNames (sources.prefix ApplicationUnits.UnitKind.packageBody) row.before
+    row.info
+zero : saved.completed = 0
+inside : row.info.completed < row.info.protectedRoutineCount
+selected :
+  row.result =
+    (Completion.step (expression (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody))
+          (PackageReaders.completionCalls (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody) ⋯
+            ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary)).read
+      (sources.prefix ApplicationUnits.UnitKind.packageBody) row.before row.info
+progress : row.before.position < row.result.globals.position
+right✝ : row.result.info.completed = row.info.completed + 1
+operation :
+  Completion.Operation (expression (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody))
+    (PackageReaders.completionCalls (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody) ⋯
+      ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary)
+    (sources.prefix ApplicationUnits.UnitKind.packageBody) row
+⊢ (Completion.run (expression file)
+          (PackageReaders.completionCalls file ⋯ ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary)
+          file.prefixBytes row.before row.info).globals.position ≠
+    0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    expression file
+  has type
+    Source → ParseContext → Nat → FunctionTypeResult → Visibility.Catalog → NativeInput.Result
+  but is expected to have type
+    RunExpression
+  in the application
+    Completion.run (expression file)
+error: Silver/ProtectedCurrentPhysicalReads.lean:186:44: unsolved goals
+ctx : Context
+sources : ApplicationUnits.Bundle
+reading : Reading ctx sources
+saved : PackageBindings.Metadata
+inner : ParserState
+rows : List BodyFrame.OperationRow
+ended : CompletionResult
+entry :
+  BodyFrame.Entry (sources.prefix ApplicationUnits.UnitKind.packageBody) reading.program.actionOuter.globals
+    reading.program.actionOuter.info saved inner
+history :
+  BodyFrame.Completions
+    (Completion.step (expression (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody))
+      (PackageReaders.completionCalls (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody) ⋯
+        ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary))
+    (sources.prefix ApplicationUnits.UnitKind.packageBody) inner saved rows ended
+live : ended.globals.position ≠ 0
+row : BodyFrame.OperationRow
+member : row ∈ rows
+i : ActionRuntime.Installation
+env : Statements.Environment
+source :
+  i.Original (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody)
+    (PackageReaders.completionCalls (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody) ⋯
+      ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary)
+    (ordinaryCalls (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody) ⋯ ctx.booleans.condition
+      ctx.imports.cells ctx.imports.ordinary)
+    row (sources.prefix ApplicationUnits.UnitKind.packageSpecification) reading.program.specification
+    reading.original.inventory.specified.seeds env
+file : OriginalFile := OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody
+size : ValidText (sources.prefix ApplicationUnits.UnitKind.packageBody)
+original :
+  ActionSource.RoutineSources (sources.prefix ApplicationUnits.UnitKind.packageSpecification)
+    reading.program.specification.exports.scalarNames (sources.prefix ApplicationUnits.UnitKind.packageBody) row.before
+    row.info
+zero : saved.completed = 0
+inside : row.info.completed < row.info.protectedRoutineCount
+selected :
+  row.result =
+    (Completion.step (expression (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody))
+          (PackageReaders.completionCalls (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody) ⋯
+            ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary)).read
+      (sources.prefix ApplicationUnits.UnitKind.packageBody) row.before row.info
+progress : row.before.position < row.result.globals.position
+right✝ : row.result.info.completed = row.info.completed + 1
+operation :
+  Completion.Operation (expression (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody))
+    (PackageReaders.completionCalls (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody) ⋯
+      ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary)
+    (sources.prefix ApplicationUnits.UnitKind.packageBody) row
+positive :
+  (Completion.run (expression file)
+          (PackageReaders.completionCalls file ⋯ ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary)
+          file.prefixBytes row.before row.info).globals.position ≠
+    0
+header : ActionSource.HeaderSource (sources.prefix ApplicationUnits.UnitKind.packageBody) row.before row.info
+start : (sources.units ApplicationUnits.UnitKind.packageBody).first ≤ row.before.position
+⊢ InstallationWorkers ctx.physical.toPhysicalWorkers (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody)
+    ⋯ ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary
+    (ExpressionFunctions.packageHeader (sources.prefix ApplicationUnits.UnitKind.packageBody) row.before row.info)
+    i.locals i.ready ⋯
+error: Silver/ProtectedCurrentPhysicalReads.lean:225:2: `dsimp` made no progress
+error: Silver/ProtectedCurrentPhysicalReads.lean:435:41: Application type mismatch: The argument
+  source
+has type
+  RoutineRead
+of sort `Type` but is expected to have type
+  OrdinaryRuntime.Installation.Original ?m.33 ctx.physical.toPhysicalWorkers
+    (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody)
+    (PackageReaders.completionCalls (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody) ⋯
+      ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary)
+    (ControlNative.PackageBody.ordinaryCalls (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody) ⋯
+      ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary)
+    (RoutineRead.before ?m.31).globals (RoutineRead.before ?m.31).info
+    (sources.prefix ApplicationUnits.UnitKind.packageSpecification) reading.program.specification
+    reading.original.inventory.specified.seeds ?m.34 (RoutineRead.result ?m.31)
+of sort `Prop` in the application
+  ordinaryWorkers reading ?m.32 source
+error: Silver/ProtectedCurrentPhysicalReads.lean:435:34: Application type mismatch: The argument
+  member
+has type
+  List.length (OriginalFile.packed sources ApplicationUnits.UnitKind.packageBody).prefixBytes ≤ maxSourceLength
+but is expected to have type
+  ?m.31 ∈ reading.program.sourceSuffix.rows
+in the application
+  @ordinaryWorkers ctx sources reading ?m.31 member
+error: Silver/ProtectedCurrentPhysicalReads.lean:437:32: Application type mismatch: The argument
+  entry
+has type
+  PackageBindings.Metadata
+of sort `Type` but is expected to have type
+  BodyFrame.Entry (sources.prefix ApplicationUnits.UnitKind.packageBody) reading.program.actionOuter.globals
+    reading.program.actionOuter.info ?m.61 ?m.62
+of sort `Prop` in the application
+  actionWorkers reading entry
+Some required targets logged failures:
+- Silver.ProtectedCurrentPhysicalReads
+error: build failed
+
+Lean phase build finished at 2026-12-12T02:03:33.940311+00:00; elapsed 1078.903s; exit 1
+check_lean: Lean check failed; see /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/lean-focused.log

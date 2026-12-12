@@ -21,7 +21,9 @@ def bodyContext (h : PackageHeader) (s : InitializationFrame) : ParseContext :=
 def input (h : PackageHeader) (s : InitializationFrame) : ApplicationScan :=
   {scan := bodyFor ⟨s.frame, s.initialized, false⟩ (decide (h.item.kind = .procedure))
    allowProcedureCalls := decide (h.item.kind = .procedure)
-   reads := s.reads}
+   reads := s.reads
+   directCallees := PackageBindings.unionCallees s.frame.directCallees s.prefixCallees
+   acquiresProtected := s.prefixAcquires}
 
 theorem bodyContext_function {h : PackageHeader} (s : InitializationFrame) (kind : h.item.kind = .function) :
     bodyContext h s = context s := by

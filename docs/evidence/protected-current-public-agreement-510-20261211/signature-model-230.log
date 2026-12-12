@@ -1,0 +1,194 @@
+Lean concurrency: 1 Lake workers, 1 threads per Lean process (1 available CPUs).
+Resource allocation: memory_mb requested=8192 actual=8192; threads requested=1 actual=1 automatic=1; workers requested=1 actual=1 automatic=1; reason: host's eight-CPU allocation; complete Current signature source entry semantics
+Lean phase build started at 2026-12-12T01:09:25.519893+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=8192 build +Silver.ProtectedSignatureNative +Silver.AxiomAudit
+✔ [171/183] Built Silver.ApplicationPackageDeclarationsSignatureNative (7.2s)
+✔ [174/183] Built Silver.ApplicationPackageDeclarationsSignatureEquations (5.8s)
+✔ [175/183] Built Silver.ApplicationPackageDeclarationsSignatureFinish (4.9s)
+✔ [176/183] Built Silver.ApplicationPackageDeclarationsSignatureSlots (10s)
+✔ [177/183] Built Silver.ApplicationPackageDeclarationsSignatureStorage (1.7s)
+✔ [178/183] Built Silver.ApplicationPackageDeclarationsSignatureMode (2.4s)
+✔ [179/183] Built Silver.ApplicationPackageDeclarationsSignatureName (1.2s)
+✔ [180/183] Built Silver.ApplicationPackageDeclarationsSignatureIteration (12s)
+✔ [181/183] Built Silver.ApplicationPackageDeclarationsSignatureLoopSimulation (965ms)
+✔ [182/183] Built Silver.ApplicationPackageDeclarationsSignatureSimulation (1.2s)
+✖ [183/183] Building Silver.ProtectedSignatureNative (407s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M8192 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/Silver/ProtectedSignatureNative.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ProtectedSignatureNative.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ProtectedSignatureNative.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ProtectedSignatureNative.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ProtectedSignatureNative.setup.json --json
+error: Silver/ProtectedSignatureNative.lean:77:2: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (2000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: Silver/ProtectedSignatureNative.lean:83:2: (deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: Silver/ProtectedSignatureNative.lean:89:2: (deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: Silver/ProtectedSignatureNative.lean:110:19: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  List.foldl (Declaration.eval (functions ?calls ?fresh)) (inputLocals ?prior ?source ?outer ?info ?completing ?member)
+    body.declarations Ty.truth "protected_member"
+in the target expression
+  Statement.eval
+      (selected calls fresh
+          (List.foldl (Declaration.eval (functions calls fresh)) (inputLocals prior source outer info completing member)
+            SignatureNative.body.declarations Ty.truth "protected_member")).get
+      procedures backing
+      (List.foldl (Declaration.eval (functions calls fresh)) (inputLocals prior source outer info completing member)
+        SignatureNative.body.declarations)
+      (fun current =>
+        match SignatureNative.body.guarded with
+        | none =>
+          ∃ terminal,
+            LoopExec (SignatureNative.body.iteration.step (functions calls fresh) procedures backing) current terminal ∧
+              match terminal with
+              | Transfer.returned stored => result stored
+              | Transfer.exited stored =>
+                Statement.eval (functions calls fresh) procedures backing stored result result (fun x => False)
+                  SignatureNative.body.finish
+              | Transfer.next x => False
+        | some (test, before) =>
+          if Expr.eval (functions calls fresh) current test = true then
+            Statement.eval (functions calls fresh) procedures backing current
+              (fun current =>
+                ∃ terminal,
+                  LoopExec (SignatureNative.body.iteration.step (functions calls fresh) procedures backing) current
+                      terminal ∧
+                    match terminal with
+                    | Transfer.returned stored => result stored
+                    | Transfer.exited stored =>
+                      Statement.eval (functions calls fresh) procedures backing stored result result (fun x => False)
+                        SignatureNative.body.finish
+                    | Transfer.next x => False)
+              result (fun x => False) before
+          else
+            Statement.eval (functions calls fresh) procedures backing current result result (fun x => False)
+              SignatureNative.body.finish)
+      result (fun x => False) SignatureNative.entry =
+    Statement.eval (selected calls fresh member).get procedures backing
+      (List.foldl (Declaration.eval (selected calls fresh member).get)
+        (inputLocals prior source outer info completing member) SignatureNative.body.declarations)
+      (fun current =>
+        match SignatureNative.body.guarded with
+        | none =>
+          ∃ terminal,
+            LoopExec (SignatureNative.body.iteration.step (selected calls fresh member).get procedures backing) current
+                terminal ∧
+              match terminal with
+              | Transfer.returned stored => result stored
+              | Transfer.exited stored =>
+                Statement.eval (selected calls fresh member).get procedures backing stored result result
+                  (fun x => False) SignatureNative.body.finish
+              | Transfer.next x => False
+        | some (test, before) =>
+          if Expr.eval (selected calls fresh member).get current test = true then
+            Statement.eval (selected calls fresh member).get procedures backing current
+              (fun current =>
+                ∃ terminal,
+                  LoopExec (SignatureNative.body.iteration.step (selected calls fresh member).get procedures backing)
+                      current terminal ∧
+                    match terminal with
+                    | Transfer.returned stored => result stored
+                    | Transfer.exited stored =>
+                      Statement.eval (selected calls fresh member).get procedures backing stored result result
+                        (fun x => False) SignatureNative.body.finish
+                    | Transfer.next x => False)
+              result (fun x => False) before
+          else
+            Statement.eval (selected calls fresh member).get procedures backing current result result (fun x => False)
+              SignatureNative.body.finish)
+      result (fun x => False) SignatureNative.body.entry
+
+calls : Calls
+fresh : Fresh
+procedures : ProcedureCalls
+backing : Backing
+prior : Locals
+source : Source
+outer : ParserState
+info : PackageBindings.Metadata
+completing member : Bool
+result : Locals → Prop
+steps :
+  Statement.step iteration (functions calls fresh) procedures backing =
+    Statement.step iteration (selected calls fresh member).get procedures backing
+⊢ Statement.eval
+      (selected calls fresh
+          (List.foldl (Declaration.eval (functions calls fresh)) (inputLocals prior source outer info completing member)
+            SignatureNative.body.declarations Ty.truth "protected_member")).get
+      procedures backing
+      (List.foldl (Declaration.eval (functions calls fresh)) (inputLocals prior source outer info completing member)
+        SignatureNative.body.declarations)
+      (fun current =>
+        match SignatureNative.body.guarded with
+        | none =>
+          ∃ terminal,
+            LoopExec (SignatureNative.body.iteration.step (functions calls fresh) procedures backing) current terminal ∧
+              match terminal with
+              | Transfer.returned stored => result stored
+              | Transfer.exited stored =>
+                Statement.eval (functions calls fresh) procedures backing stored result result (fun x => False)
+                  SignatureNative.body.finish
+              | Transfer.next x => False
+        | some (test, before) =>
+          if Expr.eval (functions calls fresh) current test = true then
+            Statement.eval (functions calls fresh) procedures backing current
+              (fun current =>
+                ∃ terminal,
+                  LoopExec (SignatureNative.body.iteration.step (functions calls fresh) procedures backing) current
+                      terminal ∧
+                    match terminal with
+                    | Transfer.returned stored => result stored
+                    | Transfer.exited stored =>
+                      Statement.eval (functions calls fresh) procedures backing stored result result (fun x => False)
+                        SignatureNative.body.finish
+                    | Transfer.next x => False)
+              result (fun x => False) before
+          else
+            Statement.eval (functions calls fresh) procedures backing current result result (fun x => False)
+              SignatureNative.body.finish)
+      result (fun x => False) SignatureNative.entry =
+    Statement.eval (selected calls fresh member).get procedures backing
+      (List.foldl (Declaration.eval (selected calls fresh member).get)
+        (inputLocals prior source outer info completing member) SignatureNative.body.declarations)
+      (fun current =>
+        match SignatureNative.body.guarded with
+        | none =>
+          ∃ terminal,
+            LoopExec (SignatureNative.body.iteration.step (selected calls fresh member).get procedures backing) current
+                terminal ∧
+              match terminal with
+              | Transfer.returned stored => result stored
+              | Transfer.exited stored =>
+                Statement.eval (selected calls fresh member).get procedures backing stored result result
+                  (fun x => False) SignatureNative.body.finish
+              | Transfer.next x => False
+        | some (test, before) =>
+          if Expr.eval (selected calls fresh member).get current test = true then
+            Statement.eval (selected calls fresh member).get procedures backing current
+              (fun current =>
+                ∃ terminal,
+                  LoopExec (SignatureNative.body.iteration.step (selected calls fresh member).get procedures backing)
+                      current terminal ∧
+                    match terminal with
+                    | Transfer.returned stored => result stored
+                    | Transfer.exited stored =>
+                      Statement.eval (selected calls fresh member).get procedures backing stored result result
+                        (fun x => False) SignatureNative.body.finish
+                    | Transfer.next x => False)
+              result (fun x => False) before
+          else
+            Statement.eval (selected calls fresh member).get procedures backing current result result (fun x => False)
+              SignatureNative.body.finish)
+      result (fun x => False) SignatureNative.body.entry
+error: Silver/ProtectedSignatureNative.lean:125:4: `simp` failed: maximum number of steps exceeded
+Some required targets logged failures:
+- Silver.ProtectedSignatureNative
+error: build failed
+
+Lean phase build finished at 2026-12-12T01:17:06.099227+00:00; elapsed 460.579s; exit 1
+check_lean: Lean check failed; see /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/lean-focused.log

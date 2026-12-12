@@ -1,40 +1,32 @@
 module
 
 public import Silver.ScalarInitializerCurrentTools
-public import Silver.ScalarInitializerApplicationObservations
+public import Silver.ProtectedCurrentReadingAgreement
+public import Silver.ProtectedInitializerAgreement
 
 @[expose] public section
 
 namespace Silver.ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools
 open Predicate Occurrence.Mixed ExpressionFunctions
 
-theorem Reading.observations_of_bodies {context : Context} {sources : ApplicationUnits.Bundle}
-    (routines : PackageNative.BodyAgreement (.packed sources .packageBody))
-    (locals : Ordinary.LocalBodyAgreement (.packed sources .mainBody))
-    (body : MainBlockAgreement (.packed sources .mainBody))
+/-- The Current source histories determine every package installation, Main
+body and initializer check, for all independent readings of the same bundle. -/
+theorem Reading.observations {context : Context} {sources : ApplicationUnits.Bundle}
     (one two : Reading context sources) :
     one.checks = two.checks ∧
       (∀ raw, (one.original.runtime raw).effects = (two.original.runtime raw).effects) ∧
-      ∀ environment, one.observe environment = two.observe environment :=
-  Program.Reading.observations_of_bodies routines locals body one.original two.original
+      ∀ environment, one.observe environment = two.observe environment := by
+  rcases one with ⟨represented, accepted, valid, program, original, initialization⟩
+  rcases two with ⟨represented', accepted', valid', program', original', initialization'⟩
+  cases program.unique program'
+  cases original.unique original'
+  have components := (initialization Bindings.emptyValues [] true).specificationValues.componentChecks_unique
+    (initialization' Bindings.emptyValues [] true).specificationValues
+  exact ⟨congrArg (fun checks => checks ++ original.checks) components, fun _ => rfl, fun _ => rfl⟩
 
-/-- The model's consistency obligation is reduced to the three concrete body
-reader families on valid original Bundles. The authoritative endpoint supplies
-these facts from native dispatch traces, not from a trusted tool contract. -/
-theorem readings_agree_of_bodies (context : Context)
-    (routines : ∀ sources : ApplicationUnits.Bundle, sources.Valid → PackageNative.BodyAgreement (.packed sources .packageBody))
-    (locals : ∀ sources : ApplicationUnits.Bundle, sources.Valid → Ordinary.LocalBodyAgreement (.packed sources .mainBody))
-    (body : ∀ sources : ApplicationUnits.Bundle, sources.Valid → MainBlockAgreement (.packed sources .mainBody)) : ReadingsAgree context := by
+theorem readings_agree (context : Context) : ReadingsAgree context := by
   intro sources one two
-  have agreement := Reading.observations_of_bodies (routines sources one.program.valid)
-    (locals sources one.program.valid) (body sources one.program.valid) one two
+  have agreement := one.observations two
   exact ⟨agreement.1, agreement.2.2⟩
-
-theorem model_tool_contract_of_bodies (context : Context)
-    (routines : ∀ sources : ApplicationUnits.Bundle, sources.Valid → PackageNative.BodyAgreement (.packed sources .packageBody))
-    (locals : ∀ sources : ApplicationUnits.Bundle, sources.Valid → Ordinary.LocalBodyAgreement (.packed sources .mainBody))
-    (body : ∀ sources : ApplicationUnits.Bundle, sources.Valid → MainBlockAgreement (.packed sources .mainBody)) :
-    ToolContract context (modelTools context) :=
-  model_tool_contract_of_agreement context (readings_agree_of_bodies context routines locals body)
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools

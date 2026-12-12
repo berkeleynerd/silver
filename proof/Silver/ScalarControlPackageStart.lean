@@ -27,6 +27,17 @@ structure Initialization.Original (code : Initialization) (file : OriginalFile) 
   visible : LocalFrame h.signature.info.states (chosen true h.signature.info (formalIndices h.item))
     (begun c file.prefixBytes locals).frame
   bounded : (begun c file.prefixBytes locals).frame.position ≤ file.prefixBytes.length + 1
+  callees : locals.frame.directCallees = packageInitializerCallees h.frame.directCallees code.declarations
+  outputCallees : ready.prefixCallees = outputPrefixCallees emptyRoutineSet code.outputs
+  frameCallees : ready.frame.directCallees = locals.frame.directCallees
+
+theorem Initialization.Original.input_callees {code file c h locals ready text last seeds p schema}
+    (source : Original code file c h locals ready text last seeds p schema) :
+    (input h ready).directCallees = unionCallees
+      (packageInitializerCallees h.frame.directCallees code.declarations)
+      (outputPrefixCallees emptyRoutineSet code.outputs) := by
+  change unionCallees ready.frame.directCallees ready.prefixCallees = _
+  rw [source.frameCallees, source.callees, source.outputCallees]
 
 theorem Initialization.Original.unique {a b file c h locals ready text last seeds p schema}
     (one : Original a file c h locals ready text last seeds p schema)
@@ -130,9 +141,9 @@ theorem invocation_start {file : OriginalFile} {length reader cells base globals
           state.Fits (context ready) (layout file.prefixBytes.length h.signature.info (context ready)) info.stateSchema (initialFlow (context ready)) := by
   let h := packageHeader file.prefixBytes globals info
   let s := begun (ordinaryCalls file length reader cells base) file.prefixBytes locals
-  obtain ⟨decls', _, sourceRows, formed, _, dischargedLocals, shapes, localReads, localsRan⟩ :=
+  obtain ⟨decls', _, sourceRows, formed, _, dischargedLocals, shapes, localReads, localCallees, localsRan⟩ :=
     invocation_locals specified specValid specFrame specOrder specEmpty valid size history prior noLocals schemaValid started room signed present decls
-  obtain ⟨rows, evaluated, source, installed, checkedRows, carried, readRows, dischargedRows, evalRows⟩ :=
+  obtain ⟨rows, evaluated, source, installed, checkedRows, carried, readRows, outputCallees, frameCallees, dischargedRows, evalRows⟩ :=
     invocation_outputs valid size history prior noLocals started room signed present decls outputs
   let code : Initialization := ⟨decls', rows⟩
   have scope := invocation_local_scope size history signed present decls
@@ -146,7 +157,7 @@ theorem invocation_start {file : OriginalFile} {length reader cells base globals
     rw [source.fields]
     exact ⟨⟨entry.closed.dynamicFirst, entry.closed.names, entry.closed.arrayNames⟩, entry.closed.pure⟩
   have original : code.Original file (ordinaryCalls file length reader cells base) h locals ready specText specEnd (specificationSeeds specRows) env.functions info.stateSchema :=
-    ⟨sourceRows, ⟨evaluated, source, installed⟩, boundRows, entry.valid.1⟩
+    ⟨sourceRows, ⟨evaluated, source, installed⟩, boundRows, entry.valid.1, localCallees, outputCallees, frameCallees⟩
   refine ⟨code, original, formed, ?_, shapes, fun cell member => carried cell (localReads cell member), checkedRows, readRows,
     ⟨evaluated, source, installed⟩, ?_⟩
   · rw [discharged_append, dischargedLocals, dischargedRows]; rfl

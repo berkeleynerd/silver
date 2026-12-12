@@ -31,7 +31,7 @@ theorem invocation (cells : ArrayBindings.InitializerCells.Storage)
       h.signature.info h.index h.signature.header.position = h.frame)
     (present : h.frame.position ≠ 0) (typed : ApplicationPackageFrames.StateType h.frame)
     (start : file.first ≤ h.frame.position) (position : h.frame.position ≤ file.prefixBytes.length + 1)
-    (library : catalog.library = h.signature.info) (role : catalog.role = .packageRoutine)
+    (library : catalog.library = h.signature.info) (role : catalog.role = .packageRoutine ∨ catalog.role = .protectedAction)
     {prior : Prefix} (safe : prior.Valid h.signature.info.stateSchema)
     (summaries : prior.StoredReads h.signature.info)
     (capacity : h.signature.info.states.length ≤ PackageBindings.maxStates)
@@ -55,6 +55,7 @@ theorem invocation (cells : ArrayBindings.InitializerCells.Storage)
       Predicate.discharged (initializerChecks ctx before rows) = true ∧
       (∀ d ∈ rows, d.PackageShape prior) ∧
       (∀ cell ∈ packageInitializerReads prior rows, cell ∈ h.signature.info.effectCells final.reads) ∧
+      final.frame.directCallees = packageInitializerCallees h.frame.directCallees rows ∧
       (∀ (captured : Frame) (values : List Value), h.signature.info.stateSchema.Fits captured →
         ArgumentsFit (inputs.map InputBinding.domain) values →
         let seeded := invocationFrame captured inputs values (constants.map ConstantSeed.initializer)
@@ -67,10 +68,10 @@ theorem invocation (cells : ArrayBindings.InitializerCells.Storage)
   dsimp only
   obtain ⟨stored, globalsBefore⟩ := local_state specified specOrder specEmpty rfl rfl rfl
     priorState tables origin window separate extent parsed present typed
-  obtain ⟨rows, after, sourceRows, begins, formed, checked, kept, discharged, shapes, reads, _⟩ :=
+  obtain ⟨rows, after, sourceRows, begins, formed, checked, kept, discharged, shapes, reads, callees, _⟩ :=
     locals_elaboration reader cells valid length (Nat.le_refl _) rfl library role safe summaries capacity take
       accepted _ start position stored known globalsBefore
-  refine ⟨rows, after, sourceRows, begins, formed, checked, kept, discharged, shapes, reads, ?_⟩
+  refine ⟨rows, after, sourceRows, begins, formed, checked, kept, discharged, shapes, reads, callees, ?_⟩
   intro captured values fits actuals
   obtain ⟨seeded, _, same, out, executed, fitted, traced⟩ :=
     source_execution specified specValid specFrame h.frame stateValid bindings fits actuals formed checked

@@ -12,7 +12,7 @@ requirements. The body uses the same executable operations on every path. -/
 def header : List String := [
   "procedure", "package_signature_at", "(", "text", ":", "string", ";", "outer", ":", "parser_state", ";", "info",
   ":", "in", "out", "packages", ".", "metadata", ";", "completing", ":", "boolean", ";", "header",
-  ":", "out", "parser_state", ")", "with", "global", "=>", "null", ",", "pre", "=>", "text",
+  ":", "out", "parser_state", ";", "protected_member", ":", "boolean", ":=", "false", ")", "with", "global", "=>", "null", ",", "pre", "=>", "text",
   "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..",
   "max_source_length", "and", "then", "valid_state", "(", "text", ",", "outer", ")", ",", "post", "=>",
   "(", "runtime", "=>", "info", ".", "units", "=", "info", ".", "units", "'", "old",
@@ -66,7 +66,7 @@ def entry : List String := [
   "formal_start", ":=", "item", ".", "formal_first", ";", "item", ".", "body_name", ":=", "(", "name_first",
   ",", "name_after", ")", ";", "item", ".", "body_first", ":=", "original", ";", "else", "if",
   "info", ".", "routine_count", "=", "packages", ".", "max_routines", "or", "else", "not", "package_name_fresh", "(",
-  "text", ",", "info", ",", "(", "name_first", ",", "name_after", ")", ")", "then", "return",
+  "text", ",", "info", ",", "(", "name_first", ",", "name_after", ")", ",", "protected_member", ")", "then", "return",
   ";", "end", "if", ";", "routine_id", ":=", "info", ".", "routine_count", "+", "1", ";",
   "item", ":=", "(", "others", "=>", "<", ">", ")", ";", "item", ".", "kind",
   ":=", "(", "if", "function_end", "/=", "0", "then", "packages", ".", "function_routine", "else", "packages",
@@ -258,7 +258,7 @@ end SignatureTokens
 def signatureProfile : List String :=
   SignatureTokens.header ++ SignatureTokens.body ++ SignatureTokens.appendDeclaration
 
-/- Copied source fragment SHA-256 fbd6aeddf83ebb7f5a80f739db0e3cb178e7e7462e464350c7643d1966173635 -/
+/- Current Routine and Formal record interfaces; checked against the complete specification separately. -/
 def signaturePackages : List String := [
   "type", "routine", "is", "record", "kind", ":", "routine_kind", ":=", "procedure_routine", ";", "spec_name", ",",
   "body_name", ":", "name_span", ":=", "no_name", ";", "spec_first", ",", "spec_after", ":", "literal_position", ":=",
@@ -268,7 +268,9 @@ def signaturePackages : List String := [
   "interval", ":=", "silver_scalars", ".", "empty", ";", "result_type_identity", ":", "type_id", ":=", "integer_type", ";",
   "spec_result_name", ",", "body_result_name", ":", "name_span", ":=", "no_name", ";", "may_read", ",", "may_write", ":",
   "state_set", ":=", "empty_state_set", ";", "effects", ":", "silver_procedure_bindings", ".", "effect_summary", ":=", "silver_procedure_bindings", ".",
-  "no_effects", ";", "assigned", ":", "boolean", ":=", "false", ";", "end", "record", ";", "type",
+  "no_effects", ";", "assigned", ":", "boolean", ":=", "false", ";",
+  "acquires_protected", ":", "boolean", ":=", "false", ";",
+  "direct_callees", ":", "routine_set", ":=", "empty_routine_set", ";", "end", "record", ";", "type",
   "formal", "is", "record", "spec_name", ",", "body_name", ":", "name_span", ":=", "no_name", ";", "spec_type_name",
   ",", "body_type_name", ":", "name_span", ":=", "no_name", ";", "kind", ":", "silver_function_bindings", ".", "scalar_kind",
   ":=", "silver_function_bindings", ".", "integer_kind", ";", "bounds", ":", "silver_scalars", ".", "interval", ":=", "silver_scalars",

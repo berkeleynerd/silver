@@ -42,7 +42,8 @@ private theorem function_return {c : OrdinaryCalls} {text h catalog ctx scanned 
     scan := {scanned.scan with position := last}
     reads := stateUnion scanned.reads value.reads.stateReads
     watchedObject := scanned.watchedObject || value.reads.watchedObject
-    queriesValidity := scanned.queriesValidity || value.reads.queriesValidity}
+    queriesValidity := scanned.queriesValidity || value.reads.queriesValidity
+    directCallees := unionCallees scanned.directCallees value.reads.directCallees}
   change (if scanned.scan.position = 0 then none else if h.item.kind = .function then
     (if last = 0 ∨ scanned.writes ≠ emptyStateSet then none else some result) else some scanned) = some returned at read
   by_cases zero : scanned.scan.position = 0
@@ -82,7 +83,9 @@ theorem result_at {file : OriginalFile} {h s static} {env : Statements.Environme
   have returnedReads : arm.reads = stateUnion scanned.reads raw.reads.stateReads := (congrArg ArmResult.reads installed).trans readMask
   have stores : arm.writes = emptyStateSet := (congrArg ArmResult.writes installed).trans (writeMask.trans empty)
   refine ⟨value, ⟨⟨block.source, source, block.started, block.bounded, block.compatible, block.path⟩, ?_, stores⟩⟩
-  have covered := ReadEffects.complete_covered (⟨bodyContext h s, h.catalog, none⟩ : ReadEffects.Context) (Or.inr rfl)
+  have privateRole : h.catalog.role = .packageRoutine ∨ h.catalog.role = .protectedAction := by
+    cases inside : h.inAction <;> simp [PackageHeader.catalog, inside]
+  have covered := ReadEffects.complete_covered (⟨bodyContext h s, h.catalog, none⟩ : ReadEffects.Context) (Or.inr privateRole)
     capacity file.prefixBytes.length env.functions.reads (stored.covered (ctx := ⟨bodyContext h s, h.catalog, none⟩))
     value.value.term value.value.nested
   intro cell used

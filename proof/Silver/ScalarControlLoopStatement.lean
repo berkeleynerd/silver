@@ -90,6 +90,8 @@ theorem Source.exit_fields {file scanner s calls r after} (found : Source (file 
   rw [found.ended]
   exact ⟨rfl, rfl, rfl, rfl, entered.1⟩
 
+theorem Source.exit_callees {file scanner s calls r after} (found : Source (file := file) scanner s calls r after) :
+    after.directCallees = (calls.run s r).directCallees := found.ended ▸ rfl
 
 theorem Source.composed {file : OriginalFile} {scanner s calls r after layout header}
     (found : Source (file := file) scanner s calls r after) (checked : Checks s header r)

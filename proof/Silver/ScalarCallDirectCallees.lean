@@ -7,7 +7,7 @@ public import Silver.ScalarCallReadEffects
 namespace Silver.ScalarFunctions.Occurrence.ReadEffects
 open ScalarReadEffects PackageBindings Initializers
 
-private def selects (slot : Nat) (key : Key) : Bool :=
+def selects (slot : Nat) (key : Key) : Bool :=
   decide (key.callee = .packageFunction slot)
 
 section Callees
@@ -22,7 +22,7 @@ private theorem callee_bit (ctx : Context) (key : Key) :
   | packageFunction id =>
     cases id with
     | zero =>
-      simp [calleeRead, kind, calleeReads, singleCallee, selects, Nat.ne_of_gt pos, Ne.symm (Nat.ne_of_gt pos),
+      simp [calleeRead, kind, calleeReads, singleCallee, selects, Ne.symm (Nat.ne_of_gt pos),
         emptyRoutineSet_bit slot pos bound]
     | succ index =>
       have within : slot - 1 < maxRoutines := by omega
@@ -132,7 +132,8 @@ theorem complete_callees (ctx : Context) (term : ExpressionActual) (entries : Li
         (complete ctx term entries).directCallees[i] := by
       simp only [RoutineSet.get, Nat.add_sub_cancel, List.getD_eq_getElem?_getD,
         List.getElem?_eq_getElem left, Option.getD_some]
-    rw [← physical]
+      rfl
+    apply physical.symm.trans
     apply Bool.eq_iff_iff.mpr
     simpa [directCallees, List.getElem_range, within, selects, List.any_eq_true] using source
 

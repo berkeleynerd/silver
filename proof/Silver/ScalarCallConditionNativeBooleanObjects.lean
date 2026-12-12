@@ -8,18 +8,6 @@ public import Silver.ScalarOutputBindingQualifier
 namespace Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative
 open Predicate PackageBindings ScalarReadEffects ScalarExpression.Native.OutputReader
 
-private theorem binding_width (origin : ReadEffects.Context) (definition : NameSpan) (qualified : Bool) :
-    (ReadEffects.bindingRead origin definition .boolean qualified).Canonical := by
-  have object : (objectRead origin.catalog.library origin.watch definition .boolean qualified).Canonical := by
-    cases qualified with
-    | true => exact noReads_canonical
-    | false =>
-      change (if privateStateOf origin.catalog.library (some (definition, .boolean)) = 0 then emptyStateSet
-        else emptyStateSet.set (privateStateOf origin.catalog.library (some (definition, .boolean)) - 1) true).length = maxStates
-      split <;> simp [emptyStateSet]
-  cases role : origin.catalog.role <;> simp only [ReadEffects.bindingRead, role]
-  all_goals first | exact object | simp [ReadEffect.Canonical, emptyStateSet]
-
 /-- The source occurrence and its selected declaration agree on qualification.
 That identity determines both the package state bit and the watched-object bit. -/
 private theorem named_binding (frame : Frame) (ref : QualifiedNames.Reference) {i : Nat}
@@ -32,7 +20,7 @@ private theorem named_binding (frame : Frame) (ref : QualifiedNames.Reference) {
   have qualification := AtomSource.boolean_qualification frame.text frame.context.booleanNames ref i selected found
   simp only [booleanBinding, selected, found, ↓reduceIte, ReadEffects.booleanRead, Nat.pos_of_ne_zero found, bound,
     and_self, qualification, true_and]
-  exact binding_width _ _ _
+  exact ReadEffects.bindingRead_canonical ..
 
 private theorem object_fields (frame : Frame) (model : ActiveFlow → Flow) (bodies : Bodies) (facts : ActiveFlow)
     {p after : Nat} {cond : Condition} (source : BooleanAtomAt frame.text frame.context p cond after) :

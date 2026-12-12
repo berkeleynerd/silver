@@ -1,0 +1,7 @@
+{
+  "full_sha256": "55d272472892172e17ff911169807bc5461cdf9ddb01528535d59aa6e546adca",
+  "checked_prefix_sha256": "81209a0ceb426faaee79099f960ab9864ef8cd76639452bc038f6a563a312680",
+  "excluded_start": "private theorem output_equal",
+  "scope": "Complete helper contracts preceding marker; not the full shell/completion",
+  "validator": "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-unit-model-check-510"
+}

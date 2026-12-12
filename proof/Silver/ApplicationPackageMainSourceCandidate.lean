@@ -14,33 +14,32 @@ namespace Silver.ScalarFunctions.Initializers.PackageMain.SourceTokens
 open ApplicationPackageMain.Native
 
 def decsTokens : List String := [
-  "text", ":", "constant", "string", ":=", "sources", ".", "pool", "(", "1", "..", "sources", ".", "used",
-  ")", ";", "imported", ":", "constant", "string", ":=", "imported_package", "(", "units", ".", "unit_source", "(", "sources",
-  ",", "units", ".", "main_body", ")", ")", ";", "pragma", "assert", "(", "static", "=>", "packages", ".",
-  "valid_metadata", "(", "text", ",", "info", ")", ")", ";", "pragma", "assert", "(", "static", "=>", "packages",
-  ".", "valid_name", "(", "text", ",", "(", "info", ".", "name_first", ",", "info", ".", "name_after", ")",
-  ")", ")", ";", "pragma", "assert", "(", "static", "=>", "valid_name_state", "(", "text", ",", "info", ".",
-  "name_first", ",", "info", ".", "name_after", ")", ")", ";", "pragma", "assert", "(", "static", "=>", "info",
-  ".", "units", "(", "units", ".", "main_body", ")", ".", "first", "<=", "text", "'", "last", "+",
-  "1", ")", ";", "context_clauses", ":", "constant", "names", ".", "context_result", ":=", "names", ".", "read_context", "(",
-  "text", ",", "sources", ".", "units", "(", "units", ".", "main_body", ")", ".", "first", ",", "info",
-  ".", "name_first", ",", "info", ".", "name_after", ")", ";", "frame", ":", "parser_state", ";", "start", ",",
+  "text", ":", "constant", "string", ":=", "sources", ".", "pool", "(", "1", "..", "sources", ".", "used", ")", ";",
+  "imported", ":", "constant", "string", ":=", "imported_package", "(", "units", ".", "unit_source", "(", "sources", ",", "units", ".", "main_body",
+  ")", ")", ";", "pragma", "assert", "(", "static", "=>", "packages", ".", "valid_metadata", "(", "text", ",", "info", ")",
+  ")", ";", "pragma", "assert", "(", "static", "=>", "packages", ".", "valid_name", "(", "text", ",", "(", "info", ".",
+  "name_first", ",", "info", ".", "name_after", ")", ")", ")", ";", "pragma", "assert", "(", "static", "=>", "valid_name_state", "(",
+  "text", ",", "info", ".", "name_first", ",", "info", ".", "name_after", ")", ")", ";", "pragma", "assert", "(", "static",
+  "=>", "info", ".", "units", "(", "units", ".", "main_body", ")", ".", "first", "<=", "text", "'", "last", "+",
+  "1", ")", ";", "context_clauses", ":", "constant", "names", ".", "context_result", ":=", "names", ".", "read_context", "(", "text", ",",
+  "sources", ".", "units", "(", "units", ".", "main_body", ")", ".", "first", ",", "info", ".", "name_first", ",", "info",
+  ".", "name_after", ")", ";", "declaration", ":", "packages", ".", "name_span", ";", "frame", ":", "parser_state", ";", "start", ",",
   "following", ":", "literal_position", ";"]
 set_option linter.unusedSimpArgs false in
 private theorem decsEq : mainDeclarations.flatMap Declaration.render = decsTokens := by
   simp only [mainDeclarations, Declaration.render, mainAssertions, List.flatMap_cons, List.flatMap_nil, List.append_nil, ApplicationPackageBodies.Statements.Command.render.eq_11]
   decide +kernel
 def headTokens : List String := [
-  "if", "not", "same_package_spelling", "(", "text", ",", "info", ",", "imported", ")", "or", "else", "context_clauses", ".",
-  "after", "=", "0", "then", "return", "invalid_analysis", ";", "end", "if", ";", "start", ":=", "spark_pragma_after", "(",
-  "text", ",", "take_token", "(", "text", ",", "take_token", "(", "text", ",", "take_token", "(", "text", ",",
-  "context_clauses", ".", "after", ",", "procedure_keyword", ")", ",", "main_name", ")", ",", "is_keyword", ")", ")", ";",
-  "if", "start", "=", "0", "then", "return", "invalid_analysis", ";", "end", "if", ";", "frame", ":=", "imported_frame",
-  "(", "text", ",", "exports", ",", "info", ",", "start", ")", ";", "if", "context_clauses", ".", "arguments_with",
-  "then", "declare", "bound", ":", "constant", "parser_state", ":=", "argument_at", "(", "text", ",", "frame", ")", ";",
-  "begin", "if", "bound", ".", "position", "/=", "0", "then", "frame", ":=", "bound", ";", "end", "if",
-  ";", "end", ";", "end", "if", ";", "if", "frame", ".", "position", "=", "0", "then", "return",
-  "invalid_analysis", ";", "end", "if", ";"]
+  "if", "not", "same_package_spelling", "(", "text", ",", "info", ",", "imported", ")", "or", "else", "context_clauses", ".", "after", "=",
+  "0", "then", "return", "invalid_analysis", ";", "end", "if", ";", "declaration", ".", "first", ":=", "skip_at", "(", "text", ",",
+  "take_token", "(", "text", ",", "context_clauses", ".", "after", ",", "procedure_keyword", ")", ")", ";", "declaration", ".", "after", ":=",
+  "take_token", "(", "text", ",", "declaration", ".", "first", ",", "main_name", ")", ";", "start", ":=", "spark_pragma_after", "(", "text",
+  ",", "take_token", "(", "text", ",", "declaration", ".", "after", ",", "is_keyword", ")", ")", ";", "if", "start", "=",
+  "0", "then", "return", "invalid_analysis", ";", "end", "if", ";", "frame", ":=", "imported_frame", "(", "text", ",", "exports", ",",
+  "info", ",", "start", ")", ";", "if", "context_clauses", ".", "arguments_with", "then", "declare", "bound", ":", "constant", "parser_state", ":=",
+  "argument_at", "(", "text", ",", "frame", ")", ";", "begin", "if", "bound", ".", "position", "/=", "0", "then", "frame",
+  ":=", "bound", ";", "end", "if", ";", "end", ";", "end", "if", ";", "if", "frame", ".", "position", "=",
+  "0", "then", "return", "invalid_analysis", ";", "end", "if", ";"]
 set_option linter.unusedSimpArgs false in
 private theorem headEq : header.render = headTokens := by
   simp only [header, startHeader, optionalArgument, Command.list, List.foldr, Command.render.eq_1, Command.render.eq_2, Command.render.eq_3, Command.render.eq_4, Command.render.eq_5, Command.render.eq_6, Command.renderElse.eq_1, Command.renderElse.eq_2, Command.renderElse.eq_3, List.flatMap_cons, List.flatMap_nil, List.append_nil, ApplicationPackageBodies.Statements.Command.render.eq_11]
@@ -95,19 +94,20 @@ def ownerTokens : List String := [
 private theorem ownerEq : footer.renderOwner = ownerTokens := by decide +kernel
 
 def endingsTokens : List String := [
-  "following", ":=", "take_token", "(", "text", ",", "take_token", "(", "text", ",", "take_token", "(", "text", ",",
-  "result", ".", "scan", ".", "position", ",", "end_keyword", ")", ",", "main_name", ")", ",", "semicolon", ")",
-  ";", "if", "following", "=", "0", "or", "else", "skip_at", "(", "text", ",", "following", ")", "/=",
-  "text", "'", "last", "+", "1", "or", "else", "result", ".", "scan", ".", "output_on_invalid", "or", "else",
-  "not", "paths", ".", "completed", "(", "result", ".", "scan", ".", "facts", ".", "path", ")", "or",
-  "else", "(", "frame", ".", "dynamic_first", "=", "0", "and", "then", "names", ".", "requires_arguments", "(", "result",
-  ".", "scan", ".", "called_uses", ")", ")", "then", "return", "invalid_analysis", ";", "end", "if", ";", "return",
-  "(", "accepted", "=>", "true", ",", "package_info", "=>", "info", ",", "main_functions", "=>", "frame", ".", "functions",
-  ",", "main_procedures", "=>", "frame", ".", "procedures", ",", "uses_arguments", "=>", "frame", ".", "dynamic_first", "/=", "0",
-  ",", "main_direct_uses", "=>", "procedures", ".", "unit_uses", "(", "owner_uses", ",", "frame", ".", "procedures", ")", ",",
-  "main_own_direct_uses", "=>", "owner_uses", ",", "main_io_loaded", "=>", "context_clauses", ".", "io_with", "or", "context_clauses", ".", "arguments_with", ",",
-  "uses_assignment", "=>", "result", ".", "scan", ".", "assigned", ",", "uses_output", "=>", "result", ".", "scan", ".",
-  "output", ")", ";"]
+  "following", ":=", "take_token", "(", "text", ",", "take_token", "(", "text", ",", "take_token", "(", "text", ",", "result", ".",
+  "scan", ".", "position", ",", "end_keyword", ")", ",", "main_name", ")", ",", "semicolon", ")", ";", "if", "following", "=",
+  "0", "or", "else", "skip_at", "(", "text", ",", "following", ")", "/=", "text", "'", "last", "+", "1", "or",
+  "else", "result", ".", "scan", ".", "output_on_invalid", "or", "else", "not", "paths", ".", "completed", "(", "result", ".", "scan",
+  ".", "facts", ".", "path", ")", "or", "else", "(", "frame", ".", "dynamic_first", "=", "0", "and", "then", "names",
+  ".", "requires_arguments", "(", "result", ".", "scan", ".", "called_uses", ")", ")", "then", "return", "invalid_analysis", ";", "end", "if",
+  ";", "return", "(", "accepted", "=>", "true", ",", "package_info", "=>", "(", "info", "with", "delta", "main_name", "=>", "(",
+  "if", "info", ".", "protected_object", "=", "packages", ".", "no_name", "then", "info", ".", "main_name", "else", "declaration", ")", ",",
+  "main_acquires_protected", "=>", "result", ".", "acquires_protected", ",", "main_direct_callees", "=>", "packages", ".", "union_callees", "(", "frame", ".", "direct_callees", ",",
+  "result", ".", "scan", ".", "reads", ".", "direct_callees", ")", ")", ",", "main_functions", "=>", "frame", ".", "functions", ",",
+  "main_procedures", "=>", "frame", ".", "procedures", ",", "uses_arguments", "=>", "frame", ".", "dynamic_first", "/=", "0", ",", "main_direct_uses", "=>",
+  "procedures", ".", "unit_uses", "(", "owner_uses", ",", "frame", ".", "procedures", ")", ",", "main_own_direct_uses", "=>", "owner_uses", ",", "main_io_loaded",
+  "=>", "context_clauses", ".", "io_with", "or", "context_clauses", ".", "arguments_with", ",", "uses_assignment", "=>", "result", ".", "scan", ".", "assigned",
+  ",", "uses_output", "=>", "result", ".", "scan", ".", "output", ")", ";"]
 set_option linter.unusedSimpArgs false in
 private theorem endingsEq : footer.render = endingsTokens := by decide +kernel
 

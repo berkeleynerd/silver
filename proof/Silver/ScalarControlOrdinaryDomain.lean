@@ -9,7 +9,7 @@ namespace Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary
 open Predicate Compose ApplicationPackages ControlBlocks Packages
 
 theorem OriginalBody.Entry.basicReturned {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
-    (role : scope.catalog.role ≠ .packageRoutine) (accepted : (p.site scope before).read.scan.position ≠ 0) :
+    (role : scope.catalog.role ≠ .packageRoutine ∧ scope.catalog.role ≠ .protectedAction) (accepted : (p.site scope before).read.scan.position ≠ 0) :
     p.Entry scope (p.site scope before).read := by
   let s := p.site scope before
   have ctx : s.ctx.model = scope.ctx := entry.model
@@ -41,7 +41,7 @@ theorem OriginalBody.choice_traits {file p scope flag yes no} (guard : Control.A
 ordinary scanner. The two reader families are instantiated at the copied
 scalar names of each nested loop. -/
 structure OriginalBody.Local {file} (p : OriginalBody file) (scope : Scope) : Prop where
-  role : scope.catalog.role ≠ .packageRoutine
+  role : scope.catalog.role ≠ .packageRoutine ∧ scope.catalog.role ≠ .protectedAction
   states : scope.catalog.role = .main → ∀ state ∈ scope.catalog.library.states, state.name.first < file.first
   flow : ∀ names, let c := {scope.ctx with scalarNames := names}; p.sources.model [] c = c.flow
   lengths : ∀ names, let c := {scope.ctx with scalarNames := names}

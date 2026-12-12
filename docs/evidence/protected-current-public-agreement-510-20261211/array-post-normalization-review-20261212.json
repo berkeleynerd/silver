@@ -1,0 +1,23 @@
+{
+  "reviewed_base": "988595012753dc57817085b09e285baf685f2c74",
+  "reviewer": "main_composition_design",
+  "selected_model": "GPT-6 Astra",
+  "selected_effort": "Max",
+  "runtime_model_effort": "unavailable",
+  "token_cost_telemetry": "unavailable",
+  "started_at": "2026-12-12T09:35:30Z",
+  "finished_at": "2026-12-12T09:38:52Z",
+  "elapsed_seconds": 202,
+  "findings": [],
+  "sha256": {
+    "proof/Silver/ScalarInitializerArrayPostNormalization.lean": "bb531a8f64a44ee83b16c9de1e951160b4c9113fa560c73b264a27cd560ce513"
+  },
+  "verified": [
+    "Exact original runtimePost expression with only expectedTokens removed.",
+    "Generic rfl renderer bridge for arbitrary kinds and names.",
+    "Six string witnesses and complete token lists match lexical leaves 91 through 96.",
+    "Explicit congrArg expectedTokens composition; no simp, extra assumptions, changed budgets, or import of failed complete normalization."
+  ],
+  "validation_remaining": "Fresh focused success and subsequent complete normalization/source groups.",
+  "diagnostic_limit": "Unused leaf_91 is recorded; it is not a kernel allocation trace."
+}

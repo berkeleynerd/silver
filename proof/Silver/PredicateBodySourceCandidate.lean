@@ -4,6 +4,7 @@ public import Silver.PredicateContextSourcePart
 public import Silver.PredicateLoopSourcePart
 public import Silver.PredicateSourceRequirements
 public import Silver.PredicateBodyExpectedTokens
+public import Silver.PredicateValidFlowSource
 public import Silver.ScalarOutputConsumerSourceChecks
 public import Silver.ScalarInitializerSingleSourceChecks
 public import Silver.ScalarControlOrdinarySourceChecks
@@ -461,7 +462,8 @@ private theorem candidate_concatenation_count_declaration : Lexical.SourceBridge
   decide +kernel
 
 private theorem candidate_valid_flow_body : Source.expressionBody "valid_flow" SourceShape.bodyTokens = some valid_flow_expression := by
-  decide +kernel
+  rw [show valid_flow_expression = ValidFlowTokens.tokens from ValidFlowTokens.normalized]
+  exact ValidFlowSource.body
 
 private theorem candidate_valid_flow_header : functionHeader "valid_flow" "is" SourceShape.bodyTokens = some ((Source.lexLine "(Context : Body_Context; Facts : Scalar_Flow) return Boolean").getD []) := by
   decide +kernel

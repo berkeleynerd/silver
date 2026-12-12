@@ -130,6 +130,15 @@ theorem At.effects {file ctx catalog static lengths before payload after}
     · change (before.queriesValidity || native.reads.queriesValidity) = _
       rw [operand.mask]
 
+theorem At.callees {file ctx catalog static lengths before payload after}
+    (source : At file ctx catalog static lengths before payload after) :
+    after.directCallees = unionCallees before.directCallees (payload.reads ctx catalog).directCallees := by
+  cases source with
+  | step native _ _ _ _ operand accepted =>
+    rw [(finish_success accepted).2.2]
+    change unionCallees before.directCallees native.reads.directCallees = _
+    rw [operand.mask]
+
 theorem At.operand {file ctx catalog static lengths before payload after}
     (source : At file ctx catalog static lengths before payload after) :
     let p := (payload.op.start file.prefixBytes ctx before.scan).position

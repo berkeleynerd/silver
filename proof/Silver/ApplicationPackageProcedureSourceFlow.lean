@@ -46,7 +46,7 @@ theorem accepted_call_dimensions {text : Source} {context : ParseContext}
       List.getElem?_eq_getElem inside, Option.getD_some]
     exact List.getElem_mem inside
   rcases typed with ⟨_, _, _, _, states, _, _, parameters, _, _, routines, _⟩
-  rcases routines item member with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, writes⟩
+  rcases routines item member with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, writes, _⟩
   refine ⟨?_, ?_, by rw [writes]; exact states⟩
   · intro nonempty
     have guarded : ¬(item.formalFirst = 0 ∨ item.formalFirst > info.parameters.length ∨

@@ -31,6 +31,7 @@ structure Actual where
   reads : StateSet := emptyStateSet
   watchedObject : Bool := false
   queriesValidity : Bool := false
+  directCallees : RoutineSet := emptyRoutineSet
   deriving DecidableEq, Repr
 
 def watched (ctx : ParseContext) (a : ProcedureActualResult) : WatchedObject :=
@@ -62,6 +63,7 @@ def Actual.ofInput (first : Nat) (value : NativeInput.Result) : Actual where
   reads := value.reads.stateReads
   watchedObject := value.reads.watchedObject
   queriesValidity := value.reads.queriesValidity
+  directCallees := value.reads.directCallees
 
 inductive PayloadArm | expression | writable
 
@@ -75,7 +77,7 @@ def PayloadArm.eval (s : Site) (read : ReadInput) (p : Nat) (f : ProcedureBindin
     let o := watched s.ctx t
     if o.isNone then {} else
       let state := s.privateId o
-      ⟨p, t.after, t, o, state, ownReads state f.mode, false, false⟩
+      ⟨p, t.after, t, o, state, ownReads state f.mode, false, false, emptyRoutineSet⟩
 
 def PayloadArm.render : PayloadArm → List String
   | .expression => expectedTokens "declare Value : constant Input_Result := Read_Function_Input (Text, Context, Position, Facts, Catalog, Input_Formal (Parameter), Ordinary_Input, Array_Bindings.Empty_Values); begin return (if Value.After = 0 then (others => <>) else (First => Position, After => Value.After, Reads => Value.Reads, others => <>)); end;"
@@ -108,7 +110,7 @@ theorem writable_row {s read p f} (writable : f.mode ≠ .input) (present : (pay
     let o := watched s.ctx t
     let state := s.privateId o
     t.after ≠ 0 ∧ o.isSome = true ∧
-      payloadBody.eval s read p f = ⟨p, t.after, t, o, state, ownReads state f.mode, false, false⟩ := by
+      payloadBody.eval s read p f = ⟨p, t.after, t, o, state, ownReads state f.mode, false, false, emptyRoutineSet⟩ := by
   simp only [PayloadBody.eval, writable, ↓reduceIte, payloadBody, PayloadArm.eval] at present ⊢
   split at present
   · exact False.elim (present rfl)

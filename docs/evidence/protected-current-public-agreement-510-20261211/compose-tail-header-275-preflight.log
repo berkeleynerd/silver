@@ -1,0 +1,5 @@
+usage: check_lean.py [-h] [--target MODULE] [--replay] [--provenance]
+                     [--clean] [--workers WORKERS] [--threads THREADS]
+                     [--memory-mb MEMORY_MB] [--task TASK] [--reason REASON]
+                     [--resource-reason RESOURCE_REASON]
+check_lean.py: error: unknown project module: Silver.ComposeTailHeaderSourcePart

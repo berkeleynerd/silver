@@ -1,0 +1,12 @@
+{
+  "scope": "Complete facade with full current physical completion and unit shell; all other imported source bytes matched editor",
+  "updated": [
+    "proof/Silver/ProtectedPhysicalUnit.lean"
+  ],
+  "owned_inputs": {
+    "ProtectedPhysicalUnitDomains": "51bbbed482667b018de0b5488f2846ae5eb34651dedba532b5ede26dfc6db97a",
+    "ProtectedPhysicalCompletion": "90d7af72ec152498200cd35bbcaa9785a369512aabf604f3590f1337b2470826",
+    "ProtectedPhysicalUnit": "f5965362f50020acdcb4412910017995714625ec5c51f31161a8e4591011099e",
+    "ScalarWorkerPackageUnit": "9076d83703c993cf5d901bf7bd3cbe7193ead723140164e1a2d2b2ed7079e2a5"
+  }
+}

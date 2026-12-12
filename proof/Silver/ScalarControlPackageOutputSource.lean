@@ -62,6 +62,9 @@ structure OutputAt (file : OriginalFile) (catalog : Visibility.Catalog) (static 
   fields : after.frame = {before.frame with position := after.frame.position}
   reads : after.reads = stateUnion before.reads (ReadEffects.complete ⟨context before, catalog, none⟩ value.value.term value.value.nested).stateReads
   initialized : after.initialized = true
+  callees : after.prefixCallees = unionCallees before.prefixCallees
+    (ReadEffects.complete ⟨context before, catalog, none⟩ value.value.term value.value.nested).directCallees
+  acquires : after.prefixAcquires = before.prefixAcquires
 
 attribute [local irreducible] stateUnion NativeInput.callsAt NativeInput.readAt
 
@@ -79,7 +82,10 @@ theorem output_at {file : OriginalFile} {length reader cells base catalog static
   let raw := outputInput file text ctx p facts catalog (procedurePrefixFormal (outputFormal formal)) NativeInput.ordinary []
   let following := fixedAfter text raw.after ";" false
   let outcome : InitializationFrame :=
-    ⟨{before.frame with position := following}, stateUnion before.reads raw.reads.stateReads, true⟩
+    {before with
+      frame := {before.frame with position := following}
+      reads := stateUnion before.reads raw.reads.stateReads, initialized := true
+      prefixCallees := unionCallees before.prefixCallees raw.reads.directCallees}
   change (if formal.mode ≠ .output then some before else
     if !PackageBindings.validName (ApplicationPackageNames.metadataText text) formal.bodyName then none else
     if !PackageBindings.sameName (ApplicationPackageNames.metadataText text) ⟨first, last⟩ formal.bodyName then none else
@@ -111,11 +117,12 @@ theorem output_at {file : OriginalFile} {length reader cells base catalog static
           change raw = NativeInput.parsedResult ⟨ctx, catalog, none⟩ value at projected
           have cursor := congrArg NativeInput.Result.after projected
           have bits := congrArg (fun v : NativeInput.Result => v.reads.stateReads) projected
+          have callees := congrArg (fun v : NativeInput.Result => v.reads.directCallees) projected
           change raw.after = value.after at cursor
           change raw.reads.stateReads = (ReadEffects.complete ⟨ctx, catalog, none⟩ value.value.term value.value.nested).stateReads at bits
           subst after
           refine ⟨value, output, ?_, ?_, parsed, congrArg (fun pos => fixedAfter text pos ";" false) cursor, move, rfl,
-            congrArg (stateUnion before.reads) bits, rfl⟩
+            congrArg (stateUnion before.reads) bits, rfl, congrArg (unionCallees before.prefixCallees) callees, rfl⟩
           · simpa using valid
           · simpa using names
 

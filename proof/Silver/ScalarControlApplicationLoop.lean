@@ -10,7 +10,7 @@ open Predicate Compose Packages ApplicationPackages ApplicationPackageFrameLayou
 open Ordinary (OriginalBody Scope)
 
 private theorem widened_ranges {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
-    (role : scope.catalog.role = .packageRoutine) (path : PathFacts.Context) :
+    (role : (scope.catalog.role = .packageRoutine ∨ scope.catalog.role = .protectedAction)) (path : PathFacts.Context) :
     Hidden file.prefixBytes scope.ctx p.layout
       (scope.ctx.flow {before.scan.facts.widen scope.ctx.scalarNames with path}) := by
   obtain ⟨bound, same, _, fields, _⟩ := package_frame (caller_at entry) role
@@ -75,9 +75,10 @@ theorem loop_result {file p child scope before} (family : Family (file := file) 
     exact fixedAfter_result_bound _ _ ";" false (by decide)
   have kept := source.exit_fields.2.2.2.1.trans (congrArg ApplicationScan.allowProcedureCalls copy.checked.input)
   have endMasks : masks out = masks inside := by
-    change Masks.mk out.reads out.writes = Masks.mk inside.reads inside.writes
+    change Masks.mk out.reads out.writes out.directCallees = Masks.mk inside.reads inside.writes inside.directCallees
     rw [show out.reads = inside.reads from source.exit_fields.2.1,
-      show out.writes = inside.writes from source.exit_fields.2.2.1]
+      show out.writes = inside.writes from source.exit_fields.2.2.1,
+      show out.directCallees = inside.directCallees from source.exit_callees]
   have trace : MaskTrace file scope.ctx scope.catalog s.bodies (p.sources.lengths []) (masks before) block (masks out) := by
     rw [endMasks]
     exact .iteration copy.checked copy.selected rfl copy.fresh childTrace .empty

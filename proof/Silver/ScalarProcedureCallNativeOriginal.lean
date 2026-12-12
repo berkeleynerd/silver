@@ -11,23 +11,31 @@ open Compose Predicate PackageBindings Packages ApplicationPackages ExpressionFu
 open ApplicationPackageFrameLayout ApplicationPackageObjectRows ApplicationPackageEffects
 
 /-- Original caller-frame facts used by the native visible reset. Main and
-closed local bodies execute on the local layout. A package body retains the
-actual global slots, including globals hidden by inner declarations. -/
+closed local bodies execute on the local layout. Package bodies and protected
+actions retain their actual global slots and their distinct catalogue roles. -/
 inductive CallerFrame (site : Site) : FrameLayout → Prop
   | main (first : Nat) : site.catalog.role = .main → ApplicationPackageMain.ScalarsFrom first site.ctx.scalarNames →
     (∀ state ∈ site.catalog.library.states, state.name.first < first) → CallerFrame site Initializers.localLayout
   | closed : site.catalog.role = .closedLocal → CallerFrame site Initializers.localLayout
-  | packageBody (bound : Nat) : site.catalog.role = .packageRoutine → StateDeclarations site.text.bytes site.catalog.library.states →
+  | packageBody (bound : Nat) : site.catalog.role = .packageRoutine → OrdinaryState.StateNames site.text.bytes site.catalog.library.states →
+    ScalarStateFields site.catalog.library.states site.ctx.scalarNames →
+    (∀ slot identity, (layout bound site.catalog.library site.ctx).integers slot = .global identity →
+      ¬OriginalLookup site.text.bytes site.ctx (.integer slot) →
+      (site.ctx.flow site.before.scan.facts).scalars slot = site.ctx.analysis.declared slot) →
+    CallerFrame site (layout bound site.catalog.library site.ctx)
+  | protectedAction (bound : Nat) : site.catalog.role = .protectedAction → OrdinaryState.StateNames site.text.bytes site.catalog.library.states →
     ScalarStateFields site.catalog.library.states site.ctx.scalarNames →
     (∀ slot identity, (layout bound site.catalog.library site.ctx).integers slot = .global identity →
       ¬OriginalLookup site.text.bytes site.ctx (.integer slot) →
       (site.ctx.flow site.before.scan.facts).scalars slot = site.ctx.analysis.declared slot) →
     CallerFrame site (layout bound site.catalog.library site.ctx)
 
-theorem CallerFrame.placement {site layout} (frame : CallerFrame site layout) : Placement site layout := by
+theorem CallerFrame.placement {site layout} (frame : CallerFrame site layout)
+    (notAction : site.catalog.role ≠ .protectedAction) : Placement site layout := by
   cases frame with
   | main | closed => exact .localRows
   | packageBody bound role _ _ _ => exact .packageRows bound role
+  | protectedAction _ role _ _ _ => exact False.elim (notAction role)
 
 def SignatureAt (site : Site) (sig : ScalarProcedures.Signature) : Identity → Prop
   | .localProcedure id => 0 < id ∧ id ≤ site.locals.items.length ∧
@@ -39,16 +47,19 @@ def SignatureAt (site : Site) (sig : ScalarProcedures.Signature) : Identity → 
 theorem original_signature {c : Invocation} {position}
     (head : HeadAt c.site.text c.site.ctx c.site.catalog c.site.locals position c.id c.after) :
     SignatureAt c.site (semanticSignature c.site.catalog c.site.locals c.head c.site.ctx.arrayTypes) c.id := by
-  obtain ⟨ref, pre, _, _, chosen, _⟩ := head
-  cases id : c.id with
-  | localProcedure i =>
-    rw [id] at chosen
-    cases pre <;> simp only [Selected] at chosen
-    exact ⟨chosen.positive, chosen.active, by rw [Invocation.head, id]; exact local_signature ..⟩
-  | libraryProcedure i =>
-    rw [id] at chosen
-    cases pre <;> simp only [Selected] at chosen
-    exact ⟨chosen.1.positive, chosen.1.active, chosen.2, by rw [Invocation.head, id]; exact library_signature _ _ _ _ _ chosen.2⟩
+  rcases head with ⟨i, direct, protectedRow⟩ | ⟨_, ref, pre, _, _, chosen, _⟩
+  · obtain ⟨positive, active, _, kind, _⟩ := protectedRow.slot
+    rw [direct]
+    exact ⟨positive, active, kind, by rw [Invocation.head, direct]; exact library_signature _ _ _ _ _ kind⟩
+  · cases id : c.id with
+    | localProcedure i =>
+      rw [id] at chosen
+      cases pre <;> simp only [Selected] at chosen
+      exact ⟨chosen.positive, chosen.active, by rw [Invocation.head, id]; exact local_signature ..⟩
+    | libraryProcedure i =>
+      rw [id] at chosen
+      cases pre <;> simp only [Selected] at chosen
+      exact ⟨chosen.1.positive, chosen.1.active, chosen.2.2, by rw [Invocation.head, id]; exact library_signature _ _ _ _ _ chosen.2.2⟩
 
 def outFlow (site : Site) (frame : FrameLayout) (p : ProcedureCall.Payload) : Identity → Flow
   | .localProcedure _ => p.afterCall (p.afterLocal (site.ctx.flow site.before.scan.facts))
@@ -81,6 +92,17 @@ theorem Trace.effects {file} {s : Sources file} {c out} (t : Trace s c out) :
   exact ⟨(congrArg ApplicationScan.reads t.semicolon).trans t.call.mask_equations.1,
     (congrArg ApplicationScan.writes t.semicolon).trans t.call.mask_equations.2⟩
 
+theorem Trace.callees {file} {s : Sources file} {c out} (t : Trace s c out) :
+    let actuals := t.entries.foldl (fun prior r => unionCallees prior r.actual.directCallees) c.site.before.directCallees
+    out.directCallees = match c.id with
+      | .localProcedure _ => actuals
+      | .libraryProcedure i => actuals.set (i - 1) true :=
+  (congrArg ApplicationScan.directCallees t.semicolon).trans t.call.callee_equation
+
+theorem Trace.callee_width {file} {s : Sources file} {c out} (t : Trace s c out)
+    (prior : c.site.before.directCallees.length = maxRoutines) : out.directCallees.length = maxRoutines :=
+  (congrArg (fun scan : ApplicationScan => scan.directCallees.length) t.semicolon).trans (t.call.callee_width prior)
+
 theorem Trace.runtimeEffects {file} {s : Sources file} {c out} (t : Trace s c out) :
     effectFields out = (effectFields c.site.before).afterCall c.site.before.scan.facts.path c.item.effects ∧
       argumentReads out = t.entries.foldl ArgumentReads.add (argumentReads c.site.before) := by
@@ -103,6 +125,7 @@ theorem Trace.flow {file} {s : Sources file} {c out} (t : Trace s c out) (contex
       have valid := (resolve_post t.originBound ((resolve_iff t.originBound).mpr t.header)).2.2
       simp [validHead, id, role] at valid
     | packageBody bound role declarations fields hidden => exact t.call.package_flow id role context actual rfl rfl bound declarations fields hidden
+    | protectedAction _ role _ _ _ => exact False.elim (t.header.not_protectedAction t.originBound role)
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ProcedureCallNative
 
@@ -164,6 +187,7 @@ theorem Original.facts {file} {s : Sources file} {site id p out} (original : Ori
   | @statement c out t =>
     obtain ⟨_, args, checked⟩ := checked_payload s context t.headStart t.headBound t.call
     exact ⟨original_signature t.header, args, checked, Payload.discharged checked, t.flow context caller,
-      c.after, t, rfl, t.call.apart s context t.headStart t.headBound caller.placement prior stored⟩
+      c.after, t, rfl, t.call.apart s context t.headStart t.headBound
+        (caller.placement (t.header.not_protectedAction t.originBound)) prior stored⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ProcedureCall

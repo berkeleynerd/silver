@@ -218,4 +218,14 @@ theorem initializerBase_retained (reader : BooleanElaboration.Native.Reader) (te
     have kept := ApplicationPackageFrames.Native.hideOuter_rows live
     exact ⟨kept.1, kept.2.1⟩
 
+
+/-- The original typed suffix appends the same rows for any accepted entry seed. -/
+theorem objectTyped_rows (reader : BooleanElaboration.Native.Reader) (text : Source)
+    (original : ParserState) (info : PackageBindings.Metadata) (first last colon constant : Nat)
+    (localObject : Bool) (seed : ObjectResult) (name : seed.name = ⟨first,last⟩)
+    (present : (objectTyped (modelObjectCalls reader) text original info first last colon constant localObject seed).frame.position ≠ 0) :
+    Appended seed.frame ⟨first,last⟩
+      (objectTyped (modelObjectCalls reader) text original info first last colon constant localObject seed) :=
+  typed_rows reader text original info first last colon constant localObject seed name present
+
 end Silver.ApplicationPackageObjectRows

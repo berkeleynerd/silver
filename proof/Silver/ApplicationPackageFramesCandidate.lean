@@ -22,7 +22,7 @@ def candidateTokens : List String := [
   ".", "name_after", ")", "and", "then", "info", ".", "units", "(", "units", ".", "main_body",
   ")", ".", "first", "<=", "text", "'", "last", "+", "1", ",", "post", "=>",
   "valid_state", "(", "text", ",", "imported_frame", "'", "result", ")", "is", "result", ":", "parser_state",
-  ":=", "(", "exports", "with", "delta", "position", "=>", "position", ",", "context_first", "=>", "info",
+  ":=", "(", "exports", "with", "delta", "position", "=>", "position", ",", "direct_callees", "=>", "packages", ".", "empty_routine_set", ",", "context_first", "=>", "info",
   ".", "units", "(", "units", ".", "main_body", ")", ".", "first", ",", "package_first", "=>",
   "info", ".", "name_first", ",", "package_after", "=>", "info", ".", "name_after", ",", "pure", "=>",
   "false", ",", "hiding", "=>", "no_hidden_marks", ")", ";", "begin", "for", "i", "in", "1",

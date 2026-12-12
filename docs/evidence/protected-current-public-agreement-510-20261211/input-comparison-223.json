@@ -1,0 +1,23 @@
+{
+  "run": "20261211T234514-a13f2ebab5c2",
+  "review_base": "ed59286ad5c3b6d3ea8ddfb97de60fd3b3bbdbf4",
+  "proposed_files": [
+    "proof/Silver/ProtectedPackedOuter.lean",
+    "proof/Silver/ScalarInitializerPackedContext.lean",
+    "proof/Silver/ScalarInitializerPackedImportModel.lean"
+  ],
+  "captured_inputs": 2916,
+  "audited_modules": 2033,
+  "audited_or_common_mismatches": [],
+  "outside_closure_mismatches": [
+    "proof/Silver/ApplicationPackageOriginalAssurance.lean",
+    "proof/Silver/ScalarInitializerPackedBodyWorkers.lean",
+    "proof/Silver/ScalarInitializerPackedExecutionBounds.lean",
+    "proof/Silver/ScalarInitializerPackedMainHeaders.lean",
+    "proof/Silver/ScalarWorkerDeclarationPacked.lean",
+    "proof/Silver/ScalarWorkerPackageGlobalAgreement.lean",
+    "proof/Silver/ScalarWorkerPackageGlobalObjects.lean",
+    "proof/Silver/ScalarWorkerPackageSpecification.lean"
+  ],
+  "scope": "Compare proposed three-file commit against captured inputs; uncommitted later source-gate migrations are intentionally outside this commit."
+}

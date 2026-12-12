@@ -3899,6 +3899,68 @@ is
       return (Result with delta Position => Current);
    end Array_Values_At;
 
+   procedure Lemma_Boolean_Array_Values_Step
+     (Text : String; Source_State, Result_State : Parser_State;
+      Position : Literal_Position; Length, Parsed : Array_Bindings.Element_Count;
+      Mask_First, Mask_After : Literal_Position; Catalog : Function_Catalog;
+      Value : Input_Result)
+     with Ghost => Static, Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Valid_Function_Catalog (Text, Catalog)
+         and then Valid_State (Text, Source_State) and then Valid_State (Text, Result_State)
+         and then Position in 1 .. Text'Last + 1 and then Parsed < Length
+         and then Valid_Name_State (Text, Mask_First, Mask_After)
+         and then Length <= Array_Bindings.Max_Elements - Source_State.Array_Names.Used
+         and then Result_State.Array_Names.Used = Source_State.Array_Names.Used + Parsed
+         and then Value = Boolean_Initializer_Model
+           (Text, Source_State, Position, Mask_First, Mask_After, Catalog),
+       Post =>
+         (declare Expected : constant Parser_State :=
+            (if Value.After = 0 then Invalid_State
+             else Boolean_Array_Values_Model
+               (Text, Source_State, Put_Array_Value (Result_State, (0, 0), Value.Reads),
+                (if Parsed + 1 < Length then Take_Token (Text, Value.After, Comma)
+                 else Value.After),
+                Length, Parsed + 1, Mask_First, Mask_After, Catalog));
+          begin Boolean_Array_Values_Model
+            (Text, Source_State, Result_State, Position, Length, Parsed,
+             Mask_First, Mask_After, Catalog) = Expected
+            and then Same_Parser_State
+              (Boolean_Array_Values_Model
+                 (Text, Source_State, Result_State, Position, Length, Parsed,
+                  Mask_First, Mask_After, Catalog), Expected))
+   is
+      Model_Value : constant Input_Result := Boolean_Initializer_Model
+        (Text, Source_State, Position, Mask_First, Mask_After, Catalog);
+      Tail : constant Parser_State := Boolean_Array_Values_Model
+        (Text, Source_State, Result_State, Position, Length, Parsed,
+         Mask_First, Mask_After, Catalog);
+   begin
+      if Value.After = 0 then
+         Lemma_Parser_State_Same (Tail, Invalid_State);
+      else
+         declare
+            Next_State : constant Parser_State :=
+              Put_Array_Value (Result_State, (0, 0), Value.Reads);
+            Model_Next_State : constant Parser_State :=
+              Put_Array_Value (Result_State, (0, 0), Model_Value.Reads);
+            Next_Position : constant Literal_Position :=
+              (if Parsed + 1 < Length then Take_Token (Text, Value.After, Comma)
+               else Value.After);
+         begin
+            --  The executable initializer's checked result equality supplies
+            --  every read-effect cell used by this exact model successor.
+            pragma Assert (Static => Value.After = Model_Value.After);
+            pragma Assert (Static => Value.Reads = Model_Value.Reads);
+            Lemma_Parser_State_Same (Next_State, Model_Next_State);
+            Lemma_Parser_State_Same
+              (Tail, Boolean_Array_Values_Model
+                 (Text, Source_State, Next_State, Next_Position, Length, Parsed + 1,
+                  Mask_First, Mask_After, Catalog));
+         end;
+      end if;
+   end Lemma_Boolean_Array_Values_Step;
+
    function Boolean_Array_Values_At
      (Text : String; Source_State, Result_State : Parser_State;
       Position : Literal_Position; Length, Parsed : Array_Bindings.Element_Count;
@@ -3983,6 +4045,9 @@ is
                 with Ghost => Static;
          begin
             pragma Assert (Static => Same_Parser_State (Result, Before));
+            Lemma_Boolean_Array_Values_Step
+              (Text, Source_State, Before, Current, Length, Parsed_Count,
+               Mask_First, Mask_After, Catalog, Value);
             if Value.After = 0 then
                Lemma_Parser_State_Equality
                  (Invalid_State, Boolean_Array_Values_Model
@@ -4019,6 +4084,13 @@ is
                pragma Assert (Static => Same_Parser_State (Result, Next_State));
                pragma Assert (Static => Tail =
                  Boolean_Array_Values_Model (Text, Source_State, Result, Current, Length, Parsed_Count, Mask_First, Mask_After, Catalog));
+               Lemma_Parser_State_Same
+                 (Boolean_Array_Values_Model
+                    (Text, Source_State, Result_State, Position, Length, Parsed,
+                     Mask_First, Mask_After, Catalog),
+                  Boolean_Array_Values_Model
+                    (Text, Source_State, Result, Current, Length, Parsed_Count,
+                     Mask_First, Mask_After, Catalog));
             end;
          end;
       end loop;
@@ -4032,6 +4104,7 @@ is
          do
             pragma Assert (Static => Completed = Final_State);
             pragma Assert (Static => Valid_State (Text, Final_State));
+            Lemma_Parser_State_Same (Completed, Final_State);
             Lemma_Parser_State_Equality
               (Final_State,
                Boolean_Array_Values_Model
@@ -11204,7 +11277,8 @@ is
                   Globals := Invalid_State; return;
                end if;
                if Item.Kind = Packages.Procedure_Routine then
-                  Item.Effects := Completed_Effects (Result.Scan);
+                  Item.Effects := (if In_Action then Procedures.No_Effects
+                                   else Completed_Effects (Result.Scan));
                   Info.Direct_Uses := Names.Union (Info.Direct_Uses, Item.Effects.Direct_Uses);
                end if;
                Item.May_Read := Result.Scan.Reads.State_Reads;

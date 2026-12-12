@@ -65,6 +65,13 @@ def stateValid (text : Source) (state : ParserState) : Bool :=
     nameStateValid text state.dynamicFirst state.dynamicAfter &&
     decide (state.target ≤ state.names.length)
 
+theorem invalid_state_valid (text : Source) : stateValid text invalidState = true := by
+  simp [stateValid, invalidState, nameStateValid, FunctionBindings.ValidMetadata,
+      ProcedureBindings.ValidMetadata, stringNamesValid, scalarNamesValid,
+      ArrayBindings.ValidNativeEnvironment, ArrayBindings.ValidTable, ArrayBindings.ValidTypes,
+      ArrayBindings.Env.table, ArrayBindings.ValidInitials, subtypesValid, booleanNamesValid,
+      mutableBoundsValid, declarationValuesValid]
+
 theorem declaration_ready {names : ScalarExpression.Environment}
     (mutable : mutableBoundsValid names = true)
     (values : declarationValuesValid names names.length = true) :
@@ -188,7 +195,8 @@ end Native
 def importedFrameRaw (exports : ParserState) (info : PackageBindings.Metadata)
     (position : Nat) : ParserState :=
   {exports with
-    position, contextFirst := (info.units .mainBody).first,
+    position, directCallees := PackageBindings.emptyRoutineSet,
+    contextFirst := (info.units .mainBody).first,
     packageFirst := info.nameFirst, packageAfter := info.nameAfter,
     pure := false, «hiding» := {},
     scalarNames := exports.scalarNames.map (fun item =>

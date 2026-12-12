@@ -135,10 +135,10 @@ def localCatalog (frame : ParserState) : Visibility.Catalog :=
   let first := frame.firstParameter
   let last := frame.functions.parameters.length
   let count := if 0 < first ∧ first ≤ last then last - first + 1 else 0
-  ⟨.closedLocal, frame.functions, {}, frame.subtypeNames,
-    (List.range' first count).map fun i =>
+  {role := .closedLocal, locals := frame.functions, library := {}, subtypes := frame.subtypeNames,
+    formals := (List.range' first count).map fun i =>
       let formal := FunctionBindings.parameter frame.functions i
-      ⟨formal.first, formal.after⟩⟩
+      ⟨formal.first, formal.after⟩}
 
 theorem localHeader_layout {text : Source} {outer : ParserState} {arguments : Bool}
     (ready : FunctionHeaderReady text outer arguments)

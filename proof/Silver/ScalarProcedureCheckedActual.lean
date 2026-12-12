@@ -9,7 +9,8 @@ namespace Silver.ScalarFunctions.Occurrence.Mixed.ProcedureCallNative
 open ApplicationPackages Predicate ScalarReadEffects
 
 /-- Physical Checked_Actual has six components. The last is the complete
-Read_Effect, including the state mask and both independent observation flags. -/
+Read_Effect, including the state mask, both independent observation flags and
+the direct-callee set. -/
 structure ActualRecord where
   first : Nat := 0
   after : Nat := 0
@@ -19,10 +20,12 @@ structure ActualRecord where
   reads : ReadEffect := noReads
 
 def Actual.record (a : Actual) : ActualRecord :=
-  ⟨a.first, a.after, a.target, a.object, a.state, ⟨a.reads, a.watchedObject, a.queriesValidity⟩⟩
+  ⟨a.first, a.after, a.target, a.object, a.state,
+    ⟨a.reads, a.watchedObject, a.queriesValidity, a.directCallees⟩⟩
 
 def ActualRecord.model (r : ActualRecord) : Actual :=
-  ⟨r.first, r.after, r.target, r.object, r.state, r.reads.stateReads, r.reads.watchedObject, r.reads.queriesValidity⟩
+  ⟨r.first, r.after, r.target, r.object, r.state, r.reads.stateReads,
+    r.reads.watchedObject, r.reads.queriesValidity, r.reads.directCallees⟩
 
 theorem actual_records (a : Actual) (r : ActualRecord) :
     a.record.model = a ∧ r.model.record = r := ⟨rfl, rfl⟩

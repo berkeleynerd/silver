@@ -540,7 +540,7 @@ def EntryFields.raw (fields : EntryFields) (calls : BodyNative.Calls) (frame : F
   let read {α : Type} (tree : Expr α) := tree.eval calls frame
     (initialFlowCall := fun context => (initial context).project)
   ⟨read fields.position, read fields.target, read fields.capacity, initial (read fields.context),
-    read fields.assigned, read fields.output, emptyCells, emptyCells, false, false, {}, {}, false⟩
+    read fields.assigned, read fields.output, emptyCells, emptyCells, false, false, emptyRoutineCells, {}, {}, false⟩
 
 inductive EntryAssignment
   | facts (ctxExpr : Expr Native.Context)
@@ -580,13 +580,14 @@ def entryImplementationTokens : List String :=
   ["begin", "return", "result", ":", "body_scan", "("] ++ entryFields.count.render ++ [")", "do"] ++
     entryFields.assignments.flatMap EntryAssignment.render ++ ["end", "return", ";", "end", "body_of", ";"]
 
-/-- The two masks receive their Body_Scan component defaults before the
-extended return executes. Its six assignments overwrite all other fields. -/
+/-- The read effect, write set and operation fields receive their Body_Scan
+defaults before the extended return's six assignments overwrite the rest. -/
 def EntryFields.returned (fields : EntryFields) (calls : BodyNative.Calls) (frame : Frame)
     (initial : Native.Context → RawFlow) (storage : RawBody) : RawBody :=
   fields.assignments.foldl (EntryAssignment.run calls frame initial)
     {storage with
       reads := emptyCells, writes := emptyCells, watchedObject := false, queriesValidity := false,
+      directCallees := emptyRoutineCells,
       directUses := {}, calledUses := {}, outputOnInvalid := false}
 
 theorem entry_raw (fields : EntryFields) (calls : BodyNative.Calls) (frame : Frame)

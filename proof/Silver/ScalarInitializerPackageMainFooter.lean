@@ -124,7 +124,7 @@ def Footer.renderOwner (f : Footer) : List String :=
 
 def Footer.render (f : Footer) : List String :=
   ["following", ":="] ++ f.following.render functionNames ++ [";", "if"] ++ f.rejected.render ++
-  expectedTokens "then return Invalid_Analysis; end if; return (Accepted => True, Package_Info => Info, Main_Functions => Frame.Functions, Main_Procedures => Frame.Procedures, Uses_Arguments =>" ++
+  expectedTokens "then return Invalid_Analysis; end if; return (Accepted => True, Package_Info => (Info with delta Main_Name => (if Info.Protected_Object = Packages.No_Name then Info.Main_Name else Declaration), Main_Acquires_Protected => Result.Acquires_Protected, Main_Direct_Callees => Packages.Union_Callees (Frame.Direct_Callees, Result.Scan.Reads.Direct_Callees)), Main_Functions => Frame.Functions, Main_Procedures => Frame.Procedures, Uses_Arguments =>" ++
   f.arguments.render functionNames ++ expectedTokens ", Main_Direct_Uses =>" ++ f.direct.render ++
   expectedTokens ", Main_Own_Direct_Uses =>" ++ f.own.render ++ expectedTokens ", Main_IO_Loaded =>" ++ f.loaded.render ++
   expectedTokens ", Uses_Assignment => Result.Scan.Assigned, Uses_Output => Result.Scan.Output);"
@@ -133,9 +133,15 @@ def Footer.eval (f : Footer) (calls : ApplicationPackageMain.Calls) (locals : Lo
   let owner := f.owner.eval locals {}
   let reached := locals.set .number "following" (f.following.eval (modelFunctions calls) locals)
   let frame := reached .state "frame"
-  let scan := (reached .appScan "result").scan
+  let out := reached .appScan "result"
+  let scan := out.scan
+  let info := reached .metadata "info"
   if f.rejected.eval calls reached owner then ApplicationAdmission.invalidAnalysis else
-    {accepted := true, packageInfo := reached .metadata "info", mainFunctions := frame.functions, mainProcedures := frame.procedures,
+    {accepted := true, packageInfo := {info with
+       mainName := if info.protectedObject = {} then info.mainName else reached .nameSpan "declaration"
+       mainAcquiresProtected := out.acquiresProtected
+       mainDirectCallees := PackageBindings.unionCallees frame.directCallees out.directCallees},
+     mainFunctions := frame.functions, mainProcedures := frame.procedures,
      usesArguments := f.arguments.eval (modelFunctions calls) reached, mainDirectUses := f.direct.eval reached owner,
      mainOwnDirectUses := f.own.eval reached owner, mainIOLoaded := f.loaded.eval calls reached owner,
      usesAssignment := scan.assigned, usesOutput := scan.output}
@@ -143,7 +149,8 @@ def Footer.eval (f : Footer) (calls : ApplicationPackageMain.Calls) (locals : Lo
 def Footer.scoped (f : Footer) (scope : Scope) (writable : List String) : Bool :=
   f.owner.scoped scope false && decide ("following" ∈ writable) && scope.contains .number "following" &&
     f.following.wellFormedRoot functionNames && f.following.scoped scope && f.rejected.wellFormed && f.rejected.scoped scope &&
-    scope.contains .metadata "info" && scope.contains .state "frame" && scope.contains .appScan "result" &&
+    scope.contains .metadata "info" && scope.contains .nameSpan "declaration" &&
+    scope.contains .state "frame" && scope.contains .appScan "result" &&
     f.arguments.wellFormedRoot functionNames && f.arguments.scoped scope && f.direct.scoped scope true &&
     f.own.scoped scope true && f.loaded.wellFormed && f.loaded.scoped scope
 

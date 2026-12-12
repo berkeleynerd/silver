@@ -1,0 +1,1695 @@
+Lean phase build started at 2026-12-12T09:24:10.277354+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=16384 build +Silver.ScalarInitializerArraySourceNormalization +Silver.AxiomAudit
+✔ [861/862] Built Silver.ScalarInitializerArraySourceLexing (10s)
+✖ [862/862] Building Silver.ScalarInitializerArraySourceNormalization (476s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/Silver/ScalarInitializerArraySourceNormalization.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ScalarInitializerArraySourceNormalization.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ScalarInitializerArraySourceNormalization.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ScalarInitializerArraySourceNormalization.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ScalarInitializerArraySourceNormalization.setup.json --json
+error: Silver/ScalarInitializerArraySourceNormalization.lean:54:8: (kernel) excessive memory consumption detected
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:53: This simp argument is unused:
+  Kind.executableContract
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.signature, Kind.boundsFormal, Kind.boundsActual,
+    Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker, Kind.fail,
+    Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject, Kind.cell,
+    Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:113: This simp argument is unused:
+  Kind.boundsActual
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker, Kind.fail,
+    Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject, Kind.cell,
+    Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:198: This simp argument is unused:
+  Kind.executable
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.worker, Kind.fail,
+    Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject, Kind.cell,
+    Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:215: This simp argument is unused:
+  Kind.worker
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.fail,
+    Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject, Kind.cell,
+    Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:228: This simp argument is unused:
+  Kind.fail
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject, Kind.cell,
+    Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:239: This simp argument is unused:
+  Kind.modelCall
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject, Kind.cell,
+    Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:255: This simp argument is unused:
+  Kind.workerRead
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject, Kind.cell,
+    Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:272: This simp argument is unused:
+  Kind.workerInvariants
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerStep, Kind.workerReturn, Kind.reject, Kind.cell, Kind.cursor,
+    leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11, leaf_12, leaf_13,
+    leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24, leaf_25, leaf_26,
+    leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37, leaf_38, leaf_39,
+    leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50, leaf_51, leaf_52,
+    leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63, leaf_64, leaf_65,
+    leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76, leaf_77, leaf_78,
+    leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89, leaf_90, leaf_91,
+    leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:295: This simp argument is unused:
+  Kind.workerStep
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerReturn, Kind.reject, Kind.cell,
+    Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:312: This simp argument is unused:
+  Kind.workerReturn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.reject, Kind.cell,
+    Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:331: This simp argument is unused:
+  Kind.reject
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.cell,
+    Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:344: This simp argument is unused:
+  Kind.cell
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:355: This simp argument is unused:
+  Kind.cursor
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:376: This simp argument is unused:
+  leaf_1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:384: This simp argument is unused:
+  leaf_2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:392: This simp argument is unused:
+  leaf_3
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:400: This simp argument is unused:
+  leaf_4
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:408: This simp argument is unused:
+  leaf_5
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:416: This simp argument is unused:
+  leaf_6
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_7, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:424: This simp argument is unused:
+  leaf_7
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_8, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:432: This simp argument is unused:
+  leaf_8
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_9, leaf_10, leaf_11,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:457: This simp argument is unused:
+  leaf_11
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:466: This simp argument is unused:
+  leaf_12
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:475: This simp argument is unused:
+  leaf_13
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:484: This simp argument is unused:
+  leaf_14
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:493: This simp argument is unused:
+  leaf_15
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:502: This simp argument is unused:
+  leaf_16
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:511: This simp argument is unused:
+  leaf_17
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:520: This simp argument is unused:
+  leaf_18
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:529: This simp argument is unused:
+  leaf_19
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_20, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:538: This simp argument is unused:
+  leaf_20
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_21, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:547: This simp argument is unused:
+  leaf_21
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_22, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:556: This simp argument is unused:
+  leaf_22
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_23, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:565: This simp argument is unused:
+  leaf_23
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_24,
+    leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:610: This simp argument is unused:
+  leaf_28
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:664: This simp argument is unused:
+  leaf_34
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_35, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:673: This simp argument is unused:
+  leaf_35
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_36, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:682: This simp argument is unused:
+  leaf_36
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_37,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:691: This simp argument is unused:
+  leaf_37
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:700: This simp argument is unused:
+  leaf_38
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:709: This simp argument is unused:
+  leaf_39
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:718: This simp argument is unused:
+  leaf_40
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:727: This simp argument is unused:
+  leaf_41
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:736: This simp argument is unused:
+  leaf_42
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:745: This simp argument is unused:
+  leaf_43
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:754: This simp argument is unused:
+  leaf_44
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:763: This simp argument is unused:
+  leaf_45
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_46, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:772: This simp argument is unused:
+  leaf_46
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_47, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:781: This simp argument is unused:
+  leaf_47
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_48, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:790: This simp argument is unused:
+  leaf_48
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_49, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:799: This simp argument is unused:
+  leaf_49
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_50,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:808: This simp argument is unused:
+  leaf_50
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:817: This simp argument is unused:
+  leaf_51
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:826: This simp argument is unused:
+  leaf_52
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:835: This simp argument is unused:
+  leaf_53
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:844: This simp argument is unused:
+  leaf_54
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:853: This simp argument is unused:
+  leaf_55
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:862: This simp argument is unused:
+  leaf_56
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:871: This simp argument is unused:
+  leaf_57
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:880: This simp argument is unused:
+  leaf_58
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_59, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:889: This simp argument is unused:
+  leaf_59
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_60, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:898: This simp argument is unused:
+  leaf_60
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_61, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:907: This simp argument is unused:
+  leaf_61
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_62, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:916: This simp argument is unused:
+  leaf_62
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_63,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:925: This simp argument is unused:
+  leaf_63
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:934: This simp argument is unused:
+  leaf_64
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:943: This simp argument is unused:
+  leaf_65
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:952: This simp argument is unused:
+  leaf_66
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:961: This simp argument is unused:
+  leaf_67
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:970: This simp argument is unused:
+  leaf_68
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:979: This simp argument is unused:
+  leaf_69
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:988: This simp argument is unused:
+  leaf_70
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:997: This simp argument is unused:
+  leaf_71
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_72, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1006: This simp argument is unused:
+  leaf_72
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_73, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1015: This simp argument is unused:
+  leaf_73
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_74, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1024: This simp argument is unused:
+  leaf_74
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_75, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1033: This simp argument is unused:
+  leaf_75
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_76,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1042: This simp argument is unused:
+  leaf_76
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1051: This simp argument is unused:
+  leaf_77
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1060: This simp argument is unused:
+  leaf_78
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1069: This simp argument is unused:
+  leaf_79
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1078: This simp argument is unused:
+  leaf_80
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1087: This simp argument is unused:
+  leaf_81
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1096: This simp argument is unused:
+  leaf_82
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1105: This simp argument is unused:
+  leaf_83
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1114: This simp argument is unused:
+  leaf_84
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_85, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1123: This simp argument is unused:
+  leaf_85
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_86, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1132: This simp argument is unused:
+  leaf_86
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_87, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1141: This simp argument is unused:
+  leaf_87
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_88, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1150: This simp argument is unused:
+  leaf_88
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_89,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1159: This simp argument is unused:
+  leaf_89
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88,
+    leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1168: This simp argument is unused:
+  leaf_90
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88,
+    leaf_89, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1177: This simp argument is unused:
+  leaf_91
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88,
+    leaf_89, leaf_90, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1186: This simp argument is unused:
+  leaf_92
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88,
+    leaf_89, leaf_90, leaf_91, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1195: This simp argument is unused:
+  leaf_93
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88,
+    leaf_89, leaf_90, leaf_91, leaf_92, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1204: This simp argument is unused:
+  leaf_94
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88,
+    leaf_89, leaf_90, leaf_91, leaf_92, leaf_93, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1213: This simp argument is unused:
+  leaf_95
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88,
+    leaf_89, leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:55:1222: This simp argument is unused:
+  leaf_96
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerModelTokens, Kind.modelContract, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88,
+    leaf_89, leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:101:38: This simp argument is unused:
+  Kind.modelContract
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integerExecutableTokens, Kind.executableContract, Kind.signature, Kind.boundsFormal,
+    Kind.boundsActual, Kind.contractInputs, Kind.runtimePost, Kind.newCells, Kind.model, Kind.executable, Kind.worker,
+    Kind.fail, Kind.modelCall, Kind.workerRead, Kind.workerInvariants, Kind.workerStep, Kind.workerReturn, Kind.reject,
+    Kind.cell, Kind.cursor, leaf_0, leaf_1, leaf_2, leaf_3, leaf_4, leaf_5, leaf_6, leaf_7, leaf_8, leaf_9, leaf_10,
+    leaf_11, leaf_12, leaf_13, leaf_14, leaf_15, leaf_16, leaf_17, leaf_18, leaf_19, leaf_20, leaf_21, leaf_22, leaf_23,
+    leaf_24, leaf_25, leaf_26, leaf_27, leaf_28, leaf_29, leaf_30, leaf_31, leaf_32, leaf_33, leaf_34, leaf_35, leaf_36,
+    leaf_37, leaf_38, leaf_39, leaf_40, leaf_41, leaf_42, leaf_43, leaf_44, leaf_45, leaf_46, leaf_47, leaf_48, leaf_49,
+    leaf_50, leaf_51, leaf_52, leaf_53, leaf_54, leaf_55, leaf_56, leaf_57, leaf_58, leaf_59, leaf_60, leaf_61, leaf_62,
+    leaf_63, leaf_64, leaf_65, leaf_66, leaf_67, leaf_68, leaf_69, leaf_70, leaf_71, leaf_72, leaf_73, leaf_74, leaf_75,
+    leaf_76, leaf_77, leaf_78, leaf_79, leaf_80, leaf_81, leaf_82, leaf_83, leaf_84, leaf_85, leaf_86, leaf_87, leaf_88,
+    leaf_89, leaf_90, leaf_91, leaf_92, leaf_93, leaf_94, leaf_95, leaf_96]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Silver/ScalarInitializerArraySourceNormalization.lean:101:220: maximum number of errors (100; from option `maxErrors`) reached, exiting
+Some required targets logged failures:
+- Silver.ScalarInitializerArraySourceNormalization
+error: build failed
+
+Lean phase build finished at 2026-12-12T09:32:24.694065+00:00; elapsed 494.417s; exit 1

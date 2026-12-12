@@ -37,6 +37,8 @@ inductive Primitive (Fn : Ty → Type)
   | protectedBody : Expr Fn .source → Place Fn .state → Place Fn .metadata → Primitive Fn
   | memberSignature : Expr Fn .source → Expr Fn .state → Place Fn .metadata → Place Fn .state → Primitive Fn
   | growState : Place Fn .metadata → Expr Fn .stateDeclaration → Primitive Fn
+  /-- The native nested read-effect field is stored beside `scan` in the model. -/
+  | setApplicationDirectCallees : Place Fn .appScan → Expr Fn .routineSet → Primitive Fn
   | setRoutineEffects : Place Fn .routine → Expr Fn .appScan → Primitive Fn
   | collectDirectUses : Place Fn .metadata → Expr Fn .routine → Primitive Fn
 
@@ -83,6 +85,9 @@ def Primitive.eval (functions : Calls Fn) (procedures : ProcedureCalls) (locals 
   | .growState info value =>
       let current := info.expression.eval functions locals
       info.set functions locals (grownMetadata current (value.eval functions locals))
+  | .setApplicationDirectCallees input callees =>
+      let current := input.expression.eval functions locals
+      input.set functions locals {current with directCallees := callees.eval functions locals}
   | .setRoutineEffects item result =>
       let routine := item.expression.eval functions locals
       let evaluated := result.eval functions locals
@@ -118,6 +123,9 @@ def Primitive.render (names : FunctionNames Fn) : Primitive Fn → List String
       let slot : Expr Fn .stateDeclaration := .index .state info.expression count
       count.render names ++ [":="] ++ (Expr.add count (.number 1)).render names ++ [";"] ++
         slot.render names ++ [":="] ++ value.render names ++ [";"]
+  | .setApplicationDirectCallees input callees =>
+      input.expression.render names ++ [".", "scan", ".", "reads", ".", "direct_callees", ":="] ++
+        callees.render names ++ [";"]
   | .setRoutineEffects item result =>
       item.expression.render names ++ [".", "effects", ":=", "completed_effects", "("] ++
         result.render names ++ [".", "scan", ")", ";"]
@@ -134,6 +142,7 @@ def Primitive.allExpressions (test : {ty : Ty} → Expr Fn ty → Bool) : Primit
   | .protectedSpec text globals info | .protectedBody text globals info
   | .completion text globals info => test text && test globals.expression && test info.expression
   | .growState info value => test info.expression && test value
+  | .setApplicationDirectCallees input callees => test input.expression && test callees
   | .setRoutineEffects item result => test item.expression && test result
   | .collectDirectUses info item => test info.expression && test item
 
@@ -144,6 +153,7 @@ def Primitive.writtenRoots : Primitive Fn → List String
   | .protectedSpec _ globals info | .protectedBody _ globals info
   | .completion _ globals info => [globals.root, info.root]
   | .growState info _ => [info.root]
+  | .setApplicationDirectCallees input _ => [input.root]
   | .setRoutineEffects item _ => [item.root]
   | .collectDirectUses info _ => [info.root]
 

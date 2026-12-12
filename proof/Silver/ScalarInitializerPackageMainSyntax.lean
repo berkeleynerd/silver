@@ -66,8 +66,12 @@ def tail : Call ApplicationScan :=
 
 def startHeader : Command := .list [
   .choose importedRejected (.returned .invalidAnalysis) .nothing,
+  .assign (.field .nameFirst (.variable "declaration"))
+    (.app (.app (.function .skipAt) sourceText) (take (.field .contextAfter contextClausesValue) (.word "procedure"))),
+  .assign (.field .nameAfter (.variable "declaration"))
+    (take (.field .nameFirst (.variable "declaration")) (.word "main")),
   .assign (.variable "start") (.app (.app (.function .sparkPragmaAfter) sourceText)
-    (take (take (take (.field .contextAfter contextClausesValue) (.word "procedure")) (.word "main")) (.word "is"))),
+    (take (.field .nameAfter (.variable "declaration")) (.word "is"))),
   .choose (.eq (.variable "start") (.number 0)) (.returned .invalidAnalysis) .nothing,
   .assign (.variable "frame") (.app (.app (.app (.app (.function .importedFrame) sourceText) exports) info) (.variable "start"))]
 

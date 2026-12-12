@@ -62,7 +62,7 @@ is included in the final native read mask. -/
 theorem locals_sequence {file : OriginalFile} {bound ctx catalog prior c h state final}
     (reader : BooleanElaboration.Native.Reader) (cells : ArrayBindings.InitializerCells.Storage)
     (valid : file.Valid) (extent : file.prefixBytes.length ≤ bound) (path : ctx.path = entryContext)
-    (library : catalog.library = h.signature.info) (role : catalog.role = .packageRoutine)
+    (library : catalog.library = h.signature.info) (role : catalog.role = .packageRoutine ∨ catalog.role = .protectedAction)
     (safe : prior.Valid ctx.schema) (summaries : prior.StoredReads h.signature.info)
     (capacity : h.signature.info.states.length ≤ PackageBindings.maxStates)
     (objects : ∀ frame, (⟨(c.object file.prefixBytes frame h.signature.info true catalog).result,
@@ -84,11 +84,12 @@ theorem locals_sequence {file : OriginalFile} {bound ctx catalog prior c h state
       (∀ d ∈ rows, d.site.unit = file.kind ∧ state.frame.position - (file.first - 1) ≤ d.site.span.first) ∧
       (∀ d ∈ rows, d.PackageShape prior) ∧
       (∀ cell ∈ packageInitializerReads prior rows, cell ∈ h.signature.info.effectCells final.reads) ∧
-      (∀ cell ∈ h.signature.info.effectCells state.reads, cell ∈ h.signature.info.effectCells final.reads) := by
+      (∀ cell ∈ h.signature.info.effectCells state.reads, cell ∈ h.signature.info.effectCells final.reads) ∧
+      final.frame.directCallees = packageInitializerCallees state.frame.directCallees rows := by
   induction source generalizing before with
   | done state opening =>
     exact ⟨[], before, .done opening, trivial, rfl, stored, position, by simp, by simp,
-      by simp [packageInitializerReads], fun _ member => member⟩
+      by simp [packageInitializerReads], fun _ member => member, rfl⟩
   | step state final opening fresh advances tail ih =>
     let object := c.object file.prefixBytes state.frame h.signature.info true catalog
     let next : InitializationFrame := {state with
@@ -101,9 +102,9 @@ theorem locals_sequence {file : OriginalFile} {bound ctx catalog prior c h state
     have live : (run (calls file reader cells) file.prefixBytes state.frame h.signature.info true catalog).object.frame.position ≠ 0 := by
       rw [← objectResult]
       exact Nat.ne_of_gt (Nat.lt_of_le_of_lt (Nat.zero_le _) advances)
-    obtain ⟨_, bounded, d, a, parsed, site, form, admitted, shape, kept, effects⟩ :=
+    obtain ⟨_, bounded, d, a, parsed, site, form, admitted, shape, kept, effects, callees⟩ :=
       local_step reader cells valid start position extent stored path library role known safe summaries capacity globals live
-    rw [← objectResult] at bounded parsed site kept
+    rw [← objectResult] at bounded parsed site kept callees
     rw [← objectReads] at effects
     have arrays := local_run_arrays reader rfl live
     rw [← objectResult] at arrays
@@ -112,13 +113,13 @@ theorem locals_sequence {file : OriginalFile} {bound ctx catalog prior c h state
       change SameDeclarations (CatalogDeclarations.lookup catalog object.result.frame.arrayNames.types) _
       rw [arrays]
       exact known
-    obtain ⟨rows, after, originals, formed, checked, finalStored, finalBound, ordered, shapes, covered, accumulated⟩ :=
+    obtain ⟨rows, after, originals, formed, checked, finalStored, finalBound, ordered, shapes, covered, accumulated, laterCallees⟩ :=
       ih (d.next ctx before a) (Nat.le_trans start (Nat.le_of_lt advances)) bounded kept knownNext
         (fun i positive active => Nat.lt_trans (globals i positive active) advances)
     have firstUnit : d.site.unit = file.kind := by rw [site]; rfl
     have firstStart : d.site.span.first = state.frame.position - (file.first - 1) := by rw [site]; rfl
     have firstEnd : d.site.span.after = next.frame.position - (file.first - 1) := by rw [site]; rfl
-    refine ⟨d :: rows, after, .step opening ⟨reader, cells, parsed⟩ admitted originals, ?_, ?_, finalStored, finalBound, ?_, ?_, ?_, ?_⟩
+    refine ⟨d :: rows, after, .step opening ⟨reader, cells, parsed⟩ admitted originals, ?_, ?_, finalStored, finalBound, ?_, ?_, ?_, ?_, ?_⟩
     · refine ⟨form, ?_, ?_⟩
       · intro other member
         have orderedRow := ordered other member
@@ -146,5 +147,7 @@ theorem locals_sequence {file : OriginalFile} {bound ctx catalog prior c h state
       · exact covered cell rest
     · intro cell member
       exact accumulated cell (ApplicationPackageSourceEffects.union_left capacity state.reads object.reads cell member)
+    · change final.frame.directCallees = packageInitializerCallees object.result.frame.directCallees rows at laterCallees
+      simpa only [packageInitializerCallees, List.foldl_cons, callees] using laterCallees
 
 end Silver.ScalarFunctions.Initializers.PackagePhysical

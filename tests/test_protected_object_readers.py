@@ -29,13 +29,14 @@ STATEMENTS = (b"P.Box.Step;P.Box.Set(Ready=>B,V=>2);"
 
 class ProtectedObjectReaderTests(unittest.TestCase):
     def check(self, accepted=True, *, specification=SPEC, body=BODY,
-              statements=STATEMENTS, declarations=DECLARATIONS):
+              statements=STATEMENTS, declarations=DECLARATIONS, arguments=False):
         with tempfile.TemporaryDirectory(prefix="silver-protected-reader-") as temporary:
             directory = Path(temporary)
             (directory / "p.ads").write_bytes(specification)
             (directory / "p.adb").write_bytes(body)
             application = directory / "main.adb"
-            application.write_bytes(main(declarations, statements))
+            source = main(declarations, statements)
+            application.write_bytes((b"with Silver_Arguments;" if arguments else b"") + source)
             result = invoke("check", application)
             self.assertEqual(result.returncode, 0 if accepted else 2, result.stdout)
             if not accepted:
@@ -107,6 +108,35 @@ class ProtectedObjectReaderTests(unittest.TestCase):
         self.check(specification=spec, body=body, statements=b"P.Emit;")
         self.check(False, specification=spec, body=body.replace(b"if N<2 then", b"Emit;if N<2 then"),
                    statements=b"P.Emit;")
+
+    def test_quiet_actions_do_not_establish_invalid_input_rejection(self):
+        spec = (b"package P is pragma SPARK_Mode(On);protected Box is procedure Idle;"
+                b"private N:Integer:=0;end Box;procedure Pass;procedure Quiet;"
+                b"procedure Deny;procedure Emit;end P;")
+        body = (b"with Silver_Arguments,Silver_IO;package body P is pragma SPARK_Mode(On);"
+                b"protected body Box is procedure Idle is begin null;end Idle;end Box;"
+                b"procedure Pass is begin Box.Idle;end Pass;"
+                b"procedure Quiet is begin null;end Quiet;"
+                b"procedure Deny is begin Silver_Arguments.Reject;end Deny;"
+                b'procedure Emit is begin Silver_IO.Put_Line("x");end Emit;end P;')
+        declarations = b'Message:constant String:=Silver_Arguments.First_Or_Default("");'
+        cases = [
+            (False, b"P.Box.Idle;"),
+            (False, b"P.Pass;"),
+            (False, b"P.Quiet;"),
+            (True, b"P.Box.Idle;Silver_Arguments.Reject;"),
+            (True, b"if Silver_Arguments.Input_Is_Valid then P.Box.Idle;"
+                   b"else Silver_Arguments.Reject;end if;"),
+            (True, b"P.Deny;"),
+            (True, b"P.Box.Idle;P.Deny;"),
+            (False, b"P.Emit;P.Deny;"),
+            (True, b"if Silver_Arguments.Input_Is_Valid then P.Emit;else P.Deny;end if;"),
+        ]
+        for accepted, statements in cases:
+            with self.subTest(statements=statements):
+                self.check(accepted, specification=spec, body=body, arguments=True,
+                           declarations=declarations, statements=statements)
+        self.check(specification=spec, body=body, declarations=b"", statements=b"P.Box.Idle;")
 
     def test_getter_result_stays_fresh_after_a_guard_on_an_earlier_read(self):
         spec = (b"package P is pragma SPARK_Mode(On);protected Box is function Read return Integer;"

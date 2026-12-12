@@ -33,10 +33,12 @@ theorem SignatureLibrary.native {names : NameLibraries} (library : SignatureLibr
     (backing : ApplicationPackageDeclarations.Control.Backing) (prior : ApplicationNative.Locals)
     {text : Source} (valid : ValidText text) (outer : ParserState) (framed : ReaderFrame text outer)
     (info : PackageBindings.Metadata) (completing : Bool) :
-    SignatureNative.body.Exec
-      ({assertions with base := names.signatureValidity modelSignatureCalls} : SignatureNative.Calls).get
+    SignatureNative.Current.body.Exec
+      (SignatureNative.Current.functions
+        ({assertions with base := names.signatureValidity modelSignatureCalls} : SignatureNative.Calls)
+        (SignatureNative.Current.freshName names.header.names))
       {procedures with appendFormal := ApplicationPackageDeclarations.appendFormal} backing
-      (SignatureNative.inputLocals prior text outer info completing)
+      (SignatureNative.Current.inputLocals prior text outer info completing false)
       (fun store => library.call text outer info completing = SignatureNative.projectResult store) :=
   (signature_imported_reader_exec names assertions procedures backing prior text valid outer framed info completing _).mpr
     (library.meaning valid outer framed info completing)

@@ -1,5 +1,6 @@
 module
 
+public import Silver.PackageBindingsCompletionFacts
 public import Silver.ScalarExpressionFunctionPackageRoutineFrames
 public import Silver.ScalarExpressionFunctionPackageInitialFrame
 public import Silver.ScalarExpressionFunctionPackageSpecification
@@ -64,7 +65,7 @@ theorem UnitHistory.physical_schema {sources : ApplicationUnits.Bundle}
     (complete : PackageBindings.completeMetadata ⟨1, sources.pool.take sources.used⟩ result.info = true) :
     history.routinesStart.info.stateSchema.Valid := by
   have typed := (history.physical_frames valid specified accepted guard complete).1
-  have schema := result.info.stateSchema_valid typed (Bool.and_eq_true_iff.mp complete).1
+  have schema := result.info.stateSchema_valid typed (PackageBindings.completeMetadata_valid complete)
   have tables := (source_history
     (base := mixedUnitCalls reader (Initializers.MainPhysical.expression (.packed sources .packageBody))
       (Mixed.ControlNative.PackageBody.ordinaryCalls (.packed sources .packageBody) length reader cells primitives))

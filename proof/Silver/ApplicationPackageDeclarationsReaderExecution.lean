@@ -1,7 +1,7 @@
 module
 
 public import Silver.ApplicationPackageDeclarationsExecution
-public import Silver.ApplicationPackageDeclarationsSignatureSimulation
+public import Silver.ProtectedSignatureReaders
 public import Silver.ApplicationPackageDeclarationsSpecificationSimulation
 
 @[expose] public section
@@ -14,10 +14,11 @@ and every caller-supplied inactive backing cell are arbitrary. -/
 theorem signature_reader_exec (assertions : SignatureNative.Calls) (procedures : ProcedureCalls) (backing : Backing)
     (prior : Locals) (source : Source) (outer : ParserState) (info : PackageBindings.Metadata) (completing : Bool)
     (result : SignatureResult) :
-    SignatureNative.body.Exec ({assertions with base := modelSignatureCalls} : SignatureNative.Calls).get
-      {procedures with appendFormal := appendFormal} backing (SignatureNative.inputLocals prior source outer info completing)
+    SignatureNative.Current.body.Exec
+      (SignatureNative.Current.functions {assertions with base := modelSignatureCalls} ApplicationPackageNames.scopedNameFresh)
+      {procedures with appendFormal := appendFormal} backing (SignatureNative.Current.inputLocals prior source outer info completing false)
       (fun store => result = SignatureNative.projectResult store) ↔ result = readSignature source outer info completing := by
-  rw [SignatureNative.exec_iff]
+  rw [SignatureNative.Current.exec_iff]
   change SignatureExec modelSignatureCalls source outer info completing result ↔ _
   constructor
   · intro run

@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarCallConditionNativeBooleanLeaf
 public import Silver.ScalarCallConditionNativeCharacter
+public import Silver.ScalarCallConditionLowerNormalization
 public import Silver.OutputBodyCertificate
 import all Init.Data.Repr
 
@@ -18,15 +19,32 @@ theorem actual_relation_models : RelationModelsChecked Source.outputBodyTokens w
   factor := by decide +kernel
   booleanRelation := by decide +kernel
   operands := by decide +kernel
-  primary := by decide +kernel
-  relation := by decide +kernel
+  primary := by
+    rw [Normalization.primary_body]
+    decide +kernel
+  relation := by
+    rw [Normalization.relation_body]
+    decide +kernel
 
-theorem actual_character : CharacterChecked Source.outputBodyTokens := by
-  constructor <;> decide +kernel
+theorem actual_character : CharacterChecked Source.outputBodyTokens where
+  declaration := by
+    rw [Normalization.character_spec]
+    decide +kernel
+  implementation := by
+    rw [Normalization.character_header]
+    decide +kernel
+  body := by
+    rw [Normalization.character_body]
+    decide +kernel
 
 theorem actual_boolean_leaf : BooleanLeafChecked Source.outputBodyTokens := by
   constructor
   · constructor <;> decide +kernel
-  all_goals decide +kernel
+  · rw [Normalization.boolean_leaf_spec]
+    decide +kernel
+  · rw [Normalization.boolean_leaf_header]
+    decide +kernel
+  · rw [Normalization.boolean_leaf_body]
+    decide +kernel
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ConditionNative
