@@ -99,7 +99,7 @@ structure BlockReading (file : OriginalFile) (scope : Scope) (static : Bodies)
     (before after : ApplicationScan) : Prop where
   decoded : ∃ code, Composition file scope.ctx scope.catalog static layout lengths before code after ∧ property code
 
-def branchState (s : ApplicationScan) : ActiveFlow × Bool := (s.scan.facts, s.scan.outputOnInvalid)
+def branchState (s : ApplicationScan) : ActiveFlow × Bool × DirectFields := (s.scan.facts, branchEffects s)
 
 def Arm.Original (file : OriginalFile) (scope : Scope) (static : Bodies) (a : Arm) : Prop :=
   ∃ guard, Control.Original file scope.ctx scope.catalog (fun f => scope.ctx.flow f) static a.tested guard ∧
@@ -125,7 +125,7 @@ theorem arm_original {file : OriginalFile} {calls scope static} {before : Applic
 
 theorem Arm.composed {file scope static layout lengths property} {before result : ApplicationScan} {a : Arm}
     (original : a.Original file scope static) (input : branchState a.tested = branchState before)
-    (otherwise : a.negative.scan.outputOnInvalid = a.yes.scan.outputOnInvalid)
+    (otherwise : branchEffects a.negative = branchEffects a.yes)
     (yes : BlockReading file scope static layout lengths property a.positive a.yes)
     (no : ∃ start, branchState start = branchState a.negative ∧ BlockReading file scope static layout lengths property start a.no)
     (closed : branchState result = branchState a.joined)
@@ -136,9 +136,10 @@ theorem Arm.composed {file scope static layout lengths property} {before result 
   obtain ⟨start, negativeStart, ⟨negative, noSource, noProp⟩⟩ := no
   have joined := (congrArg (fun f : ActiveFlow => scope.ctx.flow f) (congrArg Prod.fst closed)).trans (a.join_flow scope.ctx)
   rw [← opened] at yesSource
+  have guardOutput := congrArg (fun s : ApplicationScan => s.scan.outputOnInvalid) checked.input
   exact ⟨_, .conditional checked (congrArg Prod.fst input) yesSource noSource ((congrArg Prod.fst negativeStart).trans falsePath) joined
-      ⟨(congrArg (fun s : ApplicationScan => s.scan.outputOnInvalid) checked.input).trans (congrArg Prod.snd input),
-        (congrArg Prod.snd negativeStart).trans otherwise, congrArg Prod.snd closed⟩ .empty,
+      (.ofBranches guardOutput
+        (congrArg Prod.snd input) ((congrArg Prod.snd negativeStart).trans otherwise) (congrArg Prod.snd closed)) .empty,
     choice guard positive negative yesProp noProp⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary

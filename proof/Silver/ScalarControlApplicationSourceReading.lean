@@ -91,8 +91,8 @@ theorem source_choice {file p scope state item guard rest} (frame : GuardFrames 
     rw [frame.source.input]
     rfl
   refine ⟨.conditional frame.source begins yesSource no.source (negative.trans frame.negative) ?_
-      ⟨hazard.trans (congrArg Prod.snd initial).symm,
-        congrArg Prod.snd otherMasks, congrArg Prod.snd final⟩ .empty,
+      (.ofBranches hazard (congrArg Prod.snd initial).symm (congrArg Prod.snd otherMasks)
+        (congrArg Prod.snd final)) .empty,
     p.choice_traits guard yes.traits no.traits, ?_⟩
   · rw [ends, ← last, ParseContext.flow_join]
   · have guarded : masks (positiveScan p scope state) = (masks before).guard scope.ctx scope.catalog guard := by

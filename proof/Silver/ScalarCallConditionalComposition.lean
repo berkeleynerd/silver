@@ -79,16 +79,58 @@ def Block.CallsMatch (env : Statements.Environment) : Block → Prop
   | .conditional _ yes no rest => yes.CallsMatch env ∧ no.CallsMatch env ∧ rest.CallsMatch env
   | .iteration _ _ _ body rest => body.CallsMatch env ∧ rest.CallsMatch env
 
-/-- The scanner carries the output flag through both arms in source order. -/
-structure ConditionalOutput (before yesInput yesAfter noInput noAfter joined : ApplicationScan) : Prop where
+/-- Caller-owned observations retained across control-flow joins. The
+callee's own runtime effects have a different field and never contribute
+to these direct uses. -/
+structure DirectFields where
+  uses : Names.OperationSet
+  queries : Bool
+  callees : PackageBindings.RoutineSet
+
+def directFields (s : ApplicationScan) : DirectFields :=
+  ⟨s.scan.directUses, s.queriesValidity, s.directCallees⟩
+
+def branchEffects (s : ApplicationScan) : Bool × DirectFields :=
+  (s.scan.outputOnInvalid, directFields s)
+
+def DirectFields.withReads (d : DirectFields) (e : ScalarReadEffects.ReadEffect) : DirectFields :=
+  ⟨d.uses, d.queries || e.queriesValidity, PackageBindings.unionCallees d.callees e.directCallees⟩
+
+def DirectFields.loop (d : DirectFields) (ctx : ParseContext) (catalog : Visibility.Catalog) :
+    Loops.Header → DirectFields
+  | .counted _ lower upper =>
+    let effect := fun (v : CheckedInteger) => ReadEffects.complete ⟨ctx, catalog, none⟩
+      (.integer v.original.value.term) v.original.value.entries
+    d.withReads (ScalarReadEffects.unionReads (effect lower) (effect upper))
+  | .range _ _ | .array _ _ => d
+
+/-- The scanner visits both alternatives in source order. The tested
+cursor supplies the original condition, even for a nested elsif. -/
+structure ConditionalOutput (before tested yesInput yesAfter noInput noAfter result : ApplicationScan) : Prop where
   positive : yesInput.scan.outputOnInvalid = before.scan.outputOnInvalid
   negative : noInput.scan.outputOnInvalid = yesAfter.scan.outputOnInvalid
-  joined : joined.scan.outputOnInvalid = noAfter.scan.outputOnInvalid
+  joined : result.scan.outputOnInvalid = noAfter.scan.outputOnInvalid
+  entry : directFields tested = directFields before
+  alternative : directFields noInput = directFields yesAfter
+  final : directFields result = directFields noAfter
 
-/-- Loop entry and exit carry the flag even when the range is empty. -/
-structure LoopOutput (before bodyInput bodyAfter joined : ApplicationScan) : Prop where
+theorem ConditionalOutput.ofBranches {before tested yesInput yesAfter noInput noAfter joined : ApplicationScan}
+    (positive : yesInput.scan.outputOnInvalid = tested.scan.outputOnInvalid)
+    (first : branchEffects tested = branchEffects before)
+    (second : branchEffects noInput = branchEffects yesAfter)
+    (last : branchEffects joined = branchEffects noAfter) :
+    ConditionalOutput before tested yesInput yesAfter noInput noAfter joined :=
+  ⟨positive.trans (congrArg Prod.fst first), congrArg Prod.fst second, congrArg Prod.fst last,
+    congrArg Prod.snd first, congrArg Prod.snd second, congrArg Prod.snd last⟩
+
+/-- Loop entry records both counted bounds. Exit keeps the observations
+of the entire syntactically present body, even when the range is empty. -/
+structure LoopOutput (ctx : ParseContext) (catalog : Visibility.Catalog) (header : Loops.Header)
+    (before bodyInput bodyAfter joined : ApplicationScan) : Prop where
   entered : bodyInput.scan.outputOnInvalid = before.scan.outputOnInvalid
   exited : joined.scan.outputOnInvalid = bodyAfter.scan.outputOnInvalid
+  inputs : directFields bodyInput = (directFields before).loop ctx catalog header
+  final : directFields joined = directFields bodyAfter
 
 /-- The composition argument uses the original basic readings and the actual
 guard outcomes. The native control walk must separately establish its token,
@@ -113,7 +155,7 @@ inductive Walk (file : OriginalFile) (catalog : Visibility.Catalog) (bodies : Bo
       (negative : Walk file catalog bodies layout ctx lengths noInput no noAfter)
       (falseInput : noInput.scan.facts = arm.condition.whenFalse)
       (join : ctx.flow joined.scan.facts = (ctx.flow yesAfter.scan.facts).join (ctx.flow noAfter.scan.facts))
-      (output : ConditionalOutput before arm.thenInput yesAfter noInput noAfter joined)
+      (output : ConditionalOutput before testInput arm.thenInput yesAfter noInput noAfter joined)
       (tail : Walk file catalog bodies layout ctx lengths joined rest after) :
       Walk file catalog bodies layout ctx lengths before (.conditional arm yes no rest) after
 
@@ -126,7 +168,7 @@ inductive Walk (file : OriginalFile) (catalog : Visibility.Catalog) (bodies : Bo
       (entered : inner.flow bodyInput.scan.facts = header.entry ctx (ctx.flow before.scan.facts) index)
       (inside : Walk file catalog bodies layout inner innerLengths bodyInput body bodyAfter)
       (exited : ctx.flow joined.scan.facts = header.exit ctx (ctx.flow before.scan.facts) (inner.flow bodyAfter.scan.facts))
-      (output : LoopOutput before bodyInput bodyAfter joined)
+      (output : LoopOutput ctx catalog header before bodyInput bodyAfter joined)
       (tail : Walk file catalog bodies layout ctx lengths joined rest after) :
       Walk file catalog bodies layout ctx lengths before (.iteration inner index header body rest) after
 

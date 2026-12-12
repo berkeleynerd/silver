@@ -70,7 +70,8 @@ theorem full_source_choice {file p scope state item guard rest}
     rw [frame.source.input]
     rfl
   refine ⟨.conditional frame.source begins yesSource no.source (negative.trans frame.negative) ?_
-    ⟨hazard.trans (congrArg Prod.snd initial).symm, congrArg Prod.snd otherMasks, congrArg Prod.snd final⟩ .empty,
+    (.ofBranches hazard (congrArg Prod.snd initial).symm (congrArg Prod.snd otherMasks)
+        (congrArg Prod.snd final)) .empty,
     p.choice_traits guard yes.traits no.traits, ?_, ?_⟩
   · rw [ends, ← last, ParseContext.flow_join]
   · have guarded : masks (positiveScan p scope state) = (masks before).guard scope.ctx scope.catalog guard := by
@@ -122,7 +123,6 @@ theorem Source.full_composed {file : OriginalFile} {scanner s calls r after layo
     (checked.entry_flow bodyMode ready count space) child ?_ ?_ .empty
   · rw [found.exit_fields.1]
     exact checked.exit_flow _ bodyMode ready count
-  · have entered := congrArg (fun a : ApplicationScan => a.scan.outputOnInvalid) checked.input
-    exact ⟨entered, found.ended ▸ rfl⟩
+  · exact found.observations checked
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Loop

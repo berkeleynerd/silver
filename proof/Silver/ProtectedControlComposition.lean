@@ -49,7 +49,7 @@ inductive Walk (file : OriginalFile) (catalog : Visibility.Catalog) (bodies : Bo
       (negative : Walk file catalog bodies layout ctx lengths noInput no noAfter)
       (falseInput : noInput.scan.facts = arm.condition.whenFalse)
       (join : ctx.flow joined.scan.facts = (ctx.flow yesAfter.scan.facts).join (ctx.flow noAfter.scan.facts))
-      (output : ConditionalOutput before arm.thenInput yesAfter noInput noAfter joined)
+      (output : ConditionalOutput before testInput arm.thenInput yesAfter noInput noAfter joined)
       (tail : Walk file catalog bodies layout ctx lengths joined rest after) :
       Walk file catalog bodies layout ctx lengths before (.conditional arm yes no rest) after
 
@@ -62,7 +62,7 @@ inductive Walk (file : OriginalFile) (catalog : Visibility.Catalog) (bodies : Bo
       (entered : inner.flow bodyInput.scan.facts = header.entry ctx (ctx.flow before.scan.facts) index)
       (inside : Walk file catalog bodies layout inner innerLengths bodyInput body bodyAfter)
       (exited : ctx.flow joined.scan.facts = header.exit ctx (ctx.flow before.scan.facts) (inner.flow bodyAfter.scan.facts))
-      (output : LoopOutput before bodyInput bodyAfter joined)
+      (output : LoopOutput ctx catalog header before bodyInput bodyAfter joined)
       (tail : Walk file catalog bodies layout ctx lengths joined rest after) :
       Walk file catalog bodies layout ctx lengths before (.iteration inner index header body rest) after
 
