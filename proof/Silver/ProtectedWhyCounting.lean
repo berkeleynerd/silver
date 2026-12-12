@@ -19,7 +19,7 @@ structure Labels where
   deriving Inhabited
 
 def Labels.takeWord (owner : Owner) (location : Location) (s : Labels) (word : Word) : Labels :=
-  if word.matchesText "vc:annotation" then {s with seen := true}
+  if word.matchesText (Tag.text .annotation) then {s with seen := true}
   else match classify owner location word with
     | none => s
     | some correct => {s with tally := s.tally.add ⟨1, !correct⟩}
@@ -57,7 +57,7 @@ structure Group where
 def Group.events (group : Group) : List Notice :=
   [.beginLabels group.location] ++ group.words.map Notice.label ++ [.endLabels]
 
-def annotated (words : List Word) := words.any (·.matchesText "vc:annotation")
+def annotated (words : List Word) := words.any (·.matchesText (Tag.text .annotation))
 
 def registered (words : List Word) := words.filter (fun w => (afterKind w.data).isSome)
 
@@ -74,7 +74,7 @@ private theorem seen (owner loc words s) :
   | nil => simp [annotated]
   | cons w ws ih =>
     rw [List.foldl_cons, ih]
-    have shape : (Labels.takeWord owner loc s w).seen = (s.seen || w.matchesText "vc:annotation") := by
+    have shape : (Labels.takeWord owner loc s w).seen = (s.seen || w.matchesText (Tag.text .annotation)) := by
       unfold Labels.takeWord
       split <;> rename_i eq
       · simp [eq]
@@ -100,12 +100,12 @@ private theorem labels (owner loc words) (genuine : ∀ w ∈ words, ∀ suffix,
       simp [registered, h]
     | some suffix =>
       have valid := located h (genuine w List.mem_cons_self _ h)
-      have distinct : w.matchesText "vc:annotation" = false := by
-        cases bad : w.matchesText "vc:annotation" with
+      have distinct : w.matchesText (Tag.text .annotation) = false := by
+        cases bad : w.matchesText (Tag.text .annotation) with
         | false => rfl
         | true =>
           simp only [Word.matchesText, Bool.and_eq_true, beq_iff_eq] at bad
-          rw [bad.2, show afterKind (ImageModel.JSON.ascii "vc:annotation") = none by decide] at h
+          rw [bad.2, show afterKind (ImageModel.JSON.ascii (Tag.text .annotation)) = none by decide] at h
           contradiction
       have next : (Labels.takeWord owner loc s w).tally =
           ⟨min 2 (s.tally.goals + 1), s.tally.invalid⟩ := by

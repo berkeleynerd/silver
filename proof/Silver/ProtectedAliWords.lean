@@ -1,6 +1,6 @@
 module
 
-public import Silver.ProtectedToolReceipt
+public import Silver.ProtectedToolReceiptCore
 public import Silver.ProtectedToolProject
 
 @[expose] public section

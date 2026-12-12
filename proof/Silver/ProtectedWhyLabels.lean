@@ -64,8 +64,8 @@ def lineNumber (word : Word) : Option Nat :=
   else decimal word.data 4097
 
 def afterKind (text : List Nat) : Option (List Nat) :=
-  let start := ascii "GP_Check:"
-  let kind := ascii ":VC_CEILING_PRIORITY_PROTOCOL:"
+  let start := ascii (Tag.text .check)
+  let kind := ascii (Tag.text .kind)
   let number := text.drop start.length
   let rest := number.dropWhile digit
   if start.isPrefixOf text && number.head?.any digit && kind.isPrefixOf rest then
@@ -73,7 +73,7 @@ def afterKind (text : List Nat) : Option (List Nat) :=
   else none
 
 def parsePosition (suffix : List Nat) : Option (Nat × Nat) := do
-  let file := ascii "main.adb:"
+  let file := ascii (Tag.text .file)
   guard (file.isPrefixOf suffix)
   let tail := suffix.drop file.length
   let row ← decimal (tail.takeWhile digit) 2147483647
@@ -92,14 +92,14 @@ def classify (owner : Owner) (loc : Location) (word : Word) : Option Bool := do
   let suffix ← afterKind word.data
   return match parsePosition suffix with
     | none => false
-    | some (line, column) => !word.long && loc.file.matchesText "main.adb" &&
+    | some (line, column) => !word.long && loc.file.matchesText (Tag.text .main) &&
         lineNumber loc.line == some line && owner.atLocation line column
 
 /-- Coordinates and spelling supplied by the typed work order. No result of
 the label recognizer or the location search occurs in these facts. -/
 structure Located (owner : Owner) (loc : Location) (word : Word) (suffix : List Nat) : Prop where
   short : word.long = false
-  main : loc.file = ⟨ascii "main.adb", false⟩
+  main : loc.file = ⟨ascii (Tag.text .main), false⟩
   point : ∃ row column, parsePosition suffix = some (row, column) ∧
     lineNumber loc.line = some row ∧ row ≠ 0 ∧ column ≠ 0 ∧ owner.first ≠ 0 ∧
     AtPoint row column (owner.sources.unitSource .mainBody) {} (owner.sources.units .mainBody).first owner.first

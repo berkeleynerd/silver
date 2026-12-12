@@ -411,3 +411,16 @@ lean_lib ProtectedToolInputs where
   roots := #[]
   globs := #[.one `Silver.ProtectedToolInputs]
   needs := #[driverSource, assessmentSource, applicationReportMetadataSource]
+
+input_file assessmentBodySource where
+  path := "../src/silver_protected_report_evidence.adb"
+  text := false
+
+input_file applicationReportMetadataBodySource where
+  path := "../src/silver_application_report_metadata.adb"
+  text := false
+
+lean_lib ProtectedReportInputs where
+  roots := #[]
+  globs := #[.one `Silver.ProtectedReportInputs]
+  needs := #[assessmentBodySource, applicationReportMetadataBodySource]

@@ -8,6 +8,28 @@ public import Silver.ImageModelTemplateData
 namespace Silver.ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools.Protected.Why
 open ImageModel
 
+/-- The spelling table is shared by the recognizer and the reconstruction
+of the actual Ceiling_Goal, Scope_Event and Model_Byte bodies. -/
+inductive Tag
+  | check | kind | file | assertion | location | main | label | annotation
+  | theory | owner | functionDecl | identifier | name | definition
+
+def Tag.text : Tag → String
+  | .check => "GP_Check:"
+  | .kind => ":VC_CEILING_PRIORITY_PROTOCOL:"
+  | .file => "main.adb:"
+  | .assertion => "W_ASSERT"
+  | .location => "W_LOC_LABEL"
+  | .main => "main.adb"
+  | .label => "W_LABEL"
+  | .annotation => "vc:annotation"
+  | .theory => "W_THEORY_DECLARATION"
+  | .owner => "main__subprogram_def"
+  | .functionDecl => "W_FUNCTION_DECL"
+  | .identifier => "W_IDENTIFIER"
+  | .name => "W_NAME"
+  | .definition => "def"
+
 /-- Both readers consume the same bytes. The existing Image pass runs even
 when there is no occurrence of Integer'Image and even if a label was found. -/
 def imageCheck (bytes : List Nat) : Bool :=

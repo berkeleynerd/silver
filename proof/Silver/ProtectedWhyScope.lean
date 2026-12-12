@@ -19,11 +19,11 @@ def Token.mark : Token → Mark
   | .punctuation 44 => .comma
   | .number _ => .nodeNumber
   | .quoted w =>
-    if w.matchesText "W_ASSERT" then .assertTag
-    else if w.matchesText "W_LOC_LABEL" then .locationTag
-    else if w.matchesText "main.adb" then .mainFile
-    else if w.matchesText "W_LABEL" then .labelTag
-    else if w.matchesText "vc:annotation" then .annotation
+    if w.matchesText (Tag.text .assertion) then .assertTag
+    else if w.matchesText (Tag.text .location) then .locationTag
+    else if w.matchesText (Tag.text .main) then .mainFile
+    else if w.matchesText (Tag.text .label) then .labelTag
+    else if w.matchesText (Tag.text .annotation) then .annotation
     else .other
   | _ => .other
 
@@ -75,16 +75,16 @@ def lower (c : Nat) := if 65 ≤ c ∧ c ≤ 90 then c + 32 else c
 def Scope.see (s : Scope) (w : Word) : Scope :=
   match s.depth with
   | 3 =>
-    if s.theory = 0 then {s with theoryTag := w.matchesText "W_THEORY_DECLARATION"}
+    if s.theory = 0 then {s with theoryTag := w.matchesText (Tag.text .theory)}
     else if s.theory = 4 then
-      {s with mainTheory := !w.long && (w.data.map lower == ascii "main__subprogram_def")}
+      {s with mainTheory := !w.long && (w.data.map lower == ascii (Tag.text .owner))}
     else s
-  | 5 => if s.theory = 3 ∧ s.fn = 0 then {s with functionTag := w.matchesText "W_FUNCTION_DECL"} else s
-  | 6 => if s.fn = 3 ∧ s.ident = 0 then {s with identifierTag := w.matchesText "W_IDENTIFIER"} else s
+  | 5 => if s.theory = 3 ∧ s.fn = 0 then {s with functionTag := w.matchesText (Tag.text .functionDecl)} else s
+  | 6 => if s.fn = 3 ∧ s.ident = 0 then {s with identifierTag := w.matchesText (Tag.text .identifier)} else s
   | 7 =>
     if s.fn = 3 ∧ s.ident = 3 then
-      if s.name = 0 then {s with nameTag := w.matchesText "W_NAME"}
-      else if s.name = 3 then {s with definition := w.matchesText "def"}
+      if s.name = 0 then {s with nameTag := w.matchesText (Tag.text .name)}
+      else if s.name = 3 then {s with definition := w.matchesText (Tag.text .definition)}
       else s
     else s
   | _ => s
