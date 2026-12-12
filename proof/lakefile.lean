@@ -394,3 +394,20 @@ lean_lib ImageFilesBodySource where
   roots := #[]
   globs := #[.one `Silver.ImageFilesBodySource]
   needs := #[imageFilesBodySource]
+
+input_file driverSource where
+  path := "../src/silver.adb"
+  text := false
+
+input_file assessmentSource where
+  path := "../src/silver_protected_report_evidence.ads"
+  text := false
+
+input_file applicationReportMetadataSource where
+  path := "../src/silver_application_report_metadata.ads"
+  text := false
+
+lean_lib ProtectedToolInputs where
+  roots := #[]
+  globs := #[.one `Silver.ProtectedToolInputs]
+  needs := #[driverSource, assessmentSource, applicationReportMetadataSource]
