@@ -19,7 +19,7 @@ def checks : List FinalCheck :=
 structure Scan where
   good : Bool := false
   eof : Bool := false
-  header : Header := ⟨false, false, false, []⟩
+  header : Header := ⟨false, false, false, [], []⟩
   graph : Graph := {}
 
 def FinalCheck.test (unit : Job) (main : Bool) (scan : Scan) : FinalCheck → Prop
@@ -44,12 +44,13 @@ def parse (unit : Job) (main : Bool) (prior : List Symbol) (final phaseOne : Byt
 structure UnitResult where
   good : Bool
   checksum : Bytes
+  release : Bytes
   graph : Graph
 
 open scoped Classical in
 def readUnit (unit : Job) (main : Bool) (prior : List Symbol) (final phaseOne : Bytes) : UnitResult :=
   let scan := (parse unit main prior final phaseOne).getD {}
-  ⟨decide (complete unit main scan), scan.header.checksum, scan.graph⟩
+  ⟨decide (complete unit main scan), scan.header.checksum, scan.header.release, scan.graph⟩
 
 variable {unit : Job} {main : Bool} {exports : Exports} {doc : Document} {prior : List Symbol}
 
@@ -62,7 +63,7 @@ theorem registered_iff (doc : Document) : registered doc = !(prefixGraph doc.gro
     cases found : g.locking.isSome <;> simp [lockOwner, found, ih]
 
 theorem Inventory.complete (inv : Inventory unit main doc) :
-    Ali.complete unit main ⟨true, true, ⟨true, !main, true, doc.hash⟩, finishedGraph doc⟩ := by
+    Ali.complete unit main ⟨true, true, ⟨true, !main, true, doc.hash, doc.release⟩, finishedGraph doc⟩ := by
   have covered : ∀ s, s ∈ (finishedGraph doc).seen ↔ s ∈ owners unit main := by
     intro s
     change s ∈ (prefixGraph doc.groups).seen ↔ _
@@ -79,11 +80,11 @@ theorem Emitted.readUnit {final phaseOne} (printed : Emitted unit main doc final
     (names : Identities unit) (sizes : Capacities unit)
     (bound : Receipt.SourceBound unit.analysis exports.receipt) (source : LockSource unit exports) (members : doc.groups ⊆ exports.groups)
     (separate : ∀ owner ∈ owners unit main, owner ∉ prior) :
-    Ali.readUnit unit main prior final phaseOne = ⟨true, doc.hash, finishedGraph doc⟩ := by
+    Ali.readUnit unit main prior final phaseOne = ⟨true, doc.hash, doc.release, finishedGraph doc⟩ := by
   have run : parse unit main prior final phaseOne =
-      some ⟨true, true, ⟨true, !main, true, doc.hash⟩, finishedGraph doc⟩ := by
+      some ⟨true, true, ⟨true, !main, true, doc.hash, doc.release⟩, finishedGraph doc⟩ := by
     simp only [parse, printed.input, Option.bind_eq_bind, Option.bind_some,
-      printed.inventory.header sizes, printed.inventory.graph names sizes bound source members separate]
+      printed.inventory.header printed.version sizes, printed.inventory.graph names sizes bound source members separate]
     rfl
   simp only [Ali.readUnit, run, Option.getD_some, printed.inventory.complete, decide_true]
 

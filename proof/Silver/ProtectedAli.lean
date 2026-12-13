@@ -27,6 +27,15 @@ def CountCheck.render : CountCheck → Bytes
   | .next => driver_chars% "State.Edges < State.Expected"
   | .exactCount => driver_chars% "State.Expected = State.Edges"
 
+def VersionCheck.render : VersionCheck → Bytes
+  | .fits => driver_chars% "not Item.Long"
+  | .nonempty => driver_chars% " and then Item.Last >= Patch_First"
+  | .family => driver_chars% "\n                    and then Item.Data (Version_Prefix'Range) = Version_Prefix"
+  | .canonical => driver_chars% r###"
+                    and then (Item.Last = Patch_First or else Item.Data (Patch_First) /= '0')"###
+  | .digits => driver_chars% r###"
+                    and then (for all I in Patch_First .. Item.Last => Item.Data (I) in '0' .. '9')"###
+
 def Column.assignment : Column → Bytes
   | .calls => driver_chars% "Evidence.Calls (State.Owner) (T) := True;"
   | .locks => driver_chars% "Evidence.Locks (State.Owner) := True;"
@@ -47,10 +56,13 @@ def FinalCheck.render : FinalCheck → Bytes
 def literal (w : Bytes) : Bytes := ['"'] ++ w ++ ['"']
 
 def resolutionSource : Bytes :=
-  driver_chars% r###"   --  The longest relevant token is an original expanded Ada name. Every
-   --  component spelling occurs in the 4096-byte source budget. The extra
-   --  bytes accommodate GNAT's separators, synthetic T and unit/file suffix.
+  driver_chars% r###"   --  Each expanded Ada name draws its components from the 4096-byte source
+   --  budget. The extra bytes cover GNAT's separators, synthetic T and suffix.
+   --  The producer's full version word must fit this same buffer.
    Max_Word : constant Positive := Packages.Max_Source_Length + 16;
+   Version_Prefix : constant String := "### ++ literal (Tag.word .family) ++
+  driver_chars% r###";
+   Patch_First : constant Positive := Version_Prefix'Last + 1;
    subtype Word_Length is Natural range 0 .. Max_Word;
    type Word is record
       Data : String (1 .. Max_Word) := (others => ' ');
@@ -161,6 +173,7 @@ def resolutionSource : Bytes :=
       Expected, Edges : Natural range 0 .. Unknown := 0;
       Unit_Body, Unit_Spec, Spec_Dependency, Has_Instance, Has_Locking_Call : Boolean := False;
       Spec_Hash : Hash := (others => ' ');
+      Release : Word;
       Selected_Dependency, Is_Spec : Boolean := False;
    end record;
 
@@ -294,12 +307,17 @@ def consumeSource : Bytes :=
                end if;
             end if;
          when Version_Row =>
-            State.Good := (case State.Field is
-                when 2 => Matches (Item, "### ++ literal (Tag.word .spark) ++
-  driver_chars% r###"), when 3 => Matches (Item, "### ++ literal (Tag.word .fsf) ++
-  driver_chars% r###"),
-                when 4 => Matches (Item, "### ++ literal (Tag.word .release) ++
-  driver_chars% r###"), when others => False);
+            case State.Field is
+               when 2 => State.Good := Matches (Item, "### ++ literal (Tag.word .spark) ++
+  driver_chars% r###");
+               when 3 => State.Good := Matches (Item, "### ++ literal (Tag.word .fsf) ++
+  driver_chars% r###");
+               when 4 =>
+                  State.Good := "### ++ versionChecks.flatMap VersionCheck.render ++
+  driver_chars% r###";
+                  State.Release := Item;
+               when others => State.Good := False;
+            end case;
          when GG_Row =>
             if Matches (Item, "### ++ literal (Tag.word .direct) ++
   driver_chars% r###") then State.Kind := Direct;
@@ -430,7 +448,7 @@ def readSource : Bytes :=
   driver_chars% r###"   procedure Read_Unit
      (Final, Phase_One : String; Main : Boolean; Source, Stem, Unit_Name, Object_Name : String;
       Info : Packages.Metadata; Main_Functions : Functions.Metadata; Main_Procedures : Procedures.Metadata;
-      Evidence : in out Receipt; Spec_Checksum : out Hash; Good : out Boolean)
+      Evidence : in out Receipt; Spec_Checksum : out Hash; Release : out Word; Good : out Boolean)
      with Pre => Silver_Platform.Valid_Path (Final) and then Silver_Platform.Valid_Path (Phase_One)
        and then Stem'First = 1 and then Stem'Length <= Packages.Max_Source_Length
        and then Bounded_Names (Unit_Name, Object_Name)
@@ -472,6 +490,7 @@ def readSource : Bytes :=
       if Left /= System.Null_Address then A := C_Close (Left); State.Good := State.Good and then A = 0; end if;
       if Right /= System.Null_Address then B := C_Close (Right); State.Good := State.Good and then B = 0; end if;
       Spec_Checksum := State.Spec_Hash;
+      Release := State.Release;
       --  Phase one serializes the union of this unit's registered locking
       --  calls. Declaring a singleton with only call-free operations
       --  contributes no instance row to its package ALI.

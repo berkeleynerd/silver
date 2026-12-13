@@ -80,9 +80,9 @@ def input (unit : Job) (final phaseOne : Bytes) : Option (List Line) :=
 
 theorem Emitted.input {final phaseOne} (printed : Emitted unit main doc final phaseOne) :
     Ali.input unit final phaseOne =
-      some (headerRows unit main doc ++ (versionRow :: (graphRows unit doc ++ [endMarker]))) := by
+      some (headerRows unit main doc ++ (versionRow doc.release :: (graphRows unit doc ++ [endMarker]))) := by
   obtain ⟨h, g, hn, gn, layout⟩ := printed.output
-  have version : visible unit versionRow = true := by
+  have version : visible unit (versionRow doc.release) = true := by
     simp [visible, versionRow, show word .version ≠ word .dependency by decide,
       show word .version ≠ word .graph by decide]
   have marker : visible unit endMarker = true := by
@@ -102,19 +102,58 @@ structure Header where
   specSeen : Bool
   dependency : Bool
   checksum : Bytes
+  release : Bytes
 
 def unitRow (expected file : Bytes) : Line → Bool
   | tag :: name :: source :: (_ :: _) =>
     decide (tag = word .unitRow) && matchesWord name expected && matchesWord source file
   | _ => false
 
+inductive VersionCheck | fits | nonempty | family | canonical | digits
+
+def versionChecks : List VersionCheck := [.fits, .nonempty, .family, .canonical, .digits]
+
+def VersionCheck.test (release : Bytes) : VersionCheck → Bool
+  | .fits => decide (release.length ≤ maxWord)
+  | .nonempty => decide ((word .family).length + 1 ≤ release.length)
+  | .family => decide (release.take (word .family).length = word .family)
+  | .canonical => decide (release.length = (word .family).length + 1 ∨
+      (release.drop (word .family).length).head? ≠ some '0')
+  | .digits => (release.drop (word .family).length).all isDigit
+
+def supported (release : Bytes) : Bool := versionChecks.all (VersionCheck.test release)
+
+theorem supported_iff (release : Bytes) : supported release = true ↔ Compatible release := by
+  simp only [supported, versionChecks, List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true,
+    VersionCheck.test, decide_eq_true_eq, List.all_eq_true]
+  constructor
+  · rintro ⟨width, nonempty, family, first, digits⟩
+    have spelled := List.take_append_drop (word .family).length release
+    rw [family] at spelled
+    refine ⟨width, release.drop (word .family).length, spelled.symm, ?_, ?_, digits⟩
+    · rw [← List.length_pos_iff, List.length_drop]
+      omega
+    · intro several
+      rw [List.length_drop] at several
+      exact first.resolve_left (by omega)
+  · rintro ⟨width, suffix, rfl, nonempty, first, digits⟩
+    have positive := List.length_pos_iff.mpr nonempty
+    rw [List.take_left, List.drop_left]
+    refine ⟨width, ?_, rfl, ?_, digits⟩
+    · rw [List.length_append]
+      omega
+    · by_cases h : 1 < suffix.length
+      · exact Or.inr (first h)
+      · rw [List.length_append]
+        exact Or.inl (by omega)
+
 def dependency (unit : Job) (body spec : Bool) : List Line → Option (Header × List Line)
-  | [tag, file, _, hash, name] :: version :: rest =>
-    if version = versionRow then
+  | [tag, file, _, hash, name] :: [qq, spark, vendor, release] :: rest =>
+    if qq = word .version ∧ spark = word .spark ∧ vendor = word .fsf ∧ supported release then
       let dep := decide (tag = word .dependency) && matchesWord file (stem unit ++ word .ads) &&
         decide (hash.length = 8) && hash.all hexadecimal &&
         matchesWord name (unitName unit ++ word .specMark)
-      some (⟨body, spec, dep, hash⟩, rest)
+      some (⟨body, spec, dep, hash, release⟩, rest)
     else none
   | _ => none
 
@@ -138,9 +177,10 @@ private theorem unitRow_exact {name file tail}
   | nil => exact (fields rfl).elim
   | cons => simp only [unitRow, decide_true, matches_self nameFits, matches_self fileFits, Bool.and_self]
 
-theorem Inventory.header (written : Inventory unit main doc) (names : Capacities unit) (rest : List Line) :
-    readHeader unit main (headerRows unit main doc ++ versionRow :: rest) =
-      some (⟨true, !main, true, doc.hash⟩, rest) := by
+theorem Inventory.header (written : Inventory unit main doc) (version : Compatible doc.release)
+    (names : Capacities unit) (rest : List Line) :
+    readHeader unit main (headerRows unit main doc ++ versionRow doc.release :: rest) =
+      some (⟨true, !main, true, doc.hash, doc.release⟩, rest) := by
   have u := names.unitWidth
   have s := names.stemWidth
   have n1 : (unitName unit ++ word .bodyMark).length ≤ maxWord := by
@@ -154,16 +194,17 @@ theorem Inventory.header (written : Inventory unit main doc) (names : Capacities
   have body := written.bodyFields
   have hex := List.all_eq_true.mpr written.hex
   have eight := written.eight
+  have supportedVersion := (supported_iff doc.release).mpr version
   cases main with
   | false =>
-    simp only [headerRows, Bool.false_eq_true, ↓reduceIte,
+    simp only [headerRows, versionRow, supportedVersion, and_self, Bool.false_eq_true, ↓reduceIte,
       List.cons_append, List.nil_append, readHeader, unitRow_exact n1 f1 body,
       unitRow_exact n2 f2 (written.specFields rfl), dependency, decide_true, matches_self f2,
       eight, hex, matches_self n2, Bool.and_self, Bool.not_false]
   | true =>
     have mainNameFits : (mainName ++ word .bodyMark).length ≤ maxWord := by decide
     have mainFileFits : (word .mainFile).length ≤ maxWord := by decide
-    simp only [headerRows, ↓reduceIte, List.cons_append, List.nil_append,
+    simp only [headerRows, versionRow, supportedVersion, and_self, ↓reduceIte, List.cons_append, List.nil_append,
       readHeader, unitRow_exact mainNameFits mainFileFits body, dependency, decide_true,
       matches_self f2, eight, hex, matches_self n2, Bool.and_self, Bool.not_true]
 

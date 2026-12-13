@@ -12,7 +12,7 @@ open Driver (Job)
 /-- Literals used by both the interpretation and the Ada rendering. -/
 inductive Tag
   | unitRow | dependency | version | graph | direct | locking | singleton | finish
-  | spark | fsf | release | defaultPriority | specMark | bodyMark | ads | adb | mainFile
+  | spark | fsf | family | defaultPriority | specMark | bodyMark | ads | adb | mainFile
 
 def Tag.word : Tag → Bytes
   | .unitRow => driver_chars% "U"
@@ -25,7 +25,7 @@ def Tag.word : Tag → Bytes
   | .finish => driver_chars% "EK_END_MARKER"
   | .spark => driver_chars% "SPARKVERSION"
   | .fsf => driver_chars% "FSF"
-  | .release => driver_chars% "16.1.0"
+  | .family => driver_chars% "16.1."
   | .defaultPriority => driver_chars% "DEFAULT_PRIO"
   | .specMark => driver_chars% "%s"
   | .bodyMark => driver_chars% "%b"
@@ -35,7 +35,14 @@ def Tag.word : Tag → Bytes
 
 open Tag (word)
 
-def versionRow : Line := [word .version, word .spark, word .fsf, word .release]
+/-- The producer spells a canonical decimal patch in the selected family.
+Only the width of the full word is bounded. -/
+structure Compatible (release : Bytes) : Prop where
+  width : release.length ≤ maxWord
+  patch : ∃ suffix : Bytes, release = word .family ++ suffix ∧ suffix ≠ [] ∧
+    (1 < suffix.length → suffix.head? ≠ some '0') ∧ ∀ c ∈ suffix, isDigit c = true
+
+def versionRow (release : Bytes) : Line := [word .version, word .spark, word .fsf, release]
 def endMarker : Line := [word .graph, word .finish]
 
 def headerRows (unit : Job) (main : Bool) (doc : Document) : List Line :=
@@ -89,16 +96,18 @@ inductive Decorated (note : Line → Prop) : List Line → List Line → Prop
 the physical rows of its two files, independently of any parser state. -/
 structure Emitted (unit : Job) (main : Bool) (doc : Document) (final phaseOne : Bytes) : Prop where
   inventory : Inventory unit main doc
+  version : Compatible doc.release
   identical : final = phaseOne
   output : ∃ header graph,
     Decorated (HeaderNote unit) (headerRows unit main doc) header ∧
     Decorated GraphNote (graphRows unit doc) graph ∧
-    Layout final (header ++ [versionRow] ++ graph ++ [endMarker])
+    Layout final (header ++ [versionRow doc.release] ++ graph ++ [endMarker])
 
 structure Format (unit : Job) (files : Files) (exports : Exports) : Prop where
   names : Identities unit
   main : Emitted unit true exports.main files.main files.mainPhaseOne
   packageUnit : Emitted unit false exports.packageUnit files.packageFinal files.packagePhaseOne
+  sameVersion : exports.main.release = exports.packageUnit.release
 
 variable {unit : Job} {files : Files} {exports : Exports}
 

@@ -168,6 +168,7 @@ structure Group where
 
 structure Document where
   hash : Bytes
+  release : Bytes
   timestamp : Bytes
   bodyTail : Line
   specTail : Line

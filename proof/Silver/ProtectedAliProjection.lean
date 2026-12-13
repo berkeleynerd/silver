@@ -100,22 +100,25 @@ structure Result where
   packageGood : Bool
   mainHash : Bytes
   packageHash : Bytes
+  mainRelease : Bytes
+  packageRelease : Bytes
   receipt : Receipt
 
 /-- The two reads in Assess over the selected, stable files. The projection
-ends before the checksum comparison, retained-direct-call guard and model
+ends before the checksum and release comparisons, retained-direct-call guard and model
 reader. No claim is made here about rejected or damaged producer formats. -/
 def readUnits (unit : Job) (files : Files) : Result :=
   let m := readUnit unit true [] files.main files.mainPhaseOne
   if m.good then
     let p := readUnit unit false m.graph.locks files.packageFinal files.packagePhaseOne
-    ⟨m.good, p.good, m.checksum, p.checksum, (m.graph.join p.graph).receipt⟩
-  else ⟨false, false, m.checksum, [], m.graph.receipt⟩
+    ⟨m.good, p.good, m.checksum, p.checksum, m.release, p.release, (m.graph.join p.graph).receipt⟩
+  else ⟨false, false, m.checksum, [], m.release, [], m.graph.receipt⟩
 
 theorem readUnits_exact (fmt : Format unit files exports)
     (bound : Receipt.SourceBound unit.analysis exports.receipt) (sizes : Capacities unit)
     (source : LockSource unit exports) :
-    readUnits unit files = ⟨true, true, exports.main.hash, exports.packageUnit.hash, exports.receipt⟩ := by
+    readUnits unit files = ⟨true, true, exports.main.hash, exports.packageUnit.hash,
+      exports.main.release, exports.packageUnit.release, exports.receipt⟩ := by
   have m := fmt.main.readUnit fmt.names sizes bound source (fun _ h => List.mem_append_left _ h)
     (prior := []) (by simp)
   have p := fmt.packageUnit.readUnit fmt.names sizes bound source (fun _ h => List.mem_append_right _ h)

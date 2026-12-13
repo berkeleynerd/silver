@@ -20,6 +20,7 @@ def Input.render (file : Input) : List Char :=
 def Check.render : Check → List Char
   | .good => driver_chars% "Good"
   | .checksum => driver_chars% "Main_Checksum = Unit_Checksum"
+  | .release => driver_chars% "and then Main_Release.Data (1 .. Main_Release.Last) = Unit_Release.Data (1 .. Unit_Release.Last)"
   | .locks => driver_chars% r###"and then (for all R in 0 .. Info.Routine_Count =>
                       (if (for some T in 1 .. Info.Protected_Routine_Count => Evidence.Calls (R) (T))
                        then Evidence.Locks (R)))"###
@@ -28,7 +29,7 @@ def conjunction : List Char :=
   checks.flatMap fun test => match test with
     | .good => test.render
     | .checksum => driver_chars% " and then " ++ test.render
-    | .locks => driver_chars% "\n                    " ++ test.render
+    | .release | .locks => driver_chars% "\n                    " ++ test.render
 
 /-- The physical paths and ordered checks are rendered from the same
 constructors interpreted by units, model, and complete. Ali.source and
@@ -91,6 +92,7 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
             Model : constant String := "### ++ Input.render .model ++
   driver_chars% r###";
             Main_Checksum, Unit_Checksum : Hash;
+            Main_Release, Unit_Release : Word;
             Good : Boolean;
          begin
             if Metadata.Package_File (Source, Metadata.For_Main (Info)) = Stem & ".ads"
@@ -99,10 +101,10 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
               and then Silver_Platform.Valid_Path (Model)
             then
                Read_Unit (Main, Main_Phase_One, True, Source, Stem, P, Obj, Info,
-                          Main_Functions, Main_Procedures, Evidence, Main_Checksum, Good);
+                          Main_Functions, Main_Procedures, Evidence, Main_Checksum, Main_Release, Good);
                if Good then
                   Read_Unit (Unit_File, Unit_Phase_One, False, Source, Stem, P, Obj, Info,
-                             Main_Functions, Main_Procedures, Evidence, Unit_Checksum, Good);
+                             Main_Functions, Main_Procedures, Evidence, Unit_Checksum, Unit_Release, Good);
                   Evidence.Complete_Units := "### ++ conjunction ++
   driver_chars% r###";
                   if Evidence.Complete_Units then Read_Model (Model, Source, Info, Evidence); end if;

@@ -47,9 +47,9 @@ def model (unit : Job) (dir : Directory) : Why.File := dir.order (Input.path uni
 
 def owner (unit : Job) : Why.Owner := ⟨unit.sources, unit.analysis.packageInfo.mainName.first⟩
 
-/-- The three conjuncts of the assignment to Complete_Units. The
+/-- The four conjuncts of the assignment to Complete_Units. The
 main-unit guard is evaluated before the second Read_Unit. -/
-inductive Check | good | checksum | locks
+inductive Check | good | checksum | release | locks
 
 def active (info : Metadata) : Caller → Prop
   | .main => True
@@ -58,11 +58,12 @@ def active (info : Metadata) : Caller → Prop
 def Check.holdsFor (info : Metadata) (pair : Ali.Result) : Check → Prop
   | .good => pair.packageGood = true
   | .checksum => pair.mainHash = pair.packageHash
+  | .release => pair.mainRelease = pair.packageRelease
   | .locks => ∀ who, active info who →
       (∃ id, holds info (.routine id) = true ∧ pair.receipt.calls who id = true) →
         pair.receipt.locks who = true
 
-def checks := [Check.good, .checksum, .locks]
+def checks := [Check.good, .checksum, .release, .locks]
 
 def complete (info : Metadata) (pair : Ali.Result) : Prop :=
   ∀ test ∈ checks, test.holdsFor info pair
@@ -74,7 +75,7 @@ theorem complete_exact {unit : Job} {files exports}
     complete unit.analysis.packageInfo (Ali.readUnits unit files) := by
   rw [Ali.readUnits_exact fmt bound sizes source]
   simp only [complete, checks, List.forall_mem_cons, List.not_mem_nil, false_implies,
-    implies_true, and_true, Check.holdsFor, true_and, hash]
+    implies_true, and_true, Check.holdsFor, true_and, hash, fmt.sameVersion]
   rintro who _ ⟨id, action, called⟩
   exact fmt.locked who id called action
 
