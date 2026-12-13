@@ -24,10 +24,12 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
         (for some I in 1 .. Info.Routine_Count => Evidence.Calls (0) (I) and then May_Lock (I));
    end Reaches_Singleton;
 
-   --  The longest relevant token is an original expanded Ada name. Every
-   --  component spelling occurs in the 4096-byte source budget. The extra
-   --  bytes accommodate GNAT's separators, synthetic T and unit/file suffix.
+   --  Each expanded Ada name draws its components from the 4096-byte source
+   --  budget. The extra bytes cover GNAT's separators, synthetic T and suffix.
+   --  The producer's full version word must fit this same buffer.
    Max_Word : constant Positive := Packages.Max_Source_Length + 16;
+   Version_Prefix : constant String := "16.1.";
+   Patch_First : constant Positive := Version_Prefix'Last + 1;
    subtype Word_Length is Natural range 0 .. Max_Word;
    type Word is record
       Data : String (1 .. Max_Word) := (others => ' ');
@@ -136,6 +138,7 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
       Expected, Edges : Natural range 0 .. Unknown := 0;
       Unit_Body, Unit_Spec, Spec_Dependency, Has_Instance, Has_Locking_Call : Boolean := False;
       Spec_Hash : Hash := (others => ' ');
+      Release : Word;
       Selected_Dependency, Is_Spec : Boolean := False;
    end record;
 
@@ -248,9 +251,17 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
                end if;
             end if;
          when Version_Row =>
-            State.Good := (case State.Field is
-                when 2 => Matches (Item, "SPARKVERSION"), when 3 => Matches (Item, "FSF"),
-                when 4 => Matches (Item, "16.1.0"), when others => False);
+            case State.Field is
+               when 2 => State.Good := Matches (Item, "SPARKVERSION");
+               when 3 => State.Good := Matches (Item, "FSF");
+               when 4 =>
+                  State.Good := not Item.Long and then Item.Last >= Patch_First
+                    and then Item.Data (Version_Prefix'Range) = Version_Prefix
+                    and then (Item.Last = Patch_First or else Item.Data (Patch_First) /= '0')
+                    and then (for all I in Patch_First .. Item.Last => Item.Data (I) in '0' .. '9');
+                  State.Release := Item;
+               when others => State.Good := False;
+            end case;
          when GG_Row =>
             if Matches (Item, "EK_DIRECT_CALLS") then State.Kind := Direct;
             elsif Matches (Item, "EK_LOCKING_CALL") then State.Kind := Locking;
@@ -360,7 +371,7 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
    procedure Read_Unit
      (Final, Phase_One : String; Main : Boolean; Source, Stem, Unit_Name, Object_Name : String;
       Info : Packages.Metadata; Main_Functions : Functions.Metadata; Main_Procedures : Procedures.Metadata;
-      Evidence : in out Receipt; Spec_Checksum : out Hash; Good : out Boolean)
+      Evidence : in out Receipt; Spec_Checksum : out Hash; Release : out Word; Good : out Boolean)
      with Pre => Silver_Platform.Valid_Path (Final) and then Silver_Platform.Valid_Path (Phase_One)
        and then Stem'First = 1 and then Stem'Length <= Packages.Max_Source_Length
        and then Bounded_Names (Unit_Name, Object_Name)
@@ -402,6 +413,7 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
       if Left /= System.Null_Address then A := C_Close (Left); State.Good := State.Good and then A = 0; end if;
       if Right /= System.Null_Address then B := C_Close (Right); State.Good := State.Good and then B = 0; end if;
       Spec_Checksum := State.Spec_Hash;
+      Release := State.Release;
       --  Phase one serializes the union of this unit's registered locking
       --  calls. Declaring a singleton with only call-free operations
       --  contributes no instance row to its package ALI.
@@ -772,6 +784,7 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
             Unit_Phase_One : constant String := Directory & "/phase1/" & Stem & "~1.ali";
             Model : constant String := Directory & "/main.gnat-json";
             Main_Checksum, Unit_Checksum : Hash;
+            Main_Release, Unit_Release : Word;
             Good : Boolean;
          begin
             if Metadata.Package_File (Source, Metadata.For_Main (Info)) = Stem & ".ads"
@@ -780,11 +793,12 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
               and then Silver_Platform.Valid_Path (Model)
             then
                Read_Unit (Main, Main_Phase_One, True, Source, Stem, P, Obj, Info,
-                          Main_Functions, Main_Procedures, Evidence, Main_Checksum, Good);
+                          Main_Functions, Main_Procedures, Evidence, Main_Checksum, Main_Release, Good);
                if Good then
                   Read_Unit (Unit_File, Unit_Phase_One, False, Source, Stem, P, Obj, Info,
-                             Main_Functions, Main_Procedures, Evidence, Unit_Checksum, Good);
+                             Main_Functions, Main_Procedures, Evidence, Unit_Checksum, Unit_Release, Good);
                   Evidence.Complete_Units := Good and then Main_Checksum = Unit_Checksum
+                    and then Main_Release.Data (1 .. Main_Release.Last) = Unit_Release.Data (1 .. Unit_Release.Last)
                     and then (for all R in 0 .. Info.Routine_Count =>
                       (if (for some T in 1 .. Info.Protected_Routine_Count => Evidence.Calls (R) (T))
                        then Evidence.Locks (R)));
