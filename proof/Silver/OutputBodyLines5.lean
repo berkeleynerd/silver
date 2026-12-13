@@ -1395,12 +1395,6 @@ def outputBodyTokens_line_35fc448be71d2a23a7b29ec613f2f72b17343a54100c788b678335
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_3d0d4db2202db9ac70b0e1440baee54e58bca41bff1732895dfde1c59d3c8e7c : LineCertificate where
-  text := "      return Static_Boolean_Result"
-  tokens := ["return", "static_boolean_result"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_3d14be0bda26ae3c108e27df7fd33308c2680d7516958ad639fd21914358b39e : LineCertificate where
   text := "         if not Within_Work_Budget (Text) then return Invalid_Scan; end if;"
   tokens := ["if", "not", "within_work_budget", "(", "text", ")", "then", "return", "invalid_scan", ";", "end", "if", ";"]
@@ -5532,6 +5526,12 @@ def outputBodyTokens_line_fd40ff806a7c1caf4cf465828744b894578e487ff67c85d4d2a21e
 def outputBodyTokens_line_fd45e57579745f268ab31c85cc6cfd11d0235767b00e02bb176c54019440e787 : LineCertificate where
   text := "      elsif Equal_Name (Text, Catalog.Parameters (First).First,"
   tokens := ["elsif", "equal_name", "(", "text", ",", "catalog", ".", "parameters", "(", "first", ")", ".", "first", ","]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_fd460087f4192bd732bf0b615efbf8150447b3d65cc3b5ca6acc141de3f9e018 : LineCertificate where
+  text := "       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 1) is"
+  tokens := ["subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'", "last", "+", "1", ")", "-", "position", ",", "decreases", "=>", "1", ")", "is"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

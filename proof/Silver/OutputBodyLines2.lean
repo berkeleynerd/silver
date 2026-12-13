@@ -1965,12 +1965,6 @@ def outputBodyTokens_line_5a138cd0249bb5db5c3f6af4cf822f1d1d8dde42e54b51d2bbcb36
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_5a152197b35566fa5ab762391a8be94b43fb5aeb76c8f0701383316c7dab2fb1 : LineCertificate where
-  text := "      elsif Found = 0 and then Reference.Qualifier_First = 0 and then Reference.First /= 0"
-  tokens := ["elsif", "found", "=", "0", "and", "then", "reference", ".", "qualifier_first", "=", "0", "and", "then", "reference", ".", "first", "/=", "0"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_5a1b3a085b8bfe9f1470f8ba795885debfece412eb94d30b8d61b02e6d6aa074 : LineCertificate where
   text := "      Qualifier_First, Qualifier_After : Literal_Position := 0) return Boolean_Count is"
   tokens := ["qualifier_first", ",", "qualifier_after", ":", "literal_position", ":=", "0", ")", "return", "boolean_count", "is"]
@@ -4119,12 +4113,6 @@ def outputBodyTokens_line_b2db18ee1028815cac1f5bfaa7cd01dfe06ce27a10e5db45bf3812
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_b2dde587da52c69b216458b55acf02e9c7698b2ed31b38ed916fd3eb09a011a9 : LineCertificate where
-  text := "       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 1)"
-  tokens := ["subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'", "last", "+", "1", ")", "-", "position", ",", "decreases", "=>", "1", ")"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_b2e649e8cbd060c3f4b1eabba99b3fc26761195f8d53c027c25c9fce60749e3a : LineCertificate where
   text := "       Post => Valid_Body (Text, Context, Conditional_Body'Result)"
   tokens := ["post", "=>", "valid_body", "(", "text", ",", "context", ",", "conditional_body", "'", "result", ")"]
@@ -5466,6 +5454,12 @@ def outputBodyTokens_line_f24cde93f68b3f90150c2a51d8db706a19c67d567228c2da4d36be
 def outputBodyTokens_line_f24e4235c4f30f5f8f8c0491dcdcee0689328e92cbb1cef44e6eb25cfc6ab398 : LineCertificate where
   text := "            Dynamic_Seen => True, Nonliteral_Seen => True, Empty_Value => False, Reference => 0,"
   tokens := ["dynamic_seen", "=>", "true", ",", "nonliteral_seen", "=>", "true", ",", "empty_value", "=>", "false", ",", "reference", "=>", "0", ","]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_f25189580bf118faf826175b187864348691e74a2bdaa50d69146f2024832281 : LineCertificate where
+  text := "   --  Keep the large body context out of recursive primary stack frames."
+  tokens := []
   correct := by decide +kernel
   noNewline := by decide +kernel
 

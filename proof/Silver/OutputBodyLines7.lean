@@ -1431,12 +1431,6 @@ def outputBodyTokens_line_3ff5d9652b471de52c9d663331d950b3fcbb6acf6ac3ab4016ae2e
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_3ff94bb3728c9174f0d2c1ee78191e7d24fe83d41de898e35ec983f6c6a75dc7 : LineCertificate where
-  text := "     (Text : String; Frame : Parser_State; Position : Literal_Position)"
-  tokens := ["(", "text", ":", "string", ";", "frame", ":", "parser_state", ";", "position", ":", "literal_position", ")"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_3ffc3d33f9e7bcaa9cf1650db980cb3d6485369dc43531f6f8690dc6f7edcb09 : LineCertificate where
   text := "   use type Packages.Routine_Kind;"
   tokens := ["use", "type", "packages", ".", "routine_kind", ";"]
@@ -5172,6 +5166,12 @@ def outputBodyTokens_line_e7376e8f7210c9d43d422ffd446895313aa9fc5fe65514b719f249
 def outputBodyTokens_line_e73786dd767c3ca79a945adf55aac0e87b4ff8f52c19b4063f022362f6b332af : LineCertificate where
   text := "     (Text : String; State : Expression_State) return Boolean"
   tokens := ["(", "text", ":", "string", ";", "state", ":", "expression_state", ")", "return", "boolean"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_e747695ddfe1a6508a3fb44024512955bb87c8eaca8a0b032b1155ab100dd4db : LineCertificate where
+  text := "        and then Static_Boolean_Atom_After (Text, Frame, Position) /= 0 then"
+  tokens := ["and", "then", "static_boolean_atom_after", "(", "text", ",", "frame", ",", "position", ")", "/=", "0", "then"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

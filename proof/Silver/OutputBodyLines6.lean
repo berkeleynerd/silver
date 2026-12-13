@@ -261,6 +261,12 @@ def outputBodyTokens_line_0e7bd653aaeed0df291ff78a48a1cb7192cb5e0f637f8dddb1e5ff
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_0e83d5500e1d227e1ee1b25abd0a0607d44472c48c4d6717aa2caf6b4b24ce41 : LineCertificate where
+  text := "   function Static_Boolean_Atom_After"
+  tokens := ["function", "static_boolean_atom_after"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_0e8446a6d6d22ca846c7c8927d7ab12887786779f10e1f33d376fb5447f0e659 : LineCertificate where
   text := "   function Array_Values_At"
   tokens := ["function", "array_values_at"]
@@ -1287,6 +1293,12 @@ def outputBodyTokens_line_3e58da9199508779a7e873c9468071241755829aaf9308d32a1fe4
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_3e58f3820eb2ef04b0abd971348f3b8686cdc037a608308464fec8526c3a2934 : LineCertificate where
+  text := "     (Text : String; Frame : Parser_State; Position : Literal_Position) return Static_Boolean_Result"
+  tokens := ["(", "text", ":", "string", ";", "frame", ":", "parser_state", ";", "position", ":", "literal_position", ")", "return", "static_boolean_result"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_3e5ca9dcdad80474a8b4883a9d6953b59edbe6b51aacca67ac8823ec2996b09d : LineCertificate where
   text := "            Result.Scan.Facts := Condition.When_False;"
   tokens := ["result", ".", "scan", ".", "facts", ":=", "condition", ".", "when_false", ";"]
@@ -1998,12 +2010,6 @@ def outputBodyTokens_line_56d69b2f5e41738b7fafa64aef07805023f3d73b618eb861d2dc21
 def outputBodyTokens_line_56d7e898d9f74fcf1efac2f87b94c2463d7d0d007f965cf99dc0d75b2bd6f4e0 : LineCertificate where
   text := "         and then Valid_Name_State (Text, First, After) and then First > 0"
   tokens := ["and", "then", "valid_name_state", "(", "text", ",", "first", ",", "after", ")", "and", "then", "first", ">", "0"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
-def outputBodyTokens_line_56e08036fc9a405c4f5beed146b92bf61c28d94b758b016cfebc8a3cfed3ed33 : LineCertificate where
-  text := "        and then Reference.After > Reference.First"
-  tokens := ["and", "then", "reference", ".", "after", ">", "reference", ".", "first"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -3795,6 +3801,12 @@ def outputBodyTokens_line_aebb6929e74559ebadc6825afac40e2e2b264419a5614a655a6886
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_aebe4b53882bd8fed0cafdeb711eb0a3e04e662f776ec3d6168e1578b0379b74 : LineCertificate where
+  text := "     (Text : String; Frame : Parser_State; Position : Literal_Position) return Static_Boolean_Result is"
+  tokens := ["(", "text", ":", "string", ";", "frame", ":", "parser_state", ";", "position", ":", "literal_position", ")", "return", "static_boolean_result", "is"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_aecbd3250e56fb2c430feeef0a34531dfef9e846db78abc2776f0200b4ba61f8 : LineCertificate where
   text := "           (Text, Position, Context.Scalar_Names, Mask_First, Mask_After, Arrays => Context.Array_Names,"
   tokens := ["(", "text", ",", "position", ",", "context", ".", "scalar_names", ",", "mask_first", ",", "mask_after", ",", "arrays", "=>", "context", ".", "array_names", ","]
@@ -4914,6 +4926,12 @@ def outputBodyTokens_line_e62f27cbf98889dc00ec5116b08f76362c4db48a430990e2a18827
 def outputBodyTokens_line_e63fd49b011e46bcfc216337c8b92f790edea80f5045ec95e20e897718feb31a : LineCertificate where
   text := "           and then (if Read_User_Call'Result.After /= 0 then"
   tokens := ["and", "then", "(", "if", "read_user_call", "'", "result", ".", "after", "/=", "0", "then"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_e644de87db9d800ebe1a4805e771f930c0e211100660ebe662b551ec12e2b315 : LineCertificate where
+  text := "       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 2) is"
+  tokens := ["subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'", "last", "+", "1", ")", "-", "position", ",", "decreases", "=>", "2", ")", "is"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

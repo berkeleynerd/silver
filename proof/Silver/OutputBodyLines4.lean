@@ -315,12 +315,6 @@ def outputBodyTokens_line_0cd66b1e990efeeb9e1525d5f517c5ec8622f3f82fc7a36963fb85
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_0cd9294cd284b561b6a970e90576d7b072efaa5939df56c29f9d7537ba01d1ed : LineCertificate where
-  text := "       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 3)"
-  tokens := ["subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'", "last", "+", "1", ")", "-", "position", ",", "decreases", "=>", "3", ")"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_0cea5d3fac69216dac72ccb38a3da2d4c3f1b61225ee5affd53f342e21586240 : LineCertificate where
   text := "             and then Character_At'Result.Minimum_Length = 1"
   tokens := ["and", "then", "character_at", "'", "result", ".", "minimum_length", "=", "1"]
@@ -2178,12 +2172,6 @@ def outputBodyTokens_line_64f770374be932e8fa3c2a81341766f5f48c234a4b96ade192e7d6
 def outputBodyTokens_line_64fb099606f815d66b7a94ce7a8ce5c290b5843d165f10a5619bcde71dbe82c3 : LineCertificate where
   text := "            Tail : constant Parser_State :="
   tokens := ["tail", ":", "constant", "parser_state", ":="]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
-def outputBodyTokens_line_64fd110e5013a521c9a4586f44f24928b1a6d3f12c0087699b50ae0c359a1322 : LineCertificate where
-  text := "        and then Boolean_Atom_After (Text, Context_Of ((Frame, False, False)), Position) /= 0"
-  tokens := ["and", "then", "boolean_atom_after", "(", "text", ",", "context_of", "(", "(", "frame", ",", "false", ",", "false", ")", ")", ",", "position", ")", "/=", "0"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

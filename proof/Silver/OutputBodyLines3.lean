@@ -2589,6 +2589,12 @@ def outputBodyTokens_line_7328bafe0edb3895616d6a543d09ccc53ad78cce33ca98de10c454
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_73373b123149f21b21e7cb85710fc0dfb0cadf0f66bb6ab5816ca1a44be6cb92 : LineCertificate where
+  text := "       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 3) is"
+  tokens := ["subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'", "last", "+", "1", ")", "-", "position", ",", "decreases", "=>", "3", ")", "is"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_733b79dcc4652382d4eae17528aab18e1c9d80f9daeb43db12c72f7ab62b76c8 : LineCertificate where
   text := "         and then Valid_State (Text, State) and then Valid_Function_Catalog (Text, Catalog),"
   tokens := ["and", "then", "valid_state", "(", "text", ",", "state", ")", "and", "then", "valid_function_catalog", "(", "text", ",", "catalog", ")", ","]
@@ -5142,12 +5148,6 @@ def outputBodyTokens_line_e32cc2fb36d661637396c29dfe20e153106ed4d5759913b4debe58
 def outputBodyTokens_line_e32f23c763098af6796e21a7248c13bc3b7c222c3898432d22b6dbc6d31d639f : LineCertificate where
   text := "           Integer_Initializer (Text, Source_State, Position, Mask_First, Mask_After, Catalog);"
   tokens := ["integer_initializer", "(", "text", ",", "source_state", ",", "position", ",", "mask_first", ",", "mask_after", ",", "catalog", ")", ";"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
-def outputBodyTokens_line_e336b8fa002534ef0fc0b00a2c1a1aa65d845f64220a83bc6332a95a807ae838 : LineCertificate where
-  text := "       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 2)"
-  tokens := ["subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'", "last", "+", "1", ")", "-", "position", ",", "decreases", "=>", "2", ")"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

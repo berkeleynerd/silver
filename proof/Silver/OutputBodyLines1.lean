@@ -1917,6 +1917,12 @@ def outputBodyTokens_line_5904d6bcf8494bac82b70bea0840b97fd3c5e3f7d99ed28f991574
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_5912cc0e8f2bc113a2a375caf0133b940c7baff04dd45d41ed84cf2a741f830b : LineCertificate where
+  text := "      return Boolean_Atom_After (Text, Context_Of ((Frame, False, False)), Position);"
+  tokens := ["return", "boolean_atom_after", "(", "text", ",", "context_of", "(", "(", "frame", ",", "false", ",", "false", ")", ")", ",", "position", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_5918ea07f5f072198a7d6047f5cab47856deacd197ed2d0dcb2f3e5b5e0a53f6 : LineCertificate where
   text := "                  if Selected = Short_And then"
   tokens := ["if", "selected", "=", "short_and", "then"]
@@ -2166,6 +2172,12 @@ def outputBodyTokens_line_614845f530e4900df034c1b0a0364c621f082d9ec091f23c37c928
 def outputBodyTokens_line_61490e828443b68abedb19945e373cfd4c7f7577d795f0290647f1e3b92e4b7a : LineCertificate where
   text := "              and then Procedure_Call'Result.Output = (Input.Output or Names.May_Output (Effects.Transitive_Uses)))));"
   tokens := ["and", "then", "procedure_call", "'", "result", ".", "output", "=", "(", "input", ".", "output", "or", "names", ".", "may_output", "(", "effects", ".", "transitive_uses", ")", ")", ")", ")", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_61521b9d57ed6a6e6f0735bd1a50f1849d05fafd536aada66a053deb513ea8af : LineCertificate where
+  text := "     with No_Inline, Global => null,"
+  tokens := ["with", "no_inline", ",", "global", "=>", "null", ","]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

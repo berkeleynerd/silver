@@ -1509,6 +1509,12 @@ def outputBodyTokens_line_40bf17e348d43691c72c4b30eb60660e63a67f4c493ffa22ffd06f
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_40c6a4b6b7beabdfd111f3001d0da6b5ce71f9a81c8708c555fd7d0548098964 : LineCertificate where
+  text := "   end Static_Boolean_Atom_After;"
+  tokens := ["end", "static_boolean_atom_after", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_40c7da6ecffae5a2c65004b0afd4c32faf9c1725ff34f0ad36fa66262d6e6bbe : LineCertificate where
   text := "      if Operator.After = 0 then"
   tokens := ["if", "operator", ".", "after", "=", "0", "then"]
@@ -1668,6 +1674,12 @@ def outputBodyTokens_line_486f0662443cad5d5ca65d35d23a037b1f062df68d013c7b37f5af
 def outputBodyTokens_line_48724dd04629c7da7188207881c964942390ff79a91a7abbf55dfa8bd755eca7 : LineCertificate where
   text := "     (Text : String; Catalog : Functions.Metadata; First, Last : Functions.Formal_Index;"
   tokens := ["(", "text", ":", "string", ";", "catalog", ":", "functions", ".", "metadata", ";", "first", ",", "last", ":", "functions", ".", "formal_index", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_4872a59a695288b78be4fd175e82eac05d16a4cfb378283eb48b0d738eb9dfed : LineCertificate where
+  text := "     (Text : String; Frame : Parser_State; Position : Literal_Position) return Literal_Position"
+  tokens := ["(", "text", ":", "string", ";", "frame", ":", "parser_state", ";", "position", ":", "literal_position", ")", "return", "literal_position"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -3453,6 +3465,12 @@ def outputBodyTokens_line_988639ba836cb452d6a39a97feca6367bd87f583eb02759faf5dfb
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_988c5c7ef52b1c9040b9d01c8f620084911e3d2e53ebe44b7f7091f49d76715f : LineCertificate where
+  text := "         and then Valid_State (Text, Frame) and then Position <= Text'Last + 1 is"
+  tokens := ["and", "then", "valid_state", "(", "text", ",", "frame", ")", "and", "then", "position", "<=", "text", "'", "last", "+", "1", "is"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_98900ba43d65d1db0a9b6547a74b195868a908088eaf420816aff52e9245dc85 : LineCertificate where
   text := "           or else (Procedure_Prefix'Result.Position >= Frame.Position"
   tokens := ["or", "else", "(", "procedure_prefix", "'", "result", ".", "position", ">=", "frame", ".", "position"]
@@ -3762,6 +3780,12 @@ def outputBodyTokens_line_a83a0ae7a354eabb03bf8af16e0ef536837210d46a86b877503d9e
 def outputBodyTokens_line_a844e028731351fd714e34191f6175c3457af74842471c4d07a83e4ce6ceaf5d : LineCertificate where
   text := "                            Selected, True, Initials => Initials, Incoming => Incoming, Original_Start => Original_Start,"
   tokens := ["selected", ",", "true", ",", "initials", "=>", "initials", ",", "incoming", "=>", "incoming", ",", "original_start", "=>", "original_start", ","]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_a850324caabf494b48b8e34f340cde85cf1c11aed051449d013b61e087f4ac87 : LineCertificate where
+  text := "        and then Reference.First /= 0 and then Reference.After > Reference.First"
+  tokens := ["and", "then", "reference", ".", "first", "/=", "0", "and", "then", "reference", ".", "after", ">", "reference", ".", "first"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -5172,6 +5196,12 @@ def outputBodyTokens_line_e893d7377cc48dd9911be4e5d53f42d57a7b0c52736782811259e1
 def outputBodyTokens_line_e8add97440ba4047f0e433b5e597ca559c68784e1e9563d328a47ec53f6a4707 : LineCertificate where
   text := "        when Paths.Equal => Scalars.Equal, when Paths.Unequal => Scalars.Unequal,"
   tokens := ["when", "paths", ".", "equal", "=>", "scalars", ".", "equal", ",", "when", "paths", ".", "unequal", "=>", "scalars", ".", "unequal", ","]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_e8b3a82183454c17ee6094ff4b75a63c560e85ddf2a86b9b191e6fa9eaf19dd0 : LineCertificate where
+  text := "      elsif Found = 0 and then Reference.Qualifier_First = 0"
+  tokens := ["elsif", "found", "=", "0", "and", "then", "reference", ".", "qualifier_first", "=", "0"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
