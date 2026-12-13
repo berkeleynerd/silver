@@ -489,6 +489,16 @@ list. Silver derives the acquisition bit and
 [name buffer bounds](../proof/Silver/ProtectedAliWidths.lean) internally.
 The external names must have distinct spellings.
 
+For calls to closed Main-local routines, the [native ALI reader](../src/silver_protected_report_evidence.adb)
+and [Python auditor](../scripts/check_evidence.py) check the scope,
+kind and declaration order of the target. They rely on genuine producer
+output for the presence of each such call in the caller's body. For
+example, those checks alone allow a fabricated row from Main to an
+unused local. A closed local cannot call into the package or acquire
+the protected object. Calls to the runtime have a separate check against
+the direct operations of the actual owner.
+[Independent review](evidence/protected-objects-508-20261211/integration-review/lead-review-repairs-511.md)
+
 The [work-order assumption](../proof/Silver/ProtectedWhyOrder.lean) describes
 the supported typed Why document, spelling, layout, label locations and
 at most one Main ceiling obligation. Its occurrence must agree with

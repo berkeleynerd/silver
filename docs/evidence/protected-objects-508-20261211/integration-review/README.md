@@ -9,6 +9,10 @@ and independent proof review passed on the repaired sources. The
 [regression review](#regression-coverage-before-rosetta-promotion) accounts
 for all 984 methods on the staged inputs. The full native audit, Rosetta
 promotion and overall delivery review remain pending.
+The [finding dispositions](../../../protected-objects.md#review-findings-and-repairs)
+link each repair to its issue and evidence. The
+[validation cost record](validation-cost-513.md) distinguishes managed
+run time, overlapping work and per-module memory diagnostics.
 
 ## Admission and report handling
 

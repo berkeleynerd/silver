@@ -374,3 +374,44 @@ dense source/stack frontiers and ordinary regressions. Record the applicable
 Linux inputs, runtime assumptions, capacity arithmetic, independent review and
 disposition. #511 reconciles language, catalogue, examples, assurance, Rosetta
 and remaining task/entry milestones against this design.
+
+## Review findings and repairs
+
+The [independent reviews and controls](evidence/protected-objects-508-20261211/integration-review/)
+cover the following repairs on [PR #513](https://github.com/berkeleynerd/silver/pull/513).
+Each issue identifies the reviewed input, the corrective commits and the
+applicable checks. The shared delivery decision belongs to
+[#511](https://github.com/berkeleynerd/silver/issues/511).
+
+| Finding | Disposition on the branch |
+| --- | --- |
+| [#514 Long package names](https://github.com/berkeleynerd/silver/issues/514) | Reproduced on the released compiler. Short physical filenames preserve the original author bytes and logical owners. The [248-byte and collision cases](evidence/package-artifact-names-20261211/) passed, including the later SARIF corrections. |
+| [#516 Boolean literal visibility](https://github.com/berkeleynerd/silver/issues/516) | Four false admissions reproduced. The declaration reader checks the binding before installing the new cell. |
+| [#517 Numeric owners](https://github.com/berkeleynerd/silver/issues/517) and [#518 Flow sites](https://github.com/berkeleynerd/silver/issues/518) | Both readers check protected body and initializer ownership and exact termination and output sites. The entire protected specification span is reserved, including private bounds. |
+| [#519 Direct call rows](https://github.com/berkeleynerd/silver/issues/519) | Both readers reject outgoing calls from a protected action and check direct runtime calls against their owner. The [trusted boundary](trusted-boundary.md) explains the scope and order check on closed Main-local callees. |
+| [#520 Obligation coverage](https://github.com/berkeleynerd/silver/issues/520) and [#521 File-derived receipt](https://github.com/berkeleynerd/silver/issues/521) | The source inventory, protected configuration, issued proof step and artifact share one job. The proof derives the reader results, source masks and spelling bounds from the selected inputs under the documented producer assumptions. |
+| [#522 Acquisition order](https://github.com/berkeleynerd/silver/issues/522) and [#523 Completion](https://github.com/berkeleynerd/silver/issues/523) | Actual Main and wrapper execution supply the ordered acquisitions. The Boolean getter must have a visit. The public field uses the physical protected continuation and getter accumulator. |
+| [#524 Tool versions](https://github.com/berkeleynerd/silver/issues/524) | The readers compare a common canonical FSF 16.1 patch across both units. The second patch was a synthetic control. |
+| [#525 Unit roots](https://github.com/berkeleynerd/silver/issues/525) and [#526 Assumption sets](https://github.com/berkeleynerd/silver/issues/526) | The two report policies reject root targets, duplicate tokens and partial predicate sets per retained callee. The producer can eliminate a whole call. |
+| [#527 Static Boolean stack](https://github.com/berkeleynerd/silver/issues/527) | The reader builds its large context only at the atom. The [Linux measurements](evidence/protected-objects-508-20261211/stack/) cover deep actions, wrappers and Boolean groups at the source limit. General stack capacity remains [#119](https://github.com/berkeleynerd/silver/issues/119). |
+| [#528 Compiler diagnostics](https://github.com/berkeleynerd/silver/issues/528) | The compiler auditor recognizes the protected reader's genuine array-initialization and reassociation advisories under the existing metadata and SARIF checks. Each obligation still requires discharge. |
+| [#529 Private declaration correspondence](https://github.com/berkeleynerd/silver/issues/529) | The [independent proof review](evidence/protected-objects-508-20261211/integration-review/integrated-proof-review-5cd946.md) verified the selected physical readers after hiding, the two declaration loops and the rejected final attempt. |
+
+## Boundaries of this increment
+
+The [language rules](../language.md#library-level-protected-scalar-object)
+and [catalogue](../catalogue/silver.json) describe one object of an
+anonymous type. The shared package resource limits apply to all three
+author units. The following choices keep the scope of #417 explicit.
+
+| Form or interaction | Reason or remaining work |
+| --- | --- |
+| Named protected types, multiple objects, object aliases and additional private operations | One object gives each component and retained acquisition a unique owner. More instances need separate identity, visibility and lock-order reasoning. Neither the counter nor the mailbox requires them. |
+| Array or record components, nonscalar parameters and computed component initializers | The proof uses initialized scalar cells with exact starting values and scalar copy-back. [#456](https://github.com/berkeleynerd/silver/issues/456) addresses ordinary package arrays. Protected aggregate storage and synchronization would need their own argument. |
+| Defaults, overloaded signatures, inline formal constraints and expression-function completions | Matching one explicit scalar signature to one block body gives an unambiguous operation ordinal, declaration domain and completion. The ordinary package alternatives remain separate. |
+| Calls, I/O, loops, nested routines and early returns within an action | Straight-line assignments and conditionals give a finite, call-free action with no nested acquisitions. A protected function has one terminal return. [#447](https://github.com/berkeleynerd/silver/issues/447) covers broader sequential control flow. |
+| Getter results in other expressions or destinations, calls from ordinary functions, local routines or elaboration | A volatile read has one explicit scalar destination and one observable snapshot. Restricting initiators to Main and package procedures keeps the original caller, copy-back and acquisition order explicit. |
+| Concurrent callers and persistent workers | [#418](https://github.com/berkeleynerd/silver/issues/418) covers static task declaration, activation and persistent loops. |
+| Waiting entries, queues and Boolean barriers | [#419](https://github.com/berkeleynerd/silver/issues/419) covers permissible blocking, caller sets and bounded queue storage. The present mailbox reports success or failure without waiting on a barrier. |
+| Real-time clocks and absolute delay | [#420](https://github.com/berkeleynerd/silver/issues/420) covers the clock boundary and safe timing arithmetic. |
+| Scheduling, profile integration and output ownership | [#421](https://github.com/berkeleynerd/silver/issues/421) covers the integrated target and runtime decisions. Explicit priorities, interrupt handlers and dynamic ceiling changes are excluded here because this proof uses one environment caller at the default priority and one fixed ceiling. |
