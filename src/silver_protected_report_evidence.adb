@@ -37,13 +37,13 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
       Long : Boolean := False;
    end record;
 
-   procedure Reset (Item : in out Word) is
+   procedure Reset (Item : in out Word) with Global => null is
    begin
       Item.Last := 0;
       Item.Long := False;
    end Reset;
 
-   procedure Append (Item : in out Word; C : Character) is
+   procedure Append (Item : in out Word; C : Character) with Global => null is
    begin
       if Item.Last = Max_Word then
          Item.Long := True;
@@ -344,7 +344,7 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
       end case;
    end Consume_Word;
 
-   procedure End_Line (State : in out Parser) is
+   procedure End_Line (State : in out Parser) with Global => null is
    begin
       if State.Field = 0 then return; end if;
       State.Good := State.Good and then (case State.Kind is
@@ -517,7 +517,7 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
          and then Scan.Token = Scan.Token'Old)
    is
       use type Silver_Image_Model.Byte_Count;
-      procedure Advance (N : in out Field_Number) is
+      procedure Advance (N : in out Field_Number) with Global => null is
       begin
          if N < Field_Number'Last then N := N + 1; end if;
       end Advance;

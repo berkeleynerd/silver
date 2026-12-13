@@ -139,7 +139,7 @@ def source : List Char :=
          and then Scan.Token = Scan.Token'Old)
    is
       use type Silver_Image_Model.Byte_Count;
-      procedure Advance (N : in out Field_Number) is
+      procedure Advance (N : in out Field_Number) with Global => null is
       begin
          if N < Field_Number'Last then N := N + 1; end if;
       end Advance;

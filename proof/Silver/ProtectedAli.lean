@@ -70,13 +70,13 @@ def resolutionSource : Bytes :=
       Long : Boolean := False;
    end record;
 
-   procedure Reset (Item : in out Word) is
+   procedure Reset (Item : in out Word) with Global => null is
    begin
       Item.Last := 0;
       Item.Long := False;
    end Reset;
 
-   procedure Append (Item : in out Word; C : Character) is
+   procedure Append (Item : in out Word; C : Character) with Global => null is
    begin
       if Item.Last = Max_Word then
          Item.Long := True;
@@ -417,7 +417,7 @@ def consumeSource : Bytes :=
 "###
 
 def finishSource : Bytes :=
-  driver_chars% r###"   procedure End_Line (State : in out Parser) is
+  driver_chars% r###"   procedure End_Line (State : in out Parser) with Global => null is
    begin
       if State.Field = 0 then return; end if;
       State.Good := State.Good and then (case State.Kind is
