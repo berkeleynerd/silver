@@ -1704,8 +1704,16 @@
     "subprograms",
     "packages"
    ],
-   "summary": "The task requires an active object: a task inside the object updates the integral against the clock, while Input and Output stay callable from outside under synchronization. SPARK can express this with a Ravenscar/Jorvik task plus a protected object, and an enumeration can stand in for the access-to-function input. So the task needs future tasking, clock, delay and floating-point sine support, but it breaks no fixed Oracle rule. Confidence is medium for two reasons: the Ravenscar/Jorvik profile has to be set outside the program source, because rule 3 permits only pragma SPARK_Mode, and proving that the float accumulator cannot overflow needs explicit guards.",
-   "confidence": "medium"
+   "summary": "The integrator must keep updating while clients set the input or read the result. The protected-object configuration supplies Ravenscar, but this design still needs a concurrent worker, clock and delay operations, and bounds on the floating-point integration steps and accumulator.",
+   "confidence": "medium",
+   "review": {
+    "date": "2026-12-13",
+    "record": "assessment-protected-objects-20261211.md#tasking-review",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+   }
   },
   "Add a variable to a class instance at runtime": {
    "revision": 408077,
@@ -4540,16 +4548,11 @@
    "tier": "deep",
    "model": "claude-opus-5-5",
    "effort": "high",
-   "conflicts": [
-    {
-     "kind": "annotations",
-     "explanation": "The task requires concurrent tasks sharing a bucket object, and SPARK admits tasks and protected objects only under a Ravenscar or Jorvik profile pragma, which Silver source can never contain."
-    }
-   ],
+   "conflicts": [],
    "effects": [
     {
      "effect": "console-output",
-     "explanation": "The display task prints each bucket value and the preserved total."
+     "explanation": "Main displays the total and individual bucket values from one snapshot."
     }
    ],
    "surface": [
@@ -4571,25 +4574,33 @@
    "risks": [
     {
      "obligation": "tasking",
-     "explanation": "Atomic transfers need a protected object and three library-level tasks, which SPARK only analyzes under a profile pragma that Silver forbids, so no admitted program can be proved."
+     "explanation": "Computing and applying a transfer in one protected action keeps a competing worker from changing the balances in between."
     },
     {
      "obligation": "overflow",
-     "explanation": "Without an invariant the prover cannot know the total is preserved, so the receiving bucket's addition discharges only if the transfer is also clamped to a declared bucket capacity at least the fixed total, which never activates in practice."
+     "explanation": "Guard the receiving bucket's available capacity and show from the initial total and preservation by each transfer that the capacity guard never limits a required transfer."
     },
     {
      "obligation": "range",
-     "explanation": "The clamped increment between -Data(J) and Data(I) keeps both buckets non-negative through explicit if guards before each update."
+     "explanation": "Handle equal indices as a no-op and clamp the debit to the source balance before crediting the same amount to the destination."
     },
     {
      "obligation": "overflow",
-     "explanation": "The displayed sum of 13 buckets fits because each bucket is bounded by a declared range whose 13-fold product lies within Integer."
+     "explanation": "Bound the sum of all 13 bucket capacities by Integer'Last and guard each addition to the running display total."
     }
    ],
    "size": 110,
-   "approach": "A library package declares a protected object holding a 13-element array of bounded bucket values, with Get, Snapshot and a Transfer procedure that clamps the amount by if guards to keep both buckets within 0 and capacity. Two infinite-loop tasks pick bucket pairs with a modular linear congruential generator and call Transfer to equalize or scatter, while a third task loops over Snapshot and prints each value and the total.",
-   "summary": "Each arithmetic and range check can be made safe with declared ranges and clamp guards, but the task's required concurrency needs tasks and a protected object, which SPARK accepts only under a Ravenscar or Jorvik profile pragma that Silver source cannot contain.",
-   "confidence": "medium"
+   "approach": "A protected object holds an array of 13 buckets, each with capacity equal to the initial total, and provides a getter, a snapshot operation and atomic transfers. Two persistent workers use local modular generators to pick pairs for equalization or arbitrary redistribution. Main repeatedly takes a snapshot and prints its total and bucket values.",
+   "summary": "The two transfer workers must preserve the total under every interleaving. The protected-object grammar allows only the environment task to call the singleton and only scalar cells in its private state.",
+   "confidence": "medium",
+   "review": {
+    "date": "2026-12-13",
+    "record": "assessment-protected-objects-20261211.md#tasking-review",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+   }
   },
   "Attractive numbers": {
    "revision": 413644,
@@ -10565,16 +10576,11 @@
    "tier": "deep",
    "model": "claude-opus-5-5",
    "effort": "high",
-   "conflicts": [
-    {
-     "kind": "annotations",
-     "explanation": "The task requires real concurrent tasks synchronizing at a checkpoint, and SPARK admits tasks and protected objects only under a pragma Profile (Ravenscar or Jorvik), which Silver source is forbidden to contain."
-    }
-   ],
+   "conflicts": [],
    "effects": [
     {
      "effect": "console-output",
-     "explanation": "Workers report working, ready and sync-point events as text lines."
+     "explanation": "Main reports the observed phase of the checkpoint."
     }
    ],
    "surface": [
@@ -10593,21 +10599,29 @@
    "risks": [
     {
      "obligation": "tasking",
-     "explanation": "Library-level worker tasks and a protected checkpoint object with a generation counter need the Jorvik profile, and concurrent calls to a shared output library would be rejected as unprotected shared state unless Silver_IO were itself a task-safe admitted operation."
+     "explanation": "Ravenscar permits one protected entry per object and one distinct caller per entry, while this checkpoint uses two entries shared by all workers."
     },
     {
      "obligation": "overflow",
-     "explanation": "The arrival count and cycle counter inside the protected object are loop-carried across entries, so they need declared ranges with explicit wraparound or reset guards before each increment."
+     "explanation": "Guard the count against the fixed team size on arrival and against zero on departure."
     },
     {
-     "obligation": "termination",
-     "explanation": "Ravenscar and Jorvik forbid task termination, so workers must loop forever or idle after a fixed number of cycles, leaving a program that never exits."
+     "obligation": "tasking",
+     "explanation": "Each worker must arrive exactly once per round, and no worker may start another round until the whole team has arrived."
     }
    ],
    "size": 90,
-   "approach": "A library package would declare a protected Checkpoint with a ready count, worker count and generation number, an Arrive procedure and a Wait entry whose barrier opens when the generation advances, plus an array of library-level worker tasks labeled by Character. Each worker would loop for a fixed number of cycles printing working and ready lines, call the checkpoint, and then idle, with counters guarded by declared ranges.",
-   "summary": "The task is inherently about synchronizing concurrent tasks, which SPARK allows only under a Ravenscar or Jorvik pragma that Silver forbids, and a sequential simulation would not be a faithful solution.",
-   "confidence": "medium"
+   "approach": "Use a fixed team of persistent workers and a protected checkpoint with separate arrival and departure entries under Jorvik. Each worker alternates the two calls. The last arrival opens departures and closes arrivals until the last departure resets the checkpoint.",
+   "summary": "Real workers must synchronize repeatedly without losing a notification or counting a fast worker twice. The protected-object grammar excludes worker tasks and waiting entries.",
+   "confidence": "medium",
+   "review": {
+    "date": "2026-12-13",
+    "record": "assessment-protected-objects-20261211.md#tasking-review",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+   }
   },
   "Checksumcolor": {
    "revision": 380975,
@@ -13420,15 +13434,15 @@
    "effects": [
     {
      "effect": "console-output",
-     "explanation": "Each of the three tasks prints its word on its own line."
+     "explanation": "Main prints each of the three words on its own line in the order workers report them."
     },
     {
      "effect": "clock",
-     "explanation": "The clock supplies a per-run seed and the start time for each task's absolute delay, so the order differs between runs."
+     "explanation": "This design uses the clock to seed the generator and set an absolute wake time for each worker."
     },
     {
      "effect": "delay",
-     "explanation": "Each task waits a pseudo-random interval (delay until, the form Ravenscar/Jorvik allows) before printing, which produces the random order."
+     "explanation": "Workers wait for pseudo-random intervals before reporting their words."
     }
    ],
    "surface": [
@@ -13442,21 +13456,29 @@
    "risks": [
     {
      "obligation": "tasking",
-     "explanation": "The task requires real concurrency, and SPARK admits tasks and protected objects only under a Ravenscar or Jorvik profile pragma, which Silver source cannot contain, so admission would need a toolchain-supplied configuration rather than a proof."
+     "explanation": "Each worker must publish its word once to a synchronized buffer, then wait without reaching the end of its task body."
     },
     {
      "obligation": "other",
-     "explanation": "Three tasks calling Put_Line on the same output are concurrent access to shared state, so Silver_IO would need to be an admitted synchronized operation, or output would need to go through a protected object, before flow analysis accepts it."
+     "explanation": "A single output owner must consume all three reports without losing, duplicating or reordering them."
     },
     {
      "obligation": "overflow",
-     "explanation": "Turning the clock's seconds count into a delay in milliseconds is safe if the value is reduced with mod to a small ranged subtype before any multiplication."
+     "explanation": "A bounded interval still needs a checked addition to the start time and a defined outcome near the clock's upper limit."
     }
    ],
    "size": 45,
-   "approach": "A library-level package declares three tasks, one per word, as Ravenscar/Jorvik requires; each task reads Ada.Real_Time.Clock and derives a small bounded delay from the clock value and its own index, using mod into a ranged subtype. It then does delay until on the start time plus that many milliseconds, and prints its word through a synchronized output operation, while the Main procedure body is null.",
-   "summary": "The arithmetic is trivial and would prove, but the task requires tasks or threads, which SPARK allows only under a Ravenscar/Jorvik profile pragma that Silver source cannot contain, and output from several tasks also needs synchronized I/O; for these reasons tasking makes the outlook unlikely.",
-   "confidence": "medium"
+   "approach": "Use three library-level workers, one per word, with bounded pseudo-random delays and checked absolute wake times. Each reports its word to a protected buffer and then waits. Main prints the words in arrival order.",
+   "summary": "The three lines must appear in random order using real concurrency. This design needs workers and synchronized reporting, and the current policy excludes its clock and delay effects.",
+   "confidence": "medium",
+   "review": {
+    "date": "2026-12-13",
+    "record": "assessment-protected-objects-20261211.md#tasking-review",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+   }
   },
   "Conditional structures": {
    "revision": 414613,
@@ -17870,7 +17892,7 @@
     },
     {
      "effect": "clock",
-     "explanation": "Under SPARK's Ravenscar/Jorvik tasking profile, sleeping is done with delay until on Ada.Real_Time.Clock, so the program has to read the monotonic clock."
+     "explanation": "This design reads the monotonic clock to calculate absolute wake times."
     }
    ],
    "features": [
@@ -17883,8 +17905,16 @@
     "packages",
     "string-operations"
    ],
-   "summary": "The task is in the Concurrency category and explicitly requires concurrency: the five philosophers are tasks contending for five fork resources. A faithful solution needs library-level tasks and protected Fork objects with simple Boolean entry barriers, with deadlock prevented by grabbing forks in a fixed global order. This fits SPARK's Ravenscar/Jorvik tasking subset, so the task is a candidate once Silver admits tasking, delays and the real-time clock. One open point: SPARK tasking needs a pragma Profile configuration pragma, which has to come from Silver's toolchain configuration rather than from program source, because only pragma SPARK_Mode (On) is allowed in source.",
-   "confidence": "medium"
+   "summary": "A fixed order for acquiring forks prevents circular wait among the five philosophers, but the two potential callers of each fork's entry exceed Ravenscar's limit of one. The design also needs clock and delay effects outside the current policy.",
+   "confidence": "medium",
+   "review": {
+    "date": "2026-12-13",
+    "record": "assessment-protected-objects-20261211.md#tasking-review",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+   }
   },
   "Diophantine linear system solving": {
    "revision": 399488,
@@ -21718,8 +21748,16 @@
     "records",
     "packages"
    ],
-   "summary": "The task asks for a manual-reset event that one task waits on while the main program signals it after 1 second. That needs a second task and a synchronization object. SPARK allows this under the Ravenscar/Jorvik profiles, using a protected object with a Boolean-barrier entry, so no fixed Oracle rule is broken. It only needs tasking, delay and console output, which Silver does not have yet.",
-   "confidence": "high"
+   "summary": "A task must wait on a manual-reset event that another unit signals after one second. The protected-object grammar excludes worker tasks and entries, and the current policy excludes the delay.",
+   "confidence": "high",
+   "review": {
+    "date": "2026-12-13",
+    "record": "assessment-protected-objects-20261211.md#tasking-review",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+   }
   },
   "Evolutionary algorithm": {
    "revision": 414190,
@@ -29814,8 +29852,16 @@
     "packages",
     "records"
    ],
-   "summary": "The program has to react to an asynchronous OS signal. In SPARK that means a library-level protected object attached to SIGINT with the Attach_Handler aspect (allowed under the Jorvik/Ravenscar tasking subset), plus a main loop that prints, delays and checks the handler's flag. That needs tasking and admitted signal, clock and delay operations, but no fixed Oracle rule breaks, provided the tasking profile can be selected outside the program source rather than with a pragma.",
-   "confidence": "medium"
+   "summary": "The program must stop periodic output on SIGINT or SIGQUIT, report elapsed time and quit. A protected handler would need a permitted interrupt attachment and an available signal on the target, along with clock and delay operations outside the current policy.",
+   "confidence": "medium",
+   "review": {
+    "date": "2026-12-13",
+    "record": "assessment-protected-objects-20261211.md#tasking-review",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+   }
   },
   "Happy numbers": {
    "revision": 415022,
@@ -43523,16 +43569,11 @@
    "tier": "deep",
    "model": "claude-opus-5-5",
    "effort": "high",
-   "conflicts": [
-    {
-     "kind": "annotations",
-     "explanation": "A mutex only means something between concurrent tasks, and SPARK admits tasks and protected objects only under pragma Profile (Ravenscar or Jorvik) plus pragma Partition_Elaboration_Policy, which Rule 3 forbids in Silver source."
-    }
-   ],
+   "conflicts": [],
    "effects": [
     {
      "effect": "console-output",
-     "explanation": "Each task prints a line while it holds the mutex, which shows that the critical sections never interleave."
+     "explanation": "One worker reports a successful acquisition before releasing the mutex."
     }
    ],
    "surface": [
@@ -43547,21 +43588,29 @@
    "risks": [
     {
      "obligation": "tasking",
-     "explanation": "GNATprove's concurrency analysis needs a library-level task profile that only a forbidden pragma can declare."
+     "explanation": "Ravenscar permits only one distinct caller of a given protected entry, while both workers here call Seize."
     },
     {
      "obligation": "tasking",
-     "explanation": "GNATprove cannot see the Seize/Release protocol, so it reports a data race when two tasks share the output resource that the mutex protects; it accepts shared state only when that state lives inside a protected object, which defeats the point of the mutex."
+     "explanation": "Every successful acquisition must have a matching release by the owner, and the protocol alone cannot justify sharing unsynchronized data between tasks."
     },
     {
      "obligation": "termination",
-     "explanation": "Ravenscar and Jorvik tasks are expected never to terminate, so the demonstration program cannot reach a specified, completed end state."
+     "explanation": "Ravenscar and Jorvik both require the end of each task body to be unreachable, so the workers must persist after a bounded demonstration."
     }
    ],
    "size": 55,
-   "approach": "A library package declares a protected type Mutex with a private Boolean Owned, an entry Seize whose barrier is \"when not Owned\", and a procedure Release. Two library-level tasks each run a bounded for loop that seizes the mutex, prints a line identifying the task and releases the mutex. No guards are needed beyond the entry barrier.",
-   "summary": "The task is purely about concurrent mutual exclusion, so it needs tasks and protected objects, and SPARK admits those only under a Ravenscar or Jorvik profile pragma that Silver source cannot contain. On top of that, GNATprove's race analysis would not credit a hand-built mutex protocol.",
-   "confidence": "high"
+   "approach": "A protected mutex has a Boolean availability flag, a Seize entry that waits for availability and clears the flag, and a Release procedure that restores it. Two persistent workers exercise the API in bounded loops, with one reporting acquisitions, then wait. This shared entry would need a profile such as Jorvik.",
+   "summary": "The mutex exposes separate acquire and release operations across a critical section. The protected-object grammar supplies no entry to wait for a previous caller to release the mutex.",
+   "confidence": "high",
+   "review": {
+    "date": "2026-12-13",
+    "record": "assessment-protected-objects-20261211.md#tasking-review",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+   }
   },
   "Mutual recursion": {
    "revision": 412936,
@@ -48670,7 +48719,7 @@
    "risks": [
     {
      "obligation": "tasking",
-     "explanation": "The task requires the factorizations to run in separate threads, which in SPARK means library-level task objects and a protected result store under the Ravenscar or Jorvik profile, and selecting that profile takes a pragma that Silver source cannot contain."
+     "explanation": "Separate workers must be able to run on multiple CPUs, publish their results safely and wait after reporting without reaching the end of a task body."
     },
     {
      "obligation": "overflow",
@@ -48690,9 +48739,17 @@
     }
    ],
    "size": 110,
-   "approach": "A library package holds a constant array of the six example numbers and one Jorvik task per number. Each task factors its number by trial division in a while loop, with guards before the divisor's square test, its increment and the factor-array store, then stores the factor list and count in a protected object whose entry opens once every slot is filled. Main waits on that entry, scans with a for loop for the largest smallest factor, and prints the winning number and its factors with 'Image.",
-   "summary": "The arithmetic and arrays can be proved with guards and ranged subtypes. The task requires parallel threads, though, and SPARK accepts tasks and protected objects only under a Ravenscar or Jorvik profile pragma that Silver forbids, so the outlook is unlikely.",
-   "confidence": "medium"
+   "approach": "Use one library-level factorization worker per example number and a protected result store. Each worker guards the trial divisions, divisor increment and factor stores, publishes its result and then waits. Main waits for all six results, searches for the largest minimum prime factor and prints the winning number and factors.",
+   "summary": "The task calls for parallel factorization across processors followed by a search of the results. This requires workers, synchronization and multicore execution beyond the protected scalar singleton.",
+   "confidence": "medium",
+   "review": {
+    "date": "2026-12-13",
+    "record": "assessment-protected-objects-20261211.md#tasking-review",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+   }
   },
   "Parameterized SQL statement": {
    "revision": 410703,
@@ -57489,12 +57546,8 @@
    "effort": "high",
    "conflicts": [
     {
-     "kind": "outside-spark",
-     "explanation": "The task's core requirement is to demonstrate rendezvous: task entries, accept statements, requeue and timed entry calls. SPARK supports tasking only under the Ravenscar/Jorvik profiles, which allow no task entries, so it rules out rendezvous and requeue. The language task also says that if the language lacks rendezvous, they are to be built from other primitives. That would mean blocking entries with parameters that callers from several tasks can use. Ravenscar/Jorvik protected objects cannot provide that, so the use case's printer monitor cannot be written faithfully in SPARK."
-    },
-    {
      "kind": "annotations",
-     "explanation": "The required Out_Of_Ink propagation across program-defined calls needs Exceptional_Cases contracts, which Silver authors cannot write."
+     "explanation": "When both printers run out of ink, Out_Of_Ink must propagate back to the writer across the program-defined Print call, which would require an Exceptional_Cases contract forbidden to Silver authors."
     }
    ],
    "effects": [
@@ -57511,11 +57564,19 @@
     "subprograms",
     "integers"
    ],
-   "summary": "The required task rendezvous remains outside the pinned SPARK profiles, and the required cross-call Out_Of_Ink propagation needs exceptional contracts that Silver program authors cannot supply.",
+   "summary": "SPARK excludes native task entries, but the task permits implementing synchronous requests with other primitives. The printer must still propagate Out_Of_Ink to the writer once both printers are empty.",
    "confidence": "high",
    "review": {
-    "date": "2026-10-15",
-    "record": "review-343c2f8.md"
+    "date": "2026-12-13",
+    "record": "assessment-protected-objects-20261211.md#tasking-review",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured printer task and permitted use of other primitives with the pinned tasking and exception rules, the Oracle and the earlier source review. Static review only.",
+    "previous": {
+     "date": "2026-10-15",
+     "record": "review-343c2f8.md"
+    }
    }
   },
   "Rep-string": {
@@ -70982,7 +71043,7 @@
    "conflicts": [
     {
      "kind": "outside-spark",
-     "explanation": "The task requires two threads or tasks that communicate in both directions, and all of them must terminate cleanly when the program ends. SPARK only supports tasking under the Ravenscar or Jorvik profiles. Those profiles impose No_Task_Termination, and SPARK requires library-level task bodies never to complete. Ravenscar also bans task entries, select and terminate alternatives. So required clean termination of every concurrent unit is a construct SPARK excludes (Oracle rule 8). Enabling the profile at all also needs pragma Profile, a pragma beyond SPARK_Mode."
+     "explanation": "The reader and printer must both terminate cleanly, but SPARK requires the end of every task body to be unreachable under both Ravenscar and Jorvik."
     }
    ],
    "effects": [
@@ -71002,8 +71063,16 @@
     "string-operations",
     "packages"
    ],
-   "summary": "The task needs two concurrent tasks, not processes, that communicate synchronously in both directions, and all of them must terminate cleanly. SPARK allows tasking only under Ravenscar/Jorvik, which forbid task termination, so no future Silver program could meet this requirement.",
-   "confidence": "medium"
+   "summary": "After the reader sends the file lines and receives the count, both concurrent units must terminate. Leaving a worker blocked after the exchange would violate that requirement.",
+   "confidence": "medium",
+   "review": {
+    "date": "2026-12-13",
+    "record": "assessment-protected-objects-20261211.md#tasking-review",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+   }
   },
   "Syntax highlighting using Mediawiki formatting": {
    "revision": 413939,

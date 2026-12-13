@@ -16,7 +16,7 @@ under which every program using the construct proves automatically. The obligati
 assessments flag, and how many samples are only plausible, show where that rule must be
 most restrictive.
 
-1,576 candidates in 45 stages; 2 samples are unlikely to prove automatically and 203 are excluded.
+1,576 candidates in 45 stages; 5 samples are unlikely to prove automatically and 200 are excluded.
 
 1 assessment(s) await a faithful program design and have no stage.
 
@@ -2105,6 +2105,9 @@ The assessments flag tasking in 1 of its 1 sample.
 
 ## Unlikely to prove automatically
 
+- [Atomic updates](a/atomic-updates/silver.md): tasking, overflow, range
+- [Checkpoint synchronization](c/checkpoint-synchronization/silver.md): tasking, overflow
+- [Mutex](m/mutex/silver.md): tasking, termination
 - [Parallel calculations](p/parallel-calculations/silver.md): tasking, overflow, index, division, initialization
 - [Self-hosting compiler](s/self-hosting-compiler/silver.md): index, length, overflow, termination, other
 

@@ -17,9 +17,9 @@ is established. The assessments and the inclusion policy are in
 
 | Status | Tasks | With an Ada solution | With a SPARK solution | Likely | Plausible | Unlikely | Excluded | Design pending |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Task | 1,362 | 971 | 8 | 559 | 638 | 1 | 164 | 0 |
+| Task | 1,362 | 971 | 8 | 559 | 638 | 4 | 161 | 0 |
 | Draft | 420 | 123 | 0 | 194 | 185 | 1 | 39 | 1 |
-| Total | 1,782 | 1,094 | 8 | 753 | 823 | 2 | 203 | 1 |
+| Total | 1,782 | 1,094 | 8 | 753 | 823 | 5 | 200 | 1 |
 
 Rosetta Code marks 13 tasks as omitted from Ada. The Ada column says
 "omitted" for 12 of them. The other,
@@ -143,7 +143,7 @@ Documentation License 1.3.
 | [Associative array/Creation](https://rosettacode.org/wiki/Associative_array/Creation) | Task | [yes](https://rosettacode.org/wiki/Associative_array/Creation#Ada) | | [Ada](rosetta/a/associative-array/creation/) | [stage 11, #596 likely](rosetta/a/associative-array/creation/silver.md) |
 | [Associative array/Iteration](https://rosettacode.org/wiki/Associative_array/Iteration) | Task | [yes](https://rosettacode.org/wiki/Associative_array/Iteration#Ada) | | [Ada](rosetta/a/associative-array/iteration/) | [stage 19, #1150 likely](rosetta/a/associative-array/iteration/silver.md) |
 | [Associative array/Merging](https://rosettacode.org/wiki/Associative_array/Merging) | Task | [yes](https://rosettacode.org/wiki/Associative_array/Merging#Ada) | | [Ada](rosetta/a/associative-array/merging/) | [stage 5, #135 likely](rosetta/a/associative-array/merging/silver.md) |
-| [Atomic updates](https://rosettacode.org/wiki/Atomic_updates) | Task | [yes](https://rosettacode.org/wiki/Atomic_updates#Ada) | | [Ada](rosetta/a/atomic-updates/) | [excluded](rosetta/a/atomic-updates/silver.md): annotations |
+| [Atomic updates](https://rosettacode.org/wiki/Atomic_updates) | Task | [yes](https://rosettacode.org/wiki/Atomic_updates#Ada) | | [Ada](rosetta/a/atomic-updates/) | [unlikely](rosetta/a/atomic-updates/silver.md): tasking, overflow, range |
 | [Attractive numbers](https://rosettacode.org/wiki/Attractive_numbers) | Task | [yes](https://rosettacode.org/wiki/Attractive_numbers#Ada) | | [Ada](rosetta/a/attractive-numbers/) | [stage 1, #90 likely](rosetta/a/attractive-numbers/silver.md) |
 | [Audio alarm](https://rosettacode.org/wiki/Audio_alarm) | Draft | | | [FreeBASIC](rosetta/a/audio-alarm/) | [excluded](rosetta/a/audio-alarm/silver.md): delay, sound |
 | [Audio frequency generator](https://rosettacode.org/wiki/Audio_frequency_generator) | Draft | | | [FreeBASIC](rosetta/a/audio-frequency-generator/) | [excluded](rosetta/a/audio-frequency-generator/silver.md): sound |
@@ -281,7 +281,7 @@ Documentation License 1.3.
 | [Check Machin-like formulas](https://rosettacode.org/wiki/Check_Machin-like_formulas) | Task | | | [FreeBASIC](rosetta/c/check-machin-like-formulas/) | [stage 24, #1393 plausible](rosetta/c/check-machin-like-formulas/silver.md) |
 | [Check output device is a terminal](https://rosettacode.org/wiki/Check_output_device_is_a_terminal) | Task | [yes](https://rosettacode.org/wiki/Check_output_device_is_a_terminal#Ada) | | [Ada](rosetta/c/check-output-device-is-a-terminal/) | [excluded](rosetta/c/check-output-device-is-a-terminal/silver.md): terminal control |
 | [Check that file exists](https://rosettacode.org/wiki/Check_that_file_exists) | Task | [yes](https://rosettacode.org/wiki/Check_that_file_exists#Ada) | | [Ada](rosetta/c/check-that-file-exists/) | [excluded](rosetta/c/check-that-file-exists/silver.md): directories |
-| [Checkpoint synchronization](https://rosettacode.org/wiki/Checkpoint_synchronization) | Task | [yes](https://rosettacode.org/wiki/Checkpoint_synchronization#Ada) | | [Ada](rosetta/c/checkpoint-synchronization/) | [excluded](rosetta/c/checkpoint-synchronization/silver.md): annotations |
+| [Checkpoint synchronization](https://rosettacode.org/wiki/Checkpoint_synchronization) | Task | [yes](https://rosettacode.org/wiki/Checkpoint_synchronization#Ada) | | [Ada](rosetta/c/checkpoint-synchronization/) | [unlikely](rosetta/c/checkpoint-synchronization/silver.md): tasking, overflow |
 | [Checksumcolor](https://rosettacode.org/wiki/Checksumcolor) | Draft | | | [FreeBASIC](rosetta/c/checksumcolor/) | [excluded](rosetta/c/checksumcolor/silver.md): terminal control |
 | [Chemical calculator](https://rosettacode.org/wiki/Chemical_calculator) | Draft | | | [FreeBASIC](rosetta/c/chemical-calculator/) | [stage 13, #865 plausible](rosetta/c/chemical-calculator/silver.md) |
 | [Chernick's Carmichael numbers](https://rosettacode.org/wiki/Chernick's_Carmichael_numbers) | Task | | | [FreeBASIC](rosetta/c/chernicks-carmichael-numbers/) | [stage 7, #265 plausible](rosetta/c/chernicks-carmichael-numbers/silver.md) |
@@ -1074,7 +1074,7 @@ Documentation License 1.3.
 | [Munchausen numbers](https://rosettacode.org/wiki/Munchausen_numbers) | Task | [yes](https://rosettacode.org/wiki/Munchausen_numbers#Ada) | | [Ada](rosetta/m/munchausen-numbers/) | [stage 7, #208 likely](rosetta/m/munchausen-numbers/silver.md) |
 | [Munching squares](https://rosettacode.org/wiki/Munching_squares) | Task | [yes](https://rosettacode.org/wiki/Munching_squares#Ada) | | [Ada](rosetta/m/munching-squares/) | [stage 25, #1417 likely](rosetta/m/munching-squares/silver.md) |
 | [Musical scale](https://rosettacode.org/wiki/Musical_scale) | Task | [yes](https://rosettacode.org/wiki/Musical_scale#Ada) | | [Ada](rosetta/m/musical-scale/) | [stage 25, #1414 likely](rosetta/m/musical-scale/silver.md) |
-| [Mutex](https://rosettacode.org/wiki/Mutex) | Task | [yes](https://rosettacode.org/wiki/Mutex#Ada) | | [Ada](rosetta/m/mutex/) | [excluded](rosetta/m/mutex/silver.md): annotations |
+| [Mutex](https://rosettacode.org/wiki/Mutex) | Task | [yes](https://rosettacode.org/wiki/Mutex#Ada) | | [Ada](rosetta/m/mutex/) | [unlikely](rosetta/m/mutex/silver.md): tasking, termination |
 | [Mutual recursion](https://rosettacode.org/wiki/Mutual_recursion) | Task | [yes](https://rosettacode.org/wiki/Mutual_recursion#Ada) | | [Ada](rosetta/m/mutual-recursion/) | [stage 34, #1555 plausible](rosetta/m/mutual-recursion/silver.md) |
 | [Möbius function](https://rosettacode.org/wiki/M%C3%B6bius_function) | Task | [yes](https://rosettacode.org/wiki/M%C3%B6bius_function#Ada) | | [Ada](rosetta/m/mobius-function/) | [stage 15, #884 likely](rosetta/m/mobius-function/silver.md) |
 | [Möbius strip](https://rosettacode.org/wiki/M%C3%B6bius_strip) | Draft | | | [FreeBASIC](rosetta/m/mobius-strip/) | [stage 12, #694 plausible](rosetta/m/mobius-strip/silver.md) |
@@ -1401,7 +1401,7 @@ Documentation License 1.3.
 | [Remove lines from a file](https://rosettacode.org/wiki/Remove_lines_from_a_file) | Task | [yes](https://rosettacode.org/wiki/Remove_lines_from_a_file#Ada) | | [Ada](rosetta/r/remove-lines-from-a-file/) | [excluded](rosetta/r/remove-lines-from-a-file/silver.md): directories |
 | [Remove vowels from a string](https://rosettacode.org/wiki/Remove_vowels_from_a_string) | Draft | [yes](https://rosettacode.org/wiki/Remove_vowels_from_a_string#Ada) | | [Ada](rosetta/r/remove-vowels-from-a-string/) | [stage 17, #1054 likely](rosetta/r/remove-vowels-from-a-string/silver.md) |
 | [Rename a file](https://rosettacode.org/wiki/Rename_a_file) | Task | [yes](https://rosettacode.org/wiki/Rename_a_file#Ada) | | [Ada](rosetta/r/rename-a-file/) | [excluded](rosetta/r/rename-a-file/silver.md): directories |
-| [Rendezvous](https://rosettacode.org/wiki/Rendezvous) | Task | [yes](https://rosettacode.org/wiki/Rendezvous#Ada) | | [Ada](rosetta/r/rendezvous/) | [excluded](rosetta/r/rendezvous/silver.md): outside SPARK, annotations |
+| [Rendezvous](https://rosettacode.org/wiki/Rendezvous) | Task | [yes](https://rosettacode.org/wiki/Rendezvous#Ada) | | [Ada](rosetta/r/rendezvous/) | [excluded](rosetta/r/rendezvous/silver.md): annotations |
 | [Rep-string](https://rosettacode.org/wiki/Rep-string) | Task | [yes](https://rosettacode.org/wiki/Rep-string#Ada) | | [Ada](rosetta/r/rep-string/) | [stage 17, #1082 plausible](rosetta/r/rep-string/silver.md) |
 | [Repeat](https://rosettacode.org/wiki/Repeat) | Task | [yes](https://rosettacode.org/wiki/Repeat#Ada) | | [Ada](rosetta/r/repeat/) | [stage 30, #1512 likely](rosetta/r/repeat/silver.md) |
 | [Repeat a string](https://rosettacode.org/wiki/Repeat_a_string) | Task | [yes](https://rosettacode.org/wiki/Repeat_a_string#Ada) | | [Ada](rosetta/r/repeat-a-string/) | [stage 1, #40 likely](rosetta/r/repeat-a-string/silver.md) |

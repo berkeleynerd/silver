@@ -1,28 +1,26 @@
 # Atomic updates
 
-**Excluded from Silver: annotations.** Each arithmetic and range check can be made safe with declared ranges and clamp guards, but the task's required concurrency needs tasks and a protected object, which SPARK accepts only under a Ravenscar or Jorvik profile pragma that Silver source cannot contain.
+**Unlikely to prove automatically: tasking, overflow, range.** The two transfer workers must preserve the total under every interleaving. The protected-object grammar allows only the environment task to call the singleton and only scalar cells in its private state.
 
 ## Approach
 
-A library package declares a protected object holding a 13-element array of bounded bucket values, with Get, Snapshot and a Transfer procedure that clamps the amount by if guards to keep both buckets within 0 and capacity. Two infinite-loop tasks pick bucket pairs with a modular linear congruential generator and call Transfer to equalize or scatter, while a third task loops over Snapshot and prints each value and the total. About 110 lines.
+A protected object holds an array of 13 buckets, each with capacity equal to the initial total, and provides a getter, a snapshot operation and atomic transfers. Two persistent workers use local modular generators to pick pairs for equalization or arbitrary redistribution. Main repeatedly takes a snapshot and prints its total and bucket values. About 110 lines.
 
 ## Proof obligations to watch
 
-- **tasking**: Atomic transfers need a protected object and three library-level tasks, which SPARK only analyzes under a profile pragma that Silver forbids, so no admitted program can be proved.
-- **overflow**: Without an invariant the prover cannot know the total is preserved, so the receiving bucket's addition discharges only if the transfer is also clamped to a declared bucket capacity at least the fixed total, which never activates in practice.
-- **range**: The clamped increment between -Data(J) and Data(I) keeps both buckets non-negative through explicit if guards before each update.
-- **overflow**: The displayed sum of 13 buckets fits because each bucket is bounded by a declared range whose 13-fold product lies within Integer.
+- **tasking**: Computing and applying a transfer in one protected action keeps a competing worker from changing the balances in between.
+- **overflow**: Guard the receiving bucket's available capacity and show from the initial total and preservation by each transfer that the capacity guard never limits a required transfer.
+- **range**: Handle equal indices as a no-op and clamp the debit to the source balance before crediting the same amount to the destination.
+- **overflow**: Bound the sum of all 13 bucket capacities by Integer'Last and guard each addition to the running display total.
 
 ## Language surface recorded by this assessment
 
 Integers, integer division, modular types, ranged subtypes, arrays, for loops, while loops, procedures, functions, packages, tasking, 'Image of scalars and Put without a newline.
 
-## Oracle conflicts
-
-- **annotations**: The task requires concurrent tasks sharing a bucket object, and SPARK admits tasks and protected objects only under a Ravenscar or Jorvik profile pragma, which Silver source can never contain.
-
 ## External effects
 
-- **console output** (allowed): The display task prints each bucket value and the preserved total.
+- **console output** (allowed): Main displays the total and individual bucket values from one snapshot.
 
-Assessed on 2026-10-15 against page revision 413337 of the [task](https://rosettacode.org/wiki/Atomic_updates) by claude-opus-5-5 at high effort; confidence medium. The inclusion policy is in `rosetta/coverage.json`.
+Initially assessed on 2026-10-15 against page revision 413337 of the [task](https://rosettacode.org/wiki/Atomic_updates) by claude-opus-5-5 at high effort; current confidence medium. The inclusion policy is in `rosetta/coverage.json`.
+
+Revised on 2026-12-13 by Codex through targeted source review; see the [review record](../../assessment-protected-objects-20261211.md#tasking-review).

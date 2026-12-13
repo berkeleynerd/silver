@@ -86,3 +86,56 @@ with its required empty-pop behavior. Singleton is the only new faithful
 mapping identified for this fragment. [Szymański's algorithm](s/szymanskis-algorithm/task.wiki) ·
 [Call an object method](c/call-an-object-method/task.wiki) ·
 [Queue/Definition](q/queue/definition/silver.md)
+
+## Tasking review
+
+On 2026-12-13 a targeted source review compared the 14 captured tasks tagged
+`tasking` with the [Oracle](../oracle.md), the [protected-object rules](../language.md#library-level-protected-scalar-object)
+and the [Rosetta policy](README.md#silver-coverage). The lead selected
+GPT-6.3 Astra at Extra High effort to review `bf7b834ed6`. Independent
+runtime confirmation, exact elapsed time, token counts and cost were
+unavailable. These are static assessments of possible designs.
+
+The [compiler](../src/silver.adb) supplies `Profile (Ravenscar)` and
+`Partition_Elaboration_Policy (Sequential)` in `ravenscar.adc` for the
+protected-object route. The [SPARK guide](../references/spark/16.1/docs/ug/en/source/concurrency.rst)
+allows both in a configuration file. Authors still write only
+`pragma SPARK_Mode (On);`. The compiler selects this configuration for a
+single protected object called by the environment task. User tasks, entries,
+interrupt handlers and delays remain outside that grammar.
+
+The five assessments with `tasking` in `surface` are distinct from the
+[ranked progression](progression.md). Atomic updates, Checkpoint synchronization
+and Mutex lose their author-pragma conflicts. Along with Parallel calculations,
+they pass the inclusion policy and retain the [rubric's](assess.js) `unlikely`
+outlook for designs that depend on tasking. Concurrent computing still falls
+outside the effects policy because the assessed design uses a clock and delays
+to randomize the order. The task requires concurrency and random order while
+the timing strategy is a design choice.
+
+The proposed transfers need a coherent snapshot and must preserve the sum
+even during competing updates. The checkpoint needs one arrival per worker
+per round. The mutex needs an explicit acquisition and release across a
+critical section. For the latter two designs, the [SPARK rules](../references/spark/16.1/docs/lrm/source/tasks-and-synchronization.rst)
+limit Ravenscar to one entry per protected object and one distinct caller
+per entry, including indirect calls. Jorvik relaxes those limits.
+[Its assessment remains future work](../docs/ravenscar-tasking-plan.md#ordered-increments-and-completion-boundaries).
+The Parallel calculations task needs workers that can run on multiple CPUs.
+
+Among the nine older `features` assessments, Active object, Dining philosophers,
+Events and Handle a signal still require excluded timing effects. A protected
+handler also needs a suitable interrupt on the target. Synchronous concurrency
+requires both concurrent units to terminate cleanly after exchanging the
+file lines and count. Both profiles require every task body's end to be
+unreachable, so leaving a worker waiting indefinitely fails that requirement.
+
+[Rendezvous](r/rendezvous/task.wiki) permits other primitives for a synchronous
+request when native task entries are unavailable. SPARK excludes native task
+entries, but Jorvik permits several callers of a protected entry. The task
+still requires the printer to propagate `Out_Of_Ink` to the writer once both
+printers are empty. Under the [SPARK exception rules](../references/spark/16.1/docs/lrm/source/exceptions.rst),
+propagation out of a program-defined `Print` procedure needs an
+`Exceptional_Cases` contract. Silver authors cannot supply that contract.
+This retains the [earlier review's](review-343c2f8.md#spark-exception-and-goto-rules)
+annotations conflict and removes the separate exclusion based on native
+rendezvous syntax.
