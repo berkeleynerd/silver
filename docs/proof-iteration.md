@@ -103,6 +103,13 @@ context. The focused runner rejects that expansion as whole-helper evidence;
 establish a standalone helper contract over its full declared domain. Choose
 applicable whole-helper evidence and review affected callees/callers explicitly.
 
+Normal full and incremental runs keep solver answers under
+`proof-cache/gnatprove/policy-<options-digest>/<lock-digest>/` in the host
+artifacts. The options include the solver memory and time limits. A changed
+budget leaves the previous cache intact and selects a separate directory.
+Changing the worker count or editing a source file keeps the directory.
+GNATprove decides which tasks match.
+
 Focused proof uses the reserved `compiler/obj/focused/<policy-digest>/` namespace
 under the native compiler workspace, with its own sessions and lock-keyed cache.
 The namespace is initialized empty for that policy; an existing unmarked or

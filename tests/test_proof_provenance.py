@@ -200,7 +200,7 @@ class ProvenanceTests(unittest.TestCase):
 
     def test_full_evidence_requires_forcing_and_native_cache(self) -> None:
         original = self.command[:]
-        for mutation in ("incremental", "foreign cache", "implicit memory limit", "old memory limit",
+        for mutation in ("incremental", "foreign cache", "lock-only cache", "implicit memory limit", "old memory limit",
                          "extra semantic option"):
             with self.subTest(mutation=mutation):
                 self.command[:] = original
@@ -208,6 +208,10 @@ class ProvenanceTests(unittest.TestCase):
                     self.command.remove("-f")
                 elif mutation == "foreign cache":
                     self.command[self.command.index("-j") + 2] = "--memcached-server=file:/tmp/shared"
+                elif mutation == "lock-only cache":
+                    lock = self.host.context / "alire/alire.lock"
+                    cache = self.host.artifacts / "proof-cache/gnatprove" / digest(lock)
+                    self.command[self.command.index("-j") + 2] = f"--memcached-server=file:{cache}"
                 elif mutation == "implicit memory limit":
                     self.command.remove("--memlimit=4000")
                 elif mutation == "old memory limit":
@@ -221,6 +225,16 @@ class ProvenanceTests(unittest.TestCase):
     def test_native_cache_is_stable_across_source_edits_and_changes_with_toolchain(self) -> None:
         initial = proof_cache(self.host)
         self.assertTrue(initial.is_relative_to(self.host.artifacts))
+        for budget in ([], ["--memlimit=1000"]):
+            with self.subTest(budget=budget):
+                options = [option for option in PROOF_OPTIONS if not option.startswith("--memlimit=")]
+                with mock.patch.object(proof_provenance, "PROOF_OPTIONS", options + budget):
+                    previous = proof_cache(self.host)
+                self.assertEqual(previous.name, initial.name)
+                self.assertNotEqual(previous, initial)
+                previous.mkdir(parents=True, exist_ok=True)
+                (previous / "answer").write_text("out of memory")
+                self.assertFalse(initial.exists())
         (self.root / "src/main.adb").write_text("changed source")
         self.assertEqual(proof_cache(self.host), initial)
         (self.host.context / "alire/alire.lock").write_text("new native toolchain release")

@@ -1137,11 +1137,13 @@ errors, level 2 and bundled `cvc5,z3,altergo`. The per-prover settings are
 `--timeout=60 --memlimit=4000`. Linux enforces the 4,000 MiB address-space
 limit. Worker count is configurable and defaults to the available managed
 allocation.
-GNATprove's native filesystem solver cache is host-local and keyed by the Alire
-lock. Native tool caching, including correct matching of proof tasks and results,
-remains part of the trusted GNATprove dependency. Managed warm sessions and
-caches are intended for the fixed logical configuration; arbitrary exploratory
-commands use separate output and cache paths.
+The normal full and incremental compiler runs select a host-local solver
+cache by the complete proof options and the Alire lock. A budget change
+therefore selects a separate directory even when the solver wrapper would
+reuse a cached resource failure. Focused runs already isolate the cache
+under their proof options. GNATprove remains responsible for matching proof
+tasks and results within each directory. Exploratory commands use separate
+output and cache paths.
 
 `dev.py prove --full` forces unit analysis and removes old report outputs before
 the run, while retaining solver/session caches. Only scheduling, the managed

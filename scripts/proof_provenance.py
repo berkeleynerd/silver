@@ -30,14 +30,16 @@ def digest(path: Path) -> str:
 
 
 def proof_cache(host: HostLayout) -> Path:
-    """Native GNATprove cache, separated when Alire selects new releases.
+    """Separate native solver answers by proof options and toolchain lock.
 
-    GNATprove owns cache matching and validity. The lock digest supplies only
-    a local namespace; it is not an attestation of cached proof results.
+    The solver wrapper can replay resource failures across memory limits.
+    GNATprove still owns matching and validity within each directory. Keep
+    the lock digest last for the separately policy-scoped focused workspace.
     """
     lock = host.context / "alire/alire.lock"
     require(lock.is_file(), "missing native toolchain lock; run scripts/bootstrap.py")
-    return host.artifacts / "proof-cache/gnatprove" / digest(lock)
+    policy = hashlib.sha256(json.dumps(PROOF_OPTIONS).encode()).hexdigest()
+    return host.artifacts / "proof-cache/gnatprove" / f"policy-{policy}" / digest(lock)
 
 
 def selected_proof_cache(host: HostLayout, report_dir: Path, *, cold: bool) -> Path:
