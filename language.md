@@ -993,10 +993,12 @@ An optional object-local range applies only to Integer state/constants and must
 be a static nonempty subset of the selected subtype. There is no executable
 package-body elaboration statement sequence or callable initializer in this fragment.
 
-A specification exports initialized Integer/Boolean constants, nonempty named
-Integer subtypes, and scalar routine signatures. At least one routine signature is required: in this fragment it supplies
-Ada's requirement for a package body; the alternative `Elaborate_Body` pragma is
-not admitted. Each signature introduces one unique nonoverloaded name. Package
+An ordinary package specification can export initialized Integer/Boolean
+constants, nonempty named Integer subtypes and scalar routine signatures.
+It must export at least one routine requiring a body. The
+[protected form](#library-level-protected-scalar-object) meets this requirement
+with the protected operations alone. Silver excludes `Elaborate_Body`.
+Each signature introduces one unique nonoverloaded name in its scope. Package
 functions have read-only scalar parameters
 and scalar results; procedures have scalar `in`, `out` and `in out` parameters.
 `package_formals` is a nonempty semicolon-separated list of
@@ -1014,7 +1016,7 @@ name only an earlier completed routine, including in unreachable statements and
 empty loops. This source order gives a finite call chain without requiring a
 separate recursive-call proof.
 
-A function completion may use either its block body or the actual Ada
+An ordinary package function completion may use a block body or the Ada
 expression-function alternative `function F (...) return R is (E);`. Existing
 zero-formal functions omit the formal list in either form. Expression bodies
 have no local declarations and retain matching specification signatures,
@@ -1022,12 +1024,13 @@ completion order, result checks, visibility, state reads and full-domain
 assurance. Expression-function definitions in package specifications remain
 excluded; specifications retain their explicit signature/body-completion shape.
 
-Routine bodies use scalar local declarations, assignments, conditions, finite
-counted loops and the existing scalar return rules. They may refer to visible
-package constants, subtypes and private state. Capture and formal values are
-bound before local initialization. Each body is checked for every value in its
-state and formal declarations' complete domains, including bodies Main never
-calls. Initial state values or preceding calls do not narrow those body domains.
+Ordinary package routine bodies use scalar local declarations, assignments,
+conditions, finite counted loops and the existing scalar return rules. They may
+refer to visible package constants, subtypes and ordinary private state.
+Capture and formal values are bound before local initialization. Each body
+is checked over the full domains of its state and formal parameters, even
+if Main never calls it. Initial state values and earlier calls cannot
+narrow those domains.
 Typed function calls occur throughout the existing scalar expressions and pure
 conditions, including terminal returns, expression-function bodies, local
 initializers, guards, arithmetic, loop bounds, output-prefix RHSs and nested
@@ -1077,9 +1080,10 @@ objects and package values/calls remain excluded there. Main itself and
 package routines may use those constants. Other existing Main constructs retain
 their rules.
 
-Package arrays, Character/String package interfaces or state, private parts and
-types, nested/child/generic/renamed packages, additional application dependencies,
-effectful package functions, author contracts and other pragmas are excluded. These are the
+Package arrays, Character/String package interfaces or state, package private
+parts and private types, nested/child/generic/renamed packages, additional
+application dependencies, effectful package functions, author contracts and
+other pragmas are excluded. These are the
 current scalar-package scope limits, not restrictions inherited from Ada/SPARK.
 The purpose is to establish exact multiunit identity, ordered elaboration and
 shared scalar-state composition before adding larger library and tasking forms.
@@ -1111,9 +1115,15 @@ protected_package_body_items ::= "protected" "body" same_object_name "is"
 ```
 
 The component literal must match the declared scalar kind and lie in the
-declared domain. The optional range is a static, nonempty Integer range.
+declared domain. A Boolean literal must still name the predefined value at
+the declaration site. An earlier declaration that hides `True` or `False`
+prevents that spelling from serving as a component literal. The optional
+range is a static, nonempty Integer range.
 The private cells take their initializer values at specification elaboration.
-An operation body completes its matching signature in declaration order.
+Each `protected_operation_body` is a block completion of the corresponding
+signature, in declaration order. It repeats the matching header, followed
+by `is`, any local declarations, `begin`, the statements and `end Op;`
+with the operation's name. Protected functions require this block form.
 Operations and cells share an object-local name scope. An ordinary package
 routine may have the same name as an operation. Only the object's operations
 can read its private cells.
@@ -1125,15 +1135,19 @@ procedure initializes each `out` formal in declaration order using the
 ordinary output-prefix rules. It may write its own cells and writable formals.
 A function preserves every cell and ends with a single outer scalar return.
 All parts of the operation are call-free, including local initializers,
-conditions and return expressions. These restrictions bound lock depth to one
-and keep a protected action finite and free of potentially blocking operations.
+conditions and return expressions. Loops are excluded even when empty.
+These restrictions bound lock depth to one and keep a protected action
+finite and free of potentially blocking operations.
 
 Main invokes a public operation as `P.N.Op`. An ordinary procedure in package
 `P` uses `N.Op`. A procedure call is a standalone statement after any output
 prefix. A getter call occupies the whole right-hand side of an assignment to a
 writable bare ordinary scalar, including an `out` initialization in an
-ordinary package procedure. Each call takes its own snapshot. Actuals and
-copy-back follow the scalar parameter, range and alias rules. For example,
+ordinary package procedure. Parenthesizing the getter or using it in an
+initializer, guard, arithmetic expression, return or nested actual is
+excluded. Ordinary functions and Main-local routines cannot call protected
+operations. Each call takes its own snapshot. Actuals and copy-back follow
+the scalar parameter, range and alias rules. For example,
 `X := P.N.Read;` captures a value on which a later guard may rely. A second
 call starts with the full result domain.
 

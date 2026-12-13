@@ -148,8 +148,13 @@ audit a shared function and retains the six-unit check. The managed build
 `20261213T013807-65ac74719b94` retained the same compiler binary.
 All 38 package, expression-function and initializer tests passed in
 `20261213T013835-a2ad5be8e9e0`. The 180-test and 38-test selections overlap
-on 33 methods. Both manifest methods and a final comparison with the
-complete suite are still required. The [tasking assessment](../../../../rosetta/assessment-protected-objects-20261211.md)
+on 33 methods. Linux manifest run `20261213T014220-3fe09c8f1c8a` at
+`245c444ac1` passed both methods in 1,351.655 seconds with one worker
+and a 65,536 KiB soft stack. All 97 ordinary and three protected programs
+passed admission, proof, report checks, build and execution. The two
+test runs on this revision matched all 3,287 inputs each. The compiler build
+matched all 2,694 inputs. A final comparison with the complete suite is
+still required. The [tasking assessment](../../../../rosetta/assessment-protected-objects-20261211.md)
 passed all 12 Rosetta tests in `20261213T012915-ed8b612df76f`. Recheck
 them when the supported language changes.
 
