@@ -173,9 +173,10 @@ and affected callers that rely on their exported facts. Include failure/empty
 states permitted by the precondition, even when current successful callers avoid
 them. Do not narrow a domain, weaken a contract or suppress an obligation to pass.
 
-The focused native entry point shares the complete audit's canonical solver and
-budget options, including the 60-second per-prover timeout, and separates its
-proof sessions/cache from exploratory runs. The managed policy classification
+All managed compiler proofs (focused, incremental, full and cold) use
+`--timeout=60 --memlimit=4000` per prover. The explicit memory limit overrides
+GNATprove level 2's default of 1,000 MiB. Focused proof sessions and caches
+stay separate from exploratory runs. The managed policy classification
 helps review compatibility; it does not infer helper/callee/caller coverage or
 replace report/provenance audits. Direct `dev.py tool -- gnatprove` trials remain
 experimental even when displayed solver settings look canonical. Cached attempts
@@ -421,7 +422,7 @@ For exploratory GNATprove options, use a separate output directory:
 
 ```sh
 python3 scripts/dev.py tool -- gnatprove -P ../../../silver.gpr \
-  --subdirs=explore/trial --timeout=60 \
+  --subdirs=explore/trial --timeout=60 --memlimit=4000 \
   -XSILVER_HOST="$(python3 scripts/dev.py paths --field host)"
 ```
 

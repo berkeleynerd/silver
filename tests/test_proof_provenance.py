@@ -177,7 +177,7 @@ class ProvenanceTests(unittest.TestCase):
 
     def test_audited_path_rejects_proof_weakening(self) -> None:
         for argument in ("--mode=flow", "--level=0", "--no-inlining", "--proof=per_path",
-                         "--limit-line=main.adb:1", "-u", "--steps=1", "--replay", "main.adb",
+                         "--limit-line=main.adb:1", "-u", "--steps=1", "--memlimit=1000", "--replay", "main.adb",
                          "--memcached-server=unreviewed:11211"):
             with self.subTest(argument=argument), self.assertRaises(RuntimeError):
                 proof_arguments([argument])
@@ -200,13 +200,18 @@ class ProvenanceTests(unittest.TestCase):
 
     def test_full_evidence_requires_forcing_and_native_cache(self) -> None:
         original = self.command[:]
-        for mutation in ("incremental", "foreign cache", "extra semantic option"):
+        for mutation in ("incremental", "foreign cache", "implicit memory limit", "old memory limit",
+                         "extra semantic option"):
             with self.subTest(mutation=mutation):
                 self.command[:] = original
                 if mutation == "incremental":
                     self.command.remove("-f")
                 elif mutation == "foreign cache":
                     self.command[self.command.index("-j") + 2] = "--memcached-server=file:/tmp/shared"
+                elif mutation == "implicit memory limit":
+                    self.command.remove("--memlimit=4000")
+                elif mutation == "old memory limit":
+                    self.command[self.command.index("--memlimit=4000")] = "--memlimit=1000"
                 else:
                     self.command.insert(-1, "--checks-as-errors=off")
                 self.refresh_invocation()

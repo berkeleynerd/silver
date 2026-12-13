@@ -1,5 +1,13 @@
 # Session memory
 
+## 2026-12-13 — Increase compiler proof memory
+
+During [#417](https://github.com/berkeleynerd/silver/issues/417), the owner
+requested a consistent higher memory limit after CVC5 and Z3 exhausted the
+level 2 default. Use [4,000 MiB per solver](proof-iteration.md#managed-interface)
+for all managed GNATprove compiler proofs. Keep the eight-CPU host ceiling
+and the separate application proof command unchanged.
+
 ## 2026-12-12 — Use the latest available Astra and Sol versions
 
 During [#417](https://github.com/berkeleynerd/silver/issues/417), the owner

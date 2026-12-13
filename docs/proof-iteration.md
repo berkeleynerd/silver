@@ -90,8 +90,12 @@ is the subprogram declaration line. Select one form; omit `--full`, `--cold` and
 forwarded subdirectory or solver overrides. `--unit` includes the body when a
 specification is selected, checking owned-entity coverage through the existing
 native auditor, including its pinned import/vendor-spec exceptions. Both forms
-use the complete compiler policy's solver/budget options, including 60 seconds
-per prover.
+use the same `--timeout=60 --memlimit=4000` settings as incremental, full and
+cold compiler proofs. On Linux the address-space limit is 4,000 MiB per solver
+process. Eight simultaneous solvers can use up to 31.25 GiB in total. Allow
+room for GNATprove, Lean and the OS when allocating workers. The pinned
+GNATprove guide documents that macOS does not enforce this limit.
+The separate application proof command in `silver compile` is unchanged.
 
 GNATprove may expand an always-inlined local subprogram selector into its calling
 context. The focused runner rejects that expansion as whole-helper evidence;
