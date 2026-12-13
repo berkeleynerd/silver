@@ -1171,6 +1171,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
                              and then (Check /= Without_Acquisition or else Op /= Names.Argument_Call)
                              and then (Check /= Without_Rejection or else Op /= Names.Reject_Call)))));
 
+   function Has_Runtime_Postcondition (Target : Entity_Kind) return Boolean is
+     (Target in Put_Line | Put | First_Or_Default);
+
    function Permitted_Reference
      (Name : Entity_Kind; Scope : Reference_Scope; Is_Post, Is_Effects : Boolean;
       Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
@@ -1191,7 +1194,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
           Scope.Uses (Runtime_Operation (Name)))
       and then (if Is_Post then
         Name <= (if Application_Metadata.Owns_Package (Context) then Main_Entity - 1 else Main_Entity)
-        and then (Scope.Origin = Library_Reference or else Name in Put_Line | Put | First_Or_Default)));
+        and then (Scope.Origin = Library_Reference or else Has_Runtime_Postcondition (Name))));
 
    function Entity_File (Name : Entity_Kind; Source : String; Context : Application_Context) return String is
      (case Name is
@@ -2522,6 +2525,107 @@ package body Silver_Library_Reports with SPARK_Mode => On is
           (Text, Entities, Field (Text, Item, JSON_entity)), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) /= Unknown;
    end Record_OK;
 
+   --  Each protected application claim has its own set of assumptions.
+   --  GNATprove can eliminate a whole call. For each retained target it
+   --  contributes Effects and, under AoRTE, the other applicable predicates.
+   function Protected_Assumptions
+     (Kind : List_Kind; Scope : Reference_Scope; Context : Application_Context) return Boolean is
+     (Kind = References and then Context.Protected_Object /= Packages.No_Name
+      and then Scope.Origin in Application_Assumption | Application_Effects_Assumption);
+
+   type Assumption_Kind is (Effects_Token, AoRTE_Token, Post_Token);
+   type Predicate_Set is array (Assumption_Kind) of Boolean;
+   type Assumption_Sets is array (Entity_Kind) of Predicate_Set;
+   No_Predicates : constant Predicate_Set := (others => False);
+   No_Assumptions : constant Assumption_Sets := (others => No_Predicates);
+
+   --  Reference_Policy separately checks the spelling of all three tokens
+   --  and the permission for each individual reference.
+   function Token_Kind (Is_Effects, Is_Post : Boolean) return Assumption_Kind is
+     (if Is_Effects then Effects_Token elsif Is_Post then Post_Token else AoRTE_Token);
+
+   function Add_Assumption
+     (Seen : Assumption_Sets; Target : Entity_Kind; Token : Assumption_Kind) return Assumption_Sets is
+     (Seen with delta Target => (Seen (Target) with delta Token => True));
+
+   function Complete_Assumptions (Seen : Assumption_Sets; Origin : Reference_Origin) return Boolean is
+     (for all Target in Entity_Kind =>
+        Seen (Target) = No_Predicates or else
+        Seen (Target) = (Effects_Token => True,
+                         AoRTE_Token => Origin = Application_Assumption,
+                         Post_Token => Origin = Application_Assumption and then Has_Runtime_Postcondition (Target)));
+
+   function Assumption_Sets_From
+     (Text : String; Items, Entities : Span; Position : Offset;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Origin : Reference_Origin; Seen : Assumption_Sets) return Boolean
+     with Ghost => Static, Global => null,
+       Pre => Text'First = 1 and then Text'Length <= Max_Report_Length
+         and then Valid (Text, Items)
+         and then Position in Items.First + 1 .. Text'Length + 1,
+       Subprogram_Variant => (Decreases => (Text'Length + 1) - Position);
+
+   function Assumption_Sets_From
+     (Text : String; Items, Entities : Span; Position : Offset;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Origin : Reference_Origin; Seen : Assumption_Sets) return Boolean is
+     (declare M : constant Member := Item_Spec (Text, Items, Position);
+      begin
+        (case M.State is
+           when Broken => False,
+           when Finished => Complete_Assumptions (Seen, Origin),
+           when Present =>
+             (declare Target : constant Entity_Kind :=
+                        Reference_Target_Spec (Text, Entities, M.Value, Source, Functions, Procedures, Context);
+                      Predicate : constant Span := Field_Spec (Text, M.Value, JSON_predicate);
+                      Token : constant Assumption_Kind := Token_Kind
+                        (String_Equal (Text, Predicate, Atom_CLAIM_EFFECTS),
+                         String_Equal (Text, Predicate, Atom_CLAIM_POST));
+              begin not Seen (Target) (Token)
+                and then Assumption_Sets_From
+                  (Text, Items, Entities, M.Next, Source, Functions, Procedures, Context,
+                   Origin, Add_Assumption (Seen, Target, Token)))));
+
+   function Assumption_Sets_OK
+     (Text : String; Items, Entities : Span;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Origin : Reference_Origin) return Boolean
+     with Pre => Text'First = 1 and then Text'Length <= Max_Report_Length and then Valid (Text, Items),
+       Post => (Static => Assumption_Sets_OK'Result = Assumption_Sets_From
+         (Text, Items, Entities, Items.First + 1, Source, Functions, Procedures, Context, Origin, No_Assumptions))
+   is
+      Seen : Assumption_Sets := No_Assumptions;
+      P : Offset := Items.First + 1;
+      M : Member;
+   begin
+      loop
+         pragma Loop_Invariant (P in Items.First + 1 .. Text'Length + 1);
+         pragma Loop_Invariant
+           (Static => Assumption_Sets_From
+              (Text, Items, Entities, Items.First + 1, Source, Functions, Procedures, Context, Origin, No_Assumptions) =
+            Assumption_Sets_From (Text, Items, Entities, P, Source, Functions, Procedures, Context, Origin, Seen));
+         pragma Loop_Variant (Increases => P);
+         M := Read_Item (Text, Items, P);
+         case M.State is
+            when Broken => return False;
+            when Finished => return Complete_Assumptions (Seen, Origin);
+            when Present =>
+               declare
+                  Target : constant Entity_Kind :=
+                    Reference_Target (Text, Entities, M.Value, Source, Functions, Procedures, Context);
+                  Predicate : constant Span := Field (Text, M.Value, JSON_predicate);
+                  Token : constant Assumption_Kind := Token_Kind
+                    (String_Equal (Text, Predicate, Atom_CLAIM_EFFECTS),
+                     String_Equal (Text, Predicate, Atom_CLAIM_POST));
+               begin
+                  if Seen (Target) (Token) then return False; end if;
+                  Seen := Add_Assumption (Seen, Target, Token);
+               end;
+               P := M.Next;
+         end case;
+      end loop;
+   end Assumption_Sets_OK;
+
    type List_Summary is record
       Well_Formed : Boolean;
       Every_OK : Boolean;
@@ -2581,6 +2685,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Scope : Reference_Scope := Library_Scope) return Boolean is
      (Valid (Text, Items) and then Text (Items.First) = '['
         and then Text (Items.Last) = ']'
+        and then (if Protected_Assumptions (Kind, Scope, Context) then Assumption_Sets_From
+          (Text, Items, Entities, Items.First + 1, Source, Functions, Procedures, Context, Scope.Origin, No_Assumptions))
         and then List_Policy (List_From (Text, Items, Entities, Kind, Items.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope), Kind));
 
    function List_OK
@@ -2596,6 +2702,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    begin
       if not Valid (Text, Items) or else Text (Items.First) /= '['
         or else Text (Items.Last) /= ']'
+      then return False; end if;
+      if Protected_Assumptions (Kind, Scope, Context) and then not Assumption_Sets_OK
+        (Text, Items, Entities, Source, Functions, Procedures, Context, Scope.Origin)
       then return False; end if;
       P := Items.First + 1;
       loop
@@ -3713,6 +3822,36 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              and then Raw_Entity_Name (Text, Raw_Referenced_Entity
                (Text, Entities, Raw_Field (Text, Item, JSON_entity)), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) /= Unknown));
 
+   function Raw_Assumption_Sets_From
+     (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span; Position : Raw_Scan.Offset;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Origin : Reference_Origin; Seen : Assumption_Sets) return Boolean
+     with Ghost => Static, Global => null,
+       Pre => Raw_Scan.Valid (Text, Items)
+         and then Position >= Items.First + 1 and then Position <= Raw_Bytes.Length (Text) + 1,
+       Subprogram_Variant => (Decreases => (Raw_Bytes.Length (Text) + 1) - Position);
+
+   function Raw_Assumption_Sets_From
+     (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span; Position : Raw_Scan.Offset;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Origin : Reference_Origin; Seen : Assumption_Sets) return Boolean is
+     (declare M : constant Raw_Scan.Member := Raw_Scan.Item_Spec (Text, Items, Position);
+      begin
+        (case M.State is
+           when Raw_Scan.Broken => False,
+           when Raw_Scan.Finished => Complete_Assumptions (Seen, Origin),
+           when Raw_Scan.Present =>
+             (declare Target : constant Entity_Kind :=
+                        Raw_Reference_Target (Text, Entities, M.Value, Source, Functions, Procedures, Context);
+                      Predicate : constant Raw_Scan.Span := Raw_Field (Text, M.Value, JSON_predicate);
+                      Token : constant Assumption_Kind := Token_Kind
+                        (Raw_String_Equal (Text, Predicate, Atom_CLAIM_EFFECTS),
+                         Raw_String_Equal (Text, Predicate, Atom_CLAIM_POST));
+              begin not Seen (Target) (Token)
+                and then Raw_Assumption_Sets_From
+                  (Text, Items, Entities, M.Next, Source, Functions, Procedures, Context,
+                   Origin, Add_Assumption (Seen, Target, Token)))));
+
    function Raw_List_From
      (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span; Kind : List_Kind; Position : Raw_Scan.Offset;
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
@@ -3752,6 +3891,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Scope : Reference_Scope := Library_Scope) return Boolean is
      (Raw_Scan.Valid (Text, Items) and then Raw_Bytes.Get (Text, Items.First) = '['
         and then Raw_Bytes.Get (Text, Items.Last) = ']'
+        and then (if Protected_Assumptions (Kind, Scope, Context) then Raw_Assumption_Sets_From
+          (Text, Items, Entities, Items.First + 1, Source, Functions, Procedures, Context, Scope.Origin, No_Assumptions))
         and then List_Policy (Raw_List_From (Text, Items, Entities, Kind, Items.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope), Kind));
 
    function Raw_Dependencies_From
@@ -5545,6 +5686,48 @@ package body Silver_Library_Reports with SPARK_Mode => On is
                and then List_Items_Agreement
                  (Raw, L, LE, LM.Next, Text, R, RE, RM.Next, For_References, For_Image, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)));
 
+   --  An observed reference preserves its resolved identity and the two
+   --  predicate comparisons. Both folds therefore take the same next step
+   --  for any prefix, including a duplicate in either representation.
+   procedure Mixed_Assumption_Sets
+     (Raw : Raw_Bytes.Sequence; L, LE : Raw_Scan.Span; LP : Raw_Scan.Offset;
+      Text : String; R, RE : Span; RP : Offset;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Origin : Reference_Origin; Seen : Assumption_Sets)
+     with Ghost => Static, Global => null,
+       Pre => Text'First = 1 and then Text'Length <= Max_Report_Length
+         and then Raw_Scan.Valid (Raw, L) and then Valid (Text, R)
+         and then LP >= L.First + 1 and then LP <= Raw_Bytes.Length (Raw) + 1
+         and then RP in R.First + 1 .. Text'Length + 1
+         and then List_Items_Agreement
+           (Raw, L, LE, LP, Text, R, RE, RP, True, False, Source, Functions, Procedures, Context),
+       Post => Raw_Assumption_Sets_From (Raw, L, LE, LP, Source, Functions, Procedures, Context, Origin, Seen) =
+                 Assumption_Sets_From (Text, R, RE, RP, Source, Functions, Procedures, Context, Origin, Seen),
+       Subprogram_Variant => (Decreases => (Raw_Bytes.Length (Raw) + 1) - LP)
+   is
+      LM : constant Raw_Scan.Member := Raw_Scan.Item_Spec (Raw, L, LP);
+      RM : constant Member := Item_Spec (Text, R, RP);
+   begin
+      if LM.State = Raw_Scan.Present then
+         declare
+            Target : constant Entity_Kind :=
+              Reference_Target_Spec (Text, RE, RM.Value, Source, Functions, Procedures, Context);
+            Predicate : constant Span := Field_Spec (Text, RM.Value, JSON_predicate);
+            Token : constant Assumption_Kind := Token_Kind
+              (String_Equal (Text, Predicate, Atom_CLAIM_EFFECTS),
+               String_Equal (Text, Predicate, Atom_CLAIM_POST));
+         begin
+            Mixed_String_Congruence
+              (Raw, Raw_Field (Raw, LM.Value, JSON_predicate), Text, Predicate, Atom_CLAIM_EFFECTS);
+            Mixed_String_Congruence
+              (Raw, Raw_Field (Raw, LM.Value, JSON_predicate), Text, Predicate, Atom_CLAIM_POST);
+            Mixed_Assumption_Sets
+              (Raw, L, LE, LM.Next, Text, R, RE, RM.Next, Source, Functions, Procedures, Context,
+               Origin, Add_Assumption (Seen, Target, Token));
+         end;
+      end if;
+   end Mixed_Assumption_Sets;
+
    procedure Mixed_List_Items_Congruence
      (Raw : Raw_Bytes.Sequence; L, LE : Raw_Scan.Span; LP : Raw_Scan.Offset;
       Text : String; R, RE : Span; RP : Offset; Kind : List_Kind;
@@ -5603,6 +5786,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    is
    begin
       if Raw_Scan.Valid (Raw, L) and then Raw_Bytes.Get (Raw, L.First) = '[' and then Raw_Bytes.Get (Raw, L.Last) = ']' then
+         if Protected_Assumptions (Kind, Scope, Context) then
+            Mixed_Assumption_Sets
+              (Raw, L, LE, L.First + 1, Text, R, RE, R.First + 1, Source, Functions, Procedures, Context,
+               Scope.Origin, No_Assumptions);
+         end if;
          Mixed_List_Items_Congruence (Raw, L, LE, L.First + 1, Text, R, RE, R.First + 1, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope);
       end if;
    end Mixed_List_Congruence;
