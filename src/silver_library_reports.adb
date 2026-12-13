@@ -1179,6 +1179,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
                 or else Is_Application_Entity (Name, Functions, Procedures))
       and then (if Scope.Origin in Application_Assumption | Application_Effects_Assumption then
         Name /= Protected_Entity and then Scope.Owner /= Protected_Entity
+        and then (Context.Protected_Object = Packages.No_Name or else Name /= Main_Entity)
         and then Source_Assumption (Scope.Owner, Name, Functions, Procedures, Context)
         and then not Is_Protected_Operation (Scope.Owner, Functions, Procedures, Context)
         and then (if Is_Protected_Operation (Name, Functions, Procedures, Context) then

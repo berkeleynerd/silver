@@ -234,6 +234,27 @@ class ProtectedReports(unittest.TestCase):
                 with self.assertRaises(EvidenceError):
                     self.audit(path)
 
+    def test_unit_root_cannot_replace_an_operation_dependency(self):
+        for case, unit, owner, target, root in (
+            ("unused", "protected_example", "Protected_Example.Step",
+             "Protected_Example.Counter.Increment", "Protected_Example"),
+            ("getter", "main", "Main", "Protected_Example.Counter.Read", "Main"),
+        ):
+            with self.subTest(unit=unit):
+                path = self.reports(case)
+                file = path / (unit + "~1.spark")
+                report = json.loads(file.read_text())
+                ids = {v["name"]: int(k) for k, v in report["entities"].items()}
+                predicate = "CLAIM_EFFECTS" if case == "unused" else "CLAIM_AORTE"
+                claim, = (c for c in report["assumptions"]
+                          if c["claim"] == {"arg": ids[owner], "predicate": predicate})
+                ref, = (r for r in claim["assumptions"]
+                        if r == {"arg": ids[target], "predicate": "CLAIM_EFFECTS"})
+                ref["arg"] = ids[root]
+                file.write_text(json.dumps(report))
+                with self.assertRaises(EvidenceError):
+                    self.audit(path)
+
     def test_original_flow_witness_positions(self):
         for rule in ("SUBPROGRAM_TERMINATION", "UNINITIALIZED"):
             for field, sarif_field in (("line", "startLine"), ("col", "startColumn")):

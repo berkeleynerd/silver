@@ -1078,8 +1078,8 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                                 require(claim_owner == "main" or (package_report and claim_owner in
                                         inventory["procedure_names"] - call_free),
                                         "application: protected operation outside its caller scope")
-                            require(name.lower() != protected["prefix"],
-                                    "application: protected singleton used as a callee")
+                            require(name.lower() not in {root_name, protected["prefix"]},
+                                    "application: unit root or protected singleton used as a callee")
                         if name in callees:
                             if claim_owner == "main" and not package_report:
                                 permitted = runtime["owner"]
