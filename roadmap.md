@@ -52,8 +52,15 @@ delivery of the full protected-object increment. Its four sub-issues are in
 | 4 | Verify the composed feature, review the evidence, deliver applicable samples and reconcile every parent criterion | [#511](https://github.com/berkeleynerd/silver/issues/511) |
 
 The [capability plan](docs/ravenscar-tasking-plan.md#protected-object-delivery)
-defines the closure boundary. Start with #508 and carry the complete feature
-through a reviewed delivery PR. The later Ravenscar increments retain their order below.
+defines the closure boundary. The implementation of #508–#510 is in
+[draft PR #513](https://github.com/berkeleynerd/silver/pull/513).
+The shared #511 checkpoint is under way, including verification of the
+[long package name repair](https://github.com/berkeleynerd/silver/issues/514)
+on the same original-unit route. [Stage #515](https://github.com/berkeleynerd/silver/issues/515)
+tracks [Singleton and the related tasking assessment](rosetta/assessment-protected-objects-20261211.md).
+The feature and sample remain under verification pending complete native and
+Lean audits, regression coverage and independent delivery review.
+The later Ravenscar increments retain their order below.
 
 **Merged after Linux validation, 2026-12-11 — procedure output
 and argument effects [#445](https://github.com/berkeleynerd/silver/issues/445).**

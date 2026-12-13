@@ -8,9 +8,10 @@ records complete Linux x86-64 native and Lean/actual-source assurance, applicabl
 regression and application validation, and independent acceptance. The rules
 below cover sequential effects in local and package procedures.
 
-The protected-object rules in the bounded library package section are under
-implementation for [#417](https://github.com/berkeleynerd/silver/issues/417).
-Integrated native, Lean and independent delivery validation are pending.
+The protected-object rules in the bounded library package section are
+implemented in the candidate for [#417](https://github.com/berkeleynerd/silver/issues/417)
+and remain under verification. Delivery requires integrated native and Lean
+validation and independent review.
 
 The scalar expression-call, initializer and expression-function rules for
 [#444](https://github.com/berkeleynerd/silver/issues/444) are implemented within the
@@ -953,12 +954,16 @@ replacing the obsolescent library renamings (Ada RM J.1(10)). The distinct
 spellings `Direct_IO`, `IO_Exceptions`, `Machine_Code`, `Sequential_IO`,
 `Unchecked_Conversion` and `Unchecked_Deallocation` remain admitted.
 
-The driver reads
-`name.ads` and `name.adb`, with the package name in lowercase, from the Main
-source's directory. Each file contains exactly its selected compilation unit.
-Missing or unreadable selected files are input errors; unrelated neighboring
-files are not selected. Proof and native compilation use byte-identical
-snapshots of all three original units.
+The driver reads `name.ads` and `name.adb` from the Main source's directory,
+using the full lowercase package name. Each file contains exactly its selected
+compilation unit. Missing or unreadable selected files are input errors. The
+driver selects only these siblings. Proof and native compilation use
+byte-identical snapshots of all three original units. The private package
+snapshot stem is the lowercase name through 64 ASCII bytes, inclusive, and
+`pkg_unit` for longer names. The generated project maps those snapshots to
+the full package unit name at index one. The stem rule applies to workspace
+filenames and imposes no additional language-level identifier limit.
+[Package artifact names](docs/evidence/package-artifact-names-20261211/README.md)
 
 ```text
 package_specification ::= "package" name "is" spark_pragma
@@ -2136,7 +2141,7 @@ advisory. All output-capable policies also classify the exact `INEFFECTIVE` mess
 produced by statically known predicates. Runtime-effect procedures additionally
 permit the exact `INEFFECTIVE` message `subprogram "NAME" has no effect`, bound
 to that declared procedure's exact name and declaration origin (`main.adb` or
-the package specification). Repeated output permits the four exact overwritten
+the selected package specification snapshot). Repeated output permits the four exact overwritten
 ghost targets `Written_Count`, `Flushed`, `Succeeded` and `Written_Bytes` with
 an eligible direct `Put`/`Put_Line` operation or source-declared output-producing
 procedure. The owning unit's imports select either those bare spellings or their
@@ -2144,9 +2149,9 @@ lowercase `silver_io.*` spellings. The procedure callee must have the exact
 declaration spelling and fit the admitted call scope/order; functions and the
 package root cannot own runtime output. These body flow advisories retain a location in
 `main.adb`, the exact Main or declared local-subprogram entity, flow
-provenance and no suppression. Package reports use the corresponding original
-package file and source-owned package/routine identities; they cannot borrow Main
-locations or entities. Initializers still establish object bounds even when
+provenance and no suppression. Package reports use the corresponding physical
+snapshot filename, original source coordinates and source-owned package or
+routine identities. Initializers still establish object bounds even when
 their bytes are unused. Main and package-body warning lists additionally permit the exact producer
 `imprecise-image` advisory, including its full message with exactly the producer's
 `Image`, `image` or `IMAGE` spelling and its producer state; it never
@@ -2157,16 +2162,16 @@ imprecisely [array-initialization]` with the same producer warning state. This
 withholds a flow initialization fact and replaces no initialization or safety
 obligation. Main and the selected package body also permit only the exact
 `operator-reassociation` message `possible reassociation due to missing
-parentheses [operator-reassociation]`. Its origin must be `main.adb` or that
-package's lowercase `.adb` filename, respectively, never a package `.ads`.
+parentheses [operator-reassociation]`. Its origin must be `main.adb` or the
+selected package body snapshot's `.adb` filename, respectively.
 It requires warning severity, trivial provenance, positive integer line and
 column, unknown status, no entity or justification fields, an empty suppression
 string and empty proof tree under the existing native field/projection policy
 and the evidence auditor's exact producer-field and matching SARIF diagnostic
 policy, detailed in the [trusted boundary](docs/trusted-boundary.md#audit-of-the-boundary).
 It contributes no discharged check and permits no authored suppression. Package
-reports exclude the array-initialization note; the Image note must originate in
-the selected package's original body, never its specification. Other warnings in the
+reports exclude the array-initialization note. The Image note must originate in
+the selected package body snapshot. Other warnings in the
 audited reports fail; naming conventions that make GNATprove omit an advisory
 do not change membership.
 
@@ -2206,10 +2211,10 @@ See [assurance.md](docs/assurance.md) and the
 validation scope and subsequent review repairs.
 
 Authors supply neither contracts nor proof annotations. Admission, proof and
-compilation use the same source bytes. Main is snapshotted as `main.adb`; package
-applications additionally snapshot their original specification and body under
-the selected lowercase package filenames. All three snapshots are rechecked
-after proof and build. Every output
+compilation use the same source bytes. Main is snapshotted as `main.adb`.
+Package applications copy their original specification and body under the
+physical workspace stem defined in the bounded library package section.
+All three snapshots are rechecked after proof and build. Every output
 shell selects the same six library files: the `Silver_IO` spec/body,
 `Silver_Output_Libc` spec, `Silver_Arguments` spec/body and `Silver_Runtime` spec.
 The compiler copies them unchanged, checks their identity after proof and build,

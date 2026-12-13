@@ -2,9 +2,10 @@
 
 These Linux x86-64 reviews cover specific concerns on PR #513. Each report
 identifies its original inputs and limits. The first round covers the changes
-through `5360f4a3ba`. The December 13 follow-up covers repairs through
-`aff6ab568e`. Complete compiler verification, the whole Lean audit, the
-full regression suite and independent delivery review remain pending.
+through `5360f4a3ba`. The December 13 reviews cover the later Ada changes
+through `aff6ab568e` and the independent report auditor through `14c5b2dbe7`.
+Complete compiler verification, the whole Lean audit, the full regression
+suite and independent delivery review remain pending.
 
 ## Admission and report handling
 
@@ -91,3 +92,70 @@ The scoped independent reviewers and the proof designers were assigned
 GPT-6.3 Astra Max. GPT-6.2 Sol High prepared the stack guidance. Exact
 backend effort, token and billing telemetry were unavailable. These static
 reviews and focused runs leave the joint delivery checks open.
+
+## Native verification and independent report checks
+
+The [Boolean review](boolean-review-513.md) confirmed that the extracted atom
+helper preserves lookup, progress and result positions. It checked all nine
+stack probes and reconstructed the 728,363-byte output reader from the eight
+certificate fragments. The five focused native selections in the
+[scope review](native-scope-513.md) discharged 82 checks in total.
+
+The same scope review identified four advisories in the protected evidence
+unit that would block a complete compiler audit. All 242 flow and proof
+checks had succeeded. The [advisory review](native-advisories-review-513.md)
+accepted `cd4c28dd59`. The two existing diagnostic classes now include
+that compiler body, with the same metadata and cross-report checks.
+Application permissions and proof counts are unchanged. The control failed
+on the earlier auditor in `20261213T012815-de986c6982ed` and all 82
+evidence tests passed in `20261213T012843-acc138a13dac`. The retained
+native and SARIF reports agree on one array-initialization and three
+operator-reassociation notes at the four reviewed coordinates.
+
+Driver run `20261213T001404-8274ce81ab18` covered all 15 expected entities
+in 4,420 seconds with one worker. All 44 flow and 230 proof checks passed.
+CVC5 reached its 1,000 MB limit on 22 attempts and timed out at 60 seconds
+on two more. Z3 discharged all 24. One timeout was in
+`Same_Package_Sources`, the rest of the limited attempts in `Compile`.
+These were individual solver results. The driver and imported interfaces
+match, but the checkout had earlier versions of three other bodies, an
+earlier auditor and different generated paths. This result supplies modular
+driver coverage only. The complete audit must check its own generated paths.
+
+The [capacity review](capacity-review-513.md) reproduced the 265,326,519-byte
+bound for each projected application report, leaving 3,108,937 bytes in the
+buffer. It identifies the separate storage used for runtime units and the
+producer assumptions behind the calculation.
+
+## Ordinary package witnesses and shared fixtures
+
+The [filename review and recheck](filename-review-514.md) confirmed that the
+[long-name repair](../../package-artifact-names-20261211/) preserves the
+original bytes. It also found that an ordinary package's mandatory SARIF
+witness could name a different operation or a different path with the same
+basename. Run `20261213T013105-89cd77c5cd27` reproduced all four missing
+rejections with the long name and a real package named `Pkg_Unit`.
+Commit `14c5b2dbe7` requires exact physical locations and logical owners
+for required proof, termination and output-initialization witnesses in
+both application units. All 180 selected tests in
+`20261213T013232-3a09a7872581` passed, including those corruptions.
+
+The [regression review](regression-scope-513.md) identified two more test
+classes that reuse the package compilation helper. Run
+`20261213T013633-632e84665e17` confirmed that the expression-function
+class could not call the new audit method. Commit `245c444ac1` makes the
+audit a shared function and retains the six-unit check. The managed build
+`20261213T013807-65ac74719b94` retained the same compiler binary.
+All 38 package, expression-function and initializer tests passed in
+`20261213T013835-a2ad5be8e9e0`. The 180-test and 38-test selections overlap
+on 33 methods. Both manifest methods and a final comparison with the
+complete suite are still required. The [tasking assessment](../../../../rosetta/assessment-protected-objects-20261211.md)
+passed all 12 Rosetta tests in `20261213T012915-ed8b612df76f`. Recheck
+them when the supported language changes.
+
+The lead selected GPT-6.3 Astra Max for the Boolean, native scope, compiler
+advisory and capacity reviews, GPT-6.3 Astra Extra High for the filename and
+regression reviews and GPT-6.2 Sol High for the draft documentation corrections.
+Each review records the measured interval where available. The documentation
+pass took about four minutes and used the retained evidence. Exact runtime
+model settings, token counts and costs were unavailable.

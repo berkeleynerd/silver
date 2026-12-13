@@ -91,8 +91,10 @@ comments and punctuation preserve the ordinary ASCII literal. This restriction
 keeps the pinned frontend premise consistent with the admitted bytes.
 
 The recorded Linux report-capacity checks used an 8 MiB process stack. `compile`
-and `run` use a 256 MiB library-level buffer for retained audit data. Their
-one-based report slices take the auditor's direct path without a report-sized stack copy. The
+and `run` reuse a 256 MiB library-level buffer for retained Main and package
+audit data. The four runtime reports reuse a separate 262,144-byte local
+buffer. The driver's one-based application report slices take the auditor's
+direct path without a report-sized stack copy. The
 generic non-one-based path retains a rebasing copy in a separate frame; the
 driver does not use it. See the [capacity repair](report-capacity.md) and
 [fixed-array envelope](fixed-integer-arrays-report-capacity.md) and the
@@ -1219,8 +1221,8 @@ or missing obligations receive no allowance.
 
 The [ordinary-operator extension](scalar-expression-calls.md) separately admits
 this exact advisory in application reports owned by Main (`main.adb`) or the
-selected package body (its lowercase `.adb` filename). It adds ordinary
-Integer syntax under the same pinned association premise; proof switches and
+selected package body (the physical workspace stem plus `.adb`). It adds
+ordinary Integer syntax under the same pinned association premise; proof switches and
 trusted dependencies remain unchanged. The native classifier uses the existing
 record-field and projection policy. The Python evidence auditor additionally
 requires the exact producer field set and matching native/SARIF diagnostic
@@ -1437,8 +1439,8 @@ bind names and eligible scope/order, not exact source call sites or graph edges.
 
 The exact flow/warning `INEFFECTIVE` message `subprogram "NAME" has no effect`
 also requires its own declared procedure's exact name, positive declaration
-location in `main.adb` or the original package `.ads`, and no suppression,
-annotation or justification. It discharges no check.
+location in `main.adb` or the selected package specification snapshot, and
+absence of suppression, annotation or justification. It discharges no check.
 The exact `INEFFECTIVE` unused-copy-back message additionally permits a bare target identifier and the
 exact declared procedure callee in `"TARGET" is set by "PROCEDURE" but not used
 after the call`. It supplies no initialization or safety evidence.
@@ -1462,14 +1464,32 @@ only the runtime operations resolved in that original unit; package input
 acquisition and authored package postcondition claims remain excluded. Their
 warning list permits the exact Image and `operator-reassociation` advisories
 at the selected package body snapshot's `.adb` origin under their existing field
-and provenance rules, never at its `.ads` origin. Their formal,
-termination and `out` initialization records must originate in `package.ads`;
-ordinary body advisories in `package.adb`; safety records may use either original
-package file. Main's optional package imports must name declared routines at
-the specification origin. The compiler chooses the physical package stem from
-the admitted logical name. Above 64 ASCII bytes it uses `pkg_unit` for the
-workspace spec, body and indexed report. The GPR selects the full logical name,
-and both auditors use the same physical origins for the byte-identical units.
+and provenance rules. Formal, termination and `out` initialization records
+use the selected package specification snapshot. Ordinary body advisories use
+the body snapshot. Safety records may use either snapshot at the original
+coordinates. Main's optional package imports must name declared routines at
+the specification origin.
+
+The driver reads the author siblings using the full lowercase package name.
+The private workspace holds one selected package and uses that lowercase name
+as its physical stem through 64 ASCII bytes, inclusive. Longer names use
+`pkg_unit` for their two snapshots and the indexed report `pkg_unit~1.spark`.
+The GPR selects the full package unit name at index one. Both auditors use
+full source-declared owner names, physical snapshot filenames and unchanged
+source coordinates. The author sibling paths must be usable on the host.
+The pinned tools require a stable workspace and sufficient capacity for full
+paths and their own files.
+[Package artifact ledger and assumptions](evidence/package-artifact-names-20261211/README.md#physical-package-components)
+
+In the independent Python audit, when a package inventory is present, each
+applicable proof, termination or `out` initialization witness for either Main
+or the package must match a SARIF result in multiplicity and at the same rule,
+message and location. SARIF must carry the exact physical snapshot URI,
+integer coordinates, one logical location with the full source-declared
+owner, and the `pass`/`none` classification. The native audit reads the
+selected SPARK reports. The independent comparison relies on the pinned
+producer to generate the complete obligation set.
+[Evidence auditor](../scripts/check_evidence.py) · [Filename controls](../tests/test_library_packages.py)
 
 Hidden-state unused-write messages require the exact procedure spelling from
 the specification and a member of its source-derived transitive `May_Write` set.
@@ -1488,13 +1508,13 @@ state: warning severity, trivial provenance, `main.adb`, positive location,
 unknown status, no entity or justification, empty suppression string and empty
 proof tree, with the corresponding SARIF classification. These notes withhold
 information and waive no check. Package bodies also permit the Image note with
-the same exact producer/SARIF state and their original `.adb` filename;
-array-initialization remains excluded from package reports.
+the same exact producer/SARIF state and their physical body snapshot filename.
+Array-initialization remains excluded from package reports.
 
 Main and the selected package body additionally permit only the exact
 `operator-reassociation` message `possible reassociation due to missing
 parentheses [operator-reassociation]`. The origin is `main.adb` or the selected
-package's lowercase `.adb`, respectively; package `.ads` origins are excluded.
+package body snapshot's physical `.adb` filename, respectively.
 It retains warning severity, trivial provenance, positive integer line and
 column, unknown status, no `entity`, `justification`, `justified`, `annot_kind`
 or `justif_msg` field, an empty suppression string and an empty proof tree.

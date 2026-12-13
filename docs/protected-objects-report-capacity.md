@@ -1,11 +1,12 @@
 # Protected objects — source, report ownership and capacity
 
-For the #508 singleton design, **265,326,519 bytes per retained application
-report** fit the existing **268,435,456-byte buffer** with **3,108,937 bytes**
-to spare. This is a source/producer calculation for #509–#511. The earlier
-264,041,915-byte bound still covers ordinary package applications. The pending
-implementation must connect its actual parser, report policy and proof to
-this design. [Admission design](protected-objects.md) · [Previous envelope](procedure-runtime-effects-report-capacity.md)
+For the protected singleton candidate, **265,326,519 bytes per retained
+application report** fit the existing **268,435,456-byte buffer** with
+**3,108,937 bytes** to spare. This calculation uses the source grammar and the
+pinned producer's report shapes. The earlier 264,041,915-byte bound covers
+ordinary package applications. Integrated implementation assurance for
+#417 remains under verification.
+[Admission design](protected-objects.md) · [Previous envelope](procedure-runtime-effects-report-capacity.md)
 
 ## Source-derived inventories
 
@@ -41,40 +42,38 @@ both owners, their source coordinates and their respective declaration order.
 [Native package pools](../src/silver_package_bindings.ads) · [Current scope adapter](../src/silver_application_report_metadata.ads)
 
 Those inequalities bound report text. Filesystem components also have an
-independent physical limit. The released PR #482 driver uses the author package stem
+independent physical limit. The shipped PR #482 driver used the author package stem
 for its caller-selected siblings and for the generated indexed report. With
 `NAME_MAX = 255` on the Linux validation filesystem, a 248-byte stem makes
 252-byte `.ads` and `.adb` components but a 256-byte `~1.spark` component.
-A concrete specimen replaces every `Counter` in the shipped package counter
-with `P` followed by 247 lowercase `a` characters and renames both siblings
-to the lowercase stem. The units measure 658, 829 and 1,479 bytes in spec,
-body, Main order. The #514 repair bounds the physical package stem at 64
-bytes, using `pkg_unit` for longer names in the private workspace. For those
-inputs each artifact prefix is shorter than its allocated logical-name charge.
-The original sibling names and logical entity qualifiers still include the full
-package identifier. The per-entity Why model filename has its own 64-byte
-producer bound. [Filename regression](evidence/package-artifact-names-20261211/README.md)
-[Sample](../samples/package_counter) · [Driver](../src/silver.adb) · [Per-entity and per-unit filename constructors][why-filenames]
+The #514 repair uses the lowercase package name as the private physical stem
+through 64 ASCII bytes, inclusive, and `pkg_unit` above that length. The
+physical stem is therefore at most `P` bytes and fits each package file or
+trace prefix charge below. Author sibling filenames and logical entity
+qualifiers use the full name. The per-entity Why model filename has its own
+64-byte producer bound.
+[Filename ledger and reproducer](evidence/package-artifact-names-20261211/README.md)
+· [Driver](../src/silver.adb) · [Per-entity and per-unit filename constructors][why-filenames]
 
 ## Producer and audit
 
-Use the same exact application snapshots, selected Silver library sources and
-compiler-owned configuration for GNATprove, GPRbuild and binding. The protected
-project selects the following configuration with
-`Builder.Global_Configuration_Pragmas`.
+The protected project selects the same application snapshots and Silver library
+sources for GNATprove and GPRbuild. It sets `Builder.Global_Configuration_Pragmas`
+to the compiler-owned file containing these pragmas.
 
 ```ada
 pragma Profile (Ravenscar);
 pragma Partition_Elaboration_Policy (Sequential);
 ```
 
-Use the current production Image adapter, explicit indexed unit naming and
-`-U --mode=all --report=all --warnings=continue --checks-as-errors=on
+The package route uses the production Image adapter, explicit indexed unit
+naming and `-U --mode=all --report=all --warnings=continue --checks-as-errors=on
 --level=2 --prover=cvc5,z3,altergo --steps=100000 --timeout=0 --memlimit=1000
--j1 --no-loop-unrolling --no-inlining` on the package route. Retain the
-project's `-gnat2022 -gnata -gnato` and the current native build's `-gnatdM`.
-The binder consumes the compiled ALIs. Track the ADC bytes and project naming
-alongside the spec/body/Main identities at the proof and build checks.
+-j1 --no-loop-unrolling --no-inlining`. The project specifies
+`-gnat2022 -gnata -gnato`, and the native build adds `-gnatdM`. The binder
+consumes the compiled ALIs. The driver compares the ADC bytes and the three
+author snapshots at the proof and build checks. Both tools receive the same
+generated project path and rely on the project bytes remaining stable.
 The #421 baseline supplies the observed binder flags, default runtime and
 original raw `.spark` files. Its successful application had a task, used a
 different proof command and produced unindexed filenames. The #508 probes
@@ -117,35 +116,33 @@ absence of nested acquisitions. The #421 Linux observations report
 `SCHED_OTHER` and no kernel priority-ceiling enforcement.
 [Main recognition][main-like] · [Function locks][function-locks] · [Procedure locks][procedure-locks] · [Target set and wrapper closure][reachable-locks] · [Check construction][ceiling-check] · [Proved and failed messages][result-schema]
 
-The #509/#511 audit must obtain the required ceiling set independently of the
-`proof` array it is checking. Include a direct getter-only caller, a procedure
-wrapper chain, an unused operation, and calls eliminated by a static branch in
-the comparison. One implementation route is to replay the pinned phase-one
-`EK_DIRECT_CALLS` and `EK_LOCKING_CALL` observations on the selected ALIs,
-tie their retained edges to the original calls under the existing
-frontend-elimination premise, and compute Main's reachable singleton set.
-The empty set needs complete unit/owner coverage too. Treat a missing required
-record, wrong target/owner/source, duplicate identity, skipped unit/check,
-suppression/justification or failed proof/flow as incomplete evidence. Scan
-`proof`, `flow` and `warn_error` and check progress, stop reason and dependency
-closure. A successful tool exit and a summary category cannot establish these
-facts. Match the success fields of the pinned schema, including
+The protected audit derives the required ceiling set independently of the
+`proof` array. It compares the phase-one and final ALIs and checks the
+Why work order against Main's reachable singleton set. The
+[producer identifies the original sites](trusted-boundary.md#library-level-protected-object-boundary-under-verification)
+of retained `EK_DIRECT_CALLS` and `EK_LOCKING_CALL` observations. Silver
+derives the caller masks from the source reading. The controls cover getter-only calls,
+procedure wrappers, unused operations and statically eliminated calls. Unit
+and owner coverage is required even for an empty set. The report policy
+requires matching target, owner and source, unique identities, full progress
+and dependency coverage, and successful unsuppressed proof and flow records.
+It checks `proof`, `flow`, `warn_error` and stop reason. Required witness
+records use the success fields of the pinned schema, including
 `severity = info` and the appropriate `how_proved`. Even a successful
 ceiling record has `unproved_status.status = "unknown"` in these reports.
 [Raw Main](evidence/ravenscar-feasibility-421-20261122/cases/baseline-v2/proof/initial/main.spark) · [Phase-one example](evidence/ravenscar-feasibility-421-20261122/cases/baseline-v2/proof/initial/phase1/main.ali) · [Negative flow control](evidence/ravenscar-feasibility-421-20261122/README.md#report-entities-and-checks)
 
 For variable arithmetic/check sites the semantic source schemas, static
 eliminations and producer splits determine the applicable obligations.
-Keep the existing explicit premise of faithful and complete GNATprove
-generation. The Lean endpoint has to cover every admitted source schema,
-and each emitted obligation needs the corresponding successful result.
-At #511 compare the original per-unit reports, SARIF and summaries on the
-same run. Mutations should delete an owner, getter termination, out-formal
-or live ceiling witness, change a reference into an owner and replace a
-successful flow/proof by an unresolved one. Removing an individual numeric
-check from one retained artifact must disagree with its independent run
-evidence. A single self-consistent report alone cannot detect an omission by
-the trusted producer itself. [Existing assurance boundary](assurance.md#automatic-completion-and-the-external-boundary) · [Native audit](../src/silver_library_reports.adb)
+The audit relies on faithful and complete GNATprove generation. Delivery
+requires Lean coverage for every admitted source schema and a successful
+result for every emitted obligation. The independent #511 audit compares
+per-unit reports, SARIF and summaries from the same run, with controls for
+owner coverage, getter termination, `out` formal initialization and the
+required ceiling witness. Removing a numeric check from one artifact
+causes a mismatch with the other evidence. These comparisons rely on the
+producer's complete obligation set.
+[Existing assurance boundary](assurance.md#automatic-completion-and-the-external-boundary) · [Native audit](../src/silver_library_reports.adb) · [Protected controls](../tests/test_protected_reports.py)
 
 ## Per-report calculation
 
@@ -259,24 +256,29 @@ The following producer details justify the additional terms.
   no new warning acceptance. Body statement warnings and explicit formals
   are already in the ordinary ledger. [Whole-object grouping][whole-flow] · [Unwritten concurrent exports][unwritten] · [Initialization messages][init-flow]
 
-The application driver reuses one library-level buffer for the two user
-reports and four fixed runtime reports. Each selected runtime report still has
-the 262,144-byte limit. Those four fixed units contain no protected declaration
-or call into an application unit. Applying the larger bound to both user
-reports gives **531,701,614 projected bytes** for all six in aggregate.
+The application driver reuses the 268,435,456-byte library-level
+`Silver_Report_Storage.Bytes` buffer for the package and Main.
+`Silver_Libraries.Check_Proof_Evidence` reuses a separate 262,144-byte local
+`Report` buffer for the four fixed runtime reports. Those units contain no
+protected declaration or call into an application unit. Counting two
+application bounds and four runtime limits gives **531,701,614 projected
+bytes** for the six reports in aggregate.
+[Application driver](../src/silver.adb) · [Runtime reader](../src/silver_libraries.adb)
+
 The projection consumes complete original JSON and replaces only immediate
 `check_tree` values of top-level flow/proof records. Raw files, solver context,
 time, deployment stack and process memory require their own evidence. The
 separate null-program route retains its existing domain.
 [Reader and projection](report-capacity.md) · [Library report limits](../src/silver_library_reports.ads)
 
-For #511, put the serializer and the independent integer maximum above beside
-the existing capacity regressions, exercise combined 4,096/4,097-byte inputs,
-and cover long qualified names, equal operation spellings in different
-owners, dense private components, repeated calls and unused operations.
-Verify the raw/projection policies and complete native and Lean actual-source
-endpoints on the implemented inputs. The original-source operation induction
-and the application report capacity are separate delivery obligations.
+The #511 capacity regressions implement the serializer and the independent
+integer maximum. The dense bundle test exercises the combined 4,096/4,097-byte
+boundary, long qualified names, equal operation spellings in different
+owners, dense private components, repeated calls and an unused getter. The
+calculation covers projected report storage. Delivery also requires complete
+native and Lean actual-source validation of the raw and projected report
+policies and the original-source operation induction.
+[Capacity regressions](../tests/test_capacity.py)
 
 [why-filenames]: https://github.com/AdaCore/spark2014/blob/42554fc241fcd1fdf08d3a2feccb3f86912acbc0/src/why/gnat2why-driver.adb#L316-L357
 [main-like]: https://github.com/AdaCore/spark2014/blob/42554fc241fcd1fdf08d3a2feccb3f86912acbc0/src/spark/spark_util-subprograms.adb#L1851-L1884
