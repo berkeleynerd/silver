@@ -362,6 +362,7 @@ class CapacityEnvelopeTests(unittest.TestCase):
         self.assertLessEqual(embedded_record_bytes(copyback), MAIN_RECORD_BYTES)
 
     def test_dense_protected_bundle_at_combined_source_limit(self) -> None:
+        import shutil
         import tempfile
         package = "P" * 75
         singleton = "Object" + "X" * 66
@@ -396,6 +397,16 @@ class CapacityEnvelopeTests(unittest.TestCase):
             path.write_bytes(main.encode("ascii"))
             accepted = test_silver.invoke("check", path)
             self.assertEqual(accepted.returncode, 0, accepted.stdout)
+            # Exercise proof, binding and execution with the same full source
+            # pool, including the unused getter and both acquisition paths.
+            result = test_silver.invoke("run", path)
+            self.assertEqual(result.returncode, 0, result.stdout)
+            location = re.search(r"^Executable: (.+)$", result.stdout, re.MULTILINE)
+            self.assertIsNotNone(location, result.stdout)
+            workspace = (ROOT / location.group(1)).parent.parent
+            self.addCleanup(shutil.rmtree, workspace)
+            self.assertIn("done", result.stdout.splitlines())
+            self.assertIn("Execution completed successfully.", result.stdout)
             path.write_bytes(main.encode("ascii") + b" ")
             rejected = test_silver.invoke("check", path)
             self.assertEqual(rejected.returncode, 2, rejected.stdout)

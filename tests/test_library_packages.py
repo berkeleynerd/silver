@@ -98,6 +98,15 @@ class LibraryPackageTests(unittest.TestCase):
                           b'P.Reset;for I in 1..12 loop P.Increment;end loop;'
                           b"X:=P.Read;Silver_IO.Put_Line(Integer'Image(X));"), expected=b' 9\n')
 
+    def test_protected_in_trivia_and_identifiers_keeps_the_ordinary_route(self) -> None:
+        spec = SPEC.replace(b'subtype Small', b'-- protected Box is\nsubtype Small')
+        workspace = self.compile(main(b'Protected_Value:P.Small:=0;',
+                                      b'P.Reset;Protected_Value:=P.Read;'
+                                      b"Silver_IO.Put_Line(Integer'Image(Protected_Value));"),
+                                 specification=spec, expected=b' 0\n')
+        self.assertFalse((workspace / 'ravenscar.adc').exists())
+        self.assertNotIn('Global_Configuration_Pragmas', (workspace / 'program.gpr').read_text())
+
     def test_long_logical_name_and_package_named_like_the_workspace_alias(self) -> None:
         sample = ROOT / 'samples' / 'package_counter'
         for name in ('P' + 'a' * 247, 'Pkg_Unit'):

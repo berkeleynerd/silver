@@ -74,6 +74,17 @@ class ProtectedObjectReaderTests(unittest.TestCase):
         self.check(False, body=BODY.replace(b"end Box;procedure Read", b"end Box;Hidden:Small:=0;procedure Read")
                    .replace(b"return N;", b"return Hidden;"))
 
+    def test_singleton_and_ordered_completions(self):
+        read = b"function Read return Small is begin return N;end Read;"
+        full = b"function Full return Boolean is begin return Flag;end Full;"
+        for replacement in (full, read + full + full, full + read):
+            with self.subTest(completions=replacement):
+                self.check(False, body=BODY.replace(read + full, replacement))
+        second = b"protected Other is procedure Act;private V:Integer:=0;end Other;"
+        extra = b"protected body Other is procedure Act is begin V:=1;end Act;end Other;"
+        self.check(False, specification=SPEC.replace(b"end Box;", b"end Box;" + second),
+                   body=BODY.replace(b"end Box;", b"end Box;" + extra))
+
     def test_component_boolean_literal_visibility_at_each_declaration(self):
         spec = (b"package P is pragma SPARK_Mode(On);%sprotected Box is "
                 b"function Get return Boolean;private %send Box;end P;")
@@ -181,6 +192,10 @@ class ProtectedObjectReaderTests(unittest.TestCase):
         self.check(specification=spec, body=body, declarations=decl, statements=b"P.Box.Copy(B=>B,A=>A);")
         self.check(False, specification=spec, body=body, declarations=decl, statements=b"P.Box.Copy(B=>B,A=>B);")
         self.check(False, specification=spec, body=body, declarations=decl, statements=b"P.Box.Copy(A,Narrow);")
+        spec = spec.replace(b"A:in Integer", b"A:out Integer")
+        body = body.replace(b"A:in Integer", b"A:out Integer").replace(b"N:=B;B:=A;", b"A:=N;B:=N;")
+        self.check(specification=spec, body=body, declarations=decl, statements=b"P.Box.Copy(A,B);")
+        self.check(False, specification=spec, body=body, declarations=decl, statements=b"P.Box.Copy(A,A);")
 
     def test_ordinary_functions_cannot_acquire_even_with_a_scalar_assignment(self):
         spec = SPEC.replace(b"end Box;procedure Read", b"end Box;function Probe return Small;procedure Read")

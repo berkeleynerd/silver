@@ -49,6 +49,19 @@ class ProtectedObjectTests(unittest.TestCase):
     def test_mailbox_retains_first_offer_and_clears_in_one_action(self) -> None:
         self.compile_sample("protected_mailbox", b" 17\n 0\n")
 
+    def test_mailbox_observes_the_selected_initializer_and_getter(self) -> None:
+        for unit, original, replacement, expected in (
+            ("channel.ads", "Full : Boolean := False;", "Full : Boolean := True;", b""),
+            ("channel.adb", "return Full;", "return not Full;", b" 17\n"),
+        ):
+            with self.subTest(unit=unit), tempfile.TemporaryDirectory() as scratch:
+                sources = shutil.copytree(ROOT / "samples/protected_mailbox", Path(scratch) / "units")
+                changed = sources / unit
+                text = changed.read_text()
+                self.assertEqual(text.count(original), 1)
+                changed.write_text(text.replace(original, replacement))
+                self.assert_run(self.compile(sources), expected)
+
     def test_rosetta_singleton_shares_one_instance_across_both_call_paths(self) -> None:
         self.compile_sample("rosetta_singleton", b" 0\n 42\n-2147483648\n")
 
