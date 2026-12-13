@@ -173,6 +173,14 @@ at each declaration before adding the new component.
 [Visibility checks](evidence/protected-objects-508-20261211/component-literal/) ·
 [Feature record](protected-objects.md)
 
+For every valid bundle layout, the [private component comparison](../proof/Silver/ProtectedPhysicalComponents.lean)
+uses the selected constraint, Integer and Boolean readers on the frame left
+by `Hide_Outer`. The [two declaration loops](../proof/Silver/ProtectedDeclarationPhysical.lean)
+carry the frame through each member and field. The comparison covers a
+rejected attempt before the literal check and preserves metadata written by
+earlier declarations. It uses the same source prefix, library and storage as
+the enclosing package reader. It requires no successful admission.
+
 The [packed endpoint](../proof/Silver/ProtectedCurrentSourceSafety.lean)
 uses one accepted physical reading for the declaration, action table,
 initialized program, tool job and execution. For every argument vector the

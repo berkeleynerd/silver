@@ -216,3 +216,94 @@ At `b7707964a9`, all 16 source-policy tests passed in
 candidate built in `20261213T025218-475dc8787bc9`, taking 955 seconds and
 1.6 seconds respectively. Module builds alone establish neither completion
 of that focused audit nor complete source correspondence.
+
+The 109 requested targets in that run passed a fresh axiom audit of
+174,807 declarations across 2,664 modules. The Boolean certificate build
+in `20261213T010147-0052755abc5a` completed all eight fragments, their
+reconstruction and the actual-source theorem. The recheck with provenance
+at `b7707964a9` in `20261213T040129-8617a29f20c0` audited 106,873
+declarations across 209 modules. The two focused checks at this revision
+matched all 3,040 shared files, 2,930 workspace inputs and both Lean tools.
+These counts overlap.
+
+## Private components and the selected workers
+
+The [endpoint review](endpoint-correspondence-513.md) at `31bab5cd69`
+accepted the unique full-source extraction and identified a separate gap.
+The old private declaration proof installed model callbacks in the object
+reader. It did not establish what the physical workers would return for the
+scalar constraint and the Integer or Boolean initializer after hiding an
+outer name. The review found no instance of an incorrect native result.
+
+The [static recheck](endpoint-component-review-513.md) examined the repair
+at `3139e1ecd8`. The comparison starts before the literal test on each
+reachable invocation of `Package_Object_At`. It covers rejection, including
+an invalid final component after earlier metadata writes. The
+[reader tests](../../../../tests/test_protected_object_readers.py) include
+a component shadowing a package constant, explicit bounds, references to
+prior private fields and a missing final semicolon.
+
+The [regression scope review](regression-applicability-3139.md) identifies
+which existing results the repair affects. Its assignments are conditional
+on the terminal results and final inputs.
+
+At `b7707964a9`, before the private component repair, the combined check
+`20261213T040320-ddb42b9934b2` passed for
+`Silver.ApplicationPackageBodiesSourceChecks` and
+`Silver.ProtectedCurrentSourceSafety`. It audited 258,638 declarations in
+2,686 modules. Its three Linux workers used CPUs 0, 1 and 4, one thread and
+a 16,384 MiB threshold per Lean process. That result covered the extraction
+repair and the Boolean source reconstruction but still had the old model
+callbacks.
+
+### Component proof and admission controls
+
+The first two focused checks (`20261213T052657-38e5a9a0d17d` and
+`20261213T053124-fef264fbf89d`) failed during elaboration. The proof needed
+the native local state and transfer types. Comparing continuations directly
+also reached Lean's 200,000-heartbeat limit. The
+[loop transfer](../../../../proof/Silver/ProtectedDeclarationPhysical.lean)
+now compares entry, the member step, the private boundary and the finish
+separately. That module built in 8.7 seconds in
+`20261213T053334-0624005216ab`. This run and `20261213T053430-c5e342a0a65f`
+then exposed the unqualified procedure name and the local definitions
+preceding the final quantifiers. The
+[component comparison](../../../../proof/Silver/ProtectedPhysicalComponents.lean)
+selects the declaration procedure explicitly and reduces those definitions
+before introducing the quantified inputs. The limits and external premises
+are unchanged.
+
+Linux x86-64 run `20261213T053517-bb3c7c0f158c` checked
+`Silver.ProtectedPhysicalComponents` on the bytes committed at `5cd9461531`.
+Lean 4.34.1 used CPU 7, one worker, one thread and an 8,192 MiB threshold.
+The incremental check took 47.867 seconds. Its fresh axiom audit covered
+215,139 declarations in 1,888 modules with only `propext`,
+`Classical.choice` and `Quot.sound`. All 3,044 shared inputs, 2,934
+workspace files and two tool hashes matched. The
+[independent follow-up](endpoint-component-delta-513.md) closed the
+component finding at this scope. The public endpoint requires a separate
+check on the repaired inputs.
+
+The matching build `20261213T053722-a7352b4bca76` used one worker and
+a 65,536 KiB soft stack. Its 12 tool hashes agreed with the native audit
+build. The 30 additional Alire index files and one settings difference
+are outside the compiler sources. The two generated path bindings agreed
+after checkout-root substitution. The compiler binary is checkout-specific.
+Run `20261213T053749-c4e1056b7dd5` passed all 12 protected reader tests and
+`20261213T053825-d1c3cb8bdf25` passed all 16 compiler source-policy tests.
+Each matched its 3,291 captured inputs. Fresh discovery found the same
+984 methods across 70 modules. The four new cases extend an existing method.
+
+### Repaired public endpoint
+
+On `5cd9461531`, run `20261213T054016-7327423e5cd7` rechecked both
+`Silver.ApplicationPackageBodiesSourceChecks` and
+`Silver.ProtectedCurrentSourceSafety` on Linux x86-64. The three workers
+reused the earlier endpoint workspace on CPUs 0, 1 and 4 with one thread
+and 16,384 MiB per process. The incremental check took 263.937 seconds.
+A fresh axiom audit checked 258,744 declarations across 2,691 modules.
+The retained log includes the four new component modules and the public
+endpoint. All 3,044 shared inputs, 2,934 workspace inputs and both tools
+matched the component run. The 13 changed Lean sources and four additions
+within them account for every difference from the preceding endpoint
+inputs. Neither focused run covers the entire project.
