@@ -26,6 +26,14 @@ def main(declarations: bytes = b'', statements: bytes = b'null;') -> bytes:
             + declarations + b'begin ' + statements + b'end Main;')
 
 
+def audit_package(directory: Path, stem: str, kind: str, package: dict) -> dict[str, int]:
+    return audit_reports(
+        directory,
+        {'main', stem, 'silver_io', 'silver_output_libc', 'silver_arguments', 'silver_runtime'},
+        {'silver_output_libc', 'silver_runtime'}, application_kind=kind,
+        indexed_main=True, application_package=package, indexed_packages=True)
+
+
 class LibraryPackageTests(unittest.TestCase):
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory(prefix='silver package sources-')
@@ -79,7 +87,8 @@ class LibraryPackageTests(unittest.TestCase):
                        'states': ('Stored',),
                        'writes': {'Reset': ('Stored',), 'Increment': ('Stored',)},
                        'assigned': True}
-        self.audit_package(reports[0].parent, kind, package)
+        statistics = audit_package(reports[0].parent, self.specification.stem, kind, package)
+        self.assertEqual(statistics['units'], 6)
         execution = subprocess.run([str(executable)], capture_output=True, timeout=10)
         self.assertEqual(execution.returncode, 0, execution.stderr)
         self.assertEqual(execution.stdout, expected)
@@ -88,14 +97,6 @@ class LibraryPackageTests(unittest.TestCase):
         self.assertEqual(self.specification.read_bytes(), specification)
         self.assertEqual(self.body.read_bytes(), body)
         return workspace
-
-    def audit_package(self, directory: Path, kind: str, package: dict) -> None:
-        statistics = audit_reports(
-            directory,
-            {'main', self.specification.stem, 'silver_io', 'silver_output_libc', 'silver_arguments', 'silver_runtime'},
-            {'silver_output_libc', 'silver_runtime'}, application_kind=kind,
-            indexed_main=True, application_package=package, indexed_packages=True)
-        self.assertEqual(statistics['units'], 6)
 
     def test_stateful_zero_formal_operations_preserve_original_units(self) -> None:
         self.compile(main(b'X:P.Small:=0;',
@@ -146,7 +147,7 @@ class LibraryPackageTests(unittest.TestCase):
                             physical['uri'] = 'other/pkg_unit.adb'
                         sarif.write_text(json.dumps(document))
                         with self.assertRaisesRegex(EvidenceError, 'SARIF'):
-                            self.audit_package(sarif.parent, 'assigned', package)
+                            audit_package(sarif.parent, self.specification.stem, 'assigned', package)
                 sarif.write_bytes(original)
 
     def test_unused_routines_and_package_state_remain_in_complete_audit(self) -> None:
