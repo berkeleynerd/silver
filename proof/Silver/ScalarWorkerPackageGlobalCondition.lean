@@ -197,27 +197,32 @@ the native input domain at this object declaration. -/
 private theorem declaration_frame {file : OriginalFile} (s : ParserState)
     (original : file.Valid) (size : ValidText file.prefixBytes) (framed : ApplicationPackageDeclarations.ReaderFrame file.prefixBytes s)
     (scope : PackageNoCalls.GlobalScope file.prefixBytes s) (cells : Storage) (typed : ArrayBindings.Native.StorageType cells)
-    {first last : Nat} (fresh : newNameAllowed file.prefixBytes s first last false = true)
-    (endBound : last ≤ file.prefixBytes.length + 1) :
+    {first last : Nat} (declared : PackageNoCalls.DeclarationMask file.prefixBytes s first last) :
     ConditionFrame file s first last cells ∧ Predicate.Native.ValidFlow (initializerContext s first last) (booleanDeclarationFacts s) := by
-  have span := newNameAllowed_span _ _ _ _ _ fresh
   have mask : (⟨(initializationContext s first last).maskFirst, (initializationContext s first last).maskAfter⟩ :
       Named.NameState).Valid file.prefixBytes := by
-    simp only [initializationContext, span.1, span.2, and_self, ↓reduceIte]
-    exact Or.inr ⟨span.1, span.2, endBound⟩
+    simp only [initializationContext, declared.span.1, declared.span.2.1, and_self, ↓reduceIte]
+    exact Or.inr declared.span
   have cv := initializerContext_valid (state := s) (first := first) (after := last)
     ⟨framed.native.base, framed.native.ready, framed.native.bounds⟩ mask
   have catalog : PackageNoCalls.noFunctions.library.Typed := by
     simp [PackageNoCalls.noFunctions, PackageBindings.Metadata.Typed, PackageBindings.NameSpan.Typed]
   have ready : (conditionInputs file s first last cells).valid := ⟨size, cv, FunctionBindings.valid_empty _,
     IntegerSubtypes.valid_empty _, Nat.zero_le _, .inl ⟨rfl, rfl⟩, typed, catalog, Visibility.FormalNamesTyped.empty, True.intro⟩
-  exact ⟨⟨original, ready, fresh, scope.rows, scope.classifier fresh, scope.arrays, scope.dynamic, scope.elaborated⟩,
+  exact ⟨⟨original, ready, declared, scope.rows, scope.classifier declared, scope.arrays, scope.dynamic, scope.elaborated⟩,
     boolean_declaration_facts_bounded s, framed.native.ready.initial framed.native.base.2.2.2.2.2.1 _⟩
 
-/-- The physical package-global Boolean initializer and the original condition
-reader pass precisely the same static cursor and terminating semicolon check. -/
-theorem observed_condition (lib : PhysicalLibrary) : ConditionAgreement lib := by
-  intro file s original size framed scope cells typed p first last prior fresh endBound start bound
+/-- The two Boolean readers agree on the object's static cursor and semicolon
+test whenever the declaring name is absent in the actual initializer frame. -/
+theorem observed_masked_condition (lib : PhysicalLibrary) {file : OriginalFile} (s : ParserState)
+    (original : file.Valid) (size : ValidText file.prefixBytes) (framed : ApplicationPackageDeclarations.ReaderFrame file.prefixBytes s)
+    (scope : PackageNoCalls.GlobalScope file.prefixBytes s) (cells : Storage) (typed : ArrayBindings.Native.StorageType cells)
+    (p first last prior : Nat) (declared : PackageNoCalls.DeclarationMask file.prefixBytes s first last)
+    (start : file.first ≤ p) (bound : p ≤ file.prefixBytes.length + 1) :
+    let text := file.prefixBytes
+    let pass := acceptsCursor text prior (closedReader .condition text s p).after
+    pass (condition lib.toPhysicalWorkers text s cells p first last).value.after ↔
+      pass (booleanInitializerAfter text s p first last) := by
   let t := file.prefixBytes
   let f := booleanDeclarationFacts s
   let a := conditionInputs file s first last cells
@@ -226,21 +231,26 @@ theorem observed_condition (lib : PhysicalLibrary) : ConditionAgreement lib := b
   · have rejected (n : Nat) : ¬ acceptsCursor t prior static n :=
       fun h => h.1 (h.2.1.symm.trans none)
     exact iff_of_false (rejected _) (rejected _)
-  obtain ⟨h, flow⟩ := declaration_frame s original size framed scope cells typed fresh endBound
+  obtain ⟨h, flow⟩ := declaration_frame s original size framed scope cells typed declared
   have same := (agreement_at h lib .condition p start (Nat.lt_of_lt_of_le (OriginalFile.first_pos original) start)
     bound f flow (show InitialValues s f from rfl) none).cursor_eq
   change (lib.models.read .condition a.frame p f).value.after = (readCondition t a.context.model p f).after at same
   have count : s.scalarNames.length = f.count := (ActiveFlow.initial_count _ _).symm
   have output := (lib.contracts.condition.read .condition a p f s.scalarNames.length ⟨h.ready, bound, flow, count⟩).2.2.2.1
-  have span := newNameAllowed_span _ _ _ _ _ fresh
   have ctx : a.context.model = booleanInitializerContext s first last := by
     change initializationContext s first last = _
-    simp only [initializationContext, span.1, span.2, and_self, ↓reduceIte]
+    simp only [initializationContext, declared.span.1, declared.span.2.1, and_self, ↓reduceIte]
     rfl
   have empty : s.arrayNames.values = [] := by rw [scope.arrays]
   change acceptsCursor t prior static (lib.out.read .condition a p f s.scalarNames.length).value.after ↔ _
   rw [output, same, ctx]
   simp only [booleanInitializerAfter, empty]
   rfl
+
+/-- Ordinary package globals obtain both lookup misses from New_Name_Allowed. -/
+theorem observed_condition (lib : PhysicalLibrary) : ConditionAgreement lib := by
+  intro file s original size framed scope cells typed p first last prior fresh endBound start bound
+  exact observed_masked_condition lib s original size framed scope cells typed p first last prior
+    (.of_allowed fresh endBound) start bound
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.PackageGlobals

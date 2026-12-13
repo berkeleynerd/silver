@@ -107,6 +107,20 @@ class ProtectedObjectReaderTests(unittest.TestCase):
                     self.check(accepted, specification=spec % (exports, cells), body=body,
                                declarations=b"B:Boolean:=False;", statements=b"B:=P.Box.Get;")
 
+        # The private declarations hide both exported names. The last
+        # initializer sees the earlier private Boolean and bounded Integer.
+        exports = b"N:constant Integer:=9;Flag:constant Boolean:=True;"
+        prefix = b"Earlier:Boolean:=True;N:Integer range 0..2:=1;"
+        for accepted, last in (
+            (True, b"Flag:Boolean:=False;"),
+            (False, b"Flag:Boolean:=Earlier;"),
+            (False, b"Flag:Boolean:=N=1;"),
+            (False, b"Flag:Boolean:=False "),
+        ):
+            with self.subTest(last=last):
+                self.check(accepted, specification=spec % (exports, prefix + last), body=body,
+                           declarations=b"B:Boolean:=False;", statements=b"B:=P.Box.Get;")
+
     def test_call_free_full_domain_actions(self):
         for wrong in (b"N:=N+1;", b"Box.Step;", b"Step;", b"P.Box.Step;",
                       b"if False then Step;end if;",

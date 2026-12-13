@@ -101,7 +101,25 @@ private theorem initialized (lib : PhysicalLibrary) (reader : BooleanElaboration
     exact value_eq lib reader storage actual model size original first last constant value range frame span window.2
       (same start window.1 window.2)
 
-private theorem typed (lib : PhysicalLibrary) (reader : BooleanElaboration.Native.Reader)
+/-- Both nonlocal name branches read the type after a colon and optional
+constant marker. The later component check may still reject a constant. -/
+theorem nonlocal_type_window {text : Source} {last : Nat} (present : fixedAfter text last ":" false ≠ 0) :
+    let colon := fixedAfter text last ":" false
+    let constant := fixedAfter text colon "constant" true
+    let pos := if decide (constant = 0) then colon else constant
+    last ≤ pos ∧ pos ≤ text.length + 1 := by
+  have colonWindow := fixed_window (by decide) present
+  dsimp only
+  split
+  · exact ⟨Nat.le_of_lt colonWindow.1, colonWindow.2⟩
+  · rename_i hasConstant
+    have wordWindow := fixed_window (text := text) (spelling := "constant") (word := true) (by decide)
+      (show fixedAfter text (fixedAfter text last ":" false) "constant" true ≠ 0 by simpa using hasConstant)
+    exact ⟨Nat.le_of_lt (Nat.lt_trans colonWindow.1 wordWindow.1), wordWindow.2⟩
+
+/-- The common nonlocal suffix reads the actual constraint, then the
+selected Integer or Boolean initializer, on the frame chosen at name entry. -/
+theorem typed_object (lib : PhysicalLibrary) (reader : BooleanElaboration.Native.Reader)
     (storage : PackageCompletion.ObjectStorage) (actual model : BooleanReader)
     {text : Source} (size : ValidText text) (original : ParserState) (info : PackageBindings.Metadata)
     (first last colon constant : Nat) (seed : ObjectResult)
@@ -181,18 +199,9 @@ theorem read_equal (lib : PhysicalLibrary) (reader : BooleanElaboration.Native.R
         Bool.of_not_eq_false (fun missing => good (by simp [missing]))
       have span := (ApplicationPackageNames.Native.validName_domain ok).2
       have skipped := skipAt_advances text state.position frame.cursor (Nat.ne_of_gt span.1)
-      have colonWindow := fixed_window (text := text) (spelling := ":") (word := false) (by decide)
+      have order := nonlocal_type_window (text := text) (last := last)
         (show colon ≠ 0 from fun missing => good (by simp [missing]))
-      have order : let pos := if decide (constant = 0) then colon else constant
-          last ≤ pos ∧ pos ≤ text.length + 1 := by
-        dsimp only
-        split
-        · exact ⟨Nat.le_of_lt colonWindow.1, colonWindow.2⟩
-        · rename_i hasConstant
-          have wordWindow := fixed_window (text := text) (spelling := "constant") (word := true) (by decide)
-            (show constant ≠ 0 by simpa using hasConstant)
-          exact ⟨Nat.le_of_lt (Nat.lt_trans colonWindow.1 wordWindow.1), wordWindow.2⟩
-      exact typed lib reader storage actual model size state info first last colon constant seed (frame.hidden_name flags) span
+      exact typed_object lib reader storage actual model size state info first last colon constant seed (frame.hidden_name flags) span
         order (same _ _ span skipped (Bool.and_eq_true_iff.mp allowed).1 (Bool.and_eq_true_iff.mp allowed).2)
     · rfl
 

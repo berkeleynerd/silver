@@ -9,17 +9,25 @@ namespace Silver.Packages.ProtectedObjects.Specification
 open Compose PackageBindings ApplicationPackageDeclarations ScalarFunctions.Initializers
 open PackageObjectNative
 
-/-- A private component in the protected specification uses the complete
-Package_Object_At execution with Local false and Protected_Component true.
-The scoped name check, hidden frame, scalar value and rejection paths are
-determined by the same source bytes on both sides. -/
-theorem readComponent_execution (reader : BooleanElaboration.Native.Reader) (other : Calls)
+/-- With Local false and Protected_Component true, Package_Object_At uses
+the object-local name check and Hide_Outer. The type, constraint and both
+initializer branches keep the caller's own operations. -/
+theorem readComponent_execution (calls : Calls)
     (text : Source) (frame : ParserState) (info : Metadata) (catalog : ScalarFunctions.Visibility.Catalog) :
-    run {other with base := modelObjectCalls reader} text frame info false catalog true =
-      ⟨readComponent reader text frame info, emptyStateSet⟩ := by
-  unfold readComponent
-  generalize modelObjectCalls reader = base
-  let calls : Calls := {other with base}
+    run calls text frame info false catalog true =
+      let base := calls.base
+      let first := base.skip text frame.position
+      let last := base.nameAfter text first
+      let colon := base.take text last (.symbol ":")
+      let constant := base.take text colon (.word "constant")
+      let name : NameSpan := ⟨first, last⟩
+      let result := if !base.validName text name || decide (colon = 0) ||
+          !ApplicationPackageNames.scopedNameFresh text info name true then invalidObject
+        else objectTyped base text frame info first last colon constant false
+          {invalidObject with name, frame := base.hideOuter text frame info name}
+      ⟨result, emptyStateSet⟩ := by
+  obtain ⟨base, integer, boolean⟩ := calls
+  let calls : Calls := ⟨base, integer, boolean⟩
   let first := base.skip text frame.position
   let last := base.nameAfter text first
   let colonEnd := base.take text last (.symbol ":")

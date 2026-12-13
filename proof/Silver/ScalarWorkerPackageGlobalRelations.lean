@@ -91,7 +91,7 @@ actual initial metadata. They apply to each nested reader of the object. -/
 structure ConditionFrame (file : OriginalFile) (s : ParserState) (first last : Nat) (cells : Storage) : Prop where
   original : file.Valid
   ready : (conditionInputs file s first last cells).valid
-  fresh : newNameAllowed file.prefixBytes s first last false = true
+  mask : PackageNoCalls.DeclarationMask file.prefixBytes s first last
   names : PackageNoCalls.GlobalNames file.prefixBytes s.scalarNames s.booleanNames
   classified : PackageNoCalls.Classifier.BooleanFrame file.prefixBytes s (initializationContext s first last)
   arrays : s.arrayNames = {}
@@ -187,7 +187,7 @@ theorem ConditionFrame.integer_relation {file s first last cells} (h : Condition
   have empty : s.arrayNames.table = {} := by rw [h.arrays]; rfl
   have legacy (i : Nat) : readScalarInFlow t c i f = scalar i := initial_scalar t s i first last h.arrays f stored
   have integer (i : Nat) (limit : i ≤ t.length + 1) : (lib.integerAt a f i).toResult = scalar i :=
-    (condition_scalar lib s first last h.names.scalar h.fresh empty cells f i limit h.ready flow).trans (legacy i)
+    (condition_scalar lib s first last h.names.scalar h.mask empty cells f i limit h.ready flow).trans (legacy i)
   have lread := integer p within
   have rread := integer op.after qbound
   have la : (lib.integerAt a f p).after = (scalar p).after := congrArg ScalarExpression.Result.after lread

@@ -1,6 +1,7 @@
 module
 
 public import Silver.ProtectedObserved
+public import Silver.ProtectedPhysicalComponents
 public import Silver.ScalarExpressionCurrentSourceEndpoints
 
 @[expose] public section
@@ -12,8 +13,9 @@ open ApplicationPackageDeclarations ApplicationPackageSourceBridge
 open Packages.ProtectedObjects
 
 /-- Relate the public worker callback on this physical specification prefix
-to both original compiler procedures. The inner callback covers arbitrary
-frames and metadata, including rejected and partially completed declarations. -/
+to both original compiler procedures. The model equation covers arbitrary
+frames and metadata. Every reached declaration additionally executes with
+the selected physical field workers, including partial and rejected paths. -/
 structure PackedDeclaration (lib : Application.SourceLibraries) (sources : ApplicationUnits.Bundle)
     (represented : sources.Representable) (storage : WrapperStorage)
     (backing : WorkerScanner.PackageCompletion.ObjectStorage) : Prop where
@@ -28,6 +30,8 @@ structure PackedDeclaration (lib : Application.SourceLibraries) (sources : Appli
         (Specification.DeclarationNative.arguments prior text frame info)
         (fun store => wanted = Specification.DeclarationNative.result store) ↔
         wanted = (Specification.Native.modelProcedures reader storage.procedures).protectedSpec text frame info
+  physicalComponents : WorkerScanner.PackageSpecification.ComponentExecution
+    lib.readers.physical lib.readers.static sources storage backing
   packageResult :
     let reader := lib.readers.static.condition
     let actual := WorkerScanner.PackedApplication.callees lib sources represented storage backing
@@ -46,7 +50,8 @@ theorem packed_declaration (lib : Application.SourceLibraries) {sources : Applic
     (backing : WorkerScanner.PackageCompletion.ObjectStorage) :
     PackedDeclaration lib sources valid.1 storage backing := by
   refine ⟨ApplicationPackageSourceBridge.Actual.checked_source.implementation, Specification.Native.package_actual,
-    ApplicationPackageSourceBridge.Actual.checked_source.protectedDeclaration, Specification.Admission.declaration_call _ _ _, ?_⟩
+    ApplicationPackageSourceBridge.Actual.checked_source.protectedDeclaration, Specification.Admission.declaration_call _ _ _,
+    WorkerScanner.PackageSpecification.component_execution lib.readers.physical lib.readers.static valid storage backing, ?_⟩
   dsimp only
   intro info wanted
   have known : WorkerScanner.PackageGlobals.ConditionAgreement lib.readers.physical :=
