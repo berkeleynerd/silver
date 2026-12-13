@@ -1056,6 +1056,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
             require(isinstance(entry, dict) and isinstance(entry.get("assumptions"), list),
                     f"{unit}: malformed assumption dependencies")
             claim_owner = None
+            call_predicates: dict[str, set[str]] = {}
             for index, reference in enumerate([entry.get("claim", {}), *entry["assumptions"]]):
                 require(isinstance(reference, dict), f"{unit}: malformed assumption reference")
                 require(reference.get("predicate") in {"CLAIM_POST", "CLAIM_AORTE", "CLAIM_EFFECTS"},
@@ -1089,6 +1090,10 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                                         "application: protected operation outside its caller scope")
                             require(name.lower() not in {root_name, protected["prefix"]},
                                     "application: unit root or protected singleton used as a callee")
+                            predicates = call_predicates.setdefault(name, set())
+                            require(reference["predicate"] not in predicates,
+                                    f"{unit}: duplicate assumption for {name}")
+                            predicates.add(reference["predicate"])
                         if name in callees:
                             if claim_owner == "main" and not package_report:
                                 permitted = runtime["owner"]
@@ -1111,6 +1116,15 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                 trusted_math = bool(instances) and big_integer_callee(entity)
                 require(application or owned_dependency or trusted_runtime or trusted_math,
                         f"{unit}: unapproved external assumption dependency {name}")
+            # Register_Assumptions_For_Call contributes a set per retained
+            # target to this claim. A folded-away call can contribute nothing.
+            for target, predicates in call_predicates.items():
+                expected = {"CLAIM_EFFECTS"}
+                if entry["claim"]["predicate"] == "CLAIM_AORTE":
+                    expected.add("CLAIM_AORTE")
+                    if target in CONTRACTED_RUNTIME_OPERATIONS:
+                        expected.add("CLAIM_POST")
+                require(predicates == expected, f"{unit}: incomplete assumptions for {target}")
         if application:
             require((required_main <= main_dependencies if main_dependencies
                      else set(actual_names) <= procedure_callees),

@@ -255,6 +255,63 @@ class ProtectedReports(unittest.TestCase):
                 with self.assertRaises(EvidenceError):
                     self.audit(path)
 
+    def test_assumptions_form_a_set_per_retained_call(self):
+        # Read and Put_Line are both valid callees. A substitution between
+        # them can leave every individual reference valid but corrupt the set.
+        for change in ("substitute", "duplicate", "missing safety", "missing post",
+                       "reorder", "whole edge"):
+            with self.subTest(change=change):
+                path = self.reports("getter")
+                file = path / "main~1.spark"
+                report = json.loads(file.read_text())
+                ids = {v["name"]: int(k) for k, v in report["entities"].items()}
+                read = ids["Protected_Example.Counter.Read"]
+                put = ids["Silver_IO.Put_Line"]
+                claim, = (c for c in report["assumptions"]
+                          if c["claim"] == {"arg": ids["Main"], "predicate": "CLAIM_AORTE"})
+                refs = claim["assumptions"]
+                effects = {"arg": read, "predicate": "CLAIM_EFFECTS"}
+                if change == "substitute":
+                    refs[refs.index(effects)]["arg"] = put
+                elif change == "duplicate":
+                    refs.append(effects)
+                elif change == "missing safety":
+                    refs.remove({"arg": read, "predicate": "CLAIM_AORTE"})
+                elif change == "missing post":
+                    refs.remove({"arg": put, "predicate": "CLAIM_POST"})
+                elif change == "reorder":
+                    refs.reverse()
+                else:
+                    # The dependency policy permits producer elimination of
+                    # a whole edge. The independent locking evidence remains.
+                    refs[:] = [ref for ref in refs if ref["arg"] != read]
+                file.write_text(json.dumps(report))
+                if change in ("reorder", "whole edge"):
+                    self.assertEqual(self.audit(path)["units"], 6)
+                else:
+                    with self.assertRaises(EvidenceError):
+                        self.audit(path)
+
+    def test_effects_are_local_to_each_claim(self):
+        for change in ("missing", "duplicate"):
+            with self.subTest(change=change):
+                path = self.reports("unused")
+                file = path / "protected_example~1.spark"
+                report = json.loads(file.read_text())
+                ids = {v["name"]: int(k) for k, v in report["entities"].items()}
+                step = ids["Protected_Example.Step"]
+                effects = {"arg": ids["Protected_Example.Counter.Increment"], "predicate": "CLAIM_EFFECTS"}
+                claims = {c["claim"]["predicate"]: c["assumptions"] for c in report["assumptions"]
+                          if c["claim"]["arg"] == step}
+                self.assertEqual(claims["CLAIM_EFFECTS"], [effects])
+                if change == "missing":
+                    claims["CLAIM_AORTE"].remove(effects)
+                else:
+                    claims["CLAIM_EFFECTS"].append(effects)
+                file.write_text(json.dumps(report))
+                with self.assertRaises(EvidenceError):
+                    self.audit(path)
+
     def test_same_supported_producer_patch_in_both_ali_pairs(self):
         # Retain the producer bytes except for the version fields. These
         # controls exercise the version policy, not a second toolchain.
