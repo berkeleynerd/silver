@@ -5,9 +5,10 @@ identifies its original inputs and limits. The first round covers the changes
 through `5360f4a3ba`. The December 13 reviews cover the later Ada changes
 through `aff6ab568e` and the independent report auditor through `14c5b2dbe7`.
 The [whole-project Lean check](#complete-lean-check-on-the-repaired-sources)
-and independent proof review passed on the repaired sources. The full
-native audit, regression reconciliation and overall delivery review remain
-pending.
+and independent proof review passed on the repaired sources. The
+[regression review](#regression-coverage-before-rosetta-promotion) accounts
+for all 984 methods on the staged inputs. The full native audit, Rosetta
+promotion and overall delivery review remain pending.
 
 ## Admission and report handling
 
@@ -155,8 +156,8 @@ on 33 methods. Linux manifest run `20261213T014220-3fe09c8f1c8a` at
 and a 65,536 KiB soft stack. All 97 ordinary and three protected programs
 passed admission, proof, report checks, build and execution. The two
 test runs on this revision matched all 3,287 inputs each. The compiler build
-matched all 2,694 inputs. A final comparison with the complete suite is
-still required. The [tasking assessment](../../../../rosetta/assessment-protected-objects-20261211.md)
+matched all 2,694 inputs. The [comparison with the full suite](regression-terminal-5cd946.md)
+accounts for the shared fixture and the manifest. The [tasking assessment](../../../../rosetta/assessment-protected-objects-20261211.md)
 passed all 12 Rosetta tests in `20261213T012915-ed8b612df76f`. Recheck
 them when the supported language changes.
 
@@ -245,9 +246,9 @@ an invalid final component after earlier metadata writes. The
 a component shadowing a package constant, explicit bounds, references to
 prior private fields and a missing final semicolon.
 
-The [regression scope review](regression-applicability-3139.md) identifies
-which existing results the repair affects. Its assignments are conditional
-on the terminal results and final inputs.
+The [regression scope review](regression-applicability-3139.md) identified
+which results the repair affected. The [terminal review](regression-terminal-5cd946.md)
+checked the proposed assignments against the final logs for this revision.
 
 At `b7707964a9`, before the private component repair, the combined check
 `20261213T040320-ddb42b9934b2` passed for
@@ -345,5 +346,43 @@ traced the physical declaration, operation table, ordered execution,
 obligation inventory and selected tool job, including the limits of the
 native and producer premises. The reviewer also matched every focused
 endpoint artifact entry to the complete manifest. The GPT-6.3 Astra Max
-review took 6 minutes 2 seconds. It leaves the native audit, regression
-coverage and overall delivery decision open.
+review took 6 minutes 2 seconds. It covered the proof and source
+correspondence. The native audit, regressions and overall delivery decision
+have separate evidence.
+
+## Regression coverage before Rosetta promotion
+
+The [independent terminal review](regression-terminal-5cd946.md) accepted
+all 984 methods in 70 modules at `43073ea3a6` under the
+[regression reuse policy](../../../../development.md#proof-loop-and-validation).
+The [method assignments](applicability-components.json) identify one
+successful run per method, including both manifest tests. The run records
+include the prepared fingerprints, event and log digests, actual
+affinities, elapsed times and outcomes. The lead checked the nine pairs
+of digests, assigned outcomes, test module bytes and the four terminal
+input comparisons. No method was pending on these inputs.
+
+The 64 MiB Linux x86-64 suite at `aff6ab568e` passed all 983 methods
+in 17,217.549 seconds of test time, or 17,232.812 seconds including
+managed setup. It covered the deep protected action, counted procedure
+and maximum dynamic expression. The later compiler-advisory method and
+the affected existing methods have their own results. The earlier 16 MiB
+suite ran for 17,213.866 test seconds and failed the counted procedure.
+None of its 971 passes count toward coverage. The superseded source-policy
+check also contributes no methods.
+
+| Scope | Passed | Assigned | Test seconds | Managed seconds |
+| --- | ---: | ---: | ---: | ---: |
+| Full suite at `aff6ab568e` | 983 | 757 | 17,217.549 | 17,232.812 |
+| Report auditors and application controls | 180 | 147 | 192.265 | 206.047 |
+| Shared package fixture and its callers | 38 | 38 | 191.867 | 206.710 |
+| Sample manifest, all 100 applications | 2 | 2 | 1,351.655 | 1,366.057 |
+| Protected declaration readers | 12 | 12 | 15.162 | 26.169 |
+| Compiler source policy | 16 | 16 | 8.414 | 19.776 |
+| Rosetta assessment before promotion | 12 | 12 | 4.834 | 18.746 |
+
+The runs overlapped. The terminal review took at least 135 seconds with
+GPT-6.3 Astra Extra High selected. Exact live model, effort, token count
+and cost were unavailable. Promotion of Singleton under #515 changes
+Rosetta coverage. Recheck the render, links, stage and affected inputs,
+then replace the 12 Rosetta results with a fresh run.
