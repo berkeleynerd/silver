@@ -31,6 +31,33 @@ structure Recursions where
   condition : Reader
   primary : Reader
 
+def call (name : List String) (arguments : List (List String)) : List String :=
+  name ++ ["("] ++ List.flatten (List.intersperse [","] arguments) ++ [")"]
+
+/-- The atom helper returns a position and has no access to recursive readers.
+The imported atom operation uses the body context of the supplied parser state. -/
+inductive AtomExpr
+  | position
+  | booleanAtom : AtomExpr → AtomExpr
+
+def AtomExpr.eval (imports : Imports) (text : Source) (state : Compose.ParserState)
+    (position : Nat) : AtomExpr → Nat
+  | .position => position
+  | .booleanAtom cursor => imports.booleanAtom text state (cursor.eval imports text state position)
+
+def AtomExpr.render : AtomExpr → List String
+  | .position => ["position"]
+  | .booleanAtom cursor => call ["boolean_atom_after"]
+      [["text"], call ["context_of"] [["(", "frame", ",", "false", ",", "false", ")"]], cursor.render]
+
+def AtomExpr.renderBody (value : AtomExpr) : List String :=
+  ["begin", "return"] ++ value.render ++ [";", "end", "static_boolean_atom_after", ";"]
+
+def atomBody : AtomExpr := .booleanAtom .position
+
+theorem atom_denotation (imports : Imports) (text : Source) (state : Compose.ParserState) (position : Nat) :
+    atomBody.eval imports text state position = imports.booleanAtom text state position := rfl
+
 inductive Expr : Type → Type 1
   | number : Nat → Expr Nat
   | flag : Bool → Expr Bool
@@ -49,7 +76,7 @@ inductive Expr : Type → Type 1
   | lookup : Expr QualifiedNames.Reference → Expr Nat
   | known : Expr Nat → Expr Bool
   | storedValue : Expr Nat → Expr Bool
-  | booleanAtom : Expr Nat → Expr Nat
+  | staticAtom : Expr Nat → Expr Nat
   | nameIs : Expr QualifiedNames.Reference → String → Expr Bool
   | condition : Expr Nat → Expr Result
   | primary : Expr Nat → Expr Result
@@ -82,7 +109,7 @@ def Expr.eval (imports : Imports) (recursions : Recursions) (frame : Frame) : Ex
         value.qualifierFirst value.qualifierAfter
   | .known index => (BooleanBindings.binding frame.state.booleanNames (index.eval imports recursions frame)).known
   | .storedValue index => (BooleanBindings.binding frame.state.booleanNames (index.eval imports recursions frame)).value
-  | .booleanAtom cursor => imports.booleanAtom frame.text frame.state (cursor.eval imports recursions frame)
+  | .staticAtom cursor => atomBody.eval imports frame.text frame.state (cursor.eval imports recursions frame)
   | .nameIs queryRef spelling =>
       let value := queryRef.eval imports recursions frame
       imports.nameIs frame.text value.first value.after spelling
@@ -96,9 +123,6 @@ def Expr.eval (imports : Imports) (recursions : Recursions) (frame : Frame) : Ex
   | .andThen left right => left.eval imports recursions frame && right.eval imports recursions frame
   | .ite test yes no => if test.eval imports recursions frame then yes.eval imports recursions frame
       else no.eval imports recursions frame
-
-def call (name : List String) (arguments : List (List String)) : List String :=
-  name ++ ["("] ++ List.flatten (List.intersperse [","] arguments) ++ [")"]
 
 def Expr.render : Expr α → List String
   | .number value => [toString value]
@@ -121,8 +145,7 @@ def Expr.render : Expr α → List String
        queryRef.render ++ [".", "qualifier_after"]]
   | .known index => ["frame", ".", "boolean_names", ".", "items", "("] ++ index.render ++ [")", ".", "known"]
   | .storedValue index => ["frame", ".", "boolean_names", ".", "items", "("] ++ index.render ++ [")", ".", "value"]
-  | .booleanAtom cursor => call ["boolean_atom_after"]
-      [["text"], call ["context_of"] [["(", "frame", ",", "false", ",", "false", ")"]], cursor.render]
+  | .staticAtom cursor => call ["static_boolean_atom_after"] [["text"], ["frame"], cursor.render]
   | .nameIs queryRef spelling => call ["name_is"]
       [["text"], queryRef.render ++ [".", "first"], queryRef.render ++ [".", "after"], ["\"" ++ spelling ++ "\""]]
   | .condition cursor => call ["static_boolean_at"] [["text"], ["frame"], cursor.render]
@@ -149,7 +172,7 @@ def Expr.wellFormed : Expr α → Bool
   | .number _ | .flag _ | .position | .local _ | .reference | .result | .invalid => true
   | .resultAfter value | .resultValue value => match value with | .result => true | _ => false
   | .first value | .after value | .qualifierFirst value => match value with | .reference => true | _ => false
-  | .take cursor _ | .readReference cursor | .booleanAtom cursor | .condition cursor | .primary cursor =>
+  | .take cursor _ | .readReference cursor | .staticAtom cursor | .condition cursor | .primary cursor =>
       cursor.primaryOperand && cursor.wellFormed
   | .known index | .storedValue index => index.primaryOperand && index.wellFormed
   | .lookup queryRef | .nameIs queryRef _ => match queryRef with | .reference => true | _ => false
@@ -213,7 +236,7 @@ def primaryCommands : Command := .list [
       (.choose (.andThen (.andThen (.andThen (.andThen
           (.equal (.local .found) (.number 0)) (.equal (.qualifierFirst .reference) (.number 0)))
           (.unequal (.first .reference) (.number 0))) (.greater (.after .reference) (.first .reference)))
-          (.unequal (.booleanAtom .position) (.number 0)))
+          (.unequal (.staticAtom .position) (.number 0)))
         (.choose (.nameIs .reference "true") (.returned (.aggregate (.after .reference) (.flag true)))
           (.choose (.nameIs .reference "false") (.returned (.aggregate (.after .reference) (.flag false))) .nothing))
         .nothing)),
@@ -311,7 +334,7 @@ theorem primary_denotation (imports : Imports) (recursions : Recursions)
       primaryStep imports recursions.condition text state position := by
   dsimp +instances only [primaryCommands, Command.list, List.foldr, Command.eval, Expr.eval, primaryFrame,
     primaryStep]
-  simp only [Bool.and_eq_true, beq_iff_eq, bne_iff_ne, decide_eq_true_eq, and_assoc]
+  simp only [atom_denotation, Bool.and_eq_true, beq_iff_eq, bne_iff_ne, decide_eq_true_eq, and_assoc]
 
 theorem factor_denotation (imports : Imports) (recursions : Recursions)
     (text : Source) (state : Compose.ParserState) (position : Nat) :

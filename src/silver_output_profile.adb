@@ -9959,9 +9959,18 @@ is
    end record;
    Invalid_Static_Boolean : constant Static_Boolean_Result := (others => <>);
 
+   --  Keep the large body context out of recursive primary stack frames.
+   function Static_Boolean_Atom_After
+     (Text : String; Frame : Parser_State; Position : Literal_Position) return Literal_Position
+     with No_Inline, Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Valid_State (Text, Frame) and then Position <= Text'Last + 1 is
+   begin
+      return Boolean_Atom_After (Text, Context_Of ((Frame, False, False)), Position);
+   end Static_Boolean_Atom_After;
+
    function Static_Boolean_At
-     (Text : String; Frame : Parser_State; Position : Literal_Position)
-      return Static_Boolean_Result
+     (Text : String; Frame : Parser_State; Position : Literal_Position) return Static_Boolean_Result
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Valid_State (Text, Frame) and then Position <= Text'Last + 1,
@@ -9970,15 +9979,13 @@ is
        Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 4);
 
    function Static_Boolean_Primary
-     (Text : String; Frame : Parser_State; Position : Literal_Position)
-      return Static_Boolean_Result
+     (Text : String; Frame : Parser_State; Position : Literal_Position) return Static_Boolean_Result
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Valid_State (Text, Frame) and then Position <= Text'Last + 1,
        Post => Static_Boolean_Primary'Result.After = 0
          or else Static_Boolean_Primary'Result.After in Position + 1 .. Text'Last + 1,
-       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 1)
-   is
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 1) is
       Open : constant Literal_Position := Take_Token (Text, Position, Left_Parenthesis);
       Reference : constant Scalar_Expressions.Name_Reference :=
         Scalar_Expressions.Read_Reference (Text, Position);
@@ -9994,10 +10001,9 @@ is
          return Result;
       elsif Found /= 0 and then Frame.Boolean_Names.Items (Found).Known then
          return (Reference.After, Frame.Boolean_Names.Items (Found).Value);
-      elsif Found = 0 and then Reference.Qualifier_First = 0 and then Reference.First /= 0
-        and then Reference.After > Reference.First
-        and then Boolean_Atom_After (Text, Context_Of ((Frame, False, False)), Position) /= 0
-      then
+      elsif Found = 0 and then Reference.Qualifier_First = 0
+        and then Reference.First /= 0 and then Reference.After > Reference.First
+        and then Static_Boolean_Atom_After (Text, Frame, Position) /= 0 then
          if Name_Is (Text, Reference.First, Reference.After, "true") then
             return (Reference.After, True);
          elsif Name_Is (Text, Reference.First, Reference.After, "false") then
@@ -10008,15 +10014,13 @@ is
    end Static_Boolean_Primary;
 
    function Static_Boolean_Factor
-     (Text : String; Frame : Parser_State; Position : Literal_Position)
-      return Static_Boolean_Result
+     (Text : String; Frame : Parser_State; Position : Literal_Position) return Static_Boolean_Result
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Valid_State (Text, Frame) and then Position <= Text'Last + 1,
        Post => Static_Boolean_Factor'Result.After = 0
          or else Static_Boolean_Factor'Result.After in Position + 1 .. Text'Last + 1,
-       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 2)
-   is
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 2) is
       Negated : constant Literal_Position := Take_Token (Text, Position, Not_Keyword);
       Result : Static_Boolean_Result := Static_Boolean_Primary
         (Text, Frame, (if Negated = 0 then Position else Negated));
@@ -10026,15 +10030,13 @@ is
    end Static_Boolean_Factor;
 
    function Static_Boolean_Relation
-     (Text : String; Frame : Parser_State; Position : Literal_Position)
-      return Static_Boolean_Result
+     (Text : String; Frame : Parser_State; Position : Literal_Position) return Static_Boolean_Result
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
          and then Valid_State (Text, Frame) and then Position <= Text'Last + 1,
        Post => Static_Boolean_Relation'Result.After = 0
          or else Static_Boolean_Relation'Result.After in Position + 1 .. Text'Last + 1,
-       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 3)
-   is
+       Subprogram_Variant => (Decreases => (Text'Last + 1) - Position, Decreases => 3) is
       Left : constant Scalar_Expressions.Expression_Result :=
         Read_Integer_Expression (Text, Position, Frame.Scalar_Names, Elaborating => True);
       Compare : constant Comparison_Result := Scalar_Comparison_At (Text, Left.After);
@@ -10072,9 +10074,7 @@ is
    end Static_Boolean_Relation;
 
    function Static_Boolean_At
-     (Text : String; Frame : Parser_State; Position : Literal_Position)
-      return Static_Boolean_Result
-   is
+     (Text : String; Frame : Parser_State; Position : Literal_Position) return Static_Boolean_Result is
       Result : Static_Boolean_Result := Static_Boolean_Relation (Text, Frame, Position);
       Operator, Selected : Chain_Kind;
       Right : Static_Boolean_Result;
