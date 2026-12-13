@@ -396,6 +396,7 @@ applicable checks. The shared delivery decision belongs to
 | [#527 Static Boolean stack](https://github.com/berkeleynerd/silver/issues/527) | The reader builds its large context only at the atom. The [Linux measurements](evidence/protected-objects-508-20261211/stack/) cover deep actions, wrappers and Boolean groups at the source limit. General stack capacity remains [#119](https://github.com/berkeleynerd/silver/issues/119). |
 | [#528 Compiler diagnostics](https://github.com/berkeleynerd/silver/issues/528) | The compiler auditor recognizes the protected reader's genuine array-initialization and reassociation advisories under the existing metadata and SARIF checks. Each obligation still requires discharge. |
 | [#529 Private declaration correspondence](https://github.com/berkeleynerd/silver/issues/529) | The [independent proof review](evidence/protected-objects-508-20261211/integration-review/integrated-proof-review-5cd946.md) verified the selected physical readers after hiding, the two declaration loops and the rejected final attempt. |
+| [#530 Standalone report helpers](https://github.com/berkeleynerd/silver/issues/530) | [Independent review](evidence/protected-objects-508-20261211/integration-review/native-coverage-530.md) found four private procedures checked only in their callers. Explicit global contracts preserve their parameter domains and request separate analysis. |
 
 ## Boundaries of this increment
 

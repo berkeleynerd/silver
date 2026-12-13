@@ -174,6 +174,11 @@ model settings, token counts and costs were unavailable.
 
 ## Final focused native coverage
 
+The [terminal review and #530 finding](native-coverage-530.md) qualify
+the earlier entry assessment below. The former protected report selection
+checked four procedures only in their callers. The first complete native
+attempt had one unproved postcondition in a separate declaration reader.
+
 The [independent pre-integration review](native-eligibility-513.md) examined
 67 successful selections before the report unit finished. The
 [selection index](focused-native-513.json) includes those runs and the
