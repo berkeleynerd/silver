@@ -382,21 +382,21 @@ requires Python 3.11+ and native development libraries: libc development files
 on Linux, or Xcode Command Line Tools on macOS. On Debian/Ubuntu, the required
 native package is `libc6-dev`.
 
-For Linux validation and compiler invocations, use a **16 MiB process stack**
-on x86_64 and ARM64
-(`ulimit -S -s 16384` in the invoking shell,
-where its hard limit permits this). The [ARM64 boundary measurements](docs/evidence/scalar-procedures-20261115/regression-recovery/arm64-stack/README.md)
-show all three deeply parenthesized 4,096-byte regression inputs passing at that
-setting and failing at 8 MiB; two also fail at 12 MiB. The
-[named-array x86_64 observations](docs/evidence/named-array-parameters-410-20261121/stack/README.md)
-likewise find that source-limit counted, foreach and Range loops need the higher
-setting after metadata growth, with callable-body nests using more stack than
-the Main-body fixtures. The ARM64 observations describe the November 15 build;
-the named-array metadata and callable cases have been measured only on x86_64.
-These are measured configurations for specific
-inputs and builds; they do not establish a universal stack bound.
-The compiler does not raise the process limit automatically. Earlier Linux
-8 MiB observations below retain their exact build/platform scope.
+For Linux validation and compiler invocations on x86_64 and ARM64, use a
+**64 MiB process stack**. Run `ulimit -S -s 65536` in the invoking shell where
+its hard limit permits it. The compiler relies on the inherited limit.
+The setting comes from Linux x86_64 measurements of deeply nested statements
+and static Boolean expressions on specific inputs and builds. A universal stack
+bound remains unproved. [December stack evidence](docs/evidence/protected-objects-508-20261211/stack/README.md)
+
+The November 15 Linux ARM64 build passed three deeply parenthesized 4,096-byte
+regression inputs at 16 MiB. All three failed at 8 MiB and two also failed at
+12 MiB. [ARM64 boundary measurements](docs/evidence/scalar-procedures-20261115/regression-recovery/arm64-stack/README.md)
+
+After metadata growth in the November Linux x86_64 named-array build, the
+tested source-limit counted, foreach and Range loops exhausted 8 MiB and
+passed at 16 MiB. Callable bodies used more stack than the Main-body fixtures.
+[Named-array stack observations](docs/evidence/named-array-parameters-410-20261121/stack/README.md)
 
 Retained application audit data uses a 256 MiB library-level buffer, and the auditor reads that buffer
 without a report-sized stack copy. A streaming reader validates and omits only

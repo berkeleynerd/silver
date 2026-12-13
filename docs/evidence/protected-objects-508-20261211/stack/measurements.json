@@ -1,0 +1,401 @@
+{
+  "platform": "linux-x86_64",
+  "scope": "silver check",
+  "intervalKiB": 64,
+  "beforeCompilerSHA256": "d6f3a342a0bdbfcd55d55edb1224033d76611eef803b93e8312b08d2b46d6e5c",
+  "afterCompilerSHA256": "df2bb3c949f2687dd544355c112f69dc8f7f3595781ae21bd6665a75431dff92",
+  "cases": {
+    "action-truncated": {
+      "levels": 360,
+      "sources": {
+        "p.ads": "package P is pragma SPARK_Mode(On);protected N is procedure Step;function Read return Integer;private B:Boolean:=True;V:Integer:=0;end N;procedure W;end P;",
+        "p.adb": "package body P is pragma SPARK_Mode(On);protected body N is procedure Step is begin if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then V:=1;end Step;function Read return Integer is begin return V;end Read;end N;procedure W is begin N.Step;end W;end P;",
+        "main.adb": "with P,Silver_IO;procedure Main is pragma SPARK_Mode(On);X:Integer:=0;begin P.W;X:=P.N.Read;Silver_IO.Put_Line(Integer'Image(X));end Main;   "
+      },
+      "sourceSHA256": {
+        "p.ads": "770085c2536133daed2a87bb9fde1eedaa40538807f267723aa1d1becbb238a4",
+        "p.adb": "17c22050254860c206e61aba140daa12db1850fac2c51d99061b4461d4971f50",
+        "main.adb": "95329da2e572f820788058a6da6b5693321333b1012f3fc2d0f03c71f35d03ad"
+      },
+      "expectedExit": 2,
+      "beforeKiB": 29504,
+      "beforeExitByKiB": {
+        "16384": 1,
+        "24576": 1,
+        "28672": 1,
+        "29184": 1,
+        "29440": 1,
+        "29504": 2,
+        "29568": 2,
+        "29696": 2,
+        "30720": 2,
+        "32768": 2,
+        "49152": 2,
+        "65536": 2
+      },
+      "afterKiB": 29504,
+      "afterExitByKiB": {
+        "16384": 1,
+        "24576": 1,
+        "28672": 1,
+        "29184": 1,
+        "29440": 1,
+        "29504": 2,
+        "29568": 2,
+        "29696": 2,
+        "30720": 2,
+        "32768": 2,
+        "65536": 2
+      }
+    },
+    "action": {
+      "levels": 211,
+      "sources": {
+        "p.ads": "package P is pragma SPARK_Mode(On);protected N is procedure Step;function Read return Integer;private B:Boolean:=True;V:Integer:=0;end N;procedure W;end P;",
+        "p.adb": "package body P is pragma SPARK_Mode(On);protected body N is procedure Step is begin if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then V:=1;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end Step;function Read return Integer is begin return V;end Read;end N;procedure W is begin N.Step;end W;end P;",
+        "main.adb": "with P,Silver_IO;procedure Main is pragma SPARK_Mode(On);X:Integer:=0;begin P.W;X:=P.N.Read;Silver_IO.Put_Line(Integer'Image(X));end Main;                "
+      },
+      "sourceSHA256": {
+        "p.ads": "770085c2536133daed2a87bb9fde1eedaa40538807f267723aa1d1becbb238a4",
+        "p.adb": "b6f1ae36435bd93ce4be3b8edac6f938690b78e2e6bb36ad48b507b3ef192074",
+        "main.adb": "4941109f95d70cb3c13180b6e658c53893d987ddebe729ca4b0c39b391a706f6"
+      },
+      "expectedExit": 0,
+      "beforeKiB": 18560,
+      "beforeExitByKiB": {
+        "16384": 1,
+        "18432": 1,
+        "18496": 1,
+        "18560": 0,
+        "18688": 0,
+        "18944": 0,
+        "19456": 0,
+        "20480": 0,
+        "24576": 0,
+        "32768": 0,
+        "49152": 0,
+        "65536": 0
+      },
+      "afterKiB": 18560,
+      "afterExitByKiB": {
+        "16384": 1,
+        "18432": 1,
+        "18496": 1,
+        "18560": 0,
+        "18688": 0,
+        "18944": 0,
+        "19456": 0,
+        "20480": 0,
+        "24576": 0,
+        "32768": 0,
+        "65536": 0
+      }
+    },
+    "component-boolean": {
+      "levels": 1910,
+      "sources": {
+        "p.ads": "package P is pragma SPARK_Mode(On);protected N is procedure S;private B:Boolean:=((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((True))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));end N;end P;",
+        "p.adb": "package body P is pragma SPARK_Mode(On);protected body N is procedure S is begin B:=True;end S;end N;end P;",
+        "main.adb": "with P;procedure Main is pragma SPARK_Mode(On);begin P.N.S;end Main;   "
+      },
+      "sourceSHA256": {
+        "p.ads": "1f41bba0fd733de31292f44e7de6e86150055de3d8b4c073bc8f7600a43b1adf",
+        "p.adb": "26fda9a4d95259aefac3a68d6cc89ea81cc649d4a582d6eec5b4077a96a77cd1",
+        "main.adb": "b66859237329097d151f544fe1a9c8373d0ef75e0bd536567fcb4192421a667d"
+      },
+      "expectedExit": 2,
+      "beforeKiB": 382400,
+      "beforeExitByKiB": {
+        "16384": 1,
+        "32768": 1,
+        "65536": 1,
+        "262144": 1,
+        "327680": 1,
+        "360448": 1,
+        "376832": 1,
+        "380928": 1,
+        "381952": 1,
+        "382208": 1,
+        "382336": 1,
+        "382400": 2,
+        "382464": 2,
+        "382976": 2,
+        "385024": 2,
+        "393216": 2,
+        "524288": 2
+      },
+      "afterKiB": 9472,
+      "afterExitByKiB": {
+        "8192": 1,
+        "9216": 1,
+        "9344": 1,
+        "9408": 1,
+        "9472": 2,
+        "9728": 2,
+        "10240": 2,
+        "12288": 2,
+        "16384": 2,
+        "32768": 2,
+        "65536": 2
+      }
+    },
+    "const-boolean": {
+      "levels": 1899,
+      "sources": {
+        "p.ads": "package P is pragma SPARK_Mode(On);K:constant Boolean:=(((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((True)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));protected N is procedure S;private B:Boolean:=True;end N;end P;",
+        "p.adb": "package body P is pragma SPARK_Mode(On);protected body N is procedure S is begin B:=K;end S;end N;end P;",
+        "main.adb": "with P;procedure Main is pragma SPARK_Mode(On);begin P.N.S;end Main;   "
+      },
+      "sourceSHA256": {
+        "p.ads": "54163562c45e82919eceae3d1c79208ea320c649a19853517383d0d53a544e75",
+        "p.adb": "85a4284580b25fd678946b9dc379aab4c12932ce95a77ec504156d30b8be86ce",
+        "main.adb": "b66859237329097d151f544fe1a9c8373d0ef75e0bd536567fcb4192421a667d"
+      },
+      "expectedExit": 0,
+      "beforeKiB": 379328,
+      "beforeExitByKiB": {
+        "16384": 1,
+        "32768": 1,
+        "65536": 1,
+        "262144": 1,
+        "327680": 1,
+        "360448": 1,
+        "376832": 1,
+        "378880": 1,
+        "379136": 1,
+        "379264": 1,
+        "379328": 0,
+        "379392": 0,
+        "379904": 0,
+        "380928": 0,
+        "385024": 0,
+        "393216": 0,
+        "524288": 0
+      },
+      "afterKiB": 8512,
+      "afterExitByKiB": {
+        "8192": 1,
+        "8448": 1,
+        "8512": 0,
+        "8576": 0,
+        "8704": 0,
+        "9216": 0,
+        "10240": 0,
+        "12288": 0,
+        "16384": 0,
+        "32768": 0,
+        "65536": 0
+      }
+    },
+    "ordinary-truncated": {
+      "levels": 399,
+      "sources": {
+        "main.adb": "with Silver_IO;procedure Main is pragma SPARK_Mode(On);B:Boolean:=True;V:Integer:=0;begin if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then V:=1;end Main;  "
+      },
+      "sourceSHA256": {
+        "main.adb": "b214a4fe98381acdb5236d8b4cc067041ab040b4ce4fff6573ed09e7e83231cb"
+      },
+      "expectedExit": 2,
+      "beforeKiB": 4224,
+      "beforeExitByKiB": {
+        "4096": 1,
+        "4160": 1,
+        "4224": 2,
+        "4352": 2,
+        "4608": 2,
+        "5120": 2,
+        "6144": 2,
+        "8192": 2,
+        "16384": 2,
+        "32768": 2,
+        "65536": 2,
+        "131072": 2,
+        "262144": 2,
+        "524288": 2
+      },
+      "afterKiB": 4224,
+      "afterExitByKiB": {
+        "4096": 1,
+        "4160": 1,
+        "4224": 2,
+        "4352": 2,
+        "4608": 2,
+        "5120": 2,
+        "6144": 2,
+        "8192": 2,
+        "16384": 2,
+        "32768": 2,
+        "65536": 2
+      }
+    },
+    "ordinary": {
+      "levels": 234,
+      "sources": {
+        "main.adb": "with Silver_IO;procedure Main is pragma SPARK_Mode(On);B:Boolean:=True;V:Integer:=0;begin if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then if B then V:=1;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end if;end Main;              "
+      },
+      "sourceSHA256": {
+        "main.adb": "1ed80a5a6e2248fe76334ee32b2bd213657c2422075acae815a8c23107f901d1"
+      },
+      "expectedExit": 0,
+      "beforeKiB": 4224,
+      "beforeExitByKiB": {
+        "4096": 1,
+        "4160": 1,
+        "4224": 0,
+        "4352": 0,
+        "4608": 0,
+        "5120": 0,
+        "6144": 0,
+        "8192": 0,
+        "16384": 0,
+        "32768": 0,
+        "65536": 0,
+        "131072": 0,
+        "262144": 0,
+        "524288": 0
+      },
+      "afterKiB": 4224,
+      "afterExitByKiB": {
+        "4096": 1,
+        "4160": 1,
+        "4224": 0,
+        "4352": 0,
+        "4608": 0,
+        "5120": 0,
+        "6144": 0,
+        "8192": 0,
+        "16384": 0,
+        "32768": 0,
+        "65536": 0
+      }
+    },
+    "procedure-counted": {
+      "levels": 141,
+      "sources": {
+        "main.adb": "with Silver_IO;procedure Main is pragma SPARK_Mode(On);procedure P(X:out Integer)is begin X:=0;for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop null;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end P;begin null;end Main;                      "
+      },
+      "sourceSHA256": {
+        "main.adb": "14a442c60bc5f463dc054c6426ac1b2b00a31ac21b078547d94a4ae4687b284b"
+      },
+      "expectedExit": 0,
+      "beforeKiB": 16000,
+      "beforeExitByKiB": {
+        "8192": 1,
+        "12288": 1,
+        "14336": 1,
+        "15360": 1,
+        "15872": 1,
+        "15936": 1,
+        "16000": 0,
+        "16128": 0,
+        "16384": 0,
+        "32768": 0,
+        "65536": 0,
+        "131072": 0,
+        "262144": 0,
+        "524288": 0
+      },
+      "afterKiB": 16000,
+      "afterExitByKiB": {
+        "8192": 1,
+        "12288": 1,
+        "14336": 1,
+        "15360": 1,
+        "15872": 1,
+        "15936": 1,
+        "16000": 0,
+        "16128": 0,
+        "16384": 0,
+        "32768": 0,
+        "65536": 0
+      }
+    },
+    "wrapper-truncated": {
+      "levels": 189,
+      "sources": {
+        "p.ads": "package P is pragma SPARK_Mode(On);protected N is procedure Step;function Read return Integer;private B:Boolean:=True;V:Integer:=0;end N;procedure W;end P;",
+        "p.adb": "package body P is pragma SPARK_Mode(On);protected body N is procedure Step is begin V:=1;end Step;function Read return Integer is begin return V;end Read;end N;procedure W is begin for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop N.Step;end W;end P;",
+        "main.adb": "with P,Silver_IO;procedure Main is pragma SPARK_Mode(On);X:Integer:=0;begin P.W;X:=P.N.Read;Silver_IO.Put_Line(Integer'Image(X));end Main;            "
+      },
+      "sourceSHA256": {
+        "p.ads": "770085c2536133daed2a87bb9fde1eedaa40538807f267723aa1d1becbb238a4",
+        "p.adb": "ba2929bc13badefa850a6df692a5bbf2624b05916c55e2d1a4dd41cc0e225ffc",
+        "main.adb": "8cfbf0b7f539e282345714f89ec3943d14f301c4407b678da430b25a28f8f2de"
+      },
+      "expectedExit": 2,
+      "beforeKiB": 17408,
+      "beforeExitByKiB": {
+        "16384": 1,
+        "16896": 1,
+        "17152": 1,
+        "17280": 1,
+        "17344": 1,
+        "17408": 2,
+        "18432": 2,
+        "20480": 2,
+        "24576": 2,
+        "32768": 2,
+        "49152": 2,
+        "65536": 2
+      },
+      "afterKiB": 17408,
+      "afterExitByKiB": {
+        "16384": 1,
+        "16896": 1,
+        "17152": 1,
+        "17280": 1,
+        "17344": 1,
+        "17408": 2,
+        "18432": 2,
+        "20480": 2,
+        "24576": 2,
+        "32768": 2,
+        "65536": 2
+      }
+    },
+    "wrapper": {
+      "levels": 128,
+      "sources": {
+        "p.ads": "package P is pragma SPARK_Mode(On);protected N is procedure Step;function Read return Integer;private B:Boolean:=True;V:Integer:=0;end N;procedure W;end P;",
+        "p.adb": "package body P is pragma SPARK_Mode(On);protected body N is procedure Step is begin V:=1;end Step;function Read return Integer is begin return V;end Read;end N;procedure W is begin for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop for I in 1..1 loop N.Step;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end loop;end W;end P;",
+        "main.adb": "with P,Silver_IO;procedure Main is pragma SPARK_Mode(On);X:Integer:=0;begin P.W;X:=P.N.Read;Silver_IO.Put_Line(Integer'Image(X));end Main;                   "
+      },
+      "sourceSHA256": {
+        "p.ads": "770085c2536133daed2a87bb9fde1eedaa40538807f267723aa1d1becbb238a4",
+        "p.adb": "5514ebf13a42ab97df317ac60947f36fb3c5a2a2d01210a6c047e4272f973f5b",
+        "main.adb": "cb8049307455568e945fae0be82af95bd1ebb8d70c8e8e4d2c87920386e17797"
+      },
+      "expectedExit": 0,
+      "beforeKiB": 12480,
+      "beforeExitByKiB": {
+        "8192": 1,
+        "12288": 1,
+        "12416": 1,
+        "12480": 0,
+        "12544": 0,
+        "12800": 0,
+        "13312": 0,
+        "14336": 0,
+        "16384": 0,
+        "24576": 0,
+        "32768": 0,
+        "49152": 0,
+        "65536": 0
+      },
+      "afterKiB": 12480,
+      "afterExitByKiB": {
+        "8192": 1,
+        "12288": 1,
+        "12416": 1,
+        "12480": 0,
+        "12544": 0,
+        "12800": 0,
+        "13312": 0,
+        "14336": 0,
+        "16384": 0,
+        "32768": 0,
+        "65536": 0
+      }
+    }
+  }
+}

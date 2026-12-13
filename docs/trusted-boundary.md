@@ -146,10 +146,8 @@ sources with 2,001, 1,993 and 1,765 nested condition parentheses. All fail with
 all pass at 16,384 KiB. Their 4,097-byte companions remain rejected as outside
 the source limit. Object-code inspection and direct debugger stack-pointer
 measurements identify 6,416 bytes per nested group along this route. These
-measurements establish the cause and a sufficient setting for these cases,
-not an all-route or cross-platform stack bound. The setup instructions now use
-16 MiB for Linux ARM64; the existing sufficient-stack
-premise and unchanged source membership remain in force.
+measurements establish the cause and a sufficient setting for these cases
+on that build. The Linux ARM64 setup instructions used 16 MiB at that checkpoint.
 
 The [2026-11-21 named-array observations](evidence/named-array-parameters-410-20261121/stack/README.md)
 measure the new Linux x86_64 metadata layout: `Body_Context` grows from 38,900
@@ -160,10 +158,21 @@ record tracks the separate managed full-route follow-up and the November 22
 external review's callable-body measurements. Counted loops in a function and
 procedure need 13,436 and 13,564 KiB respectively in that review's 64 KiB-resolution
 admission measurements; a formal-array Range nest needs 12,349 KiB. All fit the
-16 MiB setting. Setup guidance retains 16 MiB for both Linux architectures, but
-the named-array layout and callable cases have not been measured on ARM64.
-Record sizes and passing inputs do not establish a universal stack bound;
-source membership is unchanged.
+16 MiB setting on that build. The named-array layout and callable measurements
+are specific to x86_64.
+
+On December 13, Linux x86_64 measurements found that a 4,096-byte protected
+action with 211 nested conditionals and its truncated counterpart with
+360 unclosed conditionals each exhausted a 16 MiB stack. The existing
+named-array regression's counted-loop procedure also exhausted 16 MiB when
+the compiler reread its source after admission. Before the Boolean reader
+repair, deeply grouped static Boolean expressions exhausted 64 MiB. The
+non-inlined Boolean atom helper builds the large parser context outside the
+recursive primary reader. Focused controls at 64 MiB exercised these routes
+on the repaired compiler, including normal rejection of malformed inputs.
+The setup guidance uses `ulimit -S -s 65536` on Linux. The December
+measurements cover specific x86_64 inputs and builds. A universal stack bound
+remains unproved. [December stack evidence](evidence/protected-objects-508-20261211/stack/README.md)
 
 Per-level environment-copy redesign remains deferred with #119.
 The external

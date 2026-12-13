@@ -107,12 +107,12 @@ silver check "$silver_repo/samples/hello_world.adb"
 The check should print `Accepted: silver.`. The function finds the native binary
 through `dev.py paths`, forwards arguments without losing quoting, and keeps the
 caller's working directory. Its subshell requests a 16 MiB soft stack limit for
-Silver and its children without changing the parent shell. This follows the
-current [Linux stack guidance](../README.md#set-up-verify-and-build); the setting
-has not been validated on macOS and is not a worst-case resource bound. The
-November 5 Mac examples used 8 MiB with an earlier compiler. If the hard limit
-prevents the requested setting, the function stops; inspect `ulimit -Hs` and the
-host's process-limit configuration before continuing.
+Silver and its children without changing the parent shell. The recorded
+November 5 macOS examples used 8 MiB with an earlier compiler. Native macOS
+validation is independent of the measurements behind the
+[Linux setup guidance](../README.md#set-up-verify-and-build).
+If the hard limit prevents the requested setting, the function stops. Inspect
+`ulimit -Hs` and the host's process-limit configuration before continuing.
 
 From another directory, use an absolute source path or a path relative to that
 directory. For example:

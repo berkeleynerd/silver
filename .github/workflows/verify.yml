@@ -36,7 +36,12 @@ jobs:
       - name: Build the verified SPARK compiler
         run: python3 scripts/dev.py build
       - name: Test admission, evidence rejection, source identity and execution
-        run: python3 scripts/dev.py test
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            ulimit -S -s 65536
+            ulimit -S -s
+          fi
+          python3 scripts/dev.py test
       - name: Retain native proof evidence
         if: always()
         uses: actions/upload-artifact@v4

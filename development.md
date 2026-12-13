@@ -324,21 +324,20 @@ and host headroom permit. Run the full regression/sample suite on the stable
 delivery inputs, using only the reviewed reuse provision below for retained
 results from a failed run.
 
+Before native regression checks or compiler invocations on Linux x86_64 and
+ARM64, set the invoking shell's soft stack limit to 64 MiB with
+`ulimit -S -s 65536` where permitted. Capture the actual limit with the run
+evidence. Tests that set a temporary Linux stack limit restore the prior
+limit, including the named-array checks that exercise specific routes at
+16 MiB. For the measured inputs and platforms, see the
+[setup guidance](README.md#set-up-verify-and-build).
+
 ```sh
 python3 scripts/dev.py prove --full
 python3 scripts/dev.py build
 python3 scripts/dev.py test
 python3 scripts/check_lean.py
 ```
-
-For Linux validation (x86_64 and ARM64), set the invoking shell's stack to
-16 MiB (`ulimit -S -s 16384`, where permitted) before native regression/compiler
-checks. The [setup guidance](README.md#set-up-verify-and-build) links the exact
-boundary measurements. ARM64 evidence is from the November 15 build; named-array
-metadata and callable-body observations are x86_64 only. This environment setting
-is not a universal stack bound or a change to source membership. Capture the
-actual limit with run evidence; the named-array source-limit test sets and restores
-the Linux limit itself.
 
 Keep host-backed test temporary directories outside every Git checkout. Runner
 fixtures create synthetic projects, and Git discovery from a temporary directory
