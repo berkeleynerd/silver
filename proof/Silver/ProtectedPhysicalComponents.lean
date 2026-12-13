@@ -37,8 +37,10 @@ structure ComponentExecution (lib : PhysicalLibrary) (static : BooleanElaboratio
     let text := sources.prefix .packageSpecification
     let worker := physicalObject lib.toPhysicalWorkers reader backing
     ∀ prior state, Domain text state → ∀ wanted,
-      procedure.Exec (withObject reader worker) (procedures storage.procedures) storage.specificationBacking
-        (arguments prior text state.exports state.info) (fun store => wanted = result store) ↔
+      Specification.DeclarationNative.procedure.Exec (withObject reader worker)
+        (Specification.DeclarationNative.procedures storage.procedures) storage.specificationBacking
+        (Specification.DeclarationNative.arguments prior text state.exports state.info)
+        (fun store => wanted = Specification.DeclarationNative.result store) ↔
         wanted = (Specification.Native.modelProcedures reader storage.procedures).protectedSpec
           text state.exports state.info
 
@@ -56,6 +58,7 @@ theorem component_execution (lib : PhysicalLibrary) (static : BooleanElaboration
     exact congrArg PackageObjectNative.Result.object
       (PackageGlobals.selected_component lib static backing (file := file) valid size s frame scope start info)
   refine ⟨fun _ _ entered => domain_start entered, fun _ _ prior step => domain_next size prior step, agree, ?_⟩
+  dsimp only
   intro prior state reached wanted
   exact physical_exec static.condition _ storage.procedures storage.specificationBacking prior
     file.prefixBytes size agree state.exports reached.1 reached.2 state.info wanted

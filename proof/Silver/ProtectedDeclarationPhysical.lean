@@ -6,7 +6,8 @@ public import Silver.ProtectedComponentScope
 @[expose] public section
 
 namespace Silver.Packages.ProtectedObjects.Specification.DeclarationNative
-open Compose Compose.Expressions ApplicationNative ApplicationPackageDeclarations Control
+open Compose ApplicationNative ApplicationPackageDeclarations Control
+open Compose.Expressions (ValidText ValidCursor model_name_valid)
 open ApplicationPackageProcedure (ProcedureCalls)
 open ApplicationPackageNames (packageWord)
 open ScalarFunctions.Initializers.PackageNoCalls (GlobalScope)
@@ -33,7 +34,7 @@ private def Preserved (source : Source) : Observation Context SpecificationResul
 private theorem start_scope (source : Source) (frame : ParserState) (metadata : PackageBindings.Metadata)
     (framed : ReaderFrame source frame) (scope : GlobalScope source frame) :
     Preserved source (entering source (start source frame metadata)) := by
-  unfold start
+  dsimp only [start]
   split
   · exact True.intro
   · let firstPos := skipAt source (packageWord source frame.position "protected")
@@ -96,14 +97,14 @@ private theorem field_scope (reader : BooleanElaboration.Native.Reader) (source 
   · exact ⟨rfl, frame, scope⟩
 
 private def Live (source : Source) (s : Locals) := InScope source (context s)
-private def Reached (source : Source) (t : Transfer) := Preserved source (t.project context result)
+private def Reached (source : Source) (t : Control.Transfer) := Preserved source (t.project context result)
 
 /-- Transfer the complete loop, retaining the actual store on return and on
 normal exit. Only continuing transfers must establish the next input frame. -/
-private theorem transfer_loop {source : Source} {left right : Locals → Transfer}
+private theorem transfer_loop {source : Source} {left right : Locals → Control.Transfer}
     (same : ∀ s, Live source s → left s = right s)
     (kept : ∀ s, Live source s → Reached source (right s))
-    {s : Locals} {t : Transfer} (entered : Live source s) (run : LoopExec left s t) :
+    {s : Locals} {t : Control.Transfer} (entered : Live source s) (run : LoopExec left s t) :
     LoopExec right s t ∧ Reached source t := by
   induction run with
   | @returned before after eqn =>
@@ -145,7 +146,7 @@ private theorem loop_iff {source : Source} {left right : Calls Fn} {procs : Proc
     | returned _ => exact value
     | exited s => exact (after s active).mpr value
 
-private theorem resume_iff {source : Source} {t : Transfer} {nextA nextB done_ : Locals → Prop}
+private theorem resume_iff {source : Source} {t : Control.Transfer} {nextA nextB done_ : Locals → Prop}
     (ok : Reached source t) (same : ∀ s, Live source s → (nextA s ↔ nextB s)) :
     t.resume nextA done_ (fun _ => False) ↔ t.resume nextB done_ (fun _ => False) := by
   cases t with
@@ -174,7 +175,8 @@ private theorem component_same (reader : BooleanElaboration.Native.Reader) (work
   · unfold Statement.step component
     decl_values
     decl_lookups
-    simp only [withObject, functions, ↓reduceIte, value]
+    simp only [withObject, functions, value]
+    rfl
   · rfl
 
 private theorem private_scope (reader : BooleanElaboration.Native.Reader) (other : ProcedureCalls)
@@ -190,6 +192,42 @@ private theorem private_scope (reader : BooleanElaboration.Native.Reader) (other
   · exact True.intro
   · exact ⟨same, frame.at_position (private_bound _ _),
       scope.rows, scope.strings, scope.dynamic, scope.arrays, scope.elaborated⟩
+
+/- Only the component body calls the object worker. Compute the other
+statements separately so that comparing the two call tables never requires
+normalizing the continuation of a complete loop. -/
+private theorem finish_same (reader : BooleanElaboration.Native.Reader) (worker : ObjectWorker)
+    (procs : ProcedureCalls) (backing : Backing) (s : Locals) (done_ : Locals → Prop) :
+    finish.eval (withObject reader worker) procs backing s done_ done_ (fun _ => False) =
+      finish.eval (functions reader) procs backing s done_ done_ (fun _ => False) := by
+  unfold finish
+  decl_values
+  dsimp only [withObject, functions] <;> rfl
+
+private theorem private_same (reader : BooleanElaboration.Native.Reader) (worker : ObjectWorker)
+    (procs : ProcedureCalls) (backing : Backing) (s : Locals) :
+    privatePart.step (withObject reader worker) procs backing s =
+      privatePart.step (functions reader) procs backing s := by
+  unfold Statement.step privatePart
+  decl_values
+  dsimp only [withObject, functions] <;> rfl
+
+private theorem member_same (reader : BooleanElaboration.Native.Reader) (worker : ObjectWorker)
+    (procs : ProcedureCalls) (backing : Backing) (s : Locals) :
+    whileStep (withObject reader worker) procs backing membersGuard member s =
+      whileStep (functions reader) procs backing membersGuard member s := by
+  unfold whileStep membersGuard Statement.step member
+  decl_values
+  dsimp only [withObject, functions] <;> rfl
+
+private theorem enter_same (reader : BooleanElaboration.Native.Reader) (worker : ObjectWorker)
+    (procs : ProcedureCalls) (backing : Backing) (s : Locals) :
+    let entry := fun fs => declarations.foldl (Declaration.eval fs) s
+    enter.step (withObject reader worker) procs backing (entry (withObject reader worker)) =
+      enter.step (functions reader) procs backing (entry (functions reader)) := by
+  dsimp only [Statement.step, enter, declarations]
+  decl_values
+  dsimp only [withObject, functions] <;> rfl
 
 /-- Both loops execute with the supplied worker. All components receive the
 frame left by the preceding member or field, including every earlier shadow. -/
@@ -211,21 +249,22 @@ theorem physical_exec (reader : BooleanElaboration.Native.Reader) (worker : Obje
   let members := fun fs => whileExec fs procs backing membersGuard member (middle fs) done_
   let entry := fun fs => declarations.foldl (Declaration.eval fs) (arguments prior source frame incoming)
   have fieldsSame (s : Locals) (ok : Live source s) : fields native s ↔ fields model s := by
-    apply loop_iff (component_same reader worker other backing source agree) _ _ s ok
+    refine loop_iff (component_same reader worker other backing source agree) ?_ ?_ s ok
     · intro before good
       unfold Reached
       rw [field_agrees]
       exact field_scope reader source valid (context before) good
     · intro after _
-      exact Iff.rfl
+      exact Iff.of_eq (finish_same reader worker procs backing after done_)
   have middleSame (s : Locals) (ok : Live source s) : middle native s ↔ middle model s := by
     unfold middle
     rw [← Statement.resume_step, ← Statement.resume_step]
-    change (privatePart.step model procs backing s).resume _ _ _ ↔ _
+    unfold native
+    rw [private_same]
     exact resume_iff (private_scope reader other backing source s ok) fieldsSame
   have membersSame (s : Locals) (ok : Live source s) : members native s ↔ members model s := by
-    apply loop_iff (left := native) (right := model) (test := membersGuard) (body := member)
-      (fun _ _ => rfl) _ middleSame s ok
+    refine loop_iff (left := native) (right := model) (test := membersGuard) (body := member)
+      (fun s _ => member_same reader worker procs backing s) ?_ middleSame s ok
     intro before good
     unfold Reached model procs
     rw [member_agrees]
@@ -238,7 +277,8 @@ theorem physical_exec (reader : BooleanElaboration.Native.Reader) (worker : Obje
   change enter.eval native procs backing (entry native) (members native) done_ (fun _ => False) ↔
      enter.eval model procs backing (entry model) (members model) done_ (fun _ => False)
   rw [← Statement.resume_step, ← Statement.resume_step]
-  change (enter.step model procs backing (entry model)).resume _ _ _ ↔ _
+  unfold native entry
+  rw [enter_same]
   exact resume_iff entered membersSame
 
 end Silver.Packages.ProtectedObjects.Specification.DeclarationNative
