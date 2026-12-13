@@ -27,8 +27,10 @@ and no cleanup or migration of another host's artifacts.
 - `.silver/<host>/compiler/` owns compiler objects, the executable, GNATprove
   intermediates, and content-bound proof provenance. The GPR project requires a
   supported `SILVER_HOST`; development tooling supplies the native value.
-- `.silver/<host>/proof-cache/gnatprove/<lock-digest>/` holds the native solver
-  cache for normal development and full-audit runs. Optional `prove --cold`
+- `.silver/<host>/proof-cache/gnatprove/policy-<options-digest>/<lock-digest>/`
+  holds the normal incremental and full solver cache. The proof options
+  and Alire lock select the directory. Changes leave older caches intact.
+  Optional `prove --cold`
   instead allocates `compiler/obj/cold-<random>/` with fresh `gnatprove/` reports
   and sessions plus a separate `cache/`. It preserves normal warm state and
   every other host's artifacts, and prints its evidence path.

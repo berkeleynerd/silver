@@ -216,6 +216,9 @@ managed proofs. The focused declaration reader passed all 16 checks with
 the new 4,000 MiB per-solver allowance. The record also covers the refreshed
 Linux build, 153 tests and the cached complete Lean check with a fresh audit.
 The original full run retains its 1,000 MiB setting.
+The next full invocation encountered the same open postcondition.
+The [solver cache review](cache-budget-531.md) explains how the earlier
+failures were reused and how #531 separates proof settings.
 
 ## Full-source extraction of Concatenated_Last
 
