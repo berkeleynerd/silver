@@ -7095,20 +7095,41 @@ def outputImplementationPart12 : List String :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
+/-- Each reduction over the complete unit should traverse each chunk once.
+Right association avoids recopying the entire prefix at each append. -/
 def outputImplementation : List String :=
-  outputImplementationPart0 ++
-  outputImplementationPart1 ++
-  outputImplementationPart2 ++
-  outputImplementationPart3 ++
-  outputImplementationPart4 ++
-  outputImplementationPart5 ++
-  outputImplementationPart6 ++
-  outputImplementationPart7 ++
-  outputImplementationPart8 ++
-  outputImplementationPart9 ++
-  outputImplementationPart10 ++
-  outputImplementationPart11 ++
-  outputImplementationPart12
+  List.flatten
+    [outputImplementationPart0,
+     outputImplementationPart1,
+     outputImplementationPart2,
+     outputImplementationPart3,
+     outputImplementationPart4,
+     outputImplementationPart5,
+     outputImplementationPart6,
+     outputImplementationPart7,
+     outputImplementationPart8,
+     outputImplementationPart9,
+     outputImplementationPart10,
+     outputImplementationPart11,
+     outputImplementationPart12]
+
+/-- Preserve the original concatenation, including all chunk boundaries. -/
+theorem implementation_order :
+    outputImplementation =
+      outputImplementationPart0 ++
+      outputImplementationPart1 ++
+      outputImplementationPart2 ++
+      outputImplementationPart3 ++
+      outputImplementationPart4 ++
+      outputImplementationPart5 ++
+      outputImplementationPart6 ++
+      outputImplementationPart7 ++
+      outputImplementationPart8 ++
+      outputImplementationPart9 ++
+      outputImplementationPart10 ++
+      outputImplementationPart11 ++
+      outputImplementationPart12 := by
+  simp only [outputImplementation, List.flatten_cons, List.flatten_nil, List.append_nil, List.append_assoc]
 
 def ioSpecification : List String :=
   ["with", "ada", ".", "text_io", ";", "package", "silver_io", "with", "spark_mode", "=>", "on", "is", "max_length", ":", "constant", "positive", ":=", "4_096", ";", "written_bytes", ":", "string", "(", "1", "..", "max_length", "+", "1", ")", ":=", "(", "others", "=>", "character", "'", "val", "(", "0", ")", ")", "with", "ghost", "=>", "static", ";", "written_count", ":", "natural", "range", "0", "..", "max_length", "+", "1", ":=", "0", "with", "ghost", "=>", "static", ";", "flushed", ":", "boolean", ":=", "false", "with", "ghost", "=>", "static", ";", "succeeded", ":", "boolean", ":=", "false", "with", "ghost", "=>", "static", ";", "procedure", "put_line", "(", "item", ":", "string", ")", "with", "global", "=>", "(", "in_out", "=>", "ada", ".", "text_io", ".", "file_system", ",", "output", "=>", "(", "written_bytes", ",", "written_count", ",", "flushed", ",", "succeeded", ")", ")", ",", "always_terminates", "=>", "false", ",", "post", "=>", "(", "static", "=>", "succeeded", "=", "flushed", "and", "then", "(", "if", "succeeded", "then", "item", "'", "length", "<=", "max_length", "and", "then", "written_count", "=", "item", "'", "length", "+", "1", "and", "then", "written_bytes", "(", "1", "..", "item", "'", "length", ")", "=", "item", "and", "then", "written_bytes", "(", "written_count", ")", "=", "character", "'", "val", "(", "10", ")", ")", ")", ";", "procedure", "put", "(", "item", ":", "string", ")", "with", "global", "=>", "(", "in_out", "=>", "ada", ".", "text_io", ".", "file_system", ",", "output", "=>", "(", "written_bytes", ",", "written_count", ",", "flushed", ",", "succeeded", ")", ")", ",", "always_terminates", "=>", "false", ",", "post", "=>", "(", "static", "=>", "succeeded", "=", "flushed", "and", "then", "(", "if", "succeeded", "then", "item", "'", "length", "<=", "max_length", "and", "then", "written_count", "=", "item", "'", "length", "and", "then", "written_bytes", "(", "1", "..", "item", "'", "length", ")", "=", "item", ")", ")", ";", "end", "silver_io", ";"]
