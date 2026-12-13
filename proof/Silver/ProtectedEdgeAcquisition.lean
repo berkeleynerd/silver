@@ -56,9 +56,9 @@ theorem acquisition_closure (reading : Reading ctx sources) :
   | main site =>
     change reading.metadata.mainAcquiresProtected = true
     rw [reading.metadata_source.2.1]
-    rcases site with called | ⟨_, trace, member⟩
-    · obtain ⟨_, trace⟩ := reading.original.main.original.sites
-      apply trace.procedure_flag called
+    have trace := Classical.choose_spec reading.original.main.original.sites
+    rcases site with called | member
+    · apply trace.procedure_flag called
       exact Locking.CatalogPrefix.acquiring reading.library_prefix reading.metadata_complete rfl acquired
     · exact trace.getter_flag member
   | @ordinary row member i env id source site =>

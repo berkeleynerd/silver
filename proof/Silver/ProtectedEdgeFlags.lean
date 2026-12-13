@@ -58,23 +58,23 @@ theorem output_getter_flag {file info catalog static indices s rows out id}
       exact prefix_keeps _
     · exact ih (incoming || acquired) ⟨row, later, written⟩
 
-/-- All ordinary and protected procedure sites are selected structurally.
-Getter sites are the individual protected heads from the source traversal. -/
-def BlockSite (file : OriginalFile) (catalog : Visibility.Catalog) (before : Bool)
-    (code : ControlBlocks.Block) (after : Bool) (id : Nat) : Prop :=
-  CallsProcedure id code ∨ ∃ getters, SiteTrace file catalog before code after getters ∧ id ∈ getters
+/-- The physical block reader supplies its traversal before any file is
+observed. A producer can identify a procedure or a getter in that walk.
+It supplies neither a second trace nor an acquisition flag. -/
+def BlockSite {file catalog before code after}
+    (sites : Sites file catalog before code after) (id : Nat) : Prop :=
+  CallsProcedure id code ∨ id ∈ Classical.choose sites
 
 def MainSite {w file start info env after code}
-    (_block : Initializers.MainPhysical.FullBlockAt w file start info env after code) (id : Nat) : Prop :=
-  BlockSite file (mainCatalog start.state info) (applicationOf (bodyOf start)).acquiresProtected
-    code after.acquiresProtected id
+    (block : Initializers.MainPhysical.FullBlockAt w file start info env after code) (id : Nat) : Prop :=
+  BlockSite block.sites id
 
 def OrdinarySite {i workers file calls decl globals info text spec seeds env out}
-    (_source : OrdinaryRuntime.Installation.Original i workers file calls decl globals info text spec seeds env out)
+    (source : OrdinaryRuntime.Installation.Original i workers file calls decl globals info text spec seeds env out)
     (id : Nat) : Prop :=
   let h := packageHeader file.prefixBytes globals info
   OutputGetter file h.catalog (env.functions.bodies (initialState info.stateSchema)) i.code.init.outputs id ∨
-    BlockSite file h.catalog i.ready.prefixAcquires i.code.statements (OrdinarySource.scanned file h i.ready).acquiresProtected id
+    BlockSite source.source.original.sites id
 
 private theorem return_flag {calls text h ctx scan result}
     (read : Completion.checkedReturn calls text h ctx scan = some result) :
@@ -109,8 +109,8 @@ theorem installation_flag {file : OriginalFile} {length reader cells base}
   have returned := return_flag source.returned
   rw [OrdinarySource.current_scan outside] at returned
   rw [(source.metadata outside slot).2.1, returned]
-  obtain ⟨_, trace⟩ := source.source.original.sites
-  rcases site with output | called | ⟨_, other, member⟩
+  have trace := Classical.choose_spec source.source.original.sites
+  rcases site with output | called | member
   · apply trace.keeps
     change i.ready.prefixAcquires = true
     obtain ⟨rows, _, outputs, sequence, _, seen⟩ := source.prelude.outputs
@@ -120,6 +120,6 @@ theorem installation_flag {file : OriginalFile} {length reader cells base}
   · cases chosen : h.item.kind with
     | function => exact False.elim (called.present (source.source.original.noProcedures chosen))
     | procedure => exact trace.procedure_flag called (acquires chosen)
-  · exact other.getter_flag member
+  · exact trace.getter_flag member
 
 end Silver.Packages.ProtectedObjects.Locking
