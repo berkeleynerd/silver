@@ -1,0 +1,7 @@
+Step rejected application: wrong protected operation owner
+Package rejected application: wrong protected operation owner
+termination rejected application: incorrect termination witness location
+initialization rejected application: incorrect initialization witness location
+injected_runtime rejected application: protected action and package elaboration must be call-free
+unknown_target rejected application: protected action and package elaboration must be call-free
+sarif rejected SARIF must preserve the required runtime postcondition owner, location and proof classification

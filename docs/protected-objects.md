@@ -2,11 +2,13 @@
 
 ## Status and scope
 
-This is the admission and assurance design for #508, part of the owner-selected
-#417 increment. The language specification and catalogue describe delivered
-support. #509 owns original-source declarations, initialization and profile
-selection. #510 owns operations, callers and their proofs. #511 owns the complete
-delivery checkpoint. The counter and mailbox below are proposed Silver programs.
+The #417 candidate implements the #508 design for a single library-level
+protected object. #509 covers original-source declarations, initialization
+and profile selection. #510 covers operations, callers and their proofs.
+The counter, mailbox and [Rosetta Singleton](../samples/rosetta_singleton/)
+have run through the Linux compiler. [Review findings and repairs](evidence/protected-objects-508-20261211/integration-review/)
+describe the scoped reviews. Complete validation and independent delivery
+acceptance under #511 are still pending.
 [Capability plan](ravenscar-tasking-plan.md#protected-object-delivery) ·
 [Oracle](../oracle.md) · [Current package language](../language.md#bounded-library-packages)
 
@@ -237,9 +239,13 @@ ceiling condition is owned by the caller identified by the producer.
 [Ada RM D.1(19)](../references/ada/2022/RM-D-1.html#p19) ·
 [Ada RM D.3(9–13)](../references/ada/2022/RM-D-3.html#p9)
 
-The #421 packet used the default full GNAT runtime on unprivileged Linux.
-Its binder selected ceiling locking, FIFO dispatching, sequential elaboration
-and blocking detection. The observed kernel threads used `SCHED_OTHER`. The runtime
+The #421 tasking experiment used the default full GNAT runtime on
+unprivileged Linux. Its binder selected ceiling locking, FIFO dispatching,
+sequential elaboration and blocking detection. In the
+[#508 programs without tasks](evidence/protected-objects-508-20261211/README.md),
+the binder records ceiling locking, FIFO dispatching and blocking detection.
+It omits the task activation policy assignment. The configuration and ALIs
+retain the sequential elaboration selection. The observed kernel threads used `SCHED_OTHER`. The runtime
 omitted priority-protect mutex attributes on this host. The data-safety
 argument needs the trusted runtime's ordinary mutual exclusion between a writer
 and every other caller, visibility of its completed updates, scalar parameter
@@ -283,7 +289,7 @@ configuration. Its outcomes characterize the native producer on those inputs.
 | Specification and body | Derive object identity, the private boundary, declaration/type/initializer spans, each signature and its original completion from the unit slices. Retain body and spec name occurrences, full formal slices including the zero case, and the membership of every operation and cell in its actual owner. Connect each typed cell to its evaluated initial value and declared domain. Ordinary body-private state has a different declaration site and owner. [Native package bindings](../src/silver_package_bindings.ads) |
 | Statements and calls | The physical readers must resolve every component, qualifier, formal association, return, assignment and wrapper edge. Accumulate direct reads/writes from those uses, including conditions, local initialization, output prefixes and syntactically present branches. Compute potential acquisitions, state reads/writes, outputs, I/O and blocking effects in ordinary completion order through the existing call graph. Preserve the distinction between the source read of a component and the synchronized object as a report/global identity. Enforce the separate body, runtime-context and alias restrictions at every source entry point. |
 | Actual semantics | Derive the initialized store by elaborating this source. Derive each operation transfer from its own body on every admissible incoming store and input tuple. Update the actual store and actual caller locations in source order, with the stipulated copy-in, lock, completion, copy-back and result semantics. Every placement inside Main or a wrapper must use that transfer, including repeated calls along branches and loops. Preserve the existing output prefix/failure semantics and complete ordinary scalar/frame behavior. |
-| Configuration and binary | Select the protected tool route from the accepted object's specification span. Keep the same byte-for-byte author units and selected runtime units throughout proof and build. Write an exact compiler-owned configuration containing `pragma Profile (Ravenscar);` and `pragma Partition_Elaboration_Policy (Sequential);`. The same GPR `Builder.Global_Configuration_Pragmas` and source closure must feed GNATprove and compilation. Bind the corresponding ALIs. Check project/configuration identity at the tool boundaries, and retain the proof/build flags, ALI restrictions and binder's `C/F/S` policies and blocking detection on the real protected route. [Actual driver](../src/silver.adb) · [Retained proof/build/binder route](evidence/ravenscar-feasibility-421-20261122/README.md#configuration-and-exact-producer-route) |
+| Configuration and binary | Select the protected tool route from the accepted object's specification span. Keep the same byte-for-byte author units and selected runtime units throughout proof and build. Write an exact compiler-owned configuration containing `pragma Profile (Ravenscar);` and `pragma Partition_Elaboration_Policy (Sequential);`. The same GPR `Builder.Global_Configuration_Pragmas` and source closure must feed GNATprove and compilation. Bind the corresponding ALIs. Check project/configuration identity at the tool boundaries, and retain the proof/build flags, ALI restrictions, sequential elaboration selection, binder locking and dispatch policies (`C` and `F`) and blocking detection on the real protected route. [Actual driver](../src/silver.adb) · [Retained proof/build/binder route](evidence/ravenscar-feasibility-421-20261122/README.md#configuration-and-exact-producer-route) |
 | Complete proof | Extend the public pipeline on the original bundle and protected configuration. Prove decidable membership, correct acceptance and rejection, finite execution under the runtime premises, complete source-derived Bronze/Silver obligations and their automatic discharge, and preservation by the bound native source/tool route. Include unused operations and ordinary functions/procedures, globals, caller/lock/termination checks, range and flow checks. Construct the source interpretation from the physical readers, their complete helper contracts and actual callees. A premise declaring the whole parse, correct effects, initialized state, coverage or discharge of the requested result would leave that conclusion open. [Existing physical source endpoint](../proof/Silver/ScalarExpressionCurrentSourceEndpoints.lean) · [Trusted producer premises](trusted-boundary.md#trusted-computing-base) |
 
 A memory-safe parser, a changed source hash, or a proof over an independently

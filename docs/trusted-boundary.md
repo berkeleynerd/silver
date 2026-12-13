@@ -451,6 +451,42 @@ default protected ceiling is 97. The unprivileged producer runs used
 inequality. Fairness, dispatch latency and hard deadlines require further
 runtime guarantees. [Runtime observations](evidence/ravenscar-feasibility-421-20261122/README.md)
 
+The external producer is responsible for authentic output for the selected
+job. The [ALI format](../proof/Silver/ProtectedAliFormat.lean) describes
+the phase-one and final streams, the two units' identities, owner inventory,
+resolved external spellings, direct targets and locking representatives.
+The producer must identify retained original sites, including the caller
+of each runtime operation. It may eliminate calls. A retained locking row
+must name an original acquisition site even when the direct row no longer
+lists that target. The [source-site proof](../proof/Silver/ProtectedReportSites.lean)
+derives the corresponding masks from the physical reading. For a retained
+getter in a statement block the producer identifies an operation in the
+[site list](../proof/Silver/ProtectedEdgeFlags.lean) chosen from the block's
+source traversal. The traversal fixes the original readers. The proof uses
+membership in that list and does not establish uniqueness of every possible
+list. Silver derives the acquisition bit and
+[name buffer bounds](../proof/Silver/ProtectedAliWidths.lean) internally.
+The external names must have distinct spellings.
+
+The [work-order assumption](../proof/Silver/ProtectedWhyOrder.lean) describes
+the supported typed Why document, spelling, layout, label locations and
+at most one Main ceiling obligation. Its occurrence must agree with
+reachability of a lock in the exported groups. The report projection assumes
+faithful entity, file and ceiling rows. File opens, reads and closes must
+succeed in the stable private workspace, including the directory and file
+path bounds. A genuinely absent zero-obligation work order is permitted.
+An unreadable file or dangling link fails the absence check.
+
+Silver owns receipt extraction, checksum comparison, the retained direct
+call and lock check, work-order decoding and agreement with source effects.
+The [source comparison](../proof/Silver/ProtectedAssessmentSource.lean)
+reconstructs the two reader bodies with the interpreted path expressions,
+guards, tags and pattern. The successful projection concerns the supported
+producer layout. It does not classify every possible damaged file or
+establish that the remaining native gates accepted a particular invocation.
+Those claims require the native policy, its SPARK checks and the relevant
+real-tool and corruption controls.
+
 ## Compiler implementation and runtime imports
 
 All Silver-owned executable implementation is in the SPARK bodies under `src/`:

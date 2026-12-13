@@ -1,0 +1,37 @@
+Managed run: 20261212T222929-9b0b85cb2c00 (/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261212T222929-9b0b85cb2c00)
+Resource allocation: workers requested=1 actual=1 automatic=1
+test_all_original_report_sets (test_protected_reports.NativeProtectedReports.test_all_original_report_sets) ... ok
+test_an_unrelated_typed_subtree_cannot_supply_the_main_ceiling (test_protected_reports.NativeProtectedReports.test_an_unrelated_typed_subtree_cannot_supply_the_main_ceiling) ... ok
+test_ceiling_message_uses_ada_name_casing (test_protected_reports.NativeProtectedReports.test_ceiling_message_uses_ada_name_casing) ... ok
+test_independent_registered_edge_and_owner_evidence (test_protected_reports.NativeProtectedReports.test_independent_registered_edge_and_owner_evidence) ... ok
+test_instance_registration_follows_locking_calls_in_each_unit (test_protected_reports.NativeProtectedReports.test_instance_registration_follows_locking_calls_in_each_unit) ... ok
+test_missing_ceiling_with_consistent_sarif_and_summary (test_protected_reports.NativeProtectedReports.test_missing_ceiling_with_consistent_sarif_and_summary) ... ok
+test_original_flow_witness_positions (test_protected_reports.NativeProtectedReports.test_original_flow_witness_positions) ... ok
+test_owner_coverage_termination_and_initialization (test_protected_reports.NativeProtectedReports.test_owner_coverage_termination_and_initialization) ... ok
+test_populated_main_work_orders_with_and_without_a_ceiling (test_protected_reports.NativeProtectedReports.test_populated_main_work_orders_with_and_without_a_ceiling) ... ok
+test_producer_only_divisor_guards (test_protected_reports.NativeProtectedReports.test_producer_only_divisor_guards) ... ok
+test_protected_initializer_cannot_be_charged_to_package (test_protected_reports.NativeProtectedReports.test_protected_initializer_cannot_be_charged_to_package) ... ok
+test_protected_sarif_logical_owners (test_protected_reports.NativeProtectedReports.test_protected_sarif_logical_owners) ... ok
+test_report_path_and_stem_at_upper_string_bound (test_protected_reports.NativeProtectedReports.test_report_path_and_stem_at_upper_string_bound) ... ok
+test_unexpected_duplicate_and_corrupt_ceiling (test_protected_reports.NativeProtectedReports.test_unexpected_duplicate_and_corrupt_ceiling) ... ok
+test_unowned_direct_calls_even_in_matching_ali_copies (test_protected_reports.NativeProtectedReports.test_unowned_direct_calls_even_in_matching_ali_copies) ... ok
+test_why_label_set_requires_one_registered_annotated_ceiling (test_protected_reports.NativeProtectedReports.test_why_label_set_requires_one_registered_annotated_ceiling) ... ok
+test_all_original_report_sets (test_protected_reports.ProtectedReports.test_all_original_report_sets) ... ok
+test_an_unrelated_typed_subtree_cannot_supply_the_main_ceiling (test_protected_reports.ProtectedReports.test_an_unrelated_typed_subtree_cannot_supply_the_main_ceiling) ... ok
+test_ceiling_message_uses_ada_name_casing (test_protected_reports.ProtectedReports.test_ceiling_message_uses_ada_name_casing) ... ok
+test_independent_registered_edge_and_owner_evidence (test_protected_reports.ProtectedReports.test_independent_registered_edge_and_owner_evidence) ... ok
+test_instance_registration_follows_locking_calls_in_each_unit (test_protected_reports.ProtectedReports.test_instance_registration_follows_locking_calls_in_each_unit) ... ok
+test_missing_ceiling_with_consistent_sarif_and_summary (test_protected_reports.ProtectedReports.test_missing_ceiling_with_consistent_sarif_and_summary) ... ok
+test_original_flow_witness_positions (test_protected_reports.ProtectedReports.test_original_flow_witness_positions) ... ok
+test_owner_coverage_termination_and_initialization (test_protected_reports.ProtectedReports.test_owner_coverage_termination_and_initialization) ... ok
+test_populated_main_work_orders_with_and_without_a_ceiling (test_protected_reports.ProtectedReports.test_populated_main_work_orders_with_and_without_a_ceiling) ... ok
+test_protected_initializer_cannot_be_charged_to_package (test_protected_reports.ProtectedReports.test_protected_initializer_cannot_be_charged_to_package) ... ok
+test_protected_sarif_logical_owners (test_protected_reports.ProtectedReports.test_protected_sarif_logical_owners) ... ok
+test_unexpected_duplicate_and_corrupt_ceiling (test_protected_reports.ProtectedReports.test_unexpected_duplicate_and_corrupt_ceiling) ... ok
+test_unowned_direct_calls_even_in_matching_ali_copies (test_protected_reports.ProtectedReports.test_unowned_direct_calls_even_in_matching_ali_copies) ... ok
+test_why_label_set_requires_one_registered_annotated_ceiling (test_protected_reports.ProtectedReports.test_why_label_set_requires_one_registered_annotated_ceiling) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 9.128s
+
+OK

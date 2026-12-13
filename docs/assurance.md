@@ -166,14 +166,47 @@ separate claim. [Physical reader review and response](reviews/review-scalar-phys
 The candidate #417 extension gives the package one protected singleton with
 private initialized scalar fields. The specification reader's two loops have
 a source-cursor termination proof. A successful private declaration sequence
-appends exactly the corresponding original names, types, initializer spans and
-computed values to the state table, in declaration order. The action proofs
-cover the lifetime of a private frame and the priority ceiling across call
-edges. Delivery still requires the physical declaration and action readers to
-supply these facts to the public package execution theorem and its automatic
-proof-discharge argument. [Initializer origins](../proof/Silver/ProtectedComponentOrigins.lean) ·
-[Action proofs](../proof/Silver/ProtectedLockGraph.lean) ·
+appends the original names, types, initializer spans and computed values to
+the state table in declaration order. Boolean initialization checks visibility
+at each declaration before adding the new component.
+[Initializer origins](../proof/Silver/ProtectedComponentOrigins.lean) ·
+[Visibility checks](evidence/protected-objects-508-20261211/component-literal/) ·
 [Feature record](protected-objects.md)
+
+The [packed endpoint](../proof/Silver/ProtectedCurrentSourceSafety.lean)
+uses one accepted physical reading for the declaration, action table,
+initialized program, tool job and execution. For every argument vector the
+[environment trace](../proof/Silver/ProtectedEnvironmentSafety.lean)
+follows the selected branches, loop iterations, wrapper calls and output
+prefixes. A visit identifies the actual caller, operation ordinal, incoming
+state, arguments and result. Ordinary assignments can occur between visits.
+Each acquisition has an edge from the original caller and satisfies the
+target priority inequality. An action cannot acquire a second lock.
+
+The [obligation inventory](../proof/Silver/ProtectedToolDomain.lean)
+covers elaboration, Main, every routine and action, direct calls and
+potential acquisitions. This includes unused operations and syntactically
+present calls in dead branches. The [tool pipeline](../proof/Silver/ProtectedToolPipeline.lean)
+pairs scalar checks with positions in the source inventory. Every position
+has a refinement or an external elimination justification. Every required
+structural obligation must occur in the generated workload. The source
+proof discharges the inventory independently of report pruning.
+[Tool assumptions](trusted-boundary.md#library-level-protected-object-boundary-under-verification)
+
+For the protected route the [assessment](../proof/Silver/ProtectedAssessment.lean)
+uses both indexed ALIs and their phase-one copies. It requires matching
+package specification checksums. Every retained direct protected target must
+have a locking row. A lock can also survive removal of a direct call, as
+happens in the retained static-false examples. Source-site proofs establish
+the caller's direct-use and callee masks, including Main-local runtime
+calls. The independent Why work order counts only annotated, correctly
+located Main ceiling checks. A missing work order requires a successful
+absence check. The [projected driver route](../proof/Silver/ProtectedObserved.lean)
+links these files to the same proof invocation as the generated obligations.
+The native raw report policy, flow witnesses, tool completion and publication
+effects have separate verification and environmental requirements.
+The complete integrated Linux checkpoint and independent acceptance remain
+pending.
 
 The integrated Linux compiler proved, built, bound and ran the saturating
 counter, two-field mailbox and Rosetta Singleton. These controls exercise the
