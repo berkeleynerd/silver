@@ -10,7 +10,7 @@ These instructions target Rebecca's Apple Silicon Mac and zsh checkout at
 in one terminal. The [language specification](../language.md) supplies the exact
 rules; this tutorial introduces them in learning order.
 
-Updated on 2026-12-04 for the current language after
+The original lessons were updated on 2026-12-04 after
 [PR #466](https://github.com/berkeleynerd/silver/pull/466). This is an introductory
 selection of the supported language; the specification also describes functions,
 procedures, named arrays and bounded library packages. String indexing,
@@ -22,7 +22,8 @@ The original native Mac checks were performed on 2026-11-05 at `e587e7be`.
 The [historical verification record](evidence/tutorial-macos-20261105/README.md)
 distinguishes those observations from the December documentation and Linux
 admission checks. The updated setup and shell function have not been rerun
-natively on macOS.
+natively on macOS. The [protected counter](#try-a-protected-counter-on-linux)
+at the end is a separate Linux exercise for the extension under verification.
 
 ## 1 Check the host and choose the checkout
 
@@ -712,3 +713,33 @@ records the native setup, checked lesson programs and shell checks reported
 on 2026-11-05, plus the separate December integration checks. The old Mac raw
 logs remain unavailable in this Linux checkout. These example checks do not
 replace the language's complete assurance requirements.
+
+## Try a protected counter on Linux
+
+This lesson uses the Linux x86-64 compiler from
+[PR #513](https://github.com/berkeleynerd/silver/pull/513). Full verification
+and independent review are pending in [#511](https://github.com/berkeleynerd/silver/issues/511).
+
+Follow the [Linux setup and 64 MiB stack guidance](../README.md#set-up-verify-and-build).
+Then run the counter from the checkout root.
+
+```sh
+silver_executable=$(python3 scripts/dev.py paths --field executable)
+"$silver_executable" run samples/protected_counter/main.adb
+```
+
+The program prints one line with a leading space.
+
+```text
+ 2
+```
+
+The counter starts at zero. `Metering.Twice` calls `Counter.Step` twice, and Main
+calls it once more. The guard inside `Step` keeps `Value` at 2 on the third call.
+Main assigns the result of `Read` to `Captured` before printing it.
+[Counter source](../samples/protected_counter/) · [Regression test](../tests/test_protected_objects.py)
+
+The environment task makes all calls. User tasks and protected entries are
+later increments. See the [mailbox sample](../samples/protected_mailbox/),
+[Rosetta Singleton sample](../samples/rosetta_singleton/) and
+[protected-object design](protected-objects.md).

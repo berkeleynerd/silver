@@ -6,8 +6,7 @@ reviewed implementation in [PR #482](https://github.com/berkeleynerd/silver/pull
 The [delivery account](docs/procedure-runtime-effects.md#delivery-assurance-and-validation)
 records complete Linux x86-64 native and Lean/actual-source assurance, applicable
 regression and application validation, and independent acceptance. The rules
-below cover sequential local/package procedure effects; feature merge remains
-the owner's separate decision.
+below cover sequential effects in local and package procedures.
 
 The protected-object rules in the bounded library package section are under
 implementation for [#417](https://github.com/berkeleynerd/silver/issues/417).

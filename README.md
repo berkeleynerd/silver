@@ -19,8 +19,8 @@ are supported on the reviewed implementation in
 input-only helpers can perform existing output, query input validity and return
 after Reject through local/package procedure call chains. Complete Linux x86-64
 native and Lean/actual-source assurance, applicable regression and application
-validation, and independent delivery review passed. Feature merge remains the
-owner's separate decision.
+validation, and independent delivery review passed. The feature merged in
+[`ffffe92a54`](https://github.com/berkeleynerd/silver/commit/ffffe92a54).
 
 Before 1.0, Silver is one evolving language. We prioritize foundational
 correctness, useful capabilities and a fast proof loop. Intentional language
@@ -41,6 +41,8 @@ The root documents provide the main review entry points:
 
 Start learning with the [step-by-step tutorial](docs/tutorial.md), including
 native setup and convenient zsh commands for an Apple Silicon Mac.
+The [Linux counter example](docs/tutorial.md#try-a-protected-counter-on-linux)
+introduces the protected-object extension under verification.
 
 Migration restored local evidence, caches and toolchains into the ignored
 `.silver/` and `.tools/` directories used by development. After verified recovery,
