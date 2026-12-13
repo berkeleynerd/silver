@@ -1,6 +1,6 @@
 module
 
-public import Silver.ProtectedApplicationExecution
+public import Silver.ProtectedObserved
 public import Silver.ScalarExpressionCurrentSourceEndpoints
 
 @[expose] public section
@@ -62,7 +62,9 @@ open Application.CurrentTools
 /-- The accepted physical callbacks select the original reading. The
 protected pipeline supplies both the structural duties and the ordinary
 checked execution on one job. Ordered acquisitions refer to that same
-reading for every argument vector, without any assumed graph edges. -/
+reading for every argument vector. Under the external producer and
+workspace premises the indexed proof files yield the projected guard
+result for this artifact and this execution's exact step count. -/
 theorem packed_safety (workers : PhysicalWorkers)
     (execution : PhysicalSource.Execution Silver.Source.outputBodyTokens workers)
     (contracts : PhysicalSource.NativeContracts Silver.Source.outputBodyTokens workers)
@@ -83,6 +85,7 @@ theorem packed_safety (workers : PhysicalWorkers)
       PackedDeclaration lib sources represented storage backing ∧
       ∃ reading : Application.CurrentTools.Reading ctx sources, ∃ artifact steps,
         Protected.Execution host tools reading artifact steps ∧
+        Protected.Observed host tools reading artifact steps ∧
         CheckedExecution (tools.project (Protected.Driver.job host reading)) reading artifact steps ∧
         actual.packageSpecification (units.unitPrefix sources .packageSpecification).bytes
           {units := sources.units} = reading.program.specification ∧
@@ -98,7 +101,7 @@ theorem packed_safety (workers : PhysicalWorkers)
   obtain ⟨safe, artifact, steps, compiled, proceeded⟩ := protected_execution toolContract reading
   have declared := packed_declaration lib reading.valid storage backing
   refine ⟨ApplicationPackageSourceBridge.Actual.checked_source, actual_correspondence _, declared,
-    reading, artifact, steps, compiled, proceeded, ?_, ?_, safe⟩
+    reading, artifact, steps, compiled, compiled.observed, proceeded, ?_, ?_, safe⟩
   · have original := congrArg ApplicationUnits.Native.SourceValue.bytes
       (ApplicationUnits.interpreted_prefix units unitSource sources reading.valid .packageSpecification)
     rw [original]

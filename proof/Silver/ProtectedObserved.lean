@@ -83,7 +83,7 @@ theorem Emitted.decode {reading : Reading ctx sources} {packet : Packet}
     intro selected
     obtain ⟨_, produced, written, names, _⟩ := physical selected
     exact ⟨produced, written, names⟩
-  · intro selected
+  · intro _ selected
     obtain ⟨read, _, _, _, locked⟩ := physical selected
     exact ⟨read, locked⟩
 
@@ -101,12 +101,15 @@ end Driver
 /-- The route, including the projected protected guard, runs on the
 packet produced by the very proof supplying the execution. Independent
 native checks on raw reports and publication I/O remain separate. -/
-def Observed {reading : Reading ctx sources} {artifact steps}
-    (_ : Execution host tools reading artifact steps) : Prop :=
+def Observed (host : Driver.Host) (tools : Tools Artifact) (reading : Reading ctx sources)
+    (artifact : Artifact) (steps : Nat) : Prop :=
   let unit := Driver.job host reading
   ∀ {issued}, Driver.Producer ctx host tools issued → ∀ {workspace}, Driver.Stable unit workspace →
-    ∃ output proofSteps packet,
-      Run tools unit output artifact steps ∧ tools.prove unit output proofSteps ∧
+    ∃ output p g proofSteps l b packet,
+      Checked unit output ∧ Coverage tools unit reading.checks output ∧
+      tools.parse unit p ∧ tools.generate unit output g ∧ tools.prove unit output proofSteps ∧
+      tools.verifyFixedLibrary unit l ∧ tools.build unit artifact b ∧
+      steps = p + g + proofSteps + l + b ∧
       issued unit output proofSteps packet ∧ Driver.Decoded host reading packet ∧
       Driver.Matched unit (packet.evidence unit) ∧
       Driver.run (Driver.accepts tools output artifact workspace (packet.evidence unit)) (Driver.route unit) =
@@ -116,14 +119,16 @@ def Observed {reading : Reading ctx sources} {artifact steps}
           Duty.Valid reading (.acquire reading.metadata.protectedObject caller id))
 
 theorem Execution.observed {reading : Reading ctx sources} {artifact steps}
-    (execution : Execution host tools reading artifact steps) : Observed execution := by
-  intro unit issued producer workspace stable
-  obtain ⟨output, ran, _, _, duties, valid⟩ := execution.generated
-  obtain ⟨_, _, n, _, _, _, _, proved, _⟩ := ran.phases
+    (execution : Execution host tools reading artifact steps) : Observed host tools reading artifact steps := by
+  let unit := Driver.job host reading
+  intro issued producer workspace stable
+  obtain ⟨output, ran, cover, _, duties, valid⟩ := execution.generated
+  obtain ⟨p, g, n, l, b, parsed, generated, proved, libraries, built, total⟩ := ran.phases
   obtain ⟨packet, present⟩ := producer.produces unit output n proved
   have decoded := (producer.faithful reading output n packet present).decode
   have reports := Driver.matched reading decoded.result reading.scan_closure
-  refine ⟨output, n, packet, ran, proved, present, decoded, reports, Driver.routed ran stable reports, ?_⟩
+  refine ⟨output, p, g, n, l, b, packet, ran.checked, cover, parsed, generated, proved,
+    libraries, built, total, present, decoded, reports, Driver.routed ran stable reports, ?_⟩
   intro declared required
   obtain ⟨caller, id, source⟩ :=
     reports.protectedAcquisition ((selected_iff reading).mpr declared) required
